@@ -1,3 +1,4 @@
+export var CONTOUR_VERSION = "1.8.1";
 /* ============================================================================
    CONTOUR — Web Components (progressive enhancement)
    ----------------------------------------------------------------------------
@@ -100,6 +101,15 @@
   // Payload keys are the union of keys every emission site passes, read from
   // the source rather than invented: contour:select carries {series, index},
   // {index, label} and {value} across its sites, so all three are listed.
+  /**
+   * Sentinel type for JSON-typed reflected properties (R24-90). A property
+   * declared `type: JSON_TYPE` serialises objects/arrays with JSON.stringify and
+   * parses JSON-looking attribute values back on read, so a framework that
+   * assigns `el.items = [{label:"Alpha"}]` writes a JSON string instead of
+   * "[object Object]".
+   */
+  const JSON_TYPE = Symbol("JSON");
+
   /** Frozen event vocabulary with the public detail keys for each event. */
   export const CONTOUR_EVENTS = Object.freeze({
     "contour:activate": { payload: ["files", "label", "row", "value"], composed: true },
@@ -608,6 +618,22 @@
       ctor._propsInstalled = true;
       const props = ctor.properties || {};
       const declared = new Set();
+      // R24-90: JSON-typed property support. When a framework sets
+      // `el.items = [{label:"Alpha"}]`, the setter must write a JSON string,
+      // not String(v) which produces "[object Object]". The getter parses
+      // JSON-looking values (arrays/objects) back to their structured form.
+      // This applies to both declared properties and the default reflection
+      // path, so a component with a JSON `items` attribute gets the right
+      // behaviour without declaring `type: JSON` explicitly.
+      const serialize = (v) => (typeof v === "object" && v !== null) ? JSON.stringify(v) : String(v);
+      const deserialize = (raw) => {
+        if (raw === null) return null;
+        const t = raw.trim();
+        if (t.startsWith("[") || t.startsWith("{")) {
+          try { return JSON.parse(t); } catch { /* not JSON, return raw */ }
+        }
+        return raw;
+      };
       for (const [name, spec] of Object.entries(props)) {
         const attr = (spec && spec.attribute) || name;
         declared.add(attr);
@@ -618,12 +644,13 @@
             if (type === Boolean) return raw !== null;
             if (raw === null) return spec && spec.default !== undefined ? spec.default : null;
             if (type === Number) { const n = Number(raw); return Number.isNaN(n) ? null : n; }
+            if (type === JSON_TYPE) return deserialize(raw);
             return raw;
           },
           set(v) {
             if (v === null || v === undefined || v === false) this.removeAttribute(attr);
             else if (type === Boolean) { if (v) this.setAttribute(attr, ""); else this.removeAttribute(attr); }
-            else this.setAttribute(attr, String(v));
+            else this.setAttribute(attr, serialize(v));
           },
           configurable: true,
         });
@@ -648,12 +675,12 @@
           get() {
             const raw = this.getAttribute(attr);
             if (isBool) return raw !== null;
-            return raw;
+            return deserialize(raw);
           },
           set(v) {
             if (v === null || v === undefined || v === false) this.removeAttribute(attr);
             else if (isBool) { if (v) this.setAttribute(attr, ""); else this.removeAttribute(attr); }
-            else this.setAttribute(attr, String(v));
+            else this.setAttribute(attr, serialize(v));
           },
           configurable: true,
         });
