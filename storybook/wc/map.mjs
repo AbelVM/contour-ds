@@ -1,4 +1,4 @@
-import { ContourBase, define, onDispose, formatValue, navKey, isRtl , warnBadJson, labelText } from './core.mjs';
+import { ContourBase, define, onDispose, formatValue, navKey, isRtl , safeColor, warnBadJson, labelText } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 import { compassNeedle, scaleBarTicks } from './svg.mjs';
 
@@ -1006,7 +1006,7 @@ class ContourLayerSwitch extends ContourBase {
             item.setAttribute("role", "group");
             const sw = document.createElement("span");
             sw.className = "c-layer-switch__swatch";
-            if (it.color) sw.style.background = it.color;
+            if (it.color) { const safe = safeColor(it.color); if (safe) sw.style.background = safe; }
             sw.setAttribute("aria-hidden", "true");
             item.appendChild(sw);
             const name = document.createElement("span");

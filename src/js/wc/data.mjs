@@ -313,7 +313,17 @@ class ContourTable extends ContourBase {
           // already holds and bloated every row.
           this._rowData = pageData;
 
-          const wrap = this.ensure(".c-table-wrap", () => { const el = document.createElement("div"); el.className = "c-table-wrap"; return el; });
+          // The scroller must survive a re-render. Created through ensure() it
+          // was an ordinary generated node, so the base class dropped and
+          // rebuilt it on every render — including the render a scroll frame
+          // triggers. The replacement then had scrollTop 0, so the virtual
+          // window recomputed from the top and the table snapped back to row 0
+          // on the first wheel tick (DW-5). keepNode() leaves it alive; its
+          // scroll offset is carried by the element instead of by a snapshot.
+          const wrap = this._virtualWrap || this.keepNode(
+            this.ensure(".c-table-wrap", () => { const el = document.createElement("div"); el.className = "c-table-wrap"; return el; })
+          );
+          this._virtualWrap = wrap;
           // Reuse the existing table when columns are unchanged, rebuilding
           // only the body. This avoids O(n) DOM churn on row-only updates.
           const colsKey = JSON.stringify(cols);
@@ -396,18 +406,37 @@ class ContourTable extends ContourBase {
             }
           });
           const tbody = table.querySelector("tbody");
+          // Clearing the body clamps the scroller's scrollTop to 0 (the content
+          // is momentarily gone), so the virtual window would recompute from
+          // the top on the next scroll frame and the table would snap back to
+          // row 0 (DW-5). Carry the offset across the rebuild and restore it
+          // once the new rows are in. The scroll handler records what the
+          // reader asked for, because by the time render() runs the element may
+          // already have been clamped by the previous rebuild.
+          const wrapScrollTop = this._tablePendingScrollTop != null ? this._tablePendingScrollTop : wrap.scrollTop;
+          this._tablePendingScrollTop = null;
           tbody.innerHTML = "";
           const useVirtual = this.hasAttribute("virtual") && !usePaging && pageData.length > 100;
-          const rowHeight = this._measuredRowHeight || cssLength("--data-grid-row-height", 36);
+          // One fallback, matching ui.mjs: the two used to disagree (36 vs 32),
+          // so a table and a data grid on the same page computed different
+          // windows from the same token.
+          const rowHeight = this._measuredRowHeight || cssLength("--data-grid-row-height", 32);
           const windowSize = 30;
           const overscan = 10;
           let windowStart = 0;
           let visibleData = pageData;
           if (useVirtual) {
             const maxStart = Math.max(0, pageData.length - windowSize);
-            windowStart = Math.min(maxStart, Math.max(0, Math.floor(wrap.scrollTop / rowHeight) - overscan));
+            // Compute from wrapScrollTop, not wrap.scrollTop: clearing the body
+            // above already clamped the live scrollTop to 0, so reading it here
+            // would always yield windowStart 0 and the table would snap back to
+            // the first row on every scroll frame (DW-5).
+            windowStart = Math.min(maxStart, Math.max(0, Math.floor(wrapScrollTop / rowHeight) - overscan));
             visibleData = pageData.slice(windowStart, windowStart + windowSize + overscan * 2);
             table.setAttribute("aria-rowcount", String(pageData.length + 1));
+            // Record which window is on screen so the scroll handler can tell a
+            // scroll that moves the window from one that does not.
+            this._tableWindowStart = windowStart;
           } else {
             table.removeAttribute("aria-rowcount");
           }
@@ -479,18 +508,40 @@ class ContourTable extends ContourBase {
             }
           }
           if (table.parentNode !== wrap) {
-            wrap.innerHTML = "";
+            // Clear the contents, not the scroller: innerHTML = "" on the wrap
+            // would also reset its scrollTop, which is the offset the virtual
+            // window is computed from.
+            while (wrap.firstChild) wrap.removeChild(wrap.firstChild);
             wrap.appendChild(table);
           }
           if (wrap.parentNode !== this) this.appendChild(wrap);
+          // Restore the scroll offset the body rebuild clamped away. Doing it
+          // here, before the browser has painted the empty body, is what keeps
+          // the virtual window anchored to the row the reader is looking at.
+          if (useVirtual && wrapScrollTop > 0 && wrap.scrollTop !== wrapScrollTop) {
+            // The scroll event this assignment emits is asynchronous — it fires
+            // after this task, by which time a try/finally flag has already
+            // been cleared. A timestamp is what survives the gap: the handler
+            // below ignores any scroll that arrives within a frame of a
+            // restore, because that scroll is the restore, not the reader.
+            this._tableScrollRestoredAt = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+            wrap.scrollTop = wrapScrollTop;
+          }
           // Optional fixed-row DOM windowing for large datasets. Opt-in via `virtual`.
           if (this.hasAttribute("virtual")) {
             wrap.style.maxHeight = wrap.style.maxHeight || "24rem";
             wrap.style.overflow = "auto";
+            // content-visibility: auto on the wrap collapses its scrollHeight to
+            // the contain-intrinsic-size placeholder (300px), so a virtual
+            // scroller has nothing to scroll through and the window never
+            // advances (DW-5). The wrap is the scroll target here, so it must
+            // render its contents; the windowing already keeps the DOM small.
+            wrap.style.contentVisibility = "visible";
             table.classList.add("c-table--virtual");
           } else {
             wrap.style.maxHeight = "";
             wrap.style.overflow = "";
+            wrap.style.contentVisibility = "";
             table.classList.remove("c-table--virtual");
           }
           // Pagination footer.
@@ -595,7 +646,21 @@ class ContourTable extends ContourBase {
       });
       this.addEventListener("scroll", (e) => {
         if (!this.hasAttribute("virtual") || !e.target || !e.target.classList || !e.target.classList.contains("c-table-wrap")) return;
+        // Only re-render when the computed window would actually move. The
+        // scroller emits a scroll event for every pixel of a wheel tick, and
+        // rebuilding 50 rows per event is both wasteful and — because the
+        // rebuild itself emits scroll — a feedback loop. The window is a
+        // function of scrollTop / rowHeight, so compare that index instead.
+        const wrap = e.target;
+        const rowHeight = this._measuredRowHeight || cssLength("--data-grid-row-height", 32);
+        const maxStart = Math.max(0, (this._rowData ? this._rowData.length : 0) - 30);
+        const start = Math.min(maxStart, Math.max(0, Math.floor(wrap.scrollTop / rowHeight) - 10));
+        if (this._tableWindowStart === start) return;
         if (this._tableVirtualRaf) return;
+        // Remember the offset the reader asked for. The render that follows
+        // clears the body, which clamps scrollTop to 0 before the render can
+        // read it — so the value has to be carried here, not read there.
+        this._tablePendingScrollTop = wrap.scrollTop;
         const run = () => { this._tableVirtualRaf = 0; this.requestRender(); };
         this._tableVirtualRaf = typeof requestAnimationFrame === "function" ? requestAnimationFrame(run) : setTimeout(run, 16);
       }, true);

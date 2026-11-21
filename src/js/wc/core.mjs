@@ -763,16 +763,33 @@
            }
          }
          // Drop generated nodes from the previous render.
-         for (const g of (this._contourGenerated || [])) {
-           if (g.parentNode === this) this.removeChild(g);
-         }
+        // Drop generated nodes from the previous render — except the ones the
+        // component registered with keepNode(). A persistent node carries state
+        // its markup does not (a scroller's scrollTop, a canvas' drawn pixels, a
+        // media element's currentTime), so it must survive the rebuild; the
+        // component re-attaches it in render().
+        const persistent = this._contourPersistent;
+        const isPersistent = (n) => !!(persistent && persistent.size && persistent.has(n));
+        for (const g of (this._contourGenerated || [])) {
+          if (isPersistent(g)) continue;
+          if (g.parentNode === this) this.removeChild(g);
+        }
         // Refresh the authored snapshot so content added after connect survives.
+        // Persistent nodes are generated, not authored: capturing them here
+        // would re-append them as authored content on every render.
         const generated = new Set(this._contourGenerated || []);
-        const authoredNow = Array.from(this.childNodes).filter((n) => !generated.has(n));
+        const authoredNow = Array.from(this.childNodes).filter((n) => !generated.has(n) && !isPersistent(n));
         this._contourAuthored.nodes = authoredNow;
-        // Clear and restore authored nodes.
-        while (this.firstChild) this.removeChild(this.firstChild);
-        for (const node of this._contourAuthored.nodes) this.appendChild(node);
+        // Clear and restore authored nodes. Persistent nodes stay connected:
+        // they are lifted to the end of the child list and the authored nodes
+        // are restored ahead of them. Detaching a scroller — even to re-append
+        // it in the same task — makes the browser clamp its scrollTop to 0,
+        // which is exactly the state keepNode() exists to preserve.
+        const kept = Array.from(this.childNodes).filter(isPersistent);
+        for (const node of kept) this.appendChild(node); // move to end, no detach
+        while (this.firstChild && !isPersistent(this.firstChild)) this.removeChild(this.firstChild);
+        for (const node of this._contourAuthored.nodes) this.insertBefore(node, this.firstChild && isPersistent(this.firstChild) ? this.firstChild : null);
+        for (const node of kept) this.appendChild(node); // re-assert order after authored inserts
          if (this._contourAuthored.cls === null) this.removeAttribute("class");
          else this.setAttribute("class", this._contourAuthored.cls);
          const before = Array.from(this.childNodes);
@@ -885,6 +902,17 @@
           if (!s) break;
           el.scrollTop = s.top;
           el.scrollLeft = s.left;
+        }
+        // A persistent node kept its identity but not necessarily its offset:
+        // the rebuild clears its subtree, and the browser clamps scrollTop to 0
+        // while the content is momentarily gone. Restore it from the snapshot
+        // taken before the clear, keyed by the node itself (DW-5).
+        for (const s of savedScrolls) {
+          if (!s.el || !s.el.isConnected) continue;
+          if (!persistent.has(s.el)) continue;
+          if (s.el.scrollTop === s.top && s.el.scrollLeft === s.left) continue;
+          s.el.scrollTop = s.top;
+          s.el.scrollLeft = s.left;
         }
          // Restore focus if it was inside the host. Keyed elements (id) are
          // matched first; unkeyed ones fall back to a `name` attribute, then to
@@ -1262,6 +1290,25 @@
     // scope it was read from as well as the selector, because a `parent` that is
     // not the host survives the next render's node reset while its cached match
     // does not — a detached element handed back instead of a fresh one appended.
+    /**
+     * Register a generated node as persistent across re-renders.
+     *
+     * The base class drops every generated node on each render and rebuilds it
+     * from `render()`. That is right for markup and wrong for a node whose
+     * identity carries state the markup does not: a scroller's `scrollTop`, a
+     * canvas' drawn pixels, a media element's `currentTime`. Registering the
+     * node here keeps it alive across the rebuild; `render()` re-attaches it.
+     *
+     * @param {Node} node generated node to keep
+     * @returns {Node} the same node, for chaining
+     */
+    keepNode(node) {
+      if (!node) return node;
+      if (!this._contourPersistent) this._contourPersistent = new Set();
+      this._contourPersistent.add(node);
+      return node;
+    }
+
     ensure(selector, factory, parent) {
       const root = parent || this;
       if (!root._ensureCache || root._ensureCacheGen !== this._contourRenderGen) {

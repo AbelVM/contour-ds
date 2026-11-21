@@ -1613,7 +1613,10 @@ class ContourAvatarGroup extends ContourBase {
             av.className = "c-avatar";
             const name = typeof it === "string" ? it : (it.name || it.label || "");
             av.textContent = name.slice(0, 2).toUpperCase();
-            if (typeof it === "object" && it.color) { av.style.background = it.color; av.dataset.color = it.color; }
+            if (typeof it === "object" && it.color) {
+              const safe = safeColor(it.color);
+              if (safe) { av.style.background = safe; av.dataset.color = safe; }
+            }
             this.appendChild(av);
           });
           if (parsed.length > max) {
@@ -2544,8 +2547,10 @@ class ContourColorPicker extends ContourBase {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "c-color-picker__preset";
-          btn.style.background = c;
-          btn.dataset.color = c;
+          const safe = safeColor(c);
+          if (!safe) return;
+          btn.style.background = safe;
+          btn.dataset.color = safe;
           btn.setAttribute("aria-label", labelText(this, "preset", "Preset") + " " + c);
           wrap.appendChild(btn);
         });

@@ -2885,7 +2885,7 @@
       "name": "contour-donut",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-donut` (complete-widget). Elements: c-donut__center, c-donut__item, c-donut__list, c-donut__note, c-donut__ring, c-donut__swatch, c-donut__value. Parts: donut, ring, center, list. Slots: value, (default)."
+        "value": "Contour component `c-donut` (complete-widget). Elements: c-donut__center, c-donut__item, c-donut__list, c-donut__note, c-donut__ring, c-donut__slice, c-donut__swatch, c-donut__value. Parts: donut, ring, center, list. Slots: value, (default)."
       },
       "attributes": [
         {

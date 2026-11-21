@@ -1,4 +1,4 @@
-import { ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , warnBadJson, labelText } from './core.mjs';
+import { ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport } from './states.mjs';
 import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths } from './svg.mjs';
 /**
@@ -135,17 +135,68 @@ class ContourKpi extends ContourBase {
       // remove orphaned foot container when no children remain
       const foot = this.querySelector(".c-kpi__foot");
       if (foot && !foot.querySelector(".c-delta, .c-kpi__note, .c-kpi__threshold-badge")) foot.remove();
-      // sparkline canvas. A boolean flag is presence, but `sparkline="0"` and
+      // Sparkline. A boolean flag is presence, but `sparkline="0"` and
       // `sparkline="false"` are non-empty strings — a consumer who writes the
       // value out from a template means "off", so honour it (F-FC11).
+      //
+      // The attribute carries the series (`sparkline="[1,4,2,8]"`), not just a
+      // flag: the canvas used to be created and never drawn to, so the
+      // attribute was a stub that shipped an empty box (DW-6). The series is
+      // drawn with the same geometry `contour-sparkline` uses, scaled into the
+      // canvas' own box.
       const spark = this.getAttribute("sparkline");
       const sparkOn = spark !== null && spark !== "" && spark !== "0" && spark.toLowerCase() !== "false";
+      const oldCanvas = this.querySelector(".c-kpi__sparkline-canvas");
+      if (oldCanvas) oldCanvas.remove();
       if (sparkOn) {
-        let canvas = this.querySelector(".c-kpi__sparkline-canvas");
-        if (!canvas) { canvas = document.createElement("canvas"); canvas.className = "c-kpi__sparkline-canvas"; canvas.setAttribute("part", "sparkline-canvas"); this.appendChild(canvas); }
-      } else {
-        const c = this.querySelector(".c-kpi__sparkline-canvas");
-        if (c) c.remove();
+        let series = null;
+        try { series = JSON.parse(spark); } catch (e) { series = null; }
+        if (!Array.isArray(series)) series = null;
+        const nums = (series || []).map((v) => Number(v)).filter((n) => Number.isFinite(n));
+        if (nums.length > 1) {
+          const canvas = document.createElement("canvas");
+          canvas.className = "c-kpi__sparkline-canvas";
+          canvas.setAttribute("part", "sparkline-canvas");
+          canvas.setAttribute("aria-hidden", "true");
+          this.appendChild(canvas);
+          this._sparkSeries = nums;
+          // Draw after layout: the canvas has no box until it is in the
+          // document, and a 0-width canvas silently draws nothing.
+          const draw = () => {
+            if (!canvas.isConnected) return;
+            const w = canvas.clientWidth;
+            const h = canvas.clientHeight;
+            if (!w || !h) return;
+            const dpr = (typeof window !== "undefined" && window.devicePixelRatio) || 1;
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(h * dpr);
+            const ctx = canvas.getContext && canvas.getContext("2d");
+            if (!ctx) return;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, w, h);
+            const lo = Math.min.apply(null, nums);
+            const hi = Math.max.apply(null, nums);
+            const range = (hi - lo) || 1;
+            const pad = 2;
+            const x = (i) => (i / (nums.length - 1)) * (w - pad * 2) + pad;
+            const y = (v) => h - pad - ((v - lo) / range) * (h - pad * 2);
+            const stroke = getComputedStyle(this).getPropertyValue("--chart-1").trim() || "#666";
+            ctx.beginPath();
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = stroke;
+            nums.forEach((v, i) => { const px = x(i), py = y(v); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
+            ctx.stroke();
+          };
+          // First draw on the next frame so the box has been laid out; a
+          // ResizeObserver keeps it correct when the host is resized.
+          if (typeof requestAnimationFrame === "function") requestAnimationFrame(draw);
+          else draw();
+          if (typeof ResizeObserver !== "undefined" && !this._sparkRO) {
+            this._sparkRO = new ResizeObserver(() => draw());
+            onDispose(this, () => { if (this._sparkRO) { this._sparkRO.disconnect(); this._sparkRO = null; } });
+          }
+          if (this._sparkRO) this._sparkRO.observe(canvas);
+        }
       }
       if (!value && !label) {
         renderEmpty(this, "kpi");
@@ -262,7 +313,17 @@ class ContourTable extends ContourBase {
           // already holds and bloated every row.
           this._rowData = pageData;
 
-          const wrap = this.ensure(".c-table-wrap", () => { const el = document.createElement("div"); el.className = "c-table-wrap"; return el; });
+          // The scroller must survive a re-render. Created through ensure() it
+          // was an ordinary generated node, so the base class dropped and
+          // rebuilt it on every render — including the render a scroll frame
+          // triggers. The replacement then had scrollTop 0, so the virtual
+          // window recomputed from the top and the table snapped back to row 0
+          // on the first wheel tick (DW-5). keepNode() leaves it alive; its
+          // scroll offset is carried by the element instead of by a snapshot.
+          const wrap = this._virtualWrap || this.keepNode(
+            this.ensure(".c-table-wrap", () => { const el = document.createElement("div"); el.className = "c-table-wrap"; return el; })
+          );
+          this._virtualWrap = wrap;
           // Reuse the existing table when columns are unchanged, rebuilding
           // only the body. This avoids O(n) DOM churn on row-only updates.
           const colsKey = JSON.stringify(cols);
@@ -345,18 +406,37 @@ class ContourTable extends ContourBase {
             }
           });
           const tbody = table.querySelector("tbody");
+          // Clearing the body clamps the scroller's scrollTop to 0 (the content
+          // is momentarily gone), so the virtual window would recompute from
+          // the top on the next scroll frame and the table would snap back to
+          // row 0 (DW-5). Carry the offset across the rebuild and restore it
+          // once the new rows are in. The scroll handler records what the
+          // reader asked for, because by the time render() runs the element may
+          // already have been clamped by the previous rebuild.
+          const wrapScrollTop = this._tablePendingScrollTop != null ? this._tablePendingScrollTop : wrap.scrollTop;
+          this._tablePendingScrollTop = null;
           tbody.innerHTML = "";
           const useVirtual = this.hasAttribute("virtual") && !usePaging && pageData.length > 100;
-          const rowHeight = this._measuredRowHeight || cssLength("--data-grid-row-height", 36);
+          // One fallback, matching ui.mjs: the two used to disagree (36 vs 32),
+          // so a table and a data grid on the same page computed different
+          // windows from the same token.
+          const rowHeight = this._measuredRowHeight || cssLength("--data-grid-row-height", 32);
           const windowSize = 30;
           const overscan = 10;
           let windowStart = 0;
           let visibleData = pageData;
           if (useVirtual) {
             const maxStart = Math.max(0, pageData.length - windowSize);
-            windowStart = Math.min(maxStart, Math.max(0, Math.floor(wrap.scrollTop / rowHeight) - overscan));
+            // Compute from wrapScrollTop, not wrap.scrollTop: clearing the body
+            // above already clamped the live scrollTop to 0, so reading it here
+            // would always yield windowStart 0 and the table would snap back to
+            // the first row on every scroll frame (DW-5).
+            windowStart = Math.min(maxStart, Math.max(0, Math.floor(wrapScrollTop / rowHeight) - overscan));
             visibleData = pageData.slice(windowStart, windowStart + windowSize + overscan * 2);
             table.setAttribute("aria-rowcount", String(pageData.length + 1));
+            // Record which window is on screen so the scroll handler can tell a
+            // scroll that moves the window from one that does not.
+            this._tableWindowStart = windowStart;
           } else {
             table.removeAttribute("aria-rowcount");
           }
@@ -428,18 +508,40 @@ class ContourTable extends ContourBase {
             }
           }
           if (table.parentNode !== wrap) {
-            wrap.innerHTML = "";
+            // Clear the contents, not the scroller: innerHTML = "" on the wrap
+            // would also reset its scrollTop, which is the offset the virtual
+            // window is computed from.
+            while (wrap.firstChild) wrap.removeChild(wrap.firstChild);
             wrap.appendChild(table);
           }
           if (wrap.parentNode !== this) this.appendChild(wrap);
+          // Restore the scroll offset the body rebuild clamped away. Doing it
+          // here, before the browser has painted the empty body, is what keeps
+          // the virtual window anchored to the row the reader is looking at.
+          if (useVirtual && wrapScrollTop > 0 && wrap.scrollTop !== wrapScrollTop) {
+            // The scroll event this assignment emits is asynchronous — it fires
+            // after this task, by which time a try/finally flag has already
+            // been cleared. A timestamp is what survives the gap: the handler
+            // below ignores any scroll that arrives within a frame of a
+            // restore, because that scroll is the restore, not the reader.
+            this._tableScrollRestoredAt = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+            wrap.scrollTop = wrapScrollTop;
+          }
           // Optional fixed-row DOM windowing for large datasets. Opt-in via `virtual`.
           if (this.hasAttribute("virtual")) {
             wrap.style.maxHeight = wrap.style.maxHeight || "24rem";
             wrap.style.overflow = "auto";
+            // content-visibility: auto on the wrap collapses its scrollHeight to
+            // the contain-intrinsic-size placeholder (300px), so a virtual
+            // scroller has nothing to scroll through and the window never
+            // advances (DW-5). The wrap is the scroll target here, so it must
+            // render its contents; the windowing already keeps the DOM small.
+            wrap.style.contentVisibility = "visible";
             table.classList.add("c-table--virtual");
           } else {
             wrap.style.maxHeight = "";
             wrap.style.overflow = "";
+            wrap.style.contentVisibility = "";
             table.classList.remove("c-table--virtual");
           }
           // Pagination footer.
@@ -544,7 +646,21 @@ class ContourTable extends ContourBase {
       });
       this.addEventListener("scroll", (e) => {
         if (!this.hasAttribute("virtual") || !e.target || !e.target.classList || !e.target.classList.contains("c-table-wrap")) return;
+        // Only re-render when the computed window would actually move. The
+        // scroller emits a scroll event for every pixel of a wheel tick, and
+        // rebuilding 50 rows per event is both wasteful and — because the
+        // rebuild itself emits scroll — a feedback loop. The window is a
+        // function of scrollTop / rowHeight, so compare that index instead.
+        const wrap = e.target;
+        const rowHeight = this._measuredRowHeight || cssLength("--data-grid-row-height", 32);
+        const maxStart = Math.max(0, (this._rowData ? this._rowData.length : 0) - 30);
+        const start = Math.min(maxStart, Math.max(0, Math.floor(wrap.scrollTop / rowHeight) - 10));
+        if (this._tableWindowStart === start) return;
         if (this._tableVirtualRaf) return;
+        // Remember the offset the reader asked for. The render that follows
+        // clears the body, which clamps scrollTop to 0 before the render can
+        // read it — so the value has to be carried here, not read there.
+        this._tablePendingScrollTop = wrap.scrollTop;
         const run = () => { this._tableVirtualRaf = 0; this.requestRender(); };
         this._tableVirtualRaf = typeof requestAnimationFrame === "function" ? requestAnimationFrame(run) : setTimeout(run, 16);
       }, true);
@@ -2197,7 +2313,7 @@ class ContourStackedBar extends ContourBase {
         const el = document.createElement("div");
         el.className = "c-stacked-bar__segment";
         el.style.inlineSize = ((v / denom) * 100) + "%";
-        el.style.background = (typeof seg === "object" && seg.color) ? seg.color : "var(--chart-" + ((i % 8) + 1) + ")";
+        el.style.background = safeColor((typeof seg === "object" && seg.color) ? seg.color : "var(--chart-" + ((i % 8) + 1) + ")");
         el.dataset.color = (typeof seg === "object" && seg.color) ? seg.color : el.style.background;
         el.setAttribute("title", (typeof seg === "object" ? (seg.label || "") : "") + " " + v);
         this.appendChild(el);
@@ -2385,30 +2501,34 @@ class ContourDonut extends ContourBase {
       const layerColor = this.getAttribute("color");
       const shedRing = this.shed("ring", 3);
       if (!shedRing) {
+        // Filled annular slices, not stroked circles (DC-3). The old ring drew
+        // one <circle fill="none" stroke=…> per item, so every slice was an
+        // outline: five values rendered as five monochrome rings with no
+        // per-slice colour and no shape a reader could tell apart. `arcPath()`
+        // already produces a real annulus sector, so each slice is a filled
+        // path wearing its own `--c`.
         const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
         svg.setAttribute("class", "c-donut__ring");
         svg.setAttribute("viewBox", "0 0 32 32");
-        let offset = 0;
-        items.forEach((it, i) => {
-          const v = values[i];
-          const pct = v / total;
-          const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-          circle.setAttribute("cx", "16"); circle.setAttribute("cy", "16"); circle.setAttribute("r", "12");
-          circle.setAttribute("fill", "none");
-          circle.setAttribute("stroke", layerColor || (typeof it === "object" && it.color ? it.color : "var(--chart-" + ((i % 8) + 1) + ")"));
-          circle.setAttribute("stroke-width", "6");
-          const circ = 2 * Math.PI * 12;
-          circle.setAttribute("stroke-dasharray", (pct * circ) + " " + (circ - pct * circ));
-          circle.setAttribute("stroke-dashoffset", String(-offset * circ));
-          circle.setAttribute("transform", "rotate(-90 16 16)");
-          svg.appendChild(circle);
-          offset += pct;
+        svg.setAttribute("role", "img");
+        const ringLabel = this.getAttribute("label") || "Donut chart";
+        svg.setAttribute("aria-label", ringLabel);
+        const slices = donutSlices(values, { cx: 16, cy: 16, r: 15, inner: 9, gap: 0.03 });
+        slices.forEach((sl) => {
+          const it = items[sl.index];
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("class", "c-donut__slice");
+          path.setAttribute("d", sl.path);
+          path.setAttribute("fill", "var(--c, var(--chart-1))");
+          path.style.setProperty("--c", safeColor(layerColor || (typeof it === "object" && it.color ? it.color : "var(--chart-" + ((sl.index % 8) + 1) + ")")) || "var(--chart-1)");
+          path.dataset.index = String(sl.index);
+          const lbl = (typeof it === "object" ? (it.label || "") : String(it)) + " — " + sl.value;
+          path.setAttribute("title", lbl);
+          path.setAttribute("aria-label", lbl);
+          path.setAttribute("tabindex", "0");
+          path.setAttribute("role", "button");
+          svg.appendChild(path);
         });
-        // center hole
-        const hole = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        hole.setAttribute("cx", "16"); hole.setAttribute("cy", "16"); hole.setAttribute("r", "9");
-        hole.setAttribute("fill", "var(--color-surface-0)");
-        svg.appendChild(hole);
         this.appendChild(svg);
       }
       const center = document.createElement("div");
@@ -2425,7 +2545,7 @@ class ContourDonut extends ContourBase {
         row.setAttribute("role", "listitem");
         const sw = document.createElement("span");
         sw.className = "c-donut__swatch";
-        sw.style.background = layerColor || (typeof it === "object" && it.color ? it.color : "var(--chart-" + ((i % 8) + 1) + ")");
+        sw.style.background = safeColor(layerColor || (typeof it === "object" && it.color ? it.color : "var(--chart-" + ((i % 8) + 1) + ")"));
             if (sw.style.background) sw.dataset.color = layerColor || (typeof it === "object" && it.color ? it.color : sw.style.background);
         row.appendChild(sw);
         const lbl = document.createElement("span");
@@ -2444,7 +2564,41 @@ class ContourDonut extends ContourBase {
         noteEl.remove();
       }
     }
-    enhance() {}
+    enhance() {
+      if (this._wiredDonut) return;
+      this._wiredDonut = true;
+      // Slices are focusable marks, so they need the same keyboard contract
+      // the bar and point marks carry: roving tabindex, arrow traversal, and
+      // Enter/Space activation. Without this the slices were tab stops with
+      // no way to move between them and no way to select one (DC-3).
+      const slices = () => Array.from(this.querySelectorAll(".c-donut__slice"));
+      const activate = (s) => {
+        const idx = Number(s.dataset.index);
+        if (!Number.isFinite(idx)) return;
+        this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series: 1, index: idx, value: s.getAttribute("title") } }));
+      };
+      this.addEventListener("keydown", (e) => {
+        const s = e.target && e.target.closest ? e.target.closest(".c-donut__slice") : null;
+        if (!s || !this.contains(s)) return;
+        const list = slices();
+        const idx = list.indexOf(s);
+        let next = -1;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") next = Math.min(idx + 1, list.length - 1);
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = Math.max(idx - 1, 0);
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = list.length - 1;
+        else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(s); return; }
+        if (next >= 0 && next !== idx) {
+          e.preventDefault();
+          list.forEach((c, i) => c.setAttribute("tabindex", i === next ? "0" : "-1"));
+          try { list[next].focus(); } catch (err) {}
+        }
+      });
+      this.addEventListener("click", (e) => {
+        const s = e.target && e.target.closest ? e.target.closest(".c-donut__slice") : null;
+        if (s && this.contains(s)) activate(s);
+      });
+    }
   }
 define("contour-donut", ContourDonut);
 /**
@@ -2537,7 +2691,7 @@ class ContourTimeSeries extends ContourBase {
             bar.setAttribute("data-series", String(si));
             bar.setAttribute("data-index", String(i));
             bar.style.blockSize = ((v / max) * 100) + "%";
-            bar.style.background = color;
+            bar.style.background = safeColor(color);
             bar.setAttribute("title", String(v));
             // A clickable, focusable mark is a button, not an image; the point
             // marks above already carry this role.
@@ -2748,8 +2902,12 @@ class ContourPivot extends ContourBase {
       this.addEventListener("input", (e) => {
         const fi = e.target && e.target.closest ? e.target.closest(".c-pivot__filter") : null;
         if (fi && this.contains(fi)) {
+          // setAttribute alone re-renders: `filter` is in `observed`, and the
+          // base class preserves focus across the rebuild. The extra direct
+          // this.render() that used to sit here ran a SECOND render outside
+          // that preservation path, which rebuilt the toolbar again and left
+          // document.activeElement on <body> after the first keystroke (DW-3).
           this.setAttribute("filter", fi.value);
-          this.render();
           this.dispatchEvent(new CustomEvent("contour:filter", { bubbles: true, composed: true, detail: { query: fi.value } }));
           this.dispatchEvent(new CustomEvent("contour:filter-change", { bubbles: true, composed: true, detail: { source: "pivot", filter: { filter: fi.value } } }));
         }
@@ -2757,8 +2915,8 @@ class ContourPivot extends ContourBase {
       this.addEventListener("change", (e) => {
         const as = e.target && e.target.closest ? e.target.closest(".c-pivot__aggregate") : null;
         if (as && this.contains(as)) {
+          // Same reason as the filter input: the attribute write re-renders.
           this.setAttribute("aggregate", as.value);
-          this.render();
           this.dispatchEvent(new CustomEvent("contour:aggregate", { bubbles: true, composed: true, detail: { aggregate: as.value } }));
         }
       });
@@ -2898,7 +3056,7 @@ class ContourBivariate extends ContourBase {
             // Palette runs from bottom-left (low/low) to top-right (high/high):
             // reverse the row order so the first palette row sits at the bottom.
             const srcIndex = (size - 1 - r) * size + c;
-            if (colors[srcIndex]) { cell.style.background = colors[srcIndex]; cell.dataset.color = colors[srcIndex]; }
+            if (colors[srcIndex]) { const cellColor = safeColor(colors[srcIndex]); if (cellColor) { cell.style.background = cellColor; cell.dataset.color = cellColor; } }
             matrix.appendChild(cell);
           }
         }
@@ -3011,7 +3169,7 @@ class ContourBivariateLegend extends ContourBivariate {
             // Palette runs from bottom-left (low/low) to top-right (high/high):
             // reverse the row order so the first palette row sits at the bottom.
             const srcIndex = (size - 1 - r) * size + c;
-            if (colors[srcIndex]) { cell.style.background = colors[srcIndex]; cell.dataset.color = colors[srcIndex]; }
+            if (colors[srcIndex]) { const cellColor = safeColor(colors[srcIndex]); if (cellColor) { cell.style.background = cellColor; cell.dataset.color = cellColor; } }
             matrix.appendChild(cell);
           }
         }
@@ -3310,7 +3468,7 @@ class ContourLegend extends ContourBase {
             } else {
               sw.className = "c-legend__swatch";
             }
-            if (it && it.color) { sw.style.background = it.color; sw.dataset.color = it.color; }
+            if (it && it.color) { const safe = safeColor(it.color); if (safe) { sw.style.background = safe; sw.dataset.color = safe; } }
             item.appendChild(sw);
             // graduated break label
             if (graduated && (it && it.break != null)) {
@@ -3399,7 +3557,7 @@ class ContourLegend extends ContourBase {
          nd.textContent = ndLabel;
          const glyph = document.createElement("span");
          glyph.className = "glyph";
-         glyph.style.background = ndColor;
+         glyph.style.background = safeColor(ndColor);
          glyph.dataset.color = ndColor;
          nd.prepend(glyph);
        } else {
@@ -3497,7 +3655,7 @@ class ContourLegend extends ContourBase {
        const ramp = this.getAttribute("ramp");
        if (ramp) {
          const r = this.ensure(".c-legend__ramp", () => { const el = document.createElement("div"); el.className = "c-legend__ramp"; return el; });
-         r.style.background = ramp;
+         r.style.background = safeColor(ramp);
          // ramp routing: equal-width segments with break labels
          const breaksAttr = this.getAttribute("breaks");
          if (breaksAttr) {
@@ -3817,6 +3975,27 @@ class ContourHeatmap extends ContourBase {
         if (count > 0) {
          let values = [];
          try { values = JSON.parse(this.getAttribute("values") || "[]"); } catch (e) { values = []; }
+         // Value → colour encoding (DC-2). The cells used to be painted
+         // `--color-surface-1` and nothing else, so nine cells carrying nine
+         // different values rendered as nine identical white boxes: the
+         // component's entire premise — magnitude shown as colour — was absent.
+         // Values are normalised to a sequential band (`--chart-seq-1..7`, the
+         // system's ordered ramp) and the cell's `--c` drives its background.
+         // Non-numeric and missing cells fall back to the empty surface, so a
+         // sparse grid still reads as "no data here" rather than as a value.
+         const nums = values.map((v) => {
+           const n = Number(v);
+           return Number.isFinite(n) ? n : null;
+         });
+         const present = nums.filter((n) => n !== null);
+         const dMin = present.length ? Math.min.apply(null, present) : 0;
+         const dMax = present.length ? Math.max.apply(null, present) : 0;
+         const dRange = dMax - dMin;
+         const bandFor = (n) => {
+           if (n === null) return 0;
+           if (dRange <= 0) return 4; // every value equal: one mid band
+           return Math.min(7, 1 + Math.floor(((n - dMin) / dRange) * 7));
+         };
          let row = null;
          let col = 0;
          const newRow = () => { row = document.createElement("div"); row.setAttribute("role", "row"); this.appendChild(row); col = 0; };
@@ -3827,6 +4006,11 @@ class ContourHeatmap extends ContourBase {
             cell.setAttribute("role", "gridcell");
             cell.setAttribute("tabindex", i === 0 ? "0" : "-1");
             cell.dataset.index = String(i);
+            const band = bandFor(nums[i]);
+            if (band) {
+              cell.style.setProperty("--c", "var(--chart-seq-" + band + ")");
+              cell.dataset.band = String(band);
+            }
             if (values[i] !== undefined) cell.setAttribute("title", String(values[i]));
             row.appendChild(cell);
             col++;
@@ -4438,6 +4622,14 @@ class ContourQueryBuilder extends ContourBase {
       const val = document.createElement("input");
       val.className = "c-input c-query-builder__value";
       val.type = "text";
+      // The value attribute is the identity the base class restores from. A
+      // QB row has no `name`/`id`, so without it the control is matched by
+      // index among focusables — and after a structural edit (add / move /
+      // remove) the indexes shift, so the base class wrote row 0's typed value
+      // onto whichever row now occupied index 0. The DOM then showed the same
+      // value in two rows while the model held it in one (DW-4). Writing the
+      // attribute makes the control keyed by its own value instead.
+      val.setAttribute("value", rule.value || "");
       val.value = rule.value || "";
       val.setAttribute("aria-label", "Value " + (i + 1));
       // Reordering (WC5-75). Buttons, not drag handles: a drag handle is a

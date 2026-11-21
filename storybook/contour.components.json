@@ -5,12 +5,12 @@
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
     "blocks": 246,
-    "elements": 919,
+    "elements": 920,
     "variants": 119,
-    "states": 341,
-    "tokens": 2672,
+    "states": 343,
+    "tokens": 2674,
     "vars": 16,
-    "inputs": 19,
+    "inputs": 22,
     "tokensIndexed": 199
   },
   "blocks": [
@@ -4241,18 +4241,22 @@
         "components-data-charts.css",
         "components-data-dashboard.css"
       ],
-      "rules": 10,
+      "rules": 13,
       "elements": [
         "c-donut__center",
         "c-donut__item",
         "c-donut__list",
         "c-donut__note",
         "c-donut__ring",
+        "c-donut__slice",
         "c-donut__swatch",
         "c-donut__value"
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        ":focus-visible",
+        ":hover"
+      ],
       "attributes": [
         "value",
         "values",
@@ -4284,8 +4288,11 @@
         "list"
       ],
       "tokens": [
+        "--chart-1",
         "--color-text-subtle",
         "--density",
+        "--dur-fast",
+        "--ease-standard",
         "--font-display",
         "--radius-xs",
         "--space-2xs",
@@ -4300,7 +4307,10 @@
       "vars": [
         "--donut-stroke-width"
       ],
-      "inputs": [],
+      "inputs": [
+        "--c",
+        "--color-surface-0"
+      ],
       "renderedIn": {
         "guide": true,
         "templates": []
@@ -5941,7 +5951,9 @@
         "--z-tooltip"
       ],
       "vars": [],
-      "inputs": [],
+      "inputs": [
+        "--c"
+      ],
       "renderedIn": {
         "guide": true,
         "templates": []
@@ -12026,7 +12038,6 @@
         "--brand-800",
         "--brand-hue",
         "--color-text",
-        "--density",
         "--radius-scale",
         "--type-sm",
         "--weight-semibold"
@@ -13104,6 +13115,7 @@
     ],
     "--chart-1": [
       "c-chart",
+      "c-donut",
       "c-legend"
     ],
     "--chart-2": [
@@ -14582,7 +14594,6 @@
       "c-tags-input",
       "c-testimonial",
       "c-textarea",
-      "c-theme-scope",
       "c-threshold",
       "c-time-picker",
       "c-time-range",
@@ -14637,6 +14648,7 @@
       "c-dialog",
       "c-disclosure",
       "c-docs-nav",
+      "c-donut",
       "c-faq",
       "c-filter-bar",
       "c-filter-pill",
@@ -14719,6 +14731,7 @@
       "c-dialog",
       "c-disclosure",
       "c-docs-nav",
+      "c-donut",
       "c-drawer",
       "c-faq",
       "c-filter-bar",
