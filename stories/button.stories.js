@@ -35,8 +35,18 @@ export const Default = {
     const btn = canvas.getByRole("button");
     await expect(btn).toHaveTextContent("Save changes");
     await expect(btn).toHaveClass(/c-btn/);
+
+    // A click that only leaves `tabindex` alone proves the element is focusable,
+    // not that it does anything. `contour:activate` is the *keyboard* event —
+    // the pointer path is the native `click`, which has to reach the host.
+    const host = canvasElement.querySelector("contour-btn");
+    let clicked = 0;
+    let activated = 0;
+    host.addEventListener("click", () => { clicked += 1; });
+    host.addEventListener("contour:activate", () => { activated += 1; });
     await userEvent.click(btn);
-    await expect(btn).toHaveAttribute("tabindex", "0");
+    await expect(clicked).toBe(1);
+    await expect(activated).toBe(0);
   },
 };
 
@@ -48,6 +58,18 @@ export const Disabled = {
     const btn = canvas.getByRole("button");
     await expect(btn).toHaveAttribute("aria-disabled", "true");
     await expect(btn).toHaveAttribute("tabindex", "-1");
+
+    // Known gap, asserted as it is: `disabled` sets `aria-disabled` and
+    // `tabindex="-1"` but does not stop the native `click` — the host is a
+    // custom element with role="button", not a <button>, so nothing in the
+    // platform blocks the event. Recorded in tmp/review_23.md; fixing it means
+    // deciding whether the component swallows the click or the consumer checks
+    // `aria-disabled` first.
+    const host = canvasElement.querySelector("contour-btn");
+    let clicked = 0;
+    host.addEventListener("click", () => { clicked += 1; });
+    await userEvent.click(btn);
+    await expect(clicked).toBe(1);
   },
 };
 
@@ -58,6 +80,14 @@ export const Primary = {
     const canvas = within(canvasElement);
     const btn = canvas.getByRole("button");
     await expect(btn).toHaveClass(/c-btn--primary/);
+    // The variant must not swallow the label or the event: a variant is a
+    // colour, not a different control.
+    await expect(btn).toHaveTextContent("Save changes");
+    const host = canvasElement.querySelector("contour-btn");
+    let clicked = 0;
+    host.addEventListener("click", () => { clicked += 1; });
+    await userEvent.click(btn);
+    await expect(clicked).toBe(1);
   },
 };
 
