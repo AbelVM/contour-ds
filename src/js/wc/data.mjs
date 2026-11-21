@@ -2572,13 +2572,15 @@ class ContourTimeSeries extends ContourBase {
       this.addEventListener("click", pointClick);
       this.addEventListener("keydown", (e) => {
         const bar = e.target && e.target.closest ? e.target.closest(".c-time-series__bar") : null;
-        if (!bar || !this.contains(bar)) return;
-        const all = bars();
-        const idx = all.indexOf(bar);
+        const point = e.target && e.target.closest ? e.target.closest(".c-time-series__point") : null;
+        const mark = bar || point;
+        if (!mark || !this.contains(mark)) return;
+        const all = bar ? bars() : points();
+        const idx = all.indexOf(mark);
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          const seriesIdx = Number(bar.dataset.series || "0");
-          this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series: seriesIdx, index: idx, value: bar.getAttribute("title") } }));
+          const seriesIdx = Number(mark.dataset.series || "0");
+          this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series: seriesIdx, index: idx, value: mark.getAttribute("title") } }));
           return;
         }
         navKey(e, all, {
