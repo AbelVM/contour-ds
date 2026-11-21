@@ -16141,6 +16141,7 @@ class ContourCodeTabs extends ContourBase {
               const panelId = contourId("c-code-tabs-panel");
               const btn = document.createElement("button");
               btn.className = "c-code-tabs__tab";
+              btn.type = "button";
               btn.setAttribute("role", "tab");
               btn.setAttribute("aria-selected", String(i === _keepCodeIdx));
               btn.setAttribute("aria-controls", panelId);
@@ -18335,6 +18336,7 @@ class ContourDropdown extends ContourBase {
           parsed.forEach((it) => {
             const li = document.createElement("button");
             li.className = "c-menu__item";
+            li.type = "button";
             li.setAttribute("role", "menuitem");
             li.textContent = typeof it === "string" ? it : (it.label || it.title || "");
             menu.appendChild(li);
@@ -18920,6 +18922,7 @@ class ContourSplitButton extends ContourBase {
           parsed.forEach((it) => {
             const li = document.createElement("button");
             li.className = "c-menu__item";
+            li.type = "button";
             li.setAttribute("role", "menuitem");
             li.textContent = typeof it === "string" ? it : (it.label || it.title || "");
             menu.appendChild(li);
@@ -20017,6 +20020,7 @@ class ContourContextMenu extends ContourBase {
           parsed.forEach((it) => {
             const btn = document.createElement("button");
             btn.className = "c-menu__item";
+            btn.type = "button";
             btn.setAttribute("role", "menuitem");
             btn.textContent = typeof it === "string" ? it : (it.label || it.title || "");
             this.appendChild(btn);

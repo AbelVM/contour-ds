@@ -4800,6 +4800,7 @@ class ContourCodeTabs extends ContourBase {
               const panelId = contourId("c-code-tabs-panel");
               const btn = document.createElement("button");
               btn.className = "c-code-tabs__tab";
+              btn.type = "button";
               btn.setAttribute("role", "tab");
               btn.setAttribute("aria-selected", String(i === _keepCodeIdx));
               btn.setAttribute("aria-controls", panelId);

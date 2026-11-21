@@ -5072,6 +5072,7 @@ class ContourDropdown extends ContourBase {
           parsed.forEach((it) => {
             const li = document.createElement("button");
             li.className = "c-menu__item";
+            li.type = "button";
             li.setAttribute("role", "menuitem");
             li.textContent = typeof it === "string" ? it : (it.label || it.title || "");
             menu.appendChild(li);
@@ -5657,6 +5658,7 @@ class ContourSplitButton extends ContourBase {
           parsed.forEach((it) => {
             const li = document.createElement("button");
             li.className = "c-menu__item";
+            li.type = "button";
             li.setAttribute("role", "menuitem");
             li.textContent = typeof it === "string" ? it : (it.label || it.title || "");
             menu.appendChild(li);
@@ -6754,6 +6756,7 @@ class ContourContextMenu extends ContourBase {
           parsed.forEach((it) => {
             const btn = document.createElement("button");
             btn.className = "c-menu__item";
+            btn.type = "button";
             btn.setAttribute("role", "menuitem");
             btn.textContent = typeof it === "string" ? it : (it.label || it.title || "");
             this.appendChild(btn);
