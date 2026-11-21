@@ -43,6 +43,20 @@ const isSpecName = (element) =>
 const isProse = (element) => element.name === "p" && hasClass(element, "muted");
 
 /**
+ * Is this element the generated code disclosure?
+ *
+ * The disclosure is guide machinery, not the example. It carries
+ * `data-snippet` so a previous run can find it, but its children are the
+ * *previous* snippet — reading them back would make every snippet a copy of
+ * itself, frozen after the first run. A `.ds-spec` was exactly that: its
+ * disclosure was the only `data-snippet` inside it, so the spec counted as
+ * nested and was skipped, and the disclosure regenerated its own markup.
+ *
+ * @param {any} element
+ */
+const isDisclosure = (element) => hasClass(element, "ds-code");
+
+/**
  * Does this element hold a specimen heading?
  * @param {any} element
  */
@@ -59,6 +73,33 @@ const hasContent = (node) =>
   (node.children || []).some((child) => child.type === "element");
 
 /**
+ * The copyable children of a frame: the example content with the guide's own
+ * chrome removed.
+ * @param {any} container
+ */
+function exampleChildren(container) {
+  const clone = JSON.parse(JSON.stringify(container));
+
+  // The title block — a head, or a row carrying the specimen name — is
+  // chrome, not part of the example.
+  clone.children = clone.children.filter((child) => {
+    if (child.type !== "element") return true;
+    if (hasClass(child, "ds-spec__head")) return false;
+    if (isDisclosure(child)) return false;
+    return !holdsHeading(child);
+  });
+
+  removeWhere(clone, isSpecName);
+  removeWhere(clone, isProse);
+  removeWhere(clone, isDisclosure);
+
+  return clone.children
+    .filter((child) => child.type === "element")
+    .map((child) => format(child, 0))
+    .filter(Boolean);
+}
+
+/**
  * Pull the example out of a container.
  *
  * A marked element — anything with `data-snippet` — *is* the example: the
@@ -70,9 +111,19 @@ const hasContent = (node) =>
  * it holds. So does a specimen panel or spec: the frame is the specimen
  * chrome, the content is the example.
  *
+ * A generated disclosure is the exception: it is not an example at all, so
+ * it resolves to the frame that holds it. Without this, a `.ds-spec` (whose
+ * only `data-snippet` is its own disclosure) would regenerate the previous
+ * snippet forever instead of the specimen it documents.
+ *
  * @param {any} container
+ * @param {any} [parent] the element that holds `container`, when known
  */
-function exampleOf(container) {
+function exampleOf(container, parent) {
+  if (isDisclosure(container) && parent) {
+    return exampleOf(parent, null);
+  }
+
   const marked = container.attrs["data-snippet"] !== undefined;
   const isFrame = classes(container).some((name) => name.startsWith("ds-"));
 
@@ -82,23 +133,16 @@ function exampleOf(container) {
     return [format(element, 0)].filter(Boolean);
   }
 
-  const clone = JSON.parse(JSON.stringify(container));
+  // A spec wraps its example in a body; the snippet shows the body's content,
+  // not the body chrome.
+  if (hasClass(container, "ds-spec")) {
+    const body = (container.children || []).find(
+      (child) => child.type === "element" && hasClass(child, "ds-spec__body"),
+    );
+    if (body) return exampleChildren(body);
+  }
 
-  // The title block — a head, or a row carrying the specimen name — is
-  // chrome, not part of the example.
-  clone.children = clone.children.filter((child) => {
-    if (child.type !== "element") return true;
-    if (hasClass(child, "ds-spec__head")) return false;
-    return !holdsHeading(child);
-  });
-
-  removeWhere(clone, isSpecName);
-  removeWhere(clone, isProse);
-
-  return clone.children
-    .filter((child) => child.type === "element")
-    .map((child) => format(child, 0))
-    .filter(Boolean);
+  return exampleChildren(container);
 }
 
 /**
@@ -168,7 +212,12 @@ for (const example of examples) {
     continue;
   }
 
-  const lines = exampleOf(example);
+  // The parent is needed before extraction: a generated disclosure resolves
+  // to the frame that holds it, so the snippet comes from the specimen rather
+  // than from the previous snippet.
+  const parent = findAll(tree, (element) => element.children.includes(example))[0];
+
+  const lines = exampleOf(example, parent);
   if (!lines.length) {
     emptyCount++;
     continue;
@@ -200,7 +249,6 @@ for (const example of examples) {
 
   // The example and its disclosure travel together: the wrapper is the
   // grid cell, so the disclosure can never land beside the example.
-  const parent = findAll(tree, (element) => element.children.includes(example))[0];
   if (!parent) continue;
   const index = parent.children.indexOf(example);
   const parsedSnippet = parse(snippet);

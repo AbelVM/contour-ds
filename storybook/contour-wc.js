@@ -8513,11 +8513,19 @@ class ContourLegend extends ContourBase {
        let captionEl = this.querySelector(".c-legend__caption");
        if (caption) {
          if (!captionEl) { captionEl = document.createElement("span"); captionEl.className = "c-legend__caption"; this.appendChild(captionEl); }
-         captionEl.id = captionEl.id || ("legend-caption-" + Math.random().toString(36).slice(2));
+         captionEl.id = captionEl.id || contourId("legend-caption");
          captionEl.textContent = caption;
          captionEl.style.position = "absolute"; captionEl.style.width = "1px"; captionEl.style.height = "1px"; captionEl.style.overflow = "hidden"; captionEl.style.clip = "rect(0,0,0,0)";
        } else if (captionEl) {
+         // The caption is going away, so an option that described itself with
+         // it would point at nothing. Drop the id from every option first.
+         const gone = captionEl.id;
          captionEl.remove();
+         if (gone) this.querySelectorAll(".c-legend__item").forEach((o) => {
+           const db = (o.getAttribute("aria-describedby") || "").split(" ").filter((x) => x && x !== gone);
+           if (db.length) o.setAttribute("aria-describedby", db.join(" "));
+           else o.removeAttribute("aria-describedby");
+         });
        }
        // single tab stop: first option
        const _items = this.querySelector(".c-legend__items");
@@ -10669,6 +10677,10 @@ class ContourDrawer extends ContourBase {
         if (t) { t.textContent = title; if (!t.id) t.id = contourId("contour-drawer-title"); this.setAttribute("aria-labelledby", t.id); }
         if (head.parentNode !== this) this.prepend(head);
       } else if (head) {
+        // The generated head is going away, so a label that points at its
+        // title would dangle. Drop it only when it names the title we remove.
+        const t = head.querySelector(".c-drawer__title");
+        if (t && t.id && this.getAttribute("aria-labelledby") === t.id) this.removeAttribute("aria-labelledby");
         head.remove();
       }
       // Open state is the `open` attribute (written, never observed, so it
@@ -10785,6 +10797,10 @@ class ContourSheet extends ContourBase {
         if (t) { t.textContent = title; if (!t.id) t.id = contourId("contour-sheet-title"); this.setAttribute("aria-labelledby", t.id); }
         if (head.parentNode !== this) this.prepend(head);
       } else if (head) {
+        // The generated head is going away, so a label that points at its
+        // title would dangle. Drop it only when it names the title we remove.
+        const t = head.querySelector(".c-sheet__title");
+        if (t && t.id && this.getAttribute("aria-labelledby") === t.id) this.removeAttribute("aria-labelledby");
         head.remove();
       }
       // Open state is the `open` attribute (written, never observed, so it

@@ -3367,11 +3367,19 @@ class ContourLegend extends ContourBase {
        let captionEl = this.querySelector(".c-legend__caption");
        if (caption) {
          if (!captionEl) { captionEl = document.createElement("span"); captionEl.className = "c-legend__caption"; this.appendChild(captionEl); }
-         captionEl.id = captionEl.id || ("legend-caption-" + Math.random().toString(36).slice(2));
+         captionEl.id = captionEl.id || contourId("legend-caption");
          captionEl.textContent = caption;
          captionEl.style.position = "absolute"; captionEl.style.width = "1px"; captionEl.style.height = "1px"; captionEl.style.overflow = "hidden"; captionEl.style.clip = "rect(0,0,0,0)";
        } else if (captionEl) {
+         // The caption is going away, so an option that described itself with
+         // it would point at nothing. Drop the id from every option first.
+         const gone = captionEl.id;
          captionEl.remove();
+         if (gone) this.querySelectorAll(".c-legend__item").forEach((o) => {
+           const db = (o.getAttribute("aria-describedby") || "").split(" ").filter((x) => x && x !== gone);
+           if (db.length) o.setAttribute("aria-describedby", db.join(" "));
+           else o.removeAttribute("aria-describedby");
+         });
        }
        // single tab stop: first option
        const _items = this.querySelector(".c-legend__items");
