@@ -88,6 +88,9 @@
 
       // Hover popup to verify Contour chrome on popups. Content uses the
       // feature under the cursor when one is present, otherwise coordinates.
+      // Built as DOM nodes, never as an HTML string: feature properties come
+      // from the map style and may contain markup, so setHTML() would be a
+      // DOM-XSS sink. setDOMContent() with textContent is the safe path.
       const popup = new Popup({ closeButton: true, closeOnClick: false, offset: 12, anchor: "bottom" });
       map.on("mousemove", (e) => {
         const features = map.queryRenderedFeatures(e.point);
@@ -95,10 +98,16 @@
         const f = features[0];
         const props = (f && f.properties) ? f.properties : {};
         const name = props.name || props.NAME || props.title || "Feature";
-        const html = "<strong>" + name + "</strong><br/>" +
-          Object.keys(props).slice(0, 4).map((k) => k + ": " + props[k]).join("<br/>");
+        const body = document.createElement("div");
+        const heading = document.createElement("strong");
+        heading.textContent = name;
+        body.appendChild(heading);
+        Object.keys(props).slice(0, 4).forEach((k) => {
+          body.appendChild(document.createElement("br"));
+          body.appendChild(document.createTextNode(k + ": " + props[k]));
+        });
         if (!popup.isOpen()) popup.addTo(map);
-        popup.setLngLat(e.lngLat).setHTML(html);
+        popup.setLngLat(e.lngLat).setDOMContent(body);
       });
       map.on("mouseout", () => popup.remove());
     </script>
