@@ -128,7 +128,10 @@ describe("ContourLayerPanel keyboard reorder (CDS-049)", () => {
     keyDown(drag, "ArrowUp");
 
     expect(captured).toBeTruthy();
-    expect(captured.layerIds).toEqual(["Roads", "Terrain", "Satellite"]);
+    // Stable per-item ids minted from the name (MAP-3): two layers can share a
+    // name, so the reorder detail carries the slug, not the display name. After
+    // moving Terrain up, the DOM order is Roads, Terrain, Satellite.
+    expect(captured.layerIds).toEqual(["roads", "terrain", "satellite"]);
     expect(host.isConnected).toBe(true);
     host.remove();
   });

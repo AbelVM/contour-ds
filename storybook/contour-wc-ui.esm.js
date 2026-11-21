@@ -146,16 +146,16 @@
     "contour:input": { payload: ["name", "value", "checked"], composed: true },
     "contour:invalid": { payload: ["field", "input", "message"], composed: true, cancelable: true },
     "contour:inspect-action": { payload: ["label"], composed: true },
-    "contour:layer-opacity": { payload: ["name", "opacity"], composed: true },
-    "contour:layer-rename": { payload: ["name", "newName"], composed: true },
-    "contour:layer-duplicate": { payload: ["name"], composed: true },
-    "contour:layer-zoom": { payload: ["name"], composed: true },
+    "contour:layer-opacity": { payload: ["layerId", "name", "opacity"], composed: true },
+    "contour:layer-rename": { payload: ["layerId", "name", "newName"], composed: true },
+    "contour:layer-duplicate": { payload: ["layerId", "name"], composed: true },
+    "contour:layer-zoom": { payload: ["layerId", "name"], composed: true },
     "contour:zoom": { payload: ["data", "index", "row"], composed: true },
-    "contour:layer-projection": { payload: ["name", "projection"], composed: true },
-    "contour:layer-remove": { payload: ["name"], composed: true },
+    "contour:layer-projection": { payload: ["layerId", "name", "projection"], composed: true },
+    "contour:layer-remove": { payload: ["layerId", "name"], composed: true },
     "contour:layer-reorder": { payload: ["layerIds"], composed: true },
-    "contour:layer-toggle": { payload: ["name", "visible"], composed: true },
-    "contour:layer-visibility": { payload: ["name", "visible"], composed: true },
+    "contour:layer-toggle": { payload: ["layerId", "name", "visible"], composed: true },
+    "contour:layer-visibility": { payload: ["layerId", "name", "visible"], composed: true },
     "contour:legend-toggle": { payload: ["index", "key", "label", "pressed"], composed: true },
     "contour:leave": { payload: [], composed: true },
     "contour:load": { payload: ["src", "count"], composed: true },
@@ -5596,7 +5596,8 @@ class ContourStylePanel extends ContourBase {
         } else if (t.classList.contains("c-style-panel__classification")) {
           this.dispatchEvent(new CustomEvent("contour:break-change", { detail: { value: t.value, layer: name }, bubbles: true, composed: true }));
         } else if (t.classList.contains("c-style-panel__opacity")) {
-          this.dispatchEvent(new CustomEvent("contour:layer-opacity", { detail: { name, opacity: Number(t.value) }, bubbles: true, composed: true }));
+          const layerId = name ? name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") : "";
+          this.dispatchEvent(new CustomEvent("contour:layer-opacity", { detail: { layerId, name, opacity: Number(t.value) }, bubbles: true, composed: true }));
         } else if (t.classList.contains("c-style-panel__property")) {
           this.dispatchEvent(new CustomEvent("contour:style-resolved", { detail: { value: t.value, layer: name, property: "property" }, bubbles: true, composed: true }));
         } else if (t.classList.contains("c-style-panel__n")) {

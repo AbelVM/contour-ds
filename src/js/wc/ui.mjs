@@ -1509,7 +1509,8 @@ class ContourStylePanel extends ContourBase {
         } else if (t.classList.contains("c-style-panel__classification")) {
           this.dispatchEvent(new CustomEvent("contour:break-change", { detail: { value: t.value, layer: name }, bubbles: true, composed: true }));
         } else if (t.classList.contains("c-style-panel__opacity")) {
-          this.dispatchEvent(new CustomEvent("contour:layer-opacity", { detail: { name, opacity: Number(t.value) }, bubbles: true, composed: true }));
+          const layerId = name ? name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") : "";
+          this.dispatchEvent(new CustomEvent("contour:layer-opacity", { detail: { layerId, name, opacity: Number(t.value) }, bubbles: true, composed: true }));
         } else if (t.classList.contains("c-style-panel__property")) {
           this.dispatchEvent(new CustomEvent("contour:style-resolved", { detail: { value: t.value, layer: name, property: "property" }, bubbles: true, composed: true }));
         } else if (t.classList.contains("c-style-panel__n")) {

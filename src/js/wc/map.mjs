@@ -195,6 +195,10 @@ class ContourLayerPanel extends ContourBase {
       this.classList.add("c-layer-panel");
       this.setAttribute("role", "group");
       this.setAttribute("aria-label", "Layer panel");
+      // Reset the id minter each render: ids are a function of the item set, not
+      // of render history, so a re-render re-mints the same slugs and a reorder
+      // does not accumulate suffixes (MAP-3).
+      this._layerIdSeen = new Set();
       wireStates(this);
       loadRemote(this, "items");
       if (renderStates(this, "layer-panel")) return;
@@ -240,8 +244,25 @@ class ContourLayerPanel extends ContourBase {
       if (parsed) { parsed.forEach((it) => {
            const name = typeof it === "string" ? it : (it.name || it.label || "");
            const caption = (typeof it === "object" && it) ? (it.caption || it.subtitle || "") : "";
-            const item = document.createElement("div");
-            item.className = "c-layer-panel__item" + (it.dragging ? " c-layer-panel__item--dragging" : "");
+           // Mint a stable per-item id (MAP-3): the reorder detail and every
+           // layer event carry this, not the display name — two layers can share
+           // a name, and a name-keyed id collides the moment they do. An explicit
+           // `id` on the JSON item wins; otherwise slugify the name and, on
+           // collision, suffix a counter so the id stays unique and stable
+           // across re-renders (the slug is a function of the name, not of
+           // position, so a reorder does not change it).
+           const baseId = (typeof it === "object" && it && it.id) ? String(it.id) : (name ? name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") : "");
+           let layerId = baseId || "layer";
+           if (this._layerIdSeen == null) this._layerIdSeen = new Set();
+           if (this._layerIdSeen.has(layerId)) {
+             let n = 2;
+             while (this._layerIdSeen.has(layerId + "-" + n)) n++;
+             layerId = layerId + "-" + n;
+           }
+           this._layerIdSeen.add(layerId);
+           const item = document.createElement("div");
+           item.className = "c-layer-panel__item" + (it.dragging ? " c-layer-panel__item--dragging" : "");
+           item.dataset.layerId = layerId;
             // Drag handle: focusable grip for keyboard reorder (CDS-049).
             const drag = document.createElement("button");
             drag.type = "button";
@@ -328,76 +349,83 @@ class ContourLayerPanel extends ContourBase {
       this._wiredLayerPanel = true;
       // The panel's two controls (visibility toggle, opacity range) are rebuilt
       // on every render, so both keep the host-delegated pattern (rule 12).
+      // Every layer event carries the stable per-item id alongside the name
+      // (MAP-3): a consumer that keys on the name collides the moment two
+      // layers share one, and the id is the only stable handle.
+      const idOf = (item) => (item && item.dataset && item.dataset.layerId) || "";
        this.addEventListener("change", (e) => {
          const item = e.target && e.target.closest ? e.target.closest(".c-layer-panel__item") : null;
          if (!item || !this.contains(item)) return;
          const name = item.querySelector(".c-layer-panel__name")?.textContent || "";
+         const layerId = idOf(item);
          if (e.target.classList.contains("c-layer-panel__toggle")) {
            const now = (typeof e.target.checked === "boolean") ? e.target.checked : (e.target.getAttribute("aria-pressed") !== "true");
            e.target.checked = now;
            e.target.setAttribute("aria-pressed", String(now));
            e.target.innerHTML = now ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check" /></svg>' : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-minus" /></svg>';
-           this.dispatchEvent(new CustomEvent("contour:layer-visibility", { bubbles: true, composed: true, detail: { name, visible: now } }));
+           this.dispatchEvent(new CustomEvent("contour:layer-visibility", { bubbles: true, composed: true, detail: { layerId, name, visible: now } }));
          } else if (e.target.classList.contains("c-layer-panel__opacity")) {
-           this.dispatchEvent(new CustomEvent("contour:layer-opacity", { bubbles: true, composed: true, detail: { name, opacity: Number(e.target.value) } }));
+           this.dispatchEvent(new CustomEvent("contour:layer-opacity", { bubbles: true, composed: true, detail: { layerId, name, opacity: Number(e.target.value) } }));
          } else if (e.target.classList.contains("c-layer-panel__projection")) {
-           this.dispatchEvent(new CustomEvent("contour:layer-projection", { bubbles: true, composed: true, detail: { name, projection: e.target.value } }));
+           this.dispatchEvent(new CustomEvent("contour:layer-projection", { bubbles: true, composed: true, detail: { layerId, name, projection: e.target.value } }));
          }
        });
-       this.addEventListener("click", (e) => {
-         const btn = e.target && e.target.closest ? e.target.closest("button") : null;
-         if (!btn || !this.contains(btn)) return;
-         const item = btn.closest(".c-layer-panel__item");
-         if (btn.classList.contains("c-layer-panel__toggle")) {
-           if (!item) return;
-           const name = item.querySelector(".c-layer-panel__name")?.textContent || "";
-           const now = btn.getAttribute("aria-pressed") !== "true";
-           btn.setAttribute("aria-pressed", String(now));
-           btn.checked = now;
-           btn.innerHTML = now ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check" /></svg>' : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-minus" /></svg>';
-           this.dispatchEvent(new CustomEvent("contour:layer-visibility", { bubbles: true, composed: true, detail: { name, visible: now } }));
-           return;
-         }
-         if (!item) return;
-         const name = item.querySelector(".c-layer-panel__name")?.textContent || "";
-         if (btn.classList.contains("c-layer-panel__rename")) {
-           const nm = item.querySelector(".c-layer-panel__name");
-           if (nm) {
-             const input = document.createElement("input");
-             input.type = "text";
-             input.className = "c-input c-layer-panel__rename-input";
-             input.value = name;
-             input.setAttribute("aria-label", "Rename layer");
-             nm.replaceWith(input);
-             input.focus();
-             input.select();
-            const commit = () => {
-              // `input.replaceWith(span)` moves the focused input out of the
-              // document, which fires `blur` synchronously and re-enters this
-              // closure through the once-listener. The second pass then tried to
-              // remove a node that was already gone and threw NotFoundError on
-              // every Enter/Escape commit (F-RO12).
-              if (!input.isConnected) return;
-              const trimmed = (input.value || "").trim();
-              const span = document.createElement("span");
-              span.className = "c-layer-panel__name";
-              span.textContent = trimmed || name;
-              input.replaceWith(span);
-               if (trimmed && trimmed !== name) {
-                 this.dispatchEvent(new CustomEvent("contour:layer-rename", { bubbles: true, composed: true, detail: { name, newName: trimmed } }));
-               }
-             };
-             input.addEventListener("keydown", (ev) => { if (ev.key === "Enter") { ev.preventDefault(); commit(); } else if (ev.key === "Escape") { ev.preventDefault(); input.value = name; commit(); } });
-             input.addEventListener("blur", commit, { once: true });
-           }
-         } else if (btn.classList.contains("c-layer-panel__duplicate")) {
-           this.dispatchEvent(new CustomEvent("contour:layer-duplicate", { bubbles: true, composed: true, detail: { name } }));
-         } else if (btn.classList.contains("c-layer-panel__zoom")) {
-           this.dispatchEvent(new CustomEvent("contour:layer-zoom", { bubbles: true, composed: true, detail: { name } }));
-         } else if (btn.classList.contains("c-layer-panel__remove")) {
-           this.dispatchEvent(new CustomEvent("contour:layer-remove", { bubbles: true, composed: true, detail: { name } }));
-         }
-       });
+        this.addEventListener("click", (e) => {
+          const btn = e.target && e.target.closest ? e.target.closest("button") : null;
+          if (!btn || !this.contains(btn)) return;
+          const item = btn.closest(".c-layer-panel__item");
+          if (btn.classList.contains("c-layer-panel__toggle")) {
+            if (!item) return;
+            const name = item.querySelector(".c-layer-panel__name")?.textContent || "";
+            const layerId = idOf(item);
+            const now = btn.getAttribute("aria-pressed") !== "true";
+            btn.setAttribute("aria-pressed", String(now));
+            btn.checked = now;
+            btn.innerHTML = now ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check" /></svg>' : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-minus" /></svg>';
+            this.dispatchEvent(new CustomEvent("contour:layer-visibility", { bubbles: true, composed: true, detail: { layerId, name, visible: now } }));
+            return;
+          }
+          if (!item) return;
+          const name = item.querySelector(".c-layer-panel__name")?.textContent || "";
+          const layerId = idOf(item);
+          if (btn.classList.contains("c-layer-panel__rename")) {
+            const nm = item.querySelector(".c-layer-panel__name");
+            if (nm) {
+              const input = document.createElement("input");
+              input.type = "text";
+              input.className = "c-input c-layer-panel__rename-input";
+              input.value = name;
+              input.setAttribute("aria-label", "Rename layer");
+              nm.replaceWith(input);
+              input.focus();
+              input.select();
+             const commit = () => {
+               // `input.replaceWith(span)` moves the focused input out of the
+               // document, which fires `blur` synchronously and re-enters this
+               // closure through the once-listener. The second pass then tried to
+               // remove a node that was already gone and threw NotFoundError on
+               // every Enter/Escape commit (F-RO12).
+               if (!input.isConnected) return;
+               const trimmed = (input.value || "").trim();
+               const span = document.createElement("span");
+               span.className = "c-layer-panel__name";
+               span.textContent = trimmed || name;
+               input.replaceWith(span);
+                if (trimmed && trimmed !== name) {
+                  this.dispatchEvent(new CustomEvent("contour:layer-rename", { bubbles: true, composed: true, detail: { layerId, name, newName: trimmed } }));
+                }
+              };
+              input.addEventListener("keydown", (ev) => { if (ev.key === "Enter") { ev.preventDefault(); commit(); } else if (ev.key === "Escape") { ev.preventDefault(); input.value = name; commit(); } });
+              input.addEventListener("blur", commit, { once: true });
+            }
+          } else if (btn.classList.contains("c-layer-panel__duplicate")) {
+            this.dispatchEvent(new CustomEvent("contour:layer-duplicate", { bubbles: true, composed: true, detail: { layerId, name } }));
+          } else if (btn.classList.contains("c-layer-panel__zoom")) {
+            this.dispatchEvent(new CustomEvent("contour:layer-zoom", { bubbles: true, composed: true, detail: { layerId, name } }));
+          } else if (btn.classList.contains("c-layer-panel__remove")) {
+            this.dispatchEvent(new CustomEvent("contour:layer-remove", { bubbles: true, composed: true, detail: { layerId, name } }));
+          }
+        });
          this.addEventListener("keydown", (e) => {
            if (e.target && e.target.classList && e.target.classList.contains("c-layer-panel__toggle") && (e.key === "Enter" || e.key === " ")) {
              e.preventDefault();
@@ -1042,9 +1070,10 @@ class ContourLayerSwitch extends ContourBase {
         if (!btn || !this.contains(btn)) return;
         const item = btn.closest(".c-layer-switch__item");
         const name = item ? (item.querySelector(".c-layer-switch__name")?.textContent || "") : "";
+        const layerId = item && item.dataset ? (item.dataset.layerId || "") : "";
         const now = btn.getAttribute("aria-pressed") !== "true";
         btn.setAttribute("aria-pressed", String(now));
-        this.dispatchEvent(new CustomEvent("contour:layer-toggle", { bubbles: true, composed: true, detail: { name, visible: now } }));
+        this.dispatchEvent(new CustomEvent("contour:layer-toggle", { bubbles: true, composed: true, detail: { layerId, name, visible: now } }));
       });
       this.addEventListener("keydown", (e) => {
         const btn = e.target && e.target.closest ? e.target.closest(".c-layer-switch__toggle") : null;

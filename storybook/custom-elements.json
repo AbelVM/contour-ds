@@ -30472,6 +30472,7 @@
     {
       "name": "contour:layer-opacity",
       "keys": [
+        "layerId",
         "name",
         "opacity"
       ]
@@ -30479,6 +30480,7 @@
     {
       "name": "contour:layer-rename",
       "keys": [
+        "layerId",
         "name",
         "newName"
       ]
@@ -30486,12 +30488,14 @@
     {
       "name": "contour:layer-duplicate",
       "keys": [
+        "layerId",
         "name"
       ]
     },
     {
       "name": "contour:layer-zoom",
       "keys": [
+        "layerId",
         "name"
       ]
     },
@@ -30506,6 +30510,7 @@
     {
       "name": "contour:layer-projection",
       "keys": [
+        "layerId",
         "name",
         "projection"
       ]
@@ -30513,6 +30518,7 @@
     {
       "name": "contour:layer-remove",
       "keys": [
+        "layerId",
         "name"
       ]
     },
@@ -30525,6 +30531,7 @@
     {
       "name": "contour:layer-toggle",
       "keys": [
+        "layerId",
         "name",
         "visible"
       ]
@@ -30532,6 +30539,7 @@
     {
       "name": "contour:layer-visibility",
       "keys": [
+        "layerId",
         "name",
         "visible"
       ]
