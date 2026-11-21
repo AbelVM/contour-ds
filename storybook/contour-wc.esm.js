@@ -678,7 +678,7 @@
          for (const g of (this._contourGenerated || [])) {
            if (!g || g.parentNode !== this) continue;
            let wrapper = null;
-           if (g.classList && (g.classList.contains("c-panel__body") || g.classList.contains("c-dialog__body"))) wrapper = g;
+            if (g.classList && (g.classList.contains("c-panel__body") || g.classList.contains("c-dialog__body") || g.classList.contains("c-popover__body") || g.classList.contains("c-map-popup__body") || g.classList.contains("c-hover-card__body") || g.classList.contains("c-drawer__body") || g.classList.contains("c-sheet__body") || g.classList.contains("c-alert__body"))) wrapper = g;
            else if (g.tagName === "PRE") wrapper = g.querySelector("code") || g;
            if (wrapper) {
              while (wrapper.firstChild) this.insertBefore(wrapper.firstChild, g);
@@ -5150,7 +5150,7 @@ class ContourFeatureInspector extends ContourBase {
  * Attributes: `rows`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `format`, `locale`.
  */
 class ContourReadout extends ContourBase {
-    static get observed() { return ["rows", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "format", "locale"]; }
+    static get observed() { return ["rows", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "format", "locale", "unit"]; }
     static get properties() { return { rows: { attribute: "rows" }, format: { attribute: "format" }, locale: { attribute: "locale" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-readout");
@@ -5820,7 +5820,7 @@ const normalizeChartBin = (bin) => {
  */
 class ContourChart extends ContourBase {
     static get updateMode() { return "keyed"; }
-  static get observed() { return ["series", "axis", "color", "empty", "loading", "error", "retry", "skeleton", "zoomable", "data-table", "brush", "brush-min", "brush-max", "brush-start", "brush-end", "note", "bucket-count", "limit-values"]; }
+  static get observed() { return ["series", "axis", "color", "empty", "loading", "error", "retry", "skeleton", "zoomable", "data-table", "brush", "brush-min", "brush-max", "brush-start", "brush-end", "note", "bucket-count", "limit-values", "title"]; }
   static get properties() { return { series: { attribute: "series" }, axis: { attribute: "axis" }, color: { attribute: "color" }, zoomable: { attribute: "zoomable", type: Boolean }, brush: { attribute: "brush", type: Boolean }, note: { attribute: "note" }, "bucket-count": { attribute: "bucket-count" }, "limit-values": { attribute: "limit-values" } }; }
   // Bindable histogram contract (R18-68). A histogram consumer drives a widget
   // by assigning `bins` / `backgroundData` and reading `range`; libreship's
@@ -7758,7 +7758,7 @@ define("contour-time-series", ContourTimeSeries);
  * Attributes: `rows`, `columns`, `values`, `data`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourPivot extends ContourBase {
-    static get observed() { return ["rows", "columns", "values", "data", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["rows", "columns", "values", "data", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "filter", "aggregate"]; }
     static get properties() { return { rows: { attribute: "rows" }, columns: { attribute: "columns" }, values: { attribute: "values" }, data: { attribute: "data" }, src: { attribute: "src" }, filter: { attribute: "filter" }, aggregate: { attribute: "aggregate" } }; }
     _aggregateFn(name) {
       const n = (name || "sum").toLowerCase();
@@ -9242,7 +9242,7 @@ class ContourChartGrid extends ContourBase {
  * Attributes: `values` (row-major 2D field), `levels`, `label`.
  */
 class ContourContourPlot extends ContourBase {
-    static get observed() { return ["values", "levels", "label"]; }
+    static get observed() { return ["values", "levels", "label", "empty"]; }
     static get properties() { return { values: { attribute: "values" }, levels: { attribute: "levels" }, label: { attribute: "label" } }; }
     render() {
       this.classList.add("c-contour-plot");
@@ -9705,7 +9705,7 @@ const hashMatchesHere = (hash) => {
 };
 
 class ContourDocsNav extends ContourBase {
-    static get observed() { return ["items", "title", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["items", "title", "current", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
     static get properties() { return { items: { attribute: "items" }, title: { attribute: "title" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-docs-nav");
@@ -10193,8 +10193,23 @@ class ContourAlert extends ContourBase {
         const t = this.querySelector(".c-alert__title");
         if (t) t.remove();
       }
+      // Default content area (the light-DOM equivalent of a default <slot>): the
+      // author's own child nodes are moved into `.c-alert__body`, so an alert can
+      // carry rich markup (a list, a link, an image) rather than a single `body`
+      // string. The `body` attribute still fills the body when the author supplies
+      // no children; authored children win when both exist. The base class unwraps
+      // `.c-alert__body` before dropping generated nodes on re-render (see core.mjs).
       const body = this.getAttribute("body");
-      if (body) {
+      const authored = Array.from(this.childNodes).filter((n) => {
+        if (n.nodeType === 1 && n.classList && (n.classList.contains("c-alert__icon") || n.classList.contains("c-alert__title") || n.classList.contains("c-alert__body"))) return false;
+        if (n.nodeType === 3 && !n.textContent.trim()) return false;
+        return true;
+      });
+      if (authored.length) {
+        const b = this.ensure(".c-alert__body", () => { const el = document.createElement("div"); el.className = "c-alert__body"; return el; });
+        b.textContent = "";
+        for (const n of authored) b.appendChild(n);
+      } else if (body) {
         const b = this.ensure(".c-alert__body", () => { const el = document.createElement("div"); el.className = "c-alert__body"; return el; });
         b.textContent = body;
       } else {
@@ -10233,7 +10248,7 @@ class ContourAlert extends ContourBase {
         const btn = this.querySelector(".c-alert__close");
         if (btn) btn.remove();
       }
-      if (!title && !body && !icon) {
+      if (!title && !body && !icon && !authored.length) {
         renderEmpty(this, "alert");
       }
     }
@@ -10647,14 +10662,27 @@ class ContourDrawer extends ContourBase {
       // CSS keys off is re-derived here because the base restores the authored
       // class on every render and would otherwise drop it mid-lock.
       if (this.hasAttribute("open")) this.classList.add("is-open"); else this.classList.remove("is-open");
+      // Default content area (the light-DOM equivalent of a default <slot>): the
+      // author's own child nodes are moved into `.c-drawer__body`, so a drawer can
+      // host rich markup rather than a single `body` string. The `body` attribute
+      // still fills the body when the author supplies no children; authored
+      // children win when both exist. The base class unwraps `.c-drawer__body`
+      // before dropping generated nodes on re-render (see core.mjs).
       const body = this.getAttribute("body");
-      const b = this.querySelector(".c-drawer__body");
-      const authored = b ? Array.from(b.children) : [];
-      if (body && !authored.length) {
+      const authored = Array.from(this.childNodes).filter((n) => {
+        if (n.nodeType === 1 && n.classList && (n.classList.contains("c-drawer__head") || n.classList.contains("c-drawer__body"))) return false;
+        if (n.nodeType === 3 && !n.textContent.trim()) return false;
+        return true;
+      });
+      if (authored.length) {
+        const el = this.ensure(".c-drawer__body", () => { const e = document.createElement("div"); e.className = "c-drawer__body"; return e; });
+        for (const n of authored) el.appendChild(n);
+      } else if (body) {
         const el = this.ensure(".c-drawer__body", () => { const e = document.createElement("div"); e.className = "c-drawer__body"; return e; });
         el.innerHTML = sanitizeHtml(body);
-      } else if (!body && b && !authored.length) {
-        b.remove();
+      } else {
+        const b = this.querySelector(".c-drawer__body");
+        if (b) b.remove();
       }
     }
     enhance() {
@@ -10749,14 +10777,27 @@ class ContourSheet extends ContourBase {
       // cannot re-enter the render); the `.is-open` class is re-derived because
       // the base restores the authored class on every render (see the drawer).
       if (this.hasAttribute("open")) this.classList.add("is-open"); else this.classList.remove("is-open");
+      // Default content area (the light-DOM equivalent of a default <slot>): the
+      // author's own child nodes are moved into `.c-sheet__body`, so a sheet can
+      // host rich markup rather than a single `body` string. The `body` attribute
+      // still fills the body when the author supplies no children; authored
+      // children win when both exist. The base class unwraps `.c-sheet__body`
+      // before dropping generated nodes on re-render (see core.mjs).
       const body = this.getAttribute("body");
-      const b = this.querySelector(".c-sheet__body");
-      const authored = b ? Array.from(b.children) : [];
-      if (body && !authored.length) {
+      const authored = Array.from(this.childNodes).filter((n) => {
+        if (n.nodeType === 1 && n.classList && (n.classList.contains("c-sheet__head") || n.classList.contains("c-sheet__body"))) return false;
+        if (n.nodeType === 3 && !n.textContent.trim()) return false;
+        return true;
+      });
+      if (authored.length) {
+        const el = this.ensure(".c-sheet__body", () => { const e = document.createElement("div"); e.className = "c-sheet__body"; return e; });
+        for (const n of authored) el.appendChild(n);
+      } else if (body) {
         const el = this.ensure(".c-sheet__body", () => { const e = document.createElement("div"); e.className = "c-sheet__body"; return e; });
         el.innerHTML = sanitizeHtml(body);
-      } else if (!body && b && !authored.length) {
-        b.remove();
+      } else {
+        const b = this.querySelector(".c-sheet__body");
+        if (b) b.remove();
       }
     }
     enhance() {
@@ -12768,7 +12809,7 @@ define("contour-density-toggle", ContourDensityToggle);
 
 
 class ContourPressableFull extends ContourBase {
-    static get observed() { return ["disabled"]; }
+    static get observed() { return ["disabled", "label"]; }
     static get properties() { return { disabled: { attribute: "disabled", type: Boolean } }; }
     render() {
       this.classList.add("c-pressable");
@@ -15418,7 +15459,7 @@ class ContourMenu extends ContourBase {
   }
 define("contour-menu", ContourMenu);
 class ContourTabs extends ContourBase {
-    static get observed() { return ["tabs", "autoplay", "pause", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "persist", "orientation", "closable"]; }
+    static get observed() { return ["tabs", "items", "autoplay", "pause", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "persist", "orientation", "closable"]; }
     static get properties() { return { tabs: { attribute: "tabs" }, autoplay: { attribute: "autoplay", type: Number }, pause: { attribute: "pause", type: Boolean }, src: { attribute: "src" }, orientation: { attribute: "orientation" }, closable: { attribute: "closable", type: Boolean } }; }
     render() {
       this.classList.add("c-tabs");
@@ -17948,6 +17989,14 @@ class ContourSkeletonGroup extends ContourBase {
  * MapPopup: a map popup dialog with title, content, and optional cluster
  * badge (cluster-count / cluster-expanded). Attributes: `title`, `content`,
  * `cluster-count`, `cluster-expanded`.
+ *
+ * Default content area (the light-DOM equivalent of a default `<slot>`): the
+ * author's own child nodes are moved into `.c-map-popup__body`, so a map
+ * infowindow can host an image, a table or a nested component rather than a
+ * single `content` string. The `content` attribute still fills the body when the
+ * author supplies no children; authored children win when both exist. The base
+ * class unwraps `.c-map-popup__body` before dropping generated nodes on
+ * re-render (see core.mjs), so authored children survive an attribute change.
  */
 class ContourMapPopup extends ContourBase {
   static get observed() { return ["title", "content", "cluster-count", "cluster-expanded", "cluster-items", "anchor", "position", "collision"]; }
@@ -17962,8 +18011,21 @@ class ContourMapPopup extends ContourBase {
         const t = this.ensure(".c-map-popup__title", () => { const el = document.createElement("div"); el.className = "c-map-popup__title"; return el; });
         t.textContent = title;
       }
+      // Default content area (the light-DOM equivalent of a default <slot>): the
+      // author's own child nodes are moved into `.c-map-popup__body`, so a map
+      // infowindow can host an image, a table or a nested component rather than a
+      // single `content` string. The `content` attribute still fills the body when
+      // the author supplies no children; authored children win when both exist.
+      const authored = Array.from(this.childNodes).filter((n) => {
+        if (n.nodeType === 1 && n.classList && (n.classList.contains("c-map-popup__title") || n.classList.contains("c-map-popup__body"))) return false;
+        if (n.nodeType === 3 && !n.textContent.trim()) return false;
+        return true;
+      });
       const content = this.getAttribute("content");
-      if (content) {
+      if (authored.length) {
+        const c = this.ensure(".c-map-popup__body", () => { const el = document.createElement("div"); el.className = "c-map-popup__body"; return el; });
+        for (const n of authored) c.appendChild(n);
+      } else if (content) {
         const c = this.ensure(".c-map-popup__body", () => { const el = document.createElement("div"); el.className = "c-map-popup__body"; return el; });
         c.textContent = content;
       }
@@ -19236,6 +19298,15 @@ class ContourShortcut extends ContourBase {
 /**
  * Popover: web component wrapper.
  * Attributes: `title`, `content`.
+ *
+ * Default content area (the light-DOM equivalent of a default `<slot>`): any
+ * authored child nodes are moved into `.c-popover__body`, so a consumer can host
+ * arbitrary markup — an infowindow's image, a form, a nested component — rather
+ * than a single `content` string. The `content` attribute still fills the body
+ * when the author supplies no children, and authored children win when both are
+ * present. The base class unwraps `.c-popover__body` before dropping generated
+ * nodes on re-render (see core.mjs), so authored children survive an attribute
+ * change.
  */
 class ContourPopover extends ContourBase {
     static get observed() { return ["title", "content"]; }
@@ -19251,10 +19322,21 @@ class ContourPopover extends ContourBase {
         const t = this.ensure(".c-popover__title", () => { const el = document.createElement("div"); el.className = "c-popover__title"; return el; });
         t.textContent = title;
       }
+      // Collect the author's own child nodes (the base class has already dropped
+      // any generated title/body before render runs, so this is the authored
+      // light DOM). Whitespace-only text nodes are ignored.
+      const authored = Array.from(this.childNodes).filter((n) => {
+        if (n.nodeType === 1 && n.classList && (n.classList.contains("c-popover__title") || n.classList.contains("c-popover__body"))) return false;
+        if (n.nodeType === 3 && !n.textContent.trim()) return false;
+        return true;
+      });
       const content = this.getAttribute("content");
-      if (content) {
-        const c = this.ensure(".c-popover__body", () => { const el = document.createElement("div"); el.className = "c-popover__body"; return el; });
-        c.textContent = content;
+      if (authored.length) {
+        const body = this.ensure(".c-popover__body", () => { const el = document.createElement("div"); el.className = "c-popover__body"; return el; });
+        for (const n of authored) body.appendChild(n);
+      } else if (content) {
+        const body = this.ensure(".c-popover__body", () => { const el = document.createElement("div"); el.className = "c-popover__body"; return el; });
+        body.textContent = content;
       }
     }
     enhance() {
@@ -19839,6 +19921,14 @@ class ContourNumberField extends ContourBase {
 /**
  * Hover Card: web component wrapper.
  * Attributes: `title`, `content`, `anchor`.
+ *
+ * Default content area (the light-DOM equivalent of a default `<slot>`): the
+ * author's own child nodes are moved into `.c-hover-card__body`, so a hover card
+ * can host an image, a table or a nested component rather than a single
+ * `content` string. The `content` attribute still fills the body when the author
+ * supplies no children; authored children win when both exist. The base class
+ * unwraps `.c-hover-card__body` before dropping generated nodes on re-render (see
+ * core.mjs), so authored children survive an attribute change.
  */
 class ContourHoverCard extends ContourBase {
     static get observed() { return ["title", "content", "anchor"]; }
@@ -19854,8 +19944,16 @@ class ContourHoverCard extends ContourBase {
         const t = this.ensure(".c-hover-card__title", () => { const el = document.createElement("div"); el.className = "c-hover-card__title"; return el; });
         t.textContent = title;
       }
+      const authored = Array.from(this.childNodes).filter((n) => {
+        if (n.nodeType === 1 && n.classList && (n.classList.contains("c-hover-card__title") || n.classList.contains("c-hover-card__body"))) return false;
+        if (n.nodeType === 3 && !n.textContent.trim()) return false;
+        return true;
+      });
       const content = this.getAttribute("content");
-      if (content) {
+      if (authored.length) {
+        const c = this.ensure(".c-hover-card__body", () => { const el = document.createElement("div"); el.className = "c-hover-card__body"; return el; });
+        for (const n of authored) c.appendChild(n);
+      } else if (content) {
         const c = this.ensure(".c-hover-card__body", () => { const el = document.createElement("div"); el.className = "c-hover-card__body"; return el; });
         c.textContent = content;
       }

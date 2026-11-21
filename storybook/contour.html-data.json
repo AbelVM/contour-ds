@@ -1370,6 +1370,10 @@
           "description": "Attribute for c-chart."
         },
         {
+          "name": "title",
+          "description": "Attribute for c-chart."
+        },
+        {
           "name": "zoomable",
           "description": "Boolean attribute for c-chart."
         }
@@ -2068,6 +2072,10 @@
         "value": "Contour component `c-contour-plot` (complete-widget). Elements: c-contour-plot__contour, c-contour-plot__contour--level-2, c-contour-plot__contour--level-3, c-contour-plot__contour--level-4, c-contour-plot__contour--level-5, c-contour-plot__empty, c-contour-plot__fill. Parts: plot. Slots: (default)."
       },
       "attributes": [
+        {
+          "name": "empty",
+          "description": "Attribute for c-contour-plot."
+        },
         {
           "name": "label",
           "description": "Attribute for c-contour-plot."
@@ -2790,6 +2798,10 @@
         "value": "Contour component `c-docs-nav` (composition). Elements: c-docs-nav__badge, c-docs-nav__chevron, c-docs-nav__empty, c-docs-nav__error, c-docs-nav__group, c-docs-nav__group-title, c-docs-nav__link, c-docs-nav__link--nested, c-docs-nav__list, c-docs-nav__list--nested, c-docs-nav__loading. Parts: docs-nav. Slots: (default)."
       },
       "attributes": [
+        {
+          "name": "current",
+          "description": "Attribute for c-docs-nav."
+        },
         {
           "name": "error",
           "description": "Attribute for c-docs-nav."
@@ -5747,6 +5759,10 @@
       },
       "attributes": [
         {
+          "name": "aggregate",
+          "description": "Attribute for c-pivot."
+        },
+        {
           "name": "columns",
           "description": "Attribute for c-pivot."
         },
@@ -5760,6 +5776,10 @@
         },
         {
           "name": "error",
+          "description": "Attribute for c-pivot."
+        },
+        {
+          "name": "filter",
           "description": "Attribute for c-pivot."
         },
         {
@@ -5852,6 +5872,10 @@
         {
           "name": "disabled",
           "description": "Boolean attribute for c-pressable."
+        },
+        {
+          "name": "label",
+          "description": "Attribute for c-pressable."
         }
       ],
       "references": [
@@ -6351,6 +6375,10 @@
         },
         {
           "name": "timeout",
+          "description": "Attribute for c-readout."
+        },
+        {
+          "name": "unit",
           "description": "Attribute for c-readout."
         }
       ],
@@ -9300,6 +9328,10 @@
         },
         {
           "name": "error",
+          "description": "Attribute for c-tabs."
+        },
+        {
+          "name": "items",
           "description": "Attribute for c-tabs."
         },
         {

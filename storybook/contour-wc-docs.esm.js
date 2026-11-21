@@ -678,7 +678,7 @@
          for (const g of (this._contourGenerated || [])) {
            if (!g || g.parentNode !== this) continue;
            let wrapper = null;
-           if (g.classList && (g.classList.contains("c-panel__body") || g.classList.contains("c-dialog__body"))) wrapper = g;
+            if (g.classList && (g.classList.contains("c-panel__body") || g.classList.contains("c-dialog__body") || g.classList.contains("c-popover__body") || g.classList.contains("c-map-popup__body") || g.classList.contains("c-hover-card__body") || g.classList.contains("c-drawer__body") || g.classList.contains("c-sheet__body") || g.classList.contains("c-alert__body"))) wrapper = g;
            else if (g.tagName === "PRE") wrapper = g.querySelector("code") || g;
            if (wrapper) {
              while (wrapper.firstChild) this.insertBefore(wrapper.firstChild, g);
@@ -4002,7 +4002,7 @@ const hashMatchesHere = (hash) => {
 };
 
 class ContourDocsNav extends ContourBase {
-    static get observed() { return ["items", "title", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["items", "title", "current", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
     static get properties() { return { items: { attribute: "items" }, title: { attribute: "title" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-docs-nav");

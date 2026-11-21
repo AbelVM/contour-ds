@@ -678,7 +678,7 @@
          for (const g of (this._contourGenerated || [])) {
            if (!g || g.parentNode !== this) continue;
            let wrapper = null;
-           if (g.classList && (g.classList.contains("c-panel__body") || g.classList.contains("c-dialog__body"))) wrapper = g;
+            if (g.classList && (g.classList.contains("c-panel__body") || g.classList.contains("c-dialog__body") || g.classList.contains("c-popover__body") || g.classList.contains("c-map-popup__body") || g.classList.contains("c-hover-card__body") || g.classList.contains("c-drawer__body") || g.classList.contains("c-sheet__body") || g.classList.contains("c-alert__body"))) wrapper = g;
            else if (g.tagName === "PRE") wrapper = g.querySelector("code") || g;
            if (wrapper) {
              while (wrapper.firstChild) this.insertBefore(wrapper.firstChild, g);
@@ -4121,8 +4121,23 @@ class ContourAlert extends ContourBase {
         const t = this.querySelector(".c-alert__title");
         if (t) t.remove();
       }
+      // Default content area (the light-DOM equivalent of a default <slot>): the
+      // author's own child nodes are moved into `.c-alert__body`, so an alert can
+      // carry rich markup (a list, a link, an image) rather than a single `body`
+      // string. The `body` attribute still fills the body when the author supplies
+      // no children; authored children win when both exist. The base class unwraps
+      // `.c-alert__body` before dropping generated nodes on re-render (see core.mjs).
       const body = this.getAttribute("body");
-      if (body) {
+      const authored = Array.from(this.childNodes).filter((n) => {
+        if (n.nodeType === 1 && n.classList && (n.classList.contains("c-alert__icon") || n.classList.contains("c-alert__title") || n.classList.contains("c-alert__body"))) return false;
+        if (n.nodeType === 3 && !n.textContent.trim()) return false;
+        return true;
+      });
+      if (authored.length) {
+        const b = this.ensure(".c-alert__body", () => { const el = document.createElement("div"); el.className = "c-alert__body"; return el; });
+        b.textContent = "";
+        for (const n of authored) b.appendChild(n);
+      } else if (body) {
         const b = this.ensure(".c-alert__body", () => { const el = document.createElement("div"); el.className = "c-alert__body"; return el; });
         b.textContent = body;
       } else {
@@ -4161,7 +4176,7 @@ class ContourAlert extends ContourBase {
         const btn = this.querySelector(".c-alert__close");
         if (btn) btn.remove();
       }
-      if (!title && !body && !icon) {
+      if (!title && !body && !icon && !authored.length) {
         renderEmpty(this, "alert");
       }
     }
@@ -4575,14 +4590,27 @@ class ContourDrawer extends ContourBase {
       // CSS keys off is re-derived here because the base restores the authored
       // class on every render and would otherwise drop it mid-lock.
       if (this.hasAttribute("open")) this.classList.add("is-open"); else this.classList.remove("is-open");
+      // Default content area (the light-DOM equivalent of a default <slot>): the
+      // author's own child nodes are moved into `.c-drawer__body`, so a drawer can
+      // host rich markup rather than a single `body` string. The `body` attribute
+      // still fills the body when the author supplies no children; authored
+      // children win when both exist. The base class unwraps `.c-drawer__body`
+      // before dropping generated nodes on re-render (see core.mjs).
       const body = this.getAttribute("body");
-      const b = this.querySelector(".c-drawer__body");
-      const authored = b ? Array.from(b.children) : [];
-      if (body && !authored.length) {
+      const authored = Array.from(this.childNodes).filter((n) => {
+        if (n.nodeType === 1 && n.classList && (n.classList.contains("c-drawer__head") || n.classList.contains("c-drawer__body"))) return false;
+        if (n.nodeType === 3 && !n.textContent.trim()) return false;
+        return true;
+      });
+      if (authored.length) {
+        const el = this.ensure(".c-drawer__body", () => { const e = document.createElement("div"); e.className = "c-drawer__body"; return e; });
+        for (const n of authored) el.appendChild(n);
+      } else if (body) {
         const el = this.ensure(".c-drawer__body", () => { const e = document.createElement("div"); e.className = "c-drawer__body"; return e; });
         el.innerHTML = sanitizeHtml(body);
-      } else if (!body && b && !authored.length) {
-        b.remove();
+      } else {
+        const b = this.querySelector(".c-drawer__body");
+        if (b) b.remove();
       }
     }
     enhance() {
@@ -4677,14 +4705,27 @@ class ContourSheet extends ContourBase {
       // cannot re-enter the render); the `.is-open` class is re-derived because
       // the base restores the authored class on every render (see the drawer).
       if (this.hasAttribute("open")) this.classList.add("is-open"); else this.classList.remove("is-open");
+      // Default content area (the light-DOM equivalent of a default <slot>): the
+      // author's own child nodes are moved into `.c-sheet__body`, so a sheet can
+      // host rich markup rather than a single `body` string. The `body` attribute
+      // still fills the body when the author supplies no children; authored
+      // children win when both exist. The base class unwraps `.c-sheet__body`
+      // before dropping generated nodes on re-render (see core.mjs).
       const body = this.getAttribute("body");
-      const b = this.querySelector(".c-sheet__body");
-      const authored = b ? Array.from(b.children) : [];
-      if (body && !authored.length) {
+      const authored = Array.from(this.childNodes).filter((n) => {
+        if (n.nodeType === 1 && n.classList && (n.classList.contains("c-sheet__head") || n.classList.contains("c-sheet__body"))) return false;
+        if (n.nodeType === 3 && !n.textContent.trim()) return false;
+        return true;
+      });
+      if (authored.length) {
+        const el = this.ensure(".c-sheet__body", () => { const e = document.createElement("div"); e.className = "c-sheet__body"; return e; });
+        for (const n of authored) el.appendChild(n);
+      } else if (body) {
         const el = this.ensure(".c-sheet__body", () => { const e = document.createElement("div"); e.className = "c-sheet__body"; return e; });
         el.innerHTML = sanitizeHtml(body);
-      } else if (!body && b && !authored.length) {
-        b.remove();
+      } else {
+        const b = this.querySelector(".c-sheet__body");
+        if (b) b.remove();
       }
     }
     enhance() {

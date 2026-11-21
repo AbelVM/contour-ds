@@ -678,7 +678,7 @@
          for (const g of (this._contourGenerated || [])) {
            if (!g || g.parentNode !== this) continue;
            let wrapper = null;
-           if (g.classList && (g.classList.contains("c-panel__body") || g.classList.contains("c-dialog__body"))) wrapper = g;
+            if (g.classList && (g.classList.contains("c-panel__body") || g.classList.contains("c-dialog__body") || g.classList.contains("c-popover__body") || g.classList.contains("c-map-popup__body") || g.classList.contains("c-hover-card__body") || g.classList.contains("c-drawer__body") || g.classList.contains("c-sheet__body") || g.classList.contains("c-alert__body"))) wrapper = g;
            else if (g.tagName === "PRE") wrapper = g.querySelector("code") || g;
            if (wrapper) {
              while (wrapper.firstChild) this.insertBefore(wrapper.firstChild, g);
@@ -3963,7 +3963,7 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
 
 
 class ContourPressableFull extends ContourBase {
-    static get observed() { return ["disabled"]; }
+    static get observed() { return ["disabled", "label"]; }
     static get properties() { return { disabled: { attribute: "disabled", type: Boolean } }; }
     render() {
       this.classList.add("c-pressable");

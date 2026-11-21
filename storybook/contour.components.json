@@ -1964,7 +1964,8 @@
         "brush-end",
         "note",
         "bucket-count",
-        "limit-values"
+        "limit-values",
+        "title"
       ],
       "booleanAttributes": [
         "brush",
@@ -3099,7 +3100,8 @@
       "attributes": [
         "values",
         "levels",
-        "label"
+        "label",
+        "empty"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -4113,6 +4115,7 @@
       "attributes": [
         "items",
         "title",
+        "current",
         "loading",
         "error",
         "retry",
@@ -8263,7 +8266,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "filter",
+        "aggregate"
       ],
       "booleanAttributes": [],
       "slots": [],
@@ -8383,7 +8388,8 @@
         ":active"
       ],
       "attributes": [
-        "disabled"
+        "disabled",
+        "label"
       ],
       "booleanAttributes": [
         "disabled"
@@ -9102,7 +9108,8 @@
         "timeout",
         "skeleton",
         "format",
-        "locale"
+        "locale",
+        "unit"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -11658,6 +11665,7 @@
       ],
       "attributes": [
         "tabs",
+        "items",
         "autoplay",
         "pause",
         "empty",

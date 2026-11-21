@@ -390,7 +390,7 @@
       "c-chart"
     ],
     "body": [
-      "<contour-chart series=\"${1:series}\">$0</contour-chart>"
+      "<contour-chart series=\"${1:series}\" title=\"${2:title}\">$0</contour-chart>"
     ],
     "description": "Contour c-chart (complete-widget)",
     "scope": "html,vue,jsx,tsx"
@@ -1644,7 +1644,7 @@
       "c-pressable"
     ],
     "body": [
-      "<contour-pressable>$0</contour-pressable>"
+      "<contour-pressable label=\"${1:label}\">$0</contour-pressable>"
     ],
     "description": "Contour c-pressable (complete-widget)",
     "scope": "html,vue,jsx,tsx"
@@ -4251,7 +4251,7 @@
       "c-tabs"
     ],
     "body": [
-      "<contour-tabs src=\"${1:src}\">$0</contour-tabs>"
+      "<contour-tabs items=\"${1:items}\" src=\"${2:src}\">$0</contour-tabs>"
     ],
     "description": "Contour c-tabs (complete-widget)",
     "scope": "html,vue,jsx,tsx"

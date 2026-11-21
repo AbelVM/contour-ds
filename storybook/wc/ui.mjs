@@ -764,6 +764,14 @@ class ContourSkeletonGroup extends ContourBase {
  * MapPopup: a map popup dialog with title, content, and optional cluster
  * badge (cluster-count / cluster-expanded). Attributes: `title`, `content`,
  * `cluster-count`, `cluster-expanded`.
+ *
+ * Default content area (the light-DOM equivalent of a default `<slot>`): the
+ * author's own child nodes are moved into `.c-map-popup__body`, so a map
+ * infowindow can host an image, a table or a nested component rather than a
+ * single `content` string. The `content` attribute still fills the body when the
+ * author supplies no children; authored children win when both exist. The base
+ * class unwraps `.c-map-popup__body` before dropping generated nodes on
+ * re-render (see core.mjs), so authored children survive an attribute change.
  */
 class ContourMapPopup extends ContourBase {
   static get observed() { return ["title", "content", "cluster-count", "cluster-expanded", "cluster-items", "anchor", "position", "collision"]; }
@@ -778,8 +786,21 @@ class ContourMapPopup extends ContourBase {
         const t = this.ensure(".c-map-popup__title", () => { const el = document.createElement("div"); el.className = "c-map-popup__title"; return el; });
         t.textContent = title;
       }
+      // Default content area (the light-DOM equivalent of a default <slot>): the
+      // author's own child nodes are moved into `.c-map-popup__body`, so a map
+      // infowindow can host an image, a table or a nested component rather than a
+      // single `content` string. The `content` attribute still fills the body when
+      // the author supplies no children; authored children win when both exist.
+      const authored = Array.from(this.childNodes).filter((n) => {
+        if (n.nodeType === 1 && n.classList && (n.classList.contains("c-map-popup__title") || n.classList.contains("c-map-popup__body"))) return false;
+        if (n.nodeType === 3 && !n.textContent.trim()) return false;
+        return true;
+      });
       const content = this.getAttribute("content");
-      if (content) {
+      if (authored.length) {
+        const c = this.ensure(".c-map-popup__body", () => { const el = document.createElement("div"); el.className = "c-map-popup__body"; return el; });
+        for (const n of authored) c.appendChild(n);
+      } else if (content) {
         const c = this.ensure(".c-map-popup__body", () => { const el = document.createElement("div"); el.className = "c-map-popup__body"; return el; });
         c.textContent = content;
       }
@@ -2052,6 +2073,15 @@ class ContourShortcut extends ContourBase {
 /**
  * Popover: web component wrapper.
  * Attributes: `title`, `content`.
+ *
+ * Default content area (the light-DOM equivalent of a default `<slot>`): any
+ * authored child nodes are moved into `.c-popover__body`, so a consumer can host
+ * arbitrary markup — an infowindow's image, a form, a nested component — rather
+ * than a single `content` string. The `content` attribute still fills the body
+ * when the author supplies no children, and authored children win when both are
+ * present. The base class unwraps `.c-popover__body` before dropping generated
+ * nodes on re-render (see core.mjs), so authored children survive an attribute
+ * change.
  */
 class ContourPopover extends ContourBase {
     static get observed() { return ["title", "content"]; }
@@ -2067,10 +2097,21 @@ class ContourPopover extends ContourBase {
         const t = this.ensure(".c-popover__title", () => { const el = document.createElement("div"); el.className = "c-popover__title"; return el; });
         t.textContent = title;
       }
+      // Collect the author's own child nodes (the base class has already dropped
+      // any generated title/body before render runs, so this is the authored
+      // light DOM). Whitespace-only text nodes are ignored.
+      const authored = Array.from(this.childNodes).filter((n) => {
+        if (n.nodeType === 1 && n.classList && (n.classList.contains("c-popover__title") || n.classList.contains("c-popover__body"))) return false;
+        if (n.nodeType === 3 && !n.textContent.trim()) return false;
+        return true;
+      });
       const content = this.getAttribute("content");
-      if (content) {
-        const c = this.ensure(".c-popover__body", () => { const el = document.createElement("div"); el.className = "c-popover__body"; return el; });
-        c.textContent = content;
+      if (authored.length) {
+        const body = this.ensure(".c-popover__body", () => { const el = document.createElement("div"); el.className = "c-popover__body"; return el; });
+        for (const n of authored) body.appendChild(n);
+      } else if (content) {
+        const body = this.ensure(".c-popover__body", () => { const el = document.createElement("div"); el.className = "c-popover__body"; return el; });
+        body.textContent = content;
       }
     }
     enhance() {
@@ -2655,6 +2696,14 @@ class ContourNumberField extends ContourBase {
 /**
  * Hover Card: web component wrapper.
  * Attributes: `title`, `content`, `anchor`.
+ *
+ * Default content area (the light-DOM equivalent of a default `<slot>`): the
+ * author's own child nodes are moved into `.c-hover-card__body`, so a hover card
+ * can host an image, a table or a nested component rather than a single
+ * `content` string. The `content` attribute still fills the body when the author
+ * supplies no children; authored children win when both exist. The base class
+ * unwraps `.c-hover-card__body` before dropping generated nodes on re-render (see
+ * core.mjs), so authored children survive an attribute change.
  */
 class ContourHoverCard extends ContourBase {
     static get observed() { return ["title", "content", "anchor"]; }
@@ -2670,8 +2719,16 @@ class ContourHoverCard extends ContourBase {
         const t = this.ensure(".c-hover-card__title", () => { const el = document.createElement("div"); el.className = "c-hover-card__title"; return el; });
         t.textContent = title;
       }
+      const authored = Array.from(this.childNodes).filter((n) => {
+        if (n.nodeType === 1 && n.classList && (n.classList.contains("c-hover-card__title") || n.classList.contains("c-hover-card__body"))) return false;
+        if (n.nodeType === 3 && !n.textContent.trim()) return false;
+        return true;
+      });
       const content = this.getAttribute("content");
-      if (content) {
+      if (authored.length) {
+        const c = this.ensure(".c-hover-card__body", () => { const el = document.createElement("div"); el.className = "c-hover-card__body"; return el; });
+        for (const n of authored) c.appendChild(n);
+      } else if (content) {
         const c = this.ensure(".c-hover-card__body", () => { const el = document.createElement("div"); el.className = "c-hover-card__body"; return el; });
         c.textContent = content;
       }
