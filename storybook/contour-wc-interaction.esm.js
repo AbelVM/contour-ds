@@ -693,6 +693,13 @@
          nodes: Array.from(this.childNodes),
          cls: this.getAttribute("class"),
        };
+       // R24-02: mark authored nodes so the refresh can find them inside
+       // generated wrappers. A component that moves authored children into a
+       // generated container (dropdown items into a menu div) would otherwise
+       // lose them on the next render's snapshot refresh.
+       for (const n of this._contourAuthored.nodes) {
+         if (n.nodeType === 1) n.setAttribute("data-contour-authored", "");
+       }
           const before = Array.from(this.childNodes);
           this._contourRenderGen = (this._contourRenderGen || 0) + 1;
           this._ensureCache = new Map();
@@ -796,15 +803,42 @@
         // component re-attaches it in render().
         const persistent = this._contourPersistent;
         const isPersistent = (n) => !!(persistent && persistent.size && persistent.has(n));
+        // R24-02: before dropping a generated wrapper, extract any authored
+        // children it holds back to the host. A component that moves authored
+        // nodes into a generated container (dropdown items into a menu div,
+        // split panes into a layout div) would otherwise destroy them on the
+        // next render: the wrapper is dropped, and the authored nodes inside
+        // it go with it. The authored snapshot is the set of nodes the author
+        // wrote; a child of a generated wrapper that is in that set is moved
+        // back before the wrapper is removed.
+        const authoredSet = new Set(this._contourAuthored.nodes || []);
         for (const g of (this._contourGenerated || [])) {
           if (isPersistent(g)) continue;
+          // Extract authored children before dropping the wrapper.
+          for (const child of Array.from(g.childNodes)) {
+            if (authoredSet.has(child)) {
+              g.parentNode.insertBefore(child, g);
+            }
+          }
           if (g.parentNode === this) this.removeChild(g);
         }
         // Refresh the authored snapshot so content added after connect survives.
         // Persistent nodes are generated, not authored: capturing them here
         // would re-append them as authored content on every render.
+        // R24-02: also look inside generated wrappers for authored children
+        // (marked with data-contour-authored). A component that moves authored
+        // nodes into a generated container would otherwise lose them from the
+        // snapshot on this refresh.
         const generated = new Set(this._contourGenerated || []);
         const authoredNow = Array.from(this.childNodes).filter((n) => !generated.has(n) && !isPersistent(n));
+        // Find authored nodes inside generated wrappers.
+        for (const g of (this._contourGenerated || [])) {
+          if (isPersistent(g)) continue;
+          const marked = g.querySelectorAll ? g.querySelectorAll("[data-contour-authored]") : [];
+          for (const m of marked) {
+            if (!authoredNow.includes(m)) authoredNow.push(m);
+          }
+        }
         this._contourAuthored.nodes = authoredNow;
         // Clear and restore authored nodes. Persistent nodes stay connected:
         // they are lifted to the end of the child list and the authored nodes
@@ -988,6 +1022,13 @@
       // Form listeners were removed by runDisposers below; clear the guard so
       // a reconnected host re-attaches them (connectedCallback re-wires).
       this._wiredFormData = false;
+      // R24-98: clear remote-load state so a reconnect re-fetches. A host
+      // detached mid-fetch has _remoteStatus="loading" and _remoteSrc set;
+      // loadRemote's guard (states.mjs:196) would return early on reconnect
+      // and the host would be stuck painting "Loading…" forever. Clearing
+      // both fields makes the reconnect re-ask.
+      this._remoteStatus = null;
+      this._remoteSrc = null;
       runDisposers(this);
       // Override in subclasses that attach event listeners or timers.
     }
