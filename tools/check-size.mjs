@@ -109,7 +109,8 @@ const BUDGETS = {
   // ~260 kB larger than contour.min.css by construction; the gate exists to
   // catch an accidental doubling, not to keep it small.
   "contour.single.min.css": 614 * 1024,  // raised 2026-11-19: +R20 batch-4c side-sheet/tour/notification rules; measured 610.0 kB
-  "contour.single.html": 651 * 1024,  // raised 2026-11-20: +R23 sweep-5 tour Escape fix; measured 650.9 kB
+  // raised 2026-11-21: +R23 story-coverage notification-centre read state (opacity -> font-weight); measured 651.0 kB
+  "contour.single.html": 652 * 1024,
   "contour.single.min.js": 24 * 1024,
   // The highlight.js companion (C-68). Shipped in dist/, named by README and by
   // dist/docs/install.md, and absent from this map, which is how it grew unnoticed.

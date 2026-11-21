@@ -6294,7 +6294,12 @@
   .c-carousel__dot.is-active { background: var(--color-primary); border-color: var(--color-primary); }
   /* Notification dismiss / empty / label */
   .c-notification-center__item { display: flex; align-items: center; gap: calc(0.4rem * var(--density, 1)); }
-  .c-notification-center__item.is-read { opacity: 0.6; }
+  /* "Read" is a weight change, not an opacity change. `opacity: 0.6` on the
+     whole row dropped the label under 4.5:1 — a WCAG 1.4.3 failure the a11y
+     addon caught — and it carried the state by dimming alone. Weight keeps the
+     text at full contrast and gives the state a shape. */
+  .c-notification-center__item.is-read .c-notification-center__item-label { font-weight: 400; }
+  .c-notification-center__item:not(.is-read) .c-notification-center__item-label { font-weight: 600; }
   .c-notification-center__item-label { flex: 1; }
   .c-notification-center__dismiss,
   .c-notification-center__archive {

@@ -7,7 +7,7 @@
     "blocks": 246,
     "elements": 919,
     "variants": 119,
-    "states": 340,
+    "states": 341,
     "tokens": 2672,
     "vars": 16,
     "inputs": 19,
@@ -7817,7 +7817,7 @@
         "components-misc.css",
         "utilities.css"
       ],
-      "rules": 16,
+      "rules": 19,
       "elements": [
         "c-notification-center__archive",
         "c-notification-center__badge",
@@ -7833,7 +7833,8 @@
       ],
       "variants": [],
       "states": [
-        ".is-read"
+        ".is-read",
+        ":not(.is-read)"
       ],
       "attributes": [
         "count",
