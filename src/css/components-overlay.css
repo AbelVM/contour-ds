@@ -21,6 +21,9 @@
     background: var(--color-surface-1);
     color: var(--color-text);
     box-shadow: var(--shadow-xl);
+    /* Closed state: hidden and out of flow (FF-3). Without display:none the
+       dialog rendered as a full-width in-flow strip even when closed. */
+    display: none;
     /* Open/close transition (BY-50). Enhancement-only: native <dialog> owns
        display via showModal()/close(), so the base declares the closed opacity
        and a transition over opacity + display + overlay with allow-discrete;
@@ -34,6 +37,11 @@
   }
 
   .c-dialog[open] {
+    /* Modal overlay: fixed position, centred, above the page (FF-3). */
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal, 1000);
     opacity: 1;
     @starting-style {
       opacity: 0;

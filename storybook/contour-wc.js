@@ -3000,6 +3000,12 @@ let modalSavedY = 0;
 const modalInerted = new Set();
 const modalStack = [];
 let modalTrapWired = false;
+// R24-15: per-host inert tracking. When modal B opens on top of modal A,
+// B inerts A's host (it is a sibling of B's ancestor chain). When B closes,
+// A's host must be un-inerted. The old code only released inert when depth
+// reached 0, so A stayed inert and unreachable. Each host now tracks which
+// siblings it inerted, and releases only those on close.
+const modalInertedBy = new Map(); // host -> Set of inerted siblings
 
 function modalFocusables(host) {
   return Array.from(host.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])"))
@@ -3042,18 +3048,30 @@ function modalContain(host, open) {
     }
     // An ancestor cannot be inert (it would inert the whole subtree); the
     // background is therefore each ancestor's SIBLINGS, walked out to the body.
+    // Track per-host so a closing modal releases only what it inerted (R24-15).
+    const inerted = new Set();
     for (let el = host; el && el !== document.body; el = el.parentElement) {
       for (const sib of el.parentElement.children) {
-        if (sib === el || sib.inert || modalInerted.has(sib)) continue;
+        if (sib === el || sib.inert) continue;
         sib.inert = true;
-        modalInerted.add(sib);
+        inerted.add(sib);
       }
     }
+    modalInertedBy.set(host, inerted);
   } else {
     const idx = modalStack.lastIndexOf(host);
     if (idx >= 0) modalStack.splice(idx, 1);
     modalDepth.n = Math.max(0, modalDepth.n - 1);
+    // Release only the siblings THIS host inerted (R24-15). A lower modal's
+    // siblings stay inert while it is still open.
+    const inerted = modalInertedBy.get(host);
+    if (inerted) {
+      for (const el of inerted) { el.inert = false; modalInerted.delete(el); }
+      modalInertedBy.delete(host);
+    }
     if (modalDepth.n === 0) {
+      // Final cleanup: release anything still inerted (should be empty, but
+      // guards against a host removed without a close).
       for (const el of modalInerted) el.inert = false;
       modalInerted.clear();
       document.documentElement.style.overflow = modalSavedOverflow || "";

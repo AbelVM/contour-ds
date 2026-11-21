@@ -8,7 +8,7 @@
     "elements": 920,
     "variants": 119,
     "states": 343,
-    "tokens": 2674,
+    "tokens": 2675,
     "vars": 16,
     "inputs": 22,
     "tokensIndexed": 199
@@ -3874,7 +3874,8 @@
         "--space-sm",
         "--type-h3",
         "--type-sm",
-        "--weight-semibold"
+        "--weight-semibold",
+        "--z-modal"
       ],
       "vars": [],
       "inputs": [],
@@ -16059,6 +16060,7 @@
       "c-header"
     ],
     "--z-modal": [
+      "c-dialog",
       "c-sheet"
     ],
     "--z-raised": [
