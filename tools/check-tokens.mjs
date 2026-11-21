@@ -142,8 +142,14 @@ function main() {
   const cssText = readdirSync(CSS).filter((f) => f.endsWith(".css")).map((f) => readFileSync(join(CSS, f), "utf8")).join("\n");
   const jsText = readIf(join(ROOT, "src/js/ds.js"));
   const htmlText = readIf(join(ROOT, "index.html"));
-  const allSrc = cssText + "\n" + jsText + "\n" + htmlText;
-  const referenced = new Set([...allSrc.matchAll(/var\(\s*(--[a-z0-9][a-z0-9-]*)/g)].map((m) => m[1]));
+  // R24-72: scan WC JS string literals for literal var(--name) refs to
+  // undeclared tokens. Dynamic template strings (var(--chart-${i+1})) are
+  // skipped — the regex requires a complete token name, not a prefix.
+  const wcDir = join(ROOT, "src/js/wc");
+  const wcJsText = readdirSync(wcDir).filter((f) => f.endsWith(".mjs"))
+    .map((f) => withoutComments(readFileSync(join(wcDir, f), "utf8"))).join("\n");
+  const allSrc = cssText + "\n" + jsText + "\n" + htmlText + "\n" + wcJsText;
+  const referenced = new Set([...allSrc.matchAll(/var\(\s*(--[a-z0-9][a-z0-9-]*)\s*[,)]/g)].map((m) => m[1]));
   const declaredSet = new Set(names);
   const orphanRefs = [...referenced].filter((t) => !declaredSet.has(t) && !HOOK_LEDGER.has(t));
   const widening = unledgered.length > 0 || staleEntries.length > 0 || orphanRefs.length > 0;
