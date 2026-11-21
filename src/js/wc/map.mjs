@@ -1176,10 +1176,19 @@ class ContourMapPanel extends ContourBase {
       this.classList.add("c-map-panel");
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
       const title = this.getAttribute("title");
+      // The accessible name follows the title only while it is the one we
+      // generated. An author-supplied `aria-label` always wins, so a title
+      // change must not overwrite it — but a title change must also not leave
+      // a stale generated name behind.
       if (title) {
-        if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", title);
-      } else {
-        if (this.getAttribute("aria-label") === this.getAttribute("title")) this.removeAttribute("aria-label");
+        const prev = this._mapPanelTitle;
+        if (!this.hasAttribute("aria-label") || (prev && this.getAttribute("aria-label") === prev)) {
+          this.setAttribute("aria-label", title);
+        }
+        this._mapPanelTitle = title;
+      } else if (this._mapPanelTitle && this.getAttribute("aria-label") === this._mapPanelTitle) {
+        this.removeAttribute("aria-label");
+        this._mapPanelTitle = null;
       }
     }
   }

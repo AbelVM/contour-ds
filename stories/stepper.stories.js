@@ -1,4 +1,4 @@
-import { expect } from "storybook/test";
+import { expect, userEvent } from "storybook/test";
 import "../dist/wc/ui.mjs";
 
 export default {
@@ -19,6 +19,8 @@ const render = (args = {}) => {
   return s;
 };
 
+const steps = (s) => Array.from(s.querySelectorAll(".c-stepper__step"));
+
 export const Default = {
   args: { steps: '["Cart","Shipping","Payment"]', current: "1" },
   render,
@@ -26,18 +28,52 @@ export const Default = {
     const s = canvasElement.querySelector("contour-stepper");
     await expect(s).toBeTruthy();
     await expect(s).toHaveClass(/c-stepper/);
+    await expect(s).toHaveAttribute("role", "group");
     const list = s.querySelector(".c-stepper__list");
     await expect(list).toBeTruthy();
+    await expect(steps(s).length).toBe(3);
+    // The current step is announced, and the ones behind it are marked done.
+    await expect(steps(s)[1]).toHaveAttribute("aria-current", "step");
+    await expect(steps(s)[0]).toHaveClass(/is-done/);
+    await expect(steps(s)[2]).not.toHaveClass(/is-done/);
   },
 };
 
-export const Reactivity = {
-  args: { steps: '["A","B","C"]', current: "0" },
+export const NextPrev = {
+  args: { steps: '["Cart","Shipping","Payment"]', current: "1" },
   render,
   play: async ({ canvasElement }) => {
     const s = canvasElement.querySelector("contour-stepper");
-    await expect(s).toBeTruthy();
-    s.setAttribute("current", "2");
+    let change = null;
+    s.addEventListener("contour:step-change", (event) => { change = event.detail; });
+
+    await userEvent.click(s.querySelector(".c-stepper__next"));
     await expect(s).toHaveAttribute("current", "2");
+    await expect(steps(s)[2]).toHaveAttribute("aria-current", "step");
+    await expect(change).not.toBeNull();
+    await expect(change.direction).toBe("next");
+    await expect(change.index).toBe(2);
+
+    await userEvent.click(s.querySelector(".c-stepper__prev"));
+    await expect(s).toHaveAttribute("current", "1");
+    await expect(change.direction).toBe("prev");
+    await expect(change.index).toBe(1);
+  },
+};
+
+export const JumpToStep = {
+  args: { steps: '["Cart","Shipping","Payment"]', current: "0" },
+  render,
+  play: async ({ canvasElement }) => {
+    const s = canvasElement.querySelector("contour-stepper");
+    let change = null;
+    s.addEventListener("contour:step-change", (event) => { change = event.detail; });
+
+    // A step is a control, not a label: clicking it jumps to that step.
+    await userEvent.click(steps(s)[2]);
+    await expect(s).toHaveAttribute("current", "2");
+    await expect(change).not.toBeNull();
+    await expect(change.direction).toBe("jump");
+    await expect(change.index).toBe(2);
   },
 };

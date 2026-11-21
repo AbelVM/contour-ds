@@ -4381,8 +4381,14 @@ class ContourFieldGroup extends ContourBase {
         if (e) e.remove();
       }
       if (error) this.classList.add("is-error"); else this.classList.remove("is-error");
-      if (this.hasAttribute("required")) this.setAttribute("aria-required", "true");
-      else this.removeAttribute("aria-required");
+      // `aria-required` is not allowed on role="group" (axe aria-allowed-attr).
+      // The required semantics belong on the controls the group wraps, so the
+      // host stays a plain group and each inner control carries the state.
+      const required = this.hasAttribute("required");
+      this.querySelectorAll("input, select, textarea").forEach((el) => {
+        if (required) { if (!el.hasAttribute("aria-required")) el.setAttribute("aria-required", "true"); }
+        else if (el.getAttribute("aria-required") === "true") el.removeAttribute("aria-required");
+      });
     }
     enhance() {
       if (this._wiredFieldGroup) return;

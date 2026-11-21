@@ -1,4 +1,4 @@
-import { expect } from "storybook/test";
+import { expect, userEvent } from "storybook/test";
 import "../dist/wc/map.mjs";
 
 export default {
@@ -19,18 +19,27 @@ export const LayerPanelEmitsVisibilityIntent = {
     const status = document.createElement("p");
     status.id = "comp-layer-status";
     status.textContent = "idle";
-    wrap.addEventListener("contour:layer-visibility", () => { status.textContent = "toggled"; });
+    let detail = null;
+    wrap.addEventListener("contour:layer-visibility", (event) => {
+      detail = event.detail;
+      status.textContent = `${detail.name}:${detail.visible}`;
+    });
     wrap.append(panel, status);
     return wrap;
   },
   play: async ({ canvasElement }) => {
     const panel = canvasElement.querySelector("contour-layer-panel");
     await expect(panel).toBeTruthy();
-    // Wait for component to render
-    await new Promise(r => setTimeout(r, 100));
-    const toggle = panel.querySelector(".c-layer-panel__toggle");
-    await expect(toggle).toBeTruthy();
-    toggle.click();
-    await expect(canvasElement.querySelector("#comp-layer-status").textContent).toBe("toggled");
+    const toggles = panel.querySelectorAll(".c-layer-panel__toggle");
+    await expect(toggles.length).toBe(2);
+    // The authored visibility is reflected in the toggle state, not just drawn.
+    await expect(toggles[0]).toHaveAttribute("aria-pressed", "true");
+    await expect(toggles[1]).toHaveAttribute("aria-pressed", "false");
+
+    await userEvent.click(toggles[1]);
+    // The panel reports the intent (name + new visibility) so a map host can
+    // apply it; it does not mutate the map itself.
+    await expect(toggles[1]).toHaveAttribute("aria-pressed", "true");
+    await expect(canvasElement.querySelector("#comp-layer-status").textContent).toBe("Routes:true");
   },
 };

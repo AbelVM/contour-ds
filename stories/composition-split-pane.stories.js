@@ -1,6 +1,7 @@
 import { expect } from "storybook/test";
 import "../dist/wc/layout.mjs";
 import "../dist/wc/feedback.mjs";
+import "../dist/wc/interaction.mjs";
 
 export default {
   title: "Contour/Compositions/SplitPaneOverlays",
@@ -18,10 +19,9 @@ export const SplitPaneWithDialog = {
     wrap.style.gap = "0.5rem";
     const left = document.createElement("section");
     left.innerHTML = "<h3>Inspector</h3><p>Region details</p>";
-    const handle = document.createElement("div");
-    handle.className = "c-resize-handle c-resize-handle--vertical";
-    handle.setAttribute("role", "separator");
-    handle.setAttribute("tabindex", "0");
+    // The real handle element, not a styled div: it owns the separator role,
+    // the value and the keyboard contract.
+    const handle = document.createElement("contour-resize-handle");
     handle.setAttribute("aria-orientation", "vertical");
     handle.setAttribute("aria-valuenow", "50");
     handle.setAttribute("aria-label", "Resize panes");
@@ -38,6 +38,22 @@ export const SplitPaneWithDialog = {
     return wrap;
   },
   play: async ({ canvasElement }) => {
+    const handle = canvasElement.querySelector("contour-resize-handle");
+    await expect(handle).toHaveAttribute("role", "separator");
+    await expect(handle).toHaveAttribute("aria-valuenow", "50");
+
+    let resized = null;
+    handle.addEventListener("contour:resize", (event) => { resized = event.detail; });
+    // Dispatch on the handle directly: Storybook's test harness replaces the
+    // focus accessor, so `handle.focus()` + a keyboard event would measure the
+    // harness rather than the component.
+    handle.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+    // The keyboard path is the pointer path's alternative: it moves the value
+    // and reports the same intent.
+    await expect(handle).toHaveAttribute("aria-valuenow", "55");
+    await expect(resized).not.toBeNull();
+    await expect(resized.value).toBe(55);
+
     const btn = canvasElement.querySelector(".c-button");
     const dlg = canvasElement.querySelector("contour-dialog");
     let closed = 0;

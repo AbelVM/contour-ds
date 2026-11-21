@@ -31,15 +31,18 @@ export const Default = {
     const f = canvasElement.querySelector("contour-form");
     await expect(f).toBeTruthy();
     await expect(f).toHaveClass(/c-form/);
+    await expect(f.querySelector(".c-form__title")).toHaveTextContent("Route form");
+    // The component owns its submit control, so an empty form still renders one.
+    const submit = f.querySelector(".c-form__submit");
+    await expect(submit).toHaveTextContent("Save");
+    await expect(submit).toHaveAttribute("type", "submit");
   },
 };
 
 export const WithFields = {
   args: { title: "Route form", "submit-label": "Save" },
   render: (args = {}) => {
-    const f = document.createElement("contour-form");
-    f.setAttribute("title", args.title || "Route form");
-    f.setAttribute("submit-label", args["submit-label"] || "Save");
+    const f = render(args);
     const input = document.createElement("contour-input");
     input.setAttribute("label", "Route name");
     input.setAttribute("placeholder", "Morning loop");
@@ -55,22 +58,40 @@ export const WithFields = {
 
 export const SubmitState = {
   args: { title: "Route form", "submit-label": "Save", submitting: true },
-  render: (args = {}) => {
-    const f = document.createElement("contour-form");
-    f.setAttribute("title", args.title || "Route form");
-    f.setAttribute("submit-label", args["submit-label"] || "Save");
-    f.setAttribute("submitting", "");
-    const btn = document.createElement("button");
-    btn.className = "c-btn c-btn--primary c-form__submit";
-    btn.type = "submit";
-    btn.textContent = "Save";
-    btn.setAttribute("disabled", "");
-    f.appendChild(btn);
-    return f;
-  },
+  render,
   play: async ({ canvasElement }) => {
     const f = canvasElement.querySelector("contour-form");
-    await expect(f).toBeTruthy();
-    await expect(f.classList.contains("is-submitting")).toBe(true);
+    await expect(f).toHaveClass(/is-submitting/);
+    // A submitting form must not accept a second submission.
+    await expect(f.querySelector(".c-form__submit")).toBeDisabled();
+  },
+};
+
+export const SubmitEvent = {
+  args: { title: "Route form", "submit-label": "Save" },
+  render,
+  play: async ({ canvasElement }) => {
+    const f = canvasElement.querySelector("contour-form");
+    let detail = null;
+    f.addEventListener("contour:submit", (event) => { detail = event.detail; });
+
+    await userEvent.click(f.querySelector(".c-form__submit"));
+    // The component owns submission: it emits the intent and enters the
+    // submitting state rather than navigating.
+    await expect(detail).not.toBeNull();
+    await expect(detail.submitting).toBe(true);
+    await expect(f).toHaveClass(/is-submitting/);
+  },
+};
+
+export const ErrorSummary = {
+  args: { title: "Route form", "submit-label": "Save", error: "Route name is required" },
+  render,
+  play: async ({ canvasElement }) => {
+    const f = canvasElement.querySelector("contour-form");
+    const summary = f.querySelector(".c-form__summary");
+    await expect(summary).toHaveTextContent("Route name is required");
+    // The summary is announced, not just drawn.
+    await expect(summary).toHaveAttribute("role", "alert");
   },
 };

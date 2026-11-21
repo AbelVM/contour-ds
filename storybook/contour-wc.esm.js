@@ -11487,8 +11487,14 @@ class ContourFieldGroup extends ContourBase {
         if (e) e.remove();
       }
       if (error) this.classList.add("is-error"); else this.classList.remove("is-error");
-      if (this.hasAttribute("required")) this.setAttribute("aria-required", "true");
-      else this.removeAttribute("aria-required");
+      // `aria-required` is not allowed on role="group" (axe aria-allowed-attr).
+      // The required semantics belong on the controls the group wraps, so the
+      // host stays a plain group and each inner control carries the state.
+      const required = this.hasAttribute("required");
+      this.querySelectorAll("input, select, textarea").forEach((el) => {
+        if (required) { if (!el.hasAttribute("aria-required")) el.setAttribute("aria-required", "true"); }
+        else if (el.getAttribute("aria-required") === "true") el.removeAttribute("aria-required");
+      });
     }
     enhance() {
       if (this._wiredFieldGroup) return;
@@ -14883,10 +14889,19 @@ class ContourMapPanel extends ContourBase {
       this.classList.add("c-map-panel");
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
       const title = this.getAttribute("title");
+      // The accessible name follows the title only while it is the one we
+      // generated. An author-supplied `aria-label` always wins, so a title
+      // change must not overwrite it — but a title change must also not leave
+      // a stale generated name behind.
       if (title) {
-        if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", title);
-      } else {
-        if (this.getAttribute("aria-label") === this.getAttribute("title")) this.removeAttribute("aria-label");
+        const prev = this._mapPanelTitle;
+        if (!this.hasAttribute("aria-label") || (prev && this.getAttribute("aria-label") === prev)) {
+          this.setAttribute("aria-label", title);
+        }
+        this._mapPanelTitle = title;
+      } else if (this._mapPanelTitle && this.getAttribute("aria-label") === this._mapPanelTitle) {
+        this.removeAttribute("aria-label");
+        this._mapPanelTitle = null;
       }
     }
   }
@@ -17576,6 +17591,10 @@ class ContourTooltip extends ContourBase {
        const onFocus = () => { if (triggerMode !== "click") show(); };
        const onBlur = () => { if (triggerMode !== "click") hide(); };
        const onClick = () => {
+         // A trigger that carries `popovertarget` toggles the popover natively
+         // as the click's default action. Running our own toggle here would
+         // open it and then immediately close what the platform opened.
+         if (trigger && trigger.hasAttribute("popovertarget")) return;
          if (triggerMode === "click" || triggerMode === "hover") {
            if (this.matches(":popover-open")) hide(); else show();
          }

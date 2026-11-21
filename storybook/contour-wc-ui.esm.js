@@ -4299,6 +4299,10 @@ class ContourTooltip extends ContourBase {
        const onFocus = () => { if (triggerMode !== "click") show(); };
        const onBlur = () => { if (triggerMode !== "click") hide(); };
        const onClick = () => {
+         // A trigger that carries `popovertarget` toggles the popover natively
+         // as the click's default action. Running our own toggle here would
+         // open it and then immediately close what the platform opened.
+         if (trigger && trigger.hasAttribute("popovertarget")) return;
          if (triggerMode === "click" || triggerMode === "hover") {
            if (this.matches(":popover-open")) hide(); else show();
          }

@@ -80,9 +80,9 @@ API stabilizes. `agent-rules.json` and `llms*.txt` remain authoritative.
 
 ## Measured evidence (SB-29)
 
-- Story files: 82; stories: 721; stories with play functions: 721.
-- A11y status (files): error 73, todo 2, off 0, unset 0.
-- Maturity counts (from `tmp/audit/storybook-coverage.json`): complete-widget 549, composition 57, primitive 25, scaffold 16.
+- Story files: 82; stories: 744; stories with play functions: 744.
+- A11y status (files): error 80, todo 2, off 0, unset 0.
+- Maturity counts (from `tmp/audit/storybook-coverage.json`): complete-widget 626, composition 77, primitive 25, scaffold 16.
 - Defined custom elements: 240; inventory blocks: 246.
 - Composition titles covered: `Contour/Compositions/ChartLegend`, `Contour/Compositions/ChartTable`, `Contour/Compositions/ComboboxField`, `Contour/Compositions/RealWorldDemos`, `Contour/Compositions/DialogForm`, `Contour/Compositions/DocsBehaviors`, `Contour/Compositions/LayerPanelMap`, `Contour/Compositions/SplitPaneOverlays`, `Contour/Compositions/TableFilters`, `Contour/Compositions/WorkspaceShell`.
 - Additional interaction/composition coverage added in existing families: toast-host async action (`Contour/Feedback/Toast`), sidebar + responsive shell (`Contour/Layout/Primitives`), dialog+form validation flow, and table+pagination state interaction.

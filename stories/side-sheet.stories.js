@@ -1,4 +1,4 @@
-import { expect } from "storybook/test";
+import { expect, waitFor } from "storybook/test";
 import "../dist/wc/interaction.mjs";
 
 export default {
@@ -18,6 +18,8 @@ const render = (args = {}) => {
   if (args.side) s.setAttribute("side", args.side);
   if (args.size) s.setAttribute("size", args.size);
   if (args.mode) s.setAttribute("mode", args.mode);
+  if (args.title) s.setAttribute("title", args.title);
+  if (args.open) s.setAttribute("open", "");
   const body = document.createElement("p");
   body.textContent = "Side sheet content";
   s.appendChild(body);
@@ -25,22 +27,44 @@ const render = (args = {}) => {
 };
 
 export const Default = {
-  args: { side: "end", size: "md", mode: "overlay" },
+  args: { side: "end", size: "md", mode: "overlay", title: "Filters" },
   render,
   play: async ({ canvasElement }) => {
     const s = canvasElement.querySelector("contour-side-sheet");
     await expect(s).toBeTruthy();
     await expect(s).toHaveClass(/c-side-sheet/);
+    await expect(s).toHaveAttribute("role", "dialog");
+    await expect(s).toHaveClass(/c-side-sheet--end/);
+    await expect(s).toHaveClass(/c-side-sheet--md/);
+    // A modal sheet marks itself modal; a non-modal one must not.
+    await expect(s).toHaveAttribute("aria-modal", "true");
   },
 };
 
-export const Reactivity = {
-  args: { side: "start" },
+export const OpenCloseEvents = {
+  args: { side: "end", title: "Filters", open: true },
   render,
   play: async ({ canvasElement }) => {
     const s = canvasElement.querySelector("contour-side-sheet");
-    await expect(s).toBeTruthy();
-    s.setAttribute("side", "end");
-    await expect(s).toHaveAttribute("side", "end");
+    await expect(s).toHaveClass(/is-open/);
+    let closed = 0;
+    s.addEventListener("contour:close", () => { closed += 1; });
+
+    s.close();
+    await waitFor(() => expect(s.hasAttribute("open")).toBe(false));
+    await expect(s.classList.contains("is-open")).toBe(false);
+    await waitFor(() => expect(closed).toBe(1));
+  },
+};
+
+export const EscapeCloses = {
+  args: { side: "end", title: "Filters", open: true },
+  render,
+  play: async ({ canvasElement }) => {
+    const s = canvasElement.querySelector("contour-side-sheet");
+    await expect(s.hasAttribute("open")).toBe(true);
+    // The sheet listens on the document, so Escape works wherever focus is.
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    await waitFor(() => expect(s.hasAttribute("open")).toBe(false));
   },
 };

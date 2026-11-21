@@ -1,4 +1,4 @@
-import { expect } from "storybook/test";
+import { expect, userEvent, waitFor } from "storybook/test";
 import "../dist/wc/ui.mjs";
 
 export default {
@@ -14,18 +14,22 @@ export default {
   },
 };
 
+// The documented pattern is a separate trigger linked by `anchor`, not a button
+// nested inside the popover: the tooltip is the popover, the trigger is the
+// control that opens it.
 const render = (args = {}) => {
+  const wrap = document.createElement("div");
   const btn = document.createElement("button");
+  btn.id = "tip-trigger";
   btn.textContent = args.label || "Hover me";
   const t = document.createElement("contour-tooltip");
-  if (args.text) t.setAttribute("text", args.text);
-  else t.setAttribute("text", "Helpful hint");
-  if (args.anchor) t.setAttribute("anchor", args.anchor);
+  t.setAttribute("text", args.text || "Helpful hint");
+  t.setAttribute("anchor", args.anchor || "#tip-trigger");
   if (args.delay) t.setAttribute("delay", args.delay);
   if (args.trigger) t.setAttribute("trigger", args.trigger);
-  if (args.position) t.setAttribute("position", args.position);
-  t.appendChild(btn);
-  return t;
+  wrap.appendChild(btn);
+  wrap.appendChild(t);
+  return wrap;
 };
 
 export const Default = {
@@ -35,24 +39,38 @@ export const Default = {
     const t = canvasElement.querySelector("contour-tooltip");
     await expect(t).toBeTruthy();
     await expect(t).toHaveClass(/c-tooltip/);
-    await expect(canvasElement.textContent).toContain("Hover me");
+    await expect(t).toHaveAttribute("role", "tooltip");
+    await expect(t).toHaveAttribute("popover", "auto");
+    await expect(t).toHaveTextContent("Helpful hint");
   },
 };
 
-export const WithPosition = {
-  args: { text: "Detailed information", position: "bottom", label: "Info" },
-  render: (args) => {
-    const btn = document.createElement("button");
-    btn.textContent = args.label || "Info";
-    const t = document.createElement("contour-tooltip");
-    t.setAttribute("text", args.text || "Detailed information");
-    t.setAttribute("position", args.position || "bottom");
-    t.appendChild(btn);
-    return t;
-  },
+export const AnchorAssociation = {
+  args: { text: "Detailed information", label: "Info" },
+  render,
   play: async ({ canvasElement }) => {
     const t = canvasElement.querySelector("contour-tooltip");
-    await expect(t).toBeTruthy();
-    await expect(canvasElement.textContent).toContain("Info");
+    const trigger = canvasElement.querySelector("#tip-trigger");
+    // The trigger names the tooltip and points at it, so a screen reader reads
+    // the hint as the control's description and the popover opens from it.
+    await expect(trigger).toHaveAttribute("aria-describedby", t.id);
+    await expect(trigger).toHaveAttribute("popovertarget", t.id);
+  },
+};
+
+export const TriggerClick = {
+  args: { text: "Opens on click", label: "Click me", trigger: "click" },
+  render,
+  play: async ({ canvasElement }) => {
+    const t = canvasElement.querySelector("contour-tooltip");
+    const trigger = canvasElement.querySelector("#tip-trigger");
+    let shown = 0;
+    t.addEventListener("contour:show", () => { shown += 1; });
+
+    await userEvent.click(trigger);
+    // The trigger's `popovertarget` opens the popover natively; the component
+    // must not also toggle it, or the click would open and immediately close.
+    await waitFor(() => expect(t.matches(":popover-open")).toBe(true));
+    await expect(shown).toBe(1);
   },
 };

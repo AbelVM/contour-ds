@@ -1,4 +1,4 @@
-import { expect } from "storybook/test";
+import { expect, userEvent } from "storybook/test";
 
 export default {
   title: "Contour/Foundations/LateDefinition",
@@ -11,12 +11,16 @@ export const NativeFallback = {
   render: () => {
     const btn = document.createElement("button");
     btn.className = "c-btn";
+    btn.setAttribute("type", "button");
     btn.textContent = "Native fallback";
     return btn;
   },
   play: async ({ canvasElement }) => {
-    await expect(canvasElement.querySelector("button")).toBeTruthy();
-    await expect(canvasElement.textContent).toContain("Native fallback");
+    const btn = canvasElement.querySelector("button");
+    await expect(btn).toBeTruthy();
+    await expect(btn).toHaveTextContent("Native fallback");
+    // The fallback is a real, operable control before any component loads.
+    await expect(btn).toHaveAttribute("type", "button");
   },
 };
 
@@ -27,9 +31,18 @@ export const LateUpgrade = {
     return el;
   },
   play: async ({ canvasElement }) => {
+    // The element is defined after the fact; the upgrade must not require a
+    // reload or a re-parent.
     await import("../dist/wc/interaction.mjs");
     const el = canvasElement.querySelector("contour-btn");
     await expect(el).toBeTruthy();
     await expect(el).toHaveAttribute("role", "button");
+    await expect(el).toHaveTextContent("Upgraded");
+
+    let activated = 0;
+    el.addEventListener("contour:activate", () => { activated += 1; });
+    el.focus();
+    await userEvent.keyboard("{Enter}");
+    await expect(activated).toBe(1);
   },
 };
