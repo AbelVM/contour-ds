@@ -343,7 +343,11 @@ function stripWc(code) {
   return code;
 }
 const wcBody = wcFrags.map((f) => stampVersion(stripWc(readFileSync(join(root, "src/js/wc", f), "utf-8")))).join("\n");
-const wc = `(function () {\n  "use strict";\n${wcBody}\n})();\n`;
+// The all-in bundle carries the version string so a consumer can read it from
+// the shipped bytes (R24-181): index.mjs is excluded from the bundle (it is
+// stamped separately), so without this the monolith had no version at all.
+const wcVersionStamp = `var CONTOUR_VERSION = ${JSON.stringify(PKG_VERSION)};\n`;
+const wc = `(function () {\n  "use strict";\n${wcVersionStamp}${wcBody}\n})();\n`;
 writeFileSync(join(dist, "contour-wc.js"), wc, "utf-8");
 writeFileSync(join(dist, "contour-wc.min.js"), `${minifyJs(wc)}\n`, "utf-8");
 
@@ -379,7 +383,10 @@ function stripWcEsm(code) {
   return code;
 }
 const wcEsmBody = wcFrags.map((f) => stampVersion(stripWcEsm(readFileSync(join(root, "src/js/wc", f), "utf-8")))).join("\n");
-const wcEsm = `${wcEsmBody}\n`;
+// Same version stamp as the IIFE bundle: the ESM monolith excludes index.mjs,
+// so it carries the version explicitly (R24-181).
+const wcEsmVersionStamp = `export var CONTOUR_VERSION = ${JSON.stringify(PKG_VERSION)};\n`;
+const wcEsm = `${wcEsmVersionStamp}${wcEsmBody}\n`;
 writeFileSync(join(dist, "contour-wc.esm.js"), wcEsm, "utf-8");
 writeFileSync(join(dist, "contour-wc.esm.min.js"), `${minifyJs(wcEsm)}\n`, "utf-8");
 
