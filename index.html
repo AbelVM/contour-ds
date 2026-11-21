@@ -23894,11 +23894,11 @@ el.batch(() =&gt; {
             <div class="ds-spec">
               <div class="ds-spec__head"><span class="ds-spec__token">contour-pivot</span></div>
               <div class="ds-spec__body">
-                <contour-pivot rows="[&quot;region&quot;]" columns="[&quot;product&quot;]" values="[&quot;revenue&quot;]" data="[{&quot;region&quot;:&quot;North&quot;,&quot;product&quot;:&quot;A&quot;,&quot;revenue&quot;:100}]"></contour-pivot>
+                <contour-pivot rows="North,South" columns="A,B" values="revenue" data="[{&quot;row&quot;:&quot;North&quot;,&quot;col&quot;:&quot;A&quot;,&quot;value&quot;:100},{&quot;row&quot;:&quot;North&quot;,&quot;col&quot;:&quot;B&quot;,&quot;value&quot;:200},{&quot;row&quot;:&quot;South&quot;,&quot;col&quot;:&quot;A&quot;,&quot;value&quot;:150}]"></contour-pivot>
               </div>
               <div class="ds-example" data-generated="wrap"><details class="ds-code" data-snippet>
                 <summary class="ds-code__summary">Markup</summary>
-                <pre class="ds-code__pre"><code id="ds-code-pivot">&lt;contour-pivot&gt;&lt;/contour-pivot&gt;</code></pre>
+                <pre class="ds-code__pre"><code id="ds-code-pivot">&lt;contour-pivot rows="North,South" columns="A,B" values="revenue" data="[{&amp;quot;row&amp;quot;:&amp;quot;North&amp;quot;,&amp;quot;col&amp;quot;:&amp;quot;A&amp;quot;,&amp;quot;value&amp;quot;:100},{&amp;quot;row&amp;quot;:&amp;quot;North&amp;quot;,&amp;quot;col&amp;quot;:&amp;quot;B&amp;quot;,&amp;quot;value&amp;quot;:200},{&amp;quot;row&amp;quot;:&amp;quot;South&amp;quot;,&amp;quot;col&amp;quot;:&amp;quot;A&amp;quot;,&amp;quot;value&amp;quot;:150}]"&gt;&lt;/contour-pivot&gt;</code></pre>
               </details><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
@@ -23913,7 +23913,9 @@ el.batch(() =&gt; {
                       <div class="ds-code__body">
                         <pre class="ds-code__pre"><code id="ds-code-564">&lt;summary class="ds-code__summary"&gt;Markup&lt;/summary&gt;
 &lt;pre class="ds-code__pre"&gt;
-  &lt;code id="ds-code-pivot"&gt;&lt;contour-pivot&gt;&lt;/contour-pivot&gt;&lt;/code&gt;
+  &lt;code id="ds-code-pivot"&gt;
+    &lt;contour-pivot rows="North,South" columns="A,B" values="revenue" data="[{&amp;quot;row&amp;quot;:&amp;quot;North&amp;quot;,&amp;quot;col&amp;quot;:&amp;quot;A&amp;quot;,&amp;quot;value&amp;quot;:100},{&amp;quot;row&amp;quot;:&amp;quot;North&amp;quot;,&amp;quot;col&amp;quot;:&amp;quot;B&amp;quot;,&amp;quot;value&amp;quot;:200},{&amp;quot;row&amp;quot;:&amp;quot;South&amp;quot;,&amp;quot;col&amp;quot;:&amp;quot;A&amp;quot;,&amp;quot;value&amp;quot;:150}]"&gt;&lt;/contour-pivot&gt;
+  &lt;/code&gt;
 &lt;/pre&gt;</code></pre>
                       </div>
                     </details></div>
