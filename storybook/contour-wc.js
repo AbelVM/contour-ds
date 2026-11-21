@@ -5694,6 +5694,16 @@ class ContourTable extends ContourBase {
         const run = () => { this._tableVirtualRaf = 0; this.requestRender(); };
         this._tableVirtualRaf = typeof requestAnimationFrame === "function" ? requestAnimationFrame(run) : setTimeout(run, 16);
       }, true);
+      // A pending virtual-scroll frame must not outlive its host: the callback
+      // calls requestRender() on a detached element. Cancel whichever handle
+      // the environment produced (rAF id or setTimeout id).
+      onDispose(this, () => {
+        if (this._tableVirtualRaf) {
+          if (typeof cancelAnimationFrame === "function") cancelAnimationFrame(this._tableVirtualRaf);
+          else clearTimeout(this._tableVirtualRaf);
+          this._tableVirtualRaf = 0;
+        }
+      });
       // Row selection (F-09): track checked rows and emit contour:select.
       this._selectedRows = this._selectedRows || new Set();
       this.addEventListener("change", (e) => {
