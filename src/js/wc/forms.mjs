@@ -312,6 +312,12 @@ class ContourField extends ContourBase {
       const input = this.querySelector("input, textarea, select");
       if (!input || !this._internals) return;
       this._internals.setFormValue(input.value);
+      // Mirror the required-missing state into the form association, not only
+      // into ARIA (FF-1): a required field that is empty must make the form's
+      // own checkValidity() fail, or the form submits an invalid value. The
+      // combobox (ContourInputFull._syncFormValue) already does this; the field
+      // did not, so `required` was visual only.
+      this._syncValidity(this.hasAttribute("required") && !input.value);
     };
     this.addEventListener("input", (e) => {
       const input = this.querySelector("input, textarea, select");
