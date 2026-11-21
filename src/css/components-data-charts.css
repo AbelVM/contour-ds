@@ -23,7 +23,9 @@
 
   .c-heatmap__cell {
     aspect-ratio: 1;
-    background: var(--color-surface-1);
+    /* --c is the encoded value band the component writes per cell; the
+       surface is the "no data" floor, not the value colour. */
+    background: var(--c, var(--color-surface-1));
     transition: opacity var(--dur-fast) var(--ease-standard);
   }
 
@@ -158,7 +160,10 @@
     align-items: flex-end;
     gap: calc(var(--space-2xs) * var(--density, 1));
   }
-  .c-chart--histogram .c-chart__bar {
+  /* The histogram's own bars are SVG rects (see the div-bar note below); the
+     flex rule is for a div bar in a flex plot, so it is element-scoped rather
+     than leaking `flex` onto a rect. */
+  .c-chart--histogram div.c-chart__bar {
     flex: 1 1 0;
   }
 
@@ -246,7 +251,15 @@
     }
   }
 
-  .c-chart__bar {
+  /* The div bar is the no-script paint route: a consumer (or the guide's own
+     specimen) positions a span with --x/--h/--w and gets a bar with no JS at
+     all. It must be qualified with the element, because the *same class* is
+     what the chart component puts on an SVG <rect> — and an unqualified rule
+     here set `inline-size`/`block-size`/`inset-*` on those rects, which
+     overrode the geometry attributes `barRects()` had just computed. Five
+     values [1,5,3,9,2] rendered as five equal 104.5px bars (DC-1). Geometry
+     on a rect comes from x/y/width/height; CSS geometry is for the div only. */
+  div.c-chart__bar {
     position: absolute;
     inset-block-end: 0;
     inline-size: var(--w, 30%);
@@ -722,6 +735,19 @@
     inline-size: calc(8rem * var(--density, 1));
     block-size: calc(8rem * var(--density, 1));
     --donut-stroke-width: 6;
+  }
+  /* Filled annular sectors. Each slice carries its own --c from the item's
+     colour (or the --chart-N ramp), so the ring is per-slice coloured rather
+     than one monochrome outline (DC-3). */
+  .c-donut__slice {
+    fill: var(--c, var(--chart-1));
+    stroke: var(--color-surface-0);
+    stroke-width: 0.25;
+    transition: opacity var(--dur-fast) var(--ease-standard);
+  }
+  .c-donut__slice:hover,
+  .c-donut__slice:focus-visible {
+    opacity: 0.8;
   }
   .c-donut__ring circle {
     stroke-width: var(--donut-stroke-width);

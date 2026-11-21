@@ -1,4 +1,4 @@
-import { ContourBase, define, navKey, isRtl , warnBadJson } from './core.mjs';
+import { ContourBase, define, navKey, isRtl , safeHref, warnBadJson } from './core.mjs';
   class ContourApp extends ContourBase {
     static get observed() { return ["title"]; }
     static get properties() { return { title: { attribute: "title" } }; }
@@ -173,7 +173,7 @@ class ContourSkipLink extends ContourBase {
   static get properties() { return { href: { attribute: "href" }, label: { attribute: "label" } }; }
   render() {
     const a = this.ensure("a", () => { const el = document.createElement("a"); el.className = "c-skip-link"; return el; });
-    a.setAttribute("href", this.getAttribute("href") || "#main");
+    a.setAttribute("href", safeHref(this.getAttribute("href") || "#main"));
     a.textContent = this.getAttribute("label") || "Skip to content";
   }
 }

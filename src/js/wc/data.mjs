@@ -1,4 +1,4 @@
-import { ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , warnBadJson, labelText } from './core.mjs';
+import { ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport } from './states.mjs';
 import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths } from './svg.mjs';
 /**
@@ -2197,7 +2197,7 @@ class ContourStackedBar extends ContourBase {
         const el = document.createElement("div");
         el.className = "c-stacked-bar__segment";
         el.style.inlineSize = ((v / denom) * 100) + "%";
-        el.style.background = (typeof seg === "object" && seg.color) ? seg.color : "var(--chart-" + ((i % 8) + 1) + ")";
+        el.style.background = safeColor((typeof seg === "object" && seg.color) ? seg.color : "var(--chart-" + ((i % 8) + 1) + ")");
         el.dataset.color = (typeof seg === "object" && seg.color) ? seg.color : el.style.background;
         el.setAttribute("title", (typeof seg === "object" ? (seg.label || "") : "") + " " + v);
         this.appendChild(el);
@@ -2385,30 +2385,34 @@ class ContourDonut extends ContourBase {
       const layerColor = this.getAttribute("color");
       const shedRing = this.shed("ring", 3);
       if (!shedRing) {
+        // Filled annular slices, not stroked circles (DC-3). The old ring drew
+        // one <circle fill="none" stroke=…> per item, so every slice was an
+        // outline: five values rendered as five monochrome rings with no
+        // per-slice colour and no shape a reader could tell apart. `arcPath()`
+        // already produces a real annulus sector, so each slice is a filled
+        // path wearing its own `--c`.
         const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
         svg.setAttribute("class", "c-donut__ring");
         svg.setAttribute("viewBox", "0 0 32 32");
-        let offset = 0;
-        items.forEach((it, i) => {
-          const v = values[i];
-          const pct = v / total;
-          const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-          circle.setAttribute("cx", "16"); circle.setAttribute("cy", "16"); circle.setAttribute("r", "12");
-          circle.setAttribute("fill", "none");
-          circle.setAttribute("stroke", layerColor || (typeof it === "object" && it.color ? it.color : "var(--chart-" + ((i % 8) + 1) + ")"));
-          circle.setAttribute("stroke-width", "6");
-          const circ = 2 * Math.PI * 12;
-          circle.setAttribute("stroke-dasharray", (pct * circ) + " " + (circ - pct * circ));
-          circle.setAttribute("stroke-dashoffset", String(-offset * circ));
-          circle.setAttribute("transform", "rotate(-90 16 16)");
-          svg.appendChild(circle);
-          offset += pct;
+        svg.setAttribute("role", "img");
+        const ringLabel = this.getAttribute("label") || "Donut chart";
+        svg.setAttribute("aria-label", ringLabel);
+        const slices = donutSlices(values, { cx: 16, cy: 16, r: 15, inner: 9, gap: 0.03 });
+        slices.forEach((sl) => {
+          const it = items[sl.index];
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("class", "c-donut__slice");
+          path.setAttribute("d", sl.path);
+          path.setAttribute("fill", "var(--c, var(--chart-1))");
+          path.style.setProperty("--c", safeColor(layerColor || (typeof it === "object" && it.color ? it.color : "var(--chart-" + ((sl.index % 8) + 1) + ")")) || "var(--chart-1)");
+          path.dataset.index = String(sl.index);
+          const lbl = (typeof it === "object" ? (it.label || "") : String(it)) + " — " + sl.value;
+          path.setAttribute("title", lbl);
+          path.setAttribute("aria-label", lbl);
+          path.setAttribute("tabindex", "0");
+          path.setAttribute("role", "button");
+          svg.appendChild(path);
         });
-        // center hole
-        const hole = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        hole.setAttribute("cx", "16"); hole.setAttribute("cy", "16"); hole.setAttribute("r", "9");
-        hole.setAttribute("fill", "var(--color-surface-0)");
-        svg.appendChild(hole);
         this.appendChild(svg);
       }
       const center = document.createElement("div");
@@ -2425,7 +2429,7 @@ class ContourDonut extends ContourBase {
         row.setAttribute("role", "listitem");
         const sw = document.createElement("span");
         sw.className = "c-donut__swatch";
-        sw.style.background = layerColor || (typeof it === "object" && it.color ? it.color : "var(--chart-" + ((i % 8) + 1) + ")");
+        sw.style.background = safeColor(layerColor || (typeof it === "object" && it.color ? it.color : "var(--chart-" + ((i % 8) + 1) + ")"));
             if (sw.style.background) sw.dataset.color = layerColor || (typeof it === "object" && it.color ? it.color : sw.style.background);
         row.appendChild(sw);
         const lbl = document.createElement("span");
@@ -2444,7 +2448,41 @@ class ContourDonut extends ContourBase {
         noteEl.remove();
       }
     }
-    enhance() {}
+    enhance() {
+      if (this._wiredDonut) return;
+      this._wiredDonut = true;
+      // Slices are focusable marks, so they need the same keyboard contract
+      // the bar and point marks carry: roving tabindex, arrow traversal, and
+      // Enter/Space activation. Without this the slices were tab stops with
+      // no way to move between them and no way to select one (DC-3).
+      const slices = () => Array.from(this.querySelectorAll(".c-donut__slice"));
+      const activate = (s) => {
+        const idx = Number(s.dataset.index);
+        if (!Number.isFinite(idx)) return;
+        this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series: 1, index: idx, value: s.getAttribute("title") } }));
+      };
+      this.addEventListener("keydown", (e) => {
+        const s = e.target && e.target.closest ? e.target.closest(".c-donut__slice") : null;
+        if (!s || !this.contains(s)) return;
+        const list = slices();
+        const idx = list.indexOf(s);
+        let next = -1;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") next = Math.min(idx + 1, list.length - 1);
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = Math.max(idx - 1, 0);
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = list.length - 1;
+        else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(s); return; }
+        if (next >= 0 && next !== idx) {
+          e.preventDefault();
+          list.forEach((c, i) => c.setAttribute("tabindex", i === next ? "0" : "-1"));
+          try { list[next].focus(); } catch (err) {}
+        }
+      });
+      this.addEventListener("click", (e) => {
+        const s = e.target && e.target.closest ? e.target.closest(".c-donut__slice") : null;
+        if (s && this.contains(s)) activate(s);
+      });
+    }
   }
 define("contour-donut", ContourDonut);
 /**
@@ -2537,7 +2575,7 @@ class ContourTimeSeries extends ContourBase {
             bar.setAttribute("data-series", String(si));
             bar.setAttribute("data-index", String(i));
             bar.style.blockSize = ((v / max) * 100) + "%";
-            bar.style.background = color;
+            bar.style.background = safeColor(color);
             bar.setAttribute("title", String(v));
             // A clickable, focusable mark is a button, not an image; the point
             // marks above already carry this role.
@@ -2898,7 +2936,7 @@ class ContourBivariate extends ContourBase {
             // Palette runs from bottom-left (low/low) to top-right (high/high):
             // reverse the row order so the first palette row sits at the bottom.
             const srcIndex = (size - 1 - r) * size + c;
-            if (colors[srcIndex]) { cell.style.background = colors[srcIndex]; cell.dataset.color = colors[srcIndex]; }
+            if (colors[srcIndex]) { const cellColor = safeColor(colors[srcIndex]); if (cellColor) { cell.style.background = cellColor; cell.dataset.color = cellColor; } }
             matrix.appendChild(cell);
           }
         }
@@ -3011,7 +3049,7 @@ class ContourBivariateLegend extends ContourBivariate {
             // Palette runs from bottom-left (low/low) to top-right (high/high):
             // reverse the row order so the first palette row sits at the bottom.
             const srcIndex = (size - 1 - r) * size + c;
-            if (colors[srcIndex]) { cell.style.background = colors[srcIndex]; cell.dataset.color = colors[srcIndex]; }
+            if (colors[srcIndex]) { const cellColor = safeColor(colors[srcIndex]); if (cellColor) { cell.style.background = cellColor; cell.dataset.color = cellColor; } }
             matrix.appendChild(cell);
           }
         }
@@ -3310,7 +3348,7 @@ class ContourLegend extends ContourBase {
             } else {
               sw.className = "c-legend__swatch";
             }
-            if (it && it.color) { sw.style.background = it.color; sw.dataset.color = it.color; }
+            if (it && it.color) { const safe = safeColor(it.color); if (safe) { sw.style.background = safe; sw.dataset.color = safe; } }
             item.appendChild(sw);
             // graduated break label
             if (graduated && (it && it.break != null)) {
@@ -3399,7 +3437,7 @@ class ContourLegend extends ContourBase {
          nd.textContent = ndLabel;
          const glyph = document.createElement("span");
          glyph.className = "glyph";
-         glyph.style.background = ndColor;
+         glyph.style.background = safeColor(ndColor);
          glyph.dataset.color = ndColor;
          nd.prepend(glyph);
        } else {
@@ -3497,7 +3535,7 @@ class ContourLegend extends ContourBase {
        const ramp = this.getAttribute("ramp");
        if (ramp) {
          const r = this.ensure(".c-legend__ramp", () => { const el = document.createElement("div"); el.className = "c-legend__ramp"; return el; });
-         r.style.background = ramp;
+         r.style.background = safeColor(ramp);
          // ramp routing: equal-width segments with break labels
          const breaksAttr = this.getAttribute("breaks");
          if (breaksAttr) {
@@ -3817,6 +3855,27 @@ class ContourHeatmap extends ContourBase {
         if (count > 0) {
          let values = [];
          try { values = JSON.parse(this.getAttribute("values") || "[]"); } catch (e) { values = []; }
+         // Value → colour encoding (DC-2). The cells used to be painted
+         // `--color-surface-1` and nothing else, so nine cells carrying nine
+         // different values rendered as nine identical white boxes: the
+         // component's entire premise — magnitude shown as colour — was absent.
+         // Values are normalised to a sequential band (`--chart-seq-1..7`, the
+         // system's ordered ramp) and the cell's `--c` drives its background.
+         // Non-numeric and missing cells fall back to the empty surface, so a
+         // sparse grid still reads as "no data here" rather than as a value.
+         const nums = values.map((v) => {
+           const n = Number(v);
+           return Number.isFinite(n) ? n : null;
+         });
+         const present = nums.filter((n) => n !== null);
+         const dMin = present.length ? Math.min.apply(null, present) : 0;
+         const dMax = present.length ? Math.max.apply(null, present) : 0;
+         const dRange = dMax - dMin;
+         const bandFor = (n) => {
+           if (n === null) return 0;
+           if (dRange <= 0) return 4; // every value equal: one mid band
+           return Math.min(7, 1 + Math.floor(((n - dMin) / dRange) * 7));
+         };
          let row = null;
          let col = 0;
          const newRow = () => { row = document.createElement("div"); row.setAttribute("role", "row"); this.appendChild(row); col = 0; };
@@ -3827,6 +3886,11 @@ class ContourHeatmap extends ContourBase {
             cell.setAttribute("role", "gridcell");
             cell.setAttribute("tabindex", i === 0 ? "0" : "-1");
             cell.dataset.index = String(i);
+            const band = bandFor(nums[i]);
+            if (band) {
+              cell.style.setProperty("--c", "var(--chart-seq-" + band + ")");
+              cell.dataset.band = String(band);
+            }
             if (values[i] !== undefined) cell.setAttribute("title", String(values[i]));
             row.appendChild(cell);
             col++;

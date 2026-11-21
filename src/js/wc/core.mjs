@@ -204,6 +204,60 @@
   // Shared HTML sanitizer (B3-18): allowlist via DOMParser instead of a
   // blacklist regex, so single-quoted, unquoted and javascript: payloads
   // cannot slip through.
+  //
+  // Three bypasses were measured in R24 (INF-1/2/11/12) and closed here:
+  //
+  //   1. `java\tscript:`, `jav\nascript:` and a leading C0 control are not
+  //      stripped by `trim()` (which only removes leading whitespace) but the
+  //      URL parser removes tabs/newlines/CR *inside* the scheme before it
+  //      resolves, so the control arm executed while the plain arm did not.
+  //      The scheme test now runs against a control-stripped, percent-decoded
+  //      candidate — the same normalisation the URL parser applies.
+  //   2. SVG SMIL `<animate attributeName="href" values="javascript:…">`
+  //      survives an attribute walk (the value is on `values`, not `href`) and
+  //      executes once the animation runs. Animation elements that target a
+  //      URL-bearing attribute are dropped with their target attribute.
+  //   3. `<template>.content` is a separate document the walk never enters, so
+  //      the payload sat inert until a consumer cloned it. Templates are
+  //      walked too.
+  //
+  // `style` attributes are dropped outright: a `position:fixed` overlay is a
+  // UI-redress primitive, and no allowlist of declarations is worth the
+  // maintenance. Components that need colour take it through `safeColor`.
+  const SANITIZE_DROP = new Set(["script", "iframe", "object", "embed", "style", "link", "meta", "base", "form", "input", "button"]);
+  const SANITIZE_ANIMATE = new Set(["animate", "animatemotion", "animatetransform", "set", "discard"]);
+  const SANITIZE_URL_ATTRS = new Set(["href", "src", "xlink:href", "from", "to", "values", "by", "attributename"]);
+  /**
+   * Normalise a candidate URL the way the URL parser does before testing its
+   * scheme: strip ASCII tab/newline/CR anywhere, strip leading and trailing C0
+   * controls and spaces, then percent-decode. `javascript&colon;…` and
+   * `java\tscript:…` both collapse to `javascript:` here.
+   *
+   * @param {string} value raw attribute value
+   * @returns {string} the normalised candidate, lowercased
+   */
+  function normalizeUrlCandidate(value) {
+    let v = String(value == null ? "" : value);
+    v = v.replace(/[\t\n\r]/g, "");
+    // Leading C0 controls and spaces are what `trim()` misses and the URL
+    // parser drops; trailing ones are harmless but stripped for symmetry.
+    v = v.replace(/^[\u0000-\u0020]+/, "").replace(/[\u0000-\u0020]+$/, "");
+    try { v = decodeURIComponent(v); } catch (e) { /* malformed escape: test as-is */ }
+    return v.toLowerCase();
+  }
+  /**
+   * Whether a URL attribute value names a scheme the sanitizer refuses.
+   *
+   * @param {string} value raw attribute value
+   * @returns {boolean} true when the value must be removed
+   */
+  function isUnsafeUrl(value) {
+    const v = normalizeUrlCandidate(value);
+    // Strip any remaining embedded controls so `java\tscript:` cannot re-form
+    // after decoding, then test the scheme prefix.
+    const flat = v.replace(/[\u0000-\u001f\u007f]/g, "");
+    return flat.startsWith("javascript:") || flat.startsWith("vbscript:") || flat.startsWith("data:text/html") || flat.startsWith("data:image/svg+xml");
+  }
   /** Sanitize consumer-provided HTML using a DOM allowlist. */
   export function sanitizeHtml(input) {
     const str = String(input == null ? "" : input);
@@ -214,24 +268,32 @@
       return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
     const doc = new DOMParser().parseFromString(str, "text/html");
-    const drop = new Set(["script", "iframe", "object", "embed", "style", "link", "meta", "base", "form", "input", "button"]);
     const walk = (node) => {
+      // Snapshot: the loop mutates the child list (removals, template walks).
       const children = Array.from(node.childNodes);
       for (const c of children) {
-        if (c.nodeType === 1) {
-          const tag = c.tagName.toLowerCase();
-          if (drop.has(tag)) { c.remove(); continue; }
-          // Strip every on-* attribute and javascript: URLs.
-          for (const attr of Array.from(c.attributes)) {
-            const name = attr.name.toLowerCase();
-            if (name.startsWith("on")) { c.removeAttribute(attr.name); continue; }
-            const val = String(attr.value || "").trim().toLowerCase();
-            if ((name === "href" || name === "src" || name === "xlink:href") && (val.startsWith("javascript:") || val.startsWith("data:text/html"))) {
-              c.removeAttribute(attr.name);
-            }
-          }
-          walk(c);
+        if (c.nodeType !== 1) continue;
+        const tag = c.tagName.toLowerCase();
+        if (SANITIZE_DROP.has(tag)) { c.remove(); continue; }
+        // SMIL animation can rewrite a URL-bearing attribute after the walk,
+        // so the element goes before its target attribute is ever read.
+        if (SANITIZE_ANIMATE.has(tag)) {
+          const attrNames = Array.from(c.attributes).map((a) => a.name.toLowerCase());
+          const target = String(c.getAttribute("attributename") || "").toLowerCase();
+          const carriesUrl = attrNames.some((n) => SANITIZE_URL_ATTRS.has(n));
+          if (carriesUrl || SANITIZE_URL_ATTRS.has(target)) { c.remove(); continue; }
         }
+        for (const attr of Array.from(c.attributes)) {
+          const name = attr.name.toLowerCase();
+          if (name.startsWith("on")) { c.removeAttribute(attr.name); continue; }
+          if (name === "style") { c.removeAttribute(attr.name); continue; }
+          if (name === "srcdoc") { c.removeAttribute(attr.name); continue; }
+          if (SANITIZE_URL_ATTRS.has(name) && isUnsafeUrl(attr.value)) { c.removeAttribute(attr.name); }
+        }
+        // `<template>` keeps its markup in a separate document fragment, so
+        // the walk has to descend into `.content` explicitly.
+        if (tag === "template") { walk(c.content || c); continue; }
+        walk(c);
       }
     };
     walk(doc.body);
@@ -255,6 +317,22 @@
     if (/url\s*\(/i.test(raw) || /expression\s*\(/i.test(raw)) return "";
     if (/^#[0-9a-f]{3,8}$/i.test(raw)) return raw;
     if (/^(rgb|rgba|hsl|hsla|hwb|lab|lch|oklab|oklch|color)\(/i.test(raw)) return raw;
+    // Token-driven colours are the system's own vocabulary: `var(--color-…)`,
+    // `light-dark(…)` and `color-mix(…)` are all legitimate component values
+    // and were silently dropped at three ui.mjs sites (INF-13). They are safe
+    // here because the character screen above has already rejected `;`, `{}`,
+    // quotes and backslash, so no declaration can be broken out of and no
+    // `url()` can hide inside; the balanced-paren check below rejects a
+    // truncated function, which is the only other way to smuggle one.
+    if (/^(var|light-dark|color-mix)\(/i.test(raw)) {
+      let depth = 0;
+      for (let i = 0; i < raw.length; i++) {
+        const ch = raw[i];
+        if (ch === "(") depth++;
+        else if (ch === ")") { depth--; if (depth < 0) return ""; }
+      }
+      return depth === 0 ? raw : "";
+    }
     if (/^[a-z]+$/i.test(raw)) return raw;
     return "";
   }
