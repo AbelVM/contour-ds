@@ -5,12 +5,12 @@
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
     "blocks": 246,
-    "elements": 912,
+    "elements": 920,
     "variants": 119,
-    "states": 336,
-    "tokens": 2694,
+    "states": 343,
+    "tokens": 2674,
     "vars": 16,
-    "inputs": 20,
+    "inputs": 22,
     "tokensIndexed": 199
   },
   "blocks": [
@@ -1020,7 +1020,7 @@
       "sheets": [
         "components-data-widgets.css"
       ],
-      "rules": 8,
+      "rules": 11,
       "elements": [
         "c-bivariate-legend__axis",
         "c-bivariate-legend__axis--x",
@@ -1031,7 +1031,10 @@
         "c-bivariate-legend__swatch"
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        ":focus-visible",
+        "[data-selected]"
+      ],
       "attributes": [],
       "booleanAttributes": [],
       "slots": [
@@ -1043,7 +1046,9 @@
       ],
       "tokens": [
         "--color-border",
+        "--color-focus-ring",
         "--color-text-muted",
+        "--color-text-strong",
         "--density",
         "--font-mono",
         "--radius-xs",
@@ -1826,7 +1831,7 @@
       "sheets": [
         "components-docs.css"
       ],
-      "rules": 16,
+      "rules": 23,
       "elements": [
         "c-changelog__body",
         "c-changelog__date",
@@ -1959,7 +1964,8 @@
         "brush-end",
         "note",
         "bucket-count",
-        "limit-values"
+        "limit-values",
+        "title"
       ],
       "booleanAttributes": [
         "brush",
@@ -2266,9 +2272,10 @@
       "name": "c-cluster",
       "maturity": "primitive",
       "sheets": [
+        "components-data-dashboard.css",
         "components-misc.css"
       ],
-      "rules": 1,
+      "rules": 2,
       "elements": [],
       "variants": [],
       "states": [],
@@ -3093,7 +3100,8 @@
       "attributes": [
         "values",
         "levels",
-        "label"
+        "label",
+        "empty"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -3423,14 +3431,12 @@
       "sheets": [
         "components-data-widgets.css"
       ],
-      "rules": 35,
+      "rules": 3,
       "elements": [
         "c-data-export__btn"
       ],
       "variants": [],
-      "states": [
-        ":hover"
-      ],
+      "states": [],
       "attributes": [
         "data",
         "format",
@@ -3441,34 +3447,8 @@
       "slots": [],
       "parts": [],
       "tokens": [
-        "--color-accent",
-        "--color-border",
-        "--color-border-subtle",
-        "--color-success-soft",
-        "--color-success-text",
-        "--color-surface-1",
-        "--color-surface-2",
-        "--color-text",
-        "--color-text-muted",
-        "--color-text-strong",
-        "--color-warning-soft",
-        "--color-warning-text",
         "--density",
-        "--dur-fast",
-        "--ease-standard",
-        "--radius-lg",
-        "--radius-md",
-        "--radius-pill",
-        "--radius-sm",
-        "--shadow-md",
-        "--shadow-xl",
-        "--space-2xs",
-        "--space-md",
-        "--space-sm",
-        "--space-xs",
-        "--type-sm",
-        "--type-xs",
-        "--weight-semibold"
+        "--space-xs"
       ],
       "vars": [],
       "inputs": [],
@@ -4135,6 +4115,7 @@
       "attributes": [
         "items",
         "title",
+        "current",
         "loading",
         "error",
         "retry",
@@ -4260,18 +4241,22 @@
         "components-data-charts.css",
         "components-data-dashboard.css"
       ],
-      "rules": 10,
+      "rules": 13,
       "elements": [
         "c-donut__center",
         "c-donut__item",
         "c-donut__list",
         "c-donut__note",
         "c-donut__ring",
+        "c-donut__slice",
         "c-donut__swatch",
         "c-donut__value"
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        ":focus-visible",
+        ":hover"
+      ],
       "attributes": [
         "value",
         "values",
@@ -4303,8 +4288,11 @@
         "list"
       ],
       "tokens": [
+        "--chart-1",
         "--color-text-subtle",
         "--density",
+        "--dur-fast",
+        "--ease-standard",
         "--font-display",
         "--radius-xs",
         "--space-2xs",
@@ -4319,7 +4307,10 @@
       "vars": [
         "--donut-stroke-width"
       ],
-      "inputs": [],
+      "inputs": [
+        "--c",
+        "--color-surface-0"
+      ],
       "renderedIn": {
         "guide": true,
         "templates": []
@@ -4841,7 +4832,7 @@
         "components-misc.css",
         "utilities.css"
       ],
-      "rules": 3,
+      "rules": 4,
       "elements": [],
       "variants": [],
       "states": [],
@@ -5011,8 +5002,9 @@
       "sheets": [
         "components-data-widgets.css"
       ],
-      "rules": 8,
+      "rules": 10,
       "elements": [
+        "c-feature-inspector__action",
         "c-feature-inspector__actions",
         "c-feature-inspector__body",
         "c-feature-inspector__field",
@@ -5022,7 +5014,9 @@
         "c-feature-inspector__value"
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        ":not([open])"
+      ],
       "attributes": [
         "title",
         "open",
@@ -5805,10 +5799,8 @@
       "slots": [],
       "parts": [],
       "tokens": [
-        "--color-border",
         "--color-border-subtle",
         "--color-surface-2",
-        "--color-text",
         "--color-text-muted",
         "--density",
         "--radius-sm",
@@ -5816,9 +5808,7 @@
         "--space-xs"
       ],
       "vars": [],
-      "inputs": [
-        "--color-surface-0"
-      ],
+      "inputs": [],
       "renderedIn": {
         "guide": true,
         "templates": []
@@ -5961,7 +5951,9 @@
         "--z-tooltip"
       ],
       "vars": [],
-      "inputs": [],
+      "inputs": [
+        "--c"
+      ],
       "renderedIn": {
         "guide": true,
         "templates": []
@@ -6489,7 +6481,7 @@
         "components-data-dashboard.css",
         "utilities.css"
       ],
-      "rules": 22,
+      "rules": 23,
       "elements": [
         "c-kpi__empty",
         "c-kpi__error",
@@ -7840,7 +7832,7 @@
         "components-misc.css",
         "utilities.css"
       ],
-      "rules": 16,
+      "rules": 19,
       "elements": [
         "c-notification-center__archive",
         "c-notification-center__badge",
@@ -7856,7 +7848,8 @@
       ],
       "variants": [],
       "states": [
-        ".is-read"
+        ".is-read",
+        ":not(.is-read)"
       ],
       "attributes": [
         "count",
@@ -8285,7 +8278,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "filter",
+        "aggregate"
       ],
       "booleanAttributes": [],
       "slots": [],
@@ -8405,7 +8400,8 @@
         ":active"
       ],
       "attributes": [
-        "disabled"
+        "disabled",
+        "label"
       ],
       "booleanAttributes": [
         "disabled"
@@ -8639,12 +8635,13 @@
       "sheets": [
         "components-data-widgets.css"
       ],
-      "rules": 11,
+      "rules": 12,
       "elements": [
         "c-provenance__confidence",
         "c-provenance__confidence--high",
         "c-provenance__confidence--low",
         "c-provenance__confidence--medium",
+        "c-provenance__confidence--unknown",
         "c-provenance__coverage",
         "c-provenance__methodology",
         "c-provenance__resolution",
@@ -8667,6 +8664,7 @@
       "tokens": [
         "--color-success-soft",
         "--color-success-text",
+        "--color-surface-2",
         "--color-text",
         "--color-text-muted",
         "--color-warning-soft",
@@ -8776,14 +8774,19 @@
       "sheets": [
         "components-misc.css"
       ],
-      "rules": 11,
+      "rules": 16,
       "elements": [
         "c-query-builder__add",
+        "c-query-builder__add-group",
         "c-query-builder__connector",
+        "c-query-builder__connector__op",
         "c-query-builder__field",
         "c-query-builder__group",
+        "c-query-builder__group-head",
         "c-query-builder__group-label",
+        "c-query-builder__group-remove",
         "c-query-builder__list",
+        "c-query-builder__move",
         "c-query-builder__op",
         "c-query-builder__remove",
         "c-query-builder__row",
@@ -9117,7 +9120,8 @@
         "timeout",
         "skeleton",
         "format",
-        "locale"
+        "locale",
+        "unit"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -10636,7 +10640,7 @@
         "components-data-widgets.css",
         "components-misc.css"
       ],
-      "rules": 11,
+      "rules": 13,
       "elements": [
         "c-spatial-filter__clear-all",
         "c-spatial-filter__modes",
@@ -10648,6 +10652,8 @@
         "c-spatial-filter--active"
       ],
       "states": [
+        ":focus-visible",
+        ":focus-within",
         ":hover"
       ],
       "attributes": [
@@ -10672,6 +10678,9 @@
       "tokens": [
         "--color-accent",
         "--color-border",
+        "--color-focus-halo",
+        "--color-focus-ring",
+        "--color-primary",
         "--color-surface-1",
         "--color-surface-2",
         "--color-text",
@@ -11668,6 +11677,7 @@
       ],
       "attributes": [
         "tabs",
+        "items",
         "autoplay",
         "pause",
         "empty",
@@ -12028,7 +12038,6 @@
         "--brand-800",
         "--brand-hue",
         "--color-text",
-        "--density",
         "--radius-scale",
         "--type-sm",
         "--weight-semibold"
@@ -12687,7 +12696,7 @@
         "components-misc.css",
         "utilities.css"
       ],
-      "rules": 18,
+      "rules": 19,
       "elements": [
         "c-tree__children",
         "c-tree__empty",
@@ -13106,6 +13115,7 @@
     ],
     "--chart-1": [
       "c-chart",
+      "c-donut",
       "c-legend"
     ],
     "--chart-2": [
@@ -13248,7 +13258,6 @@
       "c-btn",
       "c-callout",
       "c-chip",
-      "c-data-export",
       "c-dot",
       "c-icon-badge",
       "c-meter",
@@ -13310,7 +13319,6 @@
       "c-contour-plot",
       "c-coordinate",
       "c-dash-toolbar",
-      "c-data-export",
       "c-datamark",
       "c-date-picker",
       "c-diff",
@@ -13334,7 +13342,6 @@
       "c-flow-map",
       "c-footer",
       "c-gauge",
-      "c-geocoder",
       "c-heatmap",
       "c-hover-card",
       "c-install",
@@ -13421,7 +13428,6 @@
       "c-code-tabs",
       "c-command",
       "c-compare",
-      "c-data-export",
       "c-data-grid",
       "c-disclosure",
       "c-drawer",
@@ -13571,9 +13577,11 @@
       "c-input",
       "c-range",
       "c-select",
+      "c-spatial-filter",
       "c-textarea"
     ],
     "--color-focus-ring": [
+      "c-bivariate-legend",
       "c-check",
       "c-command",
       "c-drag-handle",
@@ -13585,6 +13593,7 @@
       "c-scheme-toggle",
       "c-segmented",
       "c-select",
+      "c-spatial-filter",
       "c-switch",
       "c-tabs",
       "c-textarea",
@@ -13688,6 +13697,7 @@
       "c-showcase",
       "c-skip-link",
       "c-sparkline",
+      "c-spatial-filter",
       "c-spinner",
       "c-split-view",
       "c-stepper",
@@ -13808,7 +13818,6 @@
       "c-badge",
       "c-callout",
       "c-compare",
-      "c-data-export",
       "c-pill",
       "c-provenance"
     ],
@@ -13818,7 +13827,6 @@
       "c-btn",
       "c-callout",
       "c-compare",
-      "c-data-export",
       "c-delta",
       "c-diff",
       "c-do-dont",
@@ -13854,7 +13862,6 @@
       "c-coordinate",
       "c-cta",
       "c-dash-toolbar",
-      "c-data-export",
       "c-date-picker",
       "c-dialog",
       "c-divider",
@@ -13938,7 +13945,6 @@
       "c-card",
       "c-combobox",
       "c-command",
-      "c-data-export",
       "c-datamark",
       "c-docs-nav",
       "c-drawer",
@@ -13962,6 +13968,7 @@
       "c-panel",
       "c-pill",
       "c-pivot",
+      "c-provenance",
       "c-recipe",
       "c-resizable",
       "c-saved-view",
@@ -14026,7 +14033,6 @@
       "c-compare",
       "c-comparison",
       "c-coordinate",
-      "c-data-export",
       "c-dialog",
       "c-dot",
       "c-drag-handle",
@@ -14037,7 +14043,6 @@
       "c-filter-pill",
       "c-flow-map",
       "c-form",
-      "c-geocoder",
       "c-heatmap",
       "c-hexbin",
       "c-hover-card",
@@ -14105,7 +14110,6 @@
       "c-compass",
       "c-coordinate",
       "c-cta",
-      "c-data-export",
       "c-date-picker",
       "c-date-range",
       "c-delta",
@@ -14195,6 +14199,7 @@
       "c-activity-feed",
       "c-affordance",
       "c-alert",
+      "c-bivariate-legend",
       "c-brand",
       "c-breadcrumb",
       "c-btn",
@@ -14205,7 +14210,6 @@
       "c-compare",
       "c-cta",
       "c-dash-toolbar",
-      "c-data-export",
       "c-dialog",
       "c-disclosure",
       "c-docs-nav",
@@ -14378,7 +14382,6 @@
       "c-alert",
       "c-badge",
       "c-callout",
-      "c-data-export",
       "c-icon-badge",
       "c-pill",
       "c-provenance",
@@ -14388,7 +14391,6 @@
       "c-alert",
       "c-badge",
       "c-callout",
-      "c-data-export",
       "c-dot",
       "c-pill",
       "c-provenance",
@@ -14592,7 +14594,6 @@
       "c-tags-input",
       "c-testimonial",
       "c-textarea",
-      "c-theme-scope",
       "c-threshold",
       "c-time-picker",
       "c-time-range",
@@ -14644,10 +14645,10 @@
       "c-check",
       "c-chip",
       "c-code-tabs",
-      "c-data-export",
       "c-dialog",
       "c-disclosure",
       "c-docs-nav",
+      "c-donut",
       "c-faq",
       "c-filter-bar",
       "c-filter-pill",
@@ -14727,10 +14728,10 @@
       "c-chip",
       "c-code-tabs",
       "c-command",
-      "c-data-export",
       "c-dialog",
       "c-disclosure",
       "c-docs-nav",
+      "c-donut",
       "c-drawer",
       "c-faq",
       "c-filter-bar",
@@ -14974,7 +14975,6 @@
       "c-code",
       "c-code-tabs",
       "c-dash-toolbar",
-      "c-data-export",
       "c-drawer",
       "c-empty",
       "c-feature-inspector",
@@ -15000,7 +15000,6 @@
       "c-comparison",
       "c-context-menu",
       "c-contour-plot",
-      "c-data-export",
       "c-date-picker",
       "c-diff",
       "c-do-dont",
@@ -15051,7 +15050,6 @@
       "c-category",
       "c-chip",
       "c-container",
-      "c-data-export",
       "c-docs-shell",
       "c-filter-bar",
       "c-filter-pill",
@@ -15091,7 +15089,6 @@
       "c-command",
       "c-comparison",
       "c-coordinate",
-      "c-data-export",
       "c-date-picker",
       "c-docs-nav",
       "c-error-boundary",
@@ -15197,7 +15194,6 @@
     "--shadow-md": [
       "c-command-palette",
       "c-context-menu",
-      "c-data-export",
       "c-date-picker",
       "c-elevation",
       "c-hover-card",
@@ -15218,7 +15214,6 @@
     ],
     "--shadow-xl": [
       "c-command",
-      "c-data-export",
       "c-dialog",
       "c-drawer",
       "c-feature-inspector"
@@ -15256,7 +15251,6 @@
       "c-container",
       "c-context-menu",
       "c-coordinate",
-      "c-data-export",
       "c-data-grid",
       "c-date-picker",
       "c-date-range",
@@ -15396,7 +15390,6 @@
       "c-dash-kpi-row",
       "c-dash-shell",
       "c-dash-toolbar",
-      "c-data-export",
       "c-do-dont",
       "c-docs-nav",
       "c-docs-shell",
@@ -15465,7 +15458,6 @@
       "c-compare",
       "c-comparison",
       "c-dash-toolbar",
-      "c-data-export",
       "c-dialog",
       "c-disclosure",
       "c-divider",
@@ -15805,7 +15797,6 @@
       "c-command-palette",
       "c-compare",
       "c-contour-plot",
-      "c-data-export",
       "c-date-picker",
       "c-dialog",
       "c-disclosure",
@@ -15890,7 +15881,6 @@
       "c-compare",
       "c-comparison",
       "c-coordinate",
-      "c-data-export",
       "c-date-picker",
       "c-date-range",
       "c-delta",
@@ -16018,7 +16008,6 @@
       "c-command-palette",
       "c-compare",
       "c-dash-toolbar",
-      "c-data-export",
       "c-date-picker",
       "c-dialog",
       "c-disclosure",

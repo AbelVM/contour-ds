@@ -70,8 +70,9 @@ const gates = [
   ["check-visual", "node", ["tools/check-visual.mjs", "--verify"]],
   ["check-storybook-stale", "node", ["tools/check-storybook-stale.mjs"]],
   ["contrast-cross-browser", "node", ["tools/audit/contrast-and-aria-cross-browser.mjs"]],
-  ["check-api-contracts", "node", ["tools/check-api-contracts.mjs"]],
-];
+   ["check-api-contracts", "node", ["tools/check-api-contracts.mjs"]],
+   ["check-api-compat", "node", ["tools/check-api-compat.mjs"]],
+ ];
 
 // Gates that write to a path another gate reads. They run alone, before the
 // pool, so no reader ever sees a half-written file. Today that is exactly one

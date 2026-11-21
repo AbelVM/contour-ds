@@ -128,6 +128,14 @@ jobs:
       - name: Check deliberately absent components stay absent
         run: node tools/check-absent-components.mjs
 
+      # The API compatibility gate: fails when the component contract has
+      # breaking changes against the committed baseline. R23's Batch B
+      # migrations (c-data-export -> c-btn, c-geocoder -> c-input) and the
+      # R24-150 token-scope fix (c-theme-scope --density -> :root) were
+      # triaged and the baseline regenerated; this step keeps it honest.
+      - name: Check API compatibility against baseline
+        run: node tools/check-api-compat.mjs
+
       # --node-only leaves out the nine gates that import tools/audit/lib/browser.mjs.
       # That module exits 1 at import time when it cannot resolve a driver, and this
       # job installs no browser, so the full sweep would report nine import failures
