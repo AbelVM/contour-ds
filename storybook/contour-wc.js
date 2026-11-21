@@ -17064,6 +17064,7 @@ class ContourToolbar extends ContourBase {
             btn.setAttribute("aria-haspopup", "menu");
             btn.setAttribute("aria-expanded", "false");
             btn.textContent = "…";
+            btn.setAttribute("aria-label", "More options");
             wrap.appendChild(btn);
             const menu = document.createElement("div");
             menu.className = "c-toolbar__overflow-menu";
@@ -21193,6 +21194,7 @@ class ContourTagsInput extends ContourBase {
         rm.className = "c-tags-input__remove";
         rm.type = "button";
         rm.textContent = "×";
+        rm.setAttribute("aria-label", "Remove " + t);
         rm.dataset.value = t;
         chip.appendChild(rm);
         this.insertBefore(chip, input);

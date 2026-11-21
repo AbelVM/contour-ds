@@ -7927,6 +7927,7 @@ class ContourTagsInput extends ContourBase {
         rm.className = "c-tags-input__remove";
         rm.type = "button";
         rm.textContent = "×";
+        rm.setAttribute("aria-label", "Remove " + t);
         rm.dataset.value = t;
         chip.appendChild(rm);
         this.insertBefore(chip, input);

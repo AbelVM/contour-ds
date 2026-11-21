@@ -5721,6 +5721,7 @@ class ContourToolbar extends ContourBase {
             btn.setAttribute("aria-haspopup", "menu");
             btn.setAttribute("aria-expanded", "false");
             btn.textContent = "…";
+            btn.setAttribute("aria-label", "More options");
             wrap.appendChild(btn);
             const menu = document.createElement("div");
             menu.className = "c-toolbar__overflow-menu";
