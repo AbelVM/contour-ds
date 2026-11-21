@@ -135,17 +135,68 @@ class ContourKpi extends ContourBase {
       // remove orphaned foot container when no children remain
       const foot = this.querySelector(".c-kpi__foot");
       if (foot && !foot.querySelector(".c-delta, .c-kpi__note, .c-kpi__threshold-badge")) foot.remove();
-      // sparkline canvas. A boolean flag is presence, but `sparkline="0"` and
+      // Sparkline. A boolean flag is presence, but `sparkline="0"` and
       // `sparkline="false"` are non-empty strings — a consumer who writes the
       // value out from a template means "off", so honour it (F-FC11).
+      //
+      // The attribute carries the series (`sparkline="[1,4,2,8]"`), not just a
+      // flag: the canvas used to be created and never drawn to, so the
+      // attribute was a stub that shipped an empty box (DW-6). The series is
+      // drawn with the same geometry `contour-sparkline` uses, scaled into the
+      // canvas' own box.
       const spark = this.getAttribute("sparkline");
       const sparkOn = spark !== null && spark !== "" && spark !== "0" && spark.toLowerCase() !== "false";
+      const oldCanvas = this.querySelector(".c-kpi__sparkline-canvas");
+      if (oldCanvas) oldCanvas.remove();
       if (sparkOn) {
-        let canvas = this.querySelector(".c-kpi__sparkline-canvas");
-        if (!canvas) { canvas = document.createElement("canvas"); canvas.className = "c-kpi__sparkline-canvas"; canvas.setAttribute("part", "sparkline-canvas"); this.appendChild(canvas); }
-      } else {
-        const c = this.querySelector(".c-kpi__sparkline-canvas");
-        if (c) c.remove();
+        let series = null;
+        try { series = JSON.parse(spark); } catch (e) { series = null; }
+        if (!Array.isArray(series)) series = null;
+        const nums = (series || []).map((v) => Number(v)).filter((n) => Number.isFinite(n));
+        if (nums.length > 1) {
+          const canvas = document.createElement("canvas");
+          canvas.className = "c-kpi__sparkline-canvas";
+          canvas.setAttribute("part", "sparkline-canvas");
+          canvas.setAttribute("aria-hidden", "true");
+          this.appendChild(canvas);
+          this._sparkSeries = nums;
+          // Draw after layout: the canvas has no box until it is in the
+          // document, and a 0-width canvas silently draws nothing.
+          const draw = () => {
+            if (!canvas.isConnected) return;
+            const w = canvas.clientWidth;
+            const h = canvas.clientHeight;
+            if (!w || !h) return;
+            const dpr = (typeof window !== "undefined" && window.devicePixelRatio) || 1;
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(h * dpr);
+            const ctx = canvas.getContext && canvas.getContext("2d");
+            if (!ctx) return;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, w, h);
+            const lo = Math.min.apply(null, nums);
+            const hi = Math.max.apply(null, nums);
+            const range = (hi - lo) || 1;
+            const pad = 2;
+            const x = (i) => (i / (nums.length - 1)) * (w - pad * 2) + pad;
+            const y = (v) => h - pad - ((v - lo) / range) * (h - pad * 2);
+            const stroke = getComputedStyle(this).getPropertyValue("--chart-1").trim() || "#666";
+            ctx.beginPath();
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = stroke;
+            nums.forEach((v, i) => { const px = x(i), py = y(v); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
+            ctx.stroke();
+          };
+          // First draw on the next frame so the box has been laid out; a
+          // ResizeObserver keeps it correct when the host is resized.
+          if (typeof requestAnimationFrame === "function") requestAnimationFrame(draw);
+          else draw();
+          if (typeof ResizeObserver !== "undefined" && !this._sparkRO) {
+            this._sparkRO = new ResizeObserver(() => draw());
+            onDispose(this, () => { if (this._sparkRO) { this._sparkRO.disconnect(); this._sparkRO = null; } });
+          }
+          if (this._sparkRO) this._sparkRO.observe(canvas);
+        }
       }
       if (!value && !label) {
         renderEmpty(this, "kpi");
@@ -2786,8 +2837,12 @@ class ContourPivot extends ContourBase {
       this.addEventListener("input", (e) => {
         const fi = e.target && e.target.closest ? e.target.closest(".c-pivot__filter") : null;
         if (fi && this.contains(fi)) {
+          // setAttribute alone re-renders: `filter` is in `observed`, and the
+          // base class preserves focus across the rebuild. The extra direct
+          // this.render() that used to sit here ran a SECOND render outside
+          // that preservation path, which rebuilt the toolbar again and left
+          // document.activeElement on <body> after the first keystroke (DW-3).
           this.setAttribute("filter", fi.value);
-          this.render();
           this.dispatchEvent(new CustomEvent("contour:filter", { bubbles: true, composed: true, detail: { query: fi.value } }));
           this.dispatchEvent(new CustomEvent("contour:filter-change", { bubbles: true, composed: true, detail: { source: "pivot", filter: { filter: fi.value } } }));
         }
@@ -2795,8 +2850,8 @@ class ContourPivot extends ContourBase {
       this.addEventListener("change", (e) => {
         const as = e.target && e.target.closest ? e.target.closest(".c-pivot__aggregate") : null;
         if (as && this.contains(as)) {
+          // Same reason as the filter input: the attribute write re-renders.
           this.setAttribute("aggregate", as.value);
-          this.render();
           this.dispatchEvent(new CustomEvent("contour:aggregate", { bubbles: true, composed: true, detail: { aggregate: as.value } }));
         }
       });
@@ -4502,6 +4557,14 @@ class ContourQueryBuilder extends ContourBase {
       const val = document.createElement("input");
       val.className = "c-input c-query-builder__value";
       val.type = "text";
+      // The value attribute is the identity the base class restores from. A
+      // QB row has no `name`/`id`, so without it the control is matched by
+      // index among focusables — and after a structural edit (add / move /
+      // remove) the indexes shift, so the base class wrote row 0's typed value
+      // onto whichever row now occupied index 0. The DOM then showed the same
+      // value in two rows while the model held it in one (DW-4). Writing the
+      // attribute makes the control keyed by its own value instead.
+      val.setAttribute("value", rule.value || "");
       val.value = rule.value || "";
       val.setAttribute("aria-label", "Value " + (i + 1));
       // Reordering (WC5-75). Buttons, not drag handles: a drag handle is a
