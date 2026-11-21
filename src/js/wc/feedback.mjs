@@ -621,6 +621,10 @@ class ContourDrawer extends ContourBase {
         if (t) { t.textContent = title; if (!t.id) t.id = contourId("contour-drawer-title"); this.setAttribute("aria-labelledby", t.id); }
         if (head.parentNode !== this) this.prepend(head);
       } else if (head) {
+        // The generated head is going away, so a label that points at its
+        // title would dangle. Drop it only when it names the title we remove.
+        const t = head.querySelector(".c-drawer__title");
+        if (t && t.id && this.getAttribute("aria-labelledby") === t.id) this.removeAttribute("aria-labelledby");
         head.remove();
       }
       // Open state is the `open` attribute (written, never observed, so it
@@ -737,6 +741,10 @@ class ContourSheet extends ContourBase {
         if (t) { t.textContent = title; if (!t.id) t.id = contourId("contour-sheet-title"); this.setAttribute("aria-labelledby", t.id); }
         if (head.parentNode !== this) this.prepend(head);
       } else if (head) {
+        // The generated head is going away, so a label that points at its
+        // title would dangle. Drop it only when it names the title we remove.
+        const t = head.querySelector(".c-sheet__title");
+        if (t && t.id && this.getAttribute("aria-labelledby") === t.id) this.removeAttribute("aria-labelledby");
         head.remove();
       }
       // Open state is the `open` attribute (written, never observed, so it
