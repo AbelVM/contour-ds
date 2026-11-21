@@ -1508,7 +1508,7 @@ class ContourFilterBar extends ContourBase {
           it.classList.toggle("c-command__item--active", i === cursor);
           it.setAttribute("aria-selected", String(i === cursor));
           if (i === cursor) {
-            if (!it.id) it.id = "contour-command-option-" + i;
+            if (!it.id) it.id = contourId("contour-command-option");
             const inp = input();
             if (inp) inp.setAttribute("aria-activedescendant", it.id);
           }

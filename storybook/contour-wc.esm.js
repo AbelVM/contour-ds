@@ -10652,7 +10652,7 @@ class ContourDrawer extends ContourBase {
           head.appendChild(closeBtn);
         }
         const t = head.querySelector(".c-drawer__title");
-        if (t) { t.textContent = title; if (!t.id) t.id = "contour-drawer-title-" + (this._drawerTitleId = (this._drawerTitleId || 0) + 1); this.setAttribute("aria-labelledby", t.id); }
+        if (t) { t.textContent = title; if (!t.id) t.id = contourId("contour-drawer-title"); this.setAttribute("aria-labelledby", t.id); }
         if (head.parentNode !== this) this.prepend(head);
       } else if (head) {
         head.remove();
@@ -10768,7 +10768,7 @@ class ContourSheet extends ContourBase {
           head.appendChild(closeBtn);
         }
         const t = head.querySelector(".c-sheet__title");
-        if (t) { t.textContent = title; if (!t.id) t.id = "contour-sheet-title-" + (this._sheetTitleId = (this._sheetTitleId || 0) + 1); this.setAttribute("aria-labelledby", t.id); }
+        if (t) { t.textContent = title; if (!t.id) t.id = contourId("contour-sheet-title"); this.setAttribute("aria-labelledby", t.id); }
         if (head.parentNode !== this) this.prepend(head);
       } else if (head) {
         head.remove();
@@ -16811,7 +16811,7 @@ class ContourFilterBar extends ContourBase {
           it.classList.toggle("c-command__item--active", i === cursor);
           it.setAttribute("aria-selected", String(i === cursor));
           if (i === cursor) {
-            if (!it.id) it.id = "contour-command-option-" + i;
+            if (!it.id) it.id = contourId("contour-command-option");
             const inp = input();
             if (inp) inp.setAttribute("aria-activedescendant", it.id);
           }
