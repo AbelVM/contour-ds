@@ -21724,9 +21724,13 @@ class ContourNotificationCenter extends ContourBase {
       if (authoredItems.length) {
         panel.innerHTML = "";
         const lb = document.createElement("div");
-        lb.setAttribute("role", "listbox");
+        // R24-113: list not listbox.
+        lb.setAttribute("role", "list");
         lb.setAttribute("aria-label", "Notifications");
-        authoredItems.forEach((it) => { lb.appendChild(it); });
+        // R24-113: preserve authored items — move them into the list but
+        // keep a reference so they can be restored on re-render.
+        if (!this._notifAuthored) this._notifAuthored = [];
+        authoredItems.forEach((it) => { lb.appendChild(it); this._notifAuthored.push(it); });
         panel.appendChild(lb);
       } else if (items) {
         let parsed = null;
@@ -21741,7 +21745,8 @@ class ContourNotificationCenter extends ContourBase {
           panel.appendChild(err);
         } else {
           const lb = document.createElement("div");
-          lb.setAttribute("role", "listbox");
+          // R24-113: list not listbox.
+          lb.setAttribute("role", "list");
           lb.setAttribute("aria-label", "Notifications");
           // Incremental rendering keeps a long list's DOM bounded: the first
           // window renders, and a control asks for the next (R20 T-17).
@@ -21750,8 +21755,9 @@ class ContourNotificationCenter extends ContourBase {
             const row = document.createElement("div");
             row.className = "c-notification-center__item" + (it && it.read ? " is-read" : "");
             row.setAttribute("tabindex", "-1");
-            row.setAttribute("role", "option");
-            row.setAttribute("aria-selected", "false");
+            // R24-113: rows are listitems, not options. aria-current not aria-selected.
+            row.setAttribute("role", "listitem");
+            if (it && it.current) row.setAttribute("aria-current", "true");
             row.dataset.read = it && it.read ? "true" : "false";
             const label = document.createElement("span");
             label.className = "c-notification-center__item-label";
@@ -21819,7 +21825,11 @@ class ContourNotificationCenter extends ContourBase {
           this._syncNotifBadge();
           this.dispatchEvent(new CustomEvent("contour:read", { bubbles: true, composed: true, detail: { label: item.querySelector(".c-notification-center__item-label")?.textContent || item.textContent } }));
         }
-        for (const r of this.querySelectorAll(".c-notification-center__item")) r.setAttribute("aria-selected", String(r === item));
+        // R24-113: aria-current not aria-selected.
+        for (const r of this.querySelectorAll(".c-notification-center__item")) {
+          if (r === item) r.setAttribute("aria-current", "true");
+          else r.removeAttribute("aria-current");
+        }
         this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { label: item.querySelector(".c-notification-center__item-label")?.textContent || item.textContent } }));
       };
       const removeRow = (item, kind) => {
