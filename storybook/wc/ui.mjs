@@ -2370,6 +2370,13 @@ class ContourDatePicker extends ContourBase {
       this.addEventListener("click", (e) => {
         const btn = e.target && e.target.closest ? e.target.closest(".c-date-picker__calendar-toggle") : null;
         if (btn && this.contains(btn)) { e.preventDefault(); toggle(); }
+        // R24-52: outside-click closes the calendar.
+        const cal = this.querySelector(".c-date-picker__calendar");
+        if (cal && !cal.hasAttribute("hidden") && !cal.contains(e.target) && !btn) {
+          cal.setAttribute("hidden", "");
+          const toggleBtn = this.querySelector(".c-date-picker__calendar-toggle");
+          if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
+        }
       });
       // Grid keyboard: one tab stop enters the month, arrows move between days,
       // Home/End reach the ends of the month and PageUp/PageDown change month.
@@ -2377,6 +2384,14 @@ class ContourDatePicker extends ContourBase {
       this.addEventListener("keydown", (e) => {
         const cal = this.querySelector(".c-date-picker__calendar");
         if (!cal || cal.hasAttribute("hidden")) return;
+        // R24-52: Escape closes the calendar and returns focus to the toggle.
+        if (e.key === "Escape") {
+          e.preventDefault();
+          cal.setAttribute("hidden", "");
+          const btn = this.querySelector(".c-date-picker__calendar-toggle");
+          if (btn) { btn.setAttribute("aria-expanded", "false"); btn.focus(); }
+          return;
+        }
         const cells = Array.from(cal.querySelectorAll('[role="gridcell"]:not([aria-hidden="true"])'));
         const i = cells.indexOf(document.activeElement);
         if (i < 0) return;
