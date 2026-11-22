@@ -4481,28 +4481,56 @@ class ContourTooltip extends ContourBase {
         }
       }
       const delayMs = (this.delay && this.delay > 0) ? this.delay : 0;
-      let showTimer = null;
-      const hasPopover = typeof this.showPopover === "function";
-      const show = () => {
-        if (showTimer) clearTimeout(showTimer);
-        if (delayMs > 0) showTimer = setTimeout(() => {
-          if (hasPopover) { try { this.showPopover(); } catch (e) {} }
-          else this.classList.add("is-open");
-          try { requestAnimationFrame(flipIfNeeded); } catch (e) { flipIfNeeded(); }
-        }, delayMs);
-        else {
-          if (hasPopover) { try { this.showPopover(); } catch (e) {} }
-          else this.classList.add("is-open");
-          try { requestAnimationFrame(flipIfNeeded); } catch (e) { flipIfNeeded(); }
+      // R24-07: explicit CSS anchor positioning (like map-popup) so the
+      // tooltip anchors to its trigger instead of rendering at (0,0).
+      const tipAnchorSel = this.getAttribute("anchor");
+      let anchorEl = null;
+      if (tipAnchorSel) {
+        anchorEl = tipAnchorSel.startsWith("#") ? document.getElementById(tipAnchorSel.slice(1)) : document.querySelector(tipAnchorSel);
+      }
+      const anchorName = "--tooltip-" + (this.id || (this.id = contourId("tip")));
+      const applyAnchor = () => {
+        if (anchorEl) {
+          anchorEl.style.setProperty("anchor-name", anchorName);
+          this.style.setProperty("position-anchor", anchorName);
+          this.style.setProperty("position-area", "top");
+          this.style.setProperty("margin", "0");
         }
       };
-      const hide = () => {
-        if (showTimer) { clearTimeout(showTimer); showTimer = null; }
+      applyAnchor();
+      // R24-07: hoverable grace period (WC 1.4.13). The tooltip stays open
+      // while the pointer moves from the trigger toward the tooltip.
+      const hasPopover = typeof this.showPopover === "function";
+      let showTimer = null;
+      let hoverTimer = null;
+      const showTooltip = () => {
+        if (hasPopover) { try { this.showPopover(); } catch (e) {} }
+        else this.classList.add("is-open");
+        try { requestAnimationFrame(flipIfNeeded); } catch (e) { flipIfNeeded(); }
+      };
+      const hideTooltip = () => {
+        if (hoverTimer) { clearTimeout(hoverTimer); hoverTimer = null; }
         if (hasPopover) { try { this.hidePopover(); } catch (e) {} }
         else this.classList.remove("is-open");
       };
+      const show = () => {
+        if (showTimer) clearTimeout(showTimer);
+        if (delayMs > 0) showTimer = setTimeout(showTooltip, delayMs);
+        else showTooltip();
+      };
+      const hide = () => {
+        if (showTimer) { clearTimeout(showTimer); showTimer = null; }
+        // Grace period: keep the tooltip open briefly so the pointer can
+        // reach it (WC 1.4.13 hoverable content).
+        if (hoverTimer) clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(hideTooltip, 300);
+      };
+      // Hoverable: cancel the hide when the pointer enters the tooltip.
+      this.addEventListener("pointerenter", () => { if (hoverTimer) { clearTimeout(hoverTimer); hoverTimer = null; } });
+      this.addEventListener("pointerleave", hide);
+      onDispose(this, () => { if (anchorEl) anchorEl.style.removeProperty("anchor-name"); });
       const triggerMode = this.getAttribute("trigger") || "hover";
-      const trigger = anchorSel ? (anchorSel.startsWith("#") ? document.getElementById(anchorSel.slice(1)) : document.querySelector(anchorSel)) : null;
+      const trigger = tipAnchorSel ? (tipAnchorSel.startsWith("#") ? document.getElementById(tipAnchorSel.slice(1)) : document.querySelector(tipAnchorSel)) : null;
        const target = trigger || this;
        const onEnter = () => { if (triggerMode !== "click") show(); };
        const onLeave = () => { if (triggerMode !== "click") hide(); };

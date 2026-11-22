@@ -17486,19 +17486,49 @@ class ContourFooter extends ContourBase {
   define("contour-footer", ContourFooter);
 class ContourSchemeToggle extends ContourBase {
     static get observed() { return []; }
-    render() { this.classList.add("c-scheme-toggle"); if (!this.hasAttribute("role")) this.setAttribute("role", "button"); if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0"); if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Toggle color scheme"); }
+    render() {
+      this.classList.add("c-scheme-toggle");
+      if (!this.hasAttribute("role")) this.setAttribute("role", "button");
+      if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Toggle color scheme");
+      // R24-06: render a glyph showing the current scheme and set aria-pressed.
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark" || (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      this.setAttribute("aria-pressed", String(isDark));
+      if (!this.querySelector(".c-scheme-toggle__glyph")) {
+        const glyph = document.createElement("span");
+        glyph.className = "c-scheme-toggle__glyph";
+        glyph.setAttribute("aria-hidden", "true");
+        this.appendChild(glyph);
+      }
+      this._updateGlyph(isDark);
+    }
+    _updateGlyph(isDark) {
+      const glyph = this.querySelector(".c-scheme-toggle__glyph");
+      if (glyph) glyph.textContent = isDark ? "☀" : "☾";
+    }
+    _applyTheme(theme) {
+      const root = document.documentElement;
+      root.classList.add("is-theme-switching");
+      root.setAttribute("data-theme", theme);
+      root.setAttribute("contour-scheme", theme);
+      // R24-06: drive the browser's native color scheme so form controls,
+      // scrollbars, and the canvas match the page theme.
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.setAttribute("content", theme === "dark" ? "dark" : "light");
+      try { localStorage.setItem("contour-theme", theme); } catch (e) {}
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("is-theme-switching")));
+      this.setAttribute("aria-pressed", String(theme === "dark"));
+      this._updateGlyph(theme === "dark");
+      this.dispatchEvent(new CustomEvent("contour:theme-change", { detail: { theme }, bubbles: true, composed: true }));
+    }
     enhance() {
       if (this._wiredScheme) return;
       this._wiredScheme = true;
       this.addEventListener("click", () => {
         const root = document.documentElement;
-        root.classList.add("is-theme-switching");
         const current = root.getAttribute("data-theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        const next = current === "dark" ? "light" : "dark";
-        root.setAttribute("data-theme", next);
-        try { localStorage.setItem("contour-theme", next); } catch (e) {}
-        requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("is-theme-switching")));
-        this.dispatchEvent(new CustomEvent("contour:theme-change", { detail: { theme: next }, bubbles: true, composed: true }));
+        this._applyTheme(current === "dark" ? "light" : "dark");
       });
       this.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -17506,10 +17536,22 @@ class ContourSchemeToggle extends ContourBase {
           this.click();
         }
       });
+      // R24-06: listen for system preference changes when no explicit theme
+      // is set, so the page follows the OS.
+      const mq = window.matchMedia("(prefers-color-scheme: dark)");
+      const onSystemChange = () => {
+        if (!document.documentElement.hasAttribute("data-theme")) {
+          const theme = mq.matches ? "dark" : "light";
+          document.documentElement.setAttribute("contour-scheme", theme);
+          this.setAttribute("aria-pressed", String(mq.matches));
+          this._updateGlyph(mq.matches);
+        }
+      };
+      if (mq.addEventListener) mq.addEventListener("change", onSystemChange);
       // restore persisted theme on connect
       try {
         const stored = localStorage.getItem("contour-theme");
-        if (stored) document.documentElement.setAttribute("data-theme", stored);
+        if (stored) this._applyTheme(stored);
       } catch (e) {}
     }
   }
@@ -18073,28 +18115,56 @@ class ContourTooltip extends ContourBase {
         }
       }
       const delayMs = (this.delay && this.delay > 0) ? this.delay : 0;
-      let showTimer = null;
-      const hasPopover = typeof this.showPopover === "function";
-      const show = () => {
-        if (showTimer) clearTimeout(showTimer);
-        if (delayMs > 0) showTimer = setTimeout(() => {
-          if (hasPopover) { try { this.showPopover(); } catch (e) {} }
-          else this.classList.add("is-open");
-          try { requestAnimationFrame(flipIfNeeded); } catch (e) { flipIfNeeded(); }
-        }, delayMs);
-        else {
-          if (hasPopover) { try { this.showPopover(); } catch (e) {} }
-          else this.classList.add("is-open");
-          try { requestAnimationFrame(flipIfNeeded); } catch (e) { flipIfNeeded(); }
+      // R24-07: explicit CSS anchor positioning (like map-popup) so the
+      // tooltip anchors to its trigger instead of rendering at (0,0).
+      const tipAnchorSel = this.getAttribute("anchor");
+      let anchorEl = null;
+      if (tipAnchorSel) {
+        anchorEl = tipAnchorSel.startsWith("#") ? document.getElementById(tipAnchorSel.slice(1)) : document.querySelector(tipAnchorSel);
+      }
+      const anchorName = "--tooltip-" + (this.id || (this.id = contourId("tip")));
+      const applyAnchor = () => {
+        if (anchorEl) {
+          anchorEl.style.setProperty("anchor-name", anchorName);
+          this.style.setProperty("position-anchor", anchorName);
+          this.style.setProperty("position-area", "top");
+          this.style.setProperty("margin", "0");
         }
       };
-      const hide = () => {
-        if (showTimer) { clearTimeout(showTimer); showTimer = null; }
+      applyAnchor();
+      // R24-07: hoverable grace period (WC 1.4.13). The tooltip stays open
+      // while the pointer moves from the trigger toward the tooltip.
+      const hasPopover = typeof this.showPopover === "function";
+      let showTimer = null;
+      let hoverTimer = null;
+      const showTooltip = () => {
+        if (hasPopover) { try { this.showPopover(); } catch (e) {} }
+        else this.classList.add("is-open");
+        try { requestAnimationFrame(flipIfNeeded); } catch (e) { flipIfNeeded(); }
+      };
+      const hideTooltip = () => {
+        if (hoverTimer) { clearTimeout(hoverTimer); hoverTimer = null; }
         if (hasPopover) { try { this.hidePopover(); } catch (e) {} }
         else this.classList.remove("is-open");
       };
+      const show = () => {
+        if (showTimer) clearTimeout(showTimer);
+        if (delayMs > 0) showTimer = setTimeout(showTooltip, delayMs);
+        else showTooltip();
+      };
+      const hide = () => {
+        if (showTimer) { clearTimeout(showTimer); showTimer = null; }
+        // Grace period: keep the tooltip open briefly so the pointer can
+        // reach it (WC 1.4.13 hoverable content).
+        if (hoverTimer) clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(hideTooltip, 300);
+      };
+      // Hoverable: cancel the hide when the pointer enters the tooltip.
+      this.addEventListener("pointerenter", () => { if (hoverTimer) { clearTimeout(hoverTimer); hoverTimer = null; } });
+      this.addEventListener("pointerleave", hide);
+      onDispose(this, () => { if (anchorEl) anchorEl.style.removeProperty("anchor-name"); });
       const triggerMode = this.getAttribute("trigger") || "hover";
-      const trigger = anchorSel ? (anchorSel.startsWith("#") ? document.getElementById(anchorSel.slice(1)) : document.querySelector(anchorSel)) : null;
+      const trigger = tipAnchorSel ? (tipAnchorSel.startsWith("#") ? document.getElementById(tipAnchorSel.slice(1)) : document.querySelector(tipAnchorSel)) : null;
        const target = trigger || this;
        const onEnter = () => { if (triggerMode !== "click") show(); };
        const onLeave = () => { if (triggerMode !== "click") hide(); };

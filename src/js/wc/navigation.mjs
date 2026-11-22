@@ -1656,19 +1656,49 @@ class ContourFooter extends ContourBase {
   define("contour-footer", ContourFooter);
 class ContourSchemeToggle extends ContourBase {
     static get observed() { return []; }
-    render() { this.classList.add("c-scheme-toggle"); if (!this.hasAttribute("role")) this.setAttribute("role", "button"); if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0"); if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Toggle color scheme"); }
+    render() {
+      this.classList.add("c-scheme-toggle");
+      if (!this.hasAttribute("role")) this.setAttribute("role", "button");
+      if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Toggle color scheme");
+      // R24-06: render a glyph showing the current scheme and set aria-pressed.
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark" || (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      this.setAttribute("aria-pressed", String(isDark));
+      if (!this.querySelector(".c-scheme-toggle__glyph")) {
+        const glyph = document.createElement("span");
+        glyph.className = "c-scheme-toggle__glyph";
+        glyph.setAttribute("aria-hidden", "true");
+        this.appendChild(glyph);
+      }
+      this._updateGlyph(isDark);
+    }
+    _updateGlyph(isDark) {
+      const glyph = this.querySelector(".c-scheme-toggle__glyph");
+      if (glyph) glyph.textContent = isDark ? "☀" : "☾";
+    }
+    _applyTheme(theme) {
+      const root = document.documentElement;
+      root.classList.add("is-theme-switching");
+      root.setAttribute("data-theme", theme);
+      root.setAttribute("contour-scheme", theme);
+      // R24-06: drive the browser's native color scheme so form controls,
+      // scrollbars, and the canvas match the page theme.
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.setAttribute("content", theme === "dark" ? "dark" : "light");
+      try { localStorage.setItem("contour-theme", theme); } catch (e) {}
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("is-theme-switching")));
+      this.setAttribute("aria-pressed", String(theme === "dark"));
+      this._updateGlyph(theme === "dark");
+      this.dispatchEvent(new CustomEvent("contour:theme-change", { detail: { theme }, bubbles: true, composed: true }));
+    }
     enhance() {
       if (this._wiredScheme) return;
       this._wiredScheme = true;
       this.addEventListener("click", () => {
         const root = document.documentElement;
-        root.classList.add("is-theme-switching");
         const current = root.getAttribute("data-theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        const next = current === "dark" ? "light" : "dark";
-        root.setAttribute("data-theme", next);
-        try { localStorage.setItem("contour-theme", next); } catch (e) {}
-        requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("is-theme-switching")));
-        this.dispatchEvent(new CustomEvent("contour:theme-change", { detail: { theme: next }, bubbles: true, composed: true }));
+        this._applyTheme(current === "dark" ? "light" : "dark");
       });
       this.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -1676,10 +1706,22 @@ class ContourSchemeToggle extends ContourBase {
           this.click();
         }
       });
+      // R24-06: listen for system preference changes when no explicit theme
+      // is set, so the page follows the OS.
+      const mq = window.matchMedia("(prefers-color-scheme: dark)");
+      const onSystemChange = () => {
+        if (!document.documentElement.hasAttribute("data-theme")) {
+          const theme = mq.matches ? "dark" : "light";
+          document.documentElement.setAttribute("contour-scheme", theme);
+          this.setAttribute("aria-pressed", String(mq.matches));
+          this._updateGlyph(mq.matches);
+        }
+      };
+      if (mq.addEventListener) mq.addEventListener("change", onSystemChange);
       // restore persisted theme on connect
       try {
         const stored = localStorage.getItem("contour-theme");
-        if (stored) document.documentElement.setAttribute("data-theme", stored);
+        if (stored) this._applyTheme(stored);
       } catch (e) {}
     }
   }
