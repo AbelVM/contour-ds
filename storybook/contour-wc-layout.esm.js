@@ -4306,8 +4306,8 @@ class ContourBtnGroup extends ContourBase {
   }
   define("contour-range-scale", ContourRangeScale);
   class ContourTimeRange extends ContourBase {
-    static get observed() { return ["label", "value", "ticks"]; }
-    static get properties() { return { label: { attribute: "label" }, value: { attribute: "value" }, ticks: { attribute: "ticks" } }; }
+    static get observed() { return ["label", "value", "ticks", "required", "disabled"]; }
+    static get properties() { return { label: { attribute: "label" }, value: { attribute: "value" }, ticks: { attribute: "ticks" }, required: { attribute: "required", type: Boolean }, disabled: { attribute: "disabled", type: Boolean } }; }
     render() {
       this.classList.add("c-time-range");
       this.setAttribute("role", "group");

@@ -1696,6 +1696,10 @@
           "description": "Attribute for c-color-picker."
         },
         {
+          "name": "required",
+          "description": "Boolean attribute for c-color-picker."
+        },
+        {
           "name": "value",
           "description": "Attribute for c-color-picker."
         }
@@ -9663,8 +9667,16 @@
       },
       "attributes": [
         {
+          "name": "disabled",
+          "description": "Boolean attribute for c-time-range."
+        },
+        {
           "name": "label",
           "description": "Attribute for c-time-range."
+        },
+        {
+          "name": "required",
+          "description": "Boolean attribute for c-time-range."
         },
         {
           "name": "ticks",

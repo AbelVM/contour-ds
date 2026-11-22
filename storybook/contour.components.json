@@ -2484,6 +2484,7 @@
         "value",
         "label",
         "disabled",
+        "required",
         "error",
         "help",
         "alpha",
@@ -2491,7 +2492,8 @@
       ],
       "booleanAttributes": [
         "alpha",
-        "disabled"
+        "disabled",
+        "required"
       ],
       "slots": [],
       "parts": [],
@@ -12183,9 +12185,14 @@
       "attributes": [
         "label",
         "value",
-        "ticks"
+        "ticks",
+        "required",
+        "disabled"
       ],
-      "booleanAttributes": [],
+      "booleanAttributes": [
+        "disabled",
+        "required"
+      ],
       "slots": [
         ""
       ],

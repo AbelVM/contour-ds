@@ -9037,9 +9037,14 @@
   .c-compass__label {
     position: absolute;
     font-family: var(--font-mono);
-    font-size: calc(0.5rem * var(--density, 1));
+    /* R24-47: ≥24px cardinal targets per WCAG 2.5.8. */
+    font-size: max(1.5rem, calc(0.5rem * var(--density, 1)));
     color: var(--color-text-subtle);
     font-weight: var(--weight-bold);
+    display: grid;
+    place-items: center;
+    min-block-size: 1.5rem;
+    min-inline-size: 1.5rem;
   }
 
   .c-compass__label--n { inset-block-start: 0; inset-inline-start: 50%; transform: translate(-50%, -50%); }

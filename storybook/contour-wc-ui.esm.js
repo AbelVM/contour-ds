@@ -6641,6 +6641,9 @@ class ContourRating extends ContourBase {
           const sw = st.querySelector(".c-rating__swatch");
           if (sw) sw.classList.toggle("c-rating__swatch--filled", parseInt(st.dataset.value, 10) <= v);
         });
+        // R24-50: write the value back to the attribute so the selection
+        // survives a re-render.
+        this.setAttribute("value", String(v));
         this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { value: v } }));
       };
       this.addEventListener("click", (e) => {
@@ -6718,8 +6721,8 @@ class ContourTimePicker extends ContourBase {
  */
 class ContourColorPicker extends ContourBase {
     static get formAssociated() { return true; }
-    static get observed() { return ["value", "label", "disabled", "error", "help", "alpha", "presets"]; }
-    static get properties() { return { value: { attribute: "value" }, label: { attribute: "label" }, disabled: { attribute: "disabled", type: Boolean }, error: { attribute: "error" }, help: { attribute: "help" }, alpha: { attribute: "alpha", type: Boolean }, presets: { attribute: "presets" } }; }
+    static get observed() { return ["value", "label", "disabled", "required", "error", "help", "alpha", "presets"]; }
+    static get properties() { return { value: { attribute: "value" }, label: { attribute: "label" }, disabled: { attribute: "disabled", type: Boolean }, required: { attribute: "required", type: Boolean }, error: { attribute: "error" }, help: { attribute: "help" }, alpha: { attribute: "alpha", type: Boolean }, presets: { attribute: "presets" } }; }
     render() {
       this.classList.add("c-color-picker");
       this.setAttribute("role", "group");
@@ -6800,6 +6803,9 @@ class ContourColorPicker extends ContourBase {
       this.addEventListener("change", (e) => {
         const t = e.target;
         if (t && t.classList.contains("c-color-picker__input")) {
+          // R24-50: write the value back to the attribute so the selection
+          // survives a re-render.
+          this.setAttribute("value", t.value);
           this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { value: t.value } }));
         }
         if (t && t.classList.contains("c-color-picker__alpha")) {

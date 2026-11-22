@@ -4777,6 +4777,13 @@
               "description": "Attribute for c-color-picker."
             },
             {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-color-picker."
+            },
+            {
               "name": "value",
               "type": {
                 "text": "string"
@@ -4832,6 +4839,14 @@
                 "text": "string | null"
               },
               "attribute": "presets"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "required"
             },
             {
               "kind": "field",
@@ -24913,11 +24928,25 @@
           "description": "Contour component c-time-range (complete-widget).",
           "attributes": [
             {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-time-range."
+            },
+            {
               "name": "label",
               "type": {
                 "text": "string"
               },
               "description": "Attribute for c-time-range."
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-time-range."
             },
             {
               "name": "ticks",
@@ -24937,11 +24966,27 @@
           "members": [
             {
               "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "disabled"
+            },
+            {
+              "kind": "field",
               "name": "label",
               "type": {
                 "text": "string | null"
               },
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "required"
             },
             {
               "kind": "field",

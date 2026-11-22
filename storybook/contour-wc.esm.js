@@ -7337,8 +7337,9 @@ class ContourGauge extends ContourBase {
       const rawValue = this.getAttribute("value");
       const num = parseFloat(rawValue);
       const hasValue = rawValue !== null && rawValue !== "" && Number.isFinite(num);
-      const min = parseFloat(this.getAttribute("min") || "0");
-      const max = parseFloat(this.getAttribute("max") || "100");
+      // R24-28: finite-guard min/max so a NaN doesn't propagate to the needle.
+      const min = Number.isFinite(parseFloat(this.getAttribute("min"))) ? parseFloat(this.getAttribute("min")) : 0;
+      const max = Number.isFinite(parseFloat(this.getAttribute("max"))) ? parseFloat(this.getAttribute("max")) : 100;
       const heading = this.getAttribute("heading");
       const showHeader = this.getAttribute("show-header") !== "false";
       const description = this.getAttribute("description");
@@ -7366,7 +7367,8 @@ class ContourGauge extends ContourBase {
       // thresholds
       let thresholds = [];
       const tAttr = this.getAttribute("thresholds");
-      if (tAttr) { try { thresholds = JSON.parse(tAttr); } catch (e) { thresholds = []; } }
+      // R24-28: Array.isArray guard so a malformed thresholds attr doesn't crash.
+      if (tAttr) { try { const p = JSON.parse(tAttr); if (Array.isArray(p)) thresholds = p; else warnBadJson(this, "thresholds", new Error("not an array")); } catch (e) { thresholds = []; } }
       // band determination
       let band = null;
       if (thresholds && thresholds.length) {
@@ -7419,7 +7421,9 @@ class ContourGauge extends ContourBase {
           }
         }
         // needle (pivot at dial centre 50,90; 0 -> left, 100 -> right)
-        const ratio = (num - min) / (max - min || 1);
+        // R24-28: clamp ratio to [0, 1] so a value outside min/max doesn't
+        // produce a needle angle beyond the dial.
+        const ratio = Math.max(0, Math.min(1, (num - min) / (max - min || 1)));
         const angle = Math.PI * (1 - ratio);
         const needle = document.createElementNS("http://www.w3.org/2000/svg", "line");
         needle.setAttribute("class", "c-gauge__needle needle");
@@ -14084,8 +14088,8 @@ class ContourBtnGroup extends ContourBase {
   }
   define("contour-range-scale", ContourRangeScale);
   class ContourTimeRange extends ContourBase {
-    static get observed() { return ["label", "value", "ticks"]; }
-    static get properties() { return { label: { attribute: "label" }, value: { attribute: "value" }, ticks: { attribute: "ticks" } }; }
+    static get observed() { return ["label", "value", "ticks", "required", "disabled"]; }
+    static get properties() { return { label: { attribute: "label" }, value: { attribute: "value" }, ticks: { attribute: "ticks" }, required: { attribute: "required", type: Boolean }, disabled: { attribute: "disabled", type: Boolean } }; }
     render() {
       this.classList.add("c-time-range");
       this.setAttribute("role", "group");
@@ -15130,6 +15134,9 @@ class ContourCompassFull extends ContourBase {
     static get properties() { return { label: { attribute: "label" }, needle: { attribute: "needle" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-compass");
+      // R24-47: role=img so screen readers announce the compass as a single
+      // image with a label, not a collection of unlabeled text nodes.
+      if (!this.hasAttribute("role")) this.setAttribute("role", "img");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("label") || "Compass");
       const label = this.getAttribute("label") || (this._remoteData && this._remoteData.label);
       wireStates(this);
@@ -20293,6 +20300,9 @@ class ContourRating extends ContourBase {
           const sw = st.querySelector(".c-rating__swatch");
           if (sw) sw.classList.toggle("c-rating__swatch--filled", parseInt(st.dataset.value, 10) <= v);
         });
+        // R24-50: write the value back to the attribute so the selection
+        // survives a re-render.
+        this.setAttribute("value", String(v));
         this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { value: v } }));
       };
       this.addEventListener("click", (e) => {
@@ -20370,8 +20380,8 @@ class ContourTimePicker extends ContourBase {
  */
 class ContourColorPicker extends ContourBase {
     static get formAssociated() { return true; }
-    static get observed() { return ["value", "label", "disabled", "error", "help", "alpha", "presets"]; }
-    static get properties() { return { value: { attribute: "value" }, label: { attribute: "label" }, disabled: { attribute: "disabled", type: Boolean }, error: { attribute: "error" }, help: { attribute: "help" }, alpha: { attribute: "alpha", type: Boolean }, presets: { attribute: "presets" } }; }
+    static get observed() { return ["value", "label", "disabled", "required", "error", "help", "alpha", "presets"]; }
+    static get properties() { return { value: { attribute: "value" }, label: { attribute: "label" }, disabled: { attribute: "disabled", type: Boolean }, required: { attribute: "required", type: Boolean }, error: { attribute: "error" }, help: { attribute: "help" }, alpha: { attribute: "alpha", type: Boolean }, presets: { attribute: "presets" } }; }
     render() {
       this.classList.add("c-color-picker");
       this.setAttribute("role", "group");
@@ -20452,6 +20462,9 @@ class ContourColorPicker extends ContourBase {
       this.addEventListener("change", (e) => {
         const t = e.target;
         if (t && t.classList.contains("c-color-picker__input")) {
+          // R24-50: write the value back to the attribute so the selection
+          // survives a re-render.
+          this.setAttribute("value", t.value);
           this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { value: t.value } }));
         }
         if (t && t.classList.contains("c-color-picker__alpha")) {

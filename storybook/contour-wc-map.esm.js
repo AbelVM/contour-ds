@@ -5110,6 +5110,9 @@ class ContourCompassFull extends ContourBase {
     static get properties() { return { label: { attribute: "label" }, needle: { attribute: "needle" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-compass");
+      // R24-47: role=img so screen readers announce the compass as a single
+      // image with a label, not a collection of unlabeled text nodes.
+      if (!this.hasAttribute("role")) this.setAttribute("role", "img");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("label") || "Compass");
       const label = this.getAttribute("label") || (this._remoteData && this._remoteData.label);
       wireStates(this);

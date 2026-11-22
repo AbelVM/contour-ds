@@ -6154,8 +6154,9 @@ class ContourGauge extends ContourBase {
       const rawValue = this.getAttribute("value");
       const num = parseFloat(rawValue);
       const hasValue = rawValue !== null && rawValue !== "" && Number.isFinite(num);
-      const min = parseFloat(this.getAttribute("min") || "0");
-      const max = parseFloat(this.getAttribute("max") || "100");
+      // R24-28: finite-guard min/max so a NaN doesn't propagate to the needle.
+      const min = Number.isFinite(parseFloat(this.getAttribute("min"))) ? parseFloat(this.getAttribute("min")) : 0;
+      const max = Number.isFinite(parseFloat(this.getAttribute("max"))) ? parseFloat(this.getAttribute("max")) : 100;
       const heading = this.getAttribute("heading");
       const showHeader = this.getAttribute("show-header") !== "false";
       const description = this.getAttribute("description");
@@ -6183,7 +6184,8 @@ class ContourGauge extends ContourBase {
       // thresholds
       let thresholds = [];
       const tAttr = this.getAttribute("thresholds");
-      if (tAttr) { try { thresholds = JSON.parse(tAttr); } catch (e) { thresholds = []; } }
+      // R24-28: Array.isArray guard so a malformed thresholds attr doesn't crash.
+      if (tAttr) { try { const p = JSON.parse(tAttr); if (Array.isArray(p)) thresholds = p; else warnBadJson(this, "thresholds", new Error("not an array")); } catch (e) { thresholds = []; } }
       // band determination
       let band = null;
       if (thresholds && thresholds.length) {
@@ -6236,7 +6238,9 @@ class ContourGauge extends ContourBase {
           }
         }
         // needle (pivot at dial centre 50,90; 0 -> left, 100 -> right)
-        const ratio = (num - min) / (max - min || 1);
+        // R24-28: clamp ratio to [0, 1] so a value outside min/max doesn't
+        // produce a needle angle beyond the dial.
+        const ratio = Math.max(0, Math.min(1, (num - min) / (max - min || 1)));
         const angle = Math.PI * (1 - ratio);
         const needle = document.createElementNS("http://www.w3.org/2000/svg", "line");
         needle.setAttribute("class", "c-gauge__needle needle");
