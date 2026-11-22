@@ -641,7 +641,15 @@ class ContourBtn extends ContourBase {
     enhance() {
       if (this._wiredBtn) return;
       this._wiredBtn = true;
+      // R24-05: disabled activation guard. A disabled button must not
+      // activate on click or keydown. Capture-phase so the guard fires
+      // before any inner handler.
+      const isDisabled = () => this.hasAttribute("disabled") || this.getAttribute("aria-disabled") === "true";
+      this.addEventListener("click", (e) => {
+        if (isDisabled()) { e.preventDefault(); e.stopImmediatePropagation(); }
+      }, true);
       this.addEventListener("keydown", (e) => {
+        if (isDisabled()) { e.preventDefault(); e.stopImmediatePropagation(); return; }
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); this.click(); this.dispatchEvent(new CustomEvent("contour:activate", { bubbles: true, composed: true })); }
       });
     }

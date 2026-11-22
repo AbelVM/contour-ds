@@ -321,7 +321,16 @@ class ContourTable extends ContourBase {
           // on the first wheel tick (DW-5). keepNode() leaves it alive; its
           // scroll offset is carried by the element instead of by a snapshot.
           const wrap = this._virtualWrap || this.keepNode(
-            this.ensure(".c-table-wrap", () => { const el = document.createElement("div"); el.className = "c-table-wrap"; return el; })
+            this.ensure(".c-table-wrap", () => {
+              const el = document.createElement("div");
+              el.className = "c-table-wrap";
+              // R24-04: scroller wrapper needs to be focusable and labelled
+              // so keyboard users can scroll it and screen readers announce it.
+              el.setAttribute("tabindex", "0");
+              el.setAttribute("role", "region");
+              el.setAttribute("aria-label", "Table data");
+              return el;
+            })
           );
           this._virtualWrap = wrap;
           // Reuse the existing table when columns are unchanged, rebuilding

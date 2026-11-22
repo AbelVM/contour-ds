@@ -2264,7 +2264,7 @@ export function wireSegmented(host) {
     const seg = groups.find((g) => wcGroup(host, g, "button").includes(btn));
     if (!seg) return;
     const opts = wcGroup(host, seg, "button");
-    navKey(e, opts, { wrap: false, homeEnd: true, rtl: isRtl(host), onNavigate: (i) => activate(opts[i]), onKey: () => activate(btn) });
+    navKey(e, opts, { wrap: false, homeEnd: true, rtl: isRtl(host), onNavigate: (i) => activate(opts[i]), onKey: (key) => { if (key === "Enter" || key === " ") activate(btn); } });
   });
 }
 

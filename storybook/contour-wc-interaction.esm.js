@@ -2264,7 +2264,7 @@ export function wireSegmented(host) {
     const seg = groups.find((g) => wcGroup(host, g, "button").includes(btn));
     if (!seg) return;
     const opts = wcGroup(host, seg, "button");
-    navKey(e, opts, { wrap: false, homeEnd: true, rtl: isRtl(host), onNavigate: (i) => activate(opts[i]), onKey: () => activate(btn) });
+    navKey(e, opts, { wrap: false, homeEnd: true, rtl: isRtl(host), onNavigate: (i) => activate(opts[i]), onKey: (key) => { if (key === "Enter" || key === " ") activate(btn); } });
   });
 }
 
@@ -4813,7 +4813,15 @@ class ContourBtn extends ContourBase {
     enhance() {
       if (this._wiredBtn) return;
       this._wiredBtn = true;
+      // R24-05: disabled activation guard. A disabled button must not
+      // activate on click or keydown. Capture-phase so the guard fires
+      // before any inner handler.
+      const isDisabled = () => this.hasAttribute("disabled") || this.getAttribute("aria-disabled") === "true";
+      this.addEventListener("click", (e) => {
+        if (isDisabled()) { e.preventDefault(); e.stopImmediatePropagation(); }
+      }, true);
       this.addEventListener("keydown", (e) => {
+        if (isDisabled()) { e.preventDefault(); e.stopImmediatePropagation(); return; }
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); this.click(); this.dispatchEvent(new CustomEvent("contour:activate", { bubbles: true, composed: true })); }
       });
     }

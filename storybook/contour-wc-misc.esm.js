@@ -2264,7 +2264,7 @@ export function wireSegmented(host) {
     const seg = groups.find((g) => wcGroup(host, g, "button").includes(btn));
     if (!seg) return;
     const opts = wcGroup(host, seg, "button");
-    navKey(e, opts, { wrap: false, homeEnd: true, rtl: isRtl(host), onNavigate: (i) => activate(opts[i]), onKey: () => activate(btn) });
+    navKey(e, opts, { wrap: false, homeEnd: true, rtl: isRtl(host), onNavigate: (i) => activate(opts[i]), onKey: (key) => { if (key === "Enter" || key === " ") activate(btn); } });
   });
 }
 
@@ -4361,6 +4361,18 @@ class ContourActivityFeed extends ContourBase {
       if (this._wiredActivityFeed) return;
       this._wiredActivityFeed = true;
       this.addEventListener("click", (e) => {
+        // R24-20: handle item click before the button guard. Feed items are
+        // <li role="button">, not <button>, so closest("button") returns null
+        // and the item branch was unreachable.
+        const item = e.target.closest(".c-activity-feed__item");
+        if (item && this.contains(item)) {
+          const items = Array.from(this.querySelectorAll(".c-activity-feed__item"));
+          const index = items.indexOf(item);
+          const text = item.querySelector(".c-activity-feed__text")?.textContent || "";
+          item.classList.remove("c-activity-feed__item--unread");
+          this.dispatchEvent(new CustomEvent("contour:activity-select", { bubbles: true, composed: true, detail: { index, text } }));
+          return;
+        }
         const btn = e.target && e.target.closest ? e.target.closest("button") : null;
         if (!btn || !this.contains(btn)) return;
         // Match the control, not its text: a localised `labels` value changes
@@ -4370,15 +4382,6 @@ class ContourActivityFeed extends ContourBase {
         } else if (btn.hasAttribute("data-activity-unread")) {
           this.toggleAttribute("unread-only");
           this.dispatchEvent(new CustomEvent("contour:activity-filter", { bubbles: true, composed: true, detail: { unread: this.hasAttribute("unread-only") } }));
-        } else {
-          const item = e.target.closest(".c-activity-feed__item");
-          if (item && this.contains(item)) {
-            const items = Array.from(this.querySelectorAll(".c-activity-feed__item"));
-            const index = items.indexOf(item);
-            const text = item.querySelector(".c-activity-feed__text")?.textContent || "";
-            item.classList.remove("c-activity-feed__item--unread");
-            this.dispatchEvent(new CustomEvent("contour:activity-select", { bubbles: true, composed: true, detail: { index, text } }));
-          }
         }
       });
       this.addEventListener("keydown", (e) => {
