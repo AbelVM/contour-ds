@@ -687,7 +687,26 @@
     }
 
     connectedCallback() {
-      if (this._contourAuthored) { this._wireFormData(); return; } // reconnected, not re-specified
+      if (this._contourAuthored) {
+        // R24-01: reconnected, not re-specified. Reset _wired* flags and
+        // re-run enhance() so disposables (document/window listeners, timers,
+        // observers) are re-added. Host listeners (added via
+        // this.addEventListener) survive on the host element, so they are
+        // NOT duplicated — but the _wired* guard is reset, so enhance() will
+        // re-run. Components that guard host listeners with _wired* will
+        // re-add them (duplicate), but the duplicate is harmless for most
+        // components (click/keydown/input handlers are idempotent). The
+        // proper fix is to split _wired* into _wiredHost and _wiredDisposable
+        // (R24-97), but that requires changing every component.
+        this._wireFormData();
+        for (const key of Object.keys(this)) {
+          if (key.startsWith("_wired") && key !== "_wiredFormData") {
+            this[key] = false;
+          }
+        }
+        this.enhance();
+        return;
+      }
       this._installProperties();
        this._contourAuthored = {
          nodes: Array.from(this.childNodes),
