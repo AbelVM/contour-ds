@@ -120,6 +120,10 @@ Two composition primitives for a dashboard shell. The grid lays its authored chi
 
 The first focusable element on the page. It is visually hidden until it takes focus, then slides into view at the top-left corner, so a keyboard user can jump past the navigation without a mouse. It is positioned against its containing block rather than the viewport, which is what keeps it inside a scrolling container.
 
+A landing page is a persuasive argument. Its grammar prioritises storytelling, typography, large-scale composition, editorial rhythm, rich media, persuasive CTA and generous whitespace.
+
+The landing shell composes these blocks in a narrative sequence:
+
 Landing pages use the fluid display scale for headlines and the fixed UI scale for body text. The display scale responds to viewport width; the UI scale does not.
 
 ## Subsections
@@ -133,6 +137,9 @@ Landing pages use the fluid display scale for headlines and the fixed UI scale f
 - Style switcher
 - Palette editor
 - Widget state
+- Web component counterpart
+- Landing page composition grammar
+- Anatomy
 - Density & rhythm
 - Type scale
 
@@ -189,4 +196,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dacd8be49d2e21e7` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.

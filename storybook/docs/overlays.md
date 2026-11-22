@@ -32,32 +32,51 @@ Modal dialog, hint tooltip, command palette and the toast live region. These shi
 - Desire Paths
 - Drawer
 - Dialog, tooltip, command palette & toast host
+- Web component counterpart
+- Popover
+- Tooltip
+- Hover card
+- Side sheet
+- Dropdown
+- Context menu
+- Command palette
+- Badge overflow
+- Web component counterparts
 
 ## Blocks documented here
 
-18 block(s). Their facts live in `../contour.components.json`;
+27 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
+- `.c-badge`
+- `.c-badge-overflow`
 - `.c-btn`
 - `.c-callout`
 - `.c-chip`
 - `.c-command`
+- `.c-command-palette`
+- `.c-context-menu`
 - `.c-dialog`
 - `.c-drawer`
+- `.c-dropdown`
 - `.c-field`
+- `.c-hover-card`
 - `.c-icon-badge`
 - `.c-kbd`
+- `.c-link`
 - `.c-panel`
+- `.c-popover`
 - `.c-range`
 - `.c-readout`
 - `.c-resize-handle`
 - `.c-scrim`
 - `.c-section-head`
 - `.c-sheet`
+- `.c-side-sheet`
 - `.c-toast-host`
 - `.c-tooltip`
 
 ---
 
-Source `index.html` @ `dacd8be49d2e21e7` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.

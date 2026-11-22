@@ -10,6 +10,10 @@ One primary action per view. Everything else is secondary, ghost or a plain link
 
 The same blocks as contour-* elements live in §23.
 
+## Subsections
+
+- Web component counterpart
+
 ## Blocks documented here
 
 9 block(s). Their facts live in `../contour.components.json`;
@@ -28,4 +32,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dacd8be49d2e21e7` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.

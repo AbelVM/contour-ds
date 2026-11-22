@@ -55,6 +55,7 @@ Every component reference in documentation must be a live link to its API refere
 - Landing page
 - Documentation site
 - Technical dashboard
+- Web component counterpart
 - Documentation composition grammar
 - Anatomy
 - Density & rhythm
@@ -109,4 +110,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dacd8be49d2e21e7` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.

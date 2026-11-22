@@ -3043,7 +3043,37 @@ class ContourFileUpload extends ContourBase {
       // drag-drop already dispatches contour:change; also render preview there
       this.addEventListener("dragover", (e) => { e.preventDefault(); this.classList.add("is-dragover"); });
       this.addEventListener("dragleave", () => this.classList.remove("is-dragover"));
-      this.addEventListener("drop", (e) => { e.preventDefault(); this.classList.remove("is-dragover"); const i = input(); if (i && e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) { try { i.files = e.dataTransfer.files; } catch (err) { /* some browsers disallow */ } renderPreview(e.dataTransfer.files); this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { files: e.dataTransfer.files } })); } });
+      this.addEventListener("drop", (e) => {
+        e.preventDefault();
+        this.classList.remove("is-dragover");
+        const i = input();
+        if (i && e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+          // R24-116: enforce accept on drop.
+          const accept = this.getAttribute("accept");
+          if (accept) {
+            const acceptTypes = accept.split(",").map((s) => s.trim().toLowerCase());
+            const valid = Array.from(e.dataTransfer.files).filter((f) => {
+              const name = f.name.toLowerCase();
+              return acceptTypes.some((a) => {
+                if (a.startsWith(".")) return name.endsWith(a);
+                if (a.endsWith("/*")) return f.type.toLowerCase().startsWith(a.slice(0, -1));
+                return f.type.toLowerCase() === a;
+              });
+            });
+            if (valid.length === 0) return;
+            try { i.files = valid; } catch (err) {}
+            renderPreview(valid);
+            // R24-116: sync form value on drop.
+            this._syncFormValue();
+            this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { files: valid } }));
+          } else {
+            try { i.files = e.dataTransfer.files; } catch (err) {}
+            renderPreview(e.dataTransfer.files);
+            this._syncFormValue();
+            this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { files: e.dataTransfer.files } }));
+          }
+        }
+      });
     }
     disconnectedCallback() {
       super.disconnectedCallback();
@@ -3289,6 +3319,9 @@ class ContourStepper extends ContourBase {
       let parsed = [];
       if (authoredSteps.length) {
         parsed = authoredSteps.map((el) => el.textContent.trim());
+        // R24-114: serialize authored steps to the steps attribute so they
+        // survive re-renders (authored 3→0 after one Next click).
+        this.setAttribute("steps", JSON.stringify(parsed));
         authoredSteps.forEach((el) => el.remove());
       } else {
         try { parsed = steps ? JSON.parse(steps) : []; } catch (e) { parsed = []; }
@@ -3297,6 +3330,8 @@ class ContourStepper extends ContourBase {
         const li = document.createElement("li");
         li.className = "c-stepper__step" + (i === current ? " is-current" : "") + (i < current ? " is-done" : "");
         if (i === current) li.setAttribute("aria-current", "step");
+        // R24-114: steps are focusable.
+        li.setAttribute("tabindex", i === current ? "0" : "-1");
         li.textContent = typeof s === "string" ? s : (s.title || s.label || "");
         list.appendChild(li);
       });
@@ -3305,8 +3340,12 @@ class ContourStepper extends ContourBase {
       // Copy is set on every render, not only at creation: `ensure()` builds the
       // node once, so a `labels` change would otherwise reach nothing.
       prev.textContent = labelText(this, "prev", "Back");
+      // R24-114: disable prev at boundary.
+      if (current <= 0) prev.setAttribute("disabled", ""); else prev.removeAttribute("disabled");
       const next = this.ensure(".c-stepper__next", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-stepper__next"; el.type = "button"; return el; });
       next.textContent = labelText(this, "next", "Next");
+      // R24-114: disable next at boundary.
+      if (current >= parsed.length - 1) next.setAttribute("disabled", ""); else next.removeAttribute("disabled");
       if (!nav.contains(prev)) nav.appendChild(prev);
       if (!nav.contains(next)) nav.appendChild(next);
       if (nav.parentNode !== this) this.appendChild(nav);

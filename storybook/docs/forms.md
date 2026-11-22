@@ -14,6 +14,8 @@ Autocomplete input with keyboard navigation. Type to filter, arrow keys to navig
 
 ## Subsections
 
+- Web component counterpart
+- Web component counterpart
 - Combobox
 - Form
 - Field group
@@ -68,4 +70,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dacd8be49d2e21e7` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
