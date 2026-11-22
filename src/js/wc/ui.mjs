@@ -3648,11 +3648,19 @@ class ContourCommandPalette extends ContourBase {
         if (e.newState === "open") {
           lastFocus = document.activeElement;
           this.dispatchEvent(new CustomEvent("contour:open", { bubbles: true, composed: true }));
-        } else if (lastFocus && typeof lastFocus.focus === "function") {
-          this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true }));
-          try { lastFocus.focus(); } catch (err) {}
+        } else {
+          // R24-112: release containment when the popover closes via the
+          // platform (Escape, light-dismiss), not only via hide(). Without
+          // this, a palette dismissed by the browser left the page locked.
+          modalContain(this, false);
+          if (lastFocus && typeof lastFocus.focus === "function") {
+            this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true }));
+            try { lastFocus.focus(); } catch (err) {}
+          }
         }
       });
+      // R24-112: release containment if the palette is removed while open.
+      onDispose(this, () => { if (this.classList.contains("is-open") || this.matches(":popover-open")) modalContain(this, false); });
       setActive(0);
     }
   }

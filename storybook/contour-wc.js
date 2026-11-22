@@ -11727,11 +11727,17 @@ class ContourField extends ContourBase {
         const lbl = this.querySelector(".c-field__label");
         if (lbl) lbl.remove();
       }
-      const input = this.ensure("input.c-input, textarea, select", () => {
+      // R24-100: if the field contains a nested form-associated host (e.g.
+      // contour-combobox), skip generating a sibling <input>. The nested host
+      // already submits its own value; a second input would create a double
+      // form entry (measured: formEntries [["n",""],["n","v"]]).
+      const nestedFormHost = Array.from(this.children).find((c) => c.constructor && c.constructor.formAssociated);
+      const input = nestedFormHost ? null : this.ensure("input.c-input, textarea, select", () => {
         const el = document.createElement("input");
         el.className = "c-input";
         return el;
       });
+      if (input) {
       input.type = this.getAttribute("type") || "text";
       input.placeholder = placeholder;
       // Stable across renders: a fresh id per render breaks the base class's
@@ -11791,6 +11797,7 @@ class ContourField extends ContourBase {
       if (this.hasAttribute("value")) input.value = this.getAttribute("value");
       if (this.hasAttribute("disabled")) { input.setAttribute("disabled", ""); this.classList.add("is-disabled"); }
       else { input.removeAttribute("disabled"); this.classList.remove("is-disabled"); }
+      } // end if (input)
     }
   }
   ContourField.prototype.enhance = function() {
@@ -21358,11 +21365,19 @@ class ContourCommandPalette extends ContourBase {
         if (e.newState === "open") {
           lastFocus = document.activeElement;
           this.dispatchEvent(new CustomEvent("contour:open", { bubbles: true, composed: true }));
-        } else if (lastFocus && typeof lastFocus.focus === "function") {
-          this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true }));
-          try { lastFocus.focus(); } catch (err) {}
+        } else {
+          // R24-112: release containment when the popover closes via the
+          // platform (Escape, light-dismiss), not only via hide(). Without
+          // this, a palette dismissed by the browser left the page locked.
+          modalContain(this, false);
+          if (lastFocus && typeof lastFocus.focus === "function") {
+            this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true }));
+            try { lastFocus.focus(); } catch (err) {}
+          }
         }
       });
+      // R24-112: release containment if the palette is removed while open.
+      onDispose(this, () => { if (this.classList.contains("is-open") || this.matches(":popover-open")) modalContain(this, false); });
       setActive(0);
     }
   }

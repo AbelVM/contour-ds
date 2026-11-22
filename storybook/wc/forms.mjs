@@ -239,11 +239,17 @@ class ContourField extends ContourBase {
         const lbl = this.querySelector(".c-field__label");
         if (lbl) lbl.remove();
       }
-      const input = this.ensure("input.c-input, textarea, select", () => {
+      // R24-100: if the field contains a nested form-associated host (e.g.
+      // contour-combobox), skip generating a sibling <input>. The nested host
+      // already submits its own value; a second input would create a double
+      // form entry (measured: formEntries [["n",""],["n","v"]]).
+      const nestedFormHost = Array.from(this.children).find((c) => c.constructor && c.constructor.formAssociated);
+      const input = nestedFormHost ? null : this.ensure("input.c-input, textarea, select", () => {
         const el = document.createElement("input");
         el.className = "c-input";
         return el;
       });
+      if (input) {
       input.type = this.getAttribute("type") || "text";
       input.placeholder = placeholder;
       // Stable across renders: a fresh id per render breaks the base class's
@@ -303,6 +309,7 @@ class ContourField extends ContourBase {
       if (this.hasAttribute("value")) input.value = this.getAttribute("value");
       if (this.hasAttribute("disabled")) { input.setAttribute("disabled", ""); this.classList.add("is-disabled"); }
       else { input.removeAttribute("disabled"); this.classList.remove("is-disabled"); }
+      } // end if (input)
     }
   }
   ContourField.prototype.enhance = function() {
