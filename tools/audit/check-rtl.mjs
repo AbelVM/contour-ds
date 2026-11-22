@@ -84,6 +84,15 @@ try {
               if (m) m.setAttribute('content', ${JSON.stringify(theme)});
             })()
           `});
+          // Let layout settle before measuring. A dir flip at the instant of
+          // load leaves pseudo-element inline insets mid-recalc: measured on
+          // 2026-11-22, the band ::before transiently reported the LTR mapping
+          // (278px of phantom overflow) while a native RTL load and a settled
+          // flip both measured clean. The contract is the rendered page, so
+          // the gate waits two frames plus a beat — the same discipline
+          // check-reflow uses — instead of photographing the recalc.
+          await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+          await sleep(150);
           const result = await page.evaluate(MEASURE);
           compared += 1;
           const label = `${page_path} ${view.label} ${theme} dir=${dir}`;

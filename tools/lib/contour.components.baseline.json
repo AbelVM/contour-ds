@@ -5,12 +5,12 @@
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
     "blocks": 246,
-    "elements": 920,
-    "variants": 119,
-    "states": 343,
-    "tokens": 2674,
+    "elements": 919,
+    "variants": 122,
+    "states": 363,
+    "tokens": 2696,
     "vars": 16,
-    "inputs": 22,
+    "inputs": 24,
     "tokensIndexed": 199
   },
   "blocks": [
@@ -925,14 +925,19 @@
       "sheets": [
         "components-misc.css"
       ],
-      "rules": 4,
+      "rules": 11,
       "elements": [
         "c-banner__message"
       ],
       "variants": [
-        "c-banner--info"
+        "c-banner--danger",
+        "c-banner--info",
+        "c-banner--success",
+        "c-banner--warning"
       ],
-      "states": [],
+      "states": [
+        "::before"
+      ],
       "attributes": [
         "message",
         "variant"
@@ -941,10 +946,13 @@
       "slots": [],
       "parts": [],
       "tokens": [
+        "--color-danger",
         "--color-info",
         "--color-primary",
+        "--color-success",
         "--color-surface-2",
         "--color-text",
+        "--color-warning",
         "--density",
         "--radius-sm",
         "--space-md",
@@ -1018,7 +1026,8 @@
       "name": "c-bivariate-legend",
       "maturity": "complete-widget",
       "sheets": [
-        "components-data-widgets.css"
+        "components-data-widgets.css",
+        "utilities.css"
       ],
       "rules": 11,
       "elements": [
@@ -1027,8 +1036,7 @@
         "c-bivariate-legend__axis--y",
         "c-bivariate-legend__cell",
         "c-bivariate-legend__live",
-        "c-bivariate-legend__matrix",
-        "c-bivariate-legend__swatch"
+        "c-bivariate-legend__matrix"
       ],
       "variants": [],
       "states": [
@@ -1045,8 +1053,8 @@
         "matrix"
       ],
       "tokens": [
-        "--color-border",
         "--color-focus-ring",
+        "--color-surface-2",
         "--color-text-muted",
         "--color-text-strong",
         "--density",
@@ -1056,7 +1064,9 @@
         "--type-micro"
       ],
       "vars": [],
-      "inputs": [],
+      "inputs": [
+        "--bv-cell"
+      ],
       "renderedIn": {
         "guide": true,
         "templates": []
@@ -1296,10 +1306,11 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-buttons.css",
+        "components-misc.css",
         "components-shell.css",
         "utilities.css"
       ],
-      "rules": 42,
+      "rules": 43,
       "elements": [],
       "variants": [
         "c-btn--accent",
@@ -1322,6 +1333,7 @@
         ":hover",
         ":last-child",
         "[aria-disabled=\"true\"]",
+        "[aria-pressed=\"true\"]",
         "[data-copied=\"true\"]",
         "[data-loading=\"true\"]",
         "[disabled]"
@@ -1358,6 +1370,7 @@
         "--color-primary",
         "--color-primary-active",
         "--color-primary-hover",
+        "--color-primary-soft",
         "--color-primary-solid",
         "--color-primary-text",
         "--color-success-text",
@@ -1769,9 +1782,10 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-data-charts.css",
-        "components-data-dashboard.css"
+        "components-data-dashboard.css",
+        "utilities.css"
       ],
-      "rules": 6,
+      "rules": 7,
       "elements": [
         "c-category__bar",
         "c-category__item",
@@ -1893,7 +1907,7 @@
         "components-misc.css",
         "utilities.css"
       ],
-      "rules": 59,
+      "rules": 61,
       "elements": [
         "c-chart__axis",
         "c-chart__axis--centered",
@@ -1950,6 +1964,10 @@
         "series",
         "axis",
         "color",
+        "label",
+        "legend",
+        "brownout",
+        "brownout-level",
         "empty",
         "loading",
         "error",
@@ -2481,6 +2499,7 @@
         "value",
         "label",
         "disabled",
+        "required",
         "error",
         "help",
         "alpha",
@@ -2488,7 +2507,8 @@
       ],
       "booleanAttributes": [
         "alpha",
-        "disabled"
+        "disabled",
+        "required"
       ],
       "slots": [],
       "parts": [],
@@ -2771,13 +2791,12 @@
         "components-misc.css",
         "utilities.css"
       ],
-      "rules": 12,
+      "rules": 11,
       "elements": [
         "c-command-palette__empty",
         "c-command-palette__group",
         "c-command-palette__item",
-        "c-command-palette__list",
-        "c-command-palette__search"
+        "c-command-palette__list"
       ],
       "variants": [],
       "states": [
@@ -3483,6 +3502,7 @@
         "resizable",
         "virtual",
         "row-height",
+        "selected",
         "loading",
         "error",
         "empty"
@@ -3874,7 +3894,8 @@
         "--space-sm",
         "--type-h3",
         "--type-sm",
-        "--weight-semibold"
+        "--weight-semibold",
+        "--z-modal"
       ],
       "vars": [],
       "inputs": [],
@@ -4239,9 +4260,10 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-data-charts.css",
-        "components-data-dashboard.css"
+        "components-data-dashboard.css",
+        "utilities.css"
       ],
-      "rules": 13,
+      "rules": 15,
       "elements": [
         "c-donut__center",
         "c-donut__item",
@@ -5230,7 +5252,9 @@
         "--font-mono"
       ],
       "vars": [],
-      "inputs": [],
+      "inputs": [
+        "--depth"
+      ],
       "renderedIn": {
         "guide": true,
         "templates": []
@@ -5510,6 +5534,8 @@
       "attributes": [
         "label",
         "nodes",
+        "flows",
+        "edges",
         "empty",
         "loading",
         "error",
@@ -5894,9 +5920,10 @@
       "name": "c-heatmap",
       "maturity": "complete-widget",
       "sheets": [
-        "components-data-charts.css"
+        "components-data-charts.css",
+        "utilities.css"
       ],
-      "rules": 7,
+      "rules": 15,
       "elements": [
         "c-heatmap__cell",
         "c-heatmap__legend",
@@ -5905,12 +5932,21 @@
       ],
       "variants": [],
       "states": [
-        ":hover"
+        ":hover",
+        ":not([data-band])",
+        "[data-band=\"2\"]",
+        "[data-band=\"3\"]",
+        "[data-band=\"4\"]",
+        "[data-band=\"5\"]",
+        "[data-band=\"6\"]",
+        "[data-band=\"7\"]"
       ],
       "attributes": [
         "cells",
         "count",
         "legend",
+        "brownout",
+        "brownout-level",
         "empty",
         "loading",
         "values",
@@ -6854,7 +6890,7 @@
         "components-misc.css",
         "utilities.css"
       ],
-      "rules": 60,
+      "rules": 69,
       "elements": [
         "c-legend__audit",
         "c-legend__break-input",
@@ -6911,6 +6947,8 @@
         "method",
         "norm",
         "selectable",
+        "brownout",
+        "brownout-level",
         "empty",
         "loading",
         "error",
@@ -7775,7 +7813,7 @@
       "sheets": [
         "components-data-maps.css"
       ],
-      "rules": 6,
+      "rules": 7,
       "elements": [
         "c-minimap__empty",
         "c-minimap__error",
@@ -7784,7 +7822,9 @@
         "c-minimap__viewport"
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        ":active"
+      ],
       "attributes": [
         "label",
         "viewport",
@@ -9006,13 +9046,15 @@
         "components-forms.css",
         "components-misc.css"
       ],
-      "rules": 3,
+      "rules": 4,
       "elements": [
         "c-range-scale__label",
         "c-range-scale__tick"
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        "[type=\"range\"]"
+      ],
       "attributes": [
         "label",
         "value",
@@ -9027,9 +9069,11 @@
       ],
       "tokens": [
         "--color-border-strong",
+        "--color-primary",
         "--color-text-subtle",
         "--density",
         "--font-mono",
+        "--target-option",
         "--type-micro",
         "--type-xs"
       ],
@@ -9270,7 +9314,7 @@
       "sheets": [
         "components-misc.css"
       ],
-      "rules": 4,
+      "rules": 5,
       "elements": [
         "c-resizable__pane"
       ],
@@ -9311,7 +9355,7 @@
         "components-misc.css",
         "components-shell.css"
       ],
-      "rules": 7,
+      "rules": 11,
       "elements": [],
       "variants": [
         "c-resize-handle--dragging"
@@ -9334,13 +9378,16 @@
         "resize-handle"
       ],
       "tokens": [
+        "--color-border-strong",
+        "--color-border-subtle",
         "--color-control-edge",
         "--color-primary",
         "--color-text-muted",
         "--density",
         "--dur-fast",
         "--ease-standard",
-        "--radius-pill"
+        "--radius-pill",
+        "--radius-sm"
       ],
       "vars": [],
       "inputs": [],
@@ -9586,8 +9633,9 @@
       "sheets": [
         "components-navigation.css"
       ],
-      "rules": 11,
+      "rules": 21,
       "elements": [
+        "c-scheme-toggle__glyph",
         "c-scheme-toggle__icons",
         "c-scheme-toggle__moon",
         "c-scheme-toggle__sun"
@@ -9624,7 +9672,6 @@
         "--ease-out-expo",
         "--ease-standard",
         "--focus-width",
-        "--radius-md",
         "--type-sm",
         "--weight-medium"
       ],
@@ -9699,8 +9746,7 @@
       "tokens": [
         "--color-border-subtle",
         "--color-text-subtle",
-        "--density",
-        "--space-xs",
+        "--space-sm",
         "--type-xs",
         "--weight-semibold"
       ],
@@ -10114,6 +10160,7 @@
       "tokens": [
         "--color-text",
         "--density",
+        "--space-sm",
         "--space-xs",
         "--type-sm",
         "--weight-semibold"
@@ -10665,12 +10712,7 @@
         "empty",
         "loading",
         "error",
-        "retry",
-        "src",
-        "lazy",
-        "refresh",
-        "timeout",
-        "skeleton"
+        "retry"
       ],
       "booleanAttributes": [],
       "slots": [],
@@ -10760,6 +10802,7 @@
       "tokens": [
         "--color-border",
         "--space-2xs",
+        "--target-control",
         "--z-tooltip"
       ],
       "vars": [],
@@ -11198,8 +11241,11 @@
       "attributes": [
         "line",
         "dot",
+        "values",
         "interval",
         "pause",
+        "brownout",
+        "brownout-level",
         "empty",
         "loading",
         "error",
@@ -11290,6 +11336,7 @@
         "--space-md",
         "--space-sm",
         "--space-xs",
+        "--target-option",
         "--type-sm",
         "--weight-semibold"
       ],
@@ -11547,6 +11594,7 @@
         "sort-dir",
         "virtual",
         "title",
+        "selected",
         "empty",
         "loading",
         "error",
@@ -12039,6 +12087,7 @@
         "--brand-hue",
         "--color-text",
         "--radius-scale",
+        "--space-sm",
         "--type-sm",
         "--weight-semibold"
       ],
@@ -12164,19 +12213,26 @@
         "components-data-tables.css",
         "components-misc.css"
       ],
-      "rules": 4,
+      "rules": 5,
       "elements": [
         "c-time-range__label",
         "c-time-range__tick"
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        "[type=\"range\"]"
+      ],
       "attributes": [
         "label",
         "value",
-        "ticks"
+        "ticks",
+        "required",
+        "disabled"
       ],
-      "booleanAttributes": [],
+      "booleanAttributes": [
+        "disabled",
+        "required"
+      ],
       "slots": [
         ""
       ],
@@ -12185,9 +12241,11 @@
       ],
       "tokens": [
         "--color-border-strong",
+        "--color-primary",
         "--color-text-subtle",
         "--density",
         "--font-mono",
+        "--target-option",
         "--type-micro",
         "--type-xs"
       ],
@@ -12204,9 +12262,10 @@
       "sheets": [
         "components-data-charts.css",
         "components-data-dashboard.css",
-        "components-misc.css"
+        "components-misc.css",
+        "utilities.css"
       ],
-      "rules": 6,
+      "rules": 16,
       "elements": [
         "c-time-series__bar",
         "c-time-series__line",
@@ -12215,13 +12274,23 @@
         "c-time-series__point"
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        "[data-series=\"1\"]",
+        "[data-series=\"2\"]",
+        "[data-series=\"3\"]",
+        "[data-series=\"4\"]",
+        "[data-series=\"5\"]",
+        "[data-series=\"6\"]",
+        "[data-series=\"7\"]",
+        "[data-series=\"8\"]"
+      ],
       "attributes": [
         "values",
         "points",
         "series",
-        "style",
         "title",
+        "brownout",
+        "brownout-level",
         "empty",
         "loading",
         "error",
@@ -12238,6 +12307,14 @@
       "slots": [],
       "parts": [],
       "tokens": [
+        "--chart-dash-1",
+        "--chart-dash-2",
+        "--chart-dash-3",
+        "--chart-dash-4",
+        "--chart-dash-5",
+        "--chart-dash-6",
+        "--chart-dash-7",
+        "--chart-dash-8",
         "--color-primary",
         "--color-text-subtle",
         "--density",
@@ -13150,28 +13227,36 @@
       "c-chart"
     ],
     "--chart-dash-1": [
-      "c-chart"
+      "c-chart",
+      "c-time-series"
     ],
     "--chart-dash-2": [
-      "c-chart"
+      "c-chart",
+      "c-time-series"
     ],
     "--chart-dash-3": [
-      "c-chart"
+      "c-chart",
+      "c-time-series"
     ],
     "--chart-dash-4": [
-      "c-chart"
+      "c-chart",
+      "c-time-series"
     ],
     "--chart-dash-5": [
-      "c-chart"
+      "c-chart",
+      "c-time-series"
     ],
     "--chart-dash-6": [
-      "c-chart"
+      "c-chart",
+      "c-time-series"
     ],
     "--chart-dash-7": [
-      "c-chart"
+      "c-chart",
+      "c-time-series"
     ],
     "--chart-dash-8": [
-      "c-chart"
+      "c-chart",
+      "c-time-series"
     ],
     "--chart-div-mid": [
       "c-chart"
@@ -13297,7 +13382,6 @@
       "c-alert",
       "c-annotation",
       "c-bivariate",
-      "c-bivariate-legend",
       "c-box",
       "c-brand",
       "c-brush",
@@ -13412,6 +13496,7 @@
       "c-pager",
       "c-range-scale",
       "c-recipe",
+      "c-resize-handle",
       "c-search-trigger",
       "c-select",
       "c-switch",
@@ -13441,6 +13526,7 @@
       "c-panel",
       "c-readout",
       "c-recipe",
+      "c-resize-handle",
       "c-scroll-area",
       "c-select",
       "c-sheet",
@@ -13492,6 +13578,7 @@
       "c-activity",
       "c-activity-feed",
       "c-alert",
+      "c-banner",
       "c-btn",
       "c-callout",
       "c-compass",
@@ -13691,6 +13778,7 @@
       "c-pullquote",
       "c-radio",
       "c-range",
+      "c-range-scale",
       "c-resize-handle",
       "c-segmented",
       "c-select",
@@ -13709,6 +13797,7 @@
       "c-tag",
       "c-textarea",
       "c-threshold",
+      "c-time-range",
       "c-time-series",
       "c-time-slider",
       "c-timeline",
@@ -13728,6 +13817,7 @@
       "c-activity-feed",
       "c-avatar",
       "c-badge",
+      "c-btn",
       "c-calendar",
       "c-chip",
       "c-combobox",
@@ -13804,6 +13894,7 @@
       "c-activity-feed",
       "c-alert",
       "c-avatar",
+      "c-banner",
       "c-callout",
       "c-diff",
       "c-do-dont",
@@ -13940,6 +14031,7 @@
       "c-avatar-group",
       "c-banner",
       "c-bivariate",
+      "c-bivariate-legend",
       "c-brush",
       "c-btn",
       "c-card",
@@ -14370,6 +14462,7 @@
     "--color-warning": [
       "c-activity-feed",
       "c-alert",
+      "c-banner",
       "c-callout",
       "c-dot",
       "c-icon-badge",
@@ -14551,7 +14644,6 @@
       "c-saved-view",
       "c-scale-bar",
       "c-scheme-toggle",
-      "c-scroll-area",
       "c-search-trigger",
       "c-section-head",
       "c-segmented",
@@ -15030,7 +15122,6 @@
       "c-popover",
       "c-recipe",
       "c-saved-view",
-      "c-scheme-toggle",
       "c-select",
       "c-split-map",
       "c-split-view",
@@ -15109,6 +15200,7 @@
       "c-palette-editor",
       "c-query-builder",
       "c-resizable",
+      "c-resize-handle",
       "c-saved-view",
       "c-sidebar",
       "c-skip-link",
@@ -15488,7 +15580,9 @@
       "c-readout",
       "c-row",
       "c-saved-view",
+      "c-scroll-area",
       "c-sheet",
+      "c-shortcut-list",
       "c-shortcut-overlay",
       "c-side-sheet",
       "c-sidebar",
@@ -15500,6 +15594,7 @@
       "c-style-panel",
       "c-table",
       "c-tabs-panel",
+      "c-theme-scope",
       "c-time-slider",
       "c-tour",
       "c-virtual-list",
@@ -15561,7 +15656,6 @@
       "c-pull-to-refresh",
       "c-resizable",
       "c-saved-view",
-      "c-scroll-area",
       "c-shortcut-list",
       "c-sortable-list",
       "c-sparkline",
@@ -15586,6 +15680,7 @@
       "c-header",
       "c-input",
       "c-select",
+      "c-split-button",
       "c-tabs",
       "c-tag",
       "c-textarea",
@@ -15603,9 +15698,12 @@
       "c-menu",
       "c-pill",
       "c-radio",
+      "c-range-scale",
       "c-rating",
       "c-segmented",
-      "c-tag"
+      "c-style-panel",
+      "c-tag",
+      "c-time-range"
     ],
     "--tracking-body": [
       "c-survey"
@@ -16059,6 +16157,7 @@
       "c-header"
     ],
     "--z-modal": [
+      "c-dialog",
       "c-sheet"
     ],
     "--z-raised": [

@@ -70,6 +70,7 @@ const HOOK_LEDGER = new Set([
   "--annotation-x", "--annotation-y",
   "--swatch-color",
   "--bv-cell", "--bv-cols", "--bv-rows",
+  "--depth",
   "--c", "--fill", "--h", "--w", "--x", "--value", "--progress", "--target",
   "--graticule-pitch", "--field-line",
   "--btn-border", "--btn-bg", "--btn-fg", "--btn-shadow",

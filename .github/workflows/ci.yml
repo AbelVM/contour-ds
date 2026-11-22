@@ -136,6 +136,16 @@ jobs:
       - name: Check API compatibility against baseline
         run: node tools/check-api-compat.mjs
 
+      # LIBRESHIP.md is the integration contract a consumer codes against, not a
+      # proposal: every event detail key it documents must be in CONTOUR_EVENTS,
+      # every var(--token) it aliases must be declared in src/css, [data-theme]
+      # must stay marked consumer-owned, the flow-map sentence must match the
+      # flows/edges summary-table contract, and a published @layer statement must
+      # preserve ds.css's order (the first statement fixes the order for the whole
+      # page). It prints what it compared; a sweep that matched nothing fails.
+      - name: Check the Libreship integration guide against the shipped contracts
+        run: node tools/check-libreship.mjs
+
       # --node-only leaves out the nine gates that import tools/audit/lib/browser.mjs.
       # That module exits 1 at import time when it cannot resolve a driver, and this
       # job installs no browser, so the full sweep would report nine import failures
@@ -248,6 +258,32 @@ jobs:
       # wide specimen cannot repeat that quietly.
       - name: Reflow contract at the published widths
         run: node tools/audit/check-reflow.mjs
+      # The guide's structure is a rendered claim, not a source claim: a section
+      # can be "inside main" in the markup and outside it after a misplaced close
+      # tag (it happened twice), a band can compute full-width and paint clipped,
+      # and a counterpart specimen can be defined and paint nothing. This gate
+      # measures ancestry, band extent, specimen paint, and the snippet-hygiene
+      # rules (no guide spacing in specimens, no nested example frames).
+      - name: Guide structural contract (frame, bands, specimens, snippet hygiene)
+        run: node tools/audit/guide-contract.mjs
+      # Forced-colors used to border chart containers only: heatmap cells, donut
+      # slices and legend swatches collapsed to Canvas with no mark-level
+      # redundancy. This gate measures mark visibility and distinguishability
+      # under emulation, and confirms the borders do not leak into normal mode.
+      - name: Forced-colors mark-level fallbacks
+        run: node tools/audit/forced-colors-marks.mjs
+      # The registry global used to publish only from the shadow layer, so the
+      # raw-fragment import path LIBRESHIP.md recommends exposed nothing, and no
+      # exports entry reached the family bundles. This gate imports a fragment
+      # alone and resolves every family specifier by package name.
+      - name: Registry publish on every import path + family-bundle exports
+        run: node tools/audit/registry-publish.mjs
+      # Calm-by-default is a contract, not an accident: the universal reset must
+      # stay still by default, the [data-motion="running"] opt-in must run a
+      # foreign shadow host's own transition across the tree boundary, and
+      # reduce must still collapse everything.
+      - name: Calm-motion consumer contract (default, opt-in, reduce)
+        run: node tools/audit/calm-motion.mjs
       # The gridline band is a construction, not a string: this gate re-points
       # --chart-ticks and requires the rendered band to follow it.
       - name: Chart geometry seam (derived band, tooltip, hover state)

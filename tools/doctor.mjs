@@ -72,7 +72,12 @@ const gates = [
   ["contrast-cross-browser", "node", ["tools/audit/contrast-and-aria-cross-browser.mjs"]],
    ["check-api-contracts", "node", ["tools/check-api-contracts.mjs"]],
    ["check-api-compat", "node", ["tools/check-api-compat.mjs"]],
- ];
+  ["check-libreship", "node", ["tools/check-libreship.mjs"]],
+  ["guide-contract", "node", ["tools/audit/guide-contract.mjs"]],
+  ["forced-colors-marks", "node", ["tools/audit/forced-colors-marks.mjs"]],
+  ["registry-publish", "node", ["tools/audit/registry-publish.mjs"]],
+  ["calm-motion", "node", ["tools/audit/calm-motion.mjs"]],
+];
 
 // Gates that write to a path another gate reads. They run alone, before the
 // pool, so no reader ever sees a half-written file. Today that is exactly one
@@ -94,13 +99,17 @@ const SERIAL = new Set(["check-consumer-install"]);
 // not count the omissions as passes: the browser gates are run, and reported, by
 // the `contract` job, which installs a driver on purpose.
 const BROWSER_GATES = new Set([
+  "calm-motion",
   "component-inventory",
   "check-rtl",
   "check-visual",
   "contrast-cross-browser",
   "docs-behaviours",
+  "forced-colors-marks",
   "glass-budget",
+  "guide-contract",
   "perf-budget",
+  "registry-publish",
   "wc-contract",
   "workspace-shell",
 ]);

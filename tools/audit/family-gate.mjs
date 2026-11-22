@@ -197,6 +197,15 @@ const LEDGER = [
     literal: /#000\b/,
     because: "an opaque stop inside a mask: there it is geometry, not a paint colour, and no token exists for it by design",
   },
+  {
+    name: "registered chart-ramp initial value",
+    // declProperty cannot attribute a declaration inside a one-line @property
+    // block (the line starts with '@', not a property name), so the finding
+    // arrives with no property; the literal regex carries the whole match.
+    property: /^$/,
+    literal: /@property --chart-[\w-]+ \{ syntax: "<color>"; inherits: true; initial-value: oklch\(/,
+    because: "@property initial-value must be a literal — var() and light-dark() are invalid there; the :root light-dark() declaration stays the theme switch, and the registration is what lets canvas/JS read a resolved color (R25-01)",
+  },
 ];
 
 const findings = { upstream: [], adapted: [] };

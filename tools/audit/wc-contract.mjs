@@ -3788,7 +3788,7 @@ try {
         el.setAttribute("open", "");
         await wait(40);
         r.openAttr = { open: el.classList.contains("is-open") || el.matches(":popover-open"), events: opens, groups: el.querySelectorAll(".c-command-palette__group").length };
-        const search = el.querySelector(".c-command-palette__search");
+        const search = el.querySelector(".c-command__field");
         const vis = () => Array.from(el.querySelectorAll(".c-command-palette__item")).filter((i) => !i.hidden);
         search.value = "zoom";
         search.dispatchEvent(new Event("input", { bubbles: true }));
@@ -3806,12 +3806,12 @@ try {
         await wait(40);
         r.recents = Array.from(el.querySelectorAll('.c-command-palette__item[data-recent="true"]')).map((i) => i.dataset.label);
         // The typed query survives an items re-render.
-        const s2 = el.querySelector(".c-command-palette__search");
+        const s2 = el.querySelector(".c-command__field");
         s2.value = "zo";
         s2.dispatchEvent(new Event("input", { bubbles: true }));
         el.setAttribute("items", '[{"label":"Zoom in","group":"Map"}, {"label":"Zoom out","group":"Map"}, {"label":"Export","group":"Data"}]');
         await wait(30);
-        r.querySurvives = el.querySelector(".c-command-palette__search").value;
+        r.querySurvives = el.querySelector(".c-command__field").value;
         el.removeAttribute("open");
         await wait(40);
         r.closeAttr = !(el.classList.contains("is-open") || el.matches(":popover-open"));
