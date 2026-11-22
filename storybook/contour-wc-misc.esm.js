@@ -2751,8 +2751,10 @@ export function wireTree(host) {
 /** Menu: roving focus over items, `contour:select` from key or pointer. */
 /** Wire menu keyboard navigation and selection for a host. */
 export function wireMenu(host) {
-  wcAll(host, "[role='menuitem']").forEach((it) => { if (!it.hasAttribute("tabindex")) it.setAttribute("tabindex", it.getAttribute("aria-disabled") === "true" ? "-1" : "-1"); });
-  const all = () => wcAll(host, "[role='menuitem']");
+  // R24-37: include menuitemcheckbox and menuitemradio in the selector.
+  const SEL = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio']";
+  wcAll(host, SEL).forEach((it) => { if (!it.hasAttribute("tabindex")) it.setAttribute("tabindex", it.getAttribute("aria-disabled") === "true" ? "-1" : "-1"); });
+  const all = () => wcAll(host, SEL);
   if (!all().some((it) => it.getAttribute("tabindex") === "0") && all().length) {
     const first = all().find((it) => it.getAttribute("aria-disabled") !== "true");
     if (first) first.setAttribute("tabindex", "0");
@@ -2807,7 +2809,7 @@ export function wireMenu(host) {
       }
     }
 
-    navKey(e, its, { wrap: true, homeEnd: true, onKey: () => { if (e.key === "Enter" || e.key === " ") { const idx = its.indexOf(document.activeElement); if (idx >= 0 && !(target && target.getAttribute("aria-haspopup") === "menu")) { wcEmit(host, "contour:select", { index: idx, label: its[idx].textContent.trim() }); closeAllSubmenus(); } } } });
+    navKey(e, its, { wrap: true, homeEnd: true, onKey: () => { if (e.key === "Enter" || e.key === " ") { const idx = its.indexOf(document.activeElement); if (idx >= 0 && !(target && target.getAttribute("aria-haspopup") === "menu")) { const role = its[idx].getAttribute("role"); if (role === "menuitemcheckbox" || role === "menuitemradio") { const checked = its[idx].getAttribute("aria-checked") === "true"; its[idx].setAttribute("aria-checked", String(!checked)); wcEmit(host, "contour:select", { index: idx, label: its[idx].textContent.trim(), checked: !checked }); } else { wcEmit(host, "contour:select", { index: idx, label: its[idx].textContent.trim() }); } closeAllSubmenus(); } } } });
     // Typeahead (F-21): printable char jumps to the first item whose label
     // starts with the typed character.
     if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -2817,9 +2819,17 @@ export function wireMenu(host) {
     }
   });
   wcListen(host, "click", (e) => {
-    const item = wcClosest(host, e.target, "[role='menuitem']");
+    const item = wcClosest(host, e.target, SEL);
     if (!item) return;
     if (item.getAttribute("aria-disabled") === "true") return;
+    // R24-37: toggle aria-checked on checkbox/radio items.
+    const role = item.getAttribute("role");
+    if (role === "menuitemcheckbox" || role === "menuitemradio") {
+      const checked = item.getAttribute("aria-checked") === "true";
+      item.setAttribute("aria-checked", String(!checked));
+      wcEmit(host, "contour:select", { index: all().indexOf(item), label: item.textContent.trim(), checked: !checked });
+      return;
+    }
     // Toggle submenu on click for haspopup items.
     if (item.getAttribute("aria-haspopup") === "menu") {
       const sub = submenusOf(item);
