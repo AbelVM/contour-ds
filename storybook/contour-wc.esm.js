@@ -17280,14 +17280,18 @@ class ContourFilterBar extends ContourBase {
         this.addEventListener("click", (e) => {
           const btn = e.target && e.target.closest ? e.target.closest(".c-filter-bar__mode") : null;
           if (!btn || !this.contains(btn)) return;
-          const mode = btn.dataset.mode || btn.textContent.trim();
-          Array.from(this.querySelectorAll(".c-filter-bar__mode")).forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-          this.dispatchEvent(new CustomEvent("contour:mode-change", { bubbles: true, composed: true, detail: { mode } }));
-          // Scope toggle: dispatch contour:scope-change for viewport/global buttons.
+          // R24-40: separate mode/scope pressed pools. Mode buttons and scope
+          // buttons are independent toggle groups — clicking a mode button
+          // should not deselect scope buttons and vice versa.
           if (btn.classList.contains("c-filter-bar__scope-btn")) {
             const scope = btn.dataset.scope || null;
+            Array.from(this.querySelectorAll(".c-filter-bar__scope-btn")).forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
             if (scope) this.setAttribute("scope", scope);
             this.dispatchEvent(new CustomEvent("contour:scope-change", { bubbles: true, composed: true, detail: { scope } }));
+          } else {
+            const mode = btn.dataset.mode || btn.textContent.trim();
+            Array.from(this.querySelectorAll(".c-filter-bar__mode:not(.c-filter-bar__scope-btn)")).forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+            this.dispatchEvent(new CustomEvent("contour:mode-change", { bubbles: true, composed: true, detail: { mode } }));
           }
         });
         this.addEventListener("keydown", (e) => {
