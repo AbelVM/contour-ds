@@ -1344,7 +1344,6 @@
     }
   }
 
-
   /* Content-visibility for the long guide (T-153).
      `auto` does not come alone: it brings paint and layout containment with
      it, and both are fatal here. Paint containment clips the band that
