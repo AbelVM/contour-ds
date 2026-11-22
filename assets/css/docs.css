@@ -758,6 +758,15 @@
     background: var(--color-canvas-sunken);
   }
 
+  /* The selector label above a layout-primitive demo. It was an inline
+     font-size and margin on nine paragraphs inside one panel; the panel's grid
+     had also closed after its first cell, so eight of the nine demos rendered
+     outside it. The label is guide furniture and takes its type from here. */
+  .ds-primitive-label {
+    font-size: var(--type-micro);
+    margin-block-end: 0.5rem;
+  }
+
   .ds-panel--grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
