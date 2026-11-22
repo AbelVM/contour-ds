@@ -4294,6 +4294,9 @@ const splitCodeLines = (code) => {
     if (!line) {
       line = document.createElement("span");
       line.className = "c-code__line";
+      // R24-135: mark generated line spans so they can be identified and
+      // dropped on re-render.
+      line.setAttribute("data-contour-generated", "line");
       lines.push(line);
     }
     line.appendChild(n);
@@ -4574,23 +4577,39 @@ class ContourDiff extends ContourBase {
       // two states it defines. A removed line and an added line are what a
       // before/after pair actually becomes in a diff.
       Array.from(this.querySelectorAll(".c-diff__line")).forEach((n) => n.remove());
-      const line = (kind, sign, text) => {
+      const line = (kind, sign, text, num) => {
         const el = document.createElement("div");
         el.className = kind ? `c-diff__line c-diff__line--${kind}` : "c-diff__line";
         el.setAttribute("role", "listitem");
         el.setAttribute("tabindex", "0");
+        // R24-136: emit sign+number+text (3 children matching the grid).
         const s = document.createElement("span");
         s.className = "c-diff__sign";
         s.textContent = sign;
+        const n = document.createElement("span");
+        n.className = "c-diff__num";
+        n.setAttribute("aria-hidden", "true");
+        n.textContent = String(num || "");
         const code = document.createElement("span");
         code.textContent = text;
-        el.append(s, code);
+        el.append(s, n, code);
         return el;
       };
       const before = this.getAttribute("before");
       const after = this.getAttribute("after");
-      if (before) this.appendChild(line("del", "−", before));
-      if (after) this.appendChild(line("add", "+", after));
+      // R24-136: split before/after on newlines so multi-line values render
+      // as separate diff lines.
+      let lineNum = 1;
+      if (before) {
+        String(before).split("\n").forEach((l) => {
+          this.appendChild(line("del", "−", l, lineNum++));
+        });
+      }
+      if (after) {
+        String(after).split("\n").forEach((l) => {
+          this.appendChild(line("add", "+", l, lineNum++));
+        });
+      }
     }
     enhance() {
       if (this._wiredDiff) return;
@@ -5102,7 +5121,19 @@ class ContourPriceFull extends ContourBase {
     render() {
       this.classList.add("c-price");
       const value = this.getAttribute("value");
-      if (value) this.textContent = formatValue(value, this.getAttribute("format"), this.getAttribute("locale"));
+      // R24-137: format into a generated .c-price__amount span, preserving
+      // authored card parts (currency symbol, period, etc.).
+      let amount = this.querySelector(".c-price__amount");
+      if (value) {
+        if (!amount) {
+          amount = document.createElement("span");
+          amount.className = "c-price__amount";
+          this.appendChild(amount);
+        }
+        amount.textContent = formatValue(value, this.getAttribute("format"), this.getAttribute("locale"));
+      } else if (amount) {
+        amount.remove();
+      }
     }
   }
   define("contour-price", ContourPriceFull);
@@ -5226,7 +5257,7 @@ class ContourCta extends ContourBase {
         if (p) p.remove();
       }
       const actions = this.getAttribute("actions");
-      // Clear previously generated actions wrap so a re-render cannot stack.
+      // R24-138: remove only generated actions wrap, not authored actions.
       const prevWrap = this.querySelector(".c-cta__actions");
       if (prevWrap) prevWrap.remove();
       if (actions) {
@@ -5234,11 +5265,20 @@ class ContourCta extends ContourBase {
           const parsed = JSON.parse(actions);
           const wrap = document.createElement("div");
           wrap.className = "c-cta__actions";
+          // R24-138: support {label, href, primary} like landing-hero.
+          let hasPrimary = false;
           parsed.forEach((a) => {
-            const btn = document.createElement("button");
-            btn.className = "c-btn c-btn--primary";
-            btn.type = "button";
-            btn.textContent = typeof a === "string" ? a : (a.label || a);
+            const label = typeof a === "string" ? a : (a.label || a);
+            const href = typeof a === "object" && a ? a.href : null;
+            const primary = typeof a === "object" && a ? a.primary : false;
+            // R24-138: single-primary signal — first primary wins, rest are secondary.
+            const isPrimary = primary && !hasPrimary;
+            if (isPrimary) hasPrimary = true;
+            const btn = document.createElement(href ? "a" : "button");
+            btn.className = isPrimary ? "c-btn c-btn--primary" : "c-btn c-btn--ghost";
+            if (href) { btn.href = href; btn.setAttribute("role", "button"); }
+            else btn.type = "button";
+            btn.textContent = label;
             wrap.appendChild(btn);
           });
           this.appendChild(wrap);
@@ -5265,11 +5305,15 @@ class ContourCode extends ContourBase {
         if (t) t.remove();
       }
       if (this.hasAttribute("copyable")) {
+        const head = this.ensure(".c-code__head", () => { const el = document.createElement("div"); el.className = "c-code__head"; return el; });
+        // R24-135: copy button into head with c-btn classes + icon + labelText.
         this.ensure(".c-code__copy", () => {
           const btn = document.createElement("button");
-          btn.className = "c-code__copy";
+          btn.className = "c-btn c-btn--ghost c-btn--sm c-code__copy";
           btn.type = "button";
-          btn.textContent = labelText(this, "copy", "Copy");
+          btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><use href="#i-copy" /></svg>';
+          btn.setAttribute("aria-label", labelText(this, "copy", "Copy"));
+          head.appendChild(btn);
           return btn;
         });
       } else {
