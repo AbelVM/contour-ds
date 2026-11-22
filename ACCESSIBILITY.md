@@ -16,10 +16,27 @@ accessibility score is 100 on desktop and mobile, in both themes.
 - **Reflow.** No horizontal page scroll at 200% zoom or a 390 px viewport, in
   both themes, with JavaScript off. Enforced by
   `tools/audit/check-reflow.mjs`.
-- **Reduced motion.** `prefers-reduced-motion: reduce` collapses every
-  transition. Enforced by `tools/check-motion.mjs`.
-- **Forced colours.** Forced Colors Mode removes the texture and ridgelines and
-  falls back to a system `CanvasText` outline.
+- **Reduced motion.** The system is calm by default: a base-layer reset
+  clamps every transition and animation, Contour's own components opt in via
+  the components layer, and `prefers-reduced-motion: reduce` collapses
+  everything — including the consumer opt-in. Enforced by
+  `tools/check-motion.mjs`. **Consumer contract:** the reset is outer-tree and
+  clamps a foreign shadow host's own `:host` motion (outer-tree normal
+  declarations beat inner `:host` normal declarations regardless of
+  specificity or layers). Mark a scope or host `data-motion="running"` to let
+  its declared motion run; `data-motion="paused"` is the reader pause
+  (WCAG 2.2.2). The full contract lives in CSS-VOCABULARY.md and is measured
+  by `tools/audit/calm-motion.mjs`.
+- **Forced colours.** Forced Colors Mode removes the texture and ridgelines
+  and falls back to system colours. Chart *containers* and form states carry
+  `CanvasText` borders; chart *marks* carry mark-level fallbacks so they do
+  not collapse into the surface: heatmap cells get a `CanvasText` border plus
+  a per-band border-style/width signature (the cell's title text is the second
+  channel), donut slices a `Canvas` separating stroke, legend swatches and
+  div-bars a `CanvasText` border, and line legend keys read as lines. Per-series
+  `stroke-dasharray` is retained. `forced-color-adjust: none` is never used on
+  marks — it would keep the author colours the reader's environment overrode.
+  Enforced by `tools/audit/forced-colors-marks.mjs`.
 - **Target size.** Minimum 24 px (WCAG 2.5.8).
 - **Charts.** Every series carries a dash pattern as well as a hue, so no
   chart asks the reader to tell two colours apart. Each chart exposes an
@@ -88,7 +105,9 @@ interactive surface. Each interactive component must additionally document:
 - **Target size:** minimum 24 px (WCAG 2.5.8) for every pointer target,
   including icon-only buttons and drag handles.
 - **Forced colours:** component must remain usable in Forced Colors Mode;
-  texture/ridgelines removed, system `CanvasText` outline retained.
+  texture/ridgelines removed, system `CanvasText` outline retained, and its
+  marks must stay visible and distinguishable without colour
+  (`tools/audit/forced-colors-marks.mjs`).
 - **Reduced motion:** all transitions collapse under
   `prefers-reduced-motion: reduce`; infinite animations pausable by a control
   (`tools/check-motion.mjs`).

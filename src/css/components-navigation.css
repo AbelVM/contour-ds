@@ -355,7 +355,7 @@
     justify-content: center;
     inline-size: calc(2.4rem * var(--density, 1));
     block-size: calc(2.4rem * var(--density, 1));
-    border-radius: var(--radius-md);
+    border-radius: 50%;
     border: 1px solid var(--color-control-edge);
     background: var(--color-surface-1);
     color: var(--color-text);
@@ -388,35 +388,59 @@
      holder, so a reader who never runs JS still sees the right icon. */
   .c-scheme-toggle__icons {
     display: inline-grid;
+    place-items: center;
     grid-auto-flow: column;
     gap: calc(0.125rem * var(--density, 1));
     inline-size: calc(1.5rem * var(--density, 1));
     block-size: calc(1.5rem * var(--density, 1));
   }
   .c-scheme-toggle__sun,
-  .c-scheme-toggle__moon {
+  .c-scheme-toggle__moon,
+  .c-scheme-toggle__glyph {
     grid-row: 1;
     grid-column: 1;
     inline-size: 100%;
     block-size: 100%;
     color: var(--color-text-muted);
   }
+  .c-scheme-toggle__glyph {
+    display: grid;
+    place-items: center;
+    font-size: var(--type-sm);
+    line-height: 1;
+  }
   /* Light scheme — explicit, or the system when the page follows it. */
-  :root:has(> head > meta[name="color-scheme"][content="light"]) .c-scheme-toggle__sun {
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .c-scheme-toggle__sun,
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .c-scheme-toggle__glyph {
     color: var(--color-text);
   }
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .c-scheme-toggle__moon {
+    display: none;
+  }
   @media (prefers-color-scheme: light) {
-    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__sun {
+    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__sun,
+    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__glyph {
       color: var(--color-text);
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__moon {
+      display: none;
     }
   }
   /* Dark scheme — explicit, or the system when the page follows it. */
-  :root:has(> head > meta[name="color-scheme"][content="dark"]) .c-scheme-toggle__moon {
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .c-scheme-toggle__moon,
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .c-scheme-toggle__glyph {
     color: var(--color-text);
   }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .c-scheme-toggle__sun {
+    display: none;
+  }
   @media (prefers-color-scheme: dark) {
-    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__moon {
+    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__moon,
+    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__glyph {
       color: var(--color-text);
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__sun {
+      display: none;
     }
   }
 }

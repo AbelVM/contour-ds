@@ -723,8 +723,8 @@ class ContourHexbin extends ContourBase {
   }
 define("contour-hexbin", ContourHexbin);
 class ContourFlowMap extends ContourBase {
-    static get observed() { return ["label", "nodes", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
-    static get properties() { return { label: { attribute: "label" }, nodes: { attribute: "nodes" }, src: { attribute: "src" } }; }
+    static get observed() { return ["label", "nodes", "flows", "edges", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get properties() { return { label: { attribute: "label" }, nodes: { attribute: "nodes" }, flows: { attribute: "flows" }, edges: { attribute: "edges" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-flow-map");
       // Nodes are focusable marks; role=img makes them presentational.
@@ -770,6 +770,67 @@ class ContourFlowMap extends ContourBase {
       } else if (!parsed) {
         Array.from(this.querySelectorAll(".c-flow-map__node")).forEach((n) => n.remove());
         renderEmpty(this, "flow-map");
+      }
+      // UG-11 (D1): a `flows` (alias `edges`) JSON array renders a visible,
+      // captioned summary table — one row per edge, source → target with a
+      // signed magnitude when the edge carries a value. Geometry rendering
+      // stays consumer-owned (R24-46); the marks stay node chips. Read through
+      // the declared property accessors so the attribute contract lives in
+      // observed/properties above.
+      const flowsRaw = (this.flows != null && this.flows !== "") ? this.flows
+        : ((this.edges != null && this.edges !== "") ? this.edges
+        : (this._remoteData && this._remoteData.flows != null ? JSON.stringify(this._remoteData.flows) : null));
+      let flows = null;
+      if (flowsRaw != null) {
+        try {
+          const parsedFlows = JSON.parse(flowsRaw);
+          if (Array.isArray(parsedFlows)) flows = parsedFlows;
+          else warnBadJson(this, "flows", new Error("expected an array"));
+        } catch (e) { warnBadJson(this, "flows", e); }
+      }
+      const oldSummary = this.querySelector(".c-flow-map__summary");
+      if (flows) {
+        const wrap = this.ensure(".c-flow-map__summary", () => { const el = document.createElement("div"); el.className = "c-flow-map__summary c-table-wrap"; return el; });
+        let table = wrap.querySelector("table");
+        if (!table) { table = document.createElement("table"); table.className = "c-table c-flow-map__table"; wrap.appendChild(table); }
+        table.innerHTML = "";
+        // A caption names the table before the first cell, the same contract
+        // the chart's data-table fallback follows.
+        const cap = document.createElement("caption");
+        cap.textContent = labelText(this, "flow-summary", "Flow summary");
+        table.appendChild(cap);
+        const thead = document.createElement("thead");
+        const hr = document.createElement("tr");
+        [["source", "Source"], ["target", "Target"], ["magnitude", "Magnitude"]].forEach(([key, fallback]) => {
+          const th = document.createElement("th");
+          th.setAttribute("scope", "col");
+          th.textContent = labelText(this, key, fallback);
+          hr.appendChild(th);
+        });
+        thead.appendChild(hr);
+        table.appendChild(thead);
+        const tbody = document.createElement("tbody");
+        const endName = (v) => typeof v === "string" ? v : ((v && typeof v === "object") ? String(v.label || v.name || v.id || "") : "");
+        flows.forEach((f) => {
+          const edge = (f && typeof f === "object") ? f : {};
+          const tr = document.createElement("tr");
+          const th = document.createElement("th");
+          th.setAttribute("scope", "row");
+          th.textContent = endName(edge.source);
+          tr.appendChild(th);
+          const tdTarget = document.createElement("td");
+          tdTarget.textContent = endName(edge.target);
+          tr.appendChild(tdTarget);
+          const tdMag = document.createElement("td");
+          const raw = edge.value != null ? edge.value : edge.magnitude;
+          const n = Number(raw);
+          tdMag.textContent = (raw == null || raw === "") ? "" : (Number.isFinite(n) ? (n > 0 ? "+" : "") + n : String(raw));
+          tr.appendChild(tdMag);
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+      } else if (oldSummary) {
+        oldSummary.remove();
       }
      }
      enhance() {
@@ -1253,8 +1314,8 @@ class ContourMapFooter extends ContourBase {
   }
   define("contour-map-footer", ContourMapFooter);
 class ContourScaleBar extends ContourBase {
-    static get observed() { return ["label", "value", "distance", "resolution", "latitude", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
-    static get properties() { return { label: { attribute: "label" }, value: { attribute: "value" }, distance: { attribute: "distance" }, resolution: { attribute: "resolution" }, latitude: { attribute: "latitude" }, src: { attribute: "src" } }; }
+    static get observed() { return ["label", "value", "distance", "resolution", "latitude", "zoom", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get properties() { return { label: { attribute: "label" }, value: { attribute: "value" }, distance: { attribute: "distance" }, resolution: { attribute: "resolution" }, latitude: { attribute: "latitude" }, zoom: { attribute: "zoom" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-scale-bar");
       // R24-49: role=img + aria-label so screen readers announce the scale.

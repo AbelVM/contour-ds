@@ -218,7 +218,7 @@ class ContourFileTree extends ContourBase {
           const renderNode = (node, depth) => {
             const row = document.createElement("div");
             row.className = "c-file-tree__row" + (node.dir ? " c-file-tree__row--dir" : "") + (node.active ? " c-file-tree__row--active" : "");
-            row.style.paddingInlineStart = (depth * 1) + "rem";
+            row.style.setProperty("--depth", String(depth));
             const label = document.createElement("span");
             label.textContent = node.label || node.name || "";
             row.appendChild(label);

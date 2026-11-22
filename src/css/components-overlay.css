@@ -111,6 +111,13 @@
   /* =======================================================================
      19a. DIALOG shadow parts (::part) — R16-50
      ======================================================================= */
+  /* Closed-state parity with the light twin: the inner dialog is display:none,
+     but the host itself stayed a full-width in-flow strip (R25-12). Hide the
+     host while closed so a closed shadow dialog occupies no layout. */
+  contour-shadow-dialog:not([open]) {
+    display: none;
+  }
+
   /* Expose shadow-dialog root for consumer styling via ::part().
      Internal parts (head, body, foot, close) are already styled by the
      adopted .c-dialog__* class rules inside the shadow root. */

@@ -62,13 +62,28 @@
     overflow-x: hidden;
   }
 
-  /* Opt-in motion (C-30): calm by default. A browser that does not answer
-     `prefers-reduced-motion` gets the still version; motion is restored only
-     under `no-preference`. The reduced-motion block below stays as the
-     explicit opt-out for browsers that answer `reduce`. */
-  *,
-  *::before,
-  *::after {
+  /* Calm by default (C-30, R25-07). Every element gets the still version
+     unless something opts in. Contour's own components opt in by declaring
+     `transition:` shorthands in the components layer, which outranks this
+     base-layer reset. There is NO `no-preference` restore: an earlier comment
+     claimed one that never shipped, and the claim was false — motion is
+     opt-in, not preference-gated.
+
+     This reset is outer-tree, and an outer-tree normal declaration beats an
+     inner `:host` normal declaration regardless of specificity or layers — so
+     a foreign custom element's own shadow-tree motion (a Lit widget's entry
+     fade, say) is clamped by it too. The documented opt-in extends the
+     existing [data-motion] vocabulary: mark a scope — or the host itself —
+     `data-motion="running"` and the reset stops matching inside it, so the
+     consumer's own declared durations run. `paused` still holds
+     animation-play-state (utilities.css), and the reduced-motion block below
+     is !important: it collapses everything, opt-in or not.
+
+     :where() keeps the reset at zero specificity, so base-layer rules that
+     opt in (`a`, `.skip-link`, `:focus-visible`) keep outranking it. */
+  *:not(:where([data-motion="running"], [data-motion="running"] *)),
+  *:not(:where([data-motion="running"], [data-motion="running"] *))::before,
+  *:not(:where([data-motion="running"], [data-motion="running"] *))::after {
     transition-duration: 0.01ms;
     animation-duration: 0.01ms;
     animation-iteration-count: 1;

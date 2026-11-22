@@ -95,6 +95,8 @@
     "./contour.esm.min.js": "./dist/contour.esm.min.js",
     "./contour-wc.esm.js": "./dist/contour-wc.esm.js",
     "./contour-wc.esm.min.js": "./dist/contour-wc.esm.min.js",
+    "./contour-wc-*.esm.js": "./dist/contour-wc-*.esm.js",
+    "./contour-wc-*.esm.min.js": "./dist/contour-wc-*.esm.min.js",
     "./wc/*.mjs": "./dist/wc/*.mjs",
     "./wc/*.js": "./dist/wc/*.mjs",
     "./wc/*": "./dist/wc/*.mjs",

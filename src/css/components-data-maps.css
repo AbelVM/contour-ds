@@ -731,6 +731,7 @@
      9. MAP SLOT — the chrome around a map
      ======================================================================= */
   .c-map-slot {
+    display: block;
     position: relative;
     isolation: isolate;
     --map-ctrl-surface: var(--color-surface-1);

@@ -47,7 +47,7 @@ class ContourThemeScopeFull extends ContourBase {
       this.classList.add("c-theme-scope");
       const title = this.getAttribute("title");
       if (title) {
-        const t = this.ensure(".c-theme-scope__title", () => { const el = document.createElement("div"); el.className = "c-theme-scope__title"; el.style.padding = "var(--space-sm)"; el.style.fontWeight = "var(--weight-semibold)"; return el; });
+        const t = this.ensure(".c-theme-scope__title", () => { const el = document.createElement("div"); el.className = "c-theme-scope__title"; return el; });
         t.textContent = title;
       }
     }

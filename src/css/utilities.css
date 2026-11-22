@@ -429,6 +429,73 @@
       outline: 2px solid Highlight;
       outline-offset: 2px;
     }
+
+    /* Mark-level fallbacks (R25-05 / UG-05). The rules above border the
+       CONTAINERS; these keep the MARKS visible. Under forced colors the UA
+       forces author backgrounds to Canvas and SVG fill/stroke to CanvasText,
+       so a mark painted only by background collapses into the surface.
+       System colours are the sanctioned vocabulary here —
+       `forced-color-adjust: none` is deliberately NOT used: it would keep the
+       author colours the reader's environment overrode. Measured by
+       tools/audit/forced-colors-marks.mjs. */
+
+    /* Heatmap: a CanvasText border per cell, plus a per-band border
+       signature so the value bands stay distinguishable without colour
+       (seven bands, seven style/width pairs). The cell's title text — the
+       raw value the component writes — is the second channel. A cell with
+       no band ("no data") dims to GrayText so it cannot read as a value. */
+    .c-heatmap__cell {
+      border: 1px solid CanvasText;
+    }
+    .c-heatmap__cell:not([data-band]) {
+      border-color: GrayText;
+    }
+    .c-heatmap__cell[data-band="2"] { border-style: dashed; }
+    .c-heatmap__cell[data-band="3"] { border-style: dotted; }
+    .c-heatmap__cell[data-band="4"] { border-style: double; border-width: 3px; }
+    .c-heatmap__cell[data-band="5"] { border-width: 2px; }
+    .c-heatmap__cell[data-band="6"] { border-style: dashed; border-width: 2px; }
+    .c-heatmap__cell[data-band="7"] { border-style: dotted; border-width: 2px; }
+
+    /* Donut slices are filled SVG paths: the UA forces every fill to
+       CanvasText, so the ring would read as one solid disc. A Canvas stroke
+       between slices restores the segment boundaries. */
+    .c-donut__slice {
+      stroke: Canvas;
+      stroke-width: 0.5;
+    }
+
+    /* Swatches and div-bars are painted by background alone; the border is
+       what survives the collapse. */
+    .c-legend__swatch,
+    .c-chart__legend-swatch,
+    .c-donut__swatch,
+    .c-bivariate-legend__cell,
+    div.c-chart__bar,
+    .c-time-series__bar,
+    .c-time-series__point,
+    .c-category__bar {
+      border: 1px solid CanvasText;
+    }
+
+    /* Line legend keys preview the dash with a background-image, which
+       forced colors removes. A border keeps the key reading as a LINE:
+       solid for series 1, broken for the rest. border-style cannot carry the
+       exact dash lengths; the chart's own lines keep their precise
+       stroke-dasharray, which forced colors does not touch. */
+    .c-legend__swatch--line {
+      border: 0;
+      border-block-start: 2px solid CanvasText;
+    }
+    .c-legend__swatch--line[data-series="2"],
+    .c-legend__swatch--line[data-series="3"],
+    .c-legend__swatch--line[data-series="4"],
+    .c-legend__swatch--line[data-series="5"],
+    .c-legend__swatch--line[data-series="6"],
+    .c-legend__swatch--line[data-series="7"],
+    .c-legend__swatch--line[data-series="8"] {
+      border-block-start-style: dashed;
+    }
   }
 
 
@@ -511,6 +578,13 @@
      One attribute, two values, no second switch: `paused` and `running` are the
      reader's override and beat the media query; `auto` — the default, and any
      value you do not set — leaves the media query in charge.
+
+     `running` has a second job (R25-07): it is also the consumer's opt-in to
+     the calm-by-default motion reset in base.css. That reset is outer-tree
+     and clamps a foreign shadow host's own `:host` durations; inside a
+     `data-motion="running"` scope the reset stops matching, so the consumer's
+     declared motion runs. `prefers-reduced-motion: reduce` still collapses
+     everything — its block is !important and outranks the opt-in.
 
      A pause holds the frame rather than deleting the animation, so a spinner
      mid-rotation stays mid-rotation and still means "working", and the page

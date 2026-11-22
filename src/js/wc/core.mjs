@@ -85,6 +85,17 @@
     if (customElements.get(name)) return;
     customElements.define(name, cls);
     REGISTERED.push(name);
+    // Publish the registry on EVERY registration, not once at the end of the
+    // layer (R25-06). A raw-fragment import (dist/wc/data.mjs) never loads
+    // shadow.mjs, and every bundle concatenates core first — a single
+    // end-of-module publish would freeze an empty or core-only array for
+    // every subset consumer. Each snapshot is frozen and holds exactly what
+    // the browser was handed so far; the next define() republishes, so the
+    // global always equals the registry, on any import path, exactly once
+    // per registration.
+    if (typeof window !== "undefined") {
+      window.ContourElements = Object.freeze(REGISTERED.slice());
+    }
   };
 
   // The attributes a consumer may set to ask for a modifier class. Both layers
@@ -188,7 +199,7 @@
     "contour:pause": { payload: [], composed: true },
     "contour:play": { payload: [], composed: true },
     "contour:seek": { payload: ["progress", "value"], composed: true },
-    "contour:select": { payload: ["area", "col", "expanded", "href", "index", "key", "label", "labels", "path", "range", "result", "row", "rows", "series", "value"], composed: true },
+    "contour:select": { payload: ["area", "col", "expanded", "href", "index", "key", "label", "labels", "level", "path", "range", "result", "row", "rows", "series", "value"], composed: true },
     "contour:search": { payload: ["query"], composed: true },
     "contour:spatial-filter": { payload: ["action", "mode", "operator"], composed: true },
     "contour:split-change": { payload: ["value", "width", "height"], composed: true },
@@ -423,11 +434,11 @@
     "accept", "action", "actions", "active", "after", "allow-duplicate", "allow-remove", "allow-rename", "allow-zoom", "alpha", "anchor", "answer", "area", "article", "attribution", "attribution-mark", "audit", "autoplay", "axis", "axis-x", "axis-y", "brownout", "brownout-level", "before", "body", "brand", "bounds", "breakpoint", "breaks", "brush", "brush-end", "brush-max", "brush-min", "brush-start", "cache-key", "canvas", "center", "clearable", "cols", "columns", "color", "command",
     "cells", "checked", "chrome", "confidence", "coverage", "debounce", "closable", "collapsed", "collapsible", "classification", "continuous", "content", "controls", "copyable", "count", "data", "data-table", "date", "delta",     "description", "glyphs", "graduated", "demo", "density", "desc", "dir", "direction", "disabled", "distance", "dismissible", "divider", "do", "dont", "dot", "ends", "high", "input", "layer", "low", "mode", "modes", "n", "opacity", "palette", "polarity", "precision", "range", "single",
     "empty", "exclusive", "fallback", "filename", "format", "heading", "help", "hint", "href", "icon", "illustration", "instrument", "interval", "items", "key", "layers", "level", "markers", "range-end", "range-start",
-    "label", "labels", "lazy", "lede", "legend", "left-label", "right-label", "line", "limit", "link", "links", "live", "loading", "locale", "loop", "max", "media", "message", "method", "methodology", "menu", "min", "multiple", "name", "needle", "next", "no", "no-cache", "no-data-message", "nodes", "note", "norm", "normalize",
+    "label", "labels", "latitude", "lazy", "lede", "legend", "left-label", "right-label", "line", "limit", "link", "links", "live", "loading", "locale", "loop", "max", "media", "message", "method", "methodology", "menu", "min", "multiple", "name", "needle", "next", "no", "no-cache", "no-data-message", "nodes", "note", "norm", "normalize",
     "options", "orientation", "page-size", "pages", "pause", "paused", "pausable", "persist", "placeholder", "playing", "point", "points", "prev", "presets", "prompt", "question", "recent", "required",
     "quote", "ramp", "refresh", "removable", "resolution", "reverse", "rings", "retry", "results", "rows", "scale", "selectable", "segments", "show-header", "sparkline", "threshold", "thresholds", "selected", "separator", "series", "shortcut", "side", "size", "skeleton", "sort", "sort-dir", "status", "step", "submit", "submitting", "timeout", "trigger", "virtual", "sticky", "cluster-count", "cluster-expanded", "time", "resizable",
     "state", "steps", "style", "subtitle", "summary", "src", "source", "table", "tabs", "tag", "text", "ticks",     "title", "type", "unread-only", "unit", "updated", "cluster-items", "row-height",
-    "variant", "values", "viewport", "warning", "yes", "zoomable",
+    "variant", "values", "viewport", "warning", "yes", "zoom", "zoomable",
     "caption", "current-time", "is-playing", "loop-label",     "no-data-color", "no-data-label", "property", "show-loop", "show-thumb", "show-thumb-caption", "speeds", "item-height", "pause-label", "play-label", "speed-label", "time-label", "shimmer",
     "search",
     "numbered",
@@ -988,7 +999,10 @@
         // taken before the clear, keyed by the node itself (DW-5).
         for (const s of savedScrolls) {
           if (!s.el || !s.el.isConnected) continue;
-          if (!persistent.has(s.el)) continue;
+          // _contourPersistent only exists once keepNode() has been called;
+          // a host with scrollable descendants but no persistent nodes must
+          // not throw here (matches the isPersistent guard above).
+          if (!persistent || !persistent.has(s.el)) continue;
           if (s.el.scrollTop === s.top && s.el.scrollLeft === s.left) continue;
           s.el.scrollTop = s.top;
           s.el.scrollLeft = s.left;
@@ -1601,4 +1615,12 @@
   /** Return meters per pixel for Web Mercator at a latitude and zoom level. */
   export function mercatorResolution(lat, zoom) {
     return 156543.03392 * Math.cos(lat * Math.PI / 180) / Math.pow(2, zoom);
+  }
+
+  // The event vocabulary is static, so it publishes once here rather than
+  // per-registration (R25-06): any import path that reaches core.mjs exposes
+  // it, frozen, with no dependency on the shadow layer. ContourElements is
+  // published in define() above for the same reason.
+  if (typeof window !== "undefined") {
+    window.ContourEvents = Object.freeze(CONTOUR_EVENTS);
   }

@@ -684,4 +684,50 @@
     initial-value: 1;
   }
 
+  /* -- Chart ramps, registered (R25-01) -----------------------------------
+     An UNREGISTERED custom property stores text: the computed value of
+     `--chart-1` was the literal string `light-dark(oklch(…), oklch(…))`,
+     which CSS resolves at var() substitution but canvas silently ignores —
+     the KPI sparkline assigned that text to ctx.strokeStyle and drew black
+     in both themes. Registering the ramp families as <color> makes the
+     COMPUTED value a resolved colour, so getPropertyValue() is usable from
+     JS/canvas consumers directly.
+
+     initial-value must be a computationally independent literal: neither
+     light-dark() nor var() is valid there, so each registration carries the
+     LIGHT-branch colour (the diverging pair's light branch is a palette
+     literal, spelled out here). The :root light-dark() declarations above
+     remain the theme switch — registration changes how the value is
+     computed, not which branch is used. The @supports fallback sheet
+     (light-dark-fallback.css) redeclares plain literals per scheme, which
+     are valid registered values on engines that lack light-dark(). */
+  @property --chart-1 { syntax: "<color>"; inherits: true; initial-value: oklch(55% 0.12 182); }
+  @property --chart-2 { syntax: "<color>"; inherits: true; initial-value: oklch(52% 0.14 243); }
+  @property --chart-3 { syntax: "<color>"; inherits: true; initial-value: oklch(50% 0.19 300); }
+  @property --chart-4 { syntax: "<color>"; inherits: true; initial-value: oklch(52% 0.19 350); }
+  @property --chart-5 { syntax: "<color>"; inherits: true; initial-value: oklch(56% 0.15 45); }
+  @property --chart-6 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.13 90); }
+  @property --chart-7 { syntax: "<color>"; inherits: true; initial-value: oklch(54% 0.13 148); }
+  @property --chart-8 { syntax: "<color>"; inherits: true; initial-value: oklch(52% 0.05 250); }
+  @property --chart-seq-1 { syntax: "<color>"; inherits: true; initial-value: oklch(92% 0.04 182); }
+  @property --chart-seq-2 { syntax: "<color>"; inherits: true; initial-value: oklch(84% 0.08 182); }
+  @property --chart-seq-3 { syntax: "<color>"; inherits: true; initial-value: oklch(75% 0.11 182); }
+  @property --chart-seq-4 { syntax: "<color>"; inherits: true; initial-value: oklch(65% 0.13 182); }
+  @property --chart-seq-5 { syntax: "<color>"; inherits: true; initial-value: oklch(55% 0.13 182); }
+  @property --chart-seq-6 { syntax: "<color>"; inherits: true; initial-value: oklch(45% 0.11 182); }
+  @property --chart-seq-7 { syntax: "<color>"; inherits: true; initial-value: oklch(35% 0.08 182); }
+  @property --chart-cyc-1 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.02 182); }
+  @property --chart-cyc-2 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.12 227); }
+  @property --chart-cyc-3 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.12 272); }
+  @property --chart-cyc-4 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.12 317); }
+  @property --chart-cyc-5 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.12 2); }
+  @property --chart-cyc-6 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.12 47); }
+  @property --chart-cyc-7 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.12 92); }
+  @property --chart-cyc-8 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.02 137); }
+  /* Light branches of var(--clay-500) / var(--tidal-600), spelled out:
+     var() is not a computationally independent initial-value. */
+  @property --chart-div-neg { syntax: "<color>"; inherits: true; initial-value: oklch(68% 0.175 27); }
+  @property --chart-div-mid { syntax: "<color>"; inherits: true; initial-value: oklch(92% 0.01 230); }
+  @property --chart-div-pos { syntax: "<color>"; inherits: true; initial-value: oklch(61% 0.115 183); }
+
 }

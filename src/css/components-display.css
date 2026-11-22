@@ -134,6 +134,7 @@
 
 
   .c-data-table {
+    display: block;
     contain: layout;
   }
 

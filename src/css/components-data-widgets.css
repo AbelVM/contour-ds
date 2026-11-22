@@ -215,6 +215,7 @@
     aspect-ratio: 1;
     border-radius: var(--radius-xs);
     min-inline-size: 0;
+    background: var(--bv-cell, var(--color-surface-2));
     /* The cell's default min-inline-size is min-content (45 px), which the
        grid resolves against the 1fr tracks and pushes the matrix's intrinsic
        size past its own max-inline-size: a 3×3 matrix measured 128 px wide
@@ -244,13 +245,6 @@
     outline-offset: 1px;
   }
 
-  .c-bivariate-legend__swatch {
-    display: inline-block;
-    inline-size: calc(0.75rem * var(--density, 1));
-    block-size: calc(0.75rem * var(--density, 1));
-    border-radius: var(--radius-xs);
-    border: 1px solid var(--color-border);
-  }
   .c-bivariate-legend__axis {
     font-family: var(--font-mono);
     font-size: var(--type-micro);

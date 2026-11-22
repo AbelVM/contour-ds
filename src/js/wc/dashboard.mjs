@@ -13,8 +13,12 @@ import { ContourBase, define, formatValue, navKey , warnBadJson, labelText, appl
  * Components that participate:
  *   - contour-widget-state  : renders the state chrome (loading/empty/error)
  *     via its `state` attribute; emits `contour:retry` on retry click.
- *   - contour-brownout      : sheds non-essential chrome at levels 1-3
- *     (level 3 drops the dial/ring entirely).
+ *   - contour-brownout      : indicates the power level AND sheds its
+ *     light-DOM children: a child hides at level >= its `data-shed`
+ *     threshold (default 2) unless marked `data-essential`. The dial/ring
+ *     shed at level 3 belongs to contour-gauge / contour-donut themselves;
+ *     the chart family sheds legend/tooltip/gridlines at >= 2 and goes
+ *     marks-only at >= 3 (R25-03).
  *   - contour-dash-freshness : live region announcing the last-updated value;
  *     consumers set `value` to an ISO timestamp and `format`/`locale`.
  *   - contour-dash-kpi-row  : renders one contour-kpi per item; emits
@@ -37,8 +41,9 @@ import { ContourBase, define, formatValue, navKey , warnBadJson, labelText, appl
  *   - contour-dash-freshness : no slots; renders a `.c-dot` + text node.
  *   - contour-widget-state   : light-DOM children are the fallback content
  *     shown in the ready state.
- *   - contour-brownout       : light-DOM children are the content that may be
- *     shed at higher brownout levels.
+ *   - contour-brownout       : light-DOM children are shed at level >= their
+ *     `data-shed` threshold (default 2); `data-essential` children survive
+ *     every level. Shedding is display-only and reversible.
  */
 class ContourDashShell extends ContourBase {
     static get observed() { return ["title"]; }

@@ -795,6 +795,7 @@
        align-items: center;
         gap: calc(0.45rem * var(--density, 1));
         white-space: nowrap;
+        padding-inline-start: calc(var(--depth, 0) * 1rem);
 
        & svg {
          inline-size: 0.9rem;

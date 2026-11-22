@@ -237,6 +237,11 @@
     gap: calc(var(--space-3xs) * var(--density, 1));
     flex-wrap: wrap;
   }
+  .c-pagination__ellipsis {
+    padding-inline: calc(var(--space-3xs) * var(--density, 1));
+    color: var(--color-text-muted);
+    user-select: none;
+  }
 
   .c-pagination__empty,
   .c-pagination__loading,
@@ -745,6 +750,11 @@
     border-end-start-radius: 0;
     border-start-start-radius: 0;
     border-inline-start: 1px solid var(--color-border);
+    /* Match the main button's height instead of the icon-button square;
+       the floor keeps the WCAG target size when the main is smaller. */
+    block-size: auto;
+    align-self: stretch;
+    min-block-size: var(--target-control);
   }
   .c-split-button__menu {
     position: absolute;
@@ -1224,6 +1234,7 @@
      flex: 1;
      min-inline-size: 0;
      max-inline-size: 100%;
+     min-block-size: var(--target-option);
      accent-color: var(--color-primary);
    }
    .c-style-panel__breaks,
@@ -1420,7 +1431,6 @@
     .c-command-palette[popover] { display: none; }
     .c-command-palette[popover].is-open { display: block; }
   }
-  .c-command-palette__search { inline-size: 100%; margin-block-end: calc(var(--space-xs) * var(--density, 1)); }
   .c-command-palette__list {     max-block-size: calc(16rem * var(--density, 1)); overflow: auto; }
   .c-command-palette__item { padding: calc(var(--space-2xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1)); cursor: pointer; font-size: var(--type-sm); }
   .c-command-palette__item.is-active { background: var(--color-primary-soft); color: var(--color-primary-text); }
@@ -1727,7 +1737,7 @@
     contain: layout;
   }
   .c-scroll-area__title {
-    padding: calc(var(--space-xs) * var(--density, 1));
+    padding: var(--space-sm);
     font-size: var(--type-xs);
     font-weight: var(--weight-semibold);
     color: var(--color-text-subtle);
@@ -1839,6 +1849,15 @@
   }
 
   /* range-scale / time-range ticks */
+  /* Tag selectors as well as class selectors: the slotted input must meet the
+     target floor before the host upgrades (and with JS off). */
+  .c-range-scale input[type="range"],
+  .c-time-range input[type="range"],
+  contour-range-scale input[type="range"],
+  contour-time-range input[type="range"] {
+    min-block-size: var(--target-option);
+    accent-color: var(--color-primary);
+  }
   .c-range-scale__tick,
   .c-time-range__tick {
     position: absolute;
@@ -2137,7 +2156,7 @@
 
   .c-select__label { display: block; font-size: var(--type-sm); color: var(--color-text-muted); }
 
-  .c-shortcut-list__title { font-size: var(--type-sm); font-weight: var(--weight-semibold); color: var(--color-text); }
+  .c-shortcut-list__title { padding: var(--space-sm); font-size: var(--type-sm); font-weight: var(--weight-semibold); color: var(--color-text); }
   .c-shortcut__label { font-size: var(--type-sm); color: var(--color-text-muted); }
 
   .c-sortable-list__label { font-size: var(--type-sm); }
@@ -2149,7 +2168,7 @@
 
   .c-tags-input__live { font-size: var(--type-xs); color: var(--color-text-subtle); }
 
-  .c-theme-scope__title { font-size: var(--type-sm); font-weight: var(--weight-semibold); color: var(--color-text); }
+  .c-theme-scope__title { padding: var(--space-sm); font-size: var(--type-sm); font-weight: var(--weight-semibold); color: var(--color-text); }
 
   .c-time-series__line { fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 

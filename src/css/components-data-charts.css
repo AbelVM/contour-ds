@@ -547,6 +547,13 @@
     overflow: hidden;
   }
 
+  .c-streaming-chart__pause {
+    position: absolute;
+    inset-block-start: calc(var(--space-2xs) * var(--density, 1));
+    inset-inline-end: calc(var(--space-2xs) * var(--density, 1));
+    z-index: 1;
+  }
+
   .c-streaming-chart__empty,
   .c-streaming-chart__loading,
   .c-streaming-chart__error {

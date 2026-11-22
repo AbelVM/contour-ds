@@ -1705,49 +1705,64 @@ class ContourFooter extends ContourBase {
   define("contour-footer", ContourFooter);
 class ContourSchemeToggle extends ContourBase {
     static get observed() { return []; }
+    // R25-06: one persistence contract with ds.js — the meta element is the
+    // source of truth, `contour-scheme` is the stored override ("light dark"
+    // means follow the OS and is stored as an absent key).
+    _stored() {
+      try { return localStorage.getItem("contour-scheme") ?? "light dark"; } catch (e) { return "light dark"; }
+    }
+    _resolved() {
+      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    _rendered() {
+      const stored = this._stored();
+      return stored === "light dark" ? this._resolved() : stored;
+    }
     render() {
       this.classList.add("c-scheme-toggle");
       if (!this.hasAttribute("role")) this.setAttribute("role", "button");
       if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Toggle color scheme");
-      // R24-06: render a glyph showing the current scheme and set aria-pressed.
-      const root = document.documentElement;
-      const isDark = root.getAttribute("data-theme") === "dark" || (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
-      this.setAttribute("aria-pressed", String(isDark));
-      if (!this.querySelector(".c-scheme-toggle__glyph")) {
+      // The text glyph is the standalone fallback; when the author slots the
+      // svg pair (__icons) the CSS shows the active svg and no glyph is added.
+      if (!this.querySelector(".c-scheme-toggle__icons") && !this.querySelector(".c-scheme-toggle__glyph")) {
         const glyph = document.createElement("span");
         glyph.className = "c-scheme-toggle__glyph";
         glyph.setAttribute("aria-hidden", "true");
         this.appendChild(glyph);
       }
-      this._updateGlyph(isDark);
+      this._sync();
     }
-    _updateGlyph(isDark) {
+    _sync() {
+      const rendered = this._rendered();
+      const target = rendered === "dark" ? "light" : "dark";
+      this.setAttribute("aria-pressed", String(rendered === "dark"));
+      this.setAttribute("aria-label", target === "dark" ? "Switch to dark theme" : "Switch to light theme");
       const glyph = this.querySelector(".c-scheme-toggle__glyph");
-      if (glyph) glyph.textContent = isDark ? "☀" : "☾";
+      if (glyph) glyph.textContent = rendered === "dark" ? "☾" : "☀";
     }
-    _applyTheme(theme) {
+    _apply(value) {
       const root = document.documentElement;
+      const rendered = value === "light dark" ? this._resolved() : value;
       root.classList.add("is-theme-switching");
-      root.setAttribute("data-theme", theme);
-      root.setAttribute("contour-scheme", theme);
-      // R24-06: drive the browser's native color scheme so form controls,
-      // scrollbars, and the canvas match the page theme.
       const meta = document.querySelector('meta[name="color-scheme"]');
-      if (meta) meta.setAttribute("content", theme === "dark" ? "dark" : "light");
-      try { localStorage.setItem("contour-theme", theme); } catch (e) {}
+      if (meta) meta.setAttribute("content", value);
+      // data-theme stays published as a consumer hook, resolved to a concrete
+      // scheme; the cascade itself reads the meta element, not this attribute.
+      root.setAttribute("data-theme", rendered);
+      try {
+        if (value === "light dark") localStorage.removeItem("contour-scheme");
+        else localStorage.setItem("contour-scheme", value);
+      } catch (e) {}
       requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("is-theme-switching")));
-      this.setAttribute("aria-pressed", String(theme === "dark"));
-      this._updateGlyph(theme === "dark");
-      this.dispatchEvent(new CustomEvent("contour:theme-change", { detail: { theme }, bubbles: true, composed: true }));
+      this._sync();
+      this.dispatchEvent(new CustomEvent("contour:theme-change", { detail: { theme: rendered }, bubbles: true, composed: true }));
     }
     enhance() {
       if (this._wiredScheme) return;
       this._wiredScheme = true;
       this.addEventListener("click", () => {
-        const root = document.documentElement;
-        const current = root.getAttribute("data-theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        this._applyTheme(current === "dark" ? "light" : "dark");
+        const target = this._rendered() === "dark" ? "light" : "dark";
+        this._apply(target === this._resolved() ? "light dark" : target);
       });
       this.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -1755,23 +1770,26 @@ class ContourSchemeToggle extends ContourBase {
           this.click();
         }
       });
-      // R24-06: listen for system preference changes when no explicit theme
-      // is set, so the page follows the OS.
       const mq = window.matchMedia("(prefers-color-scheme: dark)");
       const onSystemChange = () => {
-        if (!document.documentElement.hasAttribute("data-theme")) {
-          const theme = mq.matches ? "dark" : "light";
-          document.documentElement.setAttribute("contour-scheme", theme);
-          this.setAttribute("aria-pressed", String(mq.matches));
-          this._updateGlyph(mq.matches);
+        if (this._stored() === "light dark") {
+          document.documentElement.setAttribute("data-theme", this._resolved());
+          this._sync();
         }
       };
       if (mq.addEventListener) mq.addEventListener("change", onSystemChange);
-      // restore persisted theme on connect
+      // Migrate the pre-R25 `contour-theme` key once, then restore the stored
+      // override so a standalone consumer page (no ds.js) lands on its theme.
       try {
-        const stored = localStorage.getItem("contour-theme");
-        if (stored) this._applyTheme(stored);
+        const legacy = localStorage.getItem("contour-theme");
+        if (legacy) {
+          if (!localStorage.getItem("contour-scheme") && (legacy === "dark" || legacy === "light")) localStorage.setItem("contour-scheme", legacy);
+          localStorage.removeItem("contour-theme");
+        }
       } catch (e) {}
+      const stored = this._stored();
+      if (stored !== "light dark") this._apply(stored);
+      else this._sync();
     }
   }
   define("contour-scheme-toggle", ContourSchemeToggle);
