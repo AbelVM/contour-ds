@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-11-22T23:09:00.333Z",
-  "sourceRevision": "5175af2bd3719d8e432cb49320c58e6735620896",
+  "builtAt": "2026-11-22T23:16:52.724Z",
+  "sourceRevision": "d31773876f6e2dcd0c342e84061fa5f22f7ffe36",
   "sources": {
     "src/css/base.css": {
       "bytes": 13373,
@@ -283,9 +283,9 @@
       "sha256": "e3c004dac0dd251e"
     },
     "index.html": {
-      "bytes": 1657598,
-      "mtimeMs": 1795388822880.4446,
-      "sha256": "dd2073ab2420da36"
+      "bytes": 1657619,
+      "mtimeMs": 1795389222400.445,
+      "sha256": "7357279e56f4eb85"
     }
   },
   "outputs": {

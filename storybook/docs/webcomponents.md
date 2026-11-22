@@ -44,66 +44,6 @@ Content behind the scrim.
 
 The elements whose family section above documents the CSS block only.
 
-Contour ships the interface and deliberately stays out of the map engine's turf. It never imports MapLibre, Mapbox or Leaflet, never renders GeoJSON, and never projects coordinates. The engine owns the canvas; Contour owns the chrome around it.
-
-The seam is duck-typed and event-driven: a consumer attaches a live engine instance to a Contour component, reads viewport bounds back through a neutral accessor, and forwards Contour's bubbling events to the engine's own API. No engine symbol leaks into the system, and a page can drop the engine without touching Contour.
-
-The consumer owns the canvas; Contour themes the chrome around it. The block reserves the space and carries the slot the engine mounts into — it never draws a map itself.
-
-The consumer owns this canvas; the system themes the chrome around it.
-
-The consumer owns this canvas; the system themes the chrome around it.
-
-Contract (R16-25): data components announce filter changes via contour:filter-change (bubbling, composed) with { source, filter } detail. A global contour:clear-all resets every filterable component to its default state. Contour owns the event contract; libreship owns the state store and re-applies filters by setting attributes.
-
-Contract (R16-26): a table row carries its identity in data-row (JSON row data) and emits contour:zoom with { row, index, data } on click. A map consumer listens for contour:zoom and zooms to the corresponding feature. Contour stays engine-agnostic: it announces the row and data, never touches the map canvas.
-
-Contract (R16-27): time-series components expose playback state (current-time, is-playing, speeds) and emit contour:step-change / contour:step-activate on navigation. libreship drives playback by setting attributes; Contour announces state changes.
-
-Contract (R16-28): the layer panel owns layer visibility, order, and styling; the map adapter (Contour's contour-map-area) owns the engine bridge. The panel never touches the engine directly — it emits contour:layer-* events, and the consumer's adapter applies them to the live engine instance attached via attachMap().
-
-Contract (R16-29): contour-chart and contour-legend offer an opt-in accessible data table via data-table; the visually-hidden table carries the same data for screen readers and no-JS consumers. The chart host is role="group" with per-mark roles, not a single role="img". The map components (isochrone, flow-map, minimap, contour-plot) do not render a data table.
-
-Contract (R16-30): a resizable split pane between map and data panels uses contour-resizable on the divider. It emits contour:resize with the new split ratio so both panels can reflow. Consumers wire the resize to their map's resize() and their table's virtual scroll.
-
-Recipes (R16-32): import only the family you need. Each per-family bundle includes the shared core plus that family's components.
-
-The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
-
-One entry point, no runtime. Install from npm for the bundled dist/ deliverables, or link src/css/ds.css straight off a disk.
-
-Equivalent contour-* elements are catalogued in §22.
-
-Slotted content in the shadow root.
-
-Per-element reference generated from contour.components.json: host-set inputs, sheet-defaulted vars, variants, element count and token count.
-
-The elements themselves are catalogued in Web components; the blocks behind them in Component index.
-
-Per-element reference generated from contour.components.json: host-set inputs, sheet-defaulted vars, variants, element count and token count. Regenerate with node tools/gen-api-cards.mjs.
-
-Block specimens listed by selector, for the blocks whose family section does not show them in context.
-
-Responsive content
-
-Sheet body content.
-
-A design system for spatial interfaces — routing engines, pedestrian simulators and geospatial dashboards. One set of rules for three surfaces: a landing page, a documentation site and a technical dashboard. Built by Abel Vázquez Montoro.
-
-Foundations
-
-Components
-
-Composition
-
-Architecture
-
-Adoption
-
-The route, its isolines and the friction surface will be written to a single .geojson file that opens directly in QGIS, ArcGIS or Turf.
-
-Nothing matched. Try a component name, a section, or an action.
-
 ## Subsections
 
 - The layer contract
@@ -117,54 +57,29 @@ Nothing matched. Try a component name, a section, or an action.
 - Event emission
 - Attribute & property reference
 - Remaining elements
-- Mounting a live engine
-- Map popup
-- Web components
-- Component API reference
 
 ## Blocks documented here
 
-59 block(s). Their facts live in `../contour.components.json`;
+30 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-activity-feed`
-- `.c-avatar`
-- `.c-avatar-group`
-- `.c-badge`
-- `.c-banner`
-- `.c-brand`
 - `.c-btn`
-- `.c-calendar`
 - `.c-card`
-- `.c-carousel`
-- `.c-changelog`
 - `.c-cluster`
 - `.c-code`
-- `.c-command`
-- `.c-data-export`
-- `.c-dialog`
-- `.c-disclosure`
-- `.c-divider`
-- `.c-fab`
 - `.c-feature-inspector`
 - `.c-filter-pill`
-- `.c-footer`
 - `.c-geocoder`
 - `.c-icon-badge`
 - `.c-kbd`
 - `.c-link`
-- `.c-map-area`
-- `.c-map-popup`
-- `.c-mark`
 - `.c-panel`
-- `.c-pivot`
 - `.c-price`
 - `.c-provenance`
-- `.c-pull-to-refresh`
 - `.c-range`
 - `.c-resizable`
-- `.c-responsive-content`
 - `.c-saved-view`
 - `.c-scrim`
 - `.c-section-head`
@@ -174,20 +89,12 @@ starts disagreeing with itself.
 - `.c-shortcut-overlay`
 - `.c-shortcut-panel`
 - `.c-shortcut-row`
-- `.c-skeleton`
-- `.c-skeleton-group`
 - `.c-spatial-filter`
-- `.c-split-map`
-- `.c-split-pane`
 - `.c-split-view`
 - `.c-stack`
-- `.c-status-light`
-- `.c-swatch`
 - `.c-table`
 - `.c-table-wrap`
-- `.c-toast-host`
-- `.c-tooltip`
 
 ---
 
-Source `index.html` @ `dd2073ab2420da36` · last committed 2026-11-23T00:01:25+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `7357279e56f4eb85` · last committed 2026-11-23T00:09:03+01:00 · no URL: the project is private until v1.0.
