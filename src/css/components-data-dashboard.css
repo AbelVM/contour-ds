@@ -189,6 +189,7 @@
 
   /* Threshold bar — where the value sits against its target. */
   .c-threshold {
+    display: block;
     position: relative;
     block-size: 4px;
     border-radius: var(--radius-pill);

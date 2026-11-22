@@ -9738,10 +9738,6 @@
           "description": "Attribute for c-time-series."
         },
         {
-          "name": "style",
-          "description": "Attribute for c-time-series."
-        },
-        {
           "name": "timeout",
           "description": "Attribute for c-time-series."
         },

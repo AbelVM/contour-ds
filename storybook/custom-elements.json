@@ -25064,13 +25064,6 @@
               "description": "Attribute for c-time-series."
             },
             {
-              "name": "style",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-time-series."
-            },
-            {
               "name": "timeout",
               "type": {
                 "text": "string"
@@ -25188,14 +25181,6 @@
                 "text": "string | null"
               },
               "attribute": "src"
-            },
-            {
-              "kind": "field",
-              "name": "style",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "style"
             },
             {
               "kind": "field",

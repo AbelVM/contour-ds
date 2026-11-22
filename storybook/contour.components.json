@@ -8,9 +8,9 @@
     "elements": 920,
     "variants": 119,
     "states": 345,
-    "tokens": 2678,
+    "tokens": 2679,
     "vars": 16,
-    "inputs": 23,
+    "inputs": 22,
     "tokensIndexed": 199
   },
   "blocks": [
@@ -1360,6 +1360,7 @@
         "--color-primary",
         "--color-primary-active",
         "--color-primary-hover",
+        "--color-primary-soft",
         "--color-primary-solid",
         "--color-primary-text",
         "--color-success-text",
@@ -1395,9 +1396,7 @@
         "--btn-fg",
         "--btn-shadow"
       ],
-      "inputs": [
-        "--color-primary-subtle"
-      ],
+      "inputs": [],
       "renderedIn": {
         "guide": true,
         "templates": [
@@ -12230,7 +12229,6 @@
         "values",
         "points",
         "series",
-        "style",
         "title",
         "empty",
         "loading",
@@ -13740,6 +13738,7 @@
       "c-activity-feed",
       "c-avatar",
       "c-badge",
+      "c-btn",
       "c-calendar",
       "c-chip",
       "c-combobox",

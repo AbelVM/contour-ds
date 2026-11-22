@@ -1382,6 +1382,8 @@ if (!series && this._pushedBins && this._pushedBins.length) {
     enhance() {
       if (this._wiredChart) return;
       this._wiredChart = true;
+      // R24-25: wire retry button so clicking it re-fetches.
+      wireStates(this);
       // Series toggle responding to legend (F-10): hide/show series when a
       // legend item is toggled. The legend may be a sibling of the chart, so
       // listen on the shared parent (which catches both a child and a sibling
@@ -1822,14 +1824,24 @@ class ContourMeter extends ContourBase {
          this.style.removeProperty("--meter-value");
        } else {
          const num = parseFloat(rValue);
-         if (Number.isFinite(num)) this.style.setProperty("--meter-value", rValue);
-         else this.style.removeProperty("--meter-value");
+         const min = parseFloat(this.getAttribute("min")) || 0;
+         const max = parseFloat(this.getAttribute("max")) || 100;
+         // R24-27: normalize to (num-min)/(max-min) and write the parsed
+         // number, not the raw string. Clamp to [0, 1].
+         if (Number.isFinite(num)) {
+           const norm = max > min ? Math.min(1, Math.max(0, (num - min) / (max - min))) : 0;
+           this.style.setProperty("--meter-value", String(norm));
+         } else this.style.removeProperty("--meter-value");
        }
-      const core = this.ensure(".c-meter__core", () => { const el = document.createElement("span"); el.className = "c-meter__core"; return el; });
-      let val = core.querySelector(".c-meter__value");
-      if (!val) { val = document.createElement("span"); val.className = "c-meter__value"; core.appendChild(val); }
-      const num = parseFloat(rValue);
-      val.textContent = (Number.isFinite(num) ? Math.round(num * 100) : 0) + "%";
+       const core = this.ensure(".c-meter__core", () => { const el = document.createElement("span"); el.className = "c-meter__core"; return el; });
+       let val = core.querySelector(".c-meter__value");
+       if (!val) { val = document.createElement("span"); val.className = "c-meter__value"; core.appendChild(val); }
+       // R24-27: show the normalized percentage, not num*100.
+       const num2 = parseFloat(rValue);
+       const min2 = parseFloat(this.getAttribute("min")) || 0;
+       const max2 = parseFloat(this.getAttribute("max")) || 100;
+       const norm2 = Number.isFinite(num2) && max2 > min2 ? Math.min(1, Math.max(0, (num2 - min2) / (max2 - min2))) : 0;
+       val.textContent = Math.round(norm2 * 100) + "%";
       if (label) {
         const lbl = core.querySelector(".c-meter__label") || (() => { const el = document.createElement("span"); el.className = "c-meter__label"; core.appendChild(el); return el; })();
         lbl.textContent = label;
@@ -2615,8 +2627,8 @@ define("contour-donut", ContourDonut);
  * Attributes: `values`, `points`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `annotations`.
  */
 class ContourTimeSeries extends ContourBase {
-    static get observed() { return ["values", "points", "series", "style", "title", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "annotations", "note"]; }
-    static get properties() { return { values: { attribute: "values" }, points: { attribute: "points" }, series: { attribute: "series" }, style: { attribute: "style" }, src: { attribute: "src" }, annotations: { attribute: "annotations" }, note: { attribute: "note" } }; }
+    static get observed() { return ["values", "points", "series", "title", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "annotations", "note"]; }
+    static get properties() { return { values: { attribute: "values" }, points: { attribute: "points" }, series: { attribute: "series" }, src: { attribute: "src" }, annotations: { attribute: "annotations" }, note: { attribute: "note" } }; }
     render() {
       this.classList.add("c-time-series");
       // Points and bars are focusable marks (roving tabindex below); role=img

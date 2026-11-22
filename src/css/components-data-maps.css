@@ -402,6 +402,7 @@
      8g. COMPARISON — before/after map comparison
      ======================================================================= */
   .c-comparison {
+    display: block;
     position: relative;
     overflow: hidden;
     border-radius: var(--radius-md);

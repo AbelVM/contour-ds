@@ -73,6 +73,7 @@
      2D density with isoline overlay — the signature motif as function.
      ======================================================================= */
   .c-contour-plot {
+    display: block;
     position: relative;
     inline-size: 100%;
     aspect-ratio: 1;

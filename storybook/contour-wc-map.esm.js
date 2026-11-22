@@ -5234,12 +5234,14 @@ class ContourLayerSwitch extends ContourBase {
               c.textContent = it.count;
               item.appendChild(c);
             }
-            const toggle = document.createElement("button");
-            toggle.className = "c-layer-switch__toggle";
-            toggle.type = "button";
-             toggle.setAttribute("aria-label", "Toggle " + (typeof it === "string" ? it : (it.name || it.label || "layer")));
-             toggle.setAttribute("aria-pressed", "true");
-            toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check" /></svg>';
+             const toggle = document.createElement("button");
+             toggle.className = "c-layer-switch__toggle";
+             toggle.type = "button";
+              toggle.setAttribute("aria-label", "Toggle " + (typeof it === "string" ? it : (it.name || it.label || "layer")));
+              // R24-45: honor items[].visible (default true).
+              const visible = typeof it === "object" && it.visible === false ? false : true;
+              toggle.setAttribute("aria-pressed", String(visible));
+             toggle.innerHTML = visible ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check" /></svg>' : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-minus" /></svg>';
             item.appendChild(toggle);
             this.appendChild(item);
           });

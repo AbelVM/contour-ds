@@ -2183,7 +2183,7 @@
      (dist-only consumer without icons.svg), the icon is blank — but the
      [aria-pressed] state must still be visible so the toggle is not silent. */
   .c-btn[aria-pressed="true"] {
-    background: var(--color-primary-subtle);
+    background: var(--color-primary-soft);
     color: var(--color-primary);
   }
 
