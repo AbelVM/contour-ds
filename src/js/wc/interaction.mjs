@@ -438,6 +438,19 @@ class ContourResizable extends ContourBase {
         const p1 = this.querySelector(".c-resizable__pane");
         if (p1) p1.style.flex = `0 0 ${pct}%`;
         this._splitValue = String(pct);
+        // R24-21: sync ARIA on the handle so screen readers announce the
+        // split position. The handle is the separator; the host is the group.
+        const handle = this.querySelector(".c-resize-handle");
+        if (handle) {
+          const vertical = this.classList.contains("c-resizable--vertical");
+          handle.setAttribute("role", "separator");
+          handle.setAttribute("aria-valuenow", String(pct));
+          handle.setAttribute("aria-valuemin", "10");
+          handle.setAttribute("aria-valuemax", "90");
+          handle.setAttribute("aria-orientation", vertical ? "horizontal" : "vertical");
+          handle.setAttribute("aria-label", "Resize panels");
+          handle.setAttribute("tabindex", "0");
+        }
       };
       const setSplit = (clientX, clientY) => {
         const rect = this.getBoundingClientRect();

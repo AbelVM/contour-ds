@@ -606,6 +606,13 @@ copyFileSync(
   join(root, "src/svg/contour-mark.svg"),
   join(dist, "svg/contour-mark.svg"),
 );
+// R24-22: ship the icon sprite so a dist-only consumer has the icons the
+// components reference via <use href="#i-*">. Without this the libreship
+// layer has no sprite and every icon is blank.
+copyFileSync(
+  join(root, "src/svg/icons.svg"),
+  join(dist, "svg/icons.svg"),
+);
 
 // -- Self-hosted fonts (C-52) ---------------------------------------------
 // IBM Plex ships with the system so a consumer does not depend on a

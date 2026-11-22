@@ -13705,6 +13705,19 @@ class ContourResizable extends ContourBase {
         const p1 = this.querySelector(".c-resizable__pane");
         if (p1) p1.style.flex = `0 0 ${pct}%`;
         this._splitValue = String(pct);
+        // R24-21: sync ARIA on the handle so screen readers announce the
+        // split position. The handle is the separator; the host is the group.
+        const handle = this.querySelector(".c-resize-handle");
+        if (handle) {
+          const vertical = this.classList.contains("c-resizable--vertical");
+          handle.setAttribute("role", "separator");
+          handle.setAttribute("aria-valuenow", String(pct));
+          handle.setAttribute("aria-valuemin", "10");
+          handle.setAttribute("aria-valuemax", "90");
+          handle.setAttribute("aria-orientation", vertical ? "horizontal" : "vertical");
+          handle.setAttribute("aria-label", "Resize panels");
+          handle.setAttribute("tabindex", "0");
+        }
       };
       const setSplit = (clientX, clientY) => {
         const rect = this.getBoundingClientRect();
@@ -14111,6 +14124,10 @@ class ContourIcon extends ContourBase {
   static get properties() { return { name: { attribute: "name" }, size: { attribute: "size" }, label: { attribute: "label" } }; }
   render() {
     const name = this.getAttribute("name") || "";
+    // R24-22: accept both `name="check"` and `name="i-check"`. The guide
+    // specimen uses the `i-` prefix; the component prepends it, so without
+    // this the href becomes "#i-i-check" and the icon is blank.
+    const iconName = name.startsWith("i-") ? name.slice(2) : name;
     const size = this.getAttribute("size");
     const label = this.getAttribute("label");
     this.innerHTML = "";
@@ -14119,7 +14136,7 @@ class ContourIcon extends ContourBase {
     svg.setAttribute("aria-hidden", "true");
     if (size) svg.style.width = size, svg.style.height = size;
     const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
-    use.setAttribute("href", "#i-" + name);
+    use.setAttribute("href", "#i-" + iconName);
     svg.appendChild(use);
     this.appendChild(svg);
     if (label) { this.setAttribute("role", "img"); this.setAttribute("aria-label", label); }

@@ -7,10 +7,10 @@
     "blocks": 246,
     "elements": 920,
     "variants": 119,
-    "states": 343,
-    "tokens": 2675,
+    "states": 344,
+    "tokens": 2678,
     "vars": 16,
-    "inputs": 22,
+    "inputs": 23,
     "tokensIndexed": 199
   },
   "blocks": [
@@ -1296,10 +1296,11 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-buttons.css",
+        "components-misc.css",
         "components-shell.css",
         "utilities.css"
       ],
-      "rules": 42,
+      "rules": 43,
       "elements": [],
       "variants": [
         "c-btn--accent",
@@ -1322,6 +1323,7 @@
         ":hover",
         ":last-child",
         "[aria-disabled=\"true\"]",
+        "[aria-pressed=\"true\"]",
         "[data-copied=\"true\"]",
         "[data-loading=\"true\"]",
         "[disabled]"
@@ -1393,7 +1395,9 @@
         "--btn-fg",
         "--btn-shadow"
       ],
-      "inputs": [],
+      "inputs": [
+        "--color-primary-subtle"
+      ],
       "renderedIn": {
         "guide": true,
         "templates": [
@@ -9271,7 +9275,7 @@
       "sheets": [
         "components-misc.css"
       ],
-      "rules": 4,
+      "rules": 5,
       "elements": [
         "c-resizable__pane"
       ],
@@ -9312,7 +9316,7 @@
         "components-misc.css",
         "components-shell.css"
       ],
-      "rules": 7,
+      "rules": 11,
       "elements": [],
       "variants": [
         "c-resize-handle--dragging"
@@ -9335,13 +9339,16 @@
         "resize-handle"
       ],
       "tokens": [
+        "--color-border-strong",
+        "--color-border-subtle",
         "--color-control-edge",
         "--color-primary",
         "--color-text-muted",
         "--density",
         "--dur-fast",
         "--ease-standard",
-        "--radius-pill"
+        "--radius-pill",
+        "--radius-sm"
       ],
       "vars": [],
       "inputs": [],
@@ -13413,6 +13420,7 @@
       "c-pager",
       "c-range-scale",
       "c-recipe",
+      "c-resize-handle",
       "c-search-trigger",
       "c-select",
       "c-switch",
@@ -13442,6 +13450,7 @@
       "c-panel",
       "c-readout",
       "c-recipe",
+      "c-resize-handle",
       "c-scroll-area",
       "c-select",
       "c-sheet",
@@ -15110,6 +15119,7 @@
       "c-palette-editor",
       "c-query-builder",
       "c-resizable",
+      "c-resize-handle",
       "c-saved-view",
       "c-sidebar",
       "c-skip-link",

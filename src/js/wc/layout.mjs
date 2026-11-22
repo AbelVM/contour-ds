@@ -186,6 +186,10 @@ class ContourIcon extends ContourBase {
   static get properties() { return { name: { attribute: "name" }, size: { attribute: "size" }, label: { attribute: "label" } }; }
   render() {
     const name = this.getAttribute("name") || "";
+    // R24-22: accept both `name="check"` and `name="i-check"`. The guide
+    // specimen uses the `i-` prefix; the component prepends it, so without
+    // this the href becomes "#i-i-check" and the icon is blank.
+    const iconName = name.startsWith("i-") ? name.slice(2) : name;
     const size = this.getAttribute("size");
     const label = this.getAttribute("label");
     this.innerHTML = "";
@@ -194,7 +198,7 @@ class ContourIcon extends ContourBase {
     svg.setAttribute("aria-hidden", "true");
     if (size) svg.style.width = size, svg.style.height = size;
     const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
-    use.setAttribute("href", "#i-" + name);
+    use.setAttribute("href", "#i-" + iconName);
     svg.appendChild(use);
     this.appendChild(svg);
     if (label) { this.setAttribute("role", "img"); this.setAttribute("aria-label", label); }
