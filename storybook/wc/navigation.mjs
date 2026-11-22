@@ -199,8 +199,18 @@ class ContourTabs extends ContourBase {
           if (!tab.getAttribute("role")) tab.setAttribute("role", "tab");
           let panelId = tab.getAttribute("aria-controls");
           if (!panelId) {
-            panelId = contourId("c-tabs-panel");
-            tab.setAttribute("aria-controls", panelId);
+            // R24-08: only generate a panel if there's authored content to
+            // pair with. An empty generated panel is worse than no panel —
+            // it creates a tabpanel with no content that a screen reader
+            // announces as "blank".
+            const authoredPanel = authoredPanels[i];
+            if (authoredPanel) {
+              panelId = authoredPanel.id || contourId("c-tabs-panel");
+              authoredPanel.id = panelId;
+              tab.setAttribute("aria-controls", panelId);
+            }
+          } else {
+            // Tab has aria-controls: ensure the panel exists and is linked.
             let panel = authoredPanels.find((p) => p.id === panelId);
             if (!panel) {
               panel = document.createElement("div");
