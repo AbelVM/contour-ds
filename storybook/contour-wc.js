@@ -9563,7 +9563,10 @@ class ContourSparkline extends ContourBase {
       if (points) {
         try {
           const parsed = JSON.parse(points);
-          if (!Array.isArray(parsed) || parsed.length === 0) throw new Error("empty");
+          // R24-26: filter to finite numbers so NaN/Infinity don't produce
+          // off-canvas coordinates.
+          const vals = Array.isArray(parsed) ? parsed.filter(Number.isFinite) : [];
+          if (vals.length === 0) throw new Error("empty");
           Array.from(this.querySelectorAll(".c-sparkline__dot, .c-sparkline__line, .c-sparkline__area")).forEach((n) => n.remove());
           const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
           svg.setAttribute("class", "c-sparkline__line");
@@ -9574,19 +9577,22 @@ class ContourSparkline extends ContourBase {
           svg.setAttribute("width", "100%");
           svg.setAttribute("height", "100%");
           svg.setAttribute("title", this.getAttribute("aria-label") || "Sparkline");
-          // A single point has no neighbour to divide by: `i / (n - 1)` is NaN,
-          // and a NaN `d` renders as no path at all — the sparkline silently
-          // vanished for a one-point series. Pin it to the midpoint instead.
-          const n = parsed.length;
+          // R24-26: domain auto-scaling. Find min/max of the data and scale
+          // to 0-30 so values outside 0-1 don't go off-canvas.
+          const dMin = Math.min(...vals);
+          const dMax = Math.max(...vals);
+          const dRange = dMax - dMin || 1;
+          const scale = (v) => 30 - ((v - dMin) / dRange) * 30;
+          const n = vals.length;
           const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-          path.setAttribute("d", parsed.map((p, i) => (i === 0 ? "M" : "L") + " " + (n === 1 ? 50 : i * 100 / (n - 1)) + " " + (30 - p * 30)).join(" "));
+          path.setAttribute("d", vals.map((p, i) => (i === 0 ? "M" : "L") + " " + (n === 1 ? 50 : i * 100 / (n - 1)) + " " + scale(p)).join(" "));
            svg.appendChild(path);
+           // R24-26: dot visibility via class, not hidden attribute.
            const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
            dot.setAttribute("class", "c-sparkline__dot");
            dot.setAttribute("r", "2");
            dot.setAttribute("cx", "0");
            dot.setAttribute("cy", "15");
-           dot.setAttribute("hidden", "");
            svg.appendChild(dot);
            this.appendChild(svg);
            this._sparkPoints = parsed;
