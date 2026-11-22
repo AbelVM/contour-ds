@@ -30,11 +30,19 @@ const guidePath = join(root, "index.html");
 
 /**
  * Is this element one of the guide's own headings?
+ *
+ * Both title classes are guide chrome: `.ds-spec__name` names a specimen and
+ * `.ds-panel__title` names a narrative or group panel. Neither is something a
+ * consumer copies — a reader pasting the guide's panel heading into their own
+ * page gets a class that does not ship. While panel titles borrowed the
+ * specimen's name class this predicate caught them by accident; now that the
+ * two frames have their own classes it names both on purpose.
  * @param {any} element
  */
+const GUIDE_HEADINGS = ["ds-spec__name", "ds-panel__title", "ds-group__title"];
 const isSpecName = (element) =>
-  (/^h[1-6]$/.test(element.name) && hasClass(element, "ds-spec__name")) ||
-  (element.name === "span" && hasClass(element, "ds-spec__name"));
+  (/^h[1-6]$/.test(element.name) || element.name === "span") &&
+  GUIDE_HEADINGS.some((name) => hasClass(element, name));
 
 /**
  * Is this element the explanatory prose under a heading?

@@ -621,11 +621,24 @@
     flex-wrap: wrap;
   }
 
-  .ds-spec__name {
+  /* One title treatment, two owners. `.ds-spec__name` names a specimen inside
+     `.ds-spec`; `.ds-panel__title` names a narrative or group panel. They share
+     the declarations so the two frames read as one system, and they are separate
+     classes so a panel can never borrow the specimen's name — which is what 142
+     panels did before this rule existed, leaving the guide with no way to tell a
+     specimen from a group. */
+  .ds-spec__name,
+  .ds-panel__title {
     font-family: var(--font-display);
     font-size: var(--type-h4);
     font-weight: var(--weight-semibold);
     color: var(--color-text-strong);
+  }
+
+  /* A panel title that carries the section's accent — the one case that used to
+     be an inline colour on an h4 inside a specimen. */
+  .ds-panel__title--accent {
+    color: var(--color-primary-text);
   }
 
   .ds-spec__token {
@@ -714,11 +727,10 @@
     margin-block-start: var(--space-lg);
   }
 
-  /* Vertical spacing between the "Web component counterpart" heading and the
-     specimen example inside a ds-panel. The h3 is always the first child and the
-     ds-example the second; this rule adds the guide's standard spacing so the two
-     are not packed tightly together. */
-  [class*="ds-panel"] > .ds-spec__name + .ds-example {
+  /* Vertical spacing between a panel's title and the specimen example under it.
+     The title is the first child and the ds-example the second; this rule adds
+     the guide's standard spacing so the two are not packed tightly together. */
+  [class*="ds-panel"] > .ds-panel__title + .ds-example {
     margin-block-start: var(--space-md);
   }
 
