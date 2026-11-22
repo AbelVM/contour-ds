@@ -4617,18 +4617,19 @@ class ContourPanel extends ContourBase {
           btn = document.createElement("button");
           btn.type = "button";
           btn.className = "c-panel__collapse c-btn c-btn--ghost c-btn--sm";
-          btn.setAttribute("aria-label", "Toggle panel");
-          btn.textContent = "▾";
+          btn.setAttribute("aria-label", labelText(this, "collapse", "Toggle panel"));
+          // R24-134: SVG glyph instead of text arrows.
+          btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><use href="#i-chevron-down" /></svg>';
           this.appendChild(btn);
         }
         if (this.hasAttribute("collapsed")) {
           this.classList.add("c-panel--collapsed");
           btn.setAttribute("aria-expanded", "false");
-          btn.textContent = "▸";
+          btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><use href="#i-chevron-right" /></svg>';
         } else {
           this.classList.remove("c-panel--collapsed");
           btn.setAttribute("aria-expanded", "true");
-          btn.textContent = "▾";
+          btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><use href="#i-chevron-down" /></svg>';
         }
       } else {
         const btn = this.querySelector(".c-panel__collapse");
@@ -4639,9 +4640,14 @@ class ContourPanel extends ContourBase {
       const body = this.ensure(".c-panel__body", () => { const el = document.createElement("div"); el.className = "c-panel__body"; return el; });
       body.classList.toggle("c-panel__body--flush", this.hasAttribute("flush"));
       const head = this.querySelector(".c-panel__head");
+      // R24-134: exclude collapse toggle from body wrap — it must stay
+      // visible when the panel is collapsed so the user can re-expand.
+      const collapseBtn = this.querySelector(".c-panel__collapse");
       Array.from(this.childNodes).forEach((n) => {
         if (n === body || n === head) return;
         if (n.nodeType === 1 && (n.classList.contains("c-panel__title") || n.classList.contains("c-panel__subtitle") || n.classList.contains("c-panel__status"))) return;
+        // R24-134: don't move the collapse button into the body.
+        if (n === collapseBtn) return;
         body.appendChild(n);
       });
       if (!body.parentNode) this.appendChild(body);
@@ -4875,7 +4881,13 @@ class ContourGeocoder extends ContourBase {
       const rAttr = this.getAttribute("results");
       if (rAttr) { try { results = JSON.parse(rAttr); } catch (e) { results = []; } }
       const remote = remoteData(this, "results");
-      if (Array.isArray(remote)) results = remote;
+      // R24-133: remoteData returns a string (the raw src response). Parse it
+      // as JSON so fetched results render (mirror ContourSteps pattern).
+      if (typeof remote === "string") {
+        try { const parsed = JSON.parse(remote); if (Array.isArray(parsed)) results = parsed; } catch (e) {}
+      } else if (Array.isArray(remote)) {
+        results = remote;
+      }
       if (Array.isArray(results) && results.length) {
         // A rebuilt list has no active option, whatever was active before.
         this._geocoderIndex = -1;
