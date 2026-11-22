@@ -5198,8 +5198,25 @@ class ContourPagination extends ContourBase {
         prev.setAttribute("data-action", "prev");
         prev.textContent = "‹";
         prev.setAttribute("aria-label", labelText(this, "prev", "Previous page"));
+        // R24-39: disable prev at page 1.
+        if (current <= 1) prev.setAttribute("disabled", "");
         this.appendChild(prev);
-        for (let i = 1; i <= count; i++) {
+        // R24-39: ellipsis windowing. Show first, last, current±1, with
+        // ellipsis for gaps. This keeps the button count bounded for large
+        // page counts (60 pages → ~7 buttons instead of 62).
+        const window = new Set([1, count, current]);
+        if (current > 1) window.add(current - 1);
+        if (current < count) window.add(current + 1);
+        const sorted = [...window].filter(p => p >= 1 && p <= count).sort((a, b) => a - b);
+        let prevPage = 0;
+        for (const i of sorted) {
+          if (prevPage && i - prevPage > 1) {
+            const gap = document.createElement("span");
+            gap.className = "c-pagination__ellipsis";
+            gap.textContent = "…";
+            gap.setAttribute("aria-hidden", "true");
+            this.appendChild(gap);
+          }
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "c-pagination__link";
@@ -5208,6 +5225,7 @@ class ContourPagination extends ContourBase {
             btn.setAttribute("aria-current", "page");
           }
           this.appendChild(btn);
+          prevPage = i;
         }
         // Next button.
         const next = document.createElement("button");
@@ -5216,6 +5234,8 @@ class ContourPagination extends ContourBase {
         next.setAttribute("data-action", "next");
         next.textContent = "›";
         next.setAttribute("aria-label", labelText(this, "next", "Next page"));
+        // R24-39: disable next on last page.
+        if (current >= count) next.setAttribute("disabled", "");
         this.appendChild(next);
       } else {
         renderEmpty(this, "pagination");
