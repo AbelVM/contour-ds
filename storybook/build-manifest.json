@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-11-22T11:37:25.428Z",
-  "sourceRevision": "93c39bac11ca424727c4b9e0d5e7086824e75241",
+  "builtAt": "2026-11-22T11:41:14.973Z",
+  "sourceRevision": "f886ce6315fb59e7ddd830b83e570f6600954694",
   "sources": {
     "src/css/base.css": {
       "bytes": 12235,
@@ -248,9 +248,9 @@
       "sha256": "dccc9048f88662fe"
     },
     "src/js/wc/navigation.mjs": {
-      "bytes": 104349,
-      "mtimeMs": 1795347147058.8867,
-      "sha256": "98f84cf8ed8d7022"
+      "bytes": 105604,
+      "mtimeMs": 1795347507361.4583,
+      "sha256": "1ee1cda64889b05e"
     },
     "src/js/wc/registration.mjs": {
       "bytes": 876,
@@ -303,7 +303,7 @@
     "surfaces/contour-docs.min.css": 205789,
     "surfaces/contour-data.min.css": 255041,
     "surfaces/contour-landing.min.css": 197023,
-    "contour-wc-navigation.esm.min.js": 174135,
+    "contour-wc-navigation.esm.min.js": 174910,
     "contour-wc-data.esm.min.js": 272532,
     "contour-wc-map.esm.min.js": 158032,
     "contour-wc-forms.esm.min.js": 168306,

@@ -16803,7 +16803,20 @@ class ContourCodeTabs extends ContourBase {
              panel.id = panelId;
              panel.setAttribute("role", "tabpanel");
              if (typeof t === "object" && t !== null && t.content !== undefined) {
-               panel.textContent = String(t.content);
+               // R24-42: use <pre><code> for code panels.
+               const pre = document.createElement("pre");
+               const code = document.createElement("code");
+               code.textContent = String(t.content);
+               pre.appendChild(code);
+               panel.appendChild(pre);
+               // R24-42: copy button.
+               const copyBtn = document.createElement("button");
+               copyBtn.className = "c-btn c-btn--ghost c-btn--sm c-code-tabs__copy";
+               copyBtn.type = "button";
+               copyBtn.textContent = "Copy";
+               copyBtn.setAttribute("aria-label", "Copy code");
+               copyBtn.dataset.copy = String(t.content);
+               panel.appendChild(copyBtn);
              }
               if (i !== _keepCodeIdx) panel.hidden = true;
              this.appendChild(panel);
@@ -16819,6 +16832,18 @@ class ContourCodeTabs extends ContourBase {
     }
     enhance() {
       wireTabs(this);
+      // R24-42: copy button handler.
+      if (!this._wiredCodeTabs) {
+        this._wiredCodeTabs = true;
+        this.addEventListener("click", (e) => {
+          const btn = e.target && e.target.closest ? e.target.closest(".c-code-tabs__copy") : null;
+          if (!btn || !this.contains(btn)) return;
+          const text = btn.dataset.copy || "";
+          if (text) {
+            try { navigator.clipboard.writeText(text); btn.textContent = "Copied!"; setTimeout(() => { btn.textContent = "Copy"; }, 2000); } catch (err) {}
+          }
+        });
+      }
     }
   }
 define("contour-code-tabs", ContourCodeTabs);
