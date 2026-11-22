@@ -15559,6 +15559,9 @@ class ContourScaleBar extends ContourBase {
     static get properties() { return { label: { attribute: "label" }, value: { attribute: "value" }, distance: { attribute: "distance" }, resolution: { attribute: "resolution" }, latitude: { attribute: "latitude" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-scale-bar");
+      // R24-49: role=img + aria-label so screen readers announce the scale.
+      if (!this.hasAttribute("role")) this.setAttribute("role", "img");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Map scale");
       wireStates(this);
       loadRemote(this, ["label", "value"]);
       if (renderStates(this, "scale-bar")) return;
@@ -15569,10 +15572,17 @@ class ContourScaleBar extends ContourBase {
       // distance / resolution; latitude is recorded for the Mercator-aware
       // consumers that read it back.
       const resolution = parseFloat(this.getAttribute("resolution"));
+      // R24-49: use mercatorResolution when latitude + zoom are provided.
+      const lat = parseFloat(this.getAttribute("latitude"));
+      const zoom = parseFloat(this.getAttribute("zoom"));
+      let effectiveResolution = resolution;
+      if (!Number.isFinite(effectiveResolution) && Number.isFinite(lat) && Number.isFinite(zoom)) {
+        effectiveResolution = mercatorResolution(lat, zoom);
+      }
       let derivedLabel = null;
-      if (Number.isFinite(resolution) && resolution > 0) {
+      if (Number.isFinite(effectiveResolution) && effectiveResolution > 0) {
         const distance = parseFloat(this.getAttribute("distance")) || 1000;
-        value = String(Math.round(distance / resolution));
+        value = String(Math.round(distance / effectiveResolution));
         if (!this.getAttribute("label") && !remoteData(this, "label")) {
           derivedLabel = distance >= 1000 ? (distance / 1000) + " km" : distance + " m";
         }
