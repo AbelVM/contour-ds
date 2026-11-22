@@ -43,6 +43,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { inventory } from "./lib/inventory.mjs";
+import { buildComponentsDocument } from "./lib/components.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 const read = (...p) => (existsSync(join(ROOT, ...p)) ? readFileSync(join(ROOT, ...p), "utf8") : null);
@@ -58,6 +59,19 @@ const flatten = (s) => s.replace(/\s+/g, " ").trim();
 const inv = inventory();
 const declared = new Set(Object.keys(inv.tokens.census));
 
+// The component contract names three kinds of custom property: a declared
+// token, a sheet-defaulted var, and a host-set input. Only the first is in the
+// token census, so a guide sentence — or a generated API card, which publishes
+// all three per block — citing a var or an input read as a false claim. The
+// other two are derived here from the same builder the shipped component
+// document uses, never hand-listed: `--map-ctrl-*` is declared in
+// components-data-maps.css, and `--color-surface-0` is an input c-donut reads.
+// A name that no sheet declares and no block reads is still a false claim.
+const contract = buildComponentsDocument(inv);
+const systemReads = new Set();
+for (const b of contract.blocks) for (const n of [...(b.vars ?? []), ...(b.inputs ?? [])]) systemReads.add(n);
+const known = new Set([...declared, ...systemReads]);
+
 // Prose a reader acts on. CHANGELOG.md is excluded deliberately: it is a dated
 // record of past states, so a name it cites may legitimately no longer exist —
 // holding it to the current tree would force the history to be rewritten.
@@ -68,7 +82,7 @@ const DOCS = ["README.md", "DESIGN.md", "llms.txt", "index.html", "templates/lan
 // family (`--color-`, `--chart-seq-`, `--dur-`). Anything not in a declared
 // family is class grammar or a command flag, not a claim about the system.
 const families = new Set();
-for (const name of declared) {
+for (const name of known) {
   const parts = name.replace(/^--/, "").split("-");
   for (let i = 1; i < parts.length; i++) families.add("--" + parts.slice(0, i).join("-") + "-");
 }
@@ -78,6 +92,7 @@ const isEllipsis = (raw) => /[…]$/.test(raw) || /-\.\.\.$/.test(raw);
 
 const claimedNames = [];
 const rangeClaims = [];
+let namesChecked = 0;
 for (const doc of DOCS) {
   const text = read(doc);
   if (text === null) {
@@ -99,7 +114,8 @@ for (const doc of DOCS) {
       text.slice(m.index).match(/^[^\s,;)]*/)[0],
     );
     if (isRangeHead) continue;
-    if (!declared.has(raw)) claimedNames.push({ doc, raw });
+    namesChecked++;
+    if (!known.has(raw)) claimedNames.push({ doc, raw });
   }
   // A range must live on ONE line: `--chart-seq-1…7`. Allowing `\s` here let a
   // trailing "and so on" ellipsis (`--basalt-900 …` at README:129) reach across
@@ -110,9 +126,9 @@ for (const doc of DOCS) {
   }
 }
 
-// ---- rule A: a name claimed is a name declared -------------------------
+// ---- rule A: a name claimed is a name the system declares or reads ------
 const unknown = [...new Map(claimedNames.map((c) => [`${c.doc}|${c.raw}`, c])).values()];
-for (const c of unknown) errors.push(`${c.doc}: cites ${c.raw}, which inventory() does not declare`);
+for (const c of unknown) errors.push(`${c.doc}: cites ${c.raw}, which no src/css sheet declares and no block reads as a var or input`);
 
 // ---- rule B: a range published is a range counted ----------------------
 const seenRanges = new Set();
@@ -228,7 +244,7 @@ for (const doc of DOCS) {
 }
 const listChecked = realImports.length && documented.length ? realImports.length : 0;
 
-if (!unknown.length && !rangesChecked && !ownedChecked && !listChecked) {
+if (!namesChecked && !rangesChecked && !ownedChecked && !listChecked) {
   console.error("check-claims: FAIL — matched no names, ranges, owned claims or import lists, so it proved nothing");
   process.exit(1);
 }
@@ -239,8 +255,8 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(
-  `check-claims: OK — ${families.size} derived token families, ` +
-    `${new Set(claimedNames.map((c) => c.raw)).size} cited name(s) all declared, ` +
+  `check-claims: OK — ${namesChecked} token mention(s) checked against ${known.size} declared-or-read names ` +
+    `(${declared.size} tokens + ${systemReads.size} sheet vars/host inputs), ${families.size} derived families, ` +
     `${rangesChecked} published range(s) counted, ${ownedChecked} claim(s) owned by a CI-wired gate, ` +
     `README's ${documented.length}-sheet import list agrees with ds.css.`,
 );

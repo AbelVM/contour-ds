@@ -474,18 +474,28 @@
        --gradient-heat is a multi-hue heat ramp and its lightness is not
        monotonic by design (71, 78, 78, 70.4, 77, 62.36 across its six
        stops) — feeding it to a ramp that implies order made the guide's own
-       legend sort a scale that sorts nothing. --chart-seq-* is one hue with
-       rising lightness, which is what a ramp means. --gradient-heat stays on
-       the playground chip, where it correctly means "hot, not ordered". */
+       legend sort a scale that sorts nothing. --chart-seq-* is one hue whose
+       intensity rises with the index, which is what a ramp means.
+       --gradient-heat stays on the playground chip, where it correctly means
+       "hot, not ordered".
+
+       Direction: seq-1 is the lowest band and seq-7 the highest, so the ramp
+       runs 1→7 left to right — the same direction as every scale printed under
+       it ("0 — quiet … 100 — busiest", "Quiet … Busiest", "0 … 18 k", and the
+       wc legend's ends[0] … ends[last]). It was written 7→1, which painted the
+       busiest end with the quietest colour in both themes: lightness falls
+       with the index in the light theme (92%→35%) and rises in the dark one
+       (30%→90%), so the inversion was not a theme artefact but a reversed
+       scale. */
     background: linear-gradient(
       90deg,
-      var(--chart-seq-7),
-      var(--chart-seq-6),
-      var(--chart-seq-5),
-      var(--chart-seq-4),
-      var(--chart-seq-3),
+      var(--chart-seq-1),
       var(--chart-seq-2),
-      var(--chart-seq-1)
+      var(--chart-seq-3),
+      var(--chart-seq-4),
+      var(--chart-seq-5),
+      var(--chart-seq-6),
+      var(--chart-seq-7)
     );
   }
 

@@ -56,7 +56,20 @@ const FIGURES = {
   // Counted from AGENTS.md itself, because "contains ten rules" was already
   // stale there by one: the file had grown an eleventh rule.
   "agents-rules": agentsRules(),
+  // The header's brand tag publishes the release the guide documents. It read
+  // "DS 1.7" while package.json said 1.8.1, and no gate looked at it.
+  version: packageVersion(),
 };
+
+/** The release the guide documents, read from the manifest that declares it. */
+function packageVersion() {
+  const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
+  if (!pkg.version) {
+    PROBLEMS.push("package.json declares no version — the brand-tag figure cannot be computed");
+    return "0";
+  }
+  return String(pkg.version);
+}
 
 /**
  * How many numbered rules `AGENTS.md` states. Read from the document, because
@@ -196,10 +209,25 @@ const REWRITES = [
   {
     // JSON-LD: the description is prose, so the count is matched inside the
     // sentence and rewritten in place rather than regenerated whole.
+    // GLOBAL on purpose. The same sentence appears in meta[name=description],
+    // og:description and the JSON-LD block; a non-global pattern matched the
+    // first (already correct) and returned, so the JSON-LD published 203/294
+    // against 246/310 while `--check` reported every number owned. A rewrite
+    // that visits one of three copies is a rewrite that owns one of three.
     file: "index.html",
     label: "json-ld description counts",
-    re: /themes, (\d+) components, (\d+) design tokens/,
+    re: /themes, (\d+) components, (\d+) design tokens/g,
     to: (_m, c, t) => `themes, ${FIGURES.components} components, ${FIGURES.tokens} design tokens`,
+  },
+  {
+    // The header's brand tag is owned by the `ds:version` marker, not by a
+    // phrase rewrite: §10 demonstrates the same header component with its own
+    // "DS 1.1" tag, and a first-match rewrite would one day stamp the specimen
+    // instead of the guide. A marker names the one copy it owns.
+    file: "index.html",
+    label: "header brand tag version",
+    re: /(<span class="c-brand__tag">DS <!-- ds:version -->)[\d.]+(<!-- \/ds:version -->)/,
+    to: (_m, head, tail) => `${head}${FIGURES.version}${tail}`,
   },
 ];
 
