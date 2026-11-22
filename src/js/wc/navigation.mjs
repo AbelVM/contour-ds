@@ -1876,9 +1876,40 @@ class ContourToolbar extends ContourBase {
       });
       // Keyboard: roving tabindex over visible toolbar buttons, Enter/Space activates.
       this.addEventListener("keydown", (e) => {
+        // R24-41: Escape closes the overflow menu.
+        if (e.key === "Escape") {
+          const openMenu = this.querySelector(".c-toolbar__overflow-menu:not([hidden])");
+          if (openMenu) {
+            openMenu.setAttribute("hidden", "");
+            const btn = this.querySelector(".c-toolbar__overflow-btn");
+            if (btn) { btn.setAttribute("aria-expanded", "false"); btn.focus(); }
+            e.preventDefault();
+            return;
+          }
+        }
+        // R24-41: roving tabindex in overflow menu.
+        const openMenu = this.querySelector(".c-toolbar__overflow-menu:not([hidden])");
+        if (openMenu) {
+          const items = Array.from(openMenu.querySelectorAll("[role='menuitem']"));
+          if (items.length) {
+            navKey(e, items, { wrap: true, homeEnd: true, onKey: (k) => { if (k === "Enter" || k === " ") { const b = document.activeElement; if (b) { e.preventDefault(); b.click(); } } } });
+            return;
+          }
+        }
         const btns = Array.from(this.querySelectorAll(":scope > .c-toolbar__btn:not(.c-toolbar__overflow-btn)"));
         if (!btns.length) return;
         navKey(e, btns, { wrap: true, homeEnd: true, onNavigate: (i) => { btns.forEach((b, j) => b.tabIndex = j === i ? 0 : -1); }, onKey: (k) => { if (k === "Enter" || k === " ") { const b = document.activeElement; if (b) { e.preventDefault(); b.click(); } } } });
+      });
+      // R24-41: outside-click closes the overflow menu.
+      this.addEventListener("focusout", (e) => {
+        if (!this.contains(e.relatedTarget)) {
+          const openMenu = this.querySelector(".c-toolbar__overflow-menu:not([hidden])");
+          if (openMenu) {
+            openMenu.setAttribute("hidden", "");
+            const btn = this.querySelector(".c-toolbar__overflow-btn");
+            if (btn) btn.setAttribute("aria-expanded", "false");
+          }
+        }
       });
     }
   }
