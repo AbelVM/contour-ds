@@ -21337,10 +21337,7 @@ class ContourNumberField extends ContourBase {
         msg.classList.toggle("c-number-field__message--error", !!err);
       } else if (msg) { msg.remove(); }
       if (err) this.classList.add("is-error"); else this.classList.remove("is-error");
-      // Calendar affordance (R14-22): a toggle + month grid alongside the native input.
-      const toggle = this.ensure(".c-date-picker__calendar-toggle", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-date-picker__calendar-toggle"; el.type = "button"; el.textContent = "📅"; el.setAttribute("aria-label", "Open calendar"); el.setAttribute("aria-expanded", "false"); return el; });
-      let cal = this.querySelector(".c-date-picker__calendar");
-      if (!cal) { cal = document.createElement("div"); cal.className = "c-date-picker__calendar"; cal.setAttribute("hidden", ""); cal.setAttribute("role", "dialog"); cal.setAttribute("aria-label", "Calendar"); this.appendChild(cal); }
+      // R24-117: removed dead calendar toggle — a number field has no calendar.
       if (this._internals) this._syncFormValue();
     }
     enhance() {
@@ -21370,6 +21367,8 @@ class ContourNumberField extends ContourBase {
           next = Math.min(max, Math.max(min, next));
           input.value = String(next);
           input.setAttribute("aria-valuenow", String(next));
+          // R24-117: write value back to attribute so it survives re-render.
+          this.setAttribute("value", String(next));
           this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { value: input.value } }));
         }
       });
@@ -22403,7 +22402,9 @@ class ContourSideSheet extends ContourBase {
       this.classList.add("c-side-sheet--" + side);
       const size = this.getAttribute("size");
       if (size === "sm" || size === "md" || size === "lg") this.classList.add("c-side-sheet--" + size);
-      if (this.hasAttribute("open")) this.classList.add("is-open"); else this.classList.remove("is-open");
+      if (this.hasAttribute("open")) { this.classList.add("is-open"); this.removeAttribute("inert"); }
+      else { this.classList.remove("is-open"); // R24-119: inert when closed so content is not focusable offscreen.
+        this.setAttribute("inert", ""); }
       const title = this.getAttribute("title");
       if (title) {
         const t = this.ensure(".c-side-sheet__title", () => { const el = document.createElement("div"); el.className = "c-side-sheet__title"; return el; });
