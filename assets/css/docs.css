@@ -598,6 +598,19 @@
     margin-block-start: var(--space-cluster);
   }
 
+  /* A sub-group head reuses the section head's visual language — badge, eyebrow,
+     title, desc — but it is one level down, so it says so: a smaller title and
+     the section's own air above it. Before this rule the nine sub-heads in
+     §17–§20 were full-size section heads with an inline margin, which is why a
+     workflow inside Patterns read as a section of its own. */
+  .c-section-head--sub {
+    margin-block-start: var(--space-xl);
+  }
+
+  .c-section-head--sub .c-section-head__title {
+    font-size: var(--type-h3);
+  }
+
   /* A header specimen is a header, but it must not stick to the viewport
      while the reader scrolls the page. The guide neutralises that here, so
      the specimen markup stays what a consumer copies. */
