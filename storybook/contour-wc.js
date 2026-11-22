@@ -4909,7 +4909,10 @@ class ContourGeocoder extends ContourBase {
         inp.removeAttribute("aria-activedescendant");
         this._geocoderIndex = -1;
         if (!this.hasAttribute("loading") && !this.hasAttribute("error")) {
-          renderEmpty(this, "geocoder");
+          // R24-132: suppress pre-query empty state — don't show "No results"
+          // before the user has typed anything.
+          const inp = this.querySelector(".c-geocoder__input");
+          if (inp && inp.value) renderEmpty(this, "geocoder");
         }
       }
     }
@@ -4949,15 +4952,16 @@ class ContourGeocoder extends ContourBase {
       };
       const select = (li) => {
         if (!li) return;
-        const result = { label: li.textContent.trim(), lat: li.dataset.lat, lon: li.dataset.lon };
+        // R24-132: emit numeric lat/lon, not strings.
+        const result = { label: li.textContent.trim(), lat: li.dataset.lat ? Number(li.dataset.lat) : undefined, lon: li.dataset.lon ? Number(li.dataset.lon) : undefined };
         this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { result } }));
       };
       if (inp) {
-        // The debounce handle lives on the host, not in a closure, so
-        // `disconnectedCallback` can cancel a pending search: a timer that
-        // outlived its host dispatched `contour:search` against a detached
-        // element (F-RO10).
-        inp.addEventListener("input", () => {
+        // R24-132: delegate input/keydown on host (rule 12). The input is
+        // rebuilt on every render, so listeners on the input itself are lost.
+        // Delegate on the host and look the input up inside the handler.
+        this.addEventListener("input", (e) => {
+          if (e.target !== inp) return;
           clearActive();
           if (this._geocoderTimer) clearTimeout(this._geocoderTimer);
           this._geocoderTimer = setTimeout(() => {
@@ -4966,7 +4970,8 @@ class ContourGeocoder extends ContourBase {
             this.dispatchEvent(new CustomEvent("contour:search", { bubbles: true, composed: true, detail: { query: inp.value } }));
           }, 200);
         });
-        inp.addEventListener("keydown", (e) => {
+        this.addEventListener("keydown", (e) => {
+          if (e.target !== inp) return;
           const opts = options();
           if (e.key === "ArrowDown" || e.key === "ArrowUp") {
             if (!opts.length) return;
@@ -4977,20 +4982,28 @@ class ContourGeocoder extends ContourBase {
           }
           if (e.key === "Enter") {
             e.preventDefault();
-            // Enter on an active option selects it; otherwise it is a search.
+            // R24-132: Enter commits the label + closes the list.
             const li = active();
-            if (li) select(li);
-            else this.dispatchEvent(new CustomEvent("contour:search", { bubbles: true, composed: true, detail: { query: inp.value } }));
+            if (li) {
+              select(li);
+              inp.setAttribute("aria-expanded", "false");
+              inp.removeAttribute("aria-controls");
+              clearActive();
+            } else {
+              this.dispatchEvent(new CustomEvent("contour:search", { bubbles: true, composed: true, detail: { query: inp.value } }));
+            }
             return;
           }
           if (e.key === "Escape") {
-            // Escape leaves the list first; only a second Escape is the
-            // consumer's to handle.
+            // R24-132: Escape hides the list (not ARIA-only).
             if (opts.length && inp.getAttribute("aria-expanded") === "true") {
               e.preventDefault();
               clearActive();
               inp.setAttribute("aria-expanded", "false");
               inp.removeAttribute("aria-controls");
+              // Actually hide the list from the DOM.
+              const list = this.querySelector(".c-geocoder__list");
+              if (list) list.remove();
             }
           }
         });
