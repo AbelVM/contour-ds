@@ -21697,13 +21697,6 @@
               "description": "Attribute for c-spatial-filter."
             },
             {
-              "name": "lazy",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-spatial-filter."
-            },
-            {
               "name": "loading",
               "type": {
                 "text": "string"
@@ -21732,35 +21725,7 @@
               "description": "Attribute for c-spatial-filter."
             },
             {
-              "name": "refresh",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-spatial-filter."
-            },
-            {
               "name": "retry",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-spatial-filter."
-            },
-            {
-              "name": "skeleton",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-spatial-filter."
-            },
-            {
-              "name": "src",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-spatial-filter."
-            },
-            {
-              "name": "timeout",
               "type": {
                 "text": "string"
               },
@@ -21802,14 +21767,6 @@
             },
             {
               "kind": "field",
-              "name": "lazy",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "lazy"
-            },
-            {
-              "kind": "field",
               "name": "loading",
               "type": {
                 "text": "string | null"
@@ -21842,43 +21799,11 @@
             },
             {
               "kind": "field",
-              "name": "refresh",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "refresh"
-            },
-            {
-              "kind": "field",
               "name": "retry",
               "type": {
                 "text": "string | null"
               },
               "attribute": "retry"
-            },
-            {
-              "kind": "field",
-              "name": "skeleton",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "skeleton"
-            },
-            {
-              "kind": "field",
-              "name": "src",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "src"
-            },
-            {
-              "kind": "field",
-              "name": "timeout",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "timeout"
             }
           ]
         },

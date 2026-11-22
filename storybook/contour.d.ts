@@ -115,7 +115,7 @@ export interface ContourSidebarElement extends ContourElement{collapsed?:boolean
 export interface ContourSkeletonElement extends ContourElement{shimmer?:boolean;}
 export interface ContourSortableListElement extends ContourElement{order?:S;}
 export interface ContourSparklineElement extends ContourDataElement{points?:S;}
-export interface ContourSpatialFilterElement extends ContourElement{modes?:S;mode?:S;active?:S;bounds?:S;operator?:S;src?:S;}
+export interface ContourSpatialFilterElement extends ContourElement{modes?:S;mode?:S;active?:S;bounds?:S;operator?:S;}
 export interface ContourSplitButtonElement extends ContourElement{menu?:S;}
 export interface ContourSplitMapElement extends ContourElement{left?:S;right?:S;}
 export interface ContourSplitViewElement extends ContourElement{"left-label"?:S;"right-label"?:S;}

@@ -9022,10 +9022,6 @@
               "description": "Attribute for c-spatial-filter."
             },
             {
-              "name": "lazy",
-              "description": "Attribute for c-spatial-filter."
-            },
-            {
               "name": "loading",
               "description": "Attribute for c-spatial-filter."
             },
@@ -9042,23 +9038,7 @@
               "description": "Attribute for c-spatial-filter."
             },
             {
-              "name": "refresh",
-              "description": "Attribute for c-spatial-filter."
-            },
-            {
               "name": "retry",
-              "description": "Attribute for c-spatial-filter."
-            },
-            {
-              "name": "skeleton",
-              "description": "Attribute for c-spatial-filter."
-            },
-            {
-              "name": "src",
-              "description": "Attribute for c-spatial-filter."
-            },
-            {
-              "name": "timeout",
               "description": "Attribute for c-spatial-filter."
             }
           ],

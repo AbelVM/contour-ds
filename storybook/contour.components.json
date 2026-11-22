@@ -10676,12 +10676,7 @@
         "empty",
         "loading",
         "error",
-        "retry",
-        "src",
-        "lazy",
-        "refresh",
-        "timeout",
-        "skeleton"
+        "retry"
       ],
       "booleanAttributes": [],
       "slots": [],

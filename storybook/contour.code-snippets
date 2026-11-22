@@ -4042,7 +4042,7 @@
       "c-spatial-filter"
     ],
     "body": [
-      "<contour-spatial-filter src=\"${1:src}\">$0</contour-spatial-filter>"
+      "<contour-spatial-filter>$0</contour-spatial-filter>"
     ],
     "description": "Contour c-spatial-filter (complete-widget)",
     "scope": "html,vue,jsx,tsx"
