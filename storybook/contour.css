@@ -9080,7 +9080,13 @@
     position: absolute;
     border: 2px solid var(--color-primary);
     background: color-mix(in oklab, var(--color-primary) 15%, transparent);
-    pointer-events: none;
+    /* R24-19: the viewport was pointer-events:none so drag was dead. Make it
+       hit-testable so the user can drag the viewport to pan the map. */
+    pointer-events: auto;
+    cursor: grab;
+  }
+  .c-minimap__viewport:active {
+    cursor: grabbing;
   }
 
   .c-minimap__empty,

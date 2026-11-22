@@ -174,7 +174,7 @@
     "contour:map-popup-reposition": { payload: ["anchor", "flippedX", "flippedY", "left", "top"], composed: true },
     "contour:mode-change": { payload: ["mode"], composed: true },
     "contour:scope-change": { payload: ["scope"], composed: true },
-    "contour:move": { payload: ["direction", "from", "to"], composed: true },
+    "contour:move": { payload: ["direction", "from", "to", "dx", "dy"], composed: true },
     "contour:open": { payload: [], composed: true },
     "contour:page": { payload: ["page"], composed: true },
     "contour:ready": { payload: ["version", "count"], composed: true },

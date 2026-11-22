@@ -7,7 +7,7 @@
     "blocks": 246,
     "elements": 920,
     "variants": 119,
-    "states": 344,
+    "states": 345,
     "tokens": 2678,
     "vars": 16,
     "inputs": 23,
@@ -7780,7 +7780,7 @@
       "sheets": [
         "components-data-maps.css"
       ],
-      "rules": 6,
+      "rules": 7,
       "elements": [
         "c-minimap__empty",
         "c-minimap__error",
@@ -7789,7 +7789,9 @@
         "c-minimap__viewport"
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        ":active"
+      ],
       "attributes": [
         "label",
         "viewport",

@@ -174,7 +174,7 @@
     "contour:map-popup-reposition": { payload: ["anchor", "flippedX", "flippedY", "left", "top"], composed: true },
     "contour:mode-change": { payload: ["mode"], composed: true },
     "contour:scope-change": { payload: ["scope"], composed: true },
-    "contour:move": { payload: ["direction", "from", "to"], composed: true },
+    "contour:move": { payload: ["direction", "from", "to", "dx", "dy"], composed: true },
     "contour:open": { payload: [], composed: true },
     "contour:page": { payload: ["page"], composed: true },
     "contour:ready": { payload: ["version", "count"], composed: true },
@@ -2697,7 +2697,17 @@ export function wireTree(host) {
       const branch = branchOf(toggle);
       const closed = branch && branch.getAttribute("aria-expanded") === "false";
       e.preventDefault();
-      if (closed) { toggleNode(branch); rove(toggle); }
+      if (closed) {
+        toggleNode(branch);
+        rove(toggle);
+        // R24-17: re-render the virtual window after keyboard expand so the
+        // newly-visible children are painted.
+        if (host.hasAttribute("virtual") && host._treeRoot) {
+          host._treeScrollTop = host._treeRoot.scrollTop || 0;
+          host._renderWindow(host._treeRoot, host._treeScrollTop);
+          try { host._treeRoot.scrollTop = host._treeScrollTop; } catch (err) {}
+        }
+      }
       else { const next = items[idx + 1]; if (next) { next.focus(); rove(next); } }
       return;
     }

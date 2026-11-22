@@ -92,15 +92,21 @@ class ContourMinimap extends ContourBase {
       this._wiredMinimap = true;
       if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
       let dragging = false;
+      let dragStartX = 0, dragStartY = 0;
       this.addEventListener("pointerdown", (e) => {
         const vp = this.querySelector(".c-minimap__viewport");
         if (!vp || !vp.contains(e.target)) return;
         dragging = true;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
         try { vp.setPointerCapture(e.pointerId); } catch (err) {}
       });
       this.addEventListener("pointermove", (e) => {
         if (!dragging) return;
-        this.dispatchEvent(new CustomEvent("contour:move", { detail: { direction: "drag" }, bubbles: true, composed: true }));
+        // R24-19: emit pan-delta so consumers can track the drag distance.
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+        this.dispatchEvent(new CustomEvent("contour:move", { detail: { direction: "drag", dx, dy }, bubbles: true, composed: true }));
       });
       this.addEventListener("pointerup", () => { dragging = false; });
       this.addEventListener("keydown", (e) => {
