@@ -453,6 +453,7 @@ node tools/audit/chart-geometry.mjs     # is the gridline band derived from --ch
 node tools/audit/chart-names.mjs        # does every chart name what it plots, and does its data surface
 node tools/audit/wc-contract.mjs        # web components: load, define, scaffold, render, re-render, leak, shadow, table wrap
 node tools/audit/check-reflow.mjs       # the reflow contract at the widths it names, both themes, JS off
+node tools/audit/guide-contract.mjs     # guide structure: frame ancestry, band extent, specimen paint, snippet hygiene
 ```
 
 `dtcg-contract.mjs` belongs to the same `contract` lane because that is the lane
