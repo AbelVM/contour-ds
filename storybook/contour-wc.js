@@ -22077,11 +22077,11 @@ class ContourVirtualList extends ContourBase {
           if (s && i) this._renderWindow(s, i, this.getAttribute("orientation") === "horizontal" ? s.scrollLeft : s.scrollTop);
         });
       };
-      const s = scroller();
-      if (s) {
-        s.addEventListener("scroll", onScroll, { passive: true });
-        onDispose(this, () => { s.removeEventListener("scroll", onScroll); if (raf) cancelAnimationFrame(raf); });
-      }
+      // R24-115: delegate scroll on the host with capture (DataGrid pattern).
+      // The scroller is rebuilt on every render, so a listener on the scroller
+      // itself is lost. A capture-phase listener on the host survives.
+      this.addEventListener("scroll", onScroll, { passive: true, capture: true });
+      onDispose(this, () => { this.removeEventListener("scroll", onScroll, { capture: true }); if (raf) cancelAnimationFrame(raf); });
       // keyboard + selection
       this.addEventListener("keydown", (e) => {
         const rows = Array.from(this.querySelectorAll(".c-virtual-list__item"));
@@ -22104,7 +22104,10 @@ class ContourVirtualList extends ContourBase {
             const targetIndex = Number(active && active.dataset.index) + (e.key === fwd ? 1 : -1);
             requestAnimationFrame(() => {
               const next = this.querySelector(`.c-virtual-list__item[data-index="${targetIndex}"]`);
-              if (next) { rows.forEach((r) => r.setAttribute("tabindex", "-1")); next.setAttribute("tabindex", "0"); try { next.focus(); } catch (err) {} }
+              // R24-115: re-query rows after re-render — the old `rows` array
+              // contains stale nodes that were removed by innerHTML = "".
+              const freshRows = Array.from(this.querySelectorAll(".c-virtual-list__item"));
+              if (next) { freshRows.forEach((r) => r.setAttribute("tabindex", "-1")); next.setAttribute("tabindex", "0"); try { next.focus(); } catch (err) {} }
             });
           }
           return;
