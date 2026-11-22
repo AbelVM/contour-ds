@@ -8236,11 +8236,21 @@ area.addEventListener("contour:map-control", (e) =&gt; {
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-172">&lt;pre class="hljs"&gt;
-  &lt;code class="language-javascript"&gt;
-    // Plain JS — mount Contour chrome on a live MapLibre instance const map = new maplibregl.Map({ container: "map", style, center, zoom }); const area = document.querySelector("contour-map-area"); area.attachMap(map); // store the engine reference map.on("moveend", () =&gt; { const vp = area.getViewport(); // { west, south, east, north } or { zoom, center } console.log("viewport", vp); }); area.addEventListener("contour:map-control", (e) =&gt; { console.log("control clicked:", e.detail.control); }); // React — use a ref and attach on mount // const ref = useRef(null); // useEffect(() =&gt; { if (ref.current) ref.current.attachMap(map); return () =&gt; ref.current?.detachMap(); }, [map]); // &lt;contour-map-area ref="{ref}"&gt;&lt;/contour-map-area&gt;
-  &lt;/code&gt;
-&lt;/pre&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-172">&lt;pre class="hljs"&gt;&lt;code class="language-javascript"&gt;// Plain JS — mount Contour chrome on a live MapLibre instance
+const map = new maplibregl.Map({ container: "map", style, center, zoom });
+const area = document.querySelector("contour-map-area");
+area.attachMap(map);                 // store the engine reference
+map.on("moveend", () =&amp;gt; {
+  const vp = area.getViewport();    // { west, south, east, north } or { zoom, center }
+  console.log("viewport", vp);
+});
+area.addEventListener("contour:map-control", (e) =&amp;gt; {
+  console.log("control clicked:", e.detail.control);
+});
+// React — use a ref and attach on mount
+// const ref = useRef(null);
+// useEffect(() =&amp;gt; { if (ref.current) ref.current.attachMap(map); return () =&amp;gt; ref.current?.detachMap(); }, [map]);
+// &amp;lt;contour-map-area ref="{ref}"&amp;gt;&amp;lt;/contour-map-area&amp;gt;&lt;/code&gt;&lt;/pre&gt;</code></pre>
                       </div>
                     </details></div></div>
             </div>
@@ -9646,15 +9656,7 @@ area.addEventListener("contour:map-control", (e) =&gt; {
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-193">&lt;pre class="hljs"&gt;
-  &lt;code class="language-javascript nohighlight"&gt;
-    &lt;span class="hljs-keyword"&gt;const&lt;/span&gt;
-    r =
-    &lt;span class="hljs-keyword"&gt;await&lt;/span&gt;
-    &lt;span class="hljs-title function_"&gt;route&lt;/span&gt;
-    (src, dst, url);
-  &lt;/code&gt;
-&lt;/pre&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-193">&lt;pre class="hljs"&gt;&lt;code class="language-javascript nohighlight"&gt;&lt;span class="hljs-keyword"&gt;const&lt;/span&gt; r = &lt;span class="hljs-keyword"&gt;await&lt;/span&gt; &lt;span class="hljs-title function_"&gt;route&lt;/span&gt;(src, dst, url);&lt;/code&gt;&lt;/pre&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -9799,22 +9801,7 @@ area.addEventListener("contour:map-control", (e) =&gt; {
       Copy
     &lt;/button&gt;
   &lt;/div&gt;
-  &lt;pre&gt;
-    &lt;code&gt;
-      &lt;span class="c-code__line"&gt;
-        &lt;span class="c-code__line-number" aria-hidden="true"&gt;1&lt;/span&gt;
-        npm install contour-ds
-      &lt;/span&gt;
-      &lt;span class="c-code__line"&gt;
-        &lt;span class="c-code__line-number" aria-hidden="true"&gt;2&lt;/span&gt;
-        pnpm add contour-ds
-      &lt;/span&gt;
-      &lt;span class="c-code__line"&gt;
-        &lt;span class="c-code__line-number" aria-hidden="true"&gt;3&lt;/span&gt;
-        yarn add contour-ds
-      &lt;/span&gt;
-    &lt;/code&gt;
-  &lt;/pre&gt;
+  &lt;pre&gt;&lt;code&gt;&lt;span class="c-code__line"&gt;&lt;span class="c-code__line-number" aria-hidden="true"&gt;1&lt;/span&gt;npm install contour-ds&lt;/span&gt;&lt;span class="c-code__line"&gt;&lt;span class="c-code__line-number" aria-hidden="true"&gt;2&lt;/span&gt;pnpm add contour-ds&lt;/span&gt;&lt;span class="c-code__line"&gt;&lt;span class="c-code__line-number" aria-hidden="true"&gt;3&lt;/span&gt;yarn add contour-ds&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;</code></pre>
                       </div>
                     </details></div>
@@ -26552,11 +26539,21 @@ area.addEventListener("contour:map-control", (e) =&gt; {
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-571">&lt;pre class="hljs"&gt;
-  &lt;code class="language-javascript"&gt;
-    // Plain JS — mount Contour chrome on a live MapLibre instance const map = new maplibregl.Map({ container: "map", style, center, zoom }); const area = document.querySelector("contour-map-area"); area.attachMap(map); // store the engine reference map.on("moveend", () =&gt; { const vp = area.getViewport(); // { west, south, east, north } or { zoom, center } console.log("viewport", vp); }); area.addEventListener("contour:map-control", (e) =&gt; { console.log("control clicked:", e.detail.control); }); // React — use a ref and attach on mount // const ref = useRef(null); // useEffect(() =&gt; { if (ref.current) ref.current.attachMap(map); return () =&gt; ref.current?.detachMap(); }, [map]); // &lt;contour-map-area ref="{ref}"&gt;&lt;/contour-map-area&gt;
-  &lt;/code&gt;
-&lt;/pre&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-571">&lt;pre class="hljs"&gt;&lt;code class="language-javascript"&gt;// Plain JS — mount Contour chrome on a live MapLibre instance
+const map = new maplibregl.Map({ container: "map", style, center, zoom });
+const area = document.querySelector("contour-map-area");
+area.attachMap(map);                 // store the engine reference
+map.on("moveend", () =&amp;gt; {
+  const vp = area.getViewport();    // { west, south, east, north } or { zoom, center }
+  console.log("viewport", vp);
+});
+area.addEventListener("contour:map-control", (e) =&amp;gt; {
+  console.log("control clicked:", e.detail.control);
+});
+// React — use a ref and attach on mount
+// const ref = useRef(null);
+// useEffect(() =&amp;gt; { if (ref.current) ref.current.attachMap(map); return () =&amp;gt; ref.current?.detachMap(); }, [map]);
+// &amp;lt;contour-map-area ref="{ref}"&amp;gt;&amp;lt;/contour-map-area&amp;gt;&lt;/code&gt;&lt;/pre&gt;</code></pre>
                       </div>
                     </details></div></div>
           <div class="ds-panel">

@@ -17,6 +17,11 @@ const VOID = new Set([
 
 const RAW_TEXT = new Set(["script", "style"]);
 
+// Not raw text — their content is still markup and still entity-decoded on the
+// way in — but whitespace inside them is content, so the pretty-printer must
+// emit it verbatim rather than collapsing runs of it.
+const PRESERVE_WHITESPACE = new Set(["pre", "textarea"]);
+
 const NAMED_ENTITIES = {
   amp: "&",
   lt: "<",
@@ -282,6 +287,16 @@ export function format(node, depth = 0) {
   const meaningful = node.children.filter(
     (child) => child.type === "element" || child.value.trim(),
   );
+
+  // Inside `pre` and `textarea` whitespace IS the content, so the collapsing
+  // rule above must not reach it. A multi-line JS recipe flattened onto one
+  // line is not merely ugly: its first `//` comment swallows the rest of the
+  // program, so the snippet the guide publishes cannot run. `serialize` is the
+  // compact door — it escapes text once and adds no whitespace of its own.
+  if (PRESERVE_WHITESPACE.has(node.name)) {
+    const inner = node.children.map((child) => serialize(child)).join("");
+    return `${pad}<${node.name}${attrs}>${inner}</${node.name}>`;
+  }
 
   if (!meaningful.length) {
     return node.selfClosing ? `${pad}<${node.name}${attrs} />` : `${pad}<${node.name}${attrs}></${node.name}>`;
