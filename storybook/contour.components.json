@@ -6,9 +6,9 @@
   "counts": {
     "blocks": 246,
     "elements": 920,
-    "variants": 119,
-    "states": 353,
-    "tokens": 2687,
+    "variants": 122,
+    "states": 354,
+    "tokens": 2690,
     "vars": 16,
     "inputs": 22,
     "tokensIndexed": 199
@@ -925,14 +925,19 @@
       "sheets": [
         "components-misc.css"
       ],
-      "rules": 4,
+      "rules": 11,
       "elements": [
         "c-banner__message"
       ],
       "variants": [
-        "c-banner--info"
+        "c-banner--danger",
+        "c-banner--info",
+        "c-banner--success",
+        "c-banner--warning"
       ],
-      "states": [],
+      "states": [
+        "::before"
+      ],
       "attributes": [
         "message",
         "variant"
@@ -941,10 +946,13 @@
       "slots": [],
       "parts": [],
       "tokens": [
+        "--color-danger",
         "--color-info",
         "--color-primary",
+        "--color-success",
         "--color-surface-2",
         "--color-text",
+        "--color-warning",
         "--density",
         "--radius-sm",
         "--space-md",
@@ -13529,6 +13537,7 @@
       "c-activity",
       "c-activity-feed",
       "c-alert",
+      "c-banner",
       "c-btn",
       "c-callout",
       "c-compass",
@@ -13842,6 +13851,7 @@
       "c-activity-feed",
       "c-alert",
       "c-avatar",
+      "c-banner",
       "c-callout",
       "c-diff",
       "c-do-dont",
@@ -14408,6 +14418,7 @@
     "--color-warning": [
       "c-activity-feed",
       "c-alert",
+      "c-banner",
       "c-callout",
       "c-dot",
       "c-icon-badge",

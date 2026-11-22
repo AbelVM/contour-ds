@@ -695,7 +695,7 @@
       "name": "contour-banner",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-banner` (complete-widget). Variants: c-banner--info. Elements: c-banner__message."
+        "value": "Contour component `c-banner` (complete-widget). Variants: c-banner--danger, c-banner--info, c-banner--success, c-banner--warning. Elements: c-banner__message."
       },
       "attributes": [
         {

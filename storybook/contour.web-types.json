@@ -663,7 +663,7 @@
         },
         {
           "name": "contour-banner",
-          "description": "Contour component `c-banner` (complete-widget). Variants: c-banner--info. Elements: c-banner__message.",
+          "description": "Contour component `c-banner` (complete-widget). Variants: c-banner--danger, c-banner--info, c-banner--success, c-banner--warning. Elements: c-banner__message.",
           "attributes": [
             {
               "name": "message",

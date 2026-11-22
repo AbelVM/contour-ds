@@ -4260,6 +4260,14 @@ class ContourAvatar extends ContourBase {
         img.alt = name || "";
         img.loading = "lazy";
         img.decoding = "async";
+        // R24-55: img-error → initials fallback.
+        img.addEventListener("error", () => {
+          img.remove();
+          if (name) {
+            const initials = name.split(" ").map((w) => w[0]).join("").toUpperCase().slice(0, 2);
+            this.textContent = initials;
+          }
+        });
         this.appendChild(img);
       } else if (name) {
         const initials = name.split(" ").map((w) => w[0]).join("").toUpperCase().slice(0, 2);
@@ -6402,6 +6410,27 @@ class ContourPopover extends ContourBase {
       };
       document.addEventListener("keydown", keyHandler);
       onDispose(this, () => document.removeEventListener("keydown", keyHandler));
+      // R24-54: focus first focusable on open, emit contour:show.
+      const showHandler = () => {
+        this.classList.add("is-open");
+        this.dispatchEvent(new CustomEvent("contour:show", { bubbles: true, composed: true }));
+        const focusable = this.querySelector('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+        if (focusable) { try { focusable.focus(); } catch (e) {} }
+      };
+      this.addEventListener("beforetoggle", (e) => {
+        if (e.newState === "open") showHandler();
+      });
+      // R24-54: wire anchor like map-popup.
+      const anchorSel = this.getAttribute("anchor");
+      if (anchorSel) {
+        const anchorEl = anchorSel.startsWith("#") ? document.getElementById(anchorSel.slice(1)) : document.querySelector(anchorSel);
+        if (anchorEl) {
+          const anchorName = "--popover-" + this.id;
+          anchorEl.style.setProperty("anchor-name", anchorName);
+          this.style.setProperty("position-anchor", anchorName);
+          onDispose(this, () => anchorEl.style.removeProperty("anchor-name"));
+        }
+      }
       // Nested popover support: when a nested popover opens, mark this one as parent.
       this.addEventListener("contour:show", (e) => {
         if (e.target && e.target !== this && this.contains(e.target)) {
