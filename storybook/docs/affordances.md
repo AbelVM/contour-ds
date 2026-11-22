@@ -1,4 +1,4 @@
-# Affordances, made visible.
+# Affordances
 
 Section `affordances` — marker `18`, position 19 of 27 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
@@ -6,9 +6,9 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 ## What the guide says
 
-An element should look like what it does before anyone touches it. Each interactive class in the system carries a signifier — a shape, a handle, an arrow — that announces its behaviour. Nothing is implied by position alone, and nothing is left to be guessed at.
+Affordances, made visible. An element should look like what it does before anyone touches it. Each interactive class in the system carries a signifier — a shape, a handle, an arrow — that announces its behaviour. Nothing is implied by position alone, and nothing is left to be guessed at.
 
-Equivalent contour-* elements are catalogued in §23.
+Equivalent contour-* elements are catalogued in §22.
 
 Button
 
@@ -126,6 +126,8 @@ The landing shell composes these blocks in a narrative sequence:
 
 Landing pages use the fluid display scale for headlines and the fixed UI scale for body text. The display scale responds to viewport width; the UI scale does not.
 
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
+
 ## Subsections
 
 - Layout primitives
@@ -137,11 +139,11 @@ Landing pages use the fluid display scale for headlines and the fixed UI scale f
 - Style switcher
 - Palette editor
 - Widget state
-- Web component counterpart
 - Landing page composition grammar
 - Anatomy
 - Density & rhythm
 - Type scale
+- Web components
 
 ## Blocks documented here
 
@@ -196,4 +198,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `eb52cf3b8b55ee22` · last committed 2026-11-23T00:01:25+01:00 · no URL: the project is private until v1.0.

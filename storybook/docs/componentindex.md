@@ -1,4 +1,4 @@
-# Component index.
+# Component index
 
 Section `componentindex` — marker `26`, position 27 of 27 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
@@ -6,7 +6,7 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 ## What the guide says
 
-Coverage specimens for shipped blocks not yet shown in a family section.
+Block specimens listed by selector, for the blocks whose family section does not show them in context.
 
 Responsive content
 
@@ -14,7 +14,7 @@ Sheet body content.
 
 ## Blocks documented here
 
-19 block(s). Their facts live in `../contour.components.json`;
+20 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -28,6 +28,7 @@ starts disagreeing with itself.
 - `.c-data-export`
 - `.c-divider`
 - `.c-fab`
+- `.c-icon-badge`
 - `.c-pivot`
 - `.c-pull-to-refresh`
 - `.c-responsive-content`
@@ -40,4 +41,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `eb52cf3b8b55ee22` · last committed 2026-11-23T00:01:25+01:00 · no URL: the project is private until v1.0.

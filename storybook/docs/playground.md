@@ -8,7 +8,7 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 Every decision in the system is a custom property. Change one and watch the component respond — this is the same mechanism a consumer would use to retheme. The playground writes into a .c-theme-scope, a subtree that re-derives the brand layer from its own knobs.
 
-Equivalent contour-* elements are catalogued in §23.
+Equivalent contour-* elements are catalogued in §22.
 
 The playground writes directly to the scoped container. Nothing here is a special case — it is the same custom-property contract the tokens expose.
 
@@ -20,15 +20,17 @@ Header, navigation, central stage, resize handle and docked inspector in one bod
 
 Central stage
 
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
+
 ## Subsections
 
 - A component under test
-- Web component counterpart
 - Dashboard composition grammar
 - Spatial workspace family
 - Docked workspace shell
 - Density & rhythm
 - Cross-view interaction contract
+- Web components
 
 ## Blocks documented here
 
@@ -54,4 +56,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `eb52cf3b8b55ee22` · last committed 2026-11-23T00:01:25+01:00 · no URL: the project is private until v1.0.

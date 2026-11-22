@@ -1,38 +1,18 @@
 # Web components
 
-Section `webcomponents` — marker `23`, position 24 of 27 in the guide.
+Section `webcomponents` — marker `22`, position 23 of 27 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
 ## What the guide says
 
-Detailed interactive stories, controls, keyboard paths and workflow demonstrations live in the optional Storybook workshop (npm run storybook). This section keeps the concise contract, reactivity, events, slots/parts and ownership boundary; Storybook links back to it and does not redefine it.
+Detailed interactive stories, controls, keyboard paths and workflow demonstrations live in the optional Storybook workshop ( npm run storybook ). This section keeps the concise contract, reactivity, events, slots/parts and ownership boundary; Storybook links back to it and does not redefine it.
 
-Open the local Storybook workshop after npm run build, or start it with npm run storybook. The complete registered-element catalogue is in Registered elements; focused interaction stories include forms, charts, overlays and dashboard workflows.
+Where each shape of the markup lives: §04–§24 show every block as the CSS an author writes by hand, and this section shows the same blocks as elements that generate it. The division is deliberate, not a migration left half-done. The raw markup is the contract a consumer copies, and it works with no script at all; this layer is the optional enhancement over that same contract, so a page can drop it and lose nothing but its attributes.
 
-Optional progressive enhancement. Load contour-wc.js after ds.css to use contour-* and contour-shadow-* custom elements that generate their scaffolding from attributes. Light-DOM elements use the cascade directly; shadow-DOM elements ship slots and adopted stylesheets for encapsulation.
+How the element layer behaves, stated once. The panels below demonstrate each part of it; the catalogue follows.
 
-Where each shape of the markup lives: §04–§22 show every block as the CSS an author writes by hand, and this section shows the same blocks as elements that generate it. The division is deliberate, not a migration left half-done. The raw markup is the contract a consumer copies, and it works with no script at all; this layer is the optional enhancement over that same contract, so a page can drop it and lose nothing but its attributes.
-
-Reactivity: every component extends ContourBase, which snapshots the author's nodes and class on first connect. An attribute change restores that snapshot, re-runs render(), and re-wires behaviour via enhance(), so authored content and listeners survive while generated nodes are rebuilt. Form values are preserved across a re-render; render bodies use ensure() for update-or-create reactivity.
-
-Composition: components never reach into one another. A host composes by nesting or slotted content, and interactive components emit a published vocabulary of bubbling contour:* CustomEvents — every name, its payload keys and its composed flag are the event table below — that a parent handles without coupling to internals. Shadow wrappers adopt the document's same-origin sheets once and share one parsed stylesheet across instances.
-
-Shadow layer parity: the contour-shadow-* wrappers are a styling shell. They adopt the document's sheets and wire a small set of behaviours (tabs, segmented, combobox, tree, menu, pagination, copy, removable); the remaining wrappers provide ARIA setup only. Shadow tabs and code-tabs use a slot template and expect authored panels, unlike the light-DOM tabs which generate panels from the tabs attribute. Consumers who need full widget behaviour should use the light-DOM contour-* elements.
-
-Async-state contract: 60 components expose loading, error, empty, retry and skeleton attributes, rendered through the shared wireStates / renderStates helpers in src/js/wc/states.mjs. A component that reads one of these attributes but does not call wireStates is a bug.
-
-Property reflection: every component declares a properties map (name → { attribute, type }), and ContourBase installs accessors so el.value = 42 writes the attribute and triggers the normal re-render path. Types are String (default), Number and Boolean; a null/false value removes the attribute. Components that observe an attribute but omit it from properties are not reflectable — the wc-contract gate flags the gap.
-
-Mutation and events: attributes are the public input; a consumer mutates them directly (el.setAttribute("variant", "danger") or the reflected property) and the component re-renders. Interactive components emit the bubbling contour:* events in the table above with composed: true, so a parent — including one inside a shadow root — handles them without coupling to internals. Form controls use ElementInternals and emit contour:input / contour:change with { name, value, checked }.
-
-Overlay host API: contour-dialog, contour-drawer and contour-sheet open through show() or its native-named alias showModal() — both are the modal path: they lock the document, inert the background, move focus inside and restore it on close(). The open property reflects the state and routes writes through the same methods, and returnValue persists after close, as on the platform's own dialog element. Each transition emits contour:open / contour:close exactly once; contour-shadow-dialog carries the same surface over a native dialog element.
-
-Slots and parts: the contour-shadow-* wrappers adopt the document's sheets and expose ::part() hooks for the named regions in their templates; slotted content is preserved across re-render because the base class snapshots authored nodes. Loading, error, empty and skeleton states are rendered through the shared wireStates / renderStates helpers, so a component that reads one of those attributes without calling wireStates is a bug.
-
-Component maturity and completeness: the catalog divides components into four levels of implementation depth: Primitive (single-purpose atomic building blocks like box, stack, readout, kbd; they lay out children or render tokens); Scaffold (structural frames like dash-shell and dashboard-grid that provide CSS classes and wire host attributes but leave windowing/docking to the host application); Composition (hosts that compose multiple primitives through slots and event seams, such as header, sidebar, split-view, and map-area); and Complete widget (autonomous interactive controls with full keyboard navigation, roving tabindex, ARIA roles, form association, and event dispatch, such as combobox, table, dialog, time-slider, and sortable-list). A component that merely renders its HTML markup is not a complete control until it fulfills its interaction, keyboard, form-value and ARIA contracts.
-
-Token-name compatibility: consumers migrating from libreship may keep their --ls-* names by aliasing them onto the corresponding --color-* / --chart-* tokens on :root; the system publishes only the Contour names.
+the catalog divides components into four levels of implementation depth: Primitive (single-purpose atomic building blocks like box, stack, readout, kbd; they lay out children or render tokens); Scaffold (structural frames like dash-shell and dashboard-grid that provide CSS classes and wire host attributes but leave windowing/docking to the host application); Composition (hosts that compose multiple primitives through slots and event seams, such as header, sidebar, split-view, and map-area); and Complete widget (autonomous interactive controls with full keyboard navigation, roving tabindex, ARIA roles, form association, and event dispatch, such as combobox, table, dialog, time-slider, and sortable-list). A component that merely renders its HTML markup is not a complete control until it fulfills its interaction, keyboard, form-value and ARIA contracts.
 
 The same table contract composes inside a stack, while an error boundary keeps a fallback local to the failed widget.
 
@@ -62,22 +42,69 @@ Dialog body content.
 
 Content behind the scrim.
 
-Chart naming and legend. label names the chart; it wins over the axis JSON's label in the aria-label fallback, and an author's own aria-label is never overwritten. The legend auto-renders from series[].label; legend="off" (also false/none/0) suppresses it for consumers with their own legend chrome.
+The elements whose family section above documents the CSS block only.
 
-Per-series color. A series may carry its own color (any value safeColor admits, including var()/light-dark()/color-mix()); precedence is series color > chart color attribute > the --chart-N ramp, applied to marks and legend swatches in both the structured and precomputed-d branches. The --chart-* families are registered color properties — getPropertyValue('--chart-N') returns a resolved color canvas/JS can use; the :root light-dark() declarations remain the theme switch.
+Contour ships the interface and deliberately stays out of the map engine's turf. It never imports MapLibre, Mapbox or Leaflet, never renders GeoJSON, and never projects coordinates. The engine owns the canvas; Contour owns the chrome around it.
 
-Brownout. The chart family observes brownout/brownout-level: level ≥2 sheds chrome (legend, tooltip, decorative gridlines; streaming live dot; heatmap legend bar; time-series note; legend ramp/scale/caption), level ≥3 is marks-only (axis, note and brush shed too; legend items hide). The visually-hidden data table and the streaming pause control never shed. A contour-brownout light-DOM child hides when level reaches its data-shed threshold (default 2); data-essential survives every level. Shedding is display-only and reversible.
+The seam is duck-typed and event-driven: a consumer attaches a live engine instance to a Contour component, reads viewport bounds back through a neutral accessor, and forwards Contour's bubbling events to the engine's own API. No engine symbol leaks into the system, and a page can drop the engine without touching Contour.
 
-Live data. Streaming values is a JSON numeric array (attribute, src payload field, or JS property) the element turns into its own path via the shared svg helpers in its 0 0 300 192 viewBox; line stays the low-level door and wins when both are set; the live dot defaults to the last point unless dot is given.
+The consumer owns the canvas; Contour themes the chrome around it. The block reserves the space and carries the slot the engine mounts into — it never draws a map itself.
 
-Controlled selection. Table and grid selected is a JSON array of row keys driving the checkboxes / aria-selected from an external store (the selected property is the same door and wins while pushed). Keys: an object row's id/key, else the cell of a column flagged as the key column, else the row's canonical JSON. Rows carry data-row-key; table contour:select gains key/index beside rows, grid contour:select carries datum identity {row, key, index}, and filter-change's filter gains selectedKeys beside selectedRows — write selectedKeys back to selected to round-trip. Without a selected write the legacy positional contract is unchanged.
+The consumer owns this canvas; the system themes the chrome around it.
 
-Plot marks. The contour-plot isolines are focusable marks in a named group (roving tabindex, arrows/Home/End); click or Enter/Space emits contour:select {level, value, index} — level the 1-based isoline ordinal, value the iso-level.
+The consumer owns this canvas; the system themes the chrome around it.
 
-Flow summary. contour-flow-map accepts a flows (alias edges) JSON array and renders a captioned accessible summary table, one row per edge (source → target ± magnitude); marks stay node chips and no edge geometry is drawn.
+Contract (R16-25): data components announce filter changes via contour:filter-change (bubbling, composed) with { source, filter } detail. A global contour:clear-all resets every filterable component to its default state. Contour owns the event contract; libreship owns the state store and re-applies filters by setting attributes.
+
+Contract (R16-26): a table row carries its identity in data-row (JSON row data) and emits contour:zoom with { row, index, data } on click. A map consumer listens for contour:zoom and zooms to the corresponding feature. Contour stays engine-agnostic: it announces the row and data, never touches the map canvas.
+
+Contract (R16-27): time-series components expose playback state (current-time, is-playing, speeds) and emit contour:step-change / contour:step-activate on navigation. libreship drives playback by setting attributes; Contour announces state changes.
+
+Contract (R16-28): the layer panel owns layer visibility, order, and styling; the map adapter (Contour's contour-map-area) owns the engine bridge. The panel never touches the engine directly — it emits contour:layer-* events, and the consumer's adapter applies them to the live engine instance attached via attachMap().
+
+Contract (R16-29): contour-chart and contour-legend offer an opt-in accessible data table via data-table; the visually-hidden table carries the same data for screen readers and no-JS consumers. The chart host is role="group" with per-mark roles, not a single role="img". The map components (isochrone, flow-map, minimap, contour-plot) do not render a data table.
+
+Contract (R16-30): a resizable split pane between map and data panels uses contour-resizable on the divider. It emits contour:resize with the new split ratio so both panels can reflow. Consumers wire the resize to their map's resize() and their table's virtual scroll.
+
+Recipes (R16-32): import only the family you need. Each per-family bundle includes the shared core plus that family's components.
+
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
+
+One entry point, no runtime. Install from npm for the bundled dist/ deliverables, or link src/css/ds.css straight off a disk.
+
+Equivalent contour-* elements are catalogued in §22.
+
+Slotted content in the shadow root.
+
+Per-element reference generated from contour.components.json: host-set inputs, sheet-defaulted vars, variants, element count and token count.
+
+The elements themselves are catalogued in Web components; the blocks behind them in Component index.
+
+Per-element reference generated from contour.components.json: host-set inputs, sheet-defaulted vars, variants, element count and token count. Regenerate with node tools/gen-api-cards.mjs.
+
+Block specimens listed by selector, for the blocks whose family section does not show them in context.
+
+Responsive content
+
+Sheet body content.
+
+A design system for spatial interfaces — routing engines, pedestrian simulators and geospatial dashboards. One set of rules for three surfaces: a landing page, a documentation site and a technical dashboard. Built by Abel Vázquez Montoro.
+
+Foundations
+
+Components
+
+Surfaces
+
+Resources
+
+The route, its isolines and the friction surface will be written to a single .geojson file that opens directly in QGIS, ArcGIS or Turf.
+
+Nothing matched. Try a component name, a section, or an action.
 
 ## Subsections
 
+- The layer contract
 - Composition and states
 - Event vocabulary
 - Reactivity, counted
@@ -87,30 +114,55 @@ Flow summary. contour-flow-map accepts a flows (alias edges) JSON array and rend
 - Form association
 - Event emission
 - Attribute & property reference
-- R25 attribute contracts
+- Remaining elements
+- Mounting a live engine
+- Map popup
+- Web components
+- Component API reference
 
 ## Blocks documented here
 
-30 block(s). Their facts live in `../contour.components.json`;
+59 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-activity-feed`
+- `.c-avatar`
+- `.c-avatar-group`
+- `.c-badge`
+- `.c-banner`
+- `.c-brand`
 - `.c-btn`
+- `.c-calendar`
 - `.c-card`
+- `.c-carousel`
+- `.c-changelog`
 - `.c-cluster`
 - `.c-code`
+- `.c-command`
+- `.c-data-export`
+- `.c-dialog`
+- `.c-disclosure`
+- `.c-divider`
+- `.c-fab`
 - `.c-feature-inspector`
 - `.c-filter-pill`
+- `.c-footer`
 - `.c-geocoder`
 - `.c-icon-badge`
 - `.c-kbd`
 - `.c-link`
+- `.c-map-area`
+- `.c-map-popup`
+- `.c-mark`
 - `.c-panel`
+- `.c-pivot`
 - `.c-price`
 - `.c-provenance`
+- `.c-pull-to-refresh`
 - `.c-range`
 - `.c-resizable`
+- `.c-responsive-content`
 - `.c-saved-view`
 - `.c-scrim`
 - `.c-section-head`
@@ -120,12 +172,20 @@ starts disagreeing with itself.
 - `.c-shortcut-overlay`
 - `.c-shortcut-panel`
 - `.c-shortcut-row`
+- `.c-skeleton`
+- `.c-skeleton-group`
 - `.c-spatial-filter`
+- `.c-split-map`
+- `.c-split-pane`
 - `.c-split-view`
 - `.c-stack`
+- `.c-status-light`
+- `.c-swatch`
 - `.c-table`
 - `.c-table-wrap`
+- `.c-toast-host`
+- `.c-tooltip`
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `eb52cf3b8b55ee22` · last committed 2026-11-23T00:01:25+01:00 · no URL: the project is private until v1.0.

@@ -1,4 +1,4 @@
-# A 4px base, and shapes that stay soft.
+# Space & shape
 
 Section `space` — marker `04`, position 5 of 27 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
@@ -6,18 +6,20 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 ## What the guide says
 
-Spacing is a scale, not a decision. Components inherit the rhythm so a card in a sidebar and a card on a landing page breathe at the same rate.
+A 4px base, and shapes that stay soft. Spacing is a scale, not a decision. Components inherit the rhythm so a card in a sidebar and a card on a landing page breathe at the same rate.
 
-The same blocks as contour-* elements live in §23.
+The same blocks as contour-* elements live in §22.
 
 Shadows only for things that genuinely float above the page. Everything else uses surface lightness.
+
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
 
 - Space scale
 - Radius scale
 - Elevation
-- Web component counterpart
+- Web components
 
 ## Blocks documented here
 
@@ -36,4 +38,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `eb52cf3b8b55ee22` · last committed 2026-11-23T00:01:25+01:00 · no URL: the project is private until v1.0.

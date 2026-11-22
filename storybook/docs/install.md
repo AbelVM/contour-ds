@@ -1,6 +1,6 @@
 # Install
 
-Section `install` — marker `22`, position 23 of 27 in the guide.
+Section `install` — marker `24`, position 25 of 27 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -8,7 +8,7 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 One entry point, no runtime. Install from npm for the bundled dist/ deliverables, or link src/css/ds.css straight off a disk.
 
-Equivalent contour-* elements are catalogued in §23.
+Equivalent contour-* elements are catalogued in §22.
 
 Slotted content in the shadow root.
 
@@ -27,4 +27,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `eb52cf3b8b55ee22` · last committed 2026-11-23T00:01:25+01:00 · no URL: the project is private until v1.0.

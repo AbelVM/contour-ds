@@ -8,7 +8,7 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 Numbers are set in mono with tabular figures so columns align. Readouts use dotted rules instead of boxes, which keeps dense data calm — and no two series are ever separated by hue alone.
 
-Equivalent contour-* elements are catalogued in §23.
+Equivalent contour-* elements are catalogued in §22.
 
 The friction cost of each surface, and where people end up walking anyway.
 
@@ -60,6 +60,8 @@ Semantic table (.c-table + .c-table-wrap) is a native table element with sorting
 
 Data grid (.c-data-grid + ) adds virtualization, cell keyboard navigation, column resizing, client-side filtering, and pagination. Use it when row counts exceed ~500 or when grid-style cell focus is required. The two contracts are separate: a semantic table does not virtualize; a data grid does not use native table semantics for its rows.
 
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
+
 ## Subsections
 
 - Engine readout
@@ -75,7 +77,6 @@ Data grid (.c-data-grid + ) adds virtualization, cell keyboard navigation, colum
 - Deltas
 - How to add a component
 - Rename table (legacy → Contour)
-- Web component counterpart
 - Virtual list
 - Data table
 - Data grid
@@ -91,7 +92,7 @@ Data grid (.c-data-grid + ) adds virtualization, cell keyboard navigation, colum
 - Time series
 - Brownout
 - Animation controls
-- Web component counterparts
+- Web components
 
 ## Blocks documented here
 
@@ -141,4 +142,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `eb52cf3b8b55ee22` · last committed 2026-11-23T00:01:25+01:00 · no URL: the project is private until v1.0.

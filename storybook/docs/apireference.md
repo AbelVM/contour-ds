@@ -1,12 +1,14 @@
-# API reference.
+# API reference
 
-Section `apireference` — marker `24`, position 25 of 27 in the guide.
+Section `apireference` — marker `25`, position 26 of 27 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
 ## What the guide says
 
 Per-element reference generated from contour.components.json: host-set inputs, sheet-defaulted vars, variants, element count and token count.
+
+The elements themselves are catalogued in Web components; the blocks behind them in Component index.
 
 Per-element reference generated from contour.components.json: host-set inputs, sheet-defaulted vars, variants, element count and token count. Regenerate with node tools/gen-api-cards.mjs.
 
@@ -16,15 +18,16 @@ Per-element reference generated from contour.components.json: host-set inputs, s
 
 ## Blocks documented here
 
-4 block(s). Their facts live in `../contour.components.json`;
+5 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-disclosure`
+- `.c-icon-badge`
 - `.c-panel`
 - `.c-section-head`
 - `.c-stack`
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `eb52cf3b8b55ee22` · last committed 2026-11-23T00:01:25+01:00 · no URL: the project is private until v1.0.

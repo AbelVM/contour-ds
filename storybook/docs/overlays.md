@@ -8,7 +8,7 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 Dialogs for decisions that need focus, a command palette for the whole system, a drawer for drill-down, and tooltips that appear on interest rather than on click.
 
-Equivalent contour-* elements are catalogued in §23.
+Equivalent contour-* elements are catalogued in §22.
 
 Hover or focus the panel to strengthen the grip.
 
@@ -26,13 +26,14 @@ Crossing at the canal lock costs less than the detour around it.
 
 Modal dialog, hint tooltip, command palette and the toast live region. These ship as overlay primitives; the demo instances live in the page footer.
 
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
+
 ## Subsections
 
 - Side sheet
 - Desire Paths
 - Drawer
 - Dialog, tooltip, command palette & toast host
-- Web component counterpart
 - Popover
 - Tooltip
 - Hover card
@@ -41,7 +42,7 @@ Modal dialog, hint tooltip, command palette and the toast live region. These shi
 - Context menu
 - Command palette
 - Badge overflow
-- Web component counterparts
+- Web components
 
 ## Blocks documented here
 
@@ -79,4 +80,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `eb52cf3b8b55ee22` · last committed 2026-11-23T00:01:25+01:00 · no URL: the project is private until v1.0.

@@ -1,4 +1,4 @@
-# Three shells, one system.
+# Recipes
 
 Section `recipes` — marker `19`, position 20 of 27 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
@@ -6,9 +6,9 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 ## What the guide says
 
-Contour covers landing pages, documentation sites and technical dashboards. The components are shared; the composition, density and type scale change. Below are all three, rendered live.
+Three shells, one system. Contour covers landing pages, documentation sites and technical dashboards. The components are shared; the composition, density and type scale change. Below are all three, rendered live.
 
-Equivalent contour-* elements are catalogued in §23.
+Equivalent contour-* elements are catalogued in §22.
 
 A page whose only job is to earn a click. Generous type, one primary action, and a hero that shows the product rather than describing it. The contour field runs full-bleed behind everything.
 
@@ -50,16 +50,18 @@ The documentation shell composes these blocks in a fixed arrangement:
 
 Every component reference in documentation must be a live link to its API reference entry.
 
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
+
 ## Subsections
 
 - Landing page
 - Documentation site
 - Technical dashboard
-- Web component counterpart
 - Documentation composition grammar
 - Anatomy
 - Density & rhythm
 - Cross-referencing contract
+- Web components
 
 ## Blocks documented here
 
@@ -110,4 +112,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `eb52cf3b8b55ee22` · last committed 2026-11-23T00:01:25+01:00 · no URL: the project is private until v1.0.

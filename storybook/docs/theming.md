@@ -1,4 +1,4 @@
-# Two themes, one cascade.
+# Theming
 
 Section `theming` — marker `21`, position 22 of 27 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
@@ -6,9 +6,9 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 ## What the guide says
 
-The color-scheme property on :root is the only switch. Every semantic token resolves through light-dark(), so the palette follows the OS by default — and CSS never depends on JavaScript to be readable.
+Two themes, one cascade. The color-scheme property on :root is the only switch. Every semantic token resolves through light-dark(), so the palette follows the OS by default — and CSS never depends on JavaScript to be readable.
 
-Equivalent contour-* elements are catalogued in §23.
+Equivalent contour-* elements are catalogued in §22.
 
 Deeper surfaces, one hairline, no shadows. Designed for long sessions in a dim room and for maps that need to glow against the page.
 
@@ -28,6 +28,8 @@ Thumbnail
 
 Full surface with the complete content and a wider layout.
 
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
+
 ## Subsections
 
 - Default
@@ -39,7 +41,7 @@ Full surface with the complete content and a wider layout.
 - Card
 - Preview
 - Detail
-- Web component counterpart
+- Web components
 
 ## Blocks documented here
 
@@ -60,4 +62,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `eb52cf3b8b55ee22` · last committed 2026-11-23T00:01:25+01:00 · no URL: the project is private until v1.0.

@@ -8,7 +8,7 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 Every state the interface can be in has a component: empty, loading, error, done. Each one teaches rather than decorates.
 
-Equivalent contour-* elements are catalogued in §23.
+Equivalent contour-* elements are catalogued in §22.
 
 Tile cache is empty
 
@@ -36,17 +36,17 @@ Pick a start and an end on the map, then reveal the desire lines.
 
 Progress drawn as elevation rings rather than a bar — the system's own shape language applied to a data component.
 
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
+
 ## Subsections
 
-- Web component counterpart
 - Loading
 - Empty state
 - Contour meter
 - Progress & toasts
-- Web component counterpart
 - Notification center
 - Error boundary
-- Web component counterpart
+- Web components
 
 ## Blocks documented here
 
@@ -72,4 +72,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `eb52cf3b8b55ee22` · last committed 2026-11-23T00:01:25+01:00 · no URL: the project is private until v1.0.

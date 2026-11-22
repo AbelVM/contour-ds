@@ -1,4 +1,4 @@
-# Two families, one superfamily.
+# Typography
 
 Section `type` — marker `03`, position 4 of 27 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
@@ -6,7 +6,7 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 ## What the guide says
 
-IBM Plex Sans Condensed sets the display voice; IBM Plex Sans carries body copy; IBM Plex Mono is reserved for anything the machine produced. Contrast comes from proportion, not from mixing unrelated typefaces.
+Two families, one superfamily. IBM Plex Sans Condensed sets the display voice; IBM Plex Sans carries body copy; IBM Plex Mono is reserved for anything the machine produced. Contrast comes from proportion, not from mixing unrelated typefaces.
 
 Contour lines 0123456789
 
@@ -28,4 +28,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `eb52cf3b8b55ee22` · last committed 2026-11-23T00:01:25+01:00 · no URL: the project is private until v1.0.

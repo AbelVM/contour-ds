@@ -1,4 +1,4 @@
-# Colour, in five families and a neutral ramp.
+# Colour
 
 Section `colour` — marker `02`, position 3 of 27 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
@@ -6,7 +6,7 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 ## What the guide says
 
-Every value is defined in OKLCH so lightness steps read evenly. Neutrals are tinted toward the brand hue — never pure grey. Themes are semantic: swap the semantic layer and the primitives stay put.
+Colour, in five families and a neutral ramp. Every value is defined in OKLCH so lightness steps read evenly. Neutrals are tinted toward the brand hue — never pure grey. Themes are semantic: swap the semantic layer and the primitives stay put.
 
 What a component asks for, not what a colour happens to be. The same role resolves differently in each theme.
 
@@ -41,4 +41,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `eb52cf3b8b55ee22` · last committed 2026-11-23T00:01:25+01:00 · no URL: the project is private until v1.0.

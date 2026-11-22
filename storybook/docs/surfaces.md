@@ -8,7 +8,7 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 Cards are for things that are independently actionable. Information that only belongs to its group does not get a container — it gets space and a rule.
 
-Equivalent contour-* elements are catalogued in §23.
+Equivalent contour-* elements are catalogued in §22.
 
 Route calculation runs in single-digit milliseconds once the tile graph is built.
 
@@ -30,6 +30,8 @@ A design system for spatial interfaces. One set of rules for three surfaces.
 
 Scroll container with content-visibility for performance. Virtualization logic is the consumer's responsibility — this provides the CSS containment and scroll behavior.
 
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
+
 ## Subsections
 
 - Millisecond routing
@@ -39,7 +41,7 @@ Scroll container with content-visibility for performance. Virtualization logic i
 - Feature blocks
 - Foundations
 - Components
-- Web component counterpart
+- Web components
 
 ## Blocks documented here
 
@@ -69,4 +71,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `eb52cf3b8b55ee22` · last committed 2026-11-23T00:01:25+01:00 · no URL: the project is private until v1.0.

@@ -8,29 +8,29 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 Controls sized for the hand and the keyboard. Every input has a visible label, a visible focus state and room for an error message that explains, not scolds. A select keeps its native option list: the platform draws that, so it follows the operating system's theme rather than the page's.
 
-Equivalent contour-* elements are catalogued in §23.
+Equivalent contour-* elements are catalogued in §22.
+
+Every control has a visible label, a visible focus state and room for an error message that explains rather than scolds.
+
+One field block in its four working states: a labelled search with an input group and a hint, a native select, an invalid value with an error that explains, and a textarea.
+
+A slider with a live output and a printed scale. The output is associated with aria-describedby, so the value is announced as it moves.
+
+Controls that compose a field with a list, a calendar, a swatch or a drop target. Each keeps the native control underneath where the platform already ships one that works.
 
 Autocomplete input with keyboard navigation. Type to filter, arrow keys to navigate, Enter to select, Escape to close.
 
+Controls whose value is a selection or a sequence rather than a string.
+
+The same controls as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
+
 ## Subsections
 
-- Web component counterpart
-- Web component counterpart
+- Fields and labels
+- Composite inputs
 - Combobox
-- Form
-- Field group
-- Number field
-- Tags input
-- Time picker
-- Date picker
-- Date range
-- Color picker
-- File upload
-- Rating
-- Stepper
-- Sortable list
-- Split button
-- Web component counterparts
+- Choice, order and actions
+- Web components
 
 ## Blocks documented here
 
@@ -70,4 +70,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `eb52cf3b8b55ee22` · last committed 2026-11-23T00:01:25+01:00 · no URL: the project is private until v1.0.

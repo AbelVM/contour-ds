@@ -8,7 +8,7 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 The persuasive set. These read as an argument rather than an instrument, so the surfaces breathe and the type is set looser than anywhere else in the system.
 
-The same blocks as contour-* elements live in §23.
+The same blocks as contour-* elements live in §22.
 
 A quiet row of names. Monochrome until the pointer arrives.
 
@@ -30,6 +30,8 @@ Native disclosure elements, so the answer is in the page before anyone clicks.
 
 One package, one tile source, and the same engine you can read line by line.
 
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
+
 ## Subsections
 
 - Logo wall
@@ -41,7 +43,7 @@ One package, one tile source, and the same engine you can read line by line.
 - Feature comparison
 - FAQ
 - Start routing this afternoon.
-- Web component counterpart
+- Web components
 
 ## Blocks documented here
 
@@ -67,4 +69,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `eb52cf3b8b55ee22` · last committed 2026-11-23T00:01:25+01:00 · no URL: the project is private until v1.0.

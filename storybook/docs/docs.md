@@ -8,7 +8,7 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 The parts that make a manual usable: a callout that holds a rule, a list of steps that holds an order, a diff that holds a change, and a pager that holds the way out.
 
-Equivalent contour-* elements are catalogued in §23.
+Equivalent contour-* elements are catalogued in §22.
 
 Five tones. Each carries an icon and a word, so the meaning survives a monochrome print and a reader who cannot tell red from green.
 
@@ -66,6 +66,8 @@ Contour ships no syntax highlighter (zero runtime dependencies); highlighting is
 
 The way out of a long page, at the foot of it. Both links are real links, so they survive a right-click and a middle click.
 
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
+
 ## Subsections
 
 - Callouts
@@ -77,16 +79,17 @@ The way out of a long page, at the foot of it. Both links are real links, so the
 - Versions
 - File tree
 - Pager
-- Web component counterpart
+- Web components
 
 ## Blocks documented here
 
-14 block(s). Their facts live in `../contour.components.json`;
+15 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-btn`
 - `.c-callout`
+- `.c-code`
 - `.c-code-tabs`
 - `.c-diff`
 - `.c-do-dont`
@@ -102,4 +105,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `eb52cf3b8b55ee22` · last committed 2026-11-23T00:01:25+01:00 · no URL: the project is private until v1.0.

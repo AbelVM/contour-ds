@@ -1,6 +1,6 @@
-# Map engine integration.
+# Map engine
 
-Section `mapengine` — marker `25`, position 26 of 27 in the guide.
+Section `mapengine` — marker `23`, position 24 of 27 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -10,9 +10,11 @@ Contour ships the interface and deliberately stays out of the map engine's turf.
 
 The seam is duck-typed and event-driven: a consumer attaches a live engine instance to a Contour component, reads viewport bounds back through a neutral accessor, and forwards Contour's bubbling events to the engine's own API. No engine symbol leaks into the system, and a page can drop the engine without touching Contour.
 
+The consumer owns the canvas; Contour themes the chrome around it. The block reserves the space and carries the slot the engine mounts into — it never draws a map itself.
+
 The consumer owns this canvas; the system themes the chrome around it.
 
-Map-engine seam: Contour never imports a map library. Attach a live engine via el.attachMap(map) (or set el.map = map); read viewport bounds via el.getViewport(). Events (contour:map-control, contour:map-attach, contour:map-detach) are composed and bubble through shadow hosts. See templates/map.html for a working MapLibre example.
+The consumer owns this canvas; the system themes the chrome around it.
 
 Contract (R16-25): data components announce filter changes via contour:filter-change (bubbling, composed) with { source, filter } detail. A global contour:clear-all resets every filterable component to its default state. Contour owns the event contract; libreship owns the state store and re-applies filters by setting attributes.
 
@@ -28,10 +30,13 @@ Contract (R16-30): a resizable split pane between map and data panels uses conto
 
 Recipes (R16-32): import only the family you need. Each per-family bundle includes the shared core plus that family's components.
 
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
+
 ## Subsections
 
+- Mounting a live engine
 - Map popup
-- Web component counterpart
+- Web components
 
 ## Blocks documented here
 
@@ -50,4 +55,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T18:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `eb52cf3b8b55ee22` · last committed 2026-11-23T00:01:25+01:00 · no URL: the project is private until v1.0.
