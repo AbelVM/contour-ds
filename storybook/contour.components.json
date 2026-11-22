@@ -7,8 +7,8 @@
     "blocks": 246,
     "elements": 920,
     "variants": 119,
-    "states": 345,
-    "tokens": 2679,
+    "states": 353,
+    "tokens": 2687,
     "vars": 16,
     "inputs": 22,
     "tokensIndexed": 199
@@ -12222,7 +12222,7 @@
         "components-data-dashboard.css",
         "components-misc.css"
       ],
-      "rules": 6,
+      "rules": 14,
       "elements": [
         "c-time-series__bar",
         "c-time-series__line",
@@ -12231,7 +12231,16 @@
         "c-time-series__point"
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        "[data-series=\"1\"]",
+        "[data-series=\"2\"]",
+        "[data-series=\"3\"]",
+        "[data-series=\"4\"]",
+        "[data-series=\"5\"]",
+        "[data-series=\"6\"]",
+        "[data-series=\"7\"]",
+        "[data-series=\"8\"]"
+      ],
       "attributes": [
         "values",
         "points",
@@ -12253,6 +12262,14 @@
       "slots": [],
       "parts": [],
       "tokens": [
+        "--chart-dash-1",
+        "--chart-dash-2",
+        "--chart-dash-3",
+        "--chart-dash-4",
+        "--chart-dash-5",
+        "--chart-dash-6",
+        "--chart-dash-7",
+        "--chart-dash-8",
         "--color-primary",
         "--color-text-subtle",
         "--density",
@@ -13165,28 +13182,36 @@
       "c-chart"
     ],
     "--chart-dash-1": [
-      "c-chart"
+      "c-chart",
+      "c-time-series"
     ],
     "--chart-dash-2": [
-      "c-chart"
+      "c-chart",
+      "c-time-series"
     ],
     "--chart-dash-3": [
-      "c-chart"
+      "c-chart",
+      "c-time-series"
     ],
     "--chart-dash-4": [
-      "c-chart"
+      "c-chart",
+      "c-time-series"
     ],
     "--chart-dash-5": [
-      "c-chart"
+      "c-chart",
+      "c-time-series"
     ],
     "--chart-dash-6": [
-      "c-chart"
+      "c-chart",
+      "c-time-series"
     ],
     "--chart-dash-7": [
-      "c-chart"
+      "c-chart",
+      "c-time-series"
     ],
     "--chart-dash-8": [
-      "c-chart"
+      "c-chart",
+      "c-time-series"
     ],
     "--chart-div-mid": [
       "c-chart"

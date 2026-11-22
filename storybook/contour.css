@@ -7999,29 +7999,37 @@
      lightness, so a line also carries a dash pattern. One rule, applied by
      series index — the chart never asks the reader to tell two colours
      apart. */
-  .c-chart__line[data-series="1"] {
+  .c-chart__line[data-series="1"],
+  .c-time-series__line[data-series="1"] {
     stroke-dasharray: var(--chart-dash-1);
   }
-  .c-chart__line[data-series="2"] {
+  .c-chart__line[data-series="2"],
+  .c-time-series__line[data-series="2"] {
     stroke-dasharray: var(--chart-dash-2);
   }
-  .c-chart__line[data-series="3"] {
+  .c-chart__line[data-series="3"],
+  .c-time-series__line[data-series="3"] {
     stroke-dasharray: var(--chart-dash-3);
   }
-  .c-chart__line[data-series="4"] {
+  .c-chart__line[data-series="4"],
+  .c-time-series__line[data-series="4"] {
     stroke-dasharray: var(--chart-dash-4);
   }
-  .c-chart__line[data-series="5"] {
+  .c-chart__line[data-series="5"],
+  .c-time-series__line[data-series="5"] {
     stroke-dasharray: var(--chart-dash-5);
   }
-  .c-chart__line[data-series="6"] {
+  .c-chart__line[data-series="6"],
+  .c-time-series__line[data-series="6"] {
     stroke-dasharray: var(--chart-dash-6);
   }
 
-  .c-chart__line[data-series="7"] {
+  .c-chart__line[data-series="7"],
+  .c-time-series__line[data-series="7"] {
     stroke-dasharray: var(--chart-dash-7);
   }
-  .c-chart__line[data-series="8"] {
+  .c-chart__line[data-series="8"],
+  .c-time-series__line[data-series="8"] {
     stroke-dasharray: var(--chart-dash-8);
   }
 

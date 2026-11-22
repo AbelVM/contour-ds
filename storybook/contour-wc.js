@@ -7060,9 +7060,21 @@ class ContourStreamingChart extends ContourBase {
     static get properties() { return { line: { attribute: "line" }, dot: { attribute: "dot" }, interval: { attribute: "interval", type: Number }, pause: { attribute: "pause", type: Boolean }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-streaming-chart");
-      if (!this.hasAttribute("role")) this.setAttribute("role", "img");
+      // R24-31: role=group (not img) since the chart has an interactive
+      // pause/play button.
+      if (!this.hasAttribute("role")) this.setAttribute("role", "group");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Streaming chart");
       if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
+      // R24-31: visible pause/play button with aria-pressed.
+      if (!this.querySelector(".c-streaming-chart__pause")) {
+        const btn = document.createElement("button");
+        btn.className = "c-btn c-btn--icon c-btn--ghost c-btn--sm c-streaming-chart__pause";
+        btn.type = "button";
+        btn.setAttribute("aria-label", "Pause stream");
+        btn.setAttribute("aria-pressed", "false");
+        btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause" /></svg>';
+        this.appendChild(btn);
+      }
       wireStates(this);
       loadRemote(this, "line");
       if (renderStates(this, "streaming-chart")) return;
@@ -7154,12 +7166,43 @@ class ContourStreamingChart extends ContourBase {
       // Keyboard: Space/Enter toggles pause (BY-08 keyboard contract).
       // Uses an internal flag so the toggle does not re-enter render.
       this._streamPausedByUser = false;
+      // R24-31: visible pause/play button click handler.
+      const pauseBtn = this.querySelector(".c-streaming-chart__pause");
+      if (pauseBtn) {
+        pauseBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          this._streamPausedByUser = !this._streamPausedByUser;
+          pauseBtn.setAttribute("aria-pressed", String(this._streamPausedByUser));
+          pauseBtn.setAttribute("aria-label", this._streamPausedByUser ? "Play stream" : "Pause stream");
+          pauseBtn.innerHTML = this._streamPausedByUser
+            ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play" /></svg>'
+            : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause" /></svg>';
+          if (this._streamPausedByUser) {
+            this.setAttribute("data-user-paused", "");
+            this.setAttribute("data-motion", "paused");
+          } else {
+            this.removeAttribute("data-user-paused");
+            this.removeAttribute("data-motion");
+          }
+          sync();
+        });
+      }
       this.addEventListener("keydown", (e) => {
         if (e.key === " " || e.key === "Enter") {
           e.preventDefault();
           this._streamPausedByUser = !this._streamPausedByUser;
-          if (this._streamPausedByUser) this.setAttribute("data-user-paused", "");
-          else this.removeAttribute("data-user-paused");
+          if (this._streamPausedByUser) {
+            this.setAttribute("data-user-paused", "");
+            this.setAttribute("data-motion", "paused");
+          } else {
+            this.removeAttribute("data-user-paused");
+            this.removeAttribute("data-motion");
+          }
+          const btn = this.querySelector(".c-streaming-chart__pause");
+          if (btn) {
+            btn.setAttribute("aria-pressed", String(this._streamPausedByUser));
+            btn.setAttribute("aria-label", this._streamPausedByUser ? "Play stream" : "Pause stream");
+          }
           sync();
         }
       });
