@@ -3672,6 +3672,25 @@ function renderEmpty(host, block) {
   host.appendChild(stateNode(block, "empty", host.getAttribute("empty") || stateLabel(host, "empty")));
 }
 
+/**
+ * R24-24: shared JSON array parser. Parses a JSON attribute and returns an
+ * array (empty if not an array or malformed). Warns on malformed JSON so
+ * the error is visible in the console.
+ */
+function parseArrayAttr(host, attr, warn) {
+  const raw = host.getAttribute(attr);
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) return parsed;
+    if (warn) warn(host, attr, new Error("not an array"));
+    return [];
+  } catch (e) {
+    if (warn) warn(host, attr, e);
+    return [];
+  }
+}
+
 // Delegated on the host (AGENTS.md rule 12): the retry button is regenerated on
 // every render, so a listener bound to the node would be dropped by the next pass.
 /** Wire state (loading/empty/error) interactions for a host. */
