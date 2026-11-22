@@ -82,7 +82,7 @@ class ContourShortcutListFull extends ContourBase {
       this.setAttribute("role", "list");
       const title = this.getAttribute("title");
       if (title) {
-        const t = this.ensure(".c-shortcut-list__title", () => { const el = document.createElement("div"); el.className = "c-shortcut-list__title"; el.style.padding = "var(--space-sm)"; el.style.fontWeight = "var(--weight-semibold)"; return el; });
+        const t = this.ensure(".c-shortcut-list__title", () => { const el = document.createElement("div"); el.className = "c-shortcut-list__title"; return el; });
         t.textContent = title;
       }
     }
@@ -623,7 +623,7 @@ class ContourScrollArea extends ContourBase {
       this.classList.add("c-scroll-area");
       const title = this.getAttribute("title");
       if (title) {
-        const t = this.ensure(".c-scroll-area__title", () => { const el = document.createElement("div"); el.className = "c-scroll-area__title"; el.style.padding = "var(--space-sm)"; el.style.fontWeight = "var(--weight-semibold)"; return el; });
+        const t = this.ensure(".c-scroll-area__title", () => { const el = document.createElement("div"); el.className = "c-scroll-area__title"; return el; });
         t.textContent = title;
       }
     }

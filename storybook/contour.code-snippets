@@ -390,7 +390,7 @@
       "c-chart"
     ],
     "body": [
-      "<contour-chart series=\"${1:series}\" title=\"${2:title}\">$0</contour-chart>"
+      "<contour-chart series=\"${1:series}\" label=\"${2:label}\" title=\"${3:title}\">$0</contour-chart>"
     ],
     "description": "Contour c-chart (complete-widget)",
     "scope": "html,vue,jsx,tsx"

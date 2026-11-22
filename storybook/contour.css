@@ -809,6 +809,52 @@
     initial-value: 1;
   }
 
+  /* -- Chart ramps, registered (R25-01) -----------------------------------
+     An UNREGISTERED custom property stores text: the computed value of
+     `--chart-1` was the literal string `light-dark(oklch(…), oklch(…))`,
+     which CSS resolves at var() substitution but canvas silently ignores —
+     the KPI sparkline assigned that text to ctx.strokeStyle and drew black
+     in both themes. Registering the ramp families as <color> makes the
+     COMPUTED value a resolved colour, so getPropertyValue() is usable from
+     JS/canvas consumers directly.
+
+     initial-value must be a computationally independent literal: neither
+     light-dark() nor var() is valid there, so each registration carries the
+     LIGHT-branch colour (the diverging pair's light branch is a palette
+     literal, spelled out here). The :root light-dark() declarations above
+     remain the theme switch — registration changes how the value is
+     computed, not which branch is used. The @supports fallback sheet
+     (light-dark-fallback.css) redeclares plain literals per scheme, which
+     are valid registered values on engines that lack light-dark(). */
+  @property --chart-1 { syntax: "<color>"; inherits: true; initial-value: oklch(55% 0.12 182); }
+  @property --chart-2 { syntax: "<color>"; inherits: true; initial-value: oklch(52% 0.14 243); }
+  @property --chart-3 { syntax: "<color>"; inherits: true; initial-value: oklch(50% 0.19 300); }
+  @property --chart-4 { syntax: "<color>"; inherits: true; initial-value: oklch(52% 0.19 350); }
+  @property --chart-5 { syntax: "<color>"; inherits: true; initial-value: oklch(56% 0.15 45); }
+  @property --chart-6 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.13 90); }
+  @property --chart-7 { syntax: "<color>"; inherits: true; initial-value: oklch(54% 0.13 148); }
+  @property --chart-8 { syntax: "<color>"; inherits: true; initial-value: oklch(52% 0.05 250); }
+  @property --chart-seq-1 { syntax: "<color>"; inherits: true; initial-value: oklch(92% 0.04 182); }
+  @property --chart-seq-2 { syntax: "<color>"; inherits: true; initial-value: oklch(84% 0.08 182); }
+  @property --chart-seq-3 { syntax: "<color>"; inherits: true; initial-value: oklch(75% 0.11 182); }
+  @property --chart-seq-4 { syntax: "<color>"; inherits: true; initial-value: oklch(65% 0.13 182); }
+  @property --chart-seq-5 { syntax: "<color>"; inherits: true; initial-value: oklch(55% 0.13 182); }
+  @property --chart-seq-6 { syntax: "<color>"; inherits: true; initial-value: oklch(45% 0.11 182); }
+  @property --chart-seq-7 { syntax: "<color>"; inherits: true; initial-value: oklch(35% 0.08 182); }
+  @property --chart-cyc-1 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.02 182); }
+  @property --chart-cyc-2 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.12 227); }
+  @property --chart-cyc-3 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.12 272); }
+  @property --chart-cyc-4 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.12 317); }
+  @property --chart-cyc-5 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.12 2); }
+  @property --chart-cyc-6 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.12 47); }
+  @property --chart-cyc-7 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.12 92); }
+  @property --chart-cyc-8 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.02 137); }
+  /* Light branches of var(--clay-500) / var(--tidal-600), spelled out:
+     var() is not a computationally independent initial-value. */
+  @property --chart-div-neg { syntax: "<color>"; inherits: true; initial-value: oklch(68% 0.175 27); }
+  @property --chart-div-mid { syntax: "<color>"; inherits: true; initial-value: oklch(92% 0.01 230); }
+  @property --chart-div-pos { syntax: "<color>"; inherits: true; initial-value: oklch(61% 0.115 183); }
+
 }
 
 /* ============================================================================
@@ -875,13 +921,28 @@
     overflow-x: hidden;
   }
 
-  /* Opt-in motion (C-30): calm by default. A browser that does not answer
-     `prefers-reduced-motion` gets the still version; motion is restored only
-     under `no-preference`. The reduced-motion block below stays as the
-     explicit opt-out for browsers that answer `reduce`. */
-  *,
-  *::before,
-  *::after {
+  /* Calm by default (C-30, R25-07). Every element gets the still version
+     unless something opts in. Contour's own components opt in by declaring
+     `transition:` shorthands in the components layer, which outranks this
+     base-layer reset. There is NO `no-preference` restore: an earlier comment
+     claimed one that never shipped, and the claim was false — motion is
+     opt-in, not preference-gated.
+
+     This reset is outer-tree, and an outer-tree normal declaration beats an
+     inner `:host` normal declaration regardless of specificity or layers — so
+     a foreign custom element's own shadow-tree motion (a Lit widget's entry
+     fade, say) is clamped by it too. The documented opt-in extends the
+     existing [data-motion] vocabulary: mark a scope — or the host itself —
+     `data-motion="running"` and the reset stops matching inside it, so the
+     consumer's own declared durations run. `paused` still holds
+     animation-play-state (utilities.css), and the reduced-motion block below
+     is !important: it collapses everything, opt-in or not.
+
+     :where() keeps the reset at zero specificity, so base-layer rules that
+     opt in (`a`, `.skip-link`, `:focus-visible`) keep outranking it. */
+  *:not(:where([data-motion="running"], [data-motion="running"] *)),
+  *:not(:where([data-motion="running"], [data-motion="running"] *))::before,
+  *:not(:where([data-motion="running"], [data-motion="running"] *))::after {
     transition-duration: 0.01ms;
     animation-duration: 0.01ms;
     animation-iteration-count: 1;
@@ -2718,7 +2779,7 @@
     justify-content: center;
     inline-size: calc(2.4rem * var(--density, 1));
     block-size: calc(2.4rem * var(--density, 1));
-    border-radius: var(--radius-md);
+    border-radius: 50%;
     border: 1px solid var(--color-control-edge);
     background: var(--color-surface-1);
     color: var(--color-text);
@@ -2751,35 +2812,59 @@
      holder, so a reader who never runs JS still sees the right icon. */
   .c-scheme-toggle__icons {
     display: inline-grid;
+    place-items: center;
     grid-auto-flow: column;
     gap: calc(0.125rem * var(--density, 1));
     inline-size: calc(1.5rem * var(--density, 1));
     block-size: calc(1.5rem * var(--density, 1));
   }
   .c-scheme-toggle__sun,
-  .c-scheme-toggle__moon {
+  .c-scheme-toggle__moon,
+  .c-scheme-toggle__glyph {
     grid-row: 1;
     grid-column: 1;
     inline-size: 100%;
     block-size: 100%;
     color: var(--color-text-muted);
   }
+  .c-scheme-toggle__glyph {
+    display: grid;
+    place-items: center;
+    font-size: var(--type-sm);
+    line-height: 1;
+  }
   /* Light scheme — explicit, or the system when the page follows it. */
-  :root:has(> head > meta[name="color-scheme"][content="light"]) .c-scheme-toggle__sun {
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .c-scheme-toggle__sun,
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .c-scheme-toggle__glyph {
     color: var(--color-text);
   }
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .c-scheme-toggle__moon {
+    display: none;
+  }
   @media (prefers-color-scheme: light) {
-    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__sun {
+    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__sun,
+    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__glyph {
       color: var(--color-text);
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__moon {
+      display: none;
     }
   }
   /* Dark scheme — explicit, or the system when the page follows it. */
-  :root:has(> head > meta[name="color-scheme"][content="dark"]) .c-scheme-toggle__moon {
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .c-scheme-toggle__moon,
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .c-scheme-toggle__glyph {
     color: var(--color-text);
   }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .c-scheme-toggle__sun {
+    display: none;
+  }
   @media (prefers-color-scheme: dark) {
-    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__moon {
+    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__moon,
+    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__glyph {
       color: var(--color-text);
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__sun {
+      display: none;
     }
   }
 }
@@ -3427,6 +3512,7 @@
 
 
   .c-data-table {
+    display: block;
     contain: layout;
   }
 
@@ -4254,6 +4340,13 @@
   /* =======================================================================
      19a. DIALOG shadow parts (::part) — R16-50
      ======================================================================= */
+  /* Closed-state parity with the light twin: the inner dialog is display:none,
+     but the host itself stayed a full-width in-flow strip (R25-12). Hide the
+     host while closed so a closed shadow dialog occupies no layout. */
+  contour-shadow-dialog:not([open]) {
+    display: none;
+  }
+
   /* Expose shadow-dialog root for consumer styling via ::part().
      Internal parts (head, body, foot, close) are already styled by the
      adopted .c-dialog__* class rules inside the shadow root. */
@@ -4560,6 +4653,11 @@
     align-items: center;
     gap: calc(var(--space-3xs) * var(--density, 1));
     flex-wrap: wrap;
+  }
+  .c-pagination__ellipsis {
+    padding-inline: calc(var(--space-3xs) * var(--density, 1));
+    color: var(--color-text-muted);
+    user-select: none;
   }
 
   .c-pagination__empty,
@@ -5069,6 +5167,11 @@
     border-end-start-radius: 0;
     border-start-start-radius: 0;
     border-inline-start: 1px solid var(--color-border);
+    /* Match the main button's height instead of the icon-button square;
+       the floor keeps the WCAG target size when the main is smaller. */
+    block-size: auto;
+    align-self: stretch;
+    min-block-size: var(--target-control);
   }
   .c-split-button__menu {
     position: absolute;
@@ -5548,6 +5651,7 @@
      flex: 1;
      min-inline-size: 0;
      max-inline-size: 100%;
+     min-block-size: var(--target-option);
      accent-color: var(--color-primary);
    }
    .c-style-panel__breaks,
@@ -5744,7 +5848,6 @@
     .c-command-palette[popover] { display: none; }
     .c-command-palette[popover].is-open { display: block; }
   }
-  .c-command-palette__search { inline-size: 100%; margin-block-end: calc(var(--space-xs) * var(--density, 1)); }
   .c-command-palette__list {     max-block-size: calc(16rem * var(--density, 1)); overflow: auto; }
   .c-command-palette__item { padding: calc(var(--space-2xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1)); cursor: pointer; font-size: var(--type-sm); }
   .c-command-palette__item.is-active { background: var(--color-primary-soft); color: var(--color-primary-text); }
@@ -6051,7 +6154,7 @@
     contain: layout;
   }
   .c-scroll-area__title {
-    padding: calc(var(--space-xs) * var(--density, 1));
+    padding: var(--space-sm);
     font-size: var(--type-xs);
     font-weight: var(--weight-semibold);
     color: var(--color-text-subtle);
@@ -6163,6 +6266,15 @@
   }
 
   /* range-scale / time-range ticks */
+  /* Tag selectors as well as class selectors: the slotted input must meet the
+     target floor before the host upgrades (and with JS off). */
+  .c-range-scale input[type="range"],
+  .c-time-range input[type="range"],
+  contour-range-scale input[type="range"],
+  contour-time-range input[type="range"] {
+    min-block-size: var(--target-option);
+    accent-color: var(--color-primary);
+  }
   .c-range-scale__tick,
   .c-time-range__tick {
     position: absolute;
@@ -6461,7 +6573,7 @@
 
   .c-select__label { display: block; font-size: var(--type-sm); color: var(--color-text-muted); }
 
-  .c-shortcut-list__title { font-size: var(--type-sm); font-weight: var(--weight-semibold); color: var(--color-text); }
+  .c-shortcut-list__title { padding: var(--space-sm); font-size: var(--type-sm); font-weight: var(--weight-semibold); color: var(--color-text); }
   .c-shortcut__label { font-size: var(--type-sm); color: var(--color-text-muted); }
 
   .c-sortable-list__label { font-size: var(--type-sm); }
@@ -6473,7 +6585,7 @@
 
   .c-tags-input__live { font-size: var(--type-xs); color: var(--color-text-subtle); }
 
-  .c-theme-scope__title { font-size: var(--type-sm); font-weight: var(--weight-semibold); color: var(--color-text); }
+  .c-theme-scope__title { padding: var(--space-sm); font-size: var(--type-sm); font-weight: var(--weight-semibold); color: var(--color-text); }
 
   .c-time-series__line { fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 
@@ -8263,6 +8375,13 @@
     overflow: hidden;
   }
 
+  .c-streaming-chart__pause {
+    position: absolute;
+    inset-block-start: calc(var(--space-2xs) * var(--density, 1));
+    inset-inline-end: calc(var(--space-2xs) * var(--density, 1));
+    z-index: 1;
+  }
+
   .c-streaming-chart__empty,
   .c-streaming-chart__loading,
   .c-streaming-chart__error {
@@ -9688,6 +9807,7 @@
      9. MAP SLOT — the chrome around a map
      ======================================================================= */
   .c-map-slot {
+    display: block;
     position: relative;
     isolation: isolate;
     --map-ctrl-surface: var(--color-surface-1);
@@ -10515,6 +10635,7 @@
     aspect-ratio: 1;
     border-radius: var(--radius-xs);
     min-inline-size: 0;
+    background: var(--bv-cell, var(--color-surface-2));
     /* The cell's default min-inline-size is min-content (45 px), which the
        grid resolves against the 1fr tracks and pushes the matrix's intrinsic
        size past its own max-inline-size: a 3×3 matrix measured 128 px wide
@@ -10544,13 +10665,6 @@
     outline-offset: 1px;
   }
 
-  .c-bivariate-legend__swatch {
-    display: inline-block;
-    inline-size: calc(0.75rem * var(--density, 1));
-    block-size: calc(0.75rem * var(--density, 1));
-    border-radius: var(--radius-xs);
-    border: 1px solid var(--color-border);
-  }
   .c-bivariate-legend__axis {
     font-family: var(--font-mono);
     font-size: var(--type-micro);
@@ -11681,6 +11795,7 @@
        align-items: center;
         gap: calc(0.45rem * var(--density, 1));
         white-space: nowrap;
+        padding-inline-start: calc(var(--depth, 0) * 1rem);
 
        & svg {
          inline-size: 0.9rem;
@@ -13308,6 +13423,73 @@
       outline: 2px solid Highlight;
       outline-offset: 2px;
     }
+
+    /* Mark-level fallbacks (R25-05 / UG-05). The rules above border the
+       CONTAINERS; these keep the MARKS visible. Under forced colors the UA
+       forces author backgrounds to Canvas and SVG fill/stroke to CanvasText,
+       so a mark painted only by background collapses into the surface.
+       System colours are the sanctioned vocabulary here —
+       `forced-color-adjust: none` is deliberately NOT used: it would keep the
+       author colours the reader's environment overrode. Measured by
+       tools/audit/forced-colors-marks.mjs. */
+
+    /* Heatmap: a CanvasText border per cell, plus a per-band border
+       signature so the value bands stay distinguishable without colour
+       (seven bands, seven style/width pairs). The cell's title text — the
+       raw value the component writes — is the second channel. A cell with
+       no band ("no data") dims to GrayText so it cannot read as a value. */
+    .c-heatmap__cell {
+      border: 1px solid CanvasText;
+    }
+    .c-heatmap__cell:not([data-band]) {
+      border-color: GrayText;
+    }
+    .c-heatmap__cell[data-band="2"] { border-style: dashed; }
+    .c-heatmap__cell[data-band="3"] { border-style: dotted; }
+    .c-heatmap__cell[data-band="4"] { border-style: double; border-width: 3px; }
+    .c-heatmap__cell[data-band="5"] { border-width: 2px; }
+    .c-heatmap__cell[data-band="6"] { border-style: dashed; border-width: 2px; }
+    .c-heatmap__cell[data-band="7"] { border-style: dotted; border-width: 2px; }
+
+    /* Donut slices are filled SVG paths: the UA forces every fill to
+       CanvasText, so the ring would read as one solid disc. A Canvas stroke
+       between slices restores the segment boundaries. */
+    .c-donut__slice {
+      stroke: Canvas;
+      stroke-width: 0.5;
+    }
+
+    /* Swatches and div-bars are painted by background alone; the border is
+       what survives the collapse. */
+    .c-legend__swatch,
+    .c-chart__legend-swatch,
+    .c-donut__swatch,
+    .c-bivariate-legend__cell,
+    div.c-chart__bar,
+    .c-time-series__bar,
+    .c-time-series__point,
+    .c-category__bar {
+      border: 1px solid CanvasText;
+    }
+
+    /* Line legend keys preview the dash with a background-image, which
+       forced colors removes. A border keeps the key reading as a LINE:
+       solid for series 1, broken for the rest. border-style cannot carry the
+       exact dash lengths; the chart's own lines keep their precise
+       stroke-dasharray, which forced colors does not touch. */
+    .c-legend__swatch--line {
+      border: 0;
+      border-block-start: 2px solid CanvasText;
+    }
+    .c-legend__swatch--line[data-series="2"],
+    .c-legend__swatch--line[data-series="3"],
+    .c-legend__swatch--line[data-series="4"],
+    .c-legend__swatch--line[data-series="5"],
+    .c-legend__swatch--line[data-series="6"],
+    .c-legend__swatch--line[data-series="7"],
+    .c-legend__swatch--line[data-series="8"] {
+      border-block-start-style: dashed;
+    }
   }
 
 
@@ -13390,6 +13572,13 @@
      One attribute, two values, no second switch: `paused` and `running` are the
      reader's override and beat the media query; `auto` — the default, and any
      value you do not set — leaves the media query in charge.
+
+     `running` has a second job (R25-07): it is also the consumer's opt-in to
+     the calm-by-default motion reset in base.css. That reset is outer-tree
+     and clamps a foreign shadow host's own `:host` durations; inside a
+     `data-motion="running"` scope the reset stops matching, so the consumer's
+     declared motion runs. `prefers-reduced-motion: reduce` still collapses
+     everything — its block is !important and outranks the opt-in.
 
      A pause holds the frame rather than deleting the animation, so a spinner
      mid-rotation stays mid-rotation and still means "working", and the page

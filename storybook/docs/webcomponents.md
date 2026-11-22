@@ -62,6 +62,20 @@ Dialog body content.
 
 Content behind the scrim.
 
+Chart naming and legend. label names the chart; it wins over the axis JSON's label in the aria-label fallback, and an author's own aria-label is never overwritten. The legend auto-renders from series[].label; legend="off" (also false/none/0) suppresses it for consumers with their own legend chrome.
+
+Per-series color. A series may carry its own color (any value safeColor admits, including var()/light-dark()/color-mix()); precedence is series color > chart color attribute > the --chart-N ramp, applied to marks and legend swatches in both the structured and precomputed-d branches. The --chart-* families are registered color properties — getPropertyValue('--chart-N') returns a resolved color canvas/JS can use; the :root light-dark() declarations remain the theme switch.
+
+Brownout. The chart family observes brownout/brownout-level: level ≥2 sheds chrome (legend, tooltip, decorative gridlines; streaming live dot; heatmap legend bar; time-series note; legend ramp/scale/caption), level ≥3 is marks-only (axis, note and brush shed too; legend items hide). The visually-hidden data table and the streaming pause control never shed. A contour-brownout light-DOM child hides when level reaches its data-shed threshold (default 2); data-essential survives every level. Shedding is display-only and reversible.
+
+Live data. Streaming values is a JSON numeric array (attribute, src payload field, or JS property) the element turns into its own path via the shared svg helpers in its 0 0 300 192 viewBox; line stays the low-level door and wins when both are set; the live dot defaults to the last point unless dot is given.
+
+Controlled selection. Table and grid selected is a JSON array of row keys driving the checkboxes / aria-selected from an external store (the selected property is the same door and wins while pushed). Keys: an object row's id/key, else the cell of a column flagged as the key column, else the row's canonical JSON. Rows carry data-row-key; table contour:select gains key/index beside rows, grid contour:select carries datum identity {row, key, index}, and filter-change's filter gains selectedKeys beside selectedRows — write selectedKeys back to selected to round-trip. Without a selected write the legacy positional contract is unchanged.
+
+Plot marks. The contour-plot isolines are focusable marks in a named group (roving tabindex, arrows/Home/End); click or Enter/Space emits contour:select {level, value, index} — level the 1-based isoline ordinal, value the iso-level.
+
+Flow summary. contour-flow-map accepts a flows (alias edges) JSON array and renders a captioned accessible summary table, one row per edge (source → target ± magnitude); marks stay node chips and no edge geometry is drawn.
+
 ## Subsections
 
 - Composition and states
@@ -73,6 +87,7 @@ Content behind the scrim.
 - Form association
 - Event emission
 - Attribute & property reference
+- R25 attribute contracts
 
 ## Blocks documented here
 
@@ -81,7 +96,6 @@ only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-activity-feed`
-- `.c-avatar`
 - `.c-btn`
 - `.c-card`
 - `.c-cluster`
@@ -96,6 +110,7 @@ starts disagreeing with itself.
 - `.c-price`
 - `.c-provenance`
 - `.c-range`
+- `.c-resizable`
 - `.c-saved-view`
 - `.c-scrim`
 - `.c-section-head`
@@ -113,4 +128,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `0b849f5bb32d0881` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.

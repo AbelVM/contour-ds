@@ -16,21 +16,13 @@ A paper-white chart with ink text. The same five families, re-stepped for contra
 
 Stored in localStorage, applied before first paint.
 
-Page-level morphing via the View Transitions API. Add data-view-transition with a --view-transition-name to morph elements across navigations. Falls back gracefully in browsers without support.
-
-Morph a card between two states using the View Transitions API. The card's view-transition-name links the before and after states.
-
 Compact state
 
 Expanded state with more content and a wider layout.
 
-A card and a dialog share one view-transition-name, so the card morphs into the dialog (and back) instead of cross-fading. The name is the only link between the two surfaces.
-
 Compact surface that expands into a dialog.
 
 Expanded surface reached by morphing the card.
-
-A small preview surface morphs into its full detail surface. Both carry the same view-transition-name; the browser interpolates size, position and content between them.
 
 Thumbnail
 
@@ -68,4 +60,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `0b849f5bb32d0881` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.

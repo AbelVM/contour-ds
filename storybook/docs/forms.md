@@ -34,7 +34,7 @@ Autocomplete input with keyboard navigation. Type to filter, arrow keys to navig
 
 ## Blocks documented here
 
-28 block(s). Their facts live in `../contour.components.json`;
+29 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -52,6 +52,7 @@ starts disagreeing with itself.
 - `.c-input`
 - `.c-input-group`
 - `.c-kbd`
+- `.c-menu`
 - `.c-number-field`
 - `.c-range`
 - `.c-range-scale`
@@ -69,4 +70,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `0b849f5bb32d0881` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.

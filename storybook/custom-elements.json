@@ -3624,6 +3624,20 @@
               "description": "Attribute for c-chart."
             },
             {
+              "name": "brownout",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-chart."
+            },
+            {
+              "name": "brownout-level",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-chart."
+            },
+            {
               "name": "brush",
               "type": {
                 "text": "boolean"
@@ -3694,6 +3708,20 @@
               "description": "Attribute for c-chart."
             },
             {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-chart."
+            },
+            {
+              "name": "legend",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-chart."
+            },
+            {
               "name": "limit-values",
               "type": {
                 "text": "string"
@@ -3758,6 +3786,22 @@
                 "text": "string | null"
               },
               "attribute": "axis"
+            },
+            {
+              "kind": "field",
+              "name": "brownout",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "brownout"
+            },
+            {
+              "kind": "field",
+              "name": "brownoutLevel",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "brownout-level"
             },
             {
               "kind": "field",
@@ -3838,6 +3882,22 @@
                 "text": "string | null"
               },
               "attribute": "error"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "legend",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "legend"
             },
             {
               "kind": "field",
@@ -6710,6 +6770,13 @@
               "description": "Attribute for c-data-grid."
             },
             {
+              "name": "selected",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-data-grid."
+            },
+            {
               "name": "virtual",
               "type": {
                 "text": "boolean"
@@ -6797,6 +6864,14 @@
                 "text": "string | null"
               },
               "attribute": "rows"
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "selected"
             },
             {
               "kind": "field",
@@ -10293,6 +10368,13 @@
           "description": "Contour component c-flow-map (complete-widget).",
           "attributes": [
             {
+              "name": "edges",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-flow-map."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -10301,6 +10383,13 @@
             },
             {
               "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-flow-map."
+            },
+            {
+              "name": "flows",
               "type": {
                 "text": "string"
               },
@@ -10373,6 +10462,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "edges",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "edges"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -10386,6 +10483,14 @@
                 "text": "string | null"
               },
               "attribute": "error"
+            },
+            {
+              "kind": "field",
+              "name": "flows",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "flows"
             },
             {
               "kind": "field",
@@ -11306,6 +11411,20 @@
           "description": "Contour component c-heatmap (complete-widget).",
           "attributes": [
             {
+              "name": "brownout",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-heatmap."
+            },
+            {
+              "name": "brownout-level",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-heatmap."
+            },
+            {
               "name": "cells",
               "type": {
                 "text": "string"
@@ -11398,6 +11517,22 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "brownout",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "brownout"
+            },
+            {
+              "kind": "field",
+              "name": "brownoutLevel",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "brownout-level"
+            },
             {
               "kind": "field",
               "name": "cells",
@@ -13712,6 +13847,20 @@
               "description": "Attribute for c-legend."
             },
             {
+              "name": "brownout",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-legend."
+            },
+            {
+              "name": "brownout-level",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-legend."
+            },
+            {
               "name": "caption",
               "type": {
                 "text": "string"
@@ -13917,6 +14066,22 @@
                 "text": "string | null"
               },
               "attribute": "breaks"
+            },
+            {
+              "kind": "field",
+              "name": "brownout",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "brownout"
+            },
+            {
+              "kind": "field",
+              "name": "brownoutLevel",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "brownout-level"
             },
             {
               "kind": "field",
@@ -18727,6 +18892,13 @@
                 "text": "string"
               },
               "description": "Attribute for c-scale-bar."
+            },
+            {
+              "name": "zoom",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-scale-bar."
             }
           ],
           "members": [
@@ -18841,6 +19013,14 @@
                 "text": "string | null"
               },
               "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "zoom",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "zoom"
             }
           ],
           "slots": [
@@ -22779,6 +22959,20 @@
           "description": "Contour component c-streaming-chart (complete-widget).",
           "attributes": [
             {
+              "name": "brownout",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-streaming-chart."
+            },
+            {
+              "name": "brownout-level",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-streaming-chart."
+            },
+            {
               "name": "dot",
               "type": {
                 "text": "string"
@@ -22868,9 +23062,32 @@
                 "text": "string"
               },
               "description": "Attribute for c-streaming-chart."
+            },
+            {
+              "name": "values",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-streaming-chart."
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "brownout",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "brownout"
+            },
+            {
+              "kind": "field",
+              "name": "brownoutLevel",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "brownout-level"
+            },
             {
               "kind": "field",
               "name": "dot",
@@ -22974,6 +23191,14 @@
                 "text": "string | null"
               },
               "attribute": "timeout"
+            },
+            {
+              "kind": "field",
+              "name": "values",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "values"
             }
           ],
           "slots": [
@@ -23631,6 +23856,13 @@
               "description": "Attribute for c-table."
             },
             {
+              "name": "selected",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-table."
+            },
+            {
               "name": "skeleton",
               "type": {
                 "text": "string"
@@ -23738,6 +23970,14 @@
                 "text": "string | null"
               },
               "attribute": "rows"
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "selected"
             },
             {
               "kind": "field",
@@ -24957,6 +25197,20 @@
               "description": "Attribute for c-time-series."
             },
             {
+              "name": "brownout",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-time-series."
+            },
+            {
+              "name": "brownout-level",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-time-series."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -25063,6 +25317,22 @@
                 "text": "string | null"
               },
               "attribute": "annotations"
+            },
+            {
+              "kind": "field",
+              "name": "brownout",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "brownout"
+            },
+            {
+              "kind": "field",
+              "name": "brownoutLevel",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "brownout-level"
             },
             {
               "kind": "field",
@@ -30657,6 +30927,7 @@
         "key",
         "label",
         "labels",
+        "level",
         "path",
         "range",
         "result",

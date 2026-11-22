@@ -27,7 +27,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -78,7 +78,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -128,7 +128,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -165,7 +165,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -191,6 +191,7 @@ Shadows only for things that genuinely float above the page. Everything else use
 - Space scale
 - Radius scale
 - Elevation
+- Web component counterpart
 
 ## Blocks documented here
 
@@ -209,7 +210,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -265,7 +266,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -306,7 +307,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -349,7 +350,7 @@ Autocomplete input with keyboard navigation. Type to filter, arrow keys to navig
 
 ## Blocks documented here
 
-28 block(s). Their facts live in `../contour.components.json`;
+29 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -367,6 +368,7 @@ starts disagreeing with itself.
 - `.c-input`
 - `.c-input-group`
 - `.c-kbd`
+- `.c-menu`
 - `.c-number-field`
 - `.c-range`
 - `.c-range-scale`
@@ -384,7 +386,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -393,7 +395,7 @@ Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+0
 
 # Status & labels
 
-Section `status` — marker `07`, position 9 of 27 in the guide.
+Section `status` — marker `08`, position 9 of 27 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -448,7 +450,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -526,7 +528,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -592,7 +594,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -673,7 +675,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -682,7 +684,7 @@ Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+0
 
 # Overlays
 
-Section `overlays` — marker `11`, position 13 of 27 in the guide.
+Section `overlays` — marker `12`, position 13 of 27 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -727,7 +729,7 @@ Modal dialog, hint tooltip, command palette and the toast live region. These shi
 
 ## Blocks documented here
 
-28 block(s). Their facts live in `../contour.components.json`;
+27 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -745,7 +747,6 @@ starts disagreeing with itself.
 - `.c-field`
 - `.c-hover-card`
 - `.c-icon-badge`
-- `.c-input`
 - `.c-kbd`
 - `.c-link`
 - `.c-panel`
@@ -762,7 +763,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -804,8 +805,6 @@ Eight hues separate by hue, not by lightness — so a line also carries a dash p
 Bars for magnitude, one hue per series. The same plot, axis and tooltip vocabulary as the line chart — only the mark changes.
 
 2D density with isoline overlay — the signature motif as function. Marching squares over a real field, same algorithm as the generator. No other design system ships this.
-
-Add data-chart-export to a chart to get an SVG download button. Exports vector graphics for reports and presentations.
 
 A panel always says where it stands. Empty is not an error, live is not idle, and the error state says what to do next.
 
@@ -914,7 +913,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -985,7 +984,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1060,13 +1059,8 @@ Contour ships no syntax highlighter (zero runtime dependencies); highlighting is
 
 The way out of a long page, at the foot of it. Both links are real links, so they survive a right-click and a middle click.
 
-numbered splits the source into .c-code__line rows, each carrying an aria-hidden .c-code__line-number. A screen reader reads the code and not the ruler, a drag leaves the numbers behind, and the copy action writes the code alone.
-
-current takes a path or a bare hash; without it the component reads the document location. The matching link carries aria-current="page" and no other does, so a reader who cannot see the highlight still hears which page they are on.
-
 ## Subsections
 
-- Web component counterpart
 - Callouts
 - Do / Don't
 - Steps
@@ -1077,18 +1071,15 @@ current takes a path or a bare hash; without it the component reads the document
 - File tree
 - Pager
 - Web component counterpart
-- Line numbers
-- Route matching
 
 ## Blocks documented here
 
-15 block(s). Their facts live in `../contour.components.json`;
+14 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-btn`
 - `.c-callout`
-- `.c-code`
 - `.c-code-tabs`
 - `.c-diff`
 - `.c-do-dont`
@@ -1104,7 +1095,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1180,7 +1171,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1256,7 +1247,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1331,8 +1322,6 @@ RTL specimen — chevron flips to the inline-start side.
 
 The spatial dashboard skeleton: an app shell, a map area with floating panels, a footer for charts, and the containers that fill them.
 
-Grouping helpers: use .c-row for a non-wrapping horizontal line, .c-cluster when items may wrap, .c-stack for vertical rhythm, .c-btn-group / .c-btn-group--attached for button rows, .c-segmented for option sets, and .c-toolbar for icon toolbars. Components adopt these internally; prefer them over ad-hoc flex when composing.
-
 .c-row — horizontal flex, items centered
 
 .c-stack — vertical, gap scales with --space-md
@@ -1390,8 +1379,6 @@ The first focusable element on the page. It is visually hidden until it takes fo
 A landing page is a persuasive argument. Its grammar prioritises storytelling, typography, large-scale composition, editorial rhythm, rich media, persuasive CTA and generous whitespace.
 
 The landing shell composes these blocks in a narrative sequence:
-
-Landing pages use the roomy density profile (--density-roomy: 1.28) with the display type scale for headings and generous section spacing.
 
 Landing pages use the fluid display scale for headlines and the fixed UI scale for body text. The display scale responds to viewport width; the UI scale does not.
 
@@ -1465,7 +1452,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1521,8 +1508,6 @@ By route volume
 A documentation site is a reading instrument. Its grammar prioritises findability, reading comfort, technical precision, code discoverability and cross-referencing. Below 56rem the navigation column leaves the page: it carries popover, its controller is a popovertarget button (.c-docs-shell__nav-toggle), and the platform supplies Escape, light dismiss and focus return. node tools/audit/docs-behaviours.mjs asserts the drawer and the TOC scroll-spy in a real scrolling page.
 
 The documentation shell composes these blocks in a fixed arrangement:
-
-Documentation uses the roomy density profile (--density-roomy: 1.28) for generous line height and paragraph spacing. The type scale follows the display/UI split: headings use the fluid display scale, body text uses the fixed UI scale.
 
 Every component reference in documentation must be a live link to its API reference entry.
 
@@ -1586,7 +1571,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1614,10 +1599,6 @@ The dashboard shell composes these 10 blocks into a spatial workspace:
 Header, navigation, central stage, resize handle and docked inspector in one body grid. Below 64rem the body is one column, the handle is removed and the inspector becomes a drawer opened by its toggle.
 
 Central stage
-
-Dashboards use the compact density profile (--density-compact: 0.72) for maximum information density. Each component family consumes density independently.
-
-Dashboard components synchronize through contour:* events. The host owns selection state; components emit intent and reflect host state.
 
 ## Subsections
 
@@ -1653,7 +1634,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1678,21 +1659,13 @@ A paper-white chart with ink text. The same five families, re-stepped for contra
 
 Stored in localStorage, applied before first paint.
 
-Page-level morphing via the View Transitions API. Add data-view-transition with a --view-transition-name to morph elements across navigations. Falls back gracefully in browsers without support.
-
-Morph a card between two states using the View Transitions API. The card's view-transition-name links the before and after states.
-
 Compact state
 
 Expanded state with more content and a wider layout.
 
-A card and a dialog share one view-transition-name, so the card morphs into the dialog (and back) instead of cross-fading. The name is the only link between the two surfaces.
-
 Compact surface that expands into a dialog.
 
 Expanded surface reached by morphing the card.
-
-A small preview surface morphs into its full detail surface. Both carry the same view-transition-name; the browser interpolates size, position and content between them.
 
 Thumbnail
 
@@ -1730,7 +1703,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1749,8 +1722,6 @@ One entry point, no runtime. Install from npm for the bundled dist/ deliverables
 
 Equivalent contour-* elements are catalogued in §23.
 
-Optional progressive enhancement. Load contour-wc.js after ds.css to use contour-btn, contour-card, and 320+ other custom elements that generate their scaffolding from attributes. Light-DOM elements (contour-*) use the cascade directly; shadow-DOM elements (contour-shadow-*) ship slots and adopted stylesheets for encapsulation. Interactive blocks (tabs, combobox, tree, menu, segmented, dialog, tag, filter-pill, install, code, pagination) wire their own keyboard behaviour and dispatch contour:* CustomEvents (contour:select, contour:change, contour:remove, contour:copy, contour:page, contour:close, contour:theme-change), so they work standalone. Modifier attributes (variant, size, color) apply to both layers from one list, and attribute changes re-render without losing authored content.
-
 Slotted content in the shadow root.
 
 ## Blocks documented here
@@ -1768,7 +1739,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1839,6 +1810,20 @@ Dialog body content.
 
 Content behind the scrim.
 
+Chart naming and legend. label names the chart; it wins over the axis JSON's label in the aria-label fallback, and an author's own aria-label is never overwritten. The legend auto-renders from series[].label; legend="off" (also false/none/0) suppresses it for consumers with their own legend chrome.
+
+Per-series color. A series may carry its own color (any value safeColor admits, including var()/light-dark()/color-mix()); precedence is series color > chart color attribute > the --chart-N ramp, applied to marks and legend swatches in both the structured and precomputed-d branches. The --chart-* families are registered color properties — getPropertyValue('--chart-N') returns a resolved color canvas/JS can use; the :root light-dark() declarations remain the theme switch.
+
+Brownout. The chart family observes brownout/brownout-level: level ≥2 sheds chrome (legend, tooltip, decorative gridlines; streaming live dot; heatmap legend bar; time-series note; legend ramp/scale/caption), level ≥3 is marks-only (axis, note and brush shed too; legend items hide). The visually-hidden data table and the streaming pause control never shed. A contour-brownout light-DOM child hides when level reaches its data-shed threshold (default 2); data-essential survives every level. Shedding is display-only and reversible.
+
+Live data. Streaming values is a JSON numeric array (attribute, src payload field, or JS property) the element turns into its own path via the shared svg helpers in its 0 0 300 192 viewBox; line stays the low-level door and wins when both are set; the live dot defaults to the last point unless dot is given.
+
+Controlled selection. Table and grid selected is a JSON array of row keys driving the checkboxes / aria-selected from an external store (the selected property is the same door and wins while pushed). Keys: an object row's id/key, else the cell of a column flagged as the key column, else the row's canonical JSON. Rows carry data-row-key; table contour:select gains key/index beside rows, grid contour:select carries datum identity {row, key, index}, and filter-change's filter gains selectedKeys beside selectedRows — write selectedKeys back to selected to round-trip. Without a selected write the legacy positional contract is unchanged.
+
+Plot marks. The contour-plot isolines are focusable marks in a named group (roving tabindex, arrows/Home/End); click or Enter/Space emits contour:select {level, value, index} — level the 1-based isoline ordinal, value the iso-level.
+
+Flow summary. contour-flow-map accepts a flows (alias edges) JSON array and renders a captioned accessible summary table, one row per edge (source → target ± magnitude); marks stay node chips and no edge geometry is drawn.
+
 ## Subsections
 
 - Composition and states
@@ -1850,6 +1835,7 @@ Content behind the scrim.
 - Form association
 - Event emission
 - Attribute & property reference
+- R25 attribute contracts
 
 ## Blocks documented here
 
@@ -1858,7 +1844,6 @@ only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-activity-feed`
-- `.c-avatar`
 - `.c-btn`
 - `.c-card`
 - `.c-cluster`
@@ -1873,6 +1858,7 @@ starts disagreeing with itself.
 - `.c-price`
 - `.c-provenance`
 - `.c-range`
+- `.c-resizable`
 - `.c-saved-view`
 - `.c-scrim`
 - `.c-section-head`
@@ -1890,7 +1876,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1926,7 +1912,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1957,7 +1943,7 @@ Contract (R16-27): time-series components expose playback state (current-time, i
 
 Contract (R16-28): the layer panel owns layer visibility, order, and styling; the map adapter (Contour's contour-map-area) owns the engine bridge. The panel never touches the engine directly — it emits contour:layer-* events, and the consumer's adapter applies them to the live engine instance attached via attachMap().
 
-Contract (R16-29): every chart and map component offers an opt-in accessible data table via data-table. The graphic remains the primary presentation (role="img"); the visually-hidden table carries the same data for screen readers and no-JS consumers.
+Contract (R16-29): contour-chart and contour-legend offer an opt-in accessible data table via data-table; the visually-hidden table carries the same data for screen readers and no-JS consumers. The chart host is role="group" with per-mark roles, not a single role="img". The map components (isochrone, flow-map, minimap, contour-plot) do not render a data table.
 
 Contract (R16-30): a resizable split pane between map and data panels uses contour-resizable on the divider. It emits contour:resize with the new split ratio so both panels can reflow. Consumers wire the resize to their map's resize() and their table's virtual scroll.
 
@@ -1985,7 +1971,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -2034,5 +2020,5 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f2557e8029e5cc60` · last committed 2026-11-21T22:49:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
 

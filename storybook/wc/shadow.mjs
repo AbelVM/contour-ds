@@ -1,4 +1,4 @@
-import { define, MODS, REGISTERED, CONTOUR_EVENTS, contourId } from './core.mjs';
+import { define, MODS, contourId } from './core.mjs';
   import { wireTabs, wireSegmented, wireCombobox, wireTree, wireMenu, wirePagination, wireCopy, wireRemovable, wcReset } from './behaviours.mjs';
   // ---- Shadow DOM wrappers (opt-in) ------------------------------------
   //
@@ -422,11 +422,19 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
         dlg.addEventListener("beforetoggle", (e) => {
           if (e.newState === "open") {
             lastFocus = document.activeElement;
+            // beforetoggle fires BEFORE dialog.open flips, so the attribute
+            // write must not re-enter attributeChangedCallback's show() path.
+            this._syncingOpenAttr = true;
+            if (!this.hasAttribute("open")) this.setAttribute("open", "");
+            this._syncingOpenAttr = false;
             this.dispatchEvent(new CustomEvent("contour:open", { bubbles: true, composed: true }));
             // Focus the close button or first focusable element
             const focusable = dlg.querySelector("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
             if (focusable) try { focusable.focus(); } catch (e) {}
           } else if (e.newState === "closed") {
+            this._syncingOpenAttr = true;
+            if (this.hasAttribute("open")) this.removeAttribute("open");
+            this._syncingOpenAttr = false;
             this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true }));
             // Restore focus
             if (lastFocus && typeof lastFocus.focus === "function") {
@@ -451,8 +459,21 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
         });
       }
     }
-    show() { this.shadowRoot?.querySelector("dialog")?.showModal(); }
-    close() { this.shadowRoot?.querySelector("dialog")?.close(); }
+    static get observedAttributes() { return [...super.observedAttributes, "open"]; }
+    attributeChangedCallback(name, oldValue, newValue) {
+      super.attributeChangedCallback(name, oldValue, newValue);
+      // The host's `open` attribute drives the inner native dialog, matching
+      // the light family; without this the attribute was inert (R25-12).
+      if (name === "open" && this.shadowRoot && !this._syncingOpenAttr) {
+        const dlg = this.shadowRoot.querySelector("dialog");
+        if (dlg) {
+          if (newValue !== null && !dlg.open) this.show();
+          else if (newValue === null && dlg.open) this.close();
+        }
+      }
+    }
+    show() { const d = this.shadowRoot?.querySelector("dialog"); if (d && !d.open) d.showModal(); }
+    close() { const d = this.shadowRoot?.querySelector("dialog"); if (d && d.open) d.close(); }
     // Native-dialog parity with the light family (R20 T-32): showModal() is
     // the same modal open path under its native name, open routes through
     // show()/close(), and returnValue delegates to the platform's own.
@@ -483,15 +504,15 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
   if (typeof globalThis !== "undefined") {
     globalThis.ContourShadowTemplates = FROZEN_SHADOW_MARKUP;
   }
+  // Only the SHADOW vocabulary publishes here (R25-06). ContourElements and
+  // ContourEvents moved to core.mjs — the registry republishes on every
+  // define() and the event vocabulary publishes at core's end — so a raw
+  // fragment import that never loads this file still exposes both. This file
+  // keeps what only it knows: the parts map and the DSD templates.
   if (typeof window !== "undefined") {
-    window.ContourElements = Object.freeze(REGISTERED.slice());
     window.ContourShadowParts = Object.freeze(Object.fromEntries(
       Object.entries(SHADOW_PARTS_PUBLIC).map(([name, parts]) => [name, Object.freeze([...new Set(parts)])]),
     ));
-    // Same rule for the event vocabulary: the manifest is frozen at publish so a
-    // page cannot add names the source never emitted, which would make the gate's
-    // "every dispatchEvent name has an entry" read meaningless.
-    window.ContourEvents = Object.freeze(CONTOUR_EVENTS);
     if (!window.Contour) window.Contour = {};
     try { window.Contour.shadowTemplates = FROZEN_SHADOW_MARKUP; } catch {}
   }

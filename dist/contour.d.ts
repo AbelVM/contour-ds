@@ -26,7 +26,7 @@ export interface ContourCarouselElement extends ContourElement{autoplay?:S;pause
 export interface ContourCatchmentElement extends ContourDataElement{label?:S;area?:S;center?:S;}
 export interface ContourCategoryElement extends ContourDataElement{items?:S;search?:S;note?:S;limit?:S;sort?:S;}
 export interface ContourChangelogElement extends ContourElement{src?:S;}
-export interface ContourChartElement extends ContourDataElement{axis?:S;color?:S;zoomable?:boolean;brush?:boolean;note?:S;"bucket-count"?:S;"limit-values"?:S;}
+export interface ContourChartElement extends ContourDataElement{axis?:S;color?:S;label?:S;legend?:S;zoomable?:boolean;brush?:boolean;note?:S;"bucket-count"?:S;"limit-values"?:S;}
 export interface ContourChartGridElement extends ContourElement{src?:S;}
 export interface ContourCheckElement extends ContourFormElement{label?:S;type?:S;error?:S;help?:S;}
 export interface ContourCheckboxGroupElement extends ContourElement{disabled?:boolean;}
@@ -60,7 +60,7 @@ export interface ContourFieldElement extends ContourElement{disabled?:boolean;cu
 export interface ContourFieldsetElement extends ContourElement{disabled?:boolean;}
 export interface ContourFileUploadElement extends ContourFormElement{label?:S;accept?:S;multiple?:boolean;progress?:S;}
 export interface ContourFilterBarElement extends ContourElement{src?:S;clearable?:S;scope?:S;}
-export interface ContourFlowMapElement extends ContourDataElement{label?:S;nodes?:S;}
+export interface ContourFlowMapElement extends ContourDataElement{label?:S;nodes?:S;flows?:S;edges?:S;}
 export interface ContourFormElement extends ContourElement{submitting?:boolean;submitLabel?:S;}
 export interface ContourGaugeElement extends ContourDataElement{value?:S;min?:S;max?:S;heading?:S;thresholds?:S;format?:S;locale?:S;unit?:S;brownout?:S;}
 export interface ContourGeocoderElement extends ContourElement{results?:S;src?:S;}
@@ -105,7 +105,7 @@ export interface ContourResizeObserverElement extends ContourElement{debounce?:S
 export interface ContourResponsiveContentElement extends ContourElement{breakpoint?:S;}
 export interface ContourRowActionFullElement extends ContourElement{disabled?:boolean;}
 export interface ContourSavedViewElement extends ContourElement{updated?:S;source?:S;active?:boolean;}
-export interface ContourScaleBarElement extends ContourElement{distance?:S;resolution?:S;latitude?:S;src?:S;}
+export interface ContourScaleBarElement extends ContourElement{distance?:S;resolution?:S;latitude?:S;zoom?:S;src?:S;}
 export interface ContourSearchFieldElement extends ContourElement{disabled?:boolean;}
 export interface ContourSegmentedElement extends ContourFormElement{options?:S;selected?:S;label?:S;}
 export interface ContourSelectElement extends ContourFormElement{options?:S;label?:S;error?:S;help?:S;multiple?:boolean;autocomplete?:S;}
@@ -115,7 +115,7 @@ export interface ContourSidebarElement extends ContourElement{collapsed?:boolean
 export interface ContourSkeletonElement extends ContourElement{shimmer?:boolean;}
 export interface ContourSortableListElement extends ContourElement{order?:S;}
 export interface ContourSparklineElement extends ContourDataElement{points?:S;}
-export interface ContourSpatialFilterElement extends ContourElement{modes?:S;mode?:S;active?:S;bounds?:S;operator?:S;src?:S;}
+export interface ContourSpatialFilterElement extends ContourElement{modes?:S;mode?:S;active?:S;bounds?:S;operator?:S;}
 export interface ContourSplitButtonElement extends ContourElement{menu?:S;}
 export interface ContourSplitMapElement extends ContourElement{left?:S;right?:S;}
 export interface ContourSplitViewElement extends ContourElement{"left-label"?:S;"right-label"?:S;}
@@ -134,7 +134,7 @@ export interface ContourTestimonialFullElement extends ContourElement{role?:S;}
 export interface ContourTextareaElement extends ContourFormElement{error?:S;help?:S;label?:S;}
 export interface ContourThresholdElement extends ContourDataElement{label?:S;norm?:S;state?:S;value?:S;}
 export interface ContourTimePickerElement extends ContourFormElement{label?:S;error?:S;help?:S;}
-export interface ContourTimeSeriesElement extends ContourDataElement{values?:S;points?:S;style?:S;annotations?:S;note?:S;}
+export interface ContourTimeSeriesElement extends ContourDataElement{values?:S;points?:S;annotations?:S;note?:S;}
 export interface ContourTimeSliderElement extends ContourElement{distance?:S;resolution?:S;latitude?:S;src?:S;loop?:boolean;speed?:S;speeds?:S;showLoop?:boolean;loopLabel?:S;currentTime?:S;timeFormat?:S;isPlaying?:boolean;playLabel?:S;pauseLabel?:S;timeLabel?:S;speedLabel?:S;}
 export interface ContourTimelineElement extends ContourDataElement{items?:S;}
 export interface ContourToastElement extends ContourElement{duration?:number;}

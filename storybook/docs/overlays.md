@@ -1,6 +1,6 @@
 # Overlays
 
-Section `overlays` — marker `11`, position 13 of 27 in the guide.
+Section `overlays` — marker `12`, position 13 of 27 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -45,7 +45,7 @@ Modal dialog, hint tooltip, command palette and the toast live region. These shi
 
 ## Blocks documented here
 
-28 block(s). Their facts live in `../contour.components.json`;
+27 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -63,7 +63,6 @@ starts disagreeing with itself.
 - `.c-field`
 - `.c-hover-card`
 - `.c-icon-badge`
-- `.c-input`
 - `.c-kbd`
 - `.c-link`
 - `.c-panel`
@@ -80,4 +79,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `0b849f5bb32d0881` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.

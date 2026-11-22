@@ -10,8 +10,6 @@ One entry point, no runtime. Install from npm for the bundled dist/ deliverables
 
 Equivalent contour-* elements are catalogued in §23.
 
-Optional progressive enhancement. Load contour-wc.js after ds.css to use contour-btn, contour-card, and 320+ other custom elements that generate their scaffolding from attributes. Light-DOM elements (contour-*) use the cascade directly; shadow-DOM elements (contour-shadow-*) ship slots and adopted stylesheets for encapsulation. Interactive blocks (tabs, combobox, tree, menu, segmented, dialog, tag, filter-pill, install, code, pagination) wire their own keyboard behaviour and dispatch contour:* CustomEvents (contour:select, contour:change, contour:remove, contour:copy, contour:page, contour:close, contour:theme-change), so they work standalone. Modifier attributes (variant, size, color) apply to both layers from one list, and attribute changes re-render without losing authored content.
-
 Slotted content in the shadow root.
 
 ## Blocks documented here
@@ -29,4 +27,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `0b849f5bb32d0881` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.

@@ -22,7 +22,7 @@ Contract (R16-27): time-series components expose playback state (current-time, i
 
 Contract (R16-28): the layer panel owns layer visibility, order, and styling; the map adapter (Contour's contour-map-area) owns the engine bridge. The panel never touches the engine directly — it emits contour:layer-* events, and the consumer's adapter applies them to the live engine instance attached via attachMap().
 
-Contract (R16-29): every chart and map component offers an opt-in accessible data table via data-table. The graphic remains the primary presentation (role="img"); the visually-hidden table carries the same data for screen readers and no-JS consumers.
+Contract (R16-29): contour-chart and contour-legend offer an opt-in accessible data table via data-table; the visually-hidden table carries the same data for screen readers and no-JS consumers. The chart host is role="group" with per-mark roles, not a single role="img". The map components (isochrone, flow-map, minimap, contour-plot) do not render a data table.
 
 Contract (R16-30): a resizable split pane between map and data panels uses contour-resizable on the divider. It emits contour:resize with the new split ratio so both panels can reflow. Consumers wire the resize to their map's resize() and their table's virtual scroll.
 
@@ -50,4 +50,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `0b849f5bb32d0881` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.

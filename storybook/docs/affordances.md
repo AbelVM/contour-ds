@@ -66,8 +66,6 @@ RTL specimen — chevron flips to the inline-start side.
 
 The spatial dashboard skeleton: an app shell, a map area with floating panels, a footer for charts, and the containers that fill them.
 
-Grouping helpers: use .c-row for a non-wrapping horizontal line, .c-cluster when items may wrap, .c-stack for vertical rhythm, .c-btn-group / .c-btn-group--attached for button rows, .c-segmented for option sets, and .c-toolbar for icon toolbars. Components adopt these internally; prefer them over ad-hoc flex when composing.
-
 .c-row — horizontal flex, items centered
 
 .c-stack — vertical, gap scales with --space-md
@@ -125,8 +123,6 @@ The first focusable element on the page. It is visually hidden until it takes fo
 A landing page is a persuasive argument. Its grammar prioritises storytelling, typography, large-scale composition, editorial rhythm, rich media, persuasive CTA and generous whitespace.
 
 The landing shell composes these blocks in a narrative sequence:
-
-Landing pages use the roomy density profile (--density-roomy: 1.28) with the display type scale for headings and generous section spacing.
 
 Landing pages use the fluid display scale for headlines and the fixed UI scale for body text. The display scale responds to viewport width; the UI scale does not.
 
@@ -200,4 +196,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `0b849f5bb32d0881` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.

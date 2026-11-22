@@ -48,8 +48,6 @@ A documentation site is a reading instrument. Its grammar prioritises findabilit
 
 The documentation shell composes these blocks in a fixed arrangement:
 
-Documentation uses the roomy density profile (--density-roomy: 1.28) for generous line height and paragraph spacing. The type scale follows the display/UI split: headings use the fluid display scale, body text uses the fixed UI scale.
-
 Every component reference in documentation must be a live link to its API reference entry.
 
 ## Subsections
@@ -112,4 +110,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `0b849f5bb32d0881` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.

@@ -85,6 +85,17 @@
     if (customElements.get(name)) return;
     customElements.define(name, cls);
     REGISTERED.push(name);
+    // Publish the registry on EVERY registration, not once at the end of the
+    // layer (R25-06). A raw-fragment import (dist/wc/data.mjs) never loads
+    // shadow.mjs, and every bundle concatenates core first — a single
+    // end-of-module publish would freeze an empty or core-only array for
+    // every subset consumer. Each snapshot is frozen and holds exactly what
+    // the browser was handed so far; the next define() republishes, so the
+    // global always equals the registry, on any import path, exactly once
+    // per registration.
+    if (typeof window !== "undefined") {
+      window.ContourElements = Object.freeze(REGISTERED.slice());
+    }
   };
 
   // The attributes a consumer may set to ask for a modifier class. Both layers
@@ -188,7 +199,7 @@
     "contour:pause": { payload: [], composed: true },
     "contour:play": { payload: [], composed: true },
     "contour:seek": { payload: ["progress", "value"], composed: true },
-    "contour:select": { payload: ["area", "col", "expanded", "href", "index", "key", "label", "labels", "path", "range", "result", "row", "rows", "series", "value"], composed: true },
+    "contour:select": { payload: ["area", "col", "expanded", "href", "index", "key", "label", "labels", "level", "path", "range", "result", "row", "rows", "series", "value"], composed: true },
     "contour:search": { payload: ["query"], composed: true },
     "contour:spatial-filter": { payload: ["action", "mode", "operator"], composed: true },
     "contour:split-change": { payload: ["value", "width", "height"], composed: true },
@@ -423,11 +434,11 @@
     "accept", "action", "actions", "active", "after", "allow-duplicate", "allow-remove", "allow-rename", "allow-zoom", "alpha", "anchor", "answer", "area", "article", "attribution", "attribution-mark", "audit", "autoplay", "axis", "axis-x", "axis-y", "brownout", "brownout-level", "before", "body", "brand", "bounds", "breakpoint", "breaks", "brush", "brush-end", "brush-max", "brush-min", "brush-start", "cache-key", "canvas", "center", "clearable", "cols", "columns", "color", "command",
     "cells", "checked", "chrome", "confidence", "coverage", "debounce", "closable", "collapsed", "collapsible", "classification", "continuous", "content", "controls", "copyable", "count", "data", "data-table", "date", "delta",     "description", "glyphs", "graduated", "demo", "density", "desc", "dir", "direction", "disabled", "distance", "dismissible", "divider", "do", "dont", "dot", "ends", "high", "input", "layer", "low", "mode", "modes", "n", "opacity", "palette", "polarity", "precision", "range", "single",
     "empty", "exclusive", "fallback", "filename", "format", "heading", "help", "hint", "href", "icon", "illustration", "instrument", "interval", "items", "key", "layers", "level", "markers", "range-end", "range-start",
-    "label", "labels", "lazy", "lede", "legend", "left-label", "right-label", "line", "limit", "link", "links", "live", "loading", "locale", "loop", "max", "media", "message", "method", "methodology", "menu", "min", "multiple", "name", "needle", "next", "no", "no-cache", "no-data-message", "nodes", "note", "norm", "normalize",
+    "label", "labels", "latitude", "lazy", "lede", "legend", "left-label", "right-label", "line", "limit", "link", "links", "live", "loading", "locale", "loop", "max", "media", "message", "method", "methodology", "menu", "min", "multiple", "name", "needle", "next", "no", "no-cache", "no-data-message", "nodes", "note", "norm", "normalize",
     "options", "orientation", "page-size", "pages", "pause", "paused", "pausable", "persist", "placeholder", "playing", "point", "points", "prev", "presets", "prompt", "question", "recent", "required",
     "quote", "ramp", "refresh", "removable", "resolution", "reverse", "rings", "retry", "results", "rows", "scale", "selectable", "segments", "show-header", "sparkline", "threshold", "thresholds", "selected", "separator", "series", "shortcut", "side", "size", "skeleton", "sort", "sort-dir", "status", "step", "submit", "submitting", "timeout", "trigger", "virtual", "sticky", "cluster-count", "cluster-expanded", "time", "resizable",
     "state", "steps", "style", "subtitle", "summary", "src", "source", "table", "tabs", "tag", "text", "ticks",     "title", "type", "unread-only", "unit", "updated", "cluster-items", "row-height",
-    "variant", "values", "viewport", "warning", "yes", "zoomable",
+    "variant", "values", "viewport", "warning", "yes", "zoom", "zoomable",
     "caption", "current-time", "is-playing", "loop-label",     "no-data-color", "no-data-label", "property", "show-loop", "show-thumb", "show-thumb-caption", "speeds", "item-height", "pause-label", "play-label", "speed-label", "time-label", "shimmer",
     "search",
     "numbered",
@@ -988,7 +999,10 @@
         // taken before the clear, keyed by the node itself (DW-5).
         for (const s of savedScrolls) {
           if (!s.el || !s.el.isConnected) continue;
-          if (!persistent.has(s.el)) continue;
+          // _contourPersistent only exists once keepNode() has been called;
+          // a host with scrollable descendants but no persistent nodes must
+          // not throw here (matches the isPersistent guard above).
+          if (!persistent || !persistent.has(s.el)) continue;
           if (s.el.scrollTop === s.top && s.el.scrollLeft === s.left) continue;
           s.el.scrollTop = s.top;
           s.el.scrollLeft = s.left;
@@ -1601,6 +1615,14 @@
   /** Return meters per pixel for Web Mercator at a latitude and zoom level. */
   export function mercatorResolution(lat, zoom) {
     return 156543.03392 * Math.cos(lat * Math.PI / 180) / Math.pow(2, zoom);
+  }
+
+  // The event vocabulary is static, so it publishes once here rather than
+  // per-registration (R25-06): any import path that reaches core.mjs exposes
+  // it, frozen, with no dependency on the shadow layer. ContourElements is
+  // published in define() above for the same reason.
+  if (typeof window !== "undefined") {
+    window.ContourEvents = Object.freeze(CONTOUR_EVENTS);
   }
 
 /* ============================================================================
@@ -4152,11 +4174,19 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
         dlg.addEventListener("beforetoggle", (e) => {
           if (e.newState === "open") {
             lastFocus = document.activeElement;
+            // beforetoggle fires BEFORE dialog.open flips, so the attribute
+            // write must not re-enter attributeChangedCallback's show() path.
+            this._syncingOpenAttr = true;
+            if (!this.hasAttribute("open")) this.setAttribute("open", "");
+            this._syncingOpenAttr = false;
             this.dispatchEvent(new CustomEvent("contour:open", { bubbles: true, composed: true }));
             // Focus the close button or first focusable element
             const focusable = dlg.querySelector("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
             if (focusable) try { focusable.focus(); } catch (e) {}
           } else if (e.newState === "closed") {
+            this._syncingOpenAttr = true;
+            if (this.hasAttribute("open")) this.removeAttribute("open");
+            this._syncingOpenAttr = false;
             this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true }));
             // Restore focus
             if (lastFocus && typeof lastFocus.focus === "function") {
@@ -4181,8 +4211,21 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
         });
       }
     }
-    show() { this.shadowRoot?.querySelector("dialog")?.showModal(); }
-    close() { this.shadowRoot?.querySelector("dialog")?.close(); }
+    static get observedAttributes() { return [...super.observedAttributes, "open"]; }
+    attributeChangedCallback(name, oldValue, newValue) {
+      super.attributeChangedCallback(name, oldValue, newValue);
+      // The host's `open` attribute drives the inner native dialog, matching
+      // the light family; without this the attribute was inert (R25-12).
+      if (name === "open" && this.shadowRoot && !this._syncingOpenAttr) {
+        const dlg = this.shadowRoot.querySelector("dialog");
+        if (dlg) {
+          if (newValue !== null && !dlg.open) this.show();
+          else if (newValue === null && dlg.open) this.close();
+        }
+      }
+    }
+    show() { const d = this.shadowRoot?.querySelector("dialog"); if (d && !d.open) d.showModal(); }
+    close() { const d = this.shadowRoot?.querySelector("dialog"); if (d && d.open) d.close(); }
     // Native-dialog parity with the light family (R20 T-32): showModal() is
     // the same modal open path under its native name, open routes through
     // show()/close(), and returnValue delegates to the platform's own.
@@ -4213,15 +4256,15 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
   if (typeof globalThis !== "undefined") {
     globalThis.ContourShadowTemplates = FROZEN_SHADOW_MARKUP;
   }
+  // Only the SHADOW vocabulary publishes here (R25-06). ContourElements and
+  // ContourEvents moved to core.mjs — the registry republishes on every
+  // define() and the event vocabulary publishes at core's end — so a raw
+  // fragment import that never loads this file still exposes both. This file
+  // keeps what only it knows: the parts map and the DSD templates.
   if (typeof window !== "undefined") {
-    window.ContourElements = Object.freeze(REGISTERED.slice());
     window.ContourShadowParts = Object.freeze(Object.fromEntries(
       Object.entries(SHADOW_PARTS_PUBLIC).map(([name, parts]) => [name, Object.freeze([...new Set(parts)])]),
     ));
-    // Same rule for the event vocabulary: the manifest is frozen at publish so a
-    // page cannot add names the source never emitted, which would make the gate's
-    // "every dispatchEvent name has an entry" read meaningless.
-    window.ContourEvents = Object.freeze(CONTOUR_EVENTS);
     if (!window.Contour) window.Contour = {};
     try { window.Contour.shadowTemplates = FROZEN_SHADOW_MARKUP; } catch {}
   }
@@ -4560,7 +4603,6 @@ class ContourTooltip extends ContourBase {
           anchorEl.style.setProperty("anchor-name", anchorName);
           this.style.setProperty("position-anchor", anchorName);
           this.style.setProperty("position-area", "top");
-          this.style.setProperty("margin", "0");
         }
       };
       applyAnchor();
@@ -7853,7 +7895,7 @@ class ContourCommandPalette extends ContourBase {
       if (typeof this.showPopover === "function") { try { this.showPopover(); } catch (e) {} }
       this.classList.add("is-open");
       modalContain(this, true);
-      const s = this.querySelector(".c-command-palette__search");
+      const s = this.querySelector(".c-command__field");
       if (s) { s.setAttribute("aria-expanded", "true"); try { s.focus(); } catch (e) {} }
       if (!this.hasAttribute("open")) this.setAttribute("open", "");
     }
@@ -7863,7 +7905,7 @@ class ContourCommandPalette extends ContourBase {
       if (typeof this.hidePopover === "function") { try { this.hidePopover(); } catch (e) {} }
       this.classList.remove("is-open");
       modalContain(this, false);
-      const s = this.querySelector(".c-command-palette__search");
+      const s = this.querySelector(".c-command__field");
       if (s) s.setAttribute("aria-expanded", "false");
       if (this.hasAttribute("open")) this.removeAttribute("open");
     }
@@ -7874,7 +7916,7 @@ class ContourCommandPalette extends ContourBase {
       if (this._cmdSetActive) this._cmdSetActive(this._cmdCursor || 0);
       if (this._wiredCmdPalette) return;
       this._wiredCmdPalette = true;
-      const search = () => this.querySelector(".c-command-palette__search");
+      const search = () => this.querySelector(".c-command__field");
       const list = () => this.querySelector(".c-command-palette__list");
       const items = () => Array.from(this.querySelectorAll(".c-command-palette__item"));
       const visibleItems = () => items().filter((it) => !it.hidden);
@@ -8103,7 +8145,9 @@ class ContourSideSheet extends ContourBase {
  * clicks used to emit events only, so without a consumer round-trip the tour
  * never moved. ArrowLeft/Right step, Escape closes (only while open), the tip
  * positions near its step's target, and a step counter names the place.
- * Non-modal by design: the page behind stays live.
+ * Non-modal by design: the page behind stays live. The tip is a polite live
+ * region; each step scrolls its target into view and focuses it when it is
+ * focusable, otherwise the Next/Done button (UG-12).
  */
 class ContourTour extends ContourBase {
     static get observed() { return ["steps", "current", "open", "persist", "id"]; }
@@ -8158,6 +8202,9 @@ class ContourTour extends ContourBase {
       const counter = this.ensure(".c-tour__step", () => { const el = document.createElement("div"); el.className = "c-tour__step"; return el; });
       counter.textContent = labelText(this, "step", "Step") + " " + (current + 1) + " / " + parsed.length;
       const tip = this.ensure(".c-tour__tip", () => { const el = document.createElement("div"); el.className = "c-tour__tip"; return el; });
+      // UG-12: step changes must reach assistive tech — the tip is a polite
+      // live region, so each new step text is announced without interrupting.
+      tip.setAttribute("aria-live", "polite");
       tip.textContent = typeof step === "string" ? step : (step.text || step.title || "");
       if (counter.nextSibling !== tip) this.insertBefore(counter, tip);
       const nav = this.ensure(".c-tour__nav", () => { const el = document.createElement("div"); el.className = "c-tour__nav c-btn-group"; return el; });
@@ -8179,9 +8226,41 @@ class ContourTour extends ContourBase {
       const targetSel = isOpen && typeof step === "object" && step ? step.target : null;
       if (targetSel) {
         const target = document.querySelector(targetSel);
-        if (target && target.classList) { target.classList.add("c-tour__target"); this._tourTarget = target; }
+        if (target && target.classList) {
+          target.classList.add("c-tour__target");
+          this._tourTarget = target;
+          // UG-12: an offscreen target is scrolled into view BEFORE the tip is
+          // positioned, so the spotlight and the tip land on what the reader
+          // can actually see. block:"nearest" scrolls the minimum distance.
+          if (typeof target.scrollIntoView === "function") {
+            try { target.scrollIntoView({ block: "nearest" }); } catch (e) { /* best-effort */ }
+          }
+        }
       }
       if (isOpen) this._positionTour();
+      // UG-12 focus rule: on open and on every step change, focus moves to the
+      // spotlighted target when it is focusable, otherwise to the Next button
+      // (which reads Done on the last step). Applied in a microtask so it lands
+      // AFTER the base class's focus restoration; an unrelated re-render
+      // (labels, persist) at the same step never moves focus.
+      if (isOpen) {
+        if (this._tourFocusStep !== current || !this._tourOpen) {
+          this._tourFocusStep = current;
+          queueMicrotask(() => {
+            if (!this.isConnected || !this.hasAttribute("open")) return;
+            // Re-resolve both nodes here (rule 12): a later render in the same
+            // task may have superseded this step's target or rebuilt Next.
+            const target = this._tourTarget;
+            const focusable = target && target.isConnected && typeof target.focus === "function" && !target.disabled &&
+              target.matches("a[href], button, input, select, textarea, [tabindex]:not([tabindex='-1'])");
+            const el = focusable ? target : this.querySelector(".c-tour__next");
+            if (el) { try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) { /* best-effort */ } } }
+          });
+        }
+      } else {
+        this._tourFocusStep = null;
+      }
+      this._tourOpen = isOpen;
     }
     _positionTour() {
       // Near the target when there is one (below, or above when there is no
@@ -8211,9 +8290,11 @@ class ContourTour extends ContourBase {
       if (this._wiredTour) return;
       this._wiredTour = true;
       // A tour is a coach mark, not a modal, so it must not take the page with
-      // it: no modalContain, no focus steal (the guide went offline when both
-      // happened on upgrade). Stepping writes `current` back — the event is
-      // for consumers, not the mechanism.
+      // it: no modalContain (the guide went offline when that was wired on
+      // upgrade). Focus follows the UG-12 rule in render() — the spotlighted
+      // target when focusable, else Next/Done — never a page-wide trap.
+      // Stepping writes `current` back — the event is for consumers, not the
+      // mechanism.
       const step = (dir) => {
         const parsed = this._steps();
         if (!parsed.length || !this.hasAttribute("open")) return;
@@ -8969,12 +9050,67 @@ class ContourCarousel extends ContourBase {
 
 /**
  * Data Grid: web component wrapper.
- * Attributes: `columns`, `rows`, `page`, `filter`, `page-size`, `resizable`.
+ * Attributes: `columns`, `rows`, `page`, `filter`, `page-size`, `resizable`, `selected`.
+ *
+ * R25-04 (grid half, mirrors ContourTable's contract): `selected` is a JSON
+ * array of row keys driving `aria-selected` from an external store; the
+ * `selected` property is the same door and wins while pushed. Keys, in order:
+ * an object row's `id` → its `key` field → the cell of a column declared
+ * `{key:true}` (read by that column's label as the property name) → the row
+ * datum's canonical JSON (content identity; duplicate rows share a key, so
+ * declare a key column when the data repeats). Every rendered row carries
+ * `data-row-key` and its DATUM index as `data-index` — not its DOM position,
+ * which the virtual spacers shift. Row click toggles the key in the selection
+ * and emits `contour:select {row, key, index}` (row/index are the datum index;
+ * the legacy positional-only detail was the R24-122 identity bug). The
+ * attribute is read only when it changes; the component never reflects it
+ * back. Without a `selected` write, clicks still emit identity-bearing detail.
  */
 class ContourDataGrid extends ContourBase {
     static get updateMode() { return "keyed"; }
-  static get observed() { return ["columns", "rows", "page", "filter", "page-size", "resizable", "virtual", "row-height", "loading", "error", "empty"]; }
+  static get observed() { return ["columns", "rows", "page", "filter", "page-size", "resizable", "virtual", "row-height", "selected", "loading", "error", "empty"]; }
   static get properties() { return { columns: { attribute: "columns" }, rows: { attribute: "rows" }, page: { attribute: "page" }, filter: { attribute: "filter" }, "page-size": { attribute: "page-size" }, resizable: { attribute: "resizable", type: Boolean }, virtual: { attribute: "virtual", type: Boolean }, "row-height": { attribute: "row-height" }, loading: { attribute: "loading" }, error: { attribute: "error" }, empty: { attribute: "empty" } }; }
+    get selected() { return Array.from(this._dgSelectedKeys || []); }
+    set selected(value) {
+      this._dgPushedSelection = Array.isArray(value) ? value.map(String) : [];
+      this._dgSelectionControlled = true;
+      this.requestRender();
+    }
+    _dgRowKey(row) {
+      if (row && typeof row === "object" && !Array.isArray(row)) {
+        if (row.id !== undefined && row.id !== null) return String(row.id);
+        if (row.key !== undefined && row.key !== null) return String(row.key);
+      }
+      const cols = this._dgCols || [];
+      const ki = cols.findIndex((c) => c && typeof c === "object" && c.key === true);
+      if (ki >= 0 && row) {
+        const prop = typeof cols[ki].label === "string" ? cols[ki].label : "";
+        const v = prop && row[prop] != null ? String(row[prop]) : "";
+        if (v !== "") return v;
+      }
+      return JSON.stringify(row === undefined ? null : row);
+    }
+    _dgReadSelection() {
+      if (this._dgPushedSelection) { this._dgSelectedKeys = new Set(this._dgPushedSelection); return; }
+      const raw = this.getAttribute("selected");
+      if (raw !== null && raw !== this._dgLastSelectedRaw) {
+        this._dgLastSelectedRaw = raw;
+        this._dgSelectionControlled = true;
+        try {
+          const parsed = JSON.parse(raw);
+          this._dgSelectedKeys = new Set(Array.isArray(parsed) ? parsed.map(String) : []);
+        } catch (e) { this._dgSelectedKeys = new Set(); }
+      } else {
+        this._dgSelectedKeys = this._dgSelectedKeys || new Set();
+      }
+    }
+    _dgApplySelection(tbody) {
+      if (!tbody) return;
+      const keys = this._dgSelectedKeys || new Set();
+      tbody.querySelectorAll("tr[data-row-key]").forEach((tr) => {
+        tr.setAttribute("aria-selected", String(keys.has(tr.dataset.rowKey)));
+      });
+    }
     render() {
       this.classList.add("c-data-grid");
       if (this.hasAttribute("loading") || this.hasAttribute("error") || this.hasAttribute("empty")) {
@@ -9044,13 +9180,16 @@ class ContourDataGrid extends ContourBase {
       this._dgCols = parsedCols;
       this._dgRows = parsedRows;
       this._dgFilteredRows = parsedRows;
+      this._dgReadSelection();
       const virtual = this.hasAttribute("virtual") && !(Number(this.getAttribute("page-size")) > 0);
       if (virtual) {
         this._renderDataGridWindow(0);
       } else {
         tbody.innerHTML = "";
-        parsedRows.forEach((r) => {
+        parsedRows.forEach((r, di) => {
           const tr = document.createElement("tr");
+          tr.dataset.rowKey = this._dgRowKey(r);
+          tr.dataset.index = String(di);
           parsedCols.forEach((c) => {
             const key = typeof c === "string" ? c : (c.key || c.label || "");
             const td = document.createElement("td");
@@ -9062,6 +9201,7 @@ class ContourDataGrid extends ContourBase {
           });
           tbody.appendChild(tr);
         });
+        this._dgApplySelection(tbody);
       }
       // Wrap in a scroll container for virtualization of large datasets.
       let wrap = this.querySelector(".c-data-grid__wrap");
@@ -9109,6 +9249,7 @@ class ContourDataGrid extends ContourBase {
         const r = rows[i];
         const tr = document.createElement("tr");
         tr.dataset.index = String(i);
+        tr.dataset.rowKey = this._dgRowKey(r);
         cols.forEach((c) => {
           const key = typeof c === "string" ? c : (c.key || c.label || "");
           const td = document.createElement("td");
@@ -9135,6 +9276,7 @@ class ContourDataGrid extends ContourBase {
         const first = tbody.querySelector("tr[data-index] td");
         if (first) first.setAttribute("tabindex", "0");
       }
+      this._dgApplySelection(tbody);
     }
     enhance() {
       if (this._wiredDataGrid) return;
@@ -9175,9 +9317,13 @@ class ContourDataGrid extends ContourBase {
       this.addEventListener("click", (e) => {
         const tr = e.target && e.target.closest ? e.target.closest("tr") : null;
         const th = e.target && e.target.closest ? e.target.closest("th") : null;
-        if (tr && this.contains(tr) && !th) {
-          const idx = Array.from(tr.parentElement.children).indexOf(tr);
-          this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { row: idx } }));
+        if (tr && this.contains(tr) && !th && tr.dataset.rowKey !== undefined) {
+          const key = tr.dataset.rowKey;
+          const di = Number(tr.dataset.index);
+          const keys = this._dgSelectedKeys || (this._dgSelectedKeys = new Set());
+          if (keys.has(key)) keys.delete(key); else keys.add(key);
+          this._dgApplySelection(tr.parentElement);
+          this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { row: di, key, index: di } }));
         }
         if (th && this.contains(th)) {
           const idx = Array.from(th.parentElement.children).indexOf(th);
@@ -9205,8 +9351,11 @@ class ContourDataGrid extends ContourBase {
             let pageRows = full;
             if (pageSize > 0) { const start = (page - 1) * pageSize; pageRows = full.slice(start, start + pageSize); }
             tbody.innerHTML = "";
-            pageRows.forEach((r) => {
+            const selStart = pageSize > 0 ? (page - 1) * pageSize : 0;
+            pageRows.forEach((r, li) => {
               const tr = document.createElement("tr");
+              tr.dataset.rowKey = this._dgRowKey(r);
+              tr.dataset.index = String(selStart + li);
               cols.forEach((c) => {
                 const k = typeof c === "string" ? c : (c.key || c.label || "");
                 const td = document.createElement("td");
@@ -9217,6 +9366,7 @@ class ContourDataGrid extends ContourBase {
               });
               tbody.appendChild(tr);
             });
+            this._dgApplySelection(tbody);
           }
           // Update aria-sort on headers.
           if (thead) Array.from(thead.querySelectorAll("th")).forEach((h, i) => {
@@ -9243,6 +9393,9 @@ class ContourDataGrid extends ContourBase {
         window.addEventListener("pointerup", stop, { once: true });
         onDispose(this, stop);
       });
+      // The base class's keyed restore runs before enhance; re-assert the
+      // store-driven selection so a restore cannot clobber it (R25-04).
+      this._dgApplySelection(this.querySelector(".c-data-grid__table tbody"));
     }
   }
   define("contour-data-grid", ContourDataGrid);

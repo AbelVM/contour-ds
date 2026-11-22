@@ -135,6 +135,10 @@ class ContourBtnGroup extends ContourBase {
         const t = this.ensure(".c-time-range__label", () => { const el = document.createElement("span"); el.className = "c-time-range__label"; return el; });
         t.textContent = label;
       }
+      // The slotted range input is the control the host names: give it the
+      // host's label when the author hasn't named it themselves.
+      const inp = this.querySelector("input");
+      if (inp && label && !inp.hasAttribute("aria-label") && !(inp.labels && inp.labels.length)) inp.setAttribute("aria-label", label);
       const ticksAttr = this.getAttribute("ticks");
       Array.from(this.querySelectorAll(".c-time-range__tick")).forEach((n) => n.remove());
       if (ticksAttr) {

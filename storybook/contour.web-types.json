@@ -717,7 +717,7 @@
         },
         {
           "name": "contour-bivariate-legend",
-          "description": "Contour component `c-bivariate-legend` (complete-widget). Elements: c-bivariate-legend__axis, c-bivariate-legend__axis--x, c-bivariate-legend__axis--y, c-bivariate-legend__cell, c-bivariate-legend__live, c-bivariate-legend__matrix, c-bivariate-legend__swatch. Parts: legend, matrix. Slots: (default).",
+          "description": "Contour component `c-bivariate-legend` (complete-widget). Elements: c-bivariate-legend__axis, c-bivariate-legend__axis--x, c-bivariate-legend__axis--y, c-bivariate-legend__cell, c-bivariate-legend__live, c-bivariate-legend__matrix. Parts: legend, matrix. Slots: (default).",
           "attributes": [],
           "js": {
             "properties": [],
@@ -1241,6 +1241,14 @@
               "description": "Attribute for c-chart."
             },
             {
+              "name": "brownout",
+              "description": "Attribute for c-chart."
+            },
+            {
+              "name": "brownout-level",
+              "description": "Attribute for c-chart."
+            },
+            {
               "name": "brush",
               "description": "Boolean attribute for c-chart."
             },
@@ -1278,6 +1286,14 @@
             },
             {
               "name": "error",
+              "description": "Attribute for c-chart."
+            },
+            {
+              "name": "label",
+              "description": "Attribute for c-chart."
+            },
+            {
+              "name": "legend",
               "description": "Attribute for c-chart."
             },
             {
@@ -1780,7 +1796,7 @@
         },
         {
           "name": "contour-command-palette",
-          "description": "Contour component `c-command-palette` (complete-widget). Elements: c-command-palette__empty, c-command-palette__group, c-command-palette__item, c-command-palette__list, c-command-palette__search.",
+          "description": "Contour component `c-command-palette` (complete-widget). Elements: c-command-palette__empty, c-command-palette__group, c-command-palette__item, c-command-palette__list.",
           "attributes": [
             {
               "name": "items",
@@ -2278,6 +2294,10 @@
             },
             {
               "name": "rows",
+              "description": "Attribute for c-data-grid."
+            },
+            {
+              "name": "selected",
               "description": "Attribute for c-data-grid."
             },
             {
@@ -3512,11 +3532,19 @@
           "description": "Contour component `c-flow-map` (complete-widget). Elements: c-flow-map__empty, c-flow-map__error, c-flow-map__flow, c-flow-map__label, c-flow-map__loading, c-flow-map__node, c-flow-map__node--source, c-flow-map__node--target, c-flow-map__tooltip. Parts: flow-map. Slots: (default).",
           "attributes": [
             {
+              "name": "edges",
+              "description": "Attribute for c-flow-map."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-flow-map."
             },
             {
               "name": "error",
+              "description": "Attribute for c-flow-map."
+            },
+            {
+              "name": "flows",
               "description": "Attribute for c-flow-map."
             },
             {
@@ -3817,6 +3845,14 @@
           "name": "contour-heatmap",
           "description": "Contour component `c-heatmap` (complete-widget). Elements: c-heatmap__cell, c-heatmap__legend, c-heatmap__legend-bar, c-heatmap__tooltip. Parts: heatmap. Slots: (default).",
           "attributes": [
+            {
+              "name": "brownout",
+              "description": "Attribute for c-heatmap."
+            },
+            {
+              "name": "brownout-level",
+              "description": "Attribute for c-heatmap."
+            },
             {
               "name": "cells",
               "description": "Attribute for c-heatmap."
@@ -4578,6 +4614,14 @@
               "description": "Attribute for c-legend."
             },
             {
+              "name": "brownout",
+              "description": "Attribute for c-legend."
+            },
+            {
+              "name": "brownout-level",
+              "description": "Attribute for c-legend."
+            },
+            {
               "name": "caption",
               "description": "Attribute for c-legend."
             },
@@ -5333,7 +5377,7 @@
         },
         {
           "name": "contour-pagination",
-          "description": "Contour component `c-pagination` (complete-widget). Elements: c-pagination__empty, c-pagination__error, c-pagination__link, c-pagination__loading, c-pagination__next, c-pagination__prev. Parts: pagination. Slots: (default).",
+          "description": "Contour component `c-pagination` (complete-widget). Elements: c-pagination__ellipsis, c-pagination__empty, c-pagination__error, c-pagination__link, c-pagination__loading, c-pagination__next, c-pagination__prev. Parts: pagination. Slots: (default).",
           "attributes": [
             {
               "name": "current",
@@ -6338,6 +6382,10 @@
             {
               "name": "value",
               "description": "Attribute for c-scale-bar."
+            },
+            {
+              "name": "zoom",
+              "description": "Attribute for c-scale-bar."
             }
           ],
           "js": {
@@ -6350,7 +6398,7 @@
         },
         {
           "name": "contour-scheme-toggle",
-          "description": "Contour component `c-scheme-toggle` (complete-widget). Elements: c-scheme-toggle__icons, c-scheme-toggle__moon, c-scheme-toggle__sun. Parts: scheme-toggle. Slots: (default).",
+          "description": "Contour component `c-scheme-toggle` (complete-widget). Elements: c-scheme-toggle__glyph, c-scheme-toggle__icons, c-scheme-toggle__moon, c-scheme-toggle__sun. Parts: scheme-toggle. Slots: (default).",
           "attributes": [
             {
               "name": "collapsed",
@@ -9393,8 +9441,16 @@
         },
         {
           "name": "contour-streaming-chart",
-          "description": "Contour component `c-streaming-chart` (complete-widget). Elements: c-streaming-chart__empty, c-streaming-chart__error, c-streaming-chart__line, c-streaming-chart__live-dot, c-streaming-chart__loading. Parts: streaming-chart. Slots: (default).",
+          "description": "Contour component `c-streaming-chart` (complete-widget). Elements: c-streaming-chart__empty, c-streaming-chart__error, c-streaming-chart__line, c-streaming-chart__live-dot, c-streaming-chart__loading, c-streaming-chart__pause. Parts: streaming-chart. Slots: (default).",
           "attributes": [
+            {
+              "name": "brownout",
+              "description": "Attribute for c-streaming-chart."
+            },
+            {
+              "name": "brownout-level",
+              "description": "Attribute for c-streaming-chart."
+            },
             {
               "name": "dot",
               "description": "Attribute for c-streaming-chart."
@@ -9445,6 +9501,10 @@
             },
             {
               "name": "timeout",
+              "description": "Attribute for c-streaming-chart."
+            },
+            {
+              "name": "values",
               "description": "Attribute for c-streaming-chart."
             }
           ],
@@ -9691,6 +9751,10 @@
             },
             {
               "name": "rows",
+              "description": "Attribute for c-table."
+            },
+            {
+              "name": "selected",
               "description": "Attribute for c-table."
             },
             {
@@ -10105,6 +10169,14 @@
           "attributes": [
             {
               "name": "annotations",
+              "description": "Attribute for c-time-series."
+            },
+            {
+              "name": "brownout",
+              "description": "Attribute for c-time-series."
+            },
+            {
+              "name": "brownout-level",
               "description": "Attribute for c-time-series."
             },
             {
