@@ -761,13 +761,12 @@ means obvious.
                       </div>
                     </details></div>
           </div>
+          <div class="c-cluster">
+            <span class="label">Start here</span>
+            <a class="c-btn c-btn--sm" href="#install">Install</a>
+            <a class="c-btn c-btn--ghost c-btn--sm" href="templates/dashboard.html">Dashboard template</a>
+          </div>
         </section>
-
-        <div class="c-cluster">
-          <span class="label">Start here</span>
-          <a class="c-btn c-btn--sm" href="#install">Install</a>
-          <a class="c-btn c-btn--ghost c-btn--sm" href="templates/dashboard.html">Dashboard template</a>
-        </div>
 
         <div class="ridgeline" aria-hidden="true">
           <svg viewbox="0 0 1200 56" preserveaspectratio="none" aria-hidden="true">
@@ -9748,29 +9747,18 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                       </div>
                     </details></div>
           </div>
-        </section>
-
-
-
-
-
-
-
-
-
-
 
           <!-- Numbered code + route matching (CDS-075) -->
-          <div class="grid grid--2" style="margin-block-start: var(--space-cluster); align-items: start">
-            <div>
-              <h3 class="ds-panel__title">Line numbers</h3>
-              <p class="muted" style="font-size: var(--type-sm); margin-block: 0.35rem 1rem">
-                <code>numbered</code> splits the source into <code>.c-code__line</code> rows, each
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Line numbers</span>
+              <span class="ds-spec__token">.c-code--numbered</span>
+            </div>
+            <p class="ds-spec__desc"><code>numbered</code> splits the source into <code>.c-code__line</code> rows, each
                 carrying an <code>aria-hidden</code> <code>.c-code__line-number</code>. A screen
                 reader reads the code and not the ruler, a drag leaves the numbers behind, and the
-                copy action writes the code alone.
-              </p>
-              <div class="ds-example" data-generated="wrap"><div class="c-code c-code--numbered" data-snippet>
+                copy action writes the code alone.</p>
+            <div class="ds-example" data-generated="wrap"><div class="c-code c-code--numbered" data-snippet>
                 <div class="c-code__head">
                   <span class="c-code__title">Install</span>
                   <button class="c-btn c-btn--ghost c-btn--sm c-code__copy" type="button" data-copy="#ds-code-numbered" aria-label="Copy code">
@@ -9778,8 +9766,8 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                     Copy
                   </button>
                 </div>
-                <pre><code><span class="c-code__line"><span class="c-code__line-number" aria-hidden="true">1</span>npm install contour-ds</span><span class="c-code__line"><span class="c-code__line-number" aria-hidden="true">2</span>pnpm add contour-ds</span><span class="c-code__line"><span class="c-code__line-number" aria-hidden="true">3</span>yarn add contour-ds</span></code></pre>
-              </div><details class="ds-code" data-generated="code">
+                <pre id="ds-code-numbered"><code><span class="c-code__line"><span class="c-code__line-number" aria-hidden="true">1</span>npm install contour-ds</span><span class="c-code__line"><span class="c-code__line-number" aria-hidden="true">2</span>pnpm add contour-ds</span><span class="c-code__line"><span class="c-code__line-number" aria-hidden="true">3</span>yarn add contour-ds</span></code></pre>
+            </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -9801,18 +9789,22 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
       Copy
     &lt;/button&gt;
   &lt;/div&gt;
-  &lt;pre&gt;&lt;code&gt;&lt;span class="c-code__line"&gt;&lt;span class="c-code__line-number" aria-hidden="true"&gt;1&lt;/span&gt;npm install contour-ds&lt;/span&gt;&lt;span class="c-code__line"&gt;&lt;span class="c-code__line-number" aria-hidden="true"&gt;2&lt;/span&gt;pnpm add contour-ds&lt;/span&gt;&lt;span class="c-code__line"&gt;&lt;span class="c-code__line-number" aria-hidden="true"&gt;3&lt;/span&gt;yarn add contour-ds&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+  &lt;pre id="ds-code-numbered"&gt;&lt;code&gt;&lt;span class="c-code__line"&gt;&lt;span class="c-code__line-number" aria-hidden="true"&gt;1&lt;/span&gt;npm install contour-ds&lt;/span&gt;&lt;span class="c-code__line"&gt;&lt;span class="c-code__line-number" aria-hidden="true"&gt;2&lt;/span&gt;pnpm add contour-ds&lt;/span&gt;&lt;span class="c-code__line"&gt;&lt;span class="c-code__line-number" aria-hidden="true"&gt;3&lt;/span&gt;yarn add contour-ds&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;</code></pre>
                       </div>
                     </details></div>
-              <h3 class="ds-panel__title">Route matching</h3>
-              <p class="muted" style="font-size: var(--type-sm); margin-block: 0.35rem 1rem">
-                <code>current</code> takes a path or a bare hash; without it the component reads the
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Route matching</span>
+              <span class="ds-spec__token">contour-docs-nav</span>
+            </div>
+            <p class="ds-spec__desc"><code>current</code> takes a path or a bare hash; without it the component reads the
                 document location. The matching link carries <code>aria-current="page"</code> and no
                 other does, so a reader who cannot see the highlight still hears which page they are
-                on.
-              </p>
-              <div class="ds-example" data-generated="wrap"><contour-docs-nav data-snippet title="Documentation" current="#install" items="[{&quot;title&quot;:&quot;Getting started&quot;,&quot;links&quot;:[{&quot;label&quot;:&quot;Introduction&quot;,&quot;href&quot;:&quot;#introduction&quot;},{&quot;label&quot;:&quot;Installation&quot;,&quot;href&quot;:&quot;#install&quot;}]}]"></contour-docs-nav><details class="ds-code" data-generated="code">
+                on.</p>
+            <div class="ds-example" data-generated="wrap"><contour-docs-nav data-snippet title="Documentation" current="#install" items="[{&quot;title&quot;:&quot;Getting started&quot;,&quot;links&quot;:[{&quot;label&quot;:&quot;Introduction&quot;,&quot;href&quot;:&quot;#introduction&quot;},{&quot;label&quot;:&quot;Installation&quot;,&quot;href&quot;:&quot;#install&quot;}]}]"></contour-docs-nav><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -9827,10 +9819,8 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                         <pre class="ds-code__pre"><code id="ds-code-197">&lt;contour-docs-nav title="Documentation" current="#install" items="[{&amp;quot;title&amp;quot;:&amp;quot;Getting started&amp;quot;,&amp;quot;links&amp;quot;:[{&amp;quot;label&amp;quot;:&amp;quot;Introduction&amp;quot;,&amp;quot;href&amp;quot;:&amp;quot;#introduction&amp;quot;},{&amp;quot;label&amp;quot;:&amp;quot;Installation&amp;quot;,&amp;quot;href&amp;quot;:&amp;quot;#install&amp;quot;}]}]"&gt;&lt;/contour-docs-nav&gt;</code></pre>
                       </div>
                     </details></div>
-            </div>
           </div>
-
-
+        </section>
 
         <!-- ===================== 16 · LANDING ===================== -->
         <section class="section section--sunken" id="landing">
@@ -23489,16 +23479,25 @@ el.batch(() =&gt; {
 
 
          <!-- ===================== 24 · API REFERENCE ===================== -->
-         <section class="section" id="apireference">
-           <div class="container">
-             <header class="c-section-head">
-               <span class="ds-section-head__eyebrow">24</span>
-               <div>
-                 <h2 class="c-section-head__title">API reference.</h2>
-                 <p class="c-section-head__desc">Per-element reference generated from <code>contour.components.json</code>: host-set inputs, sheet-defaulted vars, variants, element count and token count.</p>
-               </div>
-             </header>
-             <div style="margin-block-start: var(--space-cluster)">
+        <section class="section" id="apireference">
+          <div class="c-section-head">
+            <div class="c-icon-badge c-icon-badge--data">
+              <svg aria-hidden="true"><use href="#i-terminal" /></svg>
+            </div>
+            <div>
+              <span class="label">Adoption · 24</span>
+              <h2 class="c-section-head__title">API reference</h2>
+              <p class="c-section-head__desc">
+                Per-element reference generated from <code>contour.components.json</code>: host-set
+                inputs, sheet-defaulted vars, variants, element count and token count.
+              </p>
+              <p class="c-section-head__desc">
+                The elements themselves are catalogued in
+                <a href="#webcomponents">Web components</a>; the blocks behind them in
+                <a href="#componentindex">Component index</a>.
+              </p>
+            </div>
+          </div>
 
 <!-- API-CARDS:GENERATED -->
           <div class="c-panel">
@@ -26462,21 +26461,17 @@ el.batch(() =&gt; {
             </div>
           </div>
 <!-- /API-CARDS:GENERATED -->
-
-             </div>
-           </div>
-         </section>
+        </section>
 
          <!-- ===================== 25 · MAP ENGINE ===================== -->
-         <section class="section section--sunken" id="mapengine">
-          <div class="container">
-            <div class="c-section-head">
-             <div class="c-icon-badge">
-               <svg aria-hidden="true"><use href="#i-pin" /></svg>
-             </div>
-             <div>
-               <span class="label">Integration · 24</span>
-               <h2 class="c-section-head__title">Map engine integration.</h2>
+        <section class="section section--sunken" id="mapengine">
+          <div class="c-section-head">
+            <div class="c-icon-badge">
+              <svg aria-hidden="true"><use href="#i-pin" /></svg>
+            </div>
+            <div>
+              <span class="label">Architecture · 25</span>
+              <h2 class="c-section-head__title">Map engine</h2>
                <p class="c-section-head__desc">
                  Contour ships the interface and deliberately stays out of the map engine's turf. It
                  never imports MapLibre, Mapbox or Leaflet, never renders GeoJSON, and never projects
@@ -26979,20 +26974,23 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
               </p>
             </div>
           </div>
+        </section>
+
+        <!-- ===================== 26 · COMPONENT INDEX ===================== -->
+        <section class="section" id="componentindex">
+          <div class="c-section-head">
+            <div class="c-icon-badge c-icon-badge--accent">
+              <svg aria-hidden="true"><use href="#i-grid" /></svg>
+            </div>
+            <div>
+              <span class="label">Adoption · 26</span>
+              <h2 class="c-section-head__title">Component index</h2>
+              <p class="c-section-head__desc">
+                Block specimens listed by selector, for the blocks whose family section does not
+                show them in context.
+              </p>
+            </div>
           </div>
-
-          </section>
-
-         <!-- ===================== 26 · COMPONENT INDEX ===================== -->
-         <section class="section" id="componentindex">
-           <div class="container">
-             <header class="c-section-head">
-               <span class="ds-section-head__eyebrow">26</span>
-               <div>
-                 <h2 class="c-section-head__title">Component index.</h2>
-                 <p class="c-section-head__desc">Coverage specimens for shipped blocks not yet shown in a family section.</p>
-               </div>
-             </header>
              <div class="ds-spec">
                <div class="ds-spec__head">
                  <span class="ds-spec__name">c-animation-controls</span>
@@ -27015,7 +27013,6 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                         <pre class="ds-code__pre"><code id="ds-code-581">&lt;contour-animation-controls playing speed="1x" progress="40" min="0" max="100" caption="Playhead" show-thumb show-thumb-caption&gt;&lt;/contour-animation-controls&gt;</code></pre>
                       </div>
                     </details></div></div>
-             </div>
              <div class="ds-spec">
                <div class="ds-spec__head">
                  <span class="ds-spec__name">c-annotation</span>
@@ -28259,8 +28256,8 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                         <pre class="ds-code__pre"><code id="ds-code-634">&lt;contour-split-map class="c-split-map" style="block-size: 8rem;"&gt;&lt;/contour-split-map&gt;</code></pre>
                       </div>
                     </details></div>
-         </div></section>
-      </main>
+
+
     </div>
 
 
@@ -28443,5 +28440,5 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
     </div>
   </div>
 
-  </body>
+  </section></main></div></body>
 </html>

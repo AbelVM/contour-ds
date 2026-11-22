@@ -591,6 +591,13 @@
     margin-block-start: 0;
   }
 
+  /* A call-to-action cluster that closes a section is guide furniture, not a
+     specimen, so it takes the section's rhythm from here rather than from an
+     inline margin on the cluster itself. */
+  .section > .c-cluster {
+    margin-block-start: var(--space-cluster);
+  }
+
   /* A header specimen is a header, but it must not stick to the viewport
      while the reader scrolls the page. The guide neutralises that here, so
      the specimen markup stays what a consumer copies. */
