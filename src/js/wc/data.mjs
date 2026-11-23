@@ -2493,7 +2493,11 @@ class ContourGauge extends ContourBase {
       const valueEl = this.ensure(".c-gauge__value", () => { const el = document.createElement("div"); el.className = "c-gauge__value"; el.setAttribute("part", "value"); return el; });
       valueEl.textContent = formatValue(String(num), this.getAttribute("format"), this.getAttribute("locale")) + (this.getAttribute("unit") ? " " + this.getAttribute("unit") : "");
       valueEl.setAttribute("role", "meter");
-      valueEl.setAttribute("aria-valuenow", String(num));
+      // R24-28: clamp aria-valuenow to [min, max] so a value outside the range
+      // (value=150 max=100) does not announce a now above valuemax — the needle
+      // was already clamped, the ARIA was not.
+      const ariaNow = Math.max(min, Math.min(max, num));
+      valueEl.setAttribute("aria-valuenow", String(ariaNow));
       valueEl.setAttribute("aria-valuemin", String(min));
       valueEl.setAttribute("aria-valuemax", String(max));
       if (heading) {
@@ -3115,7 +3119,10 @@ class ContourTimeSeries extends ContourBase {
           }).join(" ");
           const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
           path.setAttribute("class", "c-time-series__line");
-          path.setAttribute("data-series", String(si));
+          // R24-30: 1-based series index, matching the chart family and the
+          // [data-series="1..8"] dash rules. The old 0-based value left series
+          // 0 with no rule (solid) and shifted every other series by one.
+          path.setAttribute("data-series", String(si + 1));
           path.setAttribute("d", "M " + pts.replace(/ /g, " L "));
           path.style.stroke = color;
           path.style.fill = "none";
@@ -3127,7 +3134,7 @@ class ContourTimeSeries extends ContourBase {
             const y = 120 - ((v - min) / range) * 120;
             const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
             c.setAttribute("class", "c-time-series__point");
-            c.setAttribute("data-series", String(si));
+            c.setAttribute("data-series", String(si + 1));
             c.setAttribute("data-index", String(i));
             c.setAttribute("cx", x.toFixed(2));
             c.setAttribute("cy", y.toFixed(2));
@@ -3143,7 +3150,7 @@ class ContourTimeSeries extends ContourBase {
           values.forEach((v, i) => {
             const bar = document.createElement("div");
             bar.className = "c-time-series__bar";
-            bar.setAttribute("data-series", String(si));
+            bar.setAttribute("data-series", String(si + 1));
             bar.setAttribute("data-index", String(i));
             bar.style.blockSize = ((v / max) * 100) + "%";
             bar.style.background = safeColor(color);
@@ -3911,6 +3918,10 @@ class ContourLegend extends ContourBase {
       // aria-pressed, and the sheet's existing `.c-legend--interactive` rules
       // (hover, dim when pressed=false) apply.
       const selectable = this.hasAttribute("selectable");
+      // R24-32: the sheet's `.c-legend--interactive` rules (hover, dim when
+      // pressed=false) never applied because the host never carried the class.
+      if (selectable) this.classList.add("c-legend--interactive");
+      else this.classList.remove("c-legend--interactive");
       // Slotted content support: authored .c-legend__item children take
       // precedence over the JSON `items` attribute.
       const authoredLegendItems = Array.from(this.querySelectorAll(":scope > .c-legend__item"));
@@ -3951,7 +3962,11 @@ class ContourLegend extends ContourBase {
             item.setAttribute("tabindex", "-1");
             if (selectable) {
               item.setAttribute("role", "button");
-              item.setAttribute("aria-pressed", "true");
+              // R24-32: restore the pressed state from the host's set so a
+              // re-render (title/items change) does not reset every item to
+              // pressed=true. The set tracks UNPRESSED keys; empty = all pressed.
+              const unpressed = this._legendUnpressed && this._legendUnpressed.has(key);
+              item.setAttribute("aria-pressed", unpressed ? "false" : "true");
               item.dataset.key = key;
             } else {
               item.setAttribute("role", "listitem");
@@ -4219,6 +4234,11 @@ class ContourLegend extends ContourBase {
         if (!btn || !this.contains(btn)) return;
         const pressed = btn.getAttribute("aria-pressed") !== "true";
         btn.setAttribute("aria-pressed", String(pressed));
+        // R24-32: persist the pressed state on the host so a re-render restores
+        // it. The set tracks UNPRESSED keys (empty = all pressed by default).
+        this._legendUnpressed = this._legendUnpressed || new Set();
+        const toggleKey = btn.dataset.key || btn.textContent.trim();
+        if (toggleKey) { if (pressed) this._legendUnpressed.delete(toggleKey); else this._legendUnpressed.add(toggleKey); }
         const items = Array.from(this.querySelectorAll(".c-legend__item"));
         const index = items.indexOf(btn);
         // R25-15: the event's label is the BARE item label. Whole-item

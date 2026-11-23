@@ -67,7 +67,7 @@ export interface ContourGeocoderElement extends ContourElement{results?:S;src?:S
 export interface ContourHeatmapElement extends ContourDataElement{cells?:S;count?:S;legend?:S;}
 export interface ContourHexbinElement extends ContourDataElement{label?:S;cells?:S;}
 export interface ContourHoverCardElement extends ContourElement{content?:S;}
-export interface ContourInputFullElement extends ContourElement{disabled?:boolean;help?:S;}
+export interface ContourInputFullElement extends ContourFormElement{type?:S;error?:S;help?:S;label?:S;}
 export interface ContourInputGroupElement extends ContourElement{clearable?:boolean;submit?:boolean;disabled?:boolean;}
 export interface ContourInstrumentElement extends ContourDataElement{rows?:S;}
 export interface ContourIsochroneElement extends ContourDataElement{label?:S;center?:S;rings?:S;}
@@ -81,7 +81,7 @@ export interface ContourMapPopupElement extends ContourElement{content?:S;"clust
 export interface ContourMeasureElement extends ContourDataElement{label?:S;value?:S;point?:S;line?:S;}
 export interface ContourMenuElement extends ContourElement{src?:S;}
 export interface ContourMeterElement extends ContourElement{low?:S;high?:S;optimum?:S;src?:S;}
-export interface ContourMetricsFullElement extends ContourElement{src?:S;}
+export interface ContourMetricsFullElement extends ContourDataElement{items?:S;}
 export interface ContourMinimapElement extends ContourElement{src?:S;}
 export interface ContourNumberFieldElement extends ContourFormElement{label?:S;error?:S;help?:S;}
 export interface ContourPaginationElement extends ContourElement{src?:S;}
@@ -144,7 +144,7 @@ export interface ContourTooltipElement extends ContourElement{delay?:number;trig
 export interface ContourTourElement extends ContourElement{open?:boolean;persist?:boolean;}
 export interface ContourTreeElement extends ContourElement{src?:S;"item-height"?:S;}
 export interface ContourTreeGridElement extends ContourElement{expanded?:S;loading?:S;}
-export interface ContourVersionElement extends ContourFormElement{options?:S;}
+export interface ContourVersionControlElement extends ContourFormElement{options?:S;}
 export interface ContourVersionBannerFullElement extends ContourElement{link?:S;dismissible?:boolean;}
 export interface ContourVirtualListElement extends ContourElement{"item-height"?:S;orientation?:S;sticky?:boolean;}
 export interface ContourWidgetStateElement extends ContourElement{loading?:S;retry?:S;src?:S;}
@@ -198,7 +198,7 @@ declare global { interface HTMLElementTagNameMap {
   "contour-command-palette":ContourCommandPaletteElement;
   "contour-compare":ContourCompareElement;
   "contour-comparison":ContourElement;
-  "contour-compass":ContourElement;
+  "contour-compass":ContourCompassFullElement;
   "contour-container":ContourElement;
   "contour-context-menu":ContourContextMenuElement;
   "contour-contour-plot":ContourContourPlotElement;
@@ -260,15 +260,15 @@ declare global { interface HTMLElementTagNameMap {
   "contour-hover-card":ContourHoverCardElement;
   "contour-icon":ContourElement;
   "contour-icon-badge":ContourElement;
-  "contour-input":ContourElement;
+  "contour-input":ContourInputFullElement;
   "contour-input-group":ContourInputGroupElement;
   "contour-install":ContourElement;
   "contour-instrument":ContourInstrumentElement;
   "contour-isochrone":ContourIsochroneElement;
   "contour-kbd":ContourElement;
   "contour-kpi":ContourKpiElement;
-  "contour-landing-features":ContourElement;
-  "contour-landing-hero":ContourElement;
+  "contour-landing-features":ContourLandingFeaturesFullElement;
+  "contour-landing-hero":ContourLandingHeroFullElement;
   "contour-layer-panel":ContourLayerPanelElement;
   "contour-layer-switch":ContourLayerSwitchElement;
   "contour-legend":ContourLegendElement;
@@ -286,7 +286,7 @@ declare global { interface HTMLElementTagNameMap {
   "contour-measure":ContourMeasureElement;
   "contour-menu":ContourMenuElement;
   "contour-meter":ContourMeterElement;
-  "contour-metrics":ContourElement;
+  "contour-metrics":ContourMetricsFullElement;
   "contour-minimap":ContourMinimapElement;
   "contour-notification-center":ContourElement;
   "contour-number-field":ContourNumberFieldElement;
@@ -298,8 +298,8 @@ declare global { interface HTMLElementTagNameMap {
   "contour-pivot":ContourPivotElement;
   "contour-plate":ContourElement;
   "contour-popover":ContourPopoverElement;
-  "contour-pressable":ContourElement;
-  "contour-price":ContourElement;
+  "contour-pressable":ContourPressableFullElement;
+  "contour-price":ContourPriceFullElement;
   "contour-pricing":ContourElement;
   "contour-progress":ContourProgressElement;
   "contour-prose":ContourElement;
@@ -313,14 +313,14 @@ declare global { interface HTMLElementTagNameMap {
   "contour-range-scale":ContourElement;
   "contour-rating":ContourRatingElement;
   "contour-readout":ContourReadoutElement;
-  "contour-recipe":ContourElement;
+  "contour-recipe":ContourRecipeFullElement;
   "contour-reserved":ContourElement;
   "contour-resizable":ContourElement;
   "contour-resize-handle":ContourElement;
   "contour-resize-observer":ContourResizeObserverElement;
   "contour-responsive-content":ContourResponsiveContentElement;
   "contour-row":ContourElement;
-  "contour-row-action":ContourElement;
+  "contour-row-action":ContourRowActionFullElement;
   "contour-saved-view":ContourSavedViewElement;
   "contour-scale-bar":ContourScaleBarElement;
   "contour-scheme-toggle":ContourElement;
@@ -337,7 +337,7 @@ declare global { interface HTMLElementTagNameMap {
   "contour-shortcut-overlay":ContourElement;
   "contour-shortcut-panel":ContourElement;
   "contour-shortcut-row":ContourElement;
-  "contour-showcase":ContourElement;
+  "contour-showcase":ContourShowcaseFullElement;
   "contour-side-sheet":ContourSideSheetElement;
   "contour-sidebar":ContourSidebarElement;
   "contour-skeleton":ContourSkeletonElement;
@@ -367,7 +367,7 @@ declare global { interface HTMLElementTagNameMap {
   "contour-tabs":ContourTabsElement;
   "contour-tag":ContourElement;
   "contour-tags-input":ContourTagsInputElement;
-  "contour-testimonial":ContourElement;
+  "contour-testimonial":ContourTestimonialFullElement;
   "contour-textarea":ContourTextareaElement;
   "contour-theme-scope":ContourElement;
   "contour-threshold":ContourThresholdElement;
@@ -378,14 +378,14 @@ declare global { interface HTMLElementTagNameMap {
   "contour-timeline":ContourTimelineElement;
   "contour-toast":ContourToastElement;
   "contour-toast-host":ContourElement;
-  "contour-toc":ContourElement;
+  "contour-toc":ContourTocFullElement;
   "contour-toolbar":ContourToolbarElement;
   "contour-tooltip":ContourTooltipElement;
   "contour-tour":ContourTourElement;
   "contour-tree":ContourTreeElement;
   "contour-tree-grid":ContourTreeGridElement;
-  "contour-version":ContourVersionElement;
-  "contour-version-banner":ContourElement;
+  "contour-version":ContourVersionControlElement;
+  "contour-version-banner":ContourVersionBannerFullElement;
   "contour-virtual-list":ContourVirtualListElement;
   "contour-widget-state":ContourWidgetStateElement;
   "contour-shadow-accordion":ContourElement;

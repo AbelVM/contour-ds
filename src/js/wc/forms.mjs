@@ -1163,7 +1163,7 @@ class ContourSelect extends ContourBase {
  * Version: a `<select>` of version options from a JSON `options` attribute,
  * with `selected` support per option. Form associated; emits `contour:change`.
  */
-class ContourVersion extends ContourBase {
+class ContourVersionControl extends ContourBase {
     static get observed() { return ["options", "value", "name"]; }
     static get formAssociated() { return true; }
     static get properties() { return { options: { attribute: "options" }, value: { attribute: "value" }, name: { attribute: "name" } }; }
@@ -1232,7 +1232,7 @@ class ContourVersion extends ContourBase {
       }
     }
   }
-  define("contour-version", ContourVersion);
+  define("contour-version", ContourVersionControl);
 /**
  * Textarea: a `<textarea>` wrapper with placeholder, required, disabled, error
  * and help states. Form associated; emits `contour:input` / `contour:change`.

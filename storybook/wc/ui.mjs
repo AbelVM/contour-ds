@@ -448,6 +448,13 @@ class ContourProgress extends ContourBase {
     render() {
       this.classList.add("c-progress");
       const value = this.getAttribute("value");
+      // min/max are read up front so the percentage can be normalised against
+      // them (R24-56): value=75 min=50 max=100 is 50%, not 75%.
+      const min = this.getAttribute("min");
+      const max = this.getAttribute("max");
+      const minV = min !== null ? Number(min) : 0;
+      const maxV = max !== null ? Number(max) : 100;
+      const rangeV = (maxV - minV) || 1;
       // The normalised percentage is read by the ARIA block below, which runs
       // after this branch. Declaring it inside the `else` made `String(pct)` a
       // ReferenceError: the bar built its node, set its role, and then died
@@ -456,32 +463,37 @@ class ContourProgress extends ContourBase {
       if (value === null) {
         // Indeterminate bar: no fill, no value announced.
         this.style.removeProperty("--progress");
+        this.classList.add("c-progress--indeterminate");
         if (this.getAttribute("aria-valuenow") === this._progressAriaValue) {
           this.removeAttribute("aria-valuenow");
         }
         this._progressAriaValue = null;
       } else {
+        this.classList.remove("c-progress--indeterminate");
         const num = Number(value);
         // Accept both 0-1 (fraction) and 0-100 (percentage). A value <= 1
         // without a decimal point is treated as a percentage (e.g. "50" → 50%).
         // A value <= 1 with a decimal point is treated as a fraction (e.g. "0.5" → 50%).
-        const pct = Number.isFinite(num) ? (num <= 1 && value.includes(".") ? num * 100 : num) : 0;
-        const pctStr = Math.max(0, Math.min(100, pct)) + "%";
-        this.style.setProperty("--progress", pctStr);
+        // Otherwise the value is normalised against min/max.
+        let pct;
+        if (!Number.isFinite(num)) pct = 0;
+        else if (num <= 1 && value.includes(".")) pct = num * 100;
+        else pct = ((num - minV) / rangeV) * 100;
+        pct = Math.max(0, Math.min(100, pct));
+        this.style.setProperty("--progress", pct + "%");
+        // aria-valuenow is in the control's own units (min..max), not the
+        // percentage, so it must be the clamped raw value.
+        const ariaNow = Number.isFinite(num) ? Math.max(minV, Math.min(maxV, num)) : minV;
         const prevVal = this._progressAriaValue;
         if (!this.hasAttribute("aria-valuenow") || this.getAttribute("aria-valuenow") === prevVal) {
-          this.setAttribute("aria-valuenow", String(pct));
-          this._progressAriaValue = String(pct);
+          this.setAttribute("aria-valuenow", String(ariaNow));
+          this._progressAriaValue = String(ariaNow);
         }
       }
       this.ensure(".c-progress__bar", () => { const el = document.createElement("span"); el.className = "c-progress__bar"; return el; });
        if (!this.hasAttribute("role")) this.setAttribute("role", "progressbar");
        const label = this.getAttribute("label");
        if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", label || "Progress");
-      const min = this.getAttribute("min");
-      const max = this.getAttribute("max");
-      const minV = min !== null ? Number(min) : 0;
-      const maxV = max !== null ? Number(max) : 100;
       if (min !== null) this.setAttribute("aria-valuemin", min);
       else if (!this.hasAttribute("aria-valuemin")) this.setAttribute("aria-valuemin", "0");
       if (max !== null) this.setAttribute("aria-valuemax", max);
@@ -3125,6 +3137,11 @@ class ContourFileUpload extends ContourBase {
       const dz = this.ensure(".c-file-upload__dropzone", () => { const el = document.createElement("div"); el.className = "c-file-upload__dropzone"; el.setAttribute("role", "button"); el.tabIndex = 0; return el; });
       dz.textContent = label;
       const input = this.ensure(".c-file-upload__input", () => { const el = document.createElement("input"); el.className = "c-file-upload__input"; el.type = "file"; el.hidden = true; return el; });
+      // R24-116: the file input carries the selected FileList, which markup does
+      // not. Keep the node alive across re-renders so a progress/label change
+      // does not rebuild it empty — the old behaviour dropped the selection
+      // (files 1→0) and submitted an empty FormData.
+      this.keepNode(input);
       input.accept = this.getAttribute("accept") || "";
       input.multiple = this.hasAttribute("multiple");
       const p = this.getAttribute("progress");
@@ -3148,6 +3165,16 @@ class ContourFileUpload extends ContourBase {
       const dz = () => this.querySelector(".c-file-upload__dropzone");
       const input = () => this.querySelector(".c-file-upload__input");
       const activate = () => { const i = input(); if (i) i.click(); };
+      // R24-116: `input.files` is a FileList, not an Array — assigning a plain
+      // array throws a TypeError (swallowed by the old try/catch), so the drop
+      // never reached the input. Build a real FileList via DataTransfer.
+      const assignFiles = (i, files) => {
+        try {
+          const dt = new DataTransfer();
+          Array.from(files || []).forEach((f) => dt.items.add(f));
+          i.files = dt.files;
+        } catch (err) { /* unsupported: leave the native picker as the source */ }
+      };
       this.addEventListener("click", (e) => { const d = dz(); if (e.target === d || (d && d.contains(e.target))) { activate(); } });
       this.addEventListener("keydown", (e) => { const d = dz(); if ((e.target === d || (d && d.contains(e.target))) && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); activate(); } });
       const renderPreview = (files) => {
@@ -3199,13 +3226,13 @@ class ContourFileUpload extends ContourBase {
               });
             });
             if (valid.length === 0) return;
-            try { i.files = valid; } catch (err) {}
+            assignFiles(i, valid);
             renderPreview(valid);
             // R24-116: sync form value on drop.
             this._syncFormValue();
             this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { files: valid } }));
           } else {
-            try { i.files = e.dataTransfer.files; } catch (err) {}
+            assignFiles(i, e.dataTransfer.files);
             renderPreview(e.dataTransfer.files);
             this._syncFormValue();
             this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { files: e.dataTransfer.files } }));

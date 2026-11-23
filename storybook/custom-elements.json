@@ -6225,7 +6225,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourCompassFullElement",
           "tagName": "contour-compass",
           "customElement": true,
           "description": "Contour component c-compass (complete-widget).",
@@ -12888,7 +12888,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourInputFullElement",
           "tagName": "contour-input",
           "customElement": true,
           "description": "Contour component c-input (complete-widget).",
@@ -14129,7 +14129,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourLandingFeaturesFullElement",
           "tagName": "contour-landing-features",
           "customElement": true,
           "description": "Contour component c-landing-features (complete-widget).",
@@ -14331,7 +14331,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourLandingHeroFullElement",
           "tagName": "contour-landing-hero",
           "customElement": true,
           "description": "Contour component c-landing-hero (complete-widget).",
@@ -16777,7 +16777,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourMetricsFullElement",
           "tagName": "contour-metrics",
           "customElement": true,
           "description": "Contour component c-metrics (complete-widget).",
@@ -18227,7 +18227,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourPressableFullElement",
           "tagName": "contour-pressable",
           "customElement": true,
           "description": "Contour component c-pressable (complete-widget).",
@@ -18279,7 +18279,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourPriceFullElement",
           "tagName": "contour-price",
           "customElement": true,
           "description": "Contour component c-price (complete-widget).",
@@ -19724,7 +19724,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourRecipeFullElement",
           "tagName": "contour-recipe",
           "customElement": true,
           "description": "Contour component c-recipe (complete-widget).",
@@ -20077,7 +20077,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourRowActionFullElement",
           "tagName": "contour-row-action",
           "customElement": true,
           "description": "Contour component c-row-action (complete-widget).",
@@ -22566,7 +22566,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourShowcaseFullElement",
           "tagName": "contour-showcase",
           "customElement": true,
           "description": "Contour component c-showcase (complete-widget).",
@@ -26432,7 +26432,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourTestimonialFullElement",
           "tagName": "contour-testimonial",
           "customElement": true,
           "description": "Contour component c-testimonial (complete-widget).",
@@ -27994,7 +27994,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourTocFullElement",
           "tagName": "contour-toc",
           "customElement": true,
           "description": "Contour component c-toc (complete-widget).",
@@ -28803,7 +28803,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourVersionElement",
+          "name": "ContourVersionControlElement",
           "tagName": "contour-version",
           "customElement": true,
           "description": "Contour component c-version (complete-widget).",
@@ -28870,7 +28870,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourVersionBannerFullElement",
           "tagName": "contour-version-banner",
           "customElement": true,
           "description": "Contour component c-version-banner (complete-widget).",
@@ -29606,7 +29606,7 @@
           "kind": "custom-element-definition",
           "name": "contour-compass",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourCompassFullElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30102,7 +30102,7 @@
           "kind": "custom-element-definition",
           "name": "contour-input",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourInputFullElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30158,7 +30158,7 @@
           "kind": "custom-element-definition",
           "name": "contour-landing-features",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourLandingFeaturesFullElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30166,7 +30166,7 @@
           "kind": "custom-element-definition",
           "name": "contour-landing-hero",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourLandingHeroFullElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30310,7 +30310,7 @@
           "kind": "custom-element-definition",
           "name": "contour-metrics",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourMetricsFullElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30406,7 +30406,7 @@
           "kind": "custom-element-definition",
           "name": "contour-pressable",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourPressableFullElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30414,7 +30414,7 @@
           "kind": "custom-element-definition",
           "name": "contour-price",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourPriceFullElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30526,7 +30526,7 @@
           "kind": "custom-element-definition",
           "name": "contour-recipe",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourRecipeFullElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30582,7 +30582,7 @@
           "kind": "custom-element-definition",
           "name": "contour-row-action",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourRowActionFullElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -32086,7 +32086,7 @@
           "kind": "custom-element-definition",
           "name": "contour-showcase",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourShowcaseFullElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -32326,7 +32326,7 @@
           "kind": "custom-element-definition",
           "name": "contour-testimonial",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourTestimonialFullElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -32414,7 +32414,7 @@
           "kind": "custom-element-definition",
           "name": "contour-toc",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourTocFullElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -32462,7 +32462,7 @@
           "kind": "custom-element-definition",
           "name": "contour-version",
           "declaration": {
-            "name": "ContourVersionElement",
+            "name": "ContourVersionControlElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -32470,7 +32470,7 @@
           "kind": "custom-element-definition",
           "name": "contour-version-banner",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourVersionBannerFullElement",
             "module": "dist/contour-wc.esm.js"
           }
         },

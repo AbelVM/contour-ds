@@ -721,7 +721,14 @@
             this[key] = false;
           }
         }
-        this._runEnhance();
+        // R24-01 residue (INF-5/6): re-render on reconnect, not just re-enhance.
+        // disconnectedCallback cleared _remoteStatus/_remoteSrc, so a readout
+        // detached mid-fetch re-fetches instead of painting "Loading…" forever;
+        // render() also reads the current attributes, so a change made while
+        // the host was detached is reconciled. attributeChangedCallback runs the
+        // full render wrapper (snapshot, rebuild, form-value restore) and ends
+        // with _runEnhance(), so the reset _wired* guards are re-armed once.
+        this.attributeChangedCallback("__contour_reconnect__", null, "");
         return;
       }
       this._installProperties();
@@ -1315,6 +1322,11 @@
     // takes the saved value. The dirty mark is re-applied to the rebuilt
     // control so the NEXT re-render preserves it too.
     _restoreControlValue(el, saved) {
+      // R24-116: a file input's `.value` is read-only — assigning it throws an
+      // InvalidStateError (the value is a synthetic "C:\fakepath\name" the user
+      // cannot set). Its selection lives in `.files`, which the component keeps
+      // alive via keepNode(); never try to restore a value onto it.
+      if (el.type === "file") return;
       if (saved.dirty && saved.attrAtDirty === this.getAttribute("value")) {
         if (saved.selected && el.tagName === "SELECT" && el.multiple) {
           const wanted = new Set(saved.selected);
@@ -2780,6 +2792,25 @@ export function wireTree(host) {
   const rove = (keep) => {
     wcAll(host, ".c-tree__toggle, .c-tree__leaf").forEach((el) => el.setAttribute("tabindex", el === keep ? "0" : "-1"));
   };
+  // R24-17: virtual trees render from host._expanded (a Set of paths), so a
+  // keyboard toggle must update the model BEFORE the window re-renders —
+  // otherwise _renderWindow flattens the stale (collapsed) set and the
+  // children never paint. Re-creates the toggle for the same path and restores
+  // focus after the rebuild (the old node is discarded by innerHTML="").
+  const virtualToggle = (toggle, open) => {
+    const nodeEl = toggle.closest(".c-tree__node");
+    const path = nodeEl && nodeEl.dataset ? nodeEl.dataset.path : null;
+    if (path && host._expanded) { if (open) host._expanded.add(path); else host._expanded.delete(path); }
+    const s = host._treeRoot;
+    if (s) {
+      host._treeScrollTop = s.scrollTop || 0;
+      host._renderWindow(s, host._treeScrollTop);
+      try { s.scrollTop = host._treeScrollTop; } catch (err) {}
+      const again = path ? s.querySelector('.c-tree__node[data-path="' + path + '"] > .c-tree__row > .c-tree__toggle') : null;
+      if (again) { again.focus(); rove(again); }
+    }
+    if (host._persistExpanded) host._persistExpanded();
+  };
   wcListen(host, "click", (e) => {
     // Virtual trees are handled by ContourTree's own click handler in
     // navigation.mjs, which re-renders the window. Non-virtual trees are
@@ -2806,7 +2837,15 @@ export function wireTree(host) {
     const items = stopsOf();
     const idx = items.indexOf(toggle);
     if (e.key === "Enter" || e.key === " ") {
-      if (branchOf(toggle)) { e.preventDefault(); toggleNode(toggle); }
+      const branch = branchOf(toggle);
+      if (!branch) return;
+      e.preventDefault();
+      if (host.hasAttribute("virtual")) {
+        // Virtual trees own their model + re-render; drive it directly.
+        virtualToggle(branch, branch.getAttribute("aria-expanded") !== "true");
+      } else {
+        toggleNode(branch);
+      }
       return;
     }
     // Right opens a branch, Left closes it — the pair a tree reader expects, and
@@ -2816,14 +2855,11 @@ export function wireTree(host) {
       const closed = branch && branch.getAttribute("aria-expanded") === "false";
       e.preventDefault();
       if (closed) {
-        toggleNode(branch);
-        rove(toggle);
-        // R24-17: re-render the virtual window after keyboard expand so the
-        // newly-visible children are painted.
-        if (host.hasAttribute("virtual") && host._treeRoot) {
-          host._treeScrollTop = host._treeRoot.scrollTop || 0;
-          host._renderWindow(host._treeRoot, host._treeScrollTop);
-          try { host._treeRoot.scrollTop = host._treeScrollTop; } catch (err) {}
+        if (host.hasAttribute("virtual")) {
+          virtualToggle(branch, true);
+        } else {
+          toggleNode(branch);
+          rove(toggle);
         }
       }
       else { const next = items[idx + 1]; if (next) { next.focus(); rove(next); } }
@@ -2833,8 +2869,12 @@ export function wireTree(host) {
       const branch = branchOf(toggle);
       if (branch && branch.getAttribute("aria-expanded") === "true") {
         e.preventDefault();
-        toggleNode(branch);
-        rove(toggle);
+        if (host.hasAttribute("virtual")) {
+          virtualToggle(branch, false);
+        } else {
+          toggleNode(branch);
+          rove(toggle);
+        }
       } else {
         const parent = toggle.closest(".c-tree__children");
         const owner = parent ? parent.closest(".c-tree__node") : null;
@@ -6843,7 +6883,11 @@ class ContourGauge extends ContourBase {
       const valueEl = this.ensure(".c-gauge__value", () => { const el = document.createElement("div"); el.className = "c-gauge__value"; el.setAttribute("part", "value"); return el; });
       valueEl.textContent = formatValue(String(num), this.getAttribute("format"), this.getAttribute("locale")) + (this.getAttribute("unit") ? " " + this.getAttribute("unit") : "");
       valueEl.setAttribute("role", "meter");
-      valueEl.setAttribute("aria-valuenow", String(num));
+      // R24-28: clamp aria-valuenow to [min, max] so a value outside the range
+      // (value=150 max=100) does not announce a now above valuemax — the needle
+      // was already clamped, the ARIA was not.
+      const ariaNow = Math.max(min, Math.min(max, num));
+      valueEl.setAttribute("aria-valuenow", String(ariaNow));
       valueEl.setAttribute("aria-valuemin", String(min));
       valueEl.setAttribute("aria-valuemax", String(max));
       if (heading) {
@@ -7465,7 +7509,10 @@ class ContourTimeSeries extends ContourBase {
           }).join(" ");
           const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
           path.setAttribute("class", "c-time-series__line");
-          path.setAttribute("data-series", String(si));
+          // R24-30: 1-based series index, matching the chart family and the
+          // [data-series="1..8"] dash rules. The old 0-based value left series
+          // 0 with no rule (solid) and shifted every other series by one.
+          path.setAttribute("data-series", String(si + 1));
           path.setAttribute("d", "M " + pts.replace(/ /g, " L "));
           path.style.stroke = color;
           path.style.fill = "none";
@@ -7477,7 +7524,7 @@ class ContourTimeSeries extends ContourBase {
             const y = 120 - ((v - min) / range) * 120;
             const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
             c.setAttribute("class", "c-time-series__point");
-            c.setAttribute("data-series", String(si));
+            c.setAttribute("data-series", String(si + 1));
             c.setAttribute("data-index", String(i));
             c.setAttribute("cx", x.toFixed(2));
             c.setAttribute("cy", y.toFixed(2));
@@ -7493,7 +7540,7 @@ class ContourTimeSeries extends ContourBase {
           values.forEach((v, i) => {
             const bar = document.createElement("div");
             bar.className = "c-time-series__bar";
-            bar.setAttribute("data-series", String(si));
+            bar.setAttribute("data-series", String(si + 1));
             bar.setAttribute("data-index", String(i));
             bar.style.blockSize = ((v / max) * 100) + "%";
             bar.style.background = safeColor(color);
@@ -8261,6 +8308,10 @@ class ContourLegend extends ContourBase {
       // aria-pressed, and the sheet's existing `.c-legend--interactive` rules
       // (hover, dim when pressed=false) apply.
       const selectable = this.hasAttribute("selectable");
+      // R24-32: the sheet's `.c-legend--interactive` rules (hover, dim when
+      // pressed=false) never applied because the host never carried the class.
+      if (selectable) this.classList.add("c-legend--interactive");
+      else this.classList.remove("c-legend--interactive");
       // Slotted content support: authored .c-legend__item children take
       // precedence over the JSON `items` attribute.
       const authoredLegendItems = Array.from(this.querySelectorAll(":scope > .c-legend__item"));
@@ -8301,7 +8352,11 @@ class ContourLegend extends ContourBase {
             item.setAttribute("tabindex", "-1");
             if (selectable) {
               item.setAttribute("role", "button");
-              item.setAttribute("aria-pressed", "true");
+              // R24-32: restore the pressed state from the host's set so a
+              // re-render (title/items change) does not reset every item to
+              // pressed=true. The set tracks UNPRESSED keys; empty = all pressed.
+              const unpressed = this._legendUnpressed && this._legendUnpressed.has(key);
+              item.setAttribute("aria-pressed", unpressed ? "false" : "true");
               item.dataset.key = key;
             } else {
               item.setAttribute("role", "listitem");
@@ -8569,6 +8624,11 @@ class ContourLegend extends ContourBase {
         if (!btn || !this.contains(btn)) return;
         const pressed = btn.getAttribute("aria-pressed") !== "true";
         btn.setAttribute("aria-pressed", String(pressed));
+        // R24-32: persist the pressed state on the host so a re-render restores
+        // it. The set tracks UNPRESSED keys (empty = all pressed by default).
+        this._legendUnpressed = this._legendUnpressed || new Set();
+        const toggleKey = btn.dataset.key || btn.textContent.trim();
+        if (toggleKey) { if (pressed) this._legendUnpressed.delete(toggleKey); else this._legendUnpressed.add(toggleKey); }
         const items = Array.from(this.querySelectorAll(".c-legend__item"));
         const index = items.indexOf(btn);
         // R25-15: the event's label is the BARE item label. Whole-item

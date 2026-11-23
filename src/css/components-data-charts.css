@@ -831,10 +831,12 @@
     min-inline-size: 2px;
   }
   .c-time-series__point {
-    inline-size: 6px;
-    block-size: 6px;
-    border-radius: 50%;
-    background: var(--color-primary);
+    /* SVG circle: `fill` paints it, `background` does not (R24-30). r is set
+       as an attribute in the component; these two rules used to size an HTML
+       box that never existed, leaving every point black. */
+    fill: var(--color-primary);
+    stroke: var(--color-surface-1);
+    stroke-width: 1.5;
   }
 
   /* =======================================================================

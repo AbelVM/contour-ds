@@ -124,7 +124,8 @@
   },
   "sideEffects": [
     "*.css",
-    "*.js"
+    "*.js",
+    "*.mjs"
   ],
   "engines": {
     "node": ">=18"

@@ -352,7 +352,22 @@ const wcBody = wcFrags.map((f) => stampVersion(stripWc(readFileSync(join(root, "
 // the shipped bytes (R24-181): index.mjs is excluded from the bundle (it is
 // stamped separately), so without this the monolith had no version at all.
 const wcVersionStamp = `var CONTOUR_VERSION = ${JSON.stringify(PKG_VERSION)};\n`;
-const wc = `(function () {\n  "use strict";\n${wcVersionStamp}${wcBody}\n})();\n`;
+// R24-96: publish the version, namespace and ready signal from the bundle
+// itself, not only from the excluded index.mjs entry. A consumer loading
+// contour-wc.min.js (the IIFE the guide and templates use) gets the same
+// window.ContourVersion / window.Contour / contour:ready contract that
+// dist/wc/index.mjs publishes for ESM consumers.
+const wcPublish = `
+if (typeof window !== "undefined") {
+  window.ContourVersion = CONTOUR_VERSION;
+  if (!window.Contour) window.Contour = {
+    format: { value: formatValue, number: (value, format, locale) => formatValue(value, format, locale), time: (value, locale) => { try { return new Intl.DateTimeFormat(locale || undefined).format(new Date(value)); } catch (e) { return String(value); } }, locale: (locale) => locale || (typeof navigator !== "undefined" ? navigator.language : "en") },
+    markers: { shapes: MARKER_SHAPES, styles: markerStyles, assign: assignMarkers },
+  };
+  queueMicrotask(() => { try { window.dispatchEvent(new CustomEvent("contour:ready", { detail: { version: CONTOUR_VERSION, count: REGISTERED.length } })); } catch (e) {} });
+}
+`;
+const wc = `(function () {\n  "use strict";\n${wcVersionStamp}${wcBody}\n${wcPublish}})();\n`;
 writeFileSync(join(dist, "contour-wc.js"), wc, "utf-8");
 writeFileSync(join(dist, "contour-wc.min.js"), `${minifyJs(wc)}\n`, "utf-8");
 
@@ -391,7 +406,20 @@ const wcEsmBody = wcFrags.map((f) => stampVersion(stripWcEsm(readFileSync(join(r
 // Same version stamp as the IIFE bundle: the ESM monolith excludes index.mjs,
 // so it carries the version explicitly (R24-181).
 const wcEsmVersionStamp = `export var CONTOUR_VERSION = ${JSON.stringify(PKG_VERSION)};\n`;
-const wcEsm = `${wcEsmVersionStamp}${wcEsmBody}\n`;
+// R24-96: same publish block as the IIFE (see above), so an ESM consumer who
+// imports the monolith gets window.ContourVersion / window.Contour /
+// contour:ready without also importing the excluded index.mjs.
+const wcEsmPublish = `
+if (typeof window !== "undefined") {
+  window.ContourVersion = CONTOUR_VERSION;
+  if (!window.Contour) window.Contour = {
+    format: { value: formatValue, number: (value, format, locale) => formatValue(value, format, locale), time: (value, locale) => { try { return new Intl.DateTimeFormat(locale || undefined).format(new Date(value)); } catch (e) { return String(value); } }, locale: (locale) => locale || (typeof navigator !== "undefined" ? navigator.language : "en") },
+    markers: { shapes: MARKER_SHAPES, styles: markerStyles, assign: assignMarkers },
+  };
+  queueMicrotask(() => { try { window.dispatchEvent(new CustomEvent("contour:ready", { detail: { version: CONTOUR_VERSION, count: REGISTERED.length } })); } catch (e) {} });
+}
+`;
+const wcEsm = `${wcEsmVersionStamp}${wcEsmBody}\n${wcEsmPublish}`;
 writeFileSync(join(dist, "contour-wc.esm.js"), wcEsm, "utf-8");
 writeFileSync(join(dist, "contour-wc.esm.min.js"), `${minifyJs(wcEsm)}\n`, "utf-8");
 

@@ -1,4 +1,4 @@
-import { ContourBase, define, onDispose, formatValue, navKey, isRtl , safeColor, warnBadJson, labelText } from './core.mjs';
+import { ContourBase, define, onDispose, formatValue, navKey, isRtl , safeColor, warnBadJson, labelText, mercatorResolution } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 import { compassNeedle, scaleBarTicks } from './svg.mjs';
 
@@ -405,14 +405,17 @@ class ContourLayerPanel extends ContourBase {
               nm.replaceWith(input);
               input.focus();
               input.select();
-             const commit = () => {
-               // `input.replaceWith(span)` moves the focused input out of the
-               // document, which fires `blur` synchronously and re-enters this
-               // closure through the once-listener. The second pass then tried to
-               // remove a node that was already gone and threw NotFoundError on
-               // every Enter/Escape commit (F-RO12).
-               if (!input.isConnected) return;
-               const trimmed = (input.value || "").trim();
+              let committed = false;
+              const commit = () => {
+                // R24-09: a committed flag set BEFORE replaceWith. The blur
+                // re-entry fires *during* replaceWith while the input is still
+                // connected, so the isConnected guard alone does not stop it —
+                // the second pass reached replaceWith on a node already being
+                // moved and threw NotFoundError. The flag short-circuits it.
+                if (committed) return;
+                if (!input.isConnected) return;
+                committed = true;
+                const trimmed = (input.value || "").trim();
                const span = document.createElement("span");
                span.className = "c-layer-panel__name";
                span.textContent = trimmed || name;

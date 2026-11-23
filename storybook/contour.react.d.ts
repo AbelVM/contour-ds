@@ -1,4 +1,4 @@
-import type { ContourElement, ContourAccordionElement, ContourActivityElement, ContourActivityFeedElement, ContourAnimationControlsElement, ContourAnnotationElement, ContourAvatarElement, ContourAxisElement, ContourBivariateElement, ContourBreadcrumbElement, ContourBrownoutElement, ContourBrushElement, ContourBtnElement, ContourCalendarElement, ContourCarouselElement, ContourCatchmentElement, ContourCategoryElement, ContourChangelogElement, ContourChartElement, ContourChartGridElement, ContourCheckElement, ContourCheckboxGroupElement, ContourCodeElement, ContourCodeTabsElement, ContourColorPickerElement, ContourComboboxElement, ContourCommandPaletteElement, ContourCompareElement, ContourContextMenuElement, ContourContourPlotElement, ContourCoordinateElement, ContourDashFreshnessElement, ContourDashKpiRowElement, ContourDashboardGridElement, ContourDataExportElement, ContourDataGridElement, ContourDatePickerElement, ContourDateRangeElement, ContourDeltaElement, ContourDividerElement, ContourDocsNavElement, ContourDonutElement, ContourDropIndicatorElement, ContourEmptyElement, ContourErrorBoundaryElement, ContourFaqElement, ContourFeatureInspectorElement, ContourFieldElement, ContourFieldsetElement, ContourFileUploadElement, ContourFilterBarElement, ContourFlowMapElement, ContourFormElement, ContourGaugeElement, ContourGeocoderElement, ContourHeatmapElement, ContourHexbinElement, ContourHoverCardElement, ContourInputGroupElement, ContourInstrumentElement, ContourIsochroneElement, ContourKpiElement, ContourLayerPanelElement, ContourLayerSwitchElement, ContourLegendElement, ContourMapPopupElement, ContourMeasureElement, ContourMenuElement, ContourMeterElement, ContourMinimapElement, ContourNumberFieldElement, ContourPaginationElement, ContourPaletteEditorElement, ContourPanelElement, ContourPivotElement, ContourPopoverElement, ContourProgressElement, ContourProvenanceElement, ContourPullToRefreshElement, ContourQueryBuilderElement, ContourRadioElement, ContourRadioListElement, ContourRangeElement, ContourRatingElement, ContourReadoutElement, ContourResizeObserverElement, ContourResponsiveContentElement, ContourSavedViewElement, ContourScaleBarElement, ContourSearchFieldElement, ContourSegmentedElement, ContourSelectElement, ContourSideSheetElement, ContourSidebarElement, ContourSkeletonElement, ContourSortableListElement, ContourSparklineElement, ContourSpatialFilterElement, ContourSplitButtonElement, ContourSplitMapElement, ContourSplitViewElement, ContourStackedBarElement, ContourStatElement, ContourStepsElement, ContourStreamingChartElement, ContourStylePanelElement, ContourSurveyElement, ContourSwatchElement, ContourSwitchElement, ContourTableElement, ContourTabsElement, ContourTagsInputElement, ContourTextareaElement, ContourThresholdElement, ContourTimePickerElement, ContourTimeSeriesElement, ContourTimeSliderElement, ContourTimelineElement, ContourToastElement, ContourToolbarElement, ContourTooltipElement, ContourTourElement, ContourTreeElement, ContourTreeGridElement, ContourVersionElement, ContourVirtualListElement, ContourWidgetStateElement } from "./contour";
+import type { ContourElement, ContourAccordionElement, ContourActivityElement, ContourActivityFeedElement, ContourAnimationControlsElement, ContourAnnotationElement, ContourAvatarElement, ContourAxisElement, ContourBivariateElement, ContourBreadcrumbElement, ContourBrownoutElement, ContourBrushElement, ContourBtnElement, ContourCalendarElement, ContourCarouselElement, ContourCatchmentElement, ContourCategoryElement, ContourChangelogElement, ContourChartElement, ContourChartGridElement, ContourCheckElement, ContourCheckboxGroupElement, ContourCodeElement, ContourCodeTabsElement, ContourColorPickerElement, ContourComboboxElement, ContourCommandPaletteElement, ContourCompareElement, ContourCompassFullElement, ContourContextMenuElement, ContourContourPlotElement, ContourCoordinateElement, ContourDashFreshnessElement, ContourDashKpiRowElement, ContourDashboardGridElement, ContourDataExportElement, ContourDataGridElement, ContourDatePickerElement, ContourDateRangeElement, ContourDeltaElement, ContourDividerElement, ContourDocsNavElement, ContourDonutElement, ContourDropIndicatorElement, ContourEmptyElement, ContourErrorBoundaryElement, ContourFaqElement, ContourFeatureInspectorElement, ContourFieldElement, ContourFieldsetElement, ContourFileUploadElement, ContourFilterBarElement, ContourFlowMapElement, ContourFormElement, ContourGaugeElement, ContourGeocoderElement, ContourHeatmapElement, ContourHexbinElement, ContourHoverCardElement, ContourInputFullElement, ContourInputGroupElement, ContourInstrumentElement, ContourIsochroneElement, ContourKpiElement, ContourLandingFeaturesFullElement, ContourLandingHeroFullElement, ContourLayerPanelElement, ContourLayerSwitchElement, ContourLegendElement, ContourMapPopupElement, ContourMeasureElement, ContourMenuElement, ContourMeterElement, ContourMetricsFullElement, ContourMinimapElement, ContourNumberFieldElement, ContourPaginationElement, ContourPaletteEditorElement, ContourPanelElement, ContourPivotElement, ContourPopoverElement, ContourPressableFullElement, ContourPriceFullElement, ContourProgressElement, ContourProvenanceElement, ContourPullToRefreshElement, ContourQueryBuilderElement, ContourRadioElement, ContourRadioListElement, ContourRangeElement, ContourRatingElement, ContourReadoutElement, ContourRecipeFullElement, ContourResizeObserverElement, ContourResponsiveContentElement, ContourRowActionFullElement, ContourSavedViewElement, ContourScaleBarElement, ContourSearchFieldElement, ContourSegmentedElement, ContourSelectElement, ContourShowcaseFullElement, ContourSideSheetElement, ContourSidebarElement, ContourSkeletonElement, ContourSortableListElement, ContourSparklineElement, ContourSpatialFilterElement, ContourSplitButtonElement, ContourSplitMapElement, ContourSplitViewElement, ContourStackedBarElement, ContourStatElement, ContourStepsElement, ContourStreamingChartElement, ContourStylePanelElement, ContourSurveyElement, ContourSwatchElement, ContourSwitchElement, ContourTableElement, ContourTabsElement, ContourTagsInputElement, ContourTestimonialFullElement, ContourTextareaElement, ContourThresholdElement, ContourTimePickerElement, ContourTimeSeriesElement, ContourTimeSliderElement, ContourTimelineElement, ContourToastElement, ContourTocFullElement, ContourToolbarElement, ContourTooltipElement, ContourTourElement, ContourTreeElement, ContourTreeGridElement, ContourVersionBannerFullElement, ContourVersionControlElement, ContourVirtualListElement, ContourWidgetStateElement } from "./contour";
 
 declare global {
   namespace JSX {
@@ -52,7 +52,7 @@ declare global {
       "contour-command-palette": Partial<ContourCommandPaletteElement> & Record<string, any>;
       "contour-compare": Partial<ContourCompareElement> & Record<string, any>;
       "contour-comparison": Partial<ContourElement> & Record<string, any>;
-      "contour-compass": Partial<ContourElement> & Record<string, any>;
+      "contour-compass": Partial<ContourCompassFullElement> & Record<string, any>;
       "contour-container": Partial<ContourElement> & Record<string, any>;
       "contour-context-menu": Partial<ContourContextMenuElement> & Record<string, any>;
       "contour-contour-plot": Partial<ContourContourPlotElement> & Record<string, any>;
@@ -114,15 +114,15 @@ declare global {
       "contour-hover-card": Partial<ContourHoverCardElement> & Record<string, any>;
       "contour-icon": Partial<ContourElement> & Record<string, any>;
       "contour-icon-badge": Partial<ContourElement> & Record<string, any>;
-      "contour-input": Partial<ContourElement> & Record<string, any>;
+      "contour-input": Partial<ContourInputFullElement> & Record<string, any>;
       "contour-input-group": Partial<ContourInputGroupElement> & Record<string, any>;
       "contour-install": Partial<ContourElement> & Record<string, any>;
       "contour-instrument": Partial<ContourInstrumentElement> & Record<string, any>;
       "contour-isochrone": Partial<ContourIsochroneElement> & Record<string, any>;
       "contour-kbd": Partial<ContourElement> & Record<string, any>;
       "contour-kpi": Partial<ContourKpiElement> & Record<string, any>;
-      "contour-landing-features": Partial<ContourElement> & Record<string, any>;
-      "contour-landing-hero": Partial<ContourElement> & Record<string, any>;
+      "contour-landing-features": Partial<ContourLandingFeaturesFullElement> & Record<string, any>;
+      "contour-landing-hero": Partial<ContourLandingHeroFullElement> & Record<string, any>;
       "contour-layer-panel": Partial<ContourLayerPanelElement> & Record<string, any>;
       "contour-layer-switch": Partial<ContourLayerSwitchElement> & Record<string, any>;
       "contour-legend": Partial<ContourLegendElement> & Record<string, any>;
@@ -140,7 +140,7 @@ declare global {
       "contour-measure": Partial<ContourMeasureElement> & Record<string, any>;
       "contour-menu": Partial<ContourMenuElement> & Record<string, any>;
       "contour-meter": Partial<ContourMeterElement> & Record<string, any>;
-      "contour-metrics": Partial<ContourElement> & Record<string, any>;
+      "contour-metrics": Partial<ContourMetricsFullElement> & Record<string, any>;
       "contour-minimap": Partial<ContourMinimapElement> & Record<string, any>;
       "contour-notification-center": Partial<ContourElement> & Record<string, any>;
       "contour-number-field": Partial<ContourNumberFieldElement> & Record<string, any>;
@@ -152,8 +152,8 @@ declare global {
       "contour-pivot": Partial<ContourPivotElement> & Record<string, any>;
       "contour-plate": Partial<ContourElement> & Record<string, any>;
       "contour-popover": Partial<ContourPopoverElement> & Record<string, any>;
-      "contour-pressable": Partial<ContourElement> & Record<string, any>;
-      "contour-price": Partial<ContourElement> & Record<string, any>;
+      "contour-pressable": Partial<ContourPressableFullElement> & Record<string, any>;
+      "contour-price": Partial<ContourPriceFullElement> & Record<string, any>;
       "contour-pricing": Partial<ContourElement> & Record<string, any>;
       "contour-progress": Partial<ContourProgressElement> & Record<string, any>;
       "contour-prose": Partial<ContourElement> & Record<string, any>;
@@ -167,14 +167,14 @@ declare global {
       "contour-range-scale": Partial<ContourElement> & Record<string, any>;
       "contour-rating": Partial<ContourRatingElement> & Record<string, any>;
       "contour-readout": Partial<ContourReadoutElement> & Record<string, any>;
-      "contour-recipe": Partial<ContourElement> & Record<string, any>;
+      "contour-recipe": Partial<ContourRecipeFullElement> & Record<string, any>;
       "contour-reserved": Partial<ContourElement> & Record<string, any>;
       "contour-resizable": Partial<ContourElement> & Record<string, any>;
       "contour-resize-handle": Partial<ContourElement> & Record<string, any>;
       "contour-resize-observer": Partial<ContourResizeObserverElement> & Record<string, any>;
       "contour-responsive-content": Partial<ContourResponsiveContentElement> & Record<string, any>;
       "contour-row": Partial<ContourElement> & Record<string, any>;
-      "contour-row-action": Partial<ContourElement> & Record<string, any>;
+      "contour-row-action": Partial<ContourRowActionFullElement> & Record<string, any>;
       "contour-saved-view": Partial<ContourSavedViewElement> & Record<string, any>;
       "contour-scale-bar": Partial<ContourScaleBarElement> & Record<string, any>;
       "contour-scheme-toggle": Partial<ContourElement> & Record<string, any>;
@@ -191,7 +191,7 @@ declare global {
       "contour-shortcut-overlay": Partial<ContourElement> & Record<string, any>;
       "contour-shortcut-panel": Partial<ContourElement> & Record<string, any>;
       "contour-shortcut-row": Partial<ContourElement> & Record<string, any>;
-      "contour-showcase": Partial<ContourElement> & Record<string, any>;
+      "contour-showcase": Partial<ContourShowcaseFullElement> & Record<string, any>;
       "contour-side-sheet": Partial<ContourSideSheetElement> & Record<string, any>;
       "contour-sidebar": Partial<ContourSidebarElement> & Record<string, any>;
       "contour-skeleton": Partial<ContourSkeletonElement> & Record<string, any>;
@@ -221,7 +221,7 @@ declare global {
       "contour-tabs": Partial<ContourTabsElement> & Record<string, any>;
       "contour-tag": Partial<ContourElement> & Record<string, any>;
       "contour-tags-input": Partial<ContourTagsInputElement> & Record<string, any>;
-      "contour-testimonial": Partial<ContourElement> & Record<string, any>;
+      "contour-testimonial": Partial<ContourTestimonialFullElement> & Record<string, any>;
       "contour-textarea": Partial<ContourTextareaElement> & Record<string, any>;
       "contour-theme-scope": Partial<ContourElement> & Record<string, any>;
       "contour-threshold": Partial<ContourThresholdElement> & Record<string, any>;
@@ -232,14 +232,14 @@ declare global {
       "contour-timeline": Partial<ContourTimelineElement> & Record<string, any>;
       "contour-toast": Partial<ContourToastElement> & Record<string, any>;
       "contour-toast-host": Partial<ContourElement> & Record<string, any>;
-      "contour-toc": Partial<ContourElement> & Record<string, any>;
+      "contour-toc": Partial<ContourTocFullElement> & Record<string, any>;
       "contour-toolbar": Partial<ContourToolbarElement> & Record<string, any>;
       "contour-tooltip": Partial<ContourTooltipElement> & Record<string, any>;
       "contour-tour": Partial<ContourTourElement> & Record<string, any>;
       "contour-tree": Partial<ContourTreeElement> & Record<string, any>;
       "contour-tree-grid": Partial<ContourTreeGridElement> & Record<string, any>;
-      "contour-version": Partial<ContourVersionElement> & Record<string, any>;
-      "contour-version-banner": Partial<ContourElement> & Record<string, any>;
+      "contour-version": Partial<ContourVersionControlElement> & Record<string, any>;
+      "contour-version-banner": Partial<ContourVersionBannerFullElement> & Record<string, any>;
       "contour-virtual-list": Partial<ContourVirtualListElement> & Record<string, any>;
       "contour-widget-state": Partial<ContourWidgetStateElement> & Record<string, any>;
       "contour-shadow-accordion": Partial<ContourElement> & Record<string, any>;

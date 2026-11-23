@@ -18,7 +18,15 @@ class ContourPressableFull extends ContourBase {
     enhance() {
       if (this._wiredPressable) return;
       this._wiredPressable = true;
+      // R24-05: disabled activation guard. A disabled pressable must not
+      // activate on click or keydown. Capture-phase so the guard fires before
+      // any inner handler.
+      const isDisabled = () => this.hasAttribute("disabled") || this.getAttribute("aria-disabled") === "true";
+      this.addEventListener("click", (e) => {
+        if (isDisabled()) { e.preventDefault(); e.stopImmediatePropagation(); }
+      }, true);
       this.addEventListener("keydown", (e) => {
+        if (isDisabled()) { e.preventDefault(); e.stopImmediatePropagation(); return; }
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); this.click(); this.dispatchEvent(new CustomEvent("contour:activate", { bubbles: true, composed: true })); }
       });
     }
@@ -198,7 +206,13 @@ class ContourRowActionFull extends ContourBase {
     enhance() {
       if (this._wiredRowAction) return;
       this._wiredRowAction = true;
+      // R24-05: disabled activation guard (same pattern as c-btn).
+      const isDisabled = () => this.hasAttribute("disabled") || this.getAttribute("aria-disabled") === "true";
+      this.addEventListener("click", (e) => {
+        if (isDisabled()) { e.preventDefault(); e.stopImmediatePropagation(); }
+      }, true);
       this.addEventListener("keydown", (e) => {
+        if (isDisabled()) { e.preventDefault(); e.stopImmediatePropagation(); return; }
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); this.click(); this.dispatchEvent(new CustomEvent("contour:activate", { bubbles: true, composed: true })); }
       });
     }

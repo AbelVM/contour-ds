@@ -48,6 +48,16 @@ const parseComponentFile = (filePath) => {
   const src = readFileSync(filePath, "utf-8");
   const components = [];
 
+  // Map each class to the tag it is actually registered under via
+  // define("contour-…", ClassName). The tag is the registered name, not the
+  // kebab of the class — a class renamed to avoid a global-name collision
+  // (R24-96: ContourVersionControl behind `contour-version`) must not silently
+  // change the published type.
+  const defineMap = new Map();
+  for (const m of src.matchAll(/define\("(contour-[a-z0-9-]+)",\s*([A-Za-z0-9_$]+)\)/g)) {
+    defineMap.set(m[2], m[1]);
+  }
+
   // Find all class ContourXxx extends ContourBase { ... } blocks
   const classRegex = /class\s+(Contour\w+)\s+extends\s+ContourBase\s*\{([\s\S]*?)(?=\nclass\s+Contour|\n\/\/\s*==|$)/g;
   let match;
@@ -97,7 +107,7 @@ const parseComponentFile = (filePath) => {
 
     components.push({
       className,
-      tag: classToTag(className),
+      tag: defineMap.get(className) || classToTag(className),
       observed,
       properties,
       events: Array.from(emittedEvents),

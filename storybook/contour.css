@@ -3578,7 +3578,10 @@
     inset-block-start: 0;
     background: var(--color-surface-2);
     font-family: var(--font-mono);
-    font-size: var(--type-micro);
+    /* R24-185: the body cell scales with --density-type; the header cell was
+       fixed at --type-micro, so a density change moved the body but not the
+       head. Scale it the same way. */
+    font-size: calc(var(--type-micro) * var(--density-type));
     font-weight: var(--weight-medium);
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
@@ -3614,14 +3617,20 @@
   /* Density modes. Comfortable by default; compact for scanning.
      Merged from components-data.css (C-36) so density no longer depends on
      both files loading. */
+  /* R24-185: --density-row is a derived token (`calc(... * var(--density))`)
+     declared on :root, so it resolves ONCE at :root (AGENTS rule 3) and does
+     not re-derive when a scope sets --density. Re-declare it here against the
+     concrete per-scope density so a scoped change actually moves the row. */
   [data-density="compact"] {
     --density: var(--density-compact);
     --density-type: var(--density-type-compact);
+    --density-row: calc(var(--space-2xs) + var(--space-2xs) * var(--density-compact));
   }
 
   [data-density="roomy"] {
     --density: var(--density-roomy);
     --density-type: 1.08;
+    --density-row: calc(var(--space-2xs) + var(--space-2xs) * var(--density-roomy));
   }
 
   .c-table {
@@ -3631,7 +3640,9 @@
   .c-table th,
   .c-table td {
     padding-block: var(--density-row);
-    padding-inline: var(--space-sm);
+    /* R24-185: inline padding was fixed at --space-sm, so a scoped density
+       changed the row height but not the cell width. Scale it too. */
+    padding-inline: calc(var(--space-sm) * var(--density, 1));
   }
 
   .c-table--dense {
@@ -3786,11 +3797,30 @@
   }
 
   .c-progress__bar {
+    /* R24-56: the bar is a <span> — an inline box, so `inline-size` never
+       applied and the fill painted nothing (0×0). Block it so it fills. */
+    display: block;
     block-size: 100%;
     inline-size: var(--progress, 0%);
     border-radius: inherit;
     background: var(--color-primary);
     transition: inline-size var(--dur-slow) var(--ease-out-expo);
+  }
+
+  /* R24-56: indeterminate sweep. No value → no --progress, so the track shows
+     a moving band instead of an empty bar. */
+  .c-progress--indeterminate .c-progress__bar {
+    inline-size: 40%;
+    animation: c-progress-sweep var(--dur-sweep) var(--ease-standard) infinite;
+  }
+
+  @keyframes c-progress-sweep {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(250%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .c-progress--indeterminate .c-progress__bar { animation: none; inline-size: 100%; opacity: 0.5; }
   }
 
   .c-progress--accent .c-progress__bar {
@@ -8756,10 +8786,12 @@
     min-inline-size: 2px;
   }
   .c-time-series__point {
-    inline-size: 6px;
-    block-size: 6px;
-    border-radius: 50%;
-    background: var(--color-primary);
+    /* SVG circle: `fill` paints it, `background` does not (R24-30). r is set
+       as an attribute in the component; these two rules used to size an HTML
+       box that never existed, leaving every point black. */
+    fill: var(--color-primary);
+    stroke: var(--color-surface-1);
+    stroke-width: 1.5;
   }
 
   /* =======================================================================

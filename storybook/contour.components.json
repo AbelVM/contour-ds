@@ -6,9 +6,9 @@
   "counts": {
     "blocks": 246,
     "elements": 923,
-    "variants": 122,
+    "variants": 123,
     "states": 364,
-    "tokens": 2703,
+    "tokens": 2706,
     "vars": 16,
     "inputs": 25,
     "tokensIndexed": 199
@@ -8667,13 +8667,14 @@
         "components-misc.css",
         "utilities.css"
       ],
-      "rules": 7,
+      "rules": 11,
       "elements": [
         "c-progress__bar",
         "c-progress__pause"
       ],
       "variants": [
         "c-progress--accent",
+        "c-progress--indeterminate",
         "c-progress--paused"
       ],
       "states": [],
@@ -8700,7 +8701,9 @@
         "--color-primary",
         "--color-track",
         "--dur-slow",
+        "--dur-sweep",
         "--ease-out-expo",
+        "--ease-standard",
         "--radius-pill"
       ],
       "vars": [],
@@ -12464,6 +12467,7 @@
         "--chart-dash-7",
         "--chart-dash-8",
         "--color-primary",
+        "--color-surface-1",
         "--color-text-subtle",
         "--density",
         "--radius-xs",
@@ -14176,6 +14180,7 @@
       "c-tabs",
       "c-testimonial",
       "c-textarea",
+      "c-time-series",
       "c-time-slider",
       "c-timeline",
       "c-toast",
@@ -14950,6 +14955,7 @@
       "c-spinner"
     ],
     "--dur-sweep": [
+      "c-progress",
       "c-skeleton"
     ],
     "--ease-in-out": [
@@ -15004,6 +15010,7 @@
       "c-panel",
       "c-pill",
       "c-pressable",
+      "c-progress",
       "c-pull-to-refresh",
       "c-radio",
       "c-range",

@@ -721,7 +721,14 @@
             this[key] = false;
           }
         }
-        this._runEnhance();
+        // R24-01 residue (INF-5/6): re-render on reconnect, not just re-enhance.
+        // disconnectedCallback cleared _remoteStatus/_remoteSrc, so a readout
+        // detached mid-fetch re-fetches instead of painting "Loading…" forever;
+        // render() also reads the current attributes, so a change made while
+        // the host was detached is reconciled. attributeChangedCallback runs the
+        // full render wrapper (snapshot, rebuild, form-value restore) and ends
+        // with _runEnhance(), so the reset _wired* guards are re-armed once.
+        this.attributeChangedCallback("__contour_reconnect__", null, "");
         return;
       }
       this._installProperties();
@@ -1315,6 +1322,11 @@
     // takes the saved value. The dirty mark is re-applied to the rebuilt
     // control so the NEXT re-render preserves it too.
     _restoreControlValue(el, saved) {
+      // R24-116: a file input's `.value` is read-only — assigning it throws an
+      // InvalidStateError (the value is a synthetic "C:\fakepath\name" the user
+      // cannot set). Its selection lives in `.files`, which the component keeps
+      // alive via keepNode(); never try to restore a value onto it.
+      if (el.type === "file") return;
       if (saved.dirty && saved.attrAtDirty === this.getAttribute("value")) {
         if (saved.selected && el.tagName === "SELECT" && el.multiple) {
           const wanted = new Set(saved.selected);
@@ -2780,6 +2792,25 @@ export function wireTree(host) {
   const rove = (keep) => {
     wcAll(host, ".c-tree__toggle, .c-tree__leaf").forEach((el) => el.setAttribute("tabindex", el === keep ? "0" : "-1"));
   };
+  // R24-17: virtual trees render from host._expanded (a Set of paths), so a
+  // keyboard toggle must update the model BEFORE the window re-renders —
+  // otherwise _renderWindow flattens the stale (collapsed) set and the
+  // children never paint. Re-creates the toggle for the same path and restores
+  // focus after the rebuild (the old node is discarded by innerHTML="").
+  const virtualToggle = (toggle, open) => {
+    const nodeEl = toggle.closest(".c-tree__node");
+    const path = nodeEl && nodeEl.dataset ? nodeEl.dataset.path : null;
+    if (path && host._expanded) { if (open) host._expanded.add(path); else host._expanded.delete(path); }
+    const s = host._treeRoot;
+    if (s) {
+      host._treeScrollTop = s.scrollTop || 0;
+      host._renderWindow(s, host._treeScrollTop);
+      try { s.scrollTop = host._treeScrollTop; } catch (err) {}
+      const again = path ? s.querySelector('.c-tree__node[data-path="' + path + '"] > .c-tree__row > .c-tree__toggle') : null;
+      if (again) { again.focus(); rove(again); }
+    }
+    if (host._persistExpanded) host._persistExpanded();
+  };
   wcListen(host, "click", (e) => {
     // Virtual trees are handled by ContourTree's own click handler in
     // navigation.mjs, which re-renders the window. Non-virtual trees are
@@ -2806,7 +2837,15 @@ export function wireTree(host) {
     const items = stopsOf();
     const idx = items.indexOf(toggle);
     if (e.key === "Enter" || e.key === " ") {
-      if (branchOf(toggle)) { e.preventDefault(); toggleNode(toggle); }
+      const branch = branchOf(toggle);
+      if (!branch) return;
+      e.preventDefault();
+      if (host.hasAttribute("virtual")) {
+        // Virtual trees own their model + re-render; drive it directly.
+        virtualToggle(branch, branch.getAttribute("aria-expanded") !== "true");
+      } else {
+        toggleNode(branch);
+      }
       return;
     }
     // Right opens a branch, Left closes it — the pair a tree reader expects, and
@@ -2816,14 +2855,11 @@ export function wireTree(host) {
       const closed = branch && branch.getAttribute("aria-expanded") === "false";
       e.preventDefault();
       if (closed) {
-        toggleNode(branch);
-        rove(toggle);
-        // R24-17: re-render the virtual window after keyboard expand so the
-        // newly-visible children are painted.
-        if (host.hasAttribute("virtual") && host._treeRoot) {
-          host._treeScrollTop = host._treeRoot.scrollTop || 0;
-          host._renderWindow(host._treeRoot, host._treeScrollTop);
-          try { host._treeRoot.scrollTop = host._treeScrollTop; } catch (err) {}
+        if (host.hasAttribute("virtual")) {
+          virtualToggle(branch, true);
+        } else {
+          toggleNode(branch);
+          rove(toggle);
         }
       }
       else { const next = items[idx + 1]; if (next) { next.focus(); rove(next); } }
@@ -2833,8 +2869,12 @@ export function wireTree(host) {
       const branch = branchOf(toggle);
       if (branch && branch.getAttribute("aria-expanded") === "true") {
         e.preventDefault();
-        toggleNode(branch);
-        rove(toggle);
+        if (host.hasAttribute("virtual")) {
+          virtualToggle(branch, false);
+        } else {
+          toggleNode(branch);
+          rove(toggle);
+        }
       } else {
         const parent = toggle.closest(".c-tree__children");
         const owner = parent ? parent.closest(".c-tree__node") : null;

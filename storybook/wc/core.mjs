@@ -721,7 +721,14 @@
             this[key] = false;
           }
         }
-        this._runEnhance();
+        // R24-01 residue (INF-5/6): re-render on reconnect, not just re-enhance.
+        // disconnectedCallback cleared _remoteStatus/_remoteSrc, so a readout
+        // detached mid-fetch re-fetches instead of painting "Loading…" forever;
+        // render() also reads the current attributes, so a change made while
+        // the host was detached is reconciled. attributeChangedCallback runs the
+        // full render wrapper (snapshot, rebuild, form-value restore) and ends
+        // with _runEnhance(), so the reset _wired* guards are re-armed once.
+        this.attributeChangedCallback("__contour_reconnect__", null, "");
         return;
       }
       this._installProperties();
@@ -1315,6 +1322,11 @@
     // takes the saved value. The dirty mark is re-applied to the rebuilt
     // control so the NEXT re-render preserves it too.
     _restoreControlValue(el, saved) {
+      // R24-116: a file input's `.value` is read-only — assigning it throws an
+      // InvalidStateError (the value is a synthetic "C:\fakepath\name" the user
+      // cannot set). Its selection lives in `.files`, which the component keeps
+      // alive via keepNode(); never try to restore a value onto it.
+      if (el.type === "file") return;
       if (saved.dirty && saved.attrAtDirty === this.getAttribute("value")) {
         if (saved.selected && el.tagName === "SELECT" && el.multiple) {
           const wanted = new Set(saved.selected);
