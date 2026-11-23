@@ -145,6 +145,51 @@ const measure = () => page.evaluate(({ INTENTIONAL, OVERLAYS }) => {
   out.inlineSpacing = all.filter(e => /margin|padding/.test(e.getAttribute("style") || "") && inSpecimen(e)).map(e => ({ tag: e.tagName.toLowerCase(), cls: String(e.className).slice(0, 40), style: (e.getAttribute("style") || "").slice(0, 80), sec: e.closest("section")?.id || null }));
   const nested = sel => all.filter(e => e.matches(sel) && e.parentElement && e.parentElement.closest(sel)).length;
   out.nesting = { example: nested(".ds-example"), spec: nested(".ds-spec"), panel: nested(".ds-panel") };
+  // F — specimen paint (R27-10). The zero-size arm cannot see a specimen that
+  // has a box but paints nothing (an invisible control passes size and name).
+  // Test paint across shadow roots as bg / border / shadow / text / media /
+  // painted pseudo; a native range paints through UA slider pseudos that
+  // getComputedStyle does not expose, so it counts as a painter. Ledger the
+  // intentional non-painters: empty live regions, invisible utilities, and
+  // closed overlays.
+  const alpha = c => { if (!c || c === "transparent") return 0; const m = c.match(/rgba?\(([^)]+)\)/); if (m) { const n = m[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat); return n.length >= 4 ? n[3] : 1; } const fn = c.match(/color\([^)]*\/\s*([\d.]+)\s*\)/); if (fn) return parseFloat(fn[1]); return 1; };
+  const borderPaints = cs => ["Top", "Right", "Bottom", "Left"].some(s => parseFloat(cs[`border${s}Width`]) > 0 && cs[`border${s}Style`] !== "none" && alpha(cs[`border${s}Color`]) > 0);
+  const bgPaints = cs => alpha(cs.backgroundColor) > 0 || cs.backgroundImage !== "none";
+  function* walk(root) { for (const e of root.querySelectorAll("*")) { yield e; if (e.shadowRoot) yield* walk(e.shadowRoot); } }
+  const nodePaints = (n, cs, r) => {
+    if (bgPaints(cs) || borderPaints(cs) || cs.boxShadow !== "none") return true;
+    if (r.height > 0 && alpha(cs.color) > 0 && [...n.childNodes].some(c => c.nodeType === 3 && /\S/.test(c.textContent))) return true;
+    const tag = n.tagName.toLowerCase();
+    if (["img", "canvas", "video"].includes(tag) && r.width > 0 && r.height > 0) return true;
+    if (tag === "input" && n.type === "range" && r.width > 0) return true;
+    if (tag === "svg" && r.width > 0 && r.height > 0) { for (const s of n.querySelectorAll("path,rect,circle,ellipse,line,polyline,polygon,text,image,use")) { const b = s.getBoundingClientRect(); if (b.width > 0 && b.height > 0) return true; } }
+    for (const p of ["::before", "::after"]) { const ps = getComputedStyle(n, p); if (ps.content !== "none" && (bgPaints(ps) || borderPaints(ps) || ps.boxShadow !== "none")) return true; }
+    return false;
+  };
+  const LIVE = new Set(["contour-toast-host", "contour-resize-observer", "contour-widget-state"]);
+  const examples = [...document.querySelectorAll(".ds-example")];
+  const nonPainters = [];
+  for (const ex of examples) {
+    const subjects = [...ex.children].filter(c => !c.matches("details, .ds-code"));
+    const sec = ex.closest("section[id]")?.id || null;
+    if (!subjects.length) { nonPainters.push({ sec, kind: "no-subject" }); continue; }
+    let paints = false, byDesign = false;
+    for (const s of subjects) {
+      const t = s.tagName.toLowerCase();
+      const cs = getComputedStyle(s);
+      if (LIVE.has(t) || s.classList.contains("c-toast-host")) { byDesign = true; continue; }
+      if (OVL.has(t) && !s.hasAttribute("open") && !s.matches(":popover-open")) { byDesign = true; continue; }
+      if (cs.display === "none" || cs.visibility === "hidden") { byDesign = true; continue; }
+      for (const n of [s, ...walk(s)]) {
+        const ncs = getComputedStyle(n);
+        if (ncs.display === "none" || ncs.visibility === "hidden" || ncs.opacity === "0") continue;
+        if (nodePaints(n, ncs, n.getBoundingClientRect())) { paints = true; break; }
+      }
+      if (paints) break;
+    }
+    if (!paints && !byDesign) nonPainters.push({ sec, tags: subjects.map(s => s.tagName.toLowerCase()), name: ex.closest(".ds-spec")?.querySelector(".ds-spec__name")?.textContent?.trim() || null });
+  }
+  out.specimenPaint = { total: examples.length, nonPainters };
   return out;
 }, { INTENTIONAL: [...INTENTIONAL], OVERLAYS: [...OVERLAYS] });
 
@@ -199,11 +244,17 @@ arm("C/registered", unreg.length === 0, `${unreg.length} group specimen token(s)
 arm("C/present", absent.length === 0, `${absent.length} group specimen(s) whose token is absent from the published snippet: ${JSON.stringify(absent.slice(0, 8))}`);
 arm("D", light.inlineSpacing.length === 0, `${light.inlineSpacing.length} in-specimen inline margin/padding declaration(s), e.g. ${JSON.stringify(light.inlineSpacing.slice(0, 5))}`);
 arm("E", light.nesting.example === 0 && light.nesting.spec === 0 && light.nesting.panel === 0, `nested frames: ${JSON.stringify(light.nesting)}`);
+// F — every specimen paints, or is ledgered as an intentional non-painter.
+arm("F/population", light.specimenPaint.total > 0, "no specimens scanned — the paint arm cannot see the guide");
+for (const [theme, m] of [["light", light], ["dark", dark]]) {
+  arm(`F/${theme}`, m.specimenPaint.nonPainters.length === 0, `${m.specimenPaint.nonPainters.length} specimen(s) paint nothing: ${JSON.stringify(m.specimenPaint.nonPainters.slice(0, 8))}`);
+}
 arm("pageerrors", pageErrors.length === 0, pageErrors.slice(0, 5).join(" | "));
 
 const report = {
   gate: "guide-contract",
-  compared: { sections: light.sections.length, bands: light.bands.length, wc: light.wcTotal, groups: allGroups.length, groupSpecs: groupSpecs.length, genericPanels: cp.reduce((n, s) => n + s.generic, 0), themes: 2 },
+  compared: { sections: light.sections.length, bands: light.bands.length, wc: light.wcTotal, groups: allGroups.length, groupSpecs: groupSpecs.length, genericPanels: cp.reduce((n, s) => n + s.generic, 0), specimens: light.specimenPaint.total, themes: 2 },
+  specimenPaint: { light: light.specimenPaint.nonPainters.length, dark: dark.specimenPaint.nonPainters.length },
   bodyOverflowX: light.bodyOverflowX,
   nesting: light.nesting,
   inlineSpacing: light.inlineSpacing.length,
