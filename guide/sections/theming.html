@@ -1,0 +1,418 @@
+
+
+          <!-- The guide declares exactly one set of its own, `daylight`, in
+               assets/css/docs.css. It is not a token of the system: src/ ships the
+               [data-theme] mechanism and two themes, and a product names its own
+               sets — airship/libreship declares positron, dark-matter, voyager and
+               high-contrast there, not here. -->
+          <div class="c-segmented" data-theme-set role="group" aria-label="Theme set">
+            <button type="button" data-theme-value>Default</button>
+            <button type="button" data-theme-value="daylight">Daylight</button>
+          </div>
+
+          <div class="ds-theme-pair">
+            <div class="ds-theme-card ds-theme-card--dark">
+              <div class="ds-theme-card__bar">
+                <span class="c-dot c-dot--primary"></span> Night chart
+              </div>
+              <div class="ds-theme-card__body">
+                <h3>Default</h3>
+                <p>
+                  Deeper surfaces, one hairline, no shadows. Designed for long sessions in a dim
+                  room and for maps that need to glow against the page.
+                </p>
+                <div class="ds-row" style="margin-block-start: 1rem">
+                  <span class="c-badge c-badge--primary">Primary</span>
+                  <span class="c-badge c-badge--accent">Accent</span>
+                  <span class="c-badge c-badge--success">Success</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ds-theme-card ds-theme-card--light">
+              <div class="ds-theme-card__bar">
+                <span class="c-dot c-dot--primary"></span> Daylight chart
+              </div>
+              <div class="ds-theme-card__body">
+                <h3>Daylight</h3>
+                <p>
+                  A paper-white chart with ink text. The same five families, re-stepped for
+                  contrast on light surfaces — not an inversion of the dark palette.
+                </p>
+                <div class="ds-row" style="margin-block-start: 1rem">
+                  <span class="c-badge c-badge--primary">Primary</span>
+                  <span class="c-badge c-badge--accent">Accent</span>
+                  <span class="c-badge c-badge--success">Success</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-example" data-generated="wrap"><div class="ds-panel ds-panel--spaced">
+            <div class="ds-row ds-row--between">
+              <div>
+                <h3 class="ds-panel__title">Scheme preference</h3>
+                <p class="muted" style="font-size: var(--type-sm)">
+                  Stored in <code class="c-kbd">localStorage</code>, applied before first paint.
+                </p>
+              </div>
+            </div>
+            <div class="c-segmented" role="radiogroup" aria-label="Colour scheme">
+              <label class="c-segmented__option">
+                <input type="radio" name="scheme-demo" value="light dark" data-scheme-option="light dark" checked />
+                <svg aria-hidden="true"><use href="#i-monitor" /></svg>
+                <span>System</span>
+              </label>
+              <label class="c-segmented__option">
+                <input type="radio" name="scheme-demo" value="light" data-scheme-option="light" />
+                <svg aria-hidden="true"><use href="#i-sun" /></svg>
+                <span>Light</span>
+              </label>
+              <label class="c-segmented__option">
+                <input type="radio" name="scheme-demo" value="dark" data-scheme-option="dark" />
+                <svg aria-hidden="true"><use href="#i-moon" /></svg>
+                <span>Dark</span>
+              </label>
+            </div>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-269" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-269">&lt;div class="c-segmented" role="radiogroup" aria-label="Colour scheme"&gt;
+  &lt;label class="c-segmented__option"&gt;
+    &lt;input type="radio" name="scheme-demo" value="light dark" data-scheme-option="light dark" checked /&gt;
+    &lt;svg aria-hidden="true"&gt;
+      &lt;use href="#i-monitor" /&gt;
+    &lt;/svg&gt;
+    &lt;span&gt;System&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class="c-segmented__option"&gt;
+    &lt;input type="radio" name="scheme-demo" value="light" data-scheme-option="light" /&gt;
+    &lt;svg aria-hidden="true"&gt;
+      &lt;use href="#i-sun" /&gt;
+    &lt;/svg&gt;
+    &lt;span&gt;Light&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class="c-segmented__option"&gt;
+    &lt;input type="radio" name="scheme-demo" value="dark" data-scheme-option="dark" /&gt;
+    &lt;svg aria-hidden="true"&gt;
+      &lt;use href="#i-moon" /&gt;
+    &lt;/svg&gt;
+    &lt;span&gt;Dark&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+
+
+
+
+
+
+
+
+
+          <div class="ds-example" data-generated="wrap"><div class="ds-panel ds-panel--spaced">
+            <h3 class="ds-panel__title">Accessibility contract</h3>
+            <div class="ds-install">
+              <div class="ds-install__row">
+                <span class="ds-install__key">Contrast</span>
+                <span>
+                  Body text meets 4.5:1 in both themes; borders, focus rings and control edges meet
+                  3:1. State is never carried by colour alone — every status pairs a hue with an
+                  icon, a label or a shape.
+                </span>
+              </div>
+              <div class="ds-install__row">
+                <span class="ds-install__key">Motion</span>
+                <span>
+                  <code class="c-kbd">prefers-reduced-motion: reduce</code> collapses every
+                  transition and animation to 0.01 ms and disables the ambient loops.
+                </span>
+              </div>
+              <div class="ds-install__row">
+                <span class="ds-install__key">Forced colors</span>
+                <span>
+                  The contour texture and ridgelines are removed, and every bordered surface falls
+                  back to a system <code class="c-kbd">CanvasText</code> outline.
+                </span>
+              </div>
+              <div class="ds-install__row">
+                <span class="ds-install__key">Keyboard</span>
+                <span>
+                  Tabs and segmented groups implement roving tabindex and arrow-key navigation.
+                  Dialogs use the native <code class="c-kbd">dialog</code> element, so focus
+                  trapping and Escape are handled by the platform.
+                </span>
+              </div>
+              <div class="ds-install__row">
+                <span class="ds-install__key">Zoom</span>
+                <span>
+                  Every size is in <code class="c-kbd">rem</code> and the layout reflows to 200%
+                  zoom without loss of content.
+                </span>
+              </div>
+            </div>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-270" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-270">&lt;div class="ds-install"&gt;
+  &lt;div class="ds-install__row"&gt;
+    &lt;span class="ds-install__key"&gt;Contrast&lt;/span&gt;
+    &lt;span&gt;
+      Body text meets 4.5:1 in both themes; borders, focus rings and control edges meet 3:1. State is never carried by colour alone — every status pairs a hue with an icon, a label or a shape.
+    &lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="ds-install__row"&gt;
+    &lt;span class="ds-install__key"&gt;Motion&lt;/span&gt;
+    &lt;span&gt;
+      &lt;code class="c-kbd"&gt;prefers-reduced-motion: reduce&lt;/code&gt;
+      collapses every transition and animation to 0.01 ms and disables the ambient loops.
+    &lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="ds-install__row"&gt;
+    &lt;span class="ds-install__key"&gt;Forced colors&lt;/span&gt;
+    &lt;span&gt;
+      The contour texture and ridgelines are removed, and every bordered surface falls back to a system
+      &lt;code class="c-kbd"&gt;CanvasText&lt;/code&gt;
+      outline.
+    &lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="ds-install__row"&gt;
+    &lt;span class="ds-install__key"&gt;Keyboard&lt;/span&gt;
+    &lt;span&gt;
+      Tabs and segmented groups implement roving tabindex and arrow-key navigation. Dialogs use the native
+      &lt;code class="c-kbd"&gt;dialog&lt;/code&gt;
+      element, so focus trapping and Escape are handled by the platform.
+    &lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="ds-install__row"&gt;
+    &lt;span class="ds-install__key"&gt;Zoom&lt;/span&gt;
+    &lt;span&gt;
+      Every size is in
+      &lt;code class="c-kbd"&gt;rem&lt;/code&gt;
+      and the layout reflows to 200% zoom without loss of content.
+    &lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+
+
+
+
+
+
+
+
+          <!-- Scoped theming -->
+          <div class="ds-panel">
+            <h3 class="ds-panel__title">Scoped theming</h3>
+            <p class="muted ds-panel__prose">
+              A custom property that contains <code>var()</code> resolves eagerly against the
+              element it is declared on, so a descendant that merely changes
+              <code>--brand-hue</code> has no effect: <code>--brand-600</code> was already
+              substituted on <code>:root</code>. <code>.c-theme-scope</code> re-derives the whole
+              brand layer from local knobs instead, re-tinting a subtree without touching the
+              document root. The <a href="#playground">playground</a> is this mechanism live.
+            </p>
+            <div class="ds-example" data-generated="wrap"><div class="c-theme-scope" style="--brand-hue: 260" data-snippet>
+              <button class="c-btn c-btn--primary" type="button">Scoped primary</button>
+            </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-271" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-271">&lt;div class="c-theme-scope" style="--brand-hue: 260"&gt;
+  &lt;button class="c-btn c-btn--primary" type="button"&gt;Scoped primary&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+          </div>
+
+          <!-- View transitions -->
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">View transitions</span>
+              <span class="ds-spec__token">contour-tabs</span>
+            </div>
+            <p class="ds-spec__desc">
+              Contour's only shipped view transition is the tab-activation cross-fade:
+              <code>contour-tabs</code> runs the panel swap inside
+              <code>document.startViewTransition</code> when the browser supports it and
+              <code>prefers-reduced-motion</code> allows it, and falls back to a plain swap
+              otherwise. Named-element morphing is the consumer's job: set
+              <code>view-transition-name</code> on your own elements and the browser morphs them
+              on top of the cross-fade. No <code>data-view-transition</code> attribute exists in
+              the system.
+            </p>
+            <div class="ds-example" data-generated="wrap"><contour-tabs tabs="[{&quot;label&quot;:&quot;Map&quot;,&quot;content&quot;:&quot;Map panel&quot;},{&quot;label&quot;:&quot;Table&quot;,&quot;content&quot;:&quot;Table panel&quot;}]" data-snippet></contour-tabs><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-272" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-272">&lt;contour-tabs tabs="[{&amp;quot;label&amp;quot;:&amp;quot;Map&amp;quot;,&amp;quot;content&amp;quot;:&amp;quot;Map panel&amp;quot;},{&amp;quot;label&amp;quot;:&amp;quot;Table&amp;quot;,&amp;quot;content&amp;quot;:&amp;quot;Table panel&amp;quot;}]"&gt;&lt;/contour-tabs&gt;</code></pre>
+                      </div>
+                    </details></div>
+          </div>
+
+          <div class="c-section-head c-section-head--sub">
+            <div class="c-icon-badge">
+              <svg aria-hidden="true"><use href="#i-sliders" /></svg>
+            </div>
+            <div>
+              <span class="label">Tooling · 21a</span>
+              <h3 class="c-section-head__title">Theming tooling</h3>
+              <p class="c-section-head__desc">
+                Widgets for editing a theme: a style panel for layer styles, a switcher for schemes, a palette editor for chart colours. The specimens show the markup contract; the wiring is the consumer's.
+              </p>
+            </div>
+          </div>
+
+          <div class="ds-panel">
+            <h3 class="ds-panel__title">Style panel</h3>
+            <div class="ds-example" data-generated="wrap"><div class="c-style-panel" data-snippet>
+              <div class="c-style-panel__row">Colour</div>
+            </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-273" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-273">&lt;div class="c-style-panel"&gt;
+  &lt;div class="c-style-panel__row"&gt;Colour&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+          </div>
+
+          <div class="ds-panel">
+            <h3 class="ds-panel__title">Style switcher</h3>
+            <div class="ds-example" data-generated="wrap"><div class="c-style-switcher" data-snippet>
+              <button class="c-btn" type="button">Light</button>
+              <button class="c-btn" type="button">Dark</button>
+            </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-274" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-274">&lt;div class="c-style-switcher"&gt;
+  &lt;button class="c-btn" type="button"&gt;Light&lt;/button&gt;
+  &lt;button class="c-btn" type="button"&gt;Dark&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+          </div>
+
+          <div class="ds-panel">
+            <h3 class="ds-panel__title">Palette editor</h3>
+            <div class="ds-example" data-generated="wrap"><div class="c-palette-editor" data-snippet>
+              <div class="c-palette-editor__swatch"></div>
+            </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-275" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-275">&lt;div class="c-palette-editor"&gt;
+  &lt;div class="c-palette-editor__swatch"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+          </div>
+
+          <div class="c-section-head c-section-head--sub">
+            <div class="c-icon-badge">
+              <svg aria-hidden="true"><use href="#i-layers" /></svg>
+            </div>
+            <div>
+              <span class="label">Web components · 21b</span>
+              <h3 class="c-section-head__title">Web components</h3>
+              <p class="c-section-head__desc">The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in <a href="#webcomponents">Web components</a>.</p>
+            </div>
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Theme scope</span>
+              <span class="ds-spec__token">contour-theme-scope</span>
+            </div>
+            <p class="ds-spec__desc">
+              The element form of <code>.c-theme-scope</code>. The live demonstration is the
+              <a href="#playground">playground</a>; the mechanism is the Scoped theming panel
+              above.
+            </p>
+
+        <div class="ds-example" data-generated="wrap"><contour-theme-scope title="Scope" data-snippet></contour-theme-scope><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-276" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-276">&lt;contour-theme-scope title="Scope"&gt;&lt;/contour-theme-scope&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+        

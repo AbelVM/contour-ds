@@ -321,7 +321,29 @@
 
     const selector = trigger.dataset.copy;
     const source = selector ? $(selector) : trigger.previousElementSibling;
-    const text = source?.textContent?.trim() ?? "";
+    // A numbered code block splits its source into .c-code__line rows, each
+    // carrying an aria-hidden .c-code__line-number ruler. textContent would copy
+    // the ruler too ("1npm install …2pnpm add …"), so the claim "the copy action
+    // writes the code alone" was false (R26-26). Copy the code alone: one line
+    // per row, ruler removed. This is scoped to .c-code__line-number — it does
+    // NOT strip aria-hidden content generally, and blocks without .c-code__line
+    // rows keep the plain textContent path unchanged.
+    let text = "";
+    if (source) {
+      const lines = source.querySelectorAll(".c-code__line");
+      if (lines.length) {
+        text = Array.from(lines)
+          .map((line) => {
+            const clone = line.cloneNode(true);
+            clone.querySelectorAll(".c-code__line-number").forEach((n) => n.remove());
+            return clone.textContent;
+          })
+          .join("\n")
+          .trim();
+      } else {
+        text = source.textContent?.trim() ?? "";
+      }
+    }
     if (!text) return;
 
     const ok = await copyText(text);
@@ -1088,7 +1110,15 @@
      --------------------------------------------------------------------- */
   // Colour-vision preview producer (T-134).
   $$("[data-cvd-toggle]").forEach((group) => {
-    const scope = document.getElementById("data") || document.documentElement;
+    // The preview is document-wide by default (R26-64). The producer used to be
+    // hard-wired to the guide's #data section — nine sections from where the
+    // control sits — so it previewed only those charts and nothing beside the
+    // reader. A named data-cvd-scope narrows it; otherwise every chart and
+    // datamark in the document is previewed, so the effect is not remote-only.
+    // The system script must not hard-code a guide section id.
+    const scope =
+      (group.dataset.cvdScope && document.getElementById(group.dataset.cvdScope)) ||
+      document.documentElement;
     const targets = () => $$(".u-cvd-target, .c-chart, .c-datamark", scope);
     $$("button", group).forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1135,14 +1165,26 @@
   // "auto" is the default and is taken off rather than written, which leaves
   // the media query in charge until the reader overrides it.
   $$("[data-motion-toggle]").forEach((group) => {
+    // A reader pause is a PAGE-level mechanism (WCAG 2.2.2, R26-63): it must
+    // reach every animation on the page, not only the demo region a toggle
+    // happens to sit beside. A page's own infinite motion can live outside any
+    // demo scope, so a toggle confined to `data-motion-scope` would pause the
+    // demo and leave that motion running. The attribute therefore lands on the
+    // document root, which the `[data-motion] *` descendant rules in
+    // utilities.css pause wholesale (pseudo-elements included). A named
+    // `data-motion-scope` still receives it, so a scoped demo's own element
+    // carries the attribute for inspection, but the pause is never confined to
+    // that scope.
     const scope =
-      (group.dataset.motionScope && document.getElementById(group.dataset.motionScope)) ||
-      document.documentElement;
+      (group.dataset.motionScope && document.getElementById(group.dataset.motionScope)) || null;
+    const targets = scope ? [document.documentElement, scope] : [document.documentElement];
     $$("button", group).forEach((btn) => {
       btn.addEventListener("click", () => {
         const value = btn.dataset.motionValue || "auto";
-        if (value === "auto") scope.removeAttribute("data-motion");
-        else scope.setAttribute("data-motion", value);
+        targets.forEach((el) => {
+          if (value === "auto") el.removeAttribute("data-motion");
+          else el.setAttribute("data-motion", value);
+        });
         $$("button", group).forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
       });
     });

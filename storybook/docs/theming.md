@@ -16,17 +16,7 @@ A paper-white chart with ink text. The same five families, re-stepped for contra
 
 Stored in localStorage, applied before first paint.
 
-Compact state
-
-Expanded state with more content and a wider layout.
-
-Compact surface that expands into a dialog.
-
-Expanded surface reached by morphing the card.
-
-Thumbnail
-
-Full surface with the complete content and a wider layout.
+Widgets for editing a theme: a style panel for layer styles, a switcher for schemes, a palette editor for chart colours. The specimens show the markup contract; the wiring is the consumer's.
 
 The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
@@ -36,30 +26,31 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 - Daylight
 - Scheme preference
 - Accessibility contract
-- Before
-- After
-- Card
-- Preview
-- Detail
+- Scoped theming
+- Theming tooling
+- Style panel
+- Style switcher
+- Palette editor
 - Web components
 
 ## Blocks documented here
 
-10 block(s). Their facts live in `../contour.components.json`;
+11 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-badge`
 - `.c-btn`
-- `.c-card`
-- `.c-dialog`
 - `.c-dot`
 - `.c-icon-badge`
 - `.c-kbd`
-- `.c-panel`
+- `.c-palette-editor`
 - `.c-section-head`
 - `.c-segmented`
+- `.c-style-panel`
+- `.c-style-switcher`
+- `.c-theme-scope`
 
 ---
 
-Source `index.html` @ `7357279e56f4eb85` · last committed 2026-11-23T00:09:03+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `7909eba599e390fc` · last committed 2026-11-23T10:11:56+01:00 · no URL: the project is private until v1.0.

@@ -166,6 +166,21 @@ jobs:
       - name: Check the §22 attribute table is current against src/css
         run: node tools/check-attr-tables.mjs
 
+      # The guide's structural contract: one section-head pattern, one frame
+      # vocabulary, one numbering, no duplicate specimen, no class without a
+      # rule, no stylesheet rule keyed to a section id or an inline-style
+      # attribute. Every arm asserts the population it scanned (R26).
+      - name: Check the guide is coherent
+        run: node tools/audit/guide-coherence.mjs
+
+      # index.html is generated from guide/contents.json + guide/sections/*.
+      # This re-derives it and compares canonically, so a hand-edit to the
+      # artifact — or a fragment changed without regenerating — fails. It does
+      # not write index.html: a gate that fixed what it measures would pass on a
+      # tree nobody reviewed (R26-91).
+      - name: Check index.html is what the guide fragments produce
+        run: node tools/check-guide-fresh.mjs
+
       # The docs package is generated from index.html, so it can be hand-edited,
       # stale or invented. This gate reads dist/docs/ and re-derives every shipped
       # byte from the current guide: a sentence the guide never says, a block the

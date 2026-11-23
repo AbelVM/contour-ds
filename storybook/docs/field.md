@@ -12,34 +12,41 @@ The same blocks as contour-* elements live in §22.
 
 The consumer owns this canvas; the system themes the chrome around it.
 
-Map-engine seam: Contour never imports a map library. Attach a live engine via el.attachMap(map) (or set el.map = map); read viewport bounds via el.getViewport(). Events (contour:map-control, contour:map-attach, contour:map-detach) are composed and bubble through shadow hosts. See templates/map.html for a working MapLibre example.
-
-Hidden — the block is not rendered.
-
-Shown — same markup, wider profile.
+The spatial marks moved here from Data display: flow, travel-time and service-area geometry, plus the four tokenised mark glyphs.
 
 The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
 
+- Map frame & chrome
+- Legends & scales
+- Marks & overlays
+- Layer control
+- Time
+- Provenance
+- Coordinate precision
 - Web components
+- Map area — contour-map-area
 
 ## Blocks documented here
 
-30 block(s). Their facts live in `../contour.components.json`;
+31 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
-- `.c-advanced`
 - `.c-bivariate`
 - `.c-btn`
+- `.c-catchment`
 - `.c-comparison`
 - `.c-compass`
+- `.c-coordinate`
+- `.c-datamark`
 - `.c-drag-handle`
-- `.c-flag`
+- `.c-flow-map`
 - `.c-hexbin`
 - `.c-icon-badge`
 - `.c-instrument`
+- `.c-isochrone`
 - `.c-kbd`
 - `.c-layer-panel`
 - `.c-layer-switch`
@@ -50,8 +57,6 @@ starts disagreeing with itself.
 - `.c-map-slot`
 - `.c-measure`
 - `.c-minimap`
-- `.c-radio`
-- `.c-radio-list`
 - `.c-readout`
 - `.c-scale-bar`
 - `.c-section-head`
@@ -63,4 +68,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `7357279e56f4eb85` · last committed 2026-11-23T00:09:03+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `7909eba599e390fc` · last committed 2026-11-23T10:11:56+01:00 · no URL: the project is private until v1.0.

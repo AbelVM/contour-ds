@@ -12,7 +12,7 @@ In a dark chart, elevation is expressed by surface lightness and a single hairli
 
 Eighty-five percent of the interface is neutral. Tidal marks action and success, Plasma marks live data, Clay marks failure. Nothing is coloured decoratively.
 
-Size and weight alone leave a page flat. Generous space around the thing that matters does the same job, without adding another colour or border.
+Eight categorical hues cannot all be separated by lightness, so every series carries a dash pattern as well as a hue, and the legend previews it.
 
 IBM Plex Mono is reserved for data, coordinates, labels and code. If it is prose, it is set in IBM Plex Sans. The split makes machine-read data instantly distinguishable.
 
@@ -24,7 +24,7 @@ A landing page, a documentation site and a dashboard read as the same product: t
 
 - Lighter, not shadowed
 - Colour is a signal
-- Space carries the hierarchy
+- A chart never asks you to tell two colours apart
 - Mono means "machine"
 - Obvious, not guessed
 - One system, three surfaces
@@ -43,4 +43,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `7357279e56f4eb85` · last committed 2026-11-23T00:09:03+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `7909eba599e390fc` · last committed 2026-11-23T10:11:56+01:00 · no URL: the project is private until v1.0.

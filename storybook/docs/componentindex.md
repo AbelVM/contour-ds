@@ -6,39 +6,20 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 ## What the guide says
 
-Block specimens listed by selector, for the blocks whose family section does not show them in context.
-
-Responsive content
-
-Sheet body content.
+Every shipped block, grouped by the family section that documents it in context, with its selector and a jump to that section. A navigational index derived from contour.components.json — the specimens themselves live in their family sections and the web-component catalogue.
 
 ## Blocks documented here
 
-20 block(s). Their facts live in `../contour.components.json`;
+5 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
-- `.c-avatar`
-- `.c-avatar-group`
-- `.c-banner`
-- `.c-btn`
-- `.c-calendar`
-- `.c-carousel`
-- `.c-changelog`
-- `.c-data-export`
-- `.c-divider`
-- `.c-fab`
 - `.c-icon-badge`
-- `.c-pivot`
-- `.c-pull-to-refresh`
-- `.c-responsive-content`
+- `.c-kbd`
 - `.c-section-head`
-- `.c-skeleton`
-- `.c-skeleton-group`
-- `.c-split-map`
-- `.c-status-light`
-- `.c-swatch`
+- `.c-table`
+- `.c-table-wrap`
 
 ---
 
-Source `index.html` @ `7357279e56f4eb85` · last committed 2026-11-23T00:09:03+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `7909eba599e390fc` · last committed 2026-11-23T10:11:56+01:00 · no URL: the project is private until v1.0.

@@ -1,0 +1,508 @@
+{
+  "source": "index.html",
+  "stage": 2,
+  "note": "chrome is generated from these fields; fragments carry body only",
+  "sections": [
+    {
+      "id": "overview",
+      "num": "00",
+      "marker": "HERO",
+      "band": "plain",
+      "sectionClass": "ds-hero chart-paper",
+      "file": "sections/overview.html",
+      "headless": true,
+      "chrome": null
+    },
+    {
+      "id": "principles",
+      "num": "01",
+      "marker": "PRINCIPLES",
+      "band": "plain",
+      "file": "sections/principles.html",
+      "chrome": {
+        "badge": null,
+        "icon": "i-crosshair",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-crosshair\" /></svg>",
+        "part": "Foundations",
+        "num": "01",
+        "title": "Principles",
+        "descs": [
+          "Six rules that break every tie.\n                When a decision is not obvious, these decide it. They are ordered by how often they\n                come up.\n              "
+        ]
+      },
+      "tail": "sections/principles.tail.html"
+    },
+    {
+      "id": "colour",
+      "num": "02",
+      "marker": "COLOUR",
+      "band": "sunken",
+      "file": "sections/colour.html",
+      "chrome": {
+        "badge": "c-icon-badge--data",
+        "icon": "i-layers",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-layers\" /></svg>",
+        "part": "Foundations",
+        "num": "02",
+        "title": "Colour",
+        "descs": [
+          "Colour, in five families and a neutral ramp.\n                Every value is defined in OKLCH so lightness steps read evenly. Neutrals are tinted\n                toward the brand hue — never pure grey. Themes are semantic: swap the semantic\n                layer and the primitives stay put.\n              "
+        ]
+      }
+    },
+    {
+      "id": "type",
+      "num": "03",
+      "marker": "TYPOGRAPHY",
+      "band": "plain",
+      "file": "sections/type.html",
+      "chrome": {
+        "badge": "c-icon-badge--accent",
+        "icon": "i-pen",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-pen\" /></svg>",
+        "part": "Foundations",
+        "num": "03",
+        "title": "Typography",
+        "descs": [
+          "Two families, one superfamily.\n                IBM Plex Sans Condensed sets the display voice; IBM Plex Sans carries body copy;\n                IBM Plex Mono is reserved for anything the machine produced. Contrast comes from\n                proportion, not from mixing unrelated typefaces.\n              "
+        ]
+      }
+    },
+    {
+      "id": "space",
+      "num": "04",
+      "marker": "SPACE & SHAPE",
+      "band": "sunken",
+      "file": "sections/space.html",
+      "chrome": {
+        "badge": "c-icon-badge--warning",
+        "icon": "i-grid",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-grid\" /></svg>",
+        "part": "Foundations",
+        "num": "04",
+        "title": "Space & shape",
+        "descs": [
+          "A 4px base, and shapes that stay soft.\n                Spacing is a scale, not a decision. Components inherit the rhythm so a card in a\n                sidebar and a card on a landing page breathe at the same rate.\n              ",
+          "\n                The same blocks as <a href=\"#webcomponents\"><code class=\"c-kbd\">contour-*</code> elements</a> live in §22.\n              "
+        ]
+      }
+    },
+    {
+      "id": "motion",
+      "num": "05",
+      "marker": "MOTION",
+      "band": "plain",
+      "file": "sections/motion.html",
+      "chrome": {
+        "badge": null,
+        "icon": "i-gauge",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-gauge\" /></svg>",
+        "part": "Foundations",
+        "num": "05",
+        "title": "Motion",
+        "descs": [
+          "Motion that decelerates, never bounces.\n                Exponential easing for entrances, tight linear curves for continuous motion, and a\n                hard stop for anything the user did not ask for. Every animation respects\n                <code class=\"c-kbd\">prefers-reduced-motion</code>.\n              ",
+          "\n                Equivalent <a href=\"#webcomponents\"><code class=\"c-kbd\">contour-*</code> elements</a> are catalogued in §22.\n              "
+        ]
+      }
+    },
+    {
+      "id": "actions",
+      "num": "06",
+      "marker": "ACTIONS",
+      "band": "sunken",
+      "file": "sections/actions.html",
+      "chrome": {
+        "badge": null,
+        "icon": "i-crosshair",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-crosshair\" /></svg>",
+        "part": "Components",
+        "num": "06",
+        "title": "Actions",
+        "descs": [
+          "\n                One primary action per view. Everything else is secondary, outline, ghost, accent or danger — or a plain link.\n                Buttons are pills because a rounded target reads as a target on a map.\n              ",
+          "\n                The same blocks as <a href=\"#webcomponents\"><code class=\"c-kbd\">contour-*</code> elements</a> live in §22.\n              "
+        ]
+      }
+    },
+    {
+      "id": "forms",
+      "num": "07",
+      "marker": "FORMS",
+      "band": "plain",
+      "file": "sections/forms.html",
+      "chrome": {
+        "badge": "c-icon-badge--data",
+        "icon": "i-sliders",
+        "badgeSvg": "<svg aria-hidden=\"true\">\n          <use href=\"#i-sliders\" />\n        </svg>",
+        "part": "Components",
+        "num": "07",
+        "title": "Forms",
+        "descs": [
+          "\n          Controls sized for the hand and the keyboard. Every input has a visible label, a visible focus state and room for an error message that explains, not scolds. A select keeps its native option list: the platform draws that, so it follows the operating system's theme rather than the page's.\n        ",
+          "\n          Equivalent\n          <a href=\"#webcomponents\">\n            <code class=\"c-kbd\">contour-*</code>\n            elements\n          </a>\n          are catalogued in §22.\n        "
+        ]
+      }
+    },
+    {
+      "id": "status",
+      "num": "08",
+      "marker": "STATUS & LABELS",
+      "band": "sunken",
+      "file": "sections/status.html",
+      "chrome": {
+        "badge": "c-icon-badge--warning",
+        "icon": "i-info",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-info\" /></svg>",
+        "part": "Components",
+        "num": "08",
+        "title": "Status & labels",
+        "descs": [
+          "\n                Badges carry a category. Chips carry a value. Pills carry a state. The waypoint dot\n                carries presence. Four jobs, four shapes — never interchangeable.\n              ",
+          "\n                Equivalent <a href=\"#webcomponents\"><code class=\"c-kbd\">contour-*</code> elements</a> are catalogued in §22.\n              "
+        ]
+      }
+    },
+    {
+      "id": "surfaces",
+      "num": "09",
+      "marker": "SURFACES",
+      "band": "plain",
+      "file": "sections/surfaces.html",
+      "chrome": {
+        "badge": null,
+        "icon": "i-layers",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-layers\" /></svg>",
+        "part": "Components",
+        "num": "09",
+        "title": "Surfaces",
+        "descs": [
+          "\n                Cards are for things that stand alone — a result, a feature, a next step. Information that only\n                belongs to its group does not get a container — it gets space and a rule.\n              ",
+          "\n                Equivalent <a href=\"#webcomponents\"><code class=\"c-kbd\">contour-*</code> elements</a> are catalogued in §22.\n              "
+        ]
+      }
+    },
+    {
+      "id": "navigation",
+      "num": "10",
+      "marker": "NAVIGATION",
+      "band": "sunken",
+      "file": "sections/navigation.html",
+      "chrome": {
+        "badge": "c-icon-badge--data",
+        "icon": "i-route",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-route\" /></svg>",
+        "part": "Components",
+        "num": "10",
+        "title": "Navigation",
+        "descs": [
+          "\n                Headers, menus, trees, tabs, segmented controls, toolbars, breadcrumbs, pagination and disclosures — the controls that move a reader between views. Each announces its state to assistive technology.\n              ",
+          "\n                Equivalent <a href=\"#webcomponents\"><code class=\"c-kbd\">contour-*</code> elements</a> are catalogued in §22.\n              "
+        ]
+      }
+    },
+    {
+      "id": "feedback",
+      "num": "11",
+      "marker": "FEEDBACK",
+      "band": "plain",
+      "file": "sections/feedback.html",
+      "chrome": {
+        "badge": "c-icon-badge--accent",
+        "icon": "i-gauge",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-gauge\" /></svg>",
+        "part": "Components",
+        "num": "11",
+        "title": "Feedback",
+        "descs": [
+          "\n                Every state the interface can be in has a component: empty, loading, error, done.\n                Each one teaches rather than decorates.\n              ",
+          "\n                Equivalent <a href=\"#webcomponents\"><code class=\"c-kbd\">contour-*</code> elements</a> are catalogued in §22.\n              "
+        ]
+      }
+    },
+    {
+      "id": "overlays",
+      "num": "12",
+      "marker": "OVERLAYS",
+      "band": "sunken",
+      "file": "sections/overlays.html",
+      "chrome": {
+        "badge": null,
+        "icon": "i-grid",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-grid\" /></svg>",
+        "part": "Components",
+        "num": "12",
+        "title": "Overlays",
+        "descs": [
+          "\n                Dialogs for decisions that need focus, sheets and drawers for drill-down, popovers and tooltips for interest, a command shell for the whole system, and the live region that announces toasts.\n              ",
+          "\n                Equivalent <a href=\"#webcomponents\"><code class=\"c-kbd\">contour-*</code> elements</a> are catalogued in §22.\n              "
+        ]
+      }
+    },
+    {
+      "id": "data",
+      "num": "13",
+      "marker": "DATA",
+      "band": "plain",
+      "file": "sections/data.html",
+      "chrome": {
+        "badge": "c-icon-badge--data",
+        "icon": "i-gauge",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-gauge\" /></svg>",
+        "part": "Components",
+        "num": "13",
+        "title": "Data display",
+        "descs": [
+          "\n                Numbers are set in mono with tabular figures so columns align. Readouts use dotted\n                rules instead of boxes, which keeps dense data calm — and no two series are ever\n                separated by hue alone.\n              ",
+          "\n                Equivalent <a href=\"#webcomponents\"><code class=\"c-kbd\">contour-*</code> elements</a> are catalogued in §22.\n              "
+        ]
+      }
+    },
+    {
+      "id": "field",
+      "num": "14",
+      "marker": "FIELD",
+      "band": "sunken",
+      "file": "sections/field.html",
+      "chrome": {
+        "badge": "c-icon-badge--accent",
+        "icon": "i-pin",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-pin\" /></svg>",
+        "part": "Components",
+        "num": "14",
+        "title": "Field",
+        "descs": [
+          "\n                The cartographic half of the system, rendered. These are the parts a routing or\n                survey surface is built from — a mark is not a target, a number carries its\n                provenance, and a map slot themes an engine the system does not ship.\n              ",
+          "\n                The same blocks as <a href=\"#webcomponents\"><code class=\"c-kbd\">contour-*</code> elements</a> live in §22.\n              "
+        ]
+      }
+    },
+    {
+      "id": "docs",
+      "num": "15",
+      "marker": "DOCUMENTATION",
+      "band": "plain",
+      "file": "sections/docs.html",
+      "chrome": {
+        "badge": null,
+        "icon": "i-file",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-file\" /></svg>",
+        "part": "Components",
+        "num": "15",
+        "title": "Documentation",
+        "descs": [
+          "\n                The parts that make a manual usable: a callout that holds a rule, a list of steps\n                that holds an order, a diff that holds a change, and a pager that holds the way\n                out.\n              ",
+          "\n                Equivalent <a href=\"#webcomponents\"><code class=\"c-kbd\">contour-*</code> elements</a> are catalogued in §22.\n              "
+        ]
+      }
+    },
+    {
+      "id": "landing",
+      "num": "16",
+      "marker": "LANDING",
+      "band": "sunken",
+      "file": "sections/landing.html",
+      "chrome": {
+        "badge": "c-icon-badge--accent",
+        "icon": "i-zap",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-zap\" /></svg>",
+        "part": "Components",
+        "num": "16",
+        "title": "Landing",
+        "descs": [
+          "\n                The persuasive set. These read as an argument rather than an instrument, so the\n                surfaces breathe and the type is set looser than anywhere else in the system.\n              ",
+          "\n                The same blocks as <a href=\"#webcomponents\"><code class=\"c-kbd\">contour-*</code> elements</a> live in §22.\n              "
+        ]
+      }
+    },
+    {
+      "id": "patterns",
+      "num": "17",
+      "marker": "PATTERNS",
+      "band": "plain",
+      "file": "sections/patterns.html",
+      "chrome": {
+        "badge": null,
+        "icon": "i-layers",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-layers\" /></svg>",
+        "part": "Composition",
+        "num": "17",
+        "title": "Patterns",
+        "descs": [
+          "\n                Recurring arrangements, documented so a landing page, a documentation site and a\n                dashboard speak the same visual language.\n              ",
+          "\n                Equivalent <a href=\"#webcomponents\"><code class=\"c-kbd\">contour-*</code> elements</a> are catalogued in §22.\n              "
+        ]
+      }
+    },
+    {
+      "id": "affordances",
+      "num": "18",
+      "marker": "AFFORDANCES",
+      "band": "sunken",
+      "file": "sections/affordances.html",
+      "chrome": {
+        "badge": "c-icon-badge--accent",
+        "icon": "i-crosshair",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-crosshair\" /></svg>",
+        "part": "Composition",
+        "num": "18",
+        "title": "Affordances",
+        "descs": [
+          "Affordances, made visible.\n                An element should look like what it does before anyone touches it. Each interactive\n                class in the system carries a signifier — a shape, a handle, an arrow — that\n                announces its behaviour. Nothing is implied by position alone, and nothing is left\n                to be guessed at. The cards below use <code class=\"c-kbd\">.c-affordance</code>, a specimen\n                frame the system itself ships — the documented exception to the guide's frame\n                vocabulary.\n              ",
+          "\n                Equivalent <a href=\"#webcomponents\"><code class=\"c-kbd\">contour-*</code> elements</a> are catalogued in §22.\n              "
+        ]
+      }
+    },
+    {
+      "id": "recipes",
+      "num": "19",
+      "marker": "RECIPES",
+      "band": "plain",
+      "file": "sections/recipes.html",
+      "chrome": {
+        "badge": null,
+        "icon": "i-grid",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-grid\" /></svg>",
+        "part": "Composition",
+        "num": "19",
+        "title": "Recipes",
+        "descs": [
+          "Three shells, one system.\n                Contour covers landing pages, documentation sites and technical dashboards. The\n                components are shared; the composition, density and type scale change. Below are\n                all three, rendered live.\n              ",
+          "\n                Equivalent <a href=\"#webcomponents\"><code class=\"c-kbd\">contour-*</code> elements</a> are catalogued in §22.\n              "
+        ]
+      }
+    },
+    {
+      "id": "playground",
+      "num": "20",
+      "marker": "PLAYGROUND",
+      "band": "sunken",
+      "file": "sections/playground.html",
+      "chrome": {
+        "badge": "c-icon-badge--accent",
+        "icon": "i-sliders",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-sliders\" /></svg>",
+        "part": "Composition",
+        "num": "20",
+        "title": "Playground",
+        "descs": [
+          "\n                Every decision in the system is a custom property. Change one and watch the\n                component respond — this is the same mechanism a consumer would use to retheme.\n                The playground writes into a <code class=\"c-kbd\">.c-theme-scope</code>, a subtree\n                that re-derives the brand layer from its own knobs.\n              ",
+          "\n                Equivalent <a href=\"#webcomponents\"><code class=\"c-kbd\">contour-*</code> elements</a> are catalogued in §22.\n              "
+        ]
+      }
+    },
+    {
+      "id": "theming",
+      "num": "21",
+      "marker": "THEMING",
+      "band": "plain",
+      "file": "sections/theming.html",
+      "chrome": {
+        "badge": null,
+        "icon": "i-monitor",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-monitor\" /></svg>",
+        "part": "Architecture",
+        "num": "21",
+        "title": "Theming",
+        "descs": [
+          "Two themes, one cascade.\n                The <code class=\"c-kbd\">color-scheme</code> property on\n                <code class=\"c-kbd\">:root</code> is the only switch. Every semantic token resolves\n                through <code class=\"c-kbd\">light-dark()</code>, so the palette follows the OS by\n                default — and CSS never depends on JavaScript to be readable.\n              ",
+          "\n                Equivalent <a href=\"#webcomponents\"><code class=\"c-kbd\">contour-*</code> elements</a> are catalogued in §22.\n              "
+        ]
+      }
+    },
+    {
+      "id": "webcomponents",
+      "num": "22",
+      "marker": "WEB COMPONENTS",
+      "band": "sunken",
+      "file": "sections/webcomponents.html",
+      "chrome": {
+        "badge": null,
+        "icon": "i-terminal",
+        "badgeSvg": "<svg aria-hidden=\"true\">\n          <use href=\"#i-terminal\" />\n        </svg>",
+        "part": "Architecture",
+        "num": "22",
+        "title": "Web components",
+        "descs": [
+          "\n          Detailed interactive stories, controls, keyboard paths and workflow demonstrations live in the optional Storybook workshop (\n          <code class=\"c-kbd\">npm run storybook</code>\n          ). This section keeps the concise contract, reactivity, events, slots/parts and ownership boundary; Storybook links back to it and does not redefine it.\n        ",
+          "\n          Where each shape of the markup lives: §04–§24 show every block as the CSS an author writes by hand, and this section shows the same blocks as elements that generate it. The division is deliberate, not a migration left half-done. The raw markup is the contract a consumer copies, and it works with no script at all; this layer is the optional enhancement over that same contract, so a page can drop it and lose nothing but its attributes.\n        "
+        ]
+      }
+    },
+    {
+      "id": "mapengine",
+      "num": "23",
+      "marker": "MAP ENGINE",
+      "band": "plain",
+      "file": "sections/mapengine.html",
+      "chrome": {
+        "badge": null,
+        "icon": "i-pin",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-pin\" /></svg>",
+        "part": "Architecture",
+        "num": "23",
+        "title": "Map engine",
+        "descs": [
+          "\n                 Contour ships the interface and deliberately stays out of the map engine's turf. It\n                 never imports MapLibre, Mapbox or Leaflet, never renders GeoJSON, and never projects\n                 coordinates. The engine owns the canvas; Contour owns the chrome around it.\n               ",
+          "\n                 The seam is duck-typed and event-driven: a consumer attaches a live engine instance to\n                 a Contour component, reads viewport bounds back through a neutral accessor, and forwards\n                 Contour's bubbling events to the engine's own API. No engine symbol leaks into the\n                 system, and a page can drop the engine without touching Contour.\n               "
+        ]
+      }
+    },
+    {
+      "id": "install",
+      "num": "24",
+      "marker": "INSTALL",
+      "band": "sunken",
+      "file": "sections/install.html",
+      "chrome": {
+        "badge": null,
+        "icon": "i-terminal",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-terminal\" /></svg>",
+        "part": "Adoption",
+        "num": "24",
+        "title": "Install",
+        "descs": [
+          "\n                One entry point, no runtime. From a checkout, link\n                <code class=\"c-kbd\">src/css/ds.css</code> straight off a disk. The npm package\n                (<code class=\"c-kbd\">contour-ds</code>) ships the bundled\n                <code class=\"c-kbd\">dist/</code> deliverables at v1.0 — until then the registry\n                and package are private, so treat the npm paths below as the published shape,\n                not a live instruction.\n              ",
+          "\n                Equivalent <a href=\"#webcomponents\"><code class=\"c-kbd\">contour-*</code> elements</a> are catalogued in §22.\n              "
+        ]
+      }
+    },
+    {
+      "id": "apireference",
+      "num": "25",
+      "marker": "API REFERENCE",
+      "band": "plain",
+      "file": "sections/apireference.html",
+      "chrome": {
+        "badge": "c-icon-badge--data",
+        "icon": "i-terminal",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-terminal\" /></svg>",
+        "part": "Adoption",
+        "num": "25",
+        "title": "API reference",
+        "descs": [
+          "\n                Per-element reference generated from <code>contour.components.json</code>: host-set\n                inputs, sheet-defaulted vars, variants, element count and token count.\n              ",
+          "\n                The elements themselves are catalogued in\n                <a href=\"#webcomponents\">Web components</a>; the blocks behind them in\n                <a href=\"#componentindex\">Component index</a>.\n              "
+        ]
+      }
+    },
+    {
+      "id": "componentindex",
+      "num": "26",
+      "marker": "COMPONENT INDEX",
+      "band": "sunken",
+      "file": "sections/componentindex.html",
+      "chrome": {
+        "badge": "c-icon-badge--accent",
+        "icon": "i-grid",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-grid\" /></svg>",
+        "part": "Adoption",
+        "num": "26",
+        "title": "Component index",
+        "descs": [
+          "\n                Every shipped block, grouped by the family section that documents it in context,\n                with its selector and a jump to that section. A navigational index derived from\n                <code class=\"c-kbd\">contour.components.json</code> — the specimens themselves live\n                in their family sections and the <a href=\"#webcomponents\">web-component catalogue</a>.\n              "
+        ]
+      }
+    }
+  ]
+}

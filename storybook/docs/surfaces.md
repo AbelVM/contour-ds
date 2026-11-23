@@ -6,9 +6,13 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 ## What the guide says
 
-Cards are for things that are independently actionable. Information that only belongs to its group does not get a container — it gets space and a rule.
+Cards are for things that stand alone — a result, a feature, a next step. Information that only belongs to its group does not get a container — it gets space and a rule.
 
 Equivalent contour-* elements are catalogued in §22.
+
+The surfaces content sits on: a card for the standalone thing, a plate for the hero, a feature for the indexed list.
+
+A raised, bordered container for content that stands alone — a result, a feature, a next step.
 
 Route calculation runs in single-digit milliseconds once the tile graph is built.
 
@@ -24,51 +28,39 @@ No routing server, no third-party API, no latency tax.
 
 The same query always returns the same engine and result.
 
-The end of the page: the brand, a line about what this is, and the links that stay reachable.
-
-A design system for spatial interfaces. One set of rules for three surfaces.
-
-Scroll container with content-visibility for performance. Virtualization logic is the consumer's responsibility — this provides the CSS containment and scroll behavior.
+Responsive content
 
 The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
 
+- Containers
 - Millisecond routing
 - Isolines, built in
 - GeoJSON out
 - A raised surface for hero content
-- Feature blocks
-- Foundations
-- Components
 - Web components
 
 ## Blocks documented here
 
-19 block(s). Their facts live in `../contour.components.json`;
+13 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-badge`
-- `.c-brand`
 - `.c-btn`
+- `.c-calendar`
 - `.c-card`
-- `.c-coordinate`
-- `.c-draggable`
-- `.c-drop-indicator`
-- `.c-drop-zone`
+- `.c-carousel`
 - `.c-feature`
-- `.c-footer`
 - `.c-icon-badge`
 - `.c-kbd`
 - `.c-link`
-- `.c-mark`
 - `.c-plate`
-- `.c-resizable`
-- `.c-resize-handle`
-- `.c-scroll-area`
+- `.c-responsive-content`
 - `.c-section-head`
+- `.c-stack`
 
 ---
 
-Source `index.html` @ `7357279e56f4eb85` · last committed 2026-11-23T00:09:03+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `7909eba599e390fc` · last committed 2026-11-23T10:11:56+01:00 · no URL: the project is private until v1.0.

@@ -1,0 +1,189 @@
+</main>
+    </div>
+
+
+
+
+
+
+
+
+            <a class="ds-back-to-top" href="#overview" aria-label="Back to top">↑</a>
+
+
+     <!-- ===================== FOOTER ===================== -->
+    <footer class="c-footer">
+      <div class="container c-footer__grid">
+        <div class="c-footer__brand">
+          <a class="c-brand" href="#overview">
+            <span class="c-mark"><svg aria-hidden="true"><use href="#i-mark" /></svg></span>
+            <span class="c-brand__name">Contour</span>
+          </a>
+          <p class="c-footer__note">
+            A design system for spatial interfaces — routing engines, pedestrian simulators and
+            geospatial dashboards. One set of rules for three surfaces: a landing page, a
+            documentation site and a technical dashboard. Built by Abel Vázquez Montoro.
+          </p>
+        </div>
+
+        <div class="c-footer__links">
+          <div class="c-footer__col">
+            <p class="c-footer__col-title">Foundations</p>
+            <a href="#principles">Principles</a>
+            <a href="#colour">Colour</a>
+            <a href="#type">Typography</a>
+            <a href="#space">Space &amp; shape</a>
+            <a href="#motion">Motion</a>
+          </div>
+          <div class="c-footer__col">
+            <p class="c-footer__col-title">Components</p>
+            <a href="#actions">Actions</a>
+            <a href="#forms">Forms</a>
+            <a href="#status">Status &amp; labels</a>
+            <a href="#surfaces">Surfaces</a>
+            <a href="#navigation">Navigation</a>
+            <a href="#feedback">Feedback</a>
+            <a href="#overlays">Overlays</a>
+            <a href="#data">Data display</a>
+            <a href="#field">Field</a>
+            <a href="#docs">Documentation</a>
+            <a href="#landing">Landing</a>
+          </div>
+          <div class="c-footer__col">
+            <p class="c-footer__col-title">Composition</p>
+            <a href="#patterns">Patterns</a>
+            <a href="#affordances">Affordances</a>
+            <a href="#recipes">Recipes</a>
+            <a href="#playground">Playground</a>
+          </div>
+          <div class="c-footer__col">
+            <p class="c-footer__col-title">Architecture</p>
+            <a href="#theming">Theming</a>
+            <a href="#webcomponents">Web components</a>
+            <a href="#mapengine">Map engine</a>
+          </div>
+          <div class="c-footer__col">
+            <p class="c-footer__col-title">Adoption</p>
+            <a href="#install">Install</a>
+            <a href="#apireference">API reference</a>
+            <a href="#componentindex">Component index</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===================== OVERLAYS ===================== -->
+    <!-- The live region for toasts. `ds.js` asserts these attributes on
+         whichever host it finds, but the markup carries them so the region is
+         correct before any script runs, and so the guide is not an exception to
+         the pattern it documents. -->
+    <div id="toast-host" class="c-toast-host" role="status" aria-live="polite"></div>
+
+    <dialog class="c-dialog" id="demo-dialog" aria-labelledby="demo-dialog-title">
+      <div class="c-dialog__head">
+        <div>
+          <h2 class="c-dialog__title" id="demo-dialog-title">Export GeoJSON</h2>
+        </div>
+        <button class="c-dialog__close" type="button" data-dialog-close aria-label="Close">
+          <svg style="width: 1.1rem; height: 1.1rem" aria-hidden="true"><use href="#i-x" /></svg>
+        </button>
+      </div>
+      <div class="c-dialog__body">
+        <p>
+          The route, its isolines and the friction surface will be written to a single
+          <code class="c-kbd">.geojson</code> file that opens directly in QGIS, ArcGIS or Turf.
+        </p>
+      </div>
+      <div class="c-dialog__foot">
+        <button class="c-btn c-btn--ghost" type="button" data-dialog-close>Cancel</button>
+        <button class="c-btn c-btn--primary" type="button" data-dialog-close>Export</button>
+      </div>
+    </dialog>
+
+    <div class="c-tooltip" id="tip-1" popover="hint">
+      An isoline is a line joining points of equal elevation. The same idea, applied to travel
+      time, produces a catchment boundary.
+    </div>
+
+    <div class="c-command" id="command-palette" popover="auto" data-command-palette>
+      <div class="c-command__input">
+        <svg aria-hidden="true"><use href="#i-search" /></svg>
+        <input class="c-command__field" type="text" role="combobox" aria-expanded="true" aria-controls="command-list" aria-autocomplete="list" aria-label="Search components, sections and actions" placeholder="Search components, sections and actions…" autocomplete="off" spellcheck="false" data-command-field />
+        <kbd class="c-kbd">Esc</kbd>
+      </div>
+      <div class="c-command__list" id="command-list" role="listbox" aria-label="Results" data-command-list></div>
+      <p class="c-command__empty" data-command-empty hidden>
+        Nothing matched. Try a component name, a section, or an action.
+      </p>
+      <div class="c-command__foot">
+        <span><kbd class="c-kbd">↑</kbd><kbd class="c-kbd">↓</kbd> navigate</span>
+        <span><kbd class="c-kbd">↵</kbd> open</span>
+        <span><kbd class="c-kbd">esc</kbd> close</span>
+        <span><kbd class="c-kbd">?</kbd> shortcuts</span>
+      </div>
+    </div>
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+    <script src="src/js/ds.js"></script>
+    <script type="module" src="src/js/wc/index.mjs"></script>
+    <script src="assets/js/guide.js"></script>
+    <script>
+      if (window.hljs) {
+        var blocks = document.querySelectorAll("pre code");
+        var skipped = 0;
+        blocks.forEach(function (block) {
+          // A block that already carries markup is already rendered: the
+          // c-code line numbers and the t-* token spans are authored, and
+          // highlight.js would replace them with its own text — and warn that
+          // the block "includes unescaped HTML", which is the markup it is
+          // looking at. `nohighlight` is the author saying the same thing.
+          if (block.children.length || block.hasAttribute("data-highlighted") || block.classList.contains("nohighlight")) {
+            skipped += 1;
+            return;
+          }
+          if (!block.className.includes("language-")) block.classList.add("language-html");
+          try { hljs.highlightElement(block); }
+          catch (e) { console.error("hljs error:", e.message); }
+        });
+        console.log("hljs highlighted", document.querySelectorAll("pre code.hljs").length, "of", blocks.length, "blocks;", skipped, "already carried their own markup");
+      } else {
+        console.log("hljs not loaded");
+      }
+    </script>
+  <!-- Keyboard shortcut help overlay -->
+  <div class="c-shortcut-overlay" data-shortcut-overlay hidden tabindex="-1" aria-keyshortcuts="?">
+    <div class="c-shortcut-panel">
+      <h2 class="c-shortcut-panel__title">Keyboard shortcuts</h2>
+      <div class="c-shortcut-list">
+        <div class="c-shortcut-row">
+          <span class="c-shortcut-row__label">Open command palette</span>
+          <span class="c-shortcut-row__keys"><kbd class="c-kbd">⌘</kbd><kbd class="c-kbd">K</kbd></span>
+        </div>
+        <div class="c-shortcut-row">
+          <span class="c-shortcut-row__label">Search</span>
+          <span class="c-shortcut-row__keys"><kbd class="c-kbd">/</kbd></span>
+        </div>
+        <div class="c-shortcut-row">
+          <span class="c-shortcut-row__label">Show this help</span>
+          <span class="c-shortcut-row__keys"><kbd class="c-kbd">?</kbd></span>
+        </div>
+        <div class="c-shortcut-row">
+          <span class="c-shortcut-row__label">Close overlay / dialog</span>
+          <span class="c-shortcut-row__keys"><kbd class="c-kbd">Esc</kbd></span>
+        </div>
+        <div class="c-shortcut-row">
+          <span class="c-shortcut-row__label">Navigate command results</span>
+          <span class="c-shortcut-row__keys"><kbd class="c-kbd">↑</kbd><kbd class="c-kbd">↓</kbd></span>
+        </div>
+        <div class="c-shortcut-row">
+          <span class="c-shortcut-row__label">Select command result</span>
+          <span class="c-shortcut-row__keys"><kbd class="c-kbd">Enter</kbd></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  </body>
+</html>

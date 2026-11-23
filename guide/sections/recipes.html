@@ -1,0 +1,1772 @@
+
+
+          <div class="c-section-head c-section-head--sub">
+            <div class="c-icon-badge">
+              <svg aria-hidden="true"><use href="#i-grid" /></svg>
+            </div>
+            <div>
+              <span class="label">Primitives · 19a</span>
+              <h3 class="c-section-head__title">Shell primitives</h3>
+              <p class="c-section-head__desc">
+                The composition skeleton the recipes compose: grouping helpers, the map frame, containers and the dashboard grid.
+              </p>
+            </div>
+          </div>
+
+          <div class="ds-panel ds-panel--spaced" style="--panel-gap: var(--space-xs)">
+          <h3 class="ds-panel__title">Layout primitives</h3>
+          <p class="muted ds-panel__prose">The spatial dashboard skeleton: an app shell, a map area with floating panels, a footer for charts, and the containers that fill them.</p>
+          <p class="muted ds-panel__prose">Grouping helpers: use <code>.c-row</code> for a non-wrapping horizontal line, <code>.c-cluster</code> when items may wrap, <code>.c-stack</code> for vertical rhythm, <code>.c-btn-group</code> / <code>.c-btn-group--attached</code> for button rows, <code>.c-segmented</code> for option sets, and <code>.c-toolbar</code> for icon toolbars. Components adopt these internally; prefer them over ad-hoc flex when composing.</p>
+          <div class="grid grid--2">
+            <div>
+              <p class="u-mono u-subtle ds-primitive-label">.c-row — horizontal flex, items centered</p>
+
+          <div class="ds-example" data-generated="wrap"><div class="c-row" data-snippet>
+            <span class="c-badge c-badge--primary">Primary</span>
+            <span class="c-badge">Item</span>
+            <span class="c-badge">Item</span>
+            <span class="c-badge">Item</span>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-249" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-249">&lt;div class="c-row"&gt;
+  &lt;span class="c-badge c-badge--primary"&gt;Primary&lt;/span&gt;
+  &lt;span class="c-badge"&gt;Item&lt;/span&gt;
+  &lt;span class="c-badge"&gt;Item&lt;/span&gt;
+  &lt;span class="c-badge"&gt;Item&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+            </div>
+            <div>
+              <p class="u-mono u-subtle ds-primitive-label">.c-stack — vertical, gap scales with --space-md</p>
+
+          <div class="ds-example" data-generated="wrap"><div class="c-stack" data-snippet>
+            <span class="c-badge c-badge--primary">First</span>
+            <span class="c-badge">Second</span>
+            <span class="c-badge">Third</span>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-250" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-250">&lt;div class="c-stack"&gt;
+  &lt;span class="c-badge c-badge--primary"&gt;First&lt;/span&gt;
+  &lt;span class="c-badge"&gt;Second&lt;/span&gt;
+  &lt;span class="c-badge"&gt;Third&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+            </div>
+            <div>
+              <p class="u-mono u-subtle ds-primitive-label">.c-cluster — wrapping, for tags and chips</p>
+
+          <div class="ds-example" data-generated="wrap"><div class="c-cluster" data-snippet>
+            <span class="c-tag">alpha</span>
+            <span class="c-tag">beta</span>
+            <span class="c-tag">gamma</span>
+            <span class="c-tag">delta</span>
+            <span class="c-tag">epsilon</span>
+            <span class="c-tag">zeta</span>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-251" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-251">&lt;div class="c-cluster"&gt;
+  &lt;span class="c-tag"&gt;alpha&lt;/span&gt;
+  &lt;span class="c-tag"&gt;beta&lt;/span&gt;
+  &lt;span class="c-tag"&gt;gamma&lt;/span&gt;
+  &lt;span class="c-tag"&gt;delta&lt;/span&gt;
+  &lt;span class="c-tag"&gt;epsilon&lt;/span&gt;
+  &lt;span class="c-tag"&gt;zeta&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+            </div>
+            <div>
+              <p class="u-mono u-subtle ds-primitive-label">.c-box — padded container, size variants</p>
+
+          <div class="ds-example" data-generated="wrap"><div class="c-box c-box--border" data-snippet style="min-block-size: 4rem">
+            <p style="font-size: var(--type-sm)">Default box (md padding)</p>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-252" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-252">&lt;div class="c-box c-box--border" style="min-block-size: 4rem"&gt;
+  &lt;p style="font-size: var(--type-sm)"&gt;Default box (md padding)&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+            </div>
+            <div>
+              <p class="u-mono u-subtle ds-primitive-label">.c-map-slot — map chrome container</p>
+
+          <div class="ds-example" data-generated="wrap"><div class="c-map-slot" data-snippet style="min-block-size: 10rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)">
+            <div class="c-map-slot__chrome">
+              <div class="c-map-slot__controls">
+                <button class="c-map-slot__control" type="button" aria-label="Zoom in">+</button>
+                <button class="c-map-slot__control" type="button" aria-label="Zoom out">−</button>
+              </div>
+              <span class="c-map-slot__scale">1 : 50 000</span>
+              <span class="c-map-slot__attribution">© Contour</span>
+            </div>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-253" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-253">&lt;div class="c-map-slot" style="min-block-size: 10rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;
+  &lt;div class="c-map-slot__chrome"&gt;
+    &lt;div class="c-map-slot__controls"&gt;
+      &lt;button class="c-map-slot__control" type="button" aria-label="Zoom in"&gt;+&lt;/button&gt;
+      &lt;button class="c-map-slot__control" type="button" aria-label="Zoom out"&gt;−&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;span class="c-map-slot__scale"&gt;1 : 50 000&lt;/span&gt;
+    &lt;span class="c-map-slot__attribution"&gt;© Contour&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+            </div>
+            <div>
+              <p class="u-mono u-subtle ds-primitive-label">.c-map-panel — floating panel over the map</p>
+
+          <div class="ds-example" data-generated="wrap"><div style="position: relative; min-block-size: 8rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden" data-snippet>
+            <div class="c-map-panel c-map-panel--top c-map-panel--right" style="position: absolute">
+              <p style="font-size: var(--type-sm)">Top-right panel</p>
+            </div>
+            <div class="c-map-panel c-map-panel--bottom c-map-panel--left" style="position: absolute">
+              <p style="font-size: var(--type-sm)">Bottom-left panel</p>
+            </div>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-254" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-254">&lt;div style="position: relative; min-block-size: 8rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden"&gt;
+  &lt;div class="c-map-panel c-map-panel--top c-map-panel--right" style="position: absolute"&gt;
+    &lt;p style="font-size: var(--type-sm)"&gt;Top-right panel&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="c-map-panel c-map-panel--bottom c-map-panel--left" style="position: absolute"&gt;
+    &lt;p style="font-size: var(--type-sm)"&gt;Bottom-left panel&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+            </div>
+            <div>
+              <p class="u-mono u-subtle ds-primitive-label">.c-map-footer — bottom bar for charts and tables</p>
+
+          <div class="ds-example" data-generated="wrap"><div class="c-map-footer" data-snippet style="min-block-size: 4rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)">
+            <div class="c-box">
+              <p style="font-size: var(--type-sm)">Cell 1</p>
+            </div>
+            <div class="c-box">
+              <p style="font-size: var(--type-sm)">Cell 2</p>
+            </div>
+            <div class="c-box">
+              <p style="font-size: var(--type-sm)">Cell 3</p>
+            </div>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-255" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-255">&lt;div class="c-map-footer" style="min-block-size: 4rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;
+  &lt;div class="c-box"&gt;
+    &lt;p style="font-size: var(--type-sm)"&gt;Cell 1&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="c-box"&gt;
+    &lt;p style="font-size: var(--type-sm)"&gt;Cell 2&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="c-box"&gt;
+    &lt;p style="font-size: var(--type-sm)"&gt;Cell 3&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+            </div>
+            <div>
+              <p class="u-mono u-subtle ds-primitive-label">.c-container — fixed (fit content) + scrollable (fill space)</p>
+
+          <div class="ds-example" data-generated="wrap"><div class="c-app" data-snippet style="min-block-size: 8rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden">
+            <div class="c-app-body">
+              <aside class="c-sidebar" aria-label="Sidebar" style="width: 12rem; border-inline-end: 1px solid var(--color-border)">
+                <div class="c-container">
+                  <div class="c-box c-box--border">
+                    <p style="font-size: var(--type-xs); font-weight: var(--weight-medium)">Fixed container</p>
+                    <p style="font-size: var(--type-xs)">Fits its content, stays put.</p>
+                  </div>
+                </div>
+                <div class="c-container c-container--scrollable">
+                  <div class="c-box">
+                    <p style="font-size: var(--type-xs)">Scrollable container</p>
+                  </div>
+                  <div class="c-box">
+                    <p style="font-size: var(--type-xs)">Fills remaining space</p>
+                  </div>
+                  <div class="c-box">
+                    <p style="font-size: var(--type-xs)">And scrolls if needed</p>
+                  </div>
+                  <div class="c-box">
+                    <p style="font-size: var(--type-xs)">More content here</p>
+                  </div>
+                  <div class="c-box">
+                    <p style="font-size: var(--type-xs)">Even more content</p>
+                  </div>
+                </div>
+              </aside>
+              <div>
+                <p style="font-size: var(--type-sm)">Main content area</p>
+              </div>
+            </div>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-256" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-256">&lt;div class="c-app" style="min-block-size: 8rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden"&gt;
+  &lt;div class="c-app-body"&gt;
+    &lt;aside class="c-sidebar" aria-label="Sidebar" style="width: 12rem; border-inline-end: 1px solid var(--color-border)"&gt;
+      &lt;div class="c-container"&gt;
+        &lt;div class="c-box c-box--border"&gt;
+          &lt;p style="font-size: var(--type-xs); font-weight: var(--weight-medium)"&gt;Fixed container&lt;/p&gt;
+          &lt;p style="font-size: var(--type-xs)"&gt;Fits its content, stays put.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="c-container c-container--scrollable"&gt;
+        &lt;div class="c-box"&gt;
+          &lt;p style="font-size: var(--type-xs)"&gt;Scrollable container&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="c-box"&gt;
+          &lt;p style="font-size: var(--type-xs)"&gt;Fills remaining space&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="c-box"&gt;
+          &lt;p style="font-size: var(--type-xs)"&gt;And scrolls if needed&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="c-box"&gt;
+          &lt;p style="font-size: var(--type-xs)"&gt;More content here&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="c-box"&gt;
+          &lt;p style="font-size: var(--type-xs)"&gt;Even more content&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/aside&gt;
+    &lt;div&gt;
+      &lt;p style="font-size: var(--type-sm)"&gt;Main content area&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+            </div>
+            <div>
+              <p class="u-mono u-subtle ds-primitive-label">.c-app / .c-app-body — application shell</p>
+
+          <div class="ds-example" data-generated="wrap"><div class="c-app" data-snippet style="min-block-size: 8rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden">
+            <div class="c-app-body">
+              <aside class="c-sidebar" aria-label="Sidebar (compact)" style="width: 8rem; border-inline-end: 1px solid var(--color-border)">
+                <p style="font-size: var(--type-xs)">Sidebar</p>
+              </aside>
+              <div>
+                <p style="font-size: var(--type-sm)">Main content area</p>
+              </div>
+            </div>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-257" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-257">&lt;div class="c-app" style="min-block-size: 8rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden"&gt;
+  &lt;div class="c-app-body"&gt;
+    &lt;aside class="c-sidebar" aria-label="Sidebar (compact)" style="width: 8rem; border-inline-end: 1px solid var(--color-border)"&gt;
+      &lt;p style="font-size: var(--type-xs)"&gt;Sidebar&lt;/p&gt;
+    &lt;/aside&gt;
+    &lt;div&gt;
+      &lt;p style="font-size: var(--type-sm)"&gt;Main content area&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+            </div>
+          </div>
+        </div>
+
+          <div class="ds-panel">
+            <h3 class="ds-panel__title">Dashboard grid and analysis stack</h3>
+            <p class="muted ds-panel__prose">
+              Two composition primitives for a dashboard shell. The grid lays its authored
+              children out in a responsive set of columns; the stack is a vertical rhythm with a
+              shared header. Both take their geometry from custom properties, so the consumer sets
+              the column count and the gap rather than overriding the rule.
+            </p>
+            <div class="ds-example" data-generated="wrap"><div class="c-dashboard-grid" data-snippet style="--dashboard-grid-cols: 2">
+              <div class="c-panel">Alpha</div>
+              <div class="c-panel">Bravo</div>
+              <div class="c-panel">Charlie</div>
+              <div class="c-panel">Delta</div>
+            </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-258" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-258">&lt;div class="c-dashboard-grid" style="--dashboard-grid-cols: 2"&gt;
+  &lt;div class="c-panel"&gt;Alpha&lt;/div&gt;
+  &lt;div class="c-panel"&gt;Bravo&lt;/div&gt;
+  &lt;div class="c-panel"&gt;Charlie&lt;/div&gt;
+  &lt;div class="c-panel"&gt;Delta&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+            <div class="ds-example" data-generated="wrap"><div class="c-analysis-stack" data-snippet>
+              <h4 class="c-analysis-stack__title">Route analysis</h4>
+              <div class="c-panel">Surface breakdown</div>
+              <div class="c-panel">Elevation profile</div>
+            </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-259" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-259">&lt;div class="c-analysis-stack"&gt;
+  &lt;h4 class="c-analysis-stack__title"&gt;Route analysis&lt;/h4&gt;
+  &lt;div class="c-panel"&gt;Surface breakdown&lt;/div&gt;
+  &lt;div class="c-panel"&gt;Elevation profile&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+          </div>
+
+          <!-- ---------- RECIPE 01 · LANDING ---------- -->
+          <article class="c-recipe" id="recipe-landing">
+            <div class="c-recipe__head">
+              <span class="c-recipe__index">01</span>
+              <div>
+                <h3 class="c-recipe__title">Landing page</h3>
+                <p class="c-recipe__desc">
+                  A page whose only job is to earn a click. Generous type, one primary action, and
+                  a hero that shows the product rather than describing it. The contour field runs
+                  full-bleed behind everything.
+                </p>
+                <div class="c-recipe__tags">
+                  <span class="c-badge c-badge--primary">c-landing-hero</span>
+                  <span class="c-badge c-badge--primary">c-install</span>
+                  <span class="c-badge c-badge--primary">c-metrics</span>
+                  <span class="c-badge c-badge--primary">c-landing-features</span>
+                  <span class="c-badge c-badge--primary">c-cta</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="c-recipe__frame">
+              <div class="c-recipe__frame-bar">
+                <span class="c-recipe__frame-dot"></span>
+                <span class="c-recipe__frame-dot"></span>
+                <span class="c-recipe__frame-dot"></span>
+                <span class="c-recipe__frame-url">omt-router.dev</span>
+              </div>
+              <div class="c-recipe__canvas">
+                <div class="c-landing-hero">
+                  <div>
+                    <span class="label">Backend-less routing</span>
+                    <h4 class="c-landing-hero__title">Routing that never leaves the browser</h4>
+                    <p class="c-landing-hero__text">
+                      Compute routes and isolines from OpenMapTiles entirely client-side. No
+                      routing server, no third-party API, no data leaving the device.
+                    </p>
+                    <div class="c-landing-hero__actions">
+                      <a class="c-btn c-btn--primary" href="#recipe-landing">
+                        Try the live demo
+                        <svg aria-hidden="true"><use href="#i-arrow-right" /></svg>
+                      </a>
+                      <a class="c-btn c-btn--outline" href="#recipe-docs">Read the docs</a>
+                    </div>
+                    <div class="c-install" style="margin-block-start: 1.4rem">
+                      <span class="c-install__prompt" aria-hidden="true">$</span>
+                      <span class="c-install__command">npm install omt-router</span>
+                      <button class="c-btn c-btn--ghost c-btn--icon c-btn--sm c-install__copy" type="button" data-copy="#recipe-landing" aria-label="Copy install command">
+                        <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="c-landing-hero__preview">
+                    <div class="c-landing-hero__preview-bar">
+                      <span class="c-recipe__frame-dot"></span>
+                      <span class="c-recipe__frame-dot"></span>
+                      <span class="c-recipe__frame-dot"></span>
+                      <span class="c-chip c-chip--primary" style="margin-inline-start: auto">
+                        <span class="c-dot c-dot--primary"></span>
+                        <span class="c-chip__value">7 ms</span>
+                      </span>
+                    </div>
+                    <div class="c-landing-hero__preview-body">
+                      <div class="c-readout">
+                        <div class="c-readout__row">
+                          <span class="c-readout__key">Engine</span>
+                          <span class="c-readout__value c-readout__value--primary">UltraDijkstra</span>
+                        </div>
+                        <div class="c-readout__row">
+                          <span class="c-readout__key">Distance</span>
+                          <span class="c-readout__value">16.4 km</span>
+                        </div>
+                        <div class="c-readout__row">
+                          <span class="c-readout__key">Duration</span>
+                          <span class="c-readout__value">19 min</span>
+                        </div>
+                      </div>
+                      <svg class="c-sparkline" viewbox="0 0 100 24" preserveaspectratio="none" aria-hidden="true">
+                        <path class="c-sparkline__area" d="M0 18 12 15 24 16 36 9 48 11 60 4 72 7 84 2 100 5 100 24 0 24Z" />
+                        <path class="c-sparkline__line" d="M0 18 12 15 24 16 36 9 48 11 60 4 72 7 84 2 100 5" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="c-metrics">
+                  <div class="c-metrics__item">
+                    <span class="c-metrics__value">7<span style="font-size: 0.5em"> ms</span></span>
+                    <span class="c-metrics__label">Median latency</span>
+                  </div>
+                  <div class="c-metrics__item">
+                    <span class="c-metrics__value">0</span>
+                    <span class="c-metrics__label">Servers required</span>
+                  </div>
+                  <div class="c-metrics__item">
+                    <span class="c-metrics__value">4</span>
+                    <span class="c-metrics__label">Routing engines</span>
+                  </div>
+                  <div class="c-metrics__item">
+                    <span class="c-metrics__value">100<span style="font-size: 0.5em">%</span></span>
+                    <span class="c-metrics__label">Deterministic</span>
+                  </div>
+                </div>
+
+                <div class="c-landing-features" style="margin-block-start: var(--space-xl)">
+                  <div class="c-landing-features__item">
+                    <span class="c-landing-features__icon">
+                      <svg aria-hidden="true"><use href="#i-zap" /></svg>
+                    </span>
+                    <h5 class="c-landing-features__title">Lower cost</h5>
+                    <p class="c-landing-features__text">
+                      No routing infrastructure to size, monitor or pay for. The deployment
+                      footprint stays flat.
+                    </p>
+                  </div>
+                  <div class="c-landing-features__item">
+                    <span class="c-landing-features__icon">
+                      <svg aria-hidden="true"><use href="#i-battery" /></svg>
+                    </span>
+                    <h5 class="c-landing-features__title">Instant feedback</h5>
+                    <p class="c-landing-features__text">
+                      Millisecond-scale responses with no round trip, so the map feels like a
+                      surface rather than a request.
+                    </p>
+                  </div>
+                  <div class="c-landing-features__item">
+                    <span class="c-landing-features__icon">
+                      <svg aria-hidden="true"><use href="#i-layers" /></svg>
+                    </span>
+                    <h5 class="c-landing-features__title">Batteries included</h5>
+                    <p class="c-landing-features__text">
+                      Routing, isolines, a MapLibre control and GeoJSON export in one package.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Landing composition grammar -->
+          <div class="c-section-head c-section-head--sub">
+            <div class="c-icon-badge c-icon-badge--accent">
+              <svg aria-hidden="true"><use href="#i-zap" /></svg>
+            </div>
+            <div>
+              <span class="label">Landing grammar · 19b</span>
+              <h3 class="c-section-head__title">Landing grammar</h3>
+              <p class="c-section-head__desc">
+                A landing page is a persuasive argument. Its grammar prioritises storytelling,
+                typography, large-scale composition, editorial rhythm, rich media, persuasive CTA
+                and generous whitespace.
+              </p>
+            </div>
+          </div>
+          <div class="ds-example" data-generated="wrap"><div class="ds-panel">
+            <h3 class="ds-panel__title">Landing anatomy</h3>
+            <p class="muted ds-panel__prose ds-panel__prose--loose">
+              The landing shell composes these blocks in a narrative sequence:
+            </p>
+            <ul class="ds-list">
+              <li><strong>c-landing-hero</strong> — full-bleed hero with headline, subhead, primary CTA and product preview.</li>
+              <li><strong>c-landing-features</strong> — feature showcase grid with index, title, body and illustration.</li>
+              <li><strong>c-metrics</strong> / <strong>c-kpi</strong> — metric strip with value, label, delta and sparkline.</li>
+              <li><strong>c-compare</strong> — side-by-side comparison table; the "yes" column is unambiguous.</li>
+              <li><strong>c-testimonial</strong> — quote with byline (name, role).</li>
+              <li><strong>c-pricing</strong> — tier cards with value, label, foot (delta/note) and action.</li>
+              <li><strong>c-faq</strong> — question/answer pairs with expandable details.</li>
+              <li><strong>c-cta</strong> — final call to action with primary button and supporting link.</li>
+              <li><strong>c-header</strong> / <strong>c-footer</strong> — responsive navigation and footer grid.</li>
+            </ul>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-260" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-260">&lt;ul class="ds-list"&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-landing-hero&lt;/strong&gt;
+    — full-bleed hero with headline, subhead, primary CTA and product preview.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-landing-features&lt;/strong&gt;
+    — feature showcase grid with index, title, body and illustration.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-metrics&lt;/strong&gt;
+    /
+    &lt;strong&gt;c-kpi&lt;/strong&gt;
+    — metric strip with value, label, delta and sparkline.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-compare&lt;/strong&gt;
+    — side-by-side comparison table; the "yes" column is unambiguous.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-testimonial&lt;/strong&gt;
+    — quote with byline (name, role).
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-pricing&lt;/strong&gt;
+    — tier cards with value, label, foot (delta/note) and action.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-faq&lt;/strong&gt;
+    — question/answer pairs with expandable details.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-cta&lt;/strong&gt;
+    — final call to action with primary button and supporting link.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-header&lt;/strong&gt;
+    /
+    &lt;strong&gt;c-footer&lt;/strong&gt;
+    — responsive navigation and footer grid.
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+
+          <div class="ds-example" data-generated="wrap"><div class="ds-panel ds-panel--spaced">
+            <h3 class="ds-panel__title">Type scale</h3>
+            <p class="muted ds-panel__prose ds-panel__prose--loose">
+              Landing pages use the fluid display scale for headlines and the fixed UI scale for
+              body text. The display scale responds to viewport width; the UI scale does not.
+            </p>
+            <ul class="ds-list">
+              <li>Hero headline: <code>--type-display-1</code> (clamp 2.75–6 rem)</li>
+              <li>Section headlines: <code>--type-display-2</code> (clamp 2.25–4 rem)</li>
+              <li>Feature titles: <code>--type-h3</code> (1.25 rem)</li>
+              <li>Body text: <code>--type-body</code> (1 rem) with <code>--leading-relaxed</code> (1.65)</li>
+            </ul>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-261" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-261">&lt;ul class="ds-list"&gt;
+  &lt;li&gt;
+    Hero headline:
+    &lt;code&gt;--type-display-1&lt;/code&gt;
+    (clamp 2.75–6 rem)
+  &lt;/li&gt;
+  &lt;li&gt;
+    Section headlines:
+    &lt;code&gt;--type-display-2&lt;/code&gt;
+    (clamp 2.25–4 rem)
+  &lt;/li&gt;
+  &lt;li&gt;
+    Feature titles:
+    &lt;code&gt;--type-h3&lt;/code&gt;
+    (1.25 rem)
+  &lt;/li&gt;
+  &lt;li&gt;
+    Body text:
+    &lt;code&gt;--type-body&lt;/code&gt;
+    (1 rem) with
+    &lt;code&gt;--leading-relaxed&lt;/code&gt;
+    (1.65)
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          <!-- ---------- RECIPE 02 · DOCUMENTATION ---------- -->
+          <article class="c-recipe" id="recipe-docs">
+            <div class="c-recipe__head">
+              <span class="c-recipe__index">02</span>
+              <div>
+                <h3 class="c-recipe__title">Documentation site</h3>
+                <p class="c-recipe__desc">
+                  A reading surface where the URL is the state. A navigation tree on the left, a
+                  measured prose column in the middle, an on-this-page rail on the right. Every
+                  entry is a real link, so it all works without JavaScript.
+                </p>
+                <div class="c-recipe__tags">
+                  <span class="c-badge c-badge--primary">c-docs-nav</span>
+                  <span class="c-badge c-badge--primary">c-toc</span>
+                  <span class="c-badge c-badge--primary">c-prose</span>
+                  <span class="c-badge c-badge--primary">c-code-tabs</span>
+                  <span class="c-badge c-badge--primary">c-callout</span>
+                  <span class="c-badge c-badge--primary">c-pager</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="c-recipe__frame">
+              <div class="c-recipe__frame-bar">
+                <span class="c-recipe__frame-dot"></span>
+                <span class="c-recipe__frame-dot"></span>
+                <span class="c-recipe__frame-dot"></span>
+                <span class="c-recipe__frame-url">omt-router.dev/docs/quickstart</span>
+              </div>
+              <div class="c-recipe__canvas">
+                <div class="c-docs-shell">
+                  <!-- Nav tree -->
+                  <nav class="c-docs-shell__nav" aria-label="Documentation">
+                    <div class="c-docs-nav" data-command-nav>
+                      <div>
+                        <p class="c-docs-nav__group-title">Getting started</p>
+                        <ul class="c-docs-nav__list">
+                          <li>
+                            <a class="c-docs-nav__link" href="#recipe-docs" aria-current="page">
+                              <svg aria-hidden="true"><use href="#i-file" /></svg>
+                              Introduction
+                            </a>
+                          </li>
+                          <li>
+                            <a class="c-docs-nav__link" href="#recipe-docs">
+                              <svg aria-hidden="true"><use href="#i-route" /></svg>
+                              Quickstart
+                            </a>
+                          </li>
+                          <li>
+                            <a class="c-docs-nav__link" href="#recipe-docs">
+                              <svg aria-hidden="true"><use href="#i-grid" /></svg>
+                              Examples
+                            </a>
+                          </li>
+                        </ul>
+                      </div>
+
+                      <details class="c-docs-nav__group" open>
+                        <summary>
+                          <span class="c-docs-nav__chevron">
+                            <svg aria-hidden="true" style="width: 0.75rem; height: 0.75rem">
+                              <use href="#i-chevron-right" />
+                            </svg>
+                          </span>
+                          Reference
+                        </summary>
+                        <ul class="c-docs-nav__list c-docs-nav__list--nested" style="margin-block-start: 0.35rem">
+                          <li>
+                            <a class="c-docs-nav__link" href="#recipe-docs">
+                              route()
+                              <span class="c-docs-nav__badge">fn</span>
+                            </a>
+                          </li>
+                          <li>
+                            <a class="c-docs-nav__link" href="#recipe-docs">
+                              isoline()
+                              <span class="c-docs-nav__badge">fn</span>
+                            </a>
+                          </li>
+                          <li>
+                            <a class="c-docs-nav__link" href="#recipe-docs">
+                              MapLibreRoutingControl
+                              <span class="c-docs-nav__badge">class</span>
+                            </a>
+                          </li>
+                        </ul>
+                      </details>
+                    </div>
+                  </nav>
+
+                  <!-- Article -->
+                  <article class="c-docs-shell__article">
+                    <div class="c-docs-shell__header">
+                      <div>
+                        <nav class="c-breadcrumb" aria-label="Documentation breadcrumb">
+                          <a href="#recipe-docs">Docs</a>
+                          <span class="c-breadcrumb__sep" aria-hidden="true">/</span>
+                          <a href="#recipe-docs">Getting started</a>
+                          <span class="c-breadcrumb__sep" aria-hidden="true">/</span>
+                          <span aria-current="page">Quickstart</span>
+                        </nav>
+                        <h4 class="c-docs-shell__title">Quickstart</h4>
+                        <p class="c-docs-shell__lede">
+                          Install the package, point it at a tile source, and compute your first
+                          route. Four lines, no server.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="c-prose">
+                      <h2 id="docs-install">
+                        Install
+                        <a class="c-anchor" href="#docs-install" aria-label="Link to Install">#</a>
+                      </h2>
+                      <p>
+                        The package ships ESM and type definitions. No peer dependencies beyond
+                        MapLibre, and none of them are required for the core API.
+                      </p>
+
+                      <div class="c-code-tabs" data-tabs>
+                        <div class="c-code-tabs__list" role="tablist" aria-label="Package manager">
+                          <button class="c-code-tabs__tab" role="tab" type="button" id="ct-npm" aria-controls="cp-npm" aria-selected="true">
+                            npm
+                          </button>
+                          <button class="c-code-tabs__tab" role="tab" type="button" id="ct-pnpm" aria-controls="cp-pnpm" aria-selected="false" tabindex="-1">
+                            pnpm
+                          </button>
+                          <button class="c-code-tabs__tab" role="tab" type="button" id="ct-yarn" aria-controls="cp-yarn" aria-selected="false" tabindex="-1">
+                            yarn
+                          </button>
+                        </div>
+                        <div class="c-code-tabs__panel" role="tabpanel" id="cp-npm" aria-labelledby="ct-npm">
+                          npm install omt-router
+                        </div>
+                        <div class="c-code-tabs__panel" role="tabpanel" id="cp-pnpm" aria-labelledby="ct-pnpm">
+                          pnpm add omt-router
+                        </div>
+                        <div class="c-code-tabs__panel" role="tabpanel" id="cp-yarn" aria-labelledby="ct-yarn">
+                          yarn add omt-router
+                        </div>
+                      </div>
+
+                      <h2 id="docs-first-route">
+                        Your first route
+                        <a class="c-anchor" href="#docs-first-route" aria-label="Link to Your first route">#</a>
+                      </h2>
+                      <p>
+                        Call <code>route()</code> with a source, a destination and a tile URL. It
+                        returns the geometry, the cost and the engine that produced them.
+                      </p>
+
+                      <div class="c-code">
+                        <div class="c-code__head">
+                          <span class="c-code__title">route.js</span>
+                          <button class="c-btn c-btn--ghost c-btn--sm c-code__copy" type="button" data-copy="#docs-code-1" aria-label="Copy code">
+                            <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                            Copy
+                          </button>
+                        </div>
+                        <pre id="docs-code-1"><code><span class="t-keyword">import</span> <span class="t-punct">{</span> route <span class="t-punct">}</span> <span class="t-keyword">from</span> <span class="t-string">'omt-router'</span><span class="t-punct">;</span>
+
+<span class="t-keyword">const</span> url = <span class="t-string">'https://tiles.openfreemap.org/planet'</span><span class="t-punct">;</span>
+<span class="t-keyword">const</span> r = <span class="t-keyword">await</span> <span class="t-function">route</span>(<span class="t-punct">[</span><span class="t-number">-3.7038</span><span class="t-punct">,</span> <span class="t-number">40.4168</span><span class="t-punct">]</span><span class="t-punct">,</span> <span class="t-punct">[</span><span class="t-number">-3.6937</span><span class="t-punct">,</span> <span class="t-number">40.4101</span><span class="t-punct">]</span><span class="t-punct">,</span> <span class="t-string">'car'</span><span class="t-punct">,</span> url<span class="t-punct">);</span>
+
+<span class="t-function">console</span><span class="t-punct">.</span><span class="t-function">log</span>(r<span class="t-punct">.</span>found<span class="t-punct">,</span> r<span class="t-punct">.</span>cost)<span class="t-punct">;</span></code></pre>
+                      </div>
+
+                      <div class="c-callout c-callout--tip">
+                        <svg class="c-callout__icon" aria-hidden="true"><use href="#i-info" /></svg>
+                        <div>
+                          <p class="c-callout__title">Tile preparation dominates</p>
+                          <div class="c-callout__body">
+                            <p>
+                              The first call fetches and parses every tile in range. The search
+                              itself takes milliseconds — budget for the graph, not the query.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <h2 id="docs-options">
+                        Options
+                        <a class="c-anchor" href="#docs-options" aria-label="Link to Options">#</a>
+                      </h2>
+
+                      <div class="c-table-wrap">
+                        <table class="c-table c-table--compact">
+                          <caption class="visually-hidden">Route options</caption>
+                          <thead>
+                            <tr>
+                              <th scope="col">Option</th>
+                              <th scope="col">Type</th>
+                              <th scope="col">Default</th>
+                              <th scope="col">Description</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td data-mono>costField</td>
+                              <td data-mono>"travelTime"</td>
+                              <td data-mono>"travelTime"</td>
+                              <td>Which weight the engine minimises.</td>
+                            </tr>
+                            <tr>
+                              <td data-mono>snapRadius</td>
+                              <td data-mono>number</td>
+                              <td data-mono>50</td>
+                              <td>Metres searched for a snap candidate.</td>
+                            </tr>
+                            <tr>
+                              <td data-mono>engine</td>
+                              <td data-mono>"auto"</td>
+                              <td data-mono>"auto"</td>
+                              <td>Force a specific engine, or let the selector choose.</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    <nav class="c-pager" aria-label="Page navigation">
+                      <a class="c-pager__link" href="#recipe-docs">
+                        <span class="c-pager__dir">
+                          <svg aria-hidden="true" style="width: 0.85rem; height: 0.85rem; transform: rotate(180deg)">
+                            <use href="#i-arrow-right" />
+                          </svg>
+                          Previous
+                        </span>
+                        <span class="c-pager__title">Introduction</span>
+                      </a>
+                      <a class="c-pager__link c-pager__link--next" href="#recipe-docs">
+                        <span class="c-pager__dir">
+                          Next
+                          <svg aria-hidden="true" style="width: 0.85rem; height: 0.85rem">
+                            <use href="#i-arrow-right" />
+                          </svg>
+                        </span>
+                        <span class="c-pager__title">Routing engines</span>
+                      </a>
+                    </nav>
+                  </article>
+
+                  <!-- On this page -->
+                  <aside class="c-docs-shell__toc" aria-label="On this page">
+                    <div class="c-toc" data-toc>
+                      <p class="c-toc__title">On this page</p>
+                      <ul class="c-toc__list">
+                        <li><a class="c-toc__link" href="#docs-install">Install</a></li>
+                        <li><a class="c-toc__link" href="#docs-first-route">Your first route</a></li>
+                        <li><a class="c-toc__link" href="#docs-options">Options</a></li>
+                      </ul>
+                    </div>
+                  </aside>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Documentation composition grammar -->
+          <div class="c-section-head c-section-head--sub">
+            <div class="c-icon-badge">
+              <svg aria-hidden="true"><use href="#i-file" /></svg>
+            </div>
+            <div>
+              <span class="label">Documentation grammar · 19c</span>
+              <h3 class="c-section-head__title">Documentation grammar</h3>
+              <p class="c-section-head__desc">
+                A documentation site is a reading instrument. Its grammar prioritises findability,
+                reading comfort, technical precision, code discoverability and cross-referencing.
+                Below 56rem the navigation column leaves the page: it carries <code>popover</code>,
+                its controller is a <code>popovertarget</code> button
+                (<code>.c-docs-shell__nav-toggle</code>), and the platform supplies Escape, light
+                dismiss and focus return. <code>node tools/audit/docs-behaviours.mjs</code> asserts the
+                drawer and the TOC scroll-spy in a real scrolling page.
+              </p>
+            </div>
+          </div>
+          <div class="ds-example" data-generated="wrap"><div class="ds-panel">
+            <h3 class="ds-panel__title">Documentation anatomy</h3>
+            <p class="muted ds-panel__prose ds-panel__prose--loose">
+              The documentation shell composes these blocks in a fixed arrangement:
+            </p>
+            <ul class="ds-list">
+              <li><strong>c-docs-shell</strong> — the page frame: header, sidebar, main, footer.</li>
+              <li><strong>c-docs-nav</strong> — the navigation tree in the sidebar, with active route highlighting.</li>
+              <li><strong>c-breadcrumb</strong> — the location trail above the content.</li>
+              <li><strong>c-search-trigger</strong> — the command-K search palette in the header.</li>
+              <li><strong>c-toc</strong> — the table of contents in the sidebar, tracking the active heading.</li>
+              <li><strong>c-code-tabs</strong> — multi-language code blocks with a keyboard-navigable tablist.</li>
+              <li><strong>c-callout</strong> — notes, tips, cautions, unsupported and accent callouts.</li>
+              <li><strong>c-steps</strong> — numbered procedures with connector lines.</li>
+              <li><strong>c-diff</strong> — side-by-side line diffs for changelogs and migrations.</li>
+              <li><strong>c-version</strong> / <strong>c-version-banner</strong> — version picker and stale-version warning.</li>
+              <li><strong>c-file-tree</strong> — project tree with active file marker.</li>
+              <li><strong>c-pager</strong> — previous/next section navigation at the bottom.</li>
+            </ul>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-262" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-262">&lt;ul class="ds-list"&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-docs-shell&lt;/strong&gt;
+    — the page frame: header, sidebar, main, footer.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-docs-nav&lt;/strong&gt;
+    — the navigation tree in the sidebar, with active route highlighting.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-breadcrumb&lt;/strong&gt;
+    — the location trail above the content.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-search-trigger&lt;/strong&gt;
+    — the command-K search palette in the header.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-toc&lt;/strong&gt;
+    — the table of contents in the sidebar, tracking the active heading.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-code-tabs&lt;/strong&gt;
+    — multi-language code blocks with a keyboard-navigable tablist.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-callout&lt;/strong&gt;
+    — notes, tips, cautions, unsupported and accent callouts.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-steps&lt;/strong&gt;
+    — numbered procedures with connector lines.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-diff&lt;/strong&gt;
+    — side-by-side line diffs for changelogs and migrations.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-version&lt;/strong&gt;
+    /
+    &lt;strong&gt;c-version-banner&lt;/strong&gt;
+    — version picker and stale-version warning.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-file-tree&lt;/strong&gt;
+    — project tree with active file marker.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-pager&lt;/strong&gt;
+    — previous/next section navigation at the bottom.
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+
+          <div class="ds-example" data-generated="wrap"><div class="ds-panel ds-panel--spaced">
+            <h3 class="ds-panel__title">Cross-referencing contract</h3>
+            <p class="muted ds-panel__prose ds-panel__prose--loose">
+              Every component reference in documentation must be a live link to its API reference entry.
+            </p>
+            <ul class="ds-list">
+              <li>Component names link to <code>#apireference</code>.</li>
+              <li>Token names link to the token census in <code>#colour</code> or <code>#space</code>.</li>
+              <li>Web component tags link to <code>#webcomponents</code>.</li>
+              <li>The TOC (<code>c-toc</code>) takes authored links; <code>ds.js</code> tracks the heading each one points at and marks the current section as you scroll.</li>
+            </ul>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-263" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-263">&lt;ul class="ds-list"&gt;
+  &lt;li&gt;
+    Component names link to
+    &lt;code&gt;#apireference&lt;/code&gt;
+    .
+  &lt;/li&gt;
+  &lt;li&gt;
+    Token names link to the token census in
+    &lt;code&gt;#colour&lt;/code&gt;
+    or
+    &lt;code&gt;#space&lt;/code&gt;
+    .
+  &lt;/li&gt;
+  &lt;li&gt;
+    Web component tags link to
+    &lt;code&gt;#webcomponents&lt;/code&gt;
+    .
+  &lt;/li&gt;
+  &lt;li&gt;
+    The TOC (
+    &lt;code&gt;c-toc&lt;/code&gt;
+    ) takes authored links;
+    &lt;code&gt;ds.js&lt;/code&gt;
+    tracks the heading each one points at and marks the current section as you scroll.
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          <!-- ---------- RECIPE 03 · DASHBOARD ---------- -->
+          <article class="c-recipe" id="recipe-dashboard">
+            <div class="c-recipe__head">
+              <span class="c-recipe__index">03</span>
+              <div>
+                <h3 class="c-recipe__title">Technical dashboard</h3>
+                <p class="c-recipe__desc">
+                  A scanning surface. Density is the feature: comfortable by default, one toggle
+                  for compact. Every panel reports its own state, and chart colours come from a
+                  dedicated token layer so series stay distinguishable.
+                </p>
+                <div class="c-recipe__tags">
+                  <span class="c-badge c-badge--primary">c-dash-toolbar</span>
+                  <span class="c-badge c-badge--primary">c-kpi</span>
+                  <span class="c-badge c-badge--primary">c-panel</span>
+                  <span class="c-badge c-badge--primary">c-filter-bar</span>
+                  <span class="c-badge c-badge--primary">c-chart-grid</span>
+                  <span class="c-badge c-badge--primary">c-table</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="c-recipe__frame">
+              <div class="c-recipe__frame-bar">
+                <span class="c-recipe__frame-dot"></span>
+                <span class="c-recipe__frame-dot"></span>
+                <span class="c-recipe__frame-dot"></span>
+                <span class="c-recipe__frame-url">console.omt-router.dev/analytics</span>
+              </div>
+              <div class="c-recipe__canvas">
+                <div class="c-dash-shell">
+                  <!-- Toolbar -->
+                  <div class="c-dash-toolbar">
+                    <span class="c-dash-toolbar__title">Routing analytics</span>
+                    <div class="c-segmented" role="group" aria-label="Time range" style="margin-inline-start: auto">
+                      <button class="c-segmented__option" type="button" aria-pressed="false">24h</button>
+                      <button class="c-segmented__option" type="button" aria-pressed="true">7d</button>
+                      <button class="c-segmented__option" type="button" aria-pressed="false">30d</button>
+                      <button class="c-segmented__option" type="button" aria-pressed="false">All</button>
+                    </div>
+                    <div class="c-dash-toolbar__actions">
+                      <span class="c-dash-freshness">
+                        <span class="c-dot c-dot--live c-dot--accent"></span>
+                        Updated 3s ago
+                      </span>
+                      <div class="c-segmented" role="group" aria-label="Table density" data-density-toggle="#dash-table-scope">
+                        <button class="c-segmented__option" type="button" data-value="comfortable" aria-pressed="true">
+                          Comfortable
+                        </button>
+                        <button class="c-segmented__option" type="button" data-value="compact" aria-pressed="false">
+                          Compact
+                        </button>
+                      </div>
+                      <button class="c-btn c-btn--secondary c-btn--icon c-btn--sm" type="button" aria-label="Refresh">
+                        <svg aria-hidden="true"><use href="#i-refresh" /></svg>
+                      </button>
+                      <button class="c-btn c-btn--secondary c-btn--icon c-btn--sm" type="button" aria-label="Export CSV">
+                        <svg aria-hidden="true"><use href="#i-download" /></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Filters -->
+                  <div class="c-filter-bar">
+                    <span class="c-filter-bar__label">Filters</span>
+                    <span class="c-filter-pill" data-removable>
+                      <span class="c-filter-pill__key">Region</span>
+                      <span class="c-filter-pill__value">Madrid</span>
+                      <button class="c-filter-pill__remove" type="button" data-remove aria-label="Remove region filter">
+                        <svg aria-hidden="true"><use href="#i-x" /></svg>
+                      </button>
+                    </span>
+                    <span class="c-filter-pill" data-removable>
+                      <span class="c-filter-pill__key">Profile</span>
+                      <span class="c-filter-pill__value">Car</span>
+                      <button class="c-filter-pill__remove" type="button" data-remove aria-label="Remove profile filter">
+                        <svg aria-hidden="true"><use href="#i-x" /></svg>
+                      </button>
+                    </span>
+                    <span class="c-filter-pill" data-removable>
+                      <span class="c-filter-pill__key">Engine</span>
+                      <span class="c-filter-pill__value">Auto</span>
+                      <button class="c-filter-pill__remove" type="button" data-remove aria-label="Remove engine filter">
+                        <svg aria-hidden="true"><use href="#i-x" /></svg>
+                      </button>
+                    </span>
+                    <button class="c-btn c-btn--ghost c-btn--sm" type="button">Clear all</button>
+                    <span class="c-filter-bar__divider" aria-hidden="true"></span>
+                    <button class="c-btn c-btn--secondary c-btn--sm" type="button">
+                      <svg aria-hidden="true" style="width: 0.9rem; height: 0.9rem"><use href="#i-filter" /></svg>
+                      Add filter
+                    </button>
+                  </div>
+
+                  <!-- KPI row -->
+                  <div class="c-dash-kpi-row">
+                    <div class="c-kpi">
+                      <div class="c-kpi__head">
+                        <span class="c-kpi__label">Routes computed</span>
+                      </div>
+                      <span class="c-kpi__value">184,320</span>
+                      <div class="c-kpi__foot">
+                        <span class="c-delta c-delta--up">
+                          <svg aria-hidden="true"><use href="#i-arrow-up" /></svg>
+                          12.4%
+                        </span>
+                        <span class="c-kpi__note">vs last week</span>
+                      </div>
+                    </div>
+
+                    <div class="c-kpi">
+                      <div class="c-kpi__head">
+                        <span class="c-kpi__label">Median latency</span>
+                      </div>
+                      <span class="c-kpi__value">7<span class="c-kpi__unit">ms</span></span>
+                      <div class="c-kpi__foot">
+                        <span class="c-delta c-delta--down">
+                          <svg aria-hidden="true"><use href="#i-arrow-down" /></svg>
+                          2.1%
+                        </span>
+                        <span class="c-kpi__note">vs last week</span>
+                      </div>
+                    </div>
+
+                    <div class="c-kpi">
+                      <div class="c-kpi__head">
+                        <span class="c-kpi__label">Tile coverage</span>
+                      </div>
+                      <span class="c-kpi__value">94.2<span class="c-kpi__unit">%</span></span>
+                      <div class="c-kpi__foot">
+                        <div class="c-threshold" data-state="warning" style="flex: 1; min-inline-size: 4rem">
+                          <span class="c-threshold__fill" style="--value: 94%"></span>
+                          <span class="c-threshold__target" style="--target: 98%"></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="c-kpi">
+                      <div class="c-kpi__head">
+                        <span class="c-kpi__label">Fallback rate</span>
+                      </div>
+                      <span class="c-kpi__value">0.8<span class="c-kpi__unit">%</span></span>
+                      <svg class="c-sparkline" viewbox="0 0 100 24" preserveaspectratio="none" aria-hidden="true">
+                        <path class="c-sparkline__line" d="M0 12 14 11 28 14 42 9 56 10 70 6 84 8 100 5" />
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- Chart grid -->
+                  <div class="c-chart-grid">
+                    <div class="c-panel" data-span="8">
+                      <div class="c-panel__head">
+                        <div>
+                          <h4 class="c-panel__title">Routes by engine</h4>
+                          <p class="c-panel__subtitle">Last 7 days · all profiles</p>
+                        </div>
+                        <div class="c-panel__actions">
+                          <button class="c-btn c-btn--ghost c-btn--icon c-btn--sm" type="button" aria-label="Panel options">
+                            <svg aria-hidden="true"><use href="#i-sliders" /></svg>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="c-panel__body">
+                        <div class="c-chart" role="img" aria-label="Walks per weekday for three routes, Monday to Sunday" aria-describedby="route-week-data">
+                          <div class="c-chart__plot">
+                            <svg viewBox="0 0 300 120" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
+                              <path class="c-chart__line" data-series="1" style="--c: var(--chart-1)" d="M0 88 50 70 100 78 150 48 200 55 250 30 300 36" />
+                              <path class="c-chart__line" data-series="2" style="--c: var(--chart-2)" d="M0 104 50 96 100 100 150 86 200 90 250 74 300 78" />
+                              <path class="c-chart__line" data-series="3" style="--c: var(--chart-4)" d="M0 114 50 110 100 112 150 106 200 108 250 100 300 102" />
+                            </svg>
+                          </div>
+                          <div class="c-chart__axis">
+                            <span>Mon</span><span>Tue</span><span>Wed</span>
+                            <span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                          </div>
+                        </div>
+                        <div id="route-week-data" class="visually-hidden">Mon is the lowest day for all three routes and Saturday the highest for each; the routes keep the same order all week. <table class="c-table"><caption>Walks per weekday, route 1</caption><thead><tr><th scope="col">Day</th><th scope="col">Series 1 rank</th></tr></thead><tbody><tr><td>Mon</td><td>lowest</td></tr><tr><td>Tue</td><td>low</td></tr><tr><td>Wed</td><td>low-mid</td></tr><tr><td>Thu</td><td>high-mid</td></tr><tr><td>Fri</td><td>high</td></tr><tr><td>Sat</td><td>highest</td></tr><tr><td>Sun</td><td>second-highest</td></tr></tbody></table></div>
+                      </div>
+                      <div class="c-panel__foot">
+                        <div class="c-legend c-legend--inline c-legend--interactive">
+                          <button class="c-legend__item" type="button" aria-pressed="true">
+                            <span class="c-legend__swatch c-legend__swatch--line" data-series="1" style="--c: var(--chart-1)"></span>
+                            UltraDijkstra
+                          </button>
+                          <button class="c-legend__item" type="button" aria-pressed="true">
+                            <span class="c-legend__swatch c-legend__swatch--line" data-series="2" style="--c: var(--chart-2)"></span>
+                            A* Bidirectional
+                          </button>
+                          <button class="c-legend__item" type="button" aria-pressed="true">
+                            <span class="c-legend__swatch c-legend__swatch--line" data-series="3" style="--c: var(--chart-4)"></span>
+                            Delta-stepping
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="c-panel" data-span="4">
+                      <div class="c-panel__head">
+                        <div>
+                          <h4 class="c-panel__title">Top regions</h4>
+                          <p class="c-panel__subtitle">By route volume</p>
+                        </div>
+                      </div>
+                      <div class="c-panel__body">
+                        <div class="c-chart" role="img" aria-label="Route volume by region, five regions, descending" aria-describedby="region-data">
+                          <div class="c-chart__plot" style="aspect-ratio: 4 / 5">
+                            <span class="c-chart__bar" style="--x: 2.5%; --h: 92%; --w: 15%; --c: var(--chart-1)"></span>
+                            <span class="c-chart__bar" style="--x: 22.5%; --h: 74%; --w: 15%; --c: var(--chart-1)"></span>
+                            <span class="c-chart__bar" style="--x: 42.5%; --h: 61%; --w: 15%; --c: var(--chart-1)"></span>
+                            <span class="c-chart__bar" style="--x: 62.5%; --h: 44%; --w: 15%; --c: var(--chart-1)"></span>
+                            <span class="c-chart__bar" style="--x: 82.5%; --h: 29%; --w: 15%; --c: var(--chart-1)"></span>
+                          </div>
+                          <div class="c-chart__axis">
+                            <span>Madrid</span><span>Berlin</span><span>Lisbon</span>
+                            <span>Lyon</span><span>Oslo</span>
+                          </div>
+                        </div>
+                        <div id="region-data" class="visually-hidden"><table class="c-table"><caption>Route volume by region</caption><thead><tr><th scope="col">Region</th><th scope="col">Share of the plot</th></tr></thead><tbody><tr><th scope="row">Madrid</th><td>92%</td></tr><tr><th scope="row">Berlin</th><td>74%</td></tr><tr><th scope="row">Lisbon</th><td>61%</td></tr><tr><th scope="row">Lyon</th><td>44%</td></tr><tr><th scope="row">Oslo</th><td>29%</td></tr></tbody></table></div>
+
+                      </div>
+                    </div>
+
+                    <!-- Detail table -->
+                    <div class="c-panel" data-span="12" id="dash-table-scope">
+                      <div class="c-panel__head">
+                        <div>
+                          <h4 class="c-panel__title">Recent computations</h4>
+                          <p class="c-panel__subtitle">48 rows · sorted by latency</p>
+                        </div>
+                        <div class="c-panel__actions">
+                          <span style="display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--font-mono); font-size: var(--type-micro); color: var(--color-text-subtle)">
+                            <svg aria-hidden="true" style="width: 0.85rem; height: 0.85rem"><use href="#i-drag" /></svg>
+                            reorder
+                          </span>
+                        </div>
+                      </div>
+                      <div class="c-panel__body c-panel__body--flush">
+                        <div class="c-table-wrap" style="border: 0; border-radius: 0">
+                          <table class="c-table c-table--dense" data-sortable>
+                            <caption class="visually-hidden">Recent routing computations</caption>
+                            <thead>
+                              <tr>
+                                <th scope="col" class="c-table__pinned">Route</th>
+                                <th scope="col" aria-sort="none" data-sort-type="text">
+                                  <span class="c-table__sort">
+                                    Engine
+                                    <svg aria-hidden="true"><use href="#i-arrow-up" /></svg>
+                                  </span>
+                                </th>
+                                <th scope="col" aria-sort="descending" data-sort-type="number">
+                                  <span class="c-table__sort">
+                                    Latency
+                                    <svg aria-hidden="true"><use href="#i-arrow-down" /></svg>
+                                  </span>
+                                </th>
+                                <th scope="col" aria-sort="none" data-sort-type="number">
+                                  <span class="c-table__sort">
+                                    Distance
+                                    <svg aria-hidden="true"><use href="#i-arrow-up" /></svg>
+                                  </span>
+                                </th>
+                                <th scope="col" aria-sort="none">State</th>
+                                <th scope="col"><span class="visually-hidden">Actions</span></th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td class="c-table__pinned" data-mono>MAD → BCN</td>
+                                <td data-mono>UltraDijkstra</td>
+                                <td data-numeric data-value="7">7 ms</td>
+                                <td data-numeric data-value="505">505 km</td>
+                                <td><span class="c-badge c-badge--success">Resolved</span></td>
+                                <td>
+                                  <div class="c-table__actions">
+                                    <button class="c-btn c-btn--ghost c-btn--icon c-btn--sm" type="button" aria-label="Open route">
+                                      <svg aria-hidden="true"><use href="#i-external" /></svg>
+                                    </button>
+                                  </div>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td class="c-table__pinned" data-mono>BER → HAM</td>
+                                <td data-mono>A* Bidirectional</td>
+                                <td data-numeric data-value="4">4 ms</td>
+                                <td data-numeric data-value="289">289 km</td>
+                                <td><span class="c-badge c-badge--success">Resolved</span></td>
+                                <td>
+                                  <div class="c-table__actions">
+                                    <button class="c-btn c-btn--ghost c-btn--icon c-btn--sm" type="button" aria-label="Open route">
+                                      <svg aria-hidden="true"><use href="#i-external" /></svg>
+                                    </button>
+                                  </div>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td class="c-table__pinned" data-mono>LIS → POR</td>
+                                <td data-mono>Barrier SSSP</td>
+                                <td data-numeric data-value="22">22 ms</td>
+                                <td data-numeric data-value="313">313 km</td>
+                                <td><span class="c-badge c-badge--warning">Degraded</span></td>
+                                <td>
+                                  <div class="c-table__actions">
+                                    <button class="c-btn c-btn--ghost c-btn--icon c-btn--sm" type="button" aria-label="Open route">
+                                      <svg aria-hidden="true"><use href="#i-external" /></svg>
+                                    </button>
+                                  </div>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td class="c-table__pinned" data-mono>OSL → TRD</td>
+                                <td data-mono>Delta-stepping</td>
+                                <td data-numeric data-value="11">11 ms</td>
+                                <td data-numeric data-value="198">198 km</td>
+                                <td><span class="c-badge c-badge--success">Resolved</span></td>
+                                <td>
+                                  <div class="c-table__actions">
+                                    <button class="c-btn c-btn--ghost c-btn--icon c-btn--sm" type="button" aria-label="Open route">
+                                      <svg aria-hidden="true"><use href="#i-external" /></svg>
+                                    </button>
+                                  </div>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dashboard composition grammar -->
+          <div class="c-section-head c-section-head--sub">
+            <div class="c-icon-badge">
+              <svg aria-hidden="true"><use href="#i-layers" /></svg>
+            </div>
+            <div>
+              <span class="label">Dashboard grammar · 19d</span>
+              <h3 class="c-section-head__title">Dashboard grammar</h3>
+              <p class="c-section-head__desc">
+                An analytical dashboard is a workspace. Its grammar prioritises density, interpretation,
+                cross-filtering, context preservation, comparison, rapid navigation, monitoring and
+                freshness. The docked variant is <code>.c-workspace-shell</code>: sidebar,
+                central stage, resize handle and inspector as one body grid. Below 64rem the body
+                collapses to one column, the handle is removed and the inspector becomes a
+                <code>popover</code> drawer opened by <code>.c-workspace-shell__inspector-toggle</code>.
+                <code>node tools/audit/workspace-shell.mjs</code> measures both layouts.
+              </p>
+            </div>
+          </div>
+          <div class="ds-example" data-generated="wrap"><div class="ds-panel">
+            <h3 class="ds-panel__title">Dashboard anatomy</h3>
+            <p class="muted ds-panel__prose ds-panel__prose--loose">
+              The dashboard shell composes these 10 blocks into a spatial workspace:
+            </p>
+            <ul class="ds-list ds-list--two-col">
+              <li><strong>c-map-slot</strong> — the map canvas the consumer owns.</li>
+              <li><strong>c-map-panel</strong> — a panel anchored to the map.</li>
+              <li><strong>c-segmented</strong> — view mode switcher (map/chart/table).</li>
+              <li><strong>c-layer-switch</strong> — flat layer visibility toggles.</li>
+              <li><strong>c-readout</strong> — coordinate/measurement display.</li>
+              <li><strong>c-scale-bar</strong> — map scale indicator.</li>
+              <li><strong>c-map-footer</strong> — attribution and copyright.</li>
+              <li><strong>c-survey</strong> — area/feature inspector drawer.</li>
+              <li><strong>c-instrument</strong> — chart/table time controller.</li>
+              <li><strong>c-legend</strong> — series legend with dash patterns.</li>
+            </ul>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-264" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-264">&lt;ul class="ds-list ds-list--two-col"&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-map-slot&lt;/strong&gt;
+    — the map canvas the consumer owns.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-map-panel&lt;/strong&gt;
+    — a panel anchored to the map.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-segmented&lt;/strong&gt;
+    — view mode switcher (map/chart/table).
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-layer-switch&lt;/strong&gt;
+    — flat layer visibility toggles.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-readout&lt;/strong&gt;
+    — coordinate/measurement display.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-scale-bar&lt;/strong&gt;
+    — map scale indicator.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-map-footer&lt;/strong&gt;
+    — attribution and copyright.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-survey&lt;/strong&gt;
+    — area/feature inspector drawer.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-instrument&lt;/strong&gt;
+    — chart/table time controller.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;c-legend&lt;/strong&gt;
+    — series legend with dash patterns.
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+          <div class="ds-example" data-generated="wrap"><div class="ds-panel ds-panel--spaced">
+            <h3 class="ds-panel__title">Docked workspace shell</h3>
+            <p class="muted ds-panel__prose ds-panel__prose--loose">
+              Navigation, central stage, resize handle and docked inspector in one body
+              grid. Below 64rem the body is one column, the handle is removed and the inspector
+              becomes a drawer opened by its toggle.
+            </p>
+            <div class="c-workspace-shell">
+              <div class="c-workspace-shell__body">
+                <div class="c-workspace-shell__sidebar c-panel">Navigation</div>
+                <div class="c-workspace-shell__stage c-panel">
+                  <button class="c-workspace-shell__inspector-toggle" type="button" popovertarget="workspace-inspector-demo">Inspector</button>
+                  <p>Central stage</p>
+                </div>
+                <div class="c-workspace-shell__resize c-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize inspector"></div>
+                <div class="c-workspace-shell__inspector c-panel" id="workspace-inspector-demo" popover>Inspector</div>
+              </div>
+            </div>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-265" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-265">&lt;div class="c-workspace-shell"&gt;
+  &lt;div class="c-workspace-shell__body"&gt;
+    &lt;div class="c-workspace-shell__sidebar c-panel"&gt;Navigation&lt;/div&gt;
+    &lt;div class="c-workspace-shell__stage c-panel"&gt;
+      &lt;button class="c-workspace-shell__inspector-toggle" type="button" popovertarget="workspace-inspector-demo"&gt;Inspector&lt;/button&gt;
+      &lt;p&gt;Central stage&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="c-workspace-shell__resize c-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize inspector"&gt;&lt;/div&gt;
+    &lt;div class="c-workspace-shell__inspector c-panel" id="workspace-inspector-demo" popover&gt;Inspector&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+
+          <div class="ds-example" data-generated="wrap"><div class="ds-panel ds-panel--spaced">
+            <h3 class="ds-panel__title">Cross-view interaction contract</h3>
+            <p class="muted ds-panel__prose ds-panel__prose--loose">
+              Dashboard components synchronize through <code>contour:*</code> events. The host owns
+              selection state; components emit intent and reflect host state.
+            </p>
+            <ul class="ds-list">
+              <li><code>contour:select</code> — map, chart, table and legend emit selection changes.</li>
+              <li><code>contour:filter</code> — the pivot's filter input emits query changes; the light-DOM filter bar removes pills locally and emits nothing.</li>
+              <li><code>contour:time-change</code> — the time slider emits playhead changes.</li>
+              <li><code>contour:layer-reorder</code> — layer panel emits reorder events.</li>
+              <li><code>contour:view-enter/leave</code> — viewport emits boundary crossings.</li>
+              <li><code>contour:split-change</code> — split view emits resize events.</li>
+            </ul>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-266" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-266">&lt;ul class="ds-list"&gt;
+  &lt;li&gt;
+    &lt;code&gt;contour:select&lt;/code&gt;
+    — map, chart, table and legend emit selection changes.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;code&gt;contour:filter&lt;/code&gt;
+    — the pivot's filter input emits query changes; the light-DOM filter bar removes pills locally and emits nothing.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;code&gt;contour:time-change&lt;/code&gt;
+    — the time slider emits playhead changes.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;code&gt;contour:layer-reorder&lt;/code&gt;
+    — layer panel emits reorder events.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;code&gt;contour:view-enter/leave&lt;/code&gt;
+    — viewport emits boundary crossings.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;code&gt;contour:split-change&lt;/code&gt;
+    — split view emits resize events.
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+
+
+          <div class="ds-example" data-generated="wrap"><div class="ds-panel ds-panel--spaced" id="density-profiles">
+            <h3 class="ds-panel__title">Density profiles</h3>
+            <p class="muted ds-panel__prose ds-panel__prose--loose">
+              One density scale, three surfaces. <code>--density</code> defaults to 1; the named
+              profiles are <code>--density-roomy: 1.28</code> and <code>--density-compact: 0.72</code>.
+              Landing and documentation run roomy; the dashboard runs compact. Component internal
+              rhythm: <code>var(--space-stack)</code> (1.25 rem).
+            </p>
+            <ul class="ds-list">
+              <li><strong>Landing · roomy</strong> — section spacing <code>var(--space-section)</code> (clamp 4–7.5 rem), hero padding <code>var(--space-3xl)</code> (5 rem) + gutter, feature grid gap <code>var(--space-xl)</code> (2.5 rem).</li>
+              <li><strong>Documentation · roomy</strong> — paragraph spacing <code>var(--space-md)</code> (1.25 rem), shell column gap <code>var(--space-2xl)</code> (3.5 rem), code block padding <code>var(--space-md)</code> (1.25 rem).</li>
+              <li><strong>Dashboard · compact</strong> — controls, tables, charts and navigation read <code>--density</code> for padding, gaps and mark size.</li>
+              <li><strong>Known gap</strong> — pre-derived tokens such as <code>--density-row</code> resolve once at <code>:root</code> and do not re-derive on a scoped density change; families that read <code>--density</code> directly respond.</li>
+            </ul>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-267" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-267">&lt;ul class="ds-list"&gt;
+  &lt;li&gt;
+    &lt;strong&gt;Landing · roomy&lt;/strong&gt;
+    — section spacing
+    &lt;code&gt;var(--space-section)&lt;/code&gt;
+    (clamp 4–7.5 rem), hero padding
+    &lt;code&gt;var(--space-3xl)&lt;/code&gt;
+    (5 rem) + gutter, feature grid gap
+    &lt;code&gt;var(--space-xl)&lt;/code&gt;
+    (2.5 rem).
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;Documentation · roomy&lt;/strong&gt;
+    — paragraph spacing
+    &lt;code&gt;var(--space-md)&lt;/code&gt;
+    (1.25 rem), shell column gap
+    &lt;code&gt;var(--space-2xl)&lt;/code&gt;
+    (3.5 rem), code block padding
+    &lt;code&gt;var(--space-md)&lt;/code&gt;
+    (1.25 rem).
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;Dashboard · compact&lt;/strong&gt;
+    — controls, tables, charts and navigation read
+    &lt;code&gt;--density&lt;/code&gt;
+    for padding, gaps and mark size.
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;strong&gt;Known gap&lt;/strong&gt;
+    — pre-derived tokens such as
+    &lt;code&gt;--density-row&lt;/code&gt;
+    resolve once at
+    &lt;code&gt;:root&lt;/code&gt;
+    and do not re-derive on a scoped density change; families that read
+    &lt;code&gt;--density&lt;/code&gt;
+    directly respond.
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+          <div class="c-section-head c-section-head--sub">
+            <div class="c-icon-badge">
+              <svg aria-hidden="true"><use href="#i-layers" /></svg>
+            </div>
+            <div>
+              <span class="label">Web components · 19f</span>
+              <h3 class="c-section-head__title">Web components</h3>
+              <p class="c-section-head__desc">The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in <a href="#webcomponents">Web components</a>.</p>
+            </div>
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Code</span>
+              <span class="ds-spec__token">contour-code</span>
+            </div>
+
+        <div class="ds-example" data-generated="wrap"><contour-code language="js" code="const x = 1;" data-snippet></contour-code><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-268" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-268">&lt;contour-code language="js" code="const x = 1;"&gt;&lt;/contour-code&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+        

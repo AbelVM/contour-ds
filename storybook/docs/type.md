@@ -8,13 +8,19 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 Two families, one superfamily. IBM Plex Sans Condensed sets the display voice; IBM Plex Sans carries body copy; IBM Plex Mono is reserved for anything the machine produced. Contrast comes from proportion, not from mixing unrelated typefaces.
 
+IBM Plex Sans Condensed · 700 — the display voice for headings, numerals and labels.
+
 Contour lines 0123456789
 
 Backend-less routing
 
 16.4 km · 19 min
 
-Body copy is capped at 68 characters and set at 1.65 leading — looser than the default, because light-on-dark text needs more air.
+Body copy is capped at 68 characters (--measure-prose) and inherits the page's 1.65 leading (--leading-relaxed) — the default body rhythm, not an override.
+
+## Subsections
+
+- Display voice
 
 ## Blocks documented here
 
@@ -28,4 +34,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `7357279e56f4eb85` · last committed 2026-11-23T00:09:03+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `7909eba599e390fc` · last committed 2026-11-23T10:11:56+01:00 · no URL: the project is private until v1.0.

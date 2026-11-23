@@ -10,6 +10,8 @@ Every state the interface can be in has a component: empty, loading, error, done
 
 Equivalent contour-* elements are catalogued in §22.
 
+Five variants, each with an icon, a shape and a word — never colour alone.
+
 Tile cache is empty
 
 The first route will fetch and parse every tile in range.
@@ -30,32 +32,44 @@ Exported
 
 catchment-15min.geojson is ready to open in QGIS.
 
+The canonical copies of the interface's waiting states: loading, skeleton, empty. Each announces itself; the empty state offers a way forward.
+
+Placeholder anatomy while content loads: a title bar and three text lines, the last short. The group gaps by the system's own token.
+
+An empty state teaches and offers a way forward — a title, an explanation and an action, not a blank box.
+
 No waypoints yet
 
 Pick a start and an end on the map, then reveal the desire lines.
 
+Determinate progress as a bar, and as the system's own elevation rings.
+
 Progress drawn as elevation rings rather than a bar — the system's own shape language applied to a data component.
+
+Messages that arrive and stay: a toast, a notification center, and the boundary that catches a failure.
+
+A transient message. The toast carries no role — the live region that announces it is the toast host in Overlays.
 
 The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
 
-- Loading
-- Empty state
-- Contour meter
-- Progress & toasts
-- Notification center
-- Error boundary
+- Alerts
+- Async states
+- Progress and meter
+- Toast and notifications
 - Web components
 
 ## Blocks documented here
 
-15 block(s). Their facts live in `../contour.components.json`;
+20 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-alert`
+- `.c-banner`
 - `.c-btn`
+- `.c-cluster`
 - `.c-dot`
 - `.c-empty`
 - `.c-error-boundary`
@@ -65,11 +79,14 @@ starts disagreeing with itself.
 - `.c-meter`
 - `.c-notification-center`
 - `.c-progress`
+- `.c-pull-to-refresh`
 - `.c-section-head`
 - `.c-skeleton`
+- `.c-skeleton-group`
 - `.c-spinner`
+- `.c-stack`
 - `.c-toast`
 
 ---
 
-Source `index.html` @ `7357279e56f4eb85` · last committed 2026-11-23T00:09:03+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `7909eba599e390fc` · last committed 2026-11-23T10:11:56+01:00 · no URL: the project is private until v1.0.

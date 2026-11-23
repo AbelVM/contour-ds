@@ -22,6 +22,8 @@ Autocomplete input with keyboard navigation. Type to filter, arrow keys to navig
 
 Controls whose value is a selection or a sequence rather than a string.
 
+A list of field / operator / value rows. The rows are the whole component: there is no hidden state, and the serialised query is what the consumer reads back.
+
 The same controls as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
@@ -30,22 +32,28 @@ The same controls as elements. Attributes are the canonical wire format; the ful
 - Composite inputs
 - Combobox
 - Choice, order and actions
+- Fieldset and checkbox group
+- Search field and density toggle
+- Query builder
 - Web components
 
 ## Blocks documented here
 
-29 block(s). Their facts live in `../contour.components.json`;
+36 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-btn`
 - `.c-check`
+- `.c-checkbox-group`
 - `.c-color-picker`
 - `.c-combobox`
 - `.c-date-picker`
 - `.c-date-range`
+- `.c-density-toggle`
 - `.c-field`
 - `.c-field-group`
+- `.c-fieldset`
 - `.c-file-upload`
 - `.c-form`
 - `.c-icon-badge`
@@ -54,9 +62,13 @@ starts disagreeing with itself.
 - `.c-kbd`
 - `.c-menu`
 - `.c-number-field`
+- `.c-query-builder`
+- `.c-radio`
+- `.c-radio-list`
 - `.c-range`
 - `.c-range-scale`
 - `.c-rating`
+- `.c-search-field`
 - `.c-section-head`
 - `.c-select`
 - `.c-sortable-list`
@@ -70,4 +82,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `7357279e56f4eb85` · last committed 2026-11-23T00:09:03+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `7909eba599e390fc` · last committed 2026-11-23T10:11:56+01:00 · no URL: the project is private until v1.0.

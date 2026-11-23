@@ -54,7 +54,7 @@ One snippet, three package managers. The choice is remembered per group, so a re
 
 A single command with a copy button — the most-used component on any documentation site.
 
-ESM only, 42 kB gzipped, no peer dependencies beyond MapLibre.
+Demo content: the command installs a fictional routing package. Installing Contour itself is §24 Install.
 
 For changelogs and migration guides. The removed line and its replacement sit on adjacent rows, so the eye can compare them without counting.
 
@@ -74,7 +74,7 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 - Do / Don't
 - Steps
 - Code tabs
-- Install
+- Install command
 - Diff
 - Versions
 - File tree
@@ -83,12 +83,13 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-15 block(s). Their facts live in `../contour.components.json`;
+16 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-btn`
 - `.c-callout`
+- `.c-changelog`
 - `.c-code`
 - `.c-code-tabs`
 - `.c-diff`
@@ -105,4 +106,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `7357279e56f4eb85` · last committed 2026-11-23T00:09:03+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `7909eba599e390fc` · last committed 2026-11-23T10:11:56+01:00 · no URL: the project is private until v1.0.

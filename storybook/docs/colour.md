@@ -18,6 +18,8 @@ For bearing, aspect and phase. Eight stops, equal lightness, hue carries the enc
 
 For hazard, density and continuous surfaces. Six stops, non-monotonic lightness — hot, not ordered.
 
+For values with a real midpoint — anomalies, residuals, change. Two hues meet at a neutral mid; the sign is the hue, the magnitude is the distance from mid.
+
 ## Subsections
 
 - Semantic roles
@@ -25,10 +27,11 @@ For hazard, density and continuous surfaces. Six stops, non-monotonic lightness 
 - Sequential scale
 - Cyclic scale
 - Heat scale
+- Diverging scale
 
 ## Blocks documented here
 
-6 block(s). Their facts live in `../contour.components.json`;
+7 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -38,7 +41,8 @@ starts disagreeing with itself.
 - `.c-legend`
 - `.c-row`
 - `.c-section-head`
+- `.c-swatch`
 
 ---
 
-Source `index.html` @ `7357279e56f4eb85` · last committed 2026-11-23T00:09:03+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `7909eba599e390fc` · last committed 2026-11-23T10:11:56+01:00 · no URL: the project is private until v1.0.

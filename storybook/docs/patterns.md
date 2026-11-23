@@ -14,26 +14,30 @@ Run routing without dedicated infrastructure and keep the deployment footprint m
 
 Every desire line is the map arguing with the plan.
 
-A filter bar, a table, and an empty/error state composed into one task.
+A filter bar and a table composed into one task. Filtering and the empty/error states are the consumer's wiring; the specimen shows the arrangement.
 
 A multi-field form with validity, reset, and submit.
 
-Selecting a row highlights the corresponding map feature and vice versa.
+A map area beside a feature table. The selection sync is the consumer's: listen for contour:select on the table and highlight the matching feature in the engine attached to the map-area seam.
 
-A time slider drives a chart; stale data is badged.
+A time slider emits contour:time-change; the consumer drives the chart from it. The warning badge marks stale data — its state is the consumer's too.
 
 A layer panel emits contour:layer-* events; the consumer's adapter applies them to the engine attached through the map-area seam. The panel never touches the engine itself.
 
-A docs shell with URL-synced section state.
+A docs shell. Use contour-docs-nav for URL-synced current-page state; the shell itself is layout.
 
 Documentation content.
+
+Hidden — the block is not rendered.
+
+Shown — same markup, wider profile.
 
 The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
 
 - Fewer servers. Faster interactions.
-- Filter + query + empty/error
+- Filter + query
 - Form validation
 - Map + table selection
 - Time slider + chart + stale data
@@ -43,10 +47,11 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-19 block(s). Their facts live in `../contour.components.json`;
+20 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
+- `.c-advanced`
 - `.c-badge`
 - `.c-btn`
 - `.c-cluster`
@@ -69,4 +74,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `7357279e56f4eb85` · last committed 2026-11-23T00:09:03+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `7909eba599e390fc` · last committed 2026-11-23T10:11:56+01:00 · no URL: the project is private until v1.0.

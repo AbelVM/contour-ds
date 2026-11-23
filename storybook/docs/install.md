@@ -6,11 +6,17 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 ## What the guide says
 
-One entry point, no runtime. Install from npm for the bundled dist/ deliverables, or link src/css/ds.css straight off a disk.
+One entry point, no runtime. From a checkout, link src/css/ds.css straight off a disk. The npm package (contour-ds) ships the bundled dist/ deliverables at v1.0 — until then the registry and package are private, so treat the npm paths below as the published shape, not a live instruction.
 
 Equivalent contour-* elements are catalogued in §22.
 
 Slotted content in the shadow root.
+
+The contract a third party follows. A component is a CSS block in the right layer, a specimen in the guide, and a snippet the tool extracts.
+
+## Subsections
+
+- How to add a component
 
 ## Blocks documented here
 
@@ -27,4 +33,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `7357279e56f4eb85` · last committed 2026-11-23T00:09:03+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `7909eba599e390fc` · last committed 2026-11-23T10:11:56+01:00 · no URL: the project is private until v1.0.

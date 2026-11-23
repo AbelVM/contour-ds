@@ -12,29 +12,20 @@ Equivalent contour-* elements are catalogued in §22.
 
 The playground writes directly to the scoped container. Nothing here is a special case — it is the same custom-property contract the tokens expose.
 
-An analytical dashboard is a workspace. Its grammar prioritises density, interpretation, cross-filtering, context preservation, comparison, rapid navigation, monitoring and freshness. The docked variant is .c-workspace-shell: header, sidebar, central stage, resize handle and inspector as one body grid. Below 64rem the body collapses to one column, the handle is removed and the inspector becomes a popover drawer opened by .c-workspace-shell__inspector-toggle. node tools/audit/workspace-shell.mjs measures both layouts.
-
-The dashboard shell composes these 10 blocks into a spatial workspace:
-
-Header, navigation, central stage, resize handle and docked inspector in one body grid. Below 64rem the body is one column, the handle is removed and the inspector becomes a drawer opened by its toggle.
-
-Central stage
+The dashboard composition grammar — anatomy, docked shell, cross-view contract — and the shared Density profiles panel live in Recipes, beside the dashboard recipe.
 
 The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
 
 - A component under test
-- Dashboard composition grammar
-- Spatial workspace family
-- Docked workspace shell
-- Density & rhythm
-- Cross-view interaction contract
+- Dashboard grammar
 - Web components
+- Theme scope
 
 ## Blocks documented here
 
-15 block(s). Their facts live in `../contour.components.json`;
+12 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -46,14 +37,11 @@ starts disagreeing with itself.
 - `.c-field`
 - `.c-icon-badge`
 - `.c-kbd`
-- `.c-panel`
 - `.c-pill`
 - `.c-range`
-- `.c-resize-handle`
 - `.c-section-head`
 - `.c-theme-scope`
-- `.c-workspace-shell`
 
 ---
 
-Source `index.html` @ `7357279e56f4eb85` · last committed 2026-11-23T00:09:03+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `7909eba599e390fc` · last committed 2026-11-23T10:11:56+01:00 · no URL: the project is private until v1.0.

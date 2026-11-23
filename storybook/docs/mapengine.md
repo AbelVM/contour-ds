@@ -10,10 +10,6 @@ Contour ships the interface and deliberately stays out of the map engine's turf.
 
 The seam is duck-typed and event-driven: a consumer attaches a live engine instance to a Contour component, reads viewport bounds back through a neutral accessor, and forwards Contour's bubbling events to the engine's own API. No engine symbol leaks into the system, and a page can drop the engine without touching Contour.
 
-The consumer owns the canvas; Contour themes the chrome around it. The block reserves the space and carries the slot the engine mounts into — it never draws a map itself.
-
-The consumer owns this canvas; the system themes the chrome around it.
-
 The consumer owns this canvas; the system themes the chrome around it.
 
 Contract (R16-25): data components announce filter changes via contour:filter-change (bubbling, composed) with { source, filter } detail. A global contour:clear-all resets every filterable component to its default state. Contour owns the event contract; libreship owns the state store and re-applies filters by setting attributes.
@@ -28,14 +24,18 @@ Contract (R16-29): contour-chart and contour-legend offer an opt-in accessible d
 
 Contract (R16-30): a resizable split pane between map and data panels uses contour-resizable on the divider. It emits contour:resize with the new split ratio so both panels can reflow. Consumers wire the resize to their map's resize() and their table's virtual scroll.
 
-Recipes (R16-32): import only the family you need. Each per-family bundle includes the shared core plus that family's components.
+Five import quickstarts, one per family bundle.
+
+Import only the family you need: each per-family bundle includes the shared core plus that family's components.
 
 The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
 
+- Map area
 - Mounting a live engine
 - Map popup
+- Wiring recipes
 - Web components
 
 ## Blocks documented here
@@ -46,13 +46,13 @@ starts disagreeing with itself.
 
 - `.c-btn`
 - `.c-icon-badge`
-- `.c-map-area`
 - `.c-map-popup`
 - `.c-section-head`
+- `.c-split-map`
 - `.c-split-pane`
 - `.c-table`
 - `.c-table-wrap`
 
 ---
 
-Source `index.html` @ `7357279e56f4eb85` · last committed 2026-11-23T00:09:03+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `7909eba599e390fc` · last committed 2026-11-23T10:11:56+01:00 · no URL: the project is private until v1.0.

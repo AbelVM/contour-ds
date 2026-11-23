@@ -6,7 +6,7 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 ## What the guide says
 
-Affordances, made visible. An element should look like what it does before anyone touches it. Each interactive class in the system carries a signifier — a shape, a handle, an arrow — that announces its behaviour. Nothing is implied by position alone, and nothing is left to be guessed at.
+Affordances, made visible. An element should look like what it does before anyone touches it. Each interactive class in the system carries a signifier — a shape, a handle, an arrow — that announces its behaviour. Nothing is implied by position alone, and nothing is left to be guessed at. The cards below use .c-affordance, a specimen frame the system itself ships — the documented exception to the guide's frame vocabulary.
 
 Equivalent contour-* elements are catalogued in §22.
 
@@ -58,144 +58,66 @@ Cursor
 
 Every clickable thing declares its cursor — pointer, grab, col-resize. The cheapest signifier there is.
 
-Hidden content revealed on toggle.
+Press model, reserved space, destructive warning, clickable row and direction flip — signifiers with no other home.
 
 This action cannot be undone.
 
 RTL specimen — chevron flips to the inline-start side.
 
-The spatial dashboard skeleton: an app shell, a map area with floating panels, a footer for charts, and the containers that fill them.
-
-.c-row — horizontal flex, items centered
-
-.c-stack — vertical, gap scales with --space-md
-
-.c-cluster — wrapping, for tags and chips
-
-.c-box — padded container, size variants
-
-Default box (md padding)
-
-.c-map-slot — map chrome container
-
-.c-map-panel — floating panel over the map
-
-Top-right panel
-
-Bottom-left panel
-
-.c-map-footer — bottom bar for charts and tables
-
-Cell 1
-
-Cell 2
-
-Cell 3
-
-.c-container — fixed (fit content) + scrollable (fill space)
-
-Fixed container
-
-Fits its content, stays put.
-
-Scrollable container
-
-Fills remaining space
-
-And scrolls if needed
-
-More content here
-
-Even more content
-
-Main content area
-
-.c-app / .c-app-body — application shell
-
-Sidebar
-
-Main content area
-
-Two composition primitives for a dashboard shell. The grid lays its authored children out in a responsive set of columns; the stack is a vertical rhythm with a shared header. Both take their geometry from custom properties, so the consumer sets the column count and the gap rather than overriding the rule.
-
 The first focusable element on the page. It is visually hidden until it takes focus, then slides into view at the top-left corner, so a keyboard user can jump past the navigation without a mouse. It is positioned against its containing block rather than the viewport, which is what keeps it inside a scrolling container.
 
-A landing page is a persuasive argument. Its grammar prioritises storytelling, typography, large-scale composition, editorial rhythm, rich media, persuasive CTA and generous whitespace.
+The per-surface composition grammars — landing, documentation, dashboard — and the shared Density profiles panel are documented in Recipes, each beside its recipe.
 
-The landing shell composes these blocks in a narrative sequence:
-
-Landing pages use the fluid display scale for headlines and the fixed UI scale for body text. The display scale responds to viewport width; the UI scale does not.
+Hover or focus the panel to strengthen the grip. Reunite with the Resizable panels specimen — the handle is the affordance.
 
 The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
 
-- Layout primitives
-- Dashboard grid and analysis stack
+- State & direction
 - Skip link
 - Tour
 - Resize observer
-- Style panel
-- Style switcher
-- Palette editor
 - Widget state
-- Landing page composition grammar
-- Anatomy
-- Density & rhythm
-- Type scale
+- Composition grammars
 - Web components
 
 ## Blocks documented here
 
-44 block(s). Their facts live in `../contour.components.json`;
+29 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-affordance`
 - `.c-affordances`
-- `.c-analysis-stack`
-- `.c-app`
-- `.c-app-body`
-- `.c-badge`
-- `.c-box`
 - `.c-btn`
-- `.c-cluster`
-- `.c-container`
-- `.c-dashboard-grid`
+- `.c-card`
 - `.c-destructive-hint`
 - `.c-disclosure`
 - `.c-drag-handle`
-- `.c-expandable`
+- `.c-draggable`
+- `.c-drop-indicator`
+- `.c-drop-zone`
 - `.c-filter-pill`
 - `.c-icon-badge`
 - `.c-kbd`
 - `.c-linkish`
-- `.c-map-footer`
-- `.c-map-panel`
-- `.c-map-slot`
-- `.c-menu`
-- `.c-palette-editor`
 - `.c-panel`
 - `.c-pressable`
 - `.c-range`
 - `.c-reserved`
+- `.c-resizable`
 - `.c-resize-handle`
 - `.c-resize-observer`
-- `.c-row`
 - `.c-row-action`
-- `.c-scrim`
 - `.c-section-head`
 - `.c-select`
-- `.c-sidebar`
 - `.c-skip-link`
 - `.c-stack`
-- `.c-style-panel`
-- `.c-style-switcher`
 - `.c-switch`
-- `.c-tag`
 - `.c-tour`
 - `.c-widget-state`
 
 ---
 
-Source `index.html` @ `7357279e56f4eb85` · last committed 2026-11-23T00:09:03+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `7909eba599e390fc` · last committed 2026-11-23T10:11:56+01:00 · no URL: the project is private until v1.0.

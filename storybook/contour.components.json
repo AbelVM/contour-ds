@@ -10,7 +10,7 @@
     "states": 363,
     "tokens": 2697,
     "vars": 16,
-    "inputs": 24,
+    "inputs": 26,
     "tokensIndexed": 199
   },
   "blocks": [
@@ -1065,7 +1065,9 @@
       ],
       "vars": [],
       "inputs": [
-        "--bv-cell"
+        "--bv-cell",
+        "--bv-cols",
+        "--bv-rows"
       ],
       "renderedIn": {
         "guide": true,
@@ -2843,7 +2845,7 @@
       "sheets": [
         "components-landing.css"
       ],
-      "rules": 14,
+      "rules": 15,
       "elements": [
         "c-compare__empty",
         "c-compare__error",

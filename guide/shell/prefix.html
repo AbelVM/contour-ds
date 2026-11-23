@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contour — a design system for spatial interfaces</title>
+    <meta name="description" content="Contour is a token-driven design system for spatial interfaces. Dark and light themes, 246 components, 310 design tokens, zero runtime dependencies." />
+    <!-- One sentence, two readers: stamp.mjs generates BOTH descriptions from
+         the same computed string, so the crawler copy can never fall a whole
+         component count behind the search copy. `twitter:description` is
+         deliberately absent — a crawler falls back to og:description, and a
+         third copy is a third thing that can drift. No og:image either: the
+         system ships no raster, only the SVG mark, and the crawlers will not
+         render an SVG as a card image. Add it when a PNG is hosted at a URL
+         that resolves — a card pointing at a dead image is a claim, not a
+         fallback. -->
+    <meta property="og:title" content="Contour — a design system for spatial interfaces" />
+    <meta property="og:description" content="Contour is a token-driven design system for spatial interfaces. Dark and light themes, 246 components, 310 design tokens, zero runtime dependencies." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Contour — a design system for spatial interfaces" />
+    <meta name="author" content="Abel Vázquez Montoro" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Contour",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web",
+        "description": "A token-driven design system for spatial interfaces — routing engines, pedestrian simulators, map tooling and geospatial dashboards. Dark and light themes, 246 components, 310 design tokens, zero runtime dependencies, no build step.",
+        "author": { "@type": "Person", "name": "Abel Vázquez Montoro" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Applied before first paint so the stored scheme never flashes.
+      try {
+        document
+          .querySelector('meta[name="color-scheme"]')
+          .content = localStorage.getItem("contour-scheme") ?? "light dark";
+      } catch (e) {
+        /* storage blocked — the system preference still applies */
+      }
+    </script>
+
+    <!-- Fonts are self-hosted (src/css/fonts.css); no third-party request. -->
+    <link rel="preload" href="src/css/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
+    <link rel="preload" href="src/css/fonts/ibm-plex-mono-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="src/css/fonts/ibm-plex-sans-var-italic.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href="src/svg/contour-mark.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="src/css/ds.css" fetchpriority="high" />
+    <!-- Map chrome: unlayered, so it must be last — the same order a consumer
+         uses, with the engine's own stylesheet in between. See §21. -->
+    <link rel="stylesheet" href="src/css/map-chrome.css" />
+    <link rel="stylesheet" href="assets/css/docs.css" />
+    <link rel="stylesheet" href="src/css/hljs.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="ds-reading-progress" aria-hidden="true"></div>
+
+    <!-- ===================== ICON SPRITE ===================== -->
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute">
+      <defs>
+        <!-- The ridgeline's paint server. A CSS gradient is not a valid SVG
+             stroke, so the gradient lives here and the divider references
+             it. The stops read the theme, so the divider re-tints with it. -->
+        <!-- The colour-vision preview filters (Machado 2009, severity 1.0) are
+             declared inline below, with the same ids as the consumer sprite
+             src/svg/cvd-filters.svg. The two copies are intentional: each
+             document sees exactly one definition, so neither is a duplicate
+             id, and <use href="…svg#…"> is not needed (it is blocked on
+             file:// origins, which is how this guide is linked). -->
+
+        <!-- No-data hatch pattern (T-133). -->
+        <pattern id="contour-hatch-nodata" patternUnits="userSpaceOnUse" width="6" height="6">
+          <rect width="6" height="6" fill="transparent" />
+          <path d="M0,6 L6,0" stroke="var(--chart-missing)" stroke-width="1" />
+        </pattern>
+
+        <linearGradient id="ridgeline-gradient" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" style="stop-color: var(--color-primary); stop-opacity: 0" />
+          <stop offset="0.22" style="stop-color: var(--color-primary)" />
+          <stop offset="0.55" style="stop-color: var(--color-data)" />
+          <stop offset="0.78" style="stop-color: var(--color-accent)" />
+          <stop offset="1" style="stop-color: var(--color-accent); stop-opacity: 0" />
+        </linearGradient>
+
+        <symbol id="i-mark" viewbox="0 0 32 32">
+          <!-- Generated: the iso-lines of one peak, extracted with marching squares. -->
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 12.25 6.29 C 11.9 6.4 11.0 6.7 10.4 7.1 C 9.8 7.5 9.3 8.1 8.8 8.7 C 8.4 9.3 8.0 10.1 7.8 10.8 C 7.5 11.5 7.4 12.2 7.3 12.9 C 7.2 13.6 7.1 14.3 7.1 15.0 C 7.1 15.7 7.1 16.3 7.1 17.0 C 7.1 17.7 7.2 18.4 7.3 19.1 C 7.4 19.8 7.5 20.5 7.8 21.2 C 8.0 21.9 8.4 22.7 8.8 23.3 C 9.2 23.9 9.7 24.4 10.3 24.8 C 11.0 25.2 11.8 25.6 12.5 25.8 C 13.2 25.9 13.8 25.9 14.5 25.9 C 15.2 25.8 16.0 25.7 16.7 25.5 C 17.4 25.3 18.0 25.0 18.7 24.7 C 19.4 24.3 20.2 23.9 20.8 23.5 C 21.4 23.2 22.0 22.8 22.5 22.4 C 23.1 22.0 23.6 21.6 24.1 21.1 C 24.6 20.6 25.1 20.1 25.4 19.5 C 25.8 18.9 26.1 18.2 26.3 17.5 C 26.5 16.8 26.5 16.1 26.5 15.4 C 26.4 14.7 26.2 14.0 25.9 13.4 C 25.6 12.8 25.1 12.1 24.7 11.5 C 24.2 10.9 23.7 10.5 23.1 10.1 C 22.6 9.6 22.0 9.2 21.4 8.8 C 20.8 8.4 20.2 8.1 19.6 7.8 C 18.9 7.4 18.2 7.1 17.5 6.8 C 16.8 6.5 16.1 6.3 15.4 6.2 C 14.7 6.1 13.8 6.1 13.3 6.1 C 12.8 6.1 12.4 6.3 12.2 6.3" opacity="1" />
+            <path d="M 13.91 10.92 C 13.6 11.2 12.5 11.9 12.0 12.5 C 11.6 13.1 11.5 13.8 11.4 14.5 C 11.3 15.2 11.3 15.9 11.3 16.6 C 11.4 17.3 11.4 18.0 11.6 18.7 C 11.9 19.3 12.3 20.1 12.9 20.5 C 13.4 20.9 14.3 21.2 15.0 21.2 C 15.7 21.2 16.3 21.0 17.0 20.7 C 17.7 20.5 18.5 20.0 19.1 19.6 C 19.8 19.1 20.5 18.6 20.9 17.9 C 21.3 17.3 21.5 16.5 21.5 15.8 C 21.5 15.1 21.1 14.4 20.7 13.8 C 20.3 13.3 19.7 12.8 19.1 12.4 C 18.5 12.0 17.8 11.6 17.1 11.3 C 16.4 11.1 15.5 10.9 15.0 10.8 C 14.4 10.7 14.1 10.9 13.9 10.9" opacity="0.5" />
+          </g>
+        </symbol>
+        <symbol id="i-arrow-right" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12h15M13 6l6 6-6 6" />
+          </g>
+        </symbol>
+        <symbol id="i-chevron-down" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m6 9 6 6 6-6" />
+          </g>
+        </symbol>
+        <symbol id="i-check" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m20 6-11 11-5-5" />
+          </g>
+        </symbol>
+        <symbol id="i-x" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="m18 6-12 12M6 6l12 12" />
+          </g>
+        </symbol>
+        <symbol id="i-plus" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14" />
+          </g>
+        </symbol>
+        <symbol id="i-search" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20.5 20.5-4.4-4.4" />
+          </g>
+        </symbol>
+        <symbol id="i-sun" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" />
+          </g>
+        </symbol>
+        <symbol id="i-moon" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.5 13.3A8.5 8.5 0 1 1 10.7 3.5a6.7 6.7 0 0 0 9.8 9.8Z" />
+          </g>
+        </symbol>
+        <symbol id="i-monitor" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.8" y="4" width="18.4" height="12.5" rx="2" />
+            <path d="M8.5 20.5h7M12 16.5v4" />
+          </g>
+        </symbol>
+        <symbol id="i-copy" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="12" height="12" rx="2" />
+            <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+          </g>
+        </symbol>
+        <symbol id="i-external" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 4h6v6M20 4l-8.5 8.5" />
+            <path d="M18 14.5V19a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 19V8a1.5 1.5 0 0 1 1.5-1.5H10" />
+          </g>
+        </symbol>
+        <symbol id="i-info" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <circle cx="12" cy="12" r="8.6" />
+            <path d="M12 11.2v5M12 7.9h.01" />
+          </g>
+        </symbol>
+        <symbol id="i-alert" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.6 3.9 2.5 18a1.6 1.6 0 0 0 1.4 2.4h16.2A1.6 1.6 0 0 0 21.5 18L13.4 3.9a1.6 1.6 0 0 0-2.8 0Z" />
+            <path d="M12 9.5v4M12 16.8h.01" />
+          </g>
+        </symbol>
+        <symbol id="i-check-circle" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8.6" />
+            <path d="m8.2 12.2 2.6 2.6 5-5.4" />
+          </g>
+        </symbol>
+        <symbol id="i-layers" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 3 9 4.8-9 4.8-9-4.8L12 3Z" />
+            <path d="m3 12.4 9 4.8 9-4.8M3 16.8l9 4.8 9-4.8" />
+          </g>
+        </symbol>
+        <symbol id="i-gauge" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.6 17.5a9 9 0 1 1 16.8 0" />
+            <path d="m12 13.5 4-4.2" />
+          </g>
+        </symbol>
+        <symbol id="i-route" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="18" r="2.6" />
+            <circle cx="18" cy="6" r="2.6" />
+            <path d="M8.6 18H14a3.4 3.4 0 0 0 3.4-3.4V8.6" />
+          </g>
+        </symbol>
+        <symbol id="i-pin" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21.2s7-6.1 7-11.2a7 7 0 1 0-14 0c0 5.1 7 11.2 7 11.2Z" />
+            <circle cx="12" cy="10" r="2.6" />
+          </g>
+        </symbol>
+        <symbol id="i-download" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4 19.5h16" />
+          </g>
+        </symbol>
+        <symbol id="i-sliders" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M4 7h9M17.5 7H20M4 17h4.5M13 17h7" />
+            <circle cx="15" cy="7" r="2.1" />
+            <circle cx="10.5" cy="17" r="2.1" />
+          </g>
+        </symbol>
+        <symbol id="i-grid" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+            <rect x="3.5" y="3.5" width="7" height="7" rx="1.6" />
+            <rect x="13.5" y="3.5" width="7" height="7" rx="1.6" />
+            <rect x="3.5" y="13.5" width="7" height="7" rx="1.6" />
+            <rect x="13.5" y="13.5" width="7" height="7" rx="1.6" />
+          </g>
+        </symbol>
+        <symbol id="i-crosshair" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <circle cx="12" cy="12" r="7.2" />
+            <path d="M12 2.2v3.4M12 18.4v3.4M2.2 12h3.4M18.4 12h3.4" />
+          </g>
+        </symbol>
+        <symbol id="i-terminal" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.8" y="4" width="18.4" height="16" rx="2" />
+            <path d="m7 10 2.6 2.6L7 15.2M12.6 15.4h4.4" />
+          </g>
+        </symbol>
+        <symbol id="i-pen" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 20h4.2L19 9.2a2.1 2.1 0 0 0 0-3l-1.2-1.2a2.1 2.1 0 0 0-3 0L4 15.8V20Z" />
+            <path d="m14 6 4 4" />
+          </g>
+        </symbol>
+        <symbol id="i-zoom" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="M15.4 15.4 20.5 20.5M8 10.5h5M10.5 8v5" />
+          </g>
+        </symbol>
+        <symbol id="i-zap" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13.2 2.5 4.6 13.4h6L9.9 21.5l8.8-11.1h-6.1l.6-7.9Z" />
+          </g>
+        </symbol>
+        <symbol id="i-file" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" />
+            <path d="M14 3v5h5" />
+          </g>
+        </symbol>
+        <symbol id="i-hash" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3 7 21M17 3l-2 18M3.5 8.5h17M3 15.5h17" />
+          </g>
+        </symbol>
+        <symbol id="i-arrow-up" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19V5M6 11l6-6 6 6" />
+          </g>
+        </symbol>
+        <symbol id="i-arrow-down" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M6 13l6 6 6-6" />
+          </g>
+        </symbol>
+        <symbol id="i-minus" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M6 12h12" />
+          </g>
+        </symbol>
+        <symbol id="i-refresh" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 11a8 8 0 0 0-13.7-5.3L3 9" />
+            <path d="M4 13a8 8 0 0 0 13.7 5.3L21 15" />
+            <path d="M3 4v5h5M21 20v-5h-5" />
+          </g>
+        </symbol>
+        <symbol id="i-filter" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z" />
+          </g>
+        </symbol>
+        <symbol id="i-chevron-right" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 6 6 6-6 6" />
+          </g>
+        </symbol>
+    <symbol id="i-play" viewbox="0 0 24 24">
+          <path d="M8 5v14l11-7z" fill="currentColor" />
+        </symbol>
+    <symbol id="i-pause" viewbox="0 0 24 24">
+          <rect x="6" y="5" width="4" height="14" fill="currentColor" />
+          <rect x="14" y="5" width="4" height="14" fill="currentColor" />
+        </symbol>
+        <symbol id="i-folder" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
+          </g>
+        </symbol>
+        <symbol id="i-database" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="6" rx="7.5" ry="3" />
+            <path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6" />
+            <path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3" />
+          </g>
+        </symbol>
+        <symbol id="i-activity" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l3 8 4-16 3 8h4" />
+          </g>
+        </symbol>
+        <symbol id="i-clock" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8.6" />
+            <path d="M12 7.4V12l3 2" />
+          </g>
+        </symbol>
+        <symbol id="i-trending-up" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 16 5.5-5.5 3.5 3.5L21 5" />
+            <path d="M15 5h6v6" />
+          </g>
+        </symbol>
+        <symbol id="i-battery" viewbox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.5" y="7" width="16" height="10" rx="2.5" />
+            <path d="M21.5 10.5v3" />
+            <path d="M6 10.5v3M9.5 10.5v3M13 10.5v3" />
+          </g>
+        </symbol>
+        <symbol id="i-drag" viewbox="0 0 24 24">
+          <g fill="currentColor">
+            <circle cx="9" cy="6" r="1.4" /><circle cx="15" cy="6" r="1.4" />
+            <circle cx="9" cy="12" r="1.4" /><circle cx="15" cy="12" r="1.4" />
+            <circle cx="9" cy="18" r="1.4" /><circle cx="15" cy="18" r="1.4" />
+          </g>
+        </symbol>
+        <!-- Colour-vision preview filters (Machado 2009, severity 1.0).
+             The matrices are duplicated in src/svg/cvd-filters.svg, which is
+             the sprite a consumer page includes. They live inline here
+             because <use href="…svg#…"> is blocked on file:// origins, and
+             the guide is linked off a disk. The two copies carry the same
+             ids on purpose: each document sees exactly one definition, so
+             neither is a duplicate id. -->
+        <filter id="contour-cvd-protanopia" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="0.152286 1.05034 -0.202644 0 0  0.114503 0.786281 0.0992164 0 0  -0.0038822 -0.0481759 1.05206 0 0  0 0 0 1 0" />
+        </filter>
+        <filter id="contour-cvd-deuteranopia" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672566 0.047349 0 0  -0.0124117 -0.0798947 1.09231 0 0  0 0 0 1 0" />
+        </filter>
+        <filter id="contour-cvd-tritanopia" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="1.25552 -0.0769692 -0.178925 0 0  -0.0784117 1.17015 -0.0917856 0 0  0.00473366 -0.00787813 1.00314 0 0  0 0 0 1 0" />
+        </filter>
+        <filter id="contour-cvd-achromatopsia" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0 0 0 1 0" />
+        </filter>
+
+        <!-- Missing-data hatch pattern (T-133). -->
+      <pattern id="contour-hatch-missing" patternUnits="userSpaceOnUse" width="6" height="6">
+        <path d="M0,6 L6,0" stroke="var(--chart-missing)" stroke-width="1" />
+      </pattern>
+      <!-- Hatch patterns for SVG marks (T-133). -->
+      <pattern id="contour-hatch-1" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="6" stroke="var(--color-text-subtle)" stroke-width="1" />
+      </pattern>
+      <pattern id="contour-hatch-2" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="8" stroke="var(--color-text-subtle)" stroke-width="1" />
+      </pattern>
+      </defs>
+    </svg>
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="c-header">
+      <div class="container c-header__inner">
+        <a class="c-brand" href="#overview">
+          <span class="c-mark"><svg aria-hidden="true"><use href="#i-mark" /></svg></span>
+          <span class="c-brand__name">Contour</span>
+          <span class="c-brand__tag">DS <!-- ds:version -->1.8.1<!-- /ds:version --></span>
+        </a>
+
+        <nav class="c-header__nav" id="primary-nav" aria-label="Sections">
+          <a href="#colour">Colour</a>
+          <a href="#type">Typography</a>
+          <a href="#actions">Actions</a>
+          <a href="#forms">Forms</a>
+          <a href="#surfaces">Surfaces</a>
+          <a href="#data">Data display</a>
+          <a href="#field">Field</a>
+          <a href="#recipes">Recipes</a>
+        </nav>
+
+        <details class="ds-header__mobile-nav">
+          <summary aria-label="Sections"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="2" y1="4" x2="14" y2="4" /><line x1="2" y1="8" x2="14" y2="8" /><line x1="2" y1="12" x2="14" y2="12" /></svg></summary>
+          <nav aria-label="Mobile sections">
+            <a href="#colour">Colour</a>
+            <a href="#type">Type</a>
+            <a href="#actions">Actions</a>
+            <a href="#forms">Forms</a>
+            <a href="#surfaces">Surfaces</a>
+            <a href="#data">Data</a>
+            <a href="#field">Field</a>
+            <a href="#recipes">Recipes</a>
+            <a href="#webcomponents">Web components</a>
+          </nav>
+        </details>
+
+        <div class="c-header__actions">
+          <button class="c-search-trigger" type="button" data-command-open popovertarget="command-palette" aria-label="Search">
+            <svg aria-hidden="true"><use href="#i-search" /></svg>
+            <span class="c-search-trigger__text">Search</span>
+            <span class="c-search-trigger__kbd" aria-hidden="true">
+              <kbd class="c-kbd">⌘</kbd><kbd class="c-kbd">K</kbd>
+            </span>
+          </button>
+
+          <button class="c-btn c-btn--icon c-btn--secondary c-scheme-toggle" type="button" data-scheme-toggle aria-label="Switch to dark theme">
+            <span class="c-scheme-toggle__icons" aria-hidden="true">
+              <svg class="c-scheme-toggle__sun" aria-hidden="true"><use href="#i-sun" /></svg>
+              <svg class="c-scheme-toggle__moon" aria-hidden="true"><use href="#i-moon" /></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- In-page nav at 390px: a section list within the content, visible only
+       on narrow viewports where the rail is hidden. Works without JS. -->
+    <nav class="ds-inpage-nav" aria-label="In-page sections">
+      <a href="#overview">Overview</a>
+      <a href="#principles">Principles</a>
+      <a href="#colour">Colour</a>
+      <a href="#type">Typography</a>
+      <a href="#space">Space &amp; shape</a>
+      <a href="#motion">Motion</a>
+      <a href="#actions">Actions</a>
+      <a href="#forms">Forms</a>
+      <a href="#status">Status &amp; labels</a>
+      <a href="#surfaces">Surfaces</a>
+      <a href="#navigation">Navigation</a>
+      <a href="#feedback">Feedback</a>
+      <a href="#overlays">Overlays</a>
+      <a href="#data">Data display</a>
+      <a href="#field">Field</a>
+      <a href="#docs">Documentation</a>
+      <a href="#landing">Landing</a>
+      <a href="#patterns">Patterns</a>
+      <a href="#affordances">Affordances</a>
+      <a href="#recipes">Recipes</a>
+      <a href="#playground">Playground</a>
+      <a href="#theming">Theming</a>
+      <a href="#install">Install</a>
+      <a href="#webcomponents">Web components</a>
+      <a href="#apireference">API reference</a>
+      <a href="#mapengine">Map engine</a>
+      <a href="#componentindex">Component index</a>
+    </nav>
+
+    <!-- ===================== LAYOUT ===================== -->
+    <div class="container ds-layout">
+      <!-- -- Spec rail -- -->
+      <aside class="ds-rail" aria-label="Specification rail">
+        <p class="ds-rail__title">Contents</p>
+        <nav class="ds-rail__list" data-spy data-command-nav aria-label="Design system contents">
+          <a href="#overview"><span class="ds-rail__num">00</span> Overview</a>
+          <a href="#principles"><span class="ds-rail__num">01</span> Principles</a>
+          <a href="#colour"><span class="ds-rail__num">02</span> Colour</a>
+          <a href="#type"><span class="ds-rail__num">03</span> Typography</a>
+          <a href="#space"><span class="ds-rail__num">04</span> Space &amp; shape</a>
+          <a href="#motion"><span class="ds-rail__num">05</span> Motion</a>
+          <a href="#actions"><span class="ds-rail__num">06</span> Actions</a>
+          <a href="#forms"><span class="ds-rail__num">07</span> Forms</a>
+          <a href="#status"><span class="ds-rail__num">08</span> Status &amp; labels</a>
+          <a href="#surfaces"><span class="ds-rail__num">09</span> Surfaces</a>
+          <a href="#navigation"><span class="ds-rail__num">10</span> Navigation</a>
+          <a href="#feedback"><span class="ds-rail__num">11</span> Feedback</a>
+          <a href="#overlays"><span class="ds-rail__num">12</span> Overlays</a>
+          <a href="#data"><span class="ds-rail__num">13</span> Data display</a>
+          <a href="#field"><span class="ds-rail__num">14</span> Field</a>
+          <a href="#docs"><span class="ds-rail__num">15</span> Documentation</a>
+          <a href="#landing"><span class="ds-rail__num">16</span> Landing</a>
+          <a href="#patterns"><span class="ds-rail__num">17</span> Patterns</a>
+          <a href="#affordances"><span class="ds-rail__num">18</span> Affordances</a>
+          <a href="#recipes"><span class="ds-rail__num">19</span> Recipes</a>
+          <a href="#playground"><span class="ds-rail__num">20</span> Playground</a>
+                    <a href="#theming"><span class="ds-rail__num">21</span> Theming</a>
+          <a href="#webcomponents"><span class="ds-rail__num">22</span> Web components</a>
+          <a href="#mapengine"><span class="ds-rail__num">23</span> Map engine</a>
+          <a href="#install"><span class="ds-rail__num">24</span> Install</a>
+          <a href="#apireference"><span class="ds-rail__num">25</span> API reference</a>
+          <a href="#componentindex"><span class="ds-rail__num">26</span> Component index</a>
+        </nav>
+      </aside>
+
+      <main id="main">
+        

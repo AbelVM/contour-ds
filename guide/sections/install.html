@@ -1,0 +1,270 @@
+
+
+          <div class="c-code">
+            <div class="c-code__head">
+              <span class="c-code__title">HTML</span>
+              <button class="c-btn c-btn--ghost c-btn--sm c-code__copy" type="button" data-copy="#install-code" aria-label="Copy code">
+                <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                Copy
+              </button>
+            </div>
+            <pre id="install-code"><code><span class="t-comment">&lt;!-- 1. Load the system --&gt;</span>
+&lt;<span class="t-keyword">link</span> <span class="t-punct">rel=</span><span class="t-string">"stylesheet"</span> <span class="t-punct">href=</span><span class="t-string">"src/css/ds.css"</span> /&gt;
+
+&lt;<span class="t-keyword">style</span>&gt;
+  <span class="t-comment">/* 2. Retheme by overriding the semantic layer */</span>
+  <span class="t-punct">:root</span> <span class="t-punct">{</span>
+    <span class="t-punct">--color-primary:</span> <span class="t-function">oklch</span>(<span class="t-number">72%</span> <span class="t-number">0.14</span> <span class="t-number">196</span>)<span class="t-punct">;</span>
+    <span class="t-punct">--radius-lg:</span> <span class="t-number">4px</span><span class="t-punct">;</span>
+  <span class="t-punct">}</span>
+&lt;/<span class="t-keyword">style</span>&gt;
+
+&lt;<span class="t-keyword">button</span> <span class="t-punct">class=</span><span class="t-string">"c-btn c-btn--primary"</span>&gt;Compute route&lt;/<span class="t-keyword">button</span>&gt;</code></pre>
+          </div>
+
+          <div class="ds-install" style="margin-block-start: var(--space-cluster)">
+            <div class="ds-install__row">
+              <span class="ds-install__key">Files</span>
+              <span>
+                From a checkout, everything ships in <code class="c-kbd">src/</code> and
+                <code class="c-kbd">src/css/ds.css</code> is the entry point. From npm (at v1.0),
+                the same system ships as <code class="c-kbd">dist/contour.min.css</code>
+                (and per-surface bundles under <code class="c-kbd">dist/surfaces/</code>),
+                plus ESM builds (<code class="c-kbd">contour.esm.js</code>,
+                <code class="c-kbd">contour-wc.esm.js</code>) and the
+                <code class="c-kbd">dist/wc/*.mjs</code> modules for tree-shaking.
+                <code class="c-kbd">tokens.css</code> — primitives, semantic layer, type, space,
+                radius, motion, chart and density tokens.
+                <code class="c-kbd">base.css</code> — reset, theme bridge, typography.
+                <code class="c-kbd">components-brand.css</code>, <code class="c-kbd">components-buttons.css</code>, <code class="c-kbd">components-cards.css</code>, <code class="c-kbd">components-navigation.css</code>, <code class="c-kbd">components-forms.css</code>, <code class="c-kbd">components-display.css</code>, <code class="c-kbd">components-overlay.css</code>, <code class="c-kbd">components-misc.css</code> — the core blocks, split by concern.
+                <code class="c-kbd">components-shell.css</code>,
+                <code class="c-kbd">components-docs.css</code> and
+                <code class="c-kbd">components-landing.css</code> — the blocks for each surface.
+                The data set is split into five sheets:
+                <code class="c-kbd">components-data-dashboard.css</code>,
+                <code class="c-kbd">components-data-charts.css</code>,
+                <code class="c-kbd">components-data-tables.css</code>,
+                <code class="c-kbd">components-data-maps.css</code> and
+                <code class="c-kbd">components-data-widgets.css</code>.
+                <code class="c-kbd">components-data.css</code> is an intentional empty stub —
+                it ships no rules and <code class="c-kbd">ds.css</code> does not import it.
+                <code class="c-kbd">patterns.css</code> — composed shells.
+                <code class="c-kbd">utilities.css</code> — escape hatches.
+                <code class="c-kbd">map-chrome.css</code> — unlayered vendor-chrome
+                re-keying, not imported by <code class="c-kbd">ds.css</code>. Load it last,
+                after the engine's own stylesheet: <code class="c-kbd">ds.css</code> → engine
+                css → <code class="c-kbd">map-chrome.css</code>. See
+                <a href="#mapengine">§23 Map engine</a> for the seam.
+                <code class="c-kbd">hljs.css</code> — maps highlight.js token
+                classes onto Contour tokens, so a consumer who runs that
+                highlighter gets code that matches the system's palette in both
+                themes. Not imported by <code class="c-kbd">ds.css</code>; load it
+                after the library's own stylesheet.
+              </span>
+            </div>
+            <div class="ds-install__row">
+              <span class="ds-install__key">One surface</span>
+              <span>
+                Take one surface bundle: <code class="c-kbd">dist/surfaces/contour-docs.min.css</code>
+                for a documentation site, <code class="c-kbd">contour-data.min.css</code> for a
+                dashboard, <code class="c-kbd">contour-landing.min.css</code> for a marketing page.
+                Each bundle already contains the core layers. The raw
+                <code class="c-kbd">src/css/components-*.css</code> sheets are not standalone —
+                they sit in <code class="c-kbd">layer(components)</code> and consume the token and
+                base layers.
+              </span>
+            </div>
+            <div class="ds-install__row">
+              <span class="ds-install__key">Layers</span>
+              <span>
+                The system ships in four cascade layers — <code class="c-kbd">tokens</code>,
+                <code class="c-kbd">base</code>, <code class="c-kbd">components</code>,
+                <code class="c-kbd">utilities</code> — so a consumer stylesheet can always win
+                without <code class="c-kbd">!important</code>. The reset lives inside
+                <code class="c-kbd">base</code>, not in a layer of its own.
+              </span>
+            </div>
+            <div class="ds-install__row">
+              <span class="ds-install__key">Assets</span>
+              <span>
+                From a checkout, everything ships in <code class="c-kbd">src/</code>:
+                <code class="c-kbd">src/js/ds.js</code> is optional progressive enhancement and
+                <code class="c-kbd">src/svg/contour-mark.svg</code> is the brand mark. From npm,
+                the same assets ship under <code class="c-kbd">dist/</code>
+                (<code class="c-kbd">dist/svg/</code>, <code class="c-kbd">dist/fonts/</code>).
+                The style guide's own shell lives in <code class="c-kbd">assets/css/docs.css</code>
+                and is not part of the system.
+              </span>
+            </div>
+            <div class="ds-install__row">
+              <span class="ds-install__key">Fonts</span>
+              <span>
+                Variable IBM Plex (Sans, Mono) plus the Condensed weights, self-hosted in
+                <code class="c-kbd">src/css/fonts/</code> and loaded through
+                <code class="c-kbd">src/css/fonts.css</code> with <code class="c-kbd">display=swap</code>.
+                The system degrades to system UI fonts without them.
+              </span>
+            </div>
+            <div class="ds-install__row">
+              <span class="ds-install__key">Licence</span>
+              <span>MIT. Use it in anything, including closed-source products.</span>
+            </div>
+          </div>
+
+
+
+
+
+          <!-- Web components -->
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Web components</span>
+              <span class="ds-spec__token">contour-wc.js</span>
+            </div>
+            <div class="ds-example" data-generated="wrap"><div class="ds-panel">
+              <p class="muted ds-panel__prose">
+                Optional progressive enhancement. Load <code class="c-kbd">contour-wc.js</code> after
+                <code class="c-kbd">ds.css</code> to use <code class="c-kbd">contour-btn</code>,
+                <code class="c-kbd">contour-card</code>, and 320+ other custom elements that
+                generate their scaffolding from attributes. Light-DOM elements
+                (<code class="c-kbd">contour-*</code>) use the cascade directly; shadow-DOM
+                elements (<code class="c-kbd">contour-shadow-*</code>) ship slots and adopted
+                stylesheets for encapsulation. Interactive blocks (tabs, combobox, tree, menu,
+                segmented, dialog, tag, filter-pill, install, code, pagination) wire their own
+                keyboard behaviour and dispatch <code class="c-kbd">contour:*</code> CustomEvents
+                (<code class="c-kbd">contour:select</code>, <code class="c-kbd">contour:change</code>,
+                <code class="c-kbd">contour:remove</code>, <code class="c-kbd">contour:copy</code>,
+                <code class="c-kbd">contour:page</code>, <code class="c-kbd">contour:close</code>,
+                <code class="c-kbd">contour:theme-change</code>), so they work standalone.
+                Modifier attributes (<code class="c-kbd">variant</code>,
+                <code class="c-kbd">size</code>, <code class="c-kbd">color</code>) apply to both layers
+                from one list, and attribute changes re-render without losing authored content.
+              </p>
+              <span class="c-badge c-badge--primary">Web component</span>
+              <contour-shadow-card>
+                <span slot="title">Shadow card</span>
+                <p>Slotted content in the shadow root.</p>
+              </contour-shadow-card>
+            </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-536" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-536">&lt;span class="c-badge c-badge--primary"&gt;Web component&lt;/span&gt;
+&lt;contour-shadow-card&gt;
+  &lt;span slot="title"&gt;Shadow card&lt;/span&gt;
+  &lt;p&gt;Slotted content in the shadow root.&lt;/p&gt;
+&lt;/contour-shadow-card&gt;</code></pre>
+                      </div>
+                    </details></div>
+          </div>
+
+
+          <!-- HANDOFF from write-agent P (R26). §24 Install (agent V) or CONTRIBUTING.md. Contributor contract, not a component. NOTE: the file list is stale — it names 12 sheets and omits components-data-charts.css, components-data-tables.css, components-data-widgets.css, components-data-maps.css, components-data-dashboard.css (all present in src/css; 17 component sheets total). Correct before inserting. -->
+
+
+
+          <!-- HANDOFF from write-agent P (R26). §24 Install (agent V) or CONTRIBUTING.md. Contributor contract, not a component. The sheet list is derived from the imports in ds.css. -->
+<div class="ds-example" data-generated="wrap"><div class="ds-panel ds-panel--spaced" style="--panel-gap: var(--space-2xl)">
+            <h3 class="ds-panel__title">How to add a component</h3>
+            <p class="muted ds-panel__prose">
+              The contract a third party follows. A component is a CSS block in the right layer,
+              a specimen in the guide, and a snippet the tool extracts.
+            </p>
+            <ol style="font-size: var(--type-sm); line-height: 1.7">
+              <li>Add the block to the correct file: <code>components-brand.css</code>, <code>components-buttons.css</code>, <code>components-cards.css</code>, <code>components-data-charts.css</code>, <code>components-data-dashboard.css</code>, <code>components-data-maps.css</code>, <code>components-data-tables.css</code>, <code>components-data-widgets.css</code>, <code>components-display.css</code>, <code>components-docs.css</code>, <code>components-forms.css</code>, <code>components-landing.css</code>, <code>components-misc.css</code>, <code>components-navigation.css</code>, <code>components-overlay.css</code> or <code>components-shell.css</code>, inside <code>@layer components</code>.</li>
+              <li>Name it <code>.c-&lt;block&gt;</code>, parts <code>.c-&lt;block&gt;__&lt;element&gt;</code>, variants <code>.c-&lt;block&gt;--&lt;variant&gt;</code>. No descendant selectors into another component.</li>
+              <li>Use tokens only — no raw hex, no hard-coded durations. The census gate fails on an unread token; the family gate fails on a raw literal.</li>
+              <li>Add a specimen in the guide section it belongs to, marked <code>data-snippet</code> if it is not a <code>.ds-panel</code> / <code>.ds-spec</code>.</li>
+              <li>Run <code>node tools/snippets.mjs</code> to regenerate the disclosure, then <code>node tools/check-tokens.mjs</code> and <code>node tools/stamp.mjs --check</code>.</li>
+            </ol>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-537" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-537">&lt;ol style="font-size: var(--type-sm); line-height: 1.7"&gt;
+  &lt;li&gt;
+    Add the block to the correct file:
+    &lt;code&gt;components-brand.css&lt;/code&gt;
+    ,
+    &lt;code&gt;components-buttons.css&lt;/code&gt;
+    ,
+    &lt;code&gt;components-cards.css&lt;/code&gt;
+    ,
+    &lt;code&gt;components-data-charts.css&lt;/code&gt;
+    ,
+    &lt;code&gt;components-data-dashboard.css&lt;/code&gt;
+    ,
+    &lt;code&gt;components-data-maps.css&lt;/code&gt;
+    ,
+    &lt;code&gt;components-data-tables.css&lt;/code&gt;
+    ,
+    &lt;code&gt;components-data-widgets.css&lt;/code&gt;
+    ,
+    &lt;code&gt;components-display.css&lt;/code&gt;
+    ,
+    &lt;code&gt;components-docs.css&lt;/code&gt;
+    ,
+    &lt;code&gt;components-forms.css&lt;/code&gt;
+    ,
+    &lt;code&gt;components-landing.css&lt;/code&gt;
+    ,
+    &lt;code&gt;components-misc.css&lt;/code&gt;
+    ,
+    &lt;code&gt;components-navigation.css&lt;/code&gt;
+    ,
+    &lt;code&gt;components-overlay.css&lt;/code&gt;
+    or
+    &lt;code&gt;components-shell.css&lt;/code&gt;
+    , inside
+    &lt;code&gt;@layer components&lt;/code&gt;
+    .
+  &lt;/li&gt;
+  &lt;li&gt;
+    Name it
+    &lt;code&gt;.c-&lt;block&gt;&lt;/code&gt;
+    , parts
+    &lt;code&gt;.c-&lt;block&gt;__&lt;element&gt;&lt;/code&gt;
+    , variants
+    &lt;code&gt;.c-&lt;block&gt;--&lt;variant&gt;&lt;/code&gt;
+    . No descendant selectors into another component.
+  &lt;/li&gt;
+  &lt;li&gt;
+    Use tokens only — no raw hex, no hard-coded durations. The census gate fails on an unread token; the family gate fails on a raw literal.
+  &lt;/li&gt;
+  &lt;li&gt;
+    Add a specimen in the guide section it belongs to, marked
+    &lt;code&gt;data-snippet&lt;/code&gt;
+    if it is not a
+    &lt;code&gt;.ds-panel&lt;/code&gt;
+    /
+    &lt;code&gt;.ds-spec&lt;/code&gt;
+    .
+  &lt;/li&gt;
+  &lt;li&gt;
+    Run
+    &lt;code&gt;node tools/snippets.mjs&lt;/code&gt;
+    to regenerate the disclosure, then
+    &lt;code&gt;node tools/check-tokens.mjs&lt;/code&gt;
+    and
+    &lt;code&gt;node tools/stamp.mjs --check&lt;/code&gt;
+    .
+  &lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+                      </div>
+                    </details></div>

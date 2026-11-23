@@ -1,0 +1,93 @@
+
+
+          <div class="ds-playground" data-playground>
+            <div class="ds-playground__controls">
+              <div class="c-field">
+                <label class="c-field__label" for="pg-radius">Corner radius</label>
+                <input class="c-range" id="pg-radius" type="range" min="0" max="28" value="14" data-playground-input="--radius-lg" data-playground-unit="px" />
+                <span class="c-field__hint">
+                  <span class="u-mono" data-playground-out="--radius-lg">14px</span>
+                </span>
+              </div>
+
+              <div class="c-field">
+                <label class="c-field__label" for="pg-hue">Primary hue</label>
+                <input class="c-range" id="pg-hue" type="range" min="120" max="260" value="182.5" data-playground-input="--brand-hue" data-playground-unit />
+                <span class="c-field__hint">
+                  <span class="u-mono" data-playground-out="--brand-hue">182.5</span>°
+                </span>
+              </div>
+
+              <div class="c-field">
+                <label class="c-field__label" for="pg-radius-scale">Radius scale</label>
+                <input class="c-range" id="pg-radius-scale" type="range" min="0" max="200" value="100" data-playground-input="--radius-scale" data-playground-divisor="100" />
+                <span class="c-field__hint">
+                  <span class="u-mono" data-playground-out="--radius-scale">1</span>×
+                </span>
+              </div>
+
+              <button class="c-btn c-btn--ghost c-btn--sm" type="button" data-playground-reset>
+                Reset to defaults
+              </button>
+            </div>
+
+            <div class="ds-playground__stage c-theme-scope" data-playground-scope>
+              <div class="c-card">
+                <div class="c-icon-badge">
+                  <svg aria-hidden="true"><use href="#i-route" /></svg>
+                </div>
+                <h3 class="c-card__title">A component under test</h3>
+                <p class="c-card__body">
+                  The playground writes directly to the scoped container. Nothing here is a special
+                  case — it is the same custom-property contract the tokens expose.
+                </p>
+                <div class="c-card__foot">
+                  <button class="c-btn c-btn--primary" type="button">Primary action</button>
+                </div>
+              </div>
+
+              <div class="ds-row">
+                <span class="c-chip c-chip--primary">
+                  <span class="c-chip__key">Value</span>
+                  <span class="c-chip__value" data-playground-out="--radius-lg">14px</span>
+                </span>
+                <span class="c-pill c-pill--live">
+                  <span class="c-dot c-dot--live c-dot--accent"></span>Live
+                </span>
+                <span class="c-badge c-badge--data">--radius-lg</span>
+              </div>
+            </div>
+          </div>
+
+
+
+          <div class="ds-panel">
+            <h3 class="ds-panel__title">Dashboard grammar</h3>
+            <p class="muted ds-panel__prose">
+              The dashboard composition grammar — anatomy, docked shell, cross-view contract —
+              and the shared <a href="#density-profiles">Density profiles</a> panel live in
+              <a href="#recipes">Recipes</a>, beside the dashboard recipe.
+            </p>
+          </div>
+
+          <div class="c-section-head c-section-head--sub">
+            <div class="c-icon-badge">
+              <svg aria-hidden="true"><use href="#i-layers" /></svg>
+            </div>
+            <div>
+              <span class="label">Web components · 20b</span>
+              <h3 class="c-section-head__title">Web components</h3>
+              <p class="c-section-head__desc">The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in <a href="#webcomponents">Web components</a>.</p>
+            </div>
+          </div>
+
+                    <div class="ds-panel">
+            <h3 class="ds-panel__title">Theme scope</h3>
+            <p class="muted ds-panel__prose">
+              Demonstrated in <a href="#theming">Theming</a>
+              (<code>contour-theme-scope</code>). One owner per demo; this section links rather
+              than repeats.
+            </p>
+          </div>
+
+        

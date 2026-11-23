@@ -1,0 +1,257 @@
+
+
+          <div class="ds-example" data-generated="wrap"><div class="ds-panel">
+            <div class="ds-easing">
+              <span class="ds-easing__label">--ease-out-expo</span>
+              <div class="ds-easing__track" style="--ease: cubic-bezier(0.16, 1, 0.3, 1)">
+                <span class="ds-easing__dot"></span>
+              </div>
+            </div>
+            <div class="ds-easing">
+              <span class="ds-easing__label">--ease-standard</span>
+              <div class="ds-easing__track" style="--ease: cubic-bezier(0.22, 1, 0.36, 1)">
+                <span class="ds-easing__dot"></span>
+              </div>
+            </div>
+            <div class="ds-easing">
+              <span class="ds-easing__label">--ease-in-out</span>
+              <div class="ds-easing__track" style="--ease: cubic-bezier(0.65, 0, 0.35, 1)">
+                <span class="ds-easing__dot"></span>
+              </div>
+            </div>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-23" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-23">&lt;div class="ds-easing"&gt;
+  &lt;span class="ds-easing__label"&gt;--ease-out-expo&lt;/span&gt;
+  &lt;div class="ds-easing__track" style="--ease: cubic-bezier(0.16, 1, 0.3, 1)"&gt;
+    &lt;span class="ds-easing__dot"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ds-easing"&gt;
+  &lt;span class="ds-easing__label"&gt;--ease-standard&lt;/span&gt;
+  &lt;div class="ds-easing__track" style="--ease: cubic-bezier(0.22, 1, 0.36, 1)"&gt;
+    &lt;span class="ds-easing__dot"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ds-easing"&gt;
+  &lt;span class="ds-easing__label"&gt;--ease-in-out&lt;/span&gt;
+  &lt;div class="ds-easing__track" style="--ease: cubic-bezier(0.65, 0, 0.35, 1)"&gt;
+    &lt;span class="ds-easing__dot"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+          <div class="ds-example" data-generated="wrap"><div class="ds-panel ds-panel--spaced">
+            <div class="c-row" style="align-items: flex-start; flex-wrap: wrap; gap: var(--space-md)">
+              <div style="flex: 1 1 20rem">
+                <h3 class="ds-panel__title">Motion a reader can stop</h3>
+                <p class="muted" style="font-size: var(--type-sm)">
+                  <code class="c-kbd">prefers-reduced-motion</code> is an operating-system setting, so it is
+                  not the mechanism WCAG 2.2.2 asks for: a reader cannot reach it for one part of one page,
+                  and most have never opened it. <code class="c-kbd">[data-motion]</code> is the page's own
+                  switch. <code class="c-kbd">paused</code> holds every animation in its scope on the frame
+                  it is on — a spinner stays mid-rotation and still means <em>working</em>.
+                  <code class="c-kbd">running</code> overrides the media query; leaving the attribute unset
+                  gives the choice back to the system.
+                </p>
+                <p class="muted">
+                  The same attribute is the seam for content that updates on a timer: when a live region
+                  stops being live, the producer that polls it should set
+                  <code class="c-kbd">data-motion="paused"</code> too, because 2.2.2 covers auto-updating
+                  information, not only motion.
+                </p>
+              </div>
+              <div class="c-segmented" role="group" aria-label="Animation in the example below" data-motion-toggle data-motion-scope="motion-scope">
+                <button class="c-segmented__option" type="button" data-motion-value="auto" aria-pressed="true">
+                  System
+                </button>
+                <button class="c-segmented__option" type="button" data-motion-value="paused" aria-pressed="false">
+                  Pause
+                </button>
+                <button class="c-segmented__option" type="button" data-motion-value="running" aria-pressed="false">
+                  Run
+                </button>
+              </div>
+            </div>
+            <div class="c-cluster" id="motion-scope">
+              <span class="c-dot c-dot--live c-dot--accent"></span>
+              <span class="c-pill c-pill--live"><span class="c-dot c-dot--live c-dot--accent"></span>Streaming</span>
+              <button class="c-btn c-btn--primary" type="button" data-loading="true">Computing route</button>
+              <span class="c-spinner" role="status" aria-label="Loading"></span>
+              <div class="c-skeleton c-skeleton--text"></div>
+            </div>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-24" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-24">&lt;div class="c-cluster" id="motion-scope"&gt;
+  &lt;span class="c-dot c-dot--live c-dot--accent"&gt;&lt;/span&gt;
+  &lt;span class="c-pill c-pill--live"&gt;
+    &lt;span class="c-dot c-dot--live c-dot--accent"&gt;&lt;/span&gt;
+    Streaming
+  &lt;/span&gt;
+  &lt;button class="c-btn c-btn--primary" type="button" data-loading="true"&gt;Computing route&lt;/button&gt;
+  &lt;span class="c-spinner" role="status" aria-label="Loading"&gt;&lt;/span&gt;
+  &lt;div class="c-skeleton c-skeleton--text"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+
+
+
+
+
+
+
+
+
+          <div class="ds-example" data-generated="wrap"><div class="ds-panel--grid ds-panel--spaced" data-snippet>
+            <div class="c-card">
+              <span class="c-badge c-badge--primary">--dur-fast · 180ms</span>
+              <p class="c-card__body">
+                Hover, focus and press. Anything that must feel instantaneous.
+              </p>
+            </div>
+            <div class="c-card">
+              <span class="c-badge c-badge--primary">--dur-base · 260ms</span>
+              <p class="c-card__body">
+                State changes on surfaces: border, background, transform.
+              </p>
+            </div>
+            <div class="c-card">
+              <span class="c-badge c-badge--primary">--dur-slow · 420ms</span>
+              <p class="c-card__body">
+                Entrances, reveals and anything that moves the eye across a gap.
+              </p>
+            </div>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-25" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-25">&lt;div class="c-card"&gt;
+  &lt;span class="c-badge c-badge--primary"&gt;--dur-fast · 180ms&lt;/span&gt;
+  &lt;p class="c-card__body"&gt;
+    Hover, focus and press. Anything that must feel instantaneous.
+  &lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="c-card"&gt;
+  &lt;span class="c-badge c-badge--primary"&gt;--dur-base · 260ms&lt;/span&gt;
+  &lt;p class="c-card__body"&gt;State changes on surfaces: border, background, transform.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="c-card"&gt;
+  &lt;span class="c-badge c-badge--primary"&gt;--dur-slow · 420ms&lt;/span&gt;
+  &lt;p class="c-card__body"&gt;
+    Entrances, reveals and anything that moves the eye across a gap.
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+
+          <!-- HANDOFF from write-agent P (R26). §05 Motion (agent V). Pausable-animation control (misc.css:713, check-motion). Repaired per R26-65: __play/__speed/__loop + scrubber, mirrored from the wc render; snippet re-derived. -->
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Animation controls</span>
+              <span class="ds-spec__token">.c-animation-controls</span>
+            </div>
+        <div class="ds-example" data-generated="wrap"><div class="c-animation-controls" role="toolbar" aria-label="Animation controls" data-snippet>
+              <button class="c-btn c-btn--sm c-animation-controls__play" type="button" aria-label="Play">Play</button>
+              <button class="c-btn c-btn--sm c-animation-controls__speed" type="button" aria-label="Playback speed 1x">1x</button>
+              <button class="c-btn c-btn--sm c-animation-controls__loop" type="button" aria-pressed="false">Loop</button>
+              <input class="c-range c-animation-controls__scrubber" type="range" min="0" max="100" value="30" aria-label="Animation progress" />
+            </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-26" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-26">&lt;div class="c-animation-controls" role="toolbar" aria-label="Animation controls"&gt;
+  &lt;button class="c-btn c-btn--sm c-animation-controls__play" type="button" aria-label="Play"&gt;Play&lt;/button&gt;
+  &lt;button class="c-btn c-btn--sm c-animation-controls__speed" type="button" aria-label="Playback speed 1x"&gt;1x&lt;/button&gt;
+  &lt;button class="c-btn c-btn--sm c-animation-controls__loop" type="button" aria-pressed="false"&gt;Loop&lt;/button&gt;
+  &lt;input class="c-range c-animation-controls__scrubber" type="range" min="0" max="100" value="30" aria-label="Animation progress" /&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+          </div>
+
+
+          <!-- R26-39 (U handoff): motion's contour-btn specimen is byte-identical to
+     actions' Button (contour-btn) snippet. Actions owns the demo. Replace the
+     duplicate specimen in #motion with this cross-link panel; do not keep a
+     second copyable example. -->
+          <div class="ds-panel">
+            <h3 class="ds-panel__title">Button press</h3>
+            <p class="muted ds-panel__prose">
+              The press language — <code class="c-kbd">translateY(1px)</code> on
+              <code class="c-kbd">:active</code> — is demonstrated on the button itself in
+              <a href="#actions">Actions</a> (<code class="c-kbd">contour-btn</code> and the
+              <code class="c-kbd">.c-btn</code> variants). One owner per demo; this section
+              links rather than repeats.
+            </p>
+          </div>
+
+
+          <!-- R26-39 (U handoff): motion's contour-btn specimen is byte-identical to
+     actions' Button (contour-btn) snippet. Actions owns the demo. Replace the
+     duplicate specimen in #motion with this cross-link panel; do not keep a
+     second copyable example. -->
+          <div class="ds-panel">
+            <h3 class="ds-panel__title">Button press</h3>
+            <p class="muted ds-panel__prose">
+              The press language — <code class="c-kbd">translateY(1px)</code> on
+              <code class="c-kbd">:active</code> — is demonstrated on the button itself in
+              <a href="#actions">Actions</a> (<code class="c-kbd">contour-btn</code> and the
+              <code class="c-kbd">.c-btn</code> variants). One owner per demo; this section
+              links rather than repeats.
+            </p>
+          </div>
+<div class="c-section-head c-section-head--sub">
+            <div class="c-icon-badge">
+              <svg aria-hidden="true"><use href="#i-layers" /></svg>
+            </div>
+            <div>
+              <span class="label">Web components · 05a</span>
+              <h3 class="c-section-head__title">Web components</h3>
+              <p class="c-section-head__desc">The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in <a href="#webcomponents">Web components</a>.</p>
+            </div>
+          </div>
+
+
+        

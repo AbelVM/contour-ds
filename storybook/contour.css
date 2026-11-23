@@ -10638,6 +10638,14 @@
   }
   .c-bivariate-legend__matrix {
     display: grid;
+    /* A bivariate legend is a SQUARE matrix, and the light-DOM form has to lay
+       itself out: with no tracks declared, nine authored cells auto-placed into
+       one column and the guide's legend measured 128×1168 px — a 1×9 strip
+       where the wc form (which sets repeat(size,1fr) at runtime) was 3×3 at
+       128×128. Same hooks as its sibling .c-bivariate in
+       components-data-maps.css; the element's inline tracks still win. */
+    grid-template-columns: repeat(var(--bv-cols, 3), 1fr);
+    grid-template-rows: repeat(var(--bv-rows, 3), 1fr);
     gap: 2px;
     max-inline-size: calc(8rem * var(--density, 1));
   }
@@ -11941,6 +11949,18 @@
     display: grid;
     gap: calc(var(--space-sm) * var(--density, 1));
     font-size: var(--type-sm);
+  }
+
+  /* The published form of this block is a real <table> — the guide's specimen
+     and templates/landing.html both author one. `display: grid` on a table
+     blockifies thead/tbody/tr, so the header row and the body rows became
+     independent grid items and their columns measured up to 83.3 px apart in
+     both themes. Only the table form is a table: `contour-compare` is a
+     cell-level widget that wears the same class and keeps the grid above. */
+  table.c-compare {
+    display: table;
+    inline-size: 100%;
+    border-collapse: collapse;
   }
 
   .c-compare__empty,

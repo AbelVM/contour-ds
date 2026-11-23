@@ -1,0 +1,1125 @@
+
+
+          <div class="c-section-head c-section-head--sub">
+            <div class="c-icon-badge c-icon-badge--data">
+              <svg aria-hidden="true"><use href="#i-sliders" /></svg>
+            </div>
+            <div>
+              <span class="label">Fields · 07a</span>
+              <h3 class="c-section-head__title">Fields and labels</h3>
+              <p class="c-section-head__desc">Every control has a visible label, a visible focus state and room for an error message that explains rather than scolds.</p>
+            </div>
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Form</span>
+              <span class="ds-spec__token">.c-form</span>
+            </div>
+
+        <div class="ds-example" data-generated="wrap"><form class="c-form" data-snippet>
+          <div class="c-form__summary" hidden>Fix the errors below.</div>
+          <div class="c-field">
+            <label class="c-field__label">Route name</label>
+            <input class="c-input" type="text" aria-label="Route name" />
+          </div>
+          <div class="c-form__actions">
+            <button class="c-btn c-btn--primary c-form__submit" type="submit">Save</button>
+          </div>
+        </form><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-34" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-34">&lt;form class="c-form"&gt;
+  &lt;div class="c-form__summary" hidden&gt;Fix the errors below.&lt;/div&gt;
+  &lt;div class="c-field"&gt;
+    &lt;label class="c-field__label"&gt;Route name&lt;/label&gt;
+    &lt;input class="c-input" type="text" aria-label="Route name" /&gt;
+  &lt;/div&gt;
+  &lt;div class="c-form__actions"&gt;
+    &lt;button class="c-btn c-btn--primary c-form__submit" type="submit"&gt;Save&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Field states</span>
+              <span class="ds-spec__token">.c-field</span>
+            </div>
+            <p class="ds-spec__desc">One field block in its four working states: a labelled search with an input group and a hint, a native select, an invalid value with an error that explains, and a textarea.</p>
+
+        <div class="ds-example" data-generated="wrap"><div class="ds-panel ds-stack">
+          <div class="c-field">
+            <label class="c-field__label" for="f-search">Search a place</label>
+            <div class="c-input-group">
+              <svg aria-hidden="true">
+                <use href="#i-search" />
+              </svg>
+              <input class="c-input" id="f-search" type="search" placeholder="Retiro Park, Madrid" />
+            </div>
+            <span class="c-field__hint">
+              Press
+              <span class="c-kbd">/</span>
+              to focus
+            </span>
+          </div>
+          <div class="c-field">
+            <label class="c-field__label" for="f-profile">Route profile</label>
+            <select class="c-select" id="f-profile">
+              <option>Car · Fastest</option>
+              <option>Bike · Shortest</option>
+              <option>Walking · Comfortable</option>
+            </select>
+          </div>
+          <div class="c-field">
+            <label class="c-field__label" for="f-tile">Tile URL</label>
+            <input class="c-input" id="f-tile" type="text" value="https://tiles.openfreemap.org/planet" aria-invalid="true" />
+            <span class="c-field__error">
+              <svg aria-hidden="true">
+                <use href="#i-alert" />
+              </svg>
+              CORS may block browser fetches for this host.
+            </span>
+          </div>
+          <div class="c-field">
+            <label class="c-field__label" for="f-note">Notes</label>
+            <textarea class="c-textarea" id="f-note" placeholder="Anything the engine should know…"></textarea>
+          </div>
+        </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-35" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-35">&lt;div class="c-field"&gt;
+  &lt;label class="c-field__label" for="f-search"&gt;Search a place&lt;/label&gt;
+  &lt;div class="c-input-group"&gt;
+    &lt;svg aria-hidden="true"&gt;
+      &lt;use href="#i-search" /&gt;
+    &lt;/svg&gt;
+    &lt;input class="c-input" id="f-search" type="search" placeholder="Retiro Park, Madrid" /&gt;
+  &lt;/div&gt;
+  &lt;span class="c-field__hint"&gt;
+    Press
+    &lt;span class="c-kbd"&gt;/&lt;/span&gt;
+    to focus
+  &lt;/span&gt;
+&lt;/div&gt;
+&lt;div class="c-field"&gt;
+  &lt;label class="c-field__label" for="f-profile"&gt;Route profile&lt;/label&gt;
+  &lt;select class="c-select" id="f-profile"&gt;
+    &lt;option&gt;Car · Fastest&lt;/option&gt;
+    &lt;option&gt;Bike · Shortest&lt;/option&gt;
+    &lt;option&gt;Walking · Comfortable&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;
+&lt;div class="c-field"&gt;
+  &lt;label class="c-field__label" for="f-tile"&gt;Tile URL&lt;/label&gt;
+  &lt;input class="c-input" id="f-tile" type="text" value="https://tiles.openfreemap.org/planet" aria-invalid="true" /&gt;
+  &lt;span class="c-field__error"&gt;
+    &lt;svg aria-hidden="true"&gt;
+      &lt;use href="#i-alert" /&gt;
+    &lt;/svg&gt;
+    CORS may block browser fetches for this host.
+  &lt;/span&gt;
+&lt;/div&gt;
+&lt;div class="c-field"&gt;
+  &lt;label class="c-field__label" for="f-note"&gt;Notes&lt;/label&gt;
+  &lt;textarea class="c-textarea" id="f-note" placeholder="Anything the engine should know…"&gt;&lt;/textarea&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Field group</span>
+              <span class="ds-spec__token">.c-field-group</span>
+            </div>
+
+        <div class="ds-example" data-generated="wrap"><div class="c-field-group" data-snippet>
+          <label class="c-field-group__label">Coordinates</label>
+          <div class="c-field-group__fields">
+            <input class="c-input" type="text" placeholder="Lat" aria-label="Latitude" />
+            <input class="c-input" type="text" placeholder="Lon" aria-label="Longitude" />
+          </div>
+          <span class="c-field-group__hint">Decimal degrees</span>
+        </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-36" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-36">&lt;div class="c-field-group"&gt;
+  &lt;label class="c-field-group__label"&gt;Coordinates&lt;/label&gt;
+  &lt;div class="c-field-group__fields"&gt;
+    &lt;input class="c-input" type="text" placeholder="Lat" aria-label="Latitude" /&gt;
+    &lt;input class="c-input" type="text" placeholder="Lon" aria-label="Longitude" /&gt;
+  &lt;/div&gt;
+  &lt;span class="c-field-group__hint"&gt;Decimal degrees&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Range</span>
+              <span class="ds-spec__token">.c-range</span>
+            </div>
+            <p class="ds-spec__desc">A slider with a live output and a printed scale. The output is associated with aria-describedby, so the value is announced as it moves.</p>
+
+        <div class="ds-example" data-generated="wrap"><div class="ds-panel ds-stack">
+          <div class="c-field">
+            <label class="c-field__label" for="f-pull">Walking behaviour</label>
+            <div class="u-between">
+              <label class="c-field__label" for="f-pull" style="color: var(--color-text-subtle)">Pull strength</label>
+              <output id="f-pull-out" class="u-mono u-tabular" style="font-size: var(--type-xs); color: var(--color-text-strong)">4</output>
+            </div>
+            <input class="c-range" id="f-pull" type="range" min="1" max="10" value="4" data-format aria-describedby="f-pull-out" />
+            <div class="c-range-scale">
+              <span>1</span>
+              <span>10</span>
+            </div>
+          </div>
+          <div class="c-field">
+            <label class="c-field__label" for="f-fov">Field of view</label>
+            <input class="c-range" id="f-fov" type="range" min="30" max="360" step="30" value="120" data-format="deg" aria-describedby="f-fov-out" />
+            <output id="f-fov-out" class="u-mono u-tabular u-subtle" style="font-size: var(--type-xs)">120°</output>
+          </div>
+          <div class="ds-stack" style="gap: 0.7rem">
+            <label class="c-switch">
+              <input class="c-switch__input" type="checkbox" checked />
+              <span>Paths wear in over time</span>
+            </label>
+            <label class="c-switch">
+              <input class="c-switch__input" type="checkbox" />
+              <span>Show friction overlay</span>
+            </label>
+          </div>
+          <div class="ds-stack" style="gap: 0.7rem">
+            <label class="c-check">
+              <input class="c-check__input" type="checkbox" checked />
+              <span>Prefer highways on long trips</span>
+            </label>
+            <label class="c-check">
+              <input class="c-check__input" type="radio" name="snap" checked />
+              <span>Snap to nearest road</span>
+            </label>
+            <label class="c-check">
+              <input class="c-check__input" type="radio" name="snap" />
+              <span>Snap within 50 m only</span>
+            </label>
+          </div>
+        </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-37" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-37">&lt;div class="c-field"&gt;
+  &lt;label class="c-field__label" for="f-pull"&gt;Walking behaviour&lt;/label&gt;
+  &lt;div class="u-between"&gt;
+    &lt;label class="c-field__label" for="f-pull" style="color: var(--color-text-subtle)"&gt;Pull strength&lt;/label&gt;
+    &lt;output id="f-pull-out" class="u-mono u-tabular" style="font-size: var(--type-xs); color: var(--color-text-strong)"&gt;4&lt;/output&gt;
+  &lt;/div&gt;
+  &lt;input class="c-range" id="f-pull" type="range" min="1" max="10" value="4" data-format aria-describedby="f-pull-out" /&gt;
+  &lt;div class="c-range-scale"&gt;
+    &lt;span&gt;1&lt;/span&gt;
+    &lt;span&gt;10&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="c-field"&gt;
+  &lt;label class="c-field__label" for="f-fov"&gt;Field of view&lt;/label&gt;
+  &lt;input class="c-range" id="f-fov" type="range" min="30" max="360" step="30" value="120" data-format="deg" aria-describedby="f-fov-out" /&gt;
+  &lt;output id="f-fov-out" class="u-mono u-tabular u-subtle" style="font-size: var(--type-xs)"&gt;120°&lt;/output&gt;
+&lt;/div&gt;
+&lt;div class="ds-stack" style="gap: 0.7rem"&gt;
+  &lt;label class="c-switch"&gt;
+    &lt;input class="c-switch__input" type="checkbox" checked /&gt;
+    &lt;span&gt;Paths wear in over time&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class="c-switch"&gt;
+    &lt;input class="c-switch__input" type="checkbox" /&gt;
+    &lt;span&gt;Show friction overlay&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="ds-stack" style="gap: 0.7rem"&gt;
+  &lt;label class="c-check"&gt;
+    &lt;input class="c-check__input" type="checkbox" checked /&gt;
+    &lt;span&gt;Prefer highways on long trips&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class="c-check"&gt;
+    &lt;input class="c-check__input" type="radio" name="snap" checked /&gt;
+    &lt;span&gt;Snap to nearest road&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class="c-check"&gt;
+    &lt;input class="c-check__input" type="radio" name="snap" /&gt;
+    &lt;span&gt;Snap within 50 m only&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+
+          <div class="c-section-head c-section-head--sub">
+            <div class="c-icon-badge c-icon-badge--data">
+              <svg aria-hidden="true"><use href="#i-sliders" /></svg>
+            </div>
+            <div>
+              <span class="label">Composite inputs · 07b</span>
+              <h3 class="c-section-head__title">Composite inputs</h3>
+              <p class="c-section-head__desc">Controls that compose a field with a list, a calendar, a swatch or a drop target. Each keeps the native control underneath where the platform already ships one that works.</p>
+            </div>
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Combobox</span>
+              <span class="ds-spec__token">.c-combobox</span>
+            </div>
+
+        <div class="ds-example" data-generated="wrap"><div class="ds-panel ds-panel--spaced">
+          <h3 class="ds-panel__title">Combobox</h3>
+          <p class="muted ds-panel__prose">
+            Autocomplete input with keyboard navigation. Type to filter, arrow keys to navigate, Enter to select, Escape to close.
+          </p>
+          <div class="c-combobox">
+            <input class="c-input c-combobox__input" type="text" placeholder="Search a city…" aria-label="Search a city" />
+            <ul class="c-combobox__list" hidden>
+              <li class="c-combobox__option">Madrid</li>
+              <li class="c-combobox__option">Berlin</li>
+              <li class="c-combobox__option">Lisbon</li>
+              <li class="c-combobox__option">Lyon</li>
+              <li class="c-combobox__option">Oslo</li>
+              <li class="c-combobox__option">Paris</li>
+              <li class="c-combobox__option">Rome</li>
+            </ul>
+          </div>
+        </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-38" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-38">&lt;div class="c-combobox"&gt;
+  &lt;input class="c-input c-combobox__input" type="text" placeholder="Search a city…" aria-label="Search a city" /&gt;
+  &lt;ul class="c-combobox__list" hidden&gt;
+    &lt;li class="c-combobox__option"&gt;Madrid&lt;/li&gt;
+    &lt;li class="c-combobox__option"&gt;Berlin&lt;/li&gt;
+    &lt;li class="c-combobox__option"&gt;Lisbon&lt;/li&gt;
+    &lt;li class="c-combobox__option"&gt;Lyon&lt;/li&gt;
+    &lt;li class="c-combobox__option"&gt;Oslo&lt;/li&gt;
+    &lt;li class="c-combobox__option"&gt;Paris&lt;/li&gt;
+    &lt;li class="c-combobox__option"&gt;Rome&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Number field</span>
+              <span class="ds-spec__token">.c-number-field</span>
+            </div>
+
+        <div class="ds-example" data-generated="wrap"><div class="c-number-field" data-snippet>
+          <label class="c-number-field__label">Count</label>
+          <input class="c-input" type="number" value="1" aria-label="Count" />
+        </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-39" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-39">&lt;div class="c-number-field"&gt;
+  &lt;label class="c-number-field__label"&gt;Count&lt;/label&gt;
+  &lt;input class="c-input" type="number" value="1" aria-label="Count" /&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Tags input</span>
+              <span class="ds-spec__token">.c-tags-input</span>
+            </div>
+
+        <div class="ds-example" data-generated="wrap"><div class="c-tags-input" data-snippet>
+          <span class="c-tag">Route A</span>
+          <input class="c-input" type="text" placeholder="Add tag" aria-label="Add tag" />
+        </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-40" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-40">&lt;div class="c-tags-input"&gt;
+  &lt;span class="c-tag"&gt;Route A&lt;/span&gt;
+  &lt;input class="c-input" type="text" placeholder="Add tag" aria-label="Add tag" /&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Time picker</span>
+              <span class="ds-spec__token">.c-time-picker</span>
+            </div>
+
+        <div class="ds-example" data-generated="wrap"><div class="c-time-picker" data-snippet>
+          <input class="c-input" type="time" value="09:00" aria-label="Time" />
+        </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-41" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-41">&lt;div class="c-time-picker"&gt;
+  &lt;input class="c-input" type="time" value="09:00" aria-label="Time" /&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Date picker</span>
+              <span class="ds-spec__token">.c-date-picker</span>
+            </div>
+
+        <div class="ds-example" data-generated="wrap"><div class="c-date-picker" data-snippet>
+          <input class="c-input" type="date" value="2026-11-03" aria-label="Date" />
+        </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-42" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-42">&lt;div class="c-date-picker"&gt;
+  &lt;input class="c-input" type="date" value="2026-11-03" aria-label="Date" /&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Date range</span>
+              <span class="ds-spec__token">.c-date-range</span>
+            </div>
+
+        <div class="ds-example" data-generated="wrap"><div class="c-date-range" data-snippet>
+          <input class="c-input" type="date" value="2026-11-01" aria-label="Start date" />
+          <span>to</span>
+          <input class="c-input" type="date" value="2026-11-03" aria-label="Date" />
+        </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-43" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-43">&lt;div class="c-date-range"&gt;
+  &lt;input class="c-input" type="date" value="2026-11-01" aria-label="Start date" /&gt;
+  &lt;span&gt;to&lt;/span&gt;
+  &lt;input class="c-input" type="date" value="2026-11-03" aria-label="Date" /&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Color picker</span>
+              <span class="ds-spec__token">.c-color-picker</span>
+            </div>
+
+        <div class="ds-example" data-generated="wrap"><div class="c-color-picker" data-snippet>
+          <input class="c-input" type="color" value="#3b82f6" aria-label="Colour" />
+        </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-44" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-44">&lt;div class="c-color-picker"&gt;
+  &lt;input class="c-input" type="color" value="#3b82f6" aria-label="Colour" /&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">File upload</span>
+              <span class="ds-spec__token">.c-file-upload</span>
+            </div>
+
+        <div class="ds-example" data-generated="wrap"><div class="c-file-upload" data-snippet>
+          <input class="c-input" type="file" aria-label="File" />
+        </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-45" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-45">&lt;div class="c-file-upload"&gt;
+  &lt;input class="c-input" type="file" aria-label="File" /&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+
+          <div class="c-section-head c-section-head--sub">
+            <div class="c-icon-badge c-icon-badge--data">
+              <svg aria-hidden="true"><use href="#i-sliders" /></svg>
+            </div>
+            <div>
+              <span class="label">Choice and order · 07c</span>
+              <h3 class="c-section-head__title">Choice, order and actions</h3>
+              <p class="c-section-head__desc">Controls whose value is a selection or a sequence rather than a string.</p>
+            </div>
+          </div>
+
+                    <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Radio list</span>
+              <span class="ds-spec__token">.c-radio-list</span>
+            </div>
+            <div class="ds-example" data-generated="wrap"><div class="ds-panel">
+
+              <div class="c-radio-list">
+                <label class="c-radio">
+                  <input class="c-radio__input" type="radio" name="f-projection" checked />
+                  Mercator
+                </label>
+                <label class="c-radio">
+                  <input class="c-radio__input" type="radio" name="f-projection" />
+                  Equal-area
+                </label>
+              </div>
+            </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-46" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-46">&lt;div class="c-radio-list"&gt;
+  &lt;label class="c-radio"&gt;
+    &lt;input class="c-radio__input" type="radio" name="f-projection" checked /&gt;
+    Mercator
+  &lt;/label&gt;
+  &lt;label class="c-radio"&gt;
+    &lt;input class="c-radio__input" type="radio" name="f-projection" /&gt;
+    Equal-area
+  &lt;/label&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Rating</span>
+              <span class="ds-spec__token">.c-rating</span>
+            </div>
+
+        <div class="ds-example" data-generated="wrap"><div class="c-rating" data-snippet>
+          <span class="c-rating__star">★</span>
+          <span class="c-rating__star">★</span>
+          <span class="c-rating__star">★</span>
+        </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-47" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-47">&lt;div class="c-rating"&gt;
+  &lt;span class="c-rating__star"&gt;★&lt;/span&gt;
+  &lt;span class="c-rating__star"&gt;★&lt;/span&gt;
+  &lt;span class="c-rating__star"&gt;★&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Stepper</span>
+              <span class="ds-spec__token">.c-stepper</span>
+            </div>
+
+        <div class="ds-example" data-generated="wrap"><div class="c-stepper" data-snippet>
+          <button class="c-btn" type="button">−</button>
+          <span>1</span>
+          <button class="c-btn" type="button">+</button>
+        </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-48" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-48">&lt;div class="c-stepper"&gt;
+  &lt;button class="c-btn" type="button"&gt;−&lt;/button&gt;
+  &lt;span&gt;1&lt;/span&gt;
+  &lt;button class="c-btn" type="button"&gt;+&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Sortable list</span>
+              <span class="ds-spec__token">.c-sortable-list</span>
+            </div>
+
+        <div class="ds-example" data-generated="wrap"><ul class="c-sortable-list" data-snippet>
+          <li class="c-sortable-list__item">Route A</li>
+          <li class="c-sortable-list__item">Route B</li>
+        </ul><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-49" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-49">&lt;ul class="c-sortable-list"&gt;
+  &lt;li class="c-sortable-list__item"&gt;Route A&lt;/li&gt;
+  &lt;li class="c-sortable-list__item"&gt;Route B&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Split button</span>
+              <span class="ds-spec__token">.c-split-button</span>
+            </div>
+
+        <div class="ds-example" data-generated="wrap"><div class="c-split-button" data-snippet>
+          <button class="c-btn c-split-button__main" type="button">Run</button>
+          <button class="c-btn c-btn--icon c-split-button__toggle" type="button" aria-haspopup="menu" aria-label="More options">▾</button>
+          <div class="c-menu c-split-button__menu" role="menu" hidden>
+            <button class="c-menu__item" type="button" role="menuitem">Save as</button>
+            <button class="c-menu__item" type="button" role="menuitem">Export</button>
+          </div>
+        </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-50" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-50">&lt;div class="c-split-button"&gt;
+  &lt;button class="c-btn c-split-button__main" type="button"&gt;Run&lt;/button&gt;
+  &lt;button class="c-btn c-btn--icon c-split-button__toggle" type="button" aria-haspopup="menu" aria-label="More options"&gt;▾&lt;/button&gt;
+  &lt;div class="c-menu c-split-button__menu" role="menu" hidden&gt;
+    &lt;button class="c-menu__item" type="button" role="menuitem"&gt;Save as&lt;/button&gt;
+    &lt;button class="c-menu__item" type="button" role="menuitem"&gt;Export&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+
+          <div class="ds-panel">
+            <h3 class="ds-panel__title">Fieldset and checkbox group</h3>
+            <p class="ds-panel__prose">
+              A <code class="c-kbd">fieldset</code> groups related controls under one legend; a
+              checkbox group is the same idea for a set of independent booleans. Both are native
+              elements — the classes only carry the spacing and the type, so the platform keeps
+              the semantics.
+            </p>
+            <div class="ds-example" data-generated="wrap"><fieldset class="c-fieldset" data-snippet>
+              <legend class="c-fieldset__legend">Route surface</legend>
+              <div class="c-checkbox-group">
+                <span class="c-checkbox-group__legend">Paved</span>
+                <label class="c-check"><input type="checkbox" checked /> Asphalt</label>
+                <label class="c-check"><input type="checkbox" /> Gravel</label>
+              </div>
+            </fieldset><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-51" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-51">&lt;fieldset class="c-fieldset"&gt;
+  &lt;legend class="c-fieldset__legend"&gt;Route surface&lt;/legend&gt;
+  &lt;div class="c-checkbox-group"&gt;
+    &lt;span class="c-checkbox-group__legend"&gt;Paved&lt;/span&gt;
+    &lt;label class="c-check"&gt;
+      &lt;input type="checkbox" checked /&gt;
+      Asphalt
+    &lt;/label&gt;
+    &lt;label class="c-check"&gt;
+      &lt;input type="checkbox" /&gt;
+      Gravel
+    &lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></pre>
+                      </div>
+                    </details></div>
+          </div>
+
+<div class="ds-panel">
+            <h3 class="ds-panel__title">Search field and density toggle</h3>
+            <p class="ds-panel__prose">
+              A search field is a native <code class="c-kbd">input type="search"</code>, so the
+              platform supplies the clear affordance and the escape-to-clear behaviour. The
+              density toggle is a two-state control that sets the page's
+              <code class="c-kbd">--density</code>.
+            </p>
+            <div class="ds-example" data-generated="wrap"><div class="c-search-field" data-snippet>
+              <input class="c-input c-search-field__input" type="search" placeholder="Search blocks" aria-label="Search blocks" />
+            </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-52" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-52">&lt;div class="c-search-field"&gt;
+  &lt;input class="c-input c-search-field__input" type="search" placeholder="Search blocks" aria-label="Search blocks" /&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+            <div class="ds-example" data-generated="wrap"><div class="c-density-toggle" data-snippet>
+              <button class="c-btn c-btn--sm c-density-toggle__btn" type="button" aria-pressed="true">Comfortable</button>
+              <button class="c-btn c-btn--sm c-density-toggle__btn" type="button" aria-pressed="false">Compact</button>
+            </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-53" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-53">&lt;div class="c-density-toggle"&gt;
+  &lt;button class="c-btn c-btn--sm c-density-toggle__btn" type="button" aria-pressed="true"&gt;Comfortable&lt;/button&gt;
+  &lt;button class="c-btn c-btn--sm c-density-toggle__btn" type="button" aria-pressed="false"&gt;Compact&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+          </div>
+
+<div class="ds-panel">
+            <h3 class="ds-panel__title">Query builder</h3>
+            <p class="ds-panel__prose">
+              A list of field / operator / value rows. The rows are the whole component: there is
+              no hidden state, and the serialised query is what the consumer reads back.
+            </p>
+            <div class="ds-example" data-generated="wrap"><div class="c-query-builder" data-snippet>
+              <div class="c-query-builder__list">
+                <div class="c-query-builder__row">
+                  <select class="c-input c-query-builder__field" aria-label="Field">
+                    <option>Distance</option>
+                    <option>Surface</option>
+                  </select>
+                  <select class="c-input c-query-builder__op" aria-label="Operator">
+                    <option>greater than</option>
+                    <option>less than</option>
+                  </select>
+                  <input class="c-input c-query-builder__value" type="text" value="500" aria-label="Value" />
+                </div>
+              </div>
+              <button class="c-btn c-btn--sm c-query-builder__add" type="button">Add rule</button>
+            </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-54" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-54">&lt;div class="c-query-builder"&gt;
+  &lt;div class="c-query-builder__list"&gt;
+    &lt;div class="c-query-builder__row"&gt;
+      &lt;select class="c-input c-query-builder__field" aria-label="Field"&gt;
+        &lt;option&gt;Distance&lt;/option&gt;
+        &lt;option&gt;Surface&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;select class="c-input c-query-builder__op" aria-label="Operator"&gt;
+        &lt;option&gt;greater than&lt;/option&gt;
+        &lt;option&gt;less than&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;input class="c-input c-query-builder__value" type="text" value="500" aria-label="Value" /&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button class="c-btn c-btn--sm c-query-builder__add" type="button"&gt;Add rule&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+          </div>
+
+          <div class="c-section-head c-section-head--sub">
+            <div class="c-icon-badge c-icon-badge--data">
+              <svg aria-hidden="true"><use href="#i-layers" /></svg>
+            </div>
+            <div>
+              <span class="label">Web components · 07d</span>
+              <h3 class="c-section-head__title">Web components</h3>
+              <p class="c-section-head__desc">The same controls as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in <a href="#webcomponents">Web components</a>.</p>
+            </div>
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Field</span>
+              <span class="ds-spec__token">contour-field</span>
+            </div>
+
+        <div class="ds-example" data-generated="wrap"><contour-field data-snippet label="Route name" placeholder="Morning loop"></contour-field><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-55" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-55">&lt;contour-field label="Route name" placeholder="Morning loop"&gt;&lt;/contour-field&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Input</span>
+              <span class="ds-spec__token">contour-input</span>
+            </div>
+
+        <div class="ds-example" data-generated="wrap"><contour-input label="Route name" placeholder="Morning loop" data-snippet></contour-input><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-56" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-56">&lt;contour-input label="Route name" placeholder="Morning loop"&gt;&lt;/contour-input&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Form</span>
+              <span class="ds-spec__token">contour-form</span>
+            </div>
+
+        <div class="ds-example" data-generated="wrap"><contour-form data-snippet title="Route form" submit-label="Save"></contour-form><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-57" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-57">&lt;contour-form title="Route form" submit-label="Save"&gt;&lt;/contour-form&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Field group</span>
+              <span class="ds-spec__token">contour-field-group</span>
+            </div>
+
+        <div class="ds-example" data-generated="wrap"><contour-field-group data-snippet label="Route name" hint="Shown on the map"></contour-field-group><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-58" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-58">&lt;contour-field-group label="Route name" hint="Shown on the map"&gt;&lt;/contour-field-group&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Combobox</span>
+              <span class="ds-spec__token">contour-combobox</span>
+            </div>
+
+        <div class="ds-example" data-generated="wrap"><contour-combobox data-snippet options="[&quot;Car&quot;,&quot;Bike&quot;,&quot;Walk&quot;]" placeholder="Mode"></contour-combobox><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-59" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-59">&lt;contour-combobox options="[&amp;quot;Car&amp;quot;,&amp;quot;Bike&amp;quot;,&amp;quot;Walk&amp;quot;]" placeholder="Mode"&gt;&lt;/contour-combobox&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Date picker</span>
+              <span class="ds-spec__token">contour-date-picker</span>
+            </div>
+
+        <div class="ds-example" data-generated="wrap"><contour-date-picker data-snippet label="Departure"></contour-date-picker><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-60" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-60">&lt;contour-date-picker label="Departure"&gt;&lt;/contour-date-picker&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Color picker</span>
+              <span class="ds-spec__token">contour-color-picker</span>
+            </div>
+
+        <div class="ds-example" data-generated="wrap"><contour-color-picker data-snippet label="Route colour" value="#3b82f6"></contour-color-picker><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-61" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-61">&lt;contour-color-picker label="Route colour" value="#3b82f6"&gt;&lt;/contour-color-picker&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">File upload</span>
+              <span class="ds-spec__token">contour-file-upload</span>
+            </div>
+
+        <div class="ds-example" data-generated="wrap"><contour-file-upload data-snippet label="GPX file" accept=".gpx"></contour-file-upload><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-62" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-62">&lt;contour-file-upload label="GPX file" accept=".gpx"&gt;&lt;/contour-file-upload&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+
+          </div>
+        

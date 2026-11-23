@@ -6,13 +6,19 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 ## What the guide says
 
-Dialogs for decisions that need focus, a command palette for the whole system, a drawer for drill-down, and tooltips that appear on interest rather than on click.
+Dialogs for decisions that need focus, sheets and drawers for drill-down, popovers and tooltips for interest, a command shell for the whole system, and the live region that announces toasts.
 
 Equivalent contour-* elements are catalogued in §22.
 
-Hover or focus the panel to strengthen the grip.
+A dialog for the decision that needs focus, and the scrim that dims the page behind it.
+
+The route and its isolines will be written to a single .geojson file that opens directly in QGIS, ArcGIS or Turf.
+
+The dim behind an open layer. The base scrim pins to the viewport; the inline variant dims its nearest positioned ancestor, so a stage can hold it.
 
 Content behind the scrim.
+
+Drill-down without losing context: a sheet, a drawer, and the side sheet that pins to the viewport edge.
 
 The classic map-tool panel: a scrollable body, a fixed footer, and a grip that collapses it on small screens.
 
@@ -24,37 +30,39 @@ Why this route
 
 Crossing at the canal lock costs less than the detour around it.
 
-Modal dialog, hint tooltip, command palette and the toast live region. These ship as overlay primitives; the demo instances live in the page footer.
+Filters
+
+Lightweight layers on interest: a popover, a tooltip, a hover card, a dropdown and a context menu.
+
+The shell and the list: a popover command shell, and the static palette block it carries.
+
+The popover shell the guide's own palette uses: fixed, centred, display only when open. This demo instance carries static rows; the live palette in the page footer builds its index from the page.
+
+The live region that announces toasts — empty at load, correct before any script runs.
 
 The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
 
-- Side sheet
+- Modal
+- Panels and drawers
 - Desire Paths
-- Drawer
-- Dialog, tooltip, command palette & toast host
-- Popover
-- Tooltip
-- Hover card
-- Side sheet
-- Dropdown
-- Context menu
-- Command palette
-- Badge overflow
+- Popovers and hints
+- Command
+- Toast host
 - Web components
 
 ## Blocks documented here
 
-27 block(s). Their facts live in `../contour.components.json`;
+25 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
-- `.c-badge`
-- `.c-badge-overflow`
 - `.c-btn`
 - `.c-callout`
+- `.c-check`
 - `.c-chip`
+- `.c-cluster`
 - `.c-command`
 - `.c-command-palette`
 - `.c-context-menu`
@@ -66,11 +74,9 @@ starts disagreeing with itself.
 - `.c-icon-badge`
 - `.c-kbd`
 - `.c-link`
-- `.c-panel`
 - `.c-popover`
 - `.c-range`
 - `.c-readout`
-- `.c-resize-handle`
 - `.c-scrim`
 - `.c-section-head`
 - `.c-sheet`
@@ -80,4 +86,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `7357279e56f4eb85` · last committed 2026-11-23T00:09:03+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `7909eba599e390fc` · last committed 2026-11-23T10:11:56+01:00 · no URL: the project is private until v1.0.
