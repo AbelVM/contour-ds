@@ -1340,7 +1340,7 @@
     margin: 1.5cm;
   }
   @media print {
-    .c-header, .c-drawer, .c-toolbar {
+    .c-header, .c-drawer, .c-toolbar, .ds-rail, .ds-back-to-top {
       display: none;
     }
 
