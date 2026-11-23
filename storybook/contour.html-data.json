@@ -3015,7 +3015,7 @@
       "name": "contour-drag-handle",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-drag-handle` (complete-widget). Variants: c-drag-handle--dots. Parts: drag-handle. Slots: (default)."
+        "value": "Contour component `c-drag-handle` (complete-widget). Variants: c-drag-handle--dots. Elements: c-drag-handle__grip. Parts: drag-handle. Slots: (default)."
       },
       "attributes": [
         {

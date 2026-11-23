@@ -2867,7 +2867,7 @@
         },
         {
           "name": "contour-drag-handle",
-          "description": "Contour component `c-drag-handle` (complete-widget). Variants: c-drag-handle--dots. Parts: drag-handle. Slots: (default).",
+          "description": "Contour component `c-drag-handle` (complete-widget). Variants: c-drag-handle--dots. Elements: c-drag-handle__grip. Parts: drag-handle. Slots: (default).",
           "attributes": [
             {
               "name": "label",

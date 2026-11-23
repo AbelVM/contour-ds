@@ -18,11 +18,13 @@ The spatial dashboard skeleton: an app shell, a map area with floating panels, a
 
 .c-stack — vertical, gap scales with --space-md
 
+Twelve legs, 342 edges, computed in 7 ms.
+
 .c-cluster — wrapping, for tags and chips
 
 .c-box — padded container, size variants
 
-Default box (md padding)
+Medium padding, a border, and room for nested content.
 
 .c-map-slot — map chrome container
 
@@ -208,4 +210,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `a301f24ad5ef8b0d` · last committed 2026-11-23T14:42:23+01:00 · no URL: the project is private until v1.0.

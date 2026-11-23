@@ -7238,6 +7238,42 @@
     }
   }
 
+/* Drag handle — the base grip the web component renders (R27-04). Before
+     this it had no visual node at all: an invisible, focusable separator.
+     The --dots variant below is the layer panel's own dot grid. */
+  .c-drag-handle {
+    display: inline-grid;
+    place-items: center;
+    inline-size: calc(1.5rem * var(--density, 1));
+    block-size: calc(1.5rem * var(--density, 1));
+    color: var(--color-text-subtle);
+    cursor: grab;
+    border-radius: var(--radius-xs);
+  }
+
+  .c-drag-handle:hover {
+    color: var(--color-text);
+  }
+
+  .c-drag-handle:focus-visible {
+    outline: var(--focus-width) solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .c-drag-handle:active {
+    cursor: grabbing;
+  }
+
+  .c-drag-handle__grip {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .c-drag-handle__grip svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
 /* Resizable panel — a grip on the edge that invites the drag. */
    .c-drag-handle--dots {
      display: inline-grid;

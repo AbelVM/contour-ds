@@ -14258,6 +14258,17 @@ class ContourDragHandle extends ContourBase {
       // Name the pane the handle resizes, when the author says which.
       const controls = this.getAttribute("controls");
       if (controls && !this.hasAttribute("aria-controls")) this.setAttribute("aria-controls", controls);
+      // R27-04: render the grip. The handle used to set ARIA only and paint
+      // nothing — an invisible tab stop. The glyph is the signifier; the
+      // .c-drag-handle base rule gives it size, cursor and a focus ring.
+      const grip = this.ensure(".c-drag-handle__grip", () => {
+        const s = document.createElement("span");
+        s.className = "c-drag-handle__grip";
+        s.setAttribute("aria-hidden", "true");
+        s.innerHTML = '<svg viewBox="0 0 24 24"><use href="#i-drag" /></svg>';
+        return s;
+      });
+      if (grip.parentNode !== this) this.appendChild(grip);
     }
     enhance() {
       if (this._wiredDragHandle) return;
@@ -22014,12 +22025,17 @@ class ContourStepper extends ContourBase {
       let parsed = [];
       if (authoredSteps.length) {
         parsed = authoredSteps.map((el) => el.textContent.trim());
-        // R24-114: serialize authored steps to the steps attribute so they
-        // survive re-renders (authored 3→0 after one Next click).
-        this.setAttribute("steps", JSON.stringify(parsed));
+        // R24-114 / R27-01: keep authored steps across re-renders in a private
+        // cache. Writing them to the observed `steps` attribute re-entered
+        // attributeChangedCallback from inside render (the wc-contract
+        // observe-and-write arm); a private field carries the same guarantee
+        // without the self-write. An explicit `steps` attribute still wins.
+        this._stepperAuthored = parsed;
         authoredSteps.forEach((el) => el.remove());
+      } else if (steps) {
+        try { parsed = JSON.parse(steps); } catch (e) { parsed = this._stepperAuthored || []; }
       } else {
-        try { parsed = steps ? JSON.parse(steps) : []; } catch (e) { parsed = []; }
+        parsed = this._stepperAuthored || [];
       }
       parsed.forEach((s, i) => {
         const li = document.createElement("li");

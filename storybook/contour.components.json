@@ -5,7 +5,7 @@
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
     "blocks": 246,
-    "elements": 922,
+    "elements": 923,
     "variants": 122,
     "states": 363,
     "tokens": 2699,
@@ -4403,8 +4403,10 @@
         "components-data-maps.css",
         "components-shell.css"
       ],
-      "rules": 6,
-      "elements": [],
+      "rules": 12,
+      "elements": [
+        "c-drag-handle__grip"
+      ],
       "variants": [
         "c-drag-handle--dots"
       ],

@@ -1413,13 +1413,19 @@
   /* ---------------------------------------------------------------------
    22. Tree view — expand/collapse
      --------------------------------------------------------------------- */
-  $$(".c-tree__toggle").forEach((toggle) => {
-    toggle.addEventListener("click", (e) => {
+  // Delegate on the row so a click on the label toggles too, not only the
+  // twisty — the same contract wireTree gives the web component. Skip
+  // contour-tree hosts: they wire their own rows (double-binding would toggle
+  // twice and cancel out).
+  $$(".c-tree__row").forEach((row) => {
+    if (row.closest("contour-tree")) return;
+    row.addEventListener("click", (e) => {
+      const toggle = row.querySelector(":scope > .c-tree__toggle");
+      if (!toggle) return;
       e.stopPropagation();
       const expanded = toggle.getAttribute("aria-expanded") === "true";
       toggle.setAttribute("aria-expanded", String(!expanded));
-      const row = toggle.closest(".c-tree__row");
-      if (row) row.setAttribute("aria-expanded", String(!expanded));
+      row.setAttribute("aria-expanded", String(!expanded));
       const children = toggle.closest(".c-tree__node")?.querySelector(":scope > .c-tree__children");
       if (children) {
         if (expanded) children.setAttribute("hidden", "");

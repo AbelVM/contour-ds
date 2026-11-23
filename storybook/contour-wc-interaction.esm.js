@@ -4589,6 +4589,17 @@ class ContourDragHandle extends ContourBase {
       // Name the pane the handle resizes, when the author says which.
       const controls = this.getAttribute("controls");
       if (controls && !this.hasAttribute("aria-controls")) this.setAttribute("aria-controls", controls);
+      // R27-04: render the grip. The handle used to set ARIA only and paint
+      // nothing — an invisible tab stop. The glyph is the signifier; the
+      // .c-drag-handle base rule gives it size, cursor and a focus ring.
+      const grip = this.ensure(".c-drag-handle__grip", () => {
+        const s = document.createElement("span");
+        s.className = "c-drag-handle__grip";
+        s.setAttribute("aria-hidden", "true");
+        s.innerHTML = '<svg viewBox="0 0 24 24"><use href="#i-drag" /></svg>';
+        return s;
+      });
+      if (grip.parentNode !== this) this.appendChild(grip);
     }
     enhance() {
       if (this._wiredDragHandle) return;
