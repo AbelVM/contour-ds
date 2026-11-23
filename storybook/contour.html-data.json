@@ -8233,6 +8233,10 @@
       },
       "attributes": [
         {
+          "name": "keybind",
+          "description": "Attribute for c-shortcut-overlay."
+        },
+        {
           "name": "open",
           "description": "Boolean attribute for c-shortcut-overlay."
         },

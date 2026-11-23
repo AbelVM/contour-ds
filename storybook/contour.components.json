@@ -10195,7 +10195,8 @@
       ],
       "attributes": [
         "title",
-        "open"
+        "open",
+        "keybind"
       ],
       "booleanAttributes": [
         "open"

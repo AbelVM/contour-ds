@@ -8731,6 +8731,10 @@
           "description": "Contour component `c-shortcut-overlay` (complete-widget). Elements: c-shortcut-overlay__title. Parts: shortcut-overlay. Slots: (default).",
           "attributes": [
             {
+              "name": "keybind",
+              "description": "Attribute for c-shortcut-overlay."
+            },
+            {
               "name": "open",
               "description": "Boolean attribute for c-shortcut-overlay."
             },

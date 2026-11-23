@@ -21,7 +21,10 @@ const cards = blocks.map((b) => {
   const variants = (b.variants || []).map((v) => `<code>${v}</code>`).join(", ") || "—";
   const elems = (b.elements || []).length;
   const toks = (b.tokens || []).length;
-  return `          <details class="c-disclosure" data-api-card="${name}">
+  // Stable per-card anchor (R26-59): documentation links component names to
+  // `#api-c-<block>`, so the id is derived from the block name alone and must
+  // not depend on card order or count.
+  return `          <details class="c-disclosure" id="api-c-${name}" data-api-card="${name}">
             <summary class="c-disclosure__summary"><code>${tag}</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">

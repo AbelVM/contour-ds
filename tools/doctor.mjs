@@ -77,6 +77,7 @@ const gates = [
    ["check-api-compat", "node", ["tools/check-api-compat.mjs"]],
   ["check-libreship", "node", ["tools/check-libreship.mjs"]],
   ["guide-contract", "node", ["tools/audit/guide-contract.mjs"]],
+  ["guide-hydration", "node", ["tools/audit/guide-hydration.mjs"]],
   ["forced-colors-marks", "node", ["tools/audit/forced-colors-marks.mjs"]],
   ["registry-publish", "node", ["tools/audit/registry-publish.mjs"]],
   ["calm-motion", "node", ["tools/audit/calm-motion.mjs"]],

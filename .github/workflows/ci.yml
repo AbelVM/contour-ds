@@ -290,6 +290,12 @@ jobs:
       # rules (no guide spacing in specimens, no nested example frames).
       - name: Guide structural contract (frame, bands, specimens, snippet hygiene)
         run: node tools/audit/guide-contract.mjs
+
+      # Lazy hydration is enhancement, never a dependency: JS-off must render
+      # every section, deferral must be real, a full scroll must hydrate every
+      # instance, and a deep link must arrive hydrated (R26-93).
+      - name: Check the guide hydrates per section without breaking JS-off
+        run: node tools/audit/guide-hydration.mjs
       # Forced-colors used to border chart containers only: heatmap cells, donut
       # slices and legend swatches collapsed to Canvas with no mark-level
       # redundancy. This gate measures mark visibility and distinguishability

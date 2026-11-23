@@ -20976,6 +20976,13 @@
           "description": "Contour component c-shortcut-overlay (complete-widget).",
           "attributes": [
             {
+              "name": "keybind",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-shortcut-overlay."
+            },
+            {
               "name": "open",
               "type": {
                 "text": "boolean"
@@ -20991,6 +20998,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "keybind",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "keybind"
+            },
             {
               "kind": "field",
               "name": "open",

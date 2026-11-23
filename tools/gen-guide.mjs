@@ -10,7 +10,8 @@
 // "prove" compares the CANONICAL DOM (tag, sorted attrs, collapsed text) of the
 // original and the rebuilt document, because emitting chrome normalises
 // whitespace and attribute order. Every difference is reported, not hidden.
-import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, openSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { parse, findAll, classes, text } from "./lib/html.mjs";
 import { liftNav, emitNav, normaliseSubheads, bandFor, RAIL_OPEN, RAIL_CLOSE, MOBILE_OPEN, MOBILE_CLOSE, FOOTER_OPEN, FOOTER_CLOSE } from "./lib/guide-nav.mjs";
@@ -200,9 +201,44 @@ function canonical(src) {
   return out;
 }
 
+/**
+ * pipeline — one command from fragments to a verified artifact (R26-95).
+ *
+ * The guide already had three generators that wrote marked regions of
+ * index.html (snippets, API cards, attribute tables). Run by hand in the wrong
+ * order they fight each other: snippets renumbers every disclosure id, so a
+ * region written before it can point at a stale id. This fixes the order once.
+ */
+function pipeline(outdir) {
+  const run = (args) => {
+    console.log(`\n$ node ${args.join(" ")}`);
+    execFileSync("node", args, { stdio: "inherit" });
+  };
+  const stale = (args) => {
+    try { execFileSync("node", args, { stdio: "ignore" }); return false; }
+    catch { return true; }
+  };
+  run(["tools/gen-guide.mjs", "generate", outdir, "index.html"]);
+  run(["tools/snippets.mjs"]);
+  run(["tools/gen-api-cards.mjs"]);
+  // The attribute table is regenerated only when it is actually stale. Its
+  // inserter anchors on a chrome marker that no longer exists, and re-running
+  // it on a current table would fail for no reason.
+  if (stale(["tools/check-attr-tables.mjs"])) {
+    console.log("\nattribute table is stale — regenerating");
+    execFileSync("node", ["tools/gen-attr-tables.mjs"], { stdio: ["ignore", openSync("/tmp/attr-tables.html", "w"), "inherit"] });
+    run(["tools/insert-attr-tables.mjs"]);
+  } else console.log("\nattribute table current — left alone");
+  // The generators wrote index.html; the fragments must agree with it again.
+  run(["tools/gen-guide.mjs", "extract", "index.html", outdir]);
+  run(["tools/check-guide-fresh.mjs"]);
+  console.log("\npipeline: fragments → artifact → generators → fragments, verified");
+}
+
 const [mode, a, b] = process.argv.slice(2);
 if (mode === "extract") extract(a, b);
 else if (mode === "generate") generate(a, b);
+else if (mode === "pipeline") pipeline(a ?? "guide");
 else if (mode === "prove") {
   const original = readFileSync(a, "utf8");
   if (existsSync(b)) rmSync(b, { recursive: true });

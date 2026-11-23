@@ -64,7 +64,7 @@ export function renderAttrTables(blocks) {
             <div class="c-panel__head">
               <div>
                 <h3 class="c-panel__title">Attribute &amp; property reference</h3>
-                <p class="c-panel__desc">
+                <p class="ds-panel__prose">
                   Every attribute, boolean attribute, slot and part declared by each block,
                   counted from <code class="c-kbd">dist/contour.components.json</code>.
                   Boolean attributes are set by presence; all others take a string value.

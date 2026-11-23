@@ -4414,8 +4414,8 @@ class ContourShortcutPanelFull extends ContourBase {
   }
   define("contour-shortcut-panel", ContourShortcutPanelFull);
   class ContourShortcutOverlayFull extends ContourBase {
-    static get observed() { return ["title", "open"]; }
-    static get properties() { return { title: { attribute: "title" }, open: { attribute: "open", type: Boolean } }; }
+    static get observed() { return ["title", "open", "keybind"]; }
+    static get properties() { return { title: { attribute: "title" }, open: { attribute: "open", type: Boolean }, keybind: { attribute: "keybind" } }; }
     render() {
       this.classList.add("c-shortcut-overlay");
       if (!this.hasAttribute("role")) this.setAttribute("role", "dialog");
@@ -4435,9 +4435,16 @@ class ContourShortcutPanelFull extends ContourBase {
     enhance() {
       if (this._wiredShortcutOverlay) return;
       this._wiredShortcutOverlay = true;
-      // Global registry: "?" (Shift+/) toggles the overlay; Escape closes.
+      // The global "?" (Shift+/) toggle is OPT-IN through `keybind` (R26-74):
+      // a component that captures a page-wide key by default hijacks the
+      // reader's keyboard — a specimen on a documentation page stole "?" from
+      // the page's own overlay handler. Absent means off; a bare `keybind`
+      // means on; `keybind="false"` means off (flagOn). The attribute is
+      // re-read per event, so changing it takes effect without re-wiring.
+      // Escape closes while open regardless: that is the dialog's own modal
+      // behaviour, guarded by `open`, not a capture of the page's keys.
       const keyHandler = (e) => {
-        if (e.key === "?" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        if (e.key === "?" && flagOn(this, "keybind") && !e.metaKey && !e.ctrlKey && !e.altKey) {
           const tag = (e.target && e.target.tagName) || "";
           if (tag === "INPUT" || tag === "TEXTAREA" || (e.target && e.target.isContentEditable)) return;
           e.preventDefault();
