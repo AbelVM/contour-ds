@@ -125,7 +125,7 @@ Flow summary. contour-flow-map accepts a flows (alias edges) JSON array and rend
 
 ## Blocks documented here
 
-27 block(s). Their facts live in `../contour.components.json`;
+26 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -147,7 +147,6 @@ starts disagreeing with itself.
 - `.c-range`
 - `.c-resizable`
 - `.c-saved-view`
-- `.c-scrim`
 - `.c-section-head`
 - `.c-select`
 - `.c-shortcut`
@@ -159,4 +158,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `a301f24ad5ef8b0d` · last committed 2026-11-23T14:42:23+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `4fa13d2aae7cec39` · last committed 2026-11-23T15:44:10+01:00 · no URL: the project is private until v1.0.

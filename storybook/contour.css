@@ -6585,22 +6585,39 @@
      --dragging modifier — so it was a 0-width, unnamed, frozen element.
      Give it a ≥24px hit band, a grip, and a resize cursor. */
   .c-resize-handle {
-    display: block;
+    display: grid;
+    place-items: center;
     inline-size: 1.5rem;
     block-size: 100%;
     cursor: col-resize;
     background: var(--color-border-subtle);
     border-radius: var(--radius-sm);
-    transition: background var(--dur-fast) var(--ease-standard);
+    /* The same grip the .c-panel edge handle wears (components-shell.css), so
+       the Resizable panels specimen and the dedicated Resize handle specimen
+       read as one affordance (R28). */
+    color: var(--color-control-edge);
+    transition: background var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+  }
+  .c-resize-handle::after {
+    content: "";
+    inline-size: 2px;
+    block-size: calc(1.5rem * var(--density, 1));
+    border-radius: var(--radius-pill);
+    background: currentColor;
   }
   .c-resizable--vertical .c-resize-handle {
     inline-size: 100%;
     block-size: 1.5rem;
     cursor: row-resize;
   }
+  .c-resizable--vertical .c-resize-handle::after {
+    inline-size: calc(1.5rem * var(--density, 1));
+    block-size: 2px;
+  }
   .c-resize-handle:hover,
   .c-resize-handle:focus-visible {
     background: var(--color-border-strong);
+    color: var(--color-text-muted);
   }
   .c-resize-handle--dragging { background: var(--color-primary); }
 
@@ -8165,6 +8182,13 @@
     block-size: var(--h, 50%);
     border-radius: var(--radius-xs) var(--radius-xs) 0 0;
     background: var(--c, var(--chart-1));
+  }
+
+  /* SVG marks: the web component renders rect.c-chart__bar, which the div
+     block rule above cannot reach — without a fill rule the rects default to
+     black and the series colour (--c) is never consumed (R28-07 / CD-01). */
+  rect.c-chart__bar {
+    fill: var(--c, var(--chart-1));
   }
 
   /* The unfiltered distribution behind a histogram selection. Keyed on the

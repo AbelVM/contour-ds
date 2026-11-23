@@ -7,7 +7,7 @@
     "blocks": 246,
     "elements": 923,
     "variants": 122,
-    "states": 363,
+    "states": 364,
     "tokens": 2699,
     "vars": 16,
     "inputs": 26,
@@ -1909,7 +1909,7 @@
         "components-misc.css",
         "utilities.css"
       ],
-      "rules": 61,
+      "rules": 62,
       "elements": [
         "c-chart__axis",
         "c-chart__axis--centered",
@@ -9321,7 +9321,7 @@
       "sheets": [
         "components-misc.css"
       ],
-      "rules": 5,
+      "rules": 6,
       "elements": [
         "c-resizable__pane"
       ],
@@ -9329,7 +9329,9 @@
         "c-resizable--horizontal",
         "c-resizable--vertical"
       ],
-      "states": [],
+      "states": [
+        "::after"
+      ],
       "attributes": [
         "direction",
         "value"
@@ -9362,7 +9364,7 @@
         "components-misc.css",
         "components-shell.css"
       ],
-      "rules": 11,
+      "rules": 13,
       "elements": [],
       "variants": [
         "c-resize-handle--dragging"
