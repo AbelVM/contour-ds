@@ -191,7 +191,14 @@ if (!observedBlock) {
   if (!modsBlock)
     fail("no `const MODS = [...]` in the artifact — the modifier list both layers read is gone, so a drift between them is once again invisible");
 
-  const unobservedRead = [...read].filter((a) => !observed.has(a) && !written.has(a) && !mods.includes(a)).sort();
+  // An attribute observed by a per-class `static get observed()` override IS
+  // observed — just not in the shared vocabulary. The global arm must not call
+  // that "never observes" (a false positive); arm 5b below checks each class's
+  // own list covers its own reads, so coverage is not weakened by excluding them.
+  const perClassObserved = new Set();
+  for (const om of bytes.unminified.matchAll(/static\s+get\s+observed\s*\(\s*\)\s*\{\s*return\s*\[([\s\S]*?)\]\s*;?\s*\}/g))
+    for (const a of om[1].matchAll(/"([a-z0-9-]+)"/g)) perClassObserved.add(a[1]);
+  const unobservedRead = [...read].filter((a) => !observed.has(a) && !perClassObserved.has(a) && !written.has(a) && !mods.includes(a)).sort();
   const reentrant = [...written].filter((a) => observed.has(a)).sort();
   if (unobservedRead.length)
     fail(`reads but never observes ${unobservedRead.join(", ")} — a host changing that attribute cannot re-render`);
