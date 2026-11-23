@@ -17,6 +17,18 @@
     font-size: var(--type-sm);
   }
 
+  /* The published form of this block is a real <table> — the guide's specimen
+     and templates/landing.html both author one. `display: grid` on a table
+     blockifies thead/tbody/tr, so the header row and the body rows became
+     independent grid items and their columns measured up to 83.3 px apart in
+     both themes. Only the table form is a table: `contour-compare` is a
+     cell-level widget that wears the same class and keeps the grid above. */
+  table.c-compare {
+    display: table;
+    inline-size: 100%;
+    border-collapse: collapse;
+  }
+
   .c-compare__empty,
   .c-compare__loading,
   .c-compare__error {

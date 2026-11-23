@@ -208,6 +208,14 @@
   }
   .c-bivariate-legend__matrix {
     display: grid;
+    /* A bivariate legend is a SQUARE matrix, and the light-DOM form has to lay
+       itself out: with no tracks declared, nine authored cells auto-placed into
+       one column and the guide's legend measured 128×1168 px — a 1×9 strip
+       where the wc form (which sets repeat(size,1fr) at runtime) was 3×3 at
+       128×128. Same hooks as its sibling .c-bivariate in
+       components-data-maps.css; the element's inline tracks still win. */
+    grid-template-columns: repeat(var(--bv-cols, 3), 1fr);
+    grid-template-rows: repeat(var(--bv-rows, 3), 1fr);
     gap: 2px;
     max-inline-size: calc(8rem * var(--density, 1));
   }
