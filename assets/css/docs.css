@@ -80,31 +80,6 @@
     opacity: calc(var(--contour-opacity, 0.075) * 0.42);
   }
 
-  /* -- Scroll-driven section reveals ----------------------------------- */
-  @supports (animation-timeline: view()) {
-    .ds-section {
-      animation: section-reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 20%;
-    }
-
-    @keyframes section-reveal {
-      from {
-        opacity: 0;
-        transform: translateY(1rem);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .ds-section {
-      animation: none;
-    }
-  }
   .ridgeline {
     position: relative;
     block-size: 3.5rem;
@@ -381,37 +356,6 @@
     flex-wrap: wrap;
     gap: 0.6rem;
     margin-block-start: 2rem;
-  }
-
-  .ds-hero__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    margin-block-start: 2.5rem;
-    padding-block-start: 1.25rem;
-    border-block-start: 1px solid var(--color-border-subtle);
-  }
-
-  .ds-hero__meta div {
-    display: grid;
-    gap: 0.15rem;
-  }
-
-  .ds-hero__meta dt,
-  .ds-hero__meta .label {
-    font-family: var(--font-mono);
-    font-size: var(--type-micro);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    color: var(--color-text-subtle);
-  }
-
-  .ds-hero__meta dd,
-  .ds-hero__meta strong {
-    font-family: var(--font-mono);
-    font-size: var(--type-sm);
-    color: var(--color-text-strong);
-    font-variant-numeric: tabular-nums;
   }
 
   .ds-hero__readout {
@@ -784,12 +728,6 @@
     background: var(--color-canvas-sunken);
   }
 
-  .ds-stage--flush {
-    border: 0;
-    border-radius: 0;
-    background: none;
-  }
-
   /* An example and the disclosure that shows its markup travel together,
      so the disclosure always sits under the example — even when the pair
      is a cell in a two-up grid.
@@ -1023,29 +961,6 @@
     opacity: 0.7;
   }
 
-  /* -- Type specimen ---------------------------------------------------- */
-  .ds-specimen {
-    padding: var(--space-xl);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xl);
-    background: var(--color-surface-1);
-    overflow: hidden;
-  }
-
-  .ds-specimen__meta {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    font-family: var(--font-mono);
-    font-size: var(--type-micro);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    color: var(--color-text-subtle);
-    margin-block-end: 1.5rem;
-    padding-block-end: 0.75rem;
-    border-block-end: 1px solid var(--color-border-subtle);
-  }
-
   .ds-scale {
     display: grid;
     gap: 0;
@@ -1276,43 +1191,10 @@
     gap: 0.75rem;
   }
 
-  /* -- Vendor map chrome -------------------------------------------------
-     The guide loads no map engine, so these rules stand in for the geometry a
-     vendor's own stylesheet would supply: a stacked cluster of square buttons.
-     They exist so `src/css/map-chrome.css` can be seen doing its job in the
-     Install section. Nothing here is part of the system — it is guide machinery,
-     and it is deliberately in a cascade layer, so the unlayered profile still
-     wins every colour the profile sets, exactly as it wins over a real vendor
-     sheet. The specimen's own space comes from here, not from the markup, so the
-     snippet shows only what a consumer would copy. */
+  /* The Install specimens' space comes from the guide, not from the markup,
+     so the snippet shows only what a consumer would copy. */
   #install .ds-spec {
     margin-block-start: var(--space-cluster);
-  }
-
-  .ds-vendor-chrome .maplibregl-ctrl-group,
-  .ds-vendor-chrome .mapboxgl-ctrl-group {
-    display: grid;
-    inline-size: var(--map-ctrl-size, 2rem);
-    overflow: hidden;
-  }
-
-  .ds-vendor-chrome .maplibregl-ctrl-group button,
-  .ds-vendor-chrome .mapboxgl-ctrl-group button {
-    inline-size: var(--map-ctrl-size, 2rem);
-    block-size: var(--map-ctrl-size, 2rem);
-    display: grid;
-    place-items: center;
-    padding: 0;
-    background: none;
-    border: 0;
-    border-block-start: 1px solid var(--color-border);
-    font: inherit;
-    cursor: pointer;
-  }
-
-  .ds-vendor-chrome .maplibregl-ctrl-group button:first-child,
-  .ds-vendor-chrome .mapboxgl-ctrl-group button:first-child {
-    border-block-start: 0;
   }
 
   .ds-install__row {
@@ -1516,23 +1398,38 @@
 }
 
 /* ============================================================================
-   R25-16 — specimen spacing, moved out of inline styles (AGENTS.md rule 7).
-   Every declaration below used to sit inline on a specimen or its frame; the
-   guide's own spacing must not reach the snippets a reader copies. Unlayered
-   on purpose: an inline style beat every layered rule, and these replacements
-   must keep that same precedence over src's component rules. Selectors are
-   scoped to the guide's sections/frames; populations were verified against
-   the rendered DOM (tmp/r25-agent-e-probe.mjs after-mode match sets).
+   Guide specimen spacing — frame-level rules (R26-76…R26-79).
+   Consolidates the R25-16 inline-spacing strip, which moved guide spacing off
+   specimen markup (AGENTS.md rule 7) but keyed it to section ids, inline-style
+   attribute prefixes and child positions. Those keys are gone: every selector
+   below names a frame relationship, so a specimen keeps its spacing when it
+   moves to another section. `tools/audit/guide-coherence.mjs` arm H enforces
+   that (no section-id, [style=…] or nth-child(n+…) keys in this tail).
+
+   PRECEDENCE (R26-79, deliberate): these rules sit UNLAYERED on purpose.
+   The declarations they replace were inline styles, which beat every layered
+   rule; src's component rules live in `@layer components`, so an unlayered
+   guide rule keeps the same precedence over them. Moving this tail into a
+   layer would let src override the guide's own specimen spacing. The price
+   is that these rules also beat the guide's layered frame defaults above —
+   which is exactly the override the old inline styles performed.
+
+   Populations were verified against the rendered DOM before and after the
+   consolidation (tmp/guide-review/work/S/matchsets.mjs match sets; computed
+   parity via tmp/guide-review/parity.mjs). The one deliberate visual change:
+   adjacent specimen blocks now take cluster air in EVERY section, not just
+   the six that had it inline before (R26-76/78 rhythm unification).
    ========================================================================= */
 
 /* Plain non-ds wrappers that replaced hand-written ds-example frames: they
    replicate the frame grid so multi-sibling specimens and bounded stages
-   render exactly as before. Excluded: the three map-frame divs whose inline
-   display:grid already wins, and the pre-existing RTL stage ([dir]), which
-   was a direct wrap child before this pass and must keep block flow. The
-   empty gradient pill and the absolute-positioned map-panel stage also match
-   but are unaffected (no in-flow children). */
-.ds-example > div[data-snippet]:not([class]):not([style*="display"]):not([dir]) {
+   render exactly as before. Excluded: the RTL stage ([dir]), which must keep
+   block flow, and the map-stage wrappers (a bare contour-map-area /
+   contour-map-slot child) whose inline display:grid already wins — they need
+   a real class before that inline style can leave the markup (R26-77
+   handoff). The empty gradient pill and the absolute-positioned map-panel
+   stage also match but are unaffected (no in-flow children). */
+.ds-example > div[data-snippet]:not([class]):not([dir]):not(:has(> :is(contour-map-area, contour-map-slot))) {
   display: grid;
   grid-template-rows: 1fr auto;
   gap: 0.6rem;
@@ -1540,48 +1437,18 @@
   min-inline-size: 0;
 }
 
-/* 5 specimen(s) */
-#surfaces > .ds-spec + .ds-spec {
+/* A run of specimen blocks is a cluster: cluster air between them, whatever
+   frame the preceding specimen wears. The first block in a run keeps the
+   section rhythm from the layered defaults above (space-xl, or flush after a
+   section head). Replaces eight id-scoped rules and one nth-child(n+7). */
+.section > .ds-spec + .ds-spec,
+.section > .ds-example + .ds-spec {
   margin-block-start: var(--space-cluster);
 }
 
-/* 5 specimen(s) */
-#data > .ds-spec {
-  margin-block-start: var(--space-cluster);
-}
-
-/* 7 specimen(s) */
-#field > .ds-spec:nth-child(n+7) {
-  margin-block-start: var(--space-cluster);
-}
-
-/* 4 specimen(s) */
-#theming > .ds-spec {
-  margin-block-start: var(--space-cluster);
-}
-
-/* 1 specimen(s) */
-#install > .ds-spec {
-  margin-block-start: var(--space-cluster);
-}
-
-/* 7 specimen(s) */
-#mapengine > .container > .ds-spec + .ds-spec {
-  margin-block-start: var(--space-cluster);
-}
-
-/* 50 specimen(s) */
-#componentindex > .ds-spec {
-  margin-block-start: var(--space-cluster);
-}
-
-/* 1 specimen(s) */
-#componentindex > .container > .ds-spec {
-  margin-block-start: var(--space-cluster);
-}
-
-/* unwrapped §26 sub-spec heads */
-#componentindex .ds-spec > .ds-example + .ds-spec__head {
+/* A sub-spec head inside a specimen (a family grouped under one token) takes
+   the same cluster air as a new specimen block. */
+.ds-spec > .ds-example + .ds-spec__head {
   margin-block-start: var(--space-cluster);
 }
 
@@ -1636,270 +1503,246 @@
   margin-block-start: var(--space-sm);
 }
 
-/* 1 specimen(s) */
-#motion .c-row p.muted + p.muted {
+/* Guide prose under a row of specimens: a second muted paragraph is a
+   continuation, not a new block. */
+.c-row p.muted + p.muted {
   font-size: var(--type-sm);
   margin-block-start: 0.5rem;
 }
 
-/* 1 specimen(s) */
-#docs .c-install + p.muted {
+/* A muted note after an install block. */
+.c-install + p.muted {
   font-size: var(--type-xs);
   margin-block-start: 0.75rem;
 }
 
-/* 2 specimen(s) */
+/* Map-footer prose. */
 .c-map-area > div > p.muted {
   font-size: var(--type-micro);
   padding: var(--space-sm);
 }
 
-/* 5 specimen(s) */
-.section > .ds-example > .ds-panel > .ds-row--between:first-child, #colour > .ds-panel > .ds-row--between:first-child {
+/* A between-row that opens a panel carries air under it before the specimen. */
+.section > .ds-example > .ds-panel > .ds-row--between:first-child,
+.section > .ds-panel > .ds-row--between:first-child {
   margin-block-end: 1rem;
 }
 
-/* 2 specimen(s) */
-#colour .ds-panel .c-legend:not(.c-legend--inline), #data .ds-panel .c-legend:not(.c-legend--inline) {
+/* A legend that opens a panel sits flush: the panel's padding is its edge.
+   Direct children only — a legend inside a map footer keeps its own chrome. */
+.ds-panel > .c-legend:not(.c-legend--inline) {
   padding: 0;
 }
 
-/* 1 specimen(s) */
-#data .c-legend__title:not(:first-child) {
+.c-legend__title:not(:first-child) {
   margin-block-start: 0.5rem;
 }
 
-/* 1 specimen(s) */
-#data .c-legend--inline {
+.ds-panel > .c-legend--inline {
   margin-block-start: 1.1rem;
 }
 
-/* 1 specimen(s) */
-#data .ds-panel > .c-kpi + .c-kpi {
+.ds-panel > .c-kpi + .c-kpi {
   margin-block-start: var(--space-sm);
 }
 
-/* 1 specimen(s) */
-#data .c-kpi__foot .c-time-range {
+.c-kpi__foot .c-time-range {
   margin-inline-start: auto;
 }
 
-/* 1 specimen(s) */
-#data .c-heatmap + .c-heatmap__legend {
+.c-heatmap + .c-heatmap__legend {
   margin-block-start: var(--space-xs);
 }
 
-/* 2 specimen(s) */
-#type .ds-panel > .ds-scale__sample {
+.ds-panel > .ds-scale__sample {
   margin-block-start: 0.5rem;
 }
 
-/* 1 specimen(s) */
-#type .ds-panel > p:not([class]) {
+.ds-panel > p:not([class]) {
   margin-block-start: 0.5rem;
 }
 
-/* 2 specimen(s) */
-#space .ds-panel > :is(.ds-space-list, .ds-radius-grid) {
+.ds-panel > :is(.ds-space-list, .ds-radius-grid) {
   margin-block-start: 1rem;
 }
 
-/* 2 specimen(s) */
-#surfaces .ds-stack > .c-feature {
+.ds-stack > .c-feature {
   padding-block-start: 0.75rem;
 }
 
-/* 2 specimen(s) */
-#surfaces .c-drop-zone > .c-draggable {
+.c-drop-zone > .c-draggable {
   padding: var(--space-sm);
 }
 
-/* 2 specimen(s) */
-#surfaces .c-resizable__pane {
+/* Static pane demos (div.c-resizable inside a panel) get guide padding; the
+   web-component demos carry their own. */
+.ds-panel > .c-resizable > .c-resizable__pane {
   padding: var(--space-sm);
 }
 
-/* 1 specimen(s) */
-#surfaces .c-scroll-area {
+.ds-panel > .c-scroll-area {
   padding: var(--space-sm);
 }
 
-/* 1 specimen(s) */
-#surfaces .c-plate .c-card__title {
+.c-plate .c-card__title {
   margin-block: 0.5rem;
 }
 
-/* 4 specimen(s) */
-.ds-panel--grid .c-card__body, #navigation .c-tabs .c-card__body {
+.ds-panel--grid .c-card__body,
+.c-tabs .c-card__body {
   margin-block-start: 0.5rem;
 }
 
-/* 1 specimen(s) */
-#status .ds-spec .ds-panel > .ds-row + .ds-row {
+.ds-spec .ds-panel > .ds-row + .ds-row {
   margin-block-start: 0.75rem;
 }
 
-/* 2 specimen(s) */
-#feedback .ds-panel > .ds-stack:not(:first-child) {
+/* Stacked groups inside a grid panel's specimen panels. */
+.ds-panel--grid .ds-panel > .ds-stack:not(:first-child) {
   margin-block-start: 1rem;
 }
 
-/* 1 specimen(s) */
-#feedback .c-empty .c-btn {
+.ds-panel--grid .c-empty .c-btn {
   margin-block-start: 0.5rem;
 }
 
-/* 1 specimen(s) */
-#feedback .ds-stack > div > .c-progress {
+.ds-stack > div > .c-progress {
   margin-block-start: 0.4rem;
 }
 
-/* 1 specimen(s) */
-#overlays .ds-spec > .c-panel {
+/* A component panel used directly as the specimen gets the guide's air. */
+.ds-spec > .c-panel {
   padding: var(--space-lg);
 }
 
-/* 1 specimen(s) */
-#overlays .ds-spec > .ds-stage {
+/* A bounded stage used directly as the specimen (or as the example root). */
+.ds-spec > .ds-stage,
+.ds-example > .ds-stage {
   padding: var(--space-md);
 }
 
-/* inline-display overrides; position:static etc. stay inline */
-#overlays .ds-panel .ds-row > :is(.c-dialog, .c-tooltip, .c-toast-host, .c-command) {
+/* Floating components rendered in flow inside a spaced panel's row: the
+   guide's margin reset, so position:static etc. stay inline on the specimen.
+   Scoped to --spaced panels: a dialog centred by margin:auto in a theme-pair
+   demo must keep its centring. */
+.ds-panel--spaced > .ds-row > :is(.c-dialog, .c-tooltip, .c-toast-host, .c-command) {
   margin: 0;
 }
 
-/* 1 specimen(s) */
-#overlays .c-command__field {
+/* Command fields in the static palette demos (panel-sub / spaced panels);
+   the guide's own header palette and the wc demos keep the component's own. */
+:is(.ds-panel-sub, .ds-panel--spaced) .c-command__field {
   padding: 0.5rem;
 }
 
-/* 1 specimen(s) */
-#overlays .c-sheet__head .c-chip {
+.c-sheet__head .c-chip {
   margin-inline-start: auto;
 }
 
-/* 1 specimen(s) */
-#overlays .c-drawer__head .c-btn {
+.c-drawer__head .c-btn {
   margin-inline-start: auto;
 }
 
-/* 1 specimen(s) */
-#webcomponents .ds-example > .ds-stage {
-  padding: var(--space-md);
-}
-
-/* 3 specimen(s) */
-#landing .c-price > .c-btn {
+.c-price > .c-btn {
   margin-block-start: auto;
 }
 
-/* 1 specimen(s) */
-#patterns .ds-panel > .ds-row:not(:first-child) {
+/* A panel that IS the snippet root (data-snippet on the panel itself): its
+   rows and tables take the guide's rhythm. Panels that merely hold a wrapped
+   specimen keep the component's own spacing. */
+.ds-panel[data-snippet] > .ds-row:not(:first-child) {
   margin-block-start: var(--space-md);
 }
 
-/* 1 specimen(s) */
-#patterns .c-plate .c-pullquote {
+.c-plate .c-pullquote {
   margin-block-start: 0.75rem;
 }
 
-/* 1 specimen(s) */
-#patterns .ds-panel > .c-table-wrap {
+.ds-panel[data-snippet] > .c-table-wrap {
   margin-block-start: var(--space-sm);
 }
 
-/* 1 specimen(s) */
-#docs .ds-panel > .c-pager {
+.ds-panel > .c-pager {
   margin-block-start: 0;
 }
 
-/* 1 specimen(s) */
-#theming .ds-panel > .ds-install {
+.ds-panel > .ds-install {
   margin-block-start: 1rem;
 }
 
-/* 1 specimen(s) */
-#install .ds-spec .ds-panel > contour-shadow-card {
+.ds-spec .ds-panel > contour-shadow-card {
   margin-block-start: var(--space-cluster);
 }
 
-/* 1 specimen(s) */
-#affordances .c-affordance .c-disclosure__summary {
+.c-affordance .c-disclosure__summary {
   padding-block: var(--space-sm);
 }
 
-/* 1 specimen(s) */
-#affordances .c-expandable > p {
+.c-expandable > p {
   margin-block-start: var(--space-xs);
 }
 
-/* 1 specimen(s) */
-#affordances .c-row-action {
+/* Static demo elements (div tags) get the guide's padding; the web-component
+   versions of the same blocks carry their own. */
+.ds-example > div.c-row-action {
   padding: var(--space-sm);
 }
 
-/* 1 specimen(s) */
-#affordances .ds-example > .c-panel {
+.ds-example > div.c-panel {
   padding: var(--space-md);
 }
 
-/* 1 specimen(s) */
-#affordances .ds-example > div:not([class])[style^="border"] {
+/* A plain bordered prose wrapper: the only classless snippet div whose
+   content is paragraphs. Interim structural key — the wrapper should carry a
+   real class so its inline border can leave the markup too (R26-77 handoff). */
+.ds-example > div[data-snippet]:not([class]):has(> p) {
   padding: var(--space-md);
 }
 
-/* 1 specimen(s) */
-#affordances .ds-example > div:not([class])[style^="border"] > p:first-child {
+.ds-example > div[data-snippet]:not([class]):has(> p) > p:first-child {
   margin-block-end: var(--space-2xs);
 }
 
-/* 1 specimen(s) */
-#affordances .c-app .c-sidebar[style*="width: 8rem"] {
+/* The compact app-shell sidebar (prose content) gets guide padding; the
+   layout-primitives sidebar (container content) is padded by its containers.
+   Interim structural key — a width-variant class belongs on the markup
+   (R26-77 handoff). */
+.c-app .c-sidebar:has(> p) {
   padding: var(--space-sm);
 }
 
-/* 2 specimen(s) */
-#affordances .c-app .c-container {
+.c-app .c-container {
   padding: var(--space-sm);
 }
 
-/* 2 specimen(s) */
-#affordances .c-app .c-app-body > div:not([class]) {
+.c-app .c-app-body > div:not([class]) {
   padding: var(--space-sm);
 }
 
-/* 10 specimen(s) */
-#affordances .c-box > p {
+.c-box > p {
   margin: 0;
 }
 
-/* 1 specimen(s) */
-#affordances .c-app .c-box--border > p + p {
+.c-app .c-box--border > p + p {
   margin: 0.25rem 0 0;
 }
 
-/* 2 specimen(s) */
-#affordances .c-app .c-app-body > div:not([class]) > p {
+.c-app .c-app-body > div:not([class]) > p {
   margin: 0;
 }
 
-/* 1 specimen(s) */
-#affordances .c-app .c-sidebar > p {
+.c-app .c-sidebar > p {
   margin: 0;
 }
 
-/* 2 specimen(s) */
-#affordances .c-map-panel > p {
+.c-map-panel > p {
   margin: 0;
 }
 
-/* 1 specimen(s) */
-#data .ds-panel > ol {
+.ds-panel > ol {
   padding-inline-start: 1.25rem;
 }
 
-/* 2 specimen(s) */
-#affordances .ds-panel div:not([class]) > p.u-mono.u-subtle {
+.ds-panel div:not([class]) > p.u-mono.u-subtle {
   margin-block-end: 0.5rem;
 }
