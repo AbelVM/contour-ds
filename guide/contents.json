@@ -427,7 +427,7 @@
       "band": "plain",
       "file": "sections/principles.html",
       "chrome": {
-        "badge": null,
+        "badge": "c-icon-badge--accent",
         "icon": "i-crosshair",
         "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-crosshair\" /></svg>",
         "part": "Foundations",
@@ -446,7 +446,7 @@
       "band": "sunken",
       "file": "sections/colour.html",
       "chrome": {
-        "badge": "c-icon-badge--data",
+        "badge": "c-icon-badge--accent",
         "icon": "i-layers",
         "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-layers\" /></svg>",
         "part": "Foundations",
@@ -482,7 +482,7 @@
       "band": "sunken",
       "file": "sections/space.html",
       "chrome": {
-        "badge": "c-icon-badge--warning",
+        "badge": "c-icon-badge--accent",
         "icon": "i-grid",
         "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-grid\" /></svg>",
         "part": "Foundations",
@@ -501,7 +501,7 @@
       "band": "plain",
       "file": "sections/motion.html",
       "chrome": {
-        "badge": null,
+        "badge": "c-icon-badge--accent",
         "icon": "i-gauge",
         "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-gauge\" /></svg>",
         "part": "Foundations",
@@ -520,7 +520,7 @@
       "band": "sunken",
       "file": "sections/actions.html",
       "chrome": {
-        "badge": null,
+        "badge": "c-icon-badge--accent",
         "icon": "i-crosshair",
         "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-crosshair\" /></svg>",
         "part": "Components",
@@ -539,7 +539,7 @@
       "band": "plain",
       "file": "sections/forms.html",
       "chrome": {
-        "badge": "c-icon-badge--data",
+        "badge": "c-icon-badge--accent",
         "icon": "i-sliders",
         "badgeSvg": "<svg aria-hidden=\"true\">\n          <use href=\"#i-sliders\" />\n        </svg>",
         "part": "Components",
@@ -558,7 +558,7 @@
       "band": "sunken",
       "file": "sections/status.html",
       "chrome": {
-        "badge": "c-icon-badge--warning",
+        "badge": "c-icon-badge--accent",
         "icon": "i-info",
         "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-info\" /></svg>",
         "part": "Components",
@@ -577,7 +577,7 @@
       "band": "plain",
       "file": "sections/surfaces.html",
       "chrome": {
-        "badge": null,
+        "badge": "c-icon-badge--accent",
         "icon": "i-layers",
         "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-layers\" /></svg>",
         "part": "Components",
@@ -596,7 +596,7 @@
       "band": "sunken",
       "file": "sections/navigation.html",
       "chrome": {
-        "badge": "c-icon-badge--data",
+        "badge": "c-icon-badge--accent",
         "icon": "i-route",
         "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-route\" /></svg>",
         "part": "Components",
@@ -634,7 +634,7 @@
       "band": "sunken",
       "file": "sections/overlays.html",
       "chrome": {
-        "badge": null,
+        "badge": "c-icon-badge--accent",
         "icon": "i-grid",
         "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-grid\" /></svg>",
         "part": "Components",
@@ -653,7 +653,7 @@
       "band": "plain",
       "file": "sections/data.html",
       "chrome": {
-        "badge": "c-icon-badge--data",
+        "badge": "c-icon-badge--accent",
         "icon": "i-gauge",
         "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-gauge\" /></svg>",
         "part": "Components",
@@ -691,7 +691,7 @@
       "band": "plain",
       "file": "sections/docs.html",
       "chrome": {
-        "badge": null,
+        "badge": "c-icon-badge--accent",
         "icon": "i-file",
         "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-file\" /></svg>",
         "part": "Components",
@@ -729,7 +729,7 @@
       "band": "plain",
       "file": "sections/patterns.html",
       "chrome": {
-        "badge": null,
+        "badge": "c-icon-badge--accent",
         "icon": "i-layers",
         "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-layers\" /></svg>",
         "part": "Composition",
@@ -767,7 +767,7 @@
       "band": "plain",
       "file": "sections/recipes.html",
       "chrome": {
-        "badge": null,
+        "badge": "c-icon-badge--accent",
         "icon": "i-grid",
         "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-grid\" /></svg>",
         "part": "Composition",
@@ -805,7 +805,7 @@
       "band": "plain",
       "file": "sections/theming.html",
       "chrome": {
-        "badge": null,
+        "badge": "c-icon-badge--accent",
         "icon": "i-monitor",
         "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-monitor\" /></svg>",
         "part": "Architecture",
@@ -824,7 +824,7 @@
       "band": "sunken",
       "file": "sections/webcomponents.html",
       "chrome": {
-        "badge": null,
+        "badge": "c-icon-badge--accent",
         "icon": "i-terminal",
         "badgeSvg": "<svg aria-hidden=\"true\">\n          <use href=\"#i-terminal\" />\n        </svg>",
         "part": "Architecture",
@@ -843,7 +843,7 @@
       "band": "plain",
       "file": "sections/mapengine.html",
       "chrome": {
-        "badge": null,
+        "badge": "c-icon-badge--accent",
         "icon": "i-pin",
         "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-pin\" /></svg>",
         "part": "Architecture",
@@ -862,7 +862,7 @@
       "band": "sunken",
       "file": "sections/install.html",
       "chrome": {
-        "badge": null,
+        "badge": "c-icon-badge--accent",
         "icon": "i-terminal",
         "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-terminal\" /></svg>",
         "part": "Adoption",
@@ -881,7 +881,7 @@
       "band": "plain",
       "file": "sections/apireference.html",
       "chrome": {
-        "badge": "c-icon-badge--data",
+        "badge": "c-icon-badge--accent",
         "icon": "i-terminal",
         "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-terminal\" /></svg>",
         "part": "Adoption",

@@ -555,6 +555,35 @@
     font-size: var(--type-h3);
   }
 
+  /* Level is a visual fact, not a guess. A section is a landmark: its badge and
+     eyebrow carry the accent family, uniformly. The badge variants used to be
+     chosen per section (12 plain, 5 data, 7 accent, 2 warning), which encoded
+     nothing — the part is already spelled out in the eyebrow's text — and left
+     12 sections looking exactly like all 79 sub-groups. State colours (warning,
+     danger, success) are deliberately NOT used for chrome: in this system they
+     mean state, and spending them on hierarchy would break that reading. */
+  .c-section-head:not(.c-section-head--sub) .label {
+    color: var(--color-accent-text);
+  }
+
+  /* A sub-group is subordinate: smaller badge, neutral surface, muted eyebrow. */
+  .c-section-head--sub .label {
+    color: var(--color-text-subtle);
+  }
+
+  .c-section-head--sub .c-icon-badge {
+    inline-size: calc(1.75rem * var(--density, 1));
+    block-size: calc(1.75rem * var(--density, 1));
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-2);
+    color: var(--color-text-subtle);
+  }
+
+  .c-section-head--sub .c-icon-badge svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
   /* A header specimen is a header, but it must not stick to the viewport
      while the reader scrolls the page. The guide neutralises that here, so
      the specimen markup stays what a consumer copies. */
