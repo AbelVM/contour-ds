@@ -190,6 +190,38 @@
   if (window.customElements?.get("contour-menu")) wcEventDemo();
   else window.addEventListener("contour:ready", wcEventDemo, { once: true });
 
+  /* ---------------------------------------------------------------------
+     Guide chrome: palette sources, component search, mobile nav
+     --------------------------------------------------------------------- */
+
+  // Component search (R28-16): the palette promises "Search components,
+  // sections and actions". ds.js indexes the generic data-command-component
+  // hook; the guide supplies the specimen knowledge — every specimen head
+  // becomes a component entry, named by its head and hinted by its token, so
+  // both "button" and ".c-btn" find it. The marker is added at runtime, so
+  // the static snippets keep showing the consumer-facing markup alone.
+  $$(".ds-spec").forEach((spec) => {
+    const name = $(".ds-spec__name", spec)?.textContent.trim();
+    if (!name || spec.hasAttribute("data-command-component")) return;
+    spec.setAttribute("data-command-component", name);
+    const token = $(".ds-spec__token", spec)?.textContent.trim();
+    if (token) spec.setAttribute("data-command-hint", token);
+  });
+
+  // A specimen's demo nav is not chrome (GC-07): inside main, a
+  // data-command-nav list is a rendered example (the docs recipe), not a
+  // navigation source — the real rail lives outside main. Strip the marker
+  // so buildIndex never indexes the demo's links into Navigate.
+  $$("main [data-command-nav]").forEach((n) => n.removeAttribute("data-command-nav"));
+
+  // Mobile nav (GC-12): the native <details> stays open after a section link
+  // is clicked, leaving the expanded header over the content until re-tapped.
+  // Close it on link click; the anchor's own navigation is untouched.
+  const mobileNav = $("details.ds-header__mobile-nav");
+  mobileNav?.addEventListener("click", (event) => {
+    if (event.target.closest("a[href^='#']")) mobileNav.open = false;
+  });
+
   const disclosures = $$("details.ds-code");
   if (!disclosures.length) return;
 
@@ -251,6 +283,10 @@
   document.addEventListener("click", (event) => {
     const current = openDisclosure();
     if (!current) return;
+    // The command palette floats above the scrim in the top layer; using it
+    // is not an "outside click" on the snippet. Closing here would also yank
+    // focus out of the palette field and onto the snippet's summary.
+    if (event.target.closest("[data-command-palette]")) return;
     const example = current.closest(".ds-example");
     if (example && example.contains(event.target)) return;
     close(current);
