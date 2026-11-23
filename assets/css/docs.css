@@ -592,12 +592,10 @@
     position: static;
   }
 
-  /* Same for the footer: inside a panel it needs an edge of its own, or it
-     melts into the surface behind it. */
-  .ds-panel .c-footer {
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-  }
+  /* The footer specimen shows the shipped flush footer. A guide-only
+     border/radius here (review 28 DC-10) falsified the copied component's
+     box; a radius cannot live on a frame without landing on the component
+     itself, so the edge was removed, not relocated. */
 
   /* The landing bands sit next to each other, so each needs air above it.
      That space belongs to the guide, not to the component: it lives here,
@@ -1569,15 +1567,8 @@
   margin-block-end: 1rem;
 }
 
-/* A legend that opens a panel sits flush: the panel's padding is its edge.
-   Direct children only — a legend inside a map footer keeps its own chrome. */
-.ds-panel > .c-legend:not(.c-legend--inline) {
-  padding: 0;
-}
-
-.c-legend__title:not(:first-child) {
-  margin-block-start: 0.5rem;
-}
+/* Review 28 DC-26/27: removed. The legend keeps its shipped padding and
+   title rhythm inside a panel; zeroing them here falsified the copied box. */
 
 .ds-panel > .c-legend--inline {
   margin-block-start: 1.1rem;
@@ -1587,9 +1578,9 @@
   margin-block-start: var(--space-sm);
 }
 
-.c-kpi__foot .c-time-range {
-  margin-inline-start: auto;
-}
+/* Review 28 DC-30: removed. The time-range keeps the shipped left-aligned
+   flex position; the auto-margin moved it right only in the guide, and the
+   shipped .c-kpi__foot has no guide frame to carry that alignment. */
 
 .c-heatmap + .c-heatmap__legend {
   margin-block-start: var(--space-xs);
@@ -1607,32 +1598,10 @@
   margin-block-start: 1rem;
 }
 
-.ds-stack > .c-feature {
-  padding-block-start: 0.75rem;
-}
-
-.c-drop-zone > .c-draggable {
-  padding: var(--space-sm);
-}
-
-/* Static pane demos (div.c-resizable inside a panel) get guide padding; the
-   web-component demos carry their own. */
-.ds-panel > .c-resizable > .c-resizable__pane {
-  padding: var(--space-sm);
-}
-
-.ds-panel > .c-scroll-area {
-  padding: var(--space-sm);
-}
-
-.c-plate .c-card__title {
-  margin-block: 0.5rem;
-}
-
-.ds-panel--grid .c-card__body,
-.c-tabs .c-card__body {
-  margin-block-start: 0.5rem;
-}
+/* Review 28 DC-32/33/34/35/36/37: removed. The draggable keeps its shipped
+   28px padding, the resizable pane its shipped 12px, the card title/body
+   their shipped margins. The two dead padding rules (feature, scroll-area)
+   are gone too, so a future specimen cannot inherit guide padding silently. */
 
 /* The guide's air between two specimen rows. R26-22 moved the status rows
    from the guide-only ds-row to the shipped c-cluster, so the rhythm follows
@@ -1647,18 +1616,8 @@
   margin-block-start: 1rem;
 }
 
-.ds-panel--grid .c-empty .c-btn {
-  margin-block-start: 0.5rem;
-}
-
-.ds-stack > div > .c-progress {
-  margin-block-start: 0.4rem;
-}
-
-/* A component panel used directly as the specimen gets the guide's air. */
-.ds-spec > .c-panel {
-  padding: var(--space-lg);
-}
+/* Review 28 DC-39/40/41: dead internal overrides removed (empty-state btn,
+   progress, direct panel specimen) — latent falsifications, pop 0 today. */
 
 /* A bounded stage used directly as the specimen (or as the example root). */
 .ds-spec > .ds-stage,
@@ -1666,27 +1625,12 @@
   padding: var(--space-md);
 }
 
-/* Floating components rendered in flow inside a spaced panel's row: the
-   guide's margin reset, so position:static etc. stay inline on the specimen.
-   Scoped to --spaced panels: a dialog centred by margin:auto in a theme-pair
-   demo must keep its centring. */
-.ds-panel--spaced > .ds-row > :is(.c-dialog, .c-tooltip, .c-toast-host, .c-command) {
-  margin: 0;
-}
-
-/* Command fields in the static palette demos (spaced panels); the guide's own
-   header palette and the wc demos keep the component's own. */
-.ds-panel--spaced .c-command__field {
-  padding: 0.5rem;
-}
-
-.c-sheet__head .c-chip {
-  margin-inline-start: auto;
-}
-
-.c-drawer__head .c-btn {
-  margin-inline-start: auto;
-}
+/* Review 28 DC-42/43: dead overrides removed (pop 0). If a future in-flow
+   floating demo needs the margin reset, reintroduce it as a documented
+   neutralisation (the DC-21 family), not a silent spacing rule.
+   DC-44/45: removed. The sheet chip and drawer close button keep the shipped
+   left-aligned flex position — the auto-margin right-alignment was guide
+   framing inside a shipped head with no guide frame to carry it. */
 
 .c-price > .c-btn {
   margin-block-start: auto;
@@ -1700,17 +1644,15 @@
   margin-block-start: var(--space-md);
 }
 
-.c-plate .c-pullquote {
-  margin-block-start: 0.75rem;
-}
+/* Review 28 DC-48: removed — the pullquote keeps its shipped margin inside
+   a plate. */
 
 .ds-panel[data-snippet] > .c-table-wrap {
   margin-block-start: var(--space-sm);
 }
 
-.ds-panel > .c-pager {
-  margin-block-start: 0;
-}
+/* Review 28 DC-50: removed — the pager keeps its shipped 56px top margin;
+   the guide was suppressing it. */
 
 .ds-panel > .ds-install {
   margin-block-start: 1rem;
@@ -1724,17 +1666,16 @@
   padding-block: var(--space-sm);
 }
 
-.c-expandable > p {
-  margin-block-start: var(--space-xs);
-}
-
-/* Static demo elements (div tags) get the guide's padding; the web-component
-   versions of the same blocks carry their own. */
-.ds-example > div.c-row-action {
+/* Review 28 DC-52: dead override removed (pop 0).
+   DC-53/54: the demo air moved OFF the static div specimen and ONTO the
+   generated .ds-example frame around it (never copied into the snippet),
+   so the component box matches a src-only render while the demo keeps its
+   breathing room. The web-component versions carry their own padding. */
+.ds-example:has(> div.c-row-action) {
   padding: var(--space-sm);
 }
 
-.ds-example > div.c-panel {
+.ds-example:has(> div.c-panel) {
   padding: var(--space-md);
 }
 
@@ -1749,29 +1690,17 @@
   margin-block-end: var(--space-2xs);
 }
 
-/* The compact app-shell sidebar (prose content) gets guide padding; the
-   layout-primitives sidebar (container content) is padded by its containers.
-   Interim structural key — a width-variant class belongs on the markup
-   (R26-77 handoff). */
-.c-app .c-sidebar:has(> p) {
-  padding: var(--space-sm);
-}
-
-.c-app .c-container {
-  padding: var(--space-sm);
-}
-
-.c-app .c-app-body > div:not([class]) {
-  padding: var(--space-sm);
-}
+/* Review 28 DC-55/56/57: removed. These padded shipped app-shell boxes
+   (sidebar, container, classless body div) that are themselves inside the
+   copied snippet — there is no guide frame inside the specimen to carry
+   the padding, so the demo now shows the true shipped (unpadded) boxes. */
 
 .c-box > p {
   margin: 0;
 }
 
-.c-app .c-box--border > p + p {
-  margin: 0.25rem 0 0;
-}
+/* Review 28 DC-59: removed — the boxed prose keeps the shipped zero margin
+   between paragraphs (the base reset). */
 
 .c-app .c-app-body > div:not([class]) > p {
   margin: 0;
