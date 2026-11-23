@@ -2804,8 +2804,9 @@ means obvious.
             </div>
 
         <div class="ds-example" data-generated="wrap"><div class="c-tags-input" data-snippet>
-          <span class="c-tag">Route A</span>
-          <input class="c-input" type="text" placeholder="Add tag" aria-label="Add tag" />
+          <span class="c-tag">Route A<button class="c-tags-input__remove" type="button" aria-label="Remove Route A">×</button></span>
+          <input class="c-tags-input__input" type="text" placeholder="Add tag" aria-label="Add tag" />
+          <span class="c-tags-input__live" role="status" aria-live="polite"></span>
         </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
@@ -2819,8 +2820,12 @@ means obvious.
                       </summary>
                       <div class="ds-code__body">
                         <pre class="ds-code__pre"><code id="ds-code-40">&lt;div class="c-tags-input"&gt;
-  &lt;span class="c-tag"&gt;Route A&lt;/span&gt;
-  &lt;input class="c-input" type="text" placeholder="Add tag" aria-label="Add tag" /&gt;
+  &lt;span class="c-tag"&gt;
+    Route A
+    &lt;button class="c-tags-input__remove" type="button" aria-label="Remove Route A"&gt;×&lt;/button&gt;
+  &lt;/span&gt;
+  &lt;input class="c-tags-input__input" type="text" placeholder="Add tag" aria-label="Add tag" /&gt;
+  &lt;span class="c-tags-input__live" role="status" aria-live="polite"&gt;&lt;/span&gt;
 &lt;/div&gt;</code></pre>
                       </div>
                     </details></div>
@@ -2926,7 +2931,9 @@ means obvious.
             </div>
 
         <div class="ds-example" data-generated="wrap"><div class="c-color-picker" data-snippet>
-          <input class="c-input" type="color" value="#3b82f6" aria-label="Colour" />
+          <label class="c-color-picker__label">Route colour
+            <input class="c-color-picker__input" type="color" value="#3b82f6" />
+          </label>
         </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
@@ -2940,7 +2947,10 @@ means obvious.
                       </summary>
                       <div class="ds-code__body">
                         <pre class="ds-code__pre"><code id="ds-code-44">&lt;div class="c-color-picker"&gt;
-  &lt;input class="c-input" type="color" value="#3b82f6" aria-label="Colour" /&gt;
+  &lt;label class="c-color-picker__label"&gt;
+    Route colour
+    &lt;input class="c-color-picker__input" type="color" value="#3b82f6" /&gt;
+  &lt;/label&gt;
 &lt;/div&gt;</code></pre>
                       </div>
                     </details></div>
@@ -2955,7 +2965,10 @@ means obvious.
             </div>
 
         <div class="ds-example" data-generated="wrap"><div class="c-file-upload" data-snippet>
-          <input class="c-input" type="file" aria-label="File" />
+          <label class="c-file-upload__dropzone">
+            Drop a GeoJSON trace here, or click to choose
+            <input class="c-file-upload__input" type="file" accept=".geojson,.json,application/geo+json" aria-label="Trace file" />
+          </label>
         </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
@@ -2969,7 +2982,10 @@ means obvious.
                       </summary>
                       <div class="ds-code__body">
                         <pre class="ds-code__pre"><code id="ds-code-45">&lt;div class="c-file-upload"&gt;
-  &lt;input class="c-input" type="file" aria-label="File" /&gt;
+  &lt;label class="c-file-upload__dropzone"&gt;
+    Drop a GeoJSON trace here, or click to choose
+    &lt;input class="c-file-upload__input" type="file" accept=".geojson,.json,application/geo+json" aria-label="Trace file" /&gt;
+  &lt;/label&gt;
 &lt;/div&gt;</code></pre>
                       </div>
                     </details></div>
@@ -3037,10 +3053,12 @@ means obvious.
               <span class="ds-spec__token">.c-rating</span>
             </div>
 
-        <div class="ds-example" data-generated="wrap"><div class="c-rating" data-snippet>
-          <span class="c-rating__star">★</span>
-          <span class="c-rating__star">★</span>
-          <span class="c-rating__star">★</span>
+        <div class="ds-example" data-generated="wrap"><div class="c-rating" role="radiogroup" aria-label="Route quality" data-snippet>
+          <button class="c-rating__star" type="button" role="radio" aria-checked="false" tabindex="-1"><span class="c-rating__swatch c-rating__swatch--filled" aria-hidden="true"></span></button>
+          <button class="c-rating__star" type="button" role="radio" aria-checked="false" tabindex="-1"><span class="c-rating__swatch c-rating__swatch--filled" aria-hidden="true"></span></button>
+          <button class="c-rating__star" type="button" role="radio" aria-checked="true" tabindex="0"><span class="c-rating__swatch c-rating__swatch--filled" aria-hidden="true"></span></button>
+          <button class="c-rating__star" type="button" role="radio" aria-checked="false" tabindex="-1"><span class="c-rating__swatch" aria-hidden="true"></span></button>
+          <button class="c-rating__star" type="button" role="radio" aria-checked="false" tabindex="-1"><span class="c-rating__swatch" aria-hidden="true"></span></button>
         </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
@@ -3053,10 +3071,22 @@ means obvious.
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-47">&lt;div class="c-rating"&gt;
-  &lt;span class="c-rating__star"&gt;★&lt;/span&gt;
-  &lt;span class="c-rating__star"&gt;★&lt;/span&gt;
-  &lt;span class="c-rating__star"&gt;★&lt;/span&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-47">&lt;div class="c-rating" role="radiogroup" aria-label="Route quality"&gt;
+  &lt;button class="c-rating__star" type="button" role="radio" aria-checked="false" tabindex="-1"&gt;
+    &lt;span class="c-rating__swatch c-rating__swatch--filled" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;button class="c-rating__star" type="button" role="radio" aria-checked="false" tabindex="-1"&gt;
+    &lt;span class="c-rating__swatch c-rating__swatch--filled" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;button class="c-rating__star" type="button" role="radio" aria-checked="true" tabindex="0"&gt;
+    &lt;span class="c-rating__swatch c-rating__swatch--filled" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;button class="c-rating__star" type="button" role="radio" aria-checked="false" tabindex="-1"&gt;
+    &lt;span class="c-rating__swatch" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;button class="c-rating__star" type="button" role="radio" aria-checked="false" tabindex="-1"&gt;
+    &lt;span class="c-rating__swatch" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;/button&gt;
 &lt;/div&gt;</code></pre>
                       </div>
                     </details></div>
@@ -3070,10 +3100,16 @@ means obvious.
               <span class="ds-spec__token">.c-stepper</span>
             </div>
 
-        <div class="ds-example" data-generated="wrap"><div class="c-stepper" data-snippet>
-          <button class="c-btn" type="button">−</button>
-          <span>1</span>
-          <button class="c-btn" type="button">+</button>
+        <div class="ds-example" data-generated="wrap"><div class="c-stepper" role="group" aria-label="Route setup" data-snippet>
+          <ol class="c-stepper__list">
+            <li class="c-stepper__step is-done" tabindex="-1">Origin</li>
+            <li class="c-stepper__step is-current" aria-current="step" tabindex="0">Profile</li>
+            <li class="c-stepper__step" tabindex="-1">Review</li>
+          </ol>
+          <div class="c-stepper__nav c-btn-group">
+            <button class="c-btn c-btn--sm c-stepper__prev" type="button">Back</button>
+            <button class="c-btn c-btn--sm c-btn--primary c-stepper__next" type="button">Next</button>
+          </div>
         </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
@@ -3086,10 +3122,16 @@ means obvious.
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-48">&lt;div class="c-stepper"&gt;
-  &lt;button class="c-btn" type="button"&gt;−&lt;/button&gt;
-  &lt;span&gt;1&lt;/span&gt;
-  &lt;button class="c-btn" type="button"&gt;+&lt;/button&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-48">&lt;div class="c-stepper" role="group" aria-label="Route setup"&gt;
+  &lt;ol class="c-stepper__list"&gt;
+    &lt;li class="c-stepper__step is-done" tabindex="-1"&gt;Origin&lt;/li&gt;
+    &lt;li class="c-stepper__step is-current" aria-current="step" tabindex="0"&gt;Profile&lt;/li&gt;
+    &lt;li class="c-stepper__step" tabindex="-1"&gt;Review&lt;/li&gt;
+  &lt;/ol&gt;
+  &lt;div class="c-stepper__nav c-btn-group"&gt;
+    &lt;button class="c-btn c-btn--sm c-stepper__prev" type="button"&gt;Back&lt;/button&gt;
+    &lt;button class="c-btn c-btn--sm c-btn--primary c-stepper__next" type="button"&gt;Next&lt;/button&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</code></pre>
                       </div>
                     </details></div>
