@@ -74,6 +74,11 @@ Anything that matches is either a leak or a false positive you must justify.
 | `npm run storybook` | Dev-only Storybook workshop (Web Components + Vite); not a consumer deliverable |
 | `npm run build:storybook` | Builds the static Storybook site into `storybook/` (committed, so a checkout has a browsable site without a build) |
 | `node tools/check-storybook-stale.mjs` | Fails when the committed `storybook/` is behind `src/`. `storybook/` is committed so GitHub Pages can serve it with no build step, which makes it a derived artifact with nothing between a source edit and a deploy — so the gate re-hashes every source the build manifest names and fails if one is newer, missing, or uncovered. It does not rebuild: a gate that fixed what it measures would pass on a tree nobody reviewed |
+| `node tools/gen-guide.mjs` | `extract` splits `index.html` into `guide/contents.json` + `guide/sections/<id>.html` + `guide/shell/*`; `generate` assembles a complete static `index.html` from them; `prove` extracts, regenerates and compares canonically. The manifest owns every section's chrome, the rail, the mobile nav and the footer; band rhythm and sub-group letters are computed from position. It refuses a fragment whose tags do not balance or that contains a section or a stray head |
+| `node tools/check-guide-fresh.mjs` | Fails when `index.html` is not what the fragments produce, or a fragment on disk is absent from the manifest. Re-derives and compares canonically (tag, sorted attributes, collapsed text; node count must match). It does not write `index.html` |
+| `node tools/audit/guide-coherence.mjs` | The guide's structural contract: one section-head pattern, one frame vocabulary, one numbering, no duplicate specimen, no class without a rule, no dead `ds-*` rule, and no stylesheet rule keyed to a section id, an inline-style attribute or a child position. Every arm asserts the population it scanned |
+| `node tools/audit/guide-hydration.mjs` | The lazy-hydration contract: JS-off renders every section; deferral is real on load; a full scroll hydrates every instance; a deep link arrives hydrated; the registry never names a pending definition |
+| `node tools/check-attr-tables.mjs` | Fails when §22's attribute table drifts from a fresh derivation of `src/css` — caption count, block population and every block's cells. Shares one derivation with `gen-attr-tables.mjs` |
 | `npm run test:storybook` | Runs Storybook interaction/a11y tests via Vitest + Playwright |
 | `node tools/check-storybook-coverage.mjs` | Storybook coverage report; fails on zero discovered stories |
 | `node tools/gen-llms.mjs` | Regenerates `llms-full.txt` and `.well-known/llms.txt` from `dist/docs/` and `llms.txt`. Not a gate yet: the build does not emit those files and no lane runs this, so the copies it should keep current can drift; wiring it into the build is the open item |
@@ -377,6 +382,14 @@ a component's `render()`.
 
 ## Working on the style guide
 
+- **`index.html` is generated. Edit `guide/`, not the artifact.** The source of
+  truth is `guide/contents.json` (which owns every section's chrome, the rail, the
+  mobile nav and the footer) plus `guide/sections/<id>.html` (body only) and
+  `guide/shell/*`. After editing a fragment run `node tools/snippets.mjs`, then
+  `node tools/gen-guide.mjs generate guide index.html`, then
+  `node tools/check-guide-fresh.mjs`. A hand-edit to `index.html` that the
+  fragments do not reproduce fails that gate. Band rhythm and sub-group letters
+  are computed from position, so do not author them.
 - The guide is the specification. A component that is not shown is not
   documented.
 - §23 (Web components) documents the two layers, their reactivity (snapshot →
@@ -440,6 +453,9 @@ node tools/stamp.mjs --check   # published numbers match src/
 node tools/check-claims.mjs    # every published sentence names the gate that owns it
 node tools/check-storybook-stale.mjs # the committed storybook/ is not behind src/ (Pages serves it)
 node tools/execute-docs.mjs    # every snippet the guide publishes is mounted and validated
+node tools/check-guide-fresh.mjs # index.html is exactly what guide/ produces
+node tools/audit/guide-coherence.mjs # one head, one frame vocabulary, one numbering, no duplicate, no rule-less class
+node tools/check-attr-tables.mjs # §22's attribute table matches a fresh derivation of src/css
 node tools/doctor.mjs          # one sweep of the node gates above; reports what it skipped
 ```
 
@@ -454,6 +470,7 @@ node tools/audit/chart-names.mjs        # does every chart name what it plots, a
 node tools/audit/wc-contract.mjs        # web components: load, define, scaffold, render, re-render, leak, shadow, table wrap
 node tools/audit/check-reflow.mjs       # the reflow contract at the widths it names, both themes, JS off
 node tools/audit/guide-contract.mjs     # guide structure: frame ancestry, band extent, specimen paint, snippet hygiene
+node tools/audit/guide-hydration.mjs    # lazy hydration: JS-off complete, deferral real, scroll hydrates all, deep link arrives hydrated
 ```
 
 `dtcg-contract.mjs` belongs to the same `contract` lane because that is the lane
