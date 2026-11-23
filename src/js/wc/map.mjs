@@ -1,4 +1,4 @@
-import { ContourBase, define, onDispose, formatValue, navKey, isRtl , safeColor, warnBadJson, labelText } from './core.mjs';
+import { ContourBase, define, onDispose, formatValue, navKey, isRtl , safeColor, warnBadJson, labelText, mercatorResolution } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 import { compassNeedle, scaleBarTicks } from './svg.mjs';
 
