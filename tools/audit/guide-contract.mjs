@@ -14,8 +14,11 @@
 //      it and <body> clips horizontally (body overflow-x is REPORTED, not
 //      trusted: a mask is not reflow — check-reflow owns that contract)
 //   C  no web component paints zero size with visible display outside a
-//      closed overlay; every "Web component counterpart" panel holds at
-//      least one element. Intentional non-painters are ledgered below.
+//      closed overlay (intentional non-painters are ledgered below); and the
+//      counterpart shape (R26-36): each section's web-component demos live in
+//      ONE named "Web components" sub-group of named `.ds-spec`s whose tokens
+//      are real registered tags present in the published snippet, and no
+//      generic "Web component counterpart" panel remains.
 //   D  specimen markup carries no inline margin/padding (guide spacing
 //      belongs to assets/css/docs.css — AGENTS.md rule 7; it leaks into
 //      the published snippets otherwise)
@@ -95,9 +98,42 @@ const measure = () => page.evaluate(({ INTENTIONAL, OVERLAYS }) => {
     return true;
   }).map(e => ({ tag: e.tagName.toLowerCase(), sec: e.closest("section")?.id || null, panel: (e.closest(".ds-panel")?.querySelector("h3")?.textContent || "").trim().slice(0, 44) }));
   out.undefined = wc.filter(e => !customElements.get(e.tagName.toLowerCase())).map(e => e.tagName.toLowerCase());
-  const cpPanels = [...document.querySelectorAll(".ds-panel")].filter(p => /counterpart/i.test(p.querySelector("h3")?.textContent || ""));
-  out.cpPanels = cpPanels.length;
-  out.emptyCpPanels = cpPanels.filter(p => !p.querySelector("*")).length;
+  // Counterpart shape (R26-36). The guide moved from generic "Web component
+  // counterpart" panels to ONE named "Web components" sub-group per section:
+  // a `div.c-section-head--sub` whose h3 is "Web components", followed by named
+  // `.ds-spec` specimens whose token is the real `contour-*` tag. Measure both
+  // the new shape (so it can be held well-formed) and the old shape (so it can
+  // be held gone). A group's specimens are the `.ds-spec` siblings that follow
+  // its head, up to the next head or section end.
+  out.counterparts = [...document.querySelectorAll("main section[id]")].map(s => {
+    const heads = [...s.querySelectorAll(".c-section-head--sub")].filter(h => (h.querySelector("h3")?.textContent || "").trim() === "Web components");
+    const generic = [...s.querySelectorAll(".ds-panel, .ds-panel-sub")].filter(p => {
+      const h = [...p.children].find(c => c.tagName === "H3");
+      return /counterpart/i.test(h?.textContent || "");
+    }).length;
+    const groups = heads.map(h => {
+      const specs = [];
+      for (let el = h.nextElementSibling; el && el.classList.contains("ds-spec"); el = el.nextElementSibling) {
+        const name = (el.querySelector(".ds-spec__name")?.textContent || "").trim();
+        const token = (el.querySelector(".ds-spec__token")?.textContent || "").trim();
+        const isTag = /^contour-[a-z0-9-]+$/.test(token);
+        // Presence is read from the PUBLISHED snippet, not the live DOM: some
+        // elements relocate themselves on connect (contour-toast moves into the
+        // toast host), so the enhanced host is no longer a child of the specimen
+        // even though the example genuinely shows that tag. The snippet is the
+        // markup a reader copies, and the durable token↔example contract.
+        const snippet = el.querySelector(".ds-code__pre code")?.textContent || "";
+        specs.push({
+          name, token,
+          named: name.length > 0,
+          registered: isTag && !!customElements.get(token),
+          present: isTag && snippet.includes("<" + token),
+        });
+      }
+      return { label: (h.querySelector(".label")?.textContent || "").trim(), specs };
+    });
+    return { id: s.id, groups, generic };
+  });
   const inSpecimen = e => e.closest("[data-snippet], .ds-spec, .ds-panel");
   out.inlineSpacing = all.filter(e => /margin|padding/.test(e.getAttribute("style") || "") && inSpecimen(e)).map(e => ({ tag: e.tagName.toLowerCase(), cls: String(e.className).slice(0, 40), style: (e.getAttribute("style") || "").slice(0, 80), sec: e.closest("section")?.id || null }));
   const nested = sel => all.filter(e => e.matches(sel) && e.parentElement && e.parentElement.closest(sel)).length;
@@ -126,16 +162,41 @@ for (const [theme, m] of [["light", light], ["dark", dark]]) {
   arm(`C/${theme}`, m.wcTotal > 0, "no web components found");
   arm(`C/${theme}`, m.undefined.length === 0, `undefined tags: ${m.undefined.join(", ")}`);
   arm(`C/${theme}`, m.zeroSize.length === 0, `${m.zeroSize.length} zero-size visible component(s): ${JSON.stringify(m.zeroSize.slice(0, 12))}`);
-  arm(`C/${theme}`, m.cpPanels > 0, "no counterpart panels found");
-  arm(`C/${theme}`, m.emptyCpPanels === 0, `${m.emptyCpPanels} empty counterpart panel(s)`);
 }
+
+// C — counterpart shape (R26-36). Theme-independent, so asserted once on the
+// light sweep. Self-discipline: the arm asserts the population it scanned —
+// sections, named groups and group specimens — and fails on an empty sweep, so
+// a rename that hides the new shape cannot read as a pass.
+const cp = light.counterparts;
+const allGroups = cp.flatMap(s => s.groups);
+const groupSpecs = allGroups.flatMap(g => g.specs);
+arm("C/population", cp.length > 0, "no sections scanned — the gate cannot see the guide");
+arm("C/population", allGroups.length > 0, "no named 'Web components' sub-group found — the new counterpart shape is absent");
+arm("C/population", groupSpecs.length > 0, "the named groups hold no specimens — nothing was measured");
+// One group per section: a section may not split its demos across two heads.
+for (const s of cp) {
+  arm("C/one-group", s.groups.length <= 1, `section #${s.id} has ${s.groups.length} 'Web components' groups (expected at most one)`);
+}
+// The old generic shape must be gone. A section still carrying a generic
+// "counterpart" panel has not been migrated to a named group (R26-35).
+const genericSections = cp.filter(s => s.generic > 0);
+arm("C/no-generic", genericSections.length === 0, `${genericSections.reduce((n, s) => n + s.generic, 0)} generic 'counterpart' panel(s) remain in ${genericSections.map(s => `#${s.id}(${s.generic})`).join(", ")} — migrate to a named 'Web components' group (R26-35)`);
+// Every group specimen is named, and its token is a registered tag that the
+// published snippet actually contains.
+const unnamed = groupSpecs.filter(x => !x.named);
+const unreg = groupSpecs.filter(x => !x.registered);
+const absent = groupSpecs.filter(x => !x.present);
+arm("C/named", unnamed.length === 0, `${unnamed.length} group specimen(s) with no name: ${JSON.stringify(unnamed.slice(0, 8))}`);
+arm("C/registered", unreg.length === 0, `${unreg.length} group specimen token(s) not a registered contour tag: ${JSON.stringify(unreg.slice(0, 8))}`);
+arm("C/present", absent.length === 0, `${absent.length} group specimen(s) whose token is absent from the published snippet: ${JSON.stringify(absent.slice(0, 8))}`);
 arm("D", light.inlineSpacing.length === 0, `${light.inlineSpacing.length} in-specimen inline margin/padding declaration(s), e.g. ${JSON.stringify(light.inlineSpacing.slice(0, 5))}`);
 arm("E", light.nesting.example === 0 && light.nesting.spec === 0 && light.nesting.panel === 0, `nested frames: ${JSON.stringify(light.nesting)}`);
 arm("pageerrors", pageErrors.length === 0, pageErrors.slice(0, 5).join(" | "));
 
 const report = {
   gate: "guide-contract",
-  compared: { sections: light.sections.length, bands: light.bands.length, wc: light.wcTotal, cpPanels: light.cpPanels, themes: 2 },
+  compared: { sections: light.sections.length, bands: light.bands.length, wc: light.wcTotal, groups: allGroups.length, groupSpecs: groupSpecs.length, genericPanels: cp.reduce((n, s) => n + s.generic, 0), themes: 2 },
   bodyOverflowX: light.bodyOverflowX,
   nesting: light.nesting,
   inlineSpacing: light.inlineSpacing.length,
@@ -144,7 +205,7 @@ const report = {
 };
 await mkdir(join(ROOT, "tmp/audit"), { recursive: true });
 await writeFile(join(ROOT, "tmp/audit/guide-contract.json"), JSON.stringify(report, null, 1));
-console.log(`guide-contract: ${report.compared.sections} sections, ${report.compared.bands} bands, ${report.compared.wc} wc instances, ${report.compared.cpPanels} counterpart panels × 2 themes`);
+console.log(`guide-contract: ${report.compared.sections} sections, ${report.compared.bands} bands, ${report.compared.wc} wc instances, ${report.compared.groups} named groups / ${report.compared.groupSpecs} group specimens, ${report.compared.genericPanels} generic counterpart panels × 2 themes`);
 console.log(`  body overflow-x: ${report.bodyOverflowX} (reported, not trusted — check-reflow owns the mask contract)`);
 console.log(`  nesting: ${JSON.stringify(report.nesting)}; inline spacing in specimens: ${report.inlineSpacing}; zero-size: ${JSON.stringify(report.zeroSize)}`);
 if (failures.length) {

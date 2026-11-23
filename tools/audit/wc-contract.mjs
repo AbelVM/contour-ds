@@ -2148,7 +2148,7 @@ try {
   // ---- 20. streaming chart, legend selector, time-slider, resizable (BY-27/40/41) ----
   //
   // Four components, one pass — the rows share the event vocabulary and the
-  // §23 table, so they land together. Every claim is measured on the shipped
+  // §22 table, so they land together. Every claim is measured on the shipped
   // bundle: the streaming chart must tick on its cadence and stop on pause,
   // a selectable legend must render buttons and toggle aria-pressed with an
   // event, the time-slider must advance the track while playing and announce

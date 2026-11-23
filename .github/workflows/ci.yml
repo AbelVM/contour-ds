@@ -157,6 +157,15 @@ jobs:
       - name: Check the component contract resolves against src/css
         run: node tools/check-components.mjs
 
+      # §22's attribute & property reference table is generated, but the
+      # generator used to run in no lane, so the table drifted (211 blocks
+      # against a fresh derivation of 226) while every other gate stayed green.
+      # This re-derives the rows from src/css and holds the published table
+      # current — caption count, block population, and each block's cells. It
+      # reports drift; regenerating the table is the editor's job (R26-34).
+      - name: Check the §22 attribute table is current against src/css
+        run: node tools/check-attr-tables.mjs
+
       # The docs package is generated from index.html, so it can be hand-edited,
       # stale or invented. This gate reads dist/docs/ and re-derives every shipped
       # byte from the current guide: a sentence the guide never says, a block the

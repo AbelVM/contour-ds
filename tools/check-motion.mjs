@@ -24,7 +24,7 @@
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { inventory } from "./lib/inventory.mjs";
+import { inventory, blocks } from "./lib/inventory.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 const read = (...p) => readFileSync(join(ROOT, ...p), "utf8");
@@ -103,6 +103,55 @@ function parseDuration(value) {
   return m[2] === "ms" ? Number(m[1]) / 1000 : Number(m[1]);
 }
 
+// -- The guide's own stylesheet (R26-63) -----------------------------------
+// check-motion used to inventory src/css only, so the guide's own infinite
+// motion — the hero sonar (5.5s), the chart-paper drift (120s), the easing dots
+// (2.4s) in assets/css/docs.css — was invisible to the contract, and the §05
+// toggle (scoped to a demo region) paused none of it. The guide is a shipped
+// page too: its infinite motion needs a reader-reachable pause exactly as the
+// system's does. So the same contract is held over docs.css here.
+//
+// Two differences from the src/css loop above, both deliberate:
+//   * the >5s-cycle error is NOT applied. Guide chrome legitimately runs long
+//     cycles (a 120s drift); 2.2.2 asks that the motion be PAUSABLE, not that
+//     its cycle be short. The src/css micro-loop ratchet stays as it was.
+//   * pausability is proven by the page-wide producer: the pause mechanism is
+//     the `[data-motion="paused"] *` descendant rule (asserted above), and the
+//     toggle must put the attribute on the document ROOT so it reaches chrome
+//     that lives outside any demo scope. A toggle confined to data-motion-scope
+//     would satisfy the mechanism check yet pause none of these.
+const docsCssPath = "assets/css/docs.css";
+const docsCss = read(docsCssPath);
+const docsInfinite = [];
+for (const b of blocks(docsCss)) {
+  for (const stmt of b.body.split(";")) {
+    const decl = stmt.trim();
+    if (/^animation\s*:/.test(decl) && /\binfinite\b/.test(decl)) {
+      docsInfinite.push({
+        selector: b.selector,
+        decl,
+        duration: (decl.match(/var\(--dur-[a-z-]+\)|\b\d+(\.\d+)?m?s\b/) || [""])[0],
+      });
+    }
+  }
+}
+if (!docsInfinite.length) {
+  errors.push(`${docsCssPath}: no infinite animation found — the guide-stylesheet sweep measured nothing (a rename or move out of the parser's reach must not read as a pass)`);
+}
+for (const a of docsInfinite) {
+  if (parseDuration(a.duration) === null) {
+    errors.push(`${a.selector} (${docsCssPath}): infinite animation with no readable duration — cannot judge 2.2.2`);
+  }
+}
+// The producer must be page-wide. Slice the motion-toggle producer and require
+// the document root as an unconditional target (`[document.documentElement…`),
+// which a scope-confined toggle (`… || document.documentElement`) never writes.
+const motionProducer = js.slice(js.indexOf('[data-motion-toggle]'));
+const pageWide = /\[\s*document\.documentElement/.test(motionProducer.slice(0, 1200));
+if (!pageWide) {
+  errors.push("src/js/ds.js [data-motion-toggle] does not target the document root unconditionally — the guide's own infinite motion outside any demo scope stays unpausable");
+}
+
 // README also publishes the calm half of the contract: "prefers-reduced-motion:
 // reduce collapses every transition". That sentence needs an owner too, or this
 // gate enforces the pause while the collapse is unenforced.
@@ -159,6 +208,6 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(
-  `check-motion: OK — ${infinite.length} infinite animation(s) matched, all pausable by [data-motion]; ` +
+  `check-motion: OK — ${infinite.length} system + ${docsInfinite.length} guide infinite animation(s) matched, all pausable by a page-wide [data-motion]; ` +
     `control shipped on ${withControl.join(", ")}.`,
 );

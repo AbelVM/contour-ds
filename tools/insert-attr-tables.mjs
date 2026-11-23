@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Inserts the generated attribute reference tables into index.html
- * before the closing </section> of §23 (webcomponents).
+ * before the closing </section> of §22 (webcomponents).
  * Handles both first-time insertion and replacement of existing tables.
  */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -22,7 +22,7 @@ if (overlayIndex === -1) {
   process.exit(1);
 }
 
-// Find the </section> that closes §23, after the overlay marker
+// Find the </section> that closes §22, after the overlay marker
 const rest = index.slice(overlayIndex + overlayMarker.length);
 const sectionCloseMatch = rest.match(/<\/section>/);
 if (!sectionCloseMatch) {

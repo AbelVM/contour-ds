@@ -105,7 +105,7 @@ if (!eventsBlock) {
     fail(`manifest names nothing references: ${dead.slice(0, 10).join(", ")} — the vocabulary drifted from the layer that claims to own it`);
 }
 
-// 9. §23 event table must agree with CONTOUR_EVENTS (BY3-I5)
+// 9. §22 event table must agree with CONTOUR_EVENTS (BY3-I5)
 const indexHtmlPath = join(ROOT, "index.html");
 if (existsSync(indexHtmlPath) && eventsBlock) {
   const html = readFileSync(indexHtmlPath, "utf-8");
@@ -114,9 +114,9 @@ if (existsSync(indexHtmlPath) && eventsBlock) {
   const missingInTable = [...manifestKeys].filter((n) => !tableKeys.has(n)).sort();
   const extraInTable = [...tableKeys].filter((n) => !manifestKeys.has(n)).sort();
   if (missingInTable.length)
-    fail(`§23 event table is missing manifest entries: ${missingInTable.slice(0, 10).join(", ")} — add the rows or remove them from CONTOUR_EVENTS`);
+    fail(`§22 event table is missing manifest entries: ${missingInTable.slice(0, 10).join(", ")} — add the rows or remove them from CONTOUR_EVENTS`);
   if (extraInTable.length)
-    fail(`§23 event table names events not in the manifest: ${extraInTable.slice(0, 10).join(", ")} — add them to CONTOUR_EVENTS or remove the rows`);
+    fail(`§22 event table names events not in the manifest: ${extraInTable.slice(0, 10).join(", ")} — add them to CONTOUR_EVENTS or remove the rows`);
   // The payload column is documentation too: a handler typed from the guide
   // must see the same keys the manifest declares. Compare the `<code>key</code>`
   // list in each row's second cell against the manifest payload for that event.
@@ -138,7 +138,7 @@ if (existsSync(indexHtmlPath) && eventsBlock) {
       payloadDrift.push(`${name}: table [${cellKeys.join(", ")}] vs manifest [${decl.join(", ")}]${missing.length ? ` missing=${missing.join(",")}` : ""}${extra.length ? ` extra=${extra.join(",")}` : ""}`);
   }
   if (payloadDrift.length)
-    fail(`§23 event table payload column disagrees with CONTOUR_EVENTS (${payloadDrift.length}):\n    ${payloadDrift.slice(0, 12).join("\n    ")}${payloadDrift.length > 12 ? `\n    … ${payloadDrift.length - 12} more` : ""}`);
+    fail(`§22 event table payload column disagrees with CONTOUR_EVENTS (${payloadDrift.length}):\n    ${payloadDrift.slice(0, 12).join("\n    ")}${payloadDrift.length > 12 ? `\n    … ${payloadDrift.length - 12} more` : ""}`);
 }
 
 // 9b. payload-shape gate (R18-54): the manifest declares the detail keys each
