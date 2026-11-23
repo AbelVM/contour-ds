@@ -32,6 +32,9 @@
  * refused so the DOM measured is the authored markup, not the guide's own
  * re-tokenisation of it. A final pass repeats the layout check with JavaScript
  * off, so "nothing is hidden behind JavaScript" is measured, not assumed.
+ * The maplibre CDN (unpkg) is refused alongside highlight.js for the same
+ * reason: the reflow contract is about the authored markup and ds.css, and a
+ * gate that waits on a third-party runtime is a gate that fails offline.
  *
  * Every run prints what it compared. A sweep that compared nothing is a failure.
  *
@@ -42,7 +45,10 @@ import { spawn } from "node:child_process";
 
 const ROOT = new URL("../..", import.meta.url).pathname.replace(/\/$/, "");
 const PORT = Number(process.env.CONTOUR_PORT || 8912);
-const PAGES = ["index.html", "templates/landing.html", "templates/documentation.html", "templates/dashboard.html"];
+// Every shipped template is in the contract, not just the three showcase
+// pages: map.html and smoke.html were outside this list and map.html carried
+// a 40px overflow at 320px that no gate measured (R28-24).
+const PAGES = ["index.html", "templates/landing.html", "templates/documentation.html", "templates/dashboard.html", "templates/map.html", "templates/smoke.html"];
 const THEMES = ["light", "dark"];
 // `contract: true` is what AGENTS.md/README promise, so a breach is a failure.
 // 320px is the WCAG 1.4.10 reflow floor that DESIGN.md:22 ("2.2 AA") also binds
@@ -154,7 +160,7 @@ try {
   for (const page_path of PAGES) {
     for (const view of VIEWS) {
       const ctx = await browser.newContext({ viewport: { width: view.width, height: 844 }, hasTouch: true });
-      await ctx.route(/jsdelivr/, (r) => r.abort());
+      await ctx.route(/jsdelivr|unpkg/, (r) => r.abort());
       const page = await ctx.newPage();
       for (const theme of THEMES) {
         await page.goto(`http://127.0.0.1:${PORT}/${page_path}`, { waitUntil: "load", timeout: 60000 });
@@ -203,6 +209,8 @@ try {
   }
 
   const ctxNoJs = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
+  // map.html's maplibre stylesheet is a <link>, so it loads with JS off too.
+  await ctxNoJs.route(/jsdelivr|unpkg/, (r) => r.abort());
   const pNo = await ctxNoJs.newPage();
   for (const page_path of PAGES) {
     await pNo.goto(`http://127.0.0.1:${PORT}/${page_path}`, { waitUntil: "load", timeout: 60000 }).catch(() => {});
