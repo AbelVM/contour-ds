@@ -460,7 +460,7 @@
       <a href="#apireference">API reference</a>
       <a href="#mapengine">Map engine</a>
       <a href="#componentindex">Component index</a>
-    </nav>
+        </nav>
 
     <!-- ===================== LAYOUT ===================== -->
     <div class="container ds-layout">
@@ -489,7 +489,7 @@
           <a href="#affordances"><span class="ds-rail__num">18</span> Affordances</a>
           <a href="#recipes"><span class="ds-rail__num">19</span> Recipes</a>
           <a href="#playground"><span class="ds-rail__num">20</span> Playground</a>
-                    <a href="#theming"><span class="ds-rail__num">21</span> Theming</a>
+          <a href="#theming"><span class="ds-rail__num">21</span> Theming</a>
           <a href="#webcomponents"><span class="ds-rail__num">22</span> Web components</a>
           <a href="#mapengine"><span class="ds-rail__num">23</span> Map engine</a>
           <a href="#install"><span class="ds-rail__num">24</span> Install</a>
@@ -499,8 +499,10 @@
       </aside>
 
       <main id="main">
-                        <!-- ===================== 00 · HERO ===================== -->
+                                        <!-- ===================== 00 · HERO ===================== -->
         <section class="ds-hero chart-paper" id="overview">
+
+
 
 
           <div class="ds-hero__grid">
@@ -574,7 +576,7 @@
               </div>
             </div>
           </div>
-                        </section>
+                                        </section>
 
         <!-- ===================== 01 · PRINCIPLES ===================== -->
         <section class="section" id="principles">
@@ -769,7 +771,7 @@ means obvious.
             <a class="c-btn c-btn--sm" href="#install">Install</a>
             <a class="c-btn c-btn--ghost c-btn--sm" href="templates/dashboard.html">Dashboard template</a>
           </div>
-                        </section>
+                                        </section>
 
         <div class="ridgeline" aria-hidden="true">
           <svg viewbox="0 0 1200 56" preserveaspectratio="none" aria-hidden="true">
@@ -778,7 +780,7 @@ means obvious.
           </svg>
         </div>
 
-                        <!-- ===================== 02 · COLOUR ===================== -->
+                                        <!-- ===================== 02 · COLOUR ===================== -->
         <section class="section section--sunken" id="colour">
           <div class="c-section-head">
             <div class="c-icon-badge c-icon-badge--data">
@@ -1259,7 +1261,7 @@ means obvious.
                         <pre class="ds-code__pre"><code id="ds-code-13">&lt;span class="c-swatch" style="background: var(--color-primary)"&gt;&lt;/span&gt;</code></pre>
                       </div>
                     </details></div></div>
-                </section>
+                                </section>
 
         <!-- ===================== 03 · TYPOGRAPHY ===================== -->
         <section class="section" id="type">
@@ -1467,7 +1469,7 @@ means obvious.
 
 
           </div>
-                        </section>
+                                        </section>
 
         <!-- ===================== 04 · SPACE & SHAPE ===================== -->
         <section class="section section--sunken" id="space">
@@ -1743,7 +1745,7 @@ means obvious.
 
 
           </div>
-                        </section>
+                                        </section>
 
         <!-- ===================== 05 · MOTION ===================== -->
         <section class="section" id="motion">
@@ -2016,7 +2018,7 @@ means obvious.
           </div>
 
 
-                        </section>
+                                        </section>
 
         <!-- ===================== 06 · ACTIONS ===================== -->
         <section class="section section--sunken" id="actions">
@@ -2356,7 +2358,7 @@ means obvious.
 
 
           </div>
-                        </section>
+                                        </section>
 
         <!-- ===================== 07 · FORMS ===================== -->
         <section class="section" id="forms">
@@ -3543,7 +3545,7 @@ means obvious.
 
 
           </div>
-                        </section>
+                                        </section>
 
         <!-- ===================== 08 · STATUS & LABELS ===================== -->
         <section class="section section--sunken" id="status">
@@ -3945,7 +3947,7 @@ means obvious.
                     </details></div>
           </div>
 
-                        </section>
+                                        </section>
 
         <!-- ===================== 09 · SURFACES ===================== -->
         <section class="section" id="surfaces">
@@ -4311,7 +4313,7 @@ means obvious.
 
 
           </div>
-                        </section>
+                                        </section>
 
         <!-- ===================== 10 · NAVIGATION ===================== -->
         <section class="section section--sunken" id="navigation">
@@ -5146,7 +5148,7 @@ means obvious.
 
 
           </div>
-                        </section>
+                                        </section>
 
         <!-- ===================== 11 · FEEDBACK ===================== -->
         <section class="section" id="feedback">
@@ -5789,7 +5791,7 @@ means obvious.
 
 
           </div>
-                        </section>
+                                        </section>
 
         <!-- ===================== 12 · OVERLAYS ===================== -->
         <section class="section section--sunken" id="overlays">
@@ -6642,7 +6644,7 @@ means obvious.
 
 
           </div>
-                        </section>
+                                        </section>
 
         <!-- ===================== 13 · DATA ===================== -->
         <section class="section" id="data">
@@ -8914,7 +8916,7 @@ means obvious.
 
 
           </div>
-                        </section>
+                                        </section>
 
         <!-- ===================== 14 · FIELD ===================== -->
         <section class="section section--sunken" id="field">
@@ -9791,7 +9793,18 @@ means obvious.
                    </button>
                    <input class="c-layer-panel__toggle" type="checkbox" checked aria-label="Toggle layer" />
                    <span class="c-layer-panel__name">Roads</span>
+                   <span class="c-layer-panel__caption">12,480 line features</span>
                    <input class="c-layer-panel__opacity" type="range" min="0" max="100" value="80" aria-label="Layer opacity" />
+                   <button class="c-layer-panel__rename" type="button" aria-label="Rename Roads">Rename</button>
+                   <button class="c-layer-panel__duplicate" type="button" aria-label="Duplicate Roads">Duplicate</button>
+                   <button class="c-layer-panel__zoom" type="button" aria-label="Zoom to Roads">Zoom</button>
+                   <button class="c-layer-panel__remove" type="button" aria-label="Remove Roads">
+                     <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-minus" /></svg>
+                   </button>
+                   <select class="c-select c-layer-panel__projection" aria-label="Projection of Roads">
+                     <option value="EPSG:4326">EPSG:4326</option>
+                     <option value="EPSG:3857">EPSG:3857</option>
+                   </select>
                  </div>
                  <div class="c-layer-panel__item">
                    <button class="c-drag-handle c-drag-handle--dots" type="button" aria-label="Reorder layer">
@@ -9800,6 +9813,16 @@ means obvious.
                    <input class="c-layer-panel__toggle" type="checkbox" checked aria-label="Toggle layer" />
                    <span class="c-layer-panel__name">Buildings</span>
                    <input class="c-layer-panel__opacity" type="range" min="0" max="100" value="60" aria-label="Layer opacity" />
+                   <button class="c-layer-panel__rename" type="button" aria-label="Rename Buildings">Rename</button>
+                   <button class="c-layer-panel__duplicate" type="button" aria-label="Duplicate Buildings">Duplicate</button>
+                   <button class="c-layer-panel__zoom" type="button" aria-label="Zoom to Buildings">Zoom</button>
+                   <button class="c-layer-panel__remove" type="button" aria-label="Remove Buildings">
+                     <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-minus" /></svg>
+                   </button>
+                   <select class="c-select c-layer-panel__projection" aria-label="Projection of Buildings">
+                     <option value="EPSG:4326">EPSG:4326</option>
+                     <option value="EPSG:3857">EPSG:3857</option>
+                   </select>
                  </div>
                  <div class="c-layer-panel__item">
                    <button class="c-drag-handle c-drag-handle--dots" type="button" aria-label="Reorder layer">
@@ -9808,6 +9831,16 @@ means obvious.
                    <input class="c-layer-panel__toggle" type="checkbox" aria-label="Toggle layer" />
                    <span class="c-layer-panel__name">Water</span>
                    <input class="c-layer-panel__opacity" type="range" min="0" max="100" value="40" aria-label="Layer opacity" />
+                   <button class="c-layer-panel__rename" type="button" aria-label="Rename Water">Rename</button>
+                   <button class="c-layer-panel__duplicate" type="button" aria-label="Duplicate Water">Duplicate</button>
+                   <button class="c-layer-panel__zoom" type="button" aria-label="Zoom to Water">Zoom</button>
+                   <button class="c-layer-panel__remove" type="button" aria-label="Remove Water">
+                     <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-minus" /></svg>
+                   </button>
+                   <select class="c-select c-layer-panel__projection" aria-label="Projection of Water">
+                     <option value="EPSG:4326">EPSG:4326</option>
+                     <option value="EPSG:3857">EPSG:3857</option>
+                   </select>
                  </div>
                </div>
             </div><details class="ds-code" data-generated="code">
@@ -9834,7 +9867,20 @@ means obvious.
     &lt;/button&gt;
     &lt;input class="c-layer-panel__toggle" type="checkbox" checked aria-label="Toggle layer" /&gt;
     &lt;span class="c-layer-panel__name"&gt;Roads&lt;/span&gt;
+    &lt;span class="c-layer-panel__caption"&gt;12,480 line features&lt;/span&gt;
     &lt;input class="c-layer-panel__opacity" type="range" min="0" max="100" value="80" aria-label="Layer opacity" /&gt;
+    &lt;button class="c-layer-panel__rename" type="button" aria-label="Rename Roads"&gt;Rename&lt;/button&gt;
+    &lt;button class="c-layer-panel__duplicate" type="button" aria-label="Duplicate Roads"&gt;Duplicate&lt;/button&gt;
+    &lt;button class="c-layer-panel__zoom" type="button" aria-label="Zoom to Roads"&gt;Zoom&lt;/button&gt;
+    &lt;button class="c-layer-panel__remove" type="button" aria-label="Remove Roads"&gt;
+      &lt;svg aria-hidden="true" viewBox="0 0 24 24"&gt;
+        &lt;use href="#i-minus" /&gt;
+      &lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;select class="c-select c-layer-panel__projection" aria-label="Projection of Roads"&gt;
+      &lt;option value="EPSG:4326"&gt;EPSG:4326&lt;/option&gt;
+      &lt;option value="EPSG:3857"&gt;EPSG:3857&lt;/option&gt;
+    &lt;/select&gt;
   &lt;/div&gt;
   &lt;div class="c-layer-panel__item"&gt;
     &lt;button class="c-drag-handle c-drag-handle--dots" type="button" aria-label="Reorder layer"&gt;
@@ -9848,6 +9894,18 @@ means obvious.
     &lt;input class="c-layer-panel__toggle" type="checkbox" checked aria-label="Toggle layer" /&gt;
     &lt;span class="c-layer-panel__name"&gt;Buildings&lt;/span&gt;
     &lt;input class="c-layer-panel__opacity" type="range" min="0" max="100" value="60" aria-label="Layer opacity" /&gt;
+    &lt;button class="c-layer-panel__rename" type="button" aria-label="Rename Buildings"&gt;Rename&lt;/button&gt;
+    &lt;button class="c-layer-panel__duplicate" type="button" aria-label="Duplicate Buildings"&gt;Duplicate&lt;/button&gt;
+    &lt;button class="c-layer-panel__zoom" type="button" aria-label="Zoom to Buildings"&gt;Zoom&lt;/button&gt;
+    &lt;button class="c-layer-panel__remove" type="button" aria-label="Remove Buildings"&gt;
+      &lt;svg aria-hidden="true" viewBox="0 0 24 24"&gt;
+        &lt;use href="#i-minus" /&gt;
+      &lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;select class="c-select c-layer-panel__projection" aria-label="Projection of Buildings"&gt;
+      &lt;option value="EPSG:4326"&gt;EPSG:4326&lt;/option&gt;
+      &lt;option value="EPSG:3857"&gt;EPSG:3857&lt;/option&gt;
+    &lt;/select&gt;
   &lt;/div&gt;
   &lt;div class="c-layer-panel__item"&gt;
     &lt;button class="c-drag-handle c-drag-handle--dots" type="button" aria-label="Reorder layer"&gt;
@@ -9861,6 +9919,18 @@ means obvious.
     &lt;input class="c-layer-panel__toggle" type="checkbox" aria-label="Toggle layer" /&gt;
     &lt;span class="c-layer-panel__name"&gt;Water&lt;/span&gt;
     &lt;input class="c-layer-panel__opacity" type="range" min="0" max="100" value="40" aria-label="Layer opacity" /&gt;
+    &lt;button class="c-layer-panel__rename" type="button" aria-label="Rename Water"&gt;Rename&lt;/button&gt;
+    &lt;button class="c-layer-panel__duplicate" type="button" aria-label="Duplicate Water"&gt;Duplicate&lt;/button&gt;
+    &lt;button class="c-layer-panel__zoom" type="button" aria-label="Zoom to Water"&gt;Zoom&lt;/button&gt;
+    &lt;button class="c-layer-panel__remove" type="button" aria-label="Remove Water"&gt;
+      &lt;svg aria-hidden="true" viewBox="0 0 24 24"&gt;
+        &lt;use href="#i-minus" /&gt;
+      &lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;select class="c-select c-layer-panel__projection" aria-label="Projection of Water"&gt;
+      &lt;option value="EPSG:4326"&gt;EPSG:4326&lt;/option&gt;
+      &lt;option value="EPSG:3857"&gt;EPSG:3857&lt;/option&gt;
+    &lt;/select&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
                       </div>
@@ -9889,6 +9959,14 @@ means obvious.
                 </button>
                 <input class="c-time-slider__track" type="range" min="0" max="100" value="30" aria-label="Time position" />
                 <span class="c-time-slider__time">2024-01-15</span>
+                <select class="c-select c-time-slider__speed" aria-label="Speed">
+                  <option value="0.5">0.5</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="5">5</option>
+                  <option value="10">10</option>
+                </select>
+                <button class="c-time-slider__loop" type="button" aria-label="Loop" aria-pressed="false">Loop</button>
               </div>
             </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
@@ -9910,6 +9988,14 @@ means obvious.
   &lt;/button&gt;
   &lt;input class="c-time-slider__track" type="range" min="0" max="100" value="30" aria-label="Time position" /&gt;
   &lt;span class="c-time-slider__time"&gt;2024-01-15&lt;/span&gt;
+  &lt;select class="c-select c-time-slider__speed" aria-label="Speed"&gt;
+    &lt;option value="0.5"&gt;0.5&lt;/option&gt;
+    &lt;option value="1"&gt;1&lt;/option&gt;
+    &lt;option value="2"&gt;2&lt;/option&gt;
+    &lt;option value="5"&gt;5&lt;/option&gt;
+    &lt;option value="10"&gt;10&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;button class="c-time-slider__loop" type="button" aria-label="Loop" aria-pressed="false"&gt;Loop&lt;/button&gt;
 &lt;/div&gt;</code></pre>
                       </div>
                     </details></div>
@@ -10155,7 +10241,7 @@ means obvious.
             </p>
           </div>
 
-                        </section>
+                                        </section>
 
         <!-- ===================== 15 · DOCUMENTATION ===================== -->
         <section class="section" id="docs">
@@ -11058,7 +11144,7 @@ means obvious.
 
 
           </div>
-                        </section>
+                                        </section>
 
         <!-- ===================== 16 · LANDING ===================== -->
         <section class="section section--sunken" id="landing">
@@ -12049,7 +12135,7 @@ means obvious.
 
 
           </div>
-                        </section>
+                                        </section>
 
         <!-- ===================== 17 · PATTERNS ===================== -->
         <section class="section" id="patterns">
@@ -12637,7 +12723,7 @@ means obvious.
 
 
           </div>
-                        </section>
+                                        </section>
 
         <!-- ===================== 18 · AFFORDANCES ===================== -->
         <section class="section section--sunken" id="affordances">
@@ -13563,7 +13649,7 @@ means obvious.
 
 
           </div>
-                        </section>
+                                        </section>
 
         <!-- ===================== 19 · RECIPES ===================== -->
         <section class="section" id="recipes">
@@ -15321,7 +15407,7 @@ means obvious.
               <svg aria-hidden="true"><use href="#i-layers" /></svg>
             </div>
             <div>
-              <span class="label">Web components · 19f</span>
+              <span class="label">Web components · 19e</span>
               <h3 class="c-section-head__title">Web components</h3>
               <p class="c-section-head__desc">The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in <a href="#webcomponents">Web components</a>.</p>
             </div>
@@ -15351,7 +15437,7 @@ means obvious.
 
 
           </div>
-                        </section>
+                                        </section>
 
         <!-- ===================== 20 · PLAYGROUND ===================== -->
         <section class="section section--sunken" id="playground">
@@ -15445,7 +15531,7 @@ means obvious.
               <svg aria-hidden="true"><use href="#i-layers" /></svg>
             </div>
             <div>
-              <span class="label">Web components · 20b</span>
+              <span class="label">Web components · 20a</span>
               <h3 class="c-section-head__title">Web components</h3>
               <p class="c-section-head__desc">The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in <a href="#webcomponents">Web components</a>.</p>
             </div>
@@ -15460,7 +15546,7 @@ means obvious.
             </p>
           </div>
 
-                        </section>
+                                        </section>
 
         <!-- ===================== 21 · THEMING ===================== -->
         <section class="section" id="theming">
@@ -15895,7 +15981,7 @@ means obvious.
 
 
           </div>
-                        </section>
+                                        </section>
 
         <!-- ===================== 22 · WEB COMPONENTS ===================== -->
         <section class="section section--sunken" id="webcomponents">
@@ -24900,7 +24986,7 @@ el.batch(() =&gt; {
 
 
 
-                </section>
+                                </section>
 
         <!-- ===================== 23 · MAP ENGINE ===================== -->
         <section class="section" id="mapengine">
@@ -25437,7 +25523,7 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                       </div>
                     </details></div>
           </div>
-                        </section>
+                                        </section>
 
         <!-- ===================== 24 · INSTALL ===================== -->
         <section class="section section--sunken" id="install">
@@ -25726,7 +25812,7 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
 &lt;/ol&gt;</code></pre>
                       </div>
                     </details></div>
-                </section>
+                                </section>
 
         <!-- ===================== 25 · API REFERENCE ===================== -->
         <section class="section" id="apireference">
@@ -28707,7 +28793,7 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
             </div>
           </div>
 <!-- /API-CARDS:GENERATED -->
-                        </section>
+                                        </section>
 
         <!-- ===================== 26 · COMPONENT INDEX ===================== -->
         <section class="section section--sunken" id="componentindex">
@@ -29041,7 +29127,7 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
             </tbody>
             </table>
           </div>
-                </section>
+                                </section>
 
 </main>
     </div>

@@ -859,7 +859,18 @@
                    </button>
                    <input class="c-layer-panel__toggle" type="checkbox" checked aria-label="Toggle layer" />
                    <span class="c-layer-panel__name">Roads</span>
+                   <span class="c-layer-panel__caption">12,480 line features</span>
                    <input class="c-layer-panel__opacity" type="range" min="0" max="100" value="80" aria-label="Layer opacity" />
+                   <button class="c-layer-panel__rename" type="button" aria-label="Rename Roads">Rename</button>
+                   <button class="c-layer-panel__duplicate" type="button" aria-label="Duplicate Roads">Duplicate</button>
+                   <button class="c-layer-panel__zoom" type="button" aria-label="Zoom to Roads">Zoom</button>
+                   <button class="c-layer-panel__remove" type="button" aria-label="Remove Roads">
+                     <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-minus" /></svg>
+                   </button>
+                   <select class="c-select c-layer-panel__projection" aria-label="Projection of Roads">
+                     <option value="EPSG:4326">EPSG:4326</option>
+                     <option value="EPSG:3857">EPSG:3857</option>
+                   </select>
                  </div>
                  <div class="c-layer-panel__item">
                    <button class="c-drag-handle c-drag-handle--dots" type="button" aria-label="Reorder layer">
@@ -868,6 +879,16 @@
                    <input class="c-layer-panel__toggle" type="checkbox" checked aria-label="Toggle layer" />
                    <span class="c-layer-panel__name">Buildings</span>
                    <input class="c-layer-panel__opacity" type="range" min="0" max="100" value="60" aria-label="Layer opacity" />
+                   <button class="c-layer-panel__rename" type="button" aria-label="Rename Buildings">Rename</button>
+                   <button class="c-layer-panel__duplicate" type="button" aria-label="Duplicate Buildings">Duplicate</button>
+                   <button class="c-layer-panel__zoom" type="button" aria-label="Zoom to Buildings">Zoom</button>
+                   <button class="c-layer-panel__remove" type="button" aria-label="Remove Buildings">
+                     <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-minus" /></svg>
+                   </button>
+                   <select class="c-select c-layer-panel__projection" aria-label="Projection of Buildings">
+                     <option value="EPSG:4326">EPSG:4326</option>
+                     <option value="EPSG:3857">EPSG:3857</option>
+                   </select>
                  </div>
                  <div class="c-layer-panel__item">
                    <button class="c-drag-handle c-drag-handle--dots" type="button" aria-label="Reorder layer">
@@ -876,6 +897,16 @@
                    <input class="c-layer-panel__toggle" type="checkbox" aria-label="Toggle layer" />
                    <span class="c-layer-panel__name">Water</span>
                    <input class="c-layer-panel__opacity" type="range" min="0" max="100" value="40" aria-label="Layer opacity" />
+                   <button class="c-layer-panel__rename" type="button" aria-label="Rename Water">Rename</button>
+                   <button class="c-layer-panel__duplicate" type="button" aria-label="Duplicate Water">Duplicate</button>
+                   <button class="c-layer-panel__zoom" type="button" aria-label="Zoom to Water">Zoom</button>
+                   <button class="c-layer-panel__remove" type="button" aria-label="Remove Water">
+                     <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-minus" /></svg>
+                   </button>
+                   <select class="c-select c-layer-panel__projection" aria-label="Projection of Water">
+                     <option value="EPSG:4326">EPSG:4326</option>
+                     <option value="EPSG:3857">EPSG:3857</option>
+                   </select>
                  </div>
                </div>
             </div><details class="ds-code" data-generated="code">
@@ -902,7 +933,20 @@
     &lt;/button&gt;
     &lt;input class="c-layer-panel__toggle" type="checkbox" checked aria-label="Toggle layer" /&gt;
     &lt;span class="c-layer-panel__name"&gt;Roads&lt;/span&gt;
+    &lt;span class="c-layer-panel__caption"&gt;12,480 line features&lt;/span&gt;
     &lt;input class="c-layer-panel__opacity" type="range" min="0" max="100" value="80" aria-label="Layer opacity" /&gt;
+    &lt;button class="c-layer-panel__rename" type="button" aria-label="Rename Roads"&gt;Rename&lt;/button&gt;
+    &lt;button class="c-layer-panel__duplicate" type="button" aria-label="Duplicate Roads"&gt;Duplicate&lt;/button&gt;
+    &lt;button class="c-layer-panel__zoom" type="button" aria-label="Zoom to Roads"&gt;Zoom&lt;/button&gt;
+    &lt;button class="c-layer-panel__remove" type="button" aria-label="Remove Roads"&gt;
+      &lt;svg aria-hidden="true" viewBox="0 0 24 24"&gt;
+        &lt;use href="#i-minus" /&gt;
+      &lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;select class="c-select c-layer-panel__projection" aria-label="Projection of Roads"&gt;
+      &lt;option value="EPSG:4326"&gt;EPSG:4326&lt;/option&gt;
+      &lt;option value="EPSG:3857"&gt;EPSG:3857&lt;/option&gt;
+    &lt;/select&gt;
   &lt;/div&gt;
   &lt;div class="c-layer-panel__item"&gt;
     &lt;button class="c-drag-handle c-drag-handle--dots" type="button" aria-label="Reorder layer"&gt;
@@ -916,6 +960,18 @@
     &lt;input class="c-layer-panel__toggle" type="checkbox" checked aria-label="Toggle layer" /&gt;
     &lt;span class="c-layer-panel__name"&gt;Buildings&lt;/span&gt;
     &lt;input class="c-layer-panel__opacity" type="range" min="0" max="100" value="60" aria-label="Layer opacity" /&gt;
+    &lt;button class="c-layer-panel__rename" type="button" aria-label="Rename Buildings"&gt;Rename&lt;/button&gt;
+    &lt;button class="c-layer-panel__duplicate" type="button" aria-label="Duplicate Buildings"&gt;Duplicate&lt;/button&gt;
+    &lt;button class="c-layer-panel__zoom" type="button" aria-label="Zoom to Buildings"&gt;Zoom&lt;/button&gt;
+    &lt;button class="c-layer-panel__remove" type="button" aria-label="Remove Buildings"&gt;
+      &lt;svg aria-hidden="true" viewBox="0 0 24 24"&gt;
+        &lt;use href="#i-minus" /&gt;
+      &lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;select class="c-select c-layer-panel__projection" aria-label="Projection of Buildings"&gt;
+      &lt;option value="EPSG:4326"&gt;EPSG:4326&lt;/option&gt;
+      &lt;option value="EPSG:3857"&gt;EPSG:3857&lt;/option&gt;
+    &lt;/select&gt;
   &lt;/div&gt;
   &lt;div class="c-layer-panel__item"&gt;
     &lt;button class="c-drag-handle c-drag-handle--dots" type="button" aria-label="Reorder layer"&gt;
@@ -929,6 +985,18 @@
     &lt;input class="c-layer-panel__toggle" type="checkbox" aria-label="Toggle layer" /&gt;
     &lt;span class="c-layer-panel__name"&gt;Water&lt;/span&gt;
     &lt;input class="c-layer-panel__opacity" type="range" min="0" max="100" value="40" aria-label="Layer opacity" /&gt;
+    &lt;button class="c-layer-panel__rename" type="button" aria-label="Rename Water"&gt;Rename&lt;/button&gt;
+    &lt;button class="c-layer-panel__duplicate" type="button" aria-label="Duplicate Water"&gt;Duplicate&lt;/button&gt;
+    &lt;button class="c-layer-panel__zoom" type="button" aria-label="Zoom to Water"&gt;Zoom&lt;/button&gt;
+    &lt;button class="c-layer-panel__remove" type="button" aria-label="Remove Water"&gt;
+      &lt;svg aria-hidden="true" viewBox="0 0 24 24"&gt;
+        &lt;use href="#i-minus" /&gt;
+      &lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;select class="c-select c-layer-panel__projection" aria-label="Projection of Water"&gt;
+      &lt;option value="EPSG:4326"&gt;EPSG:4326&lt;/option&gt;
+      &lt;option value="EPSG:3857"&gt;EPSG:3857&lt;/option&gt;
+    &lt;/select&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
                       </div>
@@ -957,6 +1025,14 @@
                 </button>
                 <input class="c-time-slider__track" type="range" min="0" max="100" value="30" aria-label="Time position" />
                 <span class="c-time-slider__time">2024-01-15</span>
+                <select class="c-select c-time-slider__speed" aria-label="Speed">
+                  <option value="0.5">0.5</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="5">5</option>
+                  <option value="10">10</option>
+                </select>
+                <button class="c-time-slider__loop" type="button" aria-label="Loop" aria-pressed="false">Loop</button>
               </div>
             </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
@@ -978,6 +1054,14 @@
   &lt;/button&gt;
   &lt;input class="c-time-slider__track" type="range" min="0" max="100" value="30" aria-label="Time position" /&gt;
   &lt;span class="c-time-slider__time"&gt;2024-01-15&lt;/span&gt;
+  &lt;select class="c-select c-time-slider__speed" aria-label="Speed"&gt;
+    &lt;option value="0.5"&gt;0.5&lt;/option&gt;
+    &lt;option value="1"&gt;1&lt;/option&gt;
+    &lt;option value="2"&gt;2&lt;/option&gt;
+    &lt;option value="5"&gt;5&lt;/option&gt;
+    &lt;option value="10"&gt;10&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;button class="c-time-slider__loop" type="button" aria-label="Loop" aria-pressed="false"&gt;Loop&lt;/button&gt;
 &lt;/div&gt;</code></pre>
                       </div>
                     </details></div>
@@ -1223,4 +1307,4 @@
             </p>
           </div>
 
-                        
+                                        

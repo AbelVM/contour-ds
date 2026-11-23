@@ -13,6 +13,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { parse, findAll, classes, text } from "./lib/html.mjs";
+import { liftNav, emitNav, normaliseSubheads, bandFor, RAIL_OPEN, RAIL_CLOSE, MOBILE_OPEN, MOBILE_CLOSE, FOOTER_OPEN, FOOTER_CLOSE } from "./lib/guide-nav.mjs";
 
 const MARKER = /<!-- =+ (\d\d) · ([^=]*?) =+ -->\s*(?=<section)/g;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -103,10 +104,12 @@ function emitChrome(c, id, band, num, markerName) {
 function extract(srcPath, outdir) {
   const src = readFileSync(srcPath, "utf8");
   const { prefix, sections, suffix } = split(src);
+  // The rail, mobile nav and footer become manifest data, not shell markup.
+  const lifted = liftNav(prefix, suffix);
   mkdirSync(join(outdir, "sections"), { recursive: true });
   mkdirSync(join(outdir, "shell"), { recursive: true });
-  writeFileSync(join(outdir, "shell", "prefix.html"), prefix);
-  writeFileSync(join(outdir, "shell", "suffix.html"), suffix);
+  writeFileSync(join(outdir, "shell", "prefix.html"), lifted.prefix);
+  writeFileSync(join(outdir, "shell", "suffix.html"), lifted.suffix);
   const entries = [];
   const problems = [];
   sections.forEach((s, i) => {
@@ -130,7 +133,7 @@ function extract(srcPath, outdir) {
     writeFileSync(join(outdir, "sections", `${s.id}.html`), body);
   });
   if (problems.length) { console.error("extract REFUSED:\n  " + problems.join("\n  ")); process.exit(1); }
-  writeFileSync(join(outdir, "contents.json"), JSON.stringify({ source: "index.html", stage: 2, note: "chrome is generated from these fields; fragments carry body only", sections: entries }, null, 2) + "\n");
+  writeFileSync(join(outdir, "contents.json"), JSON.stringify({ source: "index.html", stage: 3, note: "chrome, rail, mobile nav and footer are generated from these fields; fragments carry body only; band and sub-group numbers are computed", nav: lifted.nav, sections: entries }, null, 2) + "\n");
   console.log(`extract: ${entries.length} sections, chrome lifted into the manifest, bodies written`);
   console.log(`  body lines: ${entries.map((e) => readFileSync(join(outdir, e.file), "utf8").split("\n").length).reduce((a, b) => a + b, 0)}`);
   return entries;
@@ -157,13 +160,24 @@ function generate(outdir, outPath) {
       const stray = findAll(r, (n) => classes(n).includes("c-section-head") && !classes(n).includes("c-section-head--sub") && !inFrame(n));
       if (stray.length) problems.push(`${e.id}: fragment contains ${stray.length} section head(s) — chrome belongs to the manifest`);
     }
-    const bandClass = e.sectionClass ?? (e.band === "sunken" ? "section section--sunken" : "section");
-    const head = e.headless ? "" : emitChrome(e.chrome, e.id, e.band, e.num, e.marker).split("\n").slice(2).join("\n");
+    // Band rhythm is computed from position, not authored (R26-98). The hero
+    // keeps its own class; every documented section alternates from 01.
+    const band = bandFor(i);
+    const bandClass = e.sectionClass ?? (band === "sunken" ? "section section--sunken" : "section");
+    const head = e.headless ? "" : emitChrome(e.chrome, e.id, band ?? e.band, e.num, e.marker).split("\n").slice(2).join("\n");
     const tail = e.tail ? readFileSync(join(outdir, e.tail), "utf8") : "\n\n";
-    parts.push(`        <!-- ===================== ${e.num} · ${e.marker} ===================== -->\n        <section class="${bandClass}" id="${e.id}">\n${head}${body}        </section>${tail}`);
+    // Sub-group numbers are computed from position (R26-97).
+    const normBody = e.headless ? body : normaliseSubheads(body, e.num);
+    parts.push(`        <!-- ===================== ${e.num} · ${e.marker} ===================== -->\n        <section class="${bandClass}" id="${e.id}">\n${head}${normBody}        </section>${tail}`);
   });
   if (problems.length) { console.error("generate REFUSED:\n  " + problems.join("\n  ")); process.exit(1); }
-  const out = prefix + parts.join("") + suffix;
+  // The rail, mobile nav and footer are emitted from the manifest (R26-96).
+  const emitted = emitNav(man.nav);
+  const fill = (src) => src
+    .replace(RAIL_OPEN + "\n" + RAIL_CLOSE, emitted[RAIL_OPEN])
+    .replace(MOBILE_OPEN + "\n" + MOBILE_CLOSE, emitted[MOBILE_OPEN])
+    .replace(FOOTER_OPEN + "\n" + FOOTER_CLOSE, emitted[FOOTER_OPEN]);
+  const out = fill(prefix) + parts.join("") + fill(suffix);
   writeFileSync(outPath, out);
   console.log(`generate: ${man.sections.length} sections, chrome emitted from the manifest, ${out.length}B`);
   return out;

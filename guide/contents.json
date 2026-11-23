@@ -1,7 +1,414 @@
 {
   "source": "index.html",
-  "stage": 2,
-  "note": "chrome is generated from these fields; fragments carry body only",
+  "stage": 3,
+  "note": "chrome, rail, mobile nav and footer are generated from these fields; fragments carry body only; band and sub-group numbers are computed",
+  "nav": {
+    "rail": [
+      {
+        "id": "overview",
+        "name": "Overview",
+        "num": "00"
+      },
+      {
+        "id": "principles",
+        "name": "Principles",
+        "num": "01"
+      },
+      {
+        "id": "colour",
+        "name": "Colour",
+        "num": "02"
+      },
+      {
+        "id": "type",
+        "name": "Typography",
+        "num": "03"
+      },
+      {
+        "id": "space",
+        "name": "Space & shape",
+        "num": "04"
+      },
+      {
+        "id": "motion",
+        "name": "Motion",
+        "num": "05"
+      },
+      {
+        "id": "actions",
+        "name": "Actions",
+        "num": "06"
+      },
+      {
+        "id": "forms",
+        "name": "Forms",
+        "num": "07"
+      },
+      {
+        "id": "status",
+        "name": "Status & labels",
+        "num": "08"
+      },
+      {
+        "id": "surfaces",
+        "name": "Surfaces",
+        "num": "09"
+      },
+      {
+        "id": "navigation",
+        "name": "Navigation",
+        "num": "10"
+      },
+      {
+        "id": "feedback",
+        "name": "Feedback",
+        "num": "11"
+      },
+      {
+        "id": "overlays",
+        "name": "Overlays",
+        "num": "12"
+      },
+      {
+        "id": "data",
+        "name": "Data display",
+        "num": "13"
+      },
+      {
+        "id": "field",
+        "name": "Field",
+        "num": "14"
+      },
+      {
+        "id": "docs",
+        "name": "Documentation",
+        "num": "15"
+      },
+      {
+        "id": "landing",
+        "name": "Landing",
+        "num": "16"
+      },
+      {
+        "id": "patterns",
+        "name": "Patterns",
+        "num": "17"
+      },
+      {
+        "id": "affordances",
+        "name": "Affordances",
+        "num": "18"
+      },
+      {
+        "id": "recipes",
+        "name": "Recipes",
+        "num": "19"
+      },
+      {
+        "id": "playground",
+        "name": "Playground",
+        "num": "20"
+      },
+      {
+        "id": "theming",
+        "name": "Theming",
+        "num": "21"
+      },
+      {
+        "id": "webcomponents",
+        "name": "Web components",
+        "num": "22"
+      },
+      {
+        "id": "mapengine",
+        "name": "Map engine",
+        "num": "23"
+      },
+      {
+        "id": "install",
+        "name": "Install",
+        "num": "24"
+      },
+      {
+        "id": "apireference",
+        "name": "API reference",
+        "num": "25"
+      },
+      {
+        "id": "componentindex",
+        "name": "Component index",
+        "num": "26"
+      }
+    ],
+    "mobile": [
+      {
+        "id": "overview",
+        "name": "Overview",
+        "num": null
+      },
+      {
+        "id": "principles",
+        "name": "Principles",
+        "num": null
+      },
+      {
+        "id": "colour",
+        "name": "Colour",
+        "num": null
+      },
+      {
+        "id": "type",
+        "name": "Typography",
+        "num": null
+      },
+      {
+        "id": "space",
+        "name": "Space & shape",
+        "num": null
+      },
+      {
+        "id": "motion",
+        "name": "Motion",
+        "num": null
+      },
+      {
+        "id": "actions",
+        "name": "Actions",
+        "num": null
+      },
+      {
+        "id": "forms",
+        "name": "Forms",
+        "num": null
+      },
+      {
+        "id": "status",
+        "name": "Status & labels",
+        "num": null
+      },
+      {
+        "id": "surfaces",
+        "name": "Surfaces",
+        "num": null
+      },
+      {
+        "id": "navigation",
+        "name": "Navigation",
+        "num": null
+      },
+      {
+        "id": "feedback",
+        "name": "Feedback",
+        "num": null
+      },
+      {
+        "id": "overlays",
+        "name": "Overlays",
+        "num": null
+      },
+      {
+        "id": "data",
+        "name": "Data display",
+        "num": null
+      },
+      {
+        "id": "field",
+        "name": "Field",
+        "num": null
+      },
+      {
+        "id": "docs",
+        "name": "Documentation",
+        "num": null
+      },
+      {
+        "id": "landing",
+        "name": "Landing",
+        "num": null
+      },
+      {
+        "id": "patterns",
+        "name": "Patterns",
+        "num": null
+      },
+      {
+        "id": "affordances",
+        "name": "Affordances",
+        "num": null
+      },
+      {
+        "id": "recipes",
+        "name": "Recipes",
+        "num": null
+      },
+      {
+        "id": "playground",
+        "name": "Playground",
+        "num": null
+      },
+      {
+        "id": "theming",
+        "name": "Theming",
+        "num": null
+      },
+      {
+        "id": "install",
+        "name": "Install",
+        "num": null
+      },
+      {
+        "id": "webcomponents",
+        "name": "Web components",
+        "num": null
+      },
+      {
+        "id": "apireference",
+        "name": "API reference",
+        "num": null
+      },
+      {
+        "id": "mapengine",
+        "name": "Map engine",
+        "num": null
+      },
+      {
+        "id": "componentindex",
+        "name": "Component index",
+        "num": null
+      }
+    ],
+    "footer": [
+      {
+        "title": "Foundations",
+        "links": [
+          {
+            "id": "principles",
+            "name": "Principles"
+          },
+          {
+            "id": "colour",
+            "name": "Colour"
+          },
+          {
+            "id": "type",
+            "name": "Typography"
+          },
+          {
+            "id": "space",
+            "name": "Space & shape"
+          },
+          {
+            "id": "motion",
+            "name": "Motion"
+          }
+        ]
+      },
+      {
+        "title": "Components",
+        "links": [
+          {
+            "id": "actions",
+            "name": "Actions"
+          },
+          {
+            "id": "forms",
+            "name": "Forms"
+          },
+          {
+            "id": "status",
+            "name": "Status & labels"
+          },
+          {
+            "id": "surfaces",
+            "name": "Surfaces"
+          },
+          {
+            "id": "navigation",
+            "name": "Navigation"
+          },
+          {
+            "id": "feedback",
+            "name": "Feedback"
+          },
+          {
+            "id": "overlays",
+            "name": "Overlays"
+          },
+          {
+            "id": "data",
+            "name": "Data display"
+          },
+          {
+            "id": "field",
+            "name": "Field"
+          },
+          {
+            "id": "docs",
+            "name": "Documentation"
+          },
+          {
+            "id": "landing",
+            "name": "Landing"
+          }
+        ]
+      },
+      {
+        "title": "Composition",
+        "links": [
+          {
+            "id": "patterns",
+            "name": "Patterns"
+          },
+          {
+            "id": "affordances",
+            "name": "Affordances"
+          },
+          {
+            "id": "recipes",
+            "name": "Recipes"
+          },
+          {
+            "id": "playground",
+            "name": "Playground"
+          }
+        ]
+      },
+      {
+        "title": "Architecture",
+        "links": [
+          {
+            "id": "theming",
+            "name": "Theming"
+          },
+          {
+            "id": "webcomponents",
+            "name": "Web components"
+          },
+          {
+            "id": "mapengine",
+            "name": "Map engine"
+          }
+        ]
+      },
+      {
+        "title": "Adoption",
+        "links": [
+          {
+            "id": "install",
+            "name": "Install"
+          },
+          {
+            "id": "apireference",
+            "name": "API reference"
+          },
+          {
+            "id": "componentindex",
+            "name": "Component index"
+          }
+        ]
+      }
+    ]
+  },
   "sections": [
     {
       "id": "overview",
