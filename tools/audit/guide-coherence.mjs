@@ -107,6 +107,20 @@ for (const sec of sections) {
     if (!classes(sub).includes("c-section-head--sub")) headProblems.push(`${tag}: missing .c-section-head--sub (a sub-group must be distinguishable from the section head)`);
     if (!label) headProblems.push(`${tag}: no span.label`);
     else if (!/·\s*\d{2}[a-z]\s*$/.test(text(label).trim())) headProblems.push(`${tag}: label "${text(label).trim()}" is not "Subpart · NN<letter>"`);
+    else {
+      // A sub-group is numbered from its OWN parent. When the tail was reordered
+      // one sub-head kept the number its section used to have ("25a" in what is
+      // now §23), and the format check alone could not see it.
+      const railNum = (() => {
+        for (const n of railNums) {
+          const a = parent.get(n);
+          if (a?.attrs.href === `#${sec.attrs.id}`) return text(n).trim();
+        }
+        return null;
+      })();
+      const got = /·\s*(\d{2})[a-z]\s*$/.exec(text(label).trim())[1];
+      if (railNum && got !== railNum) headProblems.push(`${tag}: label number ${got} ≠ its section's rail number ${railNum}`);
+    }
     if (sub.attrs.style) headProblems.push(`${tag}: inline style "${sub.attrs.style}" — sub-head spacing belongs in docs.css`);
     const descs = findAll(sub, (n) => classes(n).includes("c-section-head__desc"));
     if (descs.length > 2) headProblems.push(`${tag}: ${descs.length} desc paragraphs (max 2)`);
