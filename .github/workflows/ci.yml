@@ -146,10 +146,10 @@ jobs:
       - name: Check the Libreship integration guide against the shipped contracts
         run: node tools/check-libreship.mjs
 
-      # --node-only leaves out the nine gates that import tools/audit/lib/browser.mjs.
+      # --node-only leaves out the thirteen gates that import tools/audit/lib/browser.mjs.
       # That module exits 1 at import time when it cannot resolve a driver, and this
-      # job installs no browser, so the full sweep would report nine import failures
-      # rather than nine measurements. The browser gates run in the `contract` job,
+      # job installs no browser, so the full sweep would report thirteen import failures
+      # rather than thirteen measurements. The browser gates run in the `contract` job,
       # which installs a driver on purpose; doctor names the ones it skipped.
       - name: Run the node gate sweep
         run: node tools/doctor.mjs --node-only
@@ -392,7 +392,7 @@ jobs:
       - name: Check the committed Storybook site is not behind src/
         run: node tools/check-storybook-stale.mjs
       - name: Build Storybook
-        run: npm run build-storybook
+        run: npm run build:storybook
       - name: Run Storybook interaction and a11y tests
         run: node tools/storybook-tests.mjs
       - name: Check Storybook coverage

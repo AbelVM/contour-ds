@@ -15,13 +15,17 @@ web-component layer. It is not a consumer deliverable and does not replace
 
 | Command | What it does |
 |---|---|
-| `npm run storybook` | Start the dev server on port 6006. |
-| `npm run build-storybook` | Build the static Storybook site into `storybook/` (gitignored). |
-| `npm run test:storybook` | Builds, serves the static site on loopback and runs the interaction/a11y suite via Vitest + Playwright. |
+| `npm run storybook` | Start the dev server on port 6006 (builds `dist/` and the story index first). |
+| `npm run build:core` | Build `dist/`; Storybook imports it. |
+| `npm run build:stories` | Regenerate the story index from `src/`. |
+| `npm run build:storybook` | Build the static site into `storybook/` (committed). Run `build:core` first. |
+| `npm run test:storybook` | Build, serve the static site on loopback, run the interaction/a11y suite and the coverage check. |
 | `node tools/storybook-tests.mjs` | Run the suite against the existing `storybook/` build (no rebuild); the server is started and stopped by the script. |
 | `npm run check:storybook-coverage` | Coverage report; fails on zero stories or invented elements. |
-| `npm run check:storybook` | Compose the three above. |
-| `npm run screenshot:baseline` | Capture deterministic screenshots (requires a running Storybook server). |
+| `npm run check:storybook-stale` | Fail when the committed `storybook/` is behind `src/`. |
+| `npm run visual:check` | Compare the built site against the committed visual baselines. |
+| `npm run visual:baseline` | Regenerate the visual baselines. |
+| `npm run screenshot:baseline` | Capture a quick screenshot set into `tmp/screenshots/` (requires a running Storybook server). |
 
 The MCP addon exposes the local Storybook MCP server at `/mcp` during development.
 It is intended for local agent-assisted story authoring and testing; do not expose
@@ -40,8 +44,8 @@ the development server publicly.
 ## CI integration
 
 A dedicated `storybook` job runs in `.github/workflows/ci.yml`:
-`build` → `build-storybook` → `test:storybook` → `check:storybook-coverage`.
-It is independent of the `validate`, `contract`, and `test` jobs and does not
+`build:core` → `build:storybook` → `test:storybook` (which ends with the coverage
+check). It is independent of the `validate`, `contract`, and `test` jobs and does not
 weaken them.
 
 ## Rollback criteria (SB-28)
@@ -50,7 +54,7 @@ If the pilot misses any of these thresholds, remove the Storybook tooling and
 retain the compact §23 contract without weakening existing gates:
 
 - `npm run storybook` fails to start from a clean checkout.
-- `npm run build-storybook` fails or imports guide-only assets.
+- `npm run build:storybook` fails or imports guide-only assets.
 - Storybook test flake rate exceeds 5% across 10 consecutive runs.
 - Clean-install size or build time exceeds the recorded baseline by 25%.
 - Maintenance burden (story updates per WC API change) exceeds 2 hours per change.

@@ -32,12 +32,17 @@ npx html-validate index.html templates/*.html
 ## Testing
 
 ```bash
-npm test                  # unit + integration (vitest)
+npm test                  # unit + integration (vitest, node project)
 npm run test:unit         # unit tests only
 npm run test:integration  # build + gate integration tests
 npm run test:e2e          # Playwright end-to-end (needs a browser driver)
 npm run test:coverage     # with v8 coverage report
+npm run test:storybook    # build + Storybook interaction/a11y suite + coverage
 ```
+
+`npm test` runs the `unit` vitest project, which covers both `tests/unit` and
+`tests/integration`. The `storybook` project is separate because it needs a built
+static site; use `npm run test:storybook` for that.
 
 The browser driver is installed via `npx playwright install chromium`. E2E
 tests run against a local static server started automatically by Playwright.

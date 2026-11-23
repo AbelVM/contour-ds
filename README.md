@@ -16,7 +16,7 @@ The [style guide](index.html) is the specification and the test suite.
 npm install contour-ds
 ```
 
-The tarball ships `dist/` and `integrations/`: `prepack` runs `node tools/build.mjs`, so the
+The tarball ships `dist/` and `integrations/`: `prepack` runs `node tools/build.mjs --single`, so the
 bundle beside the source is derived from it, never hand-copied. (`src/` is not in the
 tarball — a consumer takes `src/` from the repository, not the package.)
 
@@ -598,14 +598,15 @@ Full details: [Browser support](index.html#browser-support).
 
 | Command | What it does |
 |---|---|
-| `node tools/build.mjs` | Bundle into `dist/`, export tokens |
+| `npm run build:core` | Bundle into `dist/`, export tokens |
+| `npm run build` | Full build: `dist/`, the guide, the story index and the static Storybook site |
 | `node tools/build.mjs --single` | Single-file build with inlined fonts |
-| `node tools/snippets.mjs` | Regenerate code snippets in `index.html` |
-| `npx html-validate index.html templates/*.html` | Validate markup |
-| `node tools/doctor.mjs` | Run all quality gates |
+| `npm run snippets` | Regenerate code snippets in `index.html` |
+| `npm run validate` | Validate markup |
+| `npm run doctor` | Run all quality gates |
 | `npm run storybook` | Start the Storybook workshop on port 6006 |
-| `npm run build:storybook` | Build the static Storybook site into `storybook/` |
-| `npm run test:storybook` | Run Storybook interaction/a11y tests |
+| `npm run build:storybook` | Build the static Storybook site into `storybook/` (run `npm run build:core` first) |
+| `npm run test:storybook` | Build and run the Storybook interaction/a11y suite plus coverage |
 
 ## Repository
 

@@ -132,7 +132,7 @@ function shotName(story, theme, width, axis = "") {
 // modes check every id against the build's own index before opening a page.
 // `--verify` does not: it is the doctor's armament check, it opens no page,
 // and the committed `storybook/` artifact can legitimately be older than the
-// stories until `build-storybook` runs (which CI does before comparing).
+// stories until `build:storybook` runs (which CI does before comparing).
 function validateStoryIds() {
   const indexPath = join(ROOT, "storybook/index.json");
   if (!existsSync(indexPath)) {

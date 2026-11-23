@@ -42,6 +42,7 @@ const gates = [
   ["check-ownership", "node", ["tools/check-ownership.mjs"]],
   ["check-css", "node", ["tools/check-css.mjs"]],
   ["check-dead-css", "node", ["tools/check-dead-css.mjs"]],
+  ["check-cvd", "node", ["tools/check-cvd.mjs"]],
   ["check-map-chrome", "node", ["tools/check-map-chrome.mjs"]],
   ["check-layout", "node", ["tools/check-layout.mjs"]],
   ["check-motion", "node", ["tools/check-motion.mjs"]],
@@ -96,7 +97,7 @@ const SERIAL = new Set(["check-consumer-install"]);
 // no node_modules these gates do not fail a measurement — they fail to start. The
 // `validate` job is exactly that job: it installs nothing, because every gate it
 // lists explicitly is dependency-free by design. Running the whole sweep there
-// turned nine browser gates into nine import errors and took the job red for a
+// turned the browser gates into import errors and took the job red for a
 // reason that had nothing to do with the tree (F-CI1).
 //
 // --node-only runs the dependency-free subset and NAMES what it left out. It does

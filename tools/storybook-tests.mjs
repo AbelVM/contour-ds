@@ -18,7 +18,7 @@ const BUILD = join(ROOT, "storybook");
 const PORT = 6006;
 
 if (!existsSync(join(BUILD, "index.html"))) {
-  console.error("storybook-tests: storybook/index.html is missing — run `npm run build-storybook` first.");
+  console.error("storybook-tests: storybook/index.html is missing — run `npm run build:storybook` first.");
   process.exit(1);
 }
 
