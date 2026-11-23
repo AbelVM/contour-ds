@@ -40,8 +40,37 @@ import { contourId, supportsUntilFound, onDispose, navKey, isRtl } from './core.
 // calls enhance() after every render — so the guard lives in a WeakMap keyed on
 // the node, where a re-render cannot drop it.
 const WIRED_HOSTS = new WeakMap();
+// R28-09 (CD-06): the listeners a behaviour attaches for a host. wcReset (the
+// shadow layer's reconnect signal) used to drop only the claim set, so wire*
+// re-claimed and attached a SECOND closure while the first survived on the host
+// and shadow root — contour:change per click grew 1→2→3 across reconnects. The
+// registry lets wcReset remove the old listeners before the re-wire adds one
+// fresh set. The light layer never calls wcReset (its claims persist across a
+// reconnect), so its single set is tracked but never removed.
+const WIRED_LISTENERS = new WeakMap();
+const wcTrack = (host, target, type, fn, options) => {
+  let arr = WIRED_LISTENERS.get(host);
+  if (!arr) { arr = []; WIRED_LISTENERS.set(host, arr); }
+  arr.push({ target, type, fn, options });
+  // Mark the listener as behaviour-managed so the light base class's host
+  // listener cleanup (core.mjs _contourHostListeners) leaves it alone: a
+  // behaviour's claim persists across a light reconnect (wcClaim is not reset),
+  // so its listener must survive the detach too. The shadow layer removes these
+  // via wcReset on reconnect instead.
+  try { fn._contourBehaviour = true; } catch (e) { /* frozen fn */ }
+  target.addEventListener(type, fn, options);
+};
 /** Reset the wired-host claim for a host, allowing re-wiring after disconnect. */
-export const wcReset = (host) => { WIRED_HOSTS.delete(host); };
+export const wcReset = (host) => {
+  WIRED_HOSTS.delete(host);
+  const arr = WIRED_LISTENERS.get(host);
+  if (arr) {
+    for (const { target, type, fn, options } of arr) {
+      try { target.removeEventListener(type, fn, options); } catch (e) { /* already gone */ }
+    }
+    WIRED_LISTENERS.delete(host);
+  }
+};
 const wcClaim = (host, name) => {
   let set = WIRED_HOSTS.get(host);
   if (!set) { set = new Set(); WIRED_HOSTS.set(host, set); }
@@ -104,7 +133,7 @@ const wcListen = (host, type, handler) => {
     seen.add(scoped);
     handler(e);
   };
-  for (const scope of wcScopes(host)) scope.addEventListener(type, scoped);
+  for (const scope of wcScopes(host)) wcTrack(host, scope, type, scoped);
 };
 const wcOwned = (host, node) =>
   !!node && wcScopes(host).some((scope) => scope.contains(node));
@@ -243,11 +272,11 @@ export function wireTabs(host) {
     if (first) activate(first, false);
     // Persist on every subsequent activation.
     if (persist === "storage" && host.id) {
-      host.addEventListener("contour:tab-change", (e) => {
+      wcTrack(host, host, "contour:tab-change", (e) => {
         try { localStorage.setItem("contour-tabs:" + host.id, String(e.detail && e.detail.index)); } catch (err) { /* quota/private mode */ }
       });
     } else if (persist === "url") {
-      host.addEventListener("contour:tab-change", (e) => {
+      wcTrack(host, host, "contour:tab-change", (e) => {
         try {
           const url = new URL(window.location.href);
           url.searchParams.set("c-tabs", String(e.detail && e.detail.index));

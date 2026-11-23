@@ -205,6 +205,70 @@ if (!observedBlock) {
   );
 }
 
+// -- 5b. per-class observed lists (R28-10 / CD-07/08/09) ---------------------
+// The global arm above checks the shared OBSERVED vocabulary. A class that
+// overrides `static get observed()` with a SUBSET is invisible to it: the
+// attribute sits in the global list, so the global diff passes, yet the class
+// never observes it — setting it after upgrade cannot re-render. That blind
+// spot hid contour-table `src` (0 fetches on a post-upgrade src change),
+// contour-stacked-bar `max` (widths frozen at the old denominator) and
+// contour-date-picker `required` (an empty picker reporting valid). This arm
+// diffs each class's OWN observed list against the attributes that class
+// reads — literal getAttribute/hasAttribute plus the shared loader/state
+// helpers it calls — so a dropped read cannot regress.
+{
+  const LOADER = ["src", "lazy", "refresh", "timeout", "cache-key", "no-cache"];
+  const STATE_ATTRS = ["loading", "error", "retry", "skeleton"];
+  const modsBlock = /const MODS = \[([\s\S]*?)\];/.exec(bytes.unminified);
+  const mods = modsBlock ? [...modsBlock[1].matchAll(/"([a-z-]+)"/g)].map((m) => m[1]) : [];
+  const bodies = [];
+  const cre = /class\s+(\w+)\s+extends\s+ContourBase\b/g;
+  let cm;
+  while ((cm = cre.exec(bytes.unminified))) {
+    const start = bytes.unminified.indexOf("{", cm.index + cm[0].length);
+    if (start < 0) continue;
+    let depth = 0, i = start;
+    for (; i < bytes.unminified.length; i++) {
+      const ch = bytes.unminified[i];
+      if (ch === "{") depth++;
+      else if (ch === "}") { depth--; if (depth === 0) { i++; break; } }
+    }
+    bodies.push({ name: cm[1], body: bytes.unminified.slice(start, i) });
+  }
+  const gaps = [];
+  let checked = 0;
+  for (const { name, body } of bodies) {
+    const om = /static\s+get\s+observed\s*\(\s*\)\s*\{\s*return\s*\[([\s\S]*?)\]\s*;?\s*\}/.exec(body);
+    if (!om) continue; // inherits the shared list — the global arm covers it
+    checked++;
+    const own = new Set([...om[1].matchAll(/"([a-z0-9-]+)"/g)].map((m) => m[1]));
+    const reads = new Set();
+    for (const r of body.matchAll(/this\.(?:getAttribute|hasAttribute)\("([a-z0-9-]+)"\)/g)) reads.add(r[1]);
+    for (const r of body.matchAll(/flagOn\(this,\s*"([a-z0-9-]+)"\)/g)) reads.add(r[1]);
+    if (/\bloadRemote\(/.test(body)) for (const a of LOADER) reads.add(a);
+    if (/\bwireStates\(/.test(body)) { reads.add("src"); reads.add("cache-key"); }
+    if (/\brenderStates\(/.test(body)) for (const a of STATE_ATTRS) reads.add(a);
+    if (/\brenderEmpty\(/.test(body)) reads.add("empty");
+    if (/\bheadingTag\(/.test(body)) reads.add("heading");
+    if (/\b(?:brownoutLevel|shed)\(/.test(body)) { reads.add("brownout"); reads.add("brownout-level"); }
+    for (const r of body.matchAll(/loadRemote\(this,\s*\[([^\]]*)\]\)/g)) for (const a of r[1].matchAll(/"([a-z0-9-]+)"/g)) reads.add(a[1]);
+    for (const r of body.matchAll(/loadRemote\(this,\s*"([a-z0-9-]+)"\)/g)) reads.add(r[1]);
+    const written = new Set([...body.matchAll(/this\.setAttribute\("([a-z0-9-]+)"/g)].map((m) => m[1]));
+    // `labels` is auto-appended by observedAttributes; aria-* are outputs the
+    // component writes, not consumer inputs; `style` is the platform's reflected
+    // presentation attribute — observing it couples CSSOM writes to re-render
+    // (the one class reading it as data, time-series `style="bar"`, has a name
+    // collision tracked as CD-13 residue). MODS are read through the shared loop.
+    const missing = [...reads].filter((a) => !own.has(a) && !written.has(a) && !mods.includes(a) && a !== "labels" && a !== "style" && !a.startsWith("aria-")).sort();
+    if (missing.length) gaps.push(`${name}: ${missing.join(", ")}`);
+  }
+  if (!checked)
+    fail("no per-class `static get observed()` override resolved in the artifact — the per-class arm scanned nothing, so update it when the class shape moves");
+  if (gaps.length)
+    fail(`per-class observed lists omit attributes the class reads — ${gaps.slice(0, 12).join("; ")}${gaps.length > 12 ? ` (of ${gaps.length} classes)` : ""}. Setting one after upgrade cannot re-render; the global OBSERVED arm is blind to a per-class subset`);
+  console.log(`wc-contract: per-class observed contract checked ${checked} class overrides against their own reads; ${gaps.length} with gaps`);
+}
+
 // ---- 6. the exported-part contract (BY-25) --------------------------------
 // The shadow wrappers ship `part="..."` tokens on their template nodes — the
 // consumer styling seam (`contour-shadow-x::part(title)`). §4 refuses closing

@@ -57,7 +57,7 @@ function wireMapItems(host, itemSelector, tooltipClass) {
 }
 
 class ContourMinimap extends ContourBase {
-    static get observed() { return ["label", "viewport", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["label", "viewport", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, viewport: { attribute: "viewport" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-minimap");
@@ -125,7 +125,7 @@ class ContourMinimap extends ContourBase {
   }
 define("contour-minimap", ContourMinimap);
 class ContourCoordinate extends ContourBase {
-    static get observed() { return ["value", "format", "locale", "precision", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["value", "format", "locale", "precision", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { value: { attribute: "value" }, format: { attribute: "format" }, locale: { attribute: "locale" }, precision: { attribute: "precision" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-coordinate");
@@ -195,7 +195,7 @@ class ContourCoordinate extends ContourBase {
   }
 define("contour-coordinate", ContourCoordinate);
 class ContourLayerPanel extends ContourBase {
-    static get observed() { return ["label", "items", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "allow-rename", "allow-remove", "allow-duplicate", "allow-zoom"]; }
+    static get observed() { return ["label", "items", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "allow-rename", "allow-remove", "allow-duplicate", "allow-zoom", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, items: { attribute: "items" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-layer-panel");
@@ -663,7 +663,7 @@ class ContourTimeSlider extends ContourBase {
   }
   define("contour-time-slider", ContourTimeSlider);
 class ContourHexbin extends ContourBase {
-    static get observed() { return ["label", "cells", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["label", "cells", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, cells: { attribute: "cells" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-hexbin");
@@ -686,33 +686,52 @@ class ContourHexbin extends ContourBase {
       // Slotted content support: authored .c-hexbin__cell children take
       // precedence over the JSON `cells` attribute.
       const authoredCells = Array.from(this.querySelectorAll(":scope > .c-hexbin__cell"));
-      let parsed = null;
+      const tip = this.ensure(".c-hexbin__tooltip", () => { const el = document.createElement("div"); el.className = "c-hexbin__tooltip"; el.setAttribute("role", "tooltip"); el.setAttribute("hidden", ""); return el; });
+      tip.setAttribute("hidden", "");
       if (authoredCells.length) {
-        parsed = authoredCells.map((el) => el.textContent || el.getAttribute("title") || "");
-        authoredCells.forEach((el) => el.remove());
-      } else if (effectiveCells) {
-        try { parsed = JSON.parse(effectiveCells); } catch (e) { parsed = null; }
-      }
-      if (parsed) {
-       try {
-         Array.from(this.querySelectorAll(".c-hexbin__cell")).forEach((n) => n.remove());
-         const cols = Math.ceil(Math.sqrt(parsed.length || 1));
-         this.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
-         this.style.inlineSize = "16rem";
+        // R28-33 (CONS-08): authored cells keep the styles the author painted
+        // (the value→color ramp). The old path removed them and rebuilt
+        // text/title-only cells, stripping every inline background. Preserve
+        // them; only lay out the grid and rove the tabindex.
+        const cols = Math.ceil(Math.sqrt(authoredCells.length || 1));
+        this.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
+        authoredCells.forEach((el, i) => el.setAttribute("tabindex", i === 0 ? "0" : "-1"));
+      } else {
+        let parsed = null;
+        if (effectiveCells) { try { parsed = JSON.parse(effectiveCells); } catch (e) { parsed = null; } }
+        if (Array.isArray(parsed)) {
+         try {
+           Array.from(this.querySelectorAll(".c-hexbin__cell")).forEach((n) => n.remove());
+           const cols = Math.ceil(Math.sqrt(parsed.length || 1));
+           this.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
+           this.style.inlineSize = "16rem";
+           // R28-33 (CONS-08): restore the value→color ramp. Normalise each
+           // value against the series min/max and mix primary into surface-2 —
+           // the same color-mix(in oklab, …) vocabulary the static specimen
+           // uses — so a hexbin encodes value, not a uniform surface.
+           const nums = parsed.map((c) => Number(typeof c === "object" && c !== null ? c.value : c)).filter((n) => Number.isFinite(n));
+           const min = nums.length ? Math.min(...nums) : 0;
+           const max = nums.length ? Math.max(...nums) : 0;
+           const span = max - min;
            parsed.forEach((c, i) => {
              const cell = document.createElement("div");
              cell.className = "c-hexbin__cell";
              cell.setAttribute("tabindex", i === 0 ? "0" : "-1");
-             if (typeof c === "object" && c.value != null) { cell.textContent = c.value; cell.setAttribute("title", String(c.value)); }
-             else if (typeof c !== "object") { cell.textContent = c; cell.setAttribute("title", String(c)); }
+             const val = (typeof c === "object" && c !== null && c.value != null) ? c.value : c;
+             if (val != null && val !== "") { cell.textContent = val; cell.setAttribute("title", String(val)); }
+             const n = Number(val);
+             if (Number.isFinite(n)) {
+               const t = span > 0 ? (n - min) / span : 1;
+               const pct = Math.round(20 + t * 60);
+               cell.style.background = "color-mix(in oklab, var(--color-primary) " + pct + "%, var(--color-surface-2))";
+             }
              this.appendChild(cell);
            });
-           const tip = this.ensure(".c-hexbin__tooltip", () => { const el = document.createElement("div"); el.className = "c-hexbin__tooltip"; el.setAttribute("role", "tooltip"); el.setAttribute("hidden", ""); return el; });
-           tip.setAttribute("hidden", "");
-       } catch (e) { warnBadJson(this, "attribute", e); }
-      } else if (!parsed) {
-        Array.from(this.querySelectorAll(".c-hexbin__cell")).forEach((n) => n.remove());
-        renderEmpty(this, "hexbin");
+         } catch (e) { warnBadJson(this, "attribute", e); }
+        } else {
+          Array.from(this.querySelectorAll(".c-hexbin__cell")).forEach((n) => n.remove());
+          renderEmpty(this, "hexbin");
+        }
       }
      }
      enhance() {
@@ -723,7 +742,7 @@ class ContourHexbin extends ContourBase {
   }
 define("contour-hexbin", ContourHexbin);
 class ContourFlowMap extends ContourBase {
-    static get observed() { return ["label", "nodes", "flows", "edges", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["label", "nodes", "flows", "edges", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, nodes: { attribute: "nodes" }, flows: { attribute: "flows" }, edges: { attribute: "edges" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-flow-map");
@@ -841,7 +860,7 @@ class ContourFlowMap extends ContourBase {
    }
 define("contour-flow-map", ContourFlowMap);
 class ContourIsochrone extends ContourBase {
-    static get observed() { return ["label", "center", "rings", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["label", "center", "rings", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, center: { attribute: "center" }, rings: { attribute: "rings" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-isochrone");
@@ -912,7 +931,7 @@ class ContourIsochrone extends ContourBase {
    }
 define("contour-isochrone", ContourIsochrone);
 class ContourCatchment extends ContourBase {
-    static get observed() { return ["label", "area", "center", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["label", "area", "center", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, area: { attribute: "area" }, center: { attribute: "center" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-catchment");
@@ -986,7 +1005,7 @@ class ContourCatchment extends ContourBase {
   }
 define("contour-catchment", ContourCatchment);
 class ContourCompassFull extends ContourBase {
-    static get observed() { return ["label", "needle", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["label", "needle", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "empty", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, needle: { attribute: "needle" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-compass");
@@ -1084,7 +1103,7 @@ class ContourCompassFull extends ContourBase {
   }
 define("contour-compass", ContourCompassFull);
 class ContourLayerSwitch extends ContourBase {
-    static get observed() { return ["items", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["items", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-layer-switch");
@@ -1314,7 +1333,7 @@ class ContourMapFooter extends ContourBase {
   }
   define("contour-map-footer", ContourMapFooter);
 class ContourScaleBar extends ContourBase {
-    static get observed() { return ["label", "value", "distance", "resolution", "latitude", "zoom", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["label", "value", "distance", "resolution", "latitude", "zoom", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, value: { attribute: "value" }, distance: { attribute: "distance" }, resolution: { attribute: "resolution" }, latitude: { attribute: "latitude" }, zoom: { attribute: "zoom" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-scale-bar");

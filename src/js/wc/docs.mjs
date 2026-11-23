@@ -41,7 +41,7 @@ const hashMatchesHere = (hash) => {
 };
 
 class ContourDocsNav extends ContourBase {
-    static get observed() { return ["items", "title", "current", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["items", "title", "current", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "empty", "no-cache"]; }
     static get properties() { return { items: { attribute: "items" }, title: { attribute: "title" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-docs-nav");
