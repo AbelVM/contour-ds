@@ -270,6 +270,13 @@
     background: var(--c, var(--chart-1));
   }
 
+  /* SVG marks: the web component renders rect.c-chart__bar, which the div
+     block rule above cannot reach — without a fill rule the rects default to
+     black and the series colour (--c) is never consumed (R28-07 / CD-01). */
+  rect.c-chart__bar {
+    fill: var(--c, var(--chart-1));
+  }
+
   /* The unfiltered distribution behind a histogram selection. Keyed on the
      attribute, not a variant class: a `--context` class would make
      `_applyParts` publish `part="bar--context"`, inventing a part surface for
