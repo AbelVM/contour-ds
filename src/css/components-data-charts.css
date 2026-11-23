@@ -764,7 +764,9 @@
      than one monochrome outline (DC-3). */
   .c-donut__slice {
     fill: var(--c, var(--chart-1));
-    stroke: var(--color-surface-0);
+    /* The gap between slices matches the base surface. --color-surface-0 was
+       never declared, so the stroke computed to none (R28-27 / RT-10). */
+    stroke: var(--color-surface-1);
     stroke-width: 0.25;
     transition: opacity var(--dur-fast) var(--ease-standard);
   }
