@@ -14,7 +14,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, openSync } 
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { parse, findAll, classes, text } from "./lib/html.mjs";
-import { liftNav, emitNav, normaliseSubheads, bandFor, RAIL_OPEN, RAIL_CLOSE, MOBILE_OPEN, MOBILE_CLOSE, FOOTER_OPEN, FOOTER_CLOSE } from "./lib/guide-nav.mjs";
+import { liftNav, emitNav, normaliseSubheads, bandFor, validateFragment, validateDocument, RAIL_OPEN, RAIL_CLOSE, MOBILE_OPEN, MOBILE_CLOSE, FOOTER_OPEN, FOOTER_CLOSE } from "./lib/guide-nav.mjs";
 
 const MARKER = /<!-- =+ (\d\d) · ([^=]*?) =+ -->\s*(?=<section)/g;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -109,14 +109,16 @@ function extract(srcPath, outdir) {
   const lifted = liftNav(prefix, suffix);
   mkdirSync(join(outdir, "sections"), { recursive: true });
   mkdirSync(join(outdir, "shell"), { recursive: true });
-  writeFileSync(join(outdir, "shell", "prefix.html"), lifted.prefix);
-  writeFileSync(join(outdir, "shell", "suffix.html"), lifted.suffix);
+  // Trim the shell seams so extract→generate is a fixed point: generate adds
+  // the separators, and capturing them back would grow the shell every run.
+  writeFileSync(join(outdir, "shell", "prefix.html"), lifted.prefix.replace(/\s+$/, ""));
+  writeFileSync(join(outdir, "shell", "suffix.html"), lifted.suffix.replace(/^\s+/, ""));
   const entries = [];
   const problems = [];
   sections.forEach((s, i) => {
     const { chrome, body, tail } = liftChrome(s.raw, s.id);
     const band = /<section class="([^"]*)"/.exec(s.raw)[1].includes("section--sunken") ? "sunken" : "plain";
-    const writeTail = (e) => { if (tail && tail.trim()) { writeFileSync(join(outdir, "sections", `${s.id}.tail.html`), tail); e.tail = `sections/${s.id}.tail.html`; } };
+    const writeTail = (e) => { const t = (tail ?? "").trim(); if (t) { writeFileSync(join(outdir, "sections", `${s.id}.tail.html`), t); e.tail = `sections/${s.id}.tail.html`; } };
     if (!chrome) {
       // The hero is a landing band, not a documented section: it keeps its own
       // markup whole, and the manifest records that it has no chrome to emit.
@@ -124,14 +126,17 @@ function extract(srcPath, outdir) {
       const inner = s.raw.slice(s.raw.indexOf(open) + open.length, s.raw.lastIndexOf("</section>"));
       const e = { id: s.id, num: s.num, marker: s.name, band, sectionClass: /<section class="([^"]*)"/.exec(s.raw)[1], file: `sections/${s.id}.html`, headless: true, chrome: null };
       writeTail(e); entries.push(e);
-      writeFileSync(join(outdir, "sections", `${s.id}.html`), inner);
+      writeFileSync(join(outdir, "sections", `${s.id}.html`), inner.trim());
       return;
     }
     if (!chrome.part || !chrome.num || !chrome.title || !chrome.badgeSvg) problems.push(`${s.id}: incomplete chrome ${JSON.stringify({ part: chrome.part, num: chrome.num, title: chrome.title, badgeSvg: !!chrome.badgeSvg })}`);
     if (chrome.num !== s.num) problems.push(`${s.id}: label number ${chrome.num} ≠ marker ${s.num}`);
     const e = { id: s.id, num: s.num, marker: s.name, band, file: `sections/${s.id}.html`, chrome };
     writeTail(e); entries.push(e);
-    writeFileSync(join(outdir, "sections", `${s.id}.html`), body);
+    // Trim the tail so extract→generate is a FIXED POINT: generate adds the
+    // separator before </section>, and capturing it back would grow the
+    // fragment by that separator on every run.
+    writeFileSync(join(outdir, "sections", `${s.id}.html`), body.replace(/\s+$/, ""));
   });
   if (problems.length) { console.error("extract REFUSED:\n  " + problems.join("\n  ")); process.exit(1); }
   writeFileSync(join(outdir, "contents.json"), JSON.stringify({ source: "index.html", stage: 3, note: "chrome, rail, mobile nav and footer are generated from these fields; fragments carry body only; band and sub-group numbers are computed", nav: lifted.nav, sections: entries }, null, 2) + "\n");
@@ -146,10 +151,14 @@ function generate(outdir, outPath) {
   const suffix = readFileSync(join(outdir, "shell", "suffix.html"), "utf8");
   const parts = [];
   const problems = [];
+  const seenIds = new Set();
   man.sections.forEach((e, i) => {
+    if (seenIds.has(e.id)) problems.push(`${e.id}: listed twice in the manifest`);
+    seenIds.add(e.id);
     const p = join(outdir, e.file);
     if (!existsSync(p)) { problems.push(`${e.id}: fragment missing`); return; }
     const body = readFileSync(p, "utf8");
+    problems.push(...validateFragment(body, e.id));
     if (/<section\b/.test(body)) problems.push(`${e.id}: fragment contains a <section> — chrome belongs to the manifest`);
     if (!e.headless) {
       // A real head element, not a mention: an API card for c-section-head or a
@@ -166,10 +175,10 @@ function generate(outdir, outPath) {
     const band = bandFor(i);
     const bandClass = e.sectionClass ?? (band === "sunken" ? "section section--sunken" : "section");
     const head = e.headless ? "" : emitChrome(e.chrome, e.id, band ?? e.band, e.num, e.marker).split("\n").slice(2).join("\n");
-    const tail = e.tail ? readFileSync(join(outdir, e.tail), "utf8") : "\n\n";
+    const tail = e.tail ? "\n\n" + readFileSync(join(outdir, e.tail), "utf8").trim() + "\n\n" : "\n\n";
     // Sub-group numbers are computed from position (R26-97).
     const normBody = e.headless ? body : normaliseSubheads(body, e.num);
-    parts.push(`        <!-- ===================== ${e.num} · ${e.marker} ===================== -->\n        <section class="${bandClass}" id="${e.id}">\n${head}${normBody}        </section>${tail}`);
+    parts.push(`        <!-- ===================== ${e.num} · ${e.marker} ===================== -->\n        <section class="${bandClass}" id="${e.id}">\n${head}${normBody}\n        </section>${tail}`);
   });
   if (problems.length) { console.error("generate REFUSED:\n  " + problems.join("\n  ")); process.exit(1); }
   // The rail, mobile nav and footer are emitted from the manifest (R26-96).
@@ -178,7 +187,9 @@ function generate(outdir, outPath) {
     .replace(RAIL_OPEN + "\n" + RAIL_CLOSE, emitted[RAIL_OPEN])
     .replace(MOBILE_OPEN + "\n" + MOBILE_CLOSE, emitted[MOBILE_OPEN])
     .replace(FOOTER_OPEN + "\n" + FOOTER_CLOSE, emitted[FOOTER_OPEN]);
-  const out = fill(prefix) + parts.join("") + fill(suffix);
+  const out = fill(prefix).replace(/\s+$/, "") + "\n" + parts.join("") + "\n" + fill(suffix).replace(/^\s+/, "");
+  problems.push(...validateDocument(out, man.sections.length));
+  if (problems.length) { console.error("generate REFUSED (assembled document):\n  " + problems.join("\n  ")); process.exit(1); }
   writeFileSync(outPath, out);
   console.log(`generate: ${man.sections.length} sections, chrome emitted from the manifest, ${out.length}B`);
   return out;

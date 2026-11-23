@@ -94,3 +94,46 @@ export function normaliseSubheads(body, sectionNum) {
 
 /** Band rhythm is computed from position (R26-98): strict alternation from 01. */
 export const bandFor = (index) => (index === 0 ? null : index % 2 === 1 ? "plain" : "sunken");
+
+/**
+ * Per-fragment structural validation — the reason this pipeline exists.
+ *
+ * Every wound the R26 pass repaired by hand was a fragment that would fail here:
+ * a missing </div> that orphaned 102 frames, an extra </div> per grid cell, a
+ * stray </section></main></div> that pushed 18 sections out of the frame. The
+ * generator must REFUSE to emit them, not assemble them and hope a later gate
+ * notices. Counts alone are not enough: a balanced count with a negative depth
+ * crossing is exactly the stray-close wound.
+ */
+export function validateFragment(raw, id) {
+  const problems = [];
+  const clean = raw.replace(/<!--[\s\S]*?-->/g, "");
+  for (const tag of ["div", "section", "details", "summary", "table", "span", "p", "ul", "ol", "li", "h2", "h3", "h4", "button", "a"]) {
+    const open = (clean.match(new RegExp(`<${tag}(?=[\\s>])`, "g")) ?? []).length;
+    const self = (clean.match(new RegExp(`<${tag}\\b[^>]*/>`, "g")) ?? []).length;
+    const close = (clean.match(new RegExp(`</${tag}>`, "g")) ?? []).length;
+    if (open - self !== close) problems.push(`${id}: <${tag}> ${open - self} open vs ${close} close`);
+  }
+  let depth = 0;
+  for (const m of clean.matchAll(/<div(?=[\s>])[^>]*>|<\/div>/g)) {
+    depth += m[0] === "</div>" ? -1 : (/\/>$/.test(m[0]) ? 0 : 1);
+    if (depth < 0) { problems.push(`${id}: a </div> closes the section itself`); break; }
+  }
+  return problems;
+}
+
+/** Whole-document assertions a fragment cannot make alone. */
+export function validateDocument(html, expectedSections) {
+  const problems = [];
+  const root = parse(html);
+  const parent = new Map();
+  (function w(n) { for (const c of n.children ?? []) { if (c.type !== "element") continue; parent.set(c, n); w(c); } })(root);
+  const secs = findAll(root, (n) => n.name === "section" && n.attrs.id);
+  const orphans = secs.filter((s) => parent.get(s)?.name !== "main").map((s) => s.attrs.id);
+  if (orphans.length) problems.push(`sections outside main: ${orphans.join(", ")}`);
+  const ids = findAll(root, (n) => n.attrs.id).map((n) => n.attrs.id);
+  const dups = ids.length - new Set(ids).size;
+  if (dups) problems.push(`${dups} duplicate id(s)`);
+  if (secs.length !== expectedSections) problems.push(`${secs.length} sections assembled vs ${expectedSections} in the manifest`);
+  return problems;
+}

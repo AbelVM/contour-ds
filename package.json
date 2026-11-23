@@ -13,8 +13,9 @@
   ],
   "scripts": {
     "build:core": "node tools/build.mjs",
+    "build:guide": "node tools/gen-guide.mjs pipeline guide",
     "generate:storybook": "node tools/gen-storybook-stories.mjs",
-    "build": "npm run build:core && npm run generate:storybook && storybook build --output-dir storybook",
+    "build": "npm run build:core && npm run build:guide && npm run generate:storybook && storybook build --output-dir storybook",
     "snippets": "node tools/snippets.mjs",
     "check:tokens": "node tools/check-tokens.mjs",
     "check:dead-css": "node tools/check-dead-css.mjs",
