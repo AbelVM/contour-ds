@@ -709,23 +709,19 @@
 
     connectedCallback() {
       if (this._contourAuthored) {
-        // R24-01: reconnected, not re-specified. Reset _wired* flags and
-        // re-run enhance() so disposables (document/window listeners, timers,
-        // observers) are re-added. Host listeners (added via
-        // this.addEventListener) survive on the host element, so they are
-        // NOT duplicated — but the _wired* guard is reset, so enhance() will
-        // re-run. Components that guard host listeners with _wired* will
-        // re-add them (duplicate), but the duplicate is harmless for most
-        // components (click/keydown/input handlers are idempotent). The
-        // proper fix is to split _wired* into _wiredHost and _wiredDisposable
-        // (R24-97), but that requires changing every component.
+        // R24-01 / R28-09: reconnected, not re-specified. Reset _wired* flags
+        // and re-run enhance() so disposables (document/window listeners,
+        // timers, observers) are re-added. The host listeners enhance() added
+        // last mount were removed by disconnectedCallback (see
+        // _contourHostListeners), so re-running enhance() here adds exactly one
+        // set again — a reconnect no longer stacks a second handler per action.
         this._wireFormData();
         for (const key of Object.keys(this)) {
           if (key.startsWith("_wired") && key !== "_wiredFormData") {
             this[key] = false;
           }
         }
-        this.enhance();
+        this._runEnhance();
         return;
       }
       this._installProperties();
@@ -750,7 +746,7 @@
          this._contourGenerated = Array.from(this.childNodes).filter((n) => !before.includes(n));
          this._applyParts(this);
          this._applyDensity();
-         this.enhance();
+         this._runEnhance();
          this._detachInnerFormControls();
          this._wireFormData();
          this._wireValueTracking();
@@ -1048,7 +1044,7 @@
              else try { this.focus(); } catch (e) {}
            }
          }
-         this.enhance();
+         this._runEnhance();
          this._detachInnerFormControls();
          this._checkedAttrChanged = false;
          this._contourResetting = false;
@@ -1073,6 +1069,18 @@
       this._remoteStatus = null;
       this._remoteSrc = null;
       runDisposers(this);
+      // R28-09 (CD-05): drop the host listeners enhance() added this mount.
+      // They live on the host element and would otherwise survive the detach,
+      // so the reconnect's re-enhance (which re-arms every _wired* guard) used
+      // to add a second copy — one more emission per action per reconnect.
+      // Removing them here means the reconnect adds exactly one set again.
+      const hostListeners = this._contourHostListeners;
+      if (hostListeners) {
+        for (const { type, listener, options } of hostListeners) {
+          try { this.removeEventListener(type, listener, options); } catch (e) { /* already gone */ }
+        }
+        this._contourHostListeners = null;
+      }
       // Override in subclasses that attach event listeners or timers.
     }
 
@@ -1084,6 +1092,36 @@
 
     // Default no-op: subclasses with behaviour override this.
     enhance() {}
+
+    // R28-09 (CD-05): a host listener added by enhance() lives on the host
+    // element, which a disconnect does not destroy, so it survives the detach.
+    // The reconnect path resets every `_wired*` guard and re-runs enhance(),
+    // which used to add the same handler a second time — events per click grew
+    // 1→2→3 across reconnects. Record the listeners enhance() adds to the host
+    // and remove them on disconnect, so the reconnect's re-enhance adds exactly
+    // one set again. Only listeners added inside the enhance window are
+    // tracked: a consumer's own `el.addEventListener` runs outside it and is
+    // never removed. Every enhance() that wires the host guards that wiring
+    // with a `_wired*` flag (the reset loop re-arms it), so a removed listener
+    // is always re-added on reconnect — none is lost.
+    addEventListener(type, listener, options) {
+      // Behaviour listeners (behaviours.mjs wcTrack) carry _contourBehaviour:
+      // their claim persists across a light reconnect, so they manage their own
+      // lifecycle and must NOT be removed here (the shadow layer clears them via
+      // wcReset). Only the component's own _wired*-guarded host listeners are
+      // tracked for removal-on-disconnect.
+      if (this._contourHostWiring && listener && !listener._contourBehaviour) {
+        let list = this._contourHostListeners;
+        if (!list) { list = []; this._contourHostListeners = list; }
+        list.push({ type, listener, options });
+      }
+      return super.addEventListener(type, listener, options);
+    }
+    _runEnhance() {
+      this._contourHostWiring = true;
+      try { this.enhance(); }
+      finally { this._contourHostWiring = false; }
+    }
 
     // Form lifecycle (form-associated components only). The platform calls
     // these on <form>.reset(), on disable by a fieldset/form, and on bfcache
@@ -2013,8 +2051,37 @@ export function contourPaths(grid, levels, width, height) {
 // calls enhance() after every render — so the guard lives in a WeakMap keyed on
 // the node, where a re-render cannot drop it.
 const WIRED_HOSTS = new WeakMap();
+// R28-09 (CD-06): the listeners a behaviour attaches for a host. wcReset (the
+// shadow layer's reconnect signal) used to drop only the claim set, so wire*
+// re-claimed and attached a SECOND closure while the first survived on the host
+// and shadow root — contour:change per click grew 1→2→3 across reconnects. The
+// registry lets wcReset remove the old listeners before the re-wire adds one
+// fresh set. The light layer never calls wcReset (its claims persist across a
+// reconnect), so its single set is tracked but never removed.
+const WIRED_LISTENERS = new WeakMap();
+const wcTrack = (host, target, type, fn, options) => {
+  let arr = WIRED_LISTENERS.get(host);
+  if (!arr) { arr = []; WIRED_LISTENERS.set(host, arr); }
+  arr.push({ target, type, fn, options });
+  // Mark the listener as behaviour-managed so the light base class's host
+  // listener cleanup (core.mjs _contourHostListeners) leaves it alone: a
+  // behaviour's claim persists across a light reconnect (wcClaim is not reset),
+  // so its listener must survive the detach too. The shadow layer removes these
+  // via wcReset on reconnect instead.
+  try { fn._contourBehaviour = true; } catch (e) { /* frozen fn */ }
+  target.addEventListener(type, fn, options);
+};
 /** Reset the wired-host claim for a host, allowing re-wiring after disconnect. */
-export const wcReset = (host) => { WIRED_HOSTS.delete(host); };
+export const wcReset = (host) => {
+  WIRED_HOSTS.delete(host);
+  const arr = WIRED_LISTENERS.get(host);
+  if (arr) {
+    for (const { target, type, fn, options } of arr) {
+      try { target.removeEventListener(type, fn, options); } catch (e) { /* already gone */ }
+    }
+    WIRED_LISTENERS.delete(host);
+  }
+};
 const wcClaim = (host, name) => {
   let set = WIRED_HOSTS.get(host);
   if (!set) { set = new Set(); WIRED_HOSTS.set(host, set); }
@@ -2077,7 +2144,7 @@ const wcListen = (host, type, handler) => {
     seen.add(scoped);
     handler(e);
   };
-  for (const scope of wcScopes(host)) scope.addEventListener(type, scoped);
+  for (const scope of wcScopes(host)) wcTrack(host, scope, type, scoped);
 };
 const wcOwned = (host, node) =>
   !!node && wcScopes(host).some((scope) => scope.contains(node));
@@ -2216,11 +2283,11 @@ export function wireTabs(host) {
     if (first) activate(first, false);
     // Persist on every subsequent activation.
     if (persist === "storage" && host.id) {
-      host.addEventListener("contour:tab-change", (e) => {
+      wcTrack(host, host, "contour:tab-change", (e) => {
         try { localStorage.setItem("contour-tabs:" + host.id, String(e.detail && e.detail.index)); } catch (err) { /* quota/private mode */ }
       });
     } else if (persist === "url") {
-      host.addEventListener("contour:tab-change", (e) => {
+      wcTrack(host, host, "contour:tab-change", (e) => {
         try {
           const url = new URL(window.location.href);
           url.searchParams.set("c-tabs", String(e.detail && e.detail.index));
@@ -4339,7 +4406,7 @@ function wireMapItems(host, itemSelector, tooltipClass) {
 }
 
 class ContourMinimap extends ContourBase {
-    static get observed() { return ["label", "viewport", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["label", "viewport", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, viewport: { attribute: "viewport" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-minimap");
@@ -4407,7 +4474,7 @@ class ContourMinimap extends ContourBase {
   }
 define("contour-minimap", ContourMinimap);
 class ContourCoordinate extends ContourBase {
-    static get observed() { return ["value", "format", "locale", "precision", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["value", "format", "locale", "precision", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { value: { attribute: "value" }, format: { attribute: "format" }, locale: { attribute: "locale" }, precision: { attribute: "precision" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-coordinate");
@@ -4477,7 +4544,7 @@ class ContourCoordinate extends ContourBase {
   }
 define("contour-coordinate", ContourCoordinate);
 class ContourLayerPanel extends ContourBase {
-    static get observed() { return ["label", "items", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "allow-rename", "allow-remove", "allow-duplicate", "allow-zoom"]; }
+    static get observed() { return ["label", "items", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "allow-rename", "allow-remove", "allow-duplicate", "allow-zoom", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, items: { attribute: "items" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-layer-panel");
@@ -4945,7 +5012,7 @@ class ContourTimeSlider extends ContourBase {
   }
   define("contour-time-slider", ContourTimeSlider);
 class ContourHexbin extends ContourBase {
-    static get observed() { return ["label", "cells", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["label", "cells", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, cells: { attribute: "cells" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-hexbin");
@@ -4968,33 +5035,52 @@ class ContourHexbin extends ContourBase {
       // Slotted content support: authored .c-hexbin__cell children take
       // precedence over the JSON `cells` attribute.
       const authoredCells = Array.from(this.querySelectorAll(":scope > .c-hexbin__cell"));
-      let parsed = null;
+      const tip = this.ensure(".c-hexbin__tooltip", () => { const el = document.createElement("div"); el.className = "c-hexbin__tooltip"; el.setAttribute("role", "tooltip"); el.setAttribute("hidden", ""); return el; });
+      tip.setAttribute("hidden", "");
       if (authoredCells.length) {
-        parsed = authoredCells.map((el) => el.textContent || el.getAttribute("title") || "");
-        authoredCells.forEach((el) => el.remove());
-      } else if (effectiveCells) {
-        try { parsed = JSON.parse(effectiveCells); } catch (e) { parsed = null; }
-      }
-      if (parsed) {
-       try {
-         Array.from(this.querySelectorAll(".c-hexbin__cell")).forEach((n) => n.remove());
-         const cols = Math.ceil(Math.sqrt(parsed.length || 1));
-         this.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
-         this.style.inlineSize = "16rem";
+        // R28-33 (CONS-08): authored cells keep the styles the author painted
+        // (the value→color ramp). The old path removed them and rebuilt
+        // text/title-only cells, stripping every inline background. Preserve
+        // them; only lay out the grid and rove the tabindex.
+        const cols = Math.ceil(Math.sqrt(authoredCells.length || 1));
+        this.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
+        authoredCells.forEach((el, i) => el.setAttribute("tabindex", i === 0 ? "0" : "-1"));
+      } else {
+        let parsed = null;
+        if (effectiveCells) { try { parsed = JSON.parse(effectiveCells); } catch (e) { parsed = null; } }
+        if (Array.isArray(parsed)) {
+         try {
+           Array.from(this.querySelectorAll(".c-hexbin__cell")).forEach((n) => n.remove());
+           const cols = Math.ceil(Math.sqrt(parsed.length || 1));
+           this.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
+           this.style.inlineSize = "16rem";
+           // R28-33 (CONS-08): restore the value→color ramp. Normalise each
+           // value against the series min/max and mix primary into surface-2 —
+           // the same color-mix(in oklab, …) vocabulary the static specimen
+           // uses — so a hexbin encodes value, not a uniform surface.
+           const nums = parsed.map((c) => Number(typeof c === "object" && c !== null ? c.value : c)).filter((n) => Number.isFinite(n));
+           const min = nums.length ? Math.min(...nums) : 0;
+           const max = nums.length ? Math.max(...nums) : 0;
+           const span = max - min;
            parsed.forEach((c, i) => {
              const cell = document.createElement("div");
              cell.className = "c-hexbin__cell";
              cell.setAttribute("tabindex", i === 0 ? "0" : "-1");
-             if (typeof c === "object" && c.value != null) { cell.textContent = c.value; cell.setAttribute("title", String(c.value)); }
-             else if (typeof c !== "object") { cell.textContent = c; cell.setAttribute("title", String(c)); }
+             const val = (typeof c === "object" && c !== null && c.value != null) ? c.value : c;
+             if (val != null && val !== "") { cell.textContent = val; cell.setAttribute("title", String(val)); }
+             const n = Number(val);
+             if (Number.isFinite(n)) {
+               const t = span > 0 ? (n - min) / span : 1;
+               const pct = Math.round(20 + t * 60);
+               cell.style.background = "color-mix(in oklab, var(--color-primary) " + pct + "%, var(--color-surface-2))";
+             }
              this.appendChild(cell);
            });
-           const tip = this.ensure(".c-hexbin__tooltip", () => { const el = document.createElement("div"); el.className = "c-hexbin__tooltip"; el.setAttribute("role", "tooltip"); el.setAttribute("hidden", ""); return el; });
-           tip.setAttribute("hidden", "");
-       } catch (e) { warnBadJson(this, "attribute", e); }
-      } else if (!parsed) {
-        Array.from(this.querySelectorAll(".c-hexbin__cell")).forEach((n) => n.remove());
-        renderEmpty(this, "hexbin");
+         } catch (e) { warnBadJson(this, "attribute", e); }
+        } else {
+          Array.from(this.querySelectorAll(".c-hexbin__cell")).forEach((n) => n.remove());
+          renderEmpty(this, "hexbin");
+        }
       }
      }
      enhance() {
@@ -5005,7 +5091,7 @@ class ContourHexbin extends ContourBase {
   }
 define("contour-hexbin", ContourHexbin);
 class ContourFlowMap extends ContourBase {
-    static get observed() { return ["label", "nodes", "flows", "edges", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["label", "nodes", "flows", "edges", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, nodes: { attribute: "nodes" }, flows: { attribute: "flows" }, edges: { attribute: "edges" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-flow-map");
@@ -5123,7 +5209,7 @@ class ContourFlowMap extends ContourBase {
    }
 define("contour-flow-map", ContourFlowMap);
 class ContourIsochrone extends ContourBase {
-    static get observed() { return ["label", "center", "rings", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["label", "center", "rings", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, center: { attribute: "center" }, rings: { attribute: "rings" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-isochrone");
@@ -5194,7 +5280,7 @@ class ContourIsochrone extends ContourBase {
    }
 define("contour-isochrone", ContourIsochrone);
 class ContourCatchment extends ContourBase {
-    static get observed() { return ["label", "area", "center", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["label", "area", "center", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, area: { attribute: "area" }, center: { attribute: "center" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-catchment");
@@ -5268,7 +5354,7 @@ class ContourCatchment extends ContourBase {
   }
 define("contour-catchment", ContourCatchment);
 class ContourCompassFull extends ContourBase {
-    static get observed() { return ["label", "needle", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["label", "needle", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "empty", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, needle: { attribute: "needle" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-compass");
@@ -5366,7 +5452,7 @@ class ContourCompassFull extends ContourBase {
   }
 define("contour-compass", ContourCompassFull);
 class ContourLayerSwitch extends ContourBase {
-    static get observed() { return ["items", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["items", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-layer-switch");
@@ -5596,7 +5682,7 @@ class ContourMapFooter extends ContourBase {
   }
   define("contour-map-footer", ContourMapFooter);
 class ContourScaleBar extends ContourBase {
-    static get observed() { return ["label", "value", "distance", "resolution", "latitude", "zoom", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["label", "value", "distance", "resolution", "latitude", "zoom", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, value: { attribute: "value" }, distance: { attribute: "distance" }, resolution: { attribute: "resolution" }, latitude: { attribute: "latitude" }, zoom: { attribute: "zoom" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-scale-bar");

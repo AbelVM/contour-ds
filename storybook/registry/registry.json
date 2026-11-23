@@ -40,7 +40,7 @@
       "meta": {
         "distribution": "pointer",
         "selfContained": true,
-        "bundleBytes": 194794,
+        "bundleBytes": 194809,
         "shared": [
           {
             "path": "contour.tokens.json",
@@ -102,7 +102,7 @@
       "meta": {
         "distribution": "pointer",
         "selfContained": true,
-        "bundleBytes": 262035,
+        "bundleBytes": 262049,
         "shared": [
           {
             "path": "contour.tokens.json",
@@ -164,7 +164,7 @@
       "meta": {
         "distribution": "pointer",
         "selfContained": true,
-        "bundleBytes": 212668,
+        "bundleBytes": 212683,
         "shared": [
           {
             "path": "contour.tokens.json",
@@ -194,7 +194,7 @@
       "name": "contour-landing",
       "type": "registry:style",
       "title": "Contour landing",
-      "description": "Contour landing surface: 199.0 kB of layered CSS, self-contained (the core layer is already inside it), 246 blocks and 310 custom properties declared under src/.",
+      "description": "Contour landing surface: 199.1 kB of layered CSS, self-contained (the core layer is already inside it), 246 blocks and 310 custom properties declared under src/.",
       "registryDependencies": [],
       "files": [
         {
@@ -226,7 +226,7 @@
       "meta": {
         "distribution": "pointer",
         "selfContained": true,
-        "bundleBytes": 203756,
+        "bundleBytes": 203839,
         "shared": [
           {
             "path": "contour.tokens.json",

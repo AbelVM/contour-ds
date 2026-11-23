@@ -548,6 +548,75 @@
   });
 
   /* ---------------------------------------------------------------------
+   11c. Menu — roving focus + arrow keys for the light-DOM pattern
+     --------------------------------------------------------------------- */
+  // A role="menu" whose items no keyboard can reach is a menu only a mouse
+  // can read (R28-19). Mirror wireMenu: one tab stop, ArrowUp/Down wrap,
+  // Home/End, Enter/Space activates, a printable character jumps to the first
+  // item that starts with it. Skip menus inside hosts that wire their own
+  // (contour-menu, contour-dropdown, contour-split-button) — double-binding
+  // would move focus twice per keypress.
+  $$(".c-menu").forEach((menu) => {
+    if (menu.closest("contour-menu, contour-dropdown, contour-split-button")) return;
+    const SEL = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio']";
+    const all = () => $$(SEL, menu);
+    const enabled = () => all().filter((it) => it.getAttribute("aria-disabled") !== "true");
+    if (!all().length) return;
+    const rove = (keep) => {
+      all().forEach((it) => it.setAttribute("tabindex", it === keep ? "0" : "-1"));
+    };
+    // The author's own tabindex="0" wins, then the first enabled item.
+    const authored = all().find((it) => it.getAttribute("tabindex") === "0");
+    rove(authored || enabled()[0] || all()[0]);
+
+    menu.addEventListener("focusin", (e) => {
+      const it = e.target.closest(SEL);
+      if (it && menu.contains(it)) rove(it);
+    });
+
+    menu.addEventListener("click", (e) => {
+      const it = e.target.closest(SEL);
+      if (!it || !menu.contains(it) || it.getAttribute("aria-disabled") === "true") return;
+      const role = it.getAttribute("role");
+      const detail = { index: all().indexOf(it), label: it.textContent.trim() };
+      if (role === "menuitemcheckbox" || role === "menuitemradio") {
+        const checked = it.getAttribute("aria-checked") === "true";
+        it.setAttribute("aria-checked", String(!checked));
+        detail.checked = !checked;
+      }
+      it.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, detail }));
+    });
+
+    menu.addEventListener("keydown", (e) => {
+      const its = enabled();
+      const idx = its.indexOf(e.target);
+      if (idx < 0) return;
+      const move = (next) => {
+        if (!next) return;
+        e.preventDefault();
+        // Own the key: a page-level handler (a tour, a shortcut layer) must
+        // not also act on an arrow the menu already consumed.
+        e.stopPropagation();
+        next.focus();
+        rove(next);
+      };
+      if (e.key === "ArrowDown") move(its[(idx + 1) % its.length]);
+      else if (e.key === "ArrowUp") move(its[(idx - 1 + its.length) % its.length]);
+      else if (e.key === "Home") move(its[0]);
+      else if (e.key === "End") move(its[its.length - 1]);
+      else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        e.stopPropagation();
+        its[idx].click();
+      } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const ch = e.key.toLowerCase();
+        const match = its.find((it) => it.textContent.trim().toLowerCase().startsWith(ch));
+        if (match) move(match);
+      }
+    });
+  });
+
+  /* ---------------------------------------------------------------------
    12. Alerts — dismiss
      --------------------------------------------------------------------- */
   $$("[data-alert-close]").forEach((btn) => {
@@ -591,6 +660,10 @@
     const field = $("[data-command-field]", palette);
     const list = $("[data-command-list]", palette);
     const empty = $("[data-command-empty]", palette);
+    // The palette starts closed. Static markup may ship aria-expanded="true"
+    // (the guide's does); correct the state before the first open so the
+    // combobox never announces an expanded list that is not there (GC-09).
+    field?.setAttribute("aria-expanded", "false");
     const supportsPopover = typeof palette.showPopover === "function";
     let index = [];
     let filtered = [];
@@ -639,8 +712,31 @@
           a.dataset.commandHint || "",
           a.dataset.commandIcon || "i-file",
           () => {
-            location.hash = a.getAttribute("href");
+            // Scroll through goTo(), the same path Sections entries use: a
+            // bare location.hash assignment is a silent no-op when the hash
+            // already equals the target — no hashchange, no scroll (GC-08).
+            const href = a.getAttribute("href");
+            const target = href.startsWith("#")
+              ? document.getElementById(href.slice(1))
+              : null;
+            if (target) goTo(target);
+            else location.hash = href;
           },
+        );
+      });
+
+      // Components: a page marks its searchable specimens with
+      // data-command-component (the guide marks every specimen head). The
+      // palette promises "Search components, sections and actions"; without
+      // this block the promise was false — kpi/button/dialog matched nothing
+      // (R28-16). The title is the component's name, the hint its selector.
+      $$("[data-command-component]").forEach((el) => {
+        push(
+          "Components",
+          el.dataset.commandComponent,
+          el.dataset.commandHint || "",
+          el.dataset.commandIcon || "i-grid",
+          () => goTo(el),
         );
       });
 
@@ -814,6 +910,15 @@
       field.value = "";
       render();
       field.setAttribute("aria-expanded", "true");
+      // A page may have modalised around an open disclosure and inerted the
+      // palette's subtree. A top-layer popover still shows while inert, but
+      // it cannot take focus — a visible, dead palette (GC-03). Release the
+      // palette's own ancestor chain. A closed popover is display:none, so
+      // leaving the chain released cannot leak focus or clicks back into the
+      // page once the palette closes again.
+      for (let el = palette; el && el !== document.body; el = el.parentElement) {
+        if (el.inert) el.inert = false;
+      }
       if (supportsPopover) palette.showPopover();
       else palette.classList.add("is-open");
       requestAnimationFrame(() => field.focus());
@@ -855,6 +960,12 @@
           field.value = "";
           render();
         } else {
+          // Own the key: the page behind may have its own Escape contract
+          // (an open snippet disclosure). Closing the palette must not also
+          // dismiss the layer underneath — guide.js yields Escape to the
+          // palette while it is open, and this keeps that yield true.
+          event.preventDefault();
+          event.stopPropagation();
           close();
         }
       }
@@ -1411,27 +1522,128 @@
   });
 
   /* ---------------------------------------------------------------------
-   22. Tree view — expand/collapse
+   22. Tree view — expand/collapse + the tree keyboard pattern
      --------------------------------------------------------------------- */
   // Delegate on the row so a click on the label toggles too, not only the
   // twisty — the same contract wireTree gives the web component. Skip
   // contour-tree hosts: they wire their own rows (double-binding would toggle
   // twice and cancel out).
-  $$(".c-tree__row").forEach((row) => {
-    if (row.closest("contour-tree")) return;
-    row.addEventListener("click", (e) => {
-      const toggle = row.querySelector(":scope > .c-tree__toggle");
-      if (!toggle) return;
-      e.stopPropagation();
-      const expanded = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!expanded));
-      row.setAttribute("aria-expanded", String(!expanded));
-      const children = toggle.closest(".c-tree__node")?.querySelector(":scope > .c-tree__children");
+  //
+  // Roving tabindex + arrow keys mirror wireTree (R28-19): a role="tree"
+  // whose items no keyboard can reach is a tree only a mouse can read. One
+  // tab stop, never none and never N; a collapsed branch's hidden children
+  // hold no stop, because a stop on a hidden node is a stop the reader never
+  // arrives at.
+  $$(".c-tree").forEach((tree) => {
+    if (tree.closest("contour-tree")) return;
+    const SEL = ".c-tree__toggle, .c-tree__leaf";
+    const stops = () => $$(SEL, tree).filter((el) => !el.closest(".c-tree__children[hidden]"));
+    const rove = (keep) => {
+      $$(SEL, tree).forEach((el) => el.setAttribute("tabindex", el === keep ? "0" : "-1"));
+    };
+    const refresh = () => {
+      const visible = stops();
+      const keep =
+        visible.find((el) => el.getAttribute("tabindex") === "0") ||
+        visible.find((el) => el === document.activeElement) ||
+        visible[0];
+      if (keep) rove(keep);
+    };
+    const toggle = (btn) => {
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!expanded));
+      const row = btn.closest(".c-tree__row");
+      if (row) row.setAttribute("aria-expanded", String(!expanded));
+      const node = btn.closest(".c-tree__node");
+      // The node is the role="treeitem" element — its aria-expanded is the
+      // state assistive tech reads, so it must move with the toggle.
+      if (node) node.setAttribute("aria-expanded", String(!expanded));
+      const children = node?.querySelector(":scope > .c-tree__children");
       if (children) {
         if (expanded) children.setAttribute("hidden", "");
         else children.removeAttribute("hidden");
       }
+      // Opening a branch must not leave a second stop behind, and collapsing
+      // one must demote every stop that just became hidden.
+      refresh();
+    };
+
+    $$(".c-tree__row", tree).forEach((row) => {
+      row.addEventListener("click", (e) => {
+        const btn = row.querySelector(":scope > .c-tree__toggle");
+        if (!btn) return;
+        e.stopPropagation();
+        toggle(btn);
+      });
     });
+
+    // Roving the tab stop with focus, so the tree is one Tab and not N.
+    tree.addEventListener("focusin", (e) => {
+      const el = e.target.closest(SEL);
+      if (el && tree.contains(el)) rove(el);
+    });
+
+    tree.addEventListener("keydown", (e) => {
+      const el = e.target.closest(SEL);
+      if (!el || !tree.contains(el)) return;
+      const items = stops();
+      const idx = items.indexOf(el);
+      const branch = el.classList.contains("c-tree__toggle") ? el : null;
+      const move = (next) => {
+        if (!next) return;
+        e.preventDefault();
+        // Own the key: a page-level handler (a tour, a shortcut layer) must
+        // not also act on an arrow the tree already consumed.
+        e.stopPropagation();
+        next.focus();
+        rove(next);
+      };
+      if (e.key === "ArrowDown") move(items[idx + 1]);
+      else if (e.key === "ArrowUp") move(items[idx - 1]);
+      else if (e.key === "Home") move(items[0]);
+      else if (e.key === "End") move(items[items.length - 1]);
+      else if (e.key === "ArrowRight") {
+        // Right opens a closed branch; on an open branch or a leaf it walks
+        // to the next visible item — the pair a tree reader expects.
+        if (branch && branch.getAttribute("aria-expanded") === "false") {
+          e.preventDefault();
+          e.stopPropagation();
+          toggle(branch);
+          rove(branch);
+        } else move(items[idx + 1]);
+      } else if (e.key === "ArrowLeft") {
+        // Left closes an open branch; otherwise it climbs to the parent.
+        if (branch && branch.getAttribute("aria-expanded") === "true") {
+          e.preventDefault();
+          e.stopPropagation();
+          toggle(branch);
+          rove(branch);
+        } else {
+          const parent = el.closest(".c-tree__children");
+          const owner = parent ? parent.closest(".c-tree__node") : null;
+          move(owner ? owner.querySelector(":scope > .c-tree__row > .c-tree__toggle") : null);
+        }
+      } else if ((e.key === "Enter" || e.key === " ") && branch && branch.tagName !== "BUTTON") {
+        // A <button> twisty fires its native click on Enter/Space, which the
+        // row handler above already turns into a toggle — do not double-fire.
+        e.preventDefault();
+        e.stopPropagation();
+        toggle(branch);
+        rove(branch);
+      }
+    });
+
+    // The ARIA shape wireTree applies: level is derived from the nesting of
+    // .c-tree__children, so the tree announces its depth, not just its items.
+    $$(".c-tree__node", tree).forEach((node) => {
+      let level = 1;
+      for (let p = node.parentElement; p && p !== tree; p = p.parentElement) {
+        if (p.classList.contains("c-tree__children")) level++;
+      }
+      node.setAttribute("aria-level", String(level));
+    });
+
+    refresh();
   });
 
   /* ---------------------------------------------------------------------

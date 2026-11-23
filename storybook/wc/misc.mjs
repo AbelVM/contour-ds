@@ -54,7 +54,7 @@ class ContourThemeScopeFull extends ContourBase {
   }
   define("contour-theme-scope", ContourThemeScopeFull);
 class ContourActivity extends ContourBase {
-    static get observed() { return ["items", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["items", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-activity");
@@ -117,7 +117,7 @@ class ContourActivity extends ContourBase {
   }
   define("contour-activity", ContourActivity);
 class ContourActivityFeed extends ContourBase {
-    static get observed() { return ["items", "filter", "unread-only", "empty", "loading", "error", "labels", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["items", "filter", "unread-only", "empty", "loading", "error", "labels", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache", "retry"]; }
     static get properties() { return { items: { attribute: "items" }, filter: { attribute: "filter" }, "unread-only": { attribute: "unread-only", type: Boolean } }; }
     render() {
       this.classList.add("c-activity-feed");

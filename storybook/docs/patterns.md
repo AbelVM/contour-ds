@@ -28,6 +28,8 @@ A docs shell. Use contour-docs-nav for URL-synced current-page state; the shell 
 
 Documentation content.
 
+How to use the component.
+
 Hidden — the block is not rendered.
 
 Shown — same markup, wider profile.
@@ -74,4 +76,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4fa13d2aae7cec39` · last committed 2026-11-23T15:44:10+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `2a93ea881fe0de30` · last committed 2026-11-23T16:16:26+01:00 · no URL: the project is private until v1.0.

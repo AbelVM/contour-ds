@@ -709,23 +709,19 @@
 
     connectedCallback() {
       if (this._contourAuthored) {
-        // R24-01: reconnected, not re-specified. Reset _wired* flags and
-        // re-run enhance() so disposables (document/window listeners, timers,
-        // observers) are re-added. Host listeners (added via
-        // this.addEventListener) survive on the host element, so they are
-        // NOT duplicated — but the _wired* guard is reset, so enhance() will
-        // re-run. Components that guard host listeners with _wired* will
-        // re-add them (duplicate), but the duplicate is harmless for most
-        // components (click/keydown/input handlers are idempotent). The
-        // proper fix is to split _wired* into _wiredHost and _wiredDisposable
-        // (R24-97), but that requires changing every component.
+        // R24-01 / R28-09: reconnected, not re-specified. Reset _wired* flags
+        // and re-run enhance() so disposables (document/window listeners,
+        // timers, observers) are re-added. The host listeners enhance() added
+        // last mount were removed by disconnectedCallback (see
+        // _contourHostListeners), so re-running enhance() here adds exactly one
+        // set again — a reconnect no longer stacks a second handler per action.
         this._wireFormData();
         for (const key of Object.keys(this)) {
           if (key.startsWith("_wired") && key !== "_wiredFormData") {
             this[key] = false;
           }
         }
-        this.enhance();
+        this._runEnhance();
         return;
       }
       this._installProperties();
@@ -750,7 +746,7 @@
          this._contourGenerated = Array.from(this.childNodes).filter((n) => !before.includes(n));
          this._applyParts(this);
          this._applyDensity();
-         this.enhance();
+         this._runEnhance();
          this._detachInnerFormControls();
          this._wireFormData();
          this._wireValueTracking();
@@ -1048,7 +1044,7 @@
              else try { this.focus(); } catch (e) {}
            }
          }
-         this.enhance();
+         this._runEnhance();
          this._detachInnerFormControls();
          this._checkedAttrChanged = false;
          this._contourResetting = false;
@@ -1073,6 +1069,18 @@
       this._remoteStatus = null;
       this._remoteSrc = null;
       runDisposers(this);
+      // R28-09 (CD-05): drop the host listeners enhance() added this mount.
+      // They live on the host element and would otherwise survive the detach,
+      // so the reconnect's re-enhance (which re-arms every _wired* guard) used
+      // to add a second copy — one more emission per action per reconnect.
+      // Removing them here means the reconnect adds exactly one set again.
+      const hostListeners = this._contourHostListeners;
+      if (hostListeners) {
+        for (const { type, listener, options } of hostListeners) {
+          try { this.removeEventListener(type, listener, options); } catch (e) { /* already gone */ }
+        }
+        this._contourHostListeners = null;
+      }
       // Override in subclasses that attach event listeners or timers.
     }
 
@@ -1084,6 +1092,36 @@
 
     // Default no-op: subclasses with behaviour override this.
     enhance() {}
+
+    // R28-09 (CD-05): a host listener added by enhance() lives on the host
+    // element, which a disconnect does not destroy, so it survives the detach.
+    // The reconnect path resets every `_wired*` guard and re-runs enhance(),
+    // which used to add the same handler a second time — events per click grew
+    // 1→2→3 across reconnects. Record the listeners enhance() adds to the host
+    // and remove them on disconnect, so the reconnect's re-enhance adds exactly
+    // one set again. Only listeners added inside the enhance window are
+    // tracked: a consumer's own `el.addEventListener` runs outside it and is
+    // never removed. Every enhance() that wires the host guards that wiring
+    // with a `_wired*` flag (the reset loop re-arms it), so a removed listener
+    // is always re-added on reconnect — none is lost.
+    addEventListener(type, listener, options) {
+      // Behaviour listeners (behaviours.mjs wcTrack) carry _contourBehaviour:
+      // their claim persists across a light reconnect, so they manage their own
+      // lifecycle and must NOT be removed here (the shadow layer clears them via
+      // wcReset). Only the component's own _wired*-guarded host listeners are
+      // tracked for removal-on-disconnect.
+      if (this._contourHostWiring && listener && !listener._contourBehaviour) {
+        let list = this._contourHostListeners;
+        if (!list) { list = []; this._contourHostListeners = list; }
+        list.push({ type, listener, options });
+      }
+      return super.addEventListener(type, listener, options);
+    }
+    _runEnhance() {
+      this._contourHostWiring = true;
+      try { this.enhance(); }
+      finally { this._contourHostWiring = false; }
+    }
 
     // Form lifecycle (form-associated components only). The platform calls
     // these on <form>.reset(), on disable by a fieldset/form, and on bfcache
@@ -2013,8 +2051,37 @@ export function contourPaths(grid, levels, width, height) {
 // calls enhance() after every render — so the guard lives in a WeakMap keyed on
 // the node, where a re-render cannot drop it.
 const WIRED_HOSTS = new WeakMap();
+// R28-09 (CD-06): the listeners a behaviour attaches for a host. wcReset (the
+// shadow layer's reconnect signal) used to drop only the claim set, so wire*
+// re-claimed and attached a SECOND closure while the first survived on the host
+// and shadow root — contour:change per click grew 1→2→3 across reconnects. The
+// registry lets wcReset remove the old listeners before the re-wire adds one
+// fresh set. The light layer never calls wcReset (its claims persist across a
+// reconnect), so its single set is tracked but never removed.
+const WIRED_LISTENERS = new WeakMap();
+const wcTrack = (host, target, type, fn, options) => {
+  let arr = WIRED_LISTENERS.get(host);
+  if (!arr) { arr = []; WIRED_LISTENERS.set(host, arr); }
+  arr.push({ target, type, fn, options });
+  // Mark the listener as behaviour-managed so the light base class's host
+  // listener cleanup (core.mjs _contourHostListeners) leaves it alone: a
+  // behaviour's claim persists across a light reconnect (wcClaim is not reset),
+  // so its listener must survive the detach too. The shadow layer removes these
+  // via wcReset on reconnect instead.
+  try { fn._contourBehaviour = true; } catch (e) { /* frozen fn */ }
+  target.addEventListener(type, fn, options);
+};
 /** Reset the wired-host claim for a host, allowing re-wiring after disconnect. */
-export const wcReset = (host) => { WIRED_HOSTS.delete(host); };
+export const wcReset = (host) => {
+  WIRED_HOSTS.delete(host);
+  const arr = WIRED_LISTENERS.get(host);
+  if (arr) {
+    for (const { target, type, fn, options } of arr) {
+      try { target.removeEventListener(type, fn, options); } catch (e) { /* already gone */ }
+    }
+    WIRED_LISTENERS.delete(host);
+  }
+};
 const wcClaim = (host, name) => {
   let set = WIRED_HOSTS.get(host);
   if (!set) { set = new Set(); WIRED_HOSTS.set(host, set); }
@@ -2077,7 +2144,7 @@ const wcListen = (host, type, handler) => {
     seen.add(scoped);
     handler(e);
   };
-  for (const scope of wcScopes(host)) scope.addEventListener(type, scoped);
+  for (const scope of wcScopes(host)) wcTrack(host, scope, type, scoped);
 };
 const wcOwned = (host, node) =>
   !!node && wcScopes(host).some((scope) => scope.contains(node));
@@ -2216,11 +2283,11 @@ export function wireTabs(host) {
     if (first) activate(first, false);
     // Persist on every subsequent activation.
     if (persist === "storage" && host.id) {
-      host.addEventListener("contour:tab-change", (e) => {
+      wcTrack(host, host, "contour:tab-change", (e) => {
         try { localStorage.setItem("contour-tabs:" + host.id, String(e.detail && e.detail.index)); } catch (err) { /* quota/private mode */ }
       });
     } else if (persist === "url") {
-      host.addEventListener("contour:tab-change", (e) => {
+      wcTrack(host, host, "contour:tab-change", (e) => {
         try {
           const url = new URL(window.location.href);
           url.searchParams.set("c-tabs", String(e.detail && e.detail.index));
@@ -4289,7 +4356,7 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
  * Attributes: `rows`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `format`, `locale`.
  */
 class ContourReadout extends ContourBase {
-    static get observed() { return ["rows", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "format", "locale", "unit"]; }
+    static get observed() { return ["rows", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "format", "locale", "unit", "cache-key", "no-cache"]; }
     static get properties() { return { rows: { attribute: "rows" }, format: { attribute: "format" }, locale: { attribute: "locale" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-readout");
@@ -4335,7 +4402,7 @@ define("contour-readout", ContourReadout);
  * Attributes: `value`, `label`, `delta`, `direction`, `note`, `variant`, `unit`, `format`, `locale`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `thresholds`, `threshold`, `sparkline`, `polarity`.
  */
 class ContourKpi extends ContourBase {
-    static get observed() { return ["value", "label", "delta", "direction", "note", "variant", "unit", "format", "locale", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "thresholds", "threshold", "sparkline", "polarity"]; }
+    static get observed() { return ["value", "label", "delta", "direction", "note", "variant", "unit", "format", "locale", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "thresholds", "threshold", "sparkline", "polarity", "cache-key", "no-cache"]; }
     static get properties() {
       return { value: { attribute: "value" }, label: { attribute: "label" }, delta: { attribute: "delta" }, direction: { attribute: "direction" }, note: { attribute: "note" }, variant: { attribute: "variant" }, unit: { attribute: "unit" }, format: { attribute: "format" }, locale: { attribute: "locale" }, thresholds: { attribute: "thresholds" }, threshold: { attribute: "threshold" }, sparkline: { attribute: "sparkline" }, polarity: { attribute: "polarity" } };
     }
@@ -4532,7 +4599,7 @@ define("contour-kpi", ContourKpi);
  */
 class ContourTable extends ContourBase {
     static get updateMode() { return "keyed"; }
-    static get observed() { return ["columns", "rows", "page", "page-size", "sort", "sort-dir", "virtual", "title", "selected", "empty", "loading", "error", "retry", "skeleton", "persist"]; }
+    static get observed() { return ["columns", "rows", "page", "page-size", "sort", "sort-dir", "virtual", "title", "selected", "empty", "loading", "error", "retry", "skeleton", "persist", "cache-key", "lazy", "no-cache", "refresh", "src", "timeout"]; }
     static get properties() { return { columns: { attribute: "columns" }, rows: { attribute: "rows" }, page: { attribute: "page", type: Number }, pageSize: { attribute: "page-size", type: Number } }; }
     // R25-04: the property door. A push re-renders; a read returns the keys
     // actually selected (identity), whichever mode the table is in.
@@ -4570,6 +4637,19 @@ class ContourTable extends ContourBase {
       if (cell === null || cell === undefined) return "";
       if (typeof cell === "object") return cell.value !== undefined ? cell.value : (cell.label !== undefined ? cell.label : JSON.stringify(cell));
       return cell;
+    }
+    // R28-13 (CD-12): resolve a row's cell for a column. Array rows are
+    // positional (row[ci]); object rows are keyed by the column's key/label,
+    // the same contract contour-data-grid uses — the two table siblings must
+    // agree on the row shape. A positional read on an object row returned
+    // undefined, so every cell painted blank.
+    _cellFor(row, c, ci) {
+      if (row && typeof row === "object" && !Array.isArray(row)) {
+        const key = typeof c === "string" ? c : ((c && (c.key || c.label || c.title)) || "");
+        if (key && row[key] !== undefined) return row[key];
+        return row[ci];
+      }
+      return row ? row[ci] : undefined;
     }
     _compare(a, b, type) {
       const av = this._cellValue(a);
@@ -4890,7 +4970,7 @@ class ContourTable extends ContourBase {
                   }
                   td.appendChild(cb);
                 } else {
-                  td.textContent = this._cellValue(row[ci]);
+                  td.textContent = this._cellValue(this._cellFor(row, c, ci));
                 }
                 tr.appendChild(td);
               });
@@ -5267,7 +5347,7 @@ const normalizeChartBin = (bin) => {
  */
 class ContourChart extends ContourBase {
     static get updateMode() { return "keyed"; }
-  static get observed() { return ["series", "axis", "color", "label", "legend", "brownout", "brownout-level", "empty", "loading", "error", "retry", "skeleton", "zoomable", "data-table", "brush", "brush-min", "brush-max", "brush-start", "brush-end", "note", "bucket-count", "limit-values", "title"]; }
+  static get observed() { return ["series", "axis", "color", "label", "legend", "brownout", "brownout-level", "empty", "loading", "error", "retry", "skeleton", "zoomable", "data-table", "brush", "brush-min", "brush-max", "brush-start", "brush-end", "note", "bucket-count", "limit-values", "title", "cache-key", "dir", "src"]; }
   static get properties() { return { series: { attribute: "series" }, axis: { attribute: "axis" }, color: { attribute: "color" }, label: { attribute: "label" }, legend: { attribute: "legend" }, zoomable: { attribute: "zoomable", type: Boolean }, brush: { attribute: "brush", type: Boolean }, note: { attribute: "note" }, "bucket-count": { attribute: "bucket-count" }, "limit-values": { attribute: "limit-values" } }; }
   // Bindable histogram contract (R18-68). A histogram consumer drives a widget
   // by assigning `bins` / `backgroundData` and reading `range`; libreship's
@@ -5588,9 +5668,14 @@ if (!series && this._pushedBins && this._pushedBins.length) {
                  svg.setAttribute("aria-hidden", "true");
                   donutSlices(s.values).forEach((sl, si) => {
                     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-                    path.setAttribute("class", "c-chart__line");
+                    // R28-11 (CD-02): a donut slice is a FILLED annular sector,
+                    // not a stroked line. Wearing c-chart__line gave it fill:none
+                    // and one series colour for every slice — monochrome outlines.
+                    // c-donut__slice carries the fill rule (fill:var(--c)); each
+                    // slice takes its own ramp colour, like contour-donut.
+                    path.setAttribute("class", "c-donut__slice");
                     path.setAttribute("data-series", String(i + 1));
-                    path.style.setProperty("--c", color);
+                    path.style.setProperty("--c", safeColor("var(--chart-" + ((si % 8) + 1) + ")") || "var(--chart-1)");
                     path.setAttribute("d", sl.path);
                     path.setAttribute("title", String(s.values[si]));
                     path.setAttribute("aria-label", "Series " + (i + 1) + ": " + String(s.values[si]));
@@ -6246,7 +6331,7 @@ class ContourComparison extends ContourBase {
  */
 class ContourStreamingChart extends ContourBase {
     static get updateMode() { return "keyed"; }
-    static get observed() { return ["line", "dot", "values", "interval", "pause", "brownout", "brownout-level", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["line", "dot", "values", "interval", "pause", "brownout", "brownout-level", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { line: { attribute: "line" }, dot: { attribute: "dot" }, interval: { attribute: "interval", type: Number }, pause: { attribute: "pause", type: Boolean }, src: { attribute: "src" } }; }
     // R25-09: the property door. A push re-renders; a read returns the numbers
     // actually drawn (empty when the `line` door is winning).
@@ -6443,7 +6528,7 @@ define("contour-streaming-chart", ContourStreamingChart);
  * Attributes: `value`, `label`, `variant`, `min`, `max`, `low`, `high`, `optimum`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourMeter extends ContourBase {
-    static get observed() { return ["value", "label", "variant", "min", "max", "low", "high", "optimum", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["value", "label", "variant", "min", "max", "low", "high", "optimum", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { value: { attribute: "value" }, label: { attribute: "label" }, variant: { attribute: "variant" }, min: { attribute: "min" }, max: { attribute: "max" }, low: { attribute: "low" }, high: { attribute: "high" }, optimum: { attribute: "optimum" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-meter");
@@ -6515,7 +6600,7 @@ define("contour-meter", ContourMeter);
  * Attributes: `value`, `direction`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourDelta extends ContourBase {
-    static get observed() { return ["value", "direction", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["value", "direction", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { value: { attribute: "value" }, direction: { attribute: "direction" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-delta");
@@ -6547,7 +6632,7 @@ define("contour-delta", ContourDelta);
  * Attributes: `value`, `label`, `delta`, `unit`, `format`, `locale`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourStat extends ContourBase {
-    static get observed() { return ["value", "label", "delta", "unit", "format", "locale", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["value", "label", "delta", "unit", "format", "locale", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { value: { attribute: "value" }, label: { attribute: "label" }, delta: { attribute: "delta" }, unit: { attribute: "unit" }, format: { attribute: "format" }, locale: { attribute: "locale" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-stat");
@@ -6601,7 +6686,7 @@ define("contour-stat", ContourStat);
  * Attributes: `value`, `min`, `max`, `heading`, `thresholds`, `format`, `locale`, `unit`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `brownout`, `brownout-level`, `no-data-message`, `show-header`, `description`.
  */
 class ContourGauge extends ContourBase {
-    static get observed() { return ["value", "min", "max", "heading", "thresholds", "format", "locale", "unit", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "brownout", "brownout-level", "no-data-message", "show-header", "description"]; }
+    static get observed() { return ["value", "min", "max", "heading", "thresholds", "format", "locale", "unit", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "brownout", "brownout-level", "no-data-message", "show-header", "description", "cache-key", "no-cache"]; }
     static get properties() { return { value: { attribute: "value" }, min: { attribute: "min" }, max: { attribute: "max" }, heading: { attribute: "heading" }, thresholds: { attribute: "thresholds" }, format: { attribute: "format" }, locale: { attribute: "locale" }, unit: { attribute: "unit" }, src: { attribute: "src" }, brownout: { attribute: "brownout" } }; }
     render() {
       this.classList.add("c-gauge");
@@ -6760,7 +6845,7 @@ define("contour-gauge", ContourGauge);
  * Attributes: `orientation`, `values`, `ticks`, `format`, `locale`, `padding`, `min`, `max`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourAxis extends ContourBase {
-    static get observed() { return ["orientation", "values", "ticks", "format", "locale", "padding", "min", "max", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["orientation", "values", "ticks", "format", "locale", "padding", "min", "max", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { orientation: { attribute: "orientation" }, values: { attribute: "values" }, ticks: { attribute: "ticks" }, format: { attribute: "format" }, locale: { attribute: "locale" }, padding: { attribute: "padding" }, min: { attribute: "min" }, max: { attribute: "max" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-axis");
@@ -6811,7 +6896,7 @@ define("contour-axis", ContourAxis);
  * Attributes: `start`, `end`, `min`, `max`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourBrush extends ContourBase {
-    static get observed() { return ["start", "end", "min", "max", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["start", "end", "min", "max", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { start: { attribute: "start" }, end: { attribute: "end" }, min: { attribute: "min" }, max: { attribute: "max" }, src: { attribute: "src" } }; }
     // The selection as a numeric pair in the track's own units. `start`/`end`
     // stay the attribute strings they have always been; `range` is the shape a
@@ -6941,7 +7026,7 @@ define("contour-brush", ContourBrush);
  * Attributes: `segments`, `values`, `colors`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `normalize`.
  */
 class ContourStackedBar extends ContourBase {
-    static get observed() { return ["segments", "values", "colors", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "normalize"]; }
+    static get observed() { return ["segments", "values", "colors", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "normalize", "cache-key", "max", "no-cache"]; }
     static get properties() { return { segments: { attribute: "segments" }, values: { attribute: "values" }, colors: { attribute: "colors" }, src: { attribute: "src" }, normalize: { attribute: "normalize" } }; }
     render() {
       this.classList.add("c-stacked-bar");
@@ -6992,7 +7077,7 @@ define("contour-stacked-bar", ContourStackedBar);
  * Attributes: `items`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `search`.
  */
 class ContourCategory extends ContourBase {
-    static get observed() { return ["items", "search", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "note", "limit", "sort"]; }
+    static get observed() { return ["items", "search", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "note", "limit", "sort", "cache-key", "no-cache"]; }
     static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" }, search: { attribute: "search" }, note: { attribute: "note" }, limit: { attribute: "limit" }, sort: { attribute: "sort" } }; }
     render() {
       this.classList.add("c-category");
@@ -7128,7 +7213,7 @@ define("contour-category", ContourCategory);
  * Attributes: `value`, `values`, `items`, `label`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `brownout`, `brownout-level`.
  */
 class ContourDonut extends ContourBase {
-    static get observed() { return ["value", "values", "items", "label", "color", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "brownout", "brownout-level", "note"]; }
+    static get observed() { return ["value", "values", "items", "label", "color", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "brownout", "brownout-level", "note", "cache-key", "no-cache"]; }
     static get properties() { return { value: { attribute: "value" }, values: { attribute: "values" }, items: { attribute: "items" }, label: { attribute: "label" }, color: { attribute: "color" }, src: { attribute: "src" }, note: { attribute: "note" } }; }
     render() {
       this.classList.add("c-donut");
@@ -7270,7 +7355,7 @@ define("contour-donut", ContourDonut);
  * Attributes: `values`, `points`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `annotations`.
  */
 class ContourTimeSeries extends ContourBase {
-    static get observed() { return ["values", "points", "series", "title", "brownout", "brownout-level", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "annotations", "note"]; }
+    static get observed() { return ["values", "points", "series", "title", "brownout", "brownout-level", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "annotations", "note", "cache-key", "no-cache"]; }
     static get properties() { return { values: { attribute: "values" }, points: { attribute: "points" }, series: { attribute: "series" }, src: { attribute: "src" }, annotations: { attribute: "annotations" }, note: { attribute: "note" } }; }
     render() {
       this.classList.add("c-time-series");
@@ -7449,7 +7534,7 @@ define("contour-time-series", ContourTimeSeries);
  * Attributes: `rows`, `columns`, `values`, `data`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourPivot extends ContourBase {
-    static get observed() { return ["rows", "columns", "values", "data", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "filter", "aggregate"]; }
+    static get observed() { return ["rows", "columns", "values", "data", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "filter", "aggregate", "cache-key", "no-cache"]; }
     static get properties() { return { rows: { attribute: "rows" }, columns: { attribute: "columns" }, values: { attribute: "values" }, data: { attribute: "data" }, src: { attribute: "src" }, filter: { attribute: "filter" }, aggregate: { attribute: "aggregate" } }; }
     _aggregateFn(name) {
       const n = (name || "sum").toLowerCase();
@@ -7621,7 +7706,7 @@ define("contour-pivot", ContourPivot);
  * Attributes: `loading`, `error`, `empty`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourWidgetState extends ContourBase {
-    static get observed() { return ["loading", "error", "empty", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["loading", "error", "empty", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { loading: { attribute: "loading" }, error: { attribute: "error" }, empty: { attribute: "empty" }, retry: { attribute: "retry" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-widget-state");
@@ -7686,7 +7771,7 @@ define("contour-brownout", ContourBrownout);
  * Attributes: `rows`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourInstrument extends ContourBase {
-    static get observed() { return ["rows", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["rows", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { rows: { attribute: "rows" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-instrument");
@@ -7966,7 +8051,7 @@ define("contour-bivariate-legend", ContourBivariateLegend);
  * Attributes: `date`, `instrument`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourSurvey extends ContourBase {
-    static get observed() { return ["date", "instrument", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["date", "instrument", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { date: { attribute: "date" }, instrument: { attribute: "instrument" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-survey");
@@ -8007,7 +8092,7 @@ define("contour-survey", ContourSurvey);
  * Attributes: `label`, `norm`, `state`, `value`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourThreshold extends ContourBase {
-    static get observed() { return ["label", "norm", "state", "value", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["label", "norm", "state", "value", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, norm: { attribute: "norm" }, state: { attribute: "state" }, value: { attribute: "value" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-threshold");
@@ -8061,7 +8146,7 @@ define("contour-threshold", ContourThreshold);
  * Attributes: `items`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourMetricsFull extends ContourBase {
-    static get observed() { return ["items", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["items", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-metrics");
@@ -8101,7 +8186,7 @@ class ContourMetricsFull extends ContourBase {
  * Attributes: `title`, `ramp`, `scale`, `items`, `method`, `norm`, `selectable`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `glyphs`, `thresholds`, `breaks`, `no-data-color`, `size`, `table`, `classification`, `audit`, `continuous`, `ends`, `caption`.
  */
 class ContourLegend extends ContourBase {
-    static get observed() { return ["title", "ramp", "scale", "items", "method", "norm", "selectable", "brownout", "brownout-level", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "glyphs", "thresholds", "breaks", "no-data-color", "no-data-label", "size", "table", "classification", "audit", "continuous", "ends", "caption", "graduated"]; }
+    static get observed() { return ["title", "ramp", "scale", "items", "method", "norm", "selectable", "brownout", "brownout-level", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "glyphs", "thresholds", "breaks", "no-data-color", "no-data-label", "size", "table", "classification", "audit", "continuous", "ends", "caption", "graduated", "cache-key", "no-cache"]; }
     static get properties() { return { title: { attribute: "title" }, ramp: { attribute: "ramp" }, scale: { attribute: "scale" }, items: { attribute: "items" }, method: { attribute: "method" }, norm: { attribute: "norm" }, selectable: { attribute: "selectable", type: Boolean }, src: { attribute: "src" }, graduated: { attribute: "graduated", type: Boolean } }; }
     render() {
       this.classList.add("c-legend");
@@ -8531,7 +8616,7 @@ define("contour-legend", ContourLegend);
  * Attributes: `label`, `value`, `point`, `line`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourMeasure extends ContourBase {
-    static get observed() { return ["label", "value", "point", "line", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["label", "value", "point", "line", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, value: { attribute: "value" }, point: { attribute: "point" }, line: { attribute: "line" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-measure");
@@ -8605,7 +8690,7 @@ define("contour-measure", ContourMeasure);
  * Attributes: `items`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourTimeline extends ContourBase {
-    static get observed() { return ["items", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["items", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-timeline");
@@ -8677,7 +8762,7 @@ define("contour-timeline", ContourTimeline);
  * Attributes: `cells`, `count`, `legend`, `empty`, `loading`, `values`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourHeatmap extends ContourBase {
-    static get observed() { return ["cells", "count", "legend", "brownout", "brownout-level", "empty", "loading", "values", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["cells", "count", "legend", "brownout", "brownout-level", "empty", "loading", "values", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "dir", "no-cache"]; }
     static get properties() { return { cells: { attribute: "cells" }, count: { attribute: "count" }, legend: { attribute: "legend" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-heatmap");
@@ -8862,7 +8947,7 @@ define("contour-heatmap", ContourHeatmap);
  * Attributes: `no`, `text`, `yes`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourCompare extends ContourBase {
-    static get observed() { return ["no", "text", "yes", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["no", "text", "yes", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { no: { attribute: "no" }, text: { attribute: "text" }, yes: { attribute: "yes" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-compare");
@@ -8905,7 +8990,7 @@ define("contour-compare", ContourCompare);
  * Attributes: `points`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourSparkline extends ContourBase {
-    static get observed() { return ["points", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["points", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { points: { attribute: "points" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-sparkline");
@@ -9031,7 +9116,7 @@ define("contour-sparkline", ContourSparkline);
  */
 class ContourChartGrid extends ContourBase {
     static get updateMode() { return "keyed"; }
-    static get observed() { return ["title", "series", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton"]; }
+    static get observed() { return ["title", "series", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { title: { attribute: "title" }, series: { attribute: "series" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-chart-grid");

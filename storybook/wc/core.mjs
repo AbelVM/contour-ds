@@ -709,23 +709,19 @@
 
     connectedCallback() {
       if (this._contourAuthored) {
-        // R24-01: reconnected, not re-specified. Reset _wired* flags and
-        // re-run enhance() so disposables (document/window listeners, timers,
-        // observers) are re-added. Host listeners (added via
-        // this.addEventListener) survive on the host element, so they are
-        // NOT duplicated — but the _wired* guard is reset, so enhance() will
-        // re-run. Components that guard host listeners with _wired* will
-        // re-add them (duplicate), but the duplicate is harmless for most
-        // components (click/keydown/input handlers are idempotent). The
-        // proper fix is to split _wired* into _wiredHost and _wiredDisposable
-        // (R24-97), but that requires changing every component.
+        // R24-01 / R28-09: reconnected, not re-specified. Reset _wired* flags
+        // and re-run enhance() so disposables (document/window listeners,
+        // timers, observers) are re-added. The host listeners enhance() added
+        // last mount were removed by disconnectedCallback (see
+        // _contourHostListeners), so re-running enhance() here adds exactly one
+        // set again — a reconnect no longer stacks a second handler per action.
         this._wireFormData();
         for (const key of Object.keys(this)) {
           if (key.startsWith("_wired") && key !== "_wiredFormData") {
             this[key] = false;
           }
         }
-        this.enhance();
+        this._runEnhance();
         return;
       }
       this._installProperties();
@@ -750,7 +746,7 @@
          this._contourGenerated = Array.from(this.childNodes).filter((n) => !before.includes(n));
          this._applyParts(this);
          this._applyDensity();
-         this.enhance();
+         this._runEnhance();
          this._detachInnerFormControls();
          this._wireFormData();
          this._wireValueTracking();
@@ -1048,7 +1044,7 @@
              else try { this.focus(); } catch (e) {}
            }
          }
-         this.enhance();
+         this._runEnhance();
          this._detachInnerFormControls();
          this._checkedAttrChanged = false;
          this._contourResetting = false;
@@ -1073,6 +1069,18 @@
       this._remoteStatus = null;
       this._remoteSrc = null;
       runDisposers(this);
+      // R28-09 (CD-05): drop the host listeners enhance() added this mount.
+      // They live on the host element and would otherwise survive the detach,
+      // so the reconnect's re-enhance (which re-arms every _wired* guard) used
+      // to add a second copy — one more emission per action per reconnect.
+      // Removing them here means the reconnect adds exactly one set again.
+      const hostListeners = this._contourHostListeners;
+      if (hostListeners) {
+        for (const { type, listener, options } of hostListeners) {
+          try { this.removeEventListener(type, listener, options); } catch (e) { /* already gone */ }
+        }
+        this._contourHostListeners = null;
+      }
       // Override in subclasses that attach event listeners or timers.
     }
 
@@ -1084,6 +1092,36 @@
 
     // Default no-op: subclasses with behaviour override this.
     enhance() {}
+
+    // R28-09 (CD-05): a host listener added by enhance() lives on the host
+    // element, which a disconnect does not destroy, so it survives the detach.
+    // The reconnect path resets every `_wired*` guard and re-runs enhance(),
+    // which used to add the same handler a second time — events per click grew
+    // 1→2→3 across reconnects. Record the listeners enhance() adds to the host
+    // and remove them on disconnect, so the reconnect's re-enhance adds exactly
+    // one set again. Only listeners added inside the enhance window are
+    // tracked: a consumer's own `el.addEventListener` runs outside it and is
+    // never removed. Every enhance() that wires the host guards that wiring
+    // with a `_wired*` flag (the reset loop re-arms it), so a removed listener
+    // is always re-added on reconnect — none is lost.
+    addEventListener(type, listener, options) {
+      // Behaviour listeners (behaviours.mjs wcTrack) carry _contourBehaviour:
+      // their claim persists across a light reconnect, so they manage their own
+      // lifecycle and must NOT be removed here (the shadow layer clears them via
+      // wcReset). Only the component's own _wired*-guarded host listeners are
+      // tracked for removal-on-disconnect.
+      if (this._contourHostWiring && listener && !listener._contourBehaviour) {
+        let list = this._contourHostListeners;
+        if (!list) { list = []; this._contourHostListeners = list; }
+        list.push({ type, listener, options });
+      }
+      return super.addEventListener(type, listener, options);
+    }
+    _runEnhance() {
+      this._contourHostWiring = true;
+      try { this.enhance(); }
+      finally { this._contourHostWiring = false; }
+    }
 
     // Form lifecycle (form-associated components only). The platform calls
     // these on <form>.reset(), on disable by a fieldset/form, and on bfcache

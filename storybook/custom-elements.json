@@ -14,6 +14,13 @@
           "description": "Contour component c-accordion (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-accordion."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -50,6 +57,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-accordion."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -101,6 +115,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -146,6 +168,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -216,6 +246,13 @@
           "description": "Contour component c-activity (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-activity."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -245,6 +282,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-activity."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -289,6 +333,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -326,6 +378,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -388,6 +448,13 @@
           "description": "Contour component c-activity-feed (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-activity-feed."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -437,7 +504,21 @@
               "description": "Attribute for c-activity-feed."
             },
             {
+              "name": "no-cache",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-activity-feed."
+            },
+            {
               "name": "refresh",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-activity-feed."
+            },
+            {
+              "name": "retry",
               "type": {
                 "text": "string"
               },
@@ -473,6 +554,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
             {
               "kind": "field",
               "name": "empty",
@@ -531,11 +620,27 @@
             },
             {
               "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
+            },
+            {
+              "kind": "field",
               "name": "refresh",
               "type": {
                 "text": "string | null"
               },
               "attribute": "refresh"
+            },
+            {
+              "kind": "field",
+              "name": "retry",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "retry"
             },
             {
               "kind": "field",
@@ -756,6 +861,13 @@
               "description": "Attribute for c-alert."
             },
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-alert."
+            },
+            {
               "name": "closable",
               "type": {
                 "text": "boolean"
@@ -792,6 +904,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-alert."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -874,6 +993,14 @@
             },
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "closable",
               "type": {
                 "text": "boolean"
@@ -919,6 +1046,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -1537,6 +1672,13 @@
           "description": "Contour component c-axis (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-axis."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -1587,6 +1729,13 @@
             },
             {
               "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-axis."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -1659,6 +1808,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -1720,6 +1877,14 @@
                 "text": "string | null"
               },
               "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -2177,6 +2342,13 @@
           "description": "Contour component c-breadcrumb (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-breadcrumb."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -2213,6 +2385,13 @@
             },
             {
               "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-breadcrumb."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -2264,6 +2443,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -2309,6 +2496,14 @@
                 "text": "string | null"
               },
               "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -2416,6 +2611,13 @@
           "description": "Contour component c-brush (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-brush."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -2465,6 +2667,13 @@
               "description": "Attribute for c-brush."
             },
             {
+              "name": "no-cache",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-brush."
+            },
+            {
               "name": "refresh",
               "type": {
                 "text": "string"
@@ -2508,6 +2717,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
             {
               "kind": "field",
               "name": "empty",
@@ -2563,6 +2780,14 @@
                 "text": "string | null"
               },
               "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -3119,6 +3344,13 @@
               "description": "Attribute for c-catchment."
             },
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-catchment."
+            },
+            {
               "name": "center",
               "type": {
                 "text": "string"
@@ -3155,6 +3387,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-catchment."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -3207,6 +3446,14 @@
             },
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "center",
               "type": {
                 "text": "string | null"
@@ -3252,6 +3499,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -3314,6 +3569,13 @@
           "description": "Contour component c-category (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-category."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -3350,6 +3612,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-category."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -3415,6 +3684,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -3460,6 +3737,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -3680,6 +3965,13 @@
               "description": "Attribute for c-chart."
             },
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-chart."
+            },
+            {
               "name": "color",
               "type": {
                 "text": "string"
@@ -3688,6 +3980,13 @@
             },
             {
               "name": "data-table",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-chart."
+            },
+            {
+              "name": "dir",
               "type": {
                 "text": "string"
               },
@@ -3758,6 +4057,13 @@
             },
             {
               "name": "skeleton",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-chart."
+            },
+            {
+              "name": "src",
               "type": {
                 "text": "string"
               },
@@ -3853,6 +4159,14 @@
             },
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "color",
               "type": {
                 "text": "string | null"
@@ -3866,6 +4180,14 @@
                 "text": "string | null"
               },
               "attribute": "data-table"
+            },
+            {
+              "kind": "field",
+              "name": "dir",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "dir"
             },
             {
               "kind": "field",
@@ -3949,6 +4271,14 @@
             },
             {
               "kind": "field",
+              "name": "src",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "src"
+            },
+            {
+              "kind": "field",
               "name": "title",
               "type": {
                 "text": "string | null"
@@ -3987,6 +4317,13 @@
           "description": "Contour component c-chart-grid (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-chart-grid."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -4009,6 +4346,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-chart-grid."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -4067,6 +4411,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -4096,6 +4448,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -4602,6 +4962,13 @@
           "description": "Contour component c-code-tabs (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-code-tabs."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -4624,6 +4991,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-code-tabs."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -4682,6 +5056,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -4711,6 +5093,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -4926,6 +5316,13 @@
           "description": "Contour component c-combobox (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-combobox."
+            },
+            {
               "name": "disabled",
               "type": {
                 "text": "boolean"
@@ -4976,6 +5373,13 @@
             },
             {
               "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-combobox."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -5055,6 +5459,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "disabled",
               "type": {
                 "text": "boolean"
@@ -5116,6 +5528,14 @@
                 "text": "string | null"
               },
               "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -5224,6 +5644,13 @@
           "description": "Contour component c-command (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-command."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -5253,6 +5680,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-command."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -5311,6 +5745,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -5348,6 +5790,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -5467,6 +5917,13 @@
           "description": "Contour component c-compare (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-compare."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -5496,6 +5953,13 @@
             },
             {
               "name": "no",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-compare."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -5554,6 +6018,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -5591,6 +6063,14 @@
                 "text": "string | null"
               },
               "attribute": "no"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -5751,6 +6231,20 @@
           "description": "Contour component c-compass (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-compass."
+            },
+            {
+              "name": "empty",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-compass."
+            },
+            {
               "name": "error",
               "type": {
                 "text": "string"
@@ -5780,6 +6274,13 @@
             },
             {
               "name": "needle",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-compass."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -5824,6 +6325,22 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
+              "name": "empty",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "empty"
+            },
+            {
+              "kind": "field",
               "name": "error",
               "type": {
                 "text": "string | null"
@@ -5861,6 +6378,14 @@
                 "text": "string | null"
               },
               "attribute": "needle"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -6064,6 +6589,13 @@
           "description": "Contour component c-coordinate (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-coordinate."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -6100,6 +6632,13 @@
             },
             {
               "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-coordinate."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -6158,6 +6697,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -6203,6 +6750,14 @@
                 "text": "string | null"
               },
               "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -7069,6 +7624,13 @@
               "description": "Attribute for c-date-picker."
             },
             {
+              "name": "required",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-date-picker."
+            },
+            {
               "name": "time",
               "type": {
                 "text": "boolean"
@@ -7163,6 +7725,14 @@
                 "text": "string | null"
               },
               "attribute": "range-start"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "required"
             },
             {
               "kind": "field",
@@ -7351,6 +7921,13 @@
           "description": "Contour component c-delta (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-delta."
+            },
+            {
               "name": "direction",
               "type": {
                 "text": "string"
@@ -7380,6 +7957,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-delta."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -7431,6 +8015,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "direction",
               "type": {
                 "text": "string | null"
@@ -7468,6 +8060,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -7891,7 +8491,21 @@
           "description": "Contour component c-docs-nav (composition).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-docs-nav."
+            },
+            {
               "name": "current",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-docs-nav."
+            },
+            {
+              "name": "empty",
               "type": {
                 "text": "string"
               },
@@ -7920,6 +8534,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-docs-nav."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -7971,11 +8592,27 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "current",
               "type": {
                 "text": "string | null"
               },
               "attribute": "current"
+            },
+            {
+              "kind": "field",
+              "name": "empty",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "empty"
             },
             {
               "kind": "field",
@@ -8008,6 +8645,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -8174,6 +8819,13 @@
               "description": "Attribute for c-donut."
             },
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-donut."
+            },
+            {
               "name": "color",
               "type": {
                 "text": "string"
@@ -8217,6 +8869,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-donut."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -8298,6 +8957,14 @@
             },
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "color",
               "type": {
                 "text": "string | null"
@@ -8351,6 +9018,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -9161,6 +9836,13 @@
               "description": "Attribute for c-faq."
             },
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-faq."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -9190,6 +9872,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-faq."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -9249,6 +9938,14 @@
             },
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -9286,6 +9983,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -9939,6 +10644,13 @@
           "description": "Contour component c-filter-bar (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-filter-bar."
+            },
+            {
               "name": "clearable",
               "type": {
                 "text": "string"
@@ -10023,6 +10735,13 @@
               "description": "Attribute for c-filter-bar."
             },
             {
+              "name": "no-cache",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-filter-bar."
+            },
+            {
               "name": "placeholder",
               "type": {
                 "text": "string"
@@ -10073,6 +10792,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
             {
               "kind": "field",
               "name": "clearable",
@@ -10168,6 +10895,14 @@
                 "text": "string | null"
               },
               "attribute": "modes"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -10368,6 +11103,13 @@
           "description": "Contour component c-flow-map (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-flow-map."
+            },
+            {
               "name": "edges",
               "type": {
                 "text": "string"
@@ -10417,6 +11159,13 @@
               "description": "Attribute for c-flow-map."
             },
             {
+              "name": "no-cache",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-flow-map."
+            },
+            {
               "name": "nodes",
               "type": {
                 "text": "string"
@@ -10460,6 +11209,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
             {
               "kind": "field",
               "name": "edges",
@@ -10515,6 +11272,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -10793,6 +11558,13 @@
               "description": "Attribute for c-gauge."
             },
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-gauge."
+            },
+            {
               "name": "description",
               "type": {
                 "text": "string"
@@ -10857,6 +11629,13 @@
             },
             {
               "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-gauge."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -10952,6 +11731,14 @@
             },
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "description",
               "type": {
                 "text": "string | null"
@@ -11029,6 +11816,14 @@
                 "text": "string | null"
               },
               "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -11151,6 +11946,13 @@
           "description": "Contour component c-geocoder (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-geocoder."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -11173,6 +11975,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-geocoder."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -11238,6 +12047,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -11267,6 +12084,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -11425,6 +12250,13 @@
               "description": "Attribute for c-heatmap."
             },
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-heatmap."
+            },
+            {
               "name": "cells",
               "type": {
                 "text": "string"
@@ -11433,6 +12265,13 @@
             },
             {
               "name": "count",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-heatmap."
+            },
+            {
+              "name": "dir",
               "type": {
                 "text": "string"
               },
@@ -11468,6 +12307,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-heatmap."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -11535,6 +12381,14 @@
             },
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "cells",
               "type": {
                 "text": "string | null"
@@ -11548,6 +12402,14 @@
                 "text": "string | null"
               },
               "attribute": "count"
+            },
+            {
+              "kind": "field",
+              "name": "dir",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "dir"
             },
             {
               "kind": "field",
@@ -11588,6 +12450,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -11658,6 +12528,13 @@
           "description": "Contour component c-hexbin (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-hexbin."
+            },
+            {
               "name": "cells",
               "type": {
                 "text": "string"
@@ -11700,6 +12577,13 @@
               "description": "Attribute for c-hexbin."
             },
             {
+              "name": "no-cache",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-hexbin."
+            },
+            {
               "name": "refresh",
               "type": {
                 "text": "string"
@@ -11736,6 +12620,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
             {
               "kind": "field",
               "name": "cells",
@@ -11783,6 +12675,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -12365,6 +13265,13 @@
           "description": "Contour component c-instrument (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-instrument."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -12387,6 +13294,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-instrument."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -12438,6 +13352,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -12467,6 +13389,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -12537,6 +13467,13 @@
           "description": "Contour component c-isochrone (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-isochrone."
+            },
+            {
               "name": "center",
               "type": {
                 "text": "string"
@@ -12573,6 +13510,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-isochrone."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -12624,6 +13568,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "center",
               "type": {
                 "text": "string | null"
@@ -12669,6 +13621,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -12776,6 +13736,13 @@
           "description": "Contour component c-kpi (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-kpi."
+            },
+            {
               "name": "delta",
               "type": {
                 "text": "string"
@@ -12833,6 +13800,13 @@
             },
             {
               "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-kpi."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -12933,6 +13907,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "delta",
               "type": {
                 "text": "string | null"
@@ -13002,6 +13984,14 @@
                 "text": "string | null"
               },
               "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -13145,6 +14135,13 @@
           "description": "Contour component c-landing-features (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-landing-features."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -13174,6 +14171,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-landing-features."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -13218,6 +14222,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -13255,6 +14267,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -13442,6 +14462,13 @@
               "description": "Attribute for c-layer-panel."
             },
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-layer-panel."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -13478,6 +14505,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-layer-panel."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -13554,6 +14588,14 @@
             },
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -13599,6 +14641,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -13661,6 +14711,13 @@
           "description": "Contour component c-layer-switch (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-layer-switch."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -13690,6 +14747,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-layer-switch."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -13734,6 +14798,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -13771,6 +14843,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -13861,6 +14941,13 @@
               "description": "Attribute for c-legend."
             },
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-legend."
+            },
+            {
               "name": "caption",
               "type": {
                 "text": "string"
@@ -13939,6 +15026,13 @@
             },
             {
               "name": "method",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-legend."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -14085,6 +15179,14 @@
             },
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "caption",
               "type": {
                 "text": "string | null"
@@ -14178,6 +15280,14 @@
                 "text": "string | null"
               },
               "attribute": "method"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -14906,6 +16016,13 @@
           "description": "Contour component c-measure (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-measure."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -14942,6 +16059,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-measure."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -15000,6 +16124,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -15045,6 +16177,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -15123,6 +16263,13 @@
           "description": "Contour component c-menu (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-menu."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -15152,6 +16299,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-menu."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -15196,6 +16350,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -15233,6 +16395,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -15294,6 +16464,13 @@
           "customElement": true,
           "description": "Contour component c-meter (complete-widget).",
           "attributes": [
+            {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-meter."
+            },
             {
               "name": "empty",
               "type": {
@@ -15358,6 +16535,13 @@
               "description": "Attribute for c-meter."
             },
             {
+              "name": "no-cache",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-meter."
+            },
+            {
               "name": "optimum",
               "type": {
                 "text": "string"
@@ -15415,6 +16599,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
             {
               "kind": "field",
               "name": "empty",
@@ -15486,6 +16678,14 @@
                 "text": "string | null"
               },
               "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -15583,6 +16783,13 @@
           "description": "Contour component c-metrics (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-metrics."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -15612,6 +16819,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-metrics."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -15656,6 +16870,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -15693,6 +16915,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -15755,6 +16985,13 @@
           "description": "Contour component c-minimap (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-minimap."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -15784,6 +17021,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-minimap."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -15835,6 +17079,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -15872,6 +17124,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -16181,6 +17441,13 @@
           "description": "Contour component c-pagination (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-pagination."
+            },
+            {
               "name": "current",
               "type": {
                 "text": "string"
@@ -16210,6 +17477,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-pagination."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -16268,6 +17542,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "current",
               "type": {
                 "text": "string | null"
@@ -16305,6 +17587,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -16610,6 +17900,13 @@
               "description": "Attribute for c-pivot."
             },
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-pivot."
+            },
+            {
               "name": "columns",
               "type": {
                 "text": "string"
@@ -16653,6 +17950,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-pivot."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -16719,6 +18023,14 @@
             },
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "columns",
               "type": {
                 "text": "string | null"
@@ -16772,6 +18084,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -16857,6 +18177,13 @@
           "description": "Contour component c-popover (complete-widget).",
           "attributes": [
             {
+              "name": "anchor",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-popover."
+            },
+            {
               "name": "content",
               "type": {
                 "text": "string"
@@ -16872,6 +18199,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "anchor",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "anchor"
+            },
             {
               "kind": "field",
               "name": "content",
@@ -17576,6 +18911,20 @@
           "description": "Contour component c-radio-list (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-radio-list."
+            },
+            {
+              "name": "dir",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-radio-list."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -17618,6 +18967,13 @@
               "description": "Attribute for c-radio-list."
             },
             {
+              "name": "no-cache",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-radio-list."
+            },
+            {
               "name": "refresh",
               "type": {
                 "text": "string"
@@ -17654,6 +19010,22 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
+              "name": "dir",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "dir"
+            },
             {
               "kind": "field",
               "name": "empty",
@@ -17701,6 +19073,14 @@
                 "text": "string | null"
               },
               "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -18103,6 +19483,13 @@
           "description": "Contour component c-readout (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-readout."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -18139,6 +19526,13 @@
             },
             {
               "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-readout."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -18197,6 +19591,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -18242,6 +19644,14 @@
                 "text": "string | null"
               },
               "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -18796,6 +20206,13 @@
           "description": "Contour component c-scale-bar (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-scale-bar."
+            },
+            {
               "name": "distance",
               "type": {
                 "text": "string"
@@ -18839,6 +20256,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-scale-bar."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -18904,6 +20328,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "distance",
               "type": {
                 "text": "string | null"
@@ -18957,6 +20389,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -21132,6 +22572,13 @@
           "description": "Contour component c-showcase (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-showcase."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -21175,6 +22622,13 @@
             },
             {
               "name": "media",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-showcase."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -21240,6 +22694,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -21293,6 +22755,14 @@
                 "text": "string | null"
               },
               "attribute": "media"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -21692,6 +23162,13 @@
           "description": "Contour component c-sparkline (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-sparkline."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -21714,6 +23191,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-sparkline."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -21765,6 +23249,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -21794,6 +23286,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -21878,6 +23378,13 @@
               "description": "Attribute for c-spatial-filter."
             },
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-spatial-filter."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -21886,6 +23393,13 @@
             },
             {
               "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-spatial-filter."
+            },
+            {
+              "name": "lazy",
               "type": {
                 "text": "string"
               },
@@ -21913,6 +23427,13 @@
               "description": "Attribute for c-spatial-filter."
             },
             {
+              "name": "no-cache",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-spatial-filter."
+            },
+            {
               "name": "operator",
               "type": {
                 "text": "string"
@@ -21920,7 +23441,35 @@
               "description": "Attribute for c-spatial-filter."
             },
             {
+              "name": "refresh",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-spatial-filter."
+            },
+            {
               "name": "retry",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-spatial-filter."
+            },
+            {
+              "name": "skeleton",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-spatial-filter."
+            },
+            {
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-spatial-filter."
+            },
+            {
+              "name": "timeout",
               "type": {
                 "text": "string"
               },
@@ -21946,6 +23495,14 @@
             },
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -21959,6 +23516,14 @@
                 "text": "string | null"
               },
               "attribute": "error"
+            },
+            {
+              "kind": "field",
+              "name": "lazy",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "lazy"
             },
             {
               "kind": "field",
@@ -21986,6 +23551,14 @@
             },
             {
               "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
+            },
+            {
+              "kind": "field",
               "name": "operator",
               "type": {
                 "text": "string | null"
@@ -21994,11 +23567,43 @@
             },
             {
               "kind": "field",
+              "name": "refresh",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "refresh"
+            },
+            {
+              "kind": "field",
               "name": "retry",
               "type": {
                 "text": "string | null"
               },
               "attribute": "retry"
+            },
+            {
+              "kind": "field",
+              "name": "skeleton",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "skeleton"
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "src"
+            },
+            {
+              "kind": "field",
+              "name": "timeout",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "timeout"
             }
           ]
         },
@@ -22212,6 +23817,13 @@
           "description": "Contour component c-stacked-bar (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-stacked-bar."
+            },
+            {
               "name": "colors",
               "type": {
                 "text": "string"
@@ -22241,6 +23853,20 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-stacked-bar."
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-stacked-bar."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -22306,6 +23932,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "colors",
               "type": {
                 "text": "string | null"
@@ -22343,6 +23977,22 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -22429,6 +24079,13 @@
           "description": "Contour component c-stat (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-stat."
+            },
+            {
               "name": "delta",
               "type": {
                 "text": "string"
@@ -22485,6 +24142,13 @@
               "description": "Attribute for c-stat."
             },
             {
+              "name": "no-cache",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-stat."
+            },
+            {
               "name": "refresh",
               "type": {
                 "text": "string"
@@ -22535,6 +24199,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
             {
               "kind": "field",
               "name": "delta",
@@ -22598,6 +24270,14 @@
                 "text": "string | null"
               },
               "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -22772,6 +24452,13 @@
           "description": "Contour component c-steps (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-steps."
+            },
+            {
               "name": "current",
               "type": {
                 "text": "string"
@@ -22808,6 +24495,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-steps."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -22859,6 +24553,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "current",
               "type": {
                 "text": "string | null"
@@ -22904,6 +24606,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -22988,6 +24698,13 @@
               "description": "Attribute for c-streaming-chart."
             },
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-streaming-chart."
+            },
+            {
               "name": "dot",
               "type": {
                 "text": "string"
@@ -23031,6 +24748,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-streaming-chart."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -23105,6 +24829,14 @@
             },
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "dot",
               "type": {
                 "text": "string | null"
@@ -23158,6 +24890,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -23453,6 +25193,13 @@
           "description": "Contour component c-survey (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-survey."
+            },
+            {
               "name": "date",
               "type": {
                 "text": "string"
@@ -23495,6 +25242,13 @@
               "description": "Attribute for c-survey."
             },
             {
+              "name": "no-cache",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-survey."
+            },
+            {
               "name": "refresh",
               "type": {
                 "text": "string"
@@ -23531,6 +25285,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
             {
               "kind": "field",
               "name": "date",
@@ -23578,6 +25340,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -23808,6 +25578,13 @@
           "description": "Contour component c-table (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-table."
+            },
+            {
               "name": "columns",
               "type": {
                 "text": "string"
@@ -23829,7 +25606,21 @@
               "description": "Attribute for c-table."
             },
             {
+              "name": "lazy",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-table."
+            },
+            {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-table."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -23851,6 +25642,13 @@
             },
             {
               "name": "persist",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-table."
+            },
+            {
+              "name": "refresh",
               "type": {
                 "text": "string"
               },
@@ -23899,6 +25697,20 @@
               "description": "Attribute for c-table."
             },
             {
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-table."
+            },
+            {
+              "name": "timeout",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-table."
+            },
+            {
               "name": "title",
               "type": {
                 "text": "string"
@@ -23914,6 +25726,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
             {
               "kind": "field",
               "name": "columns",
@@ -23940,11 +25760,27 @@
             },
             {
               "kind": "field",
+              "name": "lazy",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "lazy"
+            },
+            {
+              "kind": "field",
               "name": "loading",
               "type": {
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -23969,6 +25805,14 @@
                 "text": "string | null"
               },
               "attribute": "persist"
+            },
+            {
+              "kind": "field",
+              "name": "refresh",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "refresh"
             },
             {
               "kind": "field",
@@ -24017,6 +25861,22 @@
                 "text": "string | null"
               },
               "attribute": "sort-dir"
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "src"
+            },
+            {
+              "kind": "field",
+              "name": "timeout",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "timeout"
             },
             {
               "kind": "field",
@@ -24086,6 +25946,13 @@
               "description": "Attribute for c-tabs."
             },
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-tabs."
+            },
+            {
               "name": "closable",
               "type": {
                 "text": "boolean"
@@ -24122,6 +25989,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-tabs."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -24202,6 +26076,14 @@
             },
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "closable",
               "type": {
                 "text": "boolean"
@@ -24247,6 +26129,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -24805,6 +26695,13 @@
           "description": "Contour component c-threshold (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-threshold."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -24834,6 +26731,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-threshold."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -24899,6 +26803,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -24936,6 +26848,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -25226,6 +27146,13 @@
               "description": "Attribute for c-time-series."
             },
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-time-series."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -25248,6 +27175,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-time-series."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -25351,6 +27285,14 @@
             },
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -25380,6 +27322,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -25733,6 +27683,13 @@
           "description": "Contour component c-timeline (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-timeline."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -25762,6 +27719,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-timeline."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -25806,6 +27770,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -25843,6 +27815,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -26005,6 +27985,20 @@
           "description": "Contour component c-toc (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-toc."
+            },
+            {
+              "name": "empty",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-toc."
+            },
+            {
               "name": "error",
               "type": {
                 "text": "string"
@@ -26027,6 +28021,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-toc."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -26078,6 +28079,22 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
+              "name": "empty",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "empty"
+            },
+            {
+              "kind": "field",
               "name": "error",
               "type": {
                 "text": "string | null"
@@ -26107,6 +28124,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -26421,6 +28446,13 @@
           "description": "Contour component c-tree (complete-widget).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-tree."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -26457,6 +28489,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-tree."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -26522,6 +28561,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -26567,6 +28614,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",
@@ -26959,6 +29014,13 @@
           "description": "Contour component c-widget-state (scaffold).",
           "attributes": [
             {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-widget-state."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -26981,6 +29043,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-widget-state."
+            },
+            {
+              "name": "no-cache",
               "type": {
                 "text": "string"
               },
@@ -27025,6 +29094,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -27054,6 +29131,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
             },
             {
               "kind": "field",

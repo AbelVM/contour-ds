@@ -9,6 +9,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-accordion."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-accordion."
         },
@@ -30,6 +34,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-accordion."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-accordion."
         },
         {
@@ -72,6 +80,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-activity."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-activity."
         },
@@ -89,6 +101,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-activity."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-activity."
         },
         {
@@ -127,6 +143,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-activity-feed."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-activity-feed."
         },
@@ -155,7 +175,15 @@
           "description": "Attribute for c-activity-feed."
         },
         {
+          "name": "no-cache",
+          "description": "Attribute for c-activity-feed."
+        },
+        {
           "name": "refresh",
+          "description": "Attribute for c-activity-feed."
+        },
+        {
+          "name": "retry",
           "description": "Attribute for c-activity-feed."
         },
         {
@@ -271,6 +299,10 @@
           "description": "Attribute for c-alert."
         },
         {
+          "name": "cache-key",
+          "description": "Attribute for c-alert."
+        },
+        {
           "name": "closable",
           "description": "Boolean attribute for c-alert."
         },
@@ -292,6 +324,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-alert."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-alert."
         },
         {
@@ -562,6 +598,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-axis."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-axis."
         },
@@ -591,6 +631,10 @@
         },
         {
           "name": "min",
+          "description": "Attribute for c-axis."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-axis."
         },
         {
@@ -806,6 +850,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-breadcrumb."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-breadcrumb."
         },
@@ -827,6 +875,10 @@
         },
         {
           "name": "max",
+          "description": "Attribute for c-breadcrumb."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-breadcrumb."
         },
         {
@@ -888,6 +940,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-brush."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-brush."
         },
@@ -913,6 +969,10 @@
         },
         {
           "name": "min",
+          "description": "Attribute for c-brush."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-brush."
         },
         {
@@ -1141,6 +1201,10 @@
           "description": "Attribute for c-catchment."
         },
         {
+          "name": "cache-key",
+          "description": "Attribute for c-catchment."
+        },
+        {
           "name": "center",
           "description": "Attribute for c-catchment."
         },
@@ -1162,6 +1226,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-catchment."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-catchment."
         },
         {
@@ -1200,6 +1268,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-category."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-category."
         },
@@ -1221,6 +1293,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-category."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-category."
         },
         {
@@ -1338,11 +1414,19 @@
           "description": "Attribute for c-chart."
         },
         {
+          "name": "cache-key",
+          "description": "Attribute for c-chart."
+        },
+        {
           "name": "color",
           "description": "Attribute for c-chart."
         },
         {
           "name": "data-table",
+          "description": "Attribute for c-chart."
+        },
+        {
+          "name": "dir",
           "description": "Attribute for c-chart."
         },
         {
@@ -1386,6 +1470,10 @@
           "description": "Attribute for c-chart."
         },
         {
+          "name": "src",
+          "description": "Attribute for c-chart."
+        },
+        {
           "name": "title",
           "description": "Attribute for c-chart."
         },
@@ -1409,6 +1497,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-chart-grid."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-chart-grid."
         },
@@ -1422,6 +1514,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-chart-grid."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-chart-grid."
         },
         {
@@ -1629,6 +1725,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-code-tabs."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-code-tabs."
         },
@@ -1642,6 +1742,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-code-tabs."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-code-tabs."
         },
         {
@@ -1735,6 +1839,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-combobox."
+        },
+        {
           "name": "disabled",
           "description": "Boolean attribute for c-combobox."
         },
@@ -1764,6 +1872,10 @@
         },
         {
           "name": "name",
+          "description": "Attribute for c-combobox."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-combobox."
         },
         {
@@ -1822,6 +1934,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-command."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-command."
         },
@@ -1839,6 +1955,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-command."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-command."
         },
         {
@@ -1908,6 +2028,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-compare."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-compare."
         },
@@ -1925,6 +2049,10 @@
         },
         {
           "name": "no",
+          "description": "Attribute for c-compare."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-compare."
         },
         {
@@ -2002,6 +2130,14 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-compass."
+        },
+        {
+          "name": "empty",
+          "description": "Attribute for c-compass."
+        },
+        {
           "name": "error",
           "description": "Attribute for c-compass."
         },
@@ -2019,6 +2155,10 @@
         },
         {
           "name": "needle",
+          "description": "Attribute for c-compass."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-compass."
         },
         {
@@ -2124,6 +2264,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-coordinate."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-coordinate."
         },
@@ -2145,6 +2289,10 @@
         },
         {
           "name": "locale",
+          "description": "Attribute for c-coordinate."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-coordinate."
         },
         {
@@ -2525,6 +2673,10 @@
           "description": "Attribute for c-date-picker."
         },
         {
+          "name": "required",
+          "description": "Attribute for c-date-picker."
+        },
+        {
           "name": "time",
           "description": "Boolean attribute for c-date-picker."
         },
@@ -2603,6 +2755,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-delta."
+        },
+        {
           "name": "direction",
           "description": "Attribute for c-delta."
         },
@@ -2620,6 +2776,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-delta."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-delta."
         },
         {
@@ -2823,7 +2983,15 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-docs-nav."
+        },
+        {
           "name": "current",
+          "description": "Attribute for c-docs-nav."
+        },
+        {
+          "name": "empty",
           "description": "Attribute for c-docs-nav."
         },
         {
@@ -2840,6 +3008,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-docs-nav."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-docs-nav."
         },
         {
@@ -2921,6 +3093,10 @@
           "description": "Attribute for c-donut."
         },
         {
+          "name": "cache-key",
+          "description": "Attribute for c-donut."
+        },
+        {
           "name": "color",
           "description": "Attribute for c-donut."
         },
@@ -2946,6 +3122,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-donut."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-donut."
         },
         {
@@ -3300,6 +3480,10 @@
           "description": "Attribute for c-faq."
         },
         {
+          "name": "cache-key",
+          "description": "Attribute for c-faq."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-faq."
         },
@@ -3317,6 +3501,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-faq."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-faq."
         },
         {
@@ -3584,6 +3772,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-filter-bar."
+        },
+        {
           "name": "clearable",
           "description": "Attribute for c-filter-bar."
         },
@@ -3629,6 +3821,10 @@
         },
         {
           "name": "modes",
+          "description": "Attribute for c-filter-bar."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-filter-bar."
         },
         {
@@ -3725,6 +3921,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-flow-map."
+        },
+        {
           "name": "edges",
           "description": "Attribute for c-flow-map."
         },
@@ -3750,6 +3950,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-flow-map."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-flow-map."
         },
         {
@@ -3870,6 +4074,10 @@
           "description": "Attribute for c-gauge."
         },
         {
+          "name": "cache-key",
+          "description": "Attribute for c-gauge."
+        },
+        {
           "name": "description",
           "description": "Attribute for c-gauge."
         },
@@ -3907,6 +4115,10 @@
         },
         {
           "name": "min",
+          "description": "Attribute for c-gauge."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-gauge."
         },
         {
@@ -3965,6 +4177,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-geocoder."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-geocoder."
         },
@@ -3978,6 +4194,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-geocoder."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-geocoder."
         },
         {
@@ -4059,11 +4279,19 @@
           "description": "Attribute for c-heatmap."
         },
         {
+          "name": "cache-key",
+          "description": "Attribute for c-heatmap."
+        },
+        {
           "name": "cells",
           "description": "Attribute for c-heatmap."
         },
         {
           "name": "count",
+          "description": "Attribute for c-heatmap."
+        },
+        {
+          "name": "dir",
           "description": "Attribute for c-heatmap."
         },
         {
@@ -4084,6 +4312,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-heatmap."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-heatmap."
         },
         {
@@ -4126,6 +4358,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-hexbin."
+        },
+        {
           "name": "cells",
           "description": "Attribute for c-hexbin."
         },
@@ -4147,6 +4383,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-hexbin."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-hexbin."
         },
         {
@@ -4383,6 +4623,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-instrument."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-instrument."
         },
@@ -4396,6 +4640,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-instrument."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-instrument."
         },
         {
@@ -4438,6 +4686,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-isochrone."
+        },
+        {
           "name": "center",
           "description": "Attribute for c-isochrone."
         },
@@ -4459,6 +4711,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-isochrone."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-isochrone."
         },
         {
@@ -4520,6 +4776,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-kpi."
+        },
+        {
           "name": "delta",
           "description": "Attribute for c-kpi."
         },
@@ -4553,6 +4813,10 @@
         },
         {
           "name": "locale",
+          "description": "Attribute for c-kpi."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-kpi."
         },
         {
@@ -4623,6 +4887,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-landing-features."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-landing-features."
         },
@@ -4640,6 +4908,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-landing-features."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-landing-features."
         },
         {
@@ -4729,6 +5001,10 @@
           "description": "Attribute for c-layer-panel."
         },
         {
+          "name": "cache-key",
+          "description": "Attribute for c-layer-panel."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-layer-panel."
         },
@@ -4750,6 +5026,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-layer-panel."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-layer-panel."
         },
         {
@@ -4788,6 +5068,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-layer-switch."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-layer-switch."
         },
@@ -4805,6 +5089,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-layer-switch."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-layer-switch."
         },
         {
@@ -4859,6 +5147,10 @@
           "description": "Attribute for c-legend."
         },
         {
+          "name": "cache-key",
+          "description": "Attribute for c-legend."
+        },
+        {
           "name": "caption",
           "description": "Attribute for c-legend."
         },
@@ -4904,6 +5196,10 @@
         },
         {
           "name": "method",
+          "description": "Attribute for c-legend."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-legend."
         },
         {
@@ -5239,6 +5535,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-measure."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-measure."
         },
@@ -5260,6 +5560,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-measure."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-measure."
         },
         {
@@ -5306,6 +5610,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-menu."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-menu."
         },
@@ -5323,6 +5631,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-menu."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-menu."
         },
         {
@@ -5361,6 +5673,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-meter."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-meter."
         },
@@ -5394,6 +5710,10 @@
         },
         {
           "name": "min",
+          "description": "Attribute for c-meter."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-meter."
         },
         {
@@ -5444,6 +5764,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-metrics."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-metrics."
         },
@@ -5461,6 +5785,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-metrics."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-metrics."
         },
         {
@@ -5499,6 +5827,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-minimap."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-minimap."
         },
@@ -5516,6 +5848,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-minimap."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-minimap."
         },
         {
@@ -5655,6 +5991,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-pagination."
+        },
+        {
           "name": "current",
           "description": "Attribute for c-pagination."
         },
@@ -5672,6 +6012,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-pagination."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-pagination."
         },
         {
@@ -5811,6 +6155,10 @@
           "description": "Attribute for c-pivot."
         },
         {
+          "name": "cache-key",
+          "description": "Attribute for c-pivot."
+        },
+        {
           "name": "columns",
           "description": "Attribute for c-pivot."
         },
@@ -5836,6 +6184,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-pivot."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-pivot."
         },
         {
@@ -5894,6 +6246,10 @@
         "value": "Contour component `c-popover` (complete-widget). Elements: c-popover__body, c-popover__content, c-popover__title."
       },
       "attributes": [
+        {
+          "name": "anchor",
+          "description": "Attribute for c-popover."
+        },
         {
           "name": "content",
           "description": "Attribute for c-popover."
@@ -6198,6 +6554,14 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-radio-list."
+        },
+        {
+          "name": "dir",
+          "description": "Attribute for c-radio-list."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-radio-list."
         },
@@ -6219,6 +6583,10 @@
         },
         {
           "name": "name",
+          "description": "Attribute for c-radio-list."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-radio-list."
         },
         {
@@ -6378,6 +6746,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-readout."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-readout."
         },
@@ -6399,6 +6771,10 @@
         },
         {
           "name": "locale",
+          "description": "Attribute for c-readout."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-readout."
         },
         {
@@ -6662,6 +7038,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-scale-bar."
+        },
+        {
           "name": "distance",
           "description": "Attribute for c-scale-bar."
         },
@@ -6687,6 +7067,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-scale-bar."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-scale-bar."
         },
         {
@@ -8302,6 +8686,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-showcase."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-showcase."
         },
@@ -8327,6 +8715,10 @@
         },
         {
           "name": "media",
+          "description": "Attribute for c-showcase."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-showcase."
         },
         {
@@ -8527,6 +8919,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-sparkline."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-sparkline."
         },
@@ -8540,6 +8936,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-sparkline."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-sparkline."
         },
         {
@@ -8590,11 +8990,19 @@
           "description": "Attribute for c-spatial-filter."
         },
         {
+          "name": "cache-key",
+          "description": "Attribute for c-spatial-filter."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-spatial-filter."
         },
         {
           "name": "error",
+          "description": "Attribute for c-spatial-filter."
+        },
+        {
+          "name": "lazy",
           "description": "Attribute for c-spatial-filter."
         },
         {
@@ -8610,11 +9018,31 @@
           "description": "Attribute for c-spatial-filter."
         },
         {
+          "name": "no-cache",
+          "description": "Attribute for c-spatial-filter."
+        },
+        {
           "name": "operator",
           "description": "Attribute for c-spatial-filter."
         },
         {
+          "name": "refresh",
+          "description": "Attribute for c-spatial-filter."
+        },
+        {
           "name": "retry",
+          "description": "Attribute for c-spatial-filter."
+        },
+        {
+          "name": "skeleton",
+          "description": "Attribute for c-spatial-filter."
+        },
+        {
+          "name": "src",
+          "description": "Attribute for c-spatial-filter."
+        },
+        {
+          "name": "timeout",
           "description": "Attribute for c-spatial-filter."
         }
       ],
@@ -8742,6 +9170,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-stacked-bar."
+        },
+        {
           "name": "colors",
           "description": "Attribute for c-stacked-bar."
         },
@@ -8759,6 +9191,14 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-stacked-bar."
+        },
+        {
+          "name": "max",
+          "description": "Attribute for c-stacked-bar."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-stacked-bar."
         },
         {
@@ -8809,6 +9249,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-stat."
+        },
+        {
           "name": "delta",
           "description": "Attribute for c-stat."
         },
@@ -8838,6 +9282,10 @@
         },
         {
           "name": "locale",
+          "description": "Attribute for c-stat."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-stat."
         },
         {
@@ -8930,6 +9378,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-steps."
+        },
+        {
           "name": "current",
           "description": "Attribute for c-steps."
         },
@@ -8951,6 +9403,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-steps."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-steps."
         },
         {
@@ -9001,6 +9457,10 @@
           "description": "Attribute for c-streaming-chart."
         },
         {
+          "name": "cache-key",
+          "description": "Attribute for c-streaming-chart."
+        },
+        {
           "name": "dot",
           "description": "Attribute for c-streaming-chart."
         },
@@ -9026,6 +9486,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-streaming-chart."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-streaming-chart."
         },
         {
@@ -9154,6 +9618,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-survey."
+        },
+        {
           "name": "date",
           "description": "Attribute for c-survey."
         },
@@ -9175,6 +9643,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-survey."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-survey."
         },
         {
@@ -9279,6 +9751,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-table."
+        },
+        {
           "name": "columns",
           "description": "Attribute for c-table."
         },
@@ -9291,7 +9767,15 @@
           "description": "Attribute for c-table."
         },
         {
+          "name": "lazy",
+          "description": "Attribute for c-table."
+        },
+        {
           "name": "loading",
+          "description": "Attribute for c-table."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-table."
         },
         {
@@ -9304,6 +9788,10 @@
         },
         {
           "name": "persist",
+          "description": "Attribute for c-table."
+        },
+        {
+          "name": "refresh",
           "description": "Attribute for c-table."
         },
         {
@@ -9328,6 +9816,14 @@
         },
         {
           "name": "sort-dir",
+          "description": "Attribute for c-table."
+        },
+        {
+          "name": "src",
+          "description": "Attribute for c-table."
+        },
+        {
+          "name": "timeout",
           "description": "Attribute for c-table."
         },
         {
@@ -9371,6 +9867,10 @@
           "description": "Attribute for c-tabs."
         },
         {
+          "name": "cache-key",
+          "description": "Attribute for c-tabs."
+        },
+        {
           "name": "closable",
           "description": "Boolean attribute for c-tabs."
         },
@@ -9392,6 +9892,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-tabs."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-tabs."
         },
         {
@@ -9613,6 +10117,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-threshold."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-threshold."
         },
@@ -9630,6 +10138,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-threshold."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-threshold."
         },
         {
@@ -9762,6 +10274,10 @@
           "description": "Attribute for c-time-series."
         },
         {
+          "name": "cache-key",
+          "description": "Attribute for c-time-series."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-time-series."
         },
@@ -9775,6 +10291,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-time-series."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-time-series."
         },
         {
@@ -9912,6 +10432,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-timeline."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-timeline."
         },
@@ -9929,6 +10453,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-timeline."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-timeline."
         },
         {
@@ -10011,6 +10539,14 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-toc."
+        },
+        {
+          "name": "empty",
+          "description": "Attribute for c-toc."
+        },
+        {
           "name": "error",
           "description": "Attribute for c-toc."
         },
@@ -10024,6 +10560,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-toc."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-toc."
         },
         {
@@ -10159,6 +10699,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-tree."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-tree."
         },
@@ -10180,6 +10724,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-tree."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-tree."
         },
         {
@@ -10354,6 +10902,10 @@
       },
       "attributes": [
         {
+          "name": "cache-key",
+          "description": "Attribute for c-widget-state."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-widget-state."
         },
@@ -10367,6 +10919,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-widget-state."
+        },
+        {
+          "name": "no-cache",
           "description": "Attribute for c-widget-state."
         },
         {

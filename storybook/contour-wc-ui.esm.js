@@ -709,23 +709,19 @@
 
     connectedCallback() {
       if (this._contourAuthored) {
-        // R24-01: reconnected, not re-specified. Reset _wired* flags and
-        // re-run enhance() so disposables (document/window listeners, timers,
-        // observers) are re-added. Host listeners (added via
-        // this.addEventListener) survive on the host element, so they are
-        // NOT duplicated — but the _wired* guard is reset, so enhance() will
-        // re-run. Components that guard host listeners with _wired* will
-        // re-add them (duplicate), but the duplicate is harmless for most
-        // components (click/keydown/input handlers are idempotent). The
-        // proper fix is to split _wired* into _wiredHost and _wiredDisposable
-        // (R24-97), but that requires changing every component.
+        // R24-01 / R28-09: reconnected, not re-specified. Reset _wired* flags
+        // and re-run enhance() so disposables (document/window listeners,
+        // timers, observers) are re-added. The host listeners enhance() added
+        // last mount were removed by disconnectedCallback (see
+        // _contourHostListeners), so re-running enhance() here adds exactly one
+        // set again — a reconnect no longer stacks a second handler per action.
         this._wireFormData();
         for (const key of Object.keys(this)) {
           if (key.startsWith("_wired") && key !== "_wiredFormData") {
             this[key] = false;
           }
         }
-        this.enhance();
+        this._runEnhance();
         return;
       }
       this._installProperties();
@@ -750,7 +746,7 @@
          this._contourGenerated = Array.from(this.childNodes).filter((n) => !before.includes(n));
          this._applyParts(this);
          this._applyDensity();
-         this.enhance();
+         this._runEnhance();
          this._detachInnerFormControls();
          this._wireFormData();
          this._wireValueTracking();
@@ -1048,7 +1044,7 @@
              else try { this.focus(); } catch (e) {}
            }
          }
-         this.enhance();
+         this._runEnhance();
          this._detachInnerFormControls();
          this._checkedAttrChanged = false;
          this._contourResetting = false;
@@ -1073,6 +1069,18 @@
       this._remoteStatus = null;
       this._remoteSrc = null;
       runDisposers(this);
+      // R28-09 (CD-05): drop the host listeners enhance() added this mount.
+      // They live on the host element and would otherwise survive the detach,
+      // so the reconnect's re-enhance (which re-arms every _wired* guard) used
+      // to add a second copy — one more emission per action per reconnect.
+      // Removing them here means the reconnect adds exactly one set again.
+      const hostListeners = this._contourHostListeners;
+      if (hostListeners) {
+        for (const { type, listener, options } of hostListeners) {
+          try { this.removeEventListener(type, listener, options); } catch (e) { /* already gone */ }
+        }
+        this._contourHostListeners = null;
+      }
       // Override in subclasses that attach event listeners or timers.
     }
 
@@ -1084,6 +1092,36 @@
 
     // Default no-op: subclasses with behaviour override this.
     enhance() {}
+
+    // R28-09 (CD-05): a host listener added by enhance() lives on the host
+    // element, which a disconnect does not destroy, so it survives the detach.
+    // The reconnect path resets every `_wired*` guard and re-runs enhance(),
+    // which used to add the same handler a second time — events per click grew
+    // 1→2→3 across reconnects. Record the listeners enhance() adds to the host
+    // and remove them on disconnect, so the reconnect's re-enhance adds exactly
+    // one set again. Only listeners added inside the enhance window are
+    // tracked: a consumer's own `el.addEventListener` runs outside it and is
+    // never removed. Every enhance() that wires the host guards that wiring
+    // with a `_wired*` flag (the reset loop re-arms it), so a removed listener
+    // is always re-added on reconnect — none is lost.
+    addEventListener(type, listener, options) {
+      // Behaviour listeners (behaviours.mjs wcTrack) carry _contourBehaviour:
+      // their claim persists across a light reconnect, so they manage their own
+      // lifecycle and must NOT be removed here (the shadow layer clears them via
+      // wcReset). Only the component's own _wired*-guarded host listeners are
+      // tracked for removal-on-disconnect.
+      if (this._contourHostWiring && listener && !listener._contourBehaviour) {
+        let list = this._contourHostListeners;
+        if (!list) { list = []; this._contourHostListeners = list; }
+        list.push({ type, listener, options });
+      }
+      return super.addEventListener(type, listener, options);
+    }
+    _runEnhance() {
+      this._contourHostWiring = true;
+      try { this.enhance(); }
+      finally { this._contourHostWiring = false; }
+    }
 
     // Form lifecycle (form-associated components only). The platform calls
     // these on <form>.reset(), on disable by a fieldset/form, and on bfcache
@@ -2013,8 +2051,37 @@ export function contourPaths(grid, levels, width, height) {
 // calls enhance() after every render — so the guard lives in a WeakMap keyed on
 // the node, where a re-render cannot drop it.
 const WIRED_HOSTS = new WeakMap();
+// R28-09 (CD-06): the listeners a behaviour attaches for a host. wcReset (the
+// shadow layer's reconnect signal) used to drop only the claim set, so wire*
+// re-claimed and attached a SECOND closure while the first survived on the host
+// and shadow root — contour:change per click grew 1→2→3 across reconnects. The
+// registry lets wcReset remove the old listeners before the re-wire adds one
+// fresh set. The light layer never calls wcReset (its claims persist across a
+// reconnect), so its single set is tracked but never removed.
+const WIRED_LISTENERS = new WeakMap();
+const wcTrack = (host, target, type, fn, options) => {
+  let arr = WIRED_LISTENERS.get(host);
+  if (!arr) { arr = []; WIRED_LISTENERS.set(host, arr); }
+  arr.push({ target, type, fn, options });
+  // Mark the listener as behaviour-managed so the light base class's host
+  // listener cleanup (core.mjs _contourHostListeners) leaves it alone: a
+  // behaviour's claim persists across a light reconnect (wcClaim is not reset),
+  // so its listener must survive the detach too. The shadow layer removes these
+  // via wcReset on reconnect instead.
+  try { fn._contourBehaviour = true; } catch (e) { /* frozen fn */ }
+  target.addEventListener(type, fn, options);
+};
 /** Reset the wired-host claim for a host, allowing re-wiring after disconnect. */
-export const wcReset = (host) => { WIRED_HOSTS.delete(host); };
+export const wcReset = (host) => {
+  WIRED_HOSTS.delete(host);
+  const arr = WIRED_LISTENERS.get(host);
+  if (arr) {
+    for (const { target, type, fn, options } of arr) {
+      try { target.removeEventListener(type, fn, options); } catch (e) { /* already gone */ }
+    }
+    WIRED_LISTENERS.delete(host);
+  }
+};
 const wcClaim = (host, name) => {
   let set = WIRED_HOSTS.get(host);
   if (!set) { set = new Set(); WIRED_HOSTS.set(host, set); }
@@ -2077,7 +2144,7 @@ const wcListen = (host, type, handler) => {
     seen.add(scoped);
     handler(e);
   };
-  for (const scope of wcScopes(host)) scope.addEventListener(type, scoped);
+  for (const scope of wcScopes(host)) wcTrack(host, scope, type, scoped);
 };
 const wcOwned = (host, node) =>
   !!node && wcScopes(host).some((scope) => scope.contains(node));
@@ -2216,11 +2283,11 @@ export function wireTabs(host) {
     if (first) activate(first, false);
     // Persist on every subsequent activation.
     if (persist === "storage" && host.id) {
-      host.addEventListener("contour:tab-change", (e) => {
+      wcTrack(host, host, "contour:tab-change", (e) => {
         try { localStorage.setItem("contour-tabs:" + host.id, String(e.detail && e.detail.index)); } catch (err) { /* quota/private mode */ }
       });
     } else if (persist === "url") {
-      host.addEventListener("contour:tab-change", (e) => {
+      wcTrack(host, host, "contour:tab-change", (e) => {
         try {
           const url = new URL(window.location.href);
           url.searchParams.set("c-tabs", String(e.detail && e.detail.index));
@@ -4654,11 +4721,19 @@ class ContourTooltip extends ContourBase {
        const onLeave = () => { if (triggerMode !== "click") hide(); };
        const onFocus = () => { if (triggerMode !== "click") show(); };
        const onBlur = () => { if (triggerMode !== "click") hide(); };
-       const onClick = () => {
+       const onClick = (e) => {
          // A trigger that carries `popovertarget` toggles the popover natively
          // as the click's default action. Running our own toggle here would
          // open it and then immediately close what the platform opened.
-         if (trigger && trigger.hasAttribute("popovertarget")) return;
+         if (trigger && trigger.hasAttribute("popovertarget")) {
+           // R28-22 (XB-03): in hover/focus mode the popover is driven by
+           // pointer/focus, not the invoker. Focus opens the tooltip; letting
+           // the native click toggle run then closes it on Enter — a keyboard
+           // user loses the hint they just revealed. Suppress the default
+           // toggle outside click mode; click mode keeps the native behaviour.
+           if (triggerMode !== "click" && e && e.preventDefault) e.preventDefault();
+           return;
+         }
          if (triggerMode === "click" || triggerMode === "hover") {
            if (this.matches(":popover-open")) hide(); else show();
          }
@@ -6412,7 +6487,7 @@ class ContourShortcut extends ContourBase {
  * change.
  */
 class ContourPopover extends ContourBase {
-    static get observed() { return ["title", "content"]; }
+    static get observed() { return ["title", "content", "anchor"]; }
     static get properties() { return { title: { attribute: "title" }, content: { attribute: "content" } }; }
     render() {
       this.classList.add("c-popover");
@@ -6440,6 +6515,32 @@ class ContourPopover extends ContourBase {
       } else if (content) {
         const body = this.ensure(".c-popover__body", () => { const el = document.createElement("div"); el.className = "c-popover__body"; return el; });
         body.textContent = content;
+      }
+      this._applyPopoverAnchor();
+    }
+    // R24-54 / CD-10: wire anchor like map-popup, from render() so retargeting
+    // the `anchor` attribute after upgrade re-anchors (it is observed). Idempotent:
+    // a re-render re-applies the same names; a new target releases the old one.
+    _applyPopoverAnchor() {
+      const anchorSel = this.getAttribute("anchor");
+      const anchorEl = anchorSel ? (anchorSel.startsWith("#") ? document.getElementById(anchorSel.slice(1)) : document.querySelector(anchorSel)) : null;
+      if (this._popoverAnchorEl && this._popoverAnchorEl !== anchorEl) {
+        this._popoverAnchorEl.style.removeProperty("anchor-name");
+      }
+      this._popoverAnchorEl = anchorEl || null;
+      if (anchorEl) {
+        const anchorName = "--popover-" + this.id;
+        anchorEl.style.setProperty("anchor-name", anchorName);
+        this.style.setProperty("position-anchor", anchorName);
+        if (!this._popoverAnchorDispose) {
+          this._popoverAnchorDispose = true;
+          onDispose(this, () => {
+            if (this._popoverAnchorEl) this._popoverAnchorEl.style.removeProperty("anchor-name");
+            this._popoverAnchorDispose = false;
+          });
+        }
+      } else {
+        this.style.removeProperty("position-anchor");
       }
     }
     enhance() {
@@ -6472,17 +6573,8 @@ class ContourPopover extends ContourBase {
       this.addEventListener("beforetoggle", (e) => {
         if (e.newState === "open") showHandler();
       });
-      // R24-54: wire anchor like map-popup.
-      const anchorSel = this.getAttribute("anchor");
-      if (anchorSel) {
-        const anchorEl = anchorSel.startsWith("#") ? document.getElementById(anchorSel.slice(1)) : document.querySelector(anchorSel);
-        if (anchorEl) {
-          const anchorName = "--popover-" + this.id;
-          anchorEl.style.setProperty("anchor-name", anchorName);
-          this.style.setProperty("position-anchor", anchorName);
-          onDispose(this, () => anchorEl.style.removeProperty("anchor-name"));
-        }
-      }
+      // Anchor wiring lives in render() (_applyPopoverAnchor) so a post-upgrade
+      // `anchor` change re-anchors — enhance() is one-shot and would not re-run.
       // Nested popover support: when a nested popover opens, mark this one as parent.
       this.addEventListener("contour:show", (e) => {
         if (e.target && e.target !== this && this.contains(e.target)) {
@@ -6508,7 +6600,7 @@ class ContourPopover extends ContourBase {
  */
 class ContourDatePicker extends ContourBase {
   static get formAssociated() { return true; }
-  static get observed() { return ["value", "range", "range-start", "range-end", "label", "disabled", "error", "help", "time", "min", "max", "locale"]; }
+  static get observed() { return ["value", "range", "range-start", "range-end", "label", "disabled", "error", "help", "time", "min", "max", "locale", "required"]; }
   static get properties() { return { value: { attribute: "value" }, range: { attribute: "range", type: Boolean }, rangeStart: { attribute: "range-start" }, rangeEnd: { attribute: "range-end" }, label: { attribute: "label" }, disabled: { attribute: "disabled", type: Boolean }, error: { attribute: "error" }, help: { attribute: "help" }, time: { attribute: "time", type: Boolean }, min: { attribute: "min" }, max: { attribute: "max" }, locale: { attribute: "locale" } }; }
     render() {
       this.classList.add("c-date-picker");
@@ -6558,6 +6650,10 @@ class ContourDatePicker extends ContourBase {
       const toggle = this.ensure(".c-date-picker__calendar-toggle", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-date-picker__calendar-toggle"; el.type = "button"; el.textContent = "📅"; el.setAttribute("aria-label", "Open calendar"); el.setAttribute("aria-expanded", "false"); return el; });
       let cal = this.querySelector(".c-date-picker__calendar");
       if (!cal) { cal = document.createElement("div"); cal.className = "c-date-picker__calendar"; cal.setAttribute("hidden", ""); cal.setAttribute("role", "dialog"); cal.setAttribute("aria-label", "Calendar"); this.appendChild(cal); }
+      // R28-10 (CD-09): `required` is observed, so a post-upgrade change
+      // re-renders; re-sync validity here so an empty picker that just became
+      // required reports invalid (enhance() is one-shot and would not re-run).
+      if (this._internals) this._syncFormValue();
     }
     _renderCalendar() {
       const cal = this.querySelector(".c-date-picker__calendar");
@@ -7116,18 +7212,34 @@ class ContourHoverCard extends ContourBase {
         const trigger = anchorSel.startsWith("#") ? document.getElementById(anchorSel.slice(1)) : document.querySelector(anchorSel);
         if (trigger) {
           trigger.setAttribute("popovertarget", this.id);
+          // R28-21 (XB-02): anchor the card to its trigger. The hover/focus
+          // path opens with showPopover() and no invoker, so without an explicit
+          // position-anchor the card landed source-less — top-left in
+          // Chromium/Firefox, bottom-centre in WebKit. The sheet already owns
+          // position-area/fallbacks on :popover-open; this wires the two names
+          // that associate the card with the trigger (same contract as tooltip).
+          const anchorName = "--hover-card-" + this.id;
+          trigger.style.setProperty("anchor-name", anchorName);
+          this.style.setProperty("position-anchor", anchorName);
           let showTimer = null;
           const hasPopover = typeof this.showPopover === "function";
-          const show = () => { if (hasPopover) { try { this.showPopover(); } catch (e) {} } else this.classList.add("is-open"); this.dispatchEvent(new CustomEvent("contour:open", { bubbles: true, composed: true })); };
+          const show = () => { if (hasPopover) { try { this.showPopover({ source: trigger }); } catch (e) { try { this.showPopover(); } catch (e2) {} } } else this.classList.add("is-open"); this.dispatchEvent(new CustomEvent("contour:open", { bubbles: true, composed: true })); };
           const hide = () => { if (showTimer) clearTimeout(showTimer); if (hasPopover) { try { this.hidePopover(); } catch (e) {} } else this.classList.remove("is-open"); this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true })); };
           const onEnter = () => { showTimer = setTimeout(show, 300); };
           const onLeave = () => { hide(); };
           const onFocus = () => show();
           const onBlur = () => { setTimeout(hide, 100); };
+          // R28-22 (XB-03): the card is hover/focus-driven. The trigger carries
+          // popovertarget, whose native click toggle closed the card that focus
+          // had just opened, then the 300ms hover timer reopened it — a visible
+          // flicker (open=false@60/200ms → true@450/800ms). Suppress the native
+          // toggle so pointer/focus alone drive the state.
+          const onClick = (e) => { if (e && e.preventDefault) e.preventDefault(); };
           trigger.addEventListener("mouseenter", onEnter);
           trigger.addEventListener("mouseleave", onLeave);
           trigger.addEventListener("focus", onFocus);
           trigger.addEventListener("blur", onBlur);
+          trigger.addEventListener("click", onClick);
           // Remove the trigger listeners too: the old cleanup only cleared the
           // timer, so a removed trigger kept four live handlers.
           onDispose(this, () => {
@@ -7136,6 +7248,8 @@ class ContourHoverCard extends ContourBase {
             trigger.removeEventListener("mouseleave", onLeave);
             trigger.removeEventListener("focus", onFocus);
             trigger.removeEventListener("blur", onBlur);
+            trigger.removeEventListener("click", onClick);
+            trigger.style.removeProperty("anchor-name");
           });
         }
       }

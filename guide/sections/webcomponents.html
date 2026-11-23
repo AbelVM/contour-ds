@@ -6219,6 +6219,34 @@ el.batch(() =&gt; {
               </div>
             </div>
             <div class="c-panel__body">
+              
+          <div class="c-panel">
+            <div class="c-panel__head">
+              <div>
+                <h3 class="c-panel__title">Attribute &amp; property reference</h3>
+                <p class="ds-panel__prose">
+                  Every attribute, boolean attribute, slot and part declared by each block,
+                  counted from <code class="c-kbd">dist/contour.components.json</code>.
+                  Boolean attributes are set by presence; all others take a string value.
+                  Blocks with no declared attributes are omitted.
+                </p>
+              </div>
+            </div>
+            <div class="c-panel__body">
+              
+          <div class="c-panel">
+            <div class="c-panel__head">
+              <div>
+                <h3 class="c-panel__title">Attribute &amp; property reference</h3>
+                <p class="ds-panel__prose">
+                  Every attribute, boolean attribute, slot and part declared by each block,
+                  counted from <code class="c-kbd">dist/contour.components.json</code>.
+                  Boolean attributes are set by presence; all others take a string value.
+                  Blocks with no declared attributes are omitted.
+                </p>
+              </div>
+            </div>
+            <div class="c-panel__body">
               <div class="c-table-wrap">
                 <table class="c-table">
                   <caption>Component attribute reference (226 blocks)</caption>
@@ -6235,7 +6263,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-accordion</code></td>
-      <td><code>items</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>persist</code>, <code>exclusive</code></td>
+      <td><code>items</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>persist</code>, <code>exclusive</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td><code>exclusive</code></td>
       <td><code>(default)</code></td>
       <td><code>accordion</code></td>
@@ -6243,7 +6271,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-activity</code></td>
-      <td><code>items</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>items</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>activity</code></td>
@@ -6251,7 +6279,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-activity-feed</code></td>
-      <td><code>items</code>, <code>filter</code>, <code>unread-only</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>labels</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>items</code>, <code>filter</code>, <code>unread-only</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>labels</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code>, <code>retry</code></td>
       <td><code>unread-only</code></td>
       <td>—</td>
       <td>—</td>
@@ -6283,7 +6311,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-alert</code></td>
-      <td><code>title</code>, <code>body</code>, <code>variant</code>, <code>icon</code>, <code>closable</code>, <code>action</code>, <code>actions</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>title</code>, <code>body</code>, <code>variant</code>, <code>icon</code>, <code>closable</code>, <code>action</code>, <code>actions</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td><code>closable</code></td>
       <td><code>title</code>, <code>(default)</code>, <code>action</code></td>
       <td><code>alert</code>, <code>title</code>, <code>body</code>, <code>actions</code>, <code>close</code></td>
@@ -6355,7 +6383,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-axis</code></td>
-      <td><code>orientation</code>, <code>values</code>, <code>ticks</code>, <code>format</code>, <code>locale</code>, <code>padding</code>, <code>min</code>, <code>max</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>orientation</code>, <code>values</code>, <code>ticks</code>, <code>format</code>, <code>locale</code>, <code>padding</code>, <code>min</code>, <code>max</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>axis</code></td>
@@ -6403,7 +6431,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-breadcrumb</code></td>
-      <td><code>items</code>, <code>separator</code>, <code>max</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>items</code>, <code>separator</code>, <code>max</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>breadcrumb</code></td>
@@ -6419,7 +6447,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-brush</code></td>
-      <td><code>start</code>, <code>end</code>, <code>min</code>, <code>max</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>start</code>, <code>end</code>, <code>min</code>, <code>max</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td>—</td>
       <td><code>brush</code>, <code>selection</code></td>
@@ -6475,7 +6503,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-catchment</code></td>
-      <td><code>label</code>, <code>area</code>, <code>center</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>label</code>, <code>area</code>, <code>center</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>catchment</code></td>
@@ -6483,7 +6511,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-category</code></td>
-      <td><code>items</code>, <code>search</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>note</code>, <code>limit</code>, <code>sort</code></td>
+      <td><code>items</code>, <code>search</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>note</code>, <code>limit</code>, <code>sort</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>category</code></td>
@@ -6499,7 +6527,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-chart</code></td>
-      <td><code>series</code>, <code>axis</code>, <code>color</code>, <code>label</code>, <code>legend</code>, <code>brownout</code>, <code>brownout-level</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>skeleton</code>, <code>zoomable</code>, <code>data-table</code>, <code>brush</code>, <code>brush-min</code>, <code>brush-max</code>, <code>brush-start</code>, <code>brush-end</code>, <code>note</code>, <code>bucket-count</code>, <code>limit-values</code>, <code>title</code></td>
+      <td><code>series</code>, <code>axis</code>, <code>color</code>, <code>label</code>, <code>legend</code>, <code>brownout</code>, <code>brownout-level</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>skeleton</code>, <code>zoomable</code>, <code>data-table</code>, <code>brush</code>, <code>brush-min</code>, <code>brush-max</code>, <code>brush-start</code>, <code>brush-end</code>, <code>note</code>, <code>bucket-count</code>, <code>limit-values</code>, <code>title</code>, <code>cache-key</code>, <code>dir</code>, <code>src</code></td>
       <td><code>brush</code>, <code>zoomable</code></td>
       <td><code>(default)</code></td>
       <td><code>chart</code>, <code>plot</code></td>
@@ -6507,7 +6535,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-chart-grid</code></td>
-      <td><code>title</code>, <code>series</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>title</code>, <code>series</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>chart-grid</code></td>
@@ -6547,7 +6575,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-code-tabs</code></td>
-      <td><code>tabs</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>persist</code></td>
+      <td><code>tabs</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>persist</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>tabs</code>, <code>(default)</code></td>
       <td><code>code-tabs</code>, <code>list</code></td>
@@ -6563,7 +6591,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-combobox</code></td>
-      <td><code>options</code>, <code>placeholder</code>, <code>label</code>, <code>value</code>, <code>multiple</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>empty</code>, <code>skeleton</code>, <code>virtual</code>, <code>disabled</code>, <code>required</code>, <code>name</code></td>
+      <td><code>options</code>, <code>placeholder</code>, <code>label</code>, <code>value</code>, <code>multiple</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>empty</code>, <code>skeleton</code>, <code>virtual</code>, <code>disabled</code>, <code>required</code>, <code>name</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td><code>disabled</code>, <code>multiple</code>, <code>required</code>, <code>virtual</code></td>
       <td><code>(default)</code></td>
       <td><code>combobox</code>, <code>input</code>, <code>list</code></td>
@@ -6571,7 +6599,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-command</code></td>
-      <td><code>placeholder</code>, <code>items</code>, <code>recent</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>placeholder</code>, <code>items</code>, <code>recent</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>command</code></td>
@@ -6587,7 +6615,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-compare</code></td>
-      <td><code>no</code>, <code>text</code>, <code>yes</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>no</code>, <code>text</code>, <code>yes</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>compare</code></td>
@@ -6603,7 +6631,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-compass</code></td>
-      <td><code>label</code>, <code>needle</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>label</code>, <code>needle</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>empty</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>compass</code></td>
@@ -6627,7 +6655,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-coordinate</code></td>
-      <td><code>value</code>, <code>format</code>, <code>locale</code>, <code>precision</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>value</code>, <code>format</code>, <code>locale</code>, <code>precision</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>value</code></td>
       <td><code>coordinate</code>, <code>value</code></td>
@@ -6715,7 +6743,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-date-picker</code></td>
-      <td><code>value</code>, <code>range</code>, <code>range-start</code>, <code>range-end</code>, <code>label</code>, <code>disabled</code>, <code>error</code>, <code>help</code>, <code>time</code>, <code>min</code>, <code>max</code>, <code>locale</code></td>
+      <td><code>value</code>, <code>range</code>, <code>range-start</code>, <code>range-end</code>, <code>label</code>, <code>disabled</code>, <code>error</code>, <code>help</code>, <code>time</code>, <code>min</code>, <code>max</code>, <code>locale</code>, <code>required</code></td>
       <td><code>disabled</code>, <code>range</code>, <code>time</code></td>
       <td>—</td>
       <td>—</td>
@@ -6731,7 +6759,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-delta</code></td>
-      <td><code>value</code>, <code>direction</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>value</code>, <code>direction</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>delta</code></td>
@@ -6795,7 +6823,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-docs-nav</code></td>
-      <td><code>items</code>, <code>title</code>, <code>current</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>items</code>, <code>title</code>, <code>current</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>empty</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>docs-nav</code></td>
@@ -6811,7 +6839,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-donut</code></td>
-      <td><code>value</code>, <code>values</code>, <code>items</code>, <code>label</code>, <code>color</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>brownout</code>, <code>brownout-level</code>, <code>note</code></td>
+      <td><code>value</code>, <code>values</code>, <code>items</code>, <code>label</code>, <code>color</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>brownout</code>, <code>brownout-level</code>, <code>note</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>value</code>, <code>(default)</code></td>
       <td><code>donut</code>, <code>ring</code>, <code>center</code>, <code>list</code></td>
@@ -6915,7 +6943,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-faq</code></td>
-      <td><code>question</code>, <code>answer</code>, <code>items</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>question</code>, <code>answer</code>, <code>items</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>question</code>, <code>answer</code></td>
       <td><code>faq</code>, <code>question</code>, <code>answer</code></td>
@@ -6979,7 +7007,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-filter-bar</code></td>
-      <td><code>label</code>, <code>divider</code>, <code>items</code>, <code>input</code>, <code>placeholder</code>, <code>mode</code>, <code>modes</code>, <code>scope</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>count</code>, <code>clearable</code></td>
+      <td><code>label</code>, <code>divider</code>, <code>items</code>, <code>input</code>, <code>placeholder</code>, <code>mode</code>, <code>modes</code>, <code>scope</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>count</code>, <code>clearable</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>filter-bar</code></td>
@@ -7003,7 +7031,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-flow-map</code></td>
-      <td><code>label</code>, <code>nodes</code>, <code>flows</code>, <code>edges</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>label</code>, <code>nodes</code>, <code>flows</code>, <code>edges</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>flow-map</code></td>
@@ -7027,7 +7055,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-gauge</code></td>
-      <td><code>value</code>, <code>min</code>, <code>max</code>, <code>heading</code>, <code>thresholds</code>, <code>format</code>, <code>locale</code>, <code>unit</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>brownout</code>, <code>brownout-level</code>, <code>no-data-message</code>, <code>show-header</code>, <code>description</code></td>
+      <td><code>value</code>, <code>min</code>, <code>max</code>, <code>heading</code>, <code>thresholds</code>, <code>format</code>, <code>locale</code>, <code>unit</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>brownout</code>, <code>brownout-level</code>, <code>no-data-message</code>, <code>show-header</code>, <code>description</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>value</code>, <code>band</code></td>
       <td><code>gauge</code>, <code>dial</code>, <code>track</code>, <code>needle</code>, <code>hub</code>, <code>value</code>, <code>band</code></td>
@@ -7035,7 +7063,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-geocoder</code></td>
-      <td><code>placeholder</code>, <code>value</code>, <code>results</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>placeholder</code>, <code>value</code>, <code>results</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td>—</td>
       <td>—</td>
@@ -7051,7 +7079,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-heatmap</code></td>
-      <td><code>cells</code>, <code>count</code>, <code>legend</code>, <code>brownout</code>, <code>brownout-level</code>, <code>empty</code>, <code>loading</code>, <code>values</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>cells</code>, <code>count</code>, <code>legend</code>, <code>brownout</code>, <code>brownout-level</code>, <code>empty</code>, <code>loading</code>, <code>values</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>dir</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>heatmap</code></td>
@@ -7059,7 +7087,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-hexbin</code></td>
-      <td><code>label</code>, <code>cells</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>label</code>, <code>cells</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>hexbin</code></td>
@@ -7115,7 +7143,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-instrument</code></td>
-      <td><code>rows</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>rows</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>instrument</code></td>
@@ -7123,7 +7151,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-isochrone</code></td>
-      <td><code>label</code>, <code>center</code>, <code>rings</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>label</code>, <code>center</code>, <code>rings</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>isochrone</code></td>
@@ -7139,7 +7167,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-kpi</code></td>
-      <td><code>value</code>, <code>label</code>, <code>delta</code>, <code>direction</code>, <code>note</code>, <code>variant</code>, <code>unit</code>, <code>format</code>, <code>locale</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>thresholds</code>, <code>threshold</code>, <code>sparkline</code>, <code>polarity</code></td>
+      <td><code>value</code>, <code>label</code>, <code>delta</code>, <code>direction</code>, <code>note</code>, <code>variant</code>, <code>unit</code>, <code>format</code>, <code>locale</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>thresholds</code>, <code>threshold</code>, <code>sparkline</code>, <code>polarity</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>value</code>, <code>label</code>, <code>delta</code>, <code>note</code></td>
       <td><code>kpi</code>, <code>value</code>, <code>label</code>, <code>foot</code></td>
@@ -7147,7 +7175,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-landing-features</code></td>
-      <td><code>items</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>items</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>landing-features</code></td>
@@ -7163,7 +7191,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-layer-panel</code></td>
-      <td><code>label</code>, <code>items</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>allow-rename</code>, <code>allow-remove</code>, <code>allow-duplicate</code>, <code>allow-zoom</code></td>
+      <td><code>label</code>, <code>items</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>allow-rename</code>, <code>allow-remove</code>, <code>allow-duplicate</code>, <code>allow-zoom</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>layer-panel</code></td>
@@ -7171,7 +7199,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-layer-switch</code></td>
-      <td><code>items</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>items</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>layer-switch</code></td>
@@ -7179,7 +7207,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-legend</code></td>
-      <td><code>title</code>, <code>ramp</code>, <code>scale</code>, <code>items</code>, <code>method</code>, <code>norm</code>, <code>selectable</code>, <code>brownout</code>, <code>brownout-level</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>glyphs</code>, <code>thresholds</code>, <code>breaks</code>, <code>no-data-color</code>, <code>no-data-label</code>, <code>size</code>, <code>table</code>, <code>classification</code>, <code>audit</code>, <code>continuous</code>, <code>ends</code>, <code>caption</code>, <code>graduated</code></td>
+      <td><code>title</code>, <code>ramp</code>, <code>scale</code>, <code>items</code>, <code>method</code>, <code>norm</code>, <code>selectable</code>, <code>brownout</code>, <code>brownout-level</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>glyphs</code>, <code>thresholds</code>, <code>breaks</code>, <code>no-data-color</code>, <code>no-data-label</code>, <code>size</code>, <code>table</code>, <code>classification</code>, <code>audit</code>, <code>continuous</code>, <code>ends</code>, <code>caption</code>, <code>graduated</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td><code>graduated</code>, <code>selectable</code></td>
       <td><code>(default)</code></td>
       <td><code>legend</code></td>
@@ -7259,7 +7287,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-measure</code></td>
-      <td><code>label</code>, <code>value</code>, <code>point</code>, <code>line</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>label</code>, <code>value</code>, <code>point</code>, <code>line</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>measure</code></td>
@@ -7267,7 +7295,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-menu</code></td>
-      <td><code>items</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>items</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>menu</code></td>
@@ -7275,7 +7303,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-meter</code></td>
-      <td><code>value</code>, <code>label</code>, <code>variant</code>, <code>min</code>, <code>max</code>, <code>low</code>, <code>high</code>, <code>optimum</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>value</code>, <code>label</code>, <code>variant</code>, <code>min</code>, <code>max</code>, <code>low</code>, <code>high</code>, <code>optimum</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>value</code>, <code>label</code></td>
       <td><code>meter</code>, <code>core</code>, <code>value</code>, <code>label</code></td>
@@ -7283,7 +7311,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-metrics</code></td>
-      <td><code>items</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>items</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>metrics</code></td>
@@ -7291,7 +7319,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-minimap</code></td>
-      <td><code>label</code>, <code>viewport</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>label</code>, <code>viewport</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>minimap</code></td>
@@ -7323,7 +7351,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-pagination</code></td>
-      <td><code>pages</code>, <code>current</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>persist</code></td>
+      <td><code>pages</code>, <code>current</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>persist</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>pagination</code></td>
@@ -7355,7 +7383,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-pivot</code></td>
-      <td><code>rows</code>, <code>columns</code>, <code>values</code>, <code>data</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>filter</code>, <code>aggregate</code></td>
+      <td><code>rows</code>, <code>columns</code>, <code>values</code>, <code>data</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>filter</code>, <code>aggregate</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td>—</td>
       <td>—</td>
@@ -7363,7 +7391,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-popover</code></td>
-      <td><code>title</code>, <code>content</code></td>
+      <td><code>title</code>, <code>content</code>, <code>anchor</code></td>
       <td>—</td>
       <td>—</td>
       <td>—</td>
@@ -7443,7 +7471,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-radio-list</code></td>
-      <td><code>items</code>, <code>name</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>items</code>, <code>name</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>dir</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>radio-list</code></td>
@@ -7475,7 +7503,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-readout</code></td>
-      <td><code>rows</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>format</code>, <code>locale</code>, <code>unit</code></td>
+      <td><code>rows</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>format</code>, <code>locale</code>, <code>unit</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>readout</code></td>
@@ -7547,7 +7575,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-scale-bar</code></td>
-      <td><code>label</code>, <code>value</code>, <code>distance</code>, <code>resolution</code>, <code>latitude</code>, <code>zoom</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>label</code>, <code>value</code>, <code>distance</code>, <code>resolution</code>, <code>latitude</code>, <code>zoom</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>scale-bar</code></td>
@@ -7659,7 +7687,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-showcase</code></td>
-      <td><code>title</code>, <code>text</code>, <code>media</code>, <code>reverse</code>, <code>items</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>heading</code></td>
+      <td><code>title</code>, <code>text</code>, <code>media</code>, <code>reverse</code>, <code>items</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>heading</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>showcase</code></td>
@@ -7715,7 +7743,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-sparkline</code></td>
-      <td><code>points</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>points</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>sparkline</code></td>
@@ -7723,7 +7751,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-spatial-filter</code></td>
-      <td><code>modes</code>, <code>mode</code>, <code>active</code>, <code>bounds</code>, <code>operator</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code></td>
+      <td><code>modes</code>, <code>mode</code>, <code>active</code>, <code>bounds</code>, <code>operator</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>cache-key</code>, <code>lazy</code>, <code>no-cache</code>, <code>refresh</code>, <code>skeleton</code>, <code>src</code>, <code>timeout</code></td>
       <td>—</td>
       <td>—</td>
       <td>—</td>
@@ -7763,7 +7791,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-stacked-bar</code></td>
-      <td><code>segments</code>, <code>values</code>, <code>colors</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>normalize</code></td>
+      <td><code>segments</code>, <code>values</code>, <code>colors</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>normalize</code>, <code>cache-key</code>, <code>max</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>bar</code></td>
@@ -7771,7 +7799,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-stat</code></td>
-      <td><code>value</code>, <code>label</code>, <code>delta</code>, <code>unit</code>, <code>format</code>, <code>locale</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>value</code>, <code>label</code>, <code>delta</code>, <code>unit</code>, <code>format</code>, <code>locale</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>value</code>, <code>label</code>, <code>delta</code></td>
       <td><code>stat</code>, <code>value</code>, <code>label</code>, <code>delta</code></td>
@@ -7795,7 +7823,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-steps</code></td>
-      <td><code>steps</code>, <code>current</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>heading</code></td>
+      <td><code>steps</code>, <code>current</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>heading</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>steps</code></td>
@@ -7803,7 +7831,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-streaming-chart</code></td>
-      <td><code>line</code>, <code>dot</code>, <code>values</code>, <code>interval</code>, <code>pause</code>, <code>brownout</code>, <code>brownout-level</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>line</code>, <code>dot</code>, <code>values</code>, <code>interval</code>, <code>pause</code>, <code>brownout</code>, <code>brownout-level</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td><code>pause</code></td>
       <td><code>(default)</code></td>
       <td><code>streaming-chart</code></td>
@@ -7827,7 +7855,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-survey</code></td>
-      <td><code>date</code>, <code>instrument</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>date</code>, <code>instrument</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>survey</code></td>
@@ -7851,7 +7879,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-table</code></td>
-      <td><code>columns</code>, <code>rows</code>, <code>page</code>, <code>page-size</code>, <code>sort</code>, <code>sort-dir</code>, <code>virtual</code>, <code>title</code>, <code>selected</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>skeleton</code>, <code>persist</code></td>
+      <td><code>columns</code>, <code>rows</code>, <code>page</code>, <code>page-size</code>, <code>sort</code>, <code>sort-dir</code>, <code>virtual</code>, <code>title</code>, <code>selected</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>skeleton</code>, <code>persist</code>, <code>cache-key</code>, <code>lazy</code>, <code>no-cache</code>, <code>refresh</code>, <code>src</code>, <code>timeout</code></td>
       <td>—</td>
       <td><code>head</code>, <code>(default)</code></td>
       <td><code>wrap</code>, <code>table</code></td>
@@ -7859,7 +7887,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-tabs</code></td>
-      <td><code>tabs</code>, <code>items</code>, <code>autoplay</code>, <code>pause</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>persist</code>, <code>orientation</code>, <code>closable</code></td>
+      <td><code>tabs</code>, <code>items</code>, <code>autoplay</code>, <code>pause</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>persist</code>, <code>orientation</code>, <code>closable</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td><code>closable</code>, <code>pause</code></td>
       <td><code>tabs</code>, <code>(default)</code></td>
       <td><code>tabs</code>, <code>list</code></td>
@@ -7907,7 +7935,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-threshold</code></td>
-      <td><code>label</code>, <code>norm</code>, <code>state</code>, <code>value</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>label</code>, <code>norm</code>, <code>state</code>, <code>value</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td>—</td>
       <td><code>threshold</code>, <code>value</code>, <code>target</code></td>
@@ -7931,7 +7959,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-time-series</code></td>
-      <td><code>values</code>, <code>points</code>, <code>series</code>, <code>title</code>, <code>brownout</code>, <code>brownout-level</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>annotations</code>, <code>note</code></td>
+      <td><code>values</code>, <code>points</code>, <code>series</code>, <code>title</code>, <code>brownout</code>, <code>brownout-level</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>annotations</code>, <code>note</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td>—</td>
       <td>—</td>
@@ -7947,7 +7975,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-timeline</code></td>
-      <td><code>items</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>items</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>timeline</code></td>
@@ -7963,7 +7991,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-toc</code></td>
-      <td><code>title</code>, <code>items</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>title</code>, <code>items</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>empty</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>title</code>, <code>(default)</code></td>
       <td><code>toc</code>, <code>title</code>, <code>list</code></td>
@@ -7995,7 +8023,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-tree</code></td>
-      <td><code>items</code>, <code>virtual</code>, <code>item-height</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>persist</code>, <code>selectable</code></td>
+      <td><code>items</code>, <code>virtual</code>, <code>item-height</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>persist</code>, <code>selectable</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>tree</code></td>
@@ -8035,7 +8063,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-widget-state</code></td>
-      <td><code>loading</code>, <code>error</code>, <code>empty</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code></td>
+      <td><code>loading</code>, <code>error</code>, <code>empty</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>widget-state</code></td>
@@ -8044,6 +8072,10 @@ el.batch(() =&gt; {
                   </tbody>
                 </table>
               </div>
+            </div>
+          </div>
+            </div>
+          </div>
             </div>
           </div>
             </div>

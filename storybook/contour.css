@@ -1326,6 +1326,16 @@
 }
 
 @media print {
+    /* Paper is light (R28-25). Force the light scheme so every light-dark()
+       token resolves to its light branch: a dark-scheme page otherwise prints
+       near-white ink, and browsers drop backgrounds by default, so the text
+       lands on white paper invisible. !important is what outranks the
+       meta-driven :root:has(…) dark override above — that selector is more
+       specific than :root, but it is a normal declaration. */
+    :root {
+      color-scheme: light !important;
+    }
+
     *,
     *::before,
     *::after {
@@ -3484,13 +3494,6 @@
   /* =======================================================================
      13. DATA TABLE
      ======================================================================= */
-  /* Sticky header (F-09): keep the header visible while scrolling a tall table. */
-  .c-table thead th {
-    position: sticky;
-    inset-block-start: 0;
-    z-index: 2;
-    background: var(--color-surface-1);
-  }
   .c-table--virtual thead th {
     position: sticky;
     inset-block-start: 0;
@@ -5457,6 +5460,14 @@
       position-try-order: most-block-size;
     }
   }
+  /* Popover hosts: the UA [popover] rule sets color:CanvasText, which ignores
+     the theme text colour, so an upgraded host reads black/white while the
+     static specimen reads the theme ink (R28-29 / CONS-01). Pin the theme text
+     colour on every popover host. */
+  .c-popover, .c-hover-card, .c-context-menu, .c-map-popup {
+    color: var(--color-text);
+  }
+
   .c-popover__title {
     font-weight: var(--weight-semibold);
     margin-block-end: var(--space-2xs);
@@ -8678,7 +8689,9 @@
      than one monochrome outline (DC-3). */
   .c-donut__slice {
     fill: var(--c, var(--chart-1));
-    stroke: var(--color-surface-0);
+    /* The gap between slices matches the base surface. --color-surface-0 was
+       never declared, so the stroke computed to none (R28-27 / RT-10). */
+    stroke: var(--color-surface-1);
     stroke-width: 0.25;
     transition: opacity var(--dur-fast) var(--ease-standard);
   }
@@ -11055,7 +11068,9 @@
     border-radius: var(--radius-lg);
     background: var(--color-surface-1);
     box-shadow: var(--shadow-xl);
-    inline-size: min(34rem, 100vw);
+    /* Size to the container, not the viewport: 100vw overflowed a padded
+       parent by the padding amount at 390px (R28-18 / GC-04 / RT-01). */
+    inline-size: min(34rem, 100%);
     block-size: min(40rem, 100vh);
     contain: layout;
   }
@@ -12285,6 +12300,11 @@
   .c-price__period {
     font-family: var(--font-mono);
     font-size: var(--type-xs);
+    /* Pin weight and line-height so the period reads the same whether nested
+       in .c-price__amount (which sets bold/1) or a sibling of it (R28-31 /
+       CONS-05). */
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-normal);
     color: var(--color-text-subtle);
     letter-spacing: 0;
   }

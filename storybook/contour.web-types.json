@@ -12,6 +12,10 @@
           "description": "Contour component `c-accordion` (complete-widget). Elements: c-accordion__empty, c-accordion__error, c-accordion__loading. Parts: accordion. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-accordion."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-accordion."
             },
@@ -33,6 +37,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-accordion."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-accordion."
             },
             {
@@ -73,6 +81,10 @@
           "description": "Contour component `c-activity` (complete-widget). Elements: c-activity__dot, c-activity__dot--accent, c-activity__dot--danger, c-activity__dot--primary, c-activity__empty, c-activity__error, c-activity__item, c-activity__loading, c-activity__text, c-activity__time. Parts: activity. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-activity."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-activity."
             },
@@ -90,6 +102,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-activity."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-activity."
             },
             {
@@ -126,6 +142,10 @@
           "description": "Contour component `c-activity-feed` (complete-widget). Elements: c-activity-feed__dot, c-activity-feed__dot--error, c-activity-feed__dot--info, c-activity-feed__dot--success, c-activity-feed__dot--warning, c-activity-feed__empty, c-activity-feed__header, c-activity-feed__item, c-activity-feed__item--unread, c-activity-feed__list, c-activity-feed__severity, c-activity-feed__text, c-activity-feed__time, c-activity-feed__title, c-activity-feed__toolbar.",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-activity-feed."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-activity-feed."
             },
@@ -154,7 +174,15 @@
               "description": "Attribute for c-activity-feed."
             },
             {
+              "name": "no-cache",
+              "description": "Attribute for c-activity-feed."
+            },
+            {
               "name": "refresh",
+              "description": "Attribute for c-activity-feed."
+            },
+            {
+              "name": "retry",
               "description": "Attribute for c-activity-feed."
             },
             {
@@ -262,6 +290,10 @@
               "description": "Attribute for c-alert."
             },
             {
+              "name": "cache-key",
+              "description": "Attribute for c-alert."
+            },
+            {
               "name": "closable",
               "description": "Boolean attribute for c-alert."
             },
@@ -283,6 +315,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-alert."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-alert."
             },
             {
@@ -535,6 +571,10 @@
           "description": "Contour component `c-axis` (complete-widget). Variants: c-axis--horizontal, c-axis--vertical. Elements: c-axis__label, c-axis__line, c-axis__tick. Parts: axis. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-axis."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-axis."
             },
@@ -564,6 +604,10 @@
             },
             {
               "name": "min",
+              "description": "Attribute for c-axis."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-axis."
             },
             {
@@ -765,6 +809,10 @@
           "description": "Contour component `c-breadcrumb` (complete-widget). Elements: c-breadcrumb__empty, c-breadcrumb__error, c-breadcrumb__loading, c-breadcrumb__overflow, c-breadcrumb__sep. Parts: breadcrumb. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-breadcrumb."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-breadcrumb."
             },
@@ -786,6 +834,10 @@
             },
             {
               "name": "max",
+              "description": "Attribute for c-breadcrumb."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-breadcrumb."
             },
             {
@@ -843,6 +895,10 @@
           "description": "Contour component `c-brush` (complete-widget). Elements: c-brush__handle, c-brush__range, c-brush__selection. Parts: brush, selection.",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-brush."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-brush."
             },
@@ -868,6 +924,10 @@
             },
             {
               "name": "min",
+              "description": "Attribute for c-brush."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-brush."
             },
             {
@@ -1082,6 +1142,10 @@
               "description": "Attribute for c-catchment."
             },
             {
+              "name": "cache-key",
+              "description": "Attribute for c-catchment."
+            },
+            {
               "name": "center",
               "description": "Attribute for c-catchment."
             },
@@ -1103,6 +1167,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-catchment."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-catchment."
             },
             {
@@ -1139,6 +1207,10 @@
           "description": "Contour component `c-category` (complete-widget). Elements: c-category__bar, c-category__item, c-category__label, c-category__note, c-category__value. Parts: category. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-category."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-category."
             },
@@ -1160,6 +1232,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-category."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-category."
             },
             {
@@ -1273,11 +1349,19 @@
               "description": "Attribute for c-chart."
             },
             {
+              "name": "cache-key",
+              "description": "Attribute for c-chart."
+            },
+            {
               "name": "color",
               "description": "Attribute for c-chart."
             },
             {
               "name": "data-table",
+              "description": "Attribute for c-chart."
+            },
+            {
+              "name": "dir",
               "description": "Attribute for c-chart."
             },
             {
@@ -1321,6 +1405,10 @@
               "description": "Attribute for c-chart."
             },
             {
+              "name": "src",
+              "description": "Attribute for c-chart."
+            },
+            {
               "name": "title",
               "description": "Attribute for c-chart."
             },
@@ -1342,6 +1430,10 @@
           "description": "Contour component `c-chart-grid` (complete-widget). Elements: c-chart-grid__empty, c-chart-grid__title. Parts: chart-grid. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-chart-grid."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-chart-grid."
             },
@@ -1355,6 +1447,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-chart-grid."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-chart-grid."
             },
             {
@@ -1551,6 +1647,10 @@
           "description": "Contour component `c-code-tabs` (complete-widget). Elements: c-code-tabs__empty, c-code-tabs__error, c-code-tabs__list, c-code-tabs__loading, c-code-tabs__panel, c-code-tabs__panels, c-code-tabs__tab. Parts: code-tabs, list. Slots: tabs, (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-code-tabs."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-code-tabs."
             },
@@ -1564,6 +1664,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-code-tabs."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-code-tabs."
             },
             {
@@ -1653,6 +1757,10 @@
           "description": "Contour component `c-combobox` (complete-widget). Elements: c-combobox__clear, c-combobox__empty, c-combobox__input, c-combobox__list, c-combobox__list--virtual, c-combobox__match, c-combobox__option, c-combobox__option--active, c-combobox__option--selected. Parts: combobox, input, list. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-combobox."
+            },
+            {
               "name": "disabled",
               "description": "Boolean attribute for c-combobox."
             },
@@ -1682,6 +1790,10 @@
             },
             {
               "name": "name",
+              "description": "Attribute for c-combobox."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-combobox."
             },
             {
@@ -1738,6 +1850,10 @@
           "description": "Contour component `c-command` (complete-widget). Elements: c-command__empty, c-command__field, c-command__foot, c-command__group, c-command__group-title, c-command__input, c-command__item, c-command__item--active, c-command__item-body, c-command__item-hint, c-command__item-icon, c-command__item-shortcut, c-command__item-title, c-command__list, c-command__mark, c-command__status. Parts: command. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-command."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-command."
             },
@@ -1755,6 +1871,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-command."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-command."
             },
             {
@@ -1820,6 +1940,10 @@
           "description": "Contour component `c-compare` (complete-widget). Elements: c-compare__empty, c-compare__error, c-compare__loading, c-compare__no, c-compare__text, c-compare__yes. Parts: compare. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-compare."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-compare."
             },
@@ -1837,6 +1961,10 @@
             },
             {
               "name": "no",
+              "description": "Attribute for c-compare."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-compare."
             },
             {
@@ -1910,6 +2038,14 @@
           "description": "Contour component `c-compass` (complete-widget). Elements: c-compass__empty, c-compass__error, c-compass__label, c-compass__label--e, c-compass__label--n, c-compass__label--s, c-compass__label--w, c-compass__loading, c-compass__needle, c-compass__needle--n, c-compass__needle--s. Parts: compass. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-compass."
+            },
+            {
+              "name": "empty",
+              "description": "Attribute for c-compass."
+            },
+            {
               "name": "error",
               "description": "Attribute for c-compass."
             },
@@ -1927,6 +2063,10 @@
             },
             {
               "name": "needle",
+              "description": "Attribute for c-compass."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-compass."
             },
             {
@@ -2025,6 +2165,10 @@
           "description": "Contour component `c-coordinate` (complete-widget). Elements: c-coordinate__copy, c-coordinate__empty, c-coordinate__error, c-coordinate__loading, c-coordinate__value. Parts: coordinate, value. Slots: value.",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-coordinate."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-coordinate."
             },
@@ -2046,6 +2190,10 @@
             },
             {
               "name": "locale",
+              "description": "Attribute for c-coordinate."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-coordinate."
             },
             {
@@ -2404,6 +2552,10 @@
               "description": "Attribute for c-date-picker."
             },
             {
+              "name": "required",
+              "description": "Attribute for c-date-picker."
+            },
+            {
               "name": "time",
               "description": "Boolean attribute for c-date-picker."
             },
@@ -2478,6 +2630,10 @@
           "description": "Contour component `c-delta` (complete-widget). Variants: c-delta--down, c-delta--flat, c-delta--up. Elements: c-delta__empty, c-delta__error, c-delta__loading. Parts: delta. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-delta."
+            },
+            {
               "name": "direction",
               "description": "Attribute for c-delta."
             },
@@ -2495,6 +2651,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-delta."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-delta."
             },
             {
@@ -2682,7 +2842,15 @@
           "description": "Contour component `c-docs-nav` (composition). Elements: c-docs-nav__badge, c-docs-nav__chevron, c-docs-nav__empty, c-docs-nav__error, c-docs-nav__group, c-docs-nav__group-title, c-docs-nav__link, c-docs-nav__link--nested, c-docs-nav__list, c-docs-nav__list--nested, c-docs-nav__loading. Parts: docs-nav. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-docs-nav."
+            },
+            {
               "name": "current",
+              "description": "Attribute for c-docs-nav."
+            },
+            {
+              "name": "empty",
               "description": "Attribute for c-docs-nav."
             },
             {
@@ -2699,6 +2867,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-docs-nav."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-docs-nav."
             },
             {
@@ -2776,6 +2948,10 @@
               "description": "Attribute for c-donut."
             },
             {
+              "name": "cache-key",
+              "description": "Attribute for c-donut."
+            },
+            {
               "name": "color",
               "description": "Attribute for c-donut."
             },
@@ -2801,6 +2977,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-donut."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-donut."
             },
             {
@@ -3129,6 +3309,10 @@
               "description": "Attribute for c-faq."
             },
             {
+              "name": "cache-key",
+              "description": "Attribute for c-faq."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-faq."
             },
@@ -3146,6 +3330,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-faq."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-faq."
             },
             {
@@ -3397,6 +3585,10 @@
           "description": "Contour component `c-filter-bar` (complete-widget). Elements: c-filter-bar__clear-all, c-filter-bar__divider, c-filter-bar__empty, c-filter-bar__input, c-filter-bar__label, c-filter-bar__mode, c-filter-bar__modes, c-filter-bar__scope, c-filter-bar__scope-btn. Parts: filter-bar. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-filter-bar."
+            },
+            {
               "name": "clearable",
               "description": "Attribute for c-filter-bar."
             },
@@ -3442,6 +3634,10 @@
             },
             {
               "name": "modes",
+              "description": "Attribute for c-filter-bar."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-filter-bar."
             },
             {
@@ -3532,6 +3728,10 @@
           "description": "Contour component `c-flow-map` (complete-widget). Elements: c-flow-map__empty, c-flow-map__error, c-flow-map__flow, c-flow-map__label, c-flow-map__loading, c-flow-map__node, c-flow-map__node--source, c-flow-map__node--target, c-flow-map__tooltip. Parts: flow-map. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-flow-map."
+            },
+            {
               "name": "edges",
               "description": "Attribute for c-flow-map."
             },
@@ -3557,6 +3757,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-flow-map."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-flow-map."
             },
             {
@@ -3671,6 +3875,10 @@
               "description": "Attribute for c-gauge."
             },
             {
+              "name": "cache-key",
+              "description": "Attribute for c-gauge."
+            },
+            {
               "name": "description",
               "description": "Attribute for c-gauge."
             },
@@ -3708,6 +3916,10 @@
             },
             {
               "name": "min",
+              "description": "Attribute for c-gauge."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-gauge."
             },
             {
@@ -3764,6 +3976,10 @@
           "description": "Contour component `c-geocoder` (complete-widget). Elements: c-geocoder__empty, c-geocoder__input, c-geocoder__list, c-geocoder__result.",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-geocoder."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-geocoder."
             },
@@ -3777,6 +3993,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-geocoder."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-geocoder."
             },
             {
@@ -3854,11 +4074,19 @@
               "description": "Attribute for c-heatmap."
             },
             {
+              "name": "cache-key",
+              "description": "Attribute for c-heatmap."
+            },
+            {
               "name": "cells",
               "description": "Attribute for c-heatmap."
             },
             {
               "name": "count",
+              "description": "Attribute for c-heatmap."
+            },
+            {
+              "name": "dir",
               "description": "Attribute for c-heatmap."
             },
             {
@@ -3879,6 +4107,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-heatmap."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-heatmap."
             },
             {
@@ -3919,6 +4151,10 @@
           "description": "Contour component `c-hexbin` (complete-widget). Elements: c-hexbin__cell, c-hexbin__empty, c-hexbin__error, c-hexbin__label, c-hexbin__loading, c-hexbin__tooltip. Parts: hexbin. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-hexbin."
+            },
+            {
               "name": "cells",
               "description": "Attribute for c-hexbin."
             },
@@ -3940,6 +4176,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-hexbin."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-hexbin."
             },
             {
@@ -4162,6 +4402,10 @@
           "description": "Contour component `c-instrument` (complete-widget). Elements: c-instrument__empty, c-instrument__error, c-instrument__item, c-instrument__loading, c-instrument__value. Parts: instrument. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-instrument."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-instrument."
             },
@@ -4175,6 +4419,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-instrument."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-instrument."
             },
             {
@@ -4215,6 +4463,10 @@
           "description": "Contour component `c-isochrone` (complete-widget). Elements: c-isochrone__center, c-isochrone__label, c-isochrone__ring, c-isochrone__ring--10min, c-isochrone__ring--15min, c-isochrone__ring--5min, c-isochrone__tooltip. Parts: isochrone. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-isochrone."
+            },
+            {
               "name": "center",
               "description": "Attribute for c-isochrone."
             },
@@ -4236,6 +4488,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-isochrone."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-isochrone."
             },
             {
@@ -4293,6 +4549,10 @@
           "description": "Contour component `c-kpi` (complete-widget). Elements: c-kpi__empty, c-kpi__error, c-kpi__foot, c-kpi__head, c-kpi__label, c-kpi__loading, c-kpi__note, c-kpi__sparkline-canvas, c-kpi__threshold-badge, c-kpi__unit, c-kpi__value. Parts: kpi, value, label, foot. Slots: value, label, delta, note.",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-kpi."
+            },
+            {
               "name": "delta",
               "description": "Attribute for c-kpi."
             },
@@ -4326,6 +4586,10 @@
             },
             {
               "name": "locale",
+              "description": "Attribute for c-kpi."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-kpi."
             },
             {
@@ -4394,6 +4658,10 @@
           "description": "Contour component `c-landing-features` (complete-widget). Elements: c-landing-features__empty, c-landing-features__error, c-landing-features__icon, c-landing-features__item, c-landing-features__loading, c-landing-features__text, c-landing-features__title. Parts: landing-features. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-landing-features."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-landing-features."
             },
@@ -4411,6 +4679,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-landing-features."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-landing-features."
             },
             {
@@ -4496,6 +4768,10 @@
               "description": "Attribute for c-layer-panel."
             },
             {
+              "name": "cache-key",
+              "description": "Attribute for c-layer-panel."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-layer-panel."
             },
@@ -4517,6 +4793,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-layer-panel."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-layer-panel."
             },
             {
@@ -4553,6 +4833,10 @@
           "description": "Contour component `c-layer-switch` (complete-widget). Elements: c-layer-switch__count, c-layer-switch__empty, c-layer-switch__error, c-layer-switch__item, c-layer-switch__loading, c-layer-switch__name, c-layer-switch__swatch, c-layer-switch__toggle. Parts: layer-switch. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-layer-switch."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-layer-switch."
             },
@@ -4570,6 +4854,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-layer-switch."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-layer-switch."
             },
             {
@@ -4622,6 +4910,10 @@
               "description": "Attribute for c-legend."
             },
             {
+              "name": "cache-key",
+              "description": "Attribute for c-legend."
+            },
+            {
               "name": "caption",
               "description": "Attribute for c-legend."
             },
@@ -4667,6 +4959,10 @@
             },
             {
               "name": "method",
+              "description": "Attribute for c-legend."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-legend."
             },
             {
@@ -4980,6 +5276,10 @@
           "description": "Contour component `c-measure` (complete-widget). Elements: c-measure__empty, c-measure__error, c-measure__label, c-measure__line, c-measure__loading, c-measure__point, c-measure__readout, c-measure__unit-select. Parts: measure. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-measure."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-measure."
             },
@@ -5001,6 +5301,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-measure."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-measure."
             },
             {
@@ -5045,6 +5349,10 @@
           "description": "Contour component `c-menu` (complete-widget). Elements: c-menu__empty, c-menu__error, c-menu__group, c-menu__group-label, c-menu__item, c-menu__item--danger, c-menu__label, c-menu__loading, c-menu__separator, c-menu__shortcut. Parts: menu. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-menu."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-menu."
             },
@@ -5062,6 +5370,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-menu."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-menu."
             },
             {
@@ -5098,6 +5410,10 @@
           "description": "Contour component `c-meter` (complete-widget). Variants: c-meter--accent, c-meter--data. Elements: c-meter__core, c-meter__empty, c-meter__error, c-meter__label, c-meter__loading, c-meter__value. Parts: meter, core, value, label. Slots: value, label.",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-meter."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-meter."
             },
@@ -5131,6 +5447,10 @@
             },
             {
               "name": "min",
+              "description": "Attribute for c-meter."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-meter."
             },
             {
@@ -5179,6 +5499,10 @@
           "description": "Contour component `c-metrics` (complete-widget). Elements: c-metrics__empty, c-metrics__item, c-metrics__label, c-metrics__value. Parts: metrics. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-metrics."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-metrics."
             },
@@ -5196,6 +5520,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-metrics."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-metrics."
             },
             {
@@ -5232,6 +5560,10 @@
           "description": "Contour component `c-minimap` (complete-widget). Elements: c-minimap__empty, c-minimap__error, c-minimap__label, c-minimap__loading, c-minimap__viewport. Parts: minimap. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-minimap."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-minimap."
             },
@@ -5249,6 +5581,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-minimap."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-minimap."
             },
             {
@@ -5380,6 +5716,10 @@
           "description": "Contour component `c-pagination` (complete-widget). Elements: c-pagination__ellipsis, c-pagination__empty, c-pagination__error, c-pagination__link, c-pagination__loading, c-pagination__next, c-pagination__prev. Parts: pagination. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-pagination."
+            },
+            {
               "name": "current",
               "description": "Attribute for c-pagination."
             },
@@ -5397,6 +5737,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-pagination."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-pagination."
             },
             {
@@ -5528,6 +5872,10 @@
               "description": "Attribute for c-pivot."
             },
             {
+              "name": "cache-key",
+              "description": "Attribute for c-pivot."
+            },
+            {
               "name": "columns",
               "description": "Attribute for c-pivot."
             },
@@ -5553,6 +5901,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-pivot."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-pivot."
             },
             {
@@ -5608,6 +5960,10 @@
           "name": "contour-popover",
           "description": "Contour component `c-popover` (complete-widget). Elements: c-popover__body, c-popover__content, c-popover__title.",
           "attributes": [
+            {
+              "name": "anchor",
+              "description": "Attribute for c-popover."
+            },
             {
               "name": "content",
               "description": "Attribute for c-popover."
@@ -5891,6 +6247,14 @@
           "description": "Contour component `c-radio-list` (complete-widget). Elements: c-radio-list__empty, c-radio-list__error, c-radio-list__loading. Parts: radio-list. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-radio-list."
+            },
+            {
+              "name": "dir",
+              "description": "Attribute for c-radio-list."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-radio-list."
             },
@@ -5912,6 +6276,10 @@
             },
             {
               "name": "name",
+              "description": "Attribute for c-radio-list."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-radio-list."
             },
             {
@@ -6063,6 +6431,10 @@
           "description": "Contour component `c-readout` (complete-widget). Elements: c-readout__empty, c-readout__error, c-readout__key, c-readout__loading, c-readout__order, c-readout__row, c-readout__value, c-readout__value--accent, c-readout__value--coord, c-readout__value--primary. Parts: readout. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-readout."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-readout."
             },
@@ -6084,6 +6456,10 @@
             },
             {
               "name": "locale",
+              "description": "Attribute for c-readout."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-readout."
             },
             {
@@ -6328,6 +6704,10 @@
           "description": "Contour component `c-scale-bar` (complete-widget). Elements: c-scale-bar__empty, c-scale-bar__error, c-scale-bar__label, c-scale-bar__line, c-scale-bar__loading, c-scale-bar__tick. Parts: scale-bar. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-scale-bar."
+            },
+            {
               "name": "distance",
               "description": "Attribute for c-scale-bar."
             },
@@ -6353,6 +6733,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-scale-bar."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-scale-bar."
             },
             {
@@ -8794,6 +9178,10 @@
           "description": "Contour component `c-showcase` (complete-widget). Variants: c-showcase--reverse. Elements: c-showcase__caption, c-showcase__empty, c-showcase__error, c-showcase__list, c-showcase__loading, c-showcase__media, c-showcase__text, c-showcase__title. Parts: showcase. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-showcase."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-showcase."
             },
@@ -8819,6 +9207,10 @@
             },
             {
               "name": "media",
+              "description": "Attribute for c-showcase."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-showcase."
             },
             {
@@ -9005,6 +9397,10 @@
           "description": "Contour component `c-sparkline` (complete-widget). Elements: c-sparkline__area, c-sparkline__dot, c-sparkline__line, c-sparkline__tooltip. Parts: sparkline. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-sparkline."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-sparkline."
             },
@@ -9018,6 +9414,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-sparkline."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-sparkline."
             },
             {
@@ -9066,11 +9466,19 @@
               "description": "Attribute for c-spatial-filter."
             },
             {
+              "name": "cache-key",
+              "description": "Attribute for c-spatial-filter."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-spatial-filter."
             },
             {
               "name": "error",
+              "description": "Attribute for c-spatial-filter."
+            },
+            {
+              "name": "lazy",
               "description": "Attribute for c-spatial-filter."
             },
             {
@@ -9086,11 +9494,31 @@
               "description": "Attribute for c-spatial-filter."
             },
             {
+              "name": "no-cache",
+              "description": "Attribute for c-spatial-filter."
+            },
+            {
               "name": "operator",
               "description": "Attribute for c-spatial-filter."
             },
             {
+              "name": "refresh",
+              "description": "Attribute for c-spatial-filter."
+            },
+            {
               "name": "retry",
+              "description": "Attribute for c-spatial-filter."
+            },
+            {
+              "name": "skeleton",
+              "description": "Attribute for c-spatial-filter."
+            },
+            {
+              "name": "src",
+              "description": "Attribute for c-spatial-filter."
+            },
+            {
+              "name": "timeout",
               "description": "Attribute for c-spatial-filter."
             }
           ],
@@ -9207,6 +9635,10 @@
           "description": "Contour component `c-stacked-bar` (complete-widget). Elements: c-stacked-bar__segment. Parts: bar. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-stacked-bar."
+            },
+            {
               "name": "colors",
               "description": "Attribute for c-stacked-bar."
             },
@@ -9224,6 +9656,14 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-stacked-bar."
+            },
+            {
+              "name": "max",
+              "description": "Attribute for c-stacked-bar."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-stacked-bar."
             },
             {
@@ -9272,6 +9712,10 @@
           "description": "Contour component `c-stat` (complete-widget). Elements: c-stat__delta, c-stat__empty, c-stat__error, c-stat__label, c-stat__loading, c-stat__unit, c-stat__value. Parts: stat, value, label, delta. Slots: value, label, delta.",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-stat."
+            },
+            {
               "name": "delta",
               "description": "Attribute for c-stat."
             },
@@ -9301,6 +9745,10 @@
             },
             {
               "name": "locale",
+              "description": "Attribute for c-stat."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-stat."
             },
             {
@@ -9387,6 +9835,10 @@
           "description": "Contour component `c-steps` (complete-widget). Elements: c-steps__body, c-steps__empty, c-steps__error, c-steps__item, c-steps__list, c-steps__loading, c-steps__title. Parts: steps. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-steps."
+            },
+            {
               "name": "current",
               "description": "Attribute for c-steps."
             },
@@ -9408,6 +9860,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-steps."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-steps."
             },
             {
@@ -9456,6 +9912,10 @@
               "description": "Attribute for c-streaming-chart."
             },
             {
+              "name": "cache-key",
+              "description": "Attribute for c-streaming-chart."
+            },
+            {
               "name": "dot",
               "description": "Attribute for c-streaming-chart."
             },
@@ -9481,6 +9941,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-streaming-chart."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-streaming-chart."
             },
             {
@@ -9603,6 +10067,10 @@
           "description": "Contour component `c-survey` (complete-widget). Elements: c-survey__empty, c-survey__error, c-survey__loading, c-survey__sep, c-survey__value. Parts: survey. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-survey."
+            },
+            {
               "name": "date",
               "description": "Attribute for c-survey."
             },
@@ -9624,6 +10092,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-survey."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-survey."
             },
             {
@@ -9722,6 +10194,10 @@
           "description": "Contour component `c-table` (complete-widget). Variants: c-table--compact, c-table--dense, c-table--virtual. Elements: c-table__actions, c-table__filter-input, c-table__pagination, c-table__pinned, c-table__row-select, c-table__select, c-table__select-all, c-table__sort. Parts: wrap, table. Slots: head, (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-table."
+            },
+            {
               "name": "columns",
               "description": "Attribute for c-table."
             },
@@ -9734,7 +10210,15 @@
               "description": "Attribute for c-table."
             },
             {
+              "name": "lazy",
+              "description": "Attribute for c-table."
+            },
+            {
               "name": "loading",
+              "description": "Attribute for c-table."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-table."
             },
             {
@@ -9747,6 +10231,10 @@
             },
             {
               "name": "persist",
+              "description": "Attribute for c-table."
+            },
+            {
+              "name": "refresh",
               "description": "Attribute for c-table."
             },
             {
@@ -9771,6 +10259,14 @@
             },
             {
               "name": "sort-dir",
+              "description": "Attribute for c-table."
+            },
+            {
+              "name": "src",
+              "description": "Attribute for c-table."
+            },
+            {
+              "name": "timeout",
               "description": "Attribute for c-table."
             },
             {
@@ -9811,6 +10307,10 @@
               "description": "Attribute for c-tabs."
             },
             {
+              "name": "cache-key",
+              "description": "Attribute for c-tabs."
+            },
+            {
               "name": "closable",
               "description": "Boolean attribute for c-tabs."
             },
@@ -9832,6 +10332,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-tabs."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-tabs."
             },
             {
@@ -10041,6 +10545,10 @@
           "description": "Contour component `c-threshold` (complete-widget). Elements: c-threshold__empty, c-threshold__error, c-threshold__fill, c-threshold__loading, c-threshold__target. Parts: threshold, value, target.",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-threshold."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-threshold."
             },
@@ -10058,6 +10566,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-threshold."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-threshold."
             },
             {
@@ -10184,6 +10696,10 @@
               "description": "Attribute for c-time-series."
             },
             {
+              "name": "cache-key",
+              "description": "Attribute for c-time-series."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-time-series."
             },
@@ -10197,6 +10713,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-time-series."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-time-series."
             },
             {
@@ -10330,6 +10850,10 @@
           "description": "Contour component `c-timeline` (complete-widget). Elements: c-timeline__item, c-timeline__list, c-timeline__text, c-timeline__time, c-timeline__title. Parts: timeline. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-timeline."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-timeline."
             },
@@ -10347,6 +10871,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-timeline."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-timeline."
             },
             {
@@ -10424,6 +10952,14 @@
           "description": "Contour component `c-toc` (complete-widget). Elements: c-toc__empty, c-toc__error, c-toc__link, c-toc__link--sub, c-toc__list, c-toc__loading, c-toc__title. Parts: toc, title, list. Slots: title, (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-toc."
+            },
+            {
+              "name": "empty",
+              "description": "Attribute for c-toc."
+            },
+            {
               "name": "error",
               "description": "Attribute for c-toc."
             },
@@ -10437,6 +10973,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-toc."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-toc."
             },
             {
@@ -10564,6 +11104,10 @@
           "description": "Contour component `c-tree` (complete-widget). Elements: c-tree__children, c-tree__empty, c-tree__indent, c-tree__leaf, c-tree__node, c-tree__row, c-tree__select, c-tree__spacer, c-tree__spacer--bottom, c-tree__spacer--top, c-tree__toggle. Parts: tree. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-tree."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-tree."
             },
@@ -10585,6 +11129,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-tree."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-tree."
             },
             {
@@ -10749,6 +11297,10 @@
           "description": "Contour component `c-widget-state` (scaffold). Elements: c-widget-state__empty, c-widget-state__error, c-widget-state__label, c-widget-state__loading. Parts: widget-state. Slots: (default).",
           "attributes": [
             {
+              "name": "cache-key",
+              "description": "Attribute for c-widget-state."
+            },
+            {
               "name": "empty",
               "description": "Attribute for c-widget-state."
             },
@@ -10762,6 +11314,10 @@
             },
             {
               "name": "loading",
+              "description": "Attribute for c-widget-state."
+            },
+            {
+              "name": "no-cache",
               "description": "Attribute for c-widget-state."
             },
             {
