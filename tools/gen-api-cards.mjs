@@ -45,14 +45,16 @@ const block = `${marker}\n          <div class="c-panel">\n            <div clas
 const indexPath = join(ROOT, "index.html");
 const html = readFileSync(indexPath, "utf-8");
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-// Replace the whole region — the blank line before the block, the block itself
-// and the blank line after it — with one canonical layout. Stripping only
-// marker..endMarker while inserting "\n\n" grew the file by two blank lines on
-// every run, so a regenerated guide could never be a fixed point.
+// Replace the whole region with the committed canonical layout: a blank line
+// before the marker, a single newline after the end marker. The regex eats any
+// run of newlines around the markers, so this is idempotent. The old "\n\n" on
+// both sides left a trailing blank line the committed guide does not have:
+// check-guide-fresh compares canonically and hid it, but check-storybook-stale
+// re-hashes raw bytes and drifted on every run (R27-16).
 const re = new RegExp("\\n*" + esc(marker) + "[\\s\\S]*?" + esc(endMarker) + "\\n*");
 let out;
 if (re.test(html)) {
-  out = html.replace(re, `\n\n${block}\n\n`);
+  out = html.replace(re, `\n\n${block}\n`);
 } else {
   // No block yet: insert before the "Reactivity, counted" panel.
   const anchor = '          <div class="c-panel" data-wc-demo>';

@@ -3694,7 +3694,7 @@ try {
         rows()[0].focus();
         rows()[0].dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
         await wait(20);
-        r.enter = { read: rows()[0].classList.contains("is-read"), readEv, selEv, badge: badge(), selected: rows()[0].getAttribute("aria-selected") };
+        r.enter = { read: rows()[0].classList.contains("is-read"), readEv, selEv, badge: badge(), current: rows()[0].getAttribute("aria-current") };
         rows()[1].querySelector(".c-notification-center__archive").click();
         await wait(20);
         r.archive = { rows: rows().length, ev: removeEv };
@@ -3741,7 +3741,9 @@ try {
     eq("tour persisted", out.tour?.persisted, { open: false, hidden: true });
     // notification-center
     eq("badge seed", out.notif?.seedBadge, "5");
-    eq("Enter activates", out.notif?.enter, { read: true, readEv: { label: "N1" }, selEv: { label: "N1" }, badge: null, selected: "true" });
+    // R24-113: rows are role=listitem, so activation marks aria-current, not
+    // aria-selected (which is invalid on a listitem). Assert what ships.
+    eq("Enter activates", out.notif?.enter, { read: true, readEv: { label: "N1" }, selEv: { label: "N1" }, badge: null, current: "true" });
     eq("archive", out.notif?.archive, { rows: 1, ev: { label: "N2" } });
     eq("dismiss", out.notif?.dismiss, { rows: 0, ev: { label: "N1" } });
     if (out.notif?.errorState !== true) bad.push("malformed items rendered no role=alert error state");
