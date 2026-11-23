@@ -2727,7 +2727,7 @@
       "name": "contour-diff",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-diff` (complete-widget). Elements: c-diff__line, c-diff__line--add, c-diff__line--del, c-diff__sign. Parts: diff, before, after. Slots: before, after."
+        "value": "Contour component `c-diff` (complete-widget). Elements: c-diff__line, c-diff__line--add, c-diff__line--del, c-diff__num, c-diff__sign. Parts: diff, before, after. Slots: before, after."
       },
       "attributes": [
         {

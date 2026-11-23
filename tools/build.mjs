@@ -198,7 +198,12 @@ const wcFragNames = [
 ];
 // Assert the fragment list matches the directory (BY2-I7): a new fragment
 // landing in src/js/wc/ must not miss every surface bundle silently.
-const _wcDir = readdirSync(join(root, "src/js/wc")).filter((f) => f.endsWith(".mjs") && f !== "index.mjs").sort();
+// Two files are deliberately not consumer fragments: index.mjs is the all-in
+// entry, and hydrate.mjs is the guide's lazy-hydration hook (R26-92). core.mjs
+// is concatenated into every bundle, so machinery that only a long document
+// needs lives in its own module and costs consumers nothing.
+const WC_NON_FRAGMENTS = new Set(["index.mjs", "hydrate.mjs"]);
+const _wcDir = readdirSync(join(root, "src/js/wc")).filter((f) => f.endsWith(".mjs") && !WC_NON_FRAGMENTS.has(f)).sort();
 const _wcListed = [...wcFragNames].sort();
 if (JSON.stringify(_wcDir) !== JSON.stringify(_wcListed)) {
   console.error("build: wcFragNames out of sync with src/js/wc/:");

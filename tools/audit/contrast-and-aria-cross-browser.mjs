@@ -204,6 +204,10 @@ async function runAudit(browserName, launcher, viewport, launchArgs, origin) {
   page.on("pageerror", (e) => errors.push(String(e)));
   try {
     await page.goto(origin + "/index.html", { waitUntil: "load" });
+    // The guide defers element definitions until a section nears the viewport
+    // (R26-92). This gate measures the whole document, so force hydration first;
+    // guide-hydration.mjs owns the deferral contract itself.
+    await page.evaluate(() => window.ContourHydrate?.all?.()).catch(() => {});
     // The web components upgrade asynchronously; wait for the registry to
     // publish so the measured page is the page a consumer gets.
     await page.waitForFunction(() => window.ContourElements && window.ContourElements.length > 0, null, { timeout: 15000 }).catch(() => {});

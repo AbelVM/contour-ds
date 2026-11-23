@@ -535,6 +535,18 @@
     font-size: 0.8125rem;
     line-height: 1.7;
 
+    /* The diff's two line-number gutters. contour-diff generates .c-diff__num
+       (content.mjs) and no sheet defined it, so the numbers rendered as ordinary
+       text and wc-contract refused the unstyled scaffolding. Same treatment as
+       the numbered code block's ruler: not selectable, tabular, right-aligned. */
+    .c-diff__num {
+      user-select: none;
+      text-align: end;
+      color: var(--color-text-subtle);
+      font-variant-numeric: tabular-nums;
+      padding-inline-end: calc(0.6rem * var(--density, 1));
+    }
+
     .c-diff__line {
       display: grid;
       grid-template-columns: 2.5rem 2.5rem minmax(0, 1fr);

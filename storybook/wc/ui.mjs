@@ -2471,6 +2471,10 @@ class ContourRating extends ContourBase {
         star.type = "button";
         star.setAttribute("role", "radio");
         star.setAttribute("aria-checked", String(i === value));
+        // A radio with no name is an unnamed control: the swatch is aria-hidden,
+        // so without this the star announces nothing. The cross-browser
+        // contrast-and-aria gate counts nameless buttons.
+        star.setAttribute("aria-label", i + (i === 1 ? " star" : " stars"));
         star.setAttribute("tabindex", String(i === stop ? 0 : -1));
         star.innerHTML = '<span class="c-rating__swatch' + (i <= value ? ' c-rating__swatch--filled' : '') + '" aria-hidden="true"></span>';
         if (color && i <= value) {

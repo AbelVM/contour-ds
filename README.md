@@ -555,7 +555,7 @@ Optional bridges into other toolchains. None are required to use the system.
 
 ## Performance
 
-The guide itself loads every component and 4 external scripts (highlight.js from a CDN, `ds.js`, `wc/index.mjs`, `guide.js`); its Lighthouse score is not the system's score.
+The guide itself loads every component and 5 external scripts (highlight.js from a CDN, `ds.js`, `wc/hydrate.mjs`, `wc/index.mjs`, `guide.js`); its Lighthouse score is not the system's score.
 
 ## Browser support
 

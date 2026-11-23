@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-hydrate="lazy">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -499,8 +499,10 @@
       </aside>
 
       <main id="main">
-        <!-- ===================== 00 · HERO ===================== -->
+                        <!-- ===================== 00 · HERO ===================== -->
         <section class="ds-hero chart-paper" id="overview">
+
+
           <div class="ds-hero__grid">
             <div>
               <span class="label">Design system for spatial interfaces</span>
@@ -572,19 +574,20 @@
               </div>
             </div>
           </div>
-        </section>
+                        </section>
 
         <!-- ===================== 01 · PRINCIPLES ===================== -->
         <section class="section" id="principles">
           <div class="c-section-head">
-            <div class="c-icon-badge"><svg aria-hidden="true"><use href="#i-crosshair" /></svg></div>
+            <div class="c-icon-badge">
+              <svg aria-hidden="true"><use href="#i-crosshair" /></svg>
+            </div>
             <div>
               <span class="label">Foundations · 01</span>
               <h2 class="c-section-head__title">Principles</h2>
               <p class="c-section-head__desc">Six rules that break every tie.
                 When a decision is not obvious, these decide it. They are ordered by how often they
-                come up.
-              </p>
+                come up.</p>
             </div>
           </div>
 
@@ -766,7 +769,7 @@ means obvious.
             <a class="c-btn c-btn--sm" href="#install">Install</a>
             <a class="c-btn c-btn--ghost c-btn--sm" href="templates/dashboard.html">Dashboard template</a>
           </div>
-        </section>
+                        </section>
 
         <div class="ridgeline" aria-hidden="true">
           <svg viewbox="0 0 1200 56" preserveaspectratio="none" aria-hidden="true">
@@ -775,7 +778,7 @@ means obvious.
           </svg>
         </div>
 
-        <!-- ===================== 02 · COLOUR ===================== -->
+                        <!-- ===================== 02 · COLOUR ===================== -->
         <section class="section section--sunken" id="colour">
           <div class="c-section-head">
             <div class="c-icon-badge c-icon-badge--data">
@@ -787,8 +790,7 @@ means obvious.
               <p class="c-section-head__desc">Colour, in five families and a neutral ramp.
                 Every value is defined in OKLCH so lightness steps read evenly. Neutrals are tinted
                 toward the brand hue — never pure grey. Themes are semantic: swap the semantic
-                layer and the primitives stay put.
-              </p>
+                layer and the primitives stay put.</p>
             </div>
           </div>
 
@@ -1257,7 +1259,7 @@ means obvious.
                         <pre class="ds-code__pre"><code id="ds-code-13">&lt;span class="c-swatch" style="background: var(--color-primary)"&gt;&lt;/span&gt;</code></pre>
                       </div>
                     </details></div></div>
-</section>
+                </section>
 
         <!-- ===================== 03 · TYPOGRAPHY ===================== -->
         <section class="section" id="type">
@@ -1271,8 +1273,7 @@ means obvious.
               <p class="c-section-head__desc">Two families, one superfamily.
                 IBM Plex Sans Condensed sets the display voice; IBM Plex Sans carries body copy;
                 IBM Plex Mono is reserved for anything the machine produced. Contrast comes from
-                proportion, not from mixing unrelated typefaces.
-              </p>
+                proportion, not from mixing unrelated typefaces.</p>
             </div>
           </div>
 
@@ -1466,7 +1467,7 @@ means obvious.
 
 
           </div>
-        </section>
+                        </section>
 
         <!-- ===================== 04 · SPACE & SHAPE ===================== -->
         <section class="section section--sunken" id="space">
@@ -1479,11 +1480,8 @@ means obvious.
               <h2 class="c-section-head__title">Space &amp; shape</h2>
               <p class="c-section-head__desc">A 4px base, and shapes that stay soft.
                 Spacing is a scale, not a decision. Components inherit the rhythm so a card in a
-                sidebar and a card on a landing page breathe at the same rate.
-              </p>
-              <p class="c-section-head__desc">
-                The same blocks as <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> live in §22.
-              </p>
+                sidebar and a card on a landing page breathe at the same rate.</p>
+              <p class="c-section-head__desc">The same blocks as <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> live in §22.</p>
             </div>
           </div>
 
@@ -1745,18 +1743,7 @@ means obvious.
 
 
           </div>
-        </section>
-
-
-
-
-
-
-
-
-
-
-
+                        </section>
 
         <!-- ===================== 05 · MOTION ===================== -->
         <section class="section" id="motion">
@@ -1770,11 +1757,8 @@ means obvious.
               <p class="c-section-head__desc">Motion that decelerates, never bounces.
                 Exponential easing for entrances, tight linear curves for continuous motion, and a
                 hard stop for anything the user did not ask for. Every animation respects
-                <code class="c-kbd">prefers-reduced-motion</code>.
-              </p>
-              <p class="c-section-head__desc">
-                Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.
-              </p>
+                <code class="c-kbd">prefers-reduced-motion</code>.</p>
+              <p class="c-section-head__desc">Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.</p>
             </div>
           </div>
 
@@ -2032,7 +2016,7 @@ means obvious.
           </div>
 
 
-        </section>
+                        </section>
 
         <!-- ===================== 06 · ACTIONS ===================== -->
         <section class="section section--sunken" id="actions">
@@ -2043,13 +2027,9 @@ means obvious.
             <div>
               <span class="label">Components · 06</span>
               <h2 class="c-section-head__title">Actions</h2>
-              <p class="c-section-head__desc">
-                One primary action per view. Everything else is secondary, outline, ghost, accent or danger — or a plain link.
-                Buttons are pills because a rounded target reads as a target on a map.
-              </p>
-              <p class="c-section-head__desc">
-                The same blocks as <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> live in §22.
-              </p>
+              <p class="c-section-head__desc">One primary action per view. Everything else is secondary, outline, ghost, accent or danger — or a plain link.
+                Buttons are pills because a rounded target reads as a target on a map.</p>
+              <p class="c-section-head__desc">The same blocks as <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> live in §22.</p>
             </div>
           </div>
 
@@ -2376,32 +2356,28 @@ means obvious.
 
 
           </div>
-        </section>
+                        </section>
 
         <!-- ===================== 07 · FORMS ===================== -->
         <section class="section" id="forms">
-        <div class="c-section-head">
-      <div class="c-icon-badge c-icon-badge--data">
-        <svg aria-hidden="true">
+          <div class="c-section-head">
+            <div class="c-icon-badge c-icon-badge--data">
+              <svg aria-hidden="true">
           <use href="#i-sliders" />
         </svg>
-      </div>
-      <div>
-        <span class="label">Components · 07</span>
-        <h2 class="c-section-head__title">Forms</h2>
-        <p class="c-section-head__desc">
-          Controls sized for the hand and the keyboard. Every input has a visible label, a visible focus state and room for an error message that explains, not scolds. A select keeps its native option list: the platform draws that, so it follows the operating system's theme rather than the page's.
-        </p>
-        <p class="c-section-head__desc">
-          Equivalent
+            </div>
+            <div>
+              <span class="label">Components · 07</span>
+              <h2 class="c-section-head__title">Forms</h2>
+              <p class="c-section-head__desc">Controls sized for the hand and the keyboard. Every input has a visible label, a visible focus state and room for an error message that explains, not scolds. A select keeps its native option list: the platform draws that, so it follows the operating system's theme rather than the page's.</p>
+              <p class="c-section-head__desc">Equivalent
           <a href="#webcomponents">
             <code class="c-kbd">contour-*</code>
             elements
           </a>
-          are catalogued in §22.
-        </p>
-      </div>
-    </div>
+          are catalogued in §22.</p>
+            </div>
+          </div>
 
           <div class="c-section-head c-section-head--sub">
             <div class="c-icon-badge c-icon-badge--data">
@@ -3054,11 +3030,11 @@ means obvious.
             </div>
 
         <div class="ds-example" data-generated="wrap"><div class="c-rating" role="radiogroup" aria-label="Route quality" data-snippet>
-          <button class="c-rating__star" type="button" role="radio" aria-checked="false" tabindex="-1"><span class="c-rating__swatch c-rating__swatch--filled" aria-hidden="true"></span></button>
-          <button class="c-rating__star" type="button" role="radio" aria-checked="false" tabindex="-1"><span class="c-rating__swatch c-rating__swatch--filled" aria-hidden="true"></span></button>
-          <button class="c-rating__star" type="button" role="radio" aria-checked="true" tabindex="0"><span class="c-rating__swatch c-rating__swatch--filled" aria-hidden="true"></span></button>
-          <button class="c-rating__star" type="button" role="radio" aria-checked="false" tabindex="-1"><span class="c-rating__swatch" aria-hidden="true"></span></button>
-          <button class="c-rating__star" type="button" role="radio" aria-checked="false" tabindex="-1"><span class="c-rating__swatch" aria-hidden="true"></span></button>
+          <button class="c-rating__star" type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="1 star"><span class="c-rating__swatch c-rating__swatch--filled" aria-hidden="true"></span></button>
+          <button class="c-rating__star" type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="2 stars"><span class="c-rating__swatch c-rating__swatch--filled" aria-hidden="true"></span></button>
+          <button class="c-rating__star" type="button" role="radio" aria-checked="true" tabindex="0" aria-label="3 stars"><span class="c-rating__swatch c-rating__swatch--filled" aria-hidden="true"></span></button>
+          <button class="c-rating__star" type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="4 stars"><span class="c-rating__swatch" aria-hidden="true"></span></button>
+          <button class="c-rating__star" type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="5 stars"><span class="c-rating__swatch" aria-hidden="true"></span></button>
         </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
@@ -3072,19 +3048,19 @@ means obvious.
                       </summary>
                       <div class="ds-code__body">
                         <pre class="ds-code__pre"><code id="ds-code-47">&lt;div class="c-rating" role="radiogroup" aria-label="Route quality"&gt;
-  &lt;button class="c-rating__star" type="button" role="radio" aria-checked="false" tabindex="-1"&gt;
+  &lt;button class="c-rating__star" type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="1 star"&gt;
     &lt;span class="c-rating__swatch c-rating__swatch--filled" aria-hidden="true"&gt;&lt;/span&gt;
   &lt;/button&gt;
-  &lt;button class="c-rating__star" type="button" role="radio" aria-checked="false" tabindex="-1"&gt;
+  &lt;button class="c-rating__star" type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="2 stars"&gt;
     &lt;span class="c-rating__swatch c-rating__swatch--filled" aria-hidden="true"&gt;&lt;/span&gt;
   &lt;/button&gt;
-  &lt;button class="c-rating__star" type="button" role="radio" aria-checked="true" tabindex="0"&gt;
+  &lt;button class="c-rating__star" type="button" role="radio" aria-checked="true" tabindex="0" aria-label="3 stars"&gt;
     &lt;span class="c-rating__swatch c-rating__swatch--filled" aria-hidden="true"&gt;&lt;/span&gt;
   &lt;/button&gt;
-  &lt;button class="c-rating__star" type="button" role="radio" aria-checked="false" tabindex="-1"&gt;
+  &lt;button class="c-rating__star" type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="4 stars"&gt;
     &lt;span class="c-rating__swatch" aria-hidden="true"&gt;&lt;/span&gt;
   &lt;/button&gt;
-  &lt;button class="c-rating__star" type="button" role="radio" aria-checked="false" tabindex="-1"&gt;
+  &lt;button class="c-rating__star" type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="5 stars"&gt;
     &lt;span class="c-rating__swatch" aria-hidden="true"&gt;&lt;/span&gt;
   &lt;/button&gt;
 &lt;/div&gt;</code></pre>
@@ -3567,7 +3543,8 @@ means obvious.
 
 
           </div>
-        </section>
+                        </section>
+
         <!-- ===================== 08 · STATUS & LABELS ===================== -->
         <section class="section section--sunken" id="status">
           <div class="c-section-head">
@@ -3577,13 +3554,9 @@ means obvious.
             <div>
               <span class="label">Components · 08</span>
               <h2 class="c-section-head__title">Status &amp; labels</h2>
-              <p class="c-section-head__desc">
-                Badges carry a category. Chips carry a value. Pills carry a state. The waypoint dot
-                carries presence. Four jobs, four shapes — never interchangeable.
-              </p>
-              <p class="c-section-head__desc">
-                Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.
-              </p>
+              <p class="c-section-head__desc">Badges carry a category. Chips carry a value. Pills carry a state. The waypoint dot
+                carries presence. Four jobs, four shapes — never interchangeable.</p>
+              <p class="c-section-head__desc">Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.</p>
             </div>
           </div>
 
@@ -3972,7 +3945,7 @@ means obvious.
                     </details></div>
           </div>
 
-        </section>
+                        </section>
 
         <!-- ===================== 09 · SURFACES ===================== -->
         <section class="section" id="surfaces">
@@ -3983,13 +3956,9 @@ means obvious.
             <div>
               <span class="label">Components · 09</span>
               <h2 class="c-section-head__title">Surfaces</h2>
-              <p class="c-section-head__desc">
-                Cards are for things that stand alone — a result, a feature, a next step. Information that only
-                belongs to its group does not get a container — it gets space and a rule.
-              </p>
-              <p class="c-section-head__desc">
-                Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.
-              </p>
+              <p class="c-section-head__desc">Cards are for things that stand alone — a result, a feature, a next step. Information that only
+                belongs to its group does not get a container — it gets space and a rule.</p>
+              <p class="c-section-head__desc">Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.</p>
             </div>
           </div>
 
@@ -4342,7 +4311,8 @@ means obvious.
 
 
           </div>
-        </section>
+                        </section>
+
         <!-- ===================== 10 · NAVIGATION ===================== -->
         <section class="section section--sunken" id="navigation">
           <div class="c-section-head">
@@ -4352,12 +4322,8 @@ means obvious.
             <div>
               <span class="label">Components · 10</span>
               <h2 class="c-section-head__title">Navigation</h2>
-              <p class="c-section-head__desc">
-                Headers, menus, trees, tabs, segmented controls, toolbars, breadcrumbs, pagination and disclosures — the controls that move a reader between views. Each announces its state to assistive technology.
-              </p>
-              <p class="c-section-head__desc">
-                Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.
-              </p>
+              <p class="c-section-head__desc">Headers, menus, trees, tabs, segmented controls, toolbars, breadcrumbs, pagination and disclosures — the controls that move a reader between views. Each announces its state to assistive technology.</p>
+              <p class="c-section-head__desc">Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.</p>
             </div>
           </div>
 
@@ -5180,7 +5146,7 @@ means obvious.
 
 
           </div>
-        </section>
+                        </section>
 
         <!-- ===================== 11 · FEEDBACK ===================== -->
         <section class="section" id="feedback">
@@ -5191,13 +5157,9 @@ means obvious.
             <div>
               <span class="label">Components · 11</span>
               <h2 class="c-section-head__title">Feedback</h2>
-              <p class="c-section-head__desc">
-                Every state the interface can be in has a component: empty, loading, error, done.
-                Each one teaches rather than decorates.
-              </p>
-              <p class="c-section-head__desc">
-                Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.
-              </p>
+              <p class="c-section-head__desc">Every state the interface can be in has a component: empty, loading, error, done.
+                Each one teaches rather than decorates.</p>
+              <p class="c-section-head__desc">Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.</p>
             </div>
           </div>
 
@@ -5827,7 +5789,8 @@ means obvious.
 
 
           </div>
-        </section>
+                        </section>
+
         <!-- ===================== 12 · OVERLAYS ===================== -->
         <section class="section section--sunken" id="overlays">
           <div class="c-section-head">
@@ -5837,12 +5800,8 @@ means obvious.
             <div>
               <span class="label">Components · 12</span>
               <h2 class="c-section-head__title">Overlays</h2>
-              <p class="c-section-head__desc">
-                Dialogs for decisions that need focus, sheets and drawers for drill-down, popovers and tooltips for interest, a command shell for the whole system, and the live region that announces toasts.
-              </p>
-              <p class="c-section-head__desc">
-                Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.
-              </p>
+              <p class="c-section-head__desc">Dialogs for decisions that need focus, sheets and drawers for drill-down, popovers and tooltips for interest, a command shell for the whole system, and the live region that announces toasts.</p>
+              <p class="c-section-head__desc">Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.</p>
             </div>
           </div>
 
@@ -6683,25 +6642,21 @@ means obvious.
 
 
           </div>
-        </section>
+                        </section>
 
         <!-- ===================== 13 · DATA ===================== -->
         <section class="section" id="data">
-<div class="c-section-head">
+          <div class="c-section-head">
             <div class="c-icon-badge c-icon-badge--data">
               <svg aria-hidden="true"><use href="#i-gauge" /></svg>
             </div>
             <div>
               <span class="label">Components · 13</span>
               <h2 class="c-section-head__title">Data display</h2>
-              <p class="c-section-head__desc">
-                Numbers are set in mono with tabular figures so columns align. Readouts use dotted
+              <p class="c-section-head__desc">Numbers are set in mono with tabular figures so columns align. Readouts use dotted
                 rules instead of boxes, which keeps dense data calm — and no two series are ever
-                separated by hue alone.
-              </p>
-              <p class="c-section-head__desc">
-                Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.
-              </p>
+                separated by hue alone.</p>
+              <p class="c-section-head__desc">Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.</p>
             </div>
           </div>
 
@@ -8959,25 +8914,21 @@ means obvious.
 
 
           </div>
-        </section>
+                        </section>
 
-                <!-- ===================== 14 · FIELD ===================== -->
+        <!-- ===================== 14 · FIELD ===================== -->
         <section class="section section--sunken" id="field">
-<div class="c-section-head">
+          <div class="c-section-head">
             <div class="c-icon-badge c-icon-badge--accent">
               <svg aria-hidden="true"><use href="#i-pin" /></svg>
             </div>
             <div>
               <span class="label">Components · 14</span>
               <h2 class="c-section-head__title">Field</h2>
-              <p class="c-section-head__desc">
-                The cartographic half of the system, rendered. These are the parts a routing or
+              <p class="c-section-head__desc">The cartographic half of the system, rendered. These are the parts a routing or
                 survey surface is built from — a mark is not a target, a number carries its
-                provenance, and a map slot themes an engine the system does not ship.
-              </p>
-              <p class="c-section-head__desc">
-                The same blocks as <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> live in §22.
-              </p>
+                provenance, and a map slot themes an engine the system does not ship.</p>
+              <p class="c-section-head__desc">The same blocks as <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> live in §22.</p>
             </div>
           </div>
 
@@ -10203,7 +10154,8 @@ means obvious.
             </p>
           </div>
 
-        </section>
+                        </section>
+
         <!-- ===================== 15 · DOCUMENTATION ===================== -->
         <section class="section" id="docs">
           <div class="c-section-head">
@@ -10213,14 +10165,10 @@ means obvious.
             <div>
               <span class="label">Components · 15</span>
               <h2 class="c-section-head__title">Documentation</h2>
-              <p class="c-section-head__desc">
-                The parts that make a manual usable: a callout that holds a rule, a list of steps
+              <p class="c-section-head__desc">The parts that make a manual usable: a callout that holds a rule, a list of steps
                 that holds an order, a diff that holds a change, and a pager that holds the way
-                out.
-              </p>
-              <p class="c-section-head__desc">
-                Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.
-              </p>
+                out.</p>
+              <p class="c-section-head__desc">Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.</p>
             </div>
           </div>
 
@@ -11109,7 +11057,7 @@ means obvious.
 
 
           </div>
-        </section>
+                        </section>
 
         <!-- ===================== 16 · LANDING ===================== -->
         <section class="section section--sunken" id="landing">
@@ -11120,13 +11068,9 @@ means obvious.
             <div>
               <span class="label">Components · 16</span>
               <h2 class="c-section-head__title">Landing</h2>
-              <p class="c-section-head__desc">
-                The persuasive set. These read as an argument rather than an instrument, so the
-                surfaces breathe and the type is set looser than anywhere else in the system.
-              </p>
-              <p class="c-section-head__desc">
-                The same blocks as <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> live in §22.
-              </p>
+              <p class="c-section-head__desc">The persuasive set. These read as an argument rather than an instrument, so the
+                surfaces breathe and the type is set looser than anywhere else in the system.</p>
+              <p class="c-section-head__desc">The same blocks as <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> live in §22.</p>
             </div>
           </div>
 
@@ -12104,7 +12048,7 @@ means obvious.
 
 
           </div>
-        </section>
+                        </section>
 
         <!-- ===================== 17 · PATTERNS ===================== -->
         <section class="section" id="patterns">
@@ -12115,13 +12059,9 @@ means obvious.
             <div>
               <span class="label">Composition · 17</span>
               <h2 class="c-section-head__title">Patterns</h2>
-              <p class="c-section-head__desc">
-                Recurring arrangements, documented so a landing page, a documentation site and a
-                dashboard speak the same visual language.
-              </p>
-              <p class="c-section-head__desc">
-                Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.
-              </p>
+              <p class="c-section-head__desc">Recurring arrangements, documented so a landing page, a documentation site and a
+                dashboard speak the same visual language.</p>
+              <p class="c-section-head__desc">Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.</p>
             </div>
           </div>
 
@@ -12696,7 +12636,7 @@ means obvious.
 
 
           </div>
-        </section>
+                        </section>
 
         <!-- ===================== 18 · AFFORDANCES ===================== -->
         <section class="section section--sunken" id="affordances">
@@ -12713,11 +12653,8 @@ means obvious.
                 announces its behaviour. Nothing is implied by position alone, and nothing is left
                 to be guessed at. The cards below use <code class="c-kbd">.c-affordance</code>, a specimen
                 frame the system itself ships — the documented exception to the guide's frame
-                vocabulary.
-              </p>
-              <p class="c-section-head__desc">
-                Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.
-              </p>
+                vocabulary.</p>
+              <p class="c-section-head__desc">Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.</p>
             </div>
           </div>
 
@@ -13625,7 +13562,8 @@ means obvious.
 
 
           </div>
-        </section>
+                        </section>
+
         <!-- ===================== 19 · RECIPES ===================== -->
         <section class="section" id="recipes">
           <div class="c-section-head">
@@ -13638,11 +13576,8 @@ means obvious.
               <p class="c-section-head__desc">Three shells, one system.
                 Contour covers landing pages, documentation sites and technical dashboards. The
                 components are shared; the composition, density and type scale change. Below are
-                all three, rendered live.
-              </p>
-              <p class="c-section-head__desc">
-                Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.
-              </p>
+                all three, rendered live.</p>
+              <p class="c-section-head__desc">Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.</p>
             </div>
           </div>
 
@@ -15415,7 +15350,7 @@ means obvious.
 
 
           </div>
-        </section>
+                        </section>
 
         <!-- ===================== 20 · PLAYGROUND ===================== -->
         <section class="section section--sunken" id="playground">
@@ -15426,15 +15361,11 @@ means obvious.
             <div>
               <span class="label">Composition · 20</span>
               <h2 class="c-section-head__title">Playground</h2>
-              <p class="c-section-head__desc">
-                Every decision in the system is a custom property. Change one and watch the
+              <p class="c-section-head__desc">Every decision in the system is a custom property. Change one and watch the
                 component respond — this is the same mechanism a consumer would use to retheme.
                 The playground writes into a <code class="c-kbd">.c-theme-scope</code>, a subtree
-                that re-derives the brand layer from its own knobs.
-              </p>
-              <p class="c-section-head__desc">
-                Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.
-              </p>
+                that re-derives the brand layer from its own knobs.</p>
+              <p class="c-section-head__desc">Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.</p>
             </div>
           </div>
 
@@ -15528,7 +15459,7 @@ means obvious.
             </p>
           </div>
 
-        </section>
+                        </section>
 
         <!-- ===================== 21 · THEMING ===================== -->
         <section class="section" id="theming">
@@ -15543,11 +15474,8 @@ means obvious.
                 The <code class="c-kbd">color-scheme</code> property on
                 <code class="c-kbd">:root</code> is the only switch. Every semantic token resolves
                 through <code class="c-kbd">light-dark()</code>, so the palette follows the OS by
-                default — and CSS never depends on JavaScript to be readable.
-              </p>
-              <p class="c-section-head__desc">
-                Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.
-              </p>
+                default — and CSS never depends on JavaScript to be readable.</p>
+              <p class="c-section-head__desc">Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.</p>
             </div>
           </div>
 
@@ -15966,31 +15894,25 @@ means obvious.
 
 
           </div>
-        </section>
-
-
+                        </section>
 
         <!-- ===================== 22 · WEB COMPONENTS ===================== -->
         <section class="section section--sunken" id="webcomponents">
           <div class="c-section-head">
-      <div class="c-icon-badge">
-        <svg aria-hidden="true">
+            <div class="c-icon-badge">
+              <svg aria-hidden="true">
           <use href="#i-terminal" />
         </svg>
-      </div>
-      <div>
-        <span class="label">Architecture · 22</span>
-        <h2 class="c-section-head__title">Web components</h2>
-        <p class="c-section-head__desc">
-          Detailed interactive stories, controls, keyboard paths and workflow demonstrations live in the optional Storybook workshop (
+            </div>
+            <div>
+              <span class="label">Architecture · 22</span>
+              <h2 class="c-section-head__title">Web components</h2>
+              <p class="c-section-head__desc">Detailed interactive stories, controls, keyboard paths and workflow demonstrations live in the optional Storybook workshop (
           <code class="c-kbd">npm run storybook</code>
-          ). This section keeps the concise contract, reactivity, events, slots/parts and ownership boundary; Storybook links back to it and does not redefine it.
-        </p>
-        <p class="c-section-head__desc">
-          Where each shape of the markup lives: §04–§24 show every block as the CSS an author writes by hand, and this section shows the same blocks as elements that generate it. The division is deliberate, not a migration left half-done. The raw markup is the contract a consumer copies, and it works with no script at all; this layer is the optional enhancement over that same contract, so a page can drop it and lose nothing but its attributes.
-        </p>
-      </div>
-    </div>
+          ). This section keeps the concise contract, reactivity, events, slots/parts and ownership boundary; Storybook links back to it and does not redefine it.</p>
+              <p class="c-section-head__desc">Where each shape of the markup lives: §04–§24 show every block as the CSS an author writes by hand, and this section shows the same blocks as elements that generate it. The division is deliberate, not a migration left half-done. The raw markup is the contract a consumer copies, and it works with no script at all; this layer is the optional enhancement over that same contract, so a page can drop it and lose nothing but its attributes.</p>
+            </div>
+          </div>
 
           <div class="ds-example" data-generated="wrap"><div class="ds-panel">
       <h3 class="ds-panel__title">The layer contract</h3>
@@ -25059,7 +24981,7 @@ el.batch(() =&gt; {
 
 
 
-</section>
+                </section>
 
         <!-- ===================== 23 · MAP ENGINE ===================== -->
         <section class="section" id="mapengine">
@@ -25070,19 +24992,15 @@ el.batch(() =&gt; {
             <div>
               <span class="label">Architecture · 23</span>
               <h2 class="c-section-head__title">Map engine</h2>
-               <p class="c-section-head__desc">
-                 Contour ships the interface and deliberately stays out of the map engine's turf. It
+              <p class="c-section-head__desc">Contour ships the interface and deliberately stays out of the map engine's turf. It
                  never imports MapLibre, Mapbox or Leaflet, never renders GeoJSON, and never projects
-                 coordinates. The engine owns the canvas; Contour owns the chrome around it.
-               </p>
-               <p class="c-section-head__desc">
-                 The seam is duck-typed and event-driven: a consumer attaches a live engine instance to
+                 coordinates. The engine owns the canvas; Contour owns the chrome around it.</p>
+              <p class="c-section-head__desc">The seam is duck-typed and event-driven: a consumer attaches a live engine instance to
                  a Contour component, reads viewport bounds back through a neutral accessor, and forwards
                  Contour's bubbling events to the engine's own API. No engine symbol leaks into the
-                 system, and a page can drop the engine without touching Contour.
-               </p>
-             </div>
-           </div>
+                 system, and a page can drop the engine without touching Contour.</p>
+            </div>
+          </div>
 
                      <div class="ds-panel">
             <h3 class="ds-panel__title">Map area</h3>
@@ -25600,7 +25518,7 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                       </div>
                     </details></div>
           </div>
-        </section>
+                        </section>
 
         <!-- ===================== 24 · INSTALL ===================== -->
         <section class="section section--sunken" id="install">
@@ -25611,17 +25529,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
             <div>
               <span class="label">Adoption · 24</span>
               <h2 class="c-section-head__title">Install</h2>
-              <p class="c-section-head__desc">
-                One entry point, no runtime. From a checkout, link
+              <p class="c-section-head__desc">One entry point, no runtime. From a checkout, link
                 <code class="c-kbd">src/css/ds.css</code> straight off a disk. The npm package
                 (<code class="c-kbd">contour-ds</code>) ships the bundled
                 <code class="c-kbd">dist/</code> deliverables at v1.0 — until then the registry
                 and package are private, so treat the npm paths below as the published shape,
-                not a live instruction.
-              </p>
-              <p class="c-section-head__desc">
-                Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.
-              </p>
+                not a live instruction.</p>
+              <p class="c-section-head__desc">Equivalent <a href="#webcomponents"><code class="c-kbd">contour-*</code> elements</a> are catalogued in §22.</p>
             </div>
           </div>
 
@@ -25893,13 +25807,7 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
 &lt;/ol&gt;</code></pre>
                       </div>
                     </details></div>
-</section>
-
-
-
-
-
-
+                </section>
 
         <!-- ===================== 25 · API REFERENCE ===================== -->
         <section class="section" id="apireference">
@@ -25910,15 +25818,11 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
             <div>
               <span class="label">Adoption · 25</span>
               <h2 class="c-section-head__title">API reference</h2>
-              <p class="c-section-head__desc">
-                Per-element reference generated from <code>contour.components.json</code>: host-set
-                inputs, sheet-defaulted vars, variants, element count and token count.
-              </p>
-              <p class="c-section-head__desc">
-                The elements themselves are catalogued in
+              <p class="c-section-head__desc">Per-element reference generated from <code>contour.components.json</code>: host-set
+                inputs, sheet-defaulted vars, variants, element count and token count.</p>
+              <p class="c-section-head__desc">The elements themselves are catalogued in
                 <a href="#webcomponents">Web components</a>; the blocks behind them in
-                <a href="#componentindex">Component index</a>.
-              </p>
+                <a href="#componentindex">Component index</a>.</p>
             </div>
           </div>
 
@@ -28884,9 +28788,7 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
             </div>
           </div>
 <!-- /API-CARDS:GENERATED -->
-        </section>
-
-
+                        </section>
 
         <!-- ===================== 26 · COMPONENT INDEX ===================== -->
         <section class="section section--sunken" id="componentindex">
@@ -28897,12 +28799,10 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
             <div>
               <span class="label">Adoption · 26</span>
               <h2 class="c-section-head__title">Component index</h2>
-              <p class="c-section-head__desc">
-                Every shipped block, grouped by the family section that documents it in context,
+              <p class="c-section-head__desc">Every shipped block, grouped by the family section that documents it in context,
                 with its selector and a jump to that section. A navigational index derived from
                 <code class="c-kbd">contour.components.json</code> — the specimens themselves live
-                in their family sections and the <a href="#webcomponents">web-component catalogue</a>.
-              </p>
+                in their family sections and the <a href="#webcomponents">web-component catalogue</a>.</p>
             </div>
           </div>
                        <div class="c-table-wrap">
@@ -29222,8 +29122,9 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
             </tbody>
             </table>
           </div>
-</section>
-      </main>
+                </section>
+
+</main>
     </div>
 
 
@@ -29353,6 +29254,9 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
 
     <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
     <script src="src/js/ds.js"></script>
+    <!-- Lazy hydration is a guide concern: it installs the deferral hook before
+         the wc entry registers anything. Consumers do not load this module. -->
+    <script type="module" src="src/js/wc/hydrate.mjs"></script>
     <script type="module" src="src/js/wc/index.mjs"></script>
     <script src="assets/js/guide.js"></script>
     <script>

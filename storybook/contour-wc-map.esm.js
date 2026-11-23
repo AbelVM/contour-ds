@@ -83,6 +83,16 @@
     // element remains an unknown (upgradable) tag until a browser defines it.
     if (typeof customElements === "undefined" || !customElements || typeof customElements.define !== "function") return;
     if (customElements.get(name)) return;
+    // Opt-in lazy hydration (R26-92). A document that marks itself
+    // data-hydrate="lazy" gets definitions deferred until the section holding
+    // the element is near the viewport, so a long guide does not upgrade every
+    // instance on load. DEFAULT OFF: a consumer that does not opt in registers
+    // immediately, exactly as before. The registry invariant is preserved —
+    // REGISTERED and window.ContourElements only ever name elements the browser
+    // has actually been handed, so a pending definition is not yet registered.
+    // Optional deferral hook. A document that loads wc/hydrate.mjs (the guide)
+    // installs it; a consumer that does not pays two lines and registers now.
+    if (typeof window !== "undefined" && typeof window.__contourDefineDefer === "function" && window.__contourDefineDefer(name, cls)) return;
     customElements.define(name, cls);
     REGISTERED.push(name);
     // Publish the registry on EVERY registration, not once at the end of the

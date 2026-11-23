@@ -5829,7 +5829,16 @@
     min-inline-size: 0;
     overflow-wrap: anywhere;
   }
-  .c-stepper__step { font-size: var(--type-sm); color: var(--color-text-muted); }
+  /* Steps are focusable (the wc gives the current one tabindex=0), so each is a
+     pointer target and WCAG 2.2 AA asks for 24px. The text alone measured
+     23.1px tall. */
+  .c-stepper__step {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: calc(1.5rem * var(--density, 1));
+    font-size: var(--type-sm);
+    color: var(--color-text-muted);
+  }
   .c-stepper__step.is-current { color: var(--color-primary); font-weight: 600; }
   .c-stepper__step.is-done { color: var(--color-success); }
   .c-stepper__nav { display: flex; flex-wrap: wrap; gap: calc(var(--space-xs) * var(--density, 1)); }
@@ -5905,7 +5914,21 @@
   .c-tags-input { display: flex; flex-wrap: wrap; gap: calc(var(--space-2xs) * var(--density, 1)); align-items: center; border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: calc(var(--space-2xs) * var(--density, 1)); transition: border-color var(--dur-fast) var(--ease-standard); }
   .c-tags-input__input { border: none; outline: none; flex: 1;     min-inline-size: calc(6rem * var(--density, 1)); font-size: var(--type-sm); background: transparent; color: var(--color-text); }
   .c-tags-input__tag { display: inline-flex; align-items: center; gap: calc(var(--space-2xs) * var(--density, 1)); }
-  .c-tags-input__remove { background: none; border: none; cursor: pointer; color: var(--color-text-muted); }
+  /* A pointer target: WCAG 2.2 AA asks for 24×24. Without a size this button
+     measured 18.9×20.1 in the guide's specimen, which component-inventory
+     caught. The glyph stays small; the hit area does not. */
+  .c-tags-input__remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: calc(1.5rem * var(--density, 1));
+    min-block-size: calc(1.5rem * var(--density, 1));
+    background: none;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    color: var(--color-text-muted);
+  }
   /* -- Sortable list ----------------------------------------------------- */
   .c-sortable-list { display: block; content-visibility: auto; contain-intrinsic-size: auto 200px; }
   .c-sortable-list__list { list-style: none; padding: 0; margin: 0; }
@@ -11552,6 +11575,18 @@
     font-family: var(--font-mono);
     font-size: 0.8125rem;
     line-height: 1.7;
+
+    /* The diff's two line-number gutters. contour-diff generates .c-diff__num
+       (content.mjs) and no sheet defined it, so the numbers rendered as ordinary
+       text and wc-contract refused the unstyled scaffolding. Same treatment as
+       the numbered code block's ruler: not selectable, tabular, right-aligned. */
+    .c-diff__num {
+      user-select: none;
+      text-align: end;
+      color: var(--color-text-subtle);
+      font-variant-numeric: tabular-nums;
+      padding-inline-end: calc(0.6rem * var(--density, 1));
+    }
 
     .c-diff__line {
       display: grid;

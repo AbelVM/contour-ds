@@ -57,6 +57,13 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 const pageErrors = [];
 page.on("pageerror", e => pageErrors.push(String(e).slice(0, 200)));
 await page.goto("http://127.0.0.1:8125/index.html", { waitUntil: "load", timeout: 60000 });
+// The guide opts into lazy hydration (R26-92): definitions are deferred until a
+// section nears the viewport. This gate measures the whole document at once, so
+// it forces hydration first — otherwise it waits forever for an off-screen
+// element that is deliberately not defined yet. guide-hydration.mjs owns the
+// deferral contract itself; this gate owns what the hydrated page renders.
+await page.waitForFunction(() => typeof window.ContourHydrate?.all === "function" || !document.documentElement.hasAttribute("data-hydrate"), null, { timeout: 30000 });
+await page.evaluate(() => window.ContourHydrate?.all?.());
 await page.waitForFunction(() => !!customElements.get("contour-kpi"), null, { timeout: 30000 });
 await page.waitForTimeout(2000);
 // Off-screen specimens skip layout under content-visibility:auto; measure

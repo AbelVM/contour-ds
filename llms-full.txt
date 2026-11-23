@@ -27,14 +27,14 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
 
 
 ---
 
-# Six rules that break every tie.
+# Principles
 
-# Six rules that break every tie.
+# Principles
 
 Section `principles` — marker `01`, position 2 of 27 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
@@ -42,13 +42,13 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 ## What the guide says
 
-When a decision is not obvious, these decide it. They are ordered by how often they come up.
+Six rules that break every tie. When a decision is not obvious, these decide it. They are ordered by how often they come up.
 
 In a dark chart, elevation is expressed by surface lightness and a single hairline. Shadows are reserved for things that genuinely float: menus, dialogs, toasts.
 
 Eighty-five percent of the interface is neutral. Tidal marks action and success, Plasma marks live data, Clay marks failure. Nothing is coloured decoratively.
 
-Size and weight alone leave a page flat. Generous space around the thing that matters does the same job, without adding another colour or border.
+Eight categorical hues cannot all be separated by lightness, so every series carries a dash pattern as well as a hue, and the legend previews it.
 
 IBM Plex Mono is reserved for data, coordinates, labels and code. If it is prose, it is set in IBM Plex Sans. The split makes machine-read data instantly distinguishable.
 
@@ -60,32 +60,33 @@ A landing page, a documentation site and a dashboard read as the same product: t
 
 - Lighter, not shadowed
 - Colour is a signal
-- Space carries the hierarchy
+- A chart never asks you to tell two colours apart
 - Mono means "machine"
 - Obvious, not guessed
 - One system, three surfaces
 
 ## Blocks documented here
 
-4 block(s). Their facts live in `../contour.components.json`;
+5 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-btn`
+- `.c-cluster`
 - `.c-feature`
 - `.c-icon-badge`
 - `.c-section-head`
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
 
 
 ---
 
-# Colour, in five families and a neutral ramp.
+# Colour
 
-# Colour, in five families and a neutral ramp.
+# Colour
 
 Section `colour` — marker `02`, position 3 of 27 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
@@ -93,7 +94,7 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 ## What the guide says
 
-Every value is defined in OKLCH so lightness steps read evenly. Neutrals are tinted toward the brand hue — never pure grey. Themes are semantic: swap the semantic layer and the primitives stay put.
+Colour, in five families and a neutral ramp. Every value is defined in OKLCH so lightness steps read evenly. Neutrals are tinted toward the brand hue — never pure grey. Themes are semantic: swap the semantic layer and the primitives stay put.
 
 What a component asks for, not what a colour happens to be. The same role resolves differently in each theme.
 
@@ -105,6 +106,8 @@ For bearing, aspect and phase. Eight stops, equal lightness, hue carries the enc
 
 For hazard, density and continuous surfaces. Six stops, non-monotonic lightness — hot, not ordered.
 
+For values with a real midpoint — anomalies, residuals, change. Two hues meet at a neutral mid; the sign is the hue, the magnitude is the distance from mid.
+
 ## Subsections
 
 - Semantic roles
@@ -112,10 +115,11 @@ For hazard, density and continuous surfaces. Six stops, non-monotonic lightness 
 - Sequential scale
 - Cyclic scale
 - Heat scale
+- Diverging scale
 
 ## Blocks documented here
 
-6 block(s). Their facts live in `../contour.components.json`;
+7 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -125,17 +129,18 @@ starts disagreeing with itself.
 - `.c-legend`
 - `.c-row`
 - `.c-section-head`
+- `.c-swatch`
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
 
 
 ---
 
-# Two families, one superfamily.
+# Typography
 
-# Two families, one superfamily.
+# Typography
 
 Section `type` — marker `03`, position 4 of 27 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
@@ -143,7 +148,9 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 ## What the guide says
 
-IBM Plex Sans Condensed sets the display voice; IBM Plex Sans carries body copy; IBM Plex Mono is reserved for anything the machine produced. Contrast comes from proportion, not from mixing unrelated typefaces.
+Two families, one superfamily. IBM Plex Sans Condensed sets the display voice; IBM Plex Sans carries body copy; IBM Plex Mono is reserved for anything the machine produced. Contrast comes from proportion, not from mixing unrelated typefaces.
+
+IBM Plex Sans Condensed · 700 — the display voice for headings, numerals and labels.
 
 Contour lines 0123456789
 
@@ -151,7 +158,11 @@ Backend-less routing
 
 16.4 km · 19 min
 
-Body copy is capped at 68 characters and set at 1.65 leading — looser than the default, because light-on-dark text needs more air.
+Body copy is capped at 68 characters (--measure-prose) and inherits the page's 1.65 leading (--leading-relaxed) — the default body rhythm, not an override.
+
+## Subsections
+
+- Display voice
 
 ## Blocks documented here
 
@@ -165,14 +176,14 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
 
 
 ---
 
-# A 4px base, and shapes that stay soft.
+# Space & shape
 
-# A 4px base, and shapes that stay soft.
+# Space & shape
 
 Section `space` — marker `04`, position 5 of 27 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
@@ -180,28 +191,31 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 ## What the guide says
 
-Spacing is a scale, not a decision. Components inherit the rhythm so a card in a sidebar and a card on a landing page breathe at the same rate.
+A 4px base, and shapes that stay soft. Spacing is a scale, not a decision. Components inherit the rhythm so a card in a sidebar and a card on a landing page breathe at the same rate.
 
-The same blocks as contour-* elements live in §23.
+The same blocks as contour-* elements live in §22.
 
 Shadows only for things that genuinely float above the page. Everything else uses surface lightness.
+
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
 
 - Space scale
 - Radius scale
 - Elevation
-- Web component counterpart
+- Web components
 
 ## Blocks documented here
 
-8 block(s). Their facts live in `../contour.components.json`;
+9 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-badge`
 - `.c-btn`
 - `.c-card`
+- `.c-divider`
 - `.c-elevation`
 - `.c-icon-badge`
 - `.c-kbd`
@@ -210,14 +224,14 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
 
 
 ---
 
-# Motion that decelerates, never bounces.
+# Motion
 
-# Motion that decelerates, never bounces.
+# Motion
 
 Section `motion` — marker `05`, position 6 of 27 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
@@ -225,9 +239,9 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 ## What the guide says
 
-Exponential easing for entrances, tight linear curves for continuous motion, and a hard stop for anything the user did not ask for. Every animation respects prefers-reduced-motion.
+Motion that decelerates, never bounces. Exponential easing for entrances, tight linear curves for continuous motion, and a hard stop for anything the user did not ask for. Every animation respects prefers-reduced-motion.
 
-Equivalent contour-* elements are catalogued in §23.
+Equivalent contour-* elements are catalogued in §22.
 
 prefers-reduced-motion is an operating-system setting, so it is not the mechanism WCAG 2.2.2 asks for: a reader cannot reach it for one part of one page, and most have never opened it. [data-motion] is the page's own switch. paused holds every animation in its scope on the frame it is on — a spinner stays mid-rotation and still means working. running overrides the media query; leaving the attribute unset gives the choice back to the system.
 
@@ -239,17 +253,22 @@ State changes on surfaces: border, background, transform.
 
 Entrances, reveals and anything that moves the eye across a gap.
 
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
+
 ## Subsections
 
 - Motion a reader can stop
-- Web component counterpart
+- Button press
+- Button press
+- Web components
 
 ## Blocks documented here
 
-13 block(s). Their facts live in `../contour.components.json`;
+15 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
+- `.c-animation-controls`
 - `.c-badge`
 - `.c-btn`
 - `.c-card`
@@ -258,6 +277,7 @@ starts disagreeing with itself.
 - `.c-icon-badge`
 - `.c-kbd`
 - `.c-pill`
+- `.c-range`
 - `.c-row`
 - `.c-section-head`
 - `.c-segmented`
@@ -266,7 +286,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -281,13 +301,21 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 ## What the guide says
 
-One primary action per view. Everything else is secondary, ghost or a plain link. Buttons are pills because a rounded target reads as a target on a map.
+One primary action per view. Everything else is secondary, outline, ghost, accent or danger — or a plain link. Buttons are pills because a rounded target reads as a target on a map.
 
-The same blocks as contour-* elements live in §23.
+The same blocks as contour-* elements live in §22.
+
+Pill targets in seven variants, three sizes, grouped and loading states. A press moves the control down 1 px.
+
+The quietest action: a plain link with the system's arrow.
+
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
 
-- Web component counterpart
+- Buttons
+- Links
+- Web components
 
 ## Blocks documented here
 
@@ -298,7 +326,7 @@ starts disagreeing with itself.
 - `.c-btn`
 - `.c-btn-group`
 - `.c-cluster`
-- `.c-expandable`
+- `.c-fab`
 - `.c-icon-badge`
 - `.c-kbd`
 - `.c-link`
@@ -307,7 +335,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -324,44 +352,53 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 Controls sized for the hand and the keyboard. Every input has a visible label, a visible focus state and room for an error message that explains, not scolds. A select keeps its native option list: the platform draws that, so it follows the operating system's theme rather than the page's.
 
-Equivalent contour-* elements are catalogued in §23.
+Equivalent contour-* elements are catalogued in §22.
+
+Every control has a visible label, a visible focus state and room for an error message that explains rather than scolds.
+
+One field block in its four working states: a labelled search with an input group and a hint, a native select, an invalid value with an error that explains, and a textarea.
+
+A slider with a live output and a printed scale. The output is associated with aria-describedby, so the value is announced as it moves.
+
+Controls that compose a field with a list, a calendar, a swatch or a drop target. Each keeps the native control underneath where the platform already ships one that works.
 
 Autocomplete input with keyboard navigation. Type to filter, arrow keys to navigate, Enter to select, Escape to close.
 
+Controls whose value is a selection or a sequence rather than a string.
+
+A list of field / operator / value rows. The rows are the whole component: there is no hidden state, and the serialised query is what the consumer reads back.
+
+The same controls as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
+
 ## Subsections
 
-- Web component counterpart
-- Web component counterpart
+- Fields and labels
+- Composite inputs
 - Combobox
-- Form
-- Field group
-- Number field
-- Tags input
-- Time picker
-- Date picker
-- Date range
-- Color picker
-- File upload
-- Rating
-- Stepper
-- Sortable list
-- Split button
-- Web component counterparts
+- Choice, order and actions
+- Fieldset and checkbox group
+- Search field and density toggle
+- Query builder
+- Web components
 
 ## Blocks documented here
 
-29 block(s). Their facts live in `../contour.components.json`;
+37 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-btn`
+- `.c-btn-group`
 - `.c-check`
+- `.c-checkbox-group`
 - `.c-color-picker`
 - `.c-combobox`
 - `.c-date-picker`
 - `.c-date-range`
+- `.c-density-toggle`
 - `.c-field`
 - `.c-field-group`
+- `.c-fieldset`
 - `.c-file-upload`
 - `.c-form`
 - `.c-icon-badge`
@@ -370,9 +407,13 @@ starts disagreeing with itself.
 - `.c-kbd`
 - `.c-menu`
 - `.c-number-field`
+- `.c-query-builder`
+- `.c-radio`
+- `.c-radio-list`
 - `.c-range`
 - `.c-range-scale`
 - `.c-rating`
+- `.c-search-field`
 - `.c-section-head`
 - `.c-select`
 - `.c-sortable-list`
@@ -386,7 +427,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -403,54 +444,40 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 Badges carry a category. Chips carry a value. Pills carry a state. The waypoint dot carries presence. Four jobs, four shapes — never interchangeable.
 
-Equivalent contour-* elements are catalogued in §23.
+Equivalent contour-* elements are catalogued in §22.
 
-A list of field / operator / value rows. The rows are the whole component: there is no hidden state, and the serialised query is what the consumer reads back.
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
 
-- Web component counterpart
-- Empty state
-- Skeleton
-- Loading
-- Web component counterparts
-- Fieldset and checkbox group
-- Search field and density toggle
-- Query builder
+- Web components
 
 ## Blocks documented here
 
-23 block(s). Their facts live in `../contour.components.json`;
+16 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-avatar`
+- `.c-avatar-group`
 - `.c-badge`
+- `.c-badge-overflow`
 - `.c-btn`
-- `.c-check`
-- `.c-checkbox-group`
 - `.c-chip`
-- `.c-density-toggle`
+- `.c-cluster`
 - `.c-dot`
-- `.c-empty`
-- `.c-fieldset`
+- `.c-flag`
 - `.c-icon-badge`
-- `.c-input`
 - `.c-kbd`
 - `.c-live-badge`
-- `.c-loading`
 - `.c-pill`
-- `.c-query-builder`
-- `.c-search-field`
 - `.c-section-head`
-- `.c-skeleton`
-- `.c-skeleton-group`
-- `.c-spinner`
+- `.c-status-light`
 - `.c-tag`
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -465,9 +492,13 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 ## What the guide says
 
-Cards are for things that are independently actionable. Information that only belongs to its group does not get a container — it gets space and a rule.
+Cards are for things that stand alone — a result, a feature, a next step. Information that only belongs to its group does not get a container — it gets space and a rule.
 
-Equivalent contour-* elements are catalogued in §23.
+Equivalent contour-* elements are catalogued in §22.
+
+The surfaces content sits on: a card for the standalone thing, a plate for the hero, a feature for the indexed list.
+
+A raised, bordered container for content that stands alone — a result, a feature, a next step.
 
 Route calculation runs in single-digit milliseconds once the tile graph is built.
 
@@ -483,52 +514,42 @@ No routing server, no third-party API, no latency tax.
 
 The same query always returns the same engine and result.
 
-The end of the page: the brand, a line about what this is, and the links that stay reachable.
+Responsive content
 
-A design system for spatial interfaces. One set of rules for three surfaces.
-
-Scroll container with content-visibility for performance. Virtualization logic is the consumer's responsibility — this provides the CSS containment and scroll behavior.
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
 
+- Containers
 - Millisecond routing
 - Isolines, built in
 - GeoJSON out
 - A raised surface for hero content
-- Feature blocks
-- Foundations
-- Components
-- Web component counterpart
+- Web components
 
 ## Blocks documented here
 
-19 block(s). Their facts live in `../contour.components.json`;
+13 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-badge`
-- `.c-brand`
 - `.c-btn`
+- `.c-calendar`
 - `.c-card`
-- `.c-coordinate`
-- `.c-draggable`
-- `.c-drop-indicator`
-- `.c-drop-zone`
+- `.c-carousel`
 - `.c-feature`
-- `.c-footer`
 - `.c-icon-badge`
 - `.c-kbd`
 - `.c-link`
-- `.c-mark`
 - `.c-plate`
-- `.c-resizable`
-- `.c-resize-handle`
-- `.c-scroll-area`
+- `.c-responsive-content`
 - `.c-section-head`
+- `.c-stack`
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -543,11 +564,25 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 ## What the guide says
 
-Tabs for peer views, segmented controls for exclusive choices, a toolbar for map-level actions. Each one announces its state to assistive technology.
+Headers, menus, trees, tabs, segmented controls, toolbars, breadcrumbs, pagination and disclosures — the controls that move a reader between views. Each announces its state to assistive technology.
 
-Equivalent contour-* elements are catalogued in §23.
+Equivalent contour-* elements are catalogued in §22.
+
+The bar above and the links below: brand, navigation and the actions that stay reachable.
 
 The bar that holds the brand, the section links and the actions. It sticks to the top of the page; below 48 rem the links move into a drawer.
+
+The headings of the page being read, with the current one marked. The guide's own rail is the same idea, numbered and built from the page.
+
+On this page
+
+The end of the page: the brand, a line about what this is, and the links that stay reachable.
+
+A design system for spatial interfaces. One set of rules for three surfaces.
+
+Hierarchies and disclosures: a menu for commands, a tree for layers, a disclosure for detail.
+
+Tabs for peer views, a segmented control for exclusive choices, a toolbar for map-level actions.
 
 Handles high-degree road networks with predictable memory use.
 
@@ -555,17 +590,23 @@ Bidirectional A* with a geographic heuristic. Fastest for point-to-point queries
 
 Adaptive barrier SSSP. Scales to very large networks by keeping the frontier small.
 
-The headings of the page being read, with the current one marked. The guide's own rail is the same idea, numbered and built from the page.
+Where the reader is and how to move: a breadcrumb trail and paginated steps.
 
-On this page
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
 
-- Web component counterpart
+- Page chrome
+- Foundations
+- Components
+- Menus and trees
+- View switching
+- Wayfinding
+- Web components
 
 ## Blocks documented here
 
-22 block(s). Their facts live in `../contour.components.json`;
+25 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -575,7 +616,10 @@ starts disagreeing with itself.
 - `.c-breadcrumb`
 - `.c-btn`
 - `.c-card`
+- `.c-cluster`
 - `.c-disclosure`
+- `.c-expandable`
+- `.c-footer`
 - `.c-header`
 - `.c-icon-badge`
 - `.c-kbd`
@@ -594,7 +638,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -611,7 +655,9 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 Every state the interface can be in has a component: empty, loading, error, done. Each one teaches rather than decorates.
 
-Equivalent contour-* elements are catalogued in §23.
+Equivalent contour-* elements are catalogued in §22.
+
+Five variants, each with an icon, a shape and a word — never colour alone.
 
 Tile cache is empty
 
@@ -633,32 +679,44 @@ Exported
 
 catchment-15min.geojson is ready to open in QGIS.
 
+The canonical copies of the interface's waiting states: loading, skeleton, empty. Each announces itself; the empty state offers a way forward.
+
+Placeholder anatomy while content loads: a title bar and three text lines, the last short. The group gaps by the system's own token.
+
+An empty state teaches and offers a way forward — a title, an explanation and an action, not a blank box.
+
 No waypoints yet
 
 Pick a start and an end on the map, then reveal the desire lines.
 
+Determinate progress as a bar, and as the system's own elevation rings.
+
 Progress drawn as elevation rings rather than a bar — the system's own shape language applied to a data component.
+
+Messages that arrive and stay: a toast, a notification center, and the boundary that catches a failure.
+
+A transient message. The toast carries no role — the live region that announces it is the toast host in Overlays.
+
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
 
-- Web component counterpart
-- Loading
-- Empty state
-- Contour meter
-- Progress & toasts
-- Web component counterpart
-- Notification center
-- Error boundary
-- Web component counterpart
+- Alerts
+- Async states
+- Progress and meter
+- Toast and notifications
+- Web components
 
 ## Blocks documented here
 
-15 block(s). Their facts live in `../contour.components.json`;
+20 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-alert`
+- `.c-banner`
 - `.c-btn`
+- `.c-cluster`
 - `.c-dot`
 - `.c-empty`
 - `.c-error-boundary`
@@ -668,14 +726,17 @@ starts disagreeing with itself.
 - `.c-meter`
 - `.c-notification-center`
 - `.c-progress`
+- `.c-pull-to-refresh`
 - `.c-section-head`
 - `.c-skeleton`
+- `.c-skeleton-group`
 - `.c-spinner`
+- `.c-stack`
 - `.c-toast`
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -690,13 +751,19 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 ## What the guide says
 
-Dialogs for decisions that need focus, a command palette for the whole system, a drawer for drill-down, and tooltips that appear on interest rather than on click.
+Dialogs for decisions that need focus, sheets and drawers for drill-down, popovers and tooltips for interest, a command shell for the whole system, and the live region that announces toasts.
 
-Equivalent contour-* elements are catalogued in §23.
+Equivalent contour-* elements are catalogued in §22.
 
-Hover or focus the panel to strengthen the grip.
+A dialog for the decision that needs focus, and the scrim that dims the page behind it.
+
+The route and its isolines will be written to a single .geojson file that opens directly in QGIS, ArcGIS or Turf.
+
+The dim behind an open layer. The base scrim pins to the viewport; the inline variant dims its nearest positioned ancestor, so a stage can hold it.
 
 Content behind the scrim.
+
+Drill-down without losing context: a sheet, a drawer, and the side sheet that pins to the viewport edge.
 
 The classic map-tool panel: a scrollable body, a fixed footer, and a grip that collapses it on small screens.
 
@@ -708,36 +775,39 @@ Why this route
 
 Crossing at the canal lock costs less than the detour around it.
 
-Modal dialog, hint tooltip, command palette and the toast live region. These ship as overlay primitives; the demo instances live in the page footer.
+Filters
+
+Lightweight layers on interest: a popover, a tooltip, a hover card, a dropdown and a context menu.
+
+The shell and the list: a popover command shell, and the static palette block it carries.
+
+The popover shell the guide's own palette uses: fixed, centred, display only when open. This demo instance carries static rows; the live palette in the page footer builds its index from the page.
+
+The live region that announces toasts — empty at load, correct before any script runs.
+
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
 
-- Side sheet
+- Modal
+- Panels and drawers
 - Desire Paths
-- Drawer
-- Dialog, tooltip, command palette & toast host
-- Web component counterpart
-- Popover
-- Tooltip
-- Hover card
-- Side sheet
-- Dropdown
-- Context menu
-- Command palette
-- Badge overflow
-- Web component counterparts
+- Popovers and hints
+- Command
+- Toast host
+- Web components
 
 ## Blocks documented here
 
-27 block(s). Their facts live in `../contour.components.json`;
+25 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
-- `.c-badge`
-- `.c-badge-overflow`
 - `.c-btn`
 - `.c-callout`
+- `.c-check`
 - `.c-chip`
+- `.c-cluster`
 - `.c-command`
 - `.c-command-palette`
 - `.c-context-menu`
@@ -749,11 +819,9 @@ starts disagreeing with itself.
 - `.c-icon-badge`
 - `.c-kbd`
 - `.c-link`
-- `.c-panel`
 - `.c-popover`
 - `.c-range`
 - `.c-readout`
-- `.c-resize-handle`
 - `.c-scrim`
 - `.c-section-head`
 - `.c-sheet`
@@ -763,7 +831,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -780,31 +848,27 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 Numbers are set in mono with tabular figures so columns align. Readouts use dotted rules instead of boxes, which keeps dense data calm — and no two series are ever separated by hue alone.
 
-Equivalent contour-* elements are catalogued in §23.
+Equivalent contour-* elements are catalogued in §22.
 
-The friction cost of each surface, and where people end up walking anyway.
+Direction is drawn as well as named — an arrow, a word, and a colour that agrees.
 
-Walking resistance
+What just happened, newest first. The dot carries the severity; the time stays in mono so a column of them still scans.
 
-Where people choose to walk
+Semantic table (.c-table + .c-table-wrap) is a native table element with sorting, selection, responsive column hiding, and density control. It is the default for tabular data that fits in the DOM.
 
-Stable release
-
-Deterministic engine selection, GeoJSON export, MapLibre control.
-
-Isolines and catchment analysis
-
-IsoPHAST integrated, with inner pretty-breaks for context.
-
-Public beta
-
-Tile parsing and graph construction moved fully client-side.
+Data grid (.c-data-grid + ) adds virtualization, cell keyboard navigation, column resizing, client-side filtering, and pagination. Use it when row counts exceed ~500 or when grid-style cell focus is required. The two contracts are separate: a semantic table does not virtualize; a data grid does not use native table semantics for its rows.
 
 Eight hues separate by hue, not by lightness — so a line also carries a dash pattern, and the legend previews that pattern. No chart asks the reader to tell two colours apart, and every series clears 3:1 against every surface it can be drawn on (canvas, canvas-sunken, surface-1/2/3, surface-raised), in both themes.
 
 Bars for magnitude, one hue per series. The same plot, axis and tooltip vocabulary as the line chart — only the mark changes.
 
 2D density with isoline overlay — the signature motif as function. Marching squares over a real field, same algorithm as the generator. No other design system ships this.
+
+The friction cost of each surface, and where people end up walking anyway.
+
+Walking resistance
+
+Where people choose to walk
 
 A panel always says where it stands. Empty is not an error, live is not idle, and the error state says what to do next.
 
@@ -820,59 +884,39 @@ Source unreachable
 
 Tile server did not answer.
 
-What just happened, newest first. The dot carries the severity; the time stays in mono so a column of them still scans.
+Stable release
 
-Direction is drawn as well as named — an arrow, a word, and a colour that agrees.
+Deterministic engine selection, GeoJSON export, MapLibre control.
 
-The contract a third party follows. A component is a CSS block in the right layer, a specimen in the guide, and a snippet the tool extracts.
+Isolines and catchment analysis
 
-A migration aid: the names a consumer may already know, and the Contour class that replaces them.
+IsoPHAST integrated, with inner pretty-breaks for context.
 
-Semantic table (.c-table + .c-table-wrap) is a native table element with sorting, selection, responsive column hiding, and density control. It is the default for tabular data that fits in the DOM.
+Public beta
 
-Data grid (.c-data-grid + ) adds virtualization, cell keyboard navigation, column resizing, client-side filtering, and pagination. Use it when row counts exceed ~500 or when grid-style cell focus is required. The two contracts are separate: a semantic table does not virtualize; a data grid does not use native table semantics for its rows.
+Tile parsing and graph construction moved fully client-side.
+
+The KPI tile’s four async states. The light-DOM KPI tiles and readouts live in this section; the full element catalogue is in Web components.
+
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
 
-- Engine readout
-- Walking resistance
-- Engine comparison
-- Release timeline
-- Chart series
-- Bar chart
-- Contour plot
-- Chart export
-- Panel states
-- Activity
-- Deltas
-- How to add a component
-- Rename table (legacy → Contour)
-- Web component counterpart
-- Virtual list
-- Data table
-- Data grid
-- Tree grid
-- Annotation
-- Axis
-- Gauge
-- Donut
-- Category
-- Brush
-- Bivariate legend
-- Stacked bar
-- Time series
-- Brownout
-- Animation controls
-- Web component counterparts
+- Readouts & KPIs
+- Tables & grids
+- Charts
+- Chart anatomy
+- States
+- Timeline
+- Web components
 
 ## Blocks documented here
 
-39 block(s). Their facts live in `../contour.components.json`;
+37 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-activity`
-- `.c-animation-controls`
 - `.c-annotation`
 - `.c-axis`
 - `.c-badge`
@@ -880,26 +924,25 @@ starts disagreeing with itself.
 - `.c-brownout`
 - `.c-brush`
 - `.c-btn`
-- `.c-catchment`
 - `.c-category`
 - `.c-chart`
 - `.c-cluster`
 - `.c-contour-plot`
+- `.c-data-export`
 - `.c-data-grid`
 - `.c-data-table`
-- `.c-datamark`
 - `.c-delta`
 - `.c-donut`
-- `.c-flow-map`
 - `.c-gauge`
 - `.c-heatmap`
 - `.c-icon-badge`
-- `.c-isochrone`
 - `.c-kbd`
 - `.c-kpi`
 - `.c-legend`
 - `.c-panel`
+- `.c-pivot`
 - `.c-readout`
+- `.c-scroll-area`
 - `.c-section-head`
 - `.c-stacked-bar`
 - `.c-streaming-chart`
@@ -913,7 +956,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -930,37 +973,45 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 The cartographic half of the system, rendered. These are the parts a routing or survey surface is built from — a mark is not a target, a number carries its provenance, and a map slot themes an engine the system does not ship.
 
-The same blocks as contour-* elements live in §23.
+The same blocks as contour-* elements live in §22.
 
 The consumer owns this canvas; the system themes the chrome around it.
 
-Map-engine seam: Contour never imports a map library. Attach a live engine via el.attachMap(map) (or set el.map = map); read viewport bounds via el.getViewport(). Events (contour:map-control, contour:map-attach, contour:map-detach) are composed and bubble through shadow hosts. See templates/map.html for a working MapLibre example.
+The spatial marks moved here from Data display: flow, travel-time and service-area geometry, plus the four tokenised mark glyphs.
 
-Hidden — the block is not rendered.
-
-Shown — same markup, wider profile.
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
 
-- Web component counterpart
-- Web component counterpart
+- Map frame & chrome
+- Legends & scales
+- Marks & overlays
+- Layer control
+- Time
+- Provenance
+- Coordinate precision
+- Web components
+- Map area — contour-map-area
 
 ## Blocks documented here
 
-30 block(s). Their facts live in `../contour.components.json`;
+31 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
-- `.c-advanced`
 - `.c-bivariate`
 - `.c-btn`
+- `.c-catchment`
 - `.c-comparison`
 - `.c-compass`
+- `.c-coordinate`
+- `.c-datamark`
 - `.c-drag-handle`
-- `.c-flag`
+- `.c-flow-map`
 - `.c-hexbin`
 - `.c-icon-badge`
 - `.c-instrument`
+- `.c-isochrone`
 - `.c-kbd`
 - `.c-layer-panel`
 - `.c-layer-switch`
@@ -971,8 +1022,6 @@ starts disagreeing with itself.
 - `.c-map-slot`
 - `.c-measure`
 - `.c-minimap`
-- `.c-radio`
-- `.c-radio-list`
 - `.c-readout`
 - `.c-scale-bar`
 - `.c-section-head`
@@ -984,7 +1033,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1001,7 +1050,7 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 The parts that make a manual usable: a callout that holds a rule, a list of steps that holds an order, a diff that holds a change, and a pager that holds the way out.
 
-Equivalent contour-* elements are catalogued in §23.
+Equivalent contour-* elements are catalogued in §22.
 
 Five tones. Each carries an icon and a word, so the meaning survives a monochrome print and a reader who cannot tell red from green.
 
@@ -1047,7 +1096,7 @@ One snippet, three package managers. The choice is remembered per group, so a re
 
 A single command with a copy button — the most-used component on any documentation site.
 
-ESM only, 42 kB gzipped, no peer dependencies beyond MapLibre.
+Demo content: the command installs a fictional routing package. Installing Contour itself is §24 Install.
 
 For changelogs and migration guides. The removed line and its replacement sit on adjacent rows, so the eye can compare them without counting.
 
@@ -1059,27 +1108,31 @@ Contour ships no syntax highlighter (zero runtime dependencies); highlighting is
 
 The way out of a long page, at the foot of it. Both links are real links, so they survive a right-click and a middle click.
 
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
+
 ## Subsections
 
 - Callouts
 - Do / Don't
 - Steps
 - Code tabs
-- Install
+- Install command
 - Diff
 - Versions
 - File tree
 - Pager
-- Web component counterpart
+- Web components
 
 ## Blocks documented here
 
-14 block(s). Their facts live in `../contour.components.json`;
+16 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-btn`
 - `.c-callout`
+- `.c-changelog`
+- `.c-code`
 - `.c-code-tabs`
 - `.c-diff`
 - `.c-do-dont`
@@ -1095,7 +1148,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1112,7 +1165,7 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 The persuasive set. These read as an argument rather than an instrument, so the surfaces breathe and the type is set looser than anywhere else in the system.
 
-The same blocks as contour-* elements live in §23.
+The same blocks as contour-* elements live in §22.
 
 A quiet row of names. Monochrome until the pointer arrives.
 
@@ -1134,6 +1187,8 @@ Native disclosure elements, so the answer is in the page before anyone clicks.
 
 One package, one tile source, and the same engine you can read line by line.
 
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
+
 ## Subsections
 
 - Logo wall
@@ -1145,7 +1200,7 @@ One package, one tile source, and the same engine you can read line by line.
 - Feature comparison
 - FAQ
 - Start routing this afternoon.
-- Web component counterpart
+- Web components
 
 ## Blocks documented here
 
@@ -1171,7 +1226,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1188,43 +1243,50 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 Recurring arrangements, documented so a landing page, a documentation site and a dashboard speak the same visual language.
 
-Equivalent contour-* elements are catalogued in §23.
+Equivalent contour-* elements are catalogued in §22.
 
 Run routing without dedicated infrastructure and keep the deployment footprint minimal. The data never leaves the browser.
 
 Every desire line is the map arguing with the plan.
 
-A filter bar, a table, and an empty/error state composed into one task.
+A filter bar and a table composed into one task. Filtering and the empty/error states are the consumer's wiring; the specimen shows the arrangement.
 
 A multi-field form with validity, reset, and submit.
 
-Selecting a row highlights the corresponding map feature and vice versa.
+A map area beside a feature table. The selection sync is the consumer's: listen for contour:select on the table and highlight the matching feature in the engine attached to the map-area seam.
 
-A time slider drives a chart; stale data is badged.
+A time slider emits contour:time-change; the consumer drives the chart from it. The warning badge marks stale data — its state is the consumer's too.
 
 A layer panel emits contour:layer-* events; the consumer's adapter applies them to the engine attached through the map-area seam. The panel never touches the engine itself.
 
-A docs shell with URL-synced section state.
+A docs shell. Use contour-docs-nav for URL-synced current-page state; the shell itself is layout.
 
 Documentation content.
+
+Hidden — the block is not rendered.
+
+Shown — same markup, wider profile.
+
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
 
 - Fewer servers. Faster interactions.
-- Filter + query + empty/error
+- Filter + query
 - Form validation
 - Map + table selection
 - Time slider + chart + stale data
 - Layer panel + map slot
 - Documentation page with URL state
-- Web component counterpart
+- Web components
 
 ## Blocks documented here
 
-19 block(s). Their facts live in `../contour.components.json`;
+20 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
+- `.c-advanced`
 - `.c-badge`
 - `.c-btn`
 - `.c-cluster`
@@ -1247,14 +1309,14 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
 
 
 ---
 
-# Affordances, made visible.
+# Affordances
 
-# Affordances, made visible.
+# Affordances
 
 Section `affordances` — marker `18`, position 19 of 27 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
@@ -1262,9 +1324,9 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 ## What the guide says
 
-An element should look like what it does before anyone touches it. Each interactive class in the system carries a signifier — a shape, a handle, an arrow — that announces its behaviour. Nothing is implied by position alone, and nothing is left to be guessed at.
+Affordances, made visible. An element should look like what it does before anyone touches it. Each interactive class in the system carries a signifier — a shape, a handle, an arrow — that announces its behaviour. Nothing is implied by position alone, and nothing is left to be guessed at. The cards below use .c-affordance, a specimen frame the system itself ships — the documented exception to the guide's frame vocabulary.
 
-Equivalent contour-* elements are catalogued in §23.
+Equivalent contour-* elements are catalogued in §22.
 
 Button
 
@@ -1314,11 +1376,88 @@ Cursor
 
 Every clickable thing declares its cursor — pointer, grab, col-resize. The cheapest signifier there is.
 
-Hidden content revealed on toggle.
+Press model, reserved space, destructive warning, clickable row and direction flip — signifiers with no other home.
 
 This action cannot be undone.
 
 RTL specimen — chevron flips to the inline-start side.
+
+The first focusable element on the page. It is visually hidden until it takes focus, then slides into view at the top-left corner, so a keyboard user can jump past the navigation without a mouse. It is positioned against its containing block rather than the viewport, which is what keeps it inside a scrolling container.
+
+The per-surface composition grammars — landing, documentation, dashboard — and the shared Density profiles panel are documented in Recipes, each beside its recipe.
+
+Hover or focus the panel to strengthen the grip. Reunite with the Resizable panels specimen — the handle is the affordance.
+
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
+
+## Subsections
+
+- State & direction
+- Skip link
+- Tour
+- Resize observer
+- Widget state
+- Composition grammars
+- Web components
+
+## Blocks documented here
+
+29 block(s). Their facts live in `../contour.components.json`;
+only the names are here, because the same figure in two files is how a document
+starts disagreeing with itself.
+
+- `.c-affordance`
+- `.c-affordances`
+- `.c-btn`
+- `.c-card`
+- `.c-destructive-hint`
+- `.c-disclosure`
+- `.c-drag-handle`
+- `.c-draggable`
+- `.c-drop-indicator`
+- `.c-drop-zone`
+- `.c-filter-pill`
+- `.c-icon-badge`
+- `.c-kbd`
+- `.c-linkish`
+- `.c-panel`
+- `.c-pressable`
+- `.c-range`
+- `.c-reserved`
+- `.c-resizable`
+- `.c-resize-handle`
+- `.c-resize-observer`
+- `.c-row-action`
+- `.c-section-head`
+- `.c-select`
+- `.c-skip-link`
+- `.c-stack`
+- `.c-switch`
+- `.c-tour`
+- `.c-widget-state`
+
+---
+
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
+
+
+---
+
+# Recipes
+
+# Recipes
+
+Section `recipes` — marker `19`, position 20 of 27 in the guide.
+Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
+private until v1.0). See `index.json` for the whole set and the shared statement.
+
+## What the guide says
+
+Three shells, one system. Contour covers landing pages, documentation sites and technical dashboards. The components are shared; the composition, density and type scale change. Below are all three, rendered live.
+
+Equivalent contour-* elements are catalogued in §22.
+
+The composition skeleton the recipes compose: grouping helpers, the map frame, containers and the dashboard grid.
 
 The spatial dashboard skeleton: an app shell, a map area with floating panels, a footer for charts, and the containers that fill them.
 
@@ -1374,103 +1513,6 @@ Main content area
 
 Two composition primitives for a dashboard shell. The grid lays its authored children out in a responsive set of columns; the stack is a vertical rhythm with a shared header. Both take their geometry from custom properties, so the consumer sets the column count and the gap rather than overriding the rule.
 
-The first focusable element on the page. It is visually hidden until it takes focus, then slides into view at the top-left corner, so a keyboard user can jump past the navigation without a mouse. It is positioned against its containing block rather than the viewport, which is what keeps it inside a scrolling container.
-
-A landing page is a persuasive argument. Its grammar prioritises storytelling, typography, large-scale composition, editorial rhythm, rich media, persuasive CTA and generous whitespace.
-
-The landing shell composes these blocks in a narrative sequence:
-
-Landing pages use the fluid display scale for headlines and the fixed UI scale for body text. The display scale responds to viewport width; the UI scale does not.
-
-## Subsections
-
-- Layout primitives
-- Dashboard grid and analysis stack
-- Skip link
-- Tour
-- Resize observer
-- Style panel
-- Style switcher
-- Palette editor
-- Widget state
-- Web component counterpart
-- Landing page composition grammar
-- Anatomy
-- Density & rhythm
-- Type scale
-
-## Blocks documented here
-
-44 block(s). Their facts live in `../contour.components.json`;
-only the names are here, because the same figure in two files is how a document
-starts disagreeing with itself.
-
-- `.c-affordance`
-- `.c-affordances`
-- `.c-analysis-stack`
-- `.c-app`
-- `.c-app-body`
-- `.c-badge`
-- `.c-box`
-- `.c-btn`
-- `.c-cluster`
-- `.c-container`
-- `.c-dashboard-grid`
-- `.c-destructive-hint`
-- `.c-disclosure`
-- `.c-drag-handle`
-- `.c-expandable`
-- `.c-filter-pill`
-- `.c-icon-badge`
-- `.c-kbd`
-- `.c-linkish`
-- `.c-map-footer`
-- `.c-map-panel`
-- `.c-map-slot`
-- `.c-menu`
-- `.c-palette-editor`
-- `.c-panel`
-- `.c-pressable`
-- `.c-range`
-- `.c-reserved`
-- `.c-resize-handle`
-- `.c-resize-observer`
-- `.c-row`
-- `.c-row-action`
-- `.c-scrim`
-- `.c-section-head`
-- `.c-select`
-- `.c-sidebar`
-- `.c-skip-link`
-- `.c-stack`
-- `.c-style-panel`
-- `.c-style-switcher`
-- `.c-switch`
-- `.c-tag`
-- `.c-tour`
-- `.c-widget-state`
-
----
-
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
-
-
----
-
-# Three shells, one system.
-
-# Three shells, one system.
-
-Section `recipes` — marker `19`, position 20 of 27 in the guide.
-Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
-private until v1.0). See `index.json` for the whole set and the shared statement.
-
-## What the guide says
-
-Contour covers landing pages, documentation sites and technical dashboards. The components are shared; the composition, density and type scale change. Below are all three, rendered live.
-
-Equivalent contour-* elements are catalogued in §23.
-
 A page whose only job is to earn a click. Generous type, one primary action, and a hero that shows the product rather than describing it. The contour field runs full-bleed behind everything.
 
 Compute routes and isolines from OpenMapTiles entirely client-side. No routing server, no third-party API, no data leaving the device.
@@ -1480,6 +1522,12 @@ No routing infrastructure to size, monitor or pay for. The deployment footprint 
 Millisecond-scale responses with no round trip, so the map feels like a surface rather than a request.
 
 Routing, isolines, a MapLibre control and GeoJSON export in one package.
+
+A landing page is a persuasive argument. Its grammar prioritises storytelling, typography, large-scale composition, editorial rhythm, rich media, persuasive CTA and generous whitespace.
+
+The landing shell composes these blocks in a narrative sequence:
+
+Landing pages use the fluid display scale for headlines and the fixed UI scale for body text. The display scale responds to viewport width; the UI scale does not.
 
 A reading surface where the URL is the state. A navigation tree on the left, a measured prose column in the middle, an on-this-page rail on the right. Every entry is a real link, so it all works without JavaScript.
 
@@ -1497,6 +1545,12 @@ The first call fetches and parses every tile in range. The search itself takes m
 
 On this page
 
+A documentation site is a reading instrument. Its grammar prioritises findability, reading comfort, technical precision, code discoverability and cross-referencing. Below 56rem the navigation column leaves the page: it carries popover, its controller is a popovertarget button (.c-docs-shell__nav-toggle), and the platform supplies Escape, light dismiss and focus return. node tools/audit/docs-behaviours.mjs asserts the drawer and the TOC scroll-spy in a real scrolling page.
+
+The documentation shell composes these blocks in a fixed arrangement:
+
+Every component reference in documentation must be a live link to its API reference entry.
+
 A scanning surface. Density is the feature: comfortable by default, one toggle for compact. Every panel reports its own state, and chart colours come from a dedicated token layer so series stay distinguishable.
 
 Last 7 days · all profiles
@@ -1505,43 +1559,64 @@ By route volume
 
 48 rows · sorted by latency
 
-A documentation site is a reading instrument. Its grammar prioritises findability, reading comfort, technical precision, code discoverability and cross-referencing. Below 56rem the navigation column leaves the page: it carries popover, its controller is a popovertarget button (.c-docs-shell__nav-toggle), and the platform supplies Escape, light dismiss and focus return. node tools/audit/docs-behaviours.mjs asserts the drawer and the TOC scroll-spy in a real scrolling page.
+An analytical dashboard is a workspace. Its grammar prioritises density, interpretation, cross-filtering, context preservation, comparison, rapid navigation, monitoring and freshness. The docked variant is .c-workspace-shell: sidebar, central stage, resize handle and inspector as one body grid. Below 64rem the body collapses to one column, the handle is removed and the inspector becomes a popover drawer opened by .c-workspace-shell__inspector-toggle. node tools/audit/workspace-shell.mjs measures both layouts.
 
-The documentation shell composes these blocks in a fixed arrangement:
+The dashboard shell composes these 10 blocks into a spatial workspace:
 
-Every component reference in documentation must be a live link to its API reference entry.
+Navigation, central stage, resize handle and docked inspector in one body grid. Below 64rem the body is one column, the handle is removed and the inspector becomes a drawer opened by its toggle.
+
+Central stage
+
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
 
+- Shell primitives
+- Layout primitives
+- Dashboard grid and analysis stack
 - Landing page
+- Landing grammar
+- Landing anatomy
+- Type scale
 - Documentation site
-- Technical dashboard
-- Web component counterpart
-- Documentation composition grammar
-- Anatomy
-- Density & rhythm
+- Documentation grammar
+- Documentation anatomy
 - Cross-referencing contract
+- Technical dashboard
+- Dashboard grammar
+- Dashboard anatomy
+- Docked workspace shell
+- Cross-view interaction contract
+- Density profiles
+- Web components
 
 ## Blocks documented here
 
-40 block(s). Their facts live in `../contour.components.json`;
+56 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
+- `.c-analysis-stack`
 - `.c-anchor`
+- `.c-app`
+- `.c-app-body`
 - `.c-badge`
+- `.c-box`
 - `.c-breadcrumb`
 - `.c-btn`
 - `.c-callout`
 - `.c-chart`
 - `.c-chart-grid`
 - `.c-chip`
+- `.c-cluster`
 - `.c-code`
 - `.c-code-tabs`
+- `.c-container`
 - `.c-dash-freshness`
 - `.c-dash-kpi-row`
 - `.c-dash-shell`
 - `.c-dash-toolbar`
+- `.c-dashboard-grid`
 - `.c-delta`
 - `.c-docs-nav`
 - `.c-docs-shell`
@@ -1555,23 +1630,32 @@ starts disagreeing with itself.
 - `.c-landing-features`
 - `.c-landing-hero`
 - `.c-legend`
+- `.c-map-footer`
+- `.c-map-panel`
+- `.c-map-slot`
 - `.c-metrics`
 - `.c-pager`
 - `.c-panel`
 - `.c-prose`
 - `.c-readout`
 - `.c-recipe`
+- `.c-resize-handle`
+- `.c-row`
 - `.c-section-head`
 - `.c-segmented`
+- `.c-sidebar`
 - `.c-sparkline`
+- `.c-stack`
 - `.c-table`
 - `.c-table-wrap`
+- `.c-tag`
 - `.c-threshold`
 - `.c-toc`
+- `.c-workspace-shell`
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1588,31 +1672,24 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 Every decision in the system is a custom property. Change one and watch the component respond — this is the same mechanism a consumer would use to retheme. The playground writes into a .c-theme-scope, a subtree that re-derives the brand layer from its own knobs.
 
-Equivalent contour-* elements are catalogued in §23.
+Equivalent contour-* elements are catalogued in §22.
 
 The playground writes directly to the scoped container. Nothing here is a special case — it is the same custom-property contract the tokens expose.
 
-An analytical dashboard is a workspace. Its grammar prioritises density, interpretation, cross-filtering, context preservation, comparison, rapid navigation, monitoring and freshness. The docked variant is .c-workspace-shell: header, sidebar, central stage, resize handle and inspector as one body grid. Below 64rem the body collapses to one column, the handle is removed and the inspector becomes a popover drawer opened by .c-workspace-shell__inspector-toggle. node tools/audit/workspace-shell.mjs measures both layouts.
+The dashboard composition grammar — anatomy, docked shell, cross-view contract — and the shared Density profiles panel live in Recipes, beside the dashboard recipe.
 
-The dashboard shell composes these 10 blocks into a spatial workspace:
-
-Header, navigation, central stage, resize handle and docked inspector in one body grid. Below 64rem the body is one column, the handle is removed and the inspector becomes a drawer opened by its toggle.
-
-Central stage
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
 
 - A component under test
-- Web component counterpart
-- Dashboard composition grammar
-- Spatial workspace family
-- Docked workspace shell
-- Density & rhythm
-- Cross-view interaction contract
+- Dashboard grammar
+- Web components
+- Theme scope
 
 ## Blocks documented here
 
-15 block(s). Their facts live in `../contour.components.json`;
+12 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -1624,24 +1701,21 @@ starts disagreeing with itself.
 - `.c-field`
 - `.c-icon-badge`
 - `.c-kbd`
-- `.c-panel`
 - `.c-pill`
 - `.c-range`
-- `.c-resize-handle`
 - `.c-section-head`
 - `.c-theme-scope`
-- `.c-workspace-shell`
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
 
 
 ---
 
-# Two themes, one cascade.
+# Theming
 
-# Two themes, one cascade.
+# Theming
 
 Section `theming` — marker `21`, position 22 of 27 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
@@ -1649,9 +1723,9 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 ## What the guide says
 
-The color-scheme property on :root is the only switch. Every semantic token resolves through light-dark(), so the palette follows the OS by default — and CSS never depends on JavaScript to be readable.
+Two themes, one cascade. The color-scheme property on :root is the only switch. Every semantic token resolves through light-dark(), so the palette follows the OS by default — and CSS never depends on JavaScript to be readable.
 
-Equivalent contour-* elements are catalogued in §23.
+Equivalent contour-* elements are catalogued in §22.
 
 Deeper surfaces, one hairline, no shadows. Designed for long sessions in a dim room and for maps that need to glow against the page.
 
@@ -1659,17 +1733,9 @@ A paper-white chart with ink text. The same five families, re-stepped for contra
 
 Stored in localStorage, applied before first paint.
 
-Compact state
+Widgets for editing a theme: a style panel for layer styles, a switcher for schemes, a palette editor for chart colours. The specimens show the markup contract; the wiring is the consumer's.
 
-Expanded state with more content and a wider layout.
-
-Compact surface that expands into a dialog.
-
-Expanded surface reached by morphing the card.
-
-Thumbnail
-
-Full surface with the complete content and a wider layout.
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
 
@@ -1677,69 +1743,34 @@ Full surface with the complete content and a wider layout.
 - Daylight
 - Scheme preference
 - Accessibility contract
-- Before
-- After
-- Card
-- Preview
-- Detail
-- Web component counterpart
+- Scoped theming
+- Theming tooling
+- Style panel
+- Style switcher
+- Palette editor
+- Web components
 
 ## Blocks documented here
 
-10 block(s). Their facts live in `../contour.components.json`;
+11 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-badge`
 - `.c-btn`
-- `.c-card`
-- `.c-dialog`
 - `.c-dot`
 - `.c-icon-badge`
 - `.c-kbd`
-- `.c-panel`
+- `.c-palette-editor`
 - `.c-section-head`
 - `.c-segmented`
+- `.c-style-panel`
+- `.c-style-switcher`
+- `.c-theme-scope`
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
-
-
----
-
-# Install
-
-# Install
-
-Section `install` — marker `22`, position 23 of 27 in the guide.
-Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
-private until v1.0). See `index.json` for the whole set and the shared statement.
-
-## What the guide says
-
-One entry point, no runtime. Install from npm for the bundled dist/ deliverables, or link src/css/ds.css straight off a disk.
-
-Equivalent contour-* elements are catalogued in §23.
-
-Slotted content in the shadow root.
-
-## Blocks documented here
-
-6 block(s). Their facts live in `../contour.components.json`;
-only the names are here, because the same figure in two files is how a document
-starts disagreeing with itself.
-
-- `.c-badge`
-- `.c-btn`
-- `.c-code`
-- `.c-icon-badge`
-- `.c-kbd`
-- `.c-section-head`
-
----
-
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1748,67 +1779,81 @@ Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+0
 
 # Web components
 
-Section `webcomponents` — marker `23`, position 24 of 27 in the guide.
+Section `webcomponents` — marker `22`, position 23 of 27 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
 ## What the guide says
 
-Detailed interactive stories, controls, keyboard paths and workflow demonstrations live in the optional Storybook workshop (npm run storybook). This section keeps the concise contract, reactivity, events, slots/parts and ownership boundary; Storybook links back to it and does not redefine it.
+Detailed interactive stories, controls, keyboard paths and workflow demonstrations live in the optional Storybook workshop ( npm run storybook ). This section keeps the concise contract, reactivity, events, slots/parts and ownership boundary; Storybook links back to it and does not redefine it.
 
-Open the local Storybook workshop after npm run build, or start it with npm run storybook. The complete registered-element catalogue is in Registered elements; focused interaction stories include forms, charts, overlays and dashboard workflows.
+Where each shape of the markup lives: §04–§24 show every block as the CSS an author writes by hand, and this section shows the same blocks as elements that generate it. The division is deliberate, not a migration left half-done. The raw markup is the contract a consumer copies, and it works with no script at all; this layer is the optional enhancement over that same contract, so a page can drop it and lose nothing but its attributes.
 
-Optional progressive enhancement. Load contour-wc.js after ds.css to use contour-* and contour-shadow-* custom elements that generate their scaffolding from attributes. Light-DOM elements use the cascade directly; shadow-DOM elements ship slots and adopted stylesheets for encapsulation.
+How the element layer behaves, stated once. The panels below demonstrate each part of it; the catalogue follows.
 
-Where each shape of the markup lives: §04–§22 show every block as the CSS an author writes by hand, and this section shows the same blocks as elements that generate it. The division is deliberate, not a migration left half-done. The raw markup is the contract a consumer copies, and it works with no script at all; this layer is the optional enhancement over that same contract, so a page can drop it and lose nothing but its attributes.
-
-Reactivity: every component extends ContourBase, which snapshots the author's nodes and class on first connect. An attribute change restores that snapshot, re-runs render(), and re-wires behaviour via enhance(), so authored content and listeners survive while generated nodes are rebuilt. Form values are preserved across a re-render; render bodies use ensure() for update-or-create reactivity.
-
-Composition: components never reach into one another. A host composes by nesting or slotted content, and interactive components emit a published vocabulary of bubbling contour:* CustomEvents — every name, its payload keys and its composed flag are the event table below — that a parent handles without coupling to internals. Shadow wrappers adopt the document's same-origin sheets once and share one parsed stylesheet across instances.
-
-Shadow layer parity: the contour-shadow-* wrappers are a styling shell. They adopt the document's sheets and wire a small set of behaviours (tabs, segmented, combobox, tree, menu, pagination, copy, removable); the remaining wrappers provide ARIA setup only. Shadow tabs and code-tabs use a slot template and expect authored panels, unlike the light-DOM tabs which generate panels from the tabs attribute. Consumers who need full widget behaviour should use the light-DOM contour-* elements.
-
-Async-state contract: 60 components expose loading, error, empty, retry and skeleton attributes, rendered through the shared wireStates / renderStates helpers in src/js/wc/states.mjs. A component that reads one of these attributes but does not call wireStates is a bug.
-
-Property reflection: every component declares a properties map (name → { attribute, type }), and ContourBase installs accessors so el.value = 42 writes the attribute and triggers the normal re-render path. Types are String (default), Number and Boolean; a null/false value removes the attribute. Components that observe an attribute but omit it from properties are not reflectable — the wc-contract gate flags the gap.
-
-Mutation and events: attributes are the public input; a consumer mutates them directly (el.setAttribute("variant", "danger") or the reflected property) and the component re-renders. Interactive components emit the bubbling contour:* events in the table above with composed: true, so a parent — including one inside a shadow root — handles them without coupling to internals. Form controls use ElementInternals and emit contour:input / contour:change with { name, value, checked }.
-
-Overlay host API: contour-dialog, contour-drawer and contour-sheet open through show() or its native-named alias showModal() — both are the modal path: they lock the document, inert the background, move focus inside and restore it on close(). The open property reflects the state and routes writes through the same methods, and returnValue persists after close, as on the platform's own dialog element. Each transition emits contour:open / contour:close exactly once; contour-shadow-dialog carries the same surface over a native dialog element.
-
-Slots and parts: the contour-shadow-* wrappers adopt the document's sheets and expose ::part() hooks for the named regions in their templates; slotted content is preserved across re-render because the base class snapshots authored nodes. Loading, error, empty and skeleton states are rendered through the shared wireStates / renderStates helpers, so a component that reads one of those attributes without calling wireStates is a bug.
-
-Component maturity and completeness: the catalog divides components into four levels of implementation depth: Primitive (single-purpose atomic building blocks like box, stack, readout, kbd; they lay out children or render tokens); Scaffold (structural frames like dash-shell and dashboard-grid that provide CSS classes and wire host attributes but leave windowing/docking to the host application); Composition (hosts that compose multiple primitives through slots and event seams, such as header, sidebar, split-view, and map-area); and Complete widget (autonomous interactive controls with full keyboard navigation, roving tabindex, ARIA roles, form association, and event dispatch, such as combobox, table, dialog, time-slider, and sortable-list). A component that merely renders its HTML markup is not a complete control until it fulfills its interaction, keyboard, form-value and ARIA contracts.
-
-Token-name compatibility: consumers migrating from libreship may keep their --ls-* names by aliasing them onto the corresponding --color-* / --chart-* tokens on :root; the system publishes only the Contour names.
+the catalog divides components into four levels of implementation depth: Primitive (single-purpose atomic building blocks like box, stack, readout, kbd; they lay out children or render tokens); Scaffold (structural frames like dash-shell and dashboard-grid that provide CSS classes and wire host attributes but leave windowing/docking to the host application); Composition (hosts that compose multiple primitives through slots and event seams, such as header, sidebar, split-view, and map-area); and Complete widget (autonomous interactive controls with full keyboard navigation, roving tabindex, ARIA roles, form association, and event dispatch, such as combobox, table, dialog, time-slider, and sortable-list). A component that merely renders its HTML markup is not a complete control until it fulfills its interaction, keyboard, form-value and ARIA contracts.
 
 The same table contract composes inside a stack, while an error boundary keeps a fallback local to the failed widget.
-
-Every contour:* event the layer dispatches, the payload keys an emission site can carry, and the composed flag. Payload keys are the union of keys the emission sites pass; an empty payload is an event that carries no detail object. Composition here is what the flag is for: a component hosted inside another author's shadow root still surfaces its events to the document, and a consumer reads the same frozen list from window.ContourEvents.
 
 One card, two ways to change it. Writing three attributes in turn rebuilds the card three times; the same three writes inside batch() rebuild it once. The count is the element's own renderCount, not a number this page keeps, so it cannot drift from what the layer did.
 
 A single attribute write runs the whole lifecycle, in order. The four rows below are filled from the element rather than from this page: the count is renderCount, and the last row only turns green once the close button — which the layer rebuilt during the re-render — still handles a click. That is the part a re-render gets wrong when a listener is captured on a node the render then replaces.
 
-Concise usage notes for the web-component layer. The generated API cards above cover structural inputs (observed attributes, properties, parts); these notes cover intent, composition and gotchas the cards cannot express. Full text: tmp/dx_notes.md.
-
 Toggle attributes live and watch the component re-render. The alert's variant and the kpi's value are driven by the controls below; no page-level state is kept.
 
 The form family — contour-input, contour-textarea, contour-field, contour-select (single and multiple), contour-combobox, contour-check, contour-radio, contour-switch, contour-range, contour-radio-list, contour-version, contour-checkbox-group, contour-search-field, contour-input-group, contour-number-field, contour-date-picker, contour-time-picker, contour-color-picker, contour-file-upload and contour-tags-input — participates in a native form via ElementInternals: values submit under the host's name (a multi-select and a checkbox group submit one entry per selected value), required reports validity, reset restores the authored default, and typed text survives an unrelated attribute change. The wc-contract gate measures each of these contracts. Submit the form below to see the FormData it produces.
 
+Every contour:* event the layer dispatches, the payload keys an emission site can carry, and the composed flag. Payload keys are the union of keys the emission sites pass; an empty payload is an event that carries no detail object. Composition here is what the flag is for: a component hosted inside another author's shadow root still surfaces its events to the document, and a consumer reads the same frozen list from window.ContourEvents.
+
 Interactive components emit bubbling contour:* CustomEvents on the host, so a parent handles them without coupling to internals. The menu below emits contour:select; the pagination emits contour:page.
 
-Authored content survives re-renders.
+Concise usage notes for the web-component layer. The generated API cards above cover structural inputs (observed attributes, properties, parts); these notes cover intent, composition and gotchas the cards cannot express. Full text: tmp/dx_notes.md.
+
+The contour-shadow-* wrappers: styling shells that adopt the document's sheets. The parity contract is in the layer-contract panel above.
 
 Slotted content in the shadow root.
 
 Dialog body content.
 
-Dialog body content.
+Loading, error, empty and skeleton rendered through the shared wireStates / renderStates helpers.
 
-Dialog body content.
+The §06 blocks as elements.
+
+The §07 blocks as elements, with form association via ElementInternals.
+
+The §08 blocks as elements.
+
+The §09 blocks as elements.
+
+Authored content survives re-renders.
 
 Content behind the scrim.
+
+The §10 blocks as elements.
+
+The §11 blocks as elements.
+
+The §12 blocks as elements. Dialog, drawer and sheet open through show() / showModal().
+
+Dialog body content.
+
+Drawer body content.
+
+The §13 blocks as elements, including the chart family.
+
+The §14 blocks as elements.
+
+The §15 blocks as elements.
+
+The §16 blocks as elements.
+
+The §17 blocks as elements.
+
+The §18 blocks as elements.
+
+The §19 blocks as elements.
+
+Cross-component attribute contracts the catalogue specimens above only summarise: chart naming and per-series colour, brownout shedding, live data, controlled selection, plot marks and the flow summary.
 
 Chart naming and legend. label names the chart; it wins over the axis JSON's label in the aria-label fallback, and an author's own aria-label is never overwritten. The legend auto-renders from series[].label; legend="off" (also false/none/0) suppresses it for consumers with their own legend chrome.
 
@@ -1820,26 +1865,44 @@ Live data. Streaming values is a JSON numeric array (attribute, src payload fiel
 
 Controlled selection. Table and grid selected is a JSON array of row keys driving the checkboxes / aria-selected from an external store (the selected property is the same door and wins while pushed). Keys: an object row's id/key, else the cell of a column flagged as the key column, else the row's canonical JSON. Rows carry data-row-key; table contour:select gains key/index beside rows, grid contour:select carries datum identity {row, key, index}, and filter-change's filter gains selectedKeys beside selectedRows — write selectedKeys back to selected to round-trip. Without a selected write the legacy positional contract is unchanged.
 
-Plot marks. The contour-plot isolines are focusable marks in a named group (roving tabindex, arrows/Home/End); click or Enter/Space emits contour:select {level, value, index} — level the 1-based isoline ordinal, value the iso-level.
+Plot marks. The contour-contour-plot isolines are focusable marks in a named group (roving tabindex, arrows/Home/End); click or Enter/Space emits contour:select {level, value, index} — level the 1-based isoline ordinal, value the iso-level.
 
 Flow summary. contour-flow-map accepts a flows (alias edges) JSON array and renders a captioned accessible summary table, one row per edge (source → target ± magnitude); marks stay node chips and no edge geometry is drawn.
 
 ## Subsections
 
+- The layer contract
 - Composition and states
-- Event vocabulary
 - Reactivity, counted
 - One write, from top to bottom
-- DX notes (per component)
 - Reactivity playground
 - Form association
+- Event vocabulary
 - Event emission
+- DX notes (per component)
+- Shadow layer
+- Async states
+- Actions
+- Forms
+- Status & labels
+- Surfaces
+- Navigation
+- Feedback
+- Overlays
+- Data display
+- Map field & chrome
+- Documentation
+- Landing
+- Patterns & filters
+- Affordances & interaction
+- Shells & recipes
 - Attribute & property reference
-- R25 attribute contracts
+- Attribute contracts
+- Contract notes
 
 ## Blocks documented here
 
-30 block(s). Their facts live in `../contour.components.json`;
+26 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -1864,10 +1927,6 @@ starts disagreeing with itself.
 - `.c-section-head`
 - `.c-select`
 - `.c-shortcut`
-- `.c-shortcut-list`
-- `.c-shortcut-overlay`
-- `.c-shortcut-panel`
-- `.c-shortcut-row`
 - `.c-spatial-filter`
 - `.c-split-view`
 - `.c-stack`
@@ -1876,52 +1935,16 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
 
 
 ---
 
-# API reference.
+# Map engine
 
-# API reference.
+# Map engine
 
-Section `apireference` — marker `24`, position 25 of 27 in the guide.
-Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
-private until v1.0). See `index.json` for the whole set and the shared statement.
-
-## What the guide says
-
-Per-element reference generated from contour.components.json: host-set inputs, sheet-defaulted vars, variants, element count and token count.
-
-Per-element reference generated from contour.components.json: host-set inputs, sheet-defaulted vars, variants, element count and token count. Regenerate with node tools/gen-api-cards.mjs.
-
-## Subsections
-
-- Component API reference
-
-## Blocks documented here
-
-4 block(s). Their facts live in `../contour.components.json`;
-only the names are here, because the same figure in two files is how a document
-starts disagreeing with itself.
-
-- `.c-disclosure`
-- `.c-panel`
-- `.c-section-head`
-- `.c-stack`
-
----
-
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
-
-
----
-
-# Map engine integration.
-
-# Map engine integration.
-
-Section `mapengine` — marker `25`, position 26 of 27 in the guide.
+Section `mapengine` — marker `23`, position 24 of 27 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -1932,8 +1955,6 @@ Contour ships the interface and deliberately stays out of the map engine's turf.
 The seam is duck-typed and event-driven: a consumer attaches a live engine instance to a Contour component, reads viewport bounds back through a neutral accessor, and forwards Contour's bubbling events to the engine's own API. No engine symbol leaks into the system, and a page can drop the engine without touching Contour.
 
 The consumer owns this canvas; the system themes the chrome around it.
-
-Map-engine seam: Contour never imports a map library. Attach a live engine via el.attachMap(map) (or set el.map = map); read viewport bounds via el.getViewport(). Events (contour:map-control, contour:map-attach, contour:map-detach) are composed and bubble through shadow hosts. See templates/map.html for a working MapLibre example.
 
 Contract (R16-25): data components announce filter changes via contour:filter-change (bubbling, composed) with { source, filter } detail. A global contour:clear-all resets every filterable component to its default state. Contour owns the event contract; libreship owns the state store and re-applies filters by setting attributes.
 
@@ -1947,12 +1968,19 @@ Contract (R16-29): contour-chart and contour-legend offer an opt-in accessible d
 
 Contract (R16-30): a resizable split pane between map and data panels uses contour-resizable on the divider. It emits contour:resize with the new split ratio so both panels can reflow. Consumers wire the resize to their map's resize() and their table's virtual scroll.
 
-Recipes (R16-32): import only the family you need. Each per-family bundle includes the shared core plus that family's components.
+Five import quickstarts, one per family bundle.
+
+Import only the family you need: each per-family bundle includes the shared core plus that family's components.
+
+The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
 ## Subsections
 
+- Map area
+- Mounting a live engine
 - Map popup
-- Web component counterpart
+- Wiring recipes
+- Web components
 
 ## Blocks documented here
 
@@ -1962,23 +1990,104 @@ starts disagreeing with itself.
 
 - `.c-btn`
 - `.c-icon-badge`
-- `.c-map-area`
 - `.c-map-popup`
 - `.c-section-head`
+- `.c-split-map`
 - `.c-split-pane`
 - `.c-table`
 - `.c-table-wrap`
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
 
 
 ---
 
-# Component index.
+# Install
 
-# Component index.
+# Install
+
+Section `install` — marker `24`, position 25 of 27 in the guide.
+Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
+private until v1.0). See `index.json` for the whole set and the shared statement.
+
+## What the guide says
+
+One entry point, no runtime. From a checkout, link src/css/ds.css straight off a disk. The npm package (contour-ds) ships the bundled dist/ deliverables at v1.0 — until then the registry and package are private, so treat the npm paths below as the published shape, not a live instruction.
+
+Equivalent contour-* elements are catalogued in §22.
+
+Slotted content in the shadow root.
+
+The contract a third party follows. A component is a CSS block in the right layer, a specimen in the guide, and a snippet the tool extracts.
+
+## Subsections
+
+- How to add a component
+
+## Blocks documented here
+
+6 block(s). Their facts live in `../contour.components.json`;
+only the names are here, because the same figure in two files is how a document
+starts disagreeing with itself.
+
+- `.c-badge`
+- `.c-btn`
+- `.c-code`
+- `.c-icon-badge`
+- `.c-kbd`
+- `.c-section-head`
+
+---
+
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
+
+
+---
+
+# API reference
+
+# API reference
+
+Section `apireference` — marker `25`, position 26 of 27 in the guide.
+Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
+private until v1.0). See `index.json` for the whole set and the shared statement.
+
+## What the guide says
+
+Per-element reference generated from contour.components.json: host-set inputs, sheet-defaulted vars, variants, element count and token count.
+
+The elements themselves are catalogued in Web components; the blocks behind them in Component index.
+
+Per-element reference generated from contour.components.json: host-set inputs, sheet-defaulted vars, variants, element count and token count. Regenerate with node tools/gen-api-cards.mjs.
+
+## Subsections
+
+- Component API reference
+
+## Blocks documented here
+
+5 block(s). Their facts live in `../contour.components.json`;
+only the names are here, because the same figure in two files is how a document
+starts disagreeing with itself.
+
+- `.c-disclosure`
+- `.c-icon-badge`
+- `.c-panel`
+- `.c-section-head`
+- `.c-stack`
+
+---
+
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
+
+
+---
+
+# Component index
+
+# Component index
 
 Section `componentindex` — marker `26`, position 27 of 27 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
@@ -1986,39 +2095,21 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 ## What the guide says
 
-Coverage specimens for shipped blocks not yet shown in a family section.
-
-Responsive content
-
-Sheet body content.
+Every shipped block, grouped by the family section that documents it in context, with its selector and a jump to that section. A navigational index derived from contour.components.json — the specimens themselves live in their family sections and the web-component catalogue.
 
 ## Blocks documented here
 
-19 block(s). Their facts live in `../contour.components.json`;
+5 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
-- `.c-avatar`
-- `.c-avatar-group`
-- `.c-banner`
-- `.c-btn`
-- `.c-calendar`
-- `.c-carousel`
-- `.c-changelog`
-- `.c-data-export`
-- `.c-divider`
-- `.c-fab`
-- `.c-pivot`
-- `.c-pull-to-refresh`
-- `.c-responsive-content`
+- `.c-icon-badge`
+- `.c-kbd`
 - `.c-section-head`
-- `.c-skeleton`
-- `.c-skeleton-group`
-- `.c-split-map`
-- `.c-status-light`
-- `.c-swatch`
+- `.c-table`
+- `.c-table-wrap`
 
 ---
 
-Source `index.html` @ `dcd59eb6aa2a714f` · last committed 2026-11-22T10:41:06+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6237065bc20306d9` · last committed 2026-11-23T10:24:57+01:00 · no URL: the project is private until v1.0.
 
