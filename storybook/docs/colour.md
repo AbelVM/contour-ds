@@ -31,7 +31,7 @@ For values with a real midpoint — anomalies, residuals, change. Two hues meet 
 
 ## Blocks documented here
 
-7 block(s). Their facts live in `../contour.components.json`;
+8 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -41,8 +41,9 @@ starts disagreeing with itself.
 - `.c-legend`
 - `.c-row`
 - `.c-section-head`
+- `.c-stack`
 - `.c-swatch`
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:01:24+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.

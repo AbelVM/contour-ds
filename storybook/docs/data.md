@@ -14,10 +14,6 @@ Direction is drawn as well as named — an arrow, a word, and a colour that agre
 
 What just happened, newest first. The dot carries the severity; the time stays in mono so a column of them still scans.
 
-Semantic table (.c-table + .c-table-wrap) is a native table element with sorting, selection, responsive column hiding, and density control. It is the default for tabular data that fits in the DOM.
-
-Data grid (.c-data-grid + ) adds virtualization, cell keyboard navigation, column resizing, client-side filtering, and pagination. Use it when row counts exceed ~500 or when grid-style cell focus is required. The two contracts are separate: a semantic table does not virtualize; a data grid does not use native table semantics for its rows.
-
 Eight hues separate by hue, not by lightness — so a line also carries a dash pattern, and the legend previews that pattern. No chart asks the reader to tell two colours apart, and every series clears 3:1 against every surface it can be drawn on (canvas, canvas-sunken, surface-1/2/3, surface-raised), in both themes.
 
 Bars for magnitude, one hue per series. The same plot, axis and tooltip vocabulary as the line chart — only the mark changes.
@@ -116,4 +112,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:01:24+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.

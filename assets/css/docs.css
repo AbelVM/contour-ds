@@ -877,6 +877,18 @@
     tab-size: 2;
   }
 
+  /* An illustration disclosure (R26-22): the example is a guide-only token
+     visualiser, so the body holds a sentence instead of code. It floats on
+     the same .ds-code__body machinery as a snippet; only the content differs. */
+  .ds-code__note {
+    margin: 0;
+    padding: 0.9rem 1rem;
+    max-inline-size: 68ch;
+    font-size: var(--type-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-muted);
+  }
+
   .ds-code__copy {
     /* The copy action sits in the summary row, to the right, so it never
        covers the code it copies. */
@@ -1592,7 +1604,11 @@
   margin-block-start: 0.5rem;
 }
 
-.ds-spec .ds-panel > .ds-row + .ds-row {
+/* The guide's air between two specimen rows. R26-22 moved the status rows
+   from the guide-only ds-row to the shipped c-cluster, so the rhythm follows
+   the shipped selector too (population checked: the swapped pair only). */
+.ds-spec .ds-panel > .ds-row + .ds-row,
+.ds-spec .ds-panel > .c-cluster + .c-cluster {
   margin-block-start: 0.75rem;
 }
 
@@ -1649,7 +1665,8 @@
 /* A panel that IS the snippet root (data-snippet on the panel itself): its
    rows and tables take the guide's rhythm. Panels that merely hold a wrapped
    specimen keep the component's own spacing. */
-.ds-panel[data-snippet] > .ds-row:not(:first-child) {
+.ds-panel[data-snippet] > .ds-row:not(:first-child),
+.ds-panel[data-snippet] > .c-cluster:not(:first-child) {
   margin-block-start: var(--space-md);
 }
 

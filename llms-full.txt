@@ -27,7 +27,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -79,7 +79,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -119,7 +119,7 @@ For values with a real midpoint — anomalies, residuals, change. Two hues meet 
 
 ## Blocks documented here
 
-7 block(s). Their facts live in `../contour.components.json`;
+8 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -129,11 +129,12 @@ starts disagreeing with itself.
 - `.c-legend`
 - `.c-row`
 - `.c-section-head`
+- `.c-stack`
 - `.c-swatch`
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -176,7 +177,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -224,7 +225,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -286,7 +287,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -335,7 +336,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -383,7 +384,7 @@ The same controls as elements. Attributes are the canonical wire format; the ful
 
 ## Blocks documented here
 
-37 block(s). Their facts live in `../contour.components.json`;
+38 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -418,6 +419,7 @@ starts disagreeing with itself.
 - `.c-select`
 - `.c-sortable-list`
 - `.c-split-button`
+- `.c-stack`
 - `.c-stepper`
 - `.c-switch`
 - `.c-tag`
@@ -427,7 +429,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -477,7 +479,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -549,7 +551,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -638,7 +640,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -736,7 +738,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -831,7 +833,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -853,10 +855,6 @@ Equivalent contour-* elements are catalogued in §22.
 Direction is drawn as well as named — an arrow, a word, and a colour that agrees.
 
 What just happened, newest first. The dot carries the severity; the time stays in mono so a column of them still scans.
-
-Semantic table (.c-table + .c-table-wrap) is a native table element with sorting, selection, responsive column hiding, and density control. It is the default for tabular data that fits in the DOM.
-
-Data grid (.c-data-grid + ) adds virtualization, cell keyboard navigation, column resizing, client-side filtering, and pagination. Use it when row counts exceed ~500 or when grid-style cell focus is required. The two contracts are separate: a semantic table does not virtualize; a data grid does not use native table semantics for its rows.
 
 Eight hues separate by hue, not by lightness — so a line also carries a dash pattern, and the legend previews that pattern. No chart asks the reader to tell two colours apart, and every series clears 3:1 against every surface it can be drawn on (canvas, canvas-sunken, surface-1/2/3, surface-raised), in both themes.
 
@@ -956,7 +954,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1034,7 +1032,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1126,13 +1124,14 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-16 block(s). Their facts live in `../contour.components.json`;
+17 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-btn`
 - `.c-callout`
 - `.c-changelog`
+- `.c-cluster`
 - `.c-code`
 - `.c-code-tabs`
 - `.c-diff`
@@ -1149,7 +1148,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1227,7 +1226,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1310,7 +1309,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1439,7 +1438,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1656,7 +1655,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1709,7 +1708,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1771,7 +1770,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1905,7 +1904,7 @@ Flow summary. contour-flow-map accepts a flows (alias edges) JSON array and rend
 
 ## Blocks documented here
 
-26 block(s). Their facts live in `../contour.components.json`;
+27 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -1920,6 +1919,7 @@ starts disagreeing with itself.
 - `.c-icon-badge`
 - `.c-kbd`
 - `.c-link`
+- `.c-menu`
 - `.c-panel`
 - `.c-price`
 - `.c-provenance`
@@ -1938,7 +1938,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -2002,7 +2002,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -2044,7 +2044,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -2083,7 +2083,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -2114,5 +2114,5 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:25:38+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.
 

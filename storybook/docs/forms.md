@@ -39,7 +39,7 @@ The same controls as elements. Attributes are the canonical wire format; the ful
 
 ## Blocks documented here
 
-37 block(s). Their facts live in `../contour.components.json`;
+38 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -74,6 +74,7 @@ starts disagreeing with itself.
 - `.c-select`
 - `.c-sortable-list`
 - `.c-split-button`
+- `.c-stack`
 - `.c-stepper`
 - `.c-switch`
 - `.c-tag`
@@ -83,4 +84,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `df3c7cbc1dfb0312` · last committed 2026-11-23T12:01:24+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `40ebf288600ef101` · last committed 2026-11-23T12:43:28+01:00 · no URL: the project is private until v1.0.

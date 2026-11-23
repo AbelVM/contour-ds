@@ -45,10 +45,42 @@ const isSpecName = (element) =>
   GUIDE_HEADINGS.some((name) => hasClass(element, name));
 
 /**
- * Is this element the explanatory prose under a heading?
+ * Is this element the guide's own commentary rather than component markup?
+ *
+ * Three shapes, one contract (R26-22): none of them is something a consumer
+ * copies, so none of them belongs in a snippet.
+ *
+ * - `p.muted` — the original prose predicate.
+ * - `.ds-panel__prose` — the class docs.css defines as "guide prose under a
+ *   panel heading (never copied)". The predicate used to match only `p.muted`,
+ *   so prose carrying this class alone leaked into 15 published snippets.
+ *   Matching the class itself fulfils the comment that always described it.
+ * - `ul.ds-list` / `ol.ds-list` — the guide's own link lists (the anatomy
+ *   panels list links to the guide's API cards). No shipped block uses
+ *   `ds-list`: the one component that takes an authored list, `contour-menu`,
+ *   expects `ul.c-menu` (ContourMenu re-parents authored items into it), so a
+ *   `ds-list` inside an example is always guide furniture.
+ *
+ * A panel whose whole content is commentary yields no snippet and no
+ * `.ds-example` wrapper: it is narrative, not an example, and it keeps no
+ * disclosure because there is no markup to disclose.
  * @param {any} element
  */
-const isProse = (element) => element.name === "p" && hasClass(element, "muted");
+const isProse = (element) =>
+  (element.name === "p" && hasClass(element, "muted")) ||
+  hasClass(element, "ds-panel__prose") ||
+  ((element.name === "ul" || element.name === "ol") && hasClass(element, "ds-list"));
+
+/**
+ * Is this example a guide-only illustration (R26-22, kind 3)?
+ *
+ * A token visualiser — an easing track, a space scale, a radius grid — is not
+ * component markup and has no consumer snippet. The marker says so explicitly;
+ * the tool answers with a disclosure that says it is an illustration instead of
+ * publishable code, and `execute-docs` counts and prints the exemption.
+ * @param {any} element
+ */
+const isIllustration = (element) => element.attrs["data-illustration"] !== undefined;
 
 /**
  * Is this element the generated code disclosure?
@@ -183,8 +215,9 @@ const source = readFileSync(guidePath, "utf-8");
 const tree = parse(source);
 
 // Drop the snippets and the wrappers from a previous run, so the tool is
-// idempotent.
-removeWhere(tree, (element) => element.attrs["data-generated"] === "code");
+// idempotent. Illustration disclosures are generated too, so they go the same
+// way — the marker on the example is the single source of truth.
+removeWhere(tree, (element) => element.attrs["data-generated"] === "code" || element.attrs["data-generated"] === "illustration");
 unwrap(tree);
 
 const examples = findAll(
@@ -213,6 +246,7 @@ const nested = new Set(
 let count = 0;
 let nestedCount = 0;
 let emptyCount = 0;
+let illustrationCount = 0;
 
 for (const example of examples) {
   if (nested.has(example)) {
@@ -224,6 +258,43 @@ for (const example of examples) {
   // to the frame that holds it, so the snippet comes from the specimen rather
   // than from the previous snippet.
   const parent = findAll(tree, (element) => element.children.includes(example))[0];
+  if (!parent) continue;
+
+  // A marked illustration is not a copy target: its disclosure says so instead
+  // of publishing code, and it carries no Copy action because there is nothing
+  // to copy. `execute-docs` counts these exemptions and verifies each one is
+  // genuinely guide furniture (R26-22).
+  //
+  // The note is a <div>, not a <p>: the docs emitter (tools/lib/docs.mjs) ships
+  // every section <p> as consumer prose, and a disclosure's body is guide
+  // chrome, not section prose — the same reason a code disclosure's body is a
+  // <pre>. A <p> here would publish six copies of a sentence about the guide
+  // into dist/docs.
+  if (isIllustration(example)) {
+    const disclosure =
+      `\n                    <details class="ds-code" data-generated="illustration">\n` +
+      `                      <summary class="ds-code__summary">\n` +
+      `                        <span class="ds-code__chevron">\n` +
+      `                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>\n` +
+      `                        </span>\n` +
+      `                        <span>Guide illustration</span>\n` +
+      `                      </summary>\n` +
+      `                      <div class="ds-code__body">\n` +
+      `                        <div class="ds-code__note">This example is a guide-only illustration of a design token, not component markup — there is no HTML to copy. The token it visualises ships in the token layer.</div>\n` +
+      `                      </div>\n` +
+      `                    </details>\n`;
+    const parsedDisclosure = parse(disclosure);
+    const wrapper = {
+      type: "element",
+      name: "div",
+      attrs: { class: "ds-example", "data-generated": "wrap" },
+      children: [example, ...parsedDisclosure.children.filter((c) => c.type === "element")],
+      selfClosing: false,
+    };
+    parent.children.splice(parent.children.indexOf(example), 1, wrapper);
+    illustrationCount++;
+    continue;
+  }
 
   const lines = exampleOf(example, parent);
   if (!lines.length) {
@@ -257,7 +328,6 @@ for (const example of examples) {
 
   // The example and its disclosure travel together: the wrapper is the
   // grid cell, so the disclosure can never land beside the example.
-  if (!parent) continue;
   const index = parent.children.indexOf(example);
   const parsedSnippet = parse(snippet);
 
@@ -328,6 +398,7 @@ if (leaks.length) {
 }
 
 console.log(
-  `snippets: ${count} written, ${nestedCount} nested (an example inside an example), ${emptyCount} empty; ` +
+  `snippets: ${count} written, ${illustrationCount} illustration(s) (data-illustration, disclosed as not-copyable), ` +
+    `${nestedCount} nested (an example inside an example), ${emptyCount} empty (commentary-only panels); ` +
     `${emitted.length} snippet(s) checked for lead spacing, ${leaks.length} leak(s).`,
 );

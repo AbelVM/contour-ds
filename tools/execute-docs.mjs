@@ -24,12 +24,18 @@
  *   other  classes a third-party runtime writes (highlight.js, MapLibre). The
  *          guide loads those on purpose; see ALLOWED_THIRD_PARTY.
  *
+ * A fourth shape is exempt by construction, counted and printed: a
+ * `data-illustration` example is a guide-only token visualiser, not component
+ * markup, so it publishes no snippet at all — its disclosure says it is an
+ * illustration. The exemption is fenced against padding (see the illustration
+ * contract below).
+ *
  * Run: node tools/execute-docs.mjs [--strict] [--class-check-only]
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
-import { decodeEntities } from "./lib/html.mjs";
+import { decodeEntities, parse, findAll, classes } from "./lib/html.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 const read = (...p) => readFileSync(join(ROOT, ...p), "utf8");
@@ -143,13 +149,65 @@ for (const entry of LEDGER) {
   }
 }
 
+// ---- illustration exemptions (R26-22, kind 3) ------------------------------
+// A `data-illustration` example is a guide-only token visualiser (an easing
+// track, a space scale, a radius grid): genuinely not component markup, so it
+// publishes no snippet. `snippets.mjs` answers it with a disclosure that says
+// so (`data-generated="illustration"`). The exemption is explicit, counted and
+// printed — never a silent skip — and it is fenced so it cannot become a
+// ledger-padding escape hatch:
+//   1. every marked example has exactly one generated illustration disclosure
+//      (the marker is the single source of truth; an orphan either way fails);
+//   2. a marked example must actually carry guide-only `ds-` furniture — a
+//      component specimen with an exemption marker and no guide class is
+//      padding, and fails;
+//   3. a marked example must contain no `contour-*` element — a web-component
+//      specimen is a copy target and cannot be exempted.
+// Removing the marker regenerates a normal snippet, which --strict refuses:
+// the exemption is falsifiable by construction.
+const tree = parse(html);
+const illustrationExamples = findAll(tree, (n) => n.attrs["data-illustration"] !== undefined);
+const illustrationDisclosures = findAll(tree, (n) => n.attrs["data-generated"] === "illustration");
+// Frame and chrome classes every specimen carries: their presence proves
+// nothing, so the furniture test below does not count them. Otherwise any
+// component panel could wear the marker and pass.
+const ILLUSTRATION_CHROME = new Set([
+  "ds-panel", "ds-spec", "ds-example", "ds-stage", "ds-panel-sub", "ds-group",
+  "ds-panel__title", "ds-panel__prose", "ds-panel--spaced", "ds-panel--note",
+  "ds-spec__head", "ds-spec__name", "ds-spec__token", "ds-spec__desc", "ds-spec__body",
+]);
+const illustrationClassCounts = new Map();
+if (illustrationExamples.length !== illustrationDisclosures.length) {
+  classErrors.push(`illustration contract: ${illustrationExamples.length} data-illustration example(s) vs ${illustrationDisclosures.length} generated illustration disclosure(s) — every marked example needs exactly one disclosure; run node tools/snippets.mjs`);
+}
+for (const ex of illustrationExamples) {
+  const guideClasses = new Set();
+  let wcTags = 0;
+  findAll(ex, (n) => {
+    for (const c of classes(n)) if (c.startsWith("ds-") && !ILLUSTRATION_CHROME.has(c)) guideClasses.add(c);
+    if (n.name.startsWith("contour-")) wcTags++;
+    return false;
+  });
+  const label = `${ex.name}.${classes(ex).join(".") || "(no class)"}`;
+  if (guideClasses.size === 0) {
+    classErrors.push(`illustration padding: <${label}> carries data-illustration but no guide-only ds- class beyond frame chrome — an exemption is for guide furniture, not for component markup`);
+  }
+  if (wcTags > 0) {
+    classErrors.push(`illustration padding: <${label}> contains ${wcTags} contour-* element(s) — a web-component specimen is a copy target and cannot be exempted`);
+  }
+  for (const c of guideClasses) illustrationClassCounts.set(c, (illustrationClassCounts.get(c) ?? 0) + 1);
+}
+const illustrationSummary =
+  `${illustrationExamples.length} illustration exemption(s) (data-illustration, counted: ` +
+  `${[...illustrationClassCounts.entries()].map(([c, n]) => `${c}×${n}`).join(", ") || "none"})`;
+
 if (classErrors.length) {
   console.error("execute-docs: class existence FAIL");
   for (const e of classErrors) console.error("  " + e);
   process.exit(1);
 }
 if (CLASS_ONLY) {
-  console.log(`execute-docs: --class-check-only — ${unresolvedTotal} unresolved token(s) in ${snippets.length} snippet(s): ${thirdPartyUses} third-party (allowed by name), ${guideLeaks} guide-only (${STRICT ? "refused" : "print-only"}), ${ledgerHits} ledgered, ${unresolvedTotal - thirdPartyUses - guideLeaks - ledgerHits} refused. Nothing outside the ledger resolved to a missing rule.`);
+  console.log(`execute-docs: --class-check-only — ${unresolvedTotal} unresolved token(s) in ${snippets.length} snippet(s): ${thirdPartyUses} third-party (allowed by name), ${guideLeaks} guide-only (${STRICT ? "refused" : "print-only"}), ${ledgerHits} ledgered, ${unresolvedTotal - thirdPartyUses - guideLeaks - ledgerHits} refused. Nothing outside the ledger resolved to a missing rule. ${illustrationSummary}.`);
   process.exit(0);
 }
 
@@ -241,6 +299,7 @@ console.log(
     `${fragments} excused as fragments (unclosed markup that is not a syntax error, listed with --verbose), ` +
     `${unresolvedTotal} unresolved class token(s) outside the shipped contract, ` +
     `${guideLeaks} guide-only ds- token(s) in copy targets (${STRICT ? "refused" : "print-only"})${STRICT ? "" : ", --strict refuses them"}, ` +
-    `${thirdPartyUses} third-party token(s) allowed, ${LEDGER.length} ledger name(s) owned elsewhere.`,
+    `${thirdPartyUses} third-party token(s) allowed, ${LEDGER.length} ledger name(s) owned elsewhere, ` +
+    `${illustrationSummary}.`,
 );
 if (errors) process.exit(1);
