@@ -5934,7 +5934,11 @@ class ContourTable extends ContourBase {
             const dir = this._sortDir || 1;
             const colSpec = cols[col];
             const type = (typeof colSpec === "object" && colSpec && colSpec.sortType) ? colSpec.sortType : "text";
-            working.sort((a, b) => this._compare(a && a[col], b && b[col], type) * dir);
+            // R28-37 (CD-12 residue): resolve the sort cell by column key for
+            // object rows, exactly like the render path (_cellFor) — the
+            // positional a[col] read undefined on every object row, so the
+            // comparator saw equal keys and the sort was a no-op.
+            working.sort((a, b) => this._compare(this._cellFor(a, colSpec, col), this._cellFor(b, colSpec, col), type) * dir);
           }
           // Column filters (F-09): narrow `working` by each active filter.
           if (!this._filters) this._filters = {};
@@ -5944,7 +5948,9 @@ class ContourTable extends ContourBase {
               const ci = Number(k);
               const q = String(this._filters[ci] || "").toLowerCase();
               if (!q) return true;
-              return String(this._cellValue(row[ci])).toLowerCase().includes(q);
+              // R28-37: key-resolved cell for object rows (the positional
+              // row[ci] read undefined, so every object row filtered out).
+              return String(this._cellValue(this._cellFor(row, cols[ci], ci))).toLowerCase().includes(q);
             }));
           }
           // Pagination.
@@ -6903,7 +6909,12 @@ if (!series && this._pushedBins && this._pushedBins.length) {
                  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
                  svg.setAttribute("viewBox", "0 0 200 200");
                  svg.style.cssText = "position: absolute; inset: 0; width: 100%; height: 100%";
-                 svg.setAttribute("aria-hidden", "true");
+                 // R28-36: the slices are focusable marks (roving tabindex +
+                 // arrows below), so the ring must not be aria-hidden — that
+                 // hid the very nodes a keyboard user lands on. Named img,
+                 // like contour-donut's ring.
+                 svg.setAttribute("role", "img");
+                 svg.setAttribute("aria-label", s.label || "Donut chart");
                   donutSlices(s.values).forEach((sl, si) => {
                     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
                     // R28-11 (CD-02): a donut slice is a FILLED annular sector,
@@ -6913,11 +6924,16 @@ if (!series && this._pushedBins && this._pushedBins.length) {
                     // slice takes its own ramp colour, like contour-donut.
                     path.setAttribute("class", "c-donut__slice");
                     path.setAttribute("data-series", String(i + 1));
+                    path.dataset.index = String(si);
                     path.style.setProperty("--c", safeColor("var(--chart-" + ((si % 8) + 1) + ")") || "var(--chart-1)");
                     path.setAttribute("d", sl.path);
                     path.setAttribute("title", String(s.values[si]));
                     path.setAttribute("aria-label", "Series " + (i + 1) + ": " + String(s.values[si]));
-                    path.setAttribute("role", "img");
+                    // R28-36: a clickable, focusable mark is a button, and the
+                    // ring is ONE tab stop — the same contract the bar and point
+                    // marks carry (and contour-donut after R28-35).
+                    path.setAttribute("role", "button");
+                    path.setAttribute("tabindex", si === 0 ? "0" : "-1");
                     svg.appendChild(path);
                   });
                  plot.appendChild(svg);
@@ -7331,7 +7347,7 @@ if (!series && this._pushedBins && this._pushedBins.length) {
         const plot = this.querySelector(".c-chart__plot");
         const tip = this.querySelector(".c-chart__tooltip");
         if (!plot || !tip) return;
-        const mark = e.target && e.target.closest ? e.target.closest(".c-chart__bar, .c-chart__point, .c-chart__line") : null;
+        const mark = e.target && e.target.closest ? e.target.closest(".c-chart__bar, .c-chart__point, .c-chart__line, .c-donut__slice") : null;
         if (!mark || !plot.contains(mark)) { tip.setAttribute("hidden", ""); return; }
         const title = mark.getAttribute("title");
         if (title) tip.textContent = title;
@@ -7361,7 +7377,7 @@ if (!series && this._pushedBins && this._pushedBins.length) {
       // Keyboard path (BY-39): the marks already carry roving tabindex, so a
       // focused mark shows the same tooltip as a hovered one.
       this.addEventListener("focusin", (e) => {
-        const mark = e.target && e.target.closest ? e.target.closest(".c-chart__bar, .c-chart__point, .c-chart__line") : null;
+        const mark = e.target && e.target.closest ? e.target.closest(".c-chart__bar, .c-chart__point, .c-chart__line, .c-donut__slice") : null;
         if (mark && this.contains(mark)) showTip({ target: mark });
       });
       this.addEventListener("focusout", (e) => {
@@ -7383,6 +7399,14 @@ if (!series && this._pushedBins && this._pushedBins.length) {
             const series = parseInt(point.getAttribute("data-series") || "1", 10);
             const index = parseInt(point.dataset.index || "0", 10);
             this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series, index } }));
+            return;
+          }
+          // R28-36: a structured donut slice is a mark like a bar or a point.
+          const slice = e.target && e.target.closest ? e.target.closest(".c-donut__slice") : null;
+          if (slice && plot2.contains(slice)) {
+            const series = parseInt(slice.getAttribute("data-series") || "1", 10);
+            const index = parseInt(slice.dataset.index || "0", 10);
+            this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series, index, value: slice.getAttribute("title") } }));
           }
         });
         this.addEventListener("keydown", (e) => {
@@ -7396,6 +7420,26 @@ if (!series && this._pushedBins && this._pushedBins.length) {
               const index = parseInt(bar.dataset.index || "0", 10);
               this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series, index } }));
             }
+            return;
+          }
+          // R28-36: roving arrow traversal across a donut series' slices,
+          // Enter/Space activation — the point-mark contract, slice-shaped.
+          const slice = e.target && e.target.closest ? e.target.closest(".c-donut__slice") : null;
+          if (slice && plot2.contains(slice)) {
+            const series = parseInt(slice.getAttribute("data-series") || "1", 10);
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              const index = parseInt(slice.dataset.index || "0", 10);
+              this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series, index, value: slice.getAttribute("title") } }));
+              return;
+            }
+            const slices = Array.from(plot2.querySelectorAll('.c-donut__slice[data-series="' + series + '"]'));
+            navKey(e, slices, {
+              wrap: false,
+              rtl: isRtl(this),
+              onNavigate: (i) => slices.forEach((p, j) => p.setAttribute("tabindex", j === i ? "0" : "-1")),
+              onKey: () => {}
+            });
             return;
           }
           const point = e.target && e.target.closest ? e.target.closest(".c-chart__point") : null;
@@ -8501,7 +8545,7 @@ class ContourDonut extends ContourBase {
         const ringLabel = this.getAttribute("label") || "Donut chart";
         svg.setAttribute("aria-label", ringLabel);
         const slices = donutSlices(values, { cx: 16, cy: 16, r: 15, inner: 9, gap: 0.03 });
-        slices.forEach((sl) => {
+        slices.forEach((sl, si) => {
           const it = items[sl.index];
           const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
           path.setAttribute("class", "c-donut__slice");
@@ -8512,7 +8556,11 @@ class ContourDonut extends ContourBase {
           const lbl = (typeof it === "object" ? (it.label || "") : String(it)) + " — " + sl.value;
           path.setAttribute("title", lbl);
           path.setAttribute("aria-label", lbl);
-          path.setAttribute("tabindex", "0");
+          // R28-35 (CD-14): roving tabindex FROM THE FIRST RENDER — one tab
+          // stop for the ring, not one per slice. The arrow-key handler roves
+          // it from here; before, every slice was tabindex 0 until the first
+          // arrow press, so a 12-slice donut was 12 tab stops.
+          path.setAttribute("tabindex", si === 0 ? "0" : "-1");
           path.setAttribute("role", "button");
           svg.appendChild(path);
         });
@@ -8590,10 +8638,10 @@ class ContourDonut extends ContourBase {
 define("contour-donut", ContourDonut);
 /**
  * Time Series: web component wrapper.
- * Attributes: `values`, `points`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `annotations`.
+ * Attributes: `values`, `points`, `series-style`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `annotations`.
  */
 class ContourTimeSeries extends ContourBase {
-    static get observed() { return ["values", "points", "series", "title", "brownout", "brownout-level", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "annotations", "note", "cache-key", "no-cache"]; }
+    static get observed() { return ["values", "points", "series", "series-style", "title", "brownout", "brownout-level", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "annotations", "note", "cache-key", "no-cache"]; }
     static get properties() { return { values: { attribute: "values" }, points: { attribute: "points" }, series: { attribute: "series" }, src: { attribute: "src" }, annotations: { attribute: "annotations" }, note: { attribute: "note" } }; }
     render() {
       this.classList.add("c-time-series");
@@ -8620,7 +8668,15 @@ class ContourTimeSeries extends ContourBase {
         const vAttr = this.getAttribute("values");
         if (vAttr) { try { values = JSON.parse(vAttr); } catch (e) { values = vAttr.split(",").map(Number); } }
         if (values.length) {
-          series = [{ label: "Series 1", values, style: this.getAttribute("style") || "bar", color: "var(--chart-1)" }];
+          // R28-34: `style` is the GLOBAL HTML inline-CSS attribute — reading
+          // it as the chart style meant `style="line"` clobbered the element's
+          // CSS, and authored inline CSS was misread as a series style. The
+          // namespaced `series-style` is the door now (observed, so it
+          // re-renders); the legacy `style` is honoured only when its whole
+          // value is exactly a style keyword, so inline CSS is never misread.
+          const legacy = (this.getAttribute("style") || "").trim().toLowerCase();
+          const seriesStyle = this.getAttribute("series-style") || ((legacy === "line" || legacy === "bar") ? legacy : "bar");
+          series = [{ label: "Series 1", values, style: seriesStyle, color: "var(--chart-1)" }];
         }
       }
       const max = series.reduce((m, s) => { const v = Array.isArray(s.values) ? Math.max(...s.values, 0) : 0; return Math.max(m, v); }, 1);
@@ -19138,13 +19194,19 @@ class ContourTooltip extends ContourBase {
       let hoverTimer = null;
       const showTooltip = () => {
         if (hasPopover) { try { this.showPopover(); } catch (e) {} }
-        else this.classList.add("is-open");
+        else {
+          this.classList.add("is-open");
+          // R28-26 (RT-09): the non-popover fallback is position:fixed with
+          // z auto, so it painted BELOW a z-100 sticky header. The top layer
+          // needs no z-index; the fallback does — give it the tooltip rung.
+          this.style.zIndex = "var(--z-tooltip)";
+        }
         try { requestAnimationFrame(flipIfNeeded); } catch (e) { flipIfNeeded(); }
       };
       const hideTooltip = () => {
         if (hoverTimer) { clearTimeout(hoverTimer); hoverTimer = null; }
         if (hasPopover) { try { this.hidePopover(); } catch (e) {} }
-        else this.classList.remove("is-open");
+        else { this.classList.remove("is-open"); this.style.removeProperty("z-index"); }
       };
       const show = () => {
         if (showTimer) clearTimeout(showTimer);
@@ -19922,6 +19984,79 @@ class ContourAnimationControls extends ContourBase {
   }
   define("contour-animation-controls", ContourAnimationControls);
 
+// R28-26 (RT-08/09): a menu painted in the top layer escapes ancestor overflow
+// clips AND stacking contexts — a z-index can do neither. `.c-panel`'s
+// `overflow: hidden` clipped up to 100% of a menu opened near its bottom edge
+// (elementFromPoint hit the page behind). Where the platform has the popover
+// API the menu wears `popover="manual"` — manual, so the component's own
+// outside-click and Escape handlers stay in charge instead of racing the
+// platform's light dismiss — and is placed from the trigger's rect: a
+// top-layer element's containing block is the viewport, not the nearest
+// positioned ancestor, so the sheet's `inset-block-start: 100%` would land it
+// a viewport-height away. `hidden` stays the state bit every aria-expanded
+// read already uses; the popover mirror is additive.
+function menuPopoverCapable(el) {
+  return !!el && typeof el.showPopover === "function" && typeof el.hidePopover === "function";
+}
+// Place an open menu below its trigger (above when it would leave the
+// viewport), aligned to the trigger's start or end edge. Inline styles win
+// over the sheet's absolute/inset rules, which assume an in-tree containing
+// block the top layer does not have.
+function placeMenu(m, triggerEl, gap, alignEnd) {
+  if (!m || !triggerEl) return;
+  const r = triggerEl.getBoundingClientRect();
+  const mw = m.offsetWidth || 0;
+  const mh = m.offsetHeight || 0;
+  let top = r.bottom + gap;
+  if (top + mh > window.innerHeight && r.top - gap - mh >= 0) top = r.top - gap - mh;
+  let left = alignEnd ? r.right - mw : r.left;
+  left = Math.max(0, Math.min(left, Math.max(0, window.innerWidth - mw)));
+  m.style.position = "fixed";
+  m.style.inset = "auto";
+  m.style.margin = "0";
+  m.style.top = top + "px";
+  m.style.left = left + "px";
+}
+// A fixed menu does not scroll with its trigger; keep it attached while open.
+function armMenuReposition(host, m, getTrigger, gap, alignEnd) {
+  disarmMenuReposition(host);
+  const re = () => { if (!m.hidden) placeMenu(m, getTrigger(), gap, alignEnd); };
+  host._menuReposition = re;
+  window.addEventListener("scroll", re, true);
+  window.addEventListener("resize", re);
+}
+function disarmMenuReposition(host) {
+  const re = host._menuReposition;
+  if (!re) return;
+  window.removeEventListener("scroll", re, true);
+  window.removeEventListener("resize", re);
+  host._menuReposition = null;
+}
+// One open/close path: mirror the `hidden` state bit into the top layer and
+// place the menu. Without the popover API the menu keeps its in-tree absolute
+// positioning (the pre-R28 behaviour) — enhancement-only, like the rest.
+function setMenuOpen(host, m, getTrigger, open, alignEnd) {
+  if (!m) return;
+  if (open) {
+    m.hidden = false;
+    if (menuPopoverCapable(m)) {
+      // Read the sheet's gap before the :popover-open rules zero the margin.
+      // A prior open left an inline margin:0 (placeMenu), so clear it first or
+      // the read sees 0 and every open after the first loses the design gap.
+      m.style.removeProperty("margin");
+      const cs = getComputedStyle(m);
+      const gap = parseFloat(cs.marginBlockStart || cs.marginTop) || 0;
+      try { m.showPopover(); } catch (e) { /* already open */ }
+      placeMenu(m, getTrigger(), gap, alignEnd);
+      armMenuReposition(host, m, getTrigger, gap, alignEnd);
+    }
+  } else {
+    if (menuPopoverCapable(m) && m.matches(":popover-open")) { try { m.hidePopover(); } catch (e) { /* already closed */ } }
+    disarmMenuReposition(host);
+    m.hidden = true;
+  }
+}
+
 /**
  * Dropdown: a trigger button with a menu of items from JSON `items` or slotted
  * `.c-menu__item` children. Attributes: `label`, `items`.
@@ -19938,7 +20073,7 @@ class ContourDropdown extends ContourBase {
       // who tabs to it hears "has popup menu, collapsed", not "button".
       btn.setAttribute("aria-haspopup", "menu");
       btn.setAttribute("aria-expanded", "false");
-      const menu = this.ensure(".c-dropdown__menu", () => { const el = document.createElement("div"); el.className = "c-dropdown__menu c-menu"; el.setAttribute("role", "menu"); el.hidden = true; return el; });
+      const menu = this.ensure(".c-dropdown__menu", () => { const el = document.createElement("div"); el.className = "c-dropdown__menu c-menu"; el.setAttribute("role", "menu"); el.hidden = true; if (menuPopoverCapable(el)) el.setAttribute("popover", "manual"); return el; });
       if (!menu.id) menu.id = (this.id || contourId("dd")) + "-menu";
       btn.setAttribute("aria-controls", menu.id);
       // Slotted content: authored .c-menu__item children take precedence over
@@ -19978,15 +20113,16 @@ class ContourDropdown extends ContourBase {
         if (item && m && m.contains(item) && !m.hidden) {
           const idx = Array.from(m.querySelectorAll(".c-menu__item")).indexOf(item);
           this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { index: idx, value: item.textContent } }));
-          m.hidden = true;
+          setMenuOpen(this, m, btn, false, false);
           if (b) { b.setAttribute("aria-expanded", "false"); try { b.focus(); } catch (err) {} }
           return;
         }
         if (e.target === b || (b && b.contains(e.target))) {
           if (m) {
-            m.hidden = !m.hidden;
-            b.setAttribute("aria-expanded", String(!m.hidden));
-            if (!m.hidden) {
+            const open = m.hidden;
+            setMenuOpen(this, m, btn, open, false);
+            b.setAttribute("aria-expanded", String(open));
+            if (open) {
               if (!m.id) m.id = (this.id || contourId("dd")) + "-menu";
               b.setAttribute("aria-controls", m.id);
               const first = m.querySelector(".c-menu__item");
@@ -19998,13 +20134,14 @@ class ContourDropdown extends ContourBase {
       const docClick = (e) => {
         const m = menu();
         const b = btn();
-        if (m && !m.hidden && !this.contains(e.target)) { m.hidden = true; if (b) b.setAttribute("aria-expanded", "false"); }
+        if (m && !m.hidden && !this.contains(e.target)) { setMenuOpen(this, m, btn, false, false); if (b) b.setAttribute("aria-expanded", "false"); }
       };
       document.addEventListener("click", docClick);
       onDispose(this, () => document.removeEventListener("click", docClick));
+      onDispose(this, () => disarmMenuReposition(this));
        const keyHandler = (e) => {
         const m = menu(); const b = btn();
-        if (e.key === "Escape" && m && !m.hidden) { e.preventDefault(); m.hidden = true; if (b) { b.setAttribute("aria-expanded", "false"); try { b.focus(); } catch (err) {} } return; }
+        if (e.key === "Escape" && m && !m.hidden) { e.preventDefault(); setMenuOpen(this, m, btn, false, false); if (b) { b.setAttribute("aria-expanded", "false"); try { b.focus(); } catch (err) {} } return; }
         if (!m || m.hidden) return;
         const items = Array.from(m.querySelectorAll(".c-menu__item"));
         navKey(e, items, { wrap: true, enter: false, onKey: (k) => { if (k === "Enter" || k === " ") document.activeElement.click(); } });
@@ -20530,7 +20667,7 @@ class ContourSplitButton extends ContourBase {
       const main = this.ensure(".c-split-button__main", () => { const el = document.createElement("button"); el.className = "c-btn c-split-button__main"; el.type = "button"; return el; });
       main.textContent = this.getAttribute("label") || "Action";
       const toggle = this.ensure(".c-split-button__toggle", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--icon c-split-button__toggle"; el.type = "button"; el.setAttribute("aria-label", "More options"); el.textContent = "▾"; return el; });
-      const menu = this.ensure(".c-split-button__menu", () => { const el = document.createElement("div"); el.className = "c-menu c-split-button__menu"; el.setAttribute("role", "menu"); el.hidden = true; return el; });
+      const menu = this.ensure(".c-split-button__menu", () => { const el = document.createElement("div"); el.className = "c-menu c-split-button__menu"; el.setAttribute("role", "menu"); el.hidden = true; if (menuPopoverCapable(el)) el.setAttribute("popover", "manual"); return el; });
       // The toggle opens a menu: it says so, it owns the state, and it names the
       // node it opens. Without all three a reader hears an unlabelled "▾".
       if (!menu.id) menu.id = (this.id || contourId("split")) + "-menu";
@@ -20569,11 +20706,14 @@ class ContourSplitButton extends ContourBase {
         const m = menu(); const t = toggle();
         if (!m) return;
         const was = !m.hidden;
-        m.hidden = !open;
+        // R28-26: top-layer menu, end-aligned to the toggle (the sheet's
+        // inset-inline-end: 0 contract), escaping ancestor overflow clips.
+        setMenuOpen(this, m, toggle, open, true);
         if (t) t.setAttribute("aria-expanded", String(open));
         if (open && focusFirst) { const first = items()[0]; if (first) try { first.focus(); } catch (e) {} }
         if (was !== open) this.dispatchEvent(new CustomEvent("contour:toggle", { bubbles: true, composed: true, detail: { open } }));
       };
+      onDispose(this, () => disarmMenuReposition(this));
       this.addEventListener("click", (e) => {
         const main = e.target && e.target.closest ? e.target.closest(".c-split-button__main") : null;
         if (main && this.contains(main)) {
@@ -20906,17 +21046,20 @@ class ContourShortcut extends ContourBase {
     enhance() {
       if (this._wiredShortcut) return;
       this._wiredShortcut = true;
-      const key = this.getAttribute("key");
-      if (key) {
-        const handler = (e) => {
-          if (e.key === key && (e.metaKey || e.ctrlKey)) {
-            e.preventDefault();
-            this.dispatchEvent(new CustomEvent("contour:activate", { bubbles: true, composed: true }));
-          }
-        };
-        document.addEventListener("keydown", handler);
-        onDispose(this, () => document.removeEventListener("keydown", handler));
-      }
+      // R28-12 (CD-11, R24-57): read the key attribute PER EVENT. Capturing it
+      // once at wire time left the old combo firing after a `key` change — the
+      // rendered kbd updated (render reads the attribute) but the listener did
+      // not. Arming unconditionally also lets a key added after upgrade work;
+      // an empty/absent key simply never matches.
+      const handler = (e) => {
+        const key = this.getAttribute("key");
+        if (key && e.key === key && (e.metaKey || e.ctrlKey)) {
+          e.preventDefault();
+          this.dispatchEvent(new CustomEvent("contour:activate", { bubbles: true, composed: true }));
+        }
+      };
+      document.addEventListener("keydown", handler);
+      onDispose(this, () => document.removeEventListener("keydown", handler));
     }
   }
   define("contour-shortcut", ContourShortcut);

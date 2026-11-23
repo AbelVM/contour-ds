@@ -12433,6 +12433,7 @@
         "values",
         "points",
         "series",
+        "series-style",
         "title",
         "brownout",
         "brownout-level",

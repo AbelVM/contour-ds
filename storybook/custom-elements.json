@@ -27223,6 +27223,13 @@
               "description": "Attribute for c-time-series."
             },
             {
+              "name": "series-style",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-time-series."
+            },
+            {
               "name": "skeleton",
               "type": {
                 "text": "string"
@@ -27370,6 +27377,14 @@
                 "text": "string | null"
               },
               "attribute": "series"
+            },
+            {
+              "kind": "field",
+              "name": "seriesStyle",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "series-style"
             },
             {
               "kind": "field",

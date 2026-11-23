@@ -4696,7 +4696,11 @@ class ContourTable extends ContourBase {
             const dir = this._sortDir || 1;
             const colSpec = cols[col];
             const type = (typeof colSpec === "object" && colSpec && colSpec.sortType) ? colSpec.sortType : "text";
-            working.sort((a, b) => this._compare(a && a[col], b && b[col], type) * dir);
+            // R28-37 (CD-12 residue): resolve the sort cell by column key for
+            // object rows, exactly like the render path (_cellFor) — the
+            // positional a[col] read undefined on every object row, so the
+            // comparator saw equal keys and the sort was a no-op.
+            working.sort((a, b) => this._compare(this._cellFor(a, colSpec, col), this._cellFor(b, colSpec, col), type) * dir);
           }
           // Column filters (F-09): narrow `working` by each active filter.
           if (!this._filters) this._filters = {};
@@ -4706,7 +4710,9 @@ class ContourTable extends ContourBase {
               const ci = Number(k);
               const q = String(this._filters[ci] || "").toLowerCase();
               if (!q) return true;
-              return String(this._cellValue(row[ci])).toLowerCase().includes(q);
+              // R28-37: key-resolved cell for object rows (the positional
+              // row[ci] read undefined, so every object row filtered out).
+              return String(this._cellValue(this._cellFor(row, cols[ci], ci))).toLowerCase().includes(q);
             }));
           }
           // Pagination.
@@ -5665,7 +5671,12 @@ if (!series && this._pushedBins && this._pushedBins.length) {
                  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
                  svg.setAttribute("viewBox", "0 0 200 200");
                  svg.style.cssText = "position: absolute; inset: 0; width: 100%; height: 100%";
-                 svg.setAttribute("aria-hidden", "true");
+                 // R28-36: the slices are focusable marks (roving tabindex +
+                 // arrows below), so the ring must not be aria-hidden — that
+                 // hid the very nodes a keyboard user lands on. Named img,
+                 // like contour-donut's ring.
+                 svg.setAttribute("role", "img");
+                 svg.setAttribute("aria-label", s.label || "Donut chart");
                   donutSlices(s.values).forEach((sl, si) => {
                     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
                     // R28-11 (CD-02): a donut slice is a FILLED annular sector,
@@ -5675,11 +5686,16 @@ if (!series && this._pushedBins && this._pushedBins.length) {
                     // slice takes its own ramp colour, like contour-donut.
                     path.setAttribute("class", "c-donut__slice");
                     path.setAttribute("data-series", String(i + 1));
+                    path.dataset.index = String(si);
                     path.style.setProperty("--c", safeColor("var(--chart-" + ((si % 8) + 1) + ")") || "var(--chart-1)");
                     path.setAttribute("d", sl.path);
                     path.setAttribute("title", String(s.values[si]));
                     path.setAttribute("aria-label", "Series " + (i + 1) + ": " + String(s.values[si]));
-                    path.setAttribute("role", "img");
+                    // R28-36: a clickable, focusable mark is a button, and the
+                    // ring is ONE tab stop — the same contract the bar and point
+                    // marks carry (and contour-donut after R28-35).
+                    path.setAttribute("role", "button");
+                    path.setAttribute("tabindex", si === 0 ? "0" : "-1");
                     svg.appendChild(path);
                   });
                  plot.appendChild(svg);
@@ -6093,7 +6109,7 @@ if (!series && this._pushedBins && this._pushedBins.length) {
         const plot = this.querySelector(".c-chart__plot");
         const tip = this.querySelector(".c-chart__tooltip");
         if (!plot || !tip) return;
-        const mark = e.target && e.target.closest ? e.target.closest(".c-chart__bar, .c-chart__point, .c-chart__line") : null;
+        const mark = e.target && e.target.closest ? e.target.closest(".c-chart__bar, .c-chart__point, .c-chart__line, .c-donut__slice") : null;
         if (!mark || !plot.contains(mark)) { tip.setAttribute("hidden", ""); return; }
         const title = mark.getAttribute("title");
         if (title) tip.textContent = title;
@@ -6123,7 +6139,7 @@ if (!series && this._pushedBins && this._pushedBins.length) {
       // Keyboard path (BY-39): the marks already carry roving tabindex, so a
       // focused mark shows the same tooltip as a hovered one.
       this.addEventListener("focusin", (e) => {
-        const mark = e.target && e.target.closest ? e.target.closest(".c-chart__bar, .c-chart__point, .c-chart__line") : null;
+        const mark = e.target && e.target.closest ? e.target.closest(".c-chart__bar, .c-chart__point, .c-chart__line, .c-donut__slice") : null;
         if (mark && this.contains(mark)) showTip({ target: mark });
       });
       this.addEventListener("focusout", (e) => {
@@ -6145,6 +6161,14 @@ if (!series && this._pushedBins && this._pushedBins.length) {
             const series = parseInt(point.getAttribute("data-series") || "1", 10);
             const index = parseInt(point.dataset.index || "0", 10);
             this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series, index } }));
+            return;
+          }
+          // R28-36: a structured donut slice is a mark like a bar or a point.
+          const slice = e.target && e.target.closest ? e.target.closest(".c-donut__slice") : null;
+          if (slice && plot2.contains(slice)) {
+            const series = parseInt(slice.getAttribute("data-series") || "1", 10);
+            const index = parseInt(slice.dataset.index || "0", 10);
+            this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series, index, value: slice.getAttribute("title") } }));
           }
         });
         this.addEventListener("keydown", (e) => {
@@ -6158,6 +6182,26 @@ if (!series && this._pushedBins && this._pushedBins.length) {
               const index = parseInt(bar.dataset.index || "0", 10);
               this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series, index } }));
             }
+            return;
+          }
+          // R28-36: roving arrow traversal across a donut series' slices,
+          // Enter/Space activation — the point-mark contract, slice-shaped.
+          const slice = e.target && e.target.closest ? e.target.closest(".c-donut__slice") : null;
+          if (slice && plot2.contains(slice)) {
+            const series = parseInt(slice.getAttribute("data-series") || "1", 10);
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              const index = parseInt(slice.dataset.index || "0", 10);
+              this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series, index, value: slice.getAttribute("title") } }));
+              return;
+            }
+            const slices = Array.from(plot2.querySelectorAll('.c-donut__slice[data-series="' + series + '"]'));
+            navKey(e, slices, {
+              wrap: false,
+              rtl: isRtl(this),
+              onNavigate: (i) => slices.forEach((p, j) => p.setAttribute("tabindex", j === i ? "0" : "-1")),
+              onKey: () => {}
+            });
             return;
           }
           const point = e.target && e.target.closest ? e.target.closest(".c-chart__point") : null;
@@ -7263,7 +7307,7 @@ class ContourDonut extends ContourBase {
         const ringLabel = this.getAttribute("label") || "Donut chart";
         svg.setAttribute("aria-label", ringLabel);
         const slices = donutSlices(values, { cx: 16, cy: 16, r: 15, inner: 9, gap: 0.03 });
-        slices.forEach((sl) => {
+        slices.forEach((sl, si) => {
           const it = items[sl.index];
           const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
           path.setAttribute("class", "c-donut__slice");
@@ -7274,7 +7318,11 @@ class ContourDonut extends ContourBase {
           const lbl = (typeof it === "object" ? (it.label || "") : String(it)) + " — " + sl.value;
           path.setAttribute("title", lbl);
           path.setAttribute("aria-label", lbl);
-          path.setAttribute("tabindex", "0");
+          // R28-35 (CD-14): roving tabindex FROM THE FIRST RENDER — one tab
+          // stop for the ring, not one per slice. The arrow-key handler roves
+          // it from here; before, every slice was tabindex 0 until the first
+          // arrow press, so a 12-slice donut was 12 tab stops.
+          path.setAttribute("tabindex", si === 0 ? "0" : "-1");
           path.setAttribute("role", "button");
           svg.appendChild(path);
         });
@@ -7352,10 +7400,10 @@ class ContourDonut extends ContourBase {
 define("contour-donut", ContourDonut);
 /**
  * Time Series: web component wrapper.
- * Attributes: `values`, `points`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `annotations`.
+ * Attributes: `values`, `points`, `series-style`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `annotations`.
  */
 class ContourTimeSeries extends ContourBase {
-    static get observed() { return ["values", "points", "series", "title", "brownout", "brownout-level", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "annotations", "note", "cache-key", "no-cache"]; }
+    static get observed() { return ["values", "points", "series", "series-style", "title", "brownout", "brownout-level", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "annotations", "note", "cache-key", "no-cache"]; }
     static get properties() { return { values: { attribute: "values" }, points: { attribute: "points" }, series: { attribute: "series" }, src: { attribute: "src" }, annotations: { attribute: "annotations" }, note: { attribute: "note" } }; }
     render() {
       this.classList.add("c-time-series");
@@ -7382,7 +7430,15 @@ class ContourTimeSeries extends ContourBase {
         const vAttr = this.getAttribute("values");
         if (vAttr) { try { values = JSON.parse(vAttr); } catch (e) { values = vAttr.split(",").map(Number); } }
         if (values.length) {
-          series = [{ label: "Series 1", values, style: this.getAttribute("style") || "bar", color: "var(--chart-1)" }];
+          // R28-34: `style` is the GLOBAL HTML inline-CSS attribute — reading
+          // it as the chart style meant `style="line"` clobbered the element's
+          // CSS, and authored inline CSS was misread as a series style. The
+          // namespaced `series-style` is the door now (observed, so it
+          // re-renders); the legacy `style` is honoured only when its whole
+          // value is exactly a style keyword, so inline CSS is never misread.
+          const legacy = (this.getAttribute("style") || "").trim().toLowerCase();
+          const seriesStyle = this.getAttribute("series-style") || ((legacy === "line" || legacy === "bar") ? legacy : "bar");
+          series = [{ label: "Series 1", values, style: seriesStyle, color: "var(--chart-1)" }];
         }
       }
       const max = series.reduce((m, s) => { const v = Array.isArray(s.values) ? Math.max(...s.values, 0) : 0; return Math.max(m, v); }, 1);

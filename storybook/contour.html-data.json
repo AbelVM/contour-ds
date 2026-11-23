@@ -10318,6 +10318,10 @@
           "description": "Attribute for c-time-series."
         },
         {
+          "name": "series-style",
+          "description": "Attribute for c-time-series."
+        },
+        {
           "name": "skeleton",
           "description": "Attribute for c-time-series."
         },
