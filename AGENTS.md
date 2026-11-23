@@ -161,7 +161,10 @@ draw a path. The generator verifies its own output.
 ### 6. The command palette index is built from the page
 
 `buildIndex()` reads the DOM, so renaming a section can never leave a stale
-search result. If you add a nav list, mark it `data-command-nav`.
+search result. If you add a nav list, mark it `data-command-nav`. Component
+specimens are indexed for the palette's component search via
+`data-command-component` (the guide marks each `.ds-spec` head); a new
+component specimen needs that marker to be findable by name.
 
 ### 7. The snippet disclosure belongs to the tool
 
@@ -288,9 +291,13 @@ against duplicate host listeners, which is the only thing it should guard.
 `src/js/wc/core.mjs` exports a shared `OBSERVED` array. A component that
 reads an attribute via `this.getAttribute(...)` but does not list it in
 `observed` (or in the shared list) never re-renders when that attribute
-changes. The `wc-contract` gate catches this ("reads but never observes"),
-but only after the build. Add the attribute to `OBSERVED` when you add it to
-a component's `render()`.
+changes. A class that overrides `static get observed()` with its own list
+must include the attribute **there** too — the shared list does not cover a
+per-class subset (a `series-style` read with only the global list observed
+ships a control that cannot re-render). The `wc-contract` gate catches both:
+the global arm ("reads but never observes") and arm 5b, which diffs each
+class's own observed list against its own reads. Add the attribute to
+`OBSERVED` — or the class's own list — when you add it to `render()`.
 
 ---
 
@@ -467,7 +474,7 @@ node tools/audit/component-inventory.mjs
 node tools/audit/theme-render-probe.mjs # does a theme set move a real control, and does --brand-hue hold the contract
 node tools/audit/chart-geometry.mjs     # is the gridline band derived from --chart-ticks
 node tools/audit/chart-names.mjs        # does every chart name what it plots, and does its data surface
-node tools/audit/wc-contract.mjs        # web components: load, define, scaffold, render, re-render, leak, shadow, table wrap
+node tools/audit/wc-contract.mjs        # web components: load, define, scaffold, render, re-render, leak, shadow, table wrap; arm 5b diffs each class's own observed list against its reads
 node tools/audit/check-reflow.mjs       # the reflow contract at the widths it names, both themes, JS off
 node tools/audit/guide-contract.mjs     # guide structure: frame ancestry, band extent, specimen paint, snippet hygiene
 node tools/audit/guide-hydration.mjs    # lazy hydration: JS-off complete, deferral real, scroll hydrates all, deep link arrives hydrated
