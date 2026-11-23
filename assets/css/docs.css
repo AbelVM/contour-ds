@@ -239,9 +239,10 @@
     }
   }
 
-  /* In-page nav (R16-40): visible only at 390px and below, where the rail is
-     hidden and the header mobile nav is the only other way to jump sections.
-     Lives within the content flow so it scrolls with the page. */
+  /* In-page nav (R16-40): visible only below 390px (the media query is strictly
+     width < 24.375rem), where the rail is hidden and the header mobile nav is
+     the only other way to jump sections. Lives within the content flow so it
+     scrolls with the page. */
   .ds-inpage-nav {
     display: none;
   }
