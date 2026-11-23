@@ -636,12 +636,11 @@
     gap: var(--space-md);
   }
 
-  /* ds-panel-sub: a specimen panel inside a group panel. Same chrome, but not
-     a specimen example in its own right — the group's label names the family,
-     the inner panels keep their own wrapped specimens. Keeps panel-in-panel
-     nesting out of the guide (guide-contract arm E). */
-  .ds-panel,
-  .ds-panel-sub {
+  /* A group panel: the guide's frame for narrative and for a family of
+     specimens. `.ds-panel-sub` used to name a panel inside a panel; the
+     restructure replaced every one with a labelled sub-group plus flat
+     specimens, so the class has no users and no rule. */
+  .ds-panel {
     padding: var(--space-lg);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
@@ -1629,9 +1628,9 @@
   margin: 0;
 }
 
-/* Command fields in the static palette demos (panel-sub / spaced panels);
-   the guide's own header palette and the wc demos keep the component's own. */
-:is(.ds-panel-sub, .ds-panel--spaced) .c-command__field {
+/* Command fields in the static palette demos (spaced panels); the guide's own
+   header palette and the wc demos keep the component's own. */
+.ds-panel--spaced .c-command__field {
   padding: 0.5rem;
 }
 

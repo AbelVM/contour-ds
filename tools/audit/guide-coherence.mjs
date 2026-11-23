@@ -229,7 +229,13 @@ const cssFiles = [];
 })("src/css");
 cssFiles.push(DOCS_CSS);
 const defined = new Set();
-for (const f of cssFiles) for (const m of readFileSync(f, "utf8").matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)) defined.add(m[1]);
+// Strip comments first: a class named in prose ("`.ds-panel-sub` used to name…")
+// is not a rule, and counting it made the dead-rule arm report a class that had
+// already been deleted.
+for (const f of cssFiles) {
+  const css = readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  for (const m of css.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)) defined.add(m[1]);
+}
 const used = new Map();
 for (const n of els) for (const c of classes(n)) used.set(c, (used.get(c) ?? 0) + 1);
 const undef = [...used].filter(([c]) => !defined.has(c) && !CLASS_LEDGER[c]);
