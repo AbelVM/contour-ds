@@ -249,6 +249,11 @@
   .c-price__period {
     font-family: var(--font-mono);
     font-size: var(--type-xs);
+    /* Pin weight and line-height so the period reads the same whether nested
+       in .c-price__amount (which sets bold/1) or a sibling of it (R28-31 /
+       CONS-05). */
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-normal);
     color: var(--color-text-subtle);
     letter-spacing: 0;
   }

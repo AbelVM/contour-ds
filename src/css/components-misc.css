@@ -1030,6 +1030,14 @@
       position-try-order: most-block-size;
     }
   }
+  /* Popover hosts: the UA [popover] rule sets color:CanvasText, which ignores
+     the theme text colour, so an upgraded host reads black/white while the
+     static specimen reads the theme ink (R28-29 / CONS-01). Pin the theme text
+     colour on every popover host. */
+  .c-popover, .c-hover-card, .c-context-menu, .c-map-popup {
+    color: var(--color-text);
+  }
+
   .c-popover__title {
     font-weight: var(--weight-semibold);
     margin-block-end: var(--space-2xs);
