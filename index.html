@@ -24274,6 +24274,445 @@ el.batch(() =&gt; {
                       </div>
                     </details></div>
 </div>
+
+
+          <!-- HANDOFF (agent Q): G group 24 "Attribute contracts", recovered from git 96f309d^ and
+     rewritten per G-14 (consumer-facing frame, named specimens, contour-plot -> contour-contour-plot).
+     The parent removed the original malformed R25 panel in 96f309d; this content is genuine contract
+     prose + six attribute-door specimens. Insert after the "Attribute & property reference" panel in
+     section#webcomponents IF the parent wants G group 24 restored. Prose preserved verbatim. -->
+          <div class="c-section-head c-section-head--sub">
+            <div class="c-icon-badge">
+              <svg aria-hidden="true"><use href="#i-layers" /></svg>
+            </div>
+            <div>
+              <span class="label">Attribute contracts · 22q</span>
+              <h3 class="c-section-head__title">Attribute contracts</h3>
+              <p class="c-section-head__desc">Cross-component attribute contracts the catalogue specimens above only summarise: chart naming and per-series colour, brownout shedding, live data, controlled selection, plot marks and the flow summary.</p>
+            </div>
+          </div>
+
+          <div class="ds-example" data-generated="wrap"><div class="ds-panel">
+            <h3 class="ds-panel__title">Contract notes</h3>
+            <div class="ds-panel__prose"><p><strong>Chart naming and legend.</strong> <code>label</code> names the chart; it wins over the axis JSON's label in the aria-label fallback, and an author's own <code>aria-label</code> is never overwritten. The legend auto-renders from <code>series[].label</code>; <code>legend="off"</code> (also <code>false</code>/<code>none</code>/<code>0</code>) suppresses it for consumers with their own legend chrome.</p>
+              <p><strong>Per-series color.</strong> A series may carry its own <code>color</code> (any value <code>safeColor</code> admits, including <code>var()</code>/<code>light-dark()</code>/<code>color-mix()</code>); precedence is series color &gt; chart <code>color</code> attribute &gt; the <code>--chart-N</code> ramp, applied to marks and legend swatches in both the structured and precomputed-<code>d</code> branches. The <code>--chart-*</code> families are registered color properties — <code>getPropertyValue('--chart-N')</code> returns a resolved color canvas/JS can use; the <code>:root</code> <code>light-dark()</code> declarations remain the theme switch.</p>
+              <p><strong>Brownout.</strong> The chart family observes <code>brownout</code>/<code>brownout-level</code>: level ≥2 sheds chrome (legend, tooltip, decorative gridlines; streaming live dot; heatmap legend bar; time-series note; legend ramp/scale/caption), level ≥3 is marks-only (axis, note and brush shed too; legend items hide). The visually-hidden data table and the streaming pause control never shed. A <code>contour-brownout</code> light-DOM child hides when <code>level</code> reaches its <code>data-shed</code> threshold (default 2); <code>data-essential</code> survives every level. Shedding is display-only and reversible.</p>
+              <p><strong>Live data.</strong> Streaming <code>values</code> is a JSON numeric array (attribute, <code>src</code> payload field, or JS property) the element turns into its own path via the shared svg helpers in its <code>0 0 300 192</code> viewBox; <code>line</code> stays the low-level door and wins when both are set; the live dot defaults to the last point unless <code>dot</code> is given.</p>
+              <p><strong>Controlled selection.</strong> Table and grid <code>selected</code> is a JSON array of row keys driving the checkboxes / <code>aria-selected</code> from an external store (the <code>selected</code> property is the same door and wins while pushed). Keys: an object row's <code>id</code>/<code>key</code>, else the cell of a column flagged as the key column, else the row's canonical JSON. Rows carry <code>data-row-key</code>; table <code>contour:select</code> gains <code>key</code>/<code>index</code> beside <code>rows</code>, grid <code>contour:select</code> carries datum identity <code>{row, key, index}</code>, and <code>filter-change</code>'s filter gains <code>selectedKeys</code> beside <code>selectedRows</code> — write <code>selectedKeys</code> back to <code>selected</code> to round-trip. Without a <code>selected</code> write the legacy positional contract is unchanged.</p>
+              <p><strong>Plot marks.</strong> The <code>contour-contour-plot</code> isolines are focusable marks in a named group (roving tabindex, arrows/Home/End); click or Enter/Space emits <code>contour:select {level, value, index}</code> — <code>level</code> the 1-based isoline ordinal, <code>value</code> the iso-level.</p>
+              <p><strong>Flow summary.</strong> <code>contour-flow-map</code> accepts a <code>flows</code> (alias <code>edges</code>) JSON array and renders a captioned accessible summary table, one row per edge (source → target ± magnitude); marks stay node chips and no edge geometry is drawn.</p></div>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-520" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-520">&lt;div class="ds-panel__prose"&gt;
+  &lt;p&gt;
+    &lt;strong&gt;Chart naming and legend.&lt;/strong&gt;
+    &lt;code&gt;label&lt;/code&gt;
+    names the chart; it wins over the axis JSON's label in the aria-label fallback, and an author's own
+    &lt;code&gt;aria-label&lt;/code&gt;
+    is never overwritten. The legend auto-renders from
+    &lt;code&gt;series[].label&lt;/code&gt;
+    ;
+    &lt;code&gt;legend="off"&lt;/code&gt;
+    (also
+    &lt;code&gt;false&lt;/code&gt;
+    /
+    &lt;code&gt;none&lt;/code&gt;
+    /
+    &lt;code&gt;0&lt;/code&gt;
+    ) suppresses it for consumers with their own legend chrome.
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;strong&gt;Per-series color.&lt;/strong&gt;
+    A series may carry its own
+    &lt;code&gt;color&lt;/code&gt;
+    (any value
+    &lt;code&gt;safeColor&lt;/code&gt;
+    admits, including
+    &lt;code&gt;var()&lt;/code&gt;
+    /
+    &lt;code&gt;light-dark()&lt;/code&gt;
+    /
+    &lt;code&gt;color-mix()&lt;/code&gt;
+    ); precedence is series color &gt; chart
+    &lt;code&gt;color&lt;/code&gt;
+    attribute &gt; the
+    &lt;code&gt;--chart-N&lt;/code&gt;
+    ramp, applied to marks and legend swatches in both the structured and precomputed-
+    &lt;code&gt;d&lt;/code&gt;
+    branches. The
+    &lt;code&gt;--chart-*&lt;/code&gt;
+    families are registered color properties —
+    &lt;code&gt;getPropertyValue('--chart-N')&lt;/code&gt;
+    returns a resolved color canvas/JS can use; the
+    &lt;code&gt;:root&lt;/code&gt;
+    &lt;code&gt;light-dark()&lt;/code&gt;
+    declarations remain the theme switch.
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;strong&gt;Brownout.&lt;/strong&gt;
+    The chart family observes
+    &lt;code&gt;brownout&lt;/code&gt;
+    /
+    &lt;code&gt;brownout-level&lt;/code&gt;
+    : level ≥2 sheds chrome (legend, tooltip, decorative gridlines; streaming live dot; heatmap legend bar; time-series note; legend ramp/scale/caption), level ≥3 is marks-only (axis, note and brush shed too; legend items hide). The visually-hidden data table and the streaming pause control never shed. A
+    &lt;code&gt;contour-brownout&lt;/code&gt;
+    light-DOM child hides when
+    &lt;code&gt;level&lt;/code&gt;
+    reaches its
+    &lt;code&gt;data-shed&lt;/code&gt;
+    threshold (default 2);
+    &lt;code&gt;data-essential&lt;/code&gt;
+    survives every level. Shedding is display-only and reversible.
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;strong&gt;Live data.&lt;/strong&gt;
+    Streaming
+    &lt;code&gt;values&lt;/code&gt;
+    is a JSON numeric array (attribute,
+    &lt;code&gt;src&lt;/code&gt;
+    payload field, or JS property) the element turns into its own path via the shared svg helpers in its
+    &lt;code&gt;0 0 300 192&lt;/code&gt;
+    viewBox;
+    &lt;code&gt;line&lt;/code&gt;
+    stays the low-level door and wins when both are set; the live dot defaults to the last point unless
+    &lt;code&gt;dot&lt;/code&gt;
+    is given.
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;strong&gt;Controlled selection.&lt;/strong&gt;
+    Table and grid
+    &lt;code&gt;selected&lt;/code&gt;
+    is a JSON array of row keys driving the checkboxes /
+    &lt;code&gt;aria-selected&lt;/code&gt;
+    from an external store (the
+    &lt;code&gt;selected&lt;/code&gt;
+    property is the same door and wins while pushed). Keys: an object row's
+    &lt;code&gt;id&lt;/code&gt;
+    /
+    &lt;code&gt;key&lt;/code&gt;
+    , else the cell of a column flagged as the key column, else the row's canonical JSON. Rows carry
+    &lt;code&gt;data-row-key&lt;/code&gt;
+    ; table
+    &lt;code&gt;contour:select&lt;/code&gt;
+    gains
+    &lt;code&gt;key&lt;/code&gt;
+    /
+    &lt;code&gt;index&lt;/code&gt;
+    beside
+    &lt;code&gt;rows&lt;/code&gt;
+    , grid
+    &lt;code&gt;contour:select&lt;/code&gt;
+    carries datum identity
+    &lt;code&gt;{row, key, index}&lt;/code&gt;
+    , and
+    &lt;code&gt;filter-change&lt;/code&gt;
+    's filter gains
+    &lt;code&gt;selectedKeys&lt;/code&gt;
+    beside
+    &lt;code&gt;selectedRows&lt;/code&gt;
+    — write
+    &lt;code&gt;selectedKeys&lt;/code&gt;
+    back to
+    &lt;code&gt;selected&lt;/code&gt;
+    to round-trip. Without a
+    &lt;code&gt;selected&lt;/code&gt;
+    write the legacy positional contract is unchanged.
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;strong&gt;Plot marks.&lt;/strong&gt;
+    The
+    &lt;code&gt;contour-contour-plot&lt;/code&gt;
+    isolines are focusable marks in a named group (roving tabindex, arrows/Home/End); click or Enter/Space emits
+    &lt;code&gt;contour:select {level, value, index}&lt;/code&gt;
+    —
+    &lt;code&gt;level&lt;/code&gt;
+    the 1-based isoline ordinal,
+    &lt;code&gt;value&lt;/code&gt;
+    the iso-level.
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;strong&gt;Flow summary.&lt;/strong&gt;
+    &lt;code&gt;contour-flow-map&lt;/code&gt;
+    accepts a
+    &lt;code&gt;flows&lt;/code&gt;
+    (alias
+    &lt;code&gt;edges&lt;/code&gt;
+    ) JSON array and renders a captioned accessible summary table, one row per edge (source → target ± magnitude); marks stay node chips and no edge geometry is drawn.
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Chart (series colors)</span>
+              <span class="ds-spec__token">contour-chart</span>
+            </div>
+            <div class="ds-example" data-generated="wrap"><contour-chart data-snippet label="Revenue" series="[{&quot;label&quot;:&quot;North&quot;,&quot;values&quot;:[3,5,4],&quot;color&quot;:&quot;var(--color-danger)&quot;},{&quot;label&quot;:&quot;South&quot;,&quot;values&quot;:[2,3,5],&quot;color&quot;:&quot;var(--color-data)&quot;}]"></contour-chart><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-521" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-521">&lt;contour-chart label="Revenue" series="[{&amp;quot;label&amp;quot;:&amp;quot;North&amp;quot;,&amp;quot;values&amp;quot;:[3,5,4],&amp;quot;color&amp;quot;:&amp;quot;var(--color-danger)&amp;quot;},{&amp;quot;label&amp;quot;:&amp;quot;South&amp;quot;,&amp;quot;values&amp;quot;:[2,3,5],&amp;quot;color&amp;quot;:&amp;quot;var(--color-data)&amp;quot;}]"&gt;&lt;/contour-chart&gt;</code></pre>
+                      </div>
+                    </details></div>
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Chart (legend off)</span>
+              <span class="ds-spec__token">contour-chart</span>
+            </div>
+            <div class="ds-example" data-generated="wrap"><contour-chart data-snippet legend="off" series="[{&quot;label&quot;:&quot;North&quot;,&quot;values&quot;:[3,5,4]},{&quot;label&quot;:&quot;South&quot;,&quot;values&quot;:[2,3,5]}]"></contour-chart><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-522" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-522">&lt;contour-chart legend="off" series="[{&amp;quot;label&amp;quot;:&amp;quot;North&amp;quot;,&amp;quot;values&amp;quot;:[3,5,4]},{&amp;quot;label&amp;quot;:&amp;quot;South&amp;quot;,&amp;quot;values&amp;quot;:[2,3,5]}]"&gt;&lt;/contour-chart&gt;</code></pre>
+                      </div>
+                    </details></div>
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Streaming chart (values)</span>
+              <span class="ds-spec__token">contour-streaming-chart</span>
+            </div>
+            <div class="ds-example" data-generated="wrap"><contour-streaming-chart data-snippet values="[1,4,2,8,3]"></contour-streaming-chart><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-523" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-523">&lt;contour-streaming-chart values="[1,4,2,8,3]"&gt;&lt;/contour-streaming-chart&gt;</code></pre>
+                      </div>
+                    </details></div>
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Table (controlled selection)</span>
+              <span class="ds-spec__token">contour-table</span>
+            </div>
+            <div class="ds-example" data-generated="wrap"><contour-table data-snippet selected="[&quot;r2&quot;]" columns="[{&quot;key&quot;:&quot;id&quot;,&quot;label&quot;:&quot;ID&quot;},{&quot;key&quot;:&quot;name&quot;,&quot;label&quot;:&quot;Route&quot;}]" rows="[{&quot;id&quot;:&quot;r1&quot;,&quot;name&quot;:&quot;North loop&quot;},{&quot;id&quot;:&quot;r2&quot;,&quot;name&quot;:&quot;South loop&quot;}]"></contour-table><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-524" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-524">&lt;contour-table selected="[&amp;quot;r2&amp;quot;]" columns="[{&amp;quot;key&amp;quot;:&amp;quot;id&amp;quot;,&amp;quot;label&amp;quot;:&amp;quot;ID&amp;quot;},{&amp;quot;key&amp;quot;:&amp;quot;name&amp;quot;,&amp;quot;label&amp;quot;:&amp;quot;Route&amp;quot;}]" rows="[{&amp;quot;id&amp;quot;:&amp;quot;r1&amp;quot;,&amp;quot;name&amp;quot;:&amp;quot;North loop&amp;quot;},{&amp;quot;id&amp;quot;:&amp;quot;r2&amp;quot;,&amp;quot;name&amp;quot;:&amp;quot;South loop&amp;quot;}]"&gt;&lt;/contour-table&gt;</code></pre>
+                      </div>
+                    </details></div>
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Flow map (flows)</span>
+              <span class="ds-spec__token">contour-flow-map</span>
+            </div>
+            <div class="ds-example" data-generated="wrap"><contour-flow-map data-snippet nodes="[{&quot;label&quot;:&quot;A&quot;},{&quot;label&quot;:&quot;B&quot;},{&quot;label&quot;:&quot;C&quot;}]" flows="[[&quot;A&quot;,&quot;B&quot;,120],[&quot;B&quot;,&quot;C&quot;,-40]]"></contour-flow-map><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-525" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-525">&lt;contour-flow-map nodes="[{&amp;quot;label&amp;quot;:&amp;quot;A&amp;quot;},{&amp;quot;label&amp;quot;:&amp;quot;B&amp;quot;},{&amp;quot;label&amp;quot;:&amp;quot;C&amp;quot;}]" flows="[[&amp;quot;A&amp;quot;,&amp;quot;B&amp;quot;,120],[&amp;quot;B&amp;quot;,&amp;quot;C&amp;quot;,-40]]"&gt;&lt;/contour-flow-map&gt;</code></pre>
+                      </div>
+                    </details></div>
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Brownout</span>
+              <span class="ds-spec__token">contour-brownout</span>
+            </div>
+            <div class="ds-example" data-generated="wrap"><contour-brownout data-snippet level="2"><span data-essential>Essential readout</span><span>Decorative chrome</span></contour-brownout><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-526" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-526">&lt;contour-brownout level="2"&gt;
+  &lt;span data-essential&gt;Essential readout&lt;/span&gt;
+  &lt;span&gt;Decorative chrome&lt;/span&gt;
+&lt;/contour-brownout&gt;</code></pre>
+                      </div>
+                    </details></div>
+          </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          <div class="ds-spec">
+  <div class="ds-spec__head">
+    <span class="ds-spec__name">Number field</span>
+    <span class="ds-spec__token">contour-number-field</span>
+  </div>
+  <div class="ds-example" data-generated="wrap"><contour-number-field value="42" min="0" max="100" data-snippet></contour-number-field><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-527" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-527">&lt;contour-number-field value="42" min="0" max="100"&gt;&lt;/contour-number-field&gt;</code></pre>
+                      </div>
+                    </details></div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          <div class="ds-spec">
+  <div class="ds-spec__head">
+    <span class="ds-spec__name">Tags input</span>
+    <span class="ds-spec__token">contour-tags-input</span>
+  </div>
+  <div class="ds-example" data-generated="wrap"><contour-tags-input value="[&quot;alpha&quot;,&quot;beta&quot;]" placeholder="Add tag…" data-snippet></contour-tags-input><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-528" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-528">&lt;contour-tags-input value="[&amp;quot;alpha&amp;quot;,&amp;quot;beta&amp;quot;]" placeholder="Add tag…"&gt;&lt;/contour-tags-input&gt;</code></pre>
+                      </div>
+                    </details></div>
+</div>
+
+
+          <div class="ds-spec">
+  <div class="ds-spec__head">
+    <span class="ds-spec__name">Time picker</span>
+    <span class="ds-spec__token">contour-time-picker</span>
+  </div>
+  <div class="ds-example" data-generated="wrap"><contour-time-picker value="14:30" data-snippet></contour-time-picker><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-529" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-529">&lt;contour-time-picker value="14:30"&gt;&lt;/contour-time-picker&gt;</code></pre>
+                      </div>
+                    </details></div>
+</div>
+
+
+
+
+
+
 </section>
 
         <!-- ===================== 23 · MAP ENGINE ===================== -->
@@ -24320,13 +24759,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-520" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-530" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-520">&lt;div class="c-map-area" style="min-block-size: 8rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-530">&lt;div class="c-map-area" style="min-block-size: 8rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;
   &lt;div data-map role="img" aria-label="Map canvas placeholder"&gt;
     &lt;p class="muted"&gt;
       The consumer owns this canvas; the system themes the chrome around it.
@@ -24360,13 +24799,13 @@ area.addEventListener("contour:map-control", (e) =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-521" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-531" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-521">&lt;pre class="hljs"&gt;&lt;code class="language-javascript"&gt;// Plain JS — mount Contour chrome on a live MapLibre instance
+                        <pre class="ds-code__pre"><code id="ds-code-531">&lt;pre class="hljs"&gt;&lt;code class="language-javascript"&gt;// Plain JS — mount Contour chrome on a live MapLibre instance
 const map = new maplibregl.Map({ container: "map", style, center, zoom });
 const area = document.querySelector("contour-map-area");
 area.attachMap(map);                 // store the engine reference
@@ -24396,13 +24835,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-522" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-532" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-522">&lt;div class="c-map-popup"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-532">&lt;div class="c-map-popup"&gt;
   &lt;div class="c-map-popup__title"&gt;Route info&lt;/div&gt;
   &lt;div class="c-map-popup__body"&gt;12 min&lt;/div&gt;
 &lt;/div&gt;</code></pre>
@@ -24437,13 +24876,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-523" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-533" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-523">&lt;div class="c-table-wrap"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-533">&lt;div class="c-table-wrap"&gt;
   &lt;table class="c-table"&gt;
     &lt;thead&gt;
       &lt;tr&gt;
@@ -24542,13 +24981,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-524" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-534" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-524">&lt;contour-table&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-534">&lt;contour-table&gt;
   &lt;tbody&gt;
     &lt;tr data-row="{&amp;quot;lat&amp;quot;:51.5,&amp;quot;lon&amp;quot;:-0.1,&amp;quot;name&amp;quot;:&amp;quot;London&amp;quot;}"&gt;
       &lt;td&gt;London&lt;/td&gt;
@@ -24579,13 +25018,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-525" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-535" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-525">&lt;contour-time-series current-time="0" is-playing="false" speeds="[0.5, 1, 2, 4]"&gt;&lt;/contour-time-series&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-535">&lt;contour-time-series current-time="0" is-playing="false" speeds="[0.5, 1, 2, 4]"&gt;&lt;/contour-time-series&gt;</code></pre>
                       </div>
                     </details></div>
               <p class="muted" style="font-size: var(--type-xs)">
@@ -24609,13 +25048,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-526" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-536" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-526">&lt;contour-map-area style="min-block-size: 8rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;&lt;/contour-map-area&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-536">&lt;contour-map-area style="min-block-size: 8rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;&lt;/contour-map-area&gt;</code></pre>
                       </div>
                     </details></div>
               <p class="muted" style="font-size: var(--type-xs)">
@@ -24640,13 +25079,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-527" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-537" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-527">&lt;contour-chart data-table series="[{&amp;quot;label&amp;quot;:&amp;quot;Rivers&amp;quot;,&amp;quot;values&amp;quot;:[10,20,30]}]"&gt;&lt;/contour-chart&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-537">&lt;contour-chart data-table series="[{&amp;quot;label&amp;quot;:&amp;quot;Rivers&amp;quot;,&amp;quot;values&amp;quot;:[10,20,30]}]"&gt;&lt;/contour-chart&gt;</code></pre>
                       </div>
                     </details></div>
               <p class="muted" style="font-size: var(--type-xs)">
@@ -24676,13 +25115,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-528" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-538" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-528">&lt;div class="c-split-pane" style="display: flex; gap: var(--space-sm); min-block-size: 12rem;"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-538">&lt;div class="c-split-pane" style="display: flex; gap: var(--space-sm); min-block-size: 12rem;"&gt;
   &lt;contour-map-area style="flex: 1; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;&lt;/contour-map-area&gt;
   &lt;contour-resizable style="width: 1rem; cursor: ew-resize"&gt;&lt;/contour-resizable&gt;
   &lt;contour-table style="flex: 1; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;&lt;/contour-table&gt;
@@ -24717,13 +25156,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-529" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-539" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-529">&lt;div class="c-table-wrap"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-539">&lt;div class="c-table-wrap"&gt;
   &lt;table class="c-table"&gt;
     &lt;thead&gt;
       &lt;tr&gt;
@@ -24800,13 +25239,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-530" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-540" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-530">&lt;contour-split-map class="c-split-map" style="block-size: 8rem;"&gt;&lt;/contour-split-map&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-540">&lt;contour-split-map class="c-split-map" style="block-size: 8rem;"&gt;&lt;/contour-split-map&gt;</code></pre>
                       </div>
                     </details></div>
 </div>
@@ -24833,13 +25272,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-531" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-541" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-531">&lt;contour-map-popup title="Route info" body="12 min"&gt;&lt;/contour-map-popup&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-541">&lt;contour-map-popup title="Route info" body="12 min"&gt;&lt;/contour-map-popup&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -25019,13 +25458,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-532" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-542" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-532">&lt;span class="c-badge c-badge--primary"&gt;Web component&lt;/span&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-542">&lt;span class="c-badge c-badge--primary"&gt;Web component&lt;/span&gt;
 &lt;contour-shadow-card&gt;
   &lt;span slot="title"&gt;Shadow card&lt;/span&gt;
   &lt;p&gt;Slotted content in the shadow root.&lt;/p&gt;
@@ -28060,13 +28499,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-533" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-543" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-533">&lt;contour-animation-controls playing speed="1x" progress="40" min="0" max="100" caption="Playhead" show-thumb show-thumb-caption&gt;&lt;/contour-animation-controls&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-543">&lt;contour-animation-controls playing speed="1x" progress="40" min="0" max="100" caption="Playhead" show-thumb show-thumb-caption&gt;&lt;/contour-animation-controls&gt;</code></pre>
                       </div>
                     </details></div></div>
              <div class="ds-spec">
@@ -28082,13 +28521,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-534" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-544" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-534">&lt;contour-annotation label="Note" x="10" y="20"&gt;&lt;/contour-annotation&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-544">&lt;contour-annotation label="Note" x="10" y="20"&gt;&lt;/contour-annotation&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28105,13 +28544,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-535" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-545" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-535">&lt;div class="c-avatar-group"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-545">&lt;div class="c-avatar-group"&gt;
   &lt;span class="c-avatar"&gt;AB&lt;/span&gt;
   &lt;span class="c-avatar"&gt;CD&lt;/span&gt;
   &lt;span class="c-avatar"&gt;+3&lt;/span&gt;
@@ -28132,13 +28571,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-536" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-546" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-536">&lt;contour-axis min="0" max="100" ticks="5"&gt;&lt;/contour-axis&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-546">&lt;contour-axis min="0" max="100" ticks="5"&gt;&lt;/contour-axis&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28155,13 +28594,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-537" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-547" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-537">&lt;contour-badge-overflow count="8" max="3"&gt;&lt;/contour-badge-overflow&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-547">&lt;contour-badge-overflow count="8" max="3"&gt;&lt;/contour-badge-overflow&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28178,13 +28617,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-538" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-548" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-538">&lt;div class="c-banner c-banner--info"&gt;Banner message&lt;/div&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-548">&lt;div class="c-banner c-banner--info"&gt;Banner message&lt;/div&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28201,13 +28640,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-539" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-549" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-539">&lt;contour-bivariate-legend x-label="X" y-label="Y" colors="[&amp;quot;#e8e8e8&amp;quot;,&amp;quot;#b5c0da&amp;quot;,&amp;quot;#2a5a99&amp;quot;,&amp;quot;#e4acac&amp;quot;,&amp;quot;#b07f99&amp;quot;,&amp;quot;#2d3a6b&amp;quot;,&amp;quot;#c85a5a&amp;quot;,&amp;quot;#994d6e&amp;quot;,&amp;quot;#2a1a30&amp;quot;]"&gt;&lt;/contour-bivariate-legend&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-549">&lt;contour-bivariate-legend x-label="X" y-label="Y" colors="[&amp;quot;#e8e8e8&amp;quot;,&amp;quot;#b5c0da&amp;quot;,&amp;quot;#2a5a99&amp;quot;,&amp;quot;#e4acac&amp;quot;,&amp;quot;#b07f99&amp;quot;,&amp;quot;#2d3a6b&amp;quot;,&amp;quot;#c85a5a&amp;quot;,&amp;quot;#994d6e&amp;quot;,&amp;quot;#2a1a30&amp;quot;]"&gt;&lt;/contour-bivariate-legend&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28224,13 +28663,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-540" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-550" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-540">&lt;contour-brownout level="1"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-550">&lt;contour-brownout level="1"&gt;
   &lt;span&gt;Brownout content&lt;/span&gt;
 &lt;/contour-brownout&gt;</code></pre>
                       </div>
@@ -28249,13 +28688,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-541" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-551" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-541">&lt;contour-brush min="0" max="100" value="50"&gt;&lt;/contour-brush&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-551">&lt;contour-brush min="0" max="100" value="50"&gt;&lt;/contour-brush&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28272,13 +28711,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-542" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-552" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-542">&lt;div class="c-calendar"&gt;November 2026&lt;/div&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-552">&lt;div class="c-calendar"&gt;November 2026&lt;/div&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28295,13 +28734,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-543" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-553" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-543">&lt;div class="c-carousel"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-553">&lt;div class="c-carousel"&gt;
   &lt;div class="c-carousel__track"&gt;
     &lt;div class="c-carousel__slide"&gt;Slide 1&lt;/div&gt;
   &lt;/div&gt;
@@ -28322,13 +28761,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-544" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-554" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-544">&lt;contour-category items="[&amp;quot;A&amp;quot;,&amp;quot;B&amp;quot;,&amp;quot;C&amp;quot;]"&gt;&lt;/contour-category&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-554">&lt;contour-category items="[&amp;quot;A&amp;quot;,&amp;quot;B&amp;quot;,&amp;quot;C&amp;quot;]"&gt;&lt;/contour-category&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28345,13 +28784,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-545" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-555" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-545">&lt;contour-color-picker value="#377eb8"&gt;&lt;/contour-color-picker&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-555">&lt;contour-color-picker value="#377eb8"&gt;&lt;/contour-color-picker&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28368,13 +28807,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-546" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-556" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-546">&lt;contour-command-palette items="[&amp;quot;Open file&amp;quot;,&amp;quot;Save&amp;quot;,&amp;quot;Quit&amp;quot;]"&gt;&lt;/contour-command-palette&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-556">&lt;contour-command-palette items="[&amp;quot;Open file&amp;quot;,&amp;quot;Save&amp;quot;,&amp;quot;Quit&amp;quot;]"&gt;&lt;/contour-command-palette&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28391,13 +28830,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-547" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-557" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-547">&lt;contour-context-menu items="[&amp;quot;Copy&amp;quot;,&amp;quot;Paste&amp;quot;,&amp;quot;Delete&amp;quot;]"&gt;&lt;/contour-context-menu&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-557">&lt;contour-context-menu items="[&amp;quot;Copy&amp;quot;,&amp;quot;Paste&amp;quot;,&amp;quot;Delete&amp;quot;]"&gt;&lt;/contour-context-menu&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28414,13 +28853,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-548" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-558" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-548">&lt;contour-data-grid columns="[&amp;quot;Name&amp;quot;,&amp;quot;Value&amp;quot;]" rows="[[&amp;quot;Alpha&amp;quot;,&amp;quot;1&amp;quot;],[&amp;quot;Beta&amp;quot;,&amp;quot;2&amp;quot;]]"&gt;&lt;/contour-data-grid&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-558">&lt;contour-data-grid columns="[&amp;quot;Name&amp;quot;,&amp;quot;Value&amp;quot;]" rows="[[&amp;quot;Alpha&amp;quot;,&amp;quot;1&amp;quot;],[&amp;quot;Beta&amp;quot;,&amp;quot;2&amp;quot;]]"&gt;&lt;/contour-data-grid&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28437,13 +28876,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-549" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-559" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-549">&lt;contour-date-picker range time locale="en-GB" range-start="2026-11-01T09:00" range-end="2026-11-03T17:00"&gt;&lt;/contour-date-picker&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-559">&lt;contour-date-picker range time locale="en-GB" range-start="2026-11-01T09:00" range-end="2026-11-03T17:00"&gt;&lt;/contour-date-picker&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28460,13 +28899,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-550" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-560" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-550">&lt;contour-date-range start="2026-11-01" end="2026-11-30"&gt;&lt;/contour-date-range&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-560">&lt;contour-date-range start="2026-11-01" end="2026-11-30"&gt;&lt;/contour-date-range&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28483,13 +28922,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-551" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-561" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-551">&lt;div class="c-divider" role="separator"&gt;&lt;/div&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-561">&lt;div class="c-divider" role="separator"&gt;&lt;/div&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28506,13 +28945,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-552" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-562" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-552">&lt;contour-donut value="60" max="100"&gt;&lt;/contour-donut&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-562">&lt;contour-donut value="60" max="100"&gt;&lt;/contour-donut&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28529,13 +28968,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-553" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-563" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-553">&lt;contour-dropdown label="Menu" items="[&amp;quot;Edit&amp;quot;,&amp;quot;Duplicate&amp;quot;,&amp;quot;Delete&amp;quot;]"&gt;&lt;/contour-dropdown&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-563">&lt;contour-dropdown label="Menu" items="[&amp;quot;Edit&amp;quot;,&amp;quot;Duplicate&amp;quot;,&amp;quot;Delete&amp;quot;]"&gt;&lt;/contour-dropdown&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28552,13 +28991,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-554" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-564" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-554">&lt;button class="c-fab c-btn" type="button" aria-label="Add"&gt;+&lt;/button&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-564">&lt;button class="c-fab c-btn" type="button" aria-label="Add"&gt;+&lt;/button&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28575,13 +29014,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-555" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-565" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-555">&lt;contour-file-upload label="Drop files here or click to browse" accept=".csv,.json" multiple&gt;&lt;/contour-file-upload&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-565">&lt;contour-file-upload label="Drop files here or click to browse" accept=".csv,.json" multiple&gt;&lt;/contour-file-upload&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28598,13 +29037,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-556" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-566" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-556">&lt;contour-gauge value="72" min="0" max="100"&gt;&lt;/contour-gauge&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-566">&lt;contour-gauge value="72" min="0" max="100"&gt;&lt;/contour-gauge&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28621,13 +29060,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-557" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-567" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-557">&lt;contour-hover-card title="Hover card" content="Hover card body." anchor="#hc-trigger"&gt;&lt;/contour-hover-card&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-567">&lt;contour-hover-card title="Hover card" content="Hover card body." anchor="#hc-trigger"&gt;&lt;/contour-hover-card&gt;
 &lt;button id="hc-trigger" class="c-btn c-btn--sm" type="button"&gt;Hover me&lt;/button&gt;</code></pre>
                       </div>
                     </details></div></div>
@@ -28645,13 +29084,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-558" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-568" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-558">&lt;contour-map-popup title="Location" content="Popup body."&gt;&lt;/contour-map-popup&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-568">&lt;contour-map-popup title="Location" content="Popup body."&gt;&lt;/contour-map-popup&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28668,13 +29107,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-559" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-569" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-559">&lt;contour-notification-center count="3" color="var(--color-danger)" items="[&amp;quot;New message&amp;quot;,&amp;quot;Build done&amp;quot;,&amp;quot;Alert&amp;quot;]"&gt;&lt;/contour-notification-center&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-569">&lt;contour-notification-center count="3" color="var(--color-danger)" items="[&amp;quot;New message&amp;quot;,&amp;quot;Build done&amp;quot;,&amp;quot;Alert&amp;quot;]"&gt;&lt;/contour-notification-center&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28691,13 +29130,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-560" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-570" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-560">&lt;contour-number-field value="42" min="0" max="100"&gt;&lt;/contour-number-field&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-570">&lt;contour-number-field value="42" min="0" max="100"&gt;&lt;/contour-number-field&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28714,13 +29153,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-561" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-571" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-561">&lt;contour-palette-editor colors="[&amp;quot;#e41a1c&amp;quot;,&amp;quot;#377eb8&amp;quot;,&amp;quot;#4daf4a&amp;quot;]"&gt;&lt;/contour-palette-editor&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-571">&lt;contour-palette-editor colors="[&amp;quot;#e41a1c&amp;quot;,&amp;quot;#377eb8&amp;quot;,&amp;quot;#4daf4a&amp;quot;]"&gt;&lt;/contour-palette-editor&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28737,13 +29176,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-562" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-572" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-562">&lt;div class="c-pivot"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-572">&lt;div class="c-pivot"&gt;
   &lt;table&gt;
     &lt;thead&gt;
       &lt;tr&gt;
@@ -28775,13 +29214,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-563" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-573" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-563">&lt;contour-popover title="Details" content="Popover body text."&gt;&lt;/contour-popover&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-573">&lt;contour-popover title="Details" content="Popover body text."&gt;&lt;/contour-popover&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28798,13 +29237,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-564" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-574" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-564">&lt;contour-rating value="3" max="5"&gt;&lt;/contour-rating&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-574">&lt;contour-rating value="3" max="5"&gt;&lt;/contour-rating&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28821,13 +29260,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-565" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-575" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-565">&lt;div class="c-responsive-content"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-575">&lt;div class="c-responsive-content"&gt;
   &lt;p&gt;Responsive content&lt;/p&gt;
 &lt;/div&gt;</code></pre>
                       </div>
@@ -28846,13 +29285,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-566" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-576" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-566">&lt;contour-side-sheet title="Filters" side="end"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-576">&lt;contour-side-sheet title="Filters" side="end"&gt;
   &lt;p&gt;Sheet body content.&lt;/p&gt;
 &lt;/contour-side-sheet&gt;</code></pre>
                       </div>
@@ -28871,13 +29310,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-567" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-577" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-567">&lt;div class="c-skeleton-group"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-577">&lt;div class="c-skeleton-group"&gt;
   &lt;div class="c-skeleton"&gt;&lt;/div&gt;
   &lt;div class="c-skeleton"&gt;&lt;/div&gt;
 &lt;/div&gt;</code></pre>
@@ -28897,13 +29336,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-568" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-578" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-568">&lt;contour-sortable-list items="[&amp;quot;First&amp;quot;,&amp;quot;Second&amp;quot;,&amp;quot;Third&amp;quot;]"&gt;&lt;/contour-sortable-list&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-578">&lt;contour-sortable-list items="[&amp;quot;First&amp;quot;,&amp;quot;Second&amp;quot;,&amp;quot;Third&amp;quot;]"&gt;&lt;/contour-sortable-list&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28920,13 +29359,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-569" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-579" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-569">&lt;contour-split-button label="Save" items="[&amp;quot;Save as&amp;quot;,&amp;quot;Export&amp;quot;]"&gt;&lt;/contour-split-button&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-579">&lt;contour-split-button label="Save" items="[&amp;quot;Save as&amp;quot;,&amp;quot;Export&amp;quot;]"&gt;&lt;/contour-split-button&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28943,13 +29382,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-570" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-580" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-570">&lt;contour-stacked-bar values="[30,50,20]"&gt;&lt;/contour-stacked-bar&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-580">&lt;contour-stacked-bar values="[30,50,20]"&gt;&lt;/contour-stacked-bar&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28966,13 +29405,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-571" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-581" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-571">&lt;span class="c-status-light c-status-light--success" role="status" aria-label="OK"&gt;&lt;/span&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-581">&lt;span class="c-status-light c-status-light--success" role="status" aria-label="OK"&gt;&lt;/span&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -28989,13 +29428,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-572" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-582" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-572">&lt;contour-stepper steps="[&amp;quot;Step 1&amp;quot;,&amp;quot;Step 2&amp;quot;,&amp;quot;Step 3&amp;quot;]" current="1"&gt;&lt;/contour-stepper&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-582">&lt;contour-stepper steps="[&amp;quot;Step 1&amp;quot;,&amp;quot;Step 2&amp;quot;,&amp;quot;Step 3&amp;quot;]" current="1"&gt;&lt;/contour-stepper&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -29012,13 +29451,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-573" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-583" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-573">&lt;contour-style-panel title="Layer style" single property="population" classification="quantile" palette="viridis" n="5" opacity="80"&gt;&lt;/contour-style-panel&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-583">&lt;contour-style-panel title="Layer style" single property="population" classification="quantile" palette="viridis" n="5" opacity="80"&gt;&lt;/contour-style-panel&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -29033,13 +29472,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-574" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-584" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-574">&lt;contour-style-switcher items="[&amp;quot;light&amp;quot;,&amp;quot;dark&amp;quot;]" value="light"&gt;&lt;/contour-style-switcher&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-584">&lt;contour-style-switcher items="[&amp;quot;light&amp;quot;,&amp;quot;dark&amp;quot;]" value="light"&gt;&lt;/contour-style-switcher&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -29056,13 +29495,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-575" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-585" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-575">&lt;span class="c-swatch" style="background: var(--color-primary)"&gt;&lt;/span&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-585">&lt;span class="c-swatch" style="background: var(--color-primary)"&gt;&lt;/span&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -29079,13 +29518,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-576" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-586" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-576">&lt;contour-tags-input value="[&amp;quot;alpha&amp;quot;,&amp;quot;beta&amp;quot;]" placeholder="Add tag…"&gt;&lt;/contour-tags-input&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-586">&lt;contour-tags-input value="[&amp;quot;alpha&amp;quot;,&amp;quot;beta&amp;quot;]" placeholder="Add tag…"&gt;&lt;/contour-tags-input&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -29102,13 +29541,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-577" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-587" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-577">&lt;contour-time-picker value="14:30"&gt;&lt;/contour-time-picker&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-587">&lt;contour-time-picker value="14:30"&gt;&lt;/contour-time-picker&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -29125,13 +29564,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-578" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-588" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-578">&lt;contour-time-series data="[1,2,3,4,5]"&gt;&lt;/contour-time-series&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-588">&lt;contour-time-series data="[1,2,3,4,5]"&gt;&lt;/contour-time-series&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -29148,13 +29587,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-579" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-589" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-579">&lt;contour-tour steps="[&amp;quot;Step one&amp;quot;,&amp;quot;Step two&amp;quot;,&amp;quot;Step three&amp;quot;]" current="0"&gt;&lt;/contour-tour&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-589">&lt;contour-tour steps="[&amp;quot;Step one&amp;quot;,&amp;quot;Step two&amp;quot;,&amp;quot;Step three&amp;quot;]" current="0"&gt;&lt;/contour-tour&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -29171,13 +29610,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-580" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-590" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-580">&lt;contour-tree-grid rows="[{&amp;quot;name&amp;quot;:&amp;quot;Root&amp;quot;,&amp;quot;children&amp;quot;:[{&amp;quot;name&amp;quot;:&amp;quot;Child&amp;quot;}]}]"&gt;&lt;/contour-tree-grid&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-590">&lt;contour-tree-grid rows="[{&amp;quot;name&amp;quot;:&amp;quot;Root&amp;quot;,&amp;quot;children&amp;quot;:[{&amp;quot;name&amp;quot;:&amp;quot;Child&amp;quot;}]}]"&gt;&lt;/contour-tree-grid&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -29194,13 +29633,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-581" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-591" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-581">&lt;contour-virtual-list items="[&amp;quot;Row 1&amp;quot;,&amp;quot;Row 2&amp;quot;,&amp;quot;Row 3&amp;quot;,&amp;quot;Row 4&amp;quot;,&amp;quot;Row 5&amp;quot;]" item-height="28"&gt;&lt;/contour-virtual-list&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-591">&lt;contour-virtual-list items="[&amp;quot;Row 1&amp;quot;,&amp;quot;Row 2&amp;quot;,&amp;quot;Row 3&amp;quot;,&amp;quot;Row 4&amp;quot;,&amp;quot;Row 5&amp;quot;]" item-height="28"&gt;&lt;/contour-virtual-list&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -29217,13 +29656,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-582" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-592" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-582">&lt;contour-widget-state state="loading"&gt;&lt;/contour-widget-state&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-592">&lt;contour-widget-state state="loading"&gt;&lt;/contour-widget-state&gt;</code></pre>
                       </div>
                     </details></div></div>
 
@@ -29240,13 +29679,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-583" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-593" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-583">&lt;contour-changelog class="c-changelog" src="../CHANGELOG.md" max="3"&gt;&lt;/contour-changelog&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-593">&lt;contour-changelog class="c-changelog" src="../CHANGELOG.md" max="3"&gt;&lt;/contour-changelog&gt;</code></pre>
                       </div>
                     </details></div>
                  <div class="ds-spec__head">
@@ -29261,13 +29700,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-584" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-594" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-584">&lt;contour-data-export class="c-data-export" data="[{&amp;quot;a&amp;quot;:1},{&amp;quot;a&amp;quot;:2}]" format="json" label="Export JSON"&gt;&lt;/contour-data-export&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-594">&lt;contour-data-export class="c-data-export" data="[{&amp;quot;a&amp;quot;:1},{&amp;quot;a&amp;quot;:2}]" format="json" label="Export JSON"&gt;&lt;/contour-data-export&gt;</code></pre>
                       </div>
                     </details></div>
                  <div class="ds-spec__head">
@@ -29282,13 +29721,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-585" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-595" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-585">&lt;contour-pull-to-refresh class="c-pull-to-refresh" threshold="60" style="block-size: 8rem; overflow: auto;"&gt;Pull to refresh&lt;/contour-pull-to-refresh&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-595">&lt;contour-pull-to-refresh class="c-pull-to-refresh" threshold="60" style="block-size: 8rem; overflow: auto;"&gt;Pull to refresh&lt;/contour-pull-to-refresh&gt;</code></pre>
                       </div>
                     </details></div>
                  <div class="ds-spec__head">
@@ -29303,13 +29742,13 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-586" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-596" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-586">&lt;contour-split-map class="c-split-map" style="block-size: 8rem;"&gt;&lt;/contour-split-map&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-596">&lt;contour-split-map class="c-split-map" style="block-size: 8rem;"&gt;&lt;/contour-split-map&gt;</code></pre>
                       </div>
                     </details></div>
         </div></section>
