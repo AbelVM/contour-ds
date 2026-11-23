@@ -719,7 +719,10 @@
               <span class="ds-spec__token">contour-dialog</span>
             </div>
 
-        <div class="ds-example" data-generated="wrap"><contour-dialog title="Confirm" body="Proceed?" data-snippet></contour-dialog><details class="ds-code" data-generated="code">
+        <div class="ds-example" data-generated="wrap"><div class="c-cluster" data-snippet>
+              <button class="c-btn" type="button" onclick="document.getElementById('ovl-dialog').show()">Open dialog</button>
+              <contour-dialog id="ovl-dialog" title="Confirm" body="Proceed?"></contour-dialog>
+            </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -731,7 +734,10 @@
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-116">&lt;contour-dialog title="Confirm" body="Proceed?"&gt;&lt;/contour-dialog&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-116">&lt;div class="c-cluster"&gt;
+  &lt;button class="c-btn" type="button" onclick="document.getElementById('ovl-dialog').show()"&gt;Open dialog&lt;/button&gt;
+  &lt;contour-dialog id="ovl-dialog" title="Confirm" body="Proceed?"&gt;&lt;/contour-dialog&gt;
+&lt;/div&gt;</code></pre>
                       </div>
                     </details></div>
 
@@ -744,7 +750,10 @@
               <span class="ds-spec__token">contour-popover</span>
             </div>
 
-        <div class="ds-example" data-generated="wrap"><contour-popover data-snippet title="Details" body="More info"></contour-popover><details class="ds-code" data-generated="code">
+        <div class="ds-example" data-generated="wrap"><div class="c-cluster" data-snippet>
+              <button class="c-btn" type="button" popovertarget="ovl-popover">Open popover</button>
+              <contour-popover id="ovl-popover" title="Details" content="More info"></contour-popover>
+            </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -756,7 +765,10 @@
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-117">&lt;contour-popover title="Details" body="More info"&gt;&lt;/contour-popover&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-117">&lt;div class="c-cluster"&gt;
+  &lt;button class="c-btn" type="button" popovertarget="ovl-popover"&gt;Open popover&lt;/button&gt;
+  &lt;contour-popover id="ovl-popover" title="Details" content="More info"&gt;&lt;/contour-popover&gt;
+&lt;/div&gt;</code></pre>
                       </div>
                     </details></div>
 
@@ -769,7 +781,10 @@
               <span class="ds-spec__token">contour-tooltip</span>
             </div>
 
-        <div class="ds-example" data-generated="wrap"><contour-tooltip data-snippet text="Helpful hint"></contour-tooltip><details class="ds-code" data-generated="code">
+        <div class="ds-example" data-generated="wrap"><div class="c-cluster" data-snippet>
+              <contour-tooltip id="ovl-tip" text="Helpful hint" anchor="#ovl-tip-trigger"></contour-tooltip>
+              <button class="c-btn c-btn--secondary" type="button" id="ovl-tip-trigger">Hover me</button>
+            </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -781,7 +796,10 @@
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-118">&lt;contour-tooltip text="Helpful hint"&gt;&lt;/contour-tooltip&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-118">&lt;div class="c-cluster"&gt;
+  &lt;contour-tooltip id="ovl-tip" text="Helpful hint" anchor="#ovl-tip-trigger"&gt;&lt;/contour-tooltip&gt;
+  &lt;button class="c-btn c-btn--secondary" type="button" id="ovl-tip-trigger"&gt;Hover me&lt;/button&gt;
+&lt;/div&gt;</code></pre>
                       </div>
                     </details></div>
 
@@ -794,7 +812,10 @@
               <span class="ds-spec__token">contour-hover-card</span>
             </div>
 
-        <div class="ds-example" data-generated="wrap"><contour-hover-card data-snippet title="Preview"></contour-hover-card><details class="ds-code" data-generated="code">
+        <div class="ds-example" data-generated="wrap"><div class="c-cluster" data-snippet>
+              <contour-hover-card id="ovl-hc" title="Preview" content="A short preview of the layer." anchor="#ovl-hc-trigger"></contour-hover-card>
+              <button class="c-btn c-btn--secondary" type="button" id="ovl-hc-trigger">Hover me</button>
+            </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -806,7 +827,10 @@
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-119">&lt;contour-hover-card title="Preview"&gt;&lt;/contour-hover-card&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-119">&lt;div class="c-cluster"&gt;
+  &lt;contour-hover-card id="ovl-hc" title="Preview" content="A short preview of the layer." anchor="#ovl-hc-trigger"&gt;&lt;/contour-hover-card&gt;
+  &lt;button class="c-btn c-btn--secondary" type="button" id="ovl-hc-trigger"&gt;Hover me&lt;/button&gt;
+&lt;/div&gt;</code></pre>
                       </div>
                     </details></div>
 

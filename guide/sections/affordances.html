@@ -882,9 +882,10 @@
               <span class="ds-spec__token">contour-tooltip</span>
             </div>
 
-        <div class="ds-example" data-generated="wrap"><contour-tooltip content="Help text" data-snippet>
-          <button class="c-btn" type="button">Hover</button>
-        </contour-tooltip><details class="ds-code" data-generated="code">
+        <div class="ds-example" data-generated="wrap"><div class="c-cluster" data-snippet>
+          <contour-tooltip id="aff-tip" text="Help text" anchor="#aff-tip-trigger"></contour-tooltip>
+          <button class="c-btn c-btn--secondary" type="button" id="aff-tip-trigger">Hover</button>
+        </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -896,9 +897,10 @@
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-242">&lt;contour-tooltip content="Help text"&gt;
-  &lt;button class="c-btn" type="button"&gt;Hover&lt;/button&gt;
-&lt;/contour-tooltip&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-242">&lt;div class="c-cluster"&gt;
+  &lt;contour-tooltip id="aff-tip" text="Help text" anchor="#aff-tip-trigger"&gt;&lt;/contour-tooltip&gt;
+  &lt;button class="c-btn c-btn--secondary" type="button" id="aff-tip-trigger"&gt;Hover&lt;/button&gt;
+&lt;/div&gt;</code></pre>
                       </div>
                     </details></div>
 

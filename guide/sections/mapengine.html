@@ -500,7 +500,10 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
               <span class="ds-spec__token">contour-map-popup</span>
             </div>
 
-        <div class="ds-example" data-generated="wrap"><contour-map-popup data-snippet title="Route info" body="12 min"></contour-map-popup><details class="ds-code" data-generated="code">
+        <div class="ds-example" data-generated="wrap"><div class="c-cluster" data-snippet>
+              <button class="c-btn" type="button" popovertarget="map-popup-demo">Open popup</button>
+              <contour-map-popup id="map-popup-demo" title="Route info" body="12 min"></contour-map-popup>
+            </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -512,7 +515,10 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-516">&lt;contour-map-popup title="Route info" body="12 min"&gt;&lt;/contour-map-popup&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-516">&lt;div class="c-cluster"&gt;
+  &lt;button class="c-btn" type="button" popovertarget="map-popup-demo"&gt;Open popup&lt;/button&gt;
+  &lt;contour-map-popup id="map-popup-demo" title="Route info" body="12 min"&gt;&lt;/contour-map-popup&gt;
+&lt;/div&gt;</code></pre>
                       </div>
                     </details></div>
           </div>

@@ -2862,7 +2862,7 @@ el.batch(() =&gt; {
               <span class="ds-spec__name">Tabs (with panels)</span>
               <span class="ds-spec__token">contour-tabs</span>
             </div>
-            <div class="ds-example" data-generated="wrap"><contour-tabs items="[{&quot;label&quot;:&quot;One&quot;,&quot;content&quot;:&quot;Panel one&quot;},{&quot;label&quot;:&quot;Two&quot;,&quot;content&quot;:&quot;Panel two&quot;}]" data-snippet></contour-tabs><details class="ds-code" data-generated="code">
+            <div class="ds-example" data-generated="wrap"><contour-tabs items="[{&quot;label&quot;:&quot;One&quot;,&quot;content&quot;:&quot;The first panel. Content is authored per tab in the items attribute.&quot;},{&quot;label&quot;:&quot;Two&quot;,&quot;content&quot;:&quot;The second panel. Selecting a tab swaps which panel is shown.&quot;}]" data-snippet></contour-tabs><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -2874,7 +2874,7 @@ el.batch(() =&gt; {
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-347">&lt;contour-tabs items="[{&amp;quot;label&amp;quot;:&amp;quot;One&amp;quot;,&amp;quot;content&amp;quot;:&amp;quot;Panel one&amp;quot;},{&amp;quot;label&amp;quot;:&amp;quot;Two&amp;quot;,&amp;quot;content&amp;quot;:&amp;quot;Panel two&amp;quot;}]"&gt;&lt;/contour-tabs&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-347">&lt;contour-tabs items="[{&amp;quot;label&amp;quot;:&amp;quot;One&amp;quot;,&amp;quot;content&amp;quot;:&amp;quot;The first panel. Content is authored per tab in the items attribute.&amp;quot;},{&amp;quot;label&amp;quot;:&amp;quot;Two&amp;quot;,&amp;quot;content&amp;quot;:&amp;quot;The second panel. Selecting a tab swaps which panel is shown.&amp;quot;}]"&gt;&lt;/contour-tabs&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -2890,9 +2890,9 @@ el.batch(() =&gt; {
                   <button role="tab" type="button">Layers</button>
                   <button role="tab" type="button">Rules</button>
                 </div>
-                <div class="c-tabs__panel" role="tabpanel">Overview panel</div>
-                <div class="c-tabs__panel" role="tabpanel">Layers panel</div>
-                <div class="c-tabs__panel" role="tabpanel">Rules panel</div>
+                <div class="c-tabs__panel" role="tabpanel">The overview tab summarises the whole network.</div>
+                <div class="c-tabs__panel" role="tabpanel">Layers lists every drawable layer, toggleable.</div>
+                <div class="c-tabs__panel" role="tabpanel">Rules holds the routing constraints.</div>
               </contour-tabs><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
@@ -2911,9 +2911,9 @@ el.batch(() =&gt; {
     &lt;button role="tab" type="button"&gt;Layers&lt;/button&gt;
     &lt;button role="tab" type="button"&gt;Rules&lt;/button&gt;
   &lt;/div&gt;
-  &lt;div class="c-tabs__panel" role="tabpanel"&gt;Overview panel&lt;/div&gt;
-  &lt;div class="c-tabs__panel" role="tabpanel"&gt;Layers panel&lt;/div&gt;
-  &lt;div class="c-tabs__panel" role="tabpanel"&gt;Rules panel&lt;/div&gt;
+  &lt;div class="c-tabs__panel" role="tabpanel"&gt;The overview tab summarises the whole network.&lt;/div&gt;
+  &lt;div class="c-tabs__panel" role="tabpanel"&gt;Layers lists every drawable layer, toggleable.&lt;/div&gt;
+  &lt;div class="c-tabs__panel" role="tabpanel"&gt;Rules holds the routing constraints.&lt;/div&gt;
 &lt;/contour-tabs&gt;</code></pre>
                       </div>
                     </details></div>
@@ -2924,7 +2924,7 @@ el.batch(() =&gt; {
               <span class="ds-spec__name">Tabs</span>
               <span class="ds-spec__token">contour-tabs</span>
             </div>
-            <div class="ds-example" data-generated="wrap"><contour-tabs items="[&quot;Tab 1&quot;,&quot;Tab 2&quot;]" data-snippet></contour-tabs><details class="ds-code" data-generated="code">
+            <div class="ds-example" data-generated="wrap"><contour-tabs items="[{&quot;label&quot;:&quot;First&quot;,&quot;content&quot;:&quot;Panel content renders from the items attribute.&quot;},{&quot;label&quot;:&quot;Second&quot;,&quot;content&quot;:&quot;Each tab owns a panel; only the selected one is shown.&quot;}]" data-snippet></contour-tabs><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -2936,7 +2936,7 @@ el.batch(() =&gt; {
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-349">&lt;contour-tabs items="[&amp;quot;Tab 1&amp;quot;,&amp;quot;Tab 2&amp;quot;]"&gt;&lt;/contour-tabs&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-349">&lt;contour-tabs items="[{&amp;quot;label&amp;quot;:&amp;quot;First&amp;quot;,&amp;quot;content&amp;quot;:&amp;quot;Panel content renders from the items attribute.&amp;quot;},{&amp;quot;label&amp;quot;:&amp;quot;Second&amp;quot;,&amp;quot;content&amp;quot;:&amp;quot;Each tab owns a panel; only the selected one is shown.&amp;quot;}]"&gt;&lt;/contour-tabs&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -2946,7 +2946,7 @@ el.batch(() =&gt; {
               <span class="ds-spec__name">Code tabs</span>
               <span class="ds-spec__token">contour-code-tabs</span>
             </div>
-            <div class="ds-example" data-generated="wrap"><contour-code-tabs tabs="[&quot;JS&quot;,&quot;CSS&quot;]" data-snippet></contour-code-tabs><details class="ds-code" data-generated="code">
+            <div class="ds-example" data-generated="wrap"><contour-code-tabs tabs="[{&quot;label&quot;:&quot;JS&quot;,&quot;content&quot;:&quot;const route = await router.solve(a, b);&quot;},{&quot;label&quot;:&quot;CSS&quot;,&quot;content&quot;:&quot;.route { stroke: var(--color-primary); }&quot;}]" data-snippet></contour-code-tabs><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -2958,7 +2958,7 @@ el.batch(() =&gt; {
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-350">&lt;contour-code-tabs tabs="[&amp;quot;JS&amp;quot;,&amp;quot;CSS&amp;quot;]"&gt;&lt;/contour-code-tabs&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-350">&lt;contour-code-tabs tabs="[{&amp;quot;label&amp;quot;:&amp;quot;JS&amp;quot;,&amp;quot;content&amp;quot;:&amp;quot;const route = await router.solve(a, b);&amp;quot;},{&amp;quot;label&amp;quot;:&amp;quot;CSS&amp;quot;,&amp;quot;content&amp;quot;:&amp;quot;.route { stroke: var(--color-primary); }&amp;quot;}]"&gt;&lt;/contour-code-tabs&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -3396,7 +3396,10 @@ el.batch(() =&gt; {
               <span class="ds-spec__name">Toast host</span>
               <span class="ds-spec__token">contour-toast-host</span>
             </div>
-            <div class="ds-example" data-generated="wrap"><contour-toast-host data-snippet></contour-toast-host><details class="ds-code" data-generated="code">
+            <div class="ds-example" data-generated="wrap"><div class="c-cluster" data-snippet>
+              <button class="c-btn" type="button" onclick="document.getElementById('wc-toast-host').show('Route computed · 7 ms', { variant: 'success' })">Show toast</button>
+              <contour-toast-host id="wc-toast-host"></contour-toast-host>
+            </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -3408,7 +3411,10 @@ el.batch(() =&gt; {
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-369">&lt;contour-toast-host&gt;&lt;/contour-toast-host&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-369">&lt;div class="c-cluster"&gt;
+  &lt;button class="c-btn" type="button" onclick="document.getElementById('wc-toast-host').show('Route computed · 7 ms', { variant: 'success' })"&gt;Show toast&lt;/button&gt;
+  &lt;contour-toast-host id="wc-toast-host"&gt;&lt;/contour-toast-host&gt;
+&lt;/div&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -8146,7 +8152,10 @@ el.batch(() =&gt; {
     <span class="ds-spec__name">Context menu</span>
     <span class="ds-spec__token">contour-context-menu</span>
   </div>
-  <div class="ds-example" data-generated="wrap"><contour-context-menu items="[&quot;Copy&quot;,&quot;Paste&quot;,&quot;Delete&quot;]" data-snippet></contour-context-menu><details class="ds-code" data-generated="code">
+  <div class="ds-example" data-generated="wrap"><div class="c-cluster" data-snippet>
+              <button class="c-btn" type="button" id="ctx-trigger-wc">Right-click me</button>
+              <contour-context-menu items="[&quot;Copy&quot;,&quot;Paste&quot;,&quot;Delete&quot;]" trigger="#ctx-trigger-wc"></contour-context-menu>
+            </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -8158,7 +8167,10 @@ el.batch(() =&gt; {
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-486">&lt;contour-context-menu items="[&amp;quot;Copy&amp;quot;,&amp;quot;Paste&amp;quot;,&amp;quot;Delete&amp;quot;]"&gt;&lt;/contour-context-menu&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-486">&lt;div class="c-cluster"&gt;
+  &lt;button class="c-btn" type="button" id="ctx-trigger-wc"&gt;Right-click me&lt;/button&gt;
+  &lt;contour-context-menu items="[&amp;quot;Copy&amp;quot;,&amp;quot;Paste&amp;quot;,&amp;quot;Delete&amp;quot;]" trigger="#ctx-trigger-wc"&gt;&lt;/contour-context-menu&gt;
+&lt;/div&gt;</code></pre>
                       </div>
                     </details></div>
 </div>
