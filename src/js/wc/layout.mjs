@@ -1,4 +1,4 @@
-import { ContourBase, define, navKey, isRtl , safeHref, warnBadJson } from './core.mjs';
+import { ContourBase, define, navKey, isRtl , safeHref, warnBadJson, headingTag } from './core.mjs';
   class ContourApp extends ContourBase {
     static get observed() { return ["title"]; }
     static get properties() { return { title: { attribute: "title" } }; }
@@ -139,6 +139,10 @@ class ContourBtnGroup extends ContourBase {
       // host's label when the author hasn't named it themselves.
       const inp = this.querySelector("input");
       if (inp && label && !inp.hasAttribute("aria-label") && !(inp.labels && inp.labels.length)) inp.setAttribute("aria-label", label);
+      // R24-66: the `value` attribute was observed but never applied — sync it
+      // onto the slotted input so it stops being dead.
+      const value = this.getAttribute("value");
+      if (value !== null && inp && inp.value !== value) inp.value = value;
       const ticksAttr = this.getAttribute("ticks");
       Array.from(this.querySelectorAll(".c-time-range__tick")).forEach((n) => n.remove());
       if (ticksAttr) {
@@ -176,6 +180,9 @@ class ContourSkipLink extends ContourBase {
   static get observed() { return ["href", "label"]; }
   static get properties() { return { href: { attribute: "href" }, label: { attribute: "label" } }; }
   render() {
+    // R24-84: drop authored text nodes so the authored label isn't rendered a
+    // second time beside the generated <a> (which carries the `label` attribute).
+    Array.from(this.childNodes).forEach((n) => { if (n.nodeType === Node.TEXT_NODE) n.remove(); });
     const a = this.ensure("a", () => { const el = document.createElement("a"); el.className = "c-skip-link"; return el; });
     a.setAttribute("href", safeHref(this.getAttribute("href") || "#main"));
     a.textContent = this.getAttribute("label") || "Skip to content";
@@ -228,8 +235,8 @@ define("contour-dashboard-grid", ContourDashboardGrid);
 
 // Analysis stack: a vertical stack of analysis panels with a shared header.
 class ContourAnalysisStack extends ContourBase {
-  static get observed() { return ["title"]; }
-  static get properties() { return { title: { attribute: "title" } }; }
+  static get observed() { return ["title", "heading"]; }
+  static get properties() { return { title: { attribute: "title" }, heading: { attribute: "heading" } }; }
   render() {
     this.classList.add("c-analysis-stack");
     const title = this.getAttribute("title");
@@ -237,7 +244,7 @@ class ContourAnalysisStack extends ContourBase {
     if (title) {
       if (!header) { header = document.createElement("div"); header.className = "c-analysis-stack__header"; this.prepend(header); }
       let h = header.querySelector(".c-analysis-stack__title");
-      if (!h) { h = document.createElement("h3"); h.className = "c-analysis-stack__title"; header.appendChild(h); }
+      if (!h) { h = document.createElement(headingTag(this, "h3")); h.className = "c-analysis-stack__title"; header.appendChild(h); }
       h.textContent = title;
     } else if (header) header.remove();
   }

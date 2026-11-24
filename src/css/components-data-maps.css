@@ -74,7 +74,10 @@
     border: 1px solid var(--color-border);
     display: grid;
     place-items: center;
-    cursor: grab;
+    /* R24-78: the compass is not draggable — the grab cursor promised a drag
+       that does nothing. The cardinals are the input (pointer, below); the body
+       is a plain readout. */
+    cursor: default;
     user-select: none;
   }
 
@@ -105,6 +108,10 @@
     place-items: center;
     min-block-size: 1.5rem;
     min-inline-size: 1.5rem;
+    /* R24-78: the cardinals are buttons (role=button, tabindex=0), so they
+       carry the honest pointer cursor the non-draggable body no longer does. */
+    cursor: pointer;
+    border-radius: var(--radius-xs);
   }
 
   .c-compass__label--n { inset-block-start: 0; inset-inline-start: 50%; transform: translate(-50%, -50%); }
@@ -229,7 +236,10 @@
     padding: calc(var(--space-2xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1));
     border-radius: var(--radius-sm);
     font-size: var(--type-sm);
-    cursor: grab;
+    /* R24-78: the item is not pointer-draggable — reorder is keyboard-only
+       (the drag handle's ArrowUp/ArrowDown). The grab cursor promised a mouse
+       drag that does nothing; the item's buttons keep their own pointer. */
+    cursor: default;
     min-inline-size: 0;
     overflow: hidden;
   }

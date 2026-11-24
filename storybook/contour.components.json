@@ -8,7 +8,7 @@
     "elements": 927,
     "variants": 129,
     "states": 370,
-    "tokens": 2720,
+    "tokens": 2721,
     "vars": 16,
     "inputs": 26,
     "tokensIndexed": 199
@@ -3064,6 +3064,7 @@
         "--color-text-subtle",
         "--density",
         "--font-mono",
+        "--radius-xs",
         "--weight-bold"
       ],
       "vars": [],
@@ -3222,6 +3223,7 @@
         "format",
         "locale",
         "precision",
+        "live",
         "empty",
         "loading",
         "error",
@@ -3632,7 +3634,9 @@
       "attributes": [
         "value",
         "unit",
-        "label"
+        "label",
+        "format",
+        "locale"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -9219,9 +9223,15 @@
       "attributes": [
         "value",
         "max",
-        "color"
+        "color",
+        "readonly",
+        "disabled",
+        "name"
       ],
-      "booleanAttributes": [],
+      "booleanAttributes": [
+        "disabled",
+        "readonly"
+      ],
       "slots": [],
       "parts": [],
       "tokens": [
@@ -10677,9 +10687,13 @@
       "variants": [],
       "states": [],
       "attributes": [
-        "count"
+        "count",
+        "size",
+        "shimmer"
       ],
-      "booleanAttributes": [],
+      "booleanAttributes": [
+        "shimmer"
+      ],
       "slots": [],
       "parts": [],
       "tokens": [
@@ -10855,17 +10869,12 @@
         "active",
         "bounds",
         "operator",
-        "empty",
         "loading",
         "error",
         "retry",
         "cache-key",
-        "lazy",
-        "no-cache",
-        "refresh",
         "skeleton",
-        "src",
-        "timeout"
+        "src"
       ],
       "booleanAttributes": [],
       "slots": [],
@@ -10979,10 +10988,7 @@
       ],
       "variants": [],
       "states": [],
-      "attributes": [
-        "left",
-        "right"
-      ],
+      "attributes": [],
       "booleanAttributes": [],
       "slots": [],
       "parts": [],
@@ -15452,6 +15458,7 @@
       "c-color-picker",
       "c-combobox",
       "c-command",
+      "c-compass",
       "c-dialog",
       "c-donut",
       "c-drag-handle",

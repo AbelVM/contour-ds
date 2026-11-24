@@ -385,7 +385,8 @@
      nowhere is what check-tokens fails the build on. Before this the class
      carried only a colour pair, so a tooltip had no size, no offset and no
      stacking — it could not appear on top of the mark it describes. */
-  .c-chart__tooltip {
+  .c-chart__tooltip,
+  .c-time-series__tooltip {
     position: absolute;
     inset-block-start: var(--chart-tip-block-start);
     inset-inline-start: var(--chart-tip-inline-start);
@@ -851,6 +852,9 @@
   .c-time-series {
     display: grid;
     gap: calc(var(--space-2xs) * var(--density, 1));
+    /* R24-87: the tooltip is position:absolute; the host must be the containing
+       block or the tip positions against BODY. */
+    position: relative;
   }
   .c-time-series__plot {
     display: flex;

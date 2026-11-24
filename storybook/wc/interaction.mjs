@@ -48,18 +48,17 @@ class ContourResizeHandleFull extends ContourBase {
       // value by 5%, Home/End jump to min/max. Dispatches contour:resize so a
       // host (c-resizable, c-split-view) can apply the change.
       this.addEventListener("keydown", (e) => {
+        // R24-84: Home/End must send a finite delta (±Infinity serialises to
+        // null across an event boundary and corrupts the resize detail).
+        const cur = Number(this.getAttribute("aria-valuenow")) || 0;
         let delta = 0;
         if (e.key === "ArrowLeft" || e.key === "ArrowDown") delta = -5;
         else if (e.key === "ArrowRight" || e.key === "ArrowUp") delta = 5;
-        else if (e.key === "Home") delta = -Infinity;
-        else if (e.key === "End") delta = Infinity;
+        else if (e.key === "Home") delta = -cur;           // jump to min (0)
+        else if (e.key === "End") delta = 100 - cur;       // jump to max (100)
         else return;
         e.preventDefault();
-        const cur = Number(this.getAttribute("aria-valuenow")) || 0;
-        let next;
-        if (delta === -Infinity) next = 0;
-        else if (delta === Infinity) next = 100;
-        else next = Math.min(100, Math.max(0, cur + delta));
+        const next = Math.min(100, Math.max(0, cur + delta));
         this.setAttribute("aria-valuenow", String(next));
         this.dispatchEvent(new CustomEvent("contour:resize", { bubbles: true, composed: true, detail: { value: next, delta } }));
       });
@@ -157,8 +156,26 @@ class ContourShortcutPanelFull extends ContourBase {
       if (this.hasAttribute("open")) this.removeAttribute("hidden");
       else if (!this.hasAttribute("hidden")) this.setAttribute("hidden", "");
     }
-    show() { this.setAttribute("open", ""); this.removeAttribute("hidden"); modalContain(this, true); this.dispatchEvent(new CustomEvent("contour:open", { bubbles: true, composed: true })); }
-    hide() { this.removeAttribute("open"); this.setAttribute("hidden", ""); modalContain(this, false); this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true })); }
+    show() {
+      // R24-65: capture the opener, then move focus into the overlay's first
+      // focusable element instead of leaving it on <body>.
+      this._opener = document.activeElement;
+      this.setAttribute("open", "");
+      this.removeAttribute("hidden");
+      modalContain(this, true);
+      this.dispatchEvent(new CustomEvent("contour:open", { bubbles: true, composed: true }));
+      const first = this.querySelector("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
+      if (first) first.focus();
+    }
+    hide() {
+      this.removeAttribute("open");
+      this.setAttribute("hidden", "");
+      modalContain(this, false);
+      this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true }));
+      // R24-65: restore focus to the element that opened the overlay.
+      if (this._opener && typeof this._opener.focus === "function") this._opener.focus();
+      this._opener = null;
+    }
     toggle() { if (this.hasAttribute("open")) this.hide(); else this.show(); }
     enhance() {
       if (this._wiredShortcutOverlay) return;

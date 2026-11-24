@@ -4483,7 +4483,7 @@ class ContourBadgeFull extends ContourBase {
         if (textNode) textNode.nodeValue = label;
         else this.insertBefore(document.createTextNode(label), this.firstChild);
       }
-      if (this.hasAttribute("removable")) {
+      if (flagOn(this, "removable")) {
         this.ensure(".c-badge__remove", () => {
           const btn = document.createElement("button");
           btn.className = "c-badge__remove";
@@ -4514,9 +4514,9 @@ class ContourChipFull extends ContourBase {
       // A static filter chip is a label, not a live region. Only a chip the
       // author marks `live` announces; otherwise a page with 50 chips creates
       // 50 politeness regions that may speak on load.
-      if (this.hasAttribute("live") && !this.hasAttribute("role")) this.setAttribute("role", "status");
-      else if (!this.hasAttribute("live") && this.getAttribute("role") === "status" && this._autoChipRole) this.removeAttribute("role");
-      this._autoChipRole = this.hasAttribute("live");
+      if (flagOn(this, "live") && !this.hasAttribute("role")) this.setAttribute("role", "status");
+      else if (!flagOn(this, "live") && this.getAttribute("role") === "status" && this._autoChipRole) this.removeAttribute("role");
+      this._autoChipRole = flagOn(this, "live");
       Array.from(this.classList).forEach((c) => { if (c.startsWith("c-chip--")) this.classList.remove(c); });
       const variant = this.getAttribute("variant");
       if (variant) this.classList.add("c-chip--" + variant);
@@ -4550,9 +4550,9 @@ class ContourTag extends ContourBase {
       this.classList.add("c-tag");
       // A tag is normally a static label. `live` opts it into a polite region,
       // so a wall of tags does not create a wall of announcements.
-      if (this.hasAttribute("live") && !this.hasAttribute("role")) this.setAttribute("role", "status");
-      else if (!this.hasAttribute("live") && this.getAttribute("role") === "status" && this._autoTagRole) this.removeAttribute("role");
-      this._autoTagRole = this.hasAttribute("live");
+      if (flagOn(this, "live") && !this.hasAttribute("role")) this.setAttribute("role", "status");
+      else if (!flagOn(this, "live") && this.getAttribute("role") === "status" && this._autoTagRole) this.removeAttribute("role");
+      this._autoTagRole = flagOn(this, "live");
       Array.from(this.classList).forEach((c) => { if (c.startsWith("c-tag--")) this.classList.remove(c); });
       const variant = this.getAttribute("variant");
       if (variant) this.classList.add("c-tag--" + variant);
@@ -4566,7 +4566,7 @@ class ContourTag extends ContourBase {
         if (textNode) textNode.nodeValue = label + " ";
         else this.insertBefore(document.createTextNode(label + " "), this.firstChild);
       }
-      if (this.hasAttribute("removable")) {
+      if (flagOn(this, "removable")) {
         this.ensure(".c-tag__remove", () => {
           const btn = document.createElement("button");
           btn.className = "c-tag__remove";
@@ -4602,7 +4602,7 @@ class ContourDot extends ContourBase {
       Array.from(this.classList).forEach((c) => { if (c.startsWith("c-dot--")) this.classList.remove(c); });
       const variant = this.getAttribute("variant");
       if (variant) this.classList.add("c-dot--" + variant);
-      if (this.hasAttribute("live")) this.classList.add("c-dot--live"); else this.classList.remove("c-dot--live");
+      if (flagOn(this, "live")) this.classList.add("c-dot--live"); else this.classList.remove("c-dot--live");
     }
   }
   define("contour-dot", ContourDot);
@@ -4617,9 +4617,9 @@ class ContourPill extends ContourBase {
       this.classList.add("c-pill");
       // `live` is the pill's opt-in to a polite region. A static pill is a label:
       // role=status on every instance makes a page of pills announce itself.
-      if (this.hasAttribute("live") && !this.hasAttribute("role")) this.setAttribute("role", "status");
-      else if (!this.hasAttribute("live") && this.getAttribute("role") === "status" && this._autoPillRole) this.removeAttribute("role");
-      this._autoPillRole = this.hasAttribute("live");
+      if (flagOn(this, "live") && !this.hasAttribute("role")) this.setAttribute("role", "status");
+      else if (!flagOn(this, "live") && this.getAttribute("role") === "status" && this._autoPillRole) this.removeAttribute("role");
+      this._autoPillRole = flagOn(this, "live");
       Array.from(this.classList).forEach((c) => { if (c.startsWith("c-pill--")) this.classList.remove(c); });
       const variant = this.getAttribute("variant");
       if (variant) this.classList.add("c-pill--" + variant);
@@ -4627,7 +4627,7 @@ class ContourPill extends ContourBase {
       if (label) {
         this.textContent = label;
       }
-      if (this.hasAttribute("live")) this.classList.add("c-pill--live"); else this.classList.remove("c-pill--live");
+      if (flagOn(this, "live")) this.classList.add("c-pill--live"); else this.classList.remove("c-pill--live");
     }
   }
   define("contour-pill", ContourPill);
@@ -4680,7 +4680,7 @@ class ContourSkeleton extends ContourBase {
       // region that can never speak.
       if (!this.hasAttribute("aria-hidden")) this.setAttribute("aria-hidden", "true");
       const shimmer = this.getAttribute("shimmer");
-      if (shimmer === "false" || shimmer === "off") this.classList.add("c-skeleton--static");
+      if (!flagOn(this, "shimmer") || shimmer === "off") this.classList.add("c-skeleton--static");
       else this.classList.remove("c-skeleton--static");
     }
   }
@@ -4907,10 +4907,10 @@ class ContourProgress extends ContourBase {
         const now = Number(this.getAttribute("aria-valuenow"));
         if (Number.isFinite(now)) this.setAttribute("aria-valuenow", String(Math.max(minV, Math.min(maxV, now))));
       }
-      if (this.hasAttribute("paused")) this.classList.add("c-progress--paused");
+      if (flagOn(this, "paused")) this.classList.add("c-progress--paused");
       else Array.from(this.classList).forEach((c) => { if (c === "c-progress--paused") this.classList.remove(c); });
-      if (this.hasAttribute("pausable")) {
-        const paused = this.hasAttribute("paused");
+      if (flagOn(this, "pausable")) {
+        const paused = flagOn(this, "paused");
         const btn = this.ensure(".c-progress__pause", () => {
           const el = document.createElement("button");
           el.className = "c-progress__pause";
@@ -4931,7 +4931,7 @@ class ContourProgress extends ContourBase {
         const btn = e.target && e.target.closest ? e.target.closest(".c-progress__pause") : null;
         if (!btn || !this.contains(btn)) return;
         e.preventDefault();
-        const paused = !this.hasAttribute("paused");
+        const paused = !flagOn(this, "paused");
         this.toggleAttribute("paused", paused);
         this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { paused } }));
       });
@@ -5016,7 +5016,7 @@ class ContourVersionBannerFull extends ContourBase {
         a.textContent = link;
         this.appendChild(a);
       }
-      if (this.hasAttribute("dismissible")) {
+      if (flagOn(this, "dismissible")) {
         const btn = document.createElement("button");
         btn.className = "c-version-banner__dismiss";
         btn.type = "button";
@@ -5084,7 +5084,7 @@ class ContourFilterPill extends ContourBase {
         const v = this.querySelector(".c-filter-pill__value");
         if (v) v.remove();
       }
-      if (this.hasAttribute("removable")) {
+      if (flagOn(this, "removable")) {
         this.ensure(".c-filter-pill__remove", () => {
           const btn = document.createElement("button");
           btn.className = "c-filter-pill__remove";
@@ -5108,11 +5108,11 @@ class ContourFilterPill extends ContourBase {
   define("contour-filter-pill", ContourFilterPill);
 /**
  * Datamark: a data value display with optional unit and label. Attributes:
- * `value`, `unit`, `label`.
+ * `value`, `unit`, `label`, `format`, `locale`.
  */
 class ContourDatamark extends ContourBase {
-    static get observed() { return ["value", "unit", "label"]; }
-    static get properties() { return { value: { attribute: "value" }, unit: { attribute: "unit" }, label: { attribute: "label" } }; }
+    static get observed() { return ["value", "unit", "label", "format", "locale"]; }
+    static get properties() { return { value: { attribute: "value" }, unit: { attribute: "unit" }, label: { attribute: "label" }, format: { attribute: "format" }, locale: { attribute: "locale" } }; }
     render() {
       this.classList.add("c-datamark");
       // The guide sets `value` on this element (`<contour-datamark value="42">`),
@@ -5121,10 +5121,13 @@ class ContourDatamark extends ContourBase {
       const value = this.getAttribute("value");
       const unit = this.getAttribute("unit");
       const label = this.getAttribute("label");
+      const format = this.getAttribute("format");
+      const locale = this.getAttribute("locale");
       const text = value || label;
       if (text) {
-        this.textContent = text;
-        if (unit) {
+        const formatted = value ? formatValue(value, format, locale, unit) : text;
+        this.textContent = formatted;
+        if (unit && value) {
           const u = document.createElement("span");
           u.className = "u-subtle";
           u.textContent = " " + unit;
@@ -5193,12 +5196,13 @@ class ContourLiveBadge extends ContourBase {
     static get properties() { return { label: { attribute: "label" }, state: { attribute: "state" }, live: { attribute: "live", type: Boolean } }; }
     render() {
       this.classList.add("c-live-badge");
+      if (!this.hasAttribute("role")) this.setAttribute("role", "status");
       // Remove previous state modifiers.
       Array.from(this.classList).forEach((c) => { if (c.startsWith("c-live-badge--")) this.classList.remove(c); });
       const state = this.getAttribute("state");
       if (state) {
         this.classList.add("c-live-badge--" + state);
-      } else if (this.hasAttribute("live")) {
+      } else if (flagOn(this, "live")) {
         this.classList.add("c-live-badge--connected");
       }
       const label = this.getAttribute("label");
@@ -5208,21 +5212,26 @@ class ContourLiveBadge extends ContourBase {
   define("contour-live-badge", ContourLiveBadge);
 
 /**
- * SkeletonGroup: a group of N skeleton placeholders. Attribute: `count`.
+ * SkeletonGroup: a group of N skeleton placeholders. Attributes: `count`, `size`, `shimmer`.
  */
 class ContourSkeletonGroup extends ContourBase {
-    static get observed() { return ["count"]; }
-    static get properties() { return { count: { attribute: "count", type: Number } }; }
+    static get observed() { return ["count", "size", "shimmer"]; }
+    static get properties() { return { count: { attribute: "count", type: Number }, size: { attribute: "size" }, shimmer: { attribute: "shimmer", type: Boolean } }; }
     render() {
       this.classList.add("c-skeleton-group");
-      const count = Math.max(1, parseInt(this.getAttribute("count") || "3", 10) || 3);
+      const count = Math.max(0, parseInt(this.getAttribute("count") || "3", 10) || 3);
+      const size = this.getAttribute("size");
+      const shimmer = this.getAttribute("shimmer");
       Array.from(this.querySelectorAll(".c-skeleton")).forEach((n) => n.remove());
       for (let i = 0; i < count; i++) {
         const sk = document.createElement("div");
         sk.className = "c-skeleton";
+        if (size) sk.classList.add("c-skeleton--" + size);
         // Same rule as `contour-skeleton`: a placeholder is decorative. An
         // exposed empty div adds noise and says nothing.
         sk.setAttribute("aria-hidden", "true");
+        if (!flagOn(this, "shimmer") || shimmer === "off") sk.classList.add("c-skeleton--static");
+        else sk.classList.remove("c-skeleton--static");
         this.appendChild(sk);
       }
     }
@@ -5704,10 +5713,32 @@ class ContourDropdown extends ContourBase {
        const keyHandler = (e) => {
         const m = menu(); const b = btn();
         if (e.key === "Escape" && m && !m.hidden) { e.preventDefault(); setMenuOpen(this, m, btn, false, false); if (b) { b.setAttribute("aria-expanded", "false"); try { b.focus(); } catch (err) {} } return; }
+        // ArrowDown on trigger opens the menu.
+        if (e.key === "ArrowDown" && e.target === b && m && m.hidden) { e.preventDefault(); setMenuOpen(this, m, btn, true, false); b.setAttribute("aria-expanded", "true"); if (!m.id) m.id = (this.id || contourId("dd")) + "-menu"; b.setAttribute("aria-controls", m.id); const first = m.querySelector(".c-menu__item"); if (first) try { first.focus(); } catch (err) {} return; }
         if (!m || m.hidden) return;
         const items = Array.from(m.querySelectorAll(".c-menu__item"));
+        // Typeahead: filter items as user types.
+        if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          const query = (this._ddTypeaheadQuery || "") + e.key.toLowerCase();
+          this._ddTypeaheadQuery = query;
+          clearTimeout(this._ddTypeaheadTimer);
+          this._ddTypeaheadTimer = setTimeout(() => { this._ddTypeaheadQuery = ""; }, 800);
+          const match = items.find((it) => it.textContent.toLowerCase().startsWith(query));
+          if (match) match.focus();
+        }
         navKey(e, items, { wrap: true, enter: false, onKey: (k) => { if (k === "Enter" || k === " ") document.activeElement.click(); } });
       };
+      // Focusout close: close menu when focus leaves the component.
+      const focusoutHandler = (e) => {
+        const m = menu();
+        if (m && !m.hidden && !this.contains(e.relatedTarget)) {
+          setMenuOpen(this, m, btn, false, false);
+          const b = btn();
+          if (b) b.setAttribute("aria-expanded", "false");
+        }
+      };
+      this.addEventListener("focusout", focusoutHandler);
+      onDispose(this, () => this.removeEventListener("focusout", focusoutHandler));
       document.addEventListener("keydown", keyHandler);
       onDispose(this, () => document.removeEventListener("keydown", keyHandler));
     }
@@ -5984,7 +6015,7 @@ class ContourStylePanel extends ContourBase {
       } else if (layers) {
         try {
           parsed = JSON.parse(layers);
-        } catch (e) { parsed = null; }
+        } catch (e) { warnBadJson(this, "layers", e); parsed = null; }
       }
       if (parsed) {
         body.innerHTML = "";
@@ -6186,6 +6217,7 @@ class ContourDivider extends ContourBase {
     static get properties() { return { label: { attribute: "label" }, orientation: { attribute: "orientation" } }; }
     render() {
       this.classList.add("c-divider");
+      if (!this.hasAttribute("role")) this.setAttribute("role", "separator");
       const orientation = this.getAttribute("orientation") || "horizontal";
       this.classList.add("c-divider--" + orientation);
       const label = this.getAttribute("label");
@@ -6325,7 +6357,25 @@ class ContourSplitButton extends ContourBase {
         } else if (e.key === "Escape" && m && !m.hidden) {
           setOpen(false, false); try { t?.focus(); } catch (err) {}
         }
+        // Typeahead: filter items as user types.
+        if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          const query = (this._sbTypeaheadQuery || "") + e.key.toLowerCase();
+          this._sbTypeaheadQuery = query;
+          clearTimeout(this._sbTypeaheadTimer);
+          this._sbTypeaheadTimer = setTimeout(() => { this._sbTypeaheadQuery = ""; }, 800);
+          const match = list.find((it) => it.textContent.toLowerCase().startsWith(query));
+          if (match) match.focus();
+        }
       });
+      // Focusout close: close menu when focus leaves the component.
+      const focusoutHandler = (e) => {
+        const m = menu();
+        if (m && !m.hidden && !this.contains(e.relatedTarget)) {
+          setOpen(false, false);
+        }
+      };
+      this.addEventListener("focusout", focusoutHandler);
+      onDispose(this, () => this.removeEventListener("focusout", focusoutHandler));
       const docClick = (e) => {
         const m = menu();
         if (m && !m.hidden && !this.contains(e.target)) setOpen(false, false);
@@ -7072,11 +7122,12 @@ class ContourDatePicker extends ContourBase {
 
 /**
  * Rating: web component wrapper.
- * Attributes: `value`, `max`, `color`.
+ * Attributes: `value`, `max`, `color`, `readonly`, `disabled`, `name`.
  */
 class ContourRating extends ContourBase {
-    static get observed() { return ["value", "max", "color"]; }
-    static get properties() { return { value: { attribute: "value", type: Number }, max: { attribute: "max", type: Number }, color: { attribute: "color" } }; }
+    static get observed() { return ["value", "max", "color", "readonly", "disabled", "name"]; }
+    static get properties() { return { value: { attribute: "value", type: Number }, max: { attribute: "max", type: Number }, color: { attribute: "color" }, readonly: { attribute: "readonly", type: Boolean }, disabled: { attribute: "disabled", type: Boolean }, name: { attribute: "name" } }; }
+    static get formAssociated() { return true; }
     render() {
       this.classList.add("c-rating");
       if (!this.hasAttribute("role")) this.setAttribute("role", "radiogroup");
@@ -7085,6 +7136,8 @@ class ContourRating extends ContourBase {
       const max = parseInt(this.getAttribute("max") || "5", 10) || 5;
       const value = parseInt(this.getAttribute("value") || "0", 10) || 0;
       const color = this.getAttribute("color");
+      const readonly = flagOn(this, "readonly");
+      const disabled = flagOn(this, "disabled");
       Array.from(this.querySelectorAll(".c-rating__star")).forEach((n) => n.remove());
       // A radiogroup is one tab stop, arrow keys move within it. The checked
       // star (or the first when nothing is rated) is the one Tab reaches.
@@ -7100,6 +7153,11 @@ class ContourRating extends ContourBase {
         // contrast-and-aria gate counts nameless buttons.
         star.setAttribute("aria-label", i + (i === 1 ? " star" : " stars"));
         star.setAttribute("tabindex", String(i === stop ? 0 : -1));
+        if (readonly || disabled) {
+          star.setAttribute("aria-disabled", "true");
+          star.disabled = true;
+          star.tabIndex = -1;
+        }
         star.innerHTML = '<span class="c-rating__swatch' + (i <= value ? ' c-rating__swatch--filled' : '') + '" aria-hidden="true"></span>';
         if (color && i <= value) {
           const sw = star.firstChild;
@@ -7113,6 +7171,14 @@ class ContourRating extends ContourBase {
         star.setAttribute("aria-label", i + " star" + (i > 1 ? "s" : ""));
         this.appendChild(star);
       }
+      if (this._internals) this._syncFormValue();
+    }
+    _syncFormValue() {
+      if (!this._internals) return;
+      const name = this.getAttribute("name");
+      const value = this.getAttribute("value");
+      if (name && value) this._internals.setFormValue(value);
+      else this._internals.setFormValue(null);
     }
     enhance() {
       if (this._wiredRating) return;
@@ -7122,6 +7188,7 @@ class ContourRating extends ContourBase {
       // event move together. The old arrow handler moved focus and announced a
       // value without ever updating aria-checked, so AT kept reading star 2.
       const select = (v) => {
+        if (flagOn(this, "readonly") || flagOn(this, "disabled")) return;
         stars().forEach((st) => {
           const on = parseInt(st.dataset.value, 10) === v;
           st.setAttribute("aria-checked", String(on));
@@ -7133,6 +7200,7 @@ class ContourRating extends ContourBase {
         // R24-50: write the value back to the attribute so the selection
         // survives a re-render.
         this.setAttribute("value", String(v));
+        this._syncFormValue();
         this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { value: v } }));
       };
       this.addEventListener("click", (e) => {
@@ -7240,7 +7308,7 @@ class ContourColorPicker extends ContourBase {
       // Presets.
       const presetsAttr = this.getAttribute("presets");
       let presets = [];
-      if (presetsAttr) { try { presets = JSON.parse(presetsAttr); } catch (e) { presets = []; } }
+      if (presetsAttr) { try { presets = JSON.parse(presetsAttr); } catch (e) { warnBadJson(this, "presets", e); presets = []; } }
       const oldPresets = this.querySelector(".c-color-picker__presets");
       if (oldPresets) oldPresets.remove();
       if (Array.isArray(presets) && presets.length) {
@@ -7998,7 +8066,7 @@ class ContourStepper extends ContourBase {
         this._stepperAuthored = parsed;
         authoredSteps.forEach((el) => el.remove());
       } else if (steps) {
-        try { parsed = JSON.parse(steps); } catch (e) { parsed = this._stepperAuthored || []; }
+        try { parsed = JSON.parse(steps); } catch (e) { warnBadJson(this, "steps", e); parsed = this._stepperAuthored || []; }
       } else {
         parsed = this._stepperAuthored || [];
       }
@@ -8074,7 +8142,7 @@ class ContourVirtualList extends ContourBase {
     _items() {
       const items = this.getAttribute("items");
       let parsed = [];
-      try { parsed = items ? JSON.parse(items) : []; } catch (e) { parsed = []; }
+      try { parsed = items ? JSON.parse(items) : []; } catch (e) { warnBadJson(this, "items", e); parsed = []; }
       return Array.isArray(parsed) ? parsed : [];
     }
     _itemHeight() {
@@ -8259,7 +8327,7 @@ class ContourCommandPalette extends ContourBase {
     }
     _recentsKey() { return "contour-command-palette:" + (this.id || "default") + ":recents"; }
     _recents() {
-      try { const r = JSON.parse(localStorage.getItem(this._recentsKey()) || "[]"); return Array.isArray(r) ? r : []; } catch (e) { return []; }
+      try { const r = JSON.parse(localStorage.getItem(this._recentsKey()) || "[]"); return Array.isArray(r) ? r : []; } catch (e) { warnBadJson(this, "recents", e); return []; }
     }
     _remember(label) {
       try {
@@ -8600,7 +8668,7 @@ class ContourTour extends ContourBase {
     static get properties() { return { steps: { attribute: "steps" }, current: { attribute: "current" }, open: { attribute: "open", type: Boolean }, persist: { attribute: "persist", type: Boolean } }; }
     _steps() {
       let parsed = [];
-      try { const s = this.getAttribute("steps"); parsed = s ? JSON.parse(s) : []; } catch (e) { parsed = []; }
+      try { const s = this.getAttribute("steps"); parsed = s ? JSON.parse(s) : []; } catch (e) { warnBadJson(this, "steps", e); parsed = []; }
       return Array.isArray(parsed) ? parsed : [];
     }
     _current(n) {

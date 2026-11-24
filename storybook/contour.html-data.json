@@ -2296,6 +2296,10 @@
           "description": "Attribute for c-coordinate."
         },
         {
+          "name": "live",
+          "description": "Attribute for c-coordinate."
+        },
+        {
           "name": "loading",
           "description": "Attribute for c-coordinate."
         },
@@ -2618,7 +2622,15 @@
       },
       "attributes": [
         {
+          "name": "format",
+          "description": "Attribute for c-datamark."
+        },
+        {
           "name": "label",
+          "description": "Attribute for c-datamark."
+        },
+        {
+          "name": "locale",
           "description": "Attribute for c-datamark."
         },
         {
@@ -6735,8 +6747,20 @@
           "description": "Attribute for c-rating."
         },
         {
+          "name": "disabled",
+          "description": "Boolean attribute for c-rating."
+        },
+        {
           "name": "max",
           "description": "Attribute for c-rating."
+        },
+        {
+          "name": "name",
+          "description": "Attribute for c-rating."
+        },
+        {
+          "name": "readonly",
+          "description": "Boolean attribute for c-rating."
         },
         {
           "name": "value",
@@ -8872,6 +8896,14 @@
         {
           "name": "count",
           "description": "Attribute for c-skeleton-group."
+        },
+        {
+          "name": "shimmer",
+          "description": "Boolean attribute for c-skeleton-group."
+        },
+        {
+          "name": "size",
+          "description": "Attribute for c-skeleton-group."
         }
       ],
       "references": [
@@ -9010,15 +9042,7 @@
           "description": "Attribute for c-spatial-filter."
         },
         {
-          "name": "empty",
-          "description": "Attribute for c-spatial-filter."
-        },
-        {
           "name": "error",
-          "description": "Attribute for c-spatial-filter."
-        },
-        {
-          "name": "lazy",
           "description": "Attribute for c-spatial-filter."
         },
         {
@@ -9034,15 +9058,7 @@
           "description": "Attribute for c-spatial-filter."
         },
         {
-          "name": "no-cache",
-          "description": "Attribute for c-spatial-filter."
-        },
-        {
           "name": "operator",
-          "description": "Attribute for c-spatial-filter."
-        },
-        {
-          "name": "refresh",
           "description": "Attribute for c-spatial-filter."
         },
         {
@@ -9055,10 +9071,6 @@
         },
         {
           "name": "src",
-          "description": "Attribute for c-spatial-filter."
-        },
-        {
-          "name": "timeout",
           "description": "Attribute for c-spatial-filter."
         }
       ],
@@ -9117,16 +9129,6 @@
         "kind": "markdown",
         "value": "Contour component `c-split-map` (complete-widget). Elements: c-split-map__pane, c-split-map__pane--left, c-split-map__pane--right."
       },
-      "attributes": [
-        {
-          "name": "left",
-          "description": "Attribute for c-split-map."
-        },
-        {
-          "name": "right",
-          "description": "Attribute for c-split-map."
-        }
-      ],
       "references": [
         {
           "name": "Contour docs",

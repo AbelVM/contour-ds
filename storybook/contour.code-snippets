@@ -1787,7 +1787,7 @@
       "c-rating"
     ],
     "body": [
-      "<contour-rating value=\"${1:value}\">$0</contour-rating>"
+      "<contour-rating value=\"${1:value}\" name=\"${2:name}\">$0</contour-rating>"
     ],
     "description": "Contour c-rating (complete-widget)",
     "scope": "html,vue,jsx,tsx"

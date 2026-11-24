@@ -48,8 +48,11 @@ const server = http.createServer(async (req, res) => {
 await new Promise(r => server.listen(8125, "127.0.0.1", r));
 
 // Non-painting by design: an empty live region, two behaviour utilities,
-// and children an error boundary hides while its error state is up.
-const INTENTIONAL = new Set(["contour-toast-host", "contour-resize-observer", "contour-widget-state"]);
+// children an error boundary hides while its error state is up, and a skip
+// link — its <a> is absolutely positioned off-screen until focused, so the
+// host box is zero-size at rest (R24-84 removed the text node that used to
+// give it size; the <a> is the real control and it paints on focus).
+const INTENTIONAL = new Set(["contour-toast-host", "contour-resize-observer", "contour-widget-state", "contour-skip-link"]);
 const OVERLAYS = new Set(["contour-dialog", "contour-popover", "contour-tooltip", "contour-hover-card", "contour-drawer", "contour-sheet", "contour-command", "contour-context-menu", "contour-map-popup", "contour-shortcut-overlay", "contour-shadow-dialog"]);
 
 const browser = await chromium.launch({ args: ["--no-sandbox"] });

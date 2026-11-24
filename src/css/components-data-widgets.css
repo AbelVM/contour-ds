@@ -192,7 +192,10 @@
   .c-brownout[data-level="3"] .c-brownout__decorative {
     display: none;
   }
-  .c-brownout__decorative { }
+  /* R24-36: decorative layer hidden at brownout level 3; base rule is intentional no-op */
+  .c-brownout__decorative {
+    /* no styles — removed by level 3 */
+  }
 
   .c-brownout__label {
     font-size: var(--type-xs);

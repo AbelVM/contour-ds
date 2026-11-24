@@ -1211,6 +1211,7 @@ class ContourChart extends ContourBase {
         this._lastAutoAria = name;
       }
       if (this.hasAttribute("loading")) {
+        this.setAttribute("aria-busy", "true");
         const plot = this.ensure(".c-chart__plot", () => { const el = document.createElement("div"); el.className = "c-chart__plot"; return el; });
         plot.innerHTML = "";
         const loading = document.createElement("div");
@@ -1227,6 +1228,8 @@ class ContourChart extends ContourBase {
           ax.textContent = this._axisLabel();
         }
         return;
+      } else {
+        this.removeAttribute("aria-busy");
       }
       if (this.hasAttribute("error")) {
         const plot = this.ensure(".c-chart__plot", () => { const el = document.createElement("div"); el.className = "c-chart__plot"; return el; });
@@ -1559,7 +1562,7 @@ if (!series && this._pushedBins && this._pushedBins.length) {
             const oldTip = this.querySelector(".c-chart__tooltip");
             if (oldTip) oldTip.remove();
           } else {
-            const tip = this.ensure(".c-chart__tooltip", () => { const el = document.createElement("div"); el.className = "c-chart__tooltip"; el.setAttribute("role", "tooltip"); el.setAttribute("hidden", ""); return el; });
+            const tip = this.ensure(".c-chart__tooltip", () => { const el = document.createElement("div"); el.className = "c-chart__tooltip"; el.setAttribute("role", "tooltip"); el.setAttribute("hidden", ""); el.id = contourId("chart-tip"); return el; });
             tip.setAttribute("hidden", "");
           }
           // Accessible data-table fallback (R12-18): opt-in via `data-table`
@@ -1792,9 +1795,15 @@ if (!series && this._pushedBins && this._pushedBins.length) {
       // focused mark shows the same tooltip as a hovered one.
       this.addEventListener("focusin", (e) => {
         const mark = e.target && e.target.closest ? e.target.closest(".c-chart__bar, .c-chart__point, .c-chart__line, .c-donut__slice") : null;
-        if (mark && this.contains(mark)) showTip({ target: mark });
+        if (mark && this.contains(mark)) {
+          showTip({ target: mark });
+          const tip = this.querySelector(".c-chart__tooltip");
+          if (tip && tip.id) mark.setAttribute("aria-describedby", tip.id);
+        }
       });
       this.addEventListener("focusout", (e) => {
+        const mark = e.target && e.target.closest ? e.target.closest(".c-chart__bar, .c-chart__point, .c-chart__line, .c-donut__slice") : null;
+        if (mark && this.contains(mark)) mark.removeAttribute("aria-describedby");
         if (!this.contains(e.relatedTarget)) hideTip();
       });
       // Per-bar keyboard/click handling for histogram bars (host-delegated).
@@ -1833,6 +1842,21 @@ if (!series && this._pushedBins && this._pushedBins.length) {
               const series = parseInt(bar.getAttribute("data-series") || "1", 10);
               const index = parseInt(bar.dataset.index || "0", 10);
               this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series, index } }));
+            }
+            // R24-87: roving arrow traversal for bars (parity with points/slices).
+            const seriesAttr = bar.getAttribute("data-series");
+            if (seriesAttr) {
+              const series = parseInt(seriesAttr, 10);
+              const bars = Array.from(plot2.querySelectorAll('.c-chart__bar[data-series="' + series + '"]'));
+              const idx = bars.indexOf(bar);
+              if (idx >= 0) {
+                navKey(e, bars, {
+                  wrap: false,
+                  rtl: isRtl(this),
+                  onNavigate: (i) => bars.forEach((b, j) => b.setAttribute("tabindex", j === i ? "0" : "-1")),
+                  onKey: () => {}
+                });
+              }
             }
             return;
           }
@@ -1922,17 +1946,23 @@ class ContourComparison extends ContourBase {
     render() {
       this.classList.add("c-comparison");
       this.setAttribute("role", "group");
-      this.setAttribute("aria-label", "Comparison");
+      // R24-36: avoid clobbering author-provided aria-label; track auto-set value
+      const name = "Comparison";
+      const currentAria = this.getAttribute("aria-label");
+      if (currentAria === null || currentAria === this._lastAutoAria) {
+        this.setAttribute("aria-label", name);
+        this._lastAutoAria = name;
+      }
       if (!this.style.blockSize) this.style.blockSize = "12rem";
       // R24-34: sync the divider's aria-valuenow from the value attribute at
       // creation. The old code hardcoded "50" here, so a `value="70"` host
       // rendered a divider that announced 50 — the aria value was frozen at
       // the markup and only `setPos` (drag/keyboard) ever moved it.
       const v0 = this.getAttribute("value");
-      this.style.setProperty("--comparison-pos", (v0 || "50") + "%");
+      this.style.setProperty("--comparison-pos", (v0 ?? "50") + "%");
       // Ensure two panes exist.
-      const beforeLabel = this.getAttribute("before") || "Before";
-      const afterLabel = this.getAttribute("after") || "After";
+      const beforeLabel = this.getAttribute("before") ?? "Before";
+      const afterLabel = this.getAttribute("after") ?? "After";
       if (!this.querySelector(".c-comparison__pane--before")) {
         const p = document.createElement("div");
         p.className = "c-comparison__pane c-comparison__pane--before";
@@ -1966,7 +1996,7 @@ class ContourComparison extends ContourBase {
       }
       const divider = this.getAttribute("divider");
       if (divider !== null) {
-        const d = this.ensure(".c-comparison__divider", () => { const el = document.createElement("div"); el.className = "c-comparison__divider"; el.setAttribute("role", "slider"); el.setAttribute("aria-orientation", "vertical"); el.setAttribute("aria-valuemin", "0"); el.setAttribute("aria-valuemax", "100"); el.setAttribute("aria-valuenow", String(Math.round(parseFloat(v0 || "50")))); el.setAttribute("aria-label", "Comparison divider"); el.setAttribute("tabindex", "0"); return el; });
+        const d = this.ensure(".c-comparison__divider", () => { const el = document.createElement("div"); el.className = "c-comparison__divider"; el.setAttribute("role", "slider"); el.setAttribute("aria-orientation", "vertical"); el.setAttribute("aria-valuemin", "0"); el.setAttribute("aria-valuemax", "100"); el.setAttribute("aria-valuenow", String(Math.round(parseFloat(v0 ?? "50")))); el.setAttribute("aria-label", "Comparison divider"); el.setAttribute("tabindex", "0"); return el; });
         if (divider) d.textContent = divider;
       } else {
         const d = this.querySelector(".c-comparison__divider");
@@ -3048,7 +3078,8 @@ class ContourDonut extends ContourBase {
       }
       const center = document.createElement("div");
       center.className = "c-donut__center";
-      center.textContent = this.getAttribute("value") || String(total);
+      // R24-36: use ?? so value="0" is not treated as missing
+      center.textContent = this.getAttribute("value") ?? String(total);
       this.appendChild(center);
       // text list
       const list = document.createElement("div");
@@ -3134,6 +3165,8 @@ class ContourTimeSeries extends ContourBase {
       wireStates(this);
       loadRemote(this, ["values", "points", "series"]);
       if (renderStates(this, "time-series")) return;
+      // R24-87: ensure tooltip exists for focus/hover; id for aria-describedby
+      this.ensure(".c-time-series__tooltip", () => { const el = document.createElement("div"); el.className = "c-time-series__tooltip"; el.setAttribute("role", "tooltip"); el.setAttribute("hidden", ""); el.id = contourId("timeseries-tip"); return el; });
       Array.from(this.querySelectorAll(".c-time-series__plot, .c-time-series__axis")).forEach((n) => n.remove());
       // Series management (R16-21): support multiple series via `series` JSON
       // attribute, with per-series style (line|bar), color binding, and
@@ -3293,15 +3326,17 @@ class ContourTimeSeries extends ContourBase {
         const bar = e.target && e.target.closest ? e.target.closest(".c-time-series__bar") : null;
         if (bar && this.contains(bar)) {
           const tip = this.querySelector(".c-time-series__tooltip");
-          if (tip) { tip.textContent = bar.getAttribute("title"); tip.removeAttribute("hidden"); }
+          if (tip) { tip.textContent = bar.getAttribute("title"); tip.removeAttribute("hidden"); if (tip.id) bar.setAttribute("aria-describedby", tip.id); }
         }
         const point = e.target && e.target.closest ? e.target.closest(".c-time-series__point") : null;
         if (point && this.contains(point)) {
           const tip = this.querySelector(".c-time-series__tooltip");
-          if (tip) { tip.textContent = point.getAttribute("title"); tip.removeAttribute("hidden"); }
+          if (tip) { tip.textContent = point.getAttribute("title"); tip.removeAttribute("hidden"); if (tip.id) point.setAttribute("aria-describedby", tip.id); }
         }
       });
       this.addEventListener("focusout", (e) => {
+        const mark = (e.target && e.target.closest ? e.target.closest(".c-time-series__bar") : null) || (e.target && e.target.closest ? e.target.closest(".c-time-series__point") : null);
+        if (mark && this.contains(mark)) mark.removeAttribute("aria-describedby");
         const tip = this.querySelector(".c-time-series__tooltip");
         if (tip && !this.contains(e.relatedTarget)) tip.setAttribute("hidden", "");
       });
@@ -3592,13 +3627,19 @@ class ContourBivariate extends ContourBase {
     render() {
       this.classList.add("c-bivariate");
       this.setAttribute("role", "group");
-      this.setAttribute("aria-label", "Bivariate legend");
-      const size = Math.min(12, Math.max(1, parseInt(this.getAttribute("size") || "3", 10) || 3));
+      // R24-36: avoid clobbering author-provided aria-label; track auto-set value
+      const name = "Bivariate legend";
+      const currentAria = this.getAttribute("aria-label");
+      if (currentAria === null || currentAria === this._lastAutoAria) {
+        this.setAttribute("aria-label", name);
+        this._lastAutoAria = name;
+      }
+      const size = Math.min(12, Math.max(1, parseInt(this.getAttribute("size") ?? "3", 10) ?? 3));
       // R24-33: name the axes the reader actually gets. The subclass announces
       // "Density 2 of 3, Income 2 of 3"; the base said "Cell 1,1" — two numbers
       // with no idea which axis is which or how far along it they are (F-CSS20).
-      const axisYName = this.getAttribute("axis-y") || "Density";
-      const axisXName = this.getAttribute("axis-x") || "Income";
+      const axisYName = this.getAttribute("axis-y") ?? "Density";
+      const axisXName = this.getAttribute("axis-x") ?? "Income";
       const matrix = this.ensure(".c-bivariate__matrix", () => { const el = document.createElement("div"); el.className = "c-bivariate__matrix"; return el; });
       matrix.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
       matrix.style.gridTemplateRows = `repeat(${size}, 1fr)`;
@@ -3743,10 +3784,16 @@ class ContourBivariateLegend extends ContourBivariate {
     render() {
       this.classList.add("c-bivariate-legend");
       this.setAttribute("role", "group");
-      this.setAttribute("aria-label", "Bivariate legend");
-      const size = Math.min(12, Math.max(1, parseInt(this.getAttribute("size") || "3", 10) || 3));
-      const axisXName = this.getAttribute("axis-x") || "X";
-      const axisYName = this.getAttribute("axis-y") || "Y";
+      // R24-36: avoid clobbering author-provided aria-label; track auto-set value
+      const name = "Bivariate legend";
+      const currentAria = this.getAttribute("aria-label");
+      if (currentAria === null || currentAria === this._lastAutoAria) {
+        this.setAttribute("aria-label", name);
+        this._lastAutoAria = name;
+      }
+      const size = Math.min(12, Math.max(1, parseInt(this.getAttribute("size") ?? "3", 10) ?? 3));
+      const axisXName = this.getAttribute("axis-x") ?? "X";
+      const axisYName = this.getAttribute("axis-y") ?? "Y";
       const matrix = this.ensure(".c-bivariate-legend__matrix", () => { const el = document.createElement("div"); el.className = "c-bivariate-legend__matrix"; return el; });
       matrix.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
       matrix.style.gridTemplateRows = `repeat(${size}, 1fr)`;
@@ -4717,16 +4764,16 @@ class ContourHeatmap extends ContourBase {
             col++;
             if (col === cols && i < count - 1) newRow();
           }
-         // R25-03: tooltip sheds at level ≥2; the hover/focus handlers
-         // re-query it per event and no-op when absent. The cells are the
-         // marks and survive every level.
-         if (this.shed("tooltip", 2)) {
-           const oldTip = this.querySelector(".c-heatmap__tooltip");
-           if (oldTip) oldTip.remove();
-         } else {
-           const tip = this.ensure(".c-heatmap__tooltip", () => { const el = document.createElement("div"); el.className = "c-heatmap__tooltip"; el.setAttribute("role", "tooltip"); el.setAttribute("hidden", ""); return el; });
-           tip.setAttribute("hidden", "");
-         }
+          // R25-03: tooltip sheds at level ≥2; the hover/focus handlers
+          // re-query it per event and no-op when absent. The cells are the
+          // marks and survive every level.
+          if (this.shed("tooltip", 2)) {
+            const oldTip = this.querySelector(".c-heatmap__tooltip");
+            if (oldTip) oldTip.remove();
+          } else {
+            const tip = this.ensure(".c-heatmap__tooltip", () => { const el = document.createElement("div"); el.className = "c-heatmap__tooltip"; el.setAttribute("role", "tooltip"); el.setAttribute("hidden", ""); el.id = contourId("heatmap-tip"); return el; });
+            tip.setAttribute("hidden", "");
+          }
        } else if (!authoredCells.length) {
          renderEmpty(this, "heatmap");
        }
@@ -4780,13 +4827,19 @@ class ContourHeatmap extends ContourBase {
       this.addEventListener("mouseout", (e) => {
         if (!e.relatedTarget || !this.contains(e.relatedTarget)) hideTip();
        });
-      this.addEventListener("focusin", (e) => {
+       this.addEventListener("focusin", (e) => {
         const cell = e.target && e.target.closest ? e.target.closest(".c-heatmap__cell") : null;
-        if (cell && this.contains(cell)) showTip({ target: cell });
+        if (cell && this.contains(cell)) {
+          showTip({ target: cell });
+          const tip = this.querySelector(".c-heatmap__tooltip");
+          if (tip && tip.id) cell.setAttribute("aria-describedby", tip.id);
+        }
       });
        this.addEventListener("focusout", (e) => {
-         if (!this.contains(e.relatedTarget)) hideTip();
-        });
+        const cell = e.target && e.target.closest ? e.target.closest(".c-heatmap__cell") : null;
+        if (cell && this.contains(cell)) cell.removeAttribute("aria-describedby");
+        if (!this.contains(e.relatedTarget)) hideTip();
+       });
        this.addEventListener("keydown", (e) => {
         const cell = e.target && e.target.closest ? e.target.closest(".c-heatmap__cell") : null;
         if (!cell || !this.contains(cell)) return;
@@ -4830,7 +4883,13 @@ class ContourCompare extends ContourBase {
     render() {
       this.classList.add("c-compare");
       this.setAttribute("role", "group");
-      this.setAttribute("aria-label", "Comparison");
+      // R24-36: avoid clobbering author-provided aria-label; track auto-set value
+      const name = "Comparison";
+      const currentAria = this.getAttribute("aria-label");
+      if (currentAria === null || currentAria === this._lastAutoAria) {
+        this.setAttribute("aria-label", name);
+        this._lastAutoAria = name;
+      }
 
       wireStates(this);
       loadRemote(this, ["no", "text", "yes"]);
@@ -4913,9 +4972,9 @@ class ContourSparkline extends ContourBase {
            dot.setAttribute("cy", "15");
            svg.appendChild(dot);
            this.appendChild(svg);
-           this._sparkPoints = parsed;
-           const tip = this.ensure(".c-sparkline__tooltip", () => { const el = document.createElement("div"); el.className = "c-sparkline__tooltip"; el.setAttribute("role", "tooltip"); el.setAttribute("hidden", ""); return el; });
-           tip.setAttribute("hidden", "");
+            this._sparkPoints = parsed;
+            const tip = this.ensure(".c-sparkline__tooltip", () => { const el = document.createElement("div"); el.className = "c-sparkline__tooltip"; el.setAttribute("role", "tooltip"); el.setAttribute("hidden", ""); el.id = contourId("sparkline-tip"); return el; });
+            tip.setAttribute("hidden", "");
         } catch (e) {
            Array.from(this.querySelectorAll("svg")).forEach((n) => n.remove());
            renderEmpty(this, "sparkline");
@@ -4977,8 +5036,13 @@ class ContourSparkline extends ContourBase {
         if (!svg) return;
         const r = svg.getBoundingClientRect();
         showTip({ clientX: r.left + r.width - 1 });
+        const tip = this.querySelector(".c-sparkline__tooltip");
+        if (tip && tip.id) this.setAttribute("aria-describedby", tip.id);
       });
-        this.addEventListener("focusout", hideTip);
+      this.addEventListener("focusout", () => {
+        this.removeAttribute("aria-describedby");
+        hideTip();
+      });
        this.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
@@ -4999,7 +5063,13 @@ class ContourChartGrid extends ContourBase {
     render() {
       this.classList.add("c-chart-grid");
       this.setAttribute("role", "group");
-      this.setAttribute("aria-label", "Chart grid");
+      // R24-36: avoid clobbering author-provided aria-label; track auto-set value
+      const name = "Chart grid";
+      const currentAria = this.getAttribute("aria-label");
+      if (currentAria === null || currentAria === this._lastAutoAria) {
+        this.setAttribute("aria-label", name);
+        this._lastAutoAria = name;
+      }
       wireStates(this);
       loadRemote(this, "series");
       if (renderStates(this, "chart-grid")) return;

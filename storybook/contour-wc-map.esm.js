@@ -4528,8 +4528,8 @@ class ContourMinimap extends ContourBase {
   }
 define("contour-minimap", ContourMinimap);
 class ContourCoordinate extends ContourBase {
-    static get observed() { return ["value", "format", "locale", "precision", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
-    static get properties() { return { value: { attribute: "value" }, format: { attribute: "format" }, locale: { attribute: "locale" }, precision: { attribute: "precision" }, src: { attribute: "src" } }; }
+    static get observed() { return ["value", "format", "locale", "precision", "live", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
+    static get properties() { return { value: { attribute: "value" }, format: { attribute: "format" }, locale: { attribute: "locale" }, precision: { attribute: "precision" }, live: { attribute: "live" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-coordinate");
       wireStates(this);
@@ -4564,10 +4564,33 @@ class ContourCoordinate extends ContourBase {
           const y = Math.log(Math.tan((90 + parts[0]) * Math.PI / 360)) / (Math.PI / 180) * 20037508.34 / 180;
           text = x.toFixed(2) + ", " + y.toFixed(2);
         }
+      } else if (format === "decimal") {
+        // R24-77: honour DD precision. `precision` was only read in the DMS
+        // branch, so a decimal readout promising N decimals kept the source
+        // string's (formatValue returns the raw value for "decimal"). Parse
+        // "lat,lon" and render each component to `precision` places; with no
+        // valid precision the raw value is preserved.
+        const parts = String(value).split(/[,\s]+/).map(Number);
+        const prec = parseInt(this.getAttribute("precision") || "", 10);
+        if (parts.length >= 2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1]) && Number.isFinite(prec) && prec >= 0) {
+          text = parts[0].toFixed(prec) + ", " + parts[1].toFixed(prec);
+        } else {
+          text = formatValue(value, this.getAttribute("format"), this.getAttribute("locale"));
+        }
       } else {
         text = formatValue(value, this.getAttribute("format"), this.getAttribute("locale"));
       }
-      const span = this.ensure(".c-coordinate__value", () => { const el = document.createElement("span"); el.className = "c-coordinate__value"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); return el; });
+      const span = this.ensure(".c-coordinate__value", () => { const el = document.createElement("span"); el.className = "c-coordinate__value"; return el; });
+      // R24-77: the readout updates on every pointer move, so a live region
+      // would announce continuously. Announcements are opt-in via `live`;
+      // otherwise the value is plain text a reader reaches by navigation.
+      if (this.hasAttribute("live")) {
+        span.setAttribute("role", "status");
+        span.setAttribute("aria-live", "polite");
+      } else {
+        span.removeAttribute("role");
+        span.removeAttribute("aria-live");
+      }
       span.textContent = text;
       // copy button
       let btn = this.querySelector(".c-coordinate__copy");
@@ -4907,9 +4930,28 @@ class ContourTimeSlider extends ContourBase {
       track.setAttribute("aria-label", this.getAttribute("label") || this.getAttribute("time-label") || "Time");
       const time = this.ensure(".c-time-slider__time", () => { const el = document.createElement("span"); el.className = "c-time-slider__time"; return el; });
       const ct = this.getAttribute("current-time");
-      time.textContent = ct ? ct : String(track.value);
-      if (ct) track.setAttribute("aria-valuetext", ct);
-      else track.removeAttribute("aria-valuetext");
+      const timeFormat = this.getAttribute("time-format");
+      // R24-77: honour `time-format` through the shared Intl formatter instead
+      // of showing the raw slider position. `current-time` (a pre-formatted
+      // label) still wins when present.
+      if (ct) { time.textContent = ct; track.setAttribute("aria-valuetext", ct); }
+      else if (timeFormat) { time.textContent = formatValue(String(track.value), timeFormat); track.removeAttribute("aria-valuetext"); }
+      else { time.textContent = String(track.value); track.removeAttribute("aria-valuetext"); }
+      // R24-77: a <datalist> gives the range real tick marks (the platform
+      // draws them under the track), replacing the missing scale. Ticks span
+      // min..max in five steps.
+      const ticks = this.ensure(".c-time-slider__ticks", () => { const el = document.createElement("datalist"); el.className = "c-time-slider__ticks"; return el; });
+      if (!ticks.id) ticks.id = contourId("time-slider-ticks");
+      ticks.innerHTML = "";
+      const tMin = Number(track.min) || 0;
+      const tMax = Number(track.max) || 100;
+      for (let i = 0; i < 5; i++) {
+        const opt = document.createElement("option");
+        opt.value = String(Math.round(tMin + (tMax - tMin) * (i / 4)));
+        ticks.appendChild(opt);
+      }
+      track.setAttribute("list", ticks.id);
+      if (ticks.parentNode !== this) this.appendChild(ticks);
       // speed selector
       let speeds = null;
       const speedsAttr = this.getAttribute("speeds");
@@ -4963,7 +5005,8 @@ class ContourTimeSlider extends ContourBase {
         if (!track) return;
         const time = this.querySelector(".c-time-slider__time");
         const ct = this.getAttribute("current-time");
-        if (time) time.textContent = ct ? ct : String(track.value);
+        const tf = this.getAttribute("time-format");
+        if (time) time.textContent = ct ? ct : (tf ? formatValue(String(track.value), tf) : String(track.value));
         if (ct) track.setAttribute("aria-valuetext", ct);
         else track.removeAttribute("aria-valuetext");
       };
@@ -5424,6 +5467,15 @@ class ContourCompassFull extends ContourBase {
       loadRemote(this, "needle");
       if (renderStates(this, "compass")) return;
       const needle = remoteData(this, "needle") || (this._remoteData && (this._remoteData.needle || this._remoteData.value));
+      // R24-78: an empty compass shows only its empty state. The four cardinal
+      // buttons used to be built unconditionally, so an empty compass rendered
+      // N/E/S/W around an "empty" node — controls that promise input but set
+      // nothing. Build the cardinals only when there is a needle or label to
+      // orient against.
+      if (!needle && !label) {
+        renderEmpty(this, "compass");
+        return;
+      }
       // Cardinal directions.
       for (const dir of ["n", "s", "e", "w"]) {
         const cls = ".c-compass__label--" + dir;
@@ -5467,9 +5519,6 @@ class ContourCompassFull extends ContourBase {
       } else {
         const n = this.querySelector("svg.c-compass__needle, .c-compass__needle");
         if (n) n.remove();
-      }
-      if (!needle && !label) {
-        renderEmpty(this, "compass");
       }
     }
     enhance() {
@@ -5815,8 +5864,13 @@ class ContourScaleBar extends ContourBase {
 define("contour-scale-bar", ContourScaleBar);
 
 class ContourSplitMap extends ContourBase {
-    static get observed() { return ["left", "right"]; }
-    static get properties() { return { left: { attribute: "left" }, right: { attribute: "right" } }; }
+    // R24-77: split-map is a static two-pane layout primitive, not an interactive
+    // swipe comparison — that is ContourComparison (data.mjs), which owns the
+    // keyboard/aria divider. The `left`/`right` attributes were observed but
+    // never read, so they are dropped rather than left to re-render to nothing.
+    // Mount a map (or other content) inside each `.c-split-map__pane`; the panes
+    // are the layout, the consumer fills them.
+    static get observed() { return []; }
     render() {
       this.classList.add("c-split-map");
       const left = this.ensure(".c-split-map__pane--left", () => {

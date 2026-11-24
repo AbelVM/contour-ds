@@ -690,12 +690,14 @@ class ContourRange extends ContourBase {
        if (single) single.value = String(state);
      }
      this._syncFormValue();
-   };
-   ContourRange.prototype.enhance = function() {
-     if (this._wiredRange) return;
-     this._wiredRange = true;
-     const sync = () => { this._syncFormValue(); };
-     this.addEventListener("input", (e) => {
+    };
+    ContourRange.prototype.enhance = function() {
+      if (this._wiredRange) return;
+      this._wiredRange = true;
+      // R24-59: sync form value on every render, not only after _wiredRange guard.
+      this._syncFormValue();
+      const sync = () => { this._syncFormValue(); };
+      this.addEventListener("input", (e) => {
        const low = this.querySelector("input.c-range__low");
        const high = this.querySelector("input.c-range__high");
        const single = this.querySelector("input.c-range:not(.c-range__low):not(.c-range__high)");

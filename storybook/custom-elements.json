@@ -6669,6 +6669,13 @@
               "description": "Attribute for c-coordinate."
             },
             {
+              "name": "live",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-coordinate."
+            },
+            {
               "name": "loading",
               "type": {
                 "text": "string"
@@ -6779,6 +6786,14 @@
                 "text": "string | null"
               },
               "attribute": "lazy"
+            },
+            {
+              "kind": "field",
+              "name": "live",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "live"
             },
             {
               "kind": "field",
@@ -7526,13 +7541,27 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourDatamarkElement",
           "tagName": "contour-datamark",
           "customElement": true,
           "description": "Contour component c-datamark (complete-widget).",
           "attributes": [
             {
+              "name": "format",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-datamark."
+            },
+            {
               "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-datamark."
+            },
+            {
+              "name": "locale",
               "type": {
                 "text": "string"
               },
@@ -7556,11 +7585,27 @@
           "members": [
             {
               "kind": "field",
+              "name": "format",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "format"
+            },
+            {
+              "kind": "field",
               "name": "label",
               "type": {
                 "text": "string | null"
               },
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "locale"
             },
             {
               "kind": "field",
@@ -19479,11 +19524,32 @@
               "description": "Attribute for c-rating."
             },
             {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-rating."
+            },
+            {
               "name": "max",
               "type": {
                 "text": "string"
               },
               "description": "Attribute for c-rating."
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-rating."
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-rating."
             },
             {
               "name": "value",
@@ -19504,11 +19570,35 @@
             },
             {
               "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "disabled"
+            },
+            {
+              "kind": "field",
               "name": "max",
               "type": {
                 "text": "string | null"
               },
               "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "readonly"
             },
             {
               "kind": "field",
@@ -23108,13 +23198,27 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourSkeletonGroupElement",
           "tagName": "contour-skeleton-group",
           "customElement": true,
           "description": "Contour component c-skeleton-group (scaffold).",
           "attributes": [
             {
               "name": "count",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-skeleton-group."
+            },
+            {
+              "name": "shimmer",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-skeleton-group."
+            },
+            {
+              "name": "size",
               "type": {
                 "text": "string"
               },
@@ -23129,6 +23233,22 @@
                 "text": "string | null"
               },
               "attribute": "count"
+            },
+            {
+              "kind": "field",
+              "name": "shimmer",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "shimmer"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "size"
             }
           ]
         },
@@ -23445,21 +23565,7 @@
               "description": "Attribute for c-spatial-filter."
             },
             {
-              "name": "empty",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-spatial-filter."
-            },
-            {
               "name": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-spatial-filter."
-            },
-            {
-              "name": "lazy",
               "type": {
                 "text": "string"
               },
@@ -23487,21 +23593,7 @@
               "description": "Attribute for c-spatial-filter."
             },
             {
-              "name": "no-cache",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-spatial-filter."
-            },
-            {
               "name": "operator",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-spatial-filter."
-            },
-            {
-              "name": "refresh",
               "type": {
                 "text": "string"
               },
@@ -23523,13 +23615,6 @@
             },
             {
               "name": "src",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-spatial-filter."
-            },
-            {
-              "name": "timeout",
               "type": {
                 "text": "string"
               },
@@ -23563,27 +23648,11 @@
             },
             {
               "kind": "field",
-              "name": "empty",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "empty"
-            },
-            {
-              "kind": "field",
               "name": "error",
               "type": {
                 "text": "string | null"
               },
               "attribute": "error"
-            },
-            {
-              "kind": "field",
-              "name": "lazy",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "lazy"
             },
             {
               "kind": "field",
@@ -23611,27 +23680,11 @@
             },
             {
               "kind": "field",
-              "name": "noCache",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "no-cache"
-            },
-            {
-              "kind": "field",
               "name": "operator",
               "type": {
                 "text": "string | null"
               },
               "attribute": "operator"
-            },
-            {
-              "kind": "field",
-              "name": "refresh",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "refresh"
             },
             {
               "kind": "field",
@@ -23656,14 +23709,6 @@
                 "text": "string | null"
               },
               "attribute": "src"
-            },
-            {
-              "kind": "field",
-              "name": "timeout",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "timeout"
             }
           ]
         },
@@ -23741,44 +23786,10 @@
         },
         {
           "kind": "class",
-          "name": "ContourSplitMapElement",
+          "name": "ContourElement",
           "tagName": "contour-split-map",
           "customElement": true,
-          "description": "Contour component c-split-map (complete-widget).",
-          "attributes": [
-            {
-              "name": "left",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-split-map."
-            },
-            {
-              "name": "right",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-split-map."
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "left",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "left"
-            },
-            {
-              "kind": "field",
-              "name": "right",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "right"
-            }
-          ]
+          "description": "Contour component c-split-map (complete-widget)."
         },
         {
           "kind": "class",
@@ -29763,7 +29774,7 @@
           "kind": "custom-element-definition",
           "name": "contour-datamark",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourDatamarkElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -32163,7 +32174,7 @@
           "kind": "custom-element-definition",
           "name": "contour-skeleton-group",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourSkeletonGroupElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -32219,7 +32230,7 @@
           "kind": "custom-element-definition",
           "name": "contour-split-map",
           "declaration": {
-            "name": "ContourSplitMapElement",
+            "name": "ContourElement",
             "module": "dist/contour-wc.esm.js"
           }
         },

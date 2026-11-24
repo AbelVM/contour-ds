@@ -1354,9 +1354,20 @@ class ContourFilterBar extends ContourBase {
         parsed.forEach((it) => {
           const pill = document.createElement("span");
           pill.className = "c-filter-pill";
+          const isObj = typeof it === "object" && it !== null;
           const txt = typeof it === "string" ? it : (it.label || it.value || "");
+          // R24-40: carry identity on the pill so the delegated contour:remove
+          // handler (behaviours.wireRemovable) reports the key/value instead of
+          // null/null — a consumer can tell which filter was removed. A bare
+          // string is its own value; an object carries its own key and value.
+          const key = isObj ? it.key : null;
+          const value = isObj ? it.value : it;
+          if (key != null && key !== "") pill.setAttribute("key", String(key));
+          if (value != null && value !== "") pill.setAttribute("value", String(value));
           pill.textContent = txt;
-          if (typeof it === "object" && it !== null && it.removable !== false) {
+          // R24-40: a string pill is removable too. Only an object that sets
+          // removable:false suppresses the remove button.
+          if (!isObj || it.removable !== false) {
             const btn = document.createElement("button");
             btn.className = "c-filter-pill__remove";
             btn.type = "button";
@@ -2048,18 +2059,24 @@ class ContourToolbar extends ContourBase {
  * Contour renders the mode toolbar and emits `contour:draw-start`/`contour:draw-end`
  * (with a geometry payload) and `contour:clear`; the consumer runs the spatial
  * query against its map engine.
- * Attributes: `modes`, `mode`, `active`, `empty`, `loading`, `error`, `retry`,
- * `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
+ * Attributes: `modes`, `mode`, `active`, `bounds`, `operator`, `loading`,
+ * `error`, `retry`, `skeleton`, `src`, `cache-key`.
  */
 class ContourSpatialFilter extends ContourBase {
-    static get observed() { return ["modes", "mode", "active", "bounds", "operator", "empty", "loading", "error", "retry", "cache-key", "lazy", "no-cache", "refresh", "skeleton", "src", "timeout"]; }
+    // R24-43: the spatial filter is a pure UI component (no remote src), so the
+    // loader-only attributes it never reads — `lazy`, `refresh`, `timeout`,
+    // `no-cache` — are dropped from observed; `empty` is dropped because the
+    // component renders no empty state. `src`/`cache-key` stay: wireStates
+    // reads them when an error's retry button is clicked.
+    static get observed() { return ["modes", "mode", "active", "bounds", "operator", "loading", "error", "retry", "cache-key", "skeleton", "src"]; }
     static get properties() { return { modes: { attribute: "modes" }, mode: { attribute: "mode" }, active: { attribute: "active" }, bounds: { attribute: "bounds" }, operator: { attribute: "operator" } }; }
     render() {
       this.classList.add("c-spatial-filter");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Spatial filter");
       wireStates(this);
-      // R24-43: removed vacuous loadRemote(this, []) — the spatial filter
-      // has no remote src; it's a pure UI component.
+      // R24-43: no remote src — the spatial filter is a pure UI component, so
+      // the vacuous loader call is gone and the loader-only attrs are no longer
+      // observed (see above).
       if (renderStates(this, "spatial-filter")) return;
       const modesAttr = this.getAttribute("modes");
       let modes = null;
@@ -2068,7 +2085,13 @@ class ContourSpatialFilter extends ContourBase {
       let bar = this.querySelector(".c-spatial-filter__modes");
       if (!bar) { bar = document.createElement("div"); bar.className = "c-spatial-filter__modes"; bar.setAttribute("role", "toolbar"); this.appendChild(bar); }
       bar.innerHTML = "";
-      const current = this.getAttribute("mode");
+      // R24-43: the clicked mode persists across re-renders (e.g. a bounds
+      // update after a draw) without writing the observed `mode` attribute —
+      // writing it would re-enter render. The field wins until the author
+      // changes the attribute, detected by comparing against the last-seen value.
+      const attrMode = this.getAttribute("mode");
+      if (attrMode !== this._spatialSeenMode) { this._spatialMode = null; this._spatialSeenMode = attrMode; }
+      const current = this._spatialMode != null ? this._spatialMode : attrMode;
       list.forEach((m) => {
         const name = typeof m === "string" ? m : (m.label || m.value || m);
         const val = typeof m === "string" ? m : (m.value || m.label || m);
@@ -2110,7 +2133,10 @@ class ContourSpatialFilter extends ContourBase {
       let clearAll = this.querySelector(".c-spatial-filter__clear-all");
       if (!clearAll) { clearAll = document.createElement("button"); clearAll.type = "button"; clearAll.className = "c-spatial-filter__clear-all"; this.appendChild(clearAll); }
       applyLabel(clearAll, this, "clear-all", "Clear all");
-      if (this.hasAttribute("active")) {
+      // R24-43: same field-over-attribute persistence as `mode` above.
+      const attrActive = this.hasAttribute("active");
+      if (attrActive !== this._spatialSeenActive) { this._spatialActive = null; this._spatialSeenActive = attrActive; }
+      if (this._spatialActive != null ? this._spatialActive : attrActive) {
         this.classList.add("c-spatial-filter--active");
       } else {
         this.classList.remove("c-spatial-filter--active");
@@ -2125,6 +2151,10 @@ class ContourSpatialFilter extends ContourBase {
         if (btn.classList.contains("c-spatial-filter__clear-all")) {
           this.classList.remove("c-spatial-filter--active");
           Array.from(this.querySelectorAll(".c-spatial-filter__mode")).forEach((b) => b.setAttribute("aria-pressed", "false"));
+          // R24-43: clear the persisted mode + active fields so a re-render
+          // cannot restore the old selection.
+          this._spatialActive = false;
+          this._spatialMode = null;
           this.dispatchEvent(new CustomEvent("contour:clear", { bubbles: true, composed: true, detail: {} }));
           this.dispatchEvent(new CustomEvent("contour:spatial-filter", { bubbles: true, composed: true, detail: { action: "clear-all" } }));
           return;
@@ -2135,11 +2165,20 @@ class ContourSpatialFilter extends ContourBase {
         if (mode === "clear") {
           this.classList.remove("c-spatial-filter--active");
           Array.from(this.querySelectorAll(".c-spatial-filter__mode")).forEach((b) => b.setAttribute("aria-pressed", "false"));
+          this._spatialActive = false;
+          this._spatialMode = null;
           this.dispatchEvent(new CustomEvent("contour:clear", { bubbles: true, composed: true, detail: {} }));
           return;
         }
         this.classList.add("c-spatial-filter--active");
         Array.from(this.querySelectorAll(".c-spatial-filter__mode")).forEach((b) => b.setAttribute("aria-pressed", String(b === modeBtn)));
+        // R24-43: persist the chosen mode and the active state in private
+        // fields so a re-render keeps them — the toolbar's pressed state and
+        // the `--active` class are rebuilt from these, not from the click.
+        // Writing the observed `mode`/`active` attributes here would re-enter
+        // render, so the fields carry the state and render() prefers them.
+        this._spatialActive = true;
+        this._spatialMode = mode;
         this.dispatchEvent(new CustomEvent("contour:draw-start", { bubbles: true, composed: true, detail: { mode } }));
         this.dispatchEvent(new CustomEvent("contour:spatial-filter", { bubbles: true, composed: true, detail: { action: "draw-start", mode } }));
       });

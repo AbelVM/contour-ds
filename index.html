@@ -6300,10 +6300,10 @@ means obvious.
       &lt;kbd class="c-kbd"&gt;Esc&lt;/kbd&gt;
     &lt;/div&gt;
     &lt;div class="c-command__list" role="listbox" aria-label="Results"&gt;
-      &lt;button class="c-command__item" type="button" role="option" aria-selected="true"&gt;
+      &lt;button class="c-command__item" type="button" role="option" aria-selected="true" tabindex="-1"&gt;
         &lt;span class="c-command__item-title"&gt;Go to route&lt;/span&gt;
       &lt;/button&gt;
-      &lt;button class="c-command__item" type="button" role="option" aria-selected="false"&gt;
+      &lt;button class="c-command__item" type="button" role="option" aria-selected="false" tabindex="-1"&gt;
         &lt;span class="c-command__item-title"&gt;Export GeoJSON&lt;/span&gt;
       &lt;/button&gt;
     &lt;/div&gt;
@@ -18793,7 +18793,7 @@ el.batch(() =&gt; {
               <span class="ds-spec__name">Skip link</span>
               <span class="ds-spec__token">contour-skip-link</span>
             </div>
-            <div class="ds-example" data-generated="wrap"><contour-skip-link href="#main" data-snippet>Skip to main content</contour-skip-link><details class="ds-code" data-generated="code">
+            <div class="ds-example" data-generated="wrap"><contour-skip-link href="#main" label="Skip to main content" data-snippet></contour-skip-link><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -18805,7 +18805,7 @@ el.batch(() =&gt; {
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-365">&lt;contour-skip-link href="#main"&gt;Skip to main content&lt;/contour-skip-link&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-365">&lt;contour-skip-link href="#main" label="Skip to main content"&gt;&lt;/contour-skip-link&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21798,9 +21798,37 @@ el.batch(() =&gt; {
               </div>
             </div>
             <div class="c-panel__body">
+              
+          <div class="c-panel">
+            <div class="c-panel__head">
+              <div>
+                <h3 class="c-panel__title">Attribute &amp; property reference</h3>
+                <p class="ds-panel__prose">
+                  Every attribute, boolean attribute, slot and part declared by each block,
+                  counted from <code class="c-kbd">dist/contour.components.json</code>.
+                  Boolean attributes are set by presence; all others take a string value.
+                  Blocks with no declared attributes are omitted.
+                </p>
+              </div>
+            </div>
+            <div class="c-panel__body">
+              
+          <div class="c-panel">
+            <div class="c-panel__head">
+              <div>
+                <h3 class="c-panel__title">Attribute &amp; property reference</h3>
+                <p class="ds-panel__prose">
+                  Every attribute, boolean attribute, slot and part declared by each block,
+                  counted from <code class="c-kbd">dist/contour.components.json</code>.
+                  Boolean attributes are set by presence; all others take a string value.
+                  Blocks with no declared attributes are omitted.
+                </p>
+              </div>
+            </div>
+            <div class="c-panel__body">
               <div class="c-table-wrap">
                 <table class="c-table">
-                  <caption>Component attribute reference (226 blocks)</caption>
+                  <caption>Component attribute reference (225 blocks)</caption>
                   <thead>
                     <tr>
                       <th>Block</th>
@@ -21870,7 +21898,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-analysis-stack</code></td>
-      <td><code>title</code></td>
+      <td><code>title</code>, <code>heading</code></td>
       <td>—</td>
       <td>—</td>
       <td>—</td>
@@ -22206,7 +22234,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-coordinate</code></td>
-      <td><code>value</code>, <code>format</code>, <code>locale</code>, <code>precision</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
+      <td><code>value</code>, <code>format</code>, <code>locale</code>, <code>precision</code>, <code>live</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>value</code></td>
       <td><code>coordinate</code>, <code>value</code></td>
@@ -22286,7 +22314,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-datamark</code></td>
-      <td><code>value</code>, <code>unit</code>, <code>label</code></td>
+      <td><code>value</code>, <code>unit</code>, <code>label</code>, <code>format</code>, <code>locale</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>datamark</code></td>
@@ -23046,8 +23074,8 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-rating</code></td>
-      <td><code>value</code>, <code>max</code>, <code>color</code></td>
-      <td>—</td>
+      <td><code>value</code>, <code>max</code>, <code>color</code>, <code>readonly</code>, <code>disabled</code>, <code>name</code></td>
+      <td><code>disabled</code>, <code>readonly</code></td>
       <td>—</td>
       <td>—</td>
     </tr>
@@ -23270,8 +23298,8 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-skeleton-group</code></td>
-      <td><code>count</code></td>
-      <td>—</td>
+      <td><code>count</code>, <code>size</code>, <code>shimmer</code></td>
+      <td><code>shimmer</code></td>
       <td>—</td>
       <td>—</td>
     </tr>
@@ -23302,7 +23330,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-spatial-filter</code></td>
-      <td><code>modes</code>, <code>mode</code>, <code>active</code>, <code>bounds</code>, <code>operator</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>cache-key</code>, <code>lazy</code>, <code>no-cache</code>, <code>refresh</code>, <code>skeleton</code>, <code>src</code>, <code>timeout</code></td>
+      <td><code>modes</code>, <code>mode</code>, <code>active</code>, <code>bounds</code>, <code>operator</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>cache-key</code>, <code>skeleton</code>, <code>src</code></td>
       <td>—</td>
       <td>—</td>
       <td>—</td>
@@ -23319,14 +23347,6 @@ el.batch(() =&gt; {
     <tr>
       <td><code>c-split-button</code></td>
       <td><code>label</code>, <code>menu</code></td>
-      <td>—</td>
-      <td>—</td>
-      <td>—</td>
-    </tr>
-
-    <tr>
-      <td><code>c-split-map</code></td>
-      <td><code>left</code>, <code>right</code></td>
       <td>—</td>
       <td>—</td>
       <td>—</td>
@@ -23623,6 +23643,10 @@ el.batch(() =&gt; {
                   </tbody>
                 </table>
               </div>
+            </div>
+          </div>
+            </div>
+          </div>
             </div>
           </div>
             </div>
@@ -25728,7 +25752,7 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
                 <dt>Elements</dt><dd>11</dd>
-                <dt>Tokens</dt><dd>9</dd>
+                <dt>Tokens</dt><dd>10</dd>
               </dl>
             </div>
           </details>
@@ -27851,8 +27875,8 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
-                <dt>Elements</dt><dd>5</dd>
-                <dt>Tokens</dt><dd>16</dd>
+                <dt>Elements</dt><dd>6</dd>
+                <dt>Tokens</dt><dd>23</dd>
               </dl>
             </div>
           </details>

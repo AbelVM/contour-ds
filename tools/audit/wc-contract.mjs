@@ -176,6 +176,7 @@ if (!observedBlock) {
   const observed = new Set([...observedBlock[1].matchAll(/"([a-z-]+)"/g)].map((m) => m[1]));
   const read = new Set([
     ...[...bytes.unminified.matchAll(/(?:this|host)\.(?:getAttribute|hasAttribute)\("([a-z-]+)"\)/g)].map((m) => m[1]),
+    ...[...bytes.unminified.matchAll(/flagOn\((?:this|host),\s*"([a-z-]+)"\)/g)].map((m) => m[1]),
     ...[...bytes.unminified.matchAll(/(?:remoteData|loadRemote)\([^)]*,\s*"([a-z-]+)"\)/g)].map((m) => m[1]),
     ...[...bytes.unminified.matchAll(/(?:remoteData|loadRemote)\([^)]*,\s*\[([^\]]*)\]\)/g)].flatMap((m) => [...m[1].matchAll(/"([a-z-]+)"/g)].map((x) => x[1])),
   ]);

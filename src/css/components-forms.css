@@ -321,6 +321,14 @@
     font-size: var(--type-micro);
     color: var(--color-text-subtle);
     margin-block-start: calc(-0.25rem * var(--density, 1));
+    /* R24-66: the ticks are `position: absolute`, so the host must establish a
+       containing block or they position against BODY (top 0) instead of the
+       host. The class rule covers the upgraded host; the element selector
+       covers the pre-upgrade custom element. */
+    position: relative;
+  }
+  contour-range-scale {
+    position: relative;
   }
 
   /* -- Switch --------------------------------------------------------- */
