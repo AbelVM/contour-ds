@@ -617,14 +617,16 @@ export function wireTree(host) {
     if (!cb || !host.contains(cb)) return;
     const cbs = Array.from(host.querySelectorAll(".c-tree__select"));
     const idx = cbs.indexOf(cb);
-    const label = (cb.parentElement && cb.parentElement.textContent || "").trim().slice(0, 120);
+    const nodeOf = (el) => el && el.closest ? el.closest(".c-tree__node") : null;
+    const pathOf = (el) => { const n = nodeOf(el); return n && n.dataset ? n.dataset.path : null; };
+    const path = pathOf(cb);
     if (e.shiftKey && lastTreeIndex >= 0) {
       const from = Math.min(lastTreeIndex, idx);
       const to = Math.max(lastTreeIndex, idx);
       for (let i = from; i <= to; i++) {
         cbs[i].checked = cb.checked;
-        const lbl = (cbs[i].parentElement && cbs[i].parentElement.textContent || "").trim().slice(0, 120);
-        if (cb.checked) host._selectedTree.add(lbl); else host._selectedTree.delete(lbl);
+        const p = pathOf(cbs[i]);
+        if (p) { if (cb.checked) host._selectedTree.add(p); else host._selectedTree.delete(p); }
       }
     } else if (!e.ctrlKey && !e.metaKey) {
       // single select: clear others unless ctrl
@@ -632,17 +634,17 @@ export function wireTree(host) {
         cbs.forEach((c, i) => {
           if (i !== idx && c.checked) {
             c.checked = false;
-            const lbl = (c.parentElement && c.parentElement.textContent || "").trim().slice(0, 120);
-            host._selectedTree.delete(lbl);
+            const p = pathOf(c);
+            if (p) host._selectedTree.delete(p);
           }
         });
       }
-      if (cb.checked) host._selectedTree.add(label); else host._selectedTree.delete(label);
+      if (path) { if (cb.checked) host._selectedTree.add(path); else host._selectedTree.delete(path); }
     } else {
-      if (cb.checked) host._selectedTree.add(label); else host._selectedTree.delete(label);
+      if (path) { if (cb.checked) host._selectedTree.add(path); else host._selectedTree.delete(path); }
     }
     lastTreeIndex = idx;
-    wcEmit(host, "contour:select", { labels: Array.from(host._selectedTree) });
+    wcEmit(host, "contour:select", { paths: Array.from(host._selectedTree) });
   });
   // Drag-and-drop (F-08): nodes are draggable; drop emits contour:move.
   wcAll(host, ".c-tree__node, .c-tree__leaf").forEach((n) => { if (!n.hasAttribute("draggable")) n.setAttribute("draggable", "true"); });
@@ -815,13 +817,25 @@ export function wireTree(host) {
     const idx = items.indexOf(toggle);
     if (e.key === "Enter" || e.key === " ") {
       const branch = branchOf(toggle);
-      if (!branch) return;
-      e.preventDefault();
-      if (host.hasAttribute("virtual")) {
-        // Virtual trees own their model + re-render; drive it directly.
-        virtualToggle(branch, branch.getAttribute("aria-expanded") !== "true");
-      } else {
-        toggleNode(branch);
+      if (branch) {
+        e.preventDefault();
+        if (host.hasAttribute("virtual")) {
+          // Virtual trees own their model + re-render; drive it directly.
+          virtualToggle(branch, branch.getAttribute("aria-expanded") !== "true");
+        } else {
+          toggleNode(branch);
+        }
+        return;
+      }
+      // R24-73: keyboard selection of a leaf matches clicking its checkbox, so
+      // click and keyboard behave consistently.
+      if (host.hasAttribute("selectable")) {
+        const leaf = toggle.classList.contains("c-tree__leaf") ? toggle : toggle.closest(".c-tree__leaf");
+        const cb = leaf ? leaf.querySelector(".c-tree__select") : null;
+        if (cb) {
+          e.preventDefault();
+          cb.click();
+        }
       }
       return;
     }

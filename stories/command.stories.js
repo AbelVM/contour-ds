@@ -56,7 +56,9 @@ export const KeyboardNavigation = {
   render,
   play: async ({ canvasElement }) => {
     const cmd = canvasElement.querySelector("contour-command");
-    const input = cmd.querySelector(".c-command__input");
+    // R24-38: the input is now .c-command__field inside the .c-command__input
+    // wrapper (matching the palette structure).
+    const input = cmd.querySelector(".c-command__field");
     await expect(input).toBeTruthy();
     await expect(input).toHaveAttribute("aria-autocomplete", "list");
     await userEvent.click(input);

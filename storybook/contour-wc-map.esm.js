@@ -2640,14 +2640,16 @@ export function wireTree(host) {
     if (!cb || !host.contains(cb)) return;
     const cbs = Array.from(host.querySelectorAll(".c-tree__select"));
     const idx = cbs.indexOf(cb);
-    const label = (cb.parentElement && cb.parentElement.textContent || "").trim().slice(0, 120);
+    const nodeOf = (el) => el && el.closest ? el.closest(".c-tree__node") : null;
+    const pathOf = (el) => { const n = nodeOf(el); return n && n.dataset ? n.dataset.path : null; };
+    const path = pathOf(cb);
     if (e.shiftKey && lastTreeIndex >= 0) {
       const from = Math.min(lastTreeIndex, idx);
       const to = Math.max(lastTreeIndex, idx);
       for (let i = from; i <= to; i++) {
         cbs[i].checked = cb.checked;
-        const lbl = (cbs[i].parentElement && cbs[i].parentElement.textContent || "").trim().slice(0, 120);
-        if (cb.checked) host._selectedTree.add(lbl); else host._selectedTree.delete(lbl);
+        const p = pathOf(cbs[i]);
+        if (p) { if (cb.checked) host._selectedTree.add(p); else host._selectedTree.delete(p); }
       }
     } else if (!e.ctrlKey && !e.metaKey) {
       // single select: clear others unless ctrl
@@ -2655,17 +2657,17 @@ export function wireTree(host) {
         cbs.forEach((c, i) => {
           if (i !== idx && c.checked) {
             c.checked = false;
-            const lbl = (c.parentElement && c.parentElement.textContent || "").trim().slice(0, 120);
-            host._selectedTree.delete(lbl);
+            const p = pathOf(c);
+            if (p) host._selectedTree.delete(p);
           }
         });
       }
-      if (cb.checked) host._selectedTree.add(label); else host._selectedTree.delete(label);
+      if (path) { if (cb.checked) host._selectedTree.add(path); else host._selectedTree.delete(path); }
     } else {
-      if (cb.checked) host._selectedTree.add(label); else host._selectedTree.delete(label);
+      if (path) { if (cb.checked) host._selectedTree.add(path); else host._selectedTree.delete(path); }
     }
     lastTreeIndex = idx;
-    wcEmit(host, "contour:select", { labels: Array.from(host._selectedTree) });
+    wcEmit(host, "contour:select", { paths: Array.from(host._selectedTree) });
   });
   // Drag-and-drop (F-08): nodes are draggable; drop emits contour:move.
   wcAll(host, ".c-tree__node, .c-tree__leaf").forEach((n) => { if (!n.hasAttribute("draggable")) n.setAttribute("draggable", "true"); });
@@ -2838,13 +2840,25 @@ export function wireTree(host) {
     const idx = items.indexOf(toggle);
     if (e.key === "Enter" || e.key === " ") {
       const branch = branchOf(toggle);
-      if (!branch) return;
-      e.preventDefault();
-      if (host.hasAttribute("virtual")) {
-        // Virtual trees own their model + re-render; drive it directly.
-        virtualToggle(branch, branch.getAttribute("aria-expanded") !== "true");
-      } else {
-        toggleNode(branch);
+      if (branch) {
+        e.preventDefault();
+        if (host.hasAttribute("virtual")) {
+          // Virtual trees own their model + re-render; drive it directly.
+          virtualToggle(branch, branch.getAttribute("aria-expanded") !== "true");
+        } else {
+          toggleNode(branch);
+        }
+        return;
+      }
+      // R24-73: keyboard selection of a leaf matches clicking its checkbox, so
+      // click and keyboard behave consistently.
+      if (host.hasAttribute("selectable")) {
+        const leaf = toggle.classList.contains("c-tree__leaf") ? toggle : toggle.closest(".c-tree__leaf");
+        const cb = leaf ? leaf.querySelector(".c-tree__select") : null;
+        if (cb) {
+          e.preventDefault();
+          cb.click();
+        }
       }
       return;
     }
@@ -5658,7 +5672,9 @@ class ContourMapArea extends ContourBase {
       this._map = null;
       this.attachMap = (map) => { this._map = map || null; this.dispatchEvent(new CustomEvent("contour:map-attach", { bubbles: true, composed: true })); };
       this.detachMap = () => { this._map = null; this.dispatchEvent(new CustomEvent("contour:map-detach", { bubbles: true, composed: true })); };
-      Object.defineProperty(this, "map", { get: () => this._map, set: (m) => this.attachMap(m) });
+      if (!this.hasOwnProperty("map")) {
+        Object.defineProperty(this, "map", { get: () => this._map, set: (m) => this.attachMap(m) });
+      } // R24-76: avoid redefine on reconnect.
       this.getViewport = () => {
         const m = this._map;
         if (!m) return null;
@@ -5725,7 +5741,7 @@ class ContourMapFooter extends ContourBase {
   }
   define("contour-map-footer", ContourMapFooter);
 class ContourScaleBar extends ContourBase {
-    static get observed() { return ["label", "value", "distance", "resolution", "latitude", "zoom", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
+    static get observed() { return ["label", "value", "distance", "resolution", "latitude", "zoom", "units", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, value: { attribute: "value" }, distance: { attribute: "distance" }, resolution: { attribute: "resolution" }, latitude: { attribute: "latitude" }, zoom: { attribute: "zoom" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-scale-bar");
@@ -5754,7 +5770,12 @@ class ContourScaleBar extends ContourBase {
         const distance = parseFloat(this.getAttribute("distance")) || 1000;
         value = String(Math.round(distance / effectiveResolution));
         if (!this.getAttribute("label") && !remoteData(this, "label")) {
-          derivedLabel = distance >= 1000 ? (distance / 1000) + " km" : distance + " m";
+          const units = this.getAttribute("units") || "metric";
+          if (units === "imperial") {
+            derivedLabel = distance >= 1609.34 ? (distance / 1609.34).toFixed(1) + " mi" : Math.round(distance * 3.28084) + " ft";
+          } else {
+            derivedLabel = distance >= 1000 ? (distance / 1000) + " km" : distance + " m";
+          }
         }
       }
       const label = derivedLabel || remoteData(this, "label") || (this._remoteData && this._remoteData.label);
@@ -5765,6 +5786,11 @@ class ContourScaleBar extends ContourBase {
         const l = this.querySelector(".c-scale-bar__label");
         if (l) l.remove();
       }
+      // R24-49: metric/imperial unit toggle.
+      const unitBtn = this.ensure(".c-scale-bar__units", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-scale-bar__units"; return b; });
+      const units = this.getAttribute("units") || "metric";
+      unitBtn.textContent = units === "imperial" ? "mi" : "km";
+      unitBtn.onclick = () => { this.setAttribute("units", (this.getAttribute("units") || "metric") === "imperial" ? "metric" : "imperial"); };
       if (!value) {
         renderEmpty(this, "scale-bar");
         return;

@@ -464,9 +464,21 @@
       color var(--dur-fast) var(--ease-standard);
   }
 
+  /* Text actions size to their label instead of a fixed square; icon-only
+     actions keep the fixed square above (already above the 24px floor). */
+  .c-toolbar__btn--text {
+    inline-size: auto;
+    block-size: auto;
+    padding: calc(0.35rem * var(--density, 1)) calc(0.65rem * var(--density, 1));
+    min-inline-size: calc(2.25rem * var(--density, 1));
+    min-block-size: calc(2.25rem * var(--density, 1));
+    text-align: center;
+  }
+
   @container (inline-size < 16rem) {
     .c-toolbar { gap: 0.2rem; padding: calc(var(--space-3xs) * var(--density, 1)); }
     .c-toolbar__btn { inline-size: 2rem; block-size: 2rem; }
+    .c-toolbar__btn--text { inline-size: auto; block-size: auto; }
   }
 
   .c-toolbar__btn svg {
@@ -1142,6 +1154,11 @@
     background: var(--color-text-subtle);
   }
   .c-status-light--success::before { background: var(--color-success); }
+  .c-status-light--neutral::before { background: var(--color-text-subtle); }
+  .c-status-light--info::before { background: var(--color-info); }
+  .c-status-light--warning::before { background: var(--color-warning); }
+  .c-status-light--danger::before { background: var(--color-danger); }
+  .c-status-light--error::before { background: var(--color-danger); }
   .c-divider {
     display: flex;
     flex-wrap: wrap;
@@ -1379,6 +1396,31 @@
     letter-spacing: -0.012em;
     color: var(--color-text-strong);
     margin-block-end: var(--space-sm);
+  }
+
+  /* R24-74: the collapsed sidebar narrows to an icons-only strip so the
+     generated collapse toggle stays reachable; the title is hidden and links
+     ellipsis into the narrow column. */
+  .c-sidebar[data-collapsed] {
+    inline-size: calc(5.5rem * var(--density, 1));
+    grid-template-columns: 1fr;
+  }
+  .c-sidebar[data-collapsed] .c-sidebar__title { display: none; }
+
+  .c-sidebar__toggle {
+    display: grid;
+    place-items: center;
+    inline-size: calc(2.4rem * var(--density, 1));
+    block-size: calc(2.4rem * var(--density, 1));
+    border: none;
+    background: none;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .c-sidebar__toggle:hover { color: var(--color-text-strong); }
+  .c-sidebar__toggle:focus-visible {
+    outline: var(--focus-width) solid var(--color-focus-ring);
+    outline-offset: 2px;
   }
 
   @media (width < 48rem) {
@@ -1827,6 +1869,7 @@
     background: var(--color-success);
     box-shadow: 0 0 0 2px var(--color-surface-1);
   }
+  .c-avatar__status--away { background: var(--color-warning); }
   .c-avatar-group__overflow {
     display: grid;
     place-items: center;

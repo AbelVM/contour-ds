@@ -20311,6 +20311,13 @@
               "description": "Attribute for c-scale-bar."
             },
             {
+              "name": "units",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-scale-bar."
+            },
+            {
               "name": "value",
               "type": {
                 "text": "string"
@@ -20445,6 +20452,14 @@
                 "text": "string | null"
               },
               "attribute": "timeout"
+            },
+            {
+              "kind": "field",
+              "name": "units",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "units"
             },
             {
               "kind": "field",
@@ -27125,13 +27140,6 @@
           "description": "Contour component c-time-series (complete-widget).",
           "attributes": [
             {
-              "name": "annotations",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-time-series."
-            },
-            {
               "name": "brownout",
               "type": {
                 "text": "string"
@@ -27266,14 +27274,6 @@
             }
           ],
           "members": [
-            {
-              "kind": "field",
-              "name": "annotations",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "annotations"
-            },
             {
               "kind": "field",
               "name": "brownout",

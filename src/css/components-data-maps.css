@@ -253,8 +253,9 @@
   }
 
    .c-layer-panel__toggle {
-      inline-size: calc(1rem * var(--density, 1));
-      block-size: calc(1rem * var(--density, 1));
+      inline-size: calc(1.5rem * var(--density, 1));
+      block-size: calc(1.5rem * var(--density, 1));
+      /* R24-47: WCAG 2.5.8 24px floor. */
       accent-color: var(--color-primary);
       border: 1px solid var(--color-border);
       border-radius: var(--radius-sm);
@@ -1064,6 +1065,23 @@
       overflow: hidden;
       max-inline-size: calc(8rem * var(--density, 1));
    }
+
+   /* R24-49: metric/imperial unit toggle. A small text button, not a chrome
+      square — it sits on the scale-bar label row. */
+   .c-scale-bar__units {
+      font-family: var(--font-mono);
+      font-size: var(--type-micro);
+      color: var(--color-text-muted);
+      background: none;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 0 var(--space-2xs);
+      cursor: pointer;
+      min-inline-size: 1.5rem;
+      min-block-size: 1.5rem;
+   }
+   .c-scale-bar__units:hover { color: var(--color-text); border-color: var(--color-border-strong); }
+   .c-scale-bar__units:focus-visible { outline: var(--focus-width) solid var(--color-focus-ring); outline-offset: 2px; }
 
    .c-scale-bar__empty,
    .c-scale-bar__loading,

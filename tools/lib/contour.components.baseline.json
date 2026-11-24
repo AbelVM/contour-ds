@@ -5,12 +5,12 @@
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
     "blocks": 246,
-    "elements": 919,
-    "variants": 122,
-    "states": 363,
-    "tokens": 2696,
+    "elements": 927,
+    "variants": 128,
+    "states": 368,
+    "tokens": 2718,
     "vars": 16,
-    "inputs": 24,
+    "inputs": 25,
     "tokensIndexed": 199
   },
   "blocks": [
@@ -41,7 +41,9 @@
         "timeout",
         "skeleton",
         "persist",
-        "exclusive"
+        "exclusive",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [
         "exclusive"
@@ -97,7 +99,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -164,7 +168,10 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache",
+        "retry"
       ],
       "booleanAttributes": [
         "unread-only"
@@ -370,7 +377,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [
         "closable"
@@ -673,10 +682,11 @@
       "sheets": [
         "components-misc.css"
       ],
-      "rules": 7,
+      "rules": 8,
       "elements": [
         "c-avatar__img",
-        "c-avatar__status"
+        "c-avatar__status",
+        "c-avatar__status--away"
       ],
       "variants": [
         "c-avatar--accent",
@@ -706,6 +716,7 @@
         "--color-primary-text",
         "--color-success",
         "--color-surface-1",
+        "--color-warning",
         "--density",
         "--font-mono",
         "--ring-3",
@@ -789,7 +800,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -1065,7 +1078,9 @@
       ],
       "vars": [],
       "inputs": [
-        "--bv-cell"
+        "--bv-cell",
+        "--bv-cols",
+        "--bv-rows"
       ],
       "renderedIn": {
         "guide": true,
@@ -1187,7 +1202,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -1276,7 +1293,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [],
@@ -1745,7 +1764,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -1809,7 +1830,9 @@
         "skeleton",
         "note",
         "limit",
-        "sort"
+        "sort",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -1907,7 +1930,7 @@
         "components-misc.css",
         "utilities.css"
       ],
-      "rules": 61,
+      "rules": 62,
       "elements": [
         "c-chart__axis",
         "c-chart__axis--centered",
@@ -1983,7 +2006,10 @@
         "note",
         "bucket-count",
         "limit-values",
-        "title"
+        "title",
+        "cache-key",
+        "dir",
+        "src"
       ],
       "booleanAttributes": [
         "brush",
@@ -2088,7 +2114,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -2408,7 +2436,9 @@
         "refresh",
         "timeout",
         "skeleton",
-        "persist"
+        "persist",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -2574,7 +2604,9 @@
         "virtual",
         "disabled",
         "required",
-        "name"
+        "name",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [
         "disabled",
@@ -2711,7 +2743,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -2843,7 +2877,7 @@
       "sheets": [
         "components-landing.css"
       ],
-      "rules": 14,
+      "rules": 15,
       "elements": [
         "c-compare__empty",
         "c-compare__error",
@@ -2869,7 +2903,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -2996,7 +3032,10 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "empty",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -3067,7 +3106,7 @@
         "components-misc.css",
         "utilities.css"
       ],
-      "rules": 7,
+      "rules": 8,
       "elements": [],
       "variants": [],
       "states": [
@@ -3086,6 +3125,7 @@
         "--border-width-thick",
         "--color-border",
         "--color-surface-1",
+        "--color-text",
         "--density",
         "--radius-md",
         "--shadow-md",
@@ -3179,7 +3219,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -3643,7 +3685,8 @@
         "time",
         "min",
         "max",
-        "locale"
+        "locale",
+        "required"
       ],
       "booleanAttributes": [
         "disabled",
@@ -3754,7 +3797,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -3910,11 +3955,12 @@
       "sheets": [
         "components-docs.css"
       ],
-      "rules": 20,
+      "rules": 22,
       "elements": [
         "c-diff__line",
         "c-diff__line--add",
         "c-diff__line--del",
+        "c-diff__num",
         "c-diff__sign"
       ],
       "variants": [],
@@ -3943,6 +3989,7 @@
         "--color-success",
         "--color-success-text",
         "--color-text-subtle",
+        "--density",
         "--font-mono",
         "--radius-md"
       ],
@@ -4144,7 +4191,10 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "empty",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -4296,7 +4346,9 @@
         "skeleton",
         "brownout",
         "brownout-level",
-        "note"
+        "note",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -4311,6 +4363,7 @@
       ],
       "tokens": [
         "--chart-1",
+        "--color-surface-1",
         "--color-text-subtle",
         "--density",
         "--dur-fast",
@@ -4330,8 +4383,7 @@
         "--donut-stroke-width"
       ],
       "inputs": [
-        "--c",
-        "--color-surface-0"
+        "--c"
       ],
       "renderedIn": {
         "guide": true,
@@ -4399,8 +4451,10 @@
         "components-data-maps.css",
         "components-shell.css"
       ],
-      "rules": 6,
-      "elements": [],
+      "rules": 12,
+      "elements": [
+        "c-drag-handle__grip"
+      ],
       "variants": [
         "c-drag-handle--dots"
       ],
@@ -4915,7 +4969,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -5362,7 +5418,9 @@
         "timeout",
         "skeleton",
         "count",
-        "clearable"
+        "clearable",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -5544,7 +5602,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -5747,7 +5807,9 @@
         "brownout-level",
         "no-data-message",
         "show-header",
-        "description"
+        "description",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -5819,7 +5881,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [],
@@ -5956,7 +6020,10 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "dir",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -6025,7 +6092,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -6066,7 +6135,7 @@
         "components-misc.css",
         "utilities.css"
       ],
-      "rules": 10,
+      "rules": 11,
       "elements": [
         "c-hover-card__body",
         "c-hover-card__content",
@@ -6376,7 +6445,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -6435,7 +6506,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -6555,7 +6628,9 @@
         "thresholds",
         "threshold",
         "sparkline",
-        "polarity"
+        "polarity",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -6630,7 +6705,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -6771,7 +6848,9 @@
         "allow-rename",
         "allow-remove",
         "allow-duplicate",
-        "allow-zoom"
+        "allow-zoom",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -6841,7 +6920,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -6970,7 +7051,9 @@
         "continuous",
         "ends",
         "caption",
-        "graduated"
+        "graduated",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [
         "graduated",
@@ -7359,7 +7442,7 @@
         "components-misc.css",
         "utilities.css"
       ],
-      "rules": 13,
+      "rules": 14,
       "elements": [
         "c-map-popup__body",
         "c-map-popup__cluster",
@@ -7394,6 +7477,7 @@
         "--border-width-thick",
         "--color-border",
         "--color-surface-1",
+        "--color-text",
         "--color-text-muted",
         "--density",
         "--radius-md",
@@ -7551,7 +7635,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -7626,7 +7712,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -7709,7 +7797,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -7777,7 +7867,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -7836,7 +7928,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -8036,8 +8130,9 @@
         "components-misc.css",
         "utilities.css"
       ],
-      "rules": 10,
+      "rules": 11,
       "elements": [
+        "c-pagination__ellipsis",
         "c-pagination__empty",
         "c-pagination__error",
         "c-pagination__link",
@@ -8062,7 +8157,9 @@
         "refresh",
         "timeout",
         "skeleton",
-        "persist"
+        "persist",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -8320,7 +8417,9 @@
         "timeout",
         "skeleton",
         "filter",
-        "aggregate"
+        "aggregate",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [],
@@ -8388,7 +8487,7 @@
         "components-misc.css",
         "utilities.css"
       ],
-      "rules": 9,
+      "rules": 10,
       "elements": [
         "c-popover__body",
         "c-popover__content",
@@ -8400,7 +8499,8 @@
       ],
       "attributes": [
         "title",
-        "content"
+        "content",
+        "anchor"
       ],
       "booleanAttributes": [],
       "slots": [],
@@ -8518,6 +8618,7 @@
         "--type-sm",
         "--type-xs",
         "--weight-bold",
+        "--weight-regular",
         "--weight-semibold"
       ],
       "vars": [],
@@ -8568,13 +8669,14 @@
         "components-misc.css",
         "utilities.css"
       ],
-      "rules": 7,
+      "rules": 11,
       "elements": [
         "c-progress__bar",
         "c-progress__pause"
       ],
       "variants": [
         "c-progress--accent",
+        "c-progress--indeterminate",
         "c-progress--paused"
       ],
       "states": [],
@@ -8601,7 +8703,9 @@
         "--color-primary",
         "--color-track",
         "--dur-slow",
+        "--dur-sweep",
         "--ease-out-expo",
+        "--ease-standard",
         "--radius-pill"
       ],
       "vars": [],
@@ -8946,7 +9050,10 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "dir",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -9165,7 +9272,9 @@
         "skeleton",
         "format",
         "locale",
-        "unit"
+        "unit",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -9314,7 +9423,7 @@
       "sheets": [
         "components-misc.css"
       ],
-      "rules": 5,
+      "rules": 6,
       "elements": [
         "c-resizable__pane"
       ],
@@ -9322,7 +9431,9 @@
         "c-resizable--horizontal",
         "c-resizable--vertical"
       ],
-      "states": [],
+      "states": [
+        "::after"
+      ],
       "attributes": [
         "direction",
         "value"
@@ -9355,7 +9466,7 @@
         "components-misc.css",
         "components-shell.css"
       ],
-      "rules": 11,
+      "rules": 13,
       "elements": [],
       "variants": [
         "c-resize-handle--dragging"
@@ -9576,23 +9687,29 @@
       "sheets": [
         "components-data-maps.css"
       ],
-      "rules": 7,
+      "rules": 10,
       "elements": [
         "c-scale-bar__empty",
         "c-scale-bar__error",
         "c-scale-bar__label",
         "c-scale-bar__line",
         "c-scale-bar__loading",
-        "c-scale-bar__tick"
+        "c-scale-bar__tick",
+        "c-scale-bar__units"
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        ":focus-visible",
+        ":hover"
+      ],
       "attributes": [
         "label",
         "value",
         "distance",
         "resolution",
         "latitude",
+        "zoom",
+        "units",
         "empty",
         "loading",
         "error",
@@ -9601,7 +9718,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -9611,10 +9730,16 @@
         "scale-bar"
       ],
       "tokens": [
+        "--color-border",
+        "--color-border-strong",
+        "--color-focus-ring",
+        "--color-text",
         "--color-text-muted",
         "--density",
+        "--focus-width",
         "--font-mono",
         "--radius-pill",
+        "--radius-sm",
         "--space-2xs",
         "--type-micro"
       ],
@@ -10189,7 +10314,8 @@
       ],
       "attributes": [
         "title",
-        "open"
+        "open",
+        "keybind"
       ],
       "booleanAttributes": [
         "open"
@@ -10328,7 +10454,9 @@
         "refresh",
         "timeout",
         "skeleton",
-        "heading"
+        "heading",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -10430,17 +10558,20 @@
         "components-data-maps.css",
         "components-misc.css"
       ],
-      "rules": 10,
+      "rules": 16,
       "elements": [
         "c-sidebar__link",
         "c-sidebar__nav",
-        "c-sidebar__title"
+        "c-sidebar__title",
+        "c-sidebar__toggle"
       ],
       "variants": [
         "c-sidebar--collapsed"
       ],
       "states": [
-        ":hover"
+        ":focus-visible",
+        ":hover",
+        "[data-collapsed]"
       ],
       "attributes": [
         "title",
@@ -10457,11 +10588,13 @@
         "sidebar"
       ],
       "tokens": [
+        "--color-focus-ring",
         "--color-surface-2",
         "--color-text",
         "--color-text-muted",
         "--color-text-strong",
         "--density",
+        "--focus-width",
         "--font-display",
         "--radius-sm",
         "--space-lg",
@@ -10649,7 +10782,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -10712,7 +10847,14 @@
         "empty",
         "loading",
         "error",
-        "retry"
+        "retry",
+        "cache-key",
+        "lazy",
+        "no-cache",
+        "refresh",
+        "skeleton",
+        "src",
+        "timeout"
       ],
       "booleanAttributes": [],
       "slots": [],
@@ -10982,7 +11124,10 @@
         "refresh",
         "timeout",
         "skeleton",
-        "normalize"
+        "normalize",
+        "cache-key",
+        "max",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -11036,7 +11181,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -11077,12 +11224,17 @@
       "sheets": [
         "components-misc.css"
       ],
-      "rules": 5,
+      "rules": 10,
       "elements": [
         "c-status-light__label"
       ],
       "variants": [
-        "c-status-light--success"
+        "c-status-light--danger",
+        "c-status-light--error",
+        "c-status-light--info",
+        "c-status-light--neutral",
+        "c-status-light--success",
+        "c-status-light--warning"
       ],
       "states": [
         "::before"
@@ -11095,9 +11247,12 @@
       "slots": [],
       "parts": [],
       "tokens": [
+        "--color-danger",
+        "--color-info",
         "--color-success",
         "--color-text-muted",
         "--color-text-subtle",
+        "--color-warning",
         "--density",
         "--space-2xs",
         "--type-sm",
@@ -11186,7 +11341,9 @@
         "refresh",
         "timeout",
         "skeleton",
-        "heading"
+        "heading",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -11228,13 +11385,14 @@
         "components-data-charts.css",
         "utilities.css"
       ],
-      "rules": 8,
+      "rules": 9,
       "elements": [
         "c-streaming-chart__empty",
         "c-streaming-chart__error",
         "c-streaming-chart__line",
         "c-streaming-chart__live-dot",
-        "c-streaming-chart__loading"
+        "c-streaming-chart__loading",
+        "c-streaming-chart__pause"
       ],
       "variants": [],
       "states": [],
@@ -11254,7 +11412,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [
         "pause"
@@ -11277,6 +11437,7 @@
         "--ease-out-expo",
         "--ease-standard",
         "--radius-md",
+        "--space-2xs",
         "--space-md"
       ],
       "vars": [],
@@ -11406,7 +11567,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -11555,7 +11718,7 @@
         "components-misc.css",
         "utilities.css"
       ],
-      "rules": 54,
+      "rules": 53,
       "elements": [
         "c-table__actions",
         "c-table__filter-input",
@@ -11600,7 +11763,13 @@
         "error",
         "retry",
         "skeleton",
-        "persist"
+        "persist",
+        "cache-key",
+        "lazy",
+        "no-cache",
+        "refresh",
+        "src",
+        "timeout"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -11739,7 +11908,9 @@
         "skeleton",
         "persist",
         "orientation",
-        "closable"
+        "closable",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [
         "closable",
@@ -11910,6 +12081,7 @@
         "--dur-fast",
         "--ease-standard",
         "--radius-md",
+        "--radius-sm",
         "--space-2xs",
         "--type-sm",
         "--type-xs"
@@ -12130,7 +12302,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [],
@@ -12288,6 +12462,7 @@
         "values",
         "points",
         "series",
+        "series-style",
         "title",
         "brownout",
         "brownout-level",
@@ -12300,8 +12475,9 @@
         "refresh",
         "timeout",
         "skeleton",
-        "annotations",
-        "note"
+        "note",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [],
@@ -12316,6 +12492,7 @@
         "--chart-dash-7",
         "--chart-dash-8",
         "--color-primary",
+        "--color-surface-1",
         "--color-text-subtle",
         "--density",
         "--radius-xs",
@@ -12428,7 +12605,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -12570,7 +12749,10 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "empty",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -12615,9 +12797,10 @@
         "components-misc.css",
         "utilities.css"
       ],
-      "rules": 15,
+      "rules": 17,
       "elements": [
         "c-toolbar__btn",
+        "c-toolbar__btn--text",
         "c-toolbar__overflow",
         "c-toolbar__overflow-btn",
         "c-toolbar__overflow-menu"
@@ -12807,7 +12990,9 @@
         "timeout",
         "skeleton",
         "persist",
-        "selectable"
+        "selectable",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -13028,7 +13213,9 @@
         "lazy",
         "refresh",
         "timeout",
-        "skeleton"
+        "skeleton",
+        "cache-key",
+        "no-cache"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -13456,6 +13643,7 @@
       "c-recipe",
       "c-resizable",
       "c-saved-view",
+      "c-scale-bar",
       "c-search-trigger",
       "c-segmented",
       "c-sheet",
@@ -13497,6 +13685,7 @@
       "c-range-scale",
       "c-recipe",
       "c-resize-handle",
+      "c-scale-bar",
       "c-search-trigger",
       "c-select",
       "c-switch",
@@ -13594,6 +13783,7 @@
       "c-pill",
       "c-pull-to-refresh",
       "c-select",
+      "c-status-light",
       "c-textarea",
       "c-threshold"
     ],
@@ -13677,9 +13867,11 @@
       "c-map-slot",
       "c-radio",
       "c-range",
+      "c-scale-bar",
       "c-scheme-toggle",
       "c-segmented",
       "c-select",
+      "c-sidebar",
       "c-spatial-filter",
       "c-switch",
       "c-tabs",
@@ -13689,7 +13881,8 @@
     "--color-info": [
       "c-alert",
       "c-banner",
-      "c-callout"
+      "c-callout",
+      "c-status-light"
     ],
     "--color-info-soft": [
       "c-alert",
@@ -13958,6 +14151,7 @@
       "c-divider",
       "c-do-dont",
       "c-docs-shell",
+      "c-donut",
       "c-drawer",
       "c-drop-zone",
       "c-dropdown",
@@ -14018,6 +14212,7 @@
       "c-tabs",
       "c-testimonial",
       "c-textarea",
+      "c-time-series",
       "c-time-slider",
       "c-timeline",
       "c-toast",
@@ -14124,6 +14319,7 @@
       "c-command",
       "c-compare",
       "c-comparison",
+      "c-context-menu",
       "c-coordinate",
       "c-dialog",
       "c-dot",
@@ -14145,6 +14341,7 @@
       "c-layer-panel",
       "c-layer-switch",
       "c-live-badge",
+      "c-map-popup",
       "c-map-slot",
       "c-measure",
       "c-menu",
@@ -14154,6 +14351,7 @@
       "c-provenance",
       "c-pull-to-refresh",
       "c-reserved",
+      "c-scale-bar",
       "c-scheme-toggle",
       "c-select",
       "c-shortcut-list",
@@ -14462,6 +14660,7 @@
     "--color-warning": [
       "c-activity-feed",
       "c-alert",
+      "c-avatar",
       "c-banner",
       "c-callout",
       "c-dot",
@@ -14469,6 +14668,7 @@
       "c-live-badge",
       "c-pill",
       "c-rating",
+      "c-status-light",
       "c-threshold"
     ],
     "--color-warning-soft": [
@@ -14554,6 +14754,7 @@
       "c-date-range",
       "c-delta",
       "c-dialog",
+      "c-diff",
       "c-disclosure",
       "c-divider",
       "c-do-dont",
@@ -14789,6 +14990,7 @@
       "c-spinner"
     ],
     "--dur-sweep": [
+      "c-progress",
       "c-skeleton"
     ],
     "--ease-in-out": [
@@ -14843,6 +15045,7 @@
       "c-panel",
       "c-pill",
       "c-pressable",
+      "c-progress",
       "c-pull-to-refresh",
       "c-radio",
       "c-range",
@@ -14872,8 +15075,10 @@
       "c-filter-bar",
       "c-map-slot",
       "c-radio",
+      "c-scale-bar",
       "c-scheme-toggle",
       "c-segmented",
+      "c-sidebar",
       "c-switch"
     ],
     "--font-display": [
@@ -15202,12 +15407,14 @@
       "c-resizable",
       "c-resize-handle",
       "c-saved-view",
+      "c-scale-bar",
       "c-sidebar",
       "c-skip-link",
       "c-spatial-filter",
       "c-stacked-bar",
       "c-swatch",
       "c-table",
+      "c-tags-input",
       "c-toolbar",
       "c-tooltip",
       "c-tree"
@@ -15395,6 +15602,7 @@
       "c-split-button",
       "c-status-light",
       "c-steps",
+      "c-streaming-chart",
       "c-style-panel",
       "c-style-switcher",
       "c-survey",
@@ -16087,7 +16295,8 @@
       "c-toc"
     ],
     "--weight-regular": [
-      "c-anchor"
+      "c-anchor",
+      "c-price"
     ],
     "--weight-semibold": [
       "c-activity-feed",

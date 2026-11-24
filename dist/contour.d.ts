@@ -24,7 +24,7 @@ export interface ContourBtnElement extends ContourElement{disabled?:boolean;}
 export interface ContourCalendarElement extends ContourElement{month?:S;year?:S;range?:boolean;start?:S;end?:S;}
 export interface ContourCarouselElement extends ContourElement{autoplay?:S;paused?:boolean;}
 export interface ContourCatchmentElement extends ContourDataElement{label?:S;area?:S;center?:S;}
-export interface ContourCategoryElement extends ContourDataElement{items?:S;search?:S;note?:S;limit?:S;sort?:S;}
+export interface ContourCategoryElement extends ContourDataElement{items?:S;note?:S;limit?:S;sort?:S;}
 export interface ContourChangelogElement extends ContourElement{src?:S;}
 export interface ContourChartElement extends ContourDataElement{axis?:S;color?:S;label?:S;legend?:S;zoomable?:boolean;brush?:boolean;note?:S;"bucket-count"?:S;"limit-values"?:S;}
 export interface ContourChartGridElement extends ContourElement{src?:S;}
@@ -134,7 +134,7 @@ export interface ContourTestimonialFullElement extends ContourElement{role?:S;}
 export interface ContourTextareaElement extends ContourFormElement{error?:S;help?:S;label?:S;}
 export interface ContourThresholdElement extends ContourDataElement{label?:S;norm?:S;state?:S;value?:S;}
 export interface ContourTimePickerElement extends ContourFormElement{label?:S;error?:S;help?:S;}
-export interface ContourTimeSeriesElement extends ContourDataElement{values?:S;points?:S;annotations?:S;note?:S;}
+export interface ContourTimeSeriesElement extends ContourDataElement{values?:S;points?:S;note?:S;}
 export interface ContourTimeSliderElement extends ContourElement{distance?:S;resolution?:S;latitude?:S;src?:S;loop?:boolean;speed?:S;speeds?:S;showLoop?:boolean;loopLabel?:S;currentTime?:S;timeFormat?:S;isPlaying?:boolean;playLabel?:S;pauseLabel?:S;timeLabel?:S;speedLabel?:S;}
 export interface ContourTimelineElement extends ContourDataElement{items?:S;}
 export interface ContourToastElement extends ContourElement{duration?:number;}

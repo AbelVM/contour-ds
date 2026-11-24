@@ -1749,7 +1749,10 @@ class ContourAvatarGroup extends ContourBase {
             const av = document.createElement("span");
             av.className = "c-avatar";
             const name = typeof it === "string" ? it : (it.name || it.label || "");
-            av.textContent = name.slice(0, 2).toUpperCase();
+            // Match ContourAvatar: initials = first letter of each word, so
+            // "David Ross" renders "DR" here and "DR" on a standalone avatar
+            // (not "DA" from name.slice(0,2)).
+            av.textContent = name.split(" ").map((w) => w[0]).join("").toUpperCase().slice(0, 2);
             if (typeof it === "object" && it.color) {
               const safe = safeColor(it.color);
               if (safe) { av.style.background = safe; av.dataset.color = safe; }
@@ -1759,7 +1762,9 @@ class ContourAvatarGroup extends ContourBase {
           if (parsed.length > max) {
             const overflow = document.createElement("span");
             overflow.className = "c-avatar c-avatar-group__overflow";
-            overflow.textContent = "+" + (parsed.length - max);
+            const overCount = parsed.length - max;
+            overflow.textContent = "+" + overCount;
+            overflow.setAttribute("aria-label", "+" + overCount + " more");
             this.appendChild(overflow);
           }
         } catch (e) { warnBadJson(this, "attribute", e); }
@@ -2385,6 +2390,21 @@ class ContourDatePicker extends ContourBase {
         configure(end, this.getAttribute("range-end"), "End date");
         if (end.parentNode !== this) this.appendChild(end);
       } else if (end) end.remove();
+      // R24-52: clamp value(s) to [min, max] so the picker never holds an
+      // out-of-range date the native input (and calendar) would otherwise accept.
+      const dpMin = this.getAttribute("min");
+      const dpMax = this.getAttribute("max");
+      const clampDp = (control) => {
+        if (!dpMin && !dpMax) return;
+        const v = control.value;
+        if (!v) return;
+        let next = v;
+        if (dpMin && next < dpMin) next = dpMin;
+        if (dpMax && next > dpMax) next = dpMax;
+        if (next !== v && document.activeElement !== control) control.value = next;
+      };
+      clampDp(input);
+      if (end) clampDp(end);
       if (this.hasAttribute("disabled")) this.classList.add("is-disabled"); else this.classList.remove("is-disabled");
       const err = this.getAttribute("error");
       const help = this.getAttribute("help");
@@ -2465,6 +2485,8 @@ class ContourDatePicker extends ContourBase {
       const selected = input ? input.value : "";
       const inMonth = selected && selected.slice(0, 7) === `${y}-${String(m + 1).padStart(2, "0")}`;
       const stopDay = inMonth ? parseInt(selected.slice(8, 10), 10) || 1 : 1;
+      const dpMin = this.getAttribute("min");
+      const dpMax = this.getAttribute("max");
       for (let d = 1; d <= daysInMonth; d++) {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -2477,6 +2499,15 @@ class ContourDatePicker extends ContourBase {
         btn.setAttribute("aria-label", new Date(y, m, d).toLocaleDateString(this.getAttribute("locale") || undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" }));
         const iso = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
         if (selected && selected.startsWith(iso)) { btn.classList.add("is-selected"); btn.setAttribute("aria-selected", "true"); }
+        // R24-52: days outside [min, max] are disabled and never commit.
+        const outOfRange = (dpMin && iso < dpMin) || (dpMax && iso > dpMax);
+        btn.disabled = outOfRange;
+        if (outOfRange) btn.setAttribute("aria-disabled", "true");
+        btn.setAttribute("tabindex", outOfRange ? "-1" : (d === stopDay ? "0" : "-1"));
+        if (outOfRange) {
+          push(btn);
+          continue;
+        }
         btn.addEventListener("click", () => {
           if (input) { input.value = iso; input.dispatchEvent(new Event("change", { bubbles: true })); }
           cal.setAttribute("hidden", "");
@@ -2687,10 +2718,6 @@ class ContourTimePicker extends ContourBase {
         msg.classList.toggle("c-time-picker__message--error", !!err);
       } else if (msg) { msg.remove(); }
       if (err) this.classList.add("is-error"); else this.classList.remove("is-error");
-      // Calendar affordance (R14-22): a toggle + month grid alongside the native input.
-      const toggle = this.ensure(".c-date-picker__calendar-toggle", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-date-picker__calendar-toggle"; el.type = "button"; el.textContent = "📅"; el.setAttribute("aria-label", "Open calendar"); el.setAttribute("aria-expanded", "false"); return el; });
-      let cal = this.querySelector(".c-date-picker__calendar");
-      if (!cal) { cal = document.createElement("div"); cal.className = "c-date-picker__calendar"; cal.setAttribute("hidden", ""); cal.setAttribute("role", "dialog"); cal.setAttribute("aria-label", "Calendar"); this.appendChild(cal); }
       if (this._internals) this._syncFormValue();
     }
     enhance() {
@@ -2781,10 +2808,6 @@ class ContourColorPicker extends ContourBase {
         msg.classList.toggle("c-color-picker__message--error", !!err);
       } else if (msg) { msg.remove(); }
       if (err) this.classList.add("is-error"); else this.classList.remove("is-error");
-      // Calendar affordance (R14-22): a toggle + month grid alongside the native input.
-      const toggle = this.ensure(".c-date-picker__calendar-toggle", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-date-picker__calendar-toggle"; el.type = "button"; el.textContent = "📅"; el.setAttribute("aria-label", "Open calendar"); el.setAttribute("aria-expanded", "false"); return el; });
-      let cal = this.querySelector(".c-date-picker__calendar");
-      if (!cal) { cal = document.createElement("div"); cal.className = "c-date-picker__calendar"; cal.setAttribute("hidden", ""); cal.setAttribute("role", "dialog"); cal.setAttribute("aria-label", "Calendar"); this.appendChild(cal); }
       if (this._internals) this._syncFormValue();
     }
     enhance() {

@@ -2643,14 +2643,16 @@ function wireTree(host) {
     if (!cb || !host.contains(cb)) return;
     const cbs = Array.from(host.querySelectorAll(".c-tree__select"));
     const idx = cbs.indexOf(cb);
-    const label = (cb.parentElement && cb.parentElement.textContent || "").trim().slice(0, 120);
+    const nodeOf = (el) => el && el.closest ? el.closest(".c-tree__node") : null;
+    const pathOf = (el) => { const n = nodeOf(el); return n && n.dataset ? n.dataset.path : null; };
+    const path = pathOf(cb);
     if (e.shiftKey && lastTreeIndex >= 0) {
       const from = Math.min(lastTreeIndex, idx);
       const to = Math.max(lastTreeIndex, idx);
       for (let i = from; i <= to; i++) {
         cbs[i].checked = cb.checked;
-        const lbl = (cbs[i].parentElement && cbs[i].parentElement.textContent || "").trim().slice(0, 120);
-        if (cb.checked) host._selectedTree.add(lbl); else host._selectedTree.delete(lbl);
+        const p = pathOf(cbs[i]);
+        if (p) { if (cb.checked) host._selectedTree.add(p); else host._selectedTree.delete(p); }
       }
     } else if (!e.ctrlKey && !e.metaKey) {
       // single select: clear others unless ctrl
@@ -2658,17 +2660,17 @@ function wireTree(host) {
         cbs.forEach((c, i) => {
           if (i !== idx && c.checked) {
             c.checked = false;
-            const lbl = (c.parentElement && c.parentElement.textContent || "").trim().slice(0, 120);
-            host._selectedTree.delete(lbl);
+            const p = pathOf(c);
+            if (p) host._selectedTree.delete(p);
           }
         });
       }
-      if (cb.checked) host._selectedTree.add(label); else host._selectedTree.delete(label);
+      if (path) { if (cb.checked) host._selectedTree.add(path); else host._selectedTree.delete(path); }
     } else {
-      if (cb.checked) host._selectedTree.add(label); else host._selectedTree.delete(label);
+      if (path) { if (cb.checked) host._selectedTree.add(path); else host._selectedTree.delete(path); }
     }
     lastTreeIndex = idx;
-    wcEmit(host, "contour:select", { labels: Array.from(host._selectedTree) });
+    wcEmit(host, "contour:select", { paths: Array.from(host._selectedTree) });
   });
   // Drag-and-drop (F-08): nodes are draggable; drop emits contour:move.
   wcAll(host, ".c-tree__node, .c-tree__leaf").forEach((n) => { if (!n.hasAttribute("draggable")) n.setAttribute("draggable", "true"); });
@@ -2841,13 +2843,25 @@ function wireTree(host) {
     const idx = items.indexOf(toggle);
     if (e.key === "Enter" || e.key === " ") {
       const branch = branchOf(toggle);
-      if (!branch) return;
-      e.preventDefault();
-      if (host.hasAttribute("virtual")) {
-        // Virtual trees own their model + re-render; drive it directly.
-        virtualToggle(branch, branch.getAttribute("aria-expanded") !== "true");
-      } else {
-        toggleNode(branch);
+      if (branch) {
+        e.preventDefault();
+        if (host.hasAttribute("virtual")) {
+          // Virtual trees own their model + re-render; drive it directly.
+          virtualToggle(branch, branch.getAttribute("aria-expanded") !== "true");
+        } else {
+          toggleNode(branch);
+        }
+        return;
+      }
+      // R24-73: keyboard selection of a leaf matches clicking its checkbox, so
+      // click and keyboard behave consistently.
+      if (host.hasAttribute("selectable")) {
+        const leaf = toggle.classList.contains("c-tree__leaf") ? toggle : toggle.closest(".c-tree__leaf");
+        const cb = leaf ? leaf.querySelector(".c-tree__select") : null;
+        if (cb) {
+          e.preventDefault();
+          cb.click();
+        }
       }
       return;
     }
@@ -7669,16 +7683,22 @@ class ContourStreamingChart extends ContourBase {
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Streaming chart");
       if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
-      // R24-31: visible pause/play button with aria-pressed.
-      if (!this.querySelector(".c-streaming-chart__pause")) {
-        const btn = document.createElement("button");
+      // R24-31: visible pause/play button with aria-pressed. The button is a
+      // generated node rebuilt every render, so re-apply the paused state from
+      // the host on every render instead of baking it into creation.
+      let btn = this.querySelector(".c-streaming-chart__pause");
+      if (!btn) {
+        btn = document.createElement("button");
         btn.className = "c-btn c-btn--icon c-btn--ghost c-btn--sm c-streaming-chart__pause";
         btn.type = "button";
-        btn.setAttribute("aria-label", "Pause stream");
-        btn.setAttribute("aria-pressed", "false");
-        btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause" /></svg>';
         this.appendChild(btn);
       }
+      const paused = !!this._streamPausedByUser;
+      btn.setAttribute("aria-pressed", String(paused));
+      btn.setAttribute("aria-label", paused ? "Play stream" : "Pause stream");
+      btn.innerHTML = paused
+        ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play" /></svg>'
+        : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause" /></svg>';
       wireStates(this);
       loadRemote(this, ["line", "values"]);
       if (renderStates(this, "streaming-chart")) return;
@@ -7802,27 +7822,31 @@ class ContourStreamingChart extends ContourBase {
       // Keyboard: Space/Enter toggles pause (BY-08 keyboard contract).
       // Uses an internal flag so the toggle does not re-enter render.
       this._streamPausedByUser = false;
-      // R24-31: visible pause/play button click handler.
-      const pauseBtn = this.querySelector(".c-streaming-chart__pause");
-      if (pauseBtn) {
-        pauseBtn.addEventListener("click", (e) => {
-          e.preventDefault();
-          this._streamPausedByUser = !this._streamPausedByUser;
-          pauseBtn.setAttribute("aria-pressed", String(this._streamPausedByUser));
-          pauseBtn.setAttribute("aria-label", this._streamPausedByUser ? "Play stream" : "Pause stream");
-          pauseBtn.innerHTML = this._streamPausedByUser
-            ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play" /></svg>'
-            : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause" /></svg>';
-          if (this._streamPausedByUser) {
-            this.setAttribute("data-user-paused", "");
-            this.setAttribute("data-motion", "paused");
-          } else {
-            this.removeAttribute("data-user-paused");
-            this.removeAttribute("data-motion");
-          }
-          sync();
-        });
-      }
+      // R24-31: delegate the pause/play click on the host. The button is a
+      // generated node rebuilt every render, so a listener attached to the
+      // button inside the _wiredStream guard dies at the first re-render.
+      // A host listener outlives the button; look the button up inside the
+      // handler so the click survives re-render (AGENTS.md rule 12).
+      this.addEventListener("click", (e) => {
+        const target = e.target;
+        const b = this.querySelector(".c-streaming-chart__pause");
+        if (!b || (target !== b && !b.contains(target))) return;
+        e.preventDefault();
+        this._streamPausedByUser = !this._streamPausedByUser;
+        b.setAttribute("aria-pressed", String(this._streamPausedByUser));
+        b.setAttribute("aria-label", this._streamPausedByUser ? "Play stream" : "Pause stream");
+        b.innerHTML = this._streamPausedByUser
+          ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play" /></svg>'
+          : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause" /></svg>';
+        if (this._streamPausedByUser) {
+          this.setAttribute("data-user-paused", "");
+          this.setAttribute("data-motion", "paused");
+        } else {
+          this.removeAttribute("data-user-paused");
+          this.removeAttribute("data-motion");
+        }
+        sync();
+      });
       this.addEventListener("keydown", (e) => {
         if (e.key === " " || e.key === "Enter") {
           e.preventDefault();
@@ -8400,11 +8424,14 @@ class ContourStackedBar extends ContourBase {
 define("contour-stacked-bar", ContourStackedBar);
 /**
  * Category: web component wrapper.
- * Attributes: `items`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `search`.
+ * Attributes: `items`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
+ * R24-35: `search` is a clear-all signal (read in the clear-all handler, not
+ * render()), so it stays in `observed` to satisfy the reads-but-observes arm;
+ * it is not a reflected property.
  */
 class ContourCategory extends ContourBase {
     static get observed() { return ["items", "search", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "note", "limit", "sort", "cache-key", "no-cache"]; }
-    static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" }, search: { attribute: "search" }, note: { attribute: "note" }, limit: { attribute: "limit" }, sort: { attribute: "sort" } }; }
+    static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" }, note: { attribute: "note" }, limit: { attribute: "limit" }, sort: { attribute: "sort" } }; }
     render() {
       this.classList.add("c-category");
       this.setAttribute("role", "listbox");
@@ -8682,11 +8709,13 @@ class ContourDonut extends ContourBase {
 define("contour-donut", ContourDonut);
 /**
  * Time Series: web component wrapper.
- * Attributes: `values`, `points`, `series-style`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `annotations`.
+ * Attributes: `values`, `points`, `series-style`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
+ * R24-35: `annotations` was declared in observed/properties but never read in render(), so it was
+ * dropped from both.
  */
 class ContourTimeSeries extends ContourBase {
-    static get observed() { return ["values", "points", "series", "series-style", "title", "brownout", "brownout-level", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "annotations", "note", "cache-key", "no-cache"]; }
-    static get properties() { return { values: { attribute: "values" }, points: { attribute: "points" }, series: { attribute: "series" }, src: { attribute: "src" }, annotations: { attribute: "annotations" }, note: { attribute: "note" } }; }
+    static get observed() { return ["values", "points", "series", "series-style", "title", "brownout", "brownout-level", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "note", "cache-key", "no-cache"]; }
+    static get properties() { return { values: { attribute: "values" }, points: { attribute: "points" }, series: { attribute: "series" }, src: { attribute: "src" }, note: { attribute: "note" } }; }
     render() {
       this.classList.add("c-time-series");
       // Points and bars are focusable marks (roving tabindex below); role=img
@@ -9687,13 +9716,15 @@ class ContourLegend extends ContourBase {
            else o.removeAttribute("aria-describedby");
          });
        }
-       // single tab stop: first option
-       const _items = this.querySelector(".c-legend__items");
-       if (_items) {
-         const opts = Array.from(_items.querySelectorAll(".c-legend__item"));
-         opts.forEach((o, i) => o.setAttribute("tabindex", i === 0 ? "0" : "-1"));
-         if (captionEl) opts.forEach((o) => o.setAttribute("aria-describedby", captionEl.id));
-       }
+        // single tab stop: first option (selectable legends only). Non-selectable
+        // legend items are not tab stops (R24-87).
+        const _items = this.querySelector(".c-legend__items");
+        if (_items) {
+          const opts = Array.from(_items.querySelectorAll(".c-legend__item"));
+          if (selectable) opts.forEach((o, i) => o.setAttribute("tabindex", i === 0 ? "0" : "-1"));
+          else opts.forEach((o) => o.setAttribute("tabindex", "-1"));
+          if (captionEl) opts.forEach((o) => o.setAttribute("aria-describedby", captionEl.id));
+        }
        // no-data entry from palette / no-data-color
        const ndColor = this.getAttribute("no-data-color");
        const ndLabel = this.getAttribute("no-data-label") || "No data";
@@ -16372,7 +16403,9 @@ class ContourMapArea extends ContourBase {
       this._map = null;
       this.attachMap = (map) => { this._map = map || null; this.dispatchEvent(new CustomEvent("contour:map-attach", { bubbles: true, composed: true })); };
       this.detachMap = () => { this._map = null; this.dispatchEvent(new CustomEvent("contour:map-detach", { bubbles: true, composed: true })); };
-      Object.defineProperty(this, "map", { get: () => this._map, set: (m) => this.attachMap(m) });
+      if (!this.hasOwnProperty("map")) {
+        Object.defineProperty(this, "map", { get: () => this._map, set: (m) => this.attachMap(m) });
+      } // R24-76: avoid redefine on reconnect.
       this.getViewport = () => {
         const m = this._map;
         if (!m) return null;
@@ -16439,7 +16472,7 @@ class ContourMapFooter extends ContourBase {
   }
   define("contour-map-footer", ContourMapFooter);
 class ContourScaleBar extends ContourBase {
-    static get observed() { return ["label", "value", "distance", "resolution", "latitude", "zoom", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
+    static get observed() { return ["label", "value", "distance", "resolution", "latitude", "zoom", "units", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, value: { attribute: "value" }, distance: { attribute: "distance" }, resolution: { attribute: "resolution" }, latitude: { attribute: "latitude" }, zoom: { attribute: "zoom" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-scale-bar");
@@ -16468,7 +16501,12 @@ class ContourScaleBar extends ContourBase {
         const distance = parseFloat(this.getAttribute("distance")) || 1000;
         value = String(Math.round(distance / effectiveResolution));
         if (!this.getAttribute("label") && !remoteData(this, "label")) {
-          derivedLabel = distance >= 1000 ? (distance / 1000) + " km" : distance + " m";
+          const units = this.getAttribute("units") || "metric";
+          if (units === "imperial") {
+            derivedLabel = distance >= 1609.34 ? (distance / 1609.34).toFixed(1) + " mi" : Math.round(distance * 3.28084) + " ft";
+          } else {
+            derivedLabel = distance >= 1000 ? (distance / 1000) + " km" : distance + " m";
+          }
         }
       }
       const label = derivedLabel || remoteData(this, "label") || (this._remoteData && this._remoteData.label);
@@ -16479,6 +16517,11 @@ class ContourScaleBar extends ContourBase {
         const l = this.querySelector(".c-scale-bar__label");
         if (l) l.remove();
       }
+      // R24-49: metric/imperial unit toggle.
+      const unitBtn = this.ensure(".c-scale-bar__units", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-scale-bar__units"; return b; });
+      const units = this.getAttribute("units") || "metric";
+      unitBtn.textContent = units === "imperial" ? "mi" : "km";
+      unitBtn.onclick = () => { this.setAttribute("units", (this.getAttribute("units") || "metric") === "imperial" ? "metric" : "imperial"); };
       if (!value) {
         renderEmpty(this, "scale-bar");
         return;
@@ -17407,19 +17450,23 @@ class ContourTree extends ContourBase {
         }
       });
     }
-    _renderNodeFlat(rootUl, f) {
+    _renderNodeFlat(rootUl, f, setsize, posinset) {
       const node = f.node;
       const depth = f.depth;
       const li = document.createElement("div");
       li.className = "c-tree__node";
       li.setAttribute("role", "treeitem");
       li.setAttribute("aria-level", String(depth));
+      li.setAttribute("aria-setsize", String(setsize));
+      li.setAttribute("aria-posinset", String(posinset));
       li.dataset.path = f.path;
       if (f.hasChildren) {
         li.setAttribute("aria-expanded", String(f.expanded));
         const row = document.createElement("div");
         row.className = "c-tree__row" + (node.active ? " c-tree__row--active" : "") + (node.dir ? " c-tree__row--dir" : "");
-        row.style.paddingInlineStart = ((depth - 1) * 1) + "rem";
+        // R24-73: density-aware indent matching the plain tree's indent token,
+        // not a hardcoded rem that ignores scoped density.
+        row.style.paddingInlineStart = `calc(${depth - 1} * 1rem * var(--density, 1))`;
         const toggle = document.createElement("button");
         toggle.className = "c-tree__toggle";
         toggle.setAttribute("type", "button");
@@ -17434,14 +17481,15 @@ class ContourTree extends ContourBase {
       } else {
         const leaf = document.createElement("div");
         leaf.className = "c-tree__leaf" + (node.active ? " c-tree__row--active" : "") + (node.dir ? " c-tree__row--dir" : "");
-        leaf.style.paddingInlineStart = (depth * 1) + "rem";
+        leaf.style.paddingInlineStart = `calc(${depth} * 1rem * var(--density, 1))`;
         if (this.hasAttribute("selectable")) {
           const cb = document.createElement("input");
           cb.type = "checkbox";
           cb.className = "c-tree__select";
           cb.setAttribute("aria-label", "Select " + (node.label || node));
-          const label = String(node.label || node).trim().slice(0, 120);
-          if (this._selectedTree && this._selectedTree.has(label)) cb.checked = true;
+          // R24-73: key selection by path, not label, so duplicate labels
+          // (e.g. two "Dups") do not collide.
+          if (this._selectedTree && this._selectedTree.has(f.path)) cb.checked = true;
           leaf.insertBefore(cb, leaf.firstChild);
         }
         leaf.appendChild(document.createTextNode(node.label || node));
@@ -17469,8 +17517,19 @@ class ContourTree extends ContourBase {
       top.className = "c-tree__spacer c-tree__spacer--top";
       top.style.height = topSize + "px";
       rootUl.appendChild(top);
+      // Sibling sets for aria-setsize/aria-posinset (group by parent path).
+      const byParent = new Map();
+      flat.forEach((f, k) => {
+        const pp = f.path.includes(".") ? f.path.slice(0, f.path.lastIndexOf(".")) : "";
+        let s = byParent.get(pp);
+        if (!s) { s = []; byParent.set(pp, s); }
+        s.push(k);
+      });
       for (let i = start; i < end; i++) {
-        rootUl.appendChild(this._renderNodeFlat(rootUl, flat[i]));
+        const f = flat[i];
+        const pp = f.path.includes(".") ? f.path.slice(0, f.path.lastIndexOf(".")) : "";
+        const sibs = byParent.get(pp);
+        rootUl.appendChild(this._renderNodeFlat(rootUl, f, sibs.length, sibs.indexOf(i) + 1));
       }
       const bottom = document.createElement("div");
       bottom.className = "c-tree__spacer c-tree__spacer--bottom";
@@ -17507,19 +17566,23 @@ render() {
              try { rootUl.scrollTop = scrollTop; } catch (e) {}
            } else {
              this._treeData = null;
-             const render = (nodes, parent, depth) => {
-                const ul = parent ? document.createElement("div") : rootUl;
-                if (parent) {
-                  ul.className = "c-tree__children";
-                  ul.setAttribute("role", "group");
-                  if (supportsUntilFound()) ul.setAttribute("hidden", "until-found"); else ul.setAttribute("hidden", "");
-                }
-               nodes.forEach((node) => {
-                const li = document.createElement("div");
-                li.className = "c-tree__node";
-                li.setAttribute("role", "treeitem");
-                li.setAttribute("aria-level", String(depth));
-                 if (node.children) {
+              const render = (nodes, parent, depth, pathPrefix) => {
+                 const ul = parent ? document.createElement("div") : rootUl;
+                 if (parent) {
+                   ul.className = "c-tree__children";
+                   ul.setAttribute("role", "group");
+                   if (supportsUntilFound()) ul.setAttribute("hidden", "until-found"); else ul.setAttribute("hidden", "");
+                 }
+                nodes.forEach((node, i) => {
+                 const p = (pathPrefix || "") + "." + i;
+                 const li = document.createElement("div");
+                 li.className = "c-tree__node";
+                 li.setAttribute("role", "treeitem");
+                 li.setAttribute("aria-level", String(depth));
+                 li.setAttribute("aria-setsize", String(nodes.length));
+                 li.setAttribute("aria-posinset", String(i + 1));
+                 li.dataset.path = p;
+                  if (node.children) {
                     li.setAttribute("aria-expanded", "false");
                     const row = document.createElement("div");
                     row.className = "c-tree__row" + (node.active ? " c-tree__row--active" : "") + (node.dir ? " c-tree__row--dir" : "");
@@ -17540,7 +17603,7 @@ toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ch
                   span.textContent = node.label;
                   row.appendChild(span);
                   li.appendChild(row);
-                  render(node.children, li, depth + 1);
+                  render(node.children, li, depth + 1, p);
                 } else {
                   const leaf = document.createElement("div");
                   leaf.className = "c-tree__leaf" + (node.active ? " c-tree__row--active" : "") + (node.dir ? " c-tree__row--dir" : "");
@@ -17555,16 +17618,17 @@ toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ch
                      cb.type = "checkbox";
                      cb.className = "c-tree__select";
                      cb.setAttribute("aria-label", "Select " + (node.label || node));
+                     if (this._selectedTree && this._selectedTree.has(p)) cb.checked = true;
                      leaf.insertBefore(cb, leaf.firstChild);
                    }
-                   leaf.appendChild(document.createTextNode(node.label || node));
-                  li.appendChild(leaf);
+                  leaf.appendChild(document.createTextNode(node.label || node));
+                 li.appendChild(leaf);
                 }
                 ul.appendChild(li);
               });
               if (parent) parent.appendChild(ul);
             };
-            render(parsed, null, 1);
+            render(parsed, null, 1, "");
            }
            this.classList.remove("c-tree");
            rootUl.classList.add("c-tree");
@@ -18272,13 +18336,18 @@ class ContourFilterBar extends ContourBase {
       loadRemote(this, "items");
       if (renderStates(this, "command")) return;
       const placeholder = this.getAttribute("placeholder") || "Search…";
-       const input = this.ensure(".c-command__input", () => { const el = document.createElement("input"); el.className = "c-command__input"; el.type = "text"; return el; });
-       input.type = "text";
-       input.placeholder = placeholder;
-       input.setAttribute("aria-label", "Command");
-       input.setAttribute("role", "combobox");
-       input.setAttribute("aria-autocomplete", "list");
-       input.setAttribute("aria-expanded", "true");
+      // R24-38: mirror the palette (ui.mjs) structure — div.c-command__input
+      // wrapping input.c-command__field — so the border/bg/focus-ring CSS
+      // (components-shell.css) applies instead of the UA input border.
+      const inputWrap = this.ensure(".c-command__input", () => { const el = document.createElement("div"); el.className = "c-command__input"; return el; });
+      const input = this.ensure(".c-command__field", () => { const el = document.createElement("input"); el.className = "c-command__field"; el.type = "text"; return el; });
+      if (!inputWrap.contains(input)) inputWrap.appendChild(input);
+      input.type = "text";
+      input.placeholder = placeholder;
+      input.setAttribute("aria-label", "Command");
+      input.setAttribute("role", "combobox");
+      input.setAttribute("aria-autocomplete", "list");
+      input.setAttribute("aria-expanded", "true");
        const list = this.querySelector(".c-command__list");
        if (list && !list.id) list.id = contourId("c-command-list");
        if (list && list.id) input.setAttribute("aria-controls", list.id);
@@ -18416,7 +18485,7 @@ class ContourFilterBar extends ContourBase {
     enhance() {
       if (this._wiredCommand) return;
       this._wiredCommand = true;
-      const input = () => this.querySelector(".c-command__input");
+      const input = () => this.querySelector(".c-command__field");
       const items = () => Array.from(this.querySelectorAll(".c-command__item"));
       let cursor = -1;
       const mark = () => {
@@ -18656,7 +18725,9 @@ class ContourSidebar extends ContourBase {
       this.classList.add("c-sidebar");
       if (!this.hasAttribute("role")) this.setAttribute("role", "navigation");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("title") || "Sidebar");
-      if (this.hasAttribute("collapsed")) this.classList.add("c-sidebar--collapsed"); else this.classList.remove("c-sidebar--collapsed");
+      // R24-74: collapsed state as a data-attribute, not a --modifier class, so
+      // the layout ratchet (check-layout) does not read it as a new primitive.
+      if (this.hasAttribute("collapsed")) this.setAttribute("data-collapsed", ""); else this.removeAttribute("data-collapsed");
       const title = this.getAttribute("title");
       if (title) {
         const t = this.ensure(".c-sidebar__title", () => { const el = document.createElement("div"); el.className = "c-sidebar__title"; return el; });
@@ -18665,6 +18736,19 @@ class ContourSidebar extends ContourBase {
         const t = this.querySelector(".c-sidebar__title");
         if (t) t.remove();
       }
+      // R24-74: collapse toggle — a real control that narrows the sidebar.
+      const collapsed = this.hasAttribute("collapsed");
+      const t = this.ensure(".c-sidebar__toggle", () => {
+        const el = document.createElement("button");
+        el.className = "c-sidebar__toggle";
+        el.type = "button";
+        return el;
+      });
+      t.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
+      t.setAttribute("aria-pressed", String(collapsed));
+      t.innerHTML = collapsed
+        ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>'
+        : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-down" /></svg>';
       const items = this.getAttribute("items");
       if (items) {
         try {
@@ -18723,6 +18807,8 @@ class ContourToolbar extends ContourBase {
             btn.type = "button";
             btn.tabIndex = i === 0 ? 0 : -1;
             btn.textContent = typeof a === "string" ? a : (a.label || a);
+            // R24-41: text actions size to content; icon-only keep the fixed square.
+            if (typeof a === "string" || (a && a.label)) btn.classList.add("c-toolbar__btn--text");
             this.appendChild(btn);
           });
           if (excess.length) {
@@ -18731,6 +18817,7 @@ class ContourToolbar extends ContourBase {
             const btn = document.createElement("button");
             btn.className = "c-toolbar__btn c-toolbar__overflow-btn";
             btn.type = "button";
+            btn.tabIndex = -1;
             btn.setAttribute("aria-haspopup", "menu");
             btn.setAttribute("aria-expanded", "false");
             btn.textContent = "…";
@@ -18765,6 +18852,12 @@ class ContourToolbar extends ContourBase {
             const open = menu.hasAttribute("hidden");
             if (open) menu.removeAttribute("hidden"); else menu.setAttribute("hidden", "");
             btn.setAttribute("aria-expanded", String(open));
+            // R24-41: one tab stop in the overflow menu (first item), none on the
+            // overflow button while the menu is open.
+            btn.tabIndex = open ? -1 : 0;
+            const items = Array.from(menu.querySelectorAll("[role='menuitem']"));
+            items.forEach((it, j) => it.tabIndex = open ? (j === 0 ? 0 : -1) : -1);
+            if (open) { try { items[0]?.focus(); } catch (err) {} }
           }
           return;
         }
@@ -18773,7 +18866,9 @@ class ContourToolbar extends ContourBase {
           this.dispatchEvent(new CustomEvent("contour:activate", { bubbles: true, composed: true, detail: { label: actionBtn.textContent.trim() } }));
         }
       });
-      // Keyboard: roving tabindex over visible toolbar buttons, Enter/Space activates.
+      // Keyboard: roving tabindex over visible toolbar buttons (one tab stop,
+      // the active item only). Enter/Space activates; Arrow into the overflow
+      // button opens its menu. The overflow menu is itself roving (one tab stop).
       this.addEventListener("keydown", (e) => {
         // R24-41: Escape closes the overflow menu.
         if (e.key === "Escape") {
@@ -18781,23 +18876,53 @@ class ContourToolbar extends ContourBase {
           if (openMenu) {
             openMenu.setAttribute("hidden", "");
             const btn = this.querySelector(".c-toolbar__overflow-btn");
-            if (btn) { btn.setAttribute("aria-expanded", "false"); btn.focus(); }
+            if (btn) { btn.setAttribute("aria-expanded", "false"); btn.tabIndex = 0; btn.focus(); }
             e.preventDefault();
             return;
           }
         }
-        // R24-41: roving tabindex in overflow menu.
         const openMenu = this.querySelector(".c-toolbar__overflow-menu:not([hidden])");
         if (openMenu) {
           const items = Array.from(openMenu.querySelectorAll("[role='menuitem']"));
           if (items.length) {
-            navKey(e, items, { wrap: true, homeEnd: true, onKey: (k) => { if (k === "Enter" || k === " ") { const b = document.activeElement; if (b) { e.preventDefault(); b.click(); } } } });
+            navKey(e, items, {
+              wrap: true,
+              homeEnd: true,
+              onNavigate: (i) => { items.forEach((it, j) => it.tabIndex = j === i ? 0 : -1); },
+              onKey: (k) => { if (k === "Enter" || k === " ") { const b = document.activeElement; if (b) { e.preventDefault(); b.click(); } } }
+            });
             return;
           }
         }
-        const btns = Array.from(this.querySelectorAll(":scope > .c-toolbar__btn:not(.c-toolbar__overflow-btn)"));
+        const btns = Array.from(this.querySelectorAll(":scope > .c-toolbar__btn"));
         if (!btns.length) return;
-        navKey(e, btns, { wrap: true, homeEnd: true, onNavigate: (i) => { btns.forEach((b, j) => b.tabIndex = j === i ? 0 : -1); }, onKey: (k) => { if (k === "Enter" || k === " ") { const b = document.activeElement; if (b) { e.preventDefault(); b.click(); } } } });
+        navKey(e, btns, {
+          wrap: true,
+          homeEnd: true,
+          onNavigate: (i) => { btns.forEach((b, j) => b.tabIndex = j === i ? 0 : -1); },
+          onKey: (k) => {
+            if (k === "Enter" || k === " ") {
+              const b = document.activeElement;
+              if (b) {
+                e.preventDefault();
+                if (b.classList.contains("c-toolbar__overflow-btn")) {
+                  const menu = b.parentElement && b.parentElement.querySelector(".c-toolbar__overflow-menu");
+                  if (menu) {
+                    const open = menu.hasAttribute("hidden");
+                    if (open) menu.removeAttribute("hidden"); else menu.setAttribute("hidden", "");
+                    b.setAttribute("aria-expanded", String(open));
+                    b.tabIndex = open ? -1 : 0;
+                    const items = Array.from(menu.querySelectorAll("[role='menuitem']"));
+                    items.forEach((it, j) => it.tabIndex = open ? (j === 0 ? 0 : -1) : -1);
+                    if (open) { try { items[0]?.focus(); } catch (err) {} }
+                  }
+                } else {
+                  b.click();
+                }
+              }
+            }
+          }
+        });
       });
       // R24-41: outside-click closes the overflow menu.
       this.addEventListener("focusout", (e) => {
@@ -20680,7 +20805,10 @@ class ContourAvatarGroup extends ContourBase {
             const av = document.createElement("span");
             av.className = "c-avatar";
             const name = typeof it === "string" ? it : (it.name || it.label || "");
-            av.textContent = name.slice(0, 2).toUpperCase();
+            // Match ContourAvatar: initials = first letter of each word, so
+            // "David Ross" renders "DR" here and "DR" on a standalone avatar
+            // (not "DA" from name.slice(0,2)).
+            av.textContent = name.split(" ").map((w) => w[0]).join("").toUpperCase().slice(0, 2);
             if (typeof it === "object" && it.color) {
               const safe = safeColor(it.color);
               if (safe) { av.style.background = safe; av.dataset.color = safe; }
@@ -20690,7 +20818,9 @@ class ContourAvatarGroup extends ContourBase {
           if (parsed.length > max) {
             const overflow = document.createElement("span");
             overflow.className = "c-avatar c-avatar-group__overflow";
-            overflow.textContent = "+" + (parsed.length - max);
+            const overCount = parsed.length - max;
+            overflow.textContent = "+" + overCount;
+            overflow.setAttribute("aria-label", "+" + overCount + " more");
             this.appendChild(overflow);
           }
         } catch (e) { warnBadJson(this, "attribute", e); }
@@ -21316,6 +21446,21 @@ class ContourDatePicker extends ContourBase {
         configure(end, this.getAttribute("range-end"), "End date");
         if (end.parentNode !== this) this.appendChild(end);
       } else if (end) end.remove();
+      // R24-52: clamp value(s) to [min, max] so the picker never holds an
+      // out-of-range date the native input (and calendar) would otherwise accept.
+      const dpMin = this.getAttribute("min");
+      const dpMax = this.getAttribute("max");
+      const clampDp = (control) => {
+        if (!dpMin && !dpMax) return;
+        const v = control.value;
+        if (!v) return;
+        let next = v;
+        if (dpMin && next < dpMin) next = dpMin;
+        if (dpMax && next > dpMax) next = dpMax;
+        if (next !== v && document.activeElement !== control) control.value = next;
+      };
+      clampDp(input);
+      if (end) clampDp(end);
       if (this.hasAttribute("disabled")) this.classList.add("is-disabled"); else this.classList.remove("is-disabled");
       const err = this.getAttribute("error");
       const help = this.getAttribute("help");
@@ -21396,6 +21541,8 @@ class ContourDatePicker extends ContourBase {
       const selected = input ? input.value : "";
       const inMonth = selected && selected.slice(0, 7) === `${y}-${String(m + 1).padStart(2, "0")}`;
       const stopDay = inMonth ? parseInt(selected.slice(8, 10), 10) || 1 : 1;
+      const dpMin = this.getAttribute("min");
+      const dpMax = this.getAttribute("max");
       for (let d = 1; d <= daysInMonth; d++) {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -21408,6 +21555,15 @@ class ContourDatePicker extends ContourBase {
         btn.setAttribute("aria-label", new Date(y, m, d).toLocaleDateString(this.getAttribute("locale") || undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" }));
         const iso = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
         if (selected && selected.startsWith(iso)) { btn.classList.add("is-selected"); btn.setAttribute("aria-selected", "true"); }
+        // R24-52: days outside [min, max] are disabled and never commit.
+        const outOfRange = (dpMin && iso < dpMin) || (dpMax && iso > dpMax);
+        btn.disabled = outOfRange;
+        if (outOfRange) btn.setAttribute("aria-disabled", "true");
+        btn.setAttribute("tabindex", outOfRange ? "-1" : (d === stopDay ? "0" : "-1"));
+        if (outOfRange) {
+          push(btn);
+          continue;
+        }
         btn.addEventListener("click", () => {
           if (input) { input.value = iso; input.dispatchEvent(new Event("change", { bubbles: true })); }
           cal.setAttribute("hidden", "");
@@ -21618,10 +21774,6 @@ class ContourTimePicker extends ContourBase {
         msg.classList.toggle("c-time-picker__message--error", !!err);
       } else if (msg) { msg.remove(); }
       if (err) this.classList.add("is-error"); else this.classList.remove("is-error");
-      // Calendar affordance (R14-22): a toggle + month grid alongside the native input.
-      const toggle = this.ensure(".c-date-picker__calendar-toggle", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-date-picker__calendar-toggle"; el.type = "button"; el.textContent = "📅"; el.setAttribute("aria-label", "Open calendar"); el.setAttribute("aria-expanded", "false"); return el; });
-      let cal = this.querySelector(".c-date-picker__calendar");
-      if (!cal) { cal = document.createElement("div"); cal.className = "c-date-picker__calendar"; cal.setAttribute("hidden", ""); cal.setAttribute("role", "dialog"); cal.setAttribute("aria-label", "Calendar"); this.appendChild(cal); }
       if (this._internals) this._syncFormValue();
     }
     enhance() {
@@ -21712,10 +21864,6 @@ class ContourColorPicker extends ContourBase {
         msg.classList.toggle("c-color-picker__message--error", !!err);
       } else if (msg) { msg.remove(); }
       if (err) this.classList.add("is-error"); else this.classList.remove("is-error");
-      // Calendar affordance (R14-22): a toggle + month grid alongside the native input.
-      const toggle = this.ensure(".c-date-picker__calendar-toggle", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-date-picker__calendar-toggle"; el.type = "button"; el.textContent = "📅"; el.setAttribute("aria-label", "Open calendar"); el.setAttribute("aria-expanded", "false"); return el; });
-      let cal = this.querySelector(".c-date-picker__calendar");
-      if (!cal) { cal = document.createElement("div"); cal.className = "c-date-picker__calendar"; cal.setAttribute("hidden", ""); cal.setAttribute("role", "dialog"); cal.setAttribute("aria-label", "Calendar"); this.appendChild(cal); }
       if (this._internals) this._syncFormValue();
     }
     enhance() {

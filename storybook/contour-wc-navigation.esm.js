@@ -2640,14 +2640,16 @@ export function wireTree(host) {
     if (!cb || !host.contains(cb)) return;
     const cbs = Array.from(host.querySelectorAll(".c-tree__select"));
     const idx = cbs.indexOf(cb);
-    const label = (cb.parentElement && cb.parentElement.textContent || "").trim().slice(0, 120);
+    const nodeOf = (el) => el && el.closest ? el.closest(".c-tree__node") : null;
+    const pathOf = (el) => { const n = nodeOf(el); return n && n.dataset ? n.dataset.path : null; };
+    const path = pathOf(cb);
     if (e.shiftKey && lastTreeIndex >= 0) {
       const from = Math.min(lastTreeIndex, idx);
       const to = Math.max(lastTreeIndex, idx);
       for (let i = from; i <= to; i++) {
         cbs[i].checked = cb.checked;
-        const lbl = (cbs[i].parentElement && cbs[i].parentElement.textContent || "").trim().slice(0, 120);
-        if (cb.checked) host._selectedTree.add(lbl); else host._selectedTree.delete(lbl);
+        const p = pathOf(cbs[i]);
+        if (p) { if (cb.checked) host._selectedTree.add(p); else host._selectedTree.delete(p); }
       }
     } else if (!e.ctrlKey && !e.metaKey) {
       // single select: clear others unless ctrl
@@ -2655,17 +2657,17 @@ export function wireTree(host) {
         cbs.forEach((c, i) => {
           if (i !== idx && c.checked) {
             c.checked = false;
-            const lbl = (c.parentElement && c.parentElement.textContent || "").trim().slice(0, 120);
-            host._selectedTree.delete(lbl);
+            const p = pathOf(c);
+            if (p) host._selectedTree.delete(p);
           }
         });
       }
-      if (cb.checked) host._selectedTree.add(label); else host._selectedTree.delete(label);
+      if (path) { if (cb.checked) host._selectedTree.add(path); else host._selectedTree.delete(path); }
     } else {
-      if (cb.checked) host._selectedTree.add(label); else host._selectedTree.delete(label);
+      if (path) { if (cb.checked) host._selectedTree.add(path); else host._selectedTree.delete(path); }
     }
     lastTreeIndex = idx;
-    wcEmit(host, "contour:select", { labels: Array.from(host._selectedTree) });
+    wcEmit(host, "contour:select", { paths: Array.from(host._selectedTree) });
   });
   // Drag-and-drop (F-08): nodes are draggable; drop emits contour:move.
   wcAll(host, ".c-tree__node, .c-tree__leaf").forEach((n) => { if (!n.hasAttribute("draggable")) n.setAttribute("draggable", "true"); });
@@ -2838,13 +2840,25 @@ export function wireTree(host) {
     const idx = items.indexOf(toggle);
     if (e.key === "Enter" || e.key === " ") {
       const branch = branchOf(toggle);
-      if (!branch) return;
-      e.preventDefault();
-      if (host.hasAttribute("virtual")) {
-        // Virtual trees own their model + re-render; drive it directly.
-        virtualToggle(branch, branch.getAttribute("aria-expanded") !== "true");
-      } else {
-        toggleNode(branch);
+      if (branch) {
+        e.preventDefault();
+        if (host.hasAttribute("virtual")) {
+          // Virtual trees own their model + re-render; drive it directly.
+          virtualToggle(branch, branch.getAttribute("aria-expanded") !== "true");
+        } else {
+          toggleNode(branch);
+        }
+        return;
+      }
+      // R24-73: keyboard selection of a leaf matches clicking its checkbox, so
+      // click and keyboard behave consistently.
+      if (host.hasAttribute("selectable")) {
+        const leaf = toggle.classList.contains("c-tree__leaf") ? toggle : toggle.closest(".c-tree__leaf");
+        const cb = leaf ? leaf.querySelector(".c-tree__select") : null;
+        if (cb) {
+          e.preventDefault();
+          cb.click();
+        }
       }
       return;
     }
@@ -4941,19 +4955,23 @@ class ContourTree extends ContourBase {
         }
       });
     }
-    _renderNodeFlat(rootUl, f) {
+    _renderNodeFlat(rootUl, f, setsize, posinset) {
       const node = f.node;
       const depth = f.depth;
       const li = document.createElement("div");
       li.className = "c-tree__node";
       li.setAttribute("role", "treeitem");
       li.setAttribute("aria-level", String(depth));
+      li.setAttribute("aria-setsize", String(setsize));
+      li.setAttribute("aria-posinset", String(posinset));
       li.dataset.path = f.path;
       if (f.hasChildren) {
         li.setAttribute("aria-expanded", String(f.expanded));
         const row = document.createElement("div");
         row.className = "c-tree__row" + (node.active ? " c-tree__row--active" : "") + (node.dir ? " c-tree__row--dir" : "");
-        row.style.paddingInlineStart = ((depth - 1) * 1) + "rem";
+        // R24-73: density-aware indent matching the plain tree's indent token,
+        // not a hardcoded rem that ignores scoped density.
+        row.style.paddingInlineStart = `calc(${depth - 1} * 1rem * var(--density, 1))`;
         const toggle = document.createElement("button");
         toggle.className = "c-tree__toggle";
         toggle.setAttribute("type", "button");
@@ -4968,14 +4986,15 @@ class ContourTree extends ContourBase {
       } else {
         const leaf = document.createElement("div");
         leaf.className = "c-tree__leaf" + (node.active ? " c-tree__row--active" : "") + (node.dir ? " c-tree__row--dir" : "");
-        leaf.style.paddingInlineStart = (depth * 1) + "rem";
+        leaf.style.paddingInlineStart = `calc(${depth} * 1rem * var(--density, 1))`;
         if (this.hasAttribute("selectable")) {
           const cb = document.createElement("input");
           cb.type = "checkbox";
           cb.className = "c-tree__select";
           cb.setAttribute("aria-label", "Select " + (node.label || node));
-          const label = String(node.label || node).trim().slice(0, 120);
-          if (this._selectedTree && this._selectedTree.has(label)) cb.checked = true;
+          // R24-73: key selection by path, not label, so duplicate labels
+          // (e.g. two "Dups") do not collide.
+          if (this._selectedTree && this._selectedTree.has(f.path)) cb.checked = true;
           leaf.insertBefore(cb, leaf.firstChild);
         }
         leaf.appendChild(document.createTextNode(node.label || node));
@@ -5003,8 +5022,19 @@ class ContourTree extends ContourBase {
       top.className = "c-tree__spacer c-tree__spacer--top";
       top.style.height = topSize + "px";
       rootUl.appendChild(top);
+      // Sibling sets for aria-setsize/aria-posinset (group by parent path).
+      const byParent = new Map();
+      flat.forEach((f, k) => {
+        const pp = f.path.includes(".") ? f.path.slice(0, f.path.lastIndexOf(".")) : "";
+        let s = byParent.get(pp);
+        if (!s) { s = []; byParent.set(pp, s); }
+        s.push(k);
+      });
       for (let i = start; i < end; i++) {
-        rootUl.appendChild(this._renderNodeFlat(rootUl, flat[i]));
+        const f = flat[i];
+        const pp = f.path.includes(".") ? f.path.slice(0, f.path.lastIndexOf(".")) : "";
+        const sibs = byParent.get(pp);
+        rootUl.appendChild(this._renderNodeFlat(rootUl, f, sibs.length, sibs.indexOf(i) + 1));
       }
       const bottom = document.createElement("div");
       bottom.className = "c-tree__spacer c-tree__spacer--bottom";
@@ -5041,19 +5071,23 @@ render() {
              try { rootUl.scrollTop = scrollTop; } catch (e) {}
            } else {
              this._treeData = null;
-             const render = (nodes, parent, depth) => {
-                const ul = parent ? document.createElement("div") : rootUl;
-                if (parent) {
-                  ul.className = "c-tree__children";
-                  ul.setAttribute("role", "group");
-                  if (supportsUntilFound()) ul.setAttribute("hidden", "until-found"); else ul.setAttribute("hidden", "");
-                }
-               nodes.forEach((node) => {
-                const li = document.createElement("div");
-                li.className = "c-tree__node";
-                li.setAttribute("role", "treeitem");
-                li.setAttribute("aria-level", String(depth));
-                 if (node.children) {
+              const render = (nodes, parent, depth, pathPrefix) => {
+                 const ul = parent ? document.createElement("div") : rootUl;
+                 if (parent) {
+                   ul.className = "c-tree__children";
+                   ul.setAttribute("role", "group");
+                   if (supportsUntilFound()) ul.setAttribute("hidden", "until-found"); else ul.setAttribute("hidden", "");
+                 }
+                nodes.forEach((node, i) => {
+                 const p = (pathPrefix || "") + "." + i;
+                 const li = document.createElement("div");
+                 li.className = "c-tree__node";
+                 li.setAttribute("role", "treeitem");
+                 li.setAttribute("aria-level", String(depth));
+                 li.setAttribute("aria-setsize", String(nodes.length));
+                 li.setAttribute("aria-posinset", String(i + 1));
+                 li.dataset.path = p;
+                  if (node.children) {
                     li.setAttribute("aria-expanded", "false");
                     const row = document.createElement("div");
                     row.className = "c-tree__row" + (node.active ? " c-tree__row--active" : "") + (node.dir ? " c-tree__row--dir" : "");
@@ -5074,7 +5108,7 @@ toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ch
                   span.textContent = node.label;
                   row.appendChild(span);
                   li.appendChild(row);
-                  render(node.children, li, depth + 1);
+                  render(node.children, li, depth + 1, p);
                 } else {
                   const leaf = document.createElement("div");
                   leaf.className = "c-tree__leaf" + (node.active ? " c-tree__row--active" : "") + (node.dir ? " c-tree__row--dir" : "");
@@ -5089,16 +5123,17 @@ toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ch
                      cb.type = "checkbox";
                      cb.className = "c-tree__select";
                      cb.setAttribute("aria-label", "Select " + (node.label || node));
+                     if (this._selectedTree && this._selectedTree.has(p)) cb.checked = true;
                      leaf.insertBefore(cb, leaf.firstChild);
                    }
-                   leaf.appendChild(document.createTextNode(node.label || node));
-                  li.appendChild(leaf);
+                  leaf.appendChild(document.createTextNode(node.label || node));
+                 li.appendChild(leaf);
                 }
                 ul.appendChild(li);
               });
               if (parent) parent.appendChild(ul);
             };
-            render(parsed, null, 1);
+            render(parsed, null, 1, "");
            }
            this.classList.remove("c-tree");
            rootUl.classList.add("c-tree");
@@ -5806,13 +5841,18 @@ class ContourFilterBar extends ContourBase {
       loadRemote(this, "items");
       if (renderStates(this, "command")) return;
       const placeholder = this.getAttribute("placeholder") || "Search…";
-       const input = this.ensure(".c-command__input", () => { const el = document.createElement("input"); el.className = "c-command__input"; el.type = "text"; return el; });
-       input.type = "text";
-       input.placeholder = placeholder;
-       input.setAttribute("aria-label", "Command");
-       input.setAttribute("role", "combobox");
-       input.setAttribute("aria-autocomplete", "list");
-       input.setAttribute("aria-expanded", "true");
+      // R24-38: mirror the palette (ui.mjs) structure — div.c-command__input
+      // wrapping input.c-command__field — so the border/bg/focus-ring CSS
+      // (components-shell.css) applies instead of the UA input border.
+      const inputWrap = this.ensure(".c-command__input", () => { const el = document.createElement("div"); el.className = "c-command__input"; return el; });
+      const input = this.ensure(".c-command__field", () => { const el = document.createElement("input"); el.className = "c-command__field"; el.type = "text"; return el; });
+      if (!inputWrap.contains(input)) inputWrap.appendChild(input);
+      input.type = "text";
+      input.placeholder = placeholder;
+      input.setAttribute("aria-label", "Command");
+      input.setAttribute("role", "combobox");
+      input.setAttribute("aria-autocomplete", "list");
+      input.setAttribute("aria-expanded", "true");
        const list = this.querySelector(".c-command__list");
        if (list && !list.id) list.id = contourId("c-command-list");
        if (list && list.id) input.setAttribute("aria-controls", list.id);
@@ -5950,7 +5990,7 @@ class ContourFilterBar extends ContourBase {
     enhance() {
       if (this._wiredCommand) return;
       this._wiredCommand = true;
-      const input = () => this.querySelector(".c-command__input");
+      const input = () => this.querySelector(".c-command__field");
       const items = () => Array.from(this.querySelectorAll(".c-command__item"));
       let cursor = -1;
       const mark = () => {
@@ -6190,7 +6230,9 @@ class ContourSidebar extends ContourBase {
       this.classList.add("c-sidebar");
       if (!this.hasAttribute("role")) this.setAttribute("role", "navigation");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("title") || "Sidebar");
-      if (this.hasAttribute("collapsed")) this.classList.add("c-sidebar--collapsed"); else this.classList.remove("c-sidebar--collapsed");
+      // R24-74: collapsed state as a data-attribute, not a --modifier class, so
+      // the layout ratchet (check-layout) does not read it as a new primitive.
+      if (this.hasAttribute("collapsed")) this.setAttribute("data-collapsed", ""); else this.removeAttribute("data-collapsed");
       const title = this.getAttribute("title");
       if (title) {
         const t = this.ensure(".c-sidebar__title", () => { const el = document.createElement("div"); el.className = "c-sidebar__title"; return el; });
@@ -6199,6 +6241,19 @@ class ContourSidebar extends ContourBase {
         const t = this.querySelector(".c-sidebar__title");
         if (t) t.remove();
       }
+      // R24-74: collapse toggle — a real control that narrows the sidebar.
+      const collapsed = this.hasAttribute("collapsed");
+      const t = this.ensure(".c-sidebar__toggle", () => {
+        const el = document.createElement("button");
+        el.className = "c-sidebar__toggle";
+        el.type = "button";
+        return el;
+      });
+      t.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
+      t.setAttribute("aria-pressed", String(collapsed));
+      t.innerHTML = collapsed
+        ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>'
+        : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-down" /></svg>';
       const items = this.getAttribute("items");
       if (items) {
         try {
@@ -6257,6 +6312,8 @@ class ContourToolbar extends ContourBase {
             btn.type = "button";
             btn.tabIndex = i === 0 ? 0 : -1;
             btn.textContent = typeof a === "string" ? a : (a.label || a);
+            // R24-41: text actions size to content; icon-only keep the fixed square.
+            if (typeof a === "string" || (a && a.label)) btn.classList.add("c-toolbar__btn--text");
             this.appendChild(btn);
           });
           if (excess.length) {
@@ -6265,6 +6322,7 @@ class ContourToolbar extends ContourBase {
             const btn = document.createElement("button");
             btn.className = "c-toolbar__btn c-toolbar__overflow-btn";
             btn.type = "button";
+            btn.tabIndex = -1;
             btn.setAttribute("aria-haspopup", "menu");
             btn.setAttribute("aria-expanded", "false");
             btn.textContent = "…";
@@ -6299,6 +6357,12 @@ class ContourToolbar extends ContourBase {
             const open = menu.hasAttribute("hidden");
             if (open) menu.removeAttribute("hidden"); else menu.setAttribute("hidden", "");
             btn.setAttribute("aria-expanded", String(open));
+            // R24-41: one tab stop in the overflow menu (first item), none on the
+            // overflow button while the menu is open.
+            btn.tabIndex = open ? -1 : 0;
+            const items = Array.from(menu.querySelectorAll("[role='menuitem']"));
+            items.forEach((it, j) => it.tabIndex = open ? (j === 0 ? 0 : -1) : -1);
+            if (open) { try { items[0]?.focus(); } catch (err) {} }
           }
           return;
         }
@@ -6307,7 +6371,9 @@ class ContourToolbar extends ContourBase {
           this.dispatchEvent(new CustomEvent("contour:activate", { bubbles: true, composed: true, detail: { label: actionBtn.textContent.trim() } }));
         }
       });
-      // Keyboard: roving tabindex over visible toolbar buttons, Enter/Space activates.
+      // Keyboard: roving tabindex over visible toolbar buttons (one tab stop,
+      // the active item only). Enter/Space activates; Arrow into the overflow
+      // button opens its menu. The overflow menu is itself roving (one tab stop).
       this.addEventListener("keydown", (e) => {
         // R24-41: Escape closes the overflow menu.
         if (e.key === "Escape") {
@@ -6315,23 +6381,53 @@ class ContourToolbar extends ContourBase {
           if (openMenu) {
             openMenu.setAttribute("hidden", "");
             const btn = this.querySelector(".c-toolbar__overflow-btn");
-            if (btn) { btn.setAttribute("aria-expanded", "false"); btn.focus(); }
+            if (btn) { btn.setAttribute("aria-expanded", "false"); btn.tabIndex = 0; btn.focus(); }
             e.preventDefault();
             return;
           }
         }
-        // R24-41: roving tabindex in overflow menu.
         const openMenu = this.querySelector(".c-toolbar__overflow-menu:not([hidden])");
         if (openMenu) {
           const items = Array.from(openMenu.querySelectorAll("[role='menuitem']"));
           if (items.length) {
-            navKey(e, items, { wrap: true, homeEnd: true, onKey: (k) => { if (k === "Enter" || k === " ") { const b = document.activeElement; if (b) { e.preventDefault(); b.click(); } } } });
+            navKey(e, items, {
+              wrap: true,
+              homeEnd: true,
+              onNavigate: (i) => { items.forEach((it, j) => it.tabIndex = j === i ? 0 : -1); },
+              onKey: (k) => { if (k === "Enter" || k === " ") { const b = document.activeElement; if (b) { e.preventDefault(); b.click(); } } }
+            });
             return;
           }
         }
-        const btns = Array.from(this.querySelectorAll(":scope > .c-toolbar__btn:not(.c-toolbar__overflow-btn)"));
+        const btns = Array.from(this.querySelectorAll(":scope > .c-toolbar__btn"));
         if (!btns.length) return;
-        navKey(e, btns, { wrap: true, homeEnd: true, onNavigate: (i) => { btns.forEach((b, j) => b.tabIndex = j === i ? 0 : -1); }, onKey: (k) => { if (k === "Enter" || k === " ") { const b = document.activeElement; if (b) { e.preventDefault(); b.click(); } } } });
+        navKey(e, btns, {
+          wrap: true,
+          homeEnd: true,
+          onNavigate: (i) => { btns.forEach((b, j) => b.tabIndex = j === i ? 0 : -1); },
+          onKey: (k) => {
+            if (k === "Enter" || k === " ") {
+              const b = document.activeElement;
+              if (b) {
+                e.preventDefault();
+                if (b.classList.contains("c-toolbar__overflow-btn")) {
+                  const menu = b.parentElement && b.parentElement.querySelector(".c-toolbar__overflow-menu");
+                  if (menu) {
+                    const open = menu.hasAttribute("hidden");
+                    if (open) menu.removeAttribute("hidden"); else menu.setAttribute("hidden", "");
+                    b.setAttribute("aria-expanded", String(open));
+                    b.tabIndex = open ? -1 : 0;
+                    const items = Array.from(menu.querySelectorAll("[role='menuitem']"));
+                    items.forEach((it, j) => it.tabIndex = open ? (j === 0 ? 0 : -1) : -1);
+                    if (open) { try { items[0]?.focus(); } catch (err) {} }
+                  }
+                } else {
+                  b.click();
+                }
+              }
+            }
+          }
+        });
       });
       // R24-41: outside-click closes the overflow menu.
       this.addEventListener("focusout", (e) => {

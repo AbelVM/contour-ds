@@ -2640,14 +2640,16 @@ export function wireTree(host) {
     if (!cb || !host.contains(cb)) return;
     const cbs = Array.from(host.querySelectorAll(".c-tree__select"));
     const idx = cbs.indexOf(cb);
-    const label = (cb.parentElement && cb.parentElement.textContent || "").trim().slice(0, 120);
+    const nodeOf = (el) => el && el.closest ? el.closest(".c-tree__node") : null;
+    const pathOf = (el) => { const n = nodeOf(el); return n && n.dataset ? n.dataset.path : null; };
+    const path = pathOf(cb);
     if (e.shiftKey && lastTreeIndex >= 0) {
       const from = Math.min(lastTreeIndex, idx);
       const to = Math.max(lastTreeIndex, idx);
       for (let i = from; i <= to; i++) {
         cbs[i].checked = cb.checked;
-        const lbl = (cbs[i].parentElement && cbs[i].parentElement.textContent || "").trim().slice(0, 120);
-        if (cb.checked) host._selectedTree.add(lbl); else host._selectedTree.delete(lbl);
+        const p = pathOf(cbs[i]);
+        if (p) { if (cb.checked) host._selectedTree.add(p); else host._selectedTree.delete(p); }
       }
     } else if (!e.ctrlKey && !e.metaKey) {
       // single select: clear others unless ctrl
@@ -2655,17 +2657,17 @@ export function wireTree(host) {
         cbs.forEach((c, i) => {
           if (i !== idx && c.checked) {
             c.checked = false;
-            const lbl = (c.parentElement && c.parentElement.textContent || "").trim().slice(0, 120);
-            host._selectedTree.delete(lbl);
+            const p = pathOf(c);
+            if (p) host._selectedTree.delete(p);
           }
         });
       }
-      if (cb.checked) host._selectedTree.add(label); else host._selectedTree.delete(label);
+      if (path) { if (cb.checked) host._selectedTree.add(path); else host._selectedTree.delete(path); }
     } else {
-      if (cb.checked) host._selectedTree.add(label); else host._selectedTree.delete(label);
+      if (path) { if (cb.checked) host._selectedTree.add(path); else host._selectedTree.delete(path); }
     }
     lastTreeIndex = idx;
-    wcEmit(host, "contour:select", { labels: Array.from(host._selectedTree) });
+    wcEmit(host, "contour:select", { paths: Array.from(host._selectedTree) });
   });
   // Drag-and-drop (F-08): nodes are draggable; drop emits contour:move.
   wcAll(host, ".c-tree__node, .c-tree__leaf").forEach((n) => { if (!n.hasAttribute("draggable")) n.setAttribute("draggable", "true"); });
@@ -2838,13 +2840,25 @@ export function wireTree(host) {
     const idx = items.indexOf(toggle);
     if (e.key === "Enter" || e.key === " ") {
       const branch = branchOf(toggle);
-      if (!branch) return;
-      e.preventDefault();
-      if (host.hasAttribute("virtual")) {
-        // Virtual trees own their model + re-render; drive it directly.
-        virtualToggle(branch, branch.getAttribute("aria-expanded") !== "true");
-      } else {
-        toggleNode(branch);
+      if (branch) {
+        e.preventDefault();
+        if (host.hasAttribute("virtual")) {
+          // Virtual trees own their model + re-render; drive it directly.
+          virtualToggle(branch, branch.getAttribute("aria-expanded") !== "true");
+        } else {
+          toggleNode(branch);
+        }
+        return;
+      }
+      // R24-73: keyboard selection of a leaf matches clicking its checkbox, so
+      // click and keyboard behave consistently.
+      if (host.hasAttribute("selectable")) {
+        const leaf = toggle.classList.contains("c-tree__leaf") ? toggle : toggle.closest(".c-tree__leaf");
+        const cb = leaf ? leaf.querySelector(".c-tree__select") : null;
+        if (cb) {
+          e.preventDefault();
+          cb.click();
+        }
       }
       return;
     }
@@ -6139,7 +6153,10 @@ class ContourAvatarGroup extends ContourBase {
             const av = document.createElement("span");
             av.className = "c-avatar";
             const name = typeof it === "string" ? it : (it.name || it.label || "");
-            av.textContent = name.slice(0, 2).toUpperCase();
+            // Match ContourAvatar: initials = first letter of each word, so
+            // "David Ross" renders "DR" here and "DR" on a standalone avatar
+            // (not "DA" from name.slice(0,2)).
+            av.textContent = name.split(" ").map((w) => w[0]).join("").toUpperCase().slice(0, 2);
             if (typeof it === "object" && it.color) {
               const safe = safeColor(it.color);
               if (safe) { av.style.background = safe; av.dataset.color = safe; }
@@ -6149,7 +6166,9 @@ class ContourAvatarGroup extends ContourBase {
           if (parsed.length > max) {
             const overflow = document.createElement("span");
             overflow.className = "c-avatar c-avatar-group__overflow";
-            overflow.textContent = "+" + (parsed.length - max);
+            const overCount = parsed.length - max;
+            overflow.textContent = "+" + overCount;
+            overflow.setAttribute("aria-label", "+" + overCount + " more");
             this.appendChild(overflow);
           }
         } catch (e) { warnBadJson(this, "attribute", e); }
@@ -6775,6 +6794,21 @@ class ContourDatePicker extends ContourBase {
         configure(end, this.getAttribute("range-end"), "End date");
         if (end.parentNode !== this) this.appendChild(end);
       } else if (end) end.remove();
+      // R24-52: clamp value(s) to [min, max] so the picker never holds an
+      // out-of-range date the native input (and calendar) would otherwise accept.
+      const dpMin = this.getAttribute("min");
+      const dpMax = this.getAttribute("max");
+      const clampDp = (control) => {
+        if (!dpMin && !dpMax) return;
+        const v = control.value;
+        if (!v) return;
+        let next = v;
+        if (dpMin && next < dpMin) next = dpMin;
+        if (dpMax && next > dpMax) next = dpMax;
+        if (next !== v && document.activeElement !== control) control.value = next;
+      };
+      clampDp(input);
+      if (end) clampDp(end);
       if (this.hasAttribute("disabled")) this.classList.add("is-disabled"); else this.classList.remove("is-disabled");
       const err = this.getAttribute("error");
       const help = this.getAttribute("help");
@@ -6855,6 +6889,8 @@ class ContourDatePicker extends ContourBase {
       const selected = input ? input.value : "";
       const inMonth = selected && selected.slice(0, 7) === `${y}-${String(m + 1).padStart(2, "0")}`;
       const stopDay = inMonth ? parseInt(selected.slice(8, 10), 10) || 1 : 1;
+      const dpMin = this.getAttribute("min");
+      const dpMax = this.getAttribute("max");
       for (let d = 1; d <= daysInMonth; d++) {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -6867,6 +6903,15 @@ class ContourDatePicker extends ContourBase {
         btn.setAttribute("aria-label", new Date(y, m, d).toLocaleDateString(this.getAttribute("locale") || undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" }));
         const iso = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
         if (selected && selected.startsWith(iso)) { btn.classList.add("is-selected"); btn.setAttribute("aria-selected", "true"); }
+        // R24-52: days outside [min, max] are disabled and never commit.
+        const outOfRange = (dpMin && iso < dpMin) || (dpMax && iso > dpMax);
+        btn.disabled = outOfRange;
+        if (outOfRange) btn.setAttribute("aria-disabled", "true");
+        btn.setAttribute("tabindex", outOfRange ? "-1" : (d === stopDay ? "0" : "-1"));
+        if (outOfRange) {
+          push(btn);
+          continue;
+        }
         btn.addEventListener("click", () => {
           if (input) { input.value = iso; input.dispatchEvent(new Event("change", { bubbles: true })); }
           cal.setAttribute("hidden", "");
@@ -7077,10 +7122,6 @@ class ContourTimePicker extends ContourBase {
         msg.classList.toggle("c-time-picker__message--error", !!err);
       } else if (msg) { msg.remove(); }
       if (err) this.classList.add("is-error"); else this.classList.remove("is-error");
-      // Calendar affordance (R14-22): a toggle + month grid alongside the native input.
-      const toggle = this.ensure(".c-date-picker__calendar-toggle", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-date-picker__calendar-toggle"; el.type = "button"; el.textContent = "📅"; el.setAttribute("aria-label", "Open calendar"); el.setAttribute("aria-expanded", "false"); return el; });
-      let cal = this.querySelector(".c-date-picker__calendar");
-      if (!cal) { cal = document.createElement("div"); cal.className = "c-date-picker__calendar"; cal.setAttribute("hidden", ""); cal.setAttribute("role", "dialog"); cal.setAttribute("aria-label", "Calendar"); this.appendChild(cal); }
       if (this._internals) this._syncFormValue();
     }
     enhance() {
@@ -7171,10 +7212,6 @@ class ContourColorPicker extends ContourBase {
         msg.classList.toggle("c-color-picker__message--error", !!err);
       } else if (msg) { msg.remove(); }
       if (err) this.classList.add("is-error"); else this.classList.remove("is-error");
-      // Calendar affordance (R14-22): a toggle + month grid alongside the native input.
-      const toggle = this.ensure(".c-date-picker__calendar-toggle", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-date-picker__calendar-toggle"; el.type = "button"; el.textContent = "📅"; el.setAttribute("aria-label", "Open calendar"); el.setAttribute("aria-expanded", "false"); return el; });
-      let cal = this.querySelector(".c-date-picker__calendar");
-      if (!cal) { cal = document.createElement("div"); cal.className = "c-date-picker__calendar"; cal.setAttribute("hidden", ""); cal.setAttribute("role", "dialog"); cal.setAttribute("aria-label", "Calendar"); this.appendChild(cal); }
       if (this._internals) this._syncFormValue();
     }
     enhance() {

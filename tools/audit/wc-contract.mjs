@@ -543,7 +543,7 @@ const ORPHAN_LEDGER = {
   "c-divider--horizontal": "divider orientation modifier on .c-divider; base rule carries the styling",
   // (c-side-sheet--end was ledgered here while the side modifiers had no
   // rules; struck off with the --start/--end/size rules that landed, R20 T-19.)
-  "c-status-light--neutral": "status-light variant modifier on .c-status-light; colour carried by the host data-status hook",
+  // (c-status-light--neutral struck off with the variant rules that landed, R24-53.)
 
   // Chart empty-state scaffolding: the host styles these via data-state hooks,
   // no dedicated __empty rule exists yet (tracked under D-07).

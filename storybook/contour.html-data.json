@@ -536,7 +536,7 @@
       "name": "contour-avatar",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-avatar` (complete-widget). Variants: c-avatar--accent, c-avatar--lg. Elements: c-avatar__img, c-avatar__status. Parts: avatar. Slots: (default)."
+        "value": "Contour component `c-avatar` (complete-widget). Variants: c-avatar--accent, c-avatar--lg. Elements: c-avatar__img, c-avatar__status, c-avatar__status--away. Parts: avatar. Slots: (default)."
       },
       "attributes": [
         {
@@ -7034,7 +7034,7 @@
       "name": "contour-scale-bar",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-scale-bar` (complete-widget). Elements: c-scale-bar__empty, c-scale-bar__error, c-scale-bar__label, c-scale-bar__line, c-scale-bar__loading, c-scale-bar__tick. Parts: scale-bar. Slots: (default)."
+        "value": "Contour component `c-scale-bar` (complete-widget). Elements: c-scale-bar__empty, c-scale-bar__error, c-scale-bar__label, c-scale-bar__line, c-scale-bar__loading, c-scale-bar__tick, c-scale-bar__units. Parts: scale-bar. Slots: (default)."
       },
       "attributes": [
         {
@@ -7095,6 +7095,10 @@
         },
         {
           "name": "timeout",
+          "description": "Attribute for c-scale-bar."
+        },
+        {
+          "name": "units",
           "description": "Attribute for c-scale-bar."
         },
         {
@@ -8800,7 +8804,7 @@
       "name": "contour-sidebar",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-sidebar` (composition). Variants: c-sidebar--collapsed. Elements: c-sidebar__link, c-sidebar__nav, c-sidebar__title. Parts: sidebar. Slots: (default)."
+        "value": "Contour component `c-sidebar` (composition). Variants: c-sidebar--collapsed. Elements: c-sidebar__link, c-sidebar__nav, c-sidebar__title, c-sidebar__toggle. Parts: sidebar. Slots: (default)."
       },
       "attributes": [
         {
@@ -9328,7 +9332,7 @@
       "name": "contour-status-light",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-status-light` (complete-widget). Variants: c-status-light--success. Elements: c-status-light__label."
+        "value": "Contour component `c-status-light` (complete-widget). Variants: c-status-light--danger, c-status-light--error, c-status-light--info, c-status-light--neutral, c-status-light--success, c-status-light--warning. Elements: c-status-light__label."
       },
       "attributes": [
         {
@@ -10262,10 +10266,6 @@
       },
       "attributes": [
         {
-          "name": "annotations",
-          "description": "Attribute for c-time-series."
-        },
-        {
           "name": "brownout",
           "description": "Attribute for c-time-series."
         },
@@ -10606,7 +10606,7 @@
       "name": "contour-toolbar",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-toolbar` (complete-widget). Elements: c-toolbar__btn, c-toolbar__overflow, c-toolbar__overflow-btn, c-toolbar__overflow-menu. Parts: toolbar. Slots: (default)."
+        "value": "Contour component `c-toolbar` (complete-widget). Elements: c-toolbar__btn, c-toolbar__btn--text, c-toolbar__overflow, c-toolbar__overflow-btn, c-toolbar__overflow-menu. Parts: toolbar. Slots: (default)."
       },
       "attributes": [
         {

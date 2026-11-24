@@ -1269,7 +1269,9 @@ class ContourMapArea extends ContourBase {
       this._map = null;
       this.attachMap = (map) => { this._map = map || null; this.dispatchEvent(new CustomEvent("contour:map-attach", { bubbles: true, composed: true })); };
       this.detachMap = () => { this._map = null; this.dispatchEvent(new CustomEvent("contour:map-detach", { bubbles: true, composed: true })); };
-      Object.defineProperty(this, "map", { get: () => this._map, set: (m) => this.attachMap(m) });
+      if (!this.hasOwnProperty("map")) {
+        Object.defineProperty(this, "map", { get: () => this._map, set: (m) => this.attachMap(m) });
+      } // R24-76: avoid redefine on reconnect.
       this.getViewport = () => {
         const m = this._map;
         if (!m) return null;
@@ -1336,7 +1338,7 @@ class ContourMapFooter extends ContourBase {
   }
   define("contour-map-footer", ContourMapFooter);
 class ContourScaleBar extends ContourBase {
-    static get observed() { return ["label", "value", "distance", "resolution", "latitude", "zoom", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
+    static get observed() { return ["label", "value", "distance", "resolution", "latitude", "zoom", "units", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, value: { attribute: "value" }, distance: { attribute: "distance" }, resolution: { attribute: "resolution" }, latitude: { attribute: "latitude" }, zoom: { attribute: "zoom" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-scale-bar");
@@ -1365,7 +1367,12 @@ class ContourScaleBar extends ContourBase {
         const distance = parseFloat(this.getAttribute("distance")) || 1000;
         value = String(Math.round(distance / effectiveResolution));
         if (!this.getAttribute("label") && !remoteData(this, "label")) {
-          derivedLabel = distance >= 1000 ? (distance / 1000) + " km" : distance + " m";
+          const units = this.getAttribute("units") || "metric";
+          if (units === "imperial") {
+            derivedLabel = distance >= 1609.34 ? (distance / 1609.34).toFixed(1) + " mi" : Math.round(distance * 3.28084) + " ft";
+          } else {
+            derivedLabel = distance >= 1000 ? (distance / 1000) + " km" : distance + " m";
+          }
         }
       }
       const label = derivedLabel || remoteData(this, "label") || (this._remoteData && this._remoteData.label);
@@ -1376,6 +1383,11 @@ class ContourScaleBar extends ContourBase {
         const l = this.querySelector(".c-scale-bar__label");
         if (l) l.remove();
       }
+      // R24-49: metric/imperial unit toggle.
+      const unitBtn = this.ensure(".c-scale-bar__units", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-scale-bar__units"; return b; });
+      const units = this.getAttribute("units") || "metric";
+      unitBtn.textContent = units === "imperial" ? "mi" : "km";
+      unitBtn.onclick = () => { this.setAttribute("units", (this.getAttribute("units") || "metric") === "imperial" ? "metric" : "imperial"); };
       if (!value) {
         renderEmpty(this, "scale-bar");
         return;

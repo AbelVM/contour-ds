@@ -5,10 +5,10 @@
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
     "blocks": 246,
-    "elements": 923,
-    "variants": 123,
-    "states": 364,
-    "tokens": 2706,
+    "elements": 927,
+    "variants": 128,
+    "states": 368,
+    "tokens": 2718,
     "vars": 16,
     "inputs": 25,
     "tokensIndexed": 199
@@ -682,10 +682,11 @@
       "sheets": [
         "components-misc.css"
       ],
-      "rules": 7,
+      "rules": 8,
       "elements": [
         "c-avatar__img",
-        "c-avatar__status"
+        "c-avatar__status",
+        "c-avatar__status--away"
       ],
       "variants": [
         "c-avatar--accent",
@@ -715,6 +716,7 @@
         "--color-primary-text",
         "--color-success",
         "--color-surface-1",
+        "--color-warning",
         "--density",
         "--font-mono",
         "--ring-3",
@@ -9685,17 +9687,21 @@
       "sheets": [
         "components-data-maps.css"
       ],
-      "rules": 7,
+      "rules": 10,
       "elements": [
         "c-scale-bar__empty",
         "c-scale-bar__error",
         "c-scale-bar__label",
         "c-scale-bar__line",
         "c-scale-bar__loading",
-        "c-scale-bar__tick"
+        "c-scale-bar__tick",
+        "c-scale-bar__units"
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        ":focus-visible",
+        ":hover"
+      ],
       "attributes": [
         "label",
         "value",
@@ -9703,6 +9709,7 @@
         "resolution",
         "latitude",
         "zoom",
+        "units",
         "empty",
         "loading",
         "error",
@@ -9723,10 +9730,16 @@
         "scale-bar"
       ],
       "tokens": [
+        "--color-border",
+        "--color-border-strong",
+        "--color-focus-ring",
+        "--color-text",
         "--color-text-muted",
         "--density",
+        "--focus-width",
         "--font-mono",
         "--radius-pill",
+        "--radius-sm",
         "--space-2xs",
         "--type-micro"
       ],
@@ -10545,17 +10558,20 @@
         "components-data-maps.css",
         "components-misc.css"
       ],
-      "rules": 10,
+      "rules": 16,
       "elements": [
         "c-sidebar__link",
         "c-sidebar__nav",
-        "c-sidebar__title"
+        "c-sidebar__title",
+        "c-sidebar__toggle"
       ],
       "variants": [
         "c-sidebar--collapsed"
       ],
       "states": [
-        ":hover"
+        ":focus-visible",
+        ":hover",
+        "[data-collapsed]"
       ],
       "attributes": [
         "title",
@@ -10572,11 +10588,13 @@
         "sidebar"
       ],
       "tokens": [
+        "--color-focus-ring",
         "--color-surface-2",
         "--color-text",
         "--color-text-muted",
         "--color-text-strong",
         "--density",
+        "--focus-width",
         "--font-display",
         "--radius-sm",
         "--space-lg",
@@ -11206,12 +11224,17 @@
       "sheets": [
         "components-misc.css"
       ],
-      "rules": 5,
+      "rules": 10,
       "elements": [
         "c-status-light__label"
       ],
       "variants": [
-        "c-status-light--success"
+        "c-status-light--danger",
+        "c-status-light--error",
+        "c-status-light--info",
+        "c-status-light--neutral",
+        "c-status-light--success",
+        "c-status-light--warning"
       ],
       "states": [
         "::before"
@@ -11224,9 +11247,12 @@
       "slots": [],
       "parts": [],
       "tokens": [
+        "--color-danger",
+        "--color-info",
         "--color-success",
         "--color-text-muted",
         "--color-text-subtle",
+        "--color-warning",
         "--density",
         "--space-2xs",
         "--type-sm",
@@ -12449,7 +12475,6 @@
         "refresh",
         "timeout",
         "skeleton",
-        "annotations",
         "note",
         "cache-key",
         "no-cache"
@@ -12772,9 +12797,10 @@
         "components-misc.css",
         "utilities.css"
       ],
-      "rules": 15,
+      "rules": 17,
       "elements": [
         "c-toolbar__btn",
+        "c-toolbar__btn--text",
         "c-toolbar__overflow",
         "c-toolbar__overflow-btn",
         "c-toolbar__overflow-menu"
@@ -13617,6 +13643,7 @@
       "c-recipe",
       "c-resizable",
       "c-saved-view",
+      "c-scale-bar",
       "c-search-trigger",
       "c-segmented",
       "c-sheet",
@@ -13658,6 +13685,7 @@
       "c-range-scale",
       "c-recipe",
       "c-resize-handle",
+      "c-scale-bar",
       "c-search-trigger",
       "c-select",
       "c-switch",
@@ -13755,6 +13783,7 @@
       "c-pill",
       "c-pull-to-refresh",
       "c-select",
+      "c-status-light",
       "c-textarea",
       "c-threshold"
     ],
@@ -13838,9 +13867,11 @@
       "c-map-slot",
       "c-radio",
       "c-range",
+      "c-scale-bar",
       "c-scheme-toggle",
       "c-segmented",
       "c-select",
+      "c-sidebar",
       "c-spatial-filter",
       "c-switch",
       "c-tabs",
@@ -13850,7 +13881,8 @@
     "--color-info": [
       "c-alert",
       "c-banner",
-      "c-callout"
+      "c-callout",
+      "c-status-light"
     ],
     "--color-info-soft": [
       "c-alert",
@@ -14319,6 +14351,7 @@
       "c-provenance",
       "c-pull-to-refresh",
       "c-reserved",
+      "c-scale-bar",
       "c-scheme-toggle",
       "c-select",
       "c-shortcut-list",
@@ -14627,6 +14660,7 @@
     "--color-warning": [
       "c-activity-feed",
       "c-alert",
+      "c-avatar",
       "c-banner",
       "c-callout",
       "c-dot",
@@ -14634,6 +14668,7 @@
       "c-live-badge",
       "c-pill",
       "c-rating",
+      "c-status-light",
       "c-threshold"
     ],
     "--color-warning-soft": [
@@ -15040,8 +15075,10 @@
       "c-filter-bar",
       "c-map-slot",
       "c-radio",
+      "c-scale-bar",
       "c-scheme-toggle",
       "c-segmented",
+      "c-sidebar",
       "c-switch"
     ],
     "--font-display": [
@@ -15370,6 +15407,7 @@
       "c-resizable",
       "c-resize-handle",
       "c-saved-view",
+      "c-scale-bar",
       "c-sidebar",
       "c-skip-link",
       "c-spatial-filter",

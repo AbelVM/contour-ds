@@ -2640,14 +2640,16 @@ export function wireTree(host) {
     if (!cb || !host.contains(cb)) return;
     const cbs = Array.from(host.querySelectorAll(".c-tree__select"));
     const idx = cbs.indexOf(cb);
-    const label = (cb.parentElement && cb.parentElement.textContent || "").trim().slice(0, 120);
+    const nodeOf = (el) => el && el.closest ? el.closest(".c-tree__node") : null;
+    const pathOf = (el) => { const n = nodeOf(el); return n && n.dataset ? n.dataset.path : null; };
+    const path = pathOf(cb);
     if (e.shiftKey && lastTreeIndex >= 0) {
       const from = Math.min(lastTreeIndex, idx);
       const to = Math.max(lastTreeIndex, idx);
       for (let i = from; i <= to; i++) {
         cbs[i].checked = cb.checked;
-        const lbl = (cbs[i].parentElement && cbs[i].parentElement.textContent || "").trim().slice(0, 120);
-        if (cb.checked) host._selectedTree.add(lbl); else host._selectedTree.delete(lbl);
+        const p = pathOf(cbs[i]);
+        if (p) { if (cb.checked) host._selectedTree.add(p); else host._selectedTree.delete(p); }
       }
     } else if (!e.ctrlKey && !e.metaKey) {
       // single select: clear others unless ctrl
@@ -2655,17 +2657,17 @@ export function wireTree(host) {
         cbs.forEach((c, i) => {
           if (i !== idx && c.checked) {
             c.checked = false;
-            const lbl = (c.parentElement && c.parentElement.textContent || "").trim().slice(0, 120);
-            host._selectedTree.delete(lbl);
+            const p = pathOf(c);
+            if (p) host._selectedTree.delete(p);
           }
         });
       }
-      if (cb.checked) host._selectedTree.add(label); else host._selectedTree.delete(label);
+      if (path) { if (cb.checked) host._selectedTree.add(path); else host._selectedTree.delete(path); }
     } else {
-      if (cb.checked) host._selectedTree.add(label); else host._selectedTree.delete(label);
+      if (path) { if (cb.checked) host._selectedTree.add(path); else host._selectedTree.delete(path); }
     }
     lastTreeIndex = idx;
-    wcEmit(host, "contour:select", { labels: Array.from(host._selectedTree) });
+    wcEmit(host, "contour:select", { paths: Array.from(host._selectedTree) });
   });
   // Drag-and-drop (F-08): nodes are draggable; drop emits contour:move.
   wcAll(host, ".c-tree__node, .c-tree__leaf").forEach((n) => { if (!n.hasAttribute("draggable")) n.setAttribute("draggable", "true"); });
@@ -2838,13 +2840,25 @@ export function wireTree(host) {
     const idx = items.indexOf(toggle);
     if (e.key === "Enter" || e.key === " ") {
       const branch = branchOf(toggle);
-      if (!branch) return;
-      e.preventDefault();
-      if (host.hasAttribute("virtual")) {
-        // Virtual trees own their model + re-render; drive it directly.
-        virtualToggle(branch, branch.getAttribute("aria-expanded") !== "true");
-      } else {
-        toggleNode(branch);
+      if (branch) {
+        e.preventDefault();
+        if (host.hasAttribute("virtual")) {
+          // Virtual trees own their model + re-render; drive it directly.
+          virtualToggle(branch, branch.getAttribute("aria-expanded") !== "true");
+        } else {
+          toggleNode(branch);
+        }
+        return;
+      }
+      // R24-73: keyboard selection of a leaf matches clicking its checkbox, so
+      // click and keyboard behave consistently.
+      if (host.hasAttribute("selectable")) {
+        const leaf = toggle.classList.contains("c-tree__leaf") ? toggle : toggle.closest(".c-tree__leaf");
+        const cb = leaf ? leaf.querySelector(".c-tree__select") : null;
+        if (cb) {
+          e.preventDefault();
+          cb.click();
+        }
       }
       return;
     }
@@ -6431,16 +6445,22 @@ class ContourStreamingChart extends ContourBase {
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Streaming chart");
       if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
-      // R24-31: visible pause/play button with aria-pressed.
-      if (!this.querySelector(".c-streaming-chart__pause")) {
-        const btn = document.createElement("button");
+      // R24-31: visible pause/play button with aria-pressed. The button is a
+      // generated node rebuilt every render, so re-apply the paused state from
+      // the host on every render instead of baking it into creation.
+      let btn = this.querySelector(".c-streaming-chart__pause");
+      if (!btn) {
+        btn = document.createElement("button");
         btn.className = "c-btn c-btn--icon c-btn--ghost c-btn--sm c-streaming-chart__pause";
         btn.type = "button";
-        btn.setAttribute("aria-label", "Pause stream");
-        btn.setAttribute("aria-pressed", "false");
-        btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause" /></svg>';
         this.appendChild(btn);
       }
+      const paused = !!this._streamPausedByUser;
+      btn.setAttribute("aria-pressed", String(paused));
+      btn.setAttribute("aria-label", paused ? "Play stream" : "Pause stream");
+      btn.innerHTML = paused
+        ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play" /></svg>'
+        : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause" /></svg>';
       wireStates(this);
       loadRemote(this, ["line", "values"]);
       if (renderStates(this, "streaming-chart")) return;
@@ -6564,27 +6584,31 @@ class ContourStreamingChart extends ContourBase {
       // Keyboard: Space/Enter toggles pause (BY-08 keyboard contract).
       // Uses an internal flag so the toggle does not re-enter render.
       this._streamPausedByUser = false;
-      // R24-31: visible pause/play button click handler.
-      const pauseBtn = this.querySelector(".c-streaming-chart__pause");
-      if (pauseBtn) {
-        pauseBtn.addEventListener("click", (e) => {
-          e.preventDefault();
-          this._streamPausedByUser = !this._streamPausedByUser;
-          pauseBtn.setAttribute("aria-pressed", String(this._streamPausedByUser));
-          pauseBtn.setAttribute("aria-label", this._streamPausedByUser ? "Play stream" : "Pause stream");
-          pauseBtn.innerHTML = this._streamPausedByUser
-            ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play" /></svg>'
-            : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause" /></svg>';
-          if (this._streamPausedByUser) {
-            this.setAttribute("data-user-paused", "");
-            this.setAttribute("data-motion", "paused");
-          } else {
-            this.removeAttribute("data-user-paused");
-            this.removeAttribute("data-motion");
-          }
-          sync();
-        });
-      }
+      // R24-31: delegate the pause/play click on the host. The button is a
+      // generated node rebuilt every render, so a listener attached to the
+      // button inside the _wiredStream guard dies at the first re-render.
+      // A host listener outlives the button; look the button up inside the
+      // handler so the click survives re-render (AGENTS.md rule 12).
+      this.addEventListener("click", (e) => {
+        const target = e.target;
+        const b = this.querySelector(".c-streaming-chart__pause");
+        if (!b || (target !== b && !b.contains(target))) return;
+        e.preventDefault();
+        this._streamPausedByUser = !this._streamPausedByUser;
+        b.setAttribute("aria-pressed", String(this._streamPausedByUser));
+        b.setAttribute("aria-label", this._streamPausedByUser ? "Play stream" : "Pause stream");
+        b.innerHTML = this._streamPausedByUser
+          ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play" /></svg>'
+          : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause" /></svg>';
+        if (this._streamPausedByUser) {
+          this.setAttribute("data-user-paused", "");
+          this.setAttribute("data-motion", "paused");
+        } else {
+          this.removeAttribute("data-user-paused");
+          this.removeAttribute("data-motion");
+        }
+        sync();
+      });
       this.addEventListener("keydown", (e) => {
         if (e.key === " " || e.key === "Enter") {
           e.preventDefault();
@@ -7162,11 +7186,14 @@ class ContourStackedBar extends ContourBase {
 define("contour-stacked-bar", ContourStackedBar);
 /**
  * Category: web component wrapper.
- * Attributes: `items`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `search`.
+ * Attributes: `items`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
+ * R24-35: `search` is a clear-all signal (read in the clear-all handler, not
+ * render()), so it stays in `observed` to satisfy the reads-but-observes arm;
+ * it is not a reflected property.
  */
 class ContourCategory extends ContourBase {
     static get observed() { return ["items", "search", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "note", "limit", "sort", "cache-key", "no-cache"]; }
-    static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" }, search: { attribute: "search" }, note: { attribute: "note" }, limit: { attribute: "limit" }, sort: { attribute: "sort" } }; }
+    static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" }, note: { attribute: "note" }, limit: { attribute: "limit" }, sort: { attribute: "sort" } }; }
     render() {
       this.classList.add("c-category");
       this.setAttribute("role", "listbox");
@@ -7444,11 +7471,13 @@ class ContourDonut extends ContourBase {
 define("contour-donut", ContourDonut);
 /**
  * Time Series: web component wrapper.
- * Attributes: `values`, `points`, `series-style`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `annotations`.
+ * Attributes: `values`, `points`, `series-style`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
+ * R24-35: `annotations` was declared in observed/properties but never read in render(), so it was
+ * dropped from both.
  */
 class ContourTimeSeries extends ContourBase {
-    static get observed() { return ["values", "points", "series", "series-style", "title", "brownout", "brownout-level", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "annotations", "note", "cache-key", "no-cache"]; }
-    static get properties() { return { values: { attribute: "values" }, points: { attribute: "points" }, series: { attribute: "series" }, src: { attribute: "src" }, annotations: { attribute: "annotations" }, note: { attribute: "note" } }; }
+    static get observed() { return ["values", "points", "series", "series-style", "title", "brownout", "brownout-level", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "note", "cache-key", "no-cache"]; }
+    static get properties() { return { values: { attribute: "values" }, points: { attribute: "points" }, series: { attribute: "series" }, src: { attribute: "src" }, note: { attribute: "note" } }; }
     render() {
       this.classList.add("c-time-series");
       // Points and bars are focusable marks (roving tabindex below); role=img
@@ -8449,13 +8478,15 @@ class ContourLegend extends ContourBase {
            else o.removeAttribute("aria-describedby");
          });
        }
-       // single tab stop: first option
-       const _items = this.querySelector(".c-legend__items");
-       if (_items) {
-         const opts = Array.from(_items.querySelectorAll(".c-legend__item"));
-         opts.forEach((o, i) => o.setAttribute("tabindex", i === 0 ? "0" : "-1"));
-         if (captionEl) opts.forEach((o) => o.setAttribute("aria-describedby", captionEl.id));
-       }
+        // single tab stop: first option (selectable legends only). Non-selectable
+        // legend items are not tab stops (R24-87).
+        const _items = this.querySelector(".c-legend__items");
+        if (_items) {
+          const opts = Array.from(_items.querySelectorAll(".c-legend__item"));
+          if (selectable) opts.forEach((o, i) => o.setAttribute("tabindex", i === 0 ? "0" : "-1"));
+          else opts.forEach((o) => o.setAttribute("tabindex", "-1"));
+          if (captionEl) opts.forEach((o) => o.setAttribute("aria-describedby", captionEl.id));
+        }
        // no-data entry from palette / no-data-color
        const ndColor = this.getAttribute("no-data-color");
        const ndLabel = this.getAttribute("no-data-label") || "No data";
