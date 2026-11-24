@@ -431,6 +431,21 @@ writeFileSync(join(dist, "contour-wc.esm.min.js"), `${minifyJs(wcEsm)}\n`, "utf-
 // remains the full bundle for consumers who want everything.
 const WC_CORE = ["core.mjs", "svg.mjs", "behaviours.mjs", "states.mjs", "registration.mjs", "shadow.mjs"];
 
+// R24-96: publish block appended to every family bundle so a consumer loading
+// contour-wc-<family>.esm.js gets window.ContourVersion / window.Contour /
+// contour:ready without also importing the excluded index.mjs entry. Mirrors
+// wcEsmPublish (build.mjs:412) but uses export var for the ESM family context.
+const familyPublish = `
+if (typeof window !== "undefined") {
+  window.ContourVersion = CONTOUR_VERSION;
+  if (!window.Contour) window.Contour = {
+    format: { value: formatValue, number: (value, format, locale) => formatValue(value, format, locale), time: (value, locale) => { try { return new Intl.DateTimeFormat(locale || undefined).format(new Date(value)); } catch (e) { return String(value); } }, locale: (locale) => locale || (typeof navigator !== "undefined" ? navigator.language : "en") },
+    markers: { shapes: MARKER_SHAPES, styles: markerStyles, assign: assignMarkers },
+  };
+  queueMicrotask(() => { try { window.dispatchEvent(new CustomEvent("contour:ready", { detail: { version: CONTOUR_VERSION, count: REGISTERED.length } })); } catch (e) {} });
+}
+`;
+
 const WC_FAMILIES = {
   navigation: ["navigation.mjs"],
   data: ["data.mjs"],
@@ -498,7 +513,7 @@ for (const [family, files] of Object.entries(WC_FAMILIES)) {
 for (const [family, files] of Object.entries(WC_FAMILIES)) {
   const depFiles = (WC_DEPENDENCIES[family] || []).flatMap((d) => WC_FAMILIES[d] || []);
   const familyBody = [...WC_CORE, ...depFiles, ...files].map((f) => stampVersion(stripWcEsm(readFileSync(join(root, "src/js/wc", f), "utf-8")))).join("\n");
-  const familyEsm = `${familyBody}\n`;
+  const familyEsm = `${familyBody}\n${familyPublish}`;
   writeFileSync(join(dist, `contour-wc-${family}.esm.js`), familyEsm, "utf-8");
   const familyMin = `${minifyJs(familyEsm)}\n`;
   writeFileSync(join(dist, `contour-wc-${family}.esm.min.js`), familyMin, "utf-8");
