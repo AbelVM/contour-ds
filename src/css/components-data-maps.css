@@ -1363,18 +1363,31 @@
     border-inline-start: 1px solid var(--color-border);
   }
   .c-split-view__divider {
-    inline-size: calc(0.25rem * var(--density, 1));
-    min-inline-size: calc(0.25rem * var(--density, 1));
-    background: var(--color-border-subtle);
+    /* R24-63: 24px grab band (WCAG 2.5.8 AA floor), not 4px. The visible
+       mark stays a centred 2px bar so the divider looks the same; only the
+       hit target grows. Mirrors .c-panel .c-resize-handle (components-shell.css:593). */
+    inline-size: calc(1.5rem * var(--density, 1));
+    min-inline-size: calc(1.5rem * var(--density, 1));
     cursor: ew-resize;
     z-index: var(--z-tooltip);
+    color: var(--color-control-edge);
+    display: grid;
+    place-items: center;
+    transition: color var(--dur-fast) var(--ease-standard);
+  }
+  .c-split-view__divider::after {
+    content: "";
+    inline-size: 2px;
+    block-size: calc(1.5rem * var(--density, 1));
+    border-radius: var(--radius-pill);
+    background: currentColor;
   }
   .c-split-view__divider:hover,
   .c-split-view__divider:focus-visible {
-    background: var(--color-accent);
+    color: var(--color-text-muted);
   }
   .c-split-view__divider--dragging {
-    background: var(--color-primary);
+    color: var(--color-primary);
   }
   .c-split-view--vertical {
     flex-direction: column;
@@ -1382,8 +1395,8 @@
   }
   .c-split-view--vertical .c-split-view__divider {
     inline-size: auto;
-    block-size: calc(0.25rem * var(--density, 1));
-    min-block-size: calc(0.25rem * var(--density, 1));
+    block-size: calc(1.5rem * var(--density, 1));
+    min-block-size: calc(1.5rem * var(--density, 1));
     cursor: ns-resize;
   }
   .c-split-view--vertical .c-split-view__pane--left {

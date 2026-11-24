@@ -719,6 +719,8 @@
   .c-banner--warning::before { content: "⚠"; color: var(--color-warning); font-weight: bold; margin-inline-end: 0.5rem; }
   .c-banner--danger { border-inline-start-color: var(--color-danger); }
   .c-banner--danger::before { content: "✕"; color: var(--color-danger); font-weight: bold; margin-inline-end: 0.5rem; }
+  .c-banner--error { border-inline-start-color: var(--color-danger); }
+  .c-banner--error::before { content: "✕"; color: var(--color-danger); font-weight: bold; margin-inline-end: 0.5rem; }
   .c-banner--info::before { content: "ℹ"; color: var(--color-info); font-weight: bold; margin-inline-end: 0.5rem; }
 
   /* -- Animation controls ------------------------------------------------- */

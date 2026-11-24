@@ -667,8 +667,12 @@ class ContourBanner extends ContourBase {
     render() {
       this.classList.add("c-banner");
       const variant = this.getAttribute("variant");
+      // R24-53: validate the variant against the supported set so a typo
+      // (e.g. "sucess") silently produces no class instead of a class with
+      // no rule and no icon — state must not be conveyed by hue alone.
+      const validVariants = ["info", "success", "warning", "danger", "error"];
       Array.from(this.classList).forEach((c) => { if (c.startsWith("c-banner--")) this.classList.remove(c); });
-      if (variant) this.classList.add("c-banner--" + variant);
+      if (variant && validVariants.includes(variant)) this.classList.add("c-banner--" + variant);
       const message = this.getAttribute("message");
       if (message) {
         const span = this.ensure(".c-banner__message", () => { const el = document.createElement("span"); el.className = "c-banner__message"; return el; });
@@ -870,7 +874,7 @@ class ContourSkeletonGroup extends ContourBase {
  * re-render (see core.mjs), so authored children survive an attribute change.
  */
 class ContourMapPopup extends ContourBase {
-  static get observed() { return ["title", "content", "cluster-count", "cluster-expanded", "cluster-items", "anchor", "position", "collision"]; }
+  static get observed() { return ["title", "content", "cluster-count", "cluster-expanded", "cluster-items", "anchor"]; }
   static get properties() { return { title: { attribute: "title" }, content: { attribute: "content" }, "cluster-count": { attribute: "cluster-count", type: Number }, "cluster-expanded": { attribute: "cluster-expanded", type: Boolean }, "cluster-items": { attribute: "cluster-items" } }; }
     render() {
       this.classList.add("c-map-popup");
