@@ -58,7 +58,10 @@ class ContourActivity extends ContourBase {
     static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-activity");
-      this.setAttribute("role", "list");
+      // R24-62: the items are role=button activation targets, so a role="list"
+      // container would be invalid (list must only contain listitems). Use
+      // "group" instead so the button children are valid.
+      this.setAttribute("role", "group");
       wireStates(this);
       loadRemote(this, "items");
       if (renderStates(this, "activity")) return;
@@ -157,7 +160,11 @@ class ContourActivityFeed extends ContourBase {
             filtered.forEach((it, idx) => {
               const item = document.createElement("li");
               item.className = "c-activity-feed__item" + (it.read ? "" : " c-activity-feed__item--unread");
-              item.setAttribute("role", "button");
+              // R24-62: li must expose listitem (not button) so ol > li is
+              // valid; the li stays the activation/tabstop target (roving
+              // tabindex lives on .c-activity-feed__item), so no separate
+              // focusable button role is added.
+              item.setAttribute("role", "listitem");
               // The first item is the list's tab stop. With every item at -1 the
               // keydown handler never saw focus inside the list, so arrows and
               // Enter did nothing for a keyboard user.

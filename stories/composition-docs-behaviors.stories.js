@@ -90,7 +90,8 @@ export const DocsShellNavigationTocAndCode = {
     await expect(canvasElement.querySelector(marked[0].getAttribute("href"))).toBeTruthy();
 
     await expect(copyBtn).toBeTruthy();
-    await expect(copyBtn.textContent).toContain("Copy");
+    // R24-135: the copy button is icon-only with an aria-label, not text.
+    await expect(copyBtn).toHaveAttribute("aria-label", "Copy");
   },
 };
 

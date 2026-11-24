@@ -1021,6 +1021,9 @@ class ContourPagination extends ContourBase {
         try { const v = new URLSearchParams(window.location.search).get("c-pagination"); if (v !== null) currentAttr = v; } catch (e) {}
       }
       const current = parseInt(currentAttr, "10") || 1;
+      // R24-39: publish the current page as a `page` attribute so the state is
+      // readable without a click (the activate handler sets it on navigation).
+      this.setAttribute("page", String(current));
       if (pages) {
         let count = parseInt(pages, 10);
         if (!Number.isFinite(count) || count < 1) {

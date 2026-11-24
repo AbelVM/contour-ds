@@ -594,7 +594,7 @@
       "name": "contour-axis",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-axis` (complete-widget). Variants: c-axis--horizontal, c-axis--vertical. Elements: c-axis__label, c-axis__line, c-axis__tick. Parts: axis. Slots: (default)."
+        "value": "Contour component `c-axis` (complete-widget). Variants: c-axis--horizontal, c-axis--value-ticks, c-axis--vertical. Elements: c-axis__label, c-axis__line, c-axis__tick. Parts: axis. Slots: (default)."
       },
       "attributes": [
         {
@@ -1023,11 +1023,23 @@
           "description": "Boolean attribute for c-btn."
         },
         {
+          "name": "href",
+          "description": "Attribute for c-btn."
+        },
+        {
           "name": "label",
           "description": "Attribute for c-btn."
         },
         {
+          "name": "loading",
+          "description": "Attribute for c-btn."
+        },
+        {
           "name": "size",
+          "description": "Attribute for c-btn."
+        },
+        {
+          "name": "title",
           "description": "Attribute for c-btn."
         },
         {

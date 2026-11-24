@@ -2280,12 +2280,15 @@ class ContourPopover extends ContourBase {
       const anchorEl = anchorSel ? (anchorSel.startsWith("#") ? document.getElementById(anchorSel.slice(1)) : document.querySelector(anchorSel)) : null;
       if (this._popoverAnchorEl && this._popoverAnchorEl !== anchorEl) {
         this._popoverAnchorEl.style.removeProperty("anchor-name");
+        this._popoverAnchorEl.removeAttribute("aria-controls");
+        this._popoverAnchorEl.removeAttribute("aria-expanded");
       }
       this._popoverAnchorEl = anchorEl || null;
       if (anchorEl) {
         const anchorName = "--popover-" + this.id;
         anchorEl.style.setProperty("anchor-name", anchorName);
         this.style.setProperty("position-anchor", anchorName);
+        anchorEl.setAttribute("aria-controls", this.id);
         if (!this._popoverAnchorDispose) {
           this._popoverAnchorDispose = true;
           onDispose(this, () => {
@@ -2297,10 +2300,19 @@ class ContourPopover extends ContourBase {
         this.style.removeProperty("position-anchor");
       }
     }
+    // R24-54: reflect the popover's open state on the anchor trigger so the
+    // trigger announces control over (aria-controls) and expansion of (aria-expanded)
+    // the popover. No-op when there is no anchor/trigger.
+    _setPopoverTriggerExpanded(open) {
+      const trg = this._popoverAnchorEl;
+      if (!trg) return;
+      trg.setAttribute("aria-controls", this.id);
+      trg.setAttribute("aria-expanded", String(!!open));
+    }
     enhance() {
       if (this._wiredPopover) return;
       this._wiredPopover = true;
-      const close = () => { try { this.hidePopover(); } catch (e) {} this.classList.remove("is-open"); this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true })); };
+      const close = () => { try { this.hidePopover(); } catch (e) {} this.classList.remove("is-open"); this.dispatchEvent(new CustomEvent("contour:hide", { bubbles: true, composed: true })); this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true })); this._setPopoverTriggerExpanded(false); };
       const keyHandler = (e) => {
         const open = this.classList.contains("is-open") || this.matches(":popover-open");
         if (!open) return;
@@ -2317,12 +2329,15 @@ class ContourPopover extends ContourBase {
       };
       document.addEventListener("keydown", keyHandler);
       onDispose(this, () => document.removeEventListener("keydown", keyHandler));
-      // R24-54: focus first focusable on open, emit contour:show.
+      // R24-54: focus first focusable on open (fall back to the popover itself),
+      // emit contour:show, and reflect open state on the anchor trigger.
       const showHandler = () => {
         this.classList.add("is-open");
         this.dispatchEvent(new CustomEvent("contour:show", { bubbles: true, composed: true }));
         const focusable = this.querySelector('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
         if (focusable) { try { focusable.focus(); } catch (e) {} }
+        else { try { this.focus(); } catch (e) {} }
+        this._setPopoverTriggerExpanded(true);
       };
       this.addEventListener("beforetoggle", (e) => {
         if (e.newState === "open") showHandler();
@@ -2410,11 +2425,22 @@ class ContourDatePicker extends ContourBase {
       const help = this.getAttribute("help");
       let msg = this.querySelector(".c-date-picker__message");
       if (err || help) {
-        if (!msg) { msg = document.createElement("div"); msg.className = "c-date-picker__message"; this.appendChild(msg); }
+        if (!msg) { msg = document.createElement("div"); msg.className = "c-date-picker__message"; if (!msg.id) msg.id = contourId("c-date-picker-message"); this.appendChild(msg); }
         msg.textContent = err || help || "";
         msg.classList.toggle("c-date-picker__message--error", !!err);
       } else if (msg) { msg.remove(); }
       if (err) this.classList.add("is-error"); else this.classList.remove("is-error");
+      // R24-81: associate the error/help message with the input(s); flag inverted range.
+      let pickerInvalid = !!err;
+      if (this.hasAttribute("range")) pickerInvalid = pickerInvalid || this._validateRange();
+      const describedBy = msg ? msg.id : "";
+      const applyMsg = (ctrl) => {
+        if (pickerInvalid) ctrl.setAttribute("aria-invalid", "true"); else ctrl.removeAttribute("aria-invalid");
+        if (describedBy) ctrl.setAttribute("aria-describedby", describedBy); else ctrl.removeAttribute("aria-describedby");
+      };
+      applyMsg(input);
+      const endEl = this.querySelector(".c-date-picker__end");
+      if (endEl) applyMsg(endEl);
       // Calendar affordance (R14-22): a toggle + month grid alongside the native input.
       const toggle = this.ensure(".c-date-picker__calendar-toggle", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-date-picker__calendar-toggle"; el.type = "button"; el.textContent = "📅"; el.setAttribute("aria-label", "Open calendar"); el.setAttribute("aria-expanded", "false"); return el; });
       let cal = this.querySelector(".c-date-picker__calendar");
@@ -2433,8 +2459,10 @@ class ContourDatePicker extends ContourBase {
       this._calMonth = month;
       const y = month.getFullYear();
       const m = month.getMonth();
+      const locale = this.getAttribute("locale") || undefined;
+      const firstDow = this._datePickerFirstDayOfWeek(locale);
       const first = new Date(y, m, 1);
-      const startDay = first.getDay();
+      const startDay = (first.getDay() - firstDow + 7) % 7;
       const daysInMonth = new Date(y, m + 1, 0).getDate();
       cal.innerHTML = "";
       const header = document.createElement("div");
@@ -2465,16 +2493,18 @@ class ContourDatePicker extends ContourBase {
         row.appendChild(cell);
         cells++;
       };
-      const weekdays = ["Su","Mo","Tu","We","Th","Fr","Sa"];
-      const weekdayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-      weekdays.forEach((w, i) => {
+      const weekdaysShort = ["Su","Mo","Tu","We","Th","Fr","Sa"];
+      const weekdaysLong = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+      for (let i = 0; i < 7; i++) {
+        const w = (firstDow + i) % 7;
         const h = document.createElement("div");
         h.className = "c-date-picker__calendar-weekday";
         h.setAttribute("role", "columnheader");
-        h.setAttribute("aria-label", weekdayNames[i]);
-        h.textContent = w;
+        const ref = new Date(2026, 0, w + 1);
+        h.setAttribute("aria-label", ref.toLocaleDateString(locale, { weekday: "long" }) || weekdaysLong[w]);
+        h.textContent = ref.toLocaleDateString(locale, { weekday: "short" }) || weekdaysShort[w];
         push(h);
-      });
+      }
       for (let i = 0; i < startDay; i++) {
         const empty = document.createElement("div");
         empty.className = "c-date-picker__calendar-day c-date-picker__calendar-day--empty";
@@ -2509,10 +2539,23 @@ class ContourDatePicker extends ContourBase {
           continue;
         }
         btn.addEventListener("click", () => {
-          if (input) { input.value = iso; input.dispatchEvent(new Event("change", { bubbles: true })); }
+          if (!input) return;
+          const range = this.hasAttribute("range");
+          if (range) {
+            const endInput = this.querySelector(".c-date-picker__end");
+            const setStart = this._rangeStartNext !== false;
+            if (setStart) { input.value = iso; this._rangeStartNext = false; }
+            else if (endInput) { endInput.value = iso; this._rangeStartNext = true; }
+            input.dispatchEvent(new Event("change", { bubbles: true }));
+            if (endInput) endInput.dispatchEvent(new Event("change", { bubbles: true }));
+          } else {
+            input.value = iso;
+            input.dispatchEvent(new Event("change", { bubbles: true }));
+          }
           cal.setAttribute("hidden", "");
           const tgl = this.querySelector(".c-date-picker__calendar-toggle");
           if (tgl) tgl.setAttribute("aria-expanded", "false");
+          this._validateRange();
         });
         push(btn);
       }
@@ -2532,6 +2575,24 @@ class ContourDatePicker extends ContourBase {
         this._internals.setFormValue(start && start.value ? start.value : null);
       }
       this._syncValidity(this.hasAttribute("required") && !(start && start.value));
+    }
+    // R24-81: first day of week respected from locale (Sunday vs Monday).
+    _datePickerFirstDayOfWeek(locale) {
+      const sundayStart = ["en-US","en-CA","en-PH","ja-JP","ko-KR","th-TH","ar-SA","he-IL"];
+      return sundayStart.includes(String(locale || "").toLowerCase()) ? 0 : 1;
+    }
+    // R24-81: flag an inverted range (start > end) on both inputs, unless an
+    // explicit error attribute already owns aria-invalid.
+    _validateRange() {
+      if (!this.hasAttribute("range")) return false;
+      const start = this.querySelector(".c-date-picker__input");
+      const end = this.querySelector(".c-date-picker__end");
+      if (!start || !end) return false;
+      const inverted = !!start.value && !!end.value && start.value > end.value;
+      if (this.getAttribute("error")) return inverted;
+      if (inverted) { start.setAttribute("aria-invalid", "true"); end.setAttribute("aria-invalid", "true"); }
+      else { start.removeAttribute("aria-invalid"); end.removeAttribute("aria-invalid"); }
+      return inverted;
     }
     enhance() {
       if (this._wiredDatePicker) return;
@@ -2713,11 +2774,15 @@ class ContourTimePicker extends ContourBase {
       const help = this.getAttribute("help");
       let msg = this.querySelector(".c-time-picker__message");
       if (err || help) {
-        if (!msg) { msg = document.createElement("div"); msg.className = "c-time-picker__message"; this.appendChild(msg); }
+        if (!msg) { msg = document.createElement("div"); msg.className = "c-time-picker__message"; if (!msg.id) msg.id = contourId("c-time-picker-message"); this.appendChild(msg); }
         msg.textContent = err || help || "";
         msg.classList.toggle("c-time-picker__message--error", !!err);
       } else if (msg) { msg.remove(); }
       if (err) this.classList.add("is-error"); else this.classList.remove("is-error");
+      // R24-81: associate the error/help message with the input.
+      const tMsg = msg ? msg.id : "";
+      if (err) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+      if (tMsg) input.setAttribute("aria-describedby", tMsg); else input.removeAttribute("aria-describedby");
       if (this._internals) this._syncFormValue();
     }
     enhance() {
@@ -2803,11 +2868,15 @@ class ContourColorPicker extends ContourBase {
       const help = this.getAttribute("help");
       let msg = this.querySelector(".c-color-picker__message");
       if (err || help) {
-        if (!msg) { msg = document.createElement("div"); msg.className = "c-color-picker__message"; this.appendChild(msg); }
+        if (!msg) { msg = document.createElement("div"); msg.className = "c-color-picker__message"; if (!msg.id) msg.id = contourId("c-color-picker-message"); this.appendChild(msg); }
         msg.textContent = err || help || "";
         msg.classList.toggle("c-color-picker__message--error", !!err);
       } else if (msg) { msg.remove(); }
       if (err) this.classList.add("is-error"); else this.classList.remove("is-error");
+      // R24-81: associate the error/help message with the input.
+      const cMsg = msg ? msg.id : "";
+      if (err) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+      if (cMsg) input.setAttribute("aria-describedby", cMsg); else input.removeAttribute("aria-describedby");
       if (this._internals) this._syncFormValue();
     }
     enhance() {

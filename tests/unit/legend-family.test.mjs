@@ -40,9 +40,12 @@ describe("ContourBivariateLegend (CDS-050)", () => {
 
     const cells = host.querySelectorAll(".c-bivariate-legend__cell");
     expect(cells.length).toBe(9);
+    // R24-33: roving tabindex — one cell is the tab stop, the rest are -1.
+    const stops = Array.from(cells).filter((c) => c.getAttribute("tabindex") === "0");
+    expect(stops.length).toBe(1);
     cells.forEach((c) => {
       expect(c.getAttribute("role")).toBe("button");
-      expect(c.getAttribute("tabindex")).toBe("0");
+      expect(["0", "-1"]).toContain(c.getAttribute("tabindex"));
     });
     host.remove();
   });

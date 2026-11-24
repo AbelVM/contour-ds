@@ -175,7 +175,7 @@
     "contour:hover": { payload: ["row"], composed: true },
     "contour:input": { payload: ["name", "value", "checked"], composed: true },
     "contour:invalid": { payload: ["field", "input", "message"], composed: true, cancelable: true },
-    "contour:inspect-action": { payload: ["label"], composed: true },
+    "contour:inspect-action": { payload: ["label", "value"], composed: true },
     "contour:layer-opacity": { payload: ["layerId", "name", "opacity"], composed: true },
     "contour:layer-rename": { payload: ["layerId", "name", "newName"], composed: true },
     "contour:layer-duplicate": { payload: ["layerId", "name"], composed: true },

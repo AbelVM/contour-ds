@@ -35,9 +35,11 @@ export const Default = {
     await expect(rows(t).length).toBe(6);
     await expect(rows(t)[0]).toHaveClass(/c-file-tree__row--dir/);
     await expect(rows(t)[0]).toHaveTextContent("src");
-    // Depth is carried by the row's inline start, so nesting is visible.
+    // Depth is carried by the row's inline start, so nesting is visible. The
+    // component writes --depth; the sheet computes padding-inline-start from it
+    // (depth 2 = 2rem = 32px at the default root size).
     const helpers = rows(t).find((r) => r.textContent === "helpers.mjs");
-    await expect(helpers.style.paddingInlineStart).toBe("2rem");
+    await expect(getComputedStyle(helpers).paddingInlineStart).toBe("32px");
   },
 };
 

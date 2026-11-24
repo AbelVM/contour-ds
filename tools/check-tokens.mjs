@@ -81,6 +81,9 @@ const HOOK_LEDGER = new Set([
   "--flow-space",
   "--dot-color", "--live-color", "--live-text", "--view-transition-name",
   "--comparison-pos",
+  // R24-34: contour-comparison writes each axis tick's position as a percent
+  // of the numeric range; read by .c-axis--value-ticks .c-axis__tick.
+  "--tick-pos",
   "--color-surface-0",
   // Host-set layout inputs (R18-34): contour-dashboard-grid writes these from
   // its `cols` / `gap` attributes, so they are inputs the author sets on the

@@ -1,4 +1,4 @@
-import { ContourBase, define, onDispose , flagOn, warnBadJson } from './core.mjs';
+import { ContourBase, define, onDispose , flagOn, warnBadJson, safeHref } from './core.mjs';
 import { wireSegmented, modalContain } from './behaviours.mjs';
 class ContourPressableFull extends ContourBase {
     static get observed() { return ["disabled", "label"]; }
@@ -101,6 +101,9 @@ class ContourShortcutRowFull extends ContourBase {
     static get properties() { return { desc: { attribute: "desc" }, key: { attribute: "key" } }; }
     render() {
       this.classList.add("c-shortcut-row");
+      // R24-62: shortcut-list rows are role-less; expose listitem so a
+      // role="list" container's children resolve validly (list > listitem).
+      if (!this.hasAttribute("role")) this.setAttribute("role", "listitem");
       const key = this.getAttribute("key");
       const desc = this.getAttribute("desc");
       if (key) {
@@ -551,15 +554,20 @@ class ContourSplitView extends ContourBase {
       if (!this.querySelector(".c-split-view__pane")) {
         const p1 = document.createElement("div");
         p1.className = "c-split-view__pane c-split-view__pane--left";
+        p1.setAttribute("role", "region");
         if (this.getAttribute("left-label")) p1.setAttribute("aria-label", this.getAttribute("left-label"));
         const divider = document.createElement("div");
         divider.className = "c-split-view__divider";
         divider.setAttribute("tabindex", "0");
         divider.setAttribute("role", "separator");
         divider.setAttribute("aria-valuenow", this.getAttribute("value") || "50");
+        divider.setAttribute("aria-valuemin", "10");
+        divider.setAttribute("aria-valuemax", "90");
+        divider.setAttribute("aria-orientation", vertical ? "vertical" : "horizontal");
         divider.setAttribute("aria-label", "Split divider");
         const p2 = document.createElement("div");
         p2.className = "c-split-view__pane c-split-view__pane--right";
+        p2.setAttribute("role", "region");
         if (this.getAttribute("right-label")) p2.setAttribute("aria-label", this.getAttribute("right-label"));
         this.appendChild(p1);
         this.appendChild(divider);
@@ -573,6 +581,9 @@ class ContourSplitView extends ContourBase {
         divider.setAttribute("tabindex", "0");
         divider.setAttribute("role", "separator");
         divider.setAttribute("aria-valuenow", this.getAttribute("value") || "50");
+        divider.setAttribute("aria-valuemin", "10");
+        divider.setAttribute("aria-valuemax", "90");
+        divider.setAttribute("aria-orientation", vertical ? "vertical" : "horizontal");
         divider.setAttribute("aria-label", "Split divider");
         this.appendChild(divider);
       }
@@ -580,7 +591,12 @@ class ContourSplitView extends ContourBase {
       const p1 = this.querySelector(".c-split-view__pane--left");
       if (p1) p1.style.flex = `0 0 ${v}%`;
       const divider = this.querySelector(".c-split-view__divider");
-      if (divider) divider.setAttribute("aria-valuenow", v);
+      if (divider) {
+        divider.setAttribute("aria-valuenow", v);
+        divider.setAttribute("aria-valuemin", "10");
+        divider.setAttribute("aria-valuemax", "90");
+        divider.setAttribute("aria-orientation", vertical ? "vertical" : "horizontal");
+      }
     }
     enhance() {
       if (this._wiredSplitView) return;
@@ -662,11 +678,13 @@ class ContourScrollArea extends ContourBase {
   }
   define("contour-scroll-area", ContourScrollArea);
 class ContourBtn extends ContourBase {
-    static get observed() { return ["variant", "size", "color", "label", "disabled"]; }
+    static get observed() { return ["variant", "size", "color", "label", "disabled", "href", "loading", "title"]; }
     static get properties() { return { variant: { attribute: "variant" }, size: { attribute: "size" }, color: { attribute: "color" }, label: { attribute: "label" }, disabled: { attribute: "disabled", type: Boolean } }; }
     render() {
       this.classList.add("c-btn");
-      Array.from(this.classList).forEach((c) => { if (c.startsWith("c-btn--")) this.classList.remove(c); });
+      // R24-68: do not strip authored variant classes (e.g. c-btn--ghost);
+      // only add the attribute-driven ones on top so authored modifiers survive
+      // re-render.
       for (const attr of ["variant", "size", "color"]) {
         const val = this.getAttribute(attr);
         if (val) this.classList.add("c-btn--" + val);
@@ -679,9 +697,19 @@ class ContourBtn extends ContourBase {
         this.removeAttribute("aria-disabled");
         if (!this.hasAttribute("tabindex") || this.getAttribute("tabindex") === "-1") this.setAttribute("tabindex", "0");
       }
-      const label = this.getAttribute("label");
+      // Name icon-only buttons from label/title when there is no text content.
+      const label = this.getAttribute("label") || this.getAttribute("title");
       if (label && !this.hasChildNodes()) this.textContent = label;
       if (label && !this.hasAttribute("aria-label")) this.setAttribute("aria-label", label);
+      // Loading state: expose data-loading + aria-busy so the spinner CSS and
+      // assistive technology both reflect the busy state.
+      if (this.hasAttribute("loading")) {
+        this.setAttribute("data-loading", "true");
+        this.setAttribute("aria-busy", "true");
+      } else {
+        this.removeAttribute("data-loading");
+        this.removeAttribute("aria-busy");
+      }
     }
     enhance() {
       if (this._wiredBtn) return;
@@ -693,6 +721,13 @@ class ContourBtn extends ContourBase {
       this.addEventListener("click", (e) => {
         if (isDisabled()) { e.preventDefault(); e.stopImmediatePropagation(); }
       }, true);
+      // R24-68: optional href mode — sanitize via safeHref and navigate on
+      // click/Enter (guard above keeps disabled buttons from navigating).
+      this.addEventListener("click", (e) => {
+        if (isDisabled()) return;
+        const href = safeHref(this.getAttribute("href"));
+        if (href && href !== "#") location.href = href;
+      });
       this.addEventListener("keydown", (e) => {
         if (isDisabled()) { e.preventDefault(); e.stopImmediatePropagation(); return; }
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); this.click(); this.dispatchEvent(new CustomEvent("contour:activate", { bubbles: true, composed: true })); }

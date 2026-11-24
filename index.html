@@ -6259,10 +6259,10 @@ means obvious.
                   <kbd class="c-kbd">Esc</kbd>
                 </div>
                 <div class="c-command__list" role="listbox" aria-label="Results">
-                  <button class="c-command__item" type="button" role="option" aria-selected="true">
+                  <button class="c-command__item" type="button" role="option" aria-selected="true" tabindex="-1">
                     <span class="c-command__item-title">Go to route</span>
                   </button>
-                  <button class="c-command__item" type="button" role="option" aria-selected="false">
+                  <button class="c-command__item" type="button" role="option" aria-selected="false" tabindex="-1">
                     <span class="c-command__item-title">Export GeoJSON</span>
                   </button>
                 </div>
@@ -16249,7 +16249,7 @@ el.batch(() =&gt; {
                       <tr><td><code>contour:hover</code></td><td><code>row</code></td><td>true</td></tr>
                       <tr><td><code>contour:input</code></td><td><code>name</code>, <code>value</code>, <code>checked</code></td><td>true</td></tr>
                       <tr><td><code>contour:invalid</code></td><td><code>field</code>, <code>input</code>, <code>message</code></td><td>true (cancelable)</td></tr>
-                      <tr><td><code>contour:inspect-action</code></td><td><code>label</code></td><td>true</td></tr>
+                      <tr><td><code>contour:inspect-action</code></td><td><code>label</code>, <code>value</code></td><td>true</td></tr>
                       <tr><td><code>contour:layer-duplicate</code></td><td><code>layerId</code>, <code>name</code></td><td>true</td></tr>
                       <tr><td><code>contour:layer-opacity</code></td><td><code>layerId</code>, <code>name</code>, <code>opacity</code></td><td>true</td></tr>
                       <tr><td><code>contour:layer-projection</code></td><td><code>layerId</code>, <code>name</code>, <code>projection</code></td><td>true</td></tr>
@@ -21784,6 +21784,20 @@ el.batch(() =&gt; {
               </div>
             </div>
             <div class="c-panel__body">
+              
+          <div class="c-panel">
+            <div class="c-panel__head">
+              <div>
+                <h3 class="c-panel__title">Attribute &amp; property reference</h3>
+                <p class="ds-panel__prose">
+                  Every attribute, boolean attribute, slot and part declared by each block,
+                  counted from <code class="c-kbd">dist/contour.components.json</code>.
+                  Boolean attributes are set by presence; all others take a string value.
+                  Blocks with no declared attributes are omitted.
+                </p>
+              </div>
+            </div>
+            <div class="c-panel__body">
               <div class="c-table-wrap">
                 <table class="c-table">
                   <caption>Component attribute reference (226 blocks)</caption>
@@ -21992,7 +22006,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-btn</code></td>
-      <td><code>variant</code>, <code>size</code>, <code>color</code>, <code>label</code>, <code>disabled</code></td>
+      <td><code>variant</code>, <code>size</code>, <code>color</code>, <code>label</code>, <code>disabled</code>, <code>href</code>, <code>loading</code>, <code>title</code></td>
       <td><code>disabled</code></td>
       <td><code>(default)</code></td>
       <td><code>btn</code></td>
@@ -23625,6 +23639,8 @@ el.batch(() =&gt; {
           </div>
             </div>
           </div>
+            </div>
+          </div>
 
 
           <div class="ds-spec">
@@ -25231,8 +25247,8 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-avatar--accent</code>, <code>c-avatar--lg</code></dd>
-                <dt>Elements</dt><dd>2</dd>
-                <dt>Tokens</dt><dd>12</dd>
+                <dt>Elements</dt><dd>3</dd>
+                <dt>Tokens</dt><dd>13</dd>
               </dl>
             </div>
           </details>
@@ -25252,9 +25268,9 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
             <summary class="c-disclosure__summary"><code>contour-axis</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Inputs</dt><dd>—</dd>
+                <dt>Inputs</dt><dd><code>--tick-pos</code></dd>
                 <dt>Vars</dt><dd>—</dd>
-                <dt>Variants</dt><dd><code>c-axis--horizontal</code>, <code>c-axis--vertical</code></dd>
+                <dt>Variants</dt><dd><code>c-axis--horizontal</code>, <code>c-axis--value-ticks</code>, <code>c-axis--vertical</code></dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>6</dd>
               </dl>
@@ -25304,7 +25320,7 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
                 <dt>Elements</dt><dd>6</dd>
-                <dt>Tokens</dt><dd>10</dd>
+                <dt>Tokens</dt><dd>12</dd>
               </dl>
             </div>
           </details>
@@ -27199,8 +27215,8 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
-                <dt>Elements</dt><dd>6</dd>
-                <dt>Tokens</dt><dd>6</dd>
+                <dt>Elements</dt><dd>7</dd>
+                <dt>Tokens</dt><dd>12</dd>
               </dl>
             </div>
           </details>
@@ -27403,8 +27419,8 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-sidebar--collapsed</code></dd>
-                <dt>Elements</dt><dd>3</dd>
-                <dt>Tokens</dt><dd>11</dd>
+                <dt>Elements</dt><dd>4</dd>
+                <dt>Tokens</dt><dd>13</dd>
               </dl>
             </div>
           </details>
@@ -27582,9 +27598,9 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
               <dl class="c-stack">
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
-                <dt>Variants</dt><dd><code>c-status-light--success</code></dd>
+                <dt>Variants</dt><dd><code>c-status-light--danger</code>, <code>c-status-light--error</code>, <code>c-status-light--info</code>, <code>c-status-light--neutral</code>, <code>c-status-light--success</code>, <code>c-status-light--warning</code></dd>
                 <dt>Elements</dt><dd>1</dd>
-                <dt>Tokens</dt><dd>7</dd>
+                <dt>Tokens</dt><dd>10</dd>
               </dl>
             </div>
           </details>
@@ -27907,7 +27923,7 @@ area.addEventListener("contour:map-control", (e) =&amp;gt; {
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
-                <dt>Elements</dt><dd>4</dd>
+                <dt>Elements</dt><dd>5</dd>
                 <dt>Tokens</dt><dd>16</dd>
               </dl>
             </div>

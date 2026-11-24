@@ -291,7 +291,7 @@
       "c-btn"
     ],
     "body": [
-      "<contour-btn label=\"${1:label}\">$0</contour-btn>"
+      "<contour-btn label=\"${1:label}\" title=\"${2:title}\">$0</contour-btn>"
     ],
     "description": "Contour c-btn (complete-widget)",
     "scope": "html,vue,jsx,tsx"

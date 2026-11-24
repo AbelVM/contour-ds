@@ -8652,6 +8652,7 @@
      AXIS — chart axis with ticks
      ======================================================================= */
   .c-axis {
+    position: relative;
     display: flex;
     font-family: var(--font-mono);
     font-size: var(--type-micro);
@@ -8659,10 +8660,43 @@
   }
   .c-axis--horizontal { flex-direction: row; justify-content: space-between; }
   .c-axis--vertical { flex-direction: column; justify-content: space-between; }
+  /* Default tick layout: flex, for authored `.c-axis__tick` children that a
+     consumer writes by hand (the guide's own specimen). */
   .c-axis__tick {
     display: flex;
     align-items: center;
     gap: calc(var(--space-3xs) * var(--density, 1));
+  }
+  /* R24-34: ticks positioned by VALUE. The old rule laid every tick out with
+     `justify-content: space-between`, so on a 0–100 scale "1" sat at the
+     midpoint of a 0–10 range — the axis lied about where its own ticks sit.
+     The component now writes `--tick-pos` (a percent of the numeric range)
+     on each generated tick and toggles this class on the host; the sheet
+     pins the tick to that position instead of letting flex space it out.
+     Authored ticks keep the flex rule above. */
+  .c-axis--value-ticks {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    /* Absolute ticks are out of flow, so the axis needs its own height or it
+       collapses to zero (guide-contract zero-size arm). */
+    min-block-size: calc(var(--type-micro) * 2);
+  }
+  .c-axis--value-ticks .c-axis__tick {
+    position: absolute;
+    inset-inline-start: var(--tick-pos, 0%);
+    transform: translateX(-50%);
+  }
+  /* Vertical axis: ticks run down the block axis, so pin them by block-start. */
+  .c-axis--vertical.c-axis--value-ticks {
+    inline-size: auto;
+    block-size: 100%;
+    min-block-size: 0;
+  }
+  .c-axis--vertical.c-axis--value-ticks .c-axis__tick {
+    inset-inline-start: auto;
+    inset-block-start: var(--tick-pos, 0%);
+    transform: translateY(-50%);
   }
   .c-axis__label { white-space: nowrap; text-overflow: ellipsis; overflow: hidden;     max-inline-size: calc(6rem * var(--density, 1)); }
   .c-axis__line {
@@ -10875,6 +10909,18 @@
     outline-offset: -2px;
   }
   .c-bivariate-legend__cell:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 1px;
+  }
+  /* R24-33: the BASE `.c-bivariate` matrix had the same defect — click set
+     `data-selected` but no rule existed for it, so a selected cell was
+     visually identical to an unselected one. The highlight is drawn inside
+     the cell so it survives the 2 px grid gap without being clipped. */
+  .c-bivariate__cell[data-selected] {
+    outline: 2px solid var(--color-text-strong);
+    outline-offset: -2px;
+  }
+  .c-bivariate__cell:focus-visible {
     outline: 2px solid var(--color-focus-ring);
     outline-offset: 1px;
   }

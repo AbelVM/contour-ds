@@ -128,12 +128,22 @@ class ContourSteps extends ContourBase {
       // are list items, rather than a role="list" on a <div> with role="listitem"
       // children recreating what the platform already provides.
       let list = this.querySelector(".c-steps__list");
-      if (!list) { list = document.createElement("ol"); list.className = "c-steps__list"; list.setAttribute("aria-label", this.getAttribute("aria-label") || "Steps"); this.appendChild(list); }
+      if (!list) {
+        // R24-147: steps are a vertical list — the <ol> numbers itself and the
+        // items are native list items; there is no orientation attribute.
+        list = document.createElement("ol");
+        list.className = "c-steps__list";
+        list.setAttribute("aria-label", this.getAttribute("aria-label") || "Steps");
+        this.appendChild(list);
+      }
       wireStates(this);
       loadRemote(this, "steps");
       if (renderStates(this, "steps")) return;
       const steps = remoteData(this, "steps");
       const authored = Array.from(this.children).filter((n) => n.classList && n.classList.contains("c-steps__item"));
+      // R24-147: authored items are adopted into the ol so they share the list's
+      // semantics and the aria-current / tabindex pass below applies to them too.
+      authored.forEach((it) => { if (it.parentNode !== list) list.appendChild(it); });
       if (steps && !authored.length) {
         // Drop previously generated items so a re-render cannot stack a second set.
         Array.from(list.querySelectorAll(".c-steps__item")).forEach((n) => n.remove());
@@ -183,7 +193,7 @@ class ContourSteps extends ContourBase {
         this.addEventListener("keydown", (e) => {
           const items = Array.from(this.querySelectorAll(".c-steps__item"));
           if (!items.length) return;
-          navKey(e, items, { wrap: false, homeEnd: true, rtl: isRtl(this), onNavigate: (i) => { this._current = i; items.forEach((it, j) => { it.setAttribute("aria-current", j === i ? "step" : ""); it.tabIndex = j === i ? 0 : -1; }); const title = items[i].querySelector(".c-steps__title")?.textContent || ""; this.dispatchEvent(new CustomEvent("contour:step-change", { bubbles: true, composed: true, detail: { index: i, title } })); }, onKey: () => { if (e.key === "Enter" || e.key === " ") { const idx = items.indexOf(document.activeElement); const title = document.activeElement.querySelector(".c-steps__title")?.textContent || ""; this.dispatchEvent(new CustomEvent("contour:step-activate", { bubbles: true, composed: true, detail: { index: idx, title } })); } } });
+          navKey(e, items, { wrap: false, homeEnd: true, rtl: isRtl(this),           onNavigate: (i) => { this._current = i; items.forEach((it, j) => { if (j === i) it.setAttribute("aria-current", "step"); else it.removeAttribute("aria-current"); it.tabIndex = j === i ? 0 : -1; }); const title = items[i].querySelector(".c-steps__title")?.textContent || ""; this.dispatchEvent(new CustomEvent("contour:step-change", { bubbles: true, composed: true, detail: { index: i, title } })); }, onKey: () => { if (e.key === "Enter" || e.key === " ") { const idx = items.indexOf(document.activeElement); const title = document.activeElement.querySelector(".c-steps__title")?.textContent || ""; this.dispatchEvent(new CustomEvent("contour:step-activate", { bubbles: true, composed: true, detail: { index: idx, title } })); } } });
         });
         this.addEventListener("click", (e) => {
           const item = e.target && e.target.closest ? e.target.closest(".c-steps__item") : null;
@@ -211,11 +221,12 @@ class ContourLink extends ContourBase {
       this.classList.add("c-link");
       const href = this.getAttribute("href");
       const label = this.getAttribute("label");
-      // Clear previously generated link so a re-render cannot stack a second one.
-      const prevLink = this.querySelector("a");
-      if (prevLink) prevLink.remove();
+      // R24-144: remove only generated anchors — an authored-only link keeps
+      // its own markup and renders nothing generated.
+      Array.from(this.querySelectorAll("a[data-contour-generated]")).forEach((n) => n.remove());
       if (href && label) {
         const a = document.createElement("a");
+        a.dataset.contourGenerated = "";
         a.href = safeHref(href);
         a.textContent = label;
         const ariaLabel = this.getAttribute("aria-label");
@@ -372,10 +383,15 @@ class ContourDoDont extends ContourBase {
       // `__item--dont` — and the word on top of it is `__label`. There is no
       // `__do` or `__dont` element in the system.
       Array.from(this.querySelectorAll(".c-do-dont__item")).forEach((n) => n.remove());
+      // R24-139: tabindex + role are set in render so they survive re-render
+      // (enhance() only runs once). Items are keyboard-activated (Enter/Space),
+      // so they are buttons, not plain listitems — listitem alone is not
+      // focusable and carries no activation semantics.
       const item = (kind, word, text) => {
         const el = document.createElement("div");
         el.className = `c-do-dont__item c-do-dont__item--${kind}`;
-        el.setAttribute("role", "listitem");
+        el.setAttribute("role", "button");
+        el.setAttribute("tabindex", "0");
         const label = document.createElement("p");
         label.className = "c-do-dont__label";
         label.textContent = word;
@@ -427,7 +443,11 @@ class ContourFlag extends ContourBase {
       if (variant) this.classList.add("c-flag--" + variant);
       const label = this.getAttribute("label");
       if (label) {
-        this.textContent = label;
+        // R24-144: update the text node, not textContent — an authored icon or
+        // any other authored child must survive re-render.
+        let text = Array.from(this.childNodes).find((n) => n.nodeType === 3);
+        if (!text) { text = document.createTextNode(""); this.appendChild(text); }
+        text.nodeValue = label;
       }
     }
   }
@@ -584,6 +604,10 @@ class ContourShowcaseFull extends ContourBase {
         }
       });
       this.addEventListener("keydown", (e) => {
+        // R24-139: authored interactive children own Enter/Space — only act when
+        // the target is not a button, link, or other focusable authored control.
+        const target = e.target && e.target.closest ? e.target.closest("button, a, input, select, textarea, [role='button'], [role='link'], [role='checkbox'], [role='menuitem'], [role='option'], [role='tab']") : null;
+        if (target && this.contains(target)) return;
         if (e.key === "Enter" || e.key === " ") {
           const media = this.querySelector(".c-showcase__media");
           if (media) {
@@ -700,17 +724,11 @@ class ContourRecipeFull extends ContourBase {
   define("contour-recipe", ContourRecipeFull);
 class ContourLogosFull extends ContourBase {
     static get observed() { return []; }
-    render() {
-      this.classList.add("c-logos");
-      if (!this.querySelector(".c-logos__item")) {
-        for (const name of ["Cartolab", "Nordwand"]) {
-          const span = document.createElement("span");
-          span.className = "c-logos__item";
-          span.textContent = name;
-          this.appendChild(span);
-        }
-      }
-    }
+  render() {
+    this.classList.add("c-logos");
+    // R24-143: no invented brands — an empty logo wall renders nothing.
+    // Authored children keep their own markup; nothing is synthesized.
+  }
   }
   define("contour-logos", ContourLogosFull);
 class ContourLandingFeaturesFull extends ContourBase {
@@ -1128,11 +1146,12 @@ class ContourAnchor extends ContourBase {
       this.classList.add("c-anchor");
       const href = this.getAttribute("href");
       const label = this.getAttribute("label");
-      // Clear previously generated link so a re-render cannot stack a second one.
-      const prevAnchor = this.querySelector("a");
-      if (prevAnchor) prevAnchor.remove();
+      // R24-144: remove only generated anchors — an authored-only link keeps
+      // its own markup and renders nothing generated.
+      Array.from(this.querySelectorAll("a[data-contour-generated]")).forEach((n) => n.remove());
       if (href && label) {
         const a = document.createElement("a");
+        a.dataset.contourGenerated = "";
         a.href = safeHref(href);
         a.textContent = label;
         const ariaLabel = this.getAttribute("aria-label");

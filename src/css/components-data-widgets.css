@@ -252,6 +252,18 @@
     outline: 2px solid var(--color-focus-ring);
     outline-offset: 1px;
   }
+  /* R24-33: the BASE `.c-bivariate` matrix had the same defect — click set
+     `data-selected` but no rule existed for it, so a selected cell was
+     visually identical to an unselected one. The highlight is drawn inside
+     the cell so it survives the 2 px grid gap without being clipped. */
+  .c-bivariate__cell[data-selected] {
+    outline: 2px solid var(--color-text-strong);
+    outline-offset: -2px;
+  }
+  .c-bivariate__cell:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 1px;
+  }
 
   .c-bivariate-legend__axis {
     font-family: var(--font-mono);

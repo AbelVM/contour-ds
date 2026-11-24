@@ -2869,6 +2869,13 @@
               "description": "Boolean attribute for c-btn."
             },
             {
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-btn."
+            },
+            {
               "name": "label",
               "type": {
                 "text": "string"
@@ -2876,7 +2883,21 @@
               "description": "Attribute for c-btn."
             },
             {
+              "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-btn."
+            },
+            {
               "name": "size",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-btn."
+            },
+            {
+              "name": "title",
               "type": {
                 "text": "string"
               },
@@ -2909,6 +2930,14 @@
             },
             {
               "kind": "field",
+              "name": "href",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
               "name": "label",
               "type": {
                 "text": "string | null"
@@ -2917,11 +2946,27 @@
             },
             {
               "kind": "field",
+              "name": "loading",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "loading"
+            },
+            {
+              "kind": "field",
               "name": "size",
               "type": {
                 "text": "string | null"
               },
               "attribute": "size"
+            },
+            {
+              "kind": "field",
+              "name": "title",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "title"
             },
             {
               "kind": "field",
@@ -32806,7 +32851,8 @@
     {
       "name": "contour:inspect-action",
       "keys": [
-        "label"
+        "label",
+        "value"
       ]
     },
     {

@@ -12,9 +12,10 @@
     "integrations/"
   ],
   "scripts": {
-    "build": "npm run build:core && npm run build:guide && npm run build:storybook",
+    "build": "npm run build:core && npm run build:guide && npm run build:manifest && npm run build:storybook",
     "build:core": "node tools/build.mjs",
     "build:guide": "node tools/gen-guide.mjs pipeline guide",
+    "build:manifest": "node tools/build-manifest.mjs",
     "build:stories": "node tools/gen-storybook-stories.mjs",
     "build:storybook": "npm run build:stories && storybook build --output-dir storybook",
     "storybook": "npm run build:core && npm run build:stories && storybook dev -p 6006",

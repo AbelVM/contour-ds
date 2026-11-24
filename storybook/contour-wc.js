@@ -178,7 +178,7 @@ const CONTOUR_EVENTS = Object.freeze({
     "contour:hover": { payload: ["row"], composed: true },
     "contour:input": { payload: ["name", "value", "checked"], composed: true },
     "contour:invalid": { payload: ["field", "input", "message"], composed: true, cancelable: true },
-    "contour:inspect-action": { payload: ["label"], composed: true },
+    "contour:inspect-action": { payload: ["label", "value"], composed: true },
     "contour:layer-opacity": { payload: ["layerId", "name", "opacity"], composed: true },
     "contour:layer-rename": { payload: ["layerId", "name", "newName"], composed: true },
     "contour:layer-duplicate": { payload: ["layerId", "name"], composed: true },
@@ -3996,12 +3996,22 @@ class ContourSteps extends ContourBase {
       // are list items, rather than a role="list" on a <div> with role="listitem"
       // children recreating what the platform already provides.
       let list = this.querySelector(".c-steps__list");
-      if (!list) { list = document.createElement("ol"); list.className = "c-steps__list"; list.setAttribute("aria-label", this.getAttribute("aria-label") || "Steps"); this.appendChild(list); }
+      if (!list) {
+        // R24-147: steps are a vertical list — the <ol> numbers itself and the
+        // items are native list items; there is no orientation attribute.
+        list = document.createElement("ol");
+        list.className = "c-steps__list";
+        list.setAttribute("aria-label", this.getAttribute("aria-label") || "Steps");
+        this.appendChild(list);
+      }
       wireStates(this);
       loadRemote(this, "steps");
       if (renderStates(this, "steps")) return;
       const steps = remoteData(this, "steps");
       const authored = Array.from(this.children).filter((n) => n.classList && n.classList.contains("c-steps__item"));
+      // R24-147: authored items are adopted into the ol so they share the list's
+      // semantics and the aria-current / tabindex pass below applies to them too.
+      authored.forEach((it) => { if (it.parentNode !== list) list.appendChild(it); });
       if (steps && !authored.length) {
         // Drop previously generated items so a re-render cannot stack a second set.
         Array.from(list.querySelectorAll(".c-steps__item")).forEach((n) => n.remove());
@@ -4051,7 +4061,7 @@ class ContourSteps extends ContourBase {
         this.addEventListener("keydown", (e) => {
           const items = Array.from(this.querySelectorAll(".c-steps__item"));
           if (!items.length) return;
-          navKey(e, items, { wrap: false, homeEnd: true, rtl: isRtl(this), onNavigate: (i) => { this._current = i; items.forEach((it, j) => { it.setAttribute("aria-current", j === i ? "step" : ""); it.tabIndex = j === i ? 0 : -1; }); const title = items[i].querySelector(".c-steps__title")?.textContent || ""; this.dispatchEvent(new CustomEvent("contour:step-change", { bubbles: true, composed: true, detail: { index: i, title } })); }, onKey: () => { if (e.key === "Enter" || e.key === " ") { const idx = items.indexOf(document.activeElement); const title = document.activeElement.querySelector(".c-steps__title")?.textContent || ""; this.dispatchEvent(new CustomEvent("contour:step-activate", { bubbles: true, composed: true, detail: { index: idx, title } })); } } });
+          navKey(e, items, { wrap: false, homeEnd: true, rtl: isRtl(this),           onNavigate: (i) => { this._current = i; items.forEach((it, j) => { if (j === i) it.setAttribute("aria-current", "step"); else it.removeAttribute("aria-current"); it.tabIndex = j === i ? 0 : -1; }); const title = items[i].querySelector(".c-steps__title")?.textContent || ""; this.dispatchEvent(new CustomEvent("contour:step-change", { bubbles: true, composed: true, detail: { index: i, title } })); }, onKey: () => { if (e.key === "Enter" || e.key === " ") { const idx = items.indexOf(document.activeElement); const title = document.activeElement.querySelector(".c-steps__title")?.textContent || ""; this.dispatchEvent(new CustomEvent("contour:step-activate", { bubbles: true, composed: true, detail: { index: idx, title } })); } } });
         });
         this.addEventListener("click", (e) => {
           const item = e.target && e.target.closest ? e.target.closest(".c-steps__item") : null;
@@ -4079,11 +4089,12 @@ class ContourLink extends ContourBase {
       this.classList.add("c-link");
       const href = this.getAttribute("href");
       const label = this.getAttribute("label");
-      // Clear previously generated link so a re-render cannot stack a second one.
-      const prevLink = this.querySelector("a");
-      if (prevLink) prevLink.remove();
+      // R24-144: remove only generated anchors — an authored-only link keeps
+      // its own markup and renders nothing generated.
+      Array.from(this.querySelectorAll("a[data-contour-generated]")).forEach((n) => n.remove());
       if (href && label) {
         const a = document.createElement("a");
+        a.dataset.contourGenerated = "";
         a.href = safeHref(href);
         a.textContent = label;
         const ariaLabel = this.getAttribute("aria-label");
@@ -4240,10 +4251,15 @@ class ContourDoDont extends ContourBase {
       // `__item--dont` — and the word on top of it is `__label`. There is no
       // `__do` or `__dont` element in the system.
       Array.from(this.querySelectorAll(".c-do-dont__item")).forEach((n) => n.remove());
+      // R24-139: tabindex + role are set in render so they survive re-render
+      // (enhance() only runs once). Items are keyboard-activated (Enter/Space),
+      // so they are buttons, not plain listitems — listitem alone is not
+      // focusable and carries no activation semantics.
       const item = (kind, word, text) => {
         const el = document.createElement("div");
         el.className = `c-do-dont__item c-do-dont__item--${kind}`;
-        el.setAttribute("role", "listitem");
+        el.setAttribute("role", "button");
+        el.setAttribute("tabindex", "0");
         const label = document.createElement("p");
         label.className = "c-do-dont__label";
         label.textContent = word;
@@ -4295,7 +4311,11 @@ class ContourFlag extends ContourBase {
       if (variant) this.classList.add("c-flag--" + variant);
       const label = this.getAttribute("label");
       if (label) {
-        this.textContent = label;
+        // R24-144: update the text node, not textContent — an authored icon or
+        // any other authored child must survive re-render.
+        let text = Array.from(this.childNodes).find((n) => n.nodeType === 3);
+        if (!text) { text = document.createTextNode(""); this.appendChild(text); }
+        text.nodeValue = label;
       }
     }
   }
@@ -4452,6 +4472,10 @@ class ContourShowcaseFull extends ContourBase {
         }
       });
       this.addEventListener("keydown", (e) => {
+        // R24-139: authored interactive children own Enter/Space — only act when
+        // the target is not a button, link, or other focusable authored control.
+        const target = e.target && e.target.closest ? e.target.closest("button, a, input, select, textarea, [role='button'], [role='link'], [role='checkbox'], [role='menuitem'], [role='option'], [role='tab']") : null;
+        if (target && this.contains(target)) return;
         if (e.key === "Enter" || e.key === " ") {
           const media = this.querySelector(".c-showcase__media");
           if (media) {
@@ -4568,17 +4592,11 @@ class ContourRecipeFull extends ContourBase {
   define("contour-recipe", ContourRecipeFull);
 class ContourLogosFull extends ContourBase {
     static get observed() { return []; }
-    render() {
-      this.classList.add("c-logos");
-      if (!this.querySelector(".c-logos__item")) {
-        for (const name of ["Cartolab", "Nordwand"]) {
-          const span = document.createElement("span");
-          span.className = "c-logos__item";
-          span.textContent = name;
-          this.appendChild(span);
-        }
-      }
-    }
+  render() {
+    this.classList.add("c-logos");
+    // R24-143: no invented brands — an empty logo wall renders nothing.
+    // Authored children keep their own markup; nothing is synthesized.
+  }
   }
   define("contour-logos", ContourLogosFull);
 class ContourLandingFeaturesFull extends ContourBase {
@@ -4996,11 +5014,12 @@ class ContourAnchor extends ContourBase {
       this.classList.add("c-anchor");
       const href = this.getAttribute("href");
       const label = this.getAttribute("label");
-      // Clear previously generated link so a re-render cannot stack a second one.
-      const prevAnchor = this.querySelector("a");
-      if (prevAnchor) prevAnchor.remove();
+      // R24-144: remove only generated anchors — an authored-only link keeps
+      // its own markup and renders nothing generated.
+      Array.from(this.querySelectorAll("a[data-contour-generated]")).forEach((n) => n.remove());
       if (href && label) {
         const a = document.createElement("a");
+        a.dataset.contourGenerated = "";
         a.href = safeHref(href);
         a.textContent = label;
         const ariaLabel = this.getAttribute("aria-label");
@@ -5363,7 +5382,13 @@ class ContourDashKpiRow extends ContourBase {
           const k = document.createElement("contour-kpi");
           if (typeof it === "object" && it !== null) {
             for (const key of passthrough) {
-              if (it[key] !== undefined && it[key] !== null) k.setAttribute(key, String(it[key]));
+              const val = it[key];
+              if (val !== undefined && val !== null) {
+                // R24-141: JSON.stringify non-string values so thresholds
+                // objects/arrays survive as attributes instead of
+                // "[object Object]" / "10,20".
+                k.setAttribute(key, typeof val === "string" ? val : JSON.stringify(val));
+              }
             }
           } else {
             k.setAttribute("value", String(it));
@@ -5450,9 +5475,11 @@ class ContourSavedView extends ContourBase {
       const thumb = this.ensure(".c-saved-view__thumb", () => {
         const el = document.createElement("div");
         el.className = "c-saved-view__thumb";
-        el.setAttribute("role", "img");
         return el;
       });
+      // R24-145: role + aria-label on the thumb every render, including authored
+      // thumbs — the factory alone only covers generated ones.
+      thumb.setAttribute("role", "img");
       thumb.setAttribute("aria-label", `${labelText(this, "preview", "Preview")} — ${this.getAttribute("name") || labelText(this, "unnamed", "Saved view")}`);
       if (thumb.parentNode !== this) this.appendChild(thumb);
       const name = this.ensure(".c-saved-view__name", () => { const el = document.createElement("div"); el.className = "c-saved-view__name"; return el; });
@@ -5577,11 +5604,16 @@ class ContourFeatureInspector extends ContourBase {
       this.classList.add("c-feature-inspector");
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
       if (this.getAttribute("title")) this.setAttribute("aria-label", this.getAttribute("title"));
-      if (this.hasAttribute("open")) this.setAttribute("open", "");
+      // R24-142: read the open value — open="false" must close; presence alone
+      // is not "open".
+      const openAttr = this.getAttribute("open");
+      const open = openAttr !== null && openAttr !== "false";
+      if (open) this.setAttribute("open", "");
       else this.removeAttribute("open");
       const head = this.ensure(".c-feature-inspector__head", () => { const el = document.createElement("div"); el.className = "c-feature-inspector__head"; return el; });
       const title = this.ensure(".c-feature-inspector__title", () => { const el = document.createElement("span"); el.className = "c-feature-inspector__title"; return el; });
-      title.textContent = this.getAttribute("title") || "Feature inspector";
+      // R24-142: resolve the title through labels i18n like other chrome text.
+      title.textContent = labelText(this, "title", this.getAttribute("title") || "Feature inspector");
       const body = this.ensure(".c-feature-inspector__body", () => { const el = document.createElement("div"); el.className = "c-feature-inspector__body"; return el; });
       const fields = this.querySelectorAll(".c-feature-inspector__field");
       fields.forEach((f) => f.remove());
@@ -5589,18 +5621,22 @@ class ContourFeatureInspector extends ContourBase {
       if (data) {
         try {
           const parsed = JSON.parse(data);
-          for (const [k, v] of Object.entries(parsed)) {
-            const field = document.createElement("div");
-            field.className = "c-feature-inspector__field";
-            const label = document.createElement("span");
-            label.className = "c-feature-inspector__label";
-            label.textContent = k;
-            const value = document.createElement("span");
-            value.className = "c-feature-inspector__value";
-            value.textContent = String(v);
-            field.appendChild(label);
-            field.appendChild(value);
-            body.appendChild(field);
+          // R24-142: only plain objects become fields — arrays and other JSON
+          // shapes stay out so indices never leak as labels.
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+            for (const [k, v] of Object.entries(parsed)) {
+              const field = document.createElement("div");
+              field.className = "c-feature-inspector__field";
+              const label = document.createElement("span");
+              label.className = "c-feature-inspector__label";
+              label.textContent = k;
+              const value = document.createElement("span");
+              value.className = "c-feature-inspector__value";
+              value.textContent = String(v);
+              field.appendChild(label);
+              field.appendChild(value);
+              body.appendChild(field);
+            }
           }
         } catch (e) { warnBadJson(this, "attribute", e); }
       }
@@ -5627,6 +5663,10 @@ class ContourFeatureInspector extends ContourBase {
           }
         } catch (e) { warnBadJson(this, "attribute", e); }
       }
+      // R24-142: hide the actions strip when it holds nothing — generated or
+      // authored. Authored buttons are never removed (only [data-inspect-action]
+      // nodes above are), so an authored-only strip stays visible.
+      actions.style.display = actions.hasChildNodes() ? "" : "none";
     }
     enhance() {
       if (this._wiredFeatureInspector) return;
@@ -5634,7 +5674,7 @@ class ContourFeatureInspector extends ContourBase {
       this.addEventListener("click", (e) => {
         const btn = e.target && e.target.closest ? e.target.closest("button") : null;
         if (!btn || !this.contains(btn)) return;
-        this.dispatchEvent(new CustomEvent("contour:inspect-action", { bubbles: true, composed: true, detail: { label: btn.textContent } }));
+        this.dispatchEvent(new CustomEvent("contour:inspect-action", { bubbles: true, composed: true, detail: { label: btn.textContent || "", value: btn.getAttribute("data-action") || "" } }));
       });
     }
   }
@@ -6965,9 +7005,11 @@ if (!series && this._pushedBins && this._pushedBins.length) {
                  svg.style.cssText = "position: absolute; inset: 0; width: 100%; height: 100%";
                  // R28-36: the slices are focusable marks (roving tabindex +
                  // arrows below), so the ring must not be aria-hidden — that
-                 // hid the very nodes a keyboard user lands on. Named img,
-                 // like contour-donut's ring.
-                 svg.setAttribute("role", "img");
+                 // hid the very nodes a keyboard user lands on. A role=img
+                 // with focusable children is a nested-interactive violation
+                 // (axe), so the ring is a group: named, and it permits the
+                 // focusable slices inside it.
+                 svg.setAttribute("role", "group");
                  svg.setAttribute("aria-label", s.label || "Donut chart");
                   donutSlices(s.values).forEach((sl, si) => {
                     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -7564,7 +7606,12 @@ class ContourComparison extends ContourBase {
       this.setAttribute("role", "group");
       this.setAttribute("aria-label", "Comparison");
       if (!this.style.blockSize) this.style.blockSize = "12rem";
-      this.style.setProperty("--comparison-pos", (this.getAttribute("value") || "50") + "%");
+      // R24-34: sync the divider's aria-valuenow from the value attribute at
+      // creation. The old code hardcoded "50" here, so a `value="70"` host
+      // rendered a divider that announced 50 — the aria value was frozen at
+      // the markup and only `setPos` (drag/keyboard) ever moved it.
+      const v0 = this.getAttribute("value");
+      this.style.setProperty("--comparison-pos", (v0 || "50") + "%");
       // Ensure two panes exist.
       const beforeLabel = this.getAttribute("before") || "Before";
       const afterLabel = this.getAttribute("after") || "After";
@@ -7601,7 +7648,7 @@ class ContourComparison extends ContourBase {
       }
       const divider = this.getAttribute("divider");
       if (divider !== null) {
-        const d = this.ensure(".c-comparison__divider", () => { const el = document.createElement("div"); el.className = "c-comparison__divider"; el.setAttribute("role", "slider"); el.setAttribute("aria-orientation", "vertical"); el.setAttribute("aria-valuemin", "0"); el.setAttribute("aria-valuemax", "100"); el.setAttribute("aria-valuenow", "50"); el.setAttribute("aria-label", "Comparison divider"); el.setAttribute("tabindex", "0"); return el; });
+        const d = this.ensure(".c-comparison__divider", () => { const el = document.createElement("div"); el.className = "c-comparison__divider"; el.setAttribute("role", "slider"); el.setAttribute("aria-orientation", "vertical"); el.setAttribute("aria-valuemin", "0"); el.setAttribute("aria-valuemax", "100"); el.setAttribute("aria-valuenow", String(Math.round(parseFloat(v0 || "50")))); el.setAttribute("aria-label", "Comparison divider"); el.setAttribute("tabindex", "0"); return el; });
         if (divider) d.textContent = divider;
       } else {
         const d = this.querySelector(".c-comparison__divider");
@@ -7629,20 +7676,42 @@ class ContourComparison extends ContourBase {
       };
       const onUp = () => { dragging = false; window.removeEventListener("mousemove", onMove); window.removeEventListener("mouseup", onUp); };
       onDispose(this, () => { dragging = false; window.removeEventListener("mousemove", onMove); window.removeEventListener("mouseup", onUp); });
-      this.addEventListener("mousedown", (e) => {
+      // R24-34: touch support. The old path was `mousedown` + `mousemove` on
+      // `window`, which a touch device never fires — the sheet's own
+      // `touch-action: none` cancelled the scroll and the divider was a dead
+      // control on touch. Pointer events cover mouse and touch in one API, and
+      // `setPointerCapture` keeps the move/up following the finger when it
+      // leaves the divider (the same pattern the brush uses).
+      this.addEventListener("pointerdown", (e) => {
         const d = divider();
         if (!d || !d.contains(e.target)) return;
         dragging = true;
-        window.addEventListener("mousemove", onMove);
-        window.addEventListener("mouseup", onUp);
+        try { this.setPointerCapture(e.pointerId); } catch (err) {}
+        const rect = this.getBoundingClientRect();
+        const pct = ((e.clientX - rect.left) / rect.width) * 100;
+        setPos(pct);
         e.preventDefault();
       });
+      this.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const rect = this.getBoundingClientRect();
+        const pct = ((e.clientX - rect.left) / rect.width) * 100;
+        setPos(pct);
+      });
+      const onPointerUp = () => { dragging = false; try { this.releasePointerCapture && this.releasePointerCapture(this._comparisonPointer); } catch (err) {} this._comparisonPointer = null; };
+      this.addEventListener("pointerup", onPointerUp);
+      this.addEventListener("pointercancel", onPointerUp);
+      onDispose(this, () => { this.removeEventListener("pointerup", onPointerUp); this.removeEventListener("pointercancel", onPointerUp); });
       this.addEventListener("keydown", (e) => {
         const d = divider();
         if (!d || document.activeElement !== d) return;
         const cur = parseFloat(this.style.getPropertyValue("--comparison-pos")) || 50;
+        // R24-34: Home/End were absent — a slider without them is an incomplete
+        // keyboard contract. ArrowLeft/Right step, Home jumps to 0, End to 100.
         if (e.key === "ArrowLeft") { e.preventDefault(); setPos(cur - 5); }
         else if (e.key === "ArrowRight") { e.preventDefault(); setPos(cur + 5); }
+        else if (e.key === "Home") { e.preventDefault(); setPos(0); }
+        else if (e.key === "End") { e.preventDefault(); setPos(100); }
       });
     }
   }
@@ -8217,6 +8286,10 @@ class ContourAxis extends ContourBase {
       // Slotted content support: authored .c-axis__tick children take
       // precedence over the JSON `values` attribute.
       const authoredTicks = Array.from(this.querySelectorAll(":scope > .c-axis__tick"));
+      // R24-34: the generated-ticks branch pins each tick to its value's
+      // position. Toggle the host class so the sheet can switch the tick
+      // layout from flex (authored children) to absolute (value-positioned).
+      this.classList.toggle("c-axis--value-ticks", !authoredTicks.length);
       if (authoredTicks.length) {
         // keep authored ticks, just ensure labels are formatted
         authoredTicks.forEach((tick) => {
@@ -8227,6 +8300,20 @@ class ContourAxis extends ContourBase {
         // clear
         Array.from(this.querySelectorAll(".c-axis__tick")).forEach((n) => n.remove());
         const list = values.length ? values : Array.from({ length: ticks }, (_, i) => i);
+        // R24-34: position ticks by VALUE, not by flex spacing. The old rule
+        // was `justify-content: space-between`, which lays a 0–100 scale out
+        // with "1" at the midpoint of a 0–10 range — the axis lied about where
+        // its own ticks sit. Compute the numeric range from `min`/`max`
+        // (falling back to the data's own extent) and pin each tick to the
+        // position its value actually occupies.
+        const nums = list.map((v) => Number(v)).filter(Number.isFinite);
+        let lo = nums.length ? Math.min(...nums) : 0;
+        let hi = nums.length ? Math.max(...nums) : 0;
+        const minAttr = parseFloat(this.getAttribute("min"));
+        const maxAttr = parseFloat(this.getAttribute("max"));
+        if (Number.isFinite(minAttr)) lo = minAttr;
+        if (Number.isFinite(maxAttr)) hi = maxAttr;
+        const range = (hi - lo) || 1;
         list.forEach((v) => {
           const tick = document.createElement("span");
           tick.className = "c-axis__tick";
@@ -8234,6 +8321,10 @@ class ContourAxis extends ContourBase {
           label.className = "c-axis__label";
           label.textContent = formatValue(String(v), this.getAttribute("format"), this.getAttribute("locale"));
           tick.appendChild(label);
+          // R24-34: `--tick-pos` is the value's share of the range, in percent.
+          // The sheet's `.c-axis__tick` rule reads it to place the tick.
+          const n = Number(v);
+          tick.style.setProperty("--tick-pos", Number.isFinite(n) ? (((n - lo) / range) * 100) + "%" : "0%");
           this.appendChild(tick);
         });
       }
@@ -9185,6 +9276,11 @@ class ContourBivariate extends ContourBase {
       this.setAttribute("role", "group");
       this.setAttribute("aria-label", "Bivariate legend");
       const size = Math.min(12, Math.max(1, parseInt(this.getAttribute("size") || "3", 10) || 3));
+      // R24-33: name the axes the reader actually gets. The subclass announces
+      // "Density 2 of 3, Income 2 of 3"; the base said "Cell 1,1" — two numbers
+      // with no idea which axis is which or how far along it they are (F-CSS20).
+      const axisYName = this.getAttribute("axis-y") || "Density";
+      const axisXName = this.getAttribute("axis-x") || "Income";
       const matrix = this.ensure(".c-bivariate__matrix", () => { const el = document.createElement("div"); el.className = "c-bivariate__matrix"; return el; });
       matrix.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
       matrix.style.gridTemplateRows = `repeat(${size}, 1fr)`;
@@ -9207,8 +9303,15 @@ class ContourBivariate extends ContourBase {
             const cell = document.createElement("div");
             cell.className = "c-bivariate__cell";
             cell.setAttribute("role", "button");
-            cell.setAttribute("tabindex", "0");
-            cell.setAttribute("aria-label", "Cell " + c + "," + r);
+            // R24-33: roving tabindex — one tab stop for the whole matrix, not
+            // one per cell. A 12×12 grid was 144 tab stops; ArrowRight moves
+            // focus to the next cell and rewrites the single "0" onto it.
+            cell.setAttribute("tabindex", (r === 0 && c === 0) ? "0" : "-1");
+            // R24-33: name the axes the reader actually gets, matching the
+            // subclass: "Density 2 of 3, Income 2 of 3". Rows count from the
+            // bottom, matching the palette order below.
+            const rowFromBottom = size - r;
+            cell.setAttribute("aria-label", `${axisYName} ${rowFromBottom} of ${size}, ${axisXName} ${c + 1} of ${size}`);
             // Palette runs from bottom-left (low/low) to top-right (high/high):
             // reverse the row order so the first palette row sits at the bottom.
             const srcIndex = (size - 1 - r) * size + c;
@@ -9275,13 +9378,39 @@ class ContourBivariate extends ContourBase {
         const cell = e.target && e.target.closest ? e.target.closest(".c-bivariate__cell") : null;
         if (cell && this.contains(cell)) selectCell(cell);
       });
+      // R24-33: roving arrow-key navigation. The matrix renders with one
+      // tabindex=0 (top-left) and the rest -1; ArrowRight/Down advance and
+      // ArrowLeft/Up retreat, Home/End jump to the corners. Without this the
+      // nine cells were nine tab stops with no way to move between them.
       this.addEventListener("keydown", (e) => {
         const cell = e.target && e.target.closest ? e.target.closest(".c-bivariate__cell") : null;
         if (!cell || !this.contains(cell)) return;
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           selectCell(cell);
+          return;
         }
+        const matrix = this.querySelector(".c-bivariate__matrix");
+        if (!matrix) return;
+        const cells = Array.from(matrix.querySelectorAll(".c-bivariate__cell"));
+        const idx = cells.indexOf(cell);
+        if (idx < 0) return;
+        const size = Math.min(12, Math.max(1, parseInt(this.getAttribute("size") || "3", 10) || 3));
+        const row = Math.floor(idx / size);
+        const col = idx % size;
+        let nr = row, nc = col;
+        if (e.key === "ArrowRight") nc = Math.min(size - 1, col + 1);
+        else if (e.key === "ArrowLeft") nc = Math.max(0, col - 1);
+        else if (e.key === "ArrowDown") nr = Math.min(size - 1, row + 1);
+        else if (e.key === "ArrowUp") nr = Math.max(0, row - 1);
+        else if (e.key === "Home") { nr = 0; nc = 0; }
+        else if (e.key === "End") { nr = size - 1; nc = size - 1; }
+        else return;
+        e.preventDefault();
+        const next = cells[nr * size + nc];
+        if (!next) return;
+        cells.forEach((c, i) => c.setAttribute("tabindex", i === nr * size + nc ? "0" : "-1"));
+        try { next.focus(); } catch (err) {}
       });
     }
     clear() {
@@ -9322,7 +9451,10 @@ class ContourBivariateLegend extends ContourBivariate {
             const cell = document.createElement("div");
             cell.className = "c-bivariate-legend__cell";
             cell.setAttribute("role", "button");
-            cell.setAttribute("tabindex", "0");
+            // R24-33: roving tabindex — one tab stop for the whole matrix, not
+            // one per cell. A 12×12 grid was 144 tab stops; ArrowRight moves
+            // focus to the next cell and rewrites the single "0" onto it.
+            cell.setAttribute("tabindex", (r === 0 && c === 0) ? "0" : "-1");
             // "Cell 0,0" names the indices, not the thing: a screen-reader user
             // hears two numbers with no idea which axis is which or how far
             // along it they are (F-CSS20). Rows count from the bottom, matching
@@ -9402,10 +9534,35 @@ class ContourBivariateLegend extends ContourBivariate {
         const cell = e.target && e.target.closest ? e.target.closest(".c-bivariate-legend__cell") : null;
         if (cell && this.contains(cell)) selectCell(cell);
       });
+      // R24-33: roving arrow-key navigation. The matrix renders with one
+      // tabindex=0 (top-left) and the rest -1; ArrowRight/Down advance and
+      // ArrowLeft/Up retreat, Home/End jump to the corners. Without this the
+      // nine cells were nine tab stops with no way to move between them.
       this.addEventListener("keydown", (e) => {
         const cell = e.target && e.target.closest ? e.target.closest(".c-bivariate-legend__cell") : null;
         if (!cell || !this.contains(cell)) return;
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectCell(cell); }
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectCell(cell); return; }
+        const matrix = this.querySelector(".c-bivariate-legend__matrix");
+        if (!matrix) return;
+        const cells = Array.from(matrix.querySelectorAll(".c-bivariate-legend__cell"));
+        const idx = cells.indexOf(cell);
+        if (idx < 0) return;
+        const size = Math.min(12, Math.max(1, parseInt(this.getAttribute("size") || "3", 10) || 3));
+        const row = Math.floor(idx / size);
+        const col = idx % size;
+        let nr = row, nc = col;
+        if (e.key === "ArrowRight") nc = Math.min(size - 1, col + 1);
+        else if (e.key === "ArrowLeft") nc = Math.max(0, col - 1);
+        else if (e.key === "ArrowDown") nr = Math.min(size - 1, row + 1);
+        else if (e.key === "ArrowUp") nr = Math.max(0, row - 1);
+        else if (e.key === "Home") { nr = 0; nc = 0; }
+        else if (e.key === "End") { nr = size - 1; nc = size - 1; }
+        else return;
+        e.preventDefault();
+        const next = cells[nr * size + nc];
+        if (!next) return;
+        cells.forEach((c, i) => c.setAttribute("tabindex", i === nr * size + nc ? "0" : "-1"));
+        try { next.focus(); } catch (err) {}
       });
     }
     clear() {
@@ -9466,6 +9623,9 @@ class ContourThreshold extends ContourBase {
     static get properties() { return { label: { attribute: "label" }, norm: { attribute: "norm" }, state: { attribute: "state" }, value: { attribute: "value" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-threshold");
+      // R24-34: the bar is a meter, not a generic bar — it exposes its value
+      // against its target so a screen reader can announce "70% of target".
+      if (!this.hasAttribute("role")) this.setAttribute("role", "meter");
       wireStates(this);
       loadRemote(this, "value");
       if (renderStates(this, "threshold")) return;
@@ -9478,6 +9638,21 @@ class ContourThreshold extends ContourBase {
         renderEmpty(this, "threshold");
         return;
       }
+      // R24-34: publish the meter's value range. The fill is the value, the
+      // target is the goal; both are numbers, so the meter announces a real
+      // percentage rather than a bare string.
+      const numValue = Number(rValue);
+      if (Number.isFinite(numValue)) {
+        this.setAttribute("aria-valuenow", String(numValue));
+        this.setAttribute("aria-valuemin", "0");
+        this.setAttribute("aria-valuemax", "100");
+      } else {
+        this.removeAttribute("aria-valuenow");
+        this.removeAttribute("aria-valuemin");
+        this.removeAttribute("aria-valuemax");
+      }
+      if (label) this.setAttribute("aria-valuetext", label);
+      else this.removeAttribute("aria-valuetext");
       if (rValue) {
         const v = this.ensure(".c-threshold__fill", () => { const el = document.createElement("span"); el.className = "c-threshold__fill"; return el; });
         v.style.setProperty("--value", pct(rValue));
@@ -14287,6 +14462,9 @@ class ContourShortcutRowFull extends ContourBase {
     static get properties() { return { desc: { attribute: "desc" }, key: { attribute: "key" } }; }
     render() {
       this.classList.add("c-shortcut-row");
+      // R24-62: shortcut-list rows are role-less; expose listitem so a
+      // role="list" container's children resolve validly (list > listitem).
+      if (!this.hasAttribute("role")) this.setAttribute("role", "listitem");
       const key = this.getAttribute("key");
       const desc = this.getAttribute("desc");
       if (key) {
@@ -14737,15 +14915,20 @@ class ContourSplitView extends ContourBase {
       if (!this.querySelector(".c-split-view__pane")) {
         const p1 = document.createElement("div");
         p1.className = "c-split-view__pane c-split-view__pane--left";
+        p1.setAttribute("role", "region");
         if (this.getAttribute("left-label")) p1.setAttribute("aria-label", this.getAttribute("left-label"));
         const divider = document.createElement("div");
         divider.className = "c-split-view__divider";
         divider.setAttribute("tabindex", "0");
         divider.setAttribute("role", "separator");
         divider.setAttribute("aria-valuenow", this.getAttribute("value") || "50");
+        divider.setAttribute("aria-valuemin", "10");
+        divider.setAttribute("aria-valuemax", "90");
+        divider.setAttribute("aria-orientation", vertical ? "vertical" : "horizontal");
         divider.setAttribute("aria-label", "Split divider");
         const p2 = document.createElement("div");
         p2.className = "c-split-view__pane c-split-view__pane--right";
+        p2.setAttribute("role", "region");
         if (this.getAttribute("right-label")) p2.setAttribute("aria-label", this.getAttribute("right-label"));
         this.appendChild(p1);
         this.appendChild(divider);
@@ -14759,6 +14942,9 @@ class ContourSplitView extends ContourBase {
         divider.setAttribute("tabindex", "0");
         divider.setAttribute("role", "separator");
         divider.setAttribute("aria-valuenow", this.getAttribute("value") || "50");
+        divider.setAttribute("aria-valuemin", "10");
+        divider.setAttribute("aria-valuemax", "90");
+        divider.setAttribute("aria-orientation", vertical ? "vertical" : "horizontal");
         divider.setAttribute("aria-label", "Split divider");
         this.appendChild(divider);
       }
@@ -14766,7 +14952,12 @@ class ContourSplitView extends ContourBase {
       const p1 = this.querySelector(".c-split-view__pane--left");
       if (p1) p1.style.flex = `0 0 ${v}%`;
       const divider = this.querySelector(".c-split-view__divider");
-      if (divider) divider.setAttribute("aria-valuenow", v);
+      if (divider) {
+        divider.setAttribute("aria-valuenow", v);
+        divider.setAttribute("aria-valuemin", "10");
+        divider.setAttribute("aria-valuemax", "90");
+        divider.setAttribute("aria-orientation", vertical ? "vertical" : "horizontal");
+      }
     }
     enhance() {
       if (this._wiredSplitView) return;
@@ -14848,11 +15039,13 @@ class ContourScrollArea extends ContourBase {
   }
   define("contour-scroll-area", ContourScrollArea);
 class ContourBtn extends ContourBase {
-    static get observed() { return ["variant", "size", "color", "label", "disabled"]; }
+    static get observed() { return ["variant", "size", "color", "label", "disabled", "href", "loading", "title"]; }
     static get properties() { return { variant: { attribute: "variant" }, size: { attribute: "size" }, color: { attribute: "color" }, label: { attribute: "label" }, disabled: { attribute: "disabled", type: Boolean } }; }
     render() {
       this.classList.add("c-btn");
-      Array.from(this.classList).forEach((c) => { if (c.startsWith("c-btn--")) this.classList.remove(c); });
+      // R24-68: do not strip authored variant classes (e.g. c-btn--ghost);
+      // only add the attribute-driven ones on top so authored modifiers survive
+      // re-render.
       for (const attr of ["variant", "size", "color"]) {
         const val = this.getAttribute(attr);
         if (val) this.classList.add("c-btn--" + val);
@@ -14865,9 +15058,19 @@ class ContourBtn extends ContourBase {
         this.removeAttribute("aria-disabled");
         if (!this.hasAttribute("tabindex") || this.getAttribute("tabindex") === "-1") this.setAttribute("tabindex", "0");
       }
-      const label = this.getAttribute("label");
+      // Name icon-only buttons from label/title when there is no text content.
+      const label = this.getAttribute("label") || this.getAttribute("title");
       if (label && !this.hasChildNodes()) this.textContent = label;
       if (label && !this.hasAttribute("aria-label")) this.setAttribute("aria-label", label);
+      // Loading state: expose data-loading + aria-busy so the spinner CSS and
+      // assistive technology both reflect the busy state.
+      if (this.hasAttribute("loading")) {
+        this.setAttribute("data-loading", "true");
+        this.setAttribute("aria-busy", "true");
+      } else {
+        this.removeAttribute("data-loading");
+        this.removeAttribute("aria-busy");
+      }
     }
     enhance() {
       if (this._wiredBtn) return;
@@ -14879,6 +15082,13 @@ class ContourBtn extends ContourBase {
       this.addEventListener("click", (e) => {
         if (isDisabled()) { e.preventDefault(); e.stopImmediatePropagation(); }
       }, true);
+      // R24-68: optional href mode — sanitize via safeHref and navigate on
+      // click/Enter (guard above keeps disabled buttons from navigating).
+      this.addEventListener("click", (e) => {
+        if (isDisabled()) return;
+        const href = safeHref(this.getAttribute("href"));
+        if (href && href !== "#") location.href = href;
+      });
       this.addEventListener("keydown", (e) => {
         if (isDisabled()) { e.preventDefault(); e.stopImmediatePropagation(); return; }
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); this.click(); this.dispatchEvent(new CustomEvent("contour:activate", { bubbles: true, composed: true })); }
@@ -16626,7 +16836,10 @@ class ContourActivity extends ContourBase {
     static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-activity");
-      this.setAttribute("role", "list");
+      // R24-62: the items are role=button activation targets, so a role="list"
+      // container would be invalid (list must only contain listitems). Use
+      // "group" instead so the button children are valid.
+      this.setAttribute("role", "group");
       wireStates(this);
       loadRemote(this, "items");
       if (renderStates(this, "activity")) return;
@@ -16725,7 +16938,11 @@ class ContourActivityFeed extends ContourBase {
             filtered.forEach((it, idx) => {
               const item = document.createElement("li");
               item.className = "c-activity-feed__item" + (it.read ? "" : " c-activity-feed__item--unread");
-              item.setAttribute("role", "button");
+              // R24-62: li must expose listitem (not button) so ol > li is
+              // valid; the li stays the activation/tabstop target (roving
+              // tabindex lives on .c-activity-feed__item), so no separate
+              // focusable button role is added.
+              item.setAttribute("role", "listitem");
               // The first item is the list's tab stop. With every item at -1 the
               // keydown handler never saw focus inside the list, so arrows and
               // Enter did nothing for a keyboard user.
@@ -17920,6 +18137,9 @@ class ContourPagination extends ContourBase {
         try { const v = new URLSearchParams(window.location.search).get("c-pagination"); if (v !== null) currentAttr = v; } catch (e) {}
       }
       const current = parseInt(currentAttr, "10") || 1;
+      // R24-39: publish the current page as a `page` attribute so the state is
+      // readable without a click (the activate handler sets it on navigation).
+      this.setAttribute("page", String(current));
       if (pages) {
         let count = parseInt(pages, 10);
         if (!Number.isFinite(count) || count < 1) {
@@ -21336,12 +21556,15 @@ class ContourPopover extends ContourBase {
       const anchorEl = anchorSel ? (anchorSel.startsWith("#") ? document.getElementById(anchorSel.slice(1)) : document.querySelector(anchorSel)) : null;
       if (this._popoverAnchorEl && this._popoverAnchorEl !== anchorEl) {
         this._popoverAnchorEl.style.removeProperty("anchor-name");
+        this._popoverAnchorEl.removeAttribute("aria-controls");
+        this._popoverAnchorEl.removeAttribute("aria-expanded");
       }
       this._popoverAnchorEl = anchorEl || null;
       if (anchorEl) {
         const anchorName = "--popover-" + this.id;
         anchorEl.style.setProperty("anchor-name", anchorName);
         this.style.setProperty("position-anchor", anchorName);
+        anchorEl.setAttribute("aria-controls", this.id);
         if (!this._popoverAnchorDispose) {
           this._popoverAnchorDispose = true;
           onDispose(this, () => {
@@ -21353,10 +21576,19 @@ class ContourPopover extends ContourBase {
         this.style.removeProperty("position-anchor");
       }
     }
+    // R24-54: reflect the popover's open state on the anchor trigger so the
+    // trigger announces control over (aria-controls) and expansion of (aria-expanded)
+    // the popover. No-op when there is no anchor/trigger.
+    _setPopoverTriggerExpanded(open) {
+      const trg = this._popoverAnchorEl;
+      if (!trg) return;
+      trg.setAttribute("aria-controls", this.id);
+      trg.setAttribute("aria-expanded", String(!!open));
+    }
     enhance() {
       if (this._wiredPopover) return;
       this._wiredPopover = true;
-      const close = () => { try { this.hidePopover(); } catch (e) {} this.classList.remove("is-open"); this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true })); };
+      const close = () => { try { this.hidePopover(); } catch (e) {} this.classList.remove("is-open"); this.dispatchEvent(new CustomEvent("contour:hide", { bubbles: true, composed: true })); this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true })); this._setPopoverTriggerExpanded(false); };
       const keyHandler = (e) => {
         const open = this.classList.contains("is-open") || this.matches(":popover-open");
         if (!open) return;
@@ -21373,12 +21605,15 @@ class ContourPopover extends ContourBase {
       };
       document.addEventListener("keydown", keyHandler);
       onDispose(this, () => document.removeEventListener("keydown", keyHandler));
-      // R24-54: focus first focusable on open, emit contour:show.
+      // R24-54: focus first focusable on open (fall back to the popover itself),
+      // emit contour:show, and reflect open state on the anchor trigger.
       const showHandler = () => {
         this.classList.add("is-open");
         this.dispatchEvent(new CustomEvent("contour:show", { bubbles: true, composed: true }));
         const focusable = this.querySelector('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
         if (focusable) { try { focusable.focus(); } catch (e) {} }
+        else { try { this.focus(); } catch (e) {} }
+        this._setPopoverTriggerExpanded(true);
       };
       this.addEventListener("beforetoggle", (e) => {
         if (e.newState === "open") showHandler();
@@ -21466,11 +21701,22 @@ class ContourDatePicker extends ContourBase {
       const help = this.getAttribute("help");
       let msg = this.querySelector(".c-date-picker__message");
       if (err || help) {
-        if (!msg) { msg = document.createElement("div"); msg.className = "c-date-picker__message"; this.appendChild(msg); }
+        if (!msg) { msg = document.createElement("div"); msg.className = "c-date-picker__message"; if (!msg.id) msg.id = contourId("c-date-picker-message"); this.appendChild(msg); }
         msg.textContent = err || help || "";
         msg.classList.toggle("c-date-picker__message--error", !!err);
       } else if (msg) { msg.remove(); }
       if (err) this.classList.add("is-error"); else this.classList.remove("is-error");
+      // R24-81: associate the error/help message with the input(s); flag inverted range.
+      let pickerInvalid = !!err;
+      if (this.hasAttribute("range")) pickerInvalid = pickerInvalid || this._validateRange();
+      const describedBy = msg ? msg.id : "";
+      const applyMsg = (ctrl) => {
+        if (pickerInvalid) ctrl.setAttribute("aria-invalid", "true"); else ctrl.removeAttribute("aria-invalid");
+        if (describedBy) ctrl.setAttribute("aria-describedby", describedBy); else ctrl.removeAttribute("aria-describedby");
+      };
+      applyMsg(input);
+      const endEl = this.querySelector(".c-date-picker__end");
+      if (endEl) applyMsg(endEl);
       // Calendar affordance (R14-22): a toggle + month grid alongside the native input.
       const toggle = this.ensure(".c-date-picker__calendar-toggle", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-date-picker__calendar-toggle"; el.type = "button"; el.textContent = "📅"; el.setAttribute("aria-label", "Open calendar"); el.setAttribute("aria-expanded", "false"); return el; });
       let cal = this.querySelector(".c-date-picker__calendar");
@@ -21489,8 +21735,10 @@ class ContourDatePicker extends ContourBase {
       this._calMonth = month;
       const y = month.getFullYear();
       const m = month.getMonth();
+      const locale = this.getAttribute("locale") || undefined;
+      const firstDow = this._datePickerFirstDayOfWeek(locale);
       const first = new Date(y, m, 1);
-      const startDay = first.getDay();
+      const startDay = (first.getDay() - firstDow + 7) % 7;
       const daysInMonth = new Date(y, m + 1, 0).getDate();
       cal.innerHTML = "";
       const header = document.createElement("div");
@@ -21521,16 +21769,18 @@ class ContourDatePicker extends ContourBase {
         row.appendChild(cell);
         cells++;
       };
-      const weekdays = ["Su","Mo","Tu","We","Th","Fr","Sa"];
-      const weekdayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-      weekdays.forEach((w, i) => {
+      const weekdaysShort = ["Su","Mo","Tu","We","Th","Fr","Sa"];
+      const weekdaysLong = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+      for (let i = 0; i < 7; i++) {
+        const w = (firstDow + i) % 7;
         const h = document.createElement("div");
         h.className = "c-date-picker__calendar-weekday";
         h.setAttribute("role", "columnheader");
-        h.setAttribute("aria-label", weekdayNames[i]);
-        h.textContent = w;
+        const ref = new Date(2026, 0, w + 1);
+        h.setAttribute("aria-label", ref.toLocaleDateString(locale, { weekday: "long" }) || weekdaysLong[w]);
+        h.textContent = ref.toLocaleDateString(locale, { weekday: "short" }) || weekdaysShort[w];
         push(h);
-      });
+      }
       for (let i = 0; i < startDay; i++) {
         const empty = document.createElement("div");
         empty.className = "c-date-picker__calendar-day c-date-picker__calendar-day--empty";
@@ -21565,10 +21815,23 @@ class ContourDatePicker extends ContourBase {
           continue;
         }
         btn.addEventListener("click", () => {
-          if (input) { input.value = iso; input.dispatchEvent(new Event("change", { bubbles: true })); }
+          if (!input) return;
+          const range = this.hasAttribute("range");
+          if (range) {
+            const endInput = this.querySelector(".c-date-picker__end");
+            const setStart = this._rangeStartNext !== false;
+            if (setStart) { input.value = iso; this._rangeStartNext = false; }
+            else if (endInput) { endInput.value = iso; this._rangeStartNext = true; }
+            input.dispatchEvent(new Event("change", { bubbles: true }));
+            if (endInput) endInput.dispatchEvent(new Event("change", { bubbles: true }));
+          } else {
+            input.value = iso;
+            input.dispatchEvent(new Event("change", { bubbles: true }));
+          }
           cal.setAttribute("hidden", "");
           const tgl = this.querySelector(".c-date-picker__calendar-toggle");
           if (tgl) tgl.setAttribute("aria-expanded", "false");
+          this._validateRange();
         });
         push(btn);
       }
@@ -21588,6 +21851,24 @@ class ContourDatePicker extends ContourBase {
         this._internals.setFormValue(start && start.value ? start.value : null);
       }
       this._syncValidity(this.hasAttribute("required") && !(start && start.value));
+    }
+    // R24-81: first day of week respected from locale (Sunday vs Monday).
+    _datePickerFirstDayOfWeek(locale) {
+      const sundayStart = ["en-US","en-CA","en-PH","ja-JP","ko-KR","th-TH","ar-SA","he-IL"];
+      return sundayStart.includes(String(locale || "").toLowerCase()) ? 0 : 1;
+    }
+    // R24-81: flag an inverted range (start > end) on both inputs, unless an
+    // explicit error attribute already owns aria-invalid.
+    _validateRange() {
+      if (!this.hasAttribute("range")) return false;
+      const start = this.querySelector(".c-date-picker__input");
+      const end = this.querySelector(".c-date-picker__end");
+      if (!start || !end) return false;
+      const inverted = !!start.value && !!end.value && start.value > end.value;
+      if (this.getAttribute("error")) return inverted;
+      if (inverted) { start.setAttribute("aria-invalid", "true"); end.setAttribute("aria-invalid", "true"); }
+      else { start.removeAttribute("aria-invalid"); end.removeAttribute("aria-invalid"); }
+      return inverted;
     }
     enhance() {
       if (this._wiredDatePicker) return;
@@ -21769,11 +22050,15 @@ class ContourTimePicker extends ContourBase {
       const help = this.getAttribute("help");
       let msg = this.querySelector(".c-time-picker__message");
       if (err || help) {
-        if (!msg) { msg = document.createElement("div"); msg.className = "c-time-picker__message"; this.appendChild(msg); }
+        if (!msg) { msg = document.createElement("div"); msg.className = "c-time-picker__message"; if (!msg.id) msg.id = contourId("c-time-picker-message"); this.appendChild(msg); }
         msg.textContent = err || help || "";
         msg.classList.toggle("c-time-picker__message--error", !!err);
       } else if (msg) { msg.remove(); }
       if (err) this.classList.add("is-error"); else this.classList.remove("is-error");
+      // R24-81: associate the error/help message with the input.
+      const tMsg = msg ? msg.id : "";
+      if (err) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+      if (tMsg) input.setAttribute("aria-describedby", tMsg); else input.removeAttribute("aria-describedby");
       if (this._internals) this._syncFormValue();
     }
     enhance() {
@@ -21859,11 +22144,15 @@ class ContourColorPicker extends ContourBase {
       const help = this.getAttribute("help");
       let msg = this.querySelector(".c-color-picker__message");
       if (err || help) {
-        if (!msg) { msg = document.createElement("div"); msg.className = "c-color-picker__message"; this.appendChild(msg); }
+        if (!msg) { msg = document.createElement("div"); msg.className = "c-color-picker__message"; if (!msg.id) msg.id = contourId("c-color-picker-message"); this.appendChild(msg); }
         msg.textContent = err || help || "";
         msg.classList.toggle("c-color-picker__message--error", !!err);
       } else if (msg) { msg.remove(); }
       if (err) this.classList.add("is-error"); else this.classList.remove("is-error");
+      // R24-81: associate the error/help message with the input.
+      const cMsg = msg ? msg.id : "";
+      if (err) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+      if (cMsg) input.setAttribute("aria-describedby", cMsg); else input.removeAttribute("aria-describedby");
       if (this._internals) this._syncFormValue();
     }
     enhance() {

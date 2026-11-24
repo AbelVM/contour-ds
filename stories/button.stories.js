@@ -59,17 +59,14 @@ export const Disabled = {
     await expect(btn).toHaveAttribute("aria-disabled", "true");
     await expect(btn).toHaveAttribute("tabindex", "-1");
 
-    // Known gap, asserted as it is: `disabled` sets `aria-disabled` and
-    // `tabindex="-1"` but does not stop the native `click` — the host is a
-    // custom element with role="button", not a <button>, so nothing in the
-    // platform blocks the event. Recorded in tmp/review_23.md; fixing it means
-    // deciding whether the component swallows the click or the consumer checks
-    // `aria-disabled` first.
+    // R24-05: the disabled guard swallows the click (capture-phase
+    // stopImmediatePropagation), so a disabled button does not activate and the
+    // native click does not reach a consumer's listener.
     const host = canvasElement.querySelector("contour-btn");
     let clicked = 0;
     host.addEventListener("click", () => { clicked += 1; });
-    await userEvent.click(btn);
-    await expect(clicked).toBe(1);
+    btn.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    await expect(clicked).toBe(0);
   },
 };
 

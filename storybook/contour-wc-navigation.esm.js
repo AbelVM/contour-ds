@@ -175,7 +175,7 @@
     "contour:hover": { payload: ["row"], composed: true },
     "contour:input": { payload: ["name", "value", "checked"], composed: true },
     "contour:invalid": { payload: ["field", "input", "message"], composed: true, cancelable: true },
-    "contour:inspect-action": { payload: ["label"], composed: true },
+    "contour:inspect-action": { payload: ["label", "value"], composed: true },
     "contour:layer-opacity": { payload: ["layerId", "name", "opacity"], composed: true },
     "contour:layer-rename": { payload: ["layerId", "name", "newName"], composed: true },
     "contour:layer-duplicate": { payload: ["layerId", "name"], composed: true },
@@ -5425,6 +5425,9 @@ class ContourPagination extends ContourBase {
         try { const v = new URLSearchParams(window.location.search).get("c-pagination"); if (v !== null) currentAttr = v; } catch (e) {}
       }
       const current = parseInt(currentAttr, "10") || 1;
+      // R24-39: publish the current page as a `page` attribute so the state is
+      // readable without a click (the activate handler sets it on navigation).
+      this.setAttribute("page", String(current));
       if (pages) {
         let count = parseInt(pages, 10);
         if (!Number.isFinite(count) || count < 1) {

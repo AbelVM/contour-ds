@@ -6,11 +6,11 @@
   "counts": {
     "blocks": 246,
     "elements": 927,
-    "variants": 128,
-    "states": 368,
-    "tokens": 2718,
+    "variants": 129,
+    "states": 370,
+    "tokens": 2720,
     "vars": 16,
-    "inputs": 25,
+    "inputs": 26,
     "tokensIndexed": 199
   },
   "blocks": [
@@ -772,7 +772,7 @@
       "sheets": [
         "components-data-charts.css"
       ],
-      "rules": 6,
+      "rules": 14,
       "elements": [
         "c-axis__label",
         "c-axis__line",
@@ -780,6 +780,7 @@
       ],
       "variants": [
         "c-axis--horizontal",
+        "c-axis--value-ticks",
         "c-axis--vertical"
       ],
       "states": [],
@@ -820,7 +821,9 @@
         "--type-micro"
       ],
       "vars": [],
-      "inputs": [],
+      "inputs": [
+        "--tick-pos"
+      ],
       "renderedIn": {
         "guide": true,
         "templates": []
@@ -986,7 +989,7 @@
         "components-data-maps.css",
         "components-data-widgets.css"
       ],
-      "rules": 7,
+      "rules": 9,
       "elements": [
         "c-bivariate__axis",
         "c-bivariate__axis--x",
@@ -996,7 +999,10 @@
         "c-bivariate__matrix"
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        ":focus-visible",
+        "[data-selected]"
+      ],
       "attributes": [
         "size",
         "axis-x",
@@ -1015,8 +1021,10 @@
       "tokens": [
         "--color-border",
         "--color-border-subtle",
+        "--color-focus-ring",
         "--color-surface-2",
         "--color-text-muted",
+        "--color-text-strong",
         "--density",
         "--font-mono",
         "--radius-sm",
@@ -1362,7 +1370,10 @@
         "size",
         "color",
         "label",
-        "disabled"
+        "disabled",
+        "href",
+        "loading",
+        "title"
       ],
       "booleanAttributes": [
         "disabled"
@@ -13858,6 +13869,7 @@
       "c-textarea"
     ],
     "--color-focus-ring": [
+      "c-bivariate",
       "c-bivariate-legend",
       "c-check",
       "c-command",
@@ -14489,6 +14501,7 @@
       "c-activity-feed",
       "c-affordance",
       "c-alert",
+      "c-bivariate",
       "c-bivariate-legend",
       "c-brand",
       "c-breadcrumb",
