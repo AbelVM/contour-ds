@@ -1440,7 +1440,7 @@ class ContourFilterBar extends ContourBase {
   }
   define("contour-filter-bar", ContourFilterBar);
   class ContourCommand extends ContourBase {
-    static get observed() { return ["placeholder", "items", "recent", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
+    static get observed() { return ["placeholder", "items", "recent", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache", "anchor"]; }
     static get properties() { return { placeholder: { attribute: "placeholder" }, items: { attribute: "items" }, recent: { attribute: "recent" }, empty: { attribute: "empty" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-command");
@@ -1466,6 +1466,9 @@ class ContourFilterBar extends ContourBase {
        const list = this.querySelector(".c-command__list");
        if (list && !list.id) list.id = contourId("c-command-list");
        if (list && list.id) input.setAttribute("aria-controls", list.id);
+       // R24-38: anchor wiring — position-anchor on the host, anchor-name on the
+       // trigger element, like map-popup / ContourPopover.
+       this._applyCommandAnchor();
        const items = remoteData(this, "items");
        const list2 = this.querySelector(".c-command__list");
        const authored = list2 ? Array.from(list2.children).filter((n) => n.classList && n.classList.contains("c-command__item") || n.classList && n.classList.contains("c-command__group")) : [];
@@ -1597,9 +1600,83 @@ class ContourFilterBar extends ContourBase {
         renderEmpty(this, "command");
       }
     }
+    // R24-38: anchor wiring — position-anchor on the host, anchor-name on the
+    // trigger element, like map-popup / ContourPopover.
+    _applyCommandAnchor() {
+      const anchorSel = this.getAttribute("anchor");
+      const anchorEl = anchorSel ? (anchorSel.startsWith("#") ? document.getElementById(anchorSel.slice(1)) : document.querySelector(anchorSel)) : null;
+      if (this._commandAnchorEl && this._commandAnchorEl !== anchorEl) {
+        this._commandAnchorEl.style.removeProperty("anchor-name");
+        this._commandAnchorEl.removeAttribute("aria-controls");
+        this._commandAnchorEl.removeAttribute("aria-expanded");
+      }
+      this._commandAnchorEl = anchorEl || null;
+      if (anchorEl) {
+        const anchorName = "--command-" + this.id;
+        anchorEl.style.setProperty("anchor-name", anchorName);
+        this.style.setProperty("position-anchor", anchorName);
+        anchorEl.setAttribute("aria-controls", this.id);
+        if (!this._commandAnchorDispose) {
+          this._commandAnchorDispose = true;
+          onDispose(this, () => {
+            if (this._commandAnchorEl) { this._commandAnchorEl.style.removeProperty("anchor-name"); this._commandAnchorEl.removeAttribute("aria-controls"); this._commandAnchorEl.removeAttribute("aria-expanded"); }
+            this._commandAnchorDispose = false;
+          });
+        }
+      } else {
+        this.style.removeProperty("position-anchor");
+      }
+    }
+    // R24-38: show/hide/toggle with aria-expanded sync, mirroring
+    // ContourCommandPalette (ui.mjs) and ContourPopover.
+    show() {
+      if (this.matches(":popover-open")) { if (!this.hasAttribute("open")) this.setAttribute("open", ""); return; }
+      if (typeof this.showPopover === "function") { try { this.showPopover(); } catch (e) {} }
+      this.classList.add("is-open");
+      const inp = this.querySelector(".c-command__field");
+      if (inp) inp.setAttribute("aria-expanded", "true");
+      if (!this.hasAttribute("open")) this.setAttribute("open", "");
+      this._setCommandTriggerExpanded(true);
+    }
+    hide() {
+      const isOpen = this.matches(":popover-open");
+      if (!isOpen) { if (this.hasAttribute("open")) this.removeAttribute("open"); return; }
+      if (typeof this.hidePopover === "function") { try { this.hidePopover(); } catch (e) {} }
+      this.classList.remove("is-open");
+      const inp = this.querySelector(".c-command__field");
+      if (inp) inp.setAttribute("aria-expanded", "false");
+      if (this.hasAttribute("open")) this.removeAttribute("open");
+      this._setCommandTriggerExpanded(false);
+    }
+    toggle() { if (this.matches(":popover-open")) this.hide(); else this.show(); }
+    _setCommandTriggerExpanded(open) {
+      const trg = this._commandAnchorEl;
+      if (!trg) return;
+      trg.setAttribute("aria-controls", this.id);
+      trg.setAttribute("aria-expanded", String(!!open));
+    }
     enhance() {
       if (this._wiredCommand) return;
       this._wiredCommand = true;
+      // R24-38: popover open/close events — emit contour:show/contour:hide and
+      // sync aria-expanded on the trigger, like ContourPopover.
+      this.addEventListener("beforetoggle", (e) => {
+        if (e.newState === "open") {
+          this.classList.add("is-open");
+          this.dispatchEvent(new CustomEvent("contour:show", { bubbles: true, composed: true }));
+          const inp = this.querySelector(".c-command__field");
+          if (inp) { inp.setAttribute("aria-expanded", "true"); try { inp.focus(); } catch (e) {} }
+          this._setCommandTriggerExpanded(true);
+        } else {
+          this.classList.remove("is-open");
+          this.dispatchEvent(new CustomEvent("contour:hide", { bubbles: true, composed: true }));
+          this._setCommandTriggerExpanded(false);
+        }
+      });
+      // Re-apply anchor on open (like map-popup).
+      this.addEventListener("toggle", (e) => {
+        if (e.newState === "open") { requestAnimationFrame(() => { this._applyCommandAnchor(); }); }
+      });
       const input = () => this.querySelector(".c-command__field");
       const items = () => Array.from(this.querySelectorAll(".c-command__item"));
       let cursor = -1;
@@ -1634,9 +1711,9 @@ class ContourFilterBar extends ContourBase {
              const idx = items().indexOf(item);
              this.dispatchEvent(new CustomEvent("contour:select", { detail: { index: idx, label: item.textContent.trim() }, bubbles: true, composed: true }));
            }
-         } else if (e.key === "Escape") {
-          if (typeof this.hidePopover === "function") this.hidePopover();
-        }
+          } else if (e.key === "Escape") {
+           this.hide();
+         }
       });
       this.addEventListener("click", (e) => {
         const item = e.target && e.target.closest ? e.target.closest(".c-command__item") : null;

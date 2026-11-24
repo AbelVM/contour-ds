@@ -1,5 +1,5 @@
 import { ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText } from './core.mjs';
-import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, parseArrayAttr } from './states.mjs';
+import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, parseArrayAttr, stateLabel } from './states.mjs';
 import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths } from './svg.mjs';
 /**
  * Readout: web component wrapper.
@@ -1300,11 +1300,10 @@ if (!series && this._pushedBins && this._pushedBins.length) {
   series = JSON.stringify([{ type: "histogram", bins: this._pushedBins }]);
 }
        if (series) {
-         let parsed = null;
-         try {
-           parsed = JSON.parse(series);
-           const plot = this.ensure(".c-chart__plot", () => { const el = document.createElement("div"); el.className = "c-chart__plot"; return el; });
-           plot.innerHTML = "";
+          const parsed = parseArrayAttr(this, "series", warnBadJson);
+          if (parsed.length === 0) { renderEmpty(this, "chart"); return; }
+          const plot = this.ensure(".c-chart__plot", () => { const el = document.createElement("div"); el.className = "c-chart__plot"; return el; });
+          plot.innerHTML = "";
            // Structured series: an item may carry `values` plus a `type`
            // ("donut" | "histogram" | "line") instead of a pre-computed `d`
            // path, or carry pre-binned `bins` instead of raw `values`. The
@@ -1552,9 +1551,8 @@ if (!series && this._pushedBins && this._pushedBins.length) {
                path.setAttribute("d", (typeof s.d === "string" && s.d.trim()) ? s.d : (Array.isArray(s.values) ? smoothPath(s.values) : ""));
                svg.appendChild(path);
              });
-             plot.appendChild(svg);
-           }
-          } catch (e) { warnBadJson(this, "attribute", e); }
+              plot.appendChild(svg);
+            }
           // Styled tooltip element (positioned via --chart-tip-*).
           // R25-03: shed at level ≥2. The hover/focus handlers re-query the
           // tip per event and no-op when it is absent, so removing it is safe.
@@ -5126,6 +5124,14 @@ class ContourContourPlot extends ContourBase {
       // Clear previous contours so a re-render cannot stack a second set.
       Array.from(svg.querySelectorAll(".c-contour-plot__contour")).forEach((n) => n.remove());
 
+      // R24-24: degenerate grid (empty or malformed) → empty branch, not a blank SVG.
+      if (!Array.isArray(grid) || grid.length === 0 || !Array.isArray(grid[0]) || grid[0].length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "c-contour-plot__empty";
+        empty.textContent = this.getAttribute("empty") || stateLabel(this, "contour");
+        this.appendChild(empty);
+        return;
+      }
       if (Array.isArray(grid) && grid.length > 1 && Array.isArray(grid[0]) && grid[0].length > 1) {
         const draw = () => {
           const w = this.clientWidth || 300;
