@@ -935,6 +935,19 @@ class ContourMapPopup extends ContourBase {
         list.remove();
       }
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", title || "Map popup");
+      // R24-48: re-resolve the anchor on every render so an `anchor` attribute
+      // change after upgrade re-points the popup at its target element.
+      const anchorSel = this.getAttribute("anchor");
+      let anchorEl = null;
+      if (anchorSel) {
+        anchorEl = anchorSel.startsWith("#") ? document.getElementById(anchorSel.slice(1)) : document.querySelector(anchorSel);
+      }
+      this._mapPopupAnchorEl = anchorEl;
+      const anchorName = "--map-popup-" + this.id;
+      if (anchorEl) {
+        anchorEl.style.setProperty("anchor-name", anchorName);
+        this.style.setProperty("position-anchor", anchorName);
+      }
     }
     enhance() {
       if (this._wiredMapPopup) return;
@@ -954,13 +967,9 @@ class ContourMapPopup extends ContourBase {
         }
       });
       // CDS-072: anchor + collision handling.
-      const anchorSel = this.getAttribute("anchor");
-      let anchorEl = null;
-      if (anchorSel) {
-        anchorEl = anchorSel.startsWith("#") ? document.getElementById(anchorSel.slice(1)) : document.querySelector(anchorSel);
-      }
       const anchorName = "--map-popup-" + this.id;
       const applyAnchor = () => {
+        const anchorEl = this._mapPopupAnchorEl;
         if (anchorEl) {
           anchorEl.style.setProperty("anchor-name", anchorName);
           this.style.setProperty("position-anchor", anchorName);
@@ -978,12 +987,11 @@ class ContourMapPopup extends ContourBase {
           if (flipped) {
             this.dispatchEvent(new CustomEvent("contour:map-popup-reposition", {
               bubbles: true, composed: true,
-              detail: { anchor: anchorSel || "", flippedX: flipX, flippedY: flipY, left: Math.round(r.left), top: Math.round(r.top) }
+              detail: { anchor: this.getAttribute("anchor") || "", flippedX: flipX, flippedY: flipY, left: Math.round(r.left), top: Math.round(r.top) }
             }));
           }
         } catch (e) {}
       };
-      applyAnchor();
       this.addEventListener("toggle", (e) => {
         if (e.newState === "open") {
           requestAnimationFrame(() => { applyAnchor(); flipIfNeeded(); });
@@ -992,7 +1000,7 @@ class ContourMapPopup extends ContourBase {
       // Re-check on resize/scroll so the popup stays in view.
       const onResize = () => flipIfNeeded();
       window.addEventListener("resize", onResize);
-      onDispose(this, () => { window.removeEventListener("resize", onResize); if (anchorEl) anchorEl.style.removeProperty("anchor-name"); });
+      onDispose(this, () => { window.removeEventListener("resize", onResize); if (this._mapPopupAnchorEl) this._mapPopupAnchorEl.style.removeProperty("anchor-name"); });
     }
   }
   define("contour-map-popup", ContourMapPopup);
