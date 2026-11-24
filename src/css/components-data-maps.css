@@ -566,6 +566,25 @@
     margin-block-start: var(--space-xs);
   }
 
+  .c-hexbin__legend {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--type-micro);
+    color: var(--color-text-subtle);
+    margin-block-start: var(--space-xs);
+  }
+
+  .c-hexbin__legend-swatch {
+    inline-size: 1rem;
+    block-size: 0.5rem;
+    border-radius: var(--radius-xs);
+  }
+
+  .c-hexbin__legend-label {
+    min-inline-size: 2.5rem;
+  }
+
   /* =======================================================================
      8i. FLOW MAP — origin-destination flows
      ======================================================================= */

@@ -538,8 +538,30 @@ class ContourProgress extends ContourBase {
  * Mark: a highlighted text marker. No attributes.
  */
 class ContourMark extends ContourBase {
+    static get observed() { return ["src", "icon", "label"]; }
+    static get properties() { return { src: { attribute: "src" }, icon: { attribute: "icon" }, label: { attribute: "label" } }; }
     render() {
       this.classList.add("c-mark");
+      // Span-vs-SVG boundary: the mark works inline (like a span) when it
+      // wraps an SVG brand mark, and as a sized block when it stands alone.
+      // `display: inline-grid` keeps it inline-level in both cases.
+      const src = this.getAttribute("src") || this.getAttribute("icon");
+      if (src) {
+        // SVG needs the SVG namespace; createElement("svg") builds an
+        // HTMLUnknownElement whose <use> never resolves.
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("aria-hidden", "true");
+        svg.innerHTML = '<use href="' + safeHref(src) + '" />';
+        this.appendChild(svg);
+      }
+      const label = this.getAttribute("label");
+      if (label && !this.querySelector("[data-mark-label]")) {
+        const span = document.createElement("span");
+        span.className = "c-mark__label";
+        span.setAttribute("data-mark-label", "");
+        span.textContent = label;
+        this.appendChild(span);
+      }
     }
   }
   define("contour-mark", ContourMark);

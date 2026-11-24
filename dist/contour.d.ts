@@ -67,7 +67,7 @@ export interface ContourFormElement extends ContourElement{submitting?:boolean;s
 export interface ContourGaugeElement extends ContourDataElement{value?:S;min?:S;max?:S;heading?:S;thresholds?:S;format?:S;locale?:S;unit?:S;brownout?:S;}
 export interface ContourGeocoderElement extends ContourElement{results?:S;src?:S;}
 export interface ContourHeatmapElement extends ContourDataElement{cells?:S;count?:S;legend?:S;}
-export interface ContourHexbinElement extends ContourDataElement{label?:S;cells?:S;}
+export interface ContourHexbinElement extends ContourDataElement{label?:S;cells?:S;width?:S;}
 export interface ContourHoverCardElement extends ContourElement{content?:S;}
 export interface ContourInputFullElement extends ContourFormElement{type?:S;error?:S;help?:S;label?:S;}
 export interface ContourInputGroupElement extends ContourElement{clearable?:boolean;submit?:boolean;disabled?:boolean;}
@@ -80,6 +80,7 @@ export interface ContourLayerPanelElement extends ContourElement{src?:S;}
 export interface ContourLayerSwitchElement extends ContourElement{src?:S;}
 export interface ContourLegendElement extends ContourDataElement{title?:S;ramp?:S;scale?:S;items?:S;method?:S;norm?:S;selectable?:boolean;graduated?:boolean;}
 export interface ContourMapPopupElement extends ContourElement{content?:S;"cluster-count"?:number;"cluster-expanded"?:boolean;"cluster-items"?:S;}
+export interface ContourMarkElement extends ContourElement{src?:S;}
 export interface ContourMeasureElement extends ContourDataElement{label?:S;value?:S;point?:S;line?:S;}
 export interface ContourMenuElement extends ContourElement{src?:S;}
 export interface ContourMeterElement extends ContourElement{low?:S;high?:S;optimum?:S;src?:S;}
@@ -284,7 +285,7 @@ declare global { interface HTMLElementTagNameMap {
   "contour-map-panel":ContourElement;
   "contour-map-popup":ContourMapPopupElement;
   "contour-map-slot":ContourElement;
-  "contour-mark":ContourElement;
+  "contour-mark":ContourMarkElement;
   "contour-measure":ContourMeasureElement;
   "contour-menu":ContourMenuElement;
   "contour-meter":ContourMeterElement;
