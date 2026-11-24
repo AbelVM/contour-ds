@@ -122,6 +122,26 @@ const MEASURE = () => {
       if (!clipped) overflowingComponents.push(sel);
     }
   }
+
+  // Standalone-host arm (R24-71): a contour-table-wrap used without a grid
+  // parent must contain its wide table internally — the wrap scrolls, the
+  // page does not stretch. Grid-hosted wraps are covered by the grid contract.
+  // The wrap's overflow-x: auto clips the table; the page-level overflow check
+  // above already verifies the page doesn't stretch. A table wider than its
+  // wrap is expected (that's the scroll behavior), so we only flag wraps that
+  // fail to clip at all (overflow-x not auto/scroll/hidden/clip).
+  const unclippedWraps = [];
+  for (const wrap of document.querySelectorAll(".c-table-wrap")) {
+    let inGrid = false;
+    for (let p = wrap.parentElement; p; p = p.parentElement) {
+      if (p.classList && p.classList.contains("c-grid")) { inGrid = true; break; }
+    }
+    if (inGrid) continue;
+    const cs = getComputedStyle(wrap);
+    if (/auto|scroll|hidden|clip/.test(cs.overflowX)) continue;
+    unclippedWraps.push(wrap.getBoundingClientRect().right);
+  }
+
   return {
     overflow: de.scrollWidth - vw,
     scrollW: de.scrollWidth,
@@ -131,6 +151,7 @@ const MEASURE = () => {
     wide: wide.slice(0, 3),
     mask: getComputedStyle(document.body).overflowX,
     overflowingComponents: [...new Set(overflowingComponents)],
+    unclippedWraps,
     bodyBg: getComputedStyle(document.body).backgroundColor,
   };
 };
@@ -189,6 +210,9 @@ try {
         }
         if (view.contract && r.overflowingComponents && r.overflowingComponents.length) {
           failures.push(`${page_path} ${theme} ${view.label}: component roots overflow unclipped: ${r.overflowingComponents.join(", ")}`);
+        }
+        for (const v of r.unclippedWraps || []) {
+          failures.push(`${page_path} ${theme} ${view.label}: standalone .c-table-wrap does not clip its table (wrap right edge ${v}px vs clientW ${r.clientW}px)`);
         }
       }
       await ctx.close();

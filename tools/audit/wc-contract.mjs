@@ -277,6 +277,45 @@ if (!observedBlock) {
   console.log(`wc-contract: per-class observed contract checked ${checked} class overrides against their own reads; ${gaps.length} with gaps`);
 }
 
+// -- native-IDL-shadow check (R24-70) ---------------------------------------
+// A component that declares `style` as a property shadows the native IDL
+// `style` attribute, breaking el.style.setProperty() and CSSOM writes.
+// R24-29 removed it from ContourTimeSeries; this arm enforces it going forward.
+{
+  const cre = /class\s+(\w+)\s+extends\s+ContourBase\b/g;
+  let cm, shadowed = [], propsCount = 0;
+  while ((cm = cre.exec(bytes.unminified))) {
+    const start = bytes.unminified.indexOf("{", cm.index + cm[0].length);
+    if (start < 0) continue;
+    let depth = 0, i = start;
+    for (; i < bytes.unminified.length; i++) {
+      const ch = bytes.unminified[i];
+      if (ch === "{") depth++;
+      else if (ch === "}") { depth--; if (depth === 0) { i++; break; } }
+    }
+    const body = bytes.unminified.slice(start, i);
+    // Find static get properties() { return { ... } } — count braces to
+    // skip nested objects like { attribute: "values" }.
+    const propDecl = /static\s+get\s+properties\s*\(\s*\)\s*\{\s*return\s*\{/.exec(body);
+    if (propDecl) {
+      propsCount++;
+      // propDecl[0] ends with the { after "return " — start brace counting there
+      let d = 1, j = propDecl.index + propDecl[0].length - 1;
+      for (let k = j + 1; k < body.length; k++) {
+        if (body[k] === "{") d++;
+        else if (body[k] === "}") { d--; if (d === 0) {
+          if (/style\s*:/.test(body.slice(j, k + 1))) shadowed.push(cm[1]);
+          break;
+        }}
+      }
+    }
+  }
+  if (shadowed.length)
+    fail(`declares native IDL property "style" as a component property: ${shadowed.join(", ")} — it shadows el.style, breaking CSSOM writes and setProperty; remove it from properties()`);
+  else
+    console.log(`wc-contract: native-IDL-shadow check compared ${propsCount} properties() declarations — none shadow the native style attribute`);
+}
+
 // ---- 6. the exported-part contract (BY-25) --------------------------------
 // The shadow wrappers ship `part="..."` tokens on their template nodes — the
 // consumer styling seam (`contour-shadow-x::part(title)`). §4 refuses closing
@@ -774,6 +813,107 @@ try {
     console.log(
       `wc-contract: slotted interaction reached the document — tabs roved, option pressed, ${behaved.changeEvents} change + ${behaved.selectEvents} select event(s)`
     );
+
+    // ---- R24-70: reconnect-liveness arm -------------------------------------
+    // A component disconnected and reconnected must re-render with current
+    // attributes, not stale state from before disconnect.
+    {
+      const r = await page_.evaluate(async () => {
+        const host = document.createElement("contour-meter");
+        host.setAttribute("value", "0.3");
+        host.setAttribute("label", "before");
+        document.body.appendChild(host);
+        await new Promise((r) => requestAnimationFrame(r));
+        const before = host.querySelector(".c-meter__label")?.textContent;
+        host.remove();
+        host.setAttribute("label", "after");
+        document.body.appendChild(host);
+        await new Promise((r) => requestAnimationFrame(r));
+        const after = host.querySelector(".c-meter__label")?.textContent;
+        host.remove();
+        return { before, after };
+      });
+      if (r.before !== "before" || r.after !== "after")
+        fail(`reconnect-liveness: meter label "${r.before}" before disconnect, "${r.after}" after reconnect — stale state survived reconnect`);
+      else
+        console.log("wc-contract: reconnect-liveness arm — meter re-rendered with post-reconnect attribute after disconnect/reconnect");
+      compared += 2;
+    }
+
+    // ---- R24-70: authored-child-survival arm --------------------------------
+    // Authored children must survive a re-render triggered by an attribute change.
+    {
+      const r = await page_.evaluate(async () => {
+        const host = document.createElement("contour-segmented");
+        host.innerHTML = '<button type="button" data-value="a">A</button><button type="button" data-value="b">B</button>';
+        document.body.appendChild(host);
+        await new Promise((r) => requestAnimationFrame(r));
+        const before = host.querySelectorAll("button").length;
+        host.setAttribute("value", "a"); // trigger re-render
+        await new Promise((r) => requestAnimationFrame(r));
+        const after = host.querySelectorAll("button").length;
+        const authored = host.querySelectorAll("[data-value]").length;
+        host.remove();
+        return { before, after, authored };
+      });
+      if (r.before !== 2 || r.after !== 2 || r.authored !== 2)
+        fail(`authored-child-survival: segmented had ${r.before} buttons before, ${r.after} after re-render, ${r.authored} authored — authored children were lost`);
+      else
+        console.log("wc-contract: authored-child-survival arm — segmented kept 2 authored buttons across re-render");
+      compared += 3;
+    }
+
+    // ---- R24-70: disabled-activation arm ------------------------------------
+    // A disabled button/pressable must not activate on click or keydown.
+    {
+      const r = await page_.evaluate(async () => {
+        const host = document.createElement("contour-btn");
+        host.setAttribute("disabled", "");
+        host.setAttribute("label", "Do not press");
+        document.body.appendChild(host);
+        await new Promise((r) => requestAnimationFrame(r));
+        const btn = host.shadowRoot?.querySelector("button") || host.querySelector("button");
+        let clicked = false;
+        btn?.addEventListener("click", () => { clicked = true; });
+        btn?.click();
+        const afterClick = clicked;
+        host.remove();
+        return { afterClick };
+      });
+      if (r.afterClick)
+        fail(`disabled-activation: disabled contour-btn fired click — disabled controls must not activate`);
+      else
+        console.log("wc-contract: disabled-activation arm — disabled contour-btn did not fire click");
+      compared += 1;
+    }
+
+    // ---- R24-70: stacked-modal arm ------------------------------------------
+    // Closing the top modal of a stack must not leave the lower modal inert.
+    {
+      const r = await page_.evaluate(async () => {
+        const d1 = document.createElement("contour-dialog");
+        d1.setAttribute("title", "Lower");
+        d1.setAttribute("open", "");
+        document.body.appendChild(d1);
+        await new Promise((r) => requestAnimationFrame(r));
+        const d2 = document.createElement("contour-dialog");
+        d2.setAttribute("title", "Upper");
+        d2.setAttribute("open", "");
+        document.body.appendChild(d2);
+        await new Promise((r) => requestAnimationFrame(r));
+        d2.removeAttribute("open");
+        await new Promise((r) => requestAnimationFrame(r));
+        const lowerInert = d1.hasAttribute("inert");
+        d1.remove();
+        d2.remove();
+        return { lowerInert };
+      });
+      if (r.lowerInert)
+        fail(`stacked-modal: lower dialog left inert after upper closed — modalContain not released per-host`);
+      else
+        console.log("wc-contract: stacked-modal arm — lower dialog reachable after upper closed");
+      compared += 2;
+    }
 
     // ---- 6. nothing it declares leaks -------------------------------------
     if (leaked.length)
