@@ -3622,8 +3622,17 @@ define("contour-instrument", ContourInstrument);
 class ContourBivariate extends ContourBase {
     static get observed() { return ["size", "axis-x", "axis-y", "colors", "selected"]; }
     static get properties() { return { size: { attribute: "size" }, axisX: { attribute: "axis-x" }, axisY: { attribute: "axis-y" }, colors: { attribute: "colors" }, selected: { attribute: "selected" } }; }
+
+    // Hooks overridden by contour-bivariate-legend:
+    get _bvBlock() { return "c-bivariate"; }
+    get _bvDefaultAxisX() { return "Income"; }
+    get _bvDefaultAxisY() { return "Density"; }
+    get _bvLiveClassName() { return `${this._bvBlock}__live`; }
+    get _bvLiveInlineStyles() { return true; }
+    get _bvAnnounce() { return false; }
+
     render() {
-      this.classList.add("c-bivariate");
+      this.classList.add(this._bvBlock);
       this.setAttribute("role", "group");
       // R24-36: avoid clobbering author-provided aria-label; track auto-set value
       const name = "Bivariate legend";
@@ -3633,16 +3642,14 @@ class ContourBivariate extends ContourBase {
         this._lastAutoAria = name;
       }
       const size = Math.min(12, Math.max(1, parseInt(this.getAttribute("size") ?? "3", 10) ?? 3));
-      // R24-33: name the axes the reader actually gets. The subclass announces
-      // "Density 2 of 3, Income 2 of 3"; the base said "Cell 1,1" — two numbers
-      // with no idea which axis is which or how far along it they are (F-CSS20).
-      const axisYName = this.getAttribute("axis-y") ?? "Density";
-      const axisXName = this.getAttribute("axis-x") ?? "Income";
-      const matrix = this.ensure(".c-bivariate__matrix", () => { const el = document.createElement("div"); el.className = "c-bivariate__matrix"; return el; });
+      // R24-33: name the axes the reader actually gets.
+      const axisYName = this.getAttribute("axis-y") ?? this._bvDefaultAxisY;
+      const axisXName = this.getAttribute("axis-x") ?? this._bvDefaultAxisX;
+      const matrix = this.ensure(`.${this._bvBlock}__matrix`, () => { const el = document.createElement("div"); el.className = `${this._bvBlock}__matrix`; return el; });
       matrix.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
       matrix.style.gridTemplateRows = `repeat(${size}, 1fr)`;
       // Slot composition: authored cells win over the generated grid.
-      const authored = Array.from(matrix.children).filter((n) => n.classList && n.classList.contains("c-bivariate__cell"));
+      const authored = Array.from(matrix.children).filter((n) => n.classList && n.classList.contains(`${this._bvBlock}__cell`));
       if (!authored.length) {
         matrix.innerHTML = "";
         let colors = [];
@@ -3658,7 +3665,7 @@ class ContourBivariate extends ContourBase {
         for (let r = 0; r < size; r++) {
           for (let c = 0; c < size; c++) {
             const cell = document.createElement("div");
-            cell.className = "c-bivariate__cell";
+            cell.className = `${this._bvBlock}__cell`;
             cell.setAttribute("role", "button");
             // R24-33: roving tabindex — one tab stop for the whole matrix, not
             // one per cell. A 12×12 grid was 144 tab stops; ArrowRight moves
@@ -3682,7 +3689,7 @@ class ContourBivariate extends ContourBase {
           const parts = sel.split(",");
           const sr = parseInt(parts[0], 10);
           const sc = parseInt(parts[1], 10);
-          const cells = Array.from(matrix.querySelectorAll(".c-bivariate__cell"));
+          const cells = Array.from(matrix.querySelectorAll(`.${this._bvBlock}__cell`));
           cells.forEach((cell, i) => {
             const rr = Math.floor(i / size);
             const cc = i % size;
@@ -3692,23 +3699,35 @@ class ContourBivariate extends ContourBase {
           });
         }
         // aria-live region
-        let live = this.querySelector(".c-bivariate__live");
-        if (!live) { live = document.createElement("div"); live.className = "c-bivariate__live"; live.setAttribute("aria-live", "polite"); live.style.position = "absolute"; live.style.width = "1px"; live.style.height = "1px"; live.style.overflow = "hidden"; live.style.clip = "rect(0,0,0,0)"; this.appendChild(live); }
+        let live = this.querySelector(`.${this._bvBlock}__live`);
+        if (!live) {
+          live = document.createElement("div");
+          live.className = this._bvLiveClassName;
+          live.setAttribute("aria-live", "polite");
+          if (this._bvLiveInlineStyles) {
+            live.style.position = "absolute";
+            live.style.width = "1px";
+            live.style.height = "1px";
+            live.style.overflow = "hidden";
+            live.style.clip = "rect(0,0,0,0)";
+          }
+          this.appendChild(live);
+        }
       }
       const axisX = this.getAttribute("axis-x");
       if (axisX) {
-        const ax = this.ensure(".c-bivariate__axis--x", () => { const el = document.createElement("div"); el.className = "c-bivariate__axis c-bivariate__axis--x"; return el; });
+        const ax = this.ensure(`.${this._bvBlock}__axis--x`, () => { const el = document.createElement("div"); el.className = `${this._bvBlock}__axis ${this._bvBlock}__axis--x`; return el; });
         ax.textContent = axisX;
       } else {
-        const ax = this.querySelector(".c-bivariate__axis--x");
+        const ax = this.querySelector(`.${this._bvBlock}__axis--x`);
         if (ax) ax.remove();
       }
       const axisY = this.getAttribute("axis-y");
       if (axisY) {
-        const ay = this.ensure(".c-bivariate__axis--y", () => { const el = document.createElement("div"); el.className = "c-bivariate__axis c-bivariate__axis--y"; return el; });
+        const ay = this.ensure(`.${this._bvBlock}__axis--y`, () => { const el = document.createElement("div"); el.className = `${this._bvBlock}__axis ${this._bvBlock}__axis--y`; return el; });
         ay.textContent = axisY;
       } else {
-        const ay = this.querySelector(".c-bivariate__axis--y");
+        const ay = this.querySelector(`.${this._bvBlock}__axis--y`);
         if (ay) ay.remove();
       }
     }
@@ -3716,8 +3735,8 @@ class ContourBivariate extends ContourBase {
       if (this._wiredBivariate) return;
       this._wiredBivariate = true;
       const selectCell = (cell) => {
-        const matrix = this.querySelector(".c-bivariate__matrix");
-        const cells = Array.from(matrix ? matrix.querySelectorAll(".c-bivariate__cell") : []);
+        const matrix = this.querySelector(`.${this._bvBlock}__matrix`);
+        const cells = Array.from(matrix ? matrix.querySelectorAll(`.${this._bvBlock}__cell`) : []);
         const idx = cells.indexOf(cell);
         if (idx < 0) return;
         const size = Math.min(12, Math.max(1, parseInt(this.getAttribute("size") || "3", 10) || 3));
@@ -3729,10 +3748,14 @@ class ContourBivariate extends ContourBase {
           if (rr === row && cc === col) cell.setAttribute("data-selected", "");
           else cell.removeAttribute("data-selected");
         });
+        if (this._bvAnnounce) {
+          const live = this.querySelector(`.${this._bvBlock}__live`);
+          if (live) live.textContent = cell.getAttribute("aria-label") || "";
+        }
         this.dispatchEvent(new CustomEvent("contour:select", { detail: { row, col }, bubbles: true, composed: true }));
       };
       this.addEventListener("click", (e) => {
-        const cell = e.target && e.target.closest ? e.target.closest(".c-bivariate__cell") : null;
+        const cell = e.target && e.target.closest ? e.target.closest(`.${this._bvBlock}__cell`) : null;
         if (cell && this.contains(cell)) selectCell(cell);
       });
       // R24-33: roving arrow-key navigation. The matrix renders with one
@@ -3740,16 +3763,16 @@ class ContourBivariate extends ContourBase {
       // ArrowLeft/Up retreat, Home/End jump to the corners. Without this the
       // nine cells were nine tab stops with no way to move between them.
       this.addEventListener("keydown", (e) => {
-        const cell = e.target && e.target.closest ? e.target.closest(".c-bivariate__cell") : null;
+        const cell = e.target && e.target.closest ? e.target.closest(`.${this._bvBlock}__cell`) : null;
         if (!cell || !this.contains(cell)) return;
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           selectCell(cell);
           return;
         }
-        const matrix = this.querySelector(".c-bivariate__matrix");
+        const matrix = this.querySelector(`.${this._bvBlock}__matrix`);
         if (!matrix) return;
-        const cells = Array.from(matrix.querySelectorAll(".c-bivariate__cell"));
+        const cells = Array.from(matrix.querySelectorAll(`.${this._bvBlock}__cell`));
         const idx = cells.indexOf(cell);
         if (idx < 0) return;
         const size = Math.min(12, Math.max(1, parseInt(this.getAttribute("size") || "3", 10) || 3));
@@ -3779,155 +3802,12 @@ class ContourBivariate extends ContourBase {
 class ContourBivariateLegend extends ContourBivariate {
     static get observed() { return ["size", "axis-x", "axis-y", "colors", "selected"]; }
     static get properties() { return { size: { attribute: "size" }, axisX: { attribute: "axis-x" }, axisY: { attribute: "axis-y" }, colors: { attribute: "colors" }, selected: { attribute: "selected" } }; }
-    render() {
-      this.classList.add("c-bivariate-legend");
-      this.setAttribute("role", "group");
-      // R24-36: avoid clobbering author-provided aria-label; track auto-set value
-      const name = "Bivariate legend";
-      const currentAria = this.getAttribute("aria-label");
-      if (currentAria === null || currentAria === this._lastAutoAria) {
-        this.setAttribute("aria-label", name);
-        this._lastAutoAria = name;
-      }
-      const size = Math.min(12, Math.max(1, parseInt(this.getAttribute("size") ?? "3", 10) ?? 3));
-      const axisXName = this.getAttribute("axis-x") ?? "X";
-      const axisYName = this.getAttribute("axis-y") ?? "Y";
-      const matrix = this.ensure(".c-bivariate-legend__matrix", () => { const el = document.createElement("div"); el.className = "c-bivariate-legend__matrix"; return el; });
-      matrix.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
-      matrix.style.gridTemplateRows = `repeat(${size}, 1fr)`;
-      // Slot composition: authored cells win over the generated grid.
-      const authored = Array.from(matrix.children).filter((n) => n.classList && n.classList.contains("c-bivariate-legend__cell"));
-      if (!authored.length) {
-        matrix.innerHTML = "";
-        let colors = [];
-        const cAttr = this.getAttribute("colors");
-        if (cAttr) { try { colors = JSON.parse(cAttr); } catch (e) { colors = []; } }
-        // Default two-hue ramp (blue×red) when no colors attribute is provided,
-        // so a no-colors instance still encodes a bivariate relationship rather
-        // than rendering a uniform surface-2 matrix.
-        if (!colors.length) {
-          const defaultRamp = ["#e8e8e8","#b5c0da","#2a5a99","#e4acac","#b07f99","#2d3a6b","#c85a5a","#994d6e","#2a1a30"];
-          colors = defaultRamp.slice(0, size * size);
-        }
-        for (let r = 0; r < size; r++) {
-          for (let c = 0; c < size; c++) {
-            const cell = document.createElement("div");
-            cell.className = "c-bivariate-legend__cell";
-            cell.setAttribute("role", "button");
-            // R24-33: roving tabindex — one tab stop for the whole matrix, not
-            // one per cell. A 12×12 grid was 144 tab stops; ArrowRight moves
-            // focus to the next cell and rewrites the single "0" onto it.
-            cell.setAttribute("tabindex", (r === 0 && c === 0) ? "0" : "-1");
-            // "Cell 0,0" names the indices, not the thing: a screen-reader user
-            // hears two numbers with no idea which axis is which or how far
-            // along it they are (F-CSS20). Rows count from the bottom, matching
-            // the palette order below.
-            const rowFromBottom = size - r;
-            cell.setAttribute("aria-label", `${axisYName} ${rowFromBottom} of ${size}, ${axisXName} ${c + 1} of ${size}`);
-            // Palette runs from bottom-left (low/low) to top-right (high/high):
-            // reverse the row order so the first palette row sits at the bottom.
-            const srcIndex = (size - 1 - r) * size + c;
-            if (colors[srcIndex]) { const cellColor = safeColor(colors[srcIndex]); if (cellColor) { cell.style.background = cellColor; cell.dataset.color = cellColor; } }
-            matrix.appendChild(cell);
-          }
-        }
-        // selected highlight
-        const sel = this.getAttribute("selected");
-        if (sel) {
-          const parts = sel.split(",");
-          const sr = parseInt(parts[0], 10);
-          const sc = parseInt(parts[1], 10);
-          const cells = Array.from(matrix.querySelectorAll(".c-bivariate-legend__cell"));
-          cells.forEach((cell, i) => {
-            const rr = Math.floor(i / size);
-            const cc = i % size;
-            if (rr === sr && cc === sc) cell.setAttribute("data-selected", "");
-            else cell.removeAttribute("data-selected");
-          });
-        }
-        // aria-live region. `.visually-hidden` is the system's own utility —
-        // the inline `position/width/height/clip` copy was the same rule written
-        // out by hand, and it drifted from the anchored version that keeps a
-        // hidden label inside a scroller (F-CSS20).
-        let live = this.querySelector(".c-bivariate-legend__live");
-        if (!live) { live = document.createElement("div"); live.className = "visually-hidden c-bivariate-legend__live"; live.setAttribute("aria-live", "polite"); this.appendChild(live); }
-      }
-      const axisX = this.getAttribute("axis-x");
-      if (axisX) {
-        const ax = this.ensure(".c-bivariate-legend__axis--x", () => { const el = document.createElement("div"); el.className = "c-bivariate-legend__axis c-bivariate-legend__axis--x"; return el; });
-        ax.textContent = axisX;
-      } else {
-        const ax = this.querySelector(".c-bivariate-legend__axis--x");
-        if (ax) ax.remove();
-      }
-      const axisY = this.getAttribute("axis-y");
-      if (axisY) {
-        const ay = this.ensure(".c-bivariate-legend__axis--y", () => { const el = document.createElement("div"); el.className = "c-bivariate-legend__axis c-bivariate-legend__axis--y"; return el; });
-        ay.textContent = axisY;
-      } else {
-        const ay = this.querySelector(".c-bivariate-legend__axis--y");
-        if (ay) ay.remove();
-      }
-    }
-    enhance() {
-      if (this._wiredBivLegend) return;
-      this._wiredBivLegend = true;
-      const selectCell = (cell) => {
-        const matrix = this.querySelector(".c-bivariate-legend__matrix");
-        const cells = Array.from(matrix ? matrix.querySelectorAll(".c-bivariate-legend__cell") : []);
-        const idx = cells.indexOf(cell);
-        if (idx < 0) return;
-        const size = Math.min(12, Math.max(1, parseInt(this.getAttribute("size") || "3", 10) || 3));
-        const row = Math.floor(idx / size);
-        const col = idx % size;
-        cells.forEach((cell, i) => {
-          const rr = Math.floor(i / size);
-          const cc = i % size;
-          if (rr === row && cc === col) cell.setAttribute("data-selected", "");
-          else cell.removeAttribute("data-selected");
-        });
-        // Announce the pick: the cell's own label is the only description, and
-        // a selection that changes nothing audible is one a screen reader
-        // cannot confirm.
-        const live = this.querySelector(".c-bivariate-legend__live");
-        if (live) live.textContent = cell.getAttribute("aria-label") || "";
-        this.dispatchEvent(new CustomEvent("contour:select", { detail: { row, col }, bubbles: true, composed: true }));
-      };
-      this.addEventListener("click", (e) => {
-        const cell = e.target && e.target.closest ? e.target.closest(".c-bivariate-legend__cell") : null;
-        if (cell && this.contains(cell)) selectCell(cell);
-      });
-      // R24-33: roving arrow-key navigation. The matrix renders with one
-      // tabindex=0 (top-left) and the rest -1; ArrowRight/Down advance and
-      // ArrowLeft/Up retreat, Home/End jump to the corners. Without this the
-      // nine cells were nine tab stops with no way to move between them.
-      this.addEventListener("keydown", (e) => {
-        const cell = e.target && e.target.closest ? e.target.closest(".c-bivariate-legend__cell") : null;
-        if (!cell || !this.contains(cell)) return;
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectCell(cell); return; }
-        const matrix = this.querySelector(".c-bivariate-legend__matrix");
-        if (!matrix) return;
-        const cells = Array.from(matrix.querySelectorAll(".c-bivariate-legend__cell"));
-        const idx = cells.indexOf(cell);
-        if (idx < 0) return;
-        const size = Math.min(12, Math.max(1, parseInt(this.getAttribute("size") || "3", 10) || 3));
-        const row = Math.floor(idx / size);
-        const col = idx % size;
-        let nr = row, nc = col;
-        if (e.key === "ArrowRight") nc = Math.min(size - 1, col + 1);
-        else if (e.key === "ArrowLeft") nc = Math.max(0, col - 1);
-        else if (e.key === "ArrowDown") nr = Math.min(size - 1, row + 1);
-        else if (e.key === "ArrowUp") nr = Math.max(0, row - 1);
-        else if (e.key === "Home") { nr = 0; nc = 0; }
-        else if (e.key === "End") { nr = size - 1; nc = size - 1; }
-        else return;
-        e.preventDefault();
-        const next = cells[nr * size + nc];
-        if (!next) return;
-        cells.forEach((c, i) => c.setAttribute("tabindex", i === nr * size + nc ? "0" : "-1"));
-        try { next.focus(); } catch (err) {}
-      });
-    }
+    get _bvBlock() { return "c-bivariate-legend"; }
+    get _bvDefaultAxisX() { return "X"; }
+    get _bvDefaultAxisY() { return "Y"; }
+    get _bvLiveClassName() { return "visually-hidden c-bivariate-legend__live"; }
+    get _bvLiveInlineStyles() { return false; }
+    get _bvAnnounce() { return true; }
     clear() {
       this.removeAttribute("selected");
       const cells = Array.from(this.querySelectorAll(".c-bivariate-legend__cell"));
@@ -3935,7 +3815,7 @@ class ContourBivariateLegend extends ContourBivariate {
       this.dispatchEvent(new CustomEvent("contour:clear", { bubbles: true, composed: true }));
     }
   }
-define("contour-bivariate-legend", ContourBivariateLegend);
+  define("contour-bivariate-legend", ContourBivariateLegend);
 /**
  * Survey: web component wrapper.
  * Attributes: `date`, `instrument`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
