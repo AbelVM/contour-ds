@@ -1,5 +1,6 @@
 import { ContourBase, define, contourId, onDispose, navKey, safeColor, safeHref, cssLength , warnBadJson, labelText, flagOn, formatValue } from './core.mjs';
 import { wireRemovable, modalContain } from './behaviours.mjs';
+import { parseArrayAttr, renderEmpty } from './states.mjs';
 /**
  * Avatar: a circular avatar with initials (from `name`) or an image (`src`),
  * optional size/variant modifiers and a status dot. Attributes: `name`, `size`,
@@ -917,8 +918,7 @@ class ContourMapPopup extends ContourBase {
       }
       // Spatial clustering (R14-28): render clustered locations when expanded.
       const expanded = this.hasAttribute("cluster-expanded");
-      let items = [];
-      try { items = this.getAttribute("cluster-items") ? JSON.parse(this.getAttribute("cluster-items")) : []; } catch (e) { items = []; }
+      let items = parseArrayAttr(this, "cluster-items", warnBadJson);
       const list = this.querySelector(".c-map-popup__cluster-list");
       if (expanded && Array.isArray(items) && items.length) {
         const ul = list || document.createElement("ul");
@@ -1255,7 +1255,7 @@ function setMenuOpen(host, m, getTrigger, open, alignEnd) {
  * `.c-menu__item` children. Attributes: `label`, `items`.
  */
 class ContourDropdown extends ContourBase {
-    static get observed() { return ["label", "items"]; }
+    static get observed() { return ["label", "items", "empty"]; }
     static get properties() { return { label: { attribute: "label" }, items: { attribute: "items" } }; }
     render() {
       this.classList.add("c-dropdown");
@@ -1277,9 +1277,11 @@ class ContourDropdown extends ContourBase {
         menu.innerHTML = "";
         authoredItems.forEach((it) => { menu.appendChild(it); });
       } else if (items) {
-        try {
-          const parsed = JSON.parse(items);
-          menu.innerHTML = "";
+        const parsed = parseArrayAttr(this, "items", warnBadJson);
+        menu.innerHTML = "";
+        if (parsed.length === 0) {
+          renderEmpty(this, "dropdown");
+        } else {
           parsed.forEach((it) => {
             const li = document.createElement("button");
             li.className = "c-menu__item";
@@ -1288,7 +1290,7 @@ class ContourDropdown extends ContourBase {
             li.textContent = typeof it === "string" ? it : (it.label || it.title || "");
             menu.appendChild(li);
           });
-        } catch (e) { warnBadJson(this, "attribute", e); }
+        }
       }
       if (menu.parentNode !== this) this.appendChild(menu);
       if (btn.parentNode !== this) this.insertBefore(btn, menu);
@@ -1881,7 +1883,7 @@ class ContourStatusLight extends ContourBase {
  * Attributes: `label`, `menu`.
  */
 class ContourSplitButton extends ContourBase {
-    static get observed() { return ["label", "menu"]; }
+    static get observed() { return ["label", "menu", "empty"]; }
     static get properties() { return { label: { attribute: "label" }, menu: { attribute: "menu" } }; }
     render() {
       this.classList.add("c-split-button");
@@ -1897,9 +1899,11 @@ class ContourSplitButton extends ContourBase {
       toggle.setAttribute("aria-expanded", String(!menu.hidden));
       const items = this.getAttribute("menu");
       if (items) {
-        try {
-          const parsed = JSON.parse(items);
-          menu.innerHTML = "";
+        const parsed = parseArrayAttr(this, "menu", warnBadJson);
+        menu.innerHTML = "";
+        if (parsed.length === 0) {
+          renderEmpty(this, "split-button");
+        } else {
           parsed.forEach((it) => {
             const li = document.createElement("button");
             li.className = "c-menu__item";
@@ -1908,7 +1912,7 @@ class ContourSplitButton extends ContourBase {
             li.textContent = typeof it === "string" ? it : (it.label || it.title || "");
             menu.appendChild(li);
           });
-        } catch (e) { warnBadJson(this, "attribute", e); }
+        }
       }
       if (main.parentNode !== this) this.appendChild(main);
       if (toggle.parentNode !== this) this.appendChild(toggle);

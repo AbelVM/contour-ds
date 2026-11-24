@@ -16,7 +16,7 @@ export interface ContourAnalysisStackElement extends ContourElement{heading?:S;}
 export interface ContourAnimationControlsElement extends ContourElement{playing?:boolean;speed?:S;progress?:S;loop?:boolean;step?:S;markers?:S;}
 export interface ContourAnnotationElement extends ContourElement{x?:S;y?:S;}
 export interface ContourAvatarElement extends ContourElement{src?:S;}
-export interface ContourAxisElement extends ContourDataElement{orientation?:S;values?:S;ticks?:S;format?:S;locale?:S;padding?:S;min?:S;max?:S;}
+export interface ContourAxisElement extends ContourDataElement{orientation?:S;values?:S;ticks?:S;format?:S;locale?:S;min?:S;max?:S;}
 export interface ContourBivariateElement extends ContourDataElement{size?:S;axisX?:S;axisY?:S;colors?:S;selected?:S;}
 export interface ContourBreadcrumbElement extends ContourElement{src?:S;}
 export interface ContourBrownoutElement extends ContourElement{level?:S;}
@@ -122,7 +122,7 @@ export interface ContourSparklineElement extends ContourDataElement{points?:S;}
 export interface ContourSpatialFilterElement extends ContourElement{modes?:S;mode?:S;active?:S;bounds?:S;operator?:S;}
 export interface ContourSplitButtonElement extends ContourElement{menu?:S;}
 export interface ContourSplitViewElement extends ContourElement{"left-label"?:S;"right-label"?:S;}
-export interface ContourStackedBarElement extends ContourDataElement{segments?:S;values?:S;colors?:S;normalize?:S;}
+export interface ContourStackedBarElement extends ContourDataElement{segments?:S;values?:S;colors?:S;normalize?:S;max?:S;}
 export interface ContourStatElement extends ContourDataElement{value?:S;label?:S;delta?:S;unit?:S;format?:S;locale?:S;}
 export interface ContourStepsElement extends ContourElement{src?:S;}
 export interface ContourStreamingChartElement extends ContourDataElement{line?:S;dot?:S;interval?:number;pause?:boolean;}

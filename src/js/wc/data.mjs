@@ -2838,7 +2838,7 @@ class ContourStackedBar extends ContourBase {
         authoredSegments.forEach((el) => el.remove());
       } else {
         const sAttr = this.getAttribute("segments");
-        if (sAttr) { try { segments = JSON.parse(sAttr); } catch (e) { segments = []; } }
+        if (sAttr) { segments = parseArrayAttr(this, "segments", warnBadJson); }
       }
       const values = segments.map((seg) => (typeof seg === "object" ? (seg.value || 0) : Number(seg) || 0));
       const total = values.reduce((a, b) => a + b, 0) || 1;
@@ -2889,7 +2889,7 @@ class ContourCategory extends ContourBase {
         authoredItems.forEach((el) => el.remove());
       } else {
         const iAttr = this.getAttribute("items");
-        if (iAttr) { try { items = JSON.parse(iAttr); } catch (e) { items = []; } }
+        if (iAttr) { items = parseArrayAttr(this, "items", warnBadJson); }
       }
       // Top-N + sort (CARTO-inspired): optional `limit` and `sort` attributes.
       const sort = this.getAttribute("sort") || "value-desc";
@@ -3032,7 +3032,7 @@ class ContourDonut extends ContourBase {
         authoredItems.forEach((el) => el.remove());
       } else {
         const iAttr = this.getAttribute("items");
-        if (iAttr) { try { items = JSON.parse(iAttr); } catch (e) { items = []; } }
+        if (iAttr) { items = parseArrayAttr(this, "items", warnBadJson); }
       }
       const values = items.map((it) => (typeof it === "object" ? (it.value || 0) : Number(it) || 0));
       const total = values.reduce((a, b) => a + b, 0) || 1;
@@ -3172,14 +3172,14 @@ class ContourTimeSeries extends ContourBase {
       // backward compatibility.
       let series = [];
       const sAttr = this.getAttribute("series");
-      if (sAttr) { try { series = JSON.parse(sAttr); } catch (e) { series = []; } }
+      if (sAttr) { series = parseArrayAttr(this, "series", warnBadJson); }
       const remote = remoteData(this, "series");
       if (Array.isArray(remote)) series = remote;
       // Backward compat: single `values` attribute becomes one series.
       if (!series.length) {
         let values = [];
         const vAttr = this.getAttribute("values");
-        if (vAttr) { try { values = JSON.parse(vAttr); } catch (e) { values = vAttr.split(",").map(Number); } }
+        if (vAttr) { values = parseArrayAttr(this, "values", warnBadJson); }
         if (values.length) {
           // R28-34: `style` is the GLOBAL HTML inline-CSS attribute — reading
           // it as the chart style meant `style="line"` clobbered the element's
@@ -3652,9 +3652,7 @@ class ContourBivariate extends ContourBase {
       const authored = Array.from(matrix.children).filter((n) => n.classList && n.classList.contains(`${this._bvBlock}__cell`));
       if (!authored.length) {
         matrix.innerHTML = "";
-        let colors = [];
-        const cAttr = this.getAttribute("colors");
-        if (cAttr) { try { colors = JSON.parse(cAttr); } catch (e) { colors = []; } }
+        let colors = parseArrayAttr(this, "colors", warnBadJson);
         // Default two-hue ramp (blue×red) when no colors attribute is provided,
         // so a no-colors instance still encodes a bivariate relationship rather
         // than rendering a uniform surface-2 matrix.

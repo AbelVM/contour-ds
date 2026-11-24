@@ -53,6 +53,7 @@ export const STATE_FALLBACK = {
   empty: "No data",
   chart: "No data",
   contour: "No field",
+  dropdown: "No options",
   loading: "Loading…",
   error: "Could not load.",
 };
