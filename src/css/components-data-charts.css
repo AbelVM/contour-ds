@@ -740,6 +740,22 @@
     inline-size: 6px;
     background: var(--color-primary);
     cursor: ew-resize;
+    /* R24-153: the visible bar stays 6px, but the hit target is grown to
+       ≥24px (WCAG 2.5.8) with a transparent centred pseudo-element so a
+       pointer — and the focus ring — have a usable area to land on. */
+  }
+  .c-brush__handle::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 50%;
+    inline-size: 24px;
+    transform: translateX(-50%);
+  }
+  .c-brush__handle:focus-visible {
+    outline: var(--focus-width) solid var(--color-focus-ring);
+    outline-offset: 1px;
+    z-index: var(--z-raised);
   }
 
   /* =======================================================================
@@ -912,5 +928,42 @@
   }
   .c-pivot__aggregate {
     flex: 0 0 auto;
+  }
+
+  /* =======================================================================
+     GLYPH-SCALE BLOCKS — fixed 24–32 px canvas for MapLibre symbol layers
+     ======================================================================= */
+  .c-donut-glyph,
+  .c-sparkline-glyph,
+  .c-purity-ring {
+    inline-size: 100%;
+    block-size: 100%;
+    display: inline-block;
+    /* No text, no labels, no axes — the map provides context via popovers. */
+    font-size: 0;
+    line-height: 0;
+    vertical-align: middle;
+  }
+  .c-donut-glyph canvas,
+  .c-sparkline-glyph canvas,
+  .c-purity-ring canvas {
+    inline-size: 100%;
+    block-size: 100%;
+    display: block;
+  }
+
+  /* .c-donut-glyph: fixed sprite size, stroke scaled to sprite, no labels. */
+  .c-donut-glyph {
+    /* Author sets width/height to 24–32 px; the component paints to match. */
+  }
+
+  /* .c-sparkline-glyph: fixed sprite size, no axes, no labels. */
+  .c-sparkline-glyph {
+    /* Author sets width/height to 24–32 px; the component paints to match. */
+  }
+
+  /* .c-purity-ring: concentration arc + dominant-category hue. */
+  .c-purity-ring {
+    /* Author sets width/height to 24–32 px; the component paints to match. */
   }
 }

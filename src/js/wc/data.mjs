@@ -1,6 +1,7 @@
 import { ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, parseArrayAttr, stateLabel } from './states.mjs';
 import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths } from './svg.mjs';
+import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.mjs';
 /**
  * Readout: web component wrapper.
  * Attributes: `rows`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `format`, `locale`.
@@ -2693,6 +2694,14 @@ class ContourBrush extends ContourBase {
       const end = parseFloat(this.getAttribute("end"));
       return Number.isFinite(start) && Number.isFinite(end) ? [start, end] : null;
     }
+    // R24-153: one numeric detail shape for every brush event. `start`/`end`/
+    // `value` are numbers (the track's own units), never the raw attribute
+    // strings, so a consumer reading `detail.start` gets a number on the
+    // pointer path and the keyboard path alike.
+    _brushDetail() {
+      const r = this._rangeValue();
+      return { start: r ? r[0] : null, end: r ? r[1] : null, value: r ? r[1] : null, range: r };
+    }
     render() {
       this.classList.add("c-brush");
       this.setAttribute("role", "group");
@@ -2717,6 +2726,15 @@ class ContourBrush extends ContourBase {
         if (!handle) { handle = document.createElement("div"); handle.className = "c-brush__handle c-brush__handle--" + h; this.appendChild(handle); }
         const val = h === "start" ? start : end;
         handle.style.insetInlineStart = (((val - min) / range) * 100) + "%";
+        // R24-153: each handle is a focusable slider (APG dual-slider pattern),
+        // so keyboard users can adjust the range. Values are the track's own
+        // units; aria-valuenow is kept in sync on every render.
+        handle.setAttribute("role", "slider");
+        handle.setAttribute("tabindex", "0");
+        handle.setAttribute("aria-valuemin", String(min));
+        handle.setAttribute("aria-valuemax", String(max));
+        handle.setAttribute("aria-valuenow", String(val));
+        handle.setAttribute("aria-label", h === "start" ? "Start" : "End");
       });
     }
     enhance() {
@@ -2734,7 +2752,7 @@ class ContourBrush extends ContourBase {
         const handle = e.target && e.target.classList && e.target.classList.contains("c-brush__handle") ? e.target : null;
         dragging = handle ? (handle.classList.contains("c-brush__handle--start") ? "start" : "end") : "move";
         try { this.setPointerCapture(e.pointerId); } catch (err) {}
-        this.dispatchEvent(new CustomEvent("contour:brush-start", { bubbles: true, composed: true, detail: { value: this.getAttribute("start"), start: this.getAttribute("start"), end: this.getAttribute("end"), range: this._rangeValue() } }));
+        this.dispatchEvent(new CustomEvent("contour:brush-start", { bubbles: true, composed: true, detail: this._brushDetail() }));
       });
       this.addEventListener("pointermove", (e) => {
         if (!dragging) return;
@@ -2778,23 +2796,61 @@ class ContourBrush extends ContourBase {
           this.setAttribute("end", String(p.end));
           this._brushPending = null;
         }
-        this.dispatchEvent(new CustomEvent("contour:brush-end", { bubbles: true, composed: true, detail: { value: this.getAttribute("end"), start: this.getAttribute("start"), end: this.getAttribute("end"), range: this._rangeValue() } }));
-        this.dispatchEvent(new CustomEvent("contour:brush", { bubbles: true, composed: true, detail: { start: this.getAttribute("start"), end: this.getAttribute("end"), value: this.getAttribute("end"), range: this._rangeValue() } }));
+        this.dispatchEvent(new CustomEvent("contour:brush-end", { bubbles: true, composed: true, detail: this._brushDetail() }));
+        this.dispatchEvent(new CustomEvent("contour:brush", { bubbles: true, composed: true, detail: this._brushDetail() }));
       });
       // A cancelled pointer (window blur, browser gesture, lost capture) never
       // fires `pointerup`, so without this the next hover kept brushing (F-RO13).
+      // R24-153: re-render so the handles snap back to the committed range —
+      // the drag mutated the DOM directly and the attributes never changed.
       this.addEventListener("pointercancel", () => {
         if (!dragging) return;
         dragging = null;
         this._brushPending = null;
+        this.requestRender();
       });
-      // Keyboard: Enter/Space emits brush-start/brush-end (WC-P1-08).
-      if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
+      // Keyboard (R24-153 / WCAG 2.1.1): the focused handle is a slider.
+      // ArrowLeft/Right (and Up/Down) adjust it by one step; Home/End jump to
+      // the track bounds; Enter/Space commits the current selection. Each
+      // adjustment is a complete transaction (start → brush → end) with the
+      // numeric detail shape, matching the pointer path.
       this.addEventListener("keydown", (e) => {
+        const handle = e.target && e.target.classList && e.target.classList.contains("c-brush__handle") ? e.target : null;
+        const which = handle ? (handle.classList.contains("c-brush__handle--start") ? "start" : "end") : null;
+        const mn = min(), mx = max();
+        const step = (mx - mn) / 100 || 1;
+        let ns = parseFloat(this.getAttribute("start") || "0");
+        let ne = parseFloat(this.getAttribute("end") || "100");
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          this.dispatchEvent(new CustomEvent("contour:brush-start", { bubbles: true, composed: true, detail: { value: this.getAttribute("start"), start: this.getAttribute("start"), end: this.getAttribute("end"), range: this._rangeValue() } }));
+          this.dispatchEvent(new CustomEvent("contour:brush-start", { bubbles: true, composed: true, detail: this._brushDetail() }));
+          this.dispatchEvent(new CustomEvent("contour:brush-end", { bubbles: true, composed: true, detail: this._brushDetail() }));
+          return;
         }
+        let handled = true;
+        if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+          if (which === "start") ns -= step;
+          else if (which === "end") ne -= step;
+          else { const w = ne - ns; ns -= step; ne = ns + w; }
+        } else if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+          if (which === "start") ns += step;
+          else if (which === "end") ne += step;
+          else { const w = ne - ns; ne += step; ns = ne - w; }
+        } else if (e.key === "Home") {
+          if (which === "end") ne = ns; else ns = mn;
+        } else if (e.key === "End") {
+          if (which === "start") ns = ne; else ne = mx;
+        } else handled = false;
+        if (!handled) return;
+        e.preventDefault();
+        ns = Math.max(mn, Math.min(mx, ns));
+        ne = Math.max(mn, Math.min(mx, ne));
+        if (ns > ne) { const t = ns; ns = ne; ne = t; }
+        this.dispatchEvent(new CustomEvent("contour:brush-start", { bubbles: true, composed: true, detail: this._brushDetail() }));
+        this.setAttribute("start", String(ns));
+        this.setAttribute("end", String(ne));
+        this.dispatchEvent(new CustomEvent("contour:brush", { bubbles: true, composed: true, detail: this._brushDetail() }));
+        this.dispatchEvent(new CustomEvent("contour:brush-end", { bubbles: true, composed: true, detail: this._brushDetail() }));
       });
       // Cross-filter contract (R16-16): clear-all resets brush range.
       this.addEventListener("contour:clear-all", () => {
@@ -5460,3 +5516,118 @@ class ContourQueryBuilder extends ContourBase {
   }
 }
 define("contour-query-builder", ContourQueryBuilder);
+/**
+ * Donut Glyph: canvas-based glyph-scale donut for MapLibre symbol layers.
+ * Fixed 24–32 px sprite, no DOM overhead, no labels, solid fill only.
+ * Attributes: `size`, `value`, `color`, `stroke-width`, `bg-color`.
+ */
+class ContourDonutGlyph extends ContourBase {
+    static get observed() { return ["size", "value", "color", "stroke-width", "bg-color", "empty", "loading", "error", "cache-key", "no-cache"]; }
+    static get properties() { return { size: { attribute: "size" }, value: { attribute: "value" }, color: { attribute: "color" }, strokeWidth: { attribute: "stroke-width" }, bgColor: { attribute: "bg-color" } }; }
+    render() {
+      this.classList.add("c-donut-glyph");
+      if (!this.hasAttribute("role")) this.setAttribute("role", "img");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Donut glyph");
+      wireStates(this);
+      if (renderStates(this, "donut-glyph")) return;
+      const old = this.querySelector("canvas");
+      if (old) old.remove();
+      const size = Number(this.getAttribute("size")) || 24;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      canvas.style.inlineSize = size + "px";
+      canvas.style.blockSize = size + "px";
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      paintDonutGlyph(ctx, {
+        size,
+        value: Number(this.getAttribute("value")) || 0,
+        color: safeColor(this.getAttribute("color")) || "#1f77b4",
+        strokeWidth: this.getAttribute("stroke-width") ? Number(this.getAttribute("stroke-width")) : undefined,
+        bgColor: this.getAttribute("bg-color") || "transparent",
+      });
+      this.appendChild(canvas);
+    }
+  }
+  define("contour-donut-glyph", ContourDonutGlyph);
+/**
+ * Sparkline Glyph: canvas-based glyph-scale sparkline for MapLibre symbol layers.
+ * Fixed 24–32 px sprite, no axes, no labels.
+ * Attributes: `size`, `points`, `color`, `stroke-width`, `bg-color`.
+ */
+class ContourSparklineGlyph extends ContourBase {
+    static get observed() { return ["size", "points", "color", "stroke-width", "bg-color", "empty", "loading", "error", "cache-key", "no-cache"]; }
+    static get properties() { return { size: { attribute: "size" }, points: { attribute: "points" }, color: { attribute: "color" }, strokeWidth: { attribute: "stroke-width" }, bgColor: { attribute: "bg-color" } }; }
+    render() {
+      this.classList.add("c-sparkline-glyph");
+      if (!this.hasAttribute("role")) this.setAttribute("role", "img");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Sparkline glyph");
+      wireStates(this);
+      if (renderStates(this, "sparkline-glyph")) return;
+      const old = this.querySelector("canvas");
+      if (old) old.remove();
+      const size = Number(this.getAttribute("size")) || 24;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      canvas.style.inlineSize = size + "px";
+      canvas.style.blockSize = size + "px";
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      let values = [];
+      const pAttr = this.getAttribute("points");
+      if (pAttr) {
+        try {
+          const parsed = JSON.parse(pAttr);
+          values = Array.isArray(parsed) ? parsed.filter(Number.isFinite) : [];
+        } catch (e) { warnBadJson(this, "points", e); }
+      }
+      paintSparklineGlyph(ctx, {
+        size,
+        values,
+        color: safeColor(this.getAttribute("color")) || "#1f77b4",
+        strokeWidth: this.getAttribute("stroke-width") ? Number(this.getAttribute("stroke-width")) : undefined,
+        bgColor: this.getAttribute("bg-color") || "transparent",
+      });
+      this.appendChild(canvas);
+    }
+  }
+  define("contour-sparkline-glyph", ContourSparklineGlyph);
+/**
+ * Purity Ring: concentration/dominance encoding — filled arc = dominance
+ * (max / total, quantised to 8 buckets), hue = dominant category.
+ * Attributes: `size`, `hue`, `concentration`, `color`, `uncertainty`, `time-step`, `time-steps`.
+ */
+class ContourPurityRing extends ContourBase {
+    static get observed() { return ["size", "hue", "concentration", "color", "uncertainty", "time-step", "time-steps", "empty", "loading", "error", "cache-key", "no-cache"]; }
+    static get properties() { return { size: { attribute: "size" }, hue: { attribute: "hue" }, concentration: { attribute: "concentration" }, color: { attribute: "color" }, uncertainty: { attribute: "uncertainty" }, timeStep: { attribute: "time-step" }, timeSteps: { attribute: "time-steps" } }; }
+    render() {
+      this.classList.add("c-purity-ring");
+      if (!this.hasAttribute("role")) this.setAttribute("role", "img");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Purity ring");
+      wireStates(this);
+      if (renderStates(this, "purity-ring")) return;
+      const old = this.querySelector("canvas");
+      if (old) old.remove();
+      const size = Number(this.getAttribute("size")) || 32;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      canvas.style.inlineSize = size + "px";
+      canvas.style.blockSize = size + "px";
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      paintPurityRing(ctx, {
+        size,
+        hue: Number(this.getAttribute("hue")) || 0,
+        concentration: Number(this.getAttribute("concentration")) || 0,
+        color: safeColor(this.getAttribute("color")) || undefined,
+        uncertainty: Number(this.getAttribute("uncertainty")) || 0,
+        timeStep: this.getAttribute("time-step") ? Number(this.getAttribute("time-step")) : undefined,
+        timeSteps: this.getAttribute("time-steps") ? Number(this.getAttribute("time-steps")) : 4,
+      });
+      this.appendChild(canvas);
+    }
+  }
+  define("contour-purity-ring", ContourPurityRing);

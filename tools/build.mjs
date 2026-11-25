@@ -192,7 +192,7 @@ function assertNoUnlayeredRules(css) {
 // then exited 1 — and `npm pack`'s prepack, which is how the consumer tarball
 // is produced, took the built package down with it.
 const wcFragNames = [
-  "core.mjs", "svg.mjs", "behaviours.mjs", "states.mjs", "content.mjs", "dashboard.mjs", "data.mjs", "docs.mjs",
+  "core.mjs", "svg.mjs", "glyph.mjs", "behaviours.mjs", "states.mjs", "content.mjs", "dashboard.mjs", "data.mjs", "docs.mjs",
   "feedback.mjs", "forms.mjs", "interaction.mjs", "layout.mjs", "map.mjs",
   "misc.mjs", "navigation.mjs", "ui.mjs", "registration.mjs", "shadow.mjs",
 ];
@@ -448,7 +448,7 @@ if (typeof window !== "undefined") {
 
 const WC_FAMILIES = {
   navigation: ["navigation.mjs"],
-  data: ["data.mjs"],
+  data: ["data.mjs", "glyph.mjs"],
   map: ["map.mjs"],
   forms: ["forms.mjs"],
   ui: ["ui.mjs"],
