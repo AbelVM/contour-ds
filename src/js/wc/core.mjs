@@ -489,6 +489,23 @@
   }
 
   /**
+   * R24-91: Resolve a boolean value the way an author means it, for the
+   * property-setter path. `el.disabled = "false"` must turn the feature OFF
+   * (string negatives route through the same vocabulary as flagOn), while
+   * `el.disabled = true` turns it ON. The attribute path keeps HTML presence
+   * semantics (`disabled="false"` stays ON) — that's a deliberate judgment call
+   * (R24-83), not a bug.
+   */
+  export function flagOnValue(v) {
+    if (v === null || v === undefined || v === false) return false;
+    if (typeof v === "string") {
+      const s = v.trim().toLowerCase();
+      return s !== "0" && s !== "false" && s !== "no" && s !== "off" && s !== "null" && s !== "undefined";
+    }
+    return Boolean(v);
+  }
+
+  /**
    * Resolve a localised label for a host (R18-63). A consumer supplies a
    * `labels` JSON attribute (e.g. `labels='{"clear":"Effacer"}'`); it is merged
    * over the English `fallback`, so a partial object localises only the keys it
@@ -669,7 +686,13 @@
           },
           set(v) {
             if (v === null || v === undefined || v === false) this.removeAttribute(attr);
-            else if (type === Boolean) { if (v) this.setAttribute(attr, ""); else this.removeAttribute(attr); }
+            else if (type === Boolean) {
+              // R24-91: route string negatives ("false", "0", "no", "off", …)
+              // through the flagOn vocabulary so el.disabled = "false" turns
+              // the feature OFF instead of setting disabled="" (ON).
+              if (!flagOnValue(v)) this.removeAttribute(attr);
+              else this.setAttribute(attr, "");
+            }
             else this.setAttribute(attr, serialize(v));
           },
           configurable: true,
@@ -699,7 +722,11 @@
           },
           set(v) {
             if (v === null || v === undefined || v === false) this.removeAttribute(attr);
-            else if (isBool) { if (v) this.setAttribute(attr, ""); else this.removeAttribute(attr); }
+            else if (isBool) {
+              // R24-91: route string negatives through the flagOn vocabulary.
+              if (!flagOnValue(v)) this.removeAttribute(attr);
+              else this.setAttribute(attr, "");
+            }
             else this.setAttribute(attr, serialize(v));
           },
           configurable: true,

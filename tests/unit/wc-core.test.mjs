@@ -82,6 +82,37 @@ describe("ContourBase lifecycle", () => {
     el.remove();
   });
 
+  it("routes string-negative boolean properties off (R24-91)", async () => {
+    const mod = await import("../../src/js/wc/core.mjs");
+    class Demo extends mod.ContourBase {
+      static get observed() { return ["disabled", "required"]; }
+      static get properties() {
+        return {
+          disabled: { attribute: "disabled", type: Boolean },
+          required: { attribute: "required", type: Boolean },
+        };
+      }
+      render() {
+        this.textContent = `disabled=${this.hasAttribute("disabled")} required=${this.hasAttribute("required")}`;
+      }
+    }
+    const tag = "contour-demo-strneg-" + Math.random().toString(36).slice(2);
+    customElements.define(tag, Demo);
+    const el = document.createElement(tag);
+    document.body.appendChild(el);
+    el.disabled = "false";
+    expect(el.textContent).toBe("disabled=false required=false");
+    el.disabled = "0";
+    expect(el.textContent).toBe("disabled=false required=false");
+    el.required = "no";
+    expect(el.textContent).toBe("disabled=false required=false");
+    el.disabled = true;
+    expect(el.textContent).toBe("disabled=true required=false");
+    el.disabled = "true";
+    expect(el.textContent).toBe("disabled=true required=false");
+    el.remove();
+  });
+
   it("sanitizeHtml is fail-closed (no DOMParser)", async () => {
     // already covered above; placeholder for state-machine expansion
     expect(true).toBe(true);
