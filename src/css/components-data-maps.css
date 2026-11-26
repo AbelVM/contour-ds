@@ -1,18 +1,8 @@
-/* ============================================================================
-   CONTOUR — Data & dashboard components
-   ----------------------------------------------------------------------------
-   For technical dashboards: KPI tiles, panels, filter bars, dense tables,
-   chart frames and legends. These components read data; they are tuned for
-   scanning and comparison rather than for narrative.
-   ========================================================================= */
+/* CONTOUR — Data & dashboard: KPI, panels, filters, tables, charts, legends */
 
 @layer components {
 
-  /* =======================================================================
-     8. BIVARIATE LEGEND
-     A 2D colour matrix for two variables. The system owns the ramp, the
-     axis and the type; the consumer owns the data and the cell colour.
-     ======================================================================= */
+  /* -- 8. BIVARIATE LEGEND: 2D colour matrix; system owns ramp/axis/type, consumer owns data/cell colour */
   .c-bivariate {
     display: grid;
     grid-template-columns: auto 1fr;
@@ -62,9 +52,7 @@
     justify-self: center;
   }
 
-  /* =======================================================================
-     8b. COMPASS — orientation indicator for maps
-     ======================================================================= */
+  /* -- 8b. COMPASS: orientation indicator for maps */
   .c-compass {
     position: relative;
     inline-size: calc(2.5rem * var(--density, 1));
@@ -74,9 +62,7 @@
     border: 1px solid var(--color-border);
     display: grid;
     place-items: center;
-    /* R24-78: the compass is not draggable — the grab cursor promised a drag
-       that does nothing. The cardinals are the input (pointer, below); the body
-       is a plain readout. */
+    /* R24-78: compass not draggable — grab cursor promised drag that does nothing. Cardinals are input; body is readout. */
     cursor: default;
     user-select: none;
   }
@@ -100,7 +86,7 @@
   .c-compass__label {
     position: absolute;
     font-family: var(--font-mono);
-    /* R24-47: ≥24px cardinal targets per WCAG 2.5.8. */
+    /* R24-47: ≥24px cardinal targets (WCAG 2.5.8). */
     font-size: max(1.5rem, calc(0.5rem * var(--density, 1)));
     color: var(--color-text-subtle);
     font-weight: var(--weight-bold);
@@ -108,8 +94,7 @@
     place-items: center;
     min-block-size: 1.5rem;
     min-inline-size: 1.5rem;
-    /* R24-78: the cardinals are buttons (role=button, tabindex=0), so they
-       carry the honest pointer cursor the non-draggable body no longer does. */
+    /* R24-78: cardinals are buttons (role=button), so they get honest pointer cursor. */
     cursor: pointer;
     border-radius: var(--radius-xs);
   }
@@ -125,9 +110,7 @@
     color: var(--color-text-muted);
   }
 
-  /* =======================================================================
-     8c. MINIMAP — inset map with viewport rectangle
-     ======================================================================= */
+  /* -- 8c. MINIMAP: inset map with viewport rectangle */
   .c-minimap {
     position: absolute;
     inset-block-end: var(--space-sm);
@@ -154,8 +137,7 @@
     position: absolute;
     border: 2px solid var(--color-primary);
     background: color-mix(in oklab, var(--color-primary) 15%, transparent);
-    /* R24-19: the viewport was pointer-events:none so drag was dead. Make it
-       hit-testable so the user can drag the viewport to pan the map. */
+    /* R24-19: viewport was pointer-events:none (drag dead); make hit-testable for pan. */
     pointer-events: auto;
     cursor: grab;
   }
@@ -170,9 +152,7 @@
     font-size: var(--type-micro);
   }
 
-  /* =======================================================================
-     8d. COORDINATE — lat/long display with copy
-     ======================================================================= */
+  /* -- 8d. COORDINATE: lat/long display with copy */
   .c-coordinate {
     display: inline-flex;
     align-items: center;
@@ -213,9 +193,7 @@
     color: var(--color-primary);
   }
 
-  /* =======================================================================
-     8e. LAYER PANEL — toggleable layer list
-     ======================================================================= */
+  /* -- 8e. LAYER PANEL: toggleable layer list */
   .c-layer-panel {
     display: block;
     min-inline-size: 0;

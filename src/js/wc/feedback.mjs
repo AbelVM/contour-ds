@@ -411,9 +411,7 @@ class ContourEmpty extends ContourBase {
       }
     }
     enhance() {
-      // Interaction lives in behaviours.mjs, which the shadow wrappers call too.
-      // One implementation, so the two layers cannot drift apart again: the shadow
-      // copy queried its root for slotted nodes, found none, and wired nothing.
+// Interaction in behaviours.mjs; one impl so layers can't drift.
       wireRemovable(this);
     }
   }
@@ -435,9 +433,7 @@ class ContourFaq extends ContourBase {
           const parsed = JSON.parse(items);
           Array.from(this.querySelectorAll(".c-faq__item")).forEach((n) => n.remove());
           parsed.forEach((it, i) => {
-            // Native disclosure, the same shape the guide authors: details +
-            // summary, so the [open] styling and the marker hiding apply. The
-            // first item opens like the guide's own FAQ section does.
+// Native details+summary; [open] styling and marker hiding apply. First item opens.
             const item = document.createElement("details");
             item.className = "c-faq__item";
             if (i === 0) item.setAttribute("open", "");
@@ -479,9 +475,7 @@ class ContourAccordion extends ContourBase {
     static get observed() { return ["items", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "persist", "exclusive", "cache-key", "no-cache"]; }
     static get properties() { return { items: { attribute: "items" }, exclusive: { attribute: "exclusive", type: Boolean }, src: { attribute: "src" } }; }
     render() {
-      // The host is a plain container; the children carry .c-disclosure, which
-      // is the block that owns the styling. No .c-accordion rule exists, so the
-      // host class is dropped rather than invented.
+// Host is plain container; children carry .c-disclosure styling (no .c-accordion rule).
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Accordion");
       const authored = Array.from(this.children).filter((n) => n.tagName === "DETAILS");

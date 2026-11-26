@@ -713,11 +713,10 @@ class ContourSwitch extends ContourBase {
     static get formAssociated() { return true; }
     render() {
       this.classList.add("c-switch");
-      // Authored default captured before any toggle reflects into `checked`.
+      // Authored default captured before toggle reflects into checked.
       if (this._switchDefaultChecked === undefined) this._switchDefaultChecked = this.hasAttribute("checked");
       const label = this.getAttribute("label");
-      // The guide's control is `label.c-switch` wrapping `input.c-switch__input`
-      // and a bare span of text; the sheet paints the track on the input itself.
+      // Guide's control is label.c-switch wrapping input; sheet paints track on input.
        const input = this.ensure("input.c-switch__input", () => { const el = document.createElement("input"); el.className = "c-switch__input"; el.type = "checkbox"; return el; });
        input.checked = this.hasAttribute("checked");
        input.setAttribute("role", "switch");
@@ -734,8 +733,7 @@ class ContourSwitch extends ContourBase {
         msg.classList.toggle("c-switch__message--error", !!err);
       } else if (msg) { msg.remove(); }
       if (err) this.classList.add("is-error"); else this.classList.remove("is-error");
-      // The input's ::after draws the track; a separate .c-switch__track span
-      // would be a second, unstyled element the CSS never reaches (R18-41).
+      // Input's ::after draws track; separate track span would be unstyled (R18-41).
       if (label) {
         input.setAttribute("aria-label", label);
         const txt = this.querySelector(":scope > span:not([class])") || (() => { const el = document.createElement("span"); this.appendChild(el); return el; })();
@@ -753,9 +751,7 @@ class ContourSwitch extends ContourBase {
       }
       if (this._wiredSwitch) return;
       this._wiredSwitch = true;
-      // Label activation: the host is not a native <label>, so a click on the
-      // text or track must toggle the input. The input's own click is left to
-      // the platform (early return) so it toggles exactly once.
+      // Label activation: host not native label, click text/track toggles input; input click left to platform.
       this.addEventListener("click", (e) => {
         if (e.target && e.target.closest && e.target.closest("input")) return;
         const inp = this.querySelector("input");
@@ -775,9 +771,7 @@ class ContourSwitch extends ContourBase {
       });
     }
     formResetCallback() {
-      // `checked` is reflected on every toggle, so the authored default must
-      // come from the first-render capture — native defaultChecked semantics,
-      // not the last reflected state (R20 T-08).
+      // checked reflected on toggle; authored default from first-render capture (R20 T-08).
       this._contourResetting = true;
       try {
         this.toggleAttribute("checked", !!this._switchDefaultChecked);
@@ -802,13 +796,12 @@ class ContourCheck extends ContourBase {
     static get formAssociated() { return true; }
     render() {
       this.classList.add("c-check");
-      // Authored default captured before any toggle reflects into `checked`.
+      // Authored default captured before toggle reflects into checked.
       if (this._checkDefaultChecked === undefined) this._checkDefaultChecked = this.hasAttribute("checked");
       const label = this.getAttribute("label");
        const input = this.ensure("input.c-check__input", () => { const el = document.createElement("input"); el.className = "c-check__input"; el.type = this.getAttribute("type") === "radio" ? "radio" : "checkbox"; return el; });
        input.checked = this.hasAttribute("checked");
-      // The input's ::after draws the box; a separate .c-check__box span would
-      // be a second, unstyled element the CSS never reaches (R18-41).
+      // Input's ::after draws box; separate box span would be unstyled (R18-41).
       if (label) {
         input.setAttribute("aria-label", label);
         const txt = this.querySelector(":scope > span:not([class])") || (() => { const el = document.createElement("span"); this.appendChild(el); return el; })();
@@ -838,9 +831,7 @@ class ContourCheck extends ContourBase {
       }
       if (this._wiredCheck) return;
       this._wiredCheck = true;
-      // Label activation: the host is not a native <label>, so a click on the
-      // text or box must toggle the input. The input's own click is left to
-      // the platform (early return) so it toggles exactly once.
+      // Label activation: host not native label, click text/box toggles input; input click left to platform.
       this.addEventListener("click", (e) => {
         if (e.target && e.target.closest && e.target.closest("input")) return;
         const inp = this.querySelector("input");
@@ -915,9 +906,7 @@ class ContourRadio extends ContourBase {
       }
       if (this._wiredRadio) return;
       this._wiredRadio = true;
-      // Label activation: the host is not a native <label>, so a click on the
-      // text must select the radio. The input's own click is left to the
-      // platform (early return) so it toggles exactly once.
+      // Label activation: host not native label, click text selects radio; input click left to platform.
       this.addEventListener("click", (e) => {
         if (e.target && e.target.closest && e.target.closest("input")) return;
         const inp = this.querySelector("input");
@@ -928,8 +917,7 @@ class ContourRadio extends ContourBase {
       this.addEventListener("change", (e) => {
         const inp = this.querySelector("input");
         if (!inp || e.target !== inp || !this._internals) return;
-        // Unchecking (group movement) must clear the stale FormData entry,
-        // not leave it behind beside the new selection.
+        // Unchecking (group movement) must clear stale FormData entry.
         this._setCustomState("data-checked", inp.checked);
         this._internals.setFormValue(inp.checked ? (inp.value || "on") : null);
         this._emitForm("contour:change");
@@ -949,10 +937,10 @@ class ContourSelect extends ContourBase {
     static get formAssociated() { return true; }
     render() {
       this.classList.add("c-select");
-      // Authored default captured before any commit reflects into `value`.
+      // Authored default captured before commit reflects into value.
       if (this._selectDefault === undefined) this._selectDefault = this.getAttribute("value");
       const options = this.getAttribute("options");
-      // Slot composition: an authored <select> wins over the JSON attribute.
+      // Slot composition: authored <select> wins over JSON attribute.
       const generated = new Set(this._contourGenerated || []);
       const authored = Array.from(this.children).filter((n) => !generated.has(n));
       if (options && !authored.length) {
@@ -1006,9 +994,7 @@ class ContourSelect extends ContourBase {
       if (sel) {
         if (this.hasAttribute("disabled")) { sel.setAttribute("disabled", ""); this.classList.add("is-disabled"); }
         else { sel.removeAttribute("disabled"); this.classList.remove("is-disabled"); }
-        // Reflect the native attributes the platform reads: FormData needs
-        // `name`, a multi-select needs `multiple`, and the value must be the
-        // committed selection rather than whatever the first option happens to be.
+        // Reflect native attrs: FormData needs name, multi-select needs multiple, value is committed selection.
         if (this.hasAttribute("name")) sel.setAttribute("name", this.getAttribute("name"));
         if (this.hasAttribute("multiple")) sel.setAttribute("multiple", ""); else sel.removeAttribute("multiple");
         if (this.hasAttribute("autocomplete")) sel.setAttribute("autocomplete", this.getAttribute("autocomplete"));
@@ -1061,9 +1047,7 @@ class ContourSelect extends ContourBase {
       this.addEventListener("change", (e) => {
         const sel = this.querySelector("select");
         if (!sel || e.target !== sel || !this._internals) return;
-        // Reflect the WHOLE selection: for a multi-select sel.value is only
-        // the first selected option, and the reflected attribute is what a
-        // re-render rebuilds from (R20 T-06).
+        // Reflect whole selection: multi-select sel.value is first only; reflected attr rebuilds on re-render (R20 T-06).
         const committed = sel.multiple ? Array.from(sel.selectedOptions).map((o) => o.value).join(",") : sel.value;
         this.setAttribute("value", committed);
         this._syncFormValue();

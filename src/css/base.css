@@ -425,12 +425,7 @@
 }
 
 @media print {
-    /* Paper is light (R28-25). Force the light scheme so every light-dark()
-       token resolves to its light branch: a dark-scheme page otherwise prints
-       near-white ink, and browsers drop backgrounds by default, so the text
-       lands on white paper invisible. !important is what outranks the
-       meta-driven :root:has(…) dark override above — that selector is more
-       specific than :root, but it is a normal declaration. */
+    /* Paper is light (R28-25): force light scheme so light-dark() resolves to light branch. Dark page prints near-white ink on white paper. !important outranks meta-driven dark override. */
     :root {
       color-scheme: light !important;
     }
