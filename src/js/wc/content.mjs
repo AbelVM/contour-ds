@@ -3,38 +3,60 @@ import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from '.
 import { wireCopy } from './behaviours.mjs';
 
 /* Line numbers are real elements, not a CSS counter: a counter cannot be left
-   out of a selection or the copied text. wireCopy drops them before copying. */
+   out of a selection or the copied text. wireCopy drops them before copying.
+   A highlight token can span several lines (a multi-line string or comment is
+   one <span> whose text holds "\n"). Such a span cannot live inside one grid
+   row, so the splitter walks the subtree, breaks at every newline and rebuilds
+   each line with its own shallow clone of the spans it touches — the markup is
+   preserved per line and no span crosses a row boundary (R24-149). */
 const splitCodeLines = (code) => {
-  const lines = [];
-  let line = null;
-  const add = (n) => {
-    if (!line) {
-      line = document.createElement("span");
-      line.className = "c-code__line";
-      // Mark generated line spans so they can be dropped on re-render.
-      line.setAttribute("data-contour-generated", "line");
-      lines.push(line);
+  // Flatten to per-line runs: { chain: [ancestor elements], text } split at "\n".
+  const lines = [[]];
+  let cur = lines[0];
+  const walk = (node, chain) => {
+    if (node.nodeType === 3) {
+      String(node.textContent || "").split("\n").forEach((p, i) => {
+        if (i) { cur = []; lines.push(cur); }
+        if (p) cur.push({ chain, text: p });
+      });
+      return;
     }
-    line.appendChild(n);
+    if (node.nodeType !== 1) return;
+    const next = chain.concat(node);
+    Array.from(node.childNodes).forEach((c) => walk(c, next));
   };
-  Array.from(code.childNodes).forEach((n) => {
-    if (n.nodeType !== 3) { add(n); return; }
-    String(n.textContent || "").split("\n").forEach((p, i) => {
-      if (i) line = null;
-      if (p) add(document.createTextNode(p));
-    });
-  });
-  const last = lines[lines.length - 1];
-  if (last && !last.textContent && lines.length > 1) lines.pop();
+  Array.from(code.childNodes).forEach((n) => walk(n, []));
+  const lastLine = lines[lines.length - 1];
+  if (!lastLine.length && lines.length > 1) lines.pop();
   if (!lines.length) return;
+
   const frag = document.createDocumentFragment();
-  lines.forEach((l, i) => {
+  lines.forEach((runs, i) => {
+    const lineEl = document.createElement("span");
+    lineEl.className = "c-code__line";
+    lineEl.setAttribute("data-contour-generated", "line");
+    // Reuse a clone while consecutive runs share the same ancestor at a depth.
+    const clones = [];
+    for (const run of runs) {
+      for (let d = 0; d < run.chain.length; d++) {
+        if (!clones[d] || clones[d]._contourSrc !== run.chain[d]) {
+          const clone = run.chain[d].cloneNode(false); // shallow: attrs/class only
+          clone._contourSrc = run.chain[d];
+          if (d === 0) lineEl.appendChild(clone);
+          else clones[d - 1].appendChild(clone);
+          clones[d] = clone;
+          clones.length = d + 1; // drop deeper clones from a different parent
+        }
+      }
+      const parent = run.chain.length ? clones[run.chain.length - 1] : lineEl;
+      parent.appendChild(document.createTextNode(run.text));
+    }
     const num = document.createElement("span");
     num.className = "c-code__line-number";
     num.setAttribute("aria-hidden", "true");
     num.textContent = String(i + 1);
-    l.prepend(num);
-    frag.appendChild(l);
+    lineEl.prepend(num);
+    frag.appendChild(lineEl);
   });
   code.textContent = "";
   code.appendChild(frag);
