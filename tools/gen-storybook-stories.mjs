@@ -27,7 +27,10 @@ const name = (tag) => tag
 const stories = [...tags].sort().map((tag) => {
   const n = name(tag);
   const m = maturityFor(tag);
-  return `export const ${n} = { ...makeStory("${tag}"), parameters: { contour: { maturity: "${m}" } } };\nexport const ${n}Playground = { ...makeStory("${tag}"), parameters: { contour: { maturity: "${m}" } } };`;
+  // R24-170: one existence-only stub per element. The byte-identical
+  // `<Name>Playground` twin was dropped — it doubled the catalog (486->243)
+  // without adding a distinct arg set or a behavior.
+  return `export const ${n} = { ...makeStory("${tag}"), parameters: { contour: { maturity: "${m}" } } };`;
 }).join("\n");
 const content = `import { expect } from "storybook/test";
 import "../dist/wc/content.mjs";

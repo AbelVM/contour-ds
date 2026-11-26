@@ -236,6 +236,15 @@
             {
               "name": "accordion"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:toggle",
+              "type": {
+                "text": "CustomEvent<{ collapsed, expanded, label, open, path, playing }>"
+              },
+              "description": "Dispatched by contour-accordion."
+            }
           ]
         },
         {
@@ -437,6 +446,15 @@
           "cssParts": [
             {
               "name": "activity"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:activity-select",
+              "type": {
+                "text": "CustomEvent<{ index, text }>"
+              },
+              "description": "Dispatched by contour-activity."
             }
           ]
         },
@@ -674,11 +692,34 @@
               },
               "attribute": "unread-only"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:activity-clear",
+              "type": {
+                "text": "CustomEvent<Record<string, unknown>>"
+              },
+              "description": "Dispatched by contour-activity-feed."
+            },
+            {
+              "name": "contour:activity-filter",
+              "type": {
+                "text": "CustomEvent<{ unread }>"
+              },
+              "description": "Dispatched by contour-activity-feed."
+            },
+            {
+              "name": "contour:activity-select",
+              "type": {
+                "text": "CustomEvent<{ index, text }>"
+              },
+              "description": "Dispatched by contour-activity-feed."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourAdvancedElement",
           "tagName": "contour-advanced",
           "customElement": true,
           "description": "Contour component c-advanced (complete-widget).",
@@ -711,11 +752,20 @@
             {
               "name": "advanced"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:advanced-toggle",
+              "type": {
+                "text": "CustomEvent<{ title }>"
+              },
+              "description": "Dispatched by contour-advanced."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourAffordanceElement",
           "tagName": "contour-affordance",
           "customElement": true,
           "description": "Contour component c-affordance (complete-widget).",
@@ -778,11 +828,20 @@
             {
               "name": "affordance"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:affordance-activate",
+              "type": {
+                "text": "CustomEvent<{ name }>"
+              },
+              "description": "Dispatched by contour-affordance."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourAffordancesElement",
           "tagName": "contour-affordances",
           "customElement": true,
           "description": "Contour component c-affordances (complete-widget).",
@@ -834,7 +893,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourAlertElement",
           "tagName": "contour-alert",
           "customElement": true,
           "description": "Contour component c-alert (complete-widget).",
@@ -1140,6 +1199,22 @@
             {
               "name": "close"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:close",
+              "type": {
+                "text": "CustomEvent<{ count, index, label, message, open, value }>"
+              },
+              "description": "Dispatched by contour-alert."
+            },
+            {
+              "name": "contour:empty-action",
+              "type": {
+                "text": "CustomEvent<{ state }>"
+              },
+              "description": "Dispatched by contour-alert."
+            }
           ]
         },
         {
@@ -1185,7 +1260,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourAnchorElement",
           "tagName": "contour-anchor",
           "customElement": true,
           "description": "Contour component c-anchor (complete-widget).",
@@ -1409,6 +1484,43 @@
               },
               "attribute": "step"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:loop-change",
+              "type": {
+                "text": "CustomEvent<{ loop }>"
+              },
+              "description": "Dispatched by contour-animation-controls."
+            },
+            {
+              "name": "contour:seek",
+              "type": {
+                "text": "CustomEvent<{ progress, value }>"
+              },
+              "description": "Dispatched by contour-animation-controls."
+            },
+            {
+              "name": "contour:speed-change",
+              "type": {
+                "text": "CustomEvent<{ speed }>"
+              },
+              "description": "Dispatched by contour-animation-controls."
+            },
+            {
+              "name": "contour:time-change",
+              "type": {
+                "text": "CustomEvent<{ progress, value }>"
+              },
+              "description": "Dispatched by contour-animation-controls."
+            },
+            {
+              "name": "contour:toggle",
+              "type": {
+                "text": "CustomEvent<{ collapsed, expanded, label, open, path, playing }>"
+              },
+              "description": "Dispatched by contour-animation-controls."
+            }
           ]
         },
         {
@@ -1465,11 +1577,27 @@
               },
               "attribute": "y"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:drag",
+              "type": {
+                "text": "CustomEvent<{ delta, key, value }>"
+              },
+              "description": "Dispatched by contour-annotation."
+            },
+            {
+              "name": "contour:dragend",
+              "type": {
+                "text": "CustomEvent<{ value }>"
+              },
+              "description": "Dispatched by contour-annotation."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourAppElement",
           "tagName": "contour-app",
           "customElement": true,
           "description": "Contour component c-app (composition).",
@@ -1640,7 +1768,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourAvatarGroupElement",
           "tagName": "contour-avatar-group",
           "customElement": true,
           "description": "Contour component c-avatar-group (complete-widget).",
@@ -1973,7 +2101,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourBadgeFullElement",
           "tagName": "contour-badge",
           "customElement": true,
           "description": "Contour component c-badge (complete-widget).",
@@ -2055,7 +2183,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourBadgeOverflowElement",
           "tagName": "contour-badge-overflow",
           "customElement": true,
           "description": "Contour component c-badge-overflow (complete-widget).",
@@ -2096,7 +2224,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourBannerElement",
           "tagName": "contour-banner",
           "customElement": true,
           "description": "Contour component c-banner (complete-widget).",
@@ -2233,6 +2361,22 @@
             {
               "name": "matrix"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:clear",
+              "type": {
+                "text": "CustomEvent<Record<string, unknown>>"
+              },
+              "description": "Dispatched by contour-bivariate."
+            },
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-bivariate."
+            }
           ]
         },
         {
@@ -2276,7 +2420,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourBrandElement",
           "tagName": "contour-brand",
           "customElement": true,
           "description": "Contour component c-brand (complete-widget).",
@@ -2564,6 +2708,15 @@
             {
               "name": "breadcrumb"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-breadcrumb."
+            }
           ]
         },
         {
@@ -2845,6 +2998,36 @@
             {
               "name": "selection"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:brush",
+              "type": {
+                "text": "CustomEvent<{ end, range, start, value }>"
+              },
+              "description": "Dispatched by contour-brush."
+            },
+            {
+              "name": "contour:brush-end",
+              "type": {
+                "text": "CustomEvent<{ end, range, start, value }>"
+              },
+              "description": "Dispatched by contour-brush."
+            },
+            {
+              "name": "contour:brush-start",
+              "type": {
+                "text": "CustomEvent<{ end, range, start, value }>"
+              },
+              "description": "Dispatched by contour-brush."
+            },
+            {
+              "name": "contour:filter-change",
+              "type": {
+                "text": "CustomEvent<{ source, filter }>"
+              },
+              "description": "Dispatched by contour-brush."
+            }
           ]
         },
         {
@@ -2987,11 +3170,20 @@
             {
               "name": "btn"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:activate",
+              "type": {
+                "text": "CustomEvent<{ files, label, row, value }>"
+              },
+              "description": "Dispatched by contour-btn."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourBtnGroupElement",
           "tagName": "contour-btn-group",
           "customElement": true,
           "description": "Contour component c-btn-group (complete-widget).",
@@ -3023,6 +3215,29 @@
           "cssParts": [
             {
               "name": "btn-group"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:btn-group-change",
+              "type": {
+                "text": "CustomEvent<{ index, label }>"
+              },
+              "description": "Dispatched by contour-btn-group."
+            },
+            {
+              "name": "contour:range-change",
+              "type": {
+                "text": "CustomEvent<{ value }>"
+              },
+              "description": "Dispatched by contour-btn-group."
+            },
+            {
+              "name": "contour:time-range-change",
+              "type": {
+                "text": "CustomEvent<{ value }>"
+              },
+              "description": "Dispatched by contour-btn-group."
             }
           ]
         },
@@ -3125,11 +3340,27 @@
               },
               "attribute": "year"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:change",
+              "type": {
+                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+              },
+              "description": "Dispatched by contour-calendar."
+            },
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-calendar."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourCalloutElement",
           "tagName": "contour-callout",
           "customElement": true,
           "description": "Contour component c-callout (complete-widget).",
@@ -3219,11 +3450,20 @@
             {
               "name": "close"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:close",
+              "type": {
+                "text": "CustomEvent<{ count, index, label, message, open, value }>"
+              },
+              "description": "Dispatched by contour-callout."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourCardElement",
           "tagName": "contour-card",
           "customElement": true,
           "description": "Contour component c-card (complete-widget).",
@@ -3371,6 +3611,15 @@
                 "text": "boolean"
               },
               "attribute": "paused"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:change",
+              "type": {
+                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+              },
+              "description": "Dispatched by contour-carousel."
             }
           ]
         },
@@ -3603,6 +3852,15 @@
           "cssParts": [
             {
               "name": "catchment"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-catchment."
             }
           ]
         },
@@ -3865,6 +4123,22 @@
           "cssParts": [
             {
               "name": "category"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:filter-change",
+              "type": {
+                "text": "CustomEvent<{ source, filter }>"
+              },
+              "description": "Dispatched by contour-category."
+            },
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-category."
             }
           ]
         },
@@ -4352,6 +4626,22 @@
             {
               "name": "plot"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:filter-change",
+              "type": {
+                "text": "CustomEvent<{ source, filter }>"
+              },
+              "description": "Dispatched by contour-chart."
+            },
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-chart."
+            }
           ]
         },
         {
@@ -4827,11 +5117,20 @@
               },
               "attribute": "value"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:change",
+              "type": {
+                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+              },
+              "description": "Dispatched by contour-checkbox-group."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourChipFullElement",
           "tagName": "contour-chip",
           "customElement": true,
           "description": "Contour component c-chip (complete-widget).",
@@ -5351,6 +5650,15 @@
               },
               "attribute": "value"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:change",
+              "type": {
+                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+              },
+              "description": "Dispatched by contour-color-picker."
+            }
           ]
         },
         {
@@ -5679,6 +5987,15 @@
             {
               "name": "list"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:change",
+              "type": {
+                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+              },
+              "description": "Dispatched by contour-combobox."
+            }
           ]
         },
         {
@@ -5967,6 +6284,29 @@
               },
               "attribute": "open"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:close",
+              "type": {
+                "text": "CustomEvent<{ count, index, label, message, open, value }>"
+              },
+              "description": "Dispatched by contour-command-palette."
+            },
+            {
+              "name": "contour:open",
+              "type": {
+                "text": "CustomEvent<Record<string, unknown>>"
+              },
+              "description": "Dispatched by contour-command-palette."
+            },
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-command-palette."
+            }
           ]
         },
         {
@@ -6203,7 +6543,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourComparisonElement",
           "tagName": "contour-comparison",
           "customElement": true,
           "description": "Contour component c-comparison (complete-widget).",
@@ -6280,6 +6620,15 @@
           "cssParts": [
             {
               "name": "comparison"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:drag",
+              "type": {
+                "text": "CustomEvent<{ delta, key, value }>"
+              },
+              "description": "Dispatched by contour-comparison."
             }
           ]
         },
@@ -6498,6 +6847,15 @@
             {
               "name": "compass"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:bearing",
+              "type": {
+                "text": "CustomEvent<{ direction, degrees }>"
+              },
+              "description": "Dispatched by contour-compass."
+            }
           ]
         },
         {
@@ -6556,6 +6914,15 @@
                 "text": "string | null"
               },
               "attribute": "trigger"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-context-menu."
             }
           ]
         },
@@ -6638,6 +7005,15 @@
           "cssParts": [
             {
               "name": "plot"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-contour-plot."
             }
           ]
         },
@@ -6903,11 +7279,20 @@
             {
               "name": "value"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:copy",
+              "type": {
+                "text": "CustomEvent<{ text }>"
+              },
+              "description": "Dispatched by contour-coordinate."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourCtaElement",
           "tagName": "contour-cta",
           "customElement": true,
           "description": "Contour component c-cta (complete-widget).",
@@ -7119,11 +7504,20 @@
             {
               "name": "dash-kpi-row"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-dash-kpi-row."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourDashShellElement",
           "tagName": "contour-dash-shell",
           "customElement": true,
           "description": "Contour component c-dash-shell (composition).",
@@ -7160,7 +7554,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourDashToolbarElement",
           "tagName": "contour-dash-toolbar",
           "customElement": true,
           "description": "Contour component c-dash-toolbar (composition).",
@@ -7207,6 +7601,15 @@
           "cssParts": [
             {
               "name": "dash-toolbar"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:dash-action",
+              "type": {
+                "text": "CustomEvent<{ label }>"
+              },
+              "description": "Dispatched by contour-dash-toolbar."
             }
           ]
         },
@@ -7319,6 +7722,15 @@
                 "text": "string | null"
               },
               "attribute": "label"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:export",
+              "type": {
+                "text": "CustomEvent<{ format }>"
+              },
+              "description": "Dispatched by contour-data-export."
             }
           ]
         },
@@ -7510,6 +7922,29 @@
                 "text": "boolean"
               },
               "attribute": "virtual"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:resize",
+              "type": {
+                "text": "CustomEvent<{ column, delta, height, value, width }>"
+              },
+              "description": "Dispatched by contour-data-grid."
+            },
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-data-grid."
+            },
+            {
+              "name": "contour:sort",
+              "type": {
+                "text": "CustomEvent<{ column, direction }>"
+              },
+              "description": "Dispatched by contour-data-grid."
             }
           ]
         },
@@ -7855,6 +8290,15 @@
               },
               "attribute": "value"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:change",
+              "type": {
+                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+              },
+              "description": "Dispatched by contour-date-picker."
+            }
           ]
         },
         {
@@ -8015,6 +8459,15 @@
                 "text": "boolean"
               },
               "attribute": "time"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:change",
+              "type": {
+                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+              },
+              "description": "Dispatched by contour-date-range."
             }
           ]
         },
@@ -8237,7 +8690,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourDensityToggleElement",
           "tagName": "contour-density-toggle",
           "customElement": true,
           "description": "Contour component c-density-toggle (complete-widget).",
@@ -8274,11 +8727,20 @@
               },
               "attribute": "value"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:change",
+              "type": {
+                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+              },
+              "description": "Dispatched by contour-density-toggle."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourDestructiveHintElement",
           "tagName": "contour-destructive-hint",
           "customElement": true,
           "description": "Contour component c-destructive-hint (complete-widget).",
@@ -8315,7 +8777,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourDialogElement",
           "tagName": "contour-dialog",
           "customElement": true,
           "description": "Contour component c-dialog (complete-widget).",
@@ -8367,11 +8829,27 @@
               },
               "attribute": "title"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:close",
+              "type": {
+                "text": "CustomEvent<{ count, index, label, message, open, value }>"
+              },
+              "description": "Dispatched by contour-dialog."
+            },
+            {
+              "name": "contour:open",
+              "type": {
+                "text": "CustomEvent<Record<string, unknown>>"
+              },
+              "description": "Dispatched by contour-dialog."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourDiffElement",
           "tagName": "contour-diff",
           "customElement": true,
           "description": "Contour component c-diff (complete-widget).",
@@ -8427,11 +8905,20 @@
             {
               "name": "after"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:diff-activate",
+              "type": {
+                "text": "CustomEvent<{ kind, text }>"
+              },
+              "description": "Dispatched by contour-diff."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourDisclosureElement",
           "tagName": "contour-disclosure",
           "customElement": true,
           "description": "Contour component c-disclosure (complete-widget).",
@@ -8485,6 +8972,15 @@
             {
               "name": "body"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:toggle",
+              "type": {
+                "text": "CustomEvent<{ collapsed, expanded, label, open, path, playing }>"
+              },
+              "description": "Dispatched by contour-disclosure."
+            }
           ]
         },
         {
@@ -8530,7 +9026,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourDoDontElement",
           "tagName": "contour-do-dont",
           "customElement": true,
           "description": "Contour component c-do-dont (complete-widget).",
@@ -8585,6 +9081,15 @@
             },
             {
               "name": "dont"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:do-dont-activate",
+              "type": {
+                "text": "CustomEvent<{ kind, text }>"
+              },
+              "description": "Dispatched by contour-do-dont."
             }
           ]
         },
@@ -8818,11 +9323,20 @@
             {
               "name": "docs-nav"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:docs-nav-select",
+              "type": {
+                "text": "CustomEvent<{ label, href }>"
+              },
+              "description": "Dispatched by contour-docs-nav."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourDocsShellElement",
           "tagName": "contour-docs-shell",
           "customElement": true,
           "description": "Contour component c-docs-shell (composition).",
@@ -9219,6 +9733,15 @@
             {
               "name": "list"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-donut."
+            }
           ]
         },
         {
@@ -9429,7 +9952,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourDotElement",
           "tagName": "contour-dot",
           "customElement": true,
           "description": "Contour component c-dot (complete-widget).",
@@ -9529,6 +10052,15 @@
             {
               "name": "drag-handle"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:drag",
+              "type": {
+                "text": "CustomEvent<{ delta, key, value }>"
+              },
+              "description": "Dispatched by contour-drag-handle."
+            }
           ]
         },
         {
@@ -9581,11 +10113,41 @@
             {
               "name": "draggable"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:activate",
+              "type": {
+                "text": "CustomEvent<{ files, label, row, value }>"
+              },
+              "description": "Dispatched by contour-draggable."
+            },
+            {
+              "name": "contour:dragend",
+              "type": {
+                "text": "CustomEvent<{ value }>"
+              },
+              "description": "Dispatched by contour-draggable."
+            },
+            {
+              "name": "contour:dragstart",
+              "type": {
+                "text": "CustomEvent<{ value }>"
+              },
+              "description": "Dispatched by contour-draggable."
+            },
+            {
+              "name": "contour:move",
+              "type": {
+                "text": "CustomEvent<{ direction, from, to, dx, dy }>"
+              },
+              "description": "Dispatched by contour-draggable."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourDrawerElement",
           "tagName": "contour-drawer",
           "customElement": true,
           "description": "Contour component c-drawer (complete-widget).",
@@ -9648,6 +10210,22 @@
             {
               "name": "drawer"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:close",
+              "type": {
+                "text": "CustomEvent<{ count, index, label, message, open, value }>"
+              },
+              "description": "Dispatched by contour-drawer."
+            },
+            {
+              "name": "contour:open",
+              "type": {
+                "text": "CustomEvent<Record<string, unknown>>"
+              },
+              "description": "Dispatched by contour-drawer."
+            }
           ]
         },
         {
@@ -9704,7 +10282,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourDropZoneElement",
           "tagName": "contour-drop-zone",
           "customElement": true,
           "description": "Contour component c-drop-zone (complete-widget).",
@@ -9737,11 +10315,20 @@
             {
               "name": "drop-zone"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:drop",
+              "type": {
+                "text": "CustomEvent<{ value, label }>"
+              },
+              "description": "Dispatched by contour-drop-zone."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourDropdownElement",
           "tagName": "contour-dropdown",
           "customElement": true,
           "description": "Contour component c-dropdown (complete-widget).",
@@ -9792,6 +10379,15 @@
                 "text": "string | null"
               },
               "attribute": "label"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-dropdown."
             }
           ]
         },
@@ -10061,11 +10657,20 @@
               },
               "attribute": "fallback"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:error",
+              "type": {
+                "text": "CustomEvent<{ src, message, name, status }>"
+              },
+              "description": "Dispatched by contour-error-boundary."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourExpandableElement",
           "tagName": "contour-expandable",
           "customElement": true,
           "description": "Contour component c-expandable (complete-widget).",
@@ -10104,11 +10709,20 @@
             {
               "name": "body"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:toggle",
+              "type": {
+                "text": "CustomEvent<{ collapsed, expanded, label, open, path, playing }>"
+              },
+              "description": "Dispatched by contour-expandable."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourFabElement",
           "tagName": "contour-fab",
           "customElement": true,
           "description": "Contour component c-fab (complete-widget).",
@@ -10144,6 +10758,15 @@
                 "text": "string | null"
               },
               "attribute": "label"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:activate",
+              "type": {
+                "text": "CustomEvent<{ files, label, row, value }>"
+              },
+              "description": "Dispatched by contour-fab."
             }
           ]
         },
@@ -10389,7 +11012,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourFeatureElement",
           "tagName": "contour-feature",
           "customElement": true,
           "description": "Contour component c-feature (complete-widget).",
@@ -10552,6 +11175,15 @@
                 "text": "string | null"
               },
               "attribute": "title"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:inspect-action",
+              "type": {
+                "text": "CustomEvent<{ label, value }>"
+              },
+              "description": "Dispatched by contour-feature-inspector."
             }
           ]
         },
@@ -10736,11 +11368,20 @@
             {
               "name": "hint"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:invalid",
+              "type": {
+                "text": "CustomEvent<{ field, input, message }>"
+              },
+              "description": "Dispatched by contour-field."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourFieldGroupElement",
           "tagName": "contour-field-group",
           "customElement": true,
           "description": "Contour component c-field-group (complete-widget).",
@@ -10852,7 +11493,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourFileTreeElement",
           "tagName": "contour-file-tree",
           "customElement": true,
           "description": "Contour component c-file-tree (complete-widget).",
@@ -10959,6 +11600,15 @@
                 "text": "string | null"
               },
               "attribute": "progress"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:change",
+              "type": {
+                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+              },
+              "description": "Dispatched by contour-file-upload."
             }
           ]
         },
@@ -11297,11 +11947,55 @@
             {
               "name": "filter-bar"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:change",
+              "type": {
+                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+              },
+              "description": "Dispatched by contour-filter-bar."
+            },
+            {
+              "name": "contour:clear-all",
+              "type": {
+                "text": "CustomEvent<Record<string, unknown>>"
+              },
+              "description": "Dispatched by contour-filter-bar."
+            },
+            {
+              "name": "contour:input",
+              "type": {
+                "text": "CustomEvent<{ name, value, checked }>"
+              },
+              "description": "Dispatched by contour-filter-bar."
+            },
+            {
+              "name": "contour:mode-change",
+              "type": {
+                "text": "CustomEvent<{ mode }>"
+              },
+              "description": "Dispatched by contour-filter-bar."
+            },
+            {
+              "name": "contour:scope-change",
+              "type": {
+                "text": "CustomEvent<{ scope }>"
+              },
+              "description": "Dispatched by contour-filter-bar."
+            },
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-filter-bar."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourFilterPillElement",
           "tagName": "contour-filter-pill",
           "customElement": true,
           "description": "Contour component c-filter-pill (complete-widget).",
@@ -11371,7 +12065,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourFlagElement",
           "tagName": "contour-flag",
           "customElement": true,
           "description": "Contour component c-flag (complete-widget).",
@@ -11670,7 +12364,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourFooterElement",
           "tagName": "contour-footer",
           "customElement": true,
           "description": "Contour component c-footer (composition).",
@@ -11859,6 +12553,15 @@
                 "text": "string | null"
               },
               "attribute": "title"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:submit",
+              "type": {
+                "text": "CustomEvent<{ submitting }>"
+              },
+              "description": "Dispatched by contour-form."
             }
           ]
         },
@@ -12483,6 +13186,22 @@
               },
               "attribute": "value"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:search",
+              "type": {
+                "text": "CustomEvent<{ query }>"
+              },
+              "description": "Dispatched by contour-geocoder."
+            },
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-geocoder."
+            }
           ]
         },
         {
@@ -12566,6 +13285,15 @@
             },
             {
               "name": "actions"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:toggle",
+              "type": {
+                "text": "CustomEvent<{ collapsed, expanded, label, open, path, playing }>"
+              },
+              "description": "Dispatched by contour-header."
             }
           ]
         },
@@ -12859,6 +13587,15 @@
             {
               "name": "heatmap"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-heatmap."
+            }
           ]
         },
         {
@@ -13147,11 +13884,27 @@
               },
               "attribute": "title"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:close",
+              "type": {
+                "text": "CustomEvent<{ count, index, label, message, open, value }>"
+              },
+              "description": "Dispatched by contour-hover-card."
+            },
+            {
+              "name": "contour:open",
+              "type": {
+                "text": "CustomEvent<Record<string, unknown>>"
+              },
+              "description": "Dispatched by contour-hover-card."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourIconElement",
           "tagName": "contour-icon",
           "customElement": true,
           "description": "Contour component c-icon (complete-widget).",
@@ -13207,7 +13960,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourIconBadgeElement",
           "tagName": "contour-icon-badge",
           "customElement": true,
           "description": "Contour component c-icon-badge (complete-widget).",
@@ -13533,11 +14286,20 @@
             {
               "name": "input-group"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:change",
+              "type": {
+                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+              },
+              "description": "Dispatched by contour-input-group."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourInstallFullElement",
           "tagName": "contour-install",
           "customElement": true,
           "description": "Contour component c-install (complete-widget).",
@@ -14049,7 +14811,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourKbdElement",
           "tagName": "contour-kbd",
           "customElement": true,
           "description": "Contour component c-kbd (complete-widget).",
@@ -15057,6 +15819,64 @@
             {
               "name": "layer-panel"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:layer-duplicate",
+              "type": {
+                "text": "CustomEvent<{ layerId, name }>"
+              },
+              "description": "Dispatched by contour-layer-panel."
+            },
+            {
+              "name": "contour:layer-opacity",
+              "type": {
+                "text": "CustomEvent<{ layerId, name, opacity }>"
+              },
+              "description": "Dispatched by contour-layer-panel."
+            },
+            {
+              "name": "contour:layer-projection",
+              "type": {
+                "text": "CustomEvent<{ layerId, name, projection }>"
+              },
+              "description": "Dispatched by contour-layer-panel."
+            },
+            {
+              "name": "contour:layer-remove",
+              "type": {
+                "text": "CustomEvent<{ layerId, name }>"
+              },
+              "description": "Dispatched by contour-layer-panel."
+            },
+            {
+              "name": "contour:layer-rename",
+              "type": {
+                "text": "CustomEvent<{ layerId, name, newName }>"
+              },
+              "description": "Dispatched by contour-layer-panel."
+            },
+            {
+              "name": "contour:layer-reorder",
+              "type": {
+                "text": "CustomEvent<{ layerIds }>"
+              },
+              "description": "Dispatched by contour-layer-panel."
+            },
+            {
+              "name": "contour:layer-visibility",
+              "type": {
+                "text": "CustomEvent<{ layerId, name, visible }>"
+              },
+              "description": "Dispatched by contour-layer-panel."
+            },
+            {
+              "name": "contour:layer-zoom",
+              "type": {
+                "text": "CustomEvent<{ layerId, name }>"
+              },
+              "description": "Dispatched by contour-layer-panel."
+            }
           ]
         },
         {
@@ -15258,6 +16078,15 @@
           "cssParts": [
             {
               "name": "layer-switch"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:layer-toggle",
+              "type": {
+                "text": "CustomEvent<{ layerId, name, visible }>"
+              },
+              "description": "Dispatched by contour-layer-switch."
             }
           ]
         },
@@ -15776,11 +16605,55 @@
             {
               "name": "legend"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:break-change",
+              "type": {
+                "text": "CustomEvent<{ layer, value }>"
+              },
+              "description": "Dispatched by contour-legend."
+            },
+            {
+              "name": "contour:clear",
+              "type": {
+                "text": "CustomEvent<Record<string, unknown>>"
+              },
+              "description": "Dispatched by contour-legend."
+            },
+            {
+              "name": "contour:filter-change",
+              "type": {
+                "text": "CustomEvent<{ source, filter }>"
+              },
+              "description": "Dispatched by contour-legend."
+            },
+            {
+              "name": "contour:legend-toggle",
+              "type": {
+                "text": "CustomEvent<{ index, key, label, pressed }>"
+              },
+              "description": "Dispatched by contour-legend."
+            },
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-legend."
+            },
+            {
+              "name": "contour:style-resolved",
+              "type": {
+                "text": "CustomEvent<{ applied, classification, colors, items, layer, n, palette, property, value }>"
+              },
+              "description": "Dispatched by contour-legend."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourLinkElement",
           "tagName": "contour-link",
           "customElement": true,
           "description": "Contour component c-link (complete-widget).",
@@ -15850,7 +16723,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourLiveBadgeElement",
           "tagName": "contour-live-badge",
           "customElement": true,
           "description": "Contour component c-live-badge (complete-widget).",
@@ -15917,7 +16790,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourLoadingElement",
           "tagName": "contour-loading",
           "customElement": true,
           "description": "Contour component c-loading (scaffold).",
@@ -15975,7 +16848,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourMapAreaElement",
           "tagName": "contour-map-area",
           "customElement": true,
           "description": "Contour component c-map-area (complete-widget).",
@@ -16053,11 +16926,34 @@
             {
               "name": "map-area"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:map-attach",
+              "type": {
+                "text": "CustomEvent<Record<string, unknown>>"
+              },
+              "description": "Dispatched by contour-map-area."
+            },
+            {
+              "name": "contour:map-control",
+              "type": {
+                "text": "CustomEvent<{ control }>"
+              },
+              "description": "Dispatched by contour-map-area."
+            },
+            {
+              "name": "contour:map-detach",
+              "type": {
+                "text": "CustomEvent<Record<string, unknown>>"
+              },
+              "description": "Dispatched by contour-map-area."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourMapFooterElement",
           "tagName": "contour-map-footer",
           "customElement": true,
           "description": "Contour component c-map-footer (complete-widget).",
@@ -16094,7 +16990,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourMapPanelElement",
           "tagName": "contour-map-panel",
           "customElement": true,
           "description": "Contour component c-map-panel (complete-widget).",
@@ -16228,11 +17124,34 @@
               },
               "attribute": "title"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:close",
+              "type": {
+                "text": "CustomEvent<{ count, index, label, message, open, value }>"
+              },
+              "description": "Dispatched by contour-map-popup."
+            },
+            {
+              "name": "contour:cluster-toggle",
+              "type": {
+                "text": "CustomEvent<{ count, expanded }>"
+              },
+              "description": "Dispatched by contour-map-popup."
+            },
+            {
+              "name": "contour:map-popup-reposition",
+              "type": {
+                "text": "CustomEvent<{ anchor, flippedX, flippedY, left, top }>"
+              },
+              "description": "Dispatched by contour-map-popup."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourMapSlotElement",
           "tagName": "contour-map-slot",
           "customElement": true,
           "description": "Contour component c-map-slot (complete-widget).",
@@ -16623,6 +17542,15 @@
           "cssParts": [
             {
               "name": "measure"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:change",
+              "type": {
+                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+              },
+              "description": "Dispatched by contour-measure."
             }
           ]
         },
@@ -17563,11 +18491,20 @@
             {
               "name": "minimap"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:move",
+              "type": {
+                "text": "CustomEvent<{ direction, from, to, dx, dy }>"
+              },
+              "description": "Dispatched by contour-minimap."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourNotificationCenterElement",
           "tagName": "contour-notification-center",
           "customElement": true,
           "description": "Contour component c-notification-center (complete-widget).",
@@ -17618,6 +18555,22 @@
                 "text": "string | null"
               },
               "attribute": "items"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:read",
+              "type": {
+                "text": "CustomEvent<{ label }>"
+              },
+              "description": "Dispatched by contour-notification-center."
+            },
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-notification-center."
             }
           ]
         },
@@ -17750,11 +18703,20 @@
               },
               "attribute": "value"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:change",
+              "type": {
+                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+              },
+              "description": "Dispatched by contour-number-field."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourPagerFullElement",
           "tagName": "contour-pager",
           "customElement": true,
           "description": "Contour component c-pager (complete-widget).",
@@ -18060,6 +19022,29 @@
               },
               "attribute": "colors"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:add",
+              "type": {
+                "text": "CustomEvent<{ value }>"
+              },
+              "description": "Dispatched by contour-palette-editor."
+            },
+            {
+              "name": "contour:change",
+              "type": {
+                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+              },
+              "description": "Dispatched by contour-palette-editor."
+            },
+            {
+              "name": "contour:remove",
+              "type": {
+                "text": "CustomEvent<{ key, label, name, value }>"
+              },
+              "description": "Dispatched by contour-palette-editor."
+            }
           ]
         },
         {
@@ -18187,11 +19172,20 @@
             {
               "name": "panel"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:collapse",
+              "type": {
+                "text": "CustomEvent<{ collapsed }>"
+              },
+              "description": "Dispatched by contour-panel."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourPillElement",
           "tagName": "contour-pill",
           "customElement": true,
           "description": "Contour component c-pill (complete-widget).",
@@ -18520,6 +19514,43 @@
               },
               "attribute": "values"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:aggregate",
+              "type": {
+                "text": "CustomEvent<{ aggregate }>"
+              },
+              "description": "Dispatched by contour-pivot."
+            },
+            {
+              "name": "contour:filter",
+              "type": {
+                "text": "CustomEvent<{ query }>"
+              },
+              "description": "Dispatched by contour-pivot."
+            },
+            {
+              "name": "contour:filter-change",
+              "type": {
+                "text": "CustomEvent<{ source, filter }>"
+              },
+              "description": "Dispatched by contour-pivot."
+            },
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-pivot."
+            },
+            {
+              "name": "contour:sort",
+              "type": {
+                "text": "CustomEvent<{ column, direction }>"
+              },
+              "description": "Dispatched by contour-pivot."
+            }
           ]
         },
         {
@@ -18645,6 +19676,15 @@
           "cssParts": [
             {
               "name": "pressable"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:activate",
+              "type": {
+                "text": "CustomEvent<{ files, label, row, value }>"
+              },
+              "description": "Dispatched by contour-pressable."
             }
           ]
         },
@@ -18843,6 +19883,15 @@
             {
               "name": "progress"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:change",
+              "type": {
+                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+              },
+              "description": "Dispatched by contour-progress."
+            }
           ]
         },
         {
@@ -19037,11 +20086,27 @@
               },
               "attribute": "threshold"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:error",
+              "type": {
+                "text": "CustomEvent<{ src, message, name, status }>"
+              },
+              "description": "Dispatched by contour-pull-to-refresh."
+            },
+            {
+              "name": "contour:refresh",
+              "type": {
+                "text": "CustomEvent<Record<string, unknown>>"
+              },
+              "description": "Dispatched by contour-pull-to-refresh."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourPullquoteElement",
           "tagName": "contour-pullquote",
           "customElement": true,
           "description": "Contour component c-pullquote (complete-widget).",
@@ -19365,6 +20430,15 @@
                 "text": "string | null"
               },
               "attribute": "query"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:change",
+              "type": {
+                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+              },
+              "description": "Dispatched by contour-query-builder."
             }
           ]
         },
@@ -19957,6 +21031,15 @@
             {
               "name": "range"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:change",
+              "type": {
+                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+              },
+              "description": "Dispatched by contour-range."
+            }
           ]
         },
         {
@@ -20109,6 +21192,15 @@
                 "text": "string | null"
               },
               "attribute": "value"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:change",
+              "type": {
+                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+              },
+              "description": "Dispatched by contour-rating."
             }
           ]
         },
@@ -20518,7 +21610,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourReservedFullElement",
           "tagName": "contour-reserved",
           "customElement": true,
           "description": "Contour component c-reserved (scaffold).",
@@ -20555,7 +21647,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourResizableElement",
           "tagName": "contour-resizable",
           "customElement": true,
           "description": "Contour component c-resizable (complete-widget).",
@@ -20602,6 +21694,15 @@
           "cssParts": [
             {
               "name": "resizable"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:resize",
+              "type": {
+                "text": "CustomEvent<{ column, delta, height, value, width }>"
+              },
+              "description": "Dispatched by contour-resizable."
             }
           ]
         },
@@ -20655,6 +21756,15 @@
             {
               "name": "resize-handle"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:resize",
+              "type": {
+                "text": "CustomEvent<{ column, delta, height, value, width }>"
+              },
+              "description": "Dispatched by contour-resize-handle."
+            }
           ]
         },
         {
@@ -20680,6 +21790,15 @@
                 "text": "string | null"
               },
               "attribute": "debounce"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:resize",
+              "type": {
+                "text": "CustomEvent<{ column, delta, height, value, width }>"
+              },
+              "description": "Dispatched by contour-resize-observer."
             }
           ]
         },
@@ -20777,6 +21896,15 @@
             {
               "name": "row-action"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:activate",
+              "type": {
+                "text": "CustomEvent<{ files, label, row, value }>"
+              },
+              "description": "Dispatched by contour-row-action."
+            }
           ]
         },
         {
@@ -20847,6 +21975,22 @@
                 "text": "string | null"
               },
               "attribute": "updated"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:apply",
+              "type": {
+                "text": "CustomEvent<{ name }>"
+              },
+              "description": "Dispatched by contour-saved-view."
+            },
+            {
+              "name": "contour:remove",
+              "type": {
+                "text": "CustomEvent<{ key, label, name, value }>"
+              },
+              "description": "Dispatched by contour-saved-view."
             }
           ]
         },
@@ -21177,6 +22321,15 @@
             {
               "name": "scheme-toggle"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:theme-change",
+              "type": {
+                "text": "CustomEvent<{ theme }>"
+              },
+              "description": "Dispatched by contour-scheme-toggle."
+            }
           ]
         },
         {
@@ -21199,7 +22352,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourScrollAreaElement",
           "tagName": "contour-scroll-area",
           "customElement": true,
           "description": "Contour component c-scroll-area (complete-widget).",
@@ -21337,7 +22490,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourSearchTriggerFullElement",
           "tagName": "contour-search-trigger",
           "customElement": true,
           "description": "Contour component c-search-trigger (complete-widget).",
@@ -21391,7 +22544,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourSectionHeadElement",
           "tagName": "contour-section-head",
           "customElement": true,
           "description": "Contour component c-section-head (complete-widget).",
@@ -22932,7 +24085,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourSheetElement",
           "tagName": "contour-sheet",
           "customElement": true,
           "description": "Contour component c-sheet (complete-widget).",
@@ -22995,11 +24148,27 @@
             {
               "name": "sheet"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:close",
+              "type": {
+                "text": "CustomEvent<{ count, index, label, message, open, value }>"
+              },
+              "description": "Dispatched by contour-sheet."
+            },
+            {
+              "name": "contour:open",
+              "type": {
+                "text": "CustomEvent<Record<string, unknown>>"
+              },
+              "description": "Dispatched by contour-sheet."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourShortcutElement",
           "tagName": "contour-shortcut",
           "customElement": true,
           "description": "Contour component c-shortcut (complete-widget).",
@@ -23036,11 +24205,20 @@
               },
               "attribute": "label"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:activate",
+              "type": {
+                "text": "CustomEvent<{ files, label, row, value }>"
+              },
+              "description": "Dispatched by contour-shortcut."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourShortcutListFullElement",
           "tagName": "contour-shortcut-list",
           "customElement": true,
           "description": "Contour component c-shortcut-list (complete-widget).",
@@ -23144,7 +24322,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourShortcutPanelFullElement",
           "tagName": "contour-shortcut-panel",
           "customElement": true,
           "description": "Contour component c-shortcut-panel (complete-widget).",
@@ -23177,11 +24355,27 @@
             {
               "name": "shortcut-panel"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:close",
+              "type": {
+                "text": "CustomEvent<{ count, index, label, message, open, value }>"
+              },
+              "description": "Dispatched by contour-shortcut-panel."
+            },
+            {
+              "name": "contour:open",
+              "type": {
+                "text": "CustomEvent<Record<string, unknown>>"
+              },
+              "description": "Dispatched by contour-shortcut-panel."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourShortcutRowFullElement",
           "tagName": "contour-shortcut-row",
           "customElement": true,
           "description": "Contour component c-shortcut-row (complete-widget).",
@@ -23506,6 +24700,15 @@
             {
               "name": "showcase"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:showcase-activate",
+              "type": {
+                "text": "CustomEvent<{ title }>"
+              },
+              "description": "Dispatched by contour-showcase."
+            }
           ]
         },
         {
@@ -23592,6 +24795,22 @@
               },
               "attribute": "title"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:close",
+              "type": {
+                "text": "CustomEvent<{ count, index, label, message, open, value }>"
+              },
+              "description": "Dispatched by contour-side-sheet."
+            },
+            {
+              "name": "contour:open",
+              "type": {
+                "text": "CustomEvent<Record<string, unknown>>"
+              },
+              "description": "Dispatched by contour-side-sheet."
+            }
           ]
         },
         {
@@ -23658,6 +24877,15 @@
           "cssParts": [
             {
               "name": "sidebar"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:toggle",
+              "type": {
+                "text": "CustomEvent<{ collapsed, expanded, label, open, path, playing }>"
+              },
+              "description": "Dispatched by contour-sidebar."
             }
           ]
         },
@@ -23771,7 +24999,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourSkipLinkElement",
           "tagName": "contour-skip-link",
           "customElement": true,
           "description": "Contour component c-skip-link (complete-widget).",
@@ -23848,6 +25076,22 @@
                 "text": "string | null"
               },
               "attribute": "order"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:move",
+              "type": {
+                "text": "CustomEvent<{ direction, from, to, dx, dy }>"
+              },
+              "description": "Dispatched by contour-sortable-list."
+            },
+            {
+              "name": "contour:reorder",
+              "type": {
+                "text": "CustomEvent<{ from, to }>"
+              },
+              "description": "Dispatched by contour-sortable-list."
             }
           ]
         },
@@ -24050,6 +25294,15 @@
           "cssParts": [
             {
               "name": "sparkline"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-sparkline."
             }
           ]
         },
@@ -24433,11 +25686,34 @@
               },
               "attribute": "src"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:clear",
+              "type": {
+                "text": "CustomEvent<Record<string, unknown>>"
+              },
+              "description": "Dispatched by contour-spatial-filter."
+            },
+            {
+              "name": "contour:draw-start",
+              "type": {
+                "text": "CustomEvent<{ mode }>"
+              },
+              "description": "Dispatched by contour-spatial-filter."
+            },
+            {
+              "name": "contour:spatial-filter",
+              "type": {
+                "text": "CustomEvent<{ action, mode, operator }>"
+              },
+              "description": "Dispatched by contour-spatial-filter."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourSpinnerElement",
           "tagName": "contour-spinner",
           "customElement": true,
           "description": "Contour component c-spinner (complete-widget).",
@@ -24520,6 +25796,29 @@
               },
               "attribute": "menu"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:activate",
+              "type": {
+                "text": "CustomEvent<{ files, label, row, value }>"
+              },
+              "description": "Dispatched by contour-split-button."
+            },
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-split-button."
+            },
+            {
+              "name": "contour:toggle",
+              "type": {
+                "text": "CustomEvent<{ collapsed, expanded, label, open, path, playing }>"
+              },
+              "description": "Dispatched by contour-split-button."
+            }
           ]
         },
         {
@@ -24597,6 +25896,15 @@
                 "text": "string | null"
               },
               "attribute": "value"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:split-change",
+              "type": {
+                "text": "CustomEvent<{ value, width, height }>"
+              },
+              "description": "Dispatched by contour-split-view."
             }
           ]
         },
@@ -25173,7 +26481,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourStatusLightElement",
           "tagName": "contour-status-light",
           "customElement": true,
           "description": "Contour component c-status-light (complete-widget).",
@@ -25214,7 +26522,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourStepperElement",
           "tagName": "contour-stepper",
           "customElement": true,
           "description": "Contour component c-stepper (complete-widget).",
@@ -25250,6 +26558,15 @@
                 "text": "string | null"
               },
               "attribute": "steps"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:step-change",
+              "type": {
+                "text": "CustomEvent<{ direction, index, title }>"
+              },
+              "description": "Dispatched by contour-stepper."
             }
           ]
         },
@@ -25482,6 +26799,22 @@
           "cssParts": [
             {
               "name": "steps"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:step-activate",
+              "type": {
+                "text": "CustomEvent<{ index, title }>"
+              },
+              "description": "Dispatched by contour-steps."
+            },
+            {
+              "name": "contour:step-change",
+              "type": {
+                "text": "CustomEvent<{ direction, index, title }>"
+              },
+              "description": "Dispatched by contour-steps."
             }
           ]
         },
@@ -25775,6 +27108,22 @@
             {
               "name": "streaming-chart"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:stream-state",
+              "type": {
+                "text": "CustomEvent<{ running }>"
+              },
+              "description": "Dispatched by contour-streaming-chart."
+            },
+            {
+              "name": "contour:tick",
+              "type": {
+                "text": "CustomEvent<{ frame }>"
+              },
+              "description": "Dispatched by contour-streaming-chart."
+            }
           ]
         },
         {
@@ -25951,11 +27300,34 @@
               },
               "attribute": "title"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:break-change",
+              "type": {
+                "text": "CustomEvent<{ layer, value }>"
+              },
+              "description": "Dispatched by contour-style-panel."
+            },
+            {
+              "name": "contour:layer-opacity",
+              "type": {
+                "text": "CustomEvent<{ layerId, name, opacity }>"
+              },
+              "description": "Dispatched by contour-style-panel."
+            },
+            {
+              "name": "contour:style-resolved",
+              "type": {
+                "text": "CustomEvent<{ applied, classification, colors, items, layer, n, palette, property, value }>"
+              },
+              "description": "Dispatched by contour-style-panel."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourStyleSwitcherElement",
           "tagName": "contour-style-switcher",
           "customElement": true,
           "description": "Contour component c-style-switcher (complete-widget).",
@@ -25991,6 +27363,15 @@
                 "text": "string | null"
               },
               "attribute": "value"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:change",
+              "type": {
+                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+              },
+              "description": "Dispatched by contour-style-switcher."
             }
           ]
         },
@@ -26264,6 +27645,15 @@
                 "text": "boolean"
               },
               "attribute": "selected"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-swatch."
             }
           ]
         },
@@ -26735,6 +28125,71 @@
             {
               "name": "table"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:activate",
+              "type": {
+                "text": "CustomEvent<{ files, label, row, value }>"
+              },
+              "description": "Dispatched by contour-table."
+            },
+            {
+              "name": "contour:filter-change",
+              "type": {
+                "text": "CustomEvent<{ source, filter }>"
+              },
+              "description": "Dispatched by contour-table."
+            },
+            {
+              "name": "contour:hover",
+              "type": {
+                "text": "CustomEvent<{ row }>"
+              },
+              "description": "Dispatched by contour-table."
+            },
+            {
+              "name": "contour:leave",
+              "type": {
+                "text": "CustomEvent<Record<string, unknown>>"
+              },
+              "description": "Dispatched by contour-table."
+            },
+            {
+              "name": "contour:page",
+              "type": {
+                "text": "CustomEvent<{ page }>"
+              },
+              "description": "Dispatched by contour-table."
+            },
+            {
+              "name": "contour:retry",
+              "type": {
+                "text": "CustomEvent<{ src }>"
+              },
+              "description": "Dispatched by contour-table."
+            },
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-table."
+            },
+            {
+              "name": "contour:sort",
+              "type": {
+                "text": "CustomEvent<{ column, direction }>"
+              },
+              "description": "Dispatched by contour-table."
+            },
+            {
+              "name": "contour:zoom",
+              "type": {
+                "text": "CustomEvent<{ data, index, row }>"
+              },
+              "description": "Dispatched by contour-table."
+            }
           ]
         },
         {
@@ -27051,11 +28506,20 @@
             {
               "name": "list"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:close",
+              "type": {
+                "text": "CustomEvent<{ count, index, label, message, open, value }>"
+              },
+              "description": "Dispatched by contour-tabs."
+            }
           ]
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourTagElement",
           "tagName": "contour-tag",
           "customElement": true,
           "description": "Contour component c-tag (complete-widget).",
@@ -27251,6 +28715,22 @@
                 "text": "string | null"
               },
               "attribute": "value"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:add",
+              "type": {
+                "text": "CustomEvent<{ value }>"
+              },
+              "description": "Dispatched by contour-tags-input."
+            },
+            {
+              "name": "contour:remove",
+              "type": {
+                "text": "CustomEvent<{ key, label, name, value }>"
+              },
+              "description": "Dispatched by contour-tags-input."
             }
           ]
         },
@@ -27476,7 +28956,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourThemeScopeFullElement",
           "tagName": "contour-theme-scope",
           "customElement": true,
           "description": "Contour component c-theme-scope (composition).",
@@ -27756,6 +29236,15 @@
             {
               "name": "target"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:filter-change",
+              "type": {
+                "text": "CustomEvent<{ source, filter }>"
+              },
+              "description": "Dispatched by contour-threshold."
+            }
           ]
         },
         {
@@ -27841,6 +29330,15 @@
                 "text": "string | null"
               },
               "attribute": "value"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:change",
+              "type": {
+                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+              },
+              "description": "Dispatched by contour-time-picker."
             }
           ]
         },
@@ -28235,6 +29733,15 @@
               },
               "attribute": "values"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-time-series."
+            }
           ]
         },
         {
@@ -28497,6 +30004,43 @@
             {
               "name": "time-slider"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:loop-change",
+              "type": {
+                "text": "CustomEvent<{ loop }>"
+              },
+              "description": "Dispatched by contour-time-slider."
+            },
+            {
+              "name": "contour:pause",
+              "type": {
+                "text": "CustomEvent<Record<string, unknown>>"
+              },
+              "description": "Dispatched by contour-time-slider."
+            },
+            {
+              "name": "contour:play",
+              "type": {
+                "text": "CustomEvent<Record<string, unknown>>"
+              },
+              "description": "Dispatched by contour-time-slider."
+            },
+            {
+              "name": "contour:speed-change",
+              "type": {
+                "text": "CustomEvent<{ speed }>"
+              },
+              "description": "Dispatched by contour-time-slider."
+            },
+            {
+              "name": "contour:time-change",
+              "type": {
+                "text": "CustomEvent<{ progress, value }>"
+              },
+              "description": "Dispatched by contour-time-slider."
+            }
           ]
         },
         {
@@ -28699,6 +30243,15 @@
             {
               "name": "timeline"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-timeline."
+            }
           ]
         },
         {
@@ -28781,6 +30334,15 @@
             {
               "name": "toast"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:close",
+              "type": {
+                "text": "CustomEvent<{ count, index, label, message, open, value }>"
+              },
+              "description": "Dispatched by contour-toast."
+            }
           ]
         },
         {
@@ -28798,6 +30360,15 @@
           "cssParts": [
             {
               "name": "toast-host"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:close",
+              "type": {
+                "text": "CustomEvent<{ count, index, label, message, open, value }>"
+              },
+              "description": "Dispatched by contour-toast-host."
             }
           ]
         },
@@ -29025,6 +30596,15 @@
             {
               "name": "list"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-toc."
+            }
           ]
         },
         {
@@ -29091,6 +30671,15 @@
           "cssParts": [
             {
               "name": "toolbar"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:activate",
+              "type": {
+                "text": "CustomEvent<{ files, label, row, value }>"
+              },
+              "description": "Dispatched by contour-toolbar."
             }
           ]
         },
@@ -29259,6 +30848,22 @@
                 "text": "string | null"
               },
               "attribute": "steps"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:close",
+              "type": {
+                "text": "CustomEvent<{ count, index, label, message, open, value }>"
+              },
+              "description": "Dispatched by contour-tour."
+            },
+            {
+              "name": "contour:step-change",
+              "type": {
+                "text": "CustomEvent<{ direction, index, title }>"
+              },
+              "description": "Dispatched by contour-tour."
             }
           ]
         },
@@ -29537,6 +31142,15 @@
             {
               "name": "tree"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-tree."
+            }
           ]
         },
         {
@@ -29637,6 +31251,22 @@
                 "text": "string | null"
               },
               "attribute": "rows"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-tree-grid."
+            },
+            {
+              "name": "contour:toggle",
+              "type": {
+                "text": "CustomEvent<{ collapsed, expanded, label, open, path, playing }>"
+              },
+              "description": "Dispatched by contour-tree-grid."
             }
           ]
         },
@@ -29787,6 +31417,15 @@
             {
               "name": "banner"
             }
+          ],
+          "events": [
+            {
+              "name": "contour:close",
+              "type": {
+                "text": "CustomEvent<{ count, index, label, message, open, value }>"
+              },
+              "description": "Dispatched by contour-version-banner."
+            }
           ]
         },
         {
@@ -29857,6 +31496,15 @@
                 "text": "boolean"
               },
               "attribute": "sticky"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-virtual-list."
             }
           ]
         },
@@ -30077,7 +31725,7 @@
           "kind": "custom-element-definition",
           "name": "contour-advanced",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourAdvancedElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30085,7 +31733,7 @@
           "kind": "custom-element-definition",
           "name": "contour-affordance",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourAffordanceElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30093,7 +31741,7 @@
           "kind": "custom-element-definition",
           "name": "contour-affordances",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourAffordancesElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30101,7 +31749,7 @@
           "kind": "custom-element-definition",
           "name": "contour-alert",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourAlertElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30117,7 +31765,7 @@
           "kind": "custom-element-definition",
           "name": "contour-anchor",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourAnchorElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30141,7 +31789,7 @@
           "kind": "custom-element-definition",
           "name": "contour-app",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourAppElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30165,7 +31813,7 @@
           "kind": "custom-element-definition",
           "name": "contour-avatar-group",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourAvatarGroupElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30181,7 +31829,7 @@
           "kind": "custom-element-definition",
           "name": "contour-badge",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourBadgeFullElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30189,7 +31837,7 @@
           "kind": "custom-element-definition",
           "name": "contour-badge-overflow",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourBadgeOverflowElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30197,7 +31845,7 @@
           "kind": "custom-element-definition",
           "name": "contour-banner",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourBannerElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30229,7 +31877,7 @@
           "kind": "custom-element-definition",
           "name": "contour-brand",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourBrandElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30269,7 +31917,7 @@
           "kind": "custom-element-definition",
           "name": "contour-btn-group",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourBtnGroupElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30285,7 +31933,7 @@
           "kind": "custom-element-definition",
           "name": "contour-callout",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourCalloutElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30293,7 +31941,7 @@
           "kind": "custom-element-definition",
           "name": "contour-card",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourCardElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30365,7 +32013,7 @@
           "kind": "custom-element-definition",
           "name": "contour-chip",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourChipFullElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30437,7 +32085,7 @@
           "kind": "custom-element-definition",
           "name": "contour-comparison",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourComparisonElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30485,7 +32133,7 @@
           "kind": "custom-element-definition",
           "name": "contour-cta",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourCtaElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30509,7 +32157,7 @@
           "kind": "custom-element-definition",
           "name": "contour-dash-shell",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourDashShellElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30517,7 +32165,7 @@
           "kind": "custom-element-definition",
           "name": "contour-dash-toolbar",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourDashToolbarElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30589,7 +32237,7 @@
           "kind": "custom-element-definition",
           "name": "contour-density-toggle",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourDensityToggleElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30597,7 +32245,7 @@
           "kind": "custom-element-definition",
           "name": "contour-destructive-hint",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourDestructiveHintElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30605,7 +32253,7 @@
           "kind": "custom-element-definition",
           "name": "contour-dialog",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourDialogElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30613,7 +32261,7 @@
           "kind": "custom-element-definition",
           "name": "contour-diff",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourDiffElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30621,7 +32269,7 @@
           "kind": "custom-element-definition",
           "name": "contour-disclosure",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourDisclosureElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30637,7 +32285,7 @@
           "kind": "custom-element-definition",
           "name": "contour-do-dont",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourDoDontElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30653,7 +32301,7 @@
           "kind": "custom-element-definition",
           "name": "contour-docs-shell",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourDocsShellElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30677,7 +32325,7 @@
           "kind": "custom-element-definition",
           "name": "contour-dot",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourDotElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30701,7 +32349,7 @@
           "kind": "custom-element-definition",
           "name": "contour-drawer",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourDrawerElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30717,7 +32365,7 @@
           "kind": "custom-element-definition",
           "name": "contour-drop-zone",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourDropZoneElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30725,7 +32373,7 @@
           "kind": "custom-element-definition",
           "name": "contour-dropdown",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourDropdownElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30757,7 +32405,7 @@
           "kind": "custom-element-definition",
           "name": "contour-expandable",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourExpandableElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30765,7 +32413,7 @@
           "kind": "custom-element-definition",
           "name": "contour-fab",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourFabElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30781,7 +32429,7 @@
           "kind": "custom-element-definition",
           "name": "contour-feature",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourFeatureElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30805,7 +32453,7 @@
           "kind": "custom-element-definition",
           "name": "contour-field-group",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourFieldGroupElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30821,7 +32469,7 @@
           "kind": "custom-element-definition",
           "name": "contour-file-tree",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourFileTreeElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30845,7 +32493,7 @@
           "kind": "custom-element-definition",
           "name": "contour-filter-pill",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourFilterPillElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30853,7 +32501,7 @@
           "kind": "custom-element-definition",
           "name": "contour-flag",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourFlagElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30869,7 +32517,7 @@
           "kind": "custom-element-definition",
           "name": "contour-footer",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourFooterElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30933,7 +32581,7 @@
           "kind": "custom-element-definition",
           "name": "contour-icon",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourIconElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30941,7 +32589,7 @@
           "kind": "custom-element-definition",
           "name": "contour-icon-badge",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourIconBadgeElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30965,7 +32613,7 @@
           "kind": "custom-element-definition",
           "name": "contour-install",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourInstallFullElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30989,7 +32637,7 @@
           "kind": "custom-element-definition",
           "name": "contour-kbd",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourKbdElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -31045,7 +32693,7 @@
           "kind": "custom-element-definition",
           "name": "contour-link",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourLinkElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -31061,7 +32709,7 @@
           "kind": "custom-element-definition",
           "name": "contour-live-badge",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourLiveBadgeElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -31069,7 +32717,7 @@
           "kind": "custom-element-definition",
           "name": "contour-loading",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourLoadingElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -31085,7 +32733,7 @@
           "kind": "custom-element-definition",
           "name": "contour-map-area",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourMapAreaElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -31093,7 +32741,7 @@
           "kind": "custom-element-definition",
           "name": "contour-map-footer",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourMapFooterElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -31101,7 +32749,7 @@
           "kind": "custom-element-definition",
           "name": "contour-map-panel",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourMapPanelElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -31117,7 +32765,7 @@
           "kind": "custom-element-definition",
           "name": "contour-map-slot",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourMapSlotElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -31173,7 +32821,7 @@
           "kind": "custom-element-definition",
           "name": "contour-notification-center",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourNotificationCenterElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -31189,7 +32837,7 @@
           "kind": "custom-element-definition",
           "name": "contour-pager",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourPagerFullElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -31221,7 +32869,7 @@
           "kind": "custom-element-definition",
           "name": "contour-pill",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourPillElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -31309,7 +32957,7 @@
           "kind": "custom-element-definition",
           "name": "contour-pullquote",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourPullquoteElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -31389,7 +33037,7 @@
           "kind": "custom-element-definition",
           "name": "contour-reserved",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourReservedFullElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -31397,7 +33045,7 @@
           "kind": "custom-element-definition",
           "name": "contour-resizable",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourResizableElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -31477,7 +33125,7 @@
           "kind": "custom-element-definition",
           "name": "contour-scroll-area",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourScrollAreaElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -31493,7 +33141,7 @@
           "kind": "custom-element-definition",
           "name": "contour-search-trigger",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourSearchTriggerFullElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -31501,7 +33149,7 @@
           "kind": "custom-element-definition",
           "name": "contour-section-head",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourSectionHeadElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -32893,7 +34541,7 @@
           "kind": "custom-element-definition",
           "name": "contour-sheet",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourSheetElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -32901,7 +34549,7 @@
           "kind": "custom-element-definition",
           "name": "contour-shortcut",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourShortcutElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -32909,7 +34557,7 @@
           "kind": "custom-element-definition",
           "name": "contour-shortcut-list",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourShortcutListFullElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -32925,7 +34573,7 @@
           "kind": "custom-element-definition",
           "name": "contour-shortcut-panel",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourShortcutPanelFullElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -32933,7 +34581,7 @@
           "kind": "custom-element-definition",
           "name": "contour-shortcut-row",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourShortcutRowFullElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -32981,7 +34629,7 @@
           "kind": "custom-element-definition",
           "name": "contour-skip-link",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourSkipLinkElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -33021,7 +34669,7 @@
           "kind": "custom-element-definition",
           "name": "contour-spinner",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourSpinnerElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -33077,7 +34725,7 @@
           "kind": "custom-element-definition",
           "name": "contour-status-light",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourStatusLightElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -33085,7 +34733,7 @@
           "kind": "custom-element-definition",
           "name": "contour-stepper",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourStepperElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -33117,7 +34765,7 @@
           "kind": "custom-element-definition",
           "name": "contour-style-switcher",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourStyleSwitcherElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -33173,7 +34821,7 @@
           "kind": "custom-element-definition",
           "name": "contour-tag",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourTagElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -33205,7 +34853,7 @@
           "kind": "custom-element-definition",
           "name": "contour-theme-scope",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourThemeScopeFullElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
