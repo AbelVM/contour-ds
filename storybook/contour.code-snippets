@@ -846,6 +846,17 @@
     "description": "Contour c-donut (complete-widget)",
     "scope": "html,vue,jsx,tsx"
   },
+  "Contour: contour-donut-glyph": {
+    "prefix": [
+      "contour-donut-glyph",
+      "c-donut-glyph"
+    ],
+    "body": [
+      "<contour-donut-glyph value=\"${1:value}\" src=\"${2:src}\">$0</contour-donut-glyph>"
+    ],
+    "description": "Contour c-donut-glyph (complete-widget)",
+    "scope": "html,vue,jsx,tsx"
+  },
   "Contour: contour-dot": {
     "prefix": [
       "contour-dot",
@@ -1468,7 +1479,7 @@
       "c-mark"
     ],
     "body": [
-      "<contour-mark label=\"${1:label}\">$0</contour-mark>"
+      "<contour-mark src=\"${1:src}\" label=\"${2:label}\">$0</contour-mark>"
     ],
     "description": "Contour c-mark (complete-widget)",
     "scope": "html,vue,jsx,tsx"
@@ -1726,6 +1737,17 @@
     "description": "Contour c-pullquote (complete-widget)",
     "scope": "html,vue,jsx,tsx"
   },
+  "Contour: contour-purity-ring": {
+    "prefix": [
+      "contour-purity-ring",
+      "c-purity-ring"
+    ],
+    "body": [
+      "<contour-purity-ring src=\"${1:src}\">$0</contour-purity-ring>"
+    ],
+    "description": "Contour c-purity-ring (complete-widget)",
+    "scope": "html,vue,jsx,tsx"
+  },
   "Contour: contour-query-builder": {
     "prefix": [
       "contour-query-builder",
@@ -1776,7 +1798,7 @@
       "c-range-scale"
     ],
     "body": [
-      "<contour-range-scale label=\"${1:label}\" value=\"${2:value}\">$0</contour-range-scale>"
+      "<contour-range-scale label=\"${1:label}\">$0</contour-range-scale>"
     ],
     "description": "Contour c-range-scale (complete-widget)",
     "scope": "html,vue,jsx,tsx"
@@ -4034,6 +4056,17 @@
       "<contour-sparkline src=\"${1:src}\">$0</contour-sparkline>"
     ],
     "description": "Contour c-sparkline (complete-widget)",
+    "scope": "html,vue,jsx,tsx"
+  },
+  "Contour: contour-sparkline-glyph": {
+    "prefix": [
+      "contour-sparkline-glyph",
+      "c-sparkline-glyph"
+    ],
+    "body": [
+      "<contour-sparkline-glyph src=\"${1:src}\">$0</contour-sparkline-glyph>"
+    ],
+    "description": "Contour c-sparkline-glyph (complete-widget)",
     "scope": "html,vue,jsx,tsx"
   },
   "Contour: contour-spatial-filter": {

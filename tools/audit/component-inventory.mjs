@@ -52,6 +52,9 @@ const HOOKS = new Set([
   "c-combobox-option",
   "c-command-list",
   "c-tabs-panel",
+  "c-donut-glyph",
+  "c-purity-ring",
+  "c-sparkline-glyph",
 ]);
 const isHook = (b) => HOOKS.has(b) || b.startsWith("is-") || b.startsWith("u-");
 

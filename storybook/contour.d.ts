@@ -12,10 +12,11 @@ export interface ContourDataElement extends ContourElement{data?:S;series?:S;src
 export interface ContourAccordionElement extends ContourElement{exclusive?:boolean;src?:S;}
 export interface ContourActivityElement extends ContourElement{src?:S;}
 export interface ContourActivityFeedElement extends ContourElement{filter?:S;"unread-only"?:boolean;}
+export interface ContourAnalysisStackElement extends ContourElement{heading?:S;}
 export interface ContourAnimationControlsElement extends ContourElement{playing?:boolean;speed?:S;progress?:S;loop?:boolean;step?:S;markers?:S;}
 export interface ContourAnnotationElement extends ContourElement{x?:S;y?:S;}
 export interface ContourAvatarElement extends ContourElement{src?:S;}
-export interface ContourAxisElement extends ContourDataElement{orientation?:S;values?:S;ticks?:S;format?:S;locale?:S;padding?:S;min?:S;max?:S;}
+export interface ContourAxisElement extends ContourDataElement{orientation?:S;values?:S;ticks?:S;format?:S;locale?:S;min?:S;max?:S;}
 export interface ContourBivariateElement extends ContourDataElement{size?:S;axisX?:S;axisY?:S;colors?:S;selected?:S;}
 export interface ContourBreadcrumbElement extends ContourElement{src?:S;}
 export interface ContourBrownoutElement extends ContourElement{level?:S;}
@@ -52,6 +53,7 @@ export interface ContourDeltaElement extends ContourDataElement{value?:S;directi
 export interface ContourDividerElement extends ContourElement{orientation?:S;}
 export interface ContourDocsNavElement extends ContourElement{src?:S;}
 export interface ContourDonutElement extends ContourDataElement{value?:S;values?:S;items?:S;label?:S;color?:S;note?:S;}
+export interface ContourDonutGlyphElement extends ContourElement{strokeWidth?:S;bgColor?:S;}
 export interface ContourDropIndicatorElement extends ContourElement{open?:boolean;}
 export interface ContourEmptyElement extends ContourElement{illustration?:S;}
 export interface ContourErrorBoundaryElement extends ContourElement{fallback?:S;}
@@ -66,7 +68,7 @@ export interface ContourFormElement extends ContourElement{submitting?:boolean;s
 export interface ContourGaugeElement extends ContourDataElement{value?:S;min?:S;max?:S;heading?:S;thresholds?:S;format?:S;locale?:S;unit?:S;brownout?:S;}
 export interface ContourGeocoderElement extends ContourElement{results?:S;src?:S;}
 export interface ContourHeatmapElement extends ContourDataElement{cells?:S;count?:S;legend?:S;}
-export interface ContourHexbinElement extends ContourDataElement{label?:S;cells?:S;}
+export interface ContourHexbinElement extends ContourDataElement{label?:S;cells?:S;width?:S;}
 export interface ContourHoverCardElement extends ContourElement{content?:S;}
 export interface ContourInputFullElement extends ContourFormElement{type?:S;error?:S;help?:S;label?:S;}
 export interface ContourInputGroupElement extends ContourElement{clearable?:boolean;submit?:boolean;disabled?:boolean;}
@@ -79,6 +81,7 @@ export interface ContourLayerPanelElement extends ContourElement{src?:S;}
 export interface ContourLayerSwitchElement extends ContourElement{src?:S;}
 export interface ContourLegendElement extends ContourDataElement{title?:S;ramp?:S;scale?:S;items?:S;method?:S;norm?:S;selectable?:boolean;graduated?:boolean;}
 export interface ContourMapPopupElement extends ContourElement{content?:S;"cluster-count"?:number;"cluster-expanded"?:boolean;"cluster-items"?:S;}
+export interface ContourMarkElement extends ContourElement{src?:S;}
 export interface ContourMeasureElement extends ContourDataElement{label?:S;value?:S;point?:S;line?:S;}
 export interface ContourMenuElement extends ContourElement{src?:S;}
 export interface ContourMeterElement extends ContourElement{low?:S;high?:S;optimum?:S;src?:S;}
@@ -95,6 +98,7 @@ export interface ContourPriceFullElement extends ContourElement{format?:S;locale
 export interface ContourProgressElement extends ContourElement{paused?:boolean;pausable?:boolean;}
 export interface ContourProvenanceElement extends ContourElement{source?:S;confidence?:S;resolution?:S;coverage?:S;warning?:S;methodology?:S;}
 export interface ContourPullToRefreshElement extends ContourElement{threshold?:S;}
+export interface ContourPurityRingElement extends ContourElement{hue?:S;concentration?:S;uncertainty?:S;timeStep?:S;timeSteps?:S;}
 export interface ContourQueryBuilderElement extends ContourElement{query?:S;fields?:S;}
 export interface ContourRadioElement extends ContourFormElement{label?:S;error?:S;help?:S;}
 export interface ContourRadioListElement extends ContourElement{src?:S;}
@@ -117,10 +121,11 @@ export interface ContourSkeletonElement extends ContourElement{shimmer?:boolean;
 export interface ContourSkeletonGroupElement extends ContourElement{shimmer?:boolean;}
 export interface ContourSortableListElement extends ContourElement{order?:S;}
 export interface ContourSparklineElement extends ContourDataElement{points?:S;}
+export interface ContourSparklineGlyphElement extends ContourElement{strokeWidth?:S;bgColor?:S;}
 export interface ContourSpatialFilterElement extends ContourElement{modes?:S;mode?:S;active?:S;bounds?:S;operator?:S;}
 export interface ContourSplitButtonElement extends ContourElement{menu?:S;}
 export interface ContourSplitViewElement extends ContourElement{"left-label"?:S;"right-label"?:S;}
-export interface ContourStackedBarElement extends ContourDataElement{segments?:S;values?:S;colors?:S;normalize?:S;}
+export interface ContourStackedBarElement extends ContourDataElement{segments?:S;values?:S;colors?:S;normalize?:S;max?:S;}
 export interface ContourStatElement extends ContourDataElement{value?:S;label?:S;delta?:S;unit?:S;format?:S;locale?:S;}
 export interface ContourStepsElement extends ContourElement{src?:S;}
 export interface ContourStreamingChartElement extends ContourDataElement{line?:S;dot?:S;interval?:number;pause?:boolean;}
@@ -157,7 +162,7 @@ declare global { interface HTMLElementTagNameMap {
   "contour-affordance":ContourElement;
   "contour-affordances":ContourElement;
   "contour-alert":ContourElement;
-  "contour-analysis-stack":ContourElement;
+  "contour-analysis-stack":ContourAnalysisStackElement;
   "contour-anchor":ContourElement;
   "contour-animation-controls":ContourAnimationControlsElement;
   "contour-annotation":ContourAnnotationElement;
@@ -227,6 +232,7 @@ declare global { interface HTMLElementTagNameMap {
   "contour-docs-nav":ContourDocsNavElement;
   "contour-docs-shell":ContourElement;
   "contour-donut":ContourDonutElement;
+  "contour-donut-glyph":ContourDonutGlyphElement;
   "contour-dot":ContourElement;
   "contour-drag-handle":ContourElement;
   "contour-draggable":ContourElement;
@@ -283,7 +289,7 @@ declare global { interface HTMLElementTagNameMap {
   "contour-map-panel":ContourElement;
   "contour-map-popup":ContourMapPopupElement;
   "contour-map-slot":ContourElement;
-  "contour-mark":ContourElement;
+  "contour-mark":ContourMarkElement;
   "contour-measure":ContourMeasureElement;
   "contour-menu":ContourMenuElement;
   "contour-meter":ContourMeterElement;
@@ -307,6 +313,7 @@ declare global { interface HTMLElementTagNameMap {
   "contour-provenance":ContourProvenanceElement;
   "contour-pull-to-refresh":ContourPullToRefreshElement;
   "contour-pullquote":ContourElement;
+  "contour-purity-ring":ContourPurityRingElement;
   "contour-query-builder":ContourQueryBuilderElement;
   "contour-radio":ContourRadioElement;
   "contour-radio-list":ContourRadioListElement;
@@ -346,6 +353,7 @@ declare global { interface HTMLElementTagNameMap {
   "contour-skip-link":ContourElement;
   "contour-sortable-list":ContourSortableListElement;
   "contour-sparkline":ContourSparklineElement;
+  "contour-sparkline-glyph":ContourSparklineGlyphElement;
   "contour-spatial-filter":ContourSpatialFilterElement;
   "contour-spinner":ContourElement;
   "contour-split-button":ContourSplitButtonElement;

@@ -20,12 +20,25 @@ import { define, MODS, contourId } from './core.mjs';
   // next instance a parse of the sheet that is no longer on the page.
   let ADOPTED = null;
   let ADOPTED_KEY = "";
-  const adoptedSheets = () => {
+  const _hashCss = (str) => {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(36);
+  };
+  export const adoptedSheets = () => {
     let key = document.styleSheets.length + ":";
     for (const sheet of document.styleSheets) {
-      let rules = -1;
-      try { rules = sheet.cssRules.length; } catch (e) { /* cross-origin: unreadable */ }
-      key += (sheet.href || "") + "~" + rules + "|";
+      let sig = "-1";
+      try {
+        const rules = sheet.cssRules;
+        let text = "";
+        for (let i = 0; i < rules.length; i++) text += rules[i].cssText + "\n";
+        sig = rules.length + ":" + _hashCss(text);
+      } catch (e) { /* cross-origin: unreadable */ }
+      key += (sheet.href || "inline") + "~" + sig + "|";
     }
     if (ADOPTED && key === ADOPTED_KEY) return ADOPTED;
     ADOPTED_KEY = key;
@@ -49,7 +62,8 @@ import { define, MODS, contourId } from './core.mjs';
     };
     for (const sheet of document.styleSheets) {
       try {
-        if (sheet.href && new URL(sheet.href).origin === location.origin) {
+        // Include same-origin linked sheets AND same-origin inline <style> sheets (!sheet.href).
+        if (!sheet.href || new URL(sheet.href).origin === location.origin) {
           const collected = [];
           collect(sheet, collected);
           const built = new CSSStyleSheet();

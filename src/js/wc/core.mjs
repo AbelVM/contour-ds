@@ -171,7 +171,7 @@
      "contour:error": { payload: ["src", "message", "name", "status"], composed: true },
      "contour:export": { payload: ["format"], composed: true },
      "contour:refresh": { payload: [], composed: true },
-    "contour:hide": { payload: [], composed: true },
+    "contour:hide": { payload: [], composed: true, deprecated: "use contour:close instead" },
     "contour:hover": { payload: ["row"], composed: true },
     "contour:input": { payload: ["name", "value", "checked"], composed: true },
     "contour:invalid": { payload: ["field", "input", "message"], composed: true, cancelable: true },
@@ -217,7 +217,7 @@
     "contour:showcase-activate": { payload: ["title"], composed: true },
     "contour:step-activate": { payload: ["index", "title"], composed: true },
     "contour:step-change": { payload: ["direction", "index", "title"], composed: true },
-    "contour:show": { payload: [], composed: true },
+    "contour:show": { payload: [], composed: true, deprecated: "use contour:open instead" },
     "contour:sort": { payload: ["column", "direction"], composed: true },
     "contour:submit": { payload: ["submitting"], composed: true },
     "contour:stream-state": { payload: ["running"], composed: true },
@@ -455,7 +455,6 @@
     "bucket-count", "limit-values",
     "autocomplete", "levels", "submit-label",
     "fields", "gap",
-    "controls",
     "flush", "head", "preview", "tags", "url",
     "custom-error",
   ];
@@ -503,6 +502,37 @@
       return s !== "0" && s !== "false" && s !== "no" && s !== "off" && s !== "null" && s !== "undefined";
     }
     return Boolean(v);
+  }
+
+  /**
+   * R24-93: Emit an overlay visibility event. `contour:open`/`contour:close`
+   * are the canonical pair; `contour:show`/`contour:hide` are deprecated
+   * aliases emitted alongside for one minor release with a console warning
+   * (per the repo's deprecation policy). `contour:toggle` is kept for
+   * non-visibility transitions (tree expansion, accordion, sidebar collapse)
+   * and is not aliased here.
+   *
+   * Consumers listening to `show`/`hide` will still receive their event during
+   * the deprecation window, but each emission logs a warning directing them to
+   * migrate to `open`/`close`. The aliases are removed in v2.0.
+   */
+  export function wcEmitOverlay(host, type, detail) {
+    if (!host || !host.dispatchEvent) return;
+    const isOpen = type === "contour:open";
+    const isClose = type === "contour:close";
+    if (!isOpen && !isClose) {
+      host.dispatchEvent(new CustomEvent(type, { detail, bubbles: true, composed: true }));
+      return;
+    }
+    // Canonical event first.
+    host.dispatchEvent(new CustomEvent(type, { detail, bubbles: true, composed: true }));
+    // Deprecated alias with a one-minor deprecation warning.
+    const alias = isOpen ? "contour:show" : "contour:hide";
+    console.warn(
+      `[Contour] ${alias} is deprecated, use ${type} instead. ` +
+      `Will be removed in v2.0. (host: ${host.tagName || host.constructor.name})`
+    );
+    host.dispatchEvent(new CustomEvent(alias, { detail, bubbles: true, composed: true }));
   }
 
   /**

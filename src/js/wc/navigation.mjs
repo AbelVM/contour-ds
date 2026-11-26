@@ -1,4 +1,4 @@
-import { ContourBase, define, onDispose, supportsUntilFound, contourId, headingTag, navKey, safeHref, cssLength , warnBadJson, labelText, applyLabel } from './core.mjs';
+import { ContourBase, define, onDispose, supportsUntilFound, contourId, headingTag, navKey, safeHref, cssLength , warnBadJson, labelText, applyLabel, wcEmitOverlay } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 import { wireMenu, wirePagination, wireTabs, wireTree, wireRemovable } from './behaviours.mjs';
 class ContourMenu extends ContourBase {
@@ -1658,18 +1658,19 @@ class ContourFilterBar extends ContourBase {
     enhance() {
       if (this._wiredCommand) return;
       this._wiredCommand = true;
-      // R24-38: popover open/close events — emit contour:show/contour:hide and
-      // sync aria-expanded on the trigger, like ContourPopover.
+      // R24-38 / R24-93: popover open/close events — emit contour:open/contour:close
+      // (canonical) with contour:show/contour:hide as deprecated aliases, and sync
+      // aria-expanded on the trigger, like ContourPopover.
       this.addEventListener("beforetoggle", (e) => {
         if (e.newState === "open") {
           this.classList.add("is-open");
-          this.dispatchEvent(new CustomEvent("contour:show", { bubbles: true, composed: true }));
+          wcEmitOverlay(this, "contour:open", {});
           const inp = this.querySelector(".c-command__field");
           if (inp) { inp.setAttribute("aria-expanded", "true"); try { inp.focus(); } catch (e) {} }
           this._setCommandTriggerExpanded(true);
         } else {
           this.classList.remove("is-open");
-          this.dispatchEvent(new CustomEvent("contour:hide", { bubbles: true, composed: true }));
+          wcEmitOverlay(this, "contour:close", {});
           this._setCommandTriggerExpanded(false);
         }
       });

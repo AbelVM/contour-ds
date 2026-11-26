@@ -1,4 +1,4 @@
-import type { ContourElement, ContourAccordionElement, ContourActivityElement, ContourActivityFeedElement, ContourAnimationControlsElement, ContourAnnotationElement, ContourAvatarElement, ContourAxisElement, ContourBivariateElement, ContourBreadcrumbElement, ContourBrownoutElement, ContourBrushElement, ContourBtnElement, ContourCalendarElement, ContourCarouselElement, ContourCatchmentElement, ContourCategoryElement, ContourChangelogElement, ContourChartElement, ContourChartGridElement, ContourCheckElement, ContourCheckboxGroupElement, ContourCodeElement, ContourCodeTabsElement, ContourColorPickerElement, ContourComboboxElement, ContourCommandPaletteElement, ContourCompareElement, ContourCompassFullElement, ContourContextMenuElement, ContourContourPlotElement, ContourCoordinateElement, ContourDashFreshnessElement, ContourDashKpiRowElement, ContourDashboardGridElement, ContourDataExportElement, ContourDataGridElement, ContourDatamarkElement, ContourDatePickerElement, ContourDateRangeElement, ContourDeltaElement, ContourDividerElement, ContourDocsNavElement, ContourDonutElement, ContourDropIndicatorElement, ContourEmptyElement, ContourErrorBoundaryElement, ContourFaqElement, ContourFeatureInspectorElement, ContourFieldElement, ContourFieldsetElement, ContourFileUploadElement, ContourFilterBarElement, ContourFlowMapElement, ContourFormElement, ContourGaugeElement, ContourGeocoderElement, ContourHeatmapElement, ContourHexbinElement, ContourHoverCardElement, ContourInputFullElement, ContourInputGroupElement, ContourInstrumentElement, ContourIsochroneElement, ContourKpiElement, ContourLandingFeaturesFullElement, ContourLandingHeroFullElement, ContourLayerPanelElement, ContourLayerSwitchElement, ContourLegendElement, ContourMapPopupElement, ContourMeasureElement, ContourMenuElement, ContourMeterElement, ContourMetricsFullElement, ContourMinimapElement, ContourNumberFieldElement, ContourPaginationElement, ContourPaletteEditorElement, ContourPanelElement, ContourPivotElement, ContourPopoverElement, ContourPressableFullElement, ContourPriceFullElement, ContourProgressElement, ContourProvenanceElement, ContourPullToRefreshElement, ContourQueryBuilderElement, ContourRadioElement, ContourRadioListElement, ContourRangeElement, ContourRatingElement, ContourReadoutElement, ContourRecipeFullElement, ContourResizeObserverElement, ContourResponsiveContentElement, ContourRowActionFullElement, ContourSavedViewElement, ContourScaleBarElement, ContourSearchFieldElement, ContourSegmentedElement, ContourSelectElement, ContourShowcaseFullElement, ContourSideSheetElement, ContourSidebarElement, ContourSkeletonElement, ContourSkeletonGroupElement, ContourSortableListElement, ContourSparklineElement, ContourSpatialFilterElement, ContourSplitButtonElement, ContourSplitViewElement, ContourStackedBarElement, ContourStatElement, ContourStepsElement, ContourStreamingChartElement, ContourStylePanelElement, ContourSurveyElement, ContourSwatchElement, ContourSwitchElement, ContourTableElement, ContourTabsElement, ContourTagsInputElement, ContourTestimonialFullElement, ContourTextareaElement, ContourThresholdElement, ContourTimePickerElement, ContourTimeSeriesElement, ContourTimeSliderElement, ContourTimelineElement, ContourToastElement, ContourTocFullElement, ContourToolbarElement, ContourTooltipElement, ContourTourElement, ContourTreeElement, ContourTreeGridElement, ContourVersionBannerFullElement, ContourVersionControlElement, ContourVirtualListElement, ContourWidgetStateElement } from "./contour";
+import type { ContourElement, ContourAccordionElement, ContourActivityElement, ContourActivityFeedElement, ContourAnalysisStackElement, ContourAnimationControlsElement, ContourAnnotationElement, ContourAvatarElement, ContourAxisElement, ContourBivariateElement, ContourBreadcrumbElement, ContourBrownoutElement, ContourBrushElement, ContourBtnElement, ContourCalendarElement, ContourCarouselElement, ContourCatchmentElement, ContourCategoryElement, ContourChangelogElement, ContourChartElement, ContourChartGridElement, ContourCheckElement, ContourCheckboxGroupElement, ContourCodeElement, ContourCodeTabsElement, ContourColorPickerElement, ContourComboboxElement, ContourCommandPaletteElement, ContourCompareElement, ContourCompassFullElement, ContourContextMenuElement, ContourContourPlotElement, ContourCoordinateElement, ContourDashFreshnessElement, ContourDashKpiRowElement, ContourDashboardGridElement, ContourDataExportElement, ContourDataGridElement, ContourDatamarkElement, ContourDatePickerElement, ContourDateRangeElement, ContourDeltaElement, ContourDividerElement, ContourDocsNavElement, ContourDonutElement, ContourDonutGlyphElement, ContourDropIndicatorElement, ContourEmptyElement, ContourErrorBoundaryElement, ContourFaqElement, ContourFeatureInspectorElement, ContourFieldElement, ContourFieldsetElement, ContourFileUploadElement, ContourFilterBarElement, ContourFlowMapElement, ContourFormElement, ContourGaugeElement, ContourGeocoderElement, ContourHeatmapElement, ContourHexbinElement, ContourHoverCardElement, ContourInputFullElement, ContourInputGroupElement, ContourInstrumentElement, ContourIsochroneElement, ContourKpiElement, ContourLandingFeaturesFullElement, ContourLandingHeroFullElement, ContourLayerPanelElement, ContourLayerSwitchElement, ContourLegendElement, ContourMapPopupElement, ContourMarkElement, ContourMeasureElement, ContourMenuElement, ContourMeterElement, ContourMetricsFullElement, ContourMinimapElement, ContourNumberFieldElement, ContourPaginationElement, ContourPaletteEditorElement, ContourPanelElement, ContourPivotElement, ContourPopoverElement, ContourPressableFullElement, ContourPriceFullElement, ContourProgressElement, ContourProvenanceElement, ContourPullToRefreshElement, ContourPurityRingElement, ContourQueryBuilderElement, ContourRadioElement, ContourRadioListElement, ContourRangeElement, ContourRatingElement, ContourReadoutElement, ContourRecipeFullElement, ContourResizeObserverElement, ContourResponsiveContentElement, ContourRowActionFullElement, ContourSavedViewElement, ContourScaleBarElement, ContourSearchFieldElement, ContourSegmentedElement, ContourSelectElement, ContourShowcaseFullElement, ContourSideSheetElement, ContourSidebarElement, ContourSkeletonElement, ContourSkeletonGroupElement, ContourSortableListElement, ContourSparklineElement, ContourSparklineGlyphElement, ContourSpatialFilterElement, ContourSplitButtonElement, ContourSplitViewElement, ContourStackedBarElement, ContourStatElement, ContourStepsElement, ContourStreamingChartElement, ContourStylePanelElement, ContourSurveyElement, ContourSwatchElement, ContourSwitchElement, ContourTableElement, ContourTabsElement, ContourTagsInputElement, ContourTestimonialFullElement, ContourTextareaElement, ContourThresholdElement, ContourTimePickerElement, ContourTimeSeriesElement, ContourTimeSliderElement, ContourTimelineElement, ContourToastElement, ContourTocFullElement, ContourToolbarElement, ContourTooltipElement, ContourTourElement, ContourTreeElement, ContourTreeGridElement, ContourVersionBannerFullElement, ContourVersionControlElement, ContourVirtualListElement, ContourWidgetStateElement } from "./contour";
 
 declare module 'vue' {
   export interface GlobalComponents {
@@ -9,7 +9,7 @@ declare module 'vue' {
     "contour-affordance": ContourElement;
     "contour-affordances": ContourElement;
     "contour-alert": ContourElement;
-    "contour-analysis-stack": ContourElement;
+    "contour-analysis-stack": ContourAnalysisStackElement;
     "contour-anchor": ContourElement;
     "contour-animation-controls": ContourAnimationControlsElement;
     "contour-annotation": ContourAnnotationElement;
@@ -79,6 +79,7 @@ declare module 'vue' {
     "contour-docs-nav": ContourDocsNavElement;
     "contour-docs-shell": ContourElement;
     "contour-donut": ContourDonutElement;
+    "contour-donut-glyph": ContourDonutGlyphElement;
     "contour-dot": ContourElement;
     "contour-drag-handle": ContourElement;
     "contour-draggable": ContourElement;
@@ -135,7 +136,7 @@ declare module 'vue' {
     "contour-map-panel": ContourElement;
     "contour-map-popup": ContourMapPopupElement;
     "contour-map-slot": ContourElement;
-    "contour-mark": ContourElement;
+    "contour-mark": ContourMarkElement;
     "contour-measure": ContourMeasureElement;
     "contour-menu": ContourMenuElement;
     "contour-meter": ContourMeterElement;
@@ -159,6 +160,7 @@ declare module 'vue' {
     "contour-provenance": ContourProvenanceElement;
     "contour-pull-to-refresh": ContourPullToRefreshElement;
     "contour-pullquote": ContourElement;
+    "contour-purity-ring": ContourPurityRingElement;
     "contour-query-builder": ContourQueryBuilderElement;
     "contour-radio": ContourRadioElement;
     "contour-radio-list": ContourRadioListElement;
@@ -198,6 +200,7 @@ declare module 'vue' {
     "contour-skip-link": ContourElement;
     "contour-sortable-list": ContourSortableListElement;
     "contour-sparkline": ContourSparklineElement;
+    "contour-sparkline-glyph": ContourSparklineGlyphElement;
     "contour-spatial-filter": ContourSpatialFilterElement;
     "contour-spinner": ContourElement;
     "contour-split-button": ContourSplitButtonElement;

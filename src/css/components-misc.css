@@ -1592,8 +1592,9 @@
   .c-calendar__title { font-weight: 600; font-size: var(--type-sm); }
   .c-calendar__prev, .c-calendar__next, .c-calendar__prev-year, .c-calendar__next-year {     min-inline-size: calc(2rem * var(--density, 1)); }
   /* -- Carousel ---------------------------------------------------------- */
-  .c-carousel { display: block; position: relative; }
-  .c-carousel__track { display: flex; overflow: hidden; gap: calc(var(--space-sm) * var(--density, 1)); }
+  contour-carousel { display: block; min-block-size: 4rem; }
+  .c-carousel { display: block; position: relative; min-block-size: 4rem; }
+  .c-carousel__track { display: flex; overflow: hidden; gap: calc(var(--space-sm) * var(--density, 1)); min-block-size: 4rem; }
   .c-carousel__status { font-size: var(--type-micro); color: var(--color-text-muted); }
   .c-carousel__slide { flex: 0 0 100%; }
   .c-carousel__prev, .c-carousel__next { position: absolute; inset-block-start: 50%; transform: translateY(-50%); }
@@ -1604,18 +1605,6 @@
   .c-data-grid__table { inline-size: 100%; }
   .c-data-grid__wrap { max-block-size: var(--data-grid-max-height, 400px); overflow: auto; }
   .c-tree-grid__wrap { max-block-size: var(--data-grid-max-height, 400px); overflow: auto; }
-  .c-data-grid__row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: calc(var(--space-xs) * var(--density, 1));
-    padding: calc(var(--space-2xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1));
-    border-block-end: 1px solid var(--color-border-subtle);
-  }
-  .c-data-grid__row > * {
-    min-inline-size: 0;
-    overflow-wrap: anywhere;
-  }
   /* -- Tree grid --------------------------------------------------------- */
   .c-tree-grid { display: block; overflow: auto; content-visibility: auto; contain-intrinsic-size: auto 300px; }
   .c-tree-grid__table { inline-size: 100%; }
@@ -2189,7 +2178,7 @@
   .c-map-popup__cluster-item { font-size: var(--type-sm); }
   .c-map-popup__cluster-list { margin: 0; padding: 0; list-style: none; }
 
-  .c-measure__unit-select { font-size: var(--type-sm); }
+  .c-measure__unit-select { font-size: var(--type-sm); pointer-events: auto; }
 
   .c-menu__group { padding-block: calc(0.25rem * var(--density, 1)); }
   .c-menu__group-label {
@@ -2276,7 +2265,8 @@
   .c-toast__text { font-size: var(--type-sm); }
 
   .c-tree-grid__label { font-size: var(--type-sm); }
-  .c-tree-grid__toggle { line-height: 1; }
+  .c-tree-grid__toggle { line-height: 1; min-block-size: 1.5rem; min-inline-size: 1.5rem; }
+  .c-tree-grid__table td[role="gridcell"] { padding-inline-start: calc(var(--tree-depth, 0) * 1.25rem); }
 
   .c-tree__empty { padding: calc(var(--space-xs) * var(--density, 1)); font-size: var(--type-sm); color: var(--color-text-subtle); }
   .c-tree__indent { display: inline-block; inline-size: calc(1rem * var(--density, 1)); }

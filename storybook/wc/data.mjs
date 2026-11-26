@@ -1,6 +1,7 @@
 import { ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText } from './core.mjs';
-import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, parseArrayAttr } from './states.mjs';
+import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, parseArrayAttr, stateLabel } from './states.mjs';
 import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths } from './svg.mjs';
+import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.mjs';
 /**
  * Readout: web component wrapper.
  * Attributes: `rows`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `format`, `locale`.
@@ -1300,11 +1301,10 @@ if (!series && this._pushedBins && this._pushedBins.length) {
   series = JSON.stringify([{ type: "histogram", bins: this._pushedBins }]);
 }
        if (series) {
-         let parsed = null;
-         try {
-           parsed = JSON.parse(series);
-           const plot = this.ensure(".c-chart__plot", () => { const el = document.createElement("div"); el.className = "c-chart__plot"; return el; });
-           plot.innerHTML = "";
+          const parsed = parseArrayAttr(this, "series", warnBadJson);
+          if (parsed.length === 0) { renderEmpty(this, "chart"); return; }
+          const plot = this.ensure(".c-chart__plot", () => { const el = document.createElement("div"); el.className = "c-chart__plot"; return el; });
+          plot.innerHTML = "";
            // Structured series: an item may carry `values` plus a `type`
            // ("donut" | "histogram" | "line") instead of a pre-computed `d`
            // path, or carry pre-binned `bins` instead of raw `values`. The
@@ -1552,9 +1552,8 @@ if (!series && this._pushedBins && this._pushedBins.length) {
                path.setAttribute("d", (typeof s.d === "string" && s.d.trim()) ? s.d : (Array.isArray(s.values) ? smoothPath(s.values) : ""));
                svg.appendChild(path);
              });
-             plot.appendChild(svg);
-           }
-          } catch (e) { warnBadJson(this, "attribute", e); }
+              plot.appendChild(svg);
+            }
           // Styled tooltip element (positioned via --chart-tip-*).
           // R25-03: shed at level ≥2. The hover/focus handlers re-query the
           // tip per event and no-op when it is absent, so removing it is safe.
@@ -2612,8 +2611,8 @@ define("contour-gauge", ContourGauge);
  * Attributes: `orientation`, `values`, `ticks`, `format`, `locale`, `padding`, `min`, `max`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourAxis extends ContourBase {
-    static get observed() { return ["orientation", "values", "ticks", "format", "locale", "padding", "min", "max", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
-    static get properties() { return { orientation: { attribute: "orientation" }, values: { attribute: "values" }, ticks: { attribute: "ticks" }, format: { attribute: "format" }, locale: { attribute: "locale" }, padding: { attribute: "padding" }, min: { attribute: "min" }, max: { attribute: "max" }, src: { attribute: "src" } }; }
+    static get observed() { return ["orientation", "values", "ticks", "format", "locale", "min", "max", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
+    static get properties() { return { orientation: { attribute: "orientation" }, values: { attribute: "values" }, ticks: { attribute: "ticks" }, format: { attribute: "format" }, locale: { attribute: "locale" }, min: { attribute: "min" }, max: { attribute: "max" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-axis");
       if (!this.hasAttribute("role")) this.setAttribute("role", "img");
@@ -2695,6 +2694,14 @@ class ContourBrush extends ContourBase {
       const end = parseFloat(this.getAttribute("end"));
       return Number.isFinite(start) && Number.isFinite(end) ? [start, end] : null;
     }
+    // R24-153: one numeric detail shape for every brush event. `start`/`end`/
+    // `value` are numbers (the track's own units), never the raw attribute
+    // strings, so a consumer reading `detail.start` gets a number on the
+    // pointer path and the keyboard path alike.
+    _brushDetail() {
+      const r = this._rangeValue();
+      return { start: r ? r[0] : null, end: r ? r[1] : null, value: r ? r[1] : null, range: r };
+    }
     render() {
       this.classList.add("c-brush");
       this.setAttribute("role", "group");
@@ -2719,6 +2726,15 @@ class ContourBrush extends ContourBase {
         if (!handle) { handle = document.createElement("div"); handle.className = "c-brush__handle c-brush__handle--" + h; this.appendChild(handle); }
         const val = h === "start" ? start : end;
         handle.style.insetInlineStart = (((val - min) / range) * 100) + "%";
+        // R24-153: each handle is a focusable slider (APG dual-slider pattern),
+        // so keyboard users can adjust the range. Values are the track's own
+        // units; aria-valuenow is kept in sync on every render.
+        handle.setAttribute("role", "slider");
+        handle.setAttribute("tabindex", "0");
+        handle.setAttribute("aria-valuemin", String(min));
+        handle.setAttribute("aria-valuemax", String(max));
+        handle.setAttribute("aria-valuenow", String(val));
+        handle.setAttribute("aria-label", h === "start" ? "Start" : "End");
       });
     }
     enhance() {
@@ -2736,7 +2752,7 @@ class ContourBrush extends ContourBase {
         const handle = e.target && e.target.classList && e.target.classList.contains("c-brush__handle") ? e.target : null;
         dragging = handle ? (handle.classList.contains("c-brush__handle--start") ? "start" : "end") : "move";
         try { this.setPointerCapture(e.pointerId); } catch (err) {}
-        this.dispatchEvent(new CustomEvent("contour:brush-start", { bubbles: true, composed: true, detail: { value: this.getAttribute("start"), start: this.getAttribute("start"), end: this.getAttribute("end"), range: this._rangeValue() } }));
+        this.dispatchEvent(new CustomEvent("contour:brush-start", { bubbles: true, composed: true, detail: this._brushDetail() }));
       });
       this.addEventListener("pointermove", (e) => {
         if (!dragging) return;
@@ -2780,23 +2796,61 @@ class ContourBrush extends ContourBase {
           this.setAttribute("end", String(p.end));
           this._brushPending = null;
         }
-        this.dispatchEvent(new CustomEvent("contour:brush-end", { bubbles: true, composed: true, detail: { value: this.getAttribute("end"), start: this.getAttribute("start"), end: this.getAttribute("end"), range: this._rangeValue() } }));
-        this.dispatchEvent(new CustomEvent("contour:brush", { bubbles: true, composed: true, detail: { start: this.getAttribute("start"), end: this.getAttribute("end"), value: this.getAttribute("end"), range: this._rangeValue() } }));
+        this.dispatchEvent(new CustomEvent("contour:brush-end", { bubbles: true, composed: true, detail: this._brushDetail() }));
+        this.dispatchEvent(new CustomEvent("contour:brush", { bubbles: true, composed: true, detail: this._brushDetail() }));
       });
       // A cancelled pointer (window blur, browser gesture, lost capture) never
       // fires `pointerup`, so without this the next hover kept brushing (F-RO13).
+      // R24-153: re-render so the handles snap back to the committed range —
+      // the drag mutated the DOM directly and the attributes never changed.
       this.addEventListener("pointercancel", () => {
         if (!dragging) return;
         dragging = null;
         this._brushPending = null;
+        this.requestRender();
       });
-      // Keyboard: Enter/Space emits brush-start/brush-end (WC-P1-08).
-      if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
+      // Keyboard (R24-153 / WCAG 2.1.1): the focused handle is a slider.
+      // ArrowLeft/Right (and Up/Down) adjust it by one step; Home/End jump to
+      // the track bounds; Enter/Space commits the current selection. Each
+      // adjustment is a complete transaction (start → brush → end) with the
+      // numeric detail shape, matching the pointer path.
       this.addEventListener("keydown", (e) => {
+        const handle = e.target && e.target.classList && e.target.classList.contains("c-brush__handle") ? e.target : null;
+        const which = handle ? (handle.classList.contains("c-brush__handle--start") ? "start" : "end") : null;
+        const mn = min(), mx = max();
+        const step = (mx - mn) / 100 || 1;
+        let ns = parseFloat(this.getAttribute("start") || "0");
+        let ne = parseFloat(this.getAttribute("end") || "100");
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          this.dispatchEvent(new CustomEvent("contour:brush-start", { bubbles: true, composed: true, detail: { value: this.getAttribute("start"), start: this.getAttribute("start"), end: this.getAttribute("end"), range: this._rangeValue() } }));
+          this.dispatchEvent(new CustomEvent("contour:brush-start", { bubbles: true, composed: true, detail: this._brushDetail() }));
+          this.dispatchEvent(new CustomEvent("contour:brush-end", { bubbles: true, composed: true, detail: this._brushDetail() }));
+          return;
         }
+        let handled = true;
+        if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+          if (which === "start") ns -= step;
+          else if (which === "end") ne -= step;
+          else { const w = ne - ns; ns -= step; ne = ns + w; }
+        } else if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+          if (which === "start") ns += step;
+          else if (which === "end") ne += step;
+          else { const w = ne - ns; ne += step; ns = ne - w; }
+        } else if (e.key === "Home") {
+          if (which === "end") ne = ns; else ns = mn;
+        } else if (e.key === "End") {
+          if (which === "start") ns = ne; else ne = mx;
+        } else handled = false;
+        if (!handled) return;
+        e.preventDefault();
+        ns = Math.max(mn, Math.min(mx, ns));
+        ne = Math.max(mn, Math.min(mx, ne));
+        if (ns > ne) { const t = ns; ns = ne; ne = t; }
+        this.dispatchEvent(new CustomEvent("contour:brush-start", { bubbles: true, composed: true, detail: this._brushDetail() }));
+        this.setAttribute("start", String(ns));
+        this.setAttribute("end", String(ne));
+        this.dispatchEvent(new CustomEvent("contour:brush", { bubbles: true, composed: true, detail: this._brushDetail() }));
+        this.dispatchEvent(new CustomEvent("contour:brush-end", { bubbles: true, composed: true, detail: this._brushDetail() }));
       });
       // Cross-filter contract (R16-16): clear-all resets brush range.
       this.addEventListener("contour:clear-all", () => {
@@ -2816,7 +2870,7 @@ define("contour-brush", ContourBrush);
  */
 class ContourStackedBar extends ContourBase {
     static get observed() { return ["segments", "values", "colors", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "normalize", "cache-key", "max", "no-cache"]; }
-    static get properties() { return { segments: { attribute: "segments" }, values: { attribute: "values" }, colors: { attribute: "colors" }, src: { attribute: "src" }, normalize: { attribute: "normalize" } }; }
+    static get properties() { return { segments: { attribute: "segments" }, values: { attribute: "values" }, colors: { attribute: "colors" }, src: { attribute: "src" }, normalize: { attribute: "normalize" }, max: { attribute: "max" } }; }
     render() {
       this.classList.add("c-stacked-bar");
       // The bar carries a listbox of selectable segments; role=img would make
@@ -2840,7 +2894,7 @@ class ContourStackedBar extends ContourBase {
         authoredSegments.forEach((el) => el.remove());
       } else {
         const sAttr = this.getAttribute("segments");
-        if (sAttr) { try { segments = JSON.parse(sAttr); } catch (e) { segments = []; } }
+        if (sAttr) { segments = parseArrayAttr(this, "segments", warnBadJson); }
       }
       const values = segments.map((seg) => (typeof seg === "object" ? (seg.value || 0) : Number(seg) || 0));
       const total = values.reduce((a, b) => a + b, 0) || 1;
@@ -2891,7 +2945,7 @@ class ContourCategory extends ContourBase {
         authoredItems.forEach((el) => el.remove());
       } else {
         const iAttr = this.getAttribute("items");
-        if (iAttr) { try { items = JSON.parse(iAttr); } catch (e) { items = []; } }
+        if (iAttr) { items = parseArrayAttr(this, "items", warnBadJson); }
       }
       // Top-N + sort (CARTO-inspired): optional `limit` and `sort` attributes.
       const sort = this.getAttribute("sort") || "value-desc";
@@ -3034,7 +3088,7 @@ class ContourDonut extends ContourBase {
         authoredItems.forEach((el) => el.remove());
       } else {
         const iAttr = this.getAttribute("items");
-        if (iAttr) { try { items = JSON.parse(iAttr); } catch (e) { items = []; } }
+        if (iAttr) { items = parseArrayAttr(this, "items", warnBadJson); }
       }
       const values = items.map((it) => (typeof it === "object" ? (it.value || 0) : Number(it) || 0));
       const total = values.reduce((a, b) => a + b, 0) || 1;
@@ -3174,14 +3228,14 @@ class ContourTimeSeries extends ContourBase {
       // backward compatibility.
       let series = [];
       const sAttr = this.getAttribute("series");
-      if (sAttr) { try { series = JSON.parse(sAttr); } catch (e) { series = []; } }
+      if (sAttr) { series = parseArrayAttr(this, "series", warnBadJson); }
       const remote = remoteData(this, "series");
       if (Array.isArray(remote)) series = remote;
       // Backward compat: single `values` attribute becomes one series.
       if (!series.length) {
         let values = [];
         const vAttr = this.getAttribute("values");
-        if (vAttr) { try { values = JSON.parse(vAttr); } catch (e) { values = vAttr.split(",").map(Number); } }
+        if (vAttr) { values = parseArrayAttr(this, "values", warnBadJson); }
         if (values.length) {
           // R28-34: `style` is the GLOBAL HTML inline-CSS attribute — reading
           // it as the chart style meant `style="line"` clobbered the element's
@@ -3624,8 +3678,17 @@ define("contour-instrument", ContourInstrument);
 class ContourBivariate extends ContourBase {
     static get observed() { return ["size", "axis-x", "axis-y", "colors", "selected"]; }
     static get properties() { return { size: { attribute: "size" }, axisX: { attribute: "axis-x" }, axisY: { attribute: "axis-y" }, colors: { attribute: "colors" }, selected: { attribute: "selected" } }; }
+
+    // Hooks overridden by contour-bivariate-legend:
+    get _bvBlock() { return "c-bivariate"; }
+    get _bvDefaultAxisX() { return "Income"; }
+    get _bvDefaultAxisY() { return "Density"; }
+    get _bvLiveClassName() { return `${this._bvBlock}__live`; }
+    get _bvLiveInlineStyles() { return true; }
+    get _bvAnnounce() { return false; }
+
     render() {
-      this.classList.add("c-bivariate");
+      this.classList.add(this._bvBlock);
       this.setAttribute("role", "group");
       // R24-36: avoid clobbering author-provided aria-label; track auto-set value
       const name = "Bivariate legend";
@@ -3635,21 +3698,17 @@ class ContourBivariate extends ContourBase {
         this._lastAutoAria = name;
       }
       const size = Math.min(12, Math.max(1, parseInt(this.getAttribute("size") ?? "3", 10) ?? 3));
-      // R24-33: name the axes the reader actually gets. The subclass announces
-      // "Density 2 of 3, Income 2 of 3"; the base said "Cell 1,1" — two numbers
-      // with no idea which axis is which or how far along it they are (F-CSS20).
-      const axisYName = this.getAttribute("axis-y") ?? "Density";
-      const axisXName = this.getAttribute("axis-x") ?? "Income";
-      const matrix = this.ensure(".c-bivariate__matrix", () => { const el = document.createElement("div"); el.className = "c-bivariate__matrix"; return el; });
+      // R24-33: name the axes the reader actually gets.
+      const axisYName = this.getAttribute("axis-y") ?? this._bvDefaultAxisY;
+      const axisXName = this.getAttribute("axis-x") ?? this._bvDefaultAxisX;
+      const matrix = this.ensure(`.${this._bvBlock}__matrix`, () => { const el = document.createElement("div"); el.className = `${this._bvBlock}__matrix`; return el; });
       matrix.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
       matrix.style.gridTemplateRows = `repeat(${size}, 1fr)`;
       // Slot composition: authored cells win over the generated grid.
-      const authored = Array.from(matrix.children).filter((n) => n.classList && n.classList.contains("c-bivariate__cell"));
+      const authored = Array.from(matrix.children).filter((n) => n.classList && n.classList.contains(`${this._bvBlock}__cell`));
       if (!authored.length) {
         matrix.innerHTML = "";
-        let colors = [];
-        const cAttr = this.getAttribute("colors");
-        if (cAttr) { try { colors = JSON.parse(cAttr); } catch (e) { colors = []; } }
+        let colors = parseArrayAttr(this, "colors", warnBadJson);
         // Default two-hue ramp (blue×red) when no colors attribute is provided,
         // so a no-colors instance still encodes a bivariate relationship rather
         // than rendering a uniform surface-2 matrix.
@@ -3660,7 +3719,7 @@ class ContourBivariate extends ContourBase {
         for (let r = 0; r < size; r++) {
           for (let c = 0; c < size; c++) {
             const cell = document.createElement("div");
-            cell.className = "c-bivariate__cell";
+            cell.className = `${this._bvBlock}__cell`;
             cell.setAttribute("role", "button");
             // R24-33: roving tabindex — one tab stop for the whole matrix, not
             // one per cell. A 12×12 grid was 144 tab stops; ArrowRight moves
@@ -3684,7 +3743,7 @@ class ContourBivariate extends ContourBase {
           const parts = sel.split(",");
           const sr = parseInt(parts[0], 10);
           const sc = parseInt(parts[1], 10);
-          const cells = Array.from(matrix.querySelectorAll(".c-bivariate__cell"));
+          const cells = Array.from(matrix.querySelectorAll(`.${this._bvBlock}__cell`));
           cells.forEach((cell, i) => {
             const rr = Math.floor(i / size);
             const cc = i % size;
@@ -3694,23 +3753,35 @@ class ContourBivariate extends ContourBase {
           });
         }
         // aria-live region
-        let live = this.querySelector(".c-bivariate__live");
-        if (!live) { live = document.createElement("div"); live.className = "c-bivariate__live"; live.setAttribute("aria-live", "polite"); live.style.position = "absolute"; live.style.width = "1px"; live.style.height = "1px"; live.style.overflow = "hidden"; live.style.clip = "rect(0,0,0,0)"; this.appendChild(live); }
+        let live = this.querySelector(`.${this._bvBlock}__live`);
+        if (!live) {
+          live = document.createElement("div");
+          live.className = this._bvLiveClassName;
+          live.setAttribute("aria-live", "polite");
+          if (this._bvLiveInlineStyles) {
+            live.style.position = "absolute";
+            live.style.width = "1px";
+            live.style.height = "1px";
+            live.style.overflow = "hidden";
+            live.style.clip = "rect(0,0,0,0)";
+          }
+          this.appendChild(live);
+        }
       }
       const axisX = this.getAttribute("axis-x");
       if (axisX) {
-        const ax = this.ensure(".c-bivariate__axis--x", () => { const el = document.createElement("div"); el.className = "c-bivariate__axis c-bivariate__axis--x"; return el; });
+        const ax = this.ensure(`.${this._bvBlock}__axis--x`, () => { const el = document.createElement("div"); el.className = `${this._bvBlock}__axis ${this._bvBlock}__axis--x`; return el; });
         ax.textContent = axisX;
       } else {
-        const ax = this.querySelector(".c-bivariate__axis--x");
+        const ax = this.querySelector(`.${this._bvBlock}__axis--x`);
         if (ax) ax.remove();
       }
       const axisY = this.getAttribute("axis-y");
       if (axisY) {
-        const ay = this.ensure(".c-bivariate__axis--y", () => { const el = document.createElement("div"); el.className = "c-bivariate__axis c-bivariate__axis--y"; return el; });
+        const ay = this.ensure(`.${this._bvBlock}__axis--y`, () => { const el = document.createElement("div"); el.className = `${this._bvBlock}__axis ${this._bvBlock}__axis--y`; return el; });
         ay.textContent = axisY;
       } else {
-        const ay = this.querySelector(".c-bivariate__axis--y");
+        const ay = this.querySelector(`.${this._bvBlock}__axis--y`);
         if (ay) ay.remove();
       }
     }
@@ -3718,8 +3789,8 @@ class ContourBivariate extends ContourBase {
       if (this._wiredBivariate) return;
       this._wiredBivariate = true;
       const selectCell = (cell) => {
-        const matrix = this.querySelector(".c-bivariate__matrix");
-        const cells = Array.from(matrix ? matrix.querySelectorAll(".c-bivariate__cell") : []);
+        const matrix = this.querySelector(`.${this._bvBlock}__matrix`);
+        const cells = Array.from(matrix ? matrix.querySelectorAll(`.${this._bvBlock}__cell`) : []);
         const idx = cells.indexOf(cell);
         if (idx < 0) return;
         const size = Math.min(12, Math.max(1, parseInt(this.getAttribute("size") || "3", 10) || 3));
@@ -3731,10 +3802,14 @@ class ContourBivariate extends ContourBase {
           if (rr === row && cc === col) cell.setAttribute("data-selected", "");
           else cell.removeAttribute("data-selected");
         });
+        if (this._bvAnnounce) {
+          const live = this.querySelector(`.${this._bvBlock}__live`);
+          if (live) live.textContent = cell.getAttribute("aria-label") || "";
+        }
         this.dispatchEvent(new CustomEvent("contour:select", { detail: { row, col }, bubbles: true, composed: true }));
       };
       this.addEventListener("click", (e) => {
-        const cell = e.target && e.target.closest ? e.target.closest(".c-bivariate__cell") : null;
+        const cell = e.target && e.target.closest ? e.target.closest(`.${this._bvBlock}__cell`) : null;
         if (cell && this.contains(cell)) selectCell(cell);
       });
       // R24-33: roving arrow-key navigation. The matrix renders with one
@@ -3742,16 +3817,16 @@ class ContourBivariate extends ContourBase {
       // ArrowLeft/Up retreat, Home/End jump to the corners. Without this the
       // nine cells were nine tab stops with no way to move between them.
       this.addEventListener("keydown", (e) => {
-        const cell = e.target && e.target.closest ? e.target.closest(".c-bivariate__cell") : null;
+        const cell = e.target && e.target.closest ? e.target.closest(`.${this._bvBlock}__cell`) : null;
         if (!cell || !this.contains(cell)) return;
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           selectCell(cell);
           return;
         }
-        const matrix = this.querySelector(".c-bivariate__matrix");
+        const matrix = this.querySelector(`.${this._bvBlock}__matrix`);
         if (!matrix) return;
-        const cells = Array.from(matrix.querySelectorAll(".c-bivariate__cell"));
+        const cells = Array.from(matrix.querySelectorAll(`.${this._bvBlock}__cell`));
         const idx = cells.indexOf(cell);
         if (idx < 0) return;
         const size = Math.min(12, Math.max(1, parseInt(this.getAttribute("size") || "3", 10) || 3));
@@ -3781,155 +3856,12 @@ class ContourBivariate extends ContourBase {
 class ContourBivariateLegend extends ContourBivariate {
     static get observed() { return ["size", "axis-x", "axis-y", "colors", "selected"]; }
     static get properties() { return { size: { attribute: "size" }, axisX: { attribute: "axis-x" }, axisY: { attribute: "axis-y" }, colors: { attribute: "colors" }, selected: { attribute: "selected" } }; }
-    render() {
-      this.classList.add("c-bivariate-legend");
-      this.setAttribute("role", "group");
-      // R24-36: avoid clobbering author-provided aria-label; track auto-set value
-      const name = "Bivariate legend";
-      const currentAria = this.getAttribute("aria-label");
-      if (currentAria === null || currentAria === this._lastAutoAria) {
-        this.setAttribute("aria-label", name);
-        this._lastAutoAria = name;
-      }
-      const size = Math.min(12, Math.max(1, parseInt(this.getAttribute("size") ?? "3", 10) ?? 3));
-      const axisXName = this.getAttribute("axis-x") ?? "X";
-      const axisYName = this.getAttribute("axis-y") ?? "Y";
-      const matrix = this.ensure(".c-bivariate-legend__matrix", () => { const el = document.createElement("div"); el.className = "c-bivariate-legend__matrix"; return el; });
-      matrix.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
-      matrix.style.gridTemplateRows = `repeat(${size}, 1fr)`;
-      // Slot composition: authored cells win over the generated grid.
-      const authored = Array.from(matrix.children).filter((n) => n.classList && n.classList.contains("c-bivariate-legend__cell"));
-      if (!authored.length) {
-        matrix.innerHTML = "";
-        let colors = [];
-        const cAttr = this.getAttribute("colors");
-        if (cAttr) { try { colors = JSON.parse(cAttr); } catch (e) { colors = []; } }
-        // Default two-hue ramp (blue×red) when no colors attribute is provided,
-        // so a no-colors instance still encodes a bivariate relationship rather
-        // than rendering a uniform surface-2 matrix.
-        if (!colors.length) {
-          const defaultRamp = ["#e8e8e8","#b5c0da","#2a5a99","#e4acac","#b07f99","#2d3a6b","#c85a5a","#994d6e","#2a1a30"];
-          colors = defaultRamp.slice(0, size * size);
-        }
-        for (let r = 0; r < size; r++) {
-          for (let c = 0; c < size; c++) {
-            const cell = document.createElement("div");
-            cell.className = "c-bivariate-legend__cell";
-            cell.setAttribute("role", "button");
-            // R24-33: roving tabindex — one tab stop for the whole matrix, not
-            // one per cell. A 12×12 grid was 144 tab stops; ArrowRight moves
-            // focus to the next cell and rewrites the single "0" onto it.
-            cell.setAttribute("tabindex", (r === 0 && c === 0) ? "0" : "-1");
-            // "Cell 0,0" names the indices, not the thing: a screen-reader user
-            // hears two numbers with no idea which axis is which or how far
-            // along it they are (F-CSS20). Rows count from the bottom, matching
-            // the palette order below.
-            const rowFromBottom = size - r;
-            cell.setAttribute("aria-label", `${axisYName} ${rowFromBottom} of ${size}, ${axisXName} ${c + 1} of ${size}`);
-            // Palette runs from bottom-left (low/low) to top-right (high/high):
-            // reverse the row order so the first palette row sits at the bottom.
-            const srcIndex = (size - 1 - r) * size + c;
-            if (colors[srcIndex]) { const cellColor = safeColor(colors[srcIndex]); if (cellColor) { cell.style.background = cellColor; cell.dataset.color = cellColor; } }
-            matrix.appendChild(cell);
-          }
-        }
-        // selected highlight
-        const sel = this.getAttribute("selected");
-        if (sel) {
-          const parts = sel.split(",");
-          const sr = parseInt(parts[0], 10);
-          const sc = parseInt(parts[1], 10);
-          const cells = Array.from(matrix.querySelectorAll(".c-bivariate-legend__cell"));
-          cells.forEach((cell, i) => {
-            const rr = Math.floor(i / size);
-            const cc = i % size;
-            if (rr === sr && cc === sc) cell.setAttribute("data-selected", "");
-            else cell.removeAttribute("data-selected");
-          });
-        }
-        // aria-live region. `.visually-hidden` is the system's own utility —
-        // the inline `position/width/height/clip` copy was the same rule written
-        // out by hand, and it drifted from the anchored version that keeps a
-        // hidden label inside a scroller (F-CSS20).
-        let live = this.querySelector(".c-bivariate-legend__live");
-        if (!live) { live = document.createElement("div"); live.className = "visually-hidden c-bivariate-legend__live"; live.setAttribute("aria-live", "polite"); this.appendChild(live); }
-      }
-      const axisX = this.getAttribute("axis-x");
-      if (axisX) {
-        const ax = this.ensure(".c-bivariate-legend__axis--x", () => { const el = document.createElement("div"); el.className = "c-bivariate-legend__axis c-bivariate-legend__axis--x"; return el; });
-        ax.textContent = axisX;
-      } else {
-        const ax = this.querySelector(".c-bivariate-legend__axis--x");
-        if (ax) ax.remove();
-      }
-      const axisY = this.getAttribute("axis-y");
-      if (axisY) {
-        const ay = this.ensure(".c-bivariate-legend__axis--y", () => { const el = document.createElement("div"); el.className = "c-bivariate-legend__axis c-bivariate-legend__axis--y"; return el; });
-        ay.textContent = axisY;
-      } else {
-        const ay = this.querySelector(".c-bivariate-legend__axis--y");
-        if (ay) ay.remove();
-      }
-    }
-    enhance() {
-      if (this._wiredBivLegend) return;
-      this._wiredBivLegend = true;
-      const selectCell = (cell) => {
-        const matrix = this.querySelector(".c-bivariate-legend__matrix");
-        const cells = Array.from(matrix ? matrix.querySelectorAll(".c-bivariate-legend__cell") : []);
-        const idx = cells.indexOf(cell);
-        if (idx < 0) return;
-        const size = Math.min(12, Math.max(1, parseInt(this.getAttribute("size") || "3", 10) || 3));
-        const row = Math.floor(idx / size);
-        const col = idx % size;
-        cells.forEach((cell, i) => {
-          const rr = Math.floor(i / size);
-          const cc = i % size;
-          if (rr === row && cc === col) cell.setAttribute("data-selected", "");
-          else cell.removeAttribute("data-selected");
-        });
-        // Announce the pick: the cell's own label is the only description, and
-        // a selection that changes nothing audible is one a screen reader
-        // cannot confirm.
-        const live = this.querySelector(".c-bivariate-legend__live");
-        if (live) live.textContent = cell.getAttribute("aria-label") || "";
-        this.dispatchEvent(new CustomEvent("contour:select", { detail: { row, col }, bubbles: true, composed: true }));
-      };
-      this.addEventListener("click", (e) => {
-        const cell = e.target && e.target.closest ? e.target.closest(".c-bivariate-legend__cell") : null;
-        if (cell && this.contains(cell)) selectCell(cell);
-      });
-      // R24-33: roving arrow-key navigation. The matrix renders with one
-      // tabindex=0 (top-left) and the rest -1; ArrowRight/Down advance and
-      // ArrowLeft/Up retreat, Home/End jump to the corners. Without this the
-      // nine cells were nine tab stops with no way to move between them.
-      this.addEventListener("keydown", (e) => {
-        const cell = e.target && e.target.closest ? e.target.closest(".c-bivariate-legend__cell") : null;
-        if (!cell || !this.contains(cell)) return;
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectCell(cell); return; }
-        const matrix = this.querySelector(".c-bivariate-legend__matrix");
-        if (!matrix) return;
-        const cells = Array.from(matrix.querySelectorAll(".c-bivariate-legend__cell"));
-        const idx = cells.indexOf(cell);
-        if (idx < 0) return;
-        const size = Math.min(12, Math.max(1, parseInt(this.getAttribute("size") || "3", 10) || 3));
-        const row = Math.floor(idx / size);
-        const col = idx % size;
-        let nr = row, nc = col;
-        if (e.key === "ArrowRight") nc = Math.min(size - 1, col + 1);
-        else if (e.key === "ArrowLeft") nc = Math.max(0, col - 1);
-        else if (e.key === "ArrowDown") nr = Math.min(size - 1, row + 1);
-        else if (e.key === "ArrowUp") nr = Math.max(0, row - 1);
-        else if (e.key === "Home") { nr = 0; nc = 0; }
-        else if (e.key === "End") { nr = size - 1; nc = size - 1; }
-        else return;
-        e.preventDefault();
-        const next = cells[nr * size + nc];
-        if (!next) return;
-        cells.forEach((c, i) => c.setAttribute("tabindex", i === nr * size + nc ? "0" : "-1"));
-        try { next.focus(); } catch (err) {}
-      });
-    }
+    get _bvBlock() { return "c-bivariate-legend"; }
+    get _bvDefaultAxisX() { return "X"; }
+    get _bvDefaultAxisY() { return "Y"; }
+    get _bvLiveClassName() { return "visually-hidden c-bivariate-legend__live"; }
+    get _bvLiveInlineStyles() { return false; }
+    get _bvAnnounce() { return true; }
     clear() {
       this.removeAttribute("selected");
       const cells = Array.from(this.querySelectorAll(".c-bivariate-legend__cell"));
@@ -3937,7 +3869,7 @@ class ContourBivariateLegend extends ContourBivariate {
       this.dispatchEvent(new CustomEvent("contour:clear", { bubbles: true, composed: true }));
     }
   }
-define("contour-bivariate-legend", ContourBivariateLegend);
+  define("contour-bivariate-legend", ContourBivariateLegend);
 /**
  * Survey: web component wrapper.
  * Attributes: `date`, `instrument`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
@@ -5126,6 +5058,14 @@ class ContourContourPlot extends ContourBase {
       // Clear previous contours so a re-render cannot stack a second set.
       Array.from(svg.querySelectorAll(".c-contour-plot__contour")).forEach((n) => n.remove());
 
+      // R24-24: degenerate grid (empty or malformed) → empty branch, not a blank SVG.
+      if (!Array.isArray(grid) || grid.length === 0 || !Array.isArray(grid[0]) || grid[0].length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "c-contour-plot__empty";
+        empty.textContent = this.getAttribute("empty") || stateLabel(this, "contour");
+        this.appendChild(empty);
+        return;
+      }
       if (Array.isArray(grid) && grid.length > 1 && Array.isArray(grid[0]) && grid[0].length > 1) {
         const draw = () => {
           const w = this.clientWidth || 300;
@@ -5576,3 +5516,118 @@ class ContourQueryBuilder extends ContourBase {
   }
 }
 define("contour-query-builder", ContourQueryBuilder);
+/**
+ * Donut Glyph: canvas-based glyph-scale donut for MapLibre symbol layers.
+ * Fixed 24–32 px sprite, no DOM overhead, no labels, solid fill only.
+ * Attributes: `size`, `value`, `color`, `stroke-width`, `bg-color`.
+ */
+class ContourDonutGlyph extends ContourBase {
+    static get observed() { return ["size", "value", "color", "stroke-width", "bg-color", "empty", "loading", "error", "cache-key", "no-cache", "retry", "skeleton", "src"]; }
+    static get properties() { return { size: { attribute: "size" }, value: { attribute: "value" }, color: { attribute: "color" }, strokeWidth: { attribute: "stroke-width" }, bgColor: { attribute: "bg-color" } }; }
+    render() {
+      this.classList.add("c-donut-glyph");
+      if (!this.hasAttribute("role")) this.setAttribute("role", "img");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Donut glyph");
+      wireStates(this);
+      if (renderStates(this, "donut-glyph")) return;
+      const old = this.querySelector("canvas");
+      if (old) old.remove();
+      const size = Number(this.getAttribute("size")) || 24;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      canvas.style.inlineSize = size + "px";
+      canvas.style.blockSize = size + "px";
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      paintDonutGlyph(ctx, {
+        size,
+        value: Number(this.getAttribute("value")) || 0,
+        color: safeColor(this.getAttribute("color")) || "#1f77b4",
+        strokeWidth: this.getAttribute("stroke-width") ? Number(this.getAttribute("stroke-width")) : undefined,
+        bgColor: this.getAttribute("bg-color") || "transparent",
+      });
+      this.appendChild(canvas);
+    }
+  }
+  define("contour-donut-glyph", ContourDonutGlyph);
+/**
+ * Sparkline Glyph: canvas-based glyph-scale sparkline for MapLibre symbol layers.
+ * Fixed 24–32 px sprite, no axes, no labels.
+ * Attributes: `size`, `points`, `color`, `stroke-width`, `bg-color`.
+ */
+class ContourSparklineGlyph extends ContourBase {
+    static get observed() { return ["size", "points", "color", "stroke-width", "bg-color", "empty", "loading", "error", "cache-key", "no-cache", "retry", "skeleton", "src"]; }
+    static get properties() { return { size: { attribute: "size" }, points: { attribute: "points" }, color: { attribute: "color" }, strokeWidth: { attribute: "stroke-width" }, bgColor: { attribute: "bg-color" } }; }
+    render() {
+      this.classList.add("c-sparkline-glyph");
+      if (!this.hasAttribute("role")) this.setAttribute("role", "img");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Sparkline glyph");
+      wireStates(this);
+      if (renderStates(this, "sparkline-glyph")) return;
+      const old = this.querySelector("canvas");
+      if (old) old.remove();
+      const size = Number(this.getAttribute("size")) || 24;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      canvas.style.inlineSize = size + "px";
+      canvas.style.blockSize = size + "px";
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      let values = [];
+      const pAttr = this.getAttribute("points");
+      if (pAttr) {
+        try {
+          const parsed = JSON.parse(pAttr);
+          values = Array.isArray(parsed) ? parsed.filter(Number.isFinite) : [];
+        } catch (e) { warnBadJson(this, "points", e); }
+      }
+      paintSparklineGlyph(ctx, {
+        size,
+        values,
+        color: safeColor(this.getAttribute("color")) || "#1f77b4",
+        strokeWidth: this.getAttribute("stroke-width") ? Number(this.getAttribute("stroke-width")) : undefined,
+        bgColor: this.getAttribute("bg-color") || "transparent",
+      });
+      this.appendChild(canvas);
+    }
+  }
+  define("contour-sparkline-glyph", ContourSparklineGlyph);
+/**
+ * Purity Ring: concentration/dominance encoding — filled arc = dominance
+ * (max / total, quantised to 8 buckets), hue = dominant category.
+ * Attributes: `size`, `hue`, `concentration`, `color`, `uncertainty`, `time-step`, `time-steps`.
+ */
+class ContourPurityRing extends ContourBase {
+    static get observed() { return ["size", "hue", "concentration", "color", "uncertainty", "time-step", "time-steps", "empty", "loading", "error", "cache-key", "no-cache", "retry", "skeleton", "src"]; }
+    static get properties() { return { size: { attribute: "size" }, hue: { attribute: "hue" }, concentration: { attribute: "concentration" }, color: { attribute: "color" }, uncertainty: { attribute: "uncertainty" }, timeStep: { attribute: "time-step" }, timeSteps: { attribute: "time-steps" } }; }
+    render() {
+      this.classList.add("c-purity-ring");
+      if (!this.hasAttribute("role")) this.setAttribute("role", "img");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Purity ring");
+      wireStates(this);
+      if (renderStates(this, "purity-ring")) return;
+      const old = this.querySelector("canvas");
+      if (old) old.remove();
+      const size = Number(this.getAttribute("size")) || 32;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      canvas.style.inlineSize = size + "px";
+      canvas.style.blockSize = size + "px";
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      paintPurityRing(ctx, {
+        size,
+        hue: Number(this.getAttribute("hue")) || 0,
+        concentration: Number(this.getAttribute("concentration")) || 0,
+        color: safeColor(this.getAttribute("color")) || undefined,
+        uncertainty: Number(this.getAttribute("uncertainty")) || 0,
+        timeStep: this.getAttribute("time-step") ? Number(this.getAttribute("time-step")) : undefined,
+        timeSteps: this.getAttribute("time-steps") ? Number(this.getAttribute("time-steps")) : 4,
+      });
+      this.appendChild(canvas);
+    }
+  }
+  define("contour-purity-ring", ContourPurityRing);

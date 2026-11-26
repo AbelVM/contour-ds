@@ -91,7 +91,8 @@ work for R12-05.
 | Attributes | `open`, `modal`, `placement`, `trigger`, `dismissible`, `size`, `variant` |
 | Reflected properties | `open`, `modal`, `placement`, `dismissible`, `size`, `variant` |
 | Slots | default (body), `title`, `foot`, `trigger` |
-| Events | `contour:open`, `contour:close`, `contour:show`, `contour:hide`, `contour:toggle` |
+| Events | `contour:open`, `contour:close` (canonical visibility pair); `contour:show`, `contour:hide` (deprecated aliases, emitted alongside `open`/`close` for one minor release with a console warning — removed in v2.0); `contour:toggle` (non-visibility transitions only: tree expansion, accordion, sidebar collapse) |
+| Event detail | `contour:open`/`contour:close` carry `{}` (dialog/drawer/sheet/popover/command) or `{ open }` (tooltip, read post-flip); `contour:toggle` carries `{ open }`. Per-component detail shapes are documented in `dist/docs/` and the CEM. |
 | Keyboard | Escape close, Tab trap (modal), Enter/Space trigger, arrows (menu) |
 | States | open, closed, loading, disabled |
 | CSS parts | `dialog`, `head`, `body`, `foot`, `close`, `trigger`, `content` |

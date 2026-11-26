@@ -171,7 +171,7 @@
      "contour:error": { payload: ["src", "message", "name", "status"], composed: true },
      "contour:export": { payload: ["format"], composed: true },
      "contour:refresh": { payload: [], composed: true },
-    "contour:hide": { payload: [], composed: true },
+    "contour:hide": { payload: [], composed: true, deprecated: "use contour:close instead" },
     "contour:hover": { payload: ["row"], composed: true },
     "contour:input": { payload: ["name", "value", "checked"], composed: true },
     "contour:invalid": { payload: ["field", "input", "message"], composed: true, cancelable: true },
@@ -217,7 +217,7 @@
     "contour:showcase-activate": { payload: ["title"], composed: true },
     "contour:step-activate": { payload: ["index", "title"], composed: true },
     "contour:step-change": { payload: ["direction", "index", "title"], composed: true },
-    "contour:show": { payload: [], composed: true },
+    "contour:show": { payload: [], composed: true, deprecated: "use contour:open instead" },
     "contour:sort": { payload: ["column", "direction"], composed: true },
     "contour:submit": { payload: ["submitting"], composed: true },
     "contour:stream-state": { payload: ["running"], composed: true },
@@ -447,7 +447,7 @@
     "label", "labels", "latitude", "lazy", "lede", "legend", "left-label", "right-label", "line", "limit", "link", "links", "live", "loading", "locale", "loop", "max", "media", "message", "method", "methodology", "menu", "min", "multiple", "name", "needle", "next", "no", "no-cache", "no-data-message", "nodes", "note", "norm", "normalize",
     "options", "orientation", "page-size", "pages", "pause", "paused", "pausable", "persist", "placeholder", "playing", "point", "points", "prev", "presets", "prompt", "question", "recent", "required",
     "quote", "ramp", "refresh", "removable", "resolution", "reverse", "rings", "retry", "results", "rows", "scale", "selectable", "segments", "show-header", "sparkline", "threshold", "thresholds", "selected", "separator", "series", "shortcut", "side", "size", "skeleton", "sort", "sort-dir", "status", "step", "submit", "submitting", "timeout", "trigger", "virtual", "sticky", "cluster-count", "cluster-expanded", "time", "resizable",
-    "state", "steps", "style", "subtitle", "summary", "src", "source", "table", "tabs", "tag", "text", "ticks",     "title", "type", "unread-only", "unit", "updated", "cluster-items", "row-height",
+    "state", "steps", "style", "subtitle", "summary", "src", "source", "table", "tabs", "tag", "text", "ticks",     "title", "type", "unread-only", "unit", "updated", "row-height",
     "variant", "values", "viewport", "warning", "yes", "zoom", "zoomable",
     "caption", "current-time", "is-playing", "loop-label",     "no-data-color", "no-data-label", "property", "show-loop", "show-thumb", "show-thumb-caption", "speeds", "item-height", "pause-label", "play-label", "speed-label", "time-label", "shimmer",
     "search",
@@ -486,6 +486,54 @@
     if (raw === null) return false;
     const v = raw.trim().toLowerCase();
     return v !== "0" && v !== "false" && v !== "no" && v !== "off" && v !== "null" && v !== "undefined";
+  }
+
+  /**
+   * R24-91: Resolve a boolean value the way an author means it, for the
+   * property-setter path. `el.disabled = "false"` must turn the feature OFF
+   * (string negatives route through the same vocabulary as flagOn), while
+   * `el.disabled = true` turns it ON. The attribute path keeps HTML presence
+   * semantics (`disabled="false"` stays ON) — that's a deliberate judgment call
+   * (R24-83), not a bug.
+   */
+  export function flagOnValue(v) {
+    if (v === null || v === undefined || v === false) return false;
+    if (typeof v === "string") {
+      const s = v.trim().toLowerCase();
+      return s !== "0" && s !== "false" && s !== "no" && s !== "off" && s !== "null" && s !== "undefined";
+    }
+    return Boolean(v);
+  }
+
+  /**
+   * R24-93: Emit an overlay visibility event. `contour:open`/`contour:close`
+   * are the canonical pair; `contour:show`/`contour:hide` are deprecated
+   * aliases emitted alongside for one minor release with a console warning
+   * (per the repo's deprecation policy). `contour:toggle` is kept for
+   * non-visibility transitions (tree expansion, accordion, sidebar collapse)
+   * and is not aliased here.
+   *
+   * Consumers listening to `show`/`hide` will still receive their event during
+   * the deprecation window, but each emission logs a warning directing them to
+   * migrate to `open`/`close`. The aliases are removed in v2.0.
+   */
+  export function wcEmitOverlay(host, type, detail) {
+    if (!host || !host.dispatchEvent) return;
+    const isOpen = type === "contour:open";
+    const isClose = type === "contour:close";
+    if (!isOpen && !isClose) {
+      host.dispatchEvent(new CustomEvent(type, { detail, bubbles: true, composed: true }));
+      return;
+    }
+    // Canonical event first.
+    host.dispatchEvent(new CustomEvent(type, { detail, bubbles: true, composed: true }));
+    // Deprecated alias with a one-minor deprecation warning.
+    const alias = isOpen ? "contour:show" : "contour:hide";
+    console.warn(
+      `[Contour] ${alias} is deprecated, use ${type} instead. ` +
+      `Will be removed in v2.0. (host: ${host.tagName || host.constructor.name})`
+    );
+    host.dispatchEvent(new CustomEvent(alias, { detail, bubbles: true, composed: true }));
   }
 
   /**
@@ -669,7 +717,13 @@
           },
           set(v) {
             if (v === null || v === undefined || v === false) this.removeAttribute(attr);
-            else if (type === Boolean) { if (v) this.setAttribute(attr, ""); else this.removeAttribute(attr); }
+            else if (type === Boolean) {
+              // R24-91: route string negatives ("false", "0", "no", "off", …)
+              // through the flagOn vocabulary so el.disabled = "false" turns
+              // the feature OFF instead of setting disabled="" (ON).
+              if (!flagOnValue(v)) this.removeAttribute(attr);
+              else this.setAttribute(attr, "");
+            }
             else this.setAttribute(attr, serialize(v));
           },
           configurable: true,
@@ -699,7 +753,11 @@
           },
           set(v) {
             if (v === null || v === undefined || v === false) this.removeAttribute(attr);
-            else if (isBool) { if (v) this.setAttribute(attr, ""); else this.removeAttribute(attr); }
+            else if (isBool) {
+              // R24-91: route string negatives through the flagOn vocabulary.
+              if (!flagOnValue(v)) this.removeAttribute(attr);
+              else this.setAttribute(attr, "");
+            }
             else this.setAttribute(attr, serialize(v));
           },
           configurable: true,
@@ -3324,6 +3382,9 @@ export function modalContain(host, open) {
 /** Fallback state copy used when remote data is unavailable. */
 export const STATE_FALLBACK = {
   empty: "No data",
+  chart: "No data",
+  contour: "No field",
+  dropdown: "No options",
   loading: "Loading…",
   error: "Could not load.",
 };
@@ -4274,7 +4335,7 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
 
   // The dialog is the one wrapper with behaviour, because a close button that
   // does not close is a control the reader cannot use.
-  const DIALOG_MARKUP = "<dialog class=\"c-dialog\" part=\"dialog\"> <div class=\"c-dialog__head\" part=\"head\"> <slot name=\"title\"></slot> <button class=\"c-btn c-btn--icon c-btn--ghost\" part=\"close\" type=\"button\" aria-label=\"Close\"> <svg aria-hidden=\"true\"><use href=\"#i-x\" /></svg> </button> </div> <div class=\"c-dialog__body\" part=\"body\"><slot></slot></div> <div class=\"c-dialog__foot\" part=\"foot\"><slot name=\"foot\"></slot></div> </dialog>";
+  const DIALOG_MARKUP = "<dialog class=\"c-dialog\" part=\"dialog\"> <div class=\"c-dialog__head\" part=\"head\"> <slot name=\"title\"></slot> <button class=\"c-btn c-btn--icon c-btn--ghost\" part=\"close\" type=\"button\" aria-label=\"Close\"> <svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m18 6-12 12M6 6l12 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"/></svg> </button> </div> <div class=\"c-dialog__body\" part=\"body\"><slot></slot></div> <div class=\"c-dialog__foot\" part=\"foot\"><slot name=\"foot\"></slot></div> </dialog>";
   SHADOW_MARKUP["contour-shadow-dialog"] = DIALOG_MARKUP;
   recordParts("contour-shadow-dialog", DIALOG_MARKUP);
   class ContourShadowDialog extends ContourShadow {
@@ -4939,8 +5000,8 @@ class ContourTimeSlider extends ContourBase {
       else { time.textContent = String(track.value); track.removeAttribute("aria-valuetext"); }
       // R24-77: a <datalist> gives the range real tick marks (the platform
       // draws them under the track), replacing the missing scale. Ticks span
-      // min..max in five steps.
-      const ticks = this.ensure(".c-time-slider__ticks", () => { const el = document.createElement("datalist"); el.className = "c-time-slider__ticks"; return el; });
+      // min..max in five steps. The datalist is native and unstyled — no class.
+      const ticks = this.ensure("datalist", () => document.createElement("datalist"));
       if (!ticks.id) ticks.id = contourId("time-slider-ticks");
       ticks.innerHTML = "";
       const tMin = Number(track.min) || 0;
@@ -5112,8 +5173,8 @@ class ContourTimeSlider extends ContourBase {
   }
   define("contour-time-slider", ContourTimeSlider);
 class ContourHexbin extends ContourBase {
-    static get observed() { return ["label", "cells", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
-    static get properties() { return { label: { attribute: "label" }, cells: { attribute: "cells" }, src: { attribute: "src" } }; }
+    static get observed() { return ["label", "cells", "width", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
+    static get properties() { return { label: { attribute: "label" }, cells: { attribute: "cells" }, width: { attribute: "width" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-hexbin");
       // Cells are focusable marks; role=img makes them presentational.
@@ -5137,6 +5198,11 @@ class ContourHexbin extends ContourBase {
       const authoredCells = Array.from(this.querySelectorAll(":scope > .c-hexbin__cell"));
       const tip = this.ensure(".c-hexbin__tooltip", () => { const el = document.createElement("div"); el.className = "c-hexbin__tooltip"; el.setAttribute("role", "tooltip"); el.setAttribute("hidden", ""); return el; });
       tip.setAttribute("hidden", "");
+      // Container width: author-supplied `width` attribute wins, otherwise the
+      // component sizes itself to its grid (no hardcoded 16rem).
+      const width = this.getAttribute("width");
+      if (width) this.style.inlineSize = width;
+      else this.style.removeProperty("inline-size");
       if (authoredCells.length) {
         // R28-33 (CONS-08): authored cells keep the styles the author painted
         // (the value→color ramp). The old path removed them and rebuilt
@@ -5150,33 +5216,43 @@ class ContourHexbin extends ContourBase {
         if (effectiveCells) { try { parsed = JSON.parse(effectiveCells); } catch (e) { parsed = null; } }
         if (Array.isArray(parsed)) {
          try {
-           Array.from(this.querySelectorAll(".c-hexbin__cell")).forEach((n) => n.remove());
-           const cols = Math.ceil(Math.sqrt(parsed.length || 1));
-           this.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
-           this.style.inlineSize = "16rem";
-           // R28-33 (CONS-08): restore the value→color ramp. Normalise each
-           // value against the series min/max and mix primary into surface-2 —
-           // the same color-mix(in oklab, …) vocabulary the static specimen
-           // uses — so a hexbin encodes value, not a uniform surface.
-           const nums = parsed.map((c) => Number(typeof c === "object" && c !== null ? c.value : c)).filter((n) => Number.isFinite(n));
-           const min = nums.length ? Math.min(...nums) : 0;
-           const max = nums.length ? Math.max(...nums) : 0;
-           const span = max - min;
-           parsed.forEach((c, i) => {
-             const cell = document.createElement("div");
-             cell.className = "c-hexbin__cell";
-             cell.setAttribute("tabindex", i === 0 ? "0" : "-1");
-             const val = (typeof c === "object" && c !== null && c.value != null) ? c.value : c;
-             if (val != null && val !== "") { cell.textContent = val; cell.setAttribute("title", String(val)); }
-             const n = Number(val);
-             if (Number.isFinite(n)) {
-               const t = span > 0 ? (n - min) / span : 1;
-               const pct = Math.round(20 + t * 60);
-               cell.style.background = "color-mix(in oklab, var(--color-primary) " + pct + "%, var(--color-surface-2))";
-             }
-             this.appendChild(cell);
-           });
-         } catch (e) { warnBadJson(this, "attribute", e); }
+            Array.from(this.querySelectorAll(".c-hexbin__cell")).forEach((n) => n.remove());
+            const cols = Math.ceil(Math.sqrt(parsed.length || 1));
+            this.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
+            // R28-33 (CONS-08): restore the value→color ramp. Normalise each
+            // value against the series min/max and mix primary into surface-2 —
+            // the same color-mix(in oklab, …) vocabulary the static specimen
+            // uses — so a hexbin encodes value, not a uniform surface.
+            const nums = parsed.map((c) => Number(typeof c === "object" && c !== null ? c.value : c)).filter((n) => Number.isFinite(n));
+            const min = nums.length ? Math.min(...nums) : 0;
+            const max = nums.length ? Math.max(...nums) : 0;
+            const span = max - min;
+            parsed.forEach((c, i) => {
+              const cell = document.createElement("div");
+              cell.className = "c-hexbin__cell";
+              cell.setAttribute("tabindex", i === 0 ? "0" : "-1");
+              const val = (typeof c === "object" && c !== null && c.value != null) ? c.value : c;
+              if (val != null && val !== "") { cell.textContent = val; cell.setAttribute("title", String(val)); }
+              const n = Number(val);
+              if (Number.isFinite(n)) {
+                const t = span > 0 ? (n - min) / span : 1;
+                const pct = Math.round(20 + t * 60);
+                cell.style.background = "color-mix(in oklab, var(--color-primary) " + pct + "%, var(--color-surface-2))";
+              }
+              this.appendChild(cell);
+            });
+            // Legend: a value→color ramp so the hexbin encodes value, not just
+            // hue. Low = surface-2 tinted, high = primary tinted.
+            if (span > 0 && nums.length) {
+              const legend = this.ensure(".c-hexbin__legend", () => { const el = document.createElement("div"); el.className = "c-hexbin__legend"; return el; });
+              legend.textContent = "";
+              const lo = document.createElement("div"); lo.className = "c-hexbin__legend-swatch"; lo.style.background = "color-mix(in oklab, var(--color-primary) 20%, var(--color-surface-2))"; lo.setAttribute("title", String(min));
+              const hi = document.createElement("div"); hi.className = "c-hexbin__legend-swatch"; hi.style.background = "color-mix(in oklab, var(--color-primary) 80%, var(--color-surface-2))"; hi.setAttribute("title", String(max));
+              const loLab = document.createElement("span"); loLab.className = "c-hexbin__legend-label"; loLab.textContent = String(min);
+              const hiLab = document.createElement("span"); hiLab.className = "c-hexbin__legend-label"; hiLab.textContent = String(max);
+              legend.appendChild(lo); legend.appendChild(loLab); legend.appendChild(hi); legend.appendChild(hiLab);
+            }
+          } catch (e) { warnBadJson(this, "attribute", e); }
         } else {
           Array.from(this.querySelectorAll(".c-hexbin__cell")).forEach((n) => n.remove());
           renderEmpty(this, "hexbin");
@@ -5188,8 +5264,8 @@ class ContourHexbin extends ContourBase {
        this._wiredHexbin = true;
        wireMapItems(this, ".c-hexbin__cell", ".c-hexbin__tooltip");
      }
-  }
-define("contour-hexbin", ContourHexbin);
+   }
+   define("contour-hexbin", ContourHexbin);
 class ContourFlowMap extends ContourBase {
     static get observed() { return ["label", "nodes", "flows", "edges", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, nodes: { attribute: "nodes" }, flows: { attribute: "flows" }, edges: { attribute: "edges" }, src: { attribute: "src" } }; }
@@ -5889,3 +5965,12 @@ class ContourSplitMap extends ContourBase {
   }
   define("contour-split-map", ContourSplitMap);
 
+
+if (typeof window !== "undefined") {
+  window.ContourVersion = CONTOUR_VERSION;
+  if (!window.Contour) window.Contour = {
+    format: { value: formatValue, number: (value, format, locale) => formatValue(value, format, locale), time: (value, locale) => { try { return new Intl.DateTimeFormat(locale || undefined).format(new Date(value)); } catch (e) { return String(value); } }, locale: (locale) => locale || (typeof navigator !== "undefined" ? navigator.language : "en") },
+    markers: { shapes: MARKER_SHAPES, styles: markerStyles, assign: assignMarkers },
+  };
+  queueMicrotask(() => { try { window.dispatchEvent(new CustomEvent("contour:ready", { detail: { version: CONTOUR_VERSION, count: REGISTERED.length } })); } catch (e) {} });
+}

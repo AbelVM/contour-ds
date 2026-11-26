@@ -262,14 +262,16 @@
                     </details></div></div>
 
 
-          <div class="ds-spec">
-               <div class="ds-spec__head">
-                 <span class="ds-spec__name">c-carousel</span>
-                 <span class="ds-spec__token">.c-carousel</span>
-               </div>
-               <div class="ds-example" data-generated="wrap"><div class="ds-panel">
-                 <div class="c-carousel"><div class="c-carousel__track"><div class="c-carousel__slide">Slide 1</div></div></div>
-               </div><details class="ds-code" data-generated="code">
+<div class="ds-spec">
+                <div class="ds-spec__head">
+                  <span class="ds-spec__name">c-carousel</span>
+                  <span class="ds-spec__token">contour-carousel</span>
+                </div>
+                <div class="ds-example" data-generated="wrap"><contour-carousel items="[&quot;Slide 1&quot;,&quot;Slide 2&quot;,&quot;Slide 3&quot;]" data-snippet>
+  <div class="c-carousel__slide">Slide 1</div>
+  <div class="c-carousel__slide">Slide 2</div>
+  <div class="c-carousel__slide">Slide 3</div>
+</contour-carousel><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -281,16 +283,50 @@
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-74">&lt;div class="c-carousel"&gt;
-  &lt;div class="c-carousel__track"&gt;
-    &lt;div class="c-carousel__slide"&gt;Slide 1&lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-74">&lt;contour-carousel items="[&amp;quot;Slide 1&amp;quot;,&amp;quot;Slide 2&amp;quot;,&amp;quot;Slide 3&amp;quot;]"&gt;
+  &lt;div class="c-carousel__slide"&gt;Slide 1&lt;/div&gt;
+  &lt;div class="c-carousel__slide"&gt;Slide 2&lt;/div&gt;
+  &lt;div class="c-carousel__slide"&gt;Slide 3&lt;/div&gt;
+&lt;/contour-carousel&gt;</code></pre>
                       </div>
                     </details></div></div>
 
-
-          <div class="ds-spec">
+           <div class="ds-spec">
+                <div class="ds-spec__head">
+                  <span class="ds-spec__name">c-carousel (CSS)</span>
+                  <span class="ds-spec__token">.c-carousel</span>
+                </div>
+                <div class="ds-example" data-generated="wrap"><div class="c-carousel" data-snippet>
+                  <div class="c-carousel__track">
+                    <div class="c-carousel__slide">Slide 1</div>
+                    <div class="c-carousel__slide">Slide 2</div>
+                    <div class="c-carousel__slide">Slide 3</div>
+                  </div>
+                  <button class="c-btn c-btn--sm c-carousel__prev" aria-label="Previous">‹</button>
+                  <button class="c-btn c-btn--sm c-carousel__next" aria-label="Next">›</button>
+                </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-75" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-75">&lt;div class="c-carousel"&gt;
+  &lt;div class="c-carousel__track"&gt;
+    &lt;div class="c-carousel__slide"&gt;Slide 1&lt;/div&gt;
+    &lt;div class="c-carousel__slide"&gt;Slide 2&lt;/div&gt;
+    &lt;div class="c-carousel__slide"&gt;Slide 3&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button class="c-btn c-btn--sm c-carousel__prev" aria-label="Previous"&gt;‹&lt;/button&gt;
+  &lt;button class="c-btn c-btn--sm c-carousel__next" aria-label="Next"&gt;›&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div></div><div class="ds-spec">
                <div class="ds-spec__head">
                  <span class="ds-spec__name">c-responsive-content</span>
                  <span class="ds-spec__token">.c-responsive-content</span>
@@ -303,13 +339,13 @@
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-75" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-76" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-75">&lt;div class="c-responsive-content"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-76">&lt;div class="c-responsive-content"&gt;
   &lt;p&gt;Responsive content&lt;/p&gt;
 &lt;/div&gt;</code></pre>
                       </div>
@@ -337,13 +373,13 @@
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-76" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-77" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-76">&lt;contour-card title="Route" body="A short summary."&gt;&lt;/contour-card&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-77">&lt;contour-card title="Route" body="A short summary."&gt;&lt;/contour-card&gt;</code></pre>
                       </div>
                     </details></div>
 

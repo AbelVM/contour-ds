@@ -188,6 +188,9 @@ export function loadRemote(host, fields) {
       setStatus(host, "ready");
       return;
     }
+    if (host._remoteSrc === src && host._remoteStatus === "ready" && host._remoteData !== undefined) {
+      return;
+    }
   }
   // Already asked: a host still waiting, or one whose last ask settled in
   // error, must not re-ask on its own. The retry button (wireStates) and the
@@ -204,7 +207,7 @@ export function loadRemote(host, fields) {
 
   let entry = remoteInflight.get(src);
   if (!entry) {
-    entry = { hosts: new Set(), controller: new AbortController(), cacheKey };
+    entry = { hosts: new Set(), controller: new AbortController(), cacheKey, cacheKeys: new Set() };
     remoteInflight.set(src, entry);
     // All three arguments: `host` carries the timeout attribute and owns the
     // disposer, `src` is the URL to ask, `entry` holds the shared controller.
@@ -217,11 +220,12 @@ export function loadRemote(host, fields) {
         if (remoteInflight.get(src) === entry) remoteInflight.delete(src);
         // The entry is keyed by URL, but a host that named a cache-key must be
         // able to paint from cache on a re-mount: the fresh result is filed
-        // under both the URL and its named key, so the key is not a private
-        // lane that only ever misses.
+        // under both the URL and every joiner's named key, so no joiner
+        // cache-misses on a subsequent mount.
         cacheResult(src, data);
-        const namedKey = entry.cacheKey;
-        if (namedKey && namedKey !== src) cacheResult(namedKey, data);
+        for (const k of entry.cacheKeys) {
+          if (k && k !== src) cacheResult(k, data);
+        }
         for (const h of entry.hosts) {
           h._remoteData = data;
           h._remoteEntry = null;
@@ -249,6 +253,7 @@ export function loadRemote(host, fields) {
     });
   }
   entry.hosts.add(host);
+  if (!noCache && cacheKey) entry.cacheKeys.add(cacheKey);
   host._remoteEntry = entry;
   // Leaving the page is not failing the request; the host simply stops caring.
   // Registered once per mount, because `loadRemote` runs from `render()` and a

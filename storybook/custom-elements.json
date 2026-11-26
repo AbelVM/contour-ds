@@ -1144,11 +1144,18 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourAnalysisStackElement",
           "tagName": "contour-analysis-stack",
           "customElement": true,
           "description": "Contour component c-analysis-stack (complete-widget).",
           "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-analysis-stack."
+            },
             {
               "name": "title",
               "type": {
@@ -1158,6 +1165,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "heading",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "heading"
+            },
             {
               "kind": "field",
               "name": "title",
@@ -1749,13 +1764,6 @@
               "description": "Attribute for c-axis."
             },
             {
-              "name": "padding",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-axis."
-            },
-            {
               "name": "refresh",
               "type": {
                 "text": "string"
@@ -1893,14 +1901,6 @@
                 "text": "string | null"
               },
               "attribute": "orientation"
-            },
-            {
-              "kind": "field",
-              "name": "padding",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "padding"
             },
             {
               "kind": "field",
@@ -5689,6 +5689,13 @@
           "description": "Contour component c-command (complete-widget).",
           "attributes": [
             {
+              "name": "anchor",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-command."
+            },
+            {
               "name": "cache-key",
               "type": {
                 "text": "string"
@@ -5788,6 +5795,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "anchor",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "anchor"
+            },
             {
               "kind": "field",
               "name": "cacheKey",
@@ -9208,6 +9223,212 @@
         },
         {
           "kind": "class",
+          "name": "ContourDonutGlyphElement",
+          "tagName": "contour-donut-glyph",
+          "customElement": true,
+          "description": "Contour component c-donut-glyph (complete-widget).",
+          "attributes": [
+            {
+              "name": "bg-color",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-donut-glyph."
+            },
+            {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-donut-glyph."
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-donut-glyph."
+            },
+            {
+              "name": "empty",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-donut-glyph."
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-donut-glyph."
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-donut-glyph."
+            },
+            {
+              "name": "no-cache",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-donut-glyph."
+            },
+            {
+              "name": "retry",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-donut-glyph."
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-donut-glyph."
+            },
+            {
+              "name": "skeleton",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-donut-glyph."
+            },
+            {
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-donut-glyph."
+            },
+            {
+              "name": "stroke-width",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-donut-glyph."
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-donut-glyph."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "bgColor",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "bg-color"
+            },
+            {
+              "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
+              "name": "color",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "color"
+            },
+            {
+              "kind": "field",
+              "name": "empty",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "empty"
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "error"
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
+            },
+            {
+              "kind": "field",
+              "name": "retry",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "retry"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "size"
+            },
+            {
+              "kind": "field",
+              "name": "skeleton",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "skeleton"
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "src"
+            },
+            {
+              "kind": "field",
+              "name": "strokeWidth",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "stroke-width"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "value"
+            }
+          ]
+        },
+        {
+          "kind": "class",
           "name": "ContourElement",
           "tagName": "contour-dot",
           "customElement": true,
@@ -9526,6 +9747,13 @@
           "description": "Contour component c-dropdown (complete-widget).",
           "attributes": [
             {
+              "name": "empty",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-dropdown."
+            },
+            {
               "name": "items",
               "type": {
                 "text": "string"
@@ -9541,6 +9769,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "empty",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "empty"
+            },
             {
               "kind": "field",
               "name": "items",
@@ -12707,6 +12943,13 @@
                 "text": "string"
               },
               "description": "Attribute for c-hexbin."
+            },
+            {
+              "name": "width",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-hexbin."
             }
           ],
           "members": [
@@ -12813,6 +13056,14 @@
                 "text": "string | null"
               },
               "attribute": "timeout"
+            },
+            {
+              "kind": "field",
+              "name": "width",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "width"
             }
           ],
           "slots": [
@@ -15899,21 +16150,7 @@
               "description": "Attribute for c-map-popup."
             },
             {
-              "name": "collision",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-map-popup."
-            },
-            {
               "name": "content",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-map-popup."
-            },
-            {
-              "name": "position",
               "type": {
                 "text": "string"
               },
@@ -15962,27 +16199,11 @@
             },
             {
               "kind": "field",
-              "name": "collision",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "collision"
-            },
-            {
-              "kind": "field",
               "name": "content",
               "type": {
                 "text": "string | null"
               },
               "attribute": "content"
-            },
-            {
-              "kind": "field",
-              "name": "position",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "position"
             },
             {
               "kind": "field",
@@ -16063,13 +16284,27 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourMarkElement",
           "tagName": "contour-mark",
           "customElement": true,
           "description": "Contour component c-mark (complete-widget).",
           "attributes": [
             {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-mark."
+            },
+            {
               "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-mark."
+            },
+            {
+              "name": "src",
               "type": {
                 "text": "string"
               },
@@ -16079,11 +16314,27 @@
           "members": [
             {
               "kind": "field",
+              "name": "icon",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "icon"
+            },
+            {
+              "kind": "field",
               "name": "label",
               "type": {
                 "text": "string | null"
               },
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "src"
             }
           ],
           "slots": [
@@ -18812,6 +19063,242 @@
         },
         {
           "kind": "class",
+          "name": "ContourPurityRingElement",
+          "tagName": "contour-purity-ring",
+          "customElement": true,
+          "description": "Contour component c-purity-ring (complete-widget).",
+          "attributes": [
+            {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "concentration",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "empty",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "hue",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "no-cache",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "retry",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "skeleton",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "time-step",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "time-steps",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "uncertainty",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-purity-ring."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
+              "name": "color",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "color"
+            },
+            {
+              "kind": "field",
+              "name": "concentration",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "concentration"
+            },
+            {
+              "kind": "field",
+              "name": "empty",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "empty"
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "error"
+            },
+            {
+              "kind": "field",
+              "name": "hue",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "hue"
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
+            },
+            {
+              "kind": "field",
+              "name": "retry",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "retry"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "size"
+            },
+            {
+              "kind": "field",
+              "name": "skeleton",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "skeleton"
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "src"
+            },
+            {
+              "kind": "field",
+              "name": "timeStep",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "time-step"
+            },
+            {
+              "kind": "field",
+              "name": "timeSteps",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "time-steps"
+            },
+            {
+              "kind": "field",
+              "name": "uncertainty",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "uncertainty"
+            }
+          ]
+        },
+        {
+          "kind": "class",
           "name": "ContourQueryBuilderElement",
           "tagName": "contour-query-builder",
           "customElement": true,
@@ -19462,13 +19949,6 @@
                 "text": "string"
               },
               "description": "Attribute for c-range-scale."
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-range-scale."
             }
           ],
           "members": [
@@ -19487,14 +19967,6 @@
                 "text": "string | null"
               },
               "attribute": "ticks"
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "value"
             }
           ],
           "slots": [
@@ -23538,6 +24010,212 @@
         },
         {
           "kind": "class",
+          "name": "ContourSparklineGlyphElement",
+          "tagName": "contour-sparkline-glyph",
+          "customElement": true,
+          "description": "Contour component c-sparkline-glyph (complete-widget).",
+          "attributes": [
+            {
+              "name": "bg-color",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-sparkline-glyph."
+            },
+            {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-sparkline-glyph."
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-sparkline-glyph."
+            },
+            {
+              "name": "empty",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-sparkline-glyph."
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-sparkline-glyph."
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-sparkline-glyph."
+            },
+            {
+              "name": "no-cache",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-sparkline-glyph."
+            },
+            {
+              "name": "points",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-sparkline-glyph."
+            },
+            {
+              "name": "retry",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-sparkline-glyph."
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-sparkline-glyph."
+            },
+            {
+              "name": "skeleton",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-sparkline-glyph."
+            },
+            {
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-sparkline-glyph."
+            },
+            {
+              "name": "stroke-width",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-sparkline-glyph."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "bgColor",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "bg-color"
+            },
+            {
+              "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
+              "name": "color",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "color"
+            },
+            {
+              "kind": "field",
+              "name": "empty",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "empty"
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "error"
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "noCache",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "no-cache"
+            },
+            {
+              "kind": "field",
+              "name": "points",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "points"
+            },
+            {
+              "kind": "field",
+              "name": "retry",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "retry"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "size"
+            },
+            {
+              "kind": "field",
+              "name": "skeleton",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "skeleton"
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "src"
+            },
+            {
+              "kind": "field",
+              "name": "strokeWidth",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "stroke-width"
+            }
+          ]
+        },
+        {
+          "kind": "class",
           "name": "ContourSpatialFilterElement",
           "tagName": "contour-spatial-filter",
           "customElement": true,
@@ -23751,6 +24429,13 @@
           "description": "Contour component c-split-button (complete-widget).",
           "attributes": [
             {
+              "name": "empty",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-split-button."
+            },
+            {
               "name": "label",
               "type": {
                 "text": "string"
@@ -23766,6 +24451,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "empty",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "empty"
+            },
             {
               "kind": "field",
               "name": "label",
@@ -28524,6 +29217,13 @@
               "description": "Attribute for c-tree."
             },
             {
+              "name": "density",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-tree."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -28637,6 +29337,14 @@
                 "text": "string | null"
               },
               "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
+              "name": "density",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "density"
             },
             {
               "kind": "field",
@@ -29326,7 +30034,7 @@
           "kind": "custom-element-definition",
           "name": "contour-analysis-stack",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourAnalysisStackElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -29884,6 +30592,14 @@
         },
         {
           "kind": "custom-element-definition",
+          "name": "contour-donut-glyph",
+          "declaration": {
+            "name": "ContourDonutGlyphElement",
+            "module": "dist/contour-wc.esm.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
           "name": "contour-dot",
           "declaration": {
             "name": "ContourElement",
@@ -30334,7 +31050,7 @@
           "kind": "custom-element-definition",
           "name": "contour-mark",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourMarkElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -30519,6 +31235,14 @@
           "name": "contour-pullquote",
           "declaration": {
             "name": "ContourElement",
+            "module": "dist/contour-wc.esm.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "contour-purity-ring",
+          "declaration": {
+            "name": "ContourPurityRingElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -32199,6 +32923,14 @@
           "name": "contour-sparkline",
           "declaration": {
             "name": "ContourSparklineElement",
+            "module": "dist/contour-wc.esm.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "contour-sparkline-glyph",
+          "declaration": {
+            "name": "ContourSparklineGlyphElement",
             "module": "dist/contour-wc.esm.js"
           }
         },

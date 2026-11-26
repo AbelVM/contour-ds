@@ -92,6 +92,9 @@ const HOOK_LEDGER = new Set([
   // Pull-to-refresh offset (R20 T-25): written dynamically by contour-pull-to-refresh
   // during gesture and read by .c-pull-to-refresh__indicator.
   "--ptr-offset",
+  // Tree-grid depth (R24): contour-tree-grid writes each cell's nesting depth as
+  // a unitless count; read by .c-tree-grid__table td[role="gridcell"] to indent.
+  "--tree-depth",
 ]);
 
 const escapeRe = (s) => s.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&");

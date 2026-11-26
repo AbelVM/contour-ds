@@ -4,13 +4,13 @@
   "generatedBy": "tools/build.mjs, from tools/lib/inventory.mjs",
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
-    "blocks": 246,
-    "elements": 927,
-    "variants": 129,
-    "states": 370,
-    "tokens": 2720,
+    "blocks": 249,
+    "elements": 930,
+    "variants": 130,
+    "states": 374,
+    "tokens": 2730,
     "vars": 16,
-    "inputs": 26,
+    "inputs": 27,
     "tokensIndexed": 199
   },
   "blocks": [
@@ -452,7 +452,8 @@
       "variants": [],
       "states": [],
       "attributes": [
-        "title"
+        "title",
+        "heading"
       ],
       "booleanAttributes": [],
       "slots": [],
@@ -772,7 +773,7 @@
       "sheets": [
         "components-data-charts.css"
       ],
-      "rules": 9,
+      "rules": 14,
       "elements": [
         "c-axis__label",
         "c-axis__line",
@@ -790,7 +791,6 @@
         "ticks",
         "format",
         "locale",
-        "padding",
         "min",
         "max",
         "empty",
@@ -941,12 +941,13 @@
       "sheets": [
         "components-misc.css"
       ],
-      "rules": 11,
+      "rules": 13,
       "elements": [
         "c-banner__message"
       ],
       "variants": [
         "c-banner--danger",
+        "c-banner--error",
         "c-banner--info",
         "c-banner--success",
         "c-banner--warning"
@@ -1280,14 +1281,17 @@
       "sheets": [
         "components-data-charts.css"
       ],
-      "rules": 4,
+      "rules": 6,
       "elements": [
         "c-brush__handle",
         "c-brush__range",
         "c-brush__selection"
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        "::before",
+        ":focus-visible"
+      ],
       "attributes": [
         "start",
         "end",
@@ -1313,13 +1317,16 @@
       ],
       "tokens": [
         "--color-border",
+        "--color-focus-ring",
         "--color-primary",
         "--color-surface-2",
         "--color-text-muted",
         "--density",
+        "--focus-width",
         "--radius-sm",
         "--space-2xs",
-        "--type-xs"
+        "--type-xs",
+        "--z-raised"
       ],
       "vars": [],
       "inputs": [],
@@ -2756,7 +2763,8 @@
         "timeout",
         "skeleton",
         "cache-key",
-        "no-cache"
+        "no-cache",
+        "anchor"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -3064,6 +3072,7 @@
         "--color-text-subtle",
         "--density",
         "--font-mono",
+        "--radius-xs",
         "--weight-bold"
       ],
       "vars": [],
@@ -3222,6 +3231,7 @@
         "format",
         "locale",
         "precision",
+        "live",
         "empty",
         "loading",
         "error",
@@ -3538,9 +3548,8 @@
         "base.css",
         "components-misc.css"
       ],
-      "rules": 6,
+      "rules": 4,
       "elements": [
-        "c-data-grid__row",
         "c-data-grid__table",
         "c-data-grid__wrap"
       ],
@@ -3567,11 +3576,7 @@
       "slots": [],
       "parts": [],
       "tokens": [
-        "--color-border-subtle",
-        "--data-grid-max-height",
-        "--density",
-        "--space-2xs",
-        "--space-xs"
+        "--data-grid-max-height"
       ],
       "vars": [],
       "inputs": [],
@@ -3632,7 +3637,9 @@
       "attributes": [
         "value",
         "unit",
-        "label"
+        "label",
+        "format",
+        "locale"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -4402,6 +4409,42 @@
       }
     },
     {
+      "name": "c-donut-glyph",
+      "maturity": "complete-widget",
+      "sheets": [
+        "components-data-charts.css"
+      ],
+      "rules": 2,
+      "elements": [],
+      "variants": [],
+      "states": [],
+      "attributes": [
+        "size",
+        "value",
+        "color",
+        "stroke-width",
+        "bg-color",
+        "empty",
+        "loading",
+        "error",
+        "cache-key",
+        "no-cache",
+        "retry",
+        "skeleton",
+        "src"
+      ],
+      "booleanAttributes": [],
+      "slots": [],
+      "parts": [],
+      "tokens": [],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": []
+      }
+    },
+    {
       "name": "c-dot",
       "maturity": "complete-widget",
       "sheets": [
@@ -4704,7 +4747,8 @@
       "states": [],
       "attributes": [
         "label",
-        "items"
+        "items",
+        "empty"
       ],
       "booleanAttributes": [],
       "slots": [],
@@ -6079,12 +6123,15 @@
       "sheets": [
         "components-data-maps.css"
       ],
-      "rules": 8,
+      "rules": 11,
       "elements": [
         "c-hexbin__cell",
         "c-hexbin__empty",
         "c-hexbin__error",
         "c-hexbin__label",
+        "c-hexbin__legend",
+        "c-hexbin__legend-label",
+        "c-hexbin__legend-swatch",
         "c-hexbin__loading",
         "c-hexbin__tooltip"
       ],
@@ -6095,6 +6142,7 @@
       "attributes": [
         "label",
         "cells",
+        "width",
         "empty",
         "loading",
         "error",
@@ -7475,9 +7523,7 @@
         "cluster-count",
         "cluster-expanded",
         "cluster-items",
-        "anchor",
-        "position",
-        "collision"
+        "anchor"
       ],
       "booleanAttributes": [
         "cluster-expanded"
@@ -7587,6 +7633,8 @@
       "variants": [],
       "states": [],
       "attributes": [
+        "src",
+        "icon",
         "label"
       ],
       "booleanAttributes": [],
@@ -8924,6 +8972,44 @@
       }
     },
     {
+      "name": "c-purity-ring",
+      "maturity": "complete-widget",
+      "sheets": [
+        "components-data-charts.css"
+      ],
+      "rules": 2,
+      "elements": [],
+      "variants": [],
+      "states": [],
+      "attributes": [
+        "size",
+        "hue",
+        "concentration",
+        "color",
+        "uncertainty",
+        "time-step",
+        "time-steps",
+        "empty",
+        "loading",
+        "error",
+        "cache-key",
+        "no-cache",
+        "retry",
+        "skeleton",
+        "src"
+      ],
+      "booleanAttributes": [],
+      "slots": [],
+      "parts": [],
+      "tokens": [],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": []
+      }
+    },
+    {
       "name": "c-query-builder",
       "maturity": "complete-widget",
       "sheets": [
@@ -9175,7 +9261,6 @@
       ],
       "attributes": [
         "label",
-        "value",
         "ticks"
       ],
       "booleanAttributes": [],
@@ -9219,9 +9304,15 @@
       "attributes": [
         "value",
         "max",
-        "color"
+        "color",
+        "readonly",
+        "disabled",
+        "name"
       ],
-      "booleanAttributes": [],
+      "booleanAttributes": [
+        "disabled",
+        "readonly"
+      ],
       "slots": [],
       "parts": [],
       "tokens": [
@@ -10677,9 +10768,13 @@
       "variants": [],
       "states": [],
       "attributes": [
-        "count"
+        "count",
+        "size",
+        "shimmer"
       ],
-      "booleanAttributes": [],
+      "booleanAttributes": [
+        "shimmer"
+      ],
       "slots": [],
       "parts": [],
       "tokens": [
@@ -10827,6 +10922,42 @@
       }
     },
     {
+      "name": "c-sparkline-glyph",
+      "maturity": "complete-widget",
+      "sheets": [
+        "components-data-charts.css"
+      ],
+      "rules": 2,
+      "elements": [],
+      "variants": [],
+      "states": [],
+      "attributes": [
+        "size",
+        "points",
+        "color",
+        "stroke-width",
+        "bg-color",
+        "empty",
+        "loading",
+        "error",
+        "cache-key",
+        "no-cache",
+        "retry",
+        "skeleton",
+        "src"
+      ],
+      "booleanAttributes": [],
+      "slots": [],
+      "parts": [],
+      "tokens": [],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": []
+      }
+    },
+    {
       "name": "c-spatial-filter",
       "maturity": "complete-widget",
       "sheets": [
@@ -10855,17 +10986,12 @@
         "active",
         "bounds",
         "operator",
-        "empty",
         "loading",
         "error",
         "retry",
         "cache-key",
-        "lazy",
-        "no-cache",
-        "refresh",
         "skeleton",
-        "src",
-        "timeout"
+        "src"
       ],
       "booleanAttributes": [],
       "slots": [],
@@ -10947,7 +11073,8 @@
       "states": [],
       "attributes": [
         "label",
-        "menu"
+        "menu",
+        "empty"
       ],
       "booleanAttributes": [],
       "slots": [],
@@ -10979,10 +11106,7 @@
       ],
       "variants": [],
       "states": [],
-      "attributes": [
-        "left",
-        "right"
-      ],
+      "attributes": [],
       "booleanAttributes": [],
       "slots": [],
       "parts": [],
@@ -11036,7 +11160,7 @@
         "components-data-maps.css",
         "components-misc.css"
       ],
-      "rules": 16,
+      "rules": 17,
       "elements": [
         "c-split-view__divider",
         "c-split-view__divider--dragging",
@@ -11049,6 +11173,7 @@
         "c-split-view--vertical"
       ],
       "states": [
+        "::after",
         ":focus-visible",
         ":hover"
       ],
@@ -11062,13 +11187,16 @@
       "slots": [],
       "parts": [],
       "tokens": [
-        "--color-accent",
         "--color-border",
-        "--color-border-subtle",
+        "--color-control-edge",
         "--color-primary",
         "--color-surface-1",
+        "--color-text-muted",
         "--density",
+        "--dur-fast",
+        "--ease-standard",
         "--radius-md",
+        "--radius-pill",
         "--space-sm",
         "--z-tooltip"
       ],
@@ -12450,13 +12578,14 @@
         "components-misc.css",
         "utilities.css"
       ],
-      "rules": 16,
+      "rules": 17,
       "elements": [
         "c-time-series__bar",
         "c-time-series__line",
         "c-time-series__note",
         "c-time-series__plot",
-        "c-time-series__point"
+        "c-time-series__point",
+        "c-time-series__tooltip"
       ],
       "variants": [],
       "states": [
@@ -12502,14 +12631,21 @@
         "--chart-dash-6",
         "--chart-dash-7",
         "--chart-dash-8",
+        "--chart-tip-block-start",
+        "--chart-tip-inline-start",
+        "--chart-tooltip-bg",
+        "--chart-tooltip-fg",
         "--color-primary",
         "--color-surface-1",
         "--color-text-subtle",
         "--density",
+        "--font-mono",
         "--radius-xs",
         "--space-2xs",
         "--space-xs",
-        "--type-xs"
+        "--type-micro",
+        "--type-xs",
+        "--z-tooltip"
       ],
       "vars": [],
       "inputs": [],
@@ -13003,7 +13139,8 @@
         "persist",
         "selectable",
         "cache-key",
-        "no-cache"
+        "no-cache",
+        "density"
       ],
       "booleanAttributes": [],
       "slots": [
@@ -13037,7 +13174,7 @@
       "sheets": [
         "components-misc.css"
       ],
-      "rules": 5,
+      "rules": 6,
       "elements": [
         "c-tree-grid__label",
         "c-tree-grid__table",
@@ -13045,7 +13182,9 @@
         "c-tree-grid__wrap"
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        "[role=\"gridcell\"]"
+      ],
       "attributes": [
         "items",
         "expanded",
@@ -13061,7 +13200,9 @@
         "--type-sm"
       ],
       "vars": [],
-      "inputs": [],
+      "inputs": [
+        "--tree-depth"
+      ],
       "renderedIn": {
         "guide": true,
         "templates": []
@@ -13519,7 +13660,8 @@
       "c-heatmap",
       "c-hexbin",
       "c-isochrone",
-      "c-sparkline"
+      "c-sparkline",
+      "c-time-series"
     ],
     "--chart-tip-inline-start": [
       "c-chart",
@@ -13527,13 +13669,16 @@
       "c-heatmap",
       "c-hexbin",
       "c-isochrone",
-      "c-sparkline"
+      "c-sparkline",
+      "c-time-series"
     ],
     "--chart-tooltip-bg": [
-      "c-chart"
+      "c-chart",
+      "c-time-series"
     ],
     "--chart-tooltip-fg": [
-      "c-chart"
+      "c-chart",
+      "c-time-series"
     ],
     "--color-accent": [
       "c-activity",
@@ -13548,7 +13693,6 @@
       "c-progress",
       "c-saved-view",
       "c-spatial-filter",
-      "c-split-view",
       "c-streaming-chart"
     ],
     "--color-accent-hover": [
@@ -13713,7 +13857,6 @@
       "c-code-tabs",
       "c-command",
       "c-compare",
-      "c-data-grid",
       "c-disclosure",
       "c-drawer",
       "c-drop-zone",
@@ -13730,7 +13873,6 @@
       "c-scroll-area",
       "c-select",
       "c-sheet",
-      "c-split-view",
       "c-table",
       "c-textarea",
       "c-tree"
@@ -13770,6 +13912,7 @@
       "c-resize-handle",
       "c-scheme-toggle",
       "c-select",
+      "c-split-view",
       "c-switch",
       "c-table",
       "c-textarea"
@@ -13871,6 +14014,7 @@
     "--color-focus-ring": [
       "c-bivariate",
       "c-bivariate-legend",
+      "c-brush",
       "c-check",
       "c-command",
       "c-drag-handle",
@@ -14479,6 +14623,7 @@
       "c-sidebar",
       "c-sortable-list",
       "c-spatial-filter",
+      "c-split-view",
       "c-stat",
       "c-status-light",
       "c-stepper",
@@ -14761,7 +14906,6 @@
       "c-dash-shell",
       "c-dash-toolbar",
       "c-data-export",
-      "c-data-grid",
       "c-data-table",
       "c-date-picker",
       "c-date-range",
@@ -14982,6 +15126,7 @@
       "c-select",
       "c-sheet",
       "c-skip-link",
+      "c-split-view",
       "c-streaming-chart",
       "c-table",
       "c-tabs",
@@ -15071,6 +15216,7 @@
       "c-sheet",
       "c-side-sheet",
       "c-skip-link",
+      "c-split-view",
       "c-streaming-chart",
       "c-switch",
       "c-table",
@@ -15083,6 +15229,7 @@
       "c-version"
     ],
     "--focus-width": [
+      "c-brush",
       "c-check",
       "c-drag-handle",
       "c-filter-bar",
@@ -15194,6 +15341,7 @@
       "c-tag",
       "c-testimonial",
       "c-time-range",
+      "c-time-series",
       "c-time-slider",
       "c-timeline",
       "c-toc",
@@ -15375,6 +15523,7 @@
       "c-scale-bar",
       "c-search-trigger",
       "c-segmented",
+      "c-split-view",
       "c-switch",
       "c-threshold",
       "c-toolbar",
@@ -15452,6 +15601,7 @@
       "c-color-picker",
       "c-combobox",
       "c-command",
+      "c-compass",
       "c-dialog",
       "c-donut",
       "c-drag-handle",
@@ -15563,7 +15713,6 @@
       "c-container",
       "c-context-menu",
       "c-coordinate",
-      "c-data-grid",
       "c-date-picker",
       "c-date-range",
       "c-dialog",
@@ -15849,7 +15998,6 @@
       "c-container",
       "c-coordinate",
       "c-data-export",
-      "c-data-grid",
       "c-date-picker",
       "c-docs-shell",
       "c-donut",
@@ -16093,6 +16241,7 @@
       "c-tag",
       "c-testimonial",
       "c-time-range",
+      "c-time-series",
       "c-timeline",
       "c-toc",
       "c-version"
@@ -16383,6 +16532,7 @@
       "c-sheet"
     ],
     "--z-raised": [
+      "c-brush",
       "c-docs-shell",
       "c-map-panel",
       "c-map-slot",
@@ -16413,6 +16563,7 @@
       "c-sparkline",
       "c-split-button",
       "c-split-view",
+      "c-time-series",
       "c-tour"
     ]
   }

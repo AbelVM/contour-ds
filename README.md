@@ -6,7 +6,7 @@
 A token-driven design system for **spatial interfaces** — routing engines, pedestrian
 simulators, map tooling and geospatial dashboards.
 
-<!-- ds:components-line -->246 components, 310 design tokens<!-- /ds:components-line -->, dark and light themes, zero runtime dependencies, no build step.
+<!-- ds:components-line -->249 components, 310 design tokens<!-- /ds:components-line -->, dark and light themes, zero runtime dependencies, no build step.
 
 The [style guide](index.html) is the specification and the test suite.
 
@@ -361,9 +361,9 @@ The full token-to-vendor mapping lives in `dist/map-chrome-contract.json`.
 
 - **Zero runtime dependencies** — pure CSS + optional JS enhancement
 - **Dark/light themes** via `light-dark()` and `color-scheme`
-- **246 components** across 14 stylesheets (landing, docs, dashboard, data)
+- **249 components** across 14 stylesheets (landing, docs, dashboard, data)
 - **310 design tokens** — colours, typography, space, shape, motion, density
-- **Web components** — 240 custom elements (`<contour-*>`, `<contour-shadow-*>`) with attribute reactivity
+- **Web components** — 243 custom elements (`<contour-*>`, `<contour-shadow-*>`) with attribute reactivity
 - **DTCG 2025.10** token export (Format + Resolver documents)
 - **shadcn registry** — one item per surface bundle
 - **WCAG 2.2 AA** — contrast, focus, reflow, reduced motion, forced colours

@@ -363,6 +363,10 @@
           "description": "Contour component `c-analysis-stack` (complete-widget). Elements: c-analysis-stack__header, c-analysis-stack__title.",
           "attributes": [
             {
+              "name": "heading",
+              "description": "Attribute for c-analysis-stack."
+            },
+            {
               "name": "title",
               "description": "Attribute for c-analysis-stack."
             }
@@ -615,10 +619,6 @@
               "description": "Attribute for c-axis."
             },
             {
-              "name": "padding",
-              "description": "Attribute for c-axis."
-            },
-            {
               "name": "refresh",
               "description": "Attribute for c-axis."
             },
@@ -707,7 +707,7 @@
         },
         {
           "name": "contour-banner",
-          "description": "Contour component `c-banner` (complete-widget). Variants: c-banner--danger, c-banner--info, c-banner--success, c-banner--warning. Elements: c-banner__message.",
+          "description": "Contour component `c-banner` (complete-widget). Variants: c-banner--danger, c-banner--error, c-banner--info, c-banner--success, c-banner--warning. Elements: c-banner__message.",
           "attributes": [
             {
               "name": "message",
@@ -1862,6 +1862,10 @@
           "description": "Contour component `c-command` (complete-widget). Elements: c-command__empty, c-command__field, c-command__foot, c-command__group, c-command__group-title, c-command__input, c-command__item, c-command__item--active, c-command__item-body, c-command__item-hint, c-command__item-icon, c-command__item-shortcut, c-command__item-title, c-command__list, c-command__mark, c-command__status. Parts: command. Slots: (default).",
           "attributes": [
             {
+              "name": "anchor",
+              "description": "Attribute for c-command."
+            },
+            {
               "name": "cache-key",
               "description": "Attribute for c-command."
             },
@@ -2418,7 +2422,7 @@
         },
         {
           "name": "contour-data-grid",
-          "description": "Contour component `c-data-grid` (complete-widget). Elements: c-data-grid__row, c-data-grid__table, c-data-grid__wrap.",
+          "description": "Contour component `c-data-grid` (complete-widget). Elements: c-data-grid__table, c-data-grid__wrap.",
           "attributes": [
             {
               "name": "columns",
@@ -3049,6 +3053,71 @@
           }
         },
         {
+          "name": "contour-donut-glyph",
+          "description": "Contour component `c-donut-glyph` (complete-widget).",
+          "attributes": [
+            {
+              "name": "bg-color",
+              "description": "Attribute for c-donut-glyph."
+            },
+            {
+              "name": "cache-key",
+              "description": "Attribute for c-donut-glyph."
+            },
+            {
+              "name": "color",
+              "description": "Attribute for c-donut-glyph."
+            },
+            {
+              "name": "empty",
+              "description": "Attribute for c-donut-glyph."
+            },
+            {
+              "name": "error",
+              "description": "Attribute for c-donut-glyph."
+            },
+            {
+              "name": "loading",
+              "description": "Attribute for c-donut-glyph."
+            },
+            {
+              "name": "no-cache",
+              "description": "Attribute for c-donut-glyph."
+            },
+            {
+              "name": "retry",
+              "description": "Attribute for c-donut-glyph."
+            },
+            {
+              "name": "size",
+              "description": "Attribute for c-donut-glyph."
+            },
+            {
+              "name": "skeleton",
+              "description": "Attribute for c-donut-glyph."
+            },
+            {
+              "name": "src",
+              "description": "Attribute for c-donut-glyph."
+            },
+            {
+              "name": "stroke-width",
+              "description": "Attribute for c-donut-glyph."
+            },
+            {
+              "name": "value",
+              "description": "Attribute for c-donut-glyph."
+            }
+          ],
+          "js": {
+            "properties": [],
+            "events": []
+          },
+          "source": {
+            "module": "contour-ds"
+          }
+        },
+        {
           "name": "contour-dot",
           "description": "Contour component `c-dot` (complete-widget). Variants: c-dot--accent, c-dot--danger, c-dot--live, c-dot--primary, c-dot--success, c-dot--warning. Parts: dot. Slots: (default).",
           "attributes": [
@@ -3178,6 +3247,10 @@
           "name": "contour-dropdown",
           "description": "Contour component `c-dropdown` (complete-widget). Elements: c-dropdown__menu.",
           "attributes": [
+            {
+              "name": "empty",
+              "description": "Attribute for c-dropdown."
+            },
             {
               "name": "items",
               "description": "Attribute for c-dropdown."
@@ -4172,7 +4245,7 @@
         },
         {
           "name": "contour-hexbin",
-          "description": "Contour component `c-hexbin` (complete-widget). Elements: c-hexbin__cell, c-hexbin__empty, c-hexbin__error, c-hexbin__label, c-hexbin__loading, c-hexbin__tooltip. Parts: hexbin. Slots: (default).",
+          "description": "Contour component `c-hexbin` (complete-widget). Elements: c-hexbin__cell, c-hexbin__empty, c-hexbin__error, c-hexbin__label, c-hexbin__legend, c-hexbin__legend-label, c-hexbin__legend-swatch, c-hexbin__loading, c-hexbin__tooltip. Parts: hexbin. Slots: (default).",
           "attributes": [
             {
               "name": "cache-key",
@@ -4224,6 +4297,10 @@
             },
             {
               "name": "timeout",
+              "description": "Attribute for c-hexbin."
+            },
+            {
+              "name": "width",
               "description": "Attribute for c-hexbin."
             }
           ],
@@ -5229,15 +5306,7 @@
               "description": "Attribute for c-map-popup."
             },
             {
-              "name": "collision",
-              "description": "Attribute for c-map-popup."
-            },
-            {
               "name": "content",
-              "description": "Attribute for c-map-popup."
-            },
-            {
-              "name": "position",
               "description": "Attribute for c-map-popup."
             },
             {
@@ -5283,7 +5352,15 @@
           "description": "Contour component `c-mark` (complete-widget). Parts: mark. Slots: (default).",
           "attributes": [
             {
+              "name": "icon",
+              "description": "Attribute for c-mark."
+            },
+            {
               "name": "label",
+              "description": "Attribute for c-mark."
+            },
+            {
+              "name": "src",
               "description": "Attribute for c-mark."
             }
           ],
@@ -6201,6 +6278,79 @@
           }
         },
         {
+          "name": "contour-purity-ring",
+          "description": "Contour component `c-purity-ring` (complete-widget).",
+          "attributes": [
+            {
+              "name": "cache-key",
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "color",
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "concentration",
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "empty",
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "error",
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "hue",
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "loading",
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "no-cache",
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "retry",
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "size",
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "skeleton",
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "src",
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "time-step",
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "time-steps",
+              "description": "Attribute for c-purity-ring."
+            },
+            {
+              "name": "uncertainty",
+              "description": "Attribute for c-purity-ring."
+            }
+          ],
+          "js": {
+            "properties": [],
+            "events": []
+          },
+          "source": {
+            "module": "contour-ds"
+          }
+        },
+        {
           "name": "contour-query-builder",
           "description": "Contour component `c-query-builder` (complete-widget). Elements: c-query-builder__add, c-query-builder__add-group, c-query-builder__connector, c-query-builder__connector__op, c-query-builder__field, c-query-builder__group, c-query-builder__group-head, c-query-builder__group-label, c-query-builder__group-remove, c-query-builder__list, c-query-builder__move, c-query-builder__op, c-query-builder__remove, c-query-builder__row, c-query-builder__value.",
           "attributes": [
@@ -6410,10 +6560,6 @@
             },
             {
               "name": "ticks",
-              "description": "Attribute for c-range-scale."
-            },
-            {
-              "name": "value",
               "description": "Attribute for c-range-scale."
             }
           ],
@@ -9502,6 +9648,71 @@
           }
         },
         {
+          "name": "contour-sparkline-glyph",
+          "description": "Contour component `c-sparkline-glyph` (complete-widget).",
+          "attributes": [
+            {
+              "name": "bg-color",
+              "description": "Attribute for c-sparkline-glyph."
+            },
+            {
+              "name": "cache-key",
+              "description": "Attribute for c-sparkline-glyph."
+            },
+            {
+              "name": "color",
+              "description": "Attribute for c-sparkline-glyph."
+            },
+            {
+              "name": "empty",
+              "description": "Attribute for c-sparkline-glyph."
+            },
+            {
+              "name": "error",
+              "description": "Attribute for c-sparkline-glyph."
+            },
+            {
+              "name": "loading",
+              "description": "Attribute for c-sparkline-glyph."
+            },
+            {
+              "name": "no-cache",
+              "description": "Attribute for c-sparkline-glyph."
+            },
+            {
+              "name": "points",
+              "description": "Attribute for c-sparkline-glyph."
+            },
+            {
+              "name": "retry",
+              "description": "Attribute for c-sparkline-glyph."
+            },
+            {
+              "name": "size",
+              "description": "Attribute for c-sparkline-glyph."
+            },
+            {
+              "name": "skeleton",
+              "description": "Attribute for c-sparkline-glyph."
+            },
+            {
+              "name": "src",
+              "description": "Attribute for c-sparkline-glyph."
+            },
+            {
+              "name": "stroke-width",
+              "description": "Attribute for c-sparkline-glyph."
+            }
+          ],
+          "js": {
+            "properties": [],
+            "events": []
+          },
+          "source": {
+            "module": "contour-ds"
+          }
+        },
+        {
           "name": "contour-spatial-filter",
           "description": "Contour component `c-spatial-filter` (complete-widget). Variants: c-spatial-filter--active. Elements: c-spatial-filter__clear-all, c-spatial-filter__modes, c-spatial-filter__operator, c-spatial-filter__operator-select, c-spatial-filter__readout.",
           "attributes": [
@@ -9579,6 +9790,10 @@
           "name": "contour-split-button",
           "description": "Contour component `c-split-button` (complete-widget). Elements: c-split-button__main, c-split-button__menu, c-split-button__toggle.",
           "attributes": [
+            {
+              "name": "empty",
+              "description": "Attribute for c-split-button."
+            },
             {
               "name": "label",
               "description": "Attribute for c-split-button."
@@ -10700,7 +10915,7 @@
         },
         {
           "name": "contour-time-series",
-          "description": "Contour component `c-time-series` (complete-widget). Elements: c-time-series__bar, c-time-series__line, c-time-series__note, c-time-series__plot, c-time-series__point.",
+          "description": "Contour component `c-time-series` (complete-widget). Elements: c-time-series__bar, c-time-series__line, c-time-series__note, c-time-series__plot, c-time-series__point, c-time-series__tooltip.",
           "attributes": [
             {
               "name": "brownout",
@@ -11124,6 +11339,10 @@
           "attributes": [
             {
               "name": "cache-key",
+              "description": "Attribute for c-tree."
+            },
+            {
+              "name": "density",
               "description": "Attribute for c-tree."
             },
             {

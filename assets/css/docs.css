@@ -627,12 +627,6 @@
     color: var(--color-text-strong);
   }
 
-  /* A panel title that carries the section's accent — the one case that used to
-     be an inline colour on an h4 inside a specimen. */
-  .ds-panel__title--accent {
-    color: var(--color-primary-text);
-  }
-
   .ds-spec__token {
     font-family: var(--font-mono);
     font-size: var(--type-micro);
@@ -1494,30 +1488,6 @@
 /* section/group specimen panel separation; --panel-gap overrides for xs/sm/lg/2xl */
 .ds-panel--spaced {
   margin-block-start: var(--panel-gap, var(--space-cluster));
-}
-
-/* 1 specimen(s) */
-.ds-panel--note {
-  margin-block-start: var(--space-cluster);
-  padding: var(--space-sm) var(--space-md);
-  border-inline-start: 3px solid var(--color-primary);
-  background: var(--color-primary-soft);
-  border-radius: var(--radius-md);
-}
-
-/* 1 specimen(s) */
-.ds-panel--note > h4 {
-  margin: 0 0 var(--space-xs);
-}
-
-/* 1 specimen(s) */
-.ds-panel--note > p {
-  margin: 0;
-}
-
-/* 1 specimen(s) */
-.ds-panel--note > p + p {
-  margin-block-start: var(--space-xs);
 }
 
 /* guide prose under a panel heading (never copied: p.muted is stripped by snippets.mjs) */

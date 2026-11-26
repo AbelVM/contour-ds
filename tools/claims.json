@@ -158,14 +158,14 @@
     {
       "id": "R24-a",
       "doc": "README.md",
-      "sentence": "**Web components** — 240 custom elements (`<contour-*>`",
+      "sentence": "**Web components** — 243 custom elements (`<contour-*>`",
       "owner": "node tools/stamp.mjs",
       "threshold": "the element count is inv.components.elements, counted from customElements.define calls; stamp rewrites this substring on every run"
     },
     {
       "id": "R24-b",
       "doc": "index.html",
-      "sentence": "themes, 246 components, 310 design tokens",
+      "sentence": "themes, 249 components, 310 design tokens",
       "owner": "node tools/stamp.mjs",
       "threshold": "the counts are inv.components.count and inv.tokens.unique; stamp rewrites this substring on every run"
     }

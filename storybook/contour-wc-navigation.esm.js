@@ -171,7 +171,7 @@
      "contour:error": { payload: ["src", "message", "name", "status"], composed: true },
      "contour:export": { payload: ["format"], composed: true },
      "contour:refresh": { payload: [], composed: true },
-    "contour:hide": { payload: [], composed: true },
+    "contour:hide": { payload: [], composed: true, deprecated: "use contour:close instead" },
     "contour:hover": { payload: ["row"], composed: true },
     "contour:input": { payload: ["name", "value", "checked"], composed: true },
     "contour:invalid": { payload: ["field", "input", "message"], composed: true, cancelable: true },
@@ -217,7 +217,7 @@
     "contour:showcase-activate": { payload: ["title"], composed: true },
     "contour:step-activate": { payload: ["index", "title"], composed: true },
     "contour:step-change": { payload: ["direction", "index", "title"], composed: true },
-    "contour:show": { payload: [], composed: true },
+    "contour:show": { payload: [], composed: true, deprecated: "use contour:open instead" },
     "contour:sort": { payload: ["column", "direction"], composed: true },
     "contour:submit": { payload: ["submitting"], composed: true },
     "contour:stream-state": { payload: ["running"], composed: true },
@@ -447,7 +447,7 @@
     "label", "labels", "latitude", "lazy", "lede", "legend", "left-label", "right-label", "line", "limit", "link", "links", "live", "loading", "locale", "loop", "max", "media", "message", "method", "methodology", "menu", "min", "multiple", "name", "needle", "next", "no", "no-cache", "no-data-message", "nodes", "note", "norm", "normalize",
     "options", "orientation", "page-size", "pages", "pause", "paused", "pausable", "persist", "placeholder", "playing", "point", "points", "prev", "presets", "prompt", "question", "recent", "required",
     "quote", "ramp", "refresh", "removable", "resolution", "reverse", "rings", "retry", "results", "rows", "scale", "selectable", "segments", "show-header", "sparkline", "threshold", "thresholds", "selected", "separator", "series", "shortcut", "side", "size", "skeleton", "sort", "sort-dir", "status", "step", "submit", "submitting", "timeout", "trigger", "virtual", "sticky", "cluster-count", "cluster-expanded", "time", "resizable",
-    "state", "steps", "style", "subtitle", "summary", "src", "source", "table", "tabs", "tag", "text", "ticks",     "title", "type", "unread-only", "unit", "updated", "cluster-items", "row-height",
+    "state", "steps", "style", "subtitle", "summary", "src", "source", "table", "tabs", "tag", "text", "ticks",     "title", "type", "unread-only", "unit", "updated", "row-height",
     "variant", "values", "viewport", "warning", "yes", "zoom", "zoomable",
     "caption", "current-time", "is-playing", "loop-label",     "no-data-color", "no-data-label", "property", "show-loop", "show-thumb", "show-thumb-caption", "speeds", "item-height", "pause-label", "play-label", "speed-label", "time-label", "shimmer",
     "search",
@@ -486,6 +486,54 @@
     if (raw === null) return false;
     const v = raw.trim().toLowerCase();
     return v !== "0" && v !== "false" && v !== "no" && v !== "off" && v !== "null" && v !== "undefined";
+  }
+
+  /**
+   * R24-91: Resolve a boolean value the way an author means it, for the
+   * property-setter path. `el.disabled = "false"` must turn the feature OFF
+   * (string negatives route through the same vocabulary as flagOn), while
+   * `el.disabled = true` turns it ON. The attribute path keeps HTML presence
+   * semantics (`disabled="false"` stays ON) — that's a deliberate judgment call
+   * (R24-83), not a bug.
+   */
+  export function flagOnValue(v) {
+    if (v === null || v === undefined || v === false) return false;
+    if (typeof v === "string") {
+      const s = v.trim().toLowerCase();
+      return s !== "0" && s !== "false" && s !== "no" && s !== "off" && s !== "null" && s !== "undefined";
+    }
+    return Boolean(v);
+  }
+
+  /**
+   * R24-93: Emit an overlay visibility event. `contour:open`/`contour:close`
+   * are the canonical pair; `contour:show`/`contour:hide` are deprecated
+   * aliases emitted alongside for one minor release with a console warning
+   * (per the repo's deprecation policy). `contour:toggle` is kept for
+   * non-visibility transitions (tree expansion, accordion, sidebar collapse)
+   * and is not aliased here.
+   *
+   * Consumers listening to `show`/`hide` will still receive their event during
+   * the deprecation window, but each emission logs a warning directing them to
+   * migrate to `open`/`close`. The aliases are removed in v2.0.
+   */
+  export function wcEmitOverlay(host, type, detail) {
+    if (!host || !host.dispatchEvent) return;
+    const isOpen = type === "contour:open";
+    const isClose = type === "contour:close";
+    if (!isOpen && !isClose) {
+      host.dispatchEvent(new CustomEvent(type, { detail, bubbles: true, composed: true }));
+      return;
+    }
+    // Canonical event first.
+    host.dispatchEvent(new CustomEvent(type, { detail, bubbles: true, composed: true }));
+    // Deprecated alias with a one-minor deprecation warning.
+    const alias = isOpen ? "contour:show" : "contour:hide";
+    console.warn(
+      `[Contour] ${alias} is deprecated, use ${type} instead. ` +
+      `Will be removed in v2.0. (host: ${host.tagName || host.constructor.name})`
+    );
+    host.dispatchEvent(new CustomEvent(alias, { detail, bubbles: true, composed: true }));
   }
 
   /**
@@ -669,7 +717,13 @@
           },
           set(v) {
             if (v === null || v === undefined || v === false) this.removeAttribute(attr);
-            else if (type === Boolean) { if (v) this.setAttribute(attr, ""); else this.removeAttribute(attr); }
+            else if (type === Boolean) {
+              // R24-91: route string negatives ("false", "0", "no", "off", …)
+              // through the flagOn vocabulary so el.disabled = "false" turns
+              // the feature OFF instead of setting disabled="" (ON).
+              if (!flagOnValue(v)) this.removeAttribute(attr);
+              else this.setAttribute(attr, "");
+            }
             else this.setAttribute(attr, serialize(v));
           },
           configurable: true,
@@ -699,7 +753,11 @@
           },
           set(v) {
             if (v === null || v === undefined || v === false) this.removeAttribute(attr);
-            else if (isBool) { if (v) this.setAttribute(attr, ""); else this.removeAttribute(attr); }
+            else if (isBool) {
+              // R24-91: route string negatives through the flagOn vocabulary.
+              if (!flagOnValue(v)) this.removeAttribute(attr);
+              else this.setAttribute(attr, "");
+            }
             else this.setAttribute(attr, serialize(v));
           },
           configurable: true,
@@ -3324,6 +3382,9 @@ export function modalContain(host, open) {
 /** Fallback state copy used when remote data is unavailable. */
 export const STATE_FALLBACK = {
   empty: "No data",
+  chart: "No data",
+  contour: "No field",
+  dropdown: "No options",
   loading: "Loading…",
   error: "Could not load.",
 };
@@ -4274,7 +4335,7 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
 
   // The dialog is the one wrapper with behaviour, because a close button that
   // does not close is a control the reader cannot use.
-  const DIALOG_MARKUP = "<dialog class=\"c-dialog\" part=\"dialog\"> <div class=\"c-dialog__head\" part=\"head\"> <slot name=\"title\"></slot> <button class=\"c-btn c-btn--icon c-btn--ghost\" part=\"close\" type=\"button\" aria-label=\"Close\"> <svg aria-hidden=\"true\"><use href=\"#i-x\" /></svg> </button> </div> <div class=\"c-dialog__body\" part=\"body\"><slot></slot></div> <div class=\"c-dialog__foot\" part=\"foot\"><slot name=\"foot\"></slot></div> </dialog>";
+  const DIALOG_MARKUP = "<dialog class=\"c-dialog\" part=\"dialog\"> <div class=\"c-dialog__head\" part=\"head\"> <slot name=\"title\"></slot> <button class=\"c-btn c-btn--icon c-btn--ghost\" part=\"close\" type=\"button\" aria-label=\"Close\"> <svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m18 6-12 12M6 6l12 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"/></svg> </button> </div> <div class=\"c-dialog__body\" part=\"body\"><slot></slot></div> <div class=\"c-dialog__foot\" part=\"foot\"><slot name=\"foot\"></slot></div> </dialog>";
   SHADOW_MARKUP["contour-shadow-dialog"] = DIALOG_MARKUP;
   recordParts("contour-shadow-dialog", DIALOG_MARKUP);
   class ContourShadowDialog extends ContourShadow {
@@ -4877,7 +4938,7 @@ class ContourHeader extends ContourBase {
   define("contour-header", ContourHeader);
 class ContourTree extends ContourBase {
     static get updateMode() { return "keyed"; }
-    static get observed() { return ["items", "virtual", "item-height", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "persist", "selectable", "cache-key", "no-cache"]; }
+    static get observed() { return ["items", "virtual", "item-height", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "persist", "selectable", "cache-key", "no-cache", "density"]; }
     static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" }, "item-height": { attribute: "item-height" } }; }
     _itemHeight() {
       const h = Number(this.getAttribute("item-height"));
@@ -5844,7 +5905,7 @@ class ContourFilterBar extends ContourBase {
   }
   define("contour-filter-bar", ContourFilterBar);
   class ContourCommand extends ContourBase {
-    static get observed() { return ["placeholder", "items", "recent", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
+    static get observed() { return ["placeholder", "items", "recent", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache", "anchor"]; }
     static get properties() { return { placeholder: { attribute: "placeholder" }, items: { attribute: "items" }, recent: { attribute: "recent" }, empty: { attribute: "empty" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-command");
@@ -5870,6 +5931,9 @@ class ContourFilterBar extends ContourBase {
        const list = this.querySelector(".c-command__list");
        if (list && !list.id) list.id = contourId("c-command-list");
        if (list && list.id) input.setAttribute("aria-controls", list.id);
+       // R24-38: anchor wiring — position-anchor on the host, anchor-name on the
+       // trigger element, like map-popup / ContourPopover.
+       this._applyCommandAnchor();
        const items = remoteData(this, "items");
        const list2 = this.querySelector(".c-command__list");
        const authored = list2 ? Array.from(list2.children).filter((n) => n.classList && n.classList.contains("c-command__item") || n.classList && n.classList.contains("c-command__group")) : [];
@@ -6001,9 +6065,84 @@ class ContourFilterBar extends ContourBase {
         renderEmpty(this, "command");
       }
     }
+    // R24-38: anchor wiring — position-anchor on the host, anchor-name on the
+    // trigger element, like map-popup / ContourPopover.
+    _applyCommandAnchor() {
+      const anchorSel = this.getAttribute("anchor");
+      const anchorEl = anchorSel ? (anchorSel.startsWith("#") ? document.getElementById(anchorSel.slice(1)) : document.querySelector(anchorSel)) : null;
+      if (this._commandAnchorEl && this._commandAnchorEl !== anchorEl) {
+        this._commandAnchorEl.style.removeProperty("anchor-name");
+        this._commandAnchorEl.removeAttribute("aria-controls");
+        this._commandAnchorEl.removeAttribute("aria-expanded");
+      }
+      this._commandAnchorEl = anchorEl || null;
+      if (anchorEl) {
+        const anchorName = "--command-" + this.id;
+        anchorEl.style.setProperty("anchor-name", anchorName);
+        this.style.setProperty("position-anchor", anchorName);
+        anchorEl.setAttribute("aria-controls", this.id);
+        if (!this._commandAnchorDispose) {
+          this._commandAnchorDispose = true;
+          onDispose(this, () => {
+            if (this._commandAnchorEl) { this._commandAnchorEl.style.removeProperty("anchor-name"); this._commandAnchorEl.removeAttribute("aria-controls"); this._commandAnchorEl.removeAttribute("aria-expanded"); }
+            this._commandAnchorDispose = false;
+          });
+        }
+      } else {
+        this.style.removeProperty("position-anchor");
+      }
+    }
+    // R24-38: show/hide/toggle with aria-expanded sync, mirroring
+    // ContourCommandPalette (ui.mjs) and ContourPopover.
+    show() {
+      if (this.matches(":popover-open")) { if (!this.hasAttribute("open")) this.setAttribute("open", ""); return; }
+      if (typeof this.showPopover === "function") { try { this.showPopover(); } catch (e) {} }
+      this.classList.add("is-open");
+      const inp = this.querySelector(".c-command__field");
+      if (inp) inp.setAttribute("aria-expanded", "true");
+      if (!this.hasAttribute("open")) this.setAttribute("open", "");
+      this._setCommandTriggerExpanded(true);
+    }
+    hide() {
+      const isOpen = this.matches(":popover-open");
+      if (!isOpen) { if (this.hasAttribute("open")) this.removeAttribute("open"); return; }
+      if (typeof this.hidePopover === "function") { try { this.hidePopover(); } catch (e) {} }
+      this.classList.remove("is-open");
+      const inp = this.querySelector(".c-command__field");
+      if (inp) inp.setAttribute("aria-expanded", "false");
+      if (this.hasAttribute("open")) this.removeAttribute("open");
+      this._setCommandTriggerExpanded(false);
+    }
+    toggle() { if (this.matches(":popover-open")) this.hide(); else this.show(); }
+    _setCommandTriggerExpanded(open) {
+      const trg = this._commandAnchorEl;
+      if (!trg) return;
+      trg.setAttribute("aria-controls", this.id);
+      trg.setAttribute("aria-expanded", String(!!open));
+    }
     enhance() {
       if (this._wiredCommand) return;
       this._wiredCommand = true;
+      // R24-38 / R24-93: popover open/close events — emit contour:open/contour:close
+      // (canonical) with contour:show/contour:hide as deprecated aliases, and sync
+      // aria-expanded on the trigger, like ContourPopover.
+      this.addEventListener("beforetoggle", (e) => {
+        if (e.newState === "open") {
+          this.classList.add("is-open");
+          wcEmitOverlay(this, "contour:open", {});
+          const inp = this.querySelector(".c-command__field");
+          if (inp) { inp.setAttribute("aria-expanded", "true"); try { inp.focus(); } catch (e) {} }
+          this._setCommandTriggerExpanded(true);
+        } else {
+          this.classList.remove("is-open");
+          wcEmitOverlay(this, "contour:close", {});
+          this._setCommandTriggerExpanded(false);
+        }
+      });
+      // Re-apply anchor on open (like map-popup).
+      this.addEventListener("toggle", (e) => {
+        if (e.newState === "open") { requestAnimationFrame(() => { this._applyCommandAnchor(); }); }
+      });
       const input = () => this.querySelector(".c-command__field");
       const items = () => Array.from(this.querySelectorAll(".c-command__item"));
       let cursor = -1;
@@ -6038,9 +6177,9 @@ class ContourFilterBar extends ContourBase {
              const idx = items().indexOf(item);
              this.dispatchEvent(new CustomEvent("contour:select", { detail: { index: idx, label: item.textContent.trim() }, bubbles: true, composed: true }));
            }
-         } else if (e.key === "Escape") {
-          if (typeof this.hidePopover === "function") this.hidePopover();
-        }
+          } else if (e.key === "Escape") {
+           this.hide();
+         }
       });
       this.addEventListener("click", (e) => {
         const item = e.target && e.target.closest ? e.target.closest(".c-command__item") : null;
@@ -6479,7 +6618,7 @@ class ContourSpatialFilter extends ContourBase {
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Spatial filter");
       wireStates(this);
       // R24-43: no remote src — the spatial filter is a pure UI component, so
-      // the vacuous loadRemote(this, []) is gone and these attrs are no longer
+      // the vacuous loader call is gone and the loader-only attrs are no longer
       // observed (see above).
       if (renderStates(this, "spatial-filter")) return;
       const modesAttr = this.getAttribute("modes");
@@ -6489,7 +6628,13 @@ class ContourSpatialFilter extends ContourBase {
       let bar = this.querySelector(".c-spatial-filter__modes");
       if (!bar) { bar = document.createElement("div"); bar.className = "c-spatial-filter__modes"; bar.setAttribute("role", "toolbar"); this.appendChild(bar); }
       bar.innerHTML = "";
-      const current = this.getAttribute("mode");
+      // R24-43: the clicked mode persists across re-renders (e.g. a bounds
+      // update after a draw) without writing the observed `mode` attribute —
+      // writing it would re-enter render. The field wins until the author
+      // changes the attribute, detected by comparing against the last-seen value.
+      const attrMode = this.getAttribute("mode");
+      if (attrMode !== this._spatialSeenMode) { this._spatialMode = null; this._spatialSeenMode = attrMode; }
+      const current = this._spatialMode != null ? this._spatialMode : attrMode;
       list.forEach((m) => {
         const name = typeof m === "string" ? m : (m.label || m.value || m);
         const val = typeof m === "string" ? m : (m.value || m.label || m);
@@ -6531,7 +6676,10 @@ class ContourSpatialFilter extends ContourBase {
       let clearAll = this.querySelector(".c-spatial-filter__clear-all");
       if (!clearAll) { clearAll = document.createElement("button"); clearAll.type = "button"; clearAll.className = "c-spatial-filter__clear-all"; this.appendChild(clearAll); }
       applyLabel(clearAll, this, "clear-all", "Clear all");
-      if (this.hasAttribute("active")) {
+      // R24-43: same field-over-attribute persistence as `mode` above.
+      const attrActive = this.hasAttribute("active");
+      if (attrActive !== this._spatialSeenActive) { this._spatialActive = null; this._spatialSeenActive = attrActive; }
+      if (this._spatialActive != null ? this._spatialActive : attrActive) {
         this.classList.add("c-spatial-filter--active");
       } else {
         this.classList.remove("c-spatial-filter--active");
@@ -6546,10 +6694,10 @@ class ContourSpatialFilter extends ContourBase {
         if (btn.classList.contains("c-spatial-filter__clear-all")) {
           this.classList.remove("c-spatial-filter--active");
           Array.from(this.querySelectorAll(".c-spatial-filter__mode")).forEach((b) => b.setAttribute("aria-pressed", "false"));
-          // R24-43: clear the persisted mode + active attributes so a re-render
+          // R24-43: clear the persisted mode + active fields so a re-render
           // cannot restore the old selection.
-          this.removeAttribute("active");
-          this.removeAttribute("mode");
+          this._spatialActive = false;
+          this._spatialMode = null;
           this.dispatchEvent(new CustomEvent("contour:clear", { bubbles: true, composed: true, detail: {} }));
           this.dispatchEvent(new CustomEvent("contour:spatial-filter", { bubbles: true, composed: true, detail: { action: "clear-all" } }));
           return;
@@ -6560,18 +6708,20 @@ class ContourSpatialFilter extends ContourBase {
         if (mode === "clear") {
           this.classList.remove("c-spatial-filter--active");
           Array.from(this.querySelectorAll(".c-spatial-filter__mode")).forEach((b) => b.setAttribute("aria-pressed", "false"));
-          this.removeAttribute("active");
-          this.removeAttribute("mode");
+          this._spatialActive = false;
+          this._spatialMode = null;
           this.dispatchEvent(new CustomEvent("contour:clear", { bubbles: true, composed: true, detail: {} }));
           return;
         }
         this.classList.add("c-spatial-filter--active");
         Array.from(this.querySelectorAll(".c-spatial-filter__mode")).forEach((b) => b.setAttribute("aria-pressed", String(b === modeBtn)));
-        // R24-43: persist the chosen mode and the active state back to
-        // attributes so a re-render keeps them — the toolbar's pressed state
-        // and the `--active` class are rebuilt from these, not from the click.
-        this.setAttribute("active", "");
-        this.setAttribute("mode", mode);
+        // R24-43: persist the chosen mode and the active state in private
+        // fields so a re-render keeps them — the toolbar's pressed state and
+        // the `--active` class are rebuilt from these, not from the click.
+        // Writing the observed `mode`/`active` attributes here would re-enter
+        // render, so the fields carry the state and render() prefers them.
+        this._spatialActive = true;
+        this._spatialMode = mode;
         this.dispatchEvent(new CustomEvent("contour:draw-start", { bubbles: true, composed: true, detail: { mode } }));
         this.dispatchEvent(new CustomEvent("contour:spatial-filter", { bubbles: true, composed: true, detail: { action: "draw-start", mode } }));
       });
@@ -6590,3 +6740,12 @@ class ContourSpatialFilter extends ContourBase {
   }
   define("contour-spatial-filter", ContourSpatialFilter);
 
+
+if (typeof window !== "undefined") {
+  window.ContourVersion = CONTOUR_VERSION;
+  if (!window.Contour) window.Contour = {
+    format: { value: formatValue, number: (value, format, locale) => formatValue(value, format, locale), time: (value, locale) => { try { return new Intl.DateTimeFormat(locale || undefined).format(new Date(value)); } catch (e) { return String(value); } }, locale: (locale) => locale || (typeof navigator !== "undefined" ? navigator.language : "en") },
+    markers: { shapes: MARKER_SHAPES, styles: markerStyles, assign: assignMarkers },
+  };
+  queueMicrotask(() => { try { window.dispatchEvent(new CustomEvent("contour:ready", { detail: { version: CONTOUR_VERSION, count: REGISTERED.length } })); } catch (e) {} });
+}

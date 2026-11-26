@@ -11,7 +11,7 @@
  * @module contour-wc/forms
  */
 
-import { ContourBase, define, contourId, cssLength , warnBadJson, labelText, applyLabel } from './core.mjs';
+import { ContourBase, define, contourId, cssLength , warnBadJson, labelText, applyLabel, onDispose } from './core.mjs';
 import { wireCombobox } from './behaviours.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 /**
@@ -450,11 +450,19 @@ class ContourFieldGroup extends ContourBase {
   define("contour-field-group", ContourFieldGroup);
 
   /**
- * Form: a form wrapper with submission state and a validation summary. Adds
- * `is-submitting` and disables the submit button while `submitting` is set.
- * On invalid submit, prevents default and renders a `role="alert"` summary
- * listing the invalid fields. Emits `contour:submit` on valid submit.
- */
+   * Form: a form wrapper with submission state and a validation summary. Adds
+   * `is-submitting` and disables the submit button while `submitting` is set.
+   * On invalid submit, prevents default and renders a `role="alert"` summary
+   * listing the invalid fields. Emits `contour:submit` on valid submit.
+   *
+   * Nesting contract: when `contour-form` is nested inside a real `<form>`,
+   * submission listens on that enclosing form so `contour:submit` fires and
+   * the real form is prevented from navigating. When standalone, the host
+   * itself is the submit target. The component's own submit button (rendered
+   * when `submit-label` is given) only handles the standalone case; inside a
+   * real form the native button drives the form's submit event which the
+   * enclosing-form listener catches.
+   */
 class ContourForm extends ContourBase {
     static get observed() { return ["submitting", "error", "summary", "title", "submit-label"]; }
     static get properties() { return { submitting: { attribute: "submitting", type: Boolean }, error: { attribute: "error" }, summary: { attribute: "summary" }, title: { attribute: "title" }, submitLabel: { attribute: "submit-label" } }; }
@@ -505,17 +513,14 @@ class ContourForm extends ContourBase {
     enhance() {
       if (this._wiredForm) return;
       this._wiredForm = true;
-      // A click on the component's own submit control is the submission path
-      // when there is no nested real <form>; prevent the default (there is no
-      // form to submit) and run the same validate-then-emit flow.
-      this.addEventListener("click", (e) => {
-        const btn = e.target && e.target.closest ? e.target.closest(".c-form__submit") : null;
-        if (!btn || !this.contains(btn)) return;
-        if (e.target.closest("form")) return; // a nested real form handles it
-        e.preventDefault();
-        this._submit();
-      });
-      this.addEventListener("submit", (e) => {
+      // Nesting contract: when contour-form sits inside a real <form>, the
+      // submit event bubbles to that form, not to this host. Listen on the
+      // closest form so contour:submit fires whether the form is standalone
+      // or nested. When there is no enclosing form, listen on the host itself.
+      const closestForm = this.closest("form");
+      const submitTarget = closestForm || this;
+
+      const onSubmit = (e) => {
         const form = e.target;
         // The component claims ownership of submission: never let a nested
         // real <form> navigate away.
@@ -530,6 +535,23 @@ class ContourForm extends ContourBase {
           return;
         }
         this._submit();
+      };
+
+      // A click on the component's own submit control is the submission path
+      // when there is no nested real <form>; prevent the default (there is no
+      // form to submit) and run the same validate-then-emit flow.
+      this.addEventListener("click", (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest(".c-form__submit") : null;
+        if (!btn || !this.contains(btn)) return;
+        if (e.target.closest("form")) return; // a nested real form handles it
+        e.preventDefault();
+        this._submit();
+      });
+      submitTarget.addEventListener("submit", onSubmit);
+      onDispose(this, () => {
+        if (submitTarget !== this) {
+          submitTarget.removeEventListener("submit", onSubmit);
+        }
       });
     }
     _submit() {

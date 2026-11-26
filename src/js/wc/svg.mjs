@@ -178,8 +178,11 @@ export function smoothPath(values, opts) {
  */
 /** Compute compass needle geometry. */
 export function compassNeedle(cx, cy, length, angleDeg, width) {
-  angleDeg = angleDeg == null ? 0 : angleDeg;
-  width = width == null ? 3 : width;
+  cx = Number.isFinite(Number(cx)) ? Number(cx) : 0;
+  cy = Number.isFinite(Number(cy)) ? Number(cy) : 0;
+  length = Number.isFinite(Number(length)) ? Number(length) : 0;
+  angleDeg = angleDeg == null ? 0 : (Number.isFinite(Number(angleDeg)) ? Number(angleDeg) : 0);
+  width = width == null ? 3 : (Number.isFinite(Number(width)) ? Number(width) : 3);
   const a = (angleDeg - 90) * Math.PI / 180; // 0deg = up
   const tipX = cx + length * Math.cos(a);
   const tipY = cy + length * Math.sin(a);

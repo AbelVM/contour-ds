@@ -51,6 +51,9 @@ import { onDispose } from './core.mjs';
 /** Fallback state copy used when remote data is unavailable. */
 export const STATE_FALLBACK = {
   empty: "No data",
+  chart: "No data",
+  contour: "No field",
+  dropdown: "No options",
   loading: "Loading…",
   error: "Could not load.",
 };

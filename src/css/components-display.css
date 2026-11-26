@@ -664,6 +664,8 @@
   }
 
   .c-alert__icon {
+    grid-column: 1;
+    grid-row: 1;
     inline-size: calc(1.15rem * var(--density, 1));
     block-size: calc(1.15rem * var(--density, 1));
     margin-block-start: calc(0.1rem * var(--density, 1));
@@ -676,16 +678,19 @@
   }
 
   .c-alert__title {
+    grid-column: 2;
     font-weight: var(--weight-semibold);
     color: var(--color-text-strong);
     margin-block-end: calc(0.15rem * var(--density, 1));
   }
 
   .c-alert__body {
+    grid-column: 2;
     color: var(--color-text-muted);
   }
 
   .c-alert__actions {
+    grid-column: 2;
     display: flex;
     flex-wrap: wrap;
     gap: calc(var(--space-xs) * var(--density, 1));
@@ -737,6 +742,9 @@
   }
 
   .c-alert__close {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
     color: var(--color-text-subtle);
     cursor: pointer;
     padding: calc(0.35rem * var(--density, 1));
@@ -810,6 +818,7 @@
     overflow: hidden;
     contain: layout;
     position: relative;
+    touch-action: pan-x;
   }
   /* The indicator rides the pull offset (R20 T-25): --ptr-offset had no
      consumer at all, so the gesture was visually inert. It hides above the

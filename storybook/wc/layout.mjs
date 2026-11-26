@@ -82,8 +82,8 @@ class ContourBtnGroup extends ContourBase {
   }
   define("contour-btn-group", ContourBtnGroup);
   class ContourRangeScale extends ContourBase {
-    static get observed() { return ["label", "value", "ticks"]; }
-    static get properties() { return { label: { attribute: "label" }, value: { attribute: "value" }, ticks: { attribute: "ticks" } }; }
+    static get observed() { return ["label", "ticks"]; }
+    static get properties() { return { label: { attribute: "label" }, ticks: { attribute: "ticks" } }; }
     render() {
       this.classList.add("c-range-scale");
       this.setAttribute("role", "group");
@@ -235,8 +235,8 @@ define("contour-dashboard-grid", ContourDashboardGrid);
 
 // Analysis stack: a vertical stack of analysis panels with a shared header.
 class ContourAnalysisStack extends ContourBase {
-  static get observed() { return ["title"]; }
-  static get properties() { return { title: { attribute: "title" } }; }
+  static get observed() { return ["title", "heading"]; }
+  static get properties() { return { title: { attribute: "title" }, heading: { attribute: "heading" } }; }
   render() {
     this.classList.add("c-analysis-stack");
     const title = this.getAttribute("title");

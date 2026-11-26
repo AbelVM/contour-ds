@@ -198,9 +198,9 @@ class ContourActivityFeed extends ContourBase {
       if (this._wiredActivityFeed) return;
       this._wiredActivityFeed = true;
       this.addEventListener("click", (e) => {
-        // R24-20: handle item click before the button guard. Feed items are
-        // <li role="button">, not <button>, so closest("button") returns null
-        // and the item branch was unreachable.
+      // R24-20: handle item click before the button guard. Feed items are
+      // <li role="listitem">, not <button>, so closest("button") returns null
+      // and the item branch must be checked first.
         const item = e.target.closest(".c-activity-feed__item");
         if (item && this.contains(item)) {
           const items = Array.from(this.querySelectorAll(".c-activity-feed__item"));

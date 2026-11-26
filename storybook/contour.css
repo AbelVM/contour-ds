@@ -1408,7 +1408,7 @@
      1. BRAND MARK
      ======================================================================= */
   .c-mark {
-    display: grid;
+    display: inline-grid;
     place-items: center;
     inline-size: calc(2.25rem * var(--density, 1));
     block-size: calc(2.25rem * var(--density, 1));
@@ -1416,6 +1416,7 @@
     background: var(--color-primary-soft);
     color: var(--color-primary);
     flex: none;
+    vertical-align: middle;
   }
 
   .c-mark svg {
@@ -5187,6 +5188,8 @@
   .c-banner--warning::before { content: "⚠"; color: var(--color-warning); font-weight: bold; margin-inline-end: 0.5rem; }
   .c-banner--danger { border-inline-start-color: var(--color-danger); }
   .c-banner--danger::before { content: "✕"; color: var(--color-danger); font-weight: bold; margin-inline-end: 0.5rem; }
+  .c-banner--error { border-inline-start-color: var(--color-danger); }
+  .c-banner--error::before { content: "✕"; color: var(--color-danger); font-weight: bold; margin-inline-end: 0.5rem; }
   .c-banner--info::before { content: "ℹ"; color: var(--color-info); font-weight: bold; margin-inline-end: 0.5rem; }
 
   /* -- Animation controls ------------------------------------------------- */
@@ -6058,8 +6061,9 @@
   .c-calendar__title { font-weight: 600; font-size: var(--type-sm); }
   .c-calendar__prev, .c-calendar__next, .c-calendar__prev-year, .c-calendar__next-year {     min-inline-size: calc(2rem * var(--density, 1)); }
   /* -- Carousel ---------------------------------------------------------- */
-  .c-carousel { display: block; position: relative; }
-  .c-carousel__track { display: flex; overflow: hidden; gap: calc(var(--space-sm) * var(--density, 1)); }
+  contour-carousel { display: block; min-block-size: 4rem; }
+  .c-carousel { display: block; position: relative; min-block-size: 4rem; }
+  .c-carousel__track { display: flex; overflow: hidden; gap: calc(var(--space-sm) * var(--density, 1)); min-block-size: 4rem; }
   .c-carousel__status { font-size: var(--type-micro); color: var(--color-text-muted); }
   .c-carousel__slide { flex: 0 0 100%; }
   .c-carousel__prev, .c-carousel__next { position: absolute; inset-block-start: 50%; transform: translateY(-50%); }
@@ -6070,18 +6074,6 @@
   .c-data-grid__table { inline-size: 100%; }
   .c-data-grid__wrap { max-block-size: var(--data-grid-max-height, 400px); overflow: auto; }
   .c-tree-grid__wrap { max-block-size: var(--data-grid-max-height, 400px); overflow: auto; }
-  .c-data-grid__row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: calc(var(--space-xs) * var(--density, 1));
-    padding: calc(var(--space-2xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1));
-    border-block-end: 1px solid var(--color-border-subtle);
-  }
-  .c-data-grid__row > * {
-    min-inline-size: 0;
-    overflow-wrap: anywhere;
-  }
   /* -- Tree grid --------------------------------------------------------- */
   .c-tree-grid { display: block; overflow: auto; content-visibility: auto; contain-intrinsic-size: auto 300px; }
   .c-tree-grid__table { inline-size: 100%; }
@@ -6742,7 +6734,8 @@
   .c-toast__text { font-size: var(--type-sm); }
 
   .c-tree-grid__label { font-size: var(--type-sm); }
-  .c-tree-grid__toggle { line-height: 1; }
+  .c-tree-grid__toggle { line-height: 1; min-block-size: 1.5rem; min-inline-size: 1.5rem; }
+  .c-tree-grid__table td[role="gridcell"] { padding-inline-start: calc(var(--tree-depth, 0) * 1.25rem); }
 
   .c-tree__empty { padding: calc(var(--space-xs) * var(--density, 1)); font-size: var(--type-sm); color: var(--color-text-subtle); }
   .c-tree__indent { display: inline-block; inline-size: calc(1rem * var(--density, 1)); }
@@ -8391,7 +8384,8 @@
      nowhere is what check-tokens fails the build on. Before this the class
      carried only a colour pair, so a tooltip had no size, no offset and no
      stacking — it could not appear on top of the mark it describes. */
-  .c-chart__tooltip {
+  .c-chart__tooltip,
+  .c-time-series__tooltip {
     position: absolute;
     inset-block-start: var(--chart-tip-block-start);
     inset-inline-start: var(--chart-tip-inline-start);
@@ -8745,6 +8739,22 @@
     inline-size: 6px;
     background: var(--color-primary);
     cursor: ew-resize;
+    /* R24-153: the visible bar stays 6px, but the hit target is grown to
+       ≥24px (WCAG 2.5.8) with a transparent centred pseudo-element so a
+       pointer — and the focus ring — have a usable area to land on. */
+  }
+  .c-brush__handle::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 50%;
+    inline-size: 24px;
+    transform: translateX(-50%);
+  }
+  .c-brush__handle:focus-visible {
+    outline: var(--focus-width) solid var(--color-focus-ring);
+    outline-offset: 1px;
+    z-index: var(--z-raised);
   }
 
   /* =======================================================================
@@ -8857,6 +8867,9 @@
   .c-time-series {
     display: grid;
     gap: calc(var(--space-2xs) * var(--density, 1));
+    /* R24-87: the tooltip is position:absolute; the host must be the containing
+       block or the tip positions against BODY. */
+    position: relative;
   }
   .c-time-series__plot {
     display: flex;
@@ -8914,6 +8927,43 @@
   }
   .c-pivot__aggregate {
     flex: 0 0 auto;
+  }
+
+  /* =======================================================================
+     GLYPH-SCALE BLOCKS — fixed 24–32 px canvas for MapLibre symbol layers
+     ======================================================================= */
+  .c-donut-glyph,
+  .c-sparkline-glyph,
+  .c-purity-ring {
+    inline-size: 100%;
+    block-size: 100%;
+    display: inline-block;
+    /* No text, no labels, no axes — the map provides context via popovers. */
+    font-size: 0;
+    line-height: 0;
+    vertical-align: middle;
+  }
+  .c-donut-glyph canvas,
+  .c-sparkline-glyph canvas,
+  .c-purity-ring canvas {
+    inline-size: 100%;
+    block-size: 100%;
+    display: block;
+  }
+
+  /* .c-donut-glyph: fixed sprite size, stroke scaled to sprite, no labels. */
+  .c-donut-glyph {
+    /* Author sets width/height to 24–32 px; the component paints to match. */
+  }
+
+  /* .c-sparkline-glyph: fixed sprite size, no axes, no labels. */
+  .c-sparkline-glyph {
+    /* Author sets width/height to 24–32 px; the component paints to match. */
+  }
+
+  /* .c-purity-ring: concentration arc + dominant-category hue. */
+  .c-purity-ring {
+    /* Author sets width/height to 24–32 px; the component paints to match. */
   }
 }
 
@@ -9873,6 +9923,25 @@
     margin-block-start: var(--space-xs);
   }
 
+  .c-hexbin__legend {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--type-micro);
+    color: var(--color-text-subtle);
+    margin-block-start: var(--space-xs);
+  }
+
+  .c-hexbin__legend-swatch {
+    inline-size: 1rem;
+    block-size: 0.5rem;
+    border-radius: var(--radius-xs);
+  }
+
+  .c-hexbin__legend-label {
+    min-inline-size: 2.5rem;
+  }
+
   /* =======================================================================
      8i. FLOW MAP — origin-destination flows
      ======================================================================= */
@@ -10651,18 +10720,31 @@
     border-inline-start: 1px solid var(--color-border);
   }
   .c-split-view__divider {
-    inline-size: calc(0.25rem * var(--density, 1));
-    min-inline-size: calc(0.25rem * var(--density, 1));
-    background: var(--color-border-subtle);
+    /* R24-63: 24px grab band (WCAG 2.5.8 AA floor), not 4px. The visible
+       mark stays a centred 2px bar so the divider looks the same; only the
+       hit target grows. Mirrors .c-panel .c-resize-handle (components-shell.css:593). */
+    inline-size: calc(1.5rem * var(--density, 1));
+    min-inline-size: calc(1.5rem * var(--density, 1));
     cursor: ew-resize;
     z-index: var(--z-tooltip);
+    color: var(--color-control-edge);
+    display: grid;
+    place-items: center;
+    transition: color var(--dur-fast) var(--ease-standard);
+  }
+  .c-split-view__divider::after {
+    content: "";
+    inline-size: 2px;
+    block-size: calc(1.5rem * var(--density, 1));
+    border-radius: var(--radius-pill);
+    background: currentColor;
   }
   .c-split-view__divider:hover,
   .c-split-view__divider:focus-visible {
-    background: var(--color-accent);
+    color: var(--color-text-muted);
   }
   .c-split-view__divider--dragging {
-    background: var(--color-primary);
+    color: var(--color-primary);
   }
   .c-split-view--vertical {
     flex-direction: column;
@@ -10670,8 +10752,8 @@
   }
   .c-split-view--vertical .c-split-view__divider {
     inline-size: auto;
-    block-size: calc(0.25rem * var(--density, 1));
-    min-block-size: calc(0.25rem * var(--density, 1));
+    block-size: calc(1.5rem * var(--density, 1));
+    min-block-size: calc(1.5rem * var(--density, 1));
     cursor: ns-resize;
   }
   .c-split-view--vertical .c-split-view__pane--left {

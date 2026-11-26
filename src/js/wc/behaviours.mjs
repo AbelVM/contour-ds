@@ -211,7 +211,12 @@ export function wireTabs(host) {
       const can = !focus && typeof document.startViewTransition === "function"
         && !(typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches);
       if (can) {
-        try { document.startViewTransition(() => activate(tab, focus)); return; }
+        try {
+          const vt = document.startViewTransition(() => activate(tab, focus));
+          if (vt && vt.ready) vt.ready.catch(() => {});
+          if (vt && vt.finished) vt.finished.catch(() => {});
+          return;
+        }
         catch (e) { /* an in-flight transition or a private context: plain swap */ }
       }
       activate(tab, focus);
@@ -612,6 +617,16 @@ export function wireTree(host) {
   // Checkbox selection (F-08): track checked nodes and emit contour:select.
   host._selectedTree = host._selectedTree || new Set();
   let lastTreeIndex = -1;
+  let treeModShift = false;
+  let treeModCtrl = false;
+  wcListen(host, "pointerdown", (e) => {
+    treeModShift = Boolean(e.shiftKey);
+    treeModCtrl = Boolean(e.ctrlKey || e.metaKey);
+  });
+  wcListen(host, "keydown", (e) => {
+    treeModShift = Boolean(e.shiftKey);
+    treeModCtrl = Boolean(e.ctrlKey || e.metaKey);
+  });
   wcListen(host, "change", (e) => {
     const cb = e.target && e.target.closest ? e.target.closest(".c-tree__select") : null;
     if (!cb || !host.contains(cb)) return;
@@ -620,7 +635,11 @@ export function wireTree(host) {
     const nodeOf = (el) => el && el.closest ? el.closest(".c-tree__node") : null;
     const pathOf = (el) => { const n = nodeOf(el); return n && n.dataset ? n.dataset.path : null; };
     const path = pathOf(cb);
-    if (e.shiftKey && lastTreeIndex >= 0) {
+    const shift = Boolean(e.shiftKey || treeModShift);
+    const mod = Boolean(e.ctrlKey || e.metaKey || treeModCtrl);
+    treeModShift = false;
+    treeModCtrl = false;
+    if (shift && lastTreeIndex >= 0) {
       const from = Math.min(lastTreeIndex, idx);
       const to = Math.max(lastTreeIndex, idx);
       for (let i = from; i <= to; i++) {
@@ -628,7 +647,7 @@ export function wireTree(host) {
         const p = pathOf(cbs[i]);
         if (p) { if (cb.checked) host._selectedTree.add(p); else host._selectedTree.delete(p); }
       }
-    } else if (!e.ctrlKey && !e.metaKey) {
+    } else if (!mod) {
       // single select: clear others unless ctrl
       if (cb.checked) {
         cbs.forEach((c, i) => {

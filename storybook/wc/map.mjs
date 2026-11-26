@@ -536,8 +536,8 @@ class ContourTimeSlider extends ContourBase {
       else { time.textContent = String(track.value); track.removeAttribute("aria-valuetext"); }
       // R24-77: a <datalist> gives the range real tick marks (the platform
       // draws them under the track), replacing the missing scale. Ticks span
-      // min..max in five steps.
-      const ticks = this.ensure(".c-time-slider__ticks", () => { const el = document.createElement("datalist"); el.className = "c-time-slider__ticks"; return el; });
+      // min..max in five steps. The datalist is native and unstyled — no class.
+      const ticks = this.ensure("datalist", () => document.createElement("datalist"));
       if (!ticks.id) ticks.id = contourId("time-slider-ticks");
       ticks.innerHTML = "";
       const tMin = Number(track.min) || 0;
@@ -709,8 +709,8 @@ class ContourTimeSlider extends ContourBase {
   }
   define("contour-time-slider", ContourTimeSlider);
 class ContourHexbin extends ContourBase {
-    static get observed() { return ["label", "cells", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
-    static get properties() { return { label: { attribute: "label" }, cells: { attribute: "cells" }, src: { attribute: "src" } }; }
+    static get observed() { return ["label", "cells", "width", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
+    static get properties() { return { label: { attribute: "label" }, cells: { attribute: "cells" }, width: { attribute: "width" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-hexbin");
       // Cells are focusable marks; role=img makes them presentational.
@@ -734,6 +734,11 @@ class ContourHexbin extends ContourBase {
       const authoredCells = Array.from(this.querySelectorAll(":scope > .c-hexbin__cell"));
       const tip = this.ensure(".c-hexbin__tooltip", () => { const el = document.createElement("div"); el.className = "c-hexbin__tooltip"; el.setAttribute("role", "tooltip"); el.setAttribute("hidden", ""); return el; });
       tip.setAttribute("hidden", "");
+      // Container width: author-supplied `width` attribute wins, otherwise the
+      // component sizes itself to its grid (no hardcoded 16rem).
+      const width = this.getAttribute("width");
+      if (width) this.style.inlineSize = width;
+      else this.style.removeProperty("inline-size");
       if (authoredCells.length) {
         // R28-33 (CONS-08): authored cells keep the styles the author painted
         // (the value→color ramp). The old path removed them and rebuilt
@@ -747,33 +752,43 @@ class ContourHexbin extends ContourBase {
         if (effectiveCells) { try { parsed = JSON.parse(effectiveCells); } catch (e) { parsed = null; } }
         if (Array.isArray(parsed)) {
          try {
-           Array.from(this.querySelectorAll(".c-hexbin__cell")).forEach((n) => n.remove());
-           const cols = Math.ceil(Math.sqrt(parsed.length || 1));
-           this.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
-           this.style.inlineSize = "16rem";
-           // R28-33 (CONS-08): restore the value→color ramp. Normalise each
-           // value against the series min/max and mix primary into surface-2 —
-           // the same color-mix(in oklab, …) vocabulary the static specimen
-           // uses — so a hexbin encodes value, not a uniform surface.
-           const nums = parsed.map((c) => Number(typeof c === "object" && c !== null ? c.value : c)).filter((n) => Number.isFinite(n));
-           const min = nums.length ? Math.min(...nums) : 0;
-           const max = nums.length ? Math.max(...nums) : 0;
-           const span = max - min;
-           parsed.forEach((c, i) => {
-             const cell = document.createElement("div");
-             cell.className = "c-hexbin__cell";
-             cell.setAttribute("tabindex", i === 0 ? "0" : "-1");
-             const val = (typeof c === "object" && c !== null && c.value != null) ? c.value : c;
-             if (val != null && val !== "") { cell.textContent = val; cell.setAttribute("title", String(val)); }
-             const n = Number(val);
-             if (Number.isFinite(n)) {
-               const t = span > 0 ? (n - min) / span : 1;
-               const pct = Math.round(20 + t * 60);
-               cell.style.background = "color-mix(in oklab, var(--color-primary) " + pct + "%, var(--color-surface-2))";
-             }
-             this.appendChild(cell);
-           });
-         } catch (e) { warnBadJson(this, "attribute", e); }
+            Array.from(this.querySelectorAll(".c-hexbin__cell")).forEach((n) => n.remove());
+            const cols = Math.ceil(Math.sqrt(parsed.length || 1));
+            this.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
+            // R28-33 (CONS-08): restore the value→color ramp. Normalise each
+            // value against the series min/max and mix primary into surface-2 —
+            // the same color-mix(in oklab, …) vocabulary the static specimen
+            // uses — so a hexbin encodes value, not a uniform surface.
+            const nums = parsed.map((c) => Number(typeof c === "object" && c !== null ? c.value : c)).filter((n) => Number.isFinite(n));
+            const min = nums.length ? Math.min(...nums) : 0;
+            const max = nums.length ? Math.max(...nums) : 0;
+            const span = max - min;
+            parsed.forEach((c, i) => {
+              const cell = document.createElement("div");
+              cell.className = "c-hexbin__cell";
+              cell.setAttribute("tabindex", i === 0 ? "0" : "-1");
+              const val = (typeof c === "object" && c !== null && c.value != null) ? c.value : c;
+              if (val != null && val !== "") { cell.textContent = val; cell.setAttribute("title", String(val)); }
+              const n = Number(val);
+              if (Number.isFinite(n)) {
+                const t = span > 0 ? (n - min) / span : 1;
+                const pct = Math.round(20 + t * 60);
+                cell.style.background = "color-mix(in oklab, var(--color-primary) " + pct + "%, var(--color-surface-2))";
+              }
+              this.appendChild(cell);
+            });
+            // Legend: a value→color ramp so the hexbin encodes value, not just
+            // hue. Low = surface-2 tinted, high = primary tinted.
+            if (span > 0 && nums.length) {
+              const legend = this.ensure(".c-hexbin__legend", () => { const el = document.createElement("div"); el.className = "c-hexbin__legend"; return el; });
+              legend.textContent = "";
+              const lo = document.createElement("div"); lo.className = "c-hexbin__legend-swatch"; lo.style.background = "color-mix(in oklab, var(--color-primary) 20%, var(--color-surface-2))"; lo.setAttribute("title", String(min));
+              const hi = document.createElement("div"); hi.className = "c-hexbin__legend-swatch"; hi.style.background = "color-mix(in oklab, var(--color-primary) 80%, var(--color-surface-2))"; hi.setAttribute("title", String(max));
+              const loLab = document.createElement("span"); loLab.className = "c-hexbin__legend-label"; loLab.textContent = String(min);
+              const hiLab = document.createElement("span"); hiLab.className = "c-hexbin__legend-label"; hiLab.textContent = String(max);
+              legend.appendChild(lo); legend.appendChild(loLab); legend.appendChild(hi); legend.appendChild(hiLab);
+            }
+          } catch (e) { warnBadJson(this, "attribute", e); }
         } else {
           Array.from(this.querySelectorAll(".c-hexbin__cell")).forEach((n) => n.remove());
           renderEmpty(this, "hexbin");
@@ -785,8 +800,8 @@ class ContourHexbin extends ContourBase {
        this._wiredHexbin = true;
        wireMapItems(this, ".c-hexbin__cell", ".c-hexbin__tooltip");
      }
-  }
-define("contour-hexbin", ContourHexbin);
+   }
+   define("contour-hexbin", ContourHexbin);
 class ContourFlowMap extends ContourBase {
     static get observed() { return ["label", "nodes", "flows", "edges", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, nodes: { attribute: "nodes" }, flows: { attribute: "flows" }, edges: { attribute: "edges" }, src: { attribute: "src" } }; }
