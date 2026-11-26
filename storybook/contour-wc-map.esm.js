@@ -4429,7 +4429,7 @@ function wireMapItems(host, itemSelector, tooltipClass) {
     if (!tip) return;
     const item = e && e.target && typeof e.target.closest === "function" ? e.target.closest(itemSelector) : null;
     if (!item || !host.contains(item)) { tip.setAttribute("hidden", ""); return; }
-    const title = item.getAttribute("title");
+    const title = item.getAttribute("data-title") || item.getAttribute("title");
     if (title) tip.textContent = title;
     const rect = host.getBoundingClientRect();
     const ir = item.getBoundingClientRect();
@@ -4454,7 +4454,7 @@ function wireMapItems(host, itemSelector, tooltipClass) {
     const all = items();
     const index = all.indexOf(item);
     if (index < 0) return;
-    host.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { index, label: item.getAttribute("title") || item.textContent.trim() } }));
+    host.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { index, label: item.getAttribute("data-title") || item.getAttribute("title") || item.textContent.trim() } }));
   });
   host.addEventListener("keydown", (e) => {
     const item = e && e.target && typeof e.target.closest === "function" ? e.target.closest(itemSelector) : null;
@@ -4463,7 +4463,7 @@ function wireMapItems(host, itemSelector, tooltipClass) {
       e.preventDefault();
       const all = items();
       const index = all.indexOf(item);
-      if (index >= 0) host.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { index, label: item.getAttribute("title") || item.textContent.trim() } }));
+      if (index >= 0) host.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { index, label: item.getAttribute("data-title") || item.getAttribute("title") || item.textContent.trim() } }));
     } else {
       const all = items();
       navKey(e, all, { wrap: false, homeEnd: true, rtl: isRtl(host), onNavigate: (i) => all.forEach((c, j) => c.setAttribute("tabindex", j === i ? "0" : "-1")) });
@@ -5183,7 +5183,7 @@ class ContourHexbin extends ContourBase {
               cell.className = "c-hexbin__cell";
               cell.setAttribute("tabindex", i === 0 ? "0" : "-1");
               const val = (typeof c === "object" && c !== null && c.value != null) ? c.value : c;
-              if (val != null && val !== "") { cell.textContent = val; cell.setAttribute("title", String(val)); }
+              if (val != null && val !== "") { cell.textContent = val; cell.setAttribute("data-title", String(val)); }
               const n = Number(val);
               if (Number.isFinite(n)) {
                 const t = span > 0 ? (n - min) / span : 1;
@@ -5243,7 +5243,7 @@ class ContourFlowMap extends ContourBase {
       const authoredNodes = Array.from(this.querySelectorAll(":scope > .c-flow-map__node"));
       let parsed = null;
       if (authoredNodes.length) {
-        parsed = authoredNodes.map((el) => el.textContent || el.getAttribute("title") || "");
+        parsed = authoredNodes.map((el) => el.textContent || el.getAttribute("data-title") || el.getAttribute("title") || "");
         authoredNodes.forEach((el) => el.remove());
       } else if (effectiveNodes) {
         try { parsed = JSON.parse(effectiveNodes); } catch (e) { parsed = null; }
@@ -5256,7 +5256,7 @@ class ContourFlowMap extends ContourBase {
             node.className = "c-flow-map__node" + (n.source ? " c-flow-map__node--source" : "") + (n.target ? " c-flow-map__node--target" : "");
             node.setAttribute("tabindex", i === 0 ? "0" : "-1");
             node.textContent = typeof n === "string" ? n : (n.label || n.name || "");
-            if (typeof n === "object" && (n.label || n.name)) node.setAttribute("title", n.label || n.name);
+            if (typeof n === "object" && (n.label || n.name)) node.setAttribute("data-title", n.label || n.name);
             this.appendChild(node);
           });
           const tip = this.ensure(".c-flow-map__tooltip", () => { const el = document.createElement("div"); el.className = "c-flow-map__tooltip"; el.setAttribute("role", "tooltip"); el.setAttribute("hidden", ""); return el; });
@@ -5369,7 +5369,7 @@ class ContourIsochrone extends ContourBase {
       const authoredRings = Array.from(this.querySelectorAll(":scope > .c-isochrone__ring"));
       let parsed = null;
       if (authoredRings.length) {
-        parsed = authoredRings.map((el) => el.textContent || el.getAttribute("title") || "");
+        parsed = authoredRings.map((el) => el.textContent || el.getAttribute("data-title") || el.getAttribute("title") || "");
         authoredRings.forEach((el) => el.remove());
       } else if (effectiveRings) {
         try { parsed = JSON.parse(effectiveRings); } catch (e) { parsed = null; }
@@ -5388,7 +5388,7 @@ class ContourIsochrone extends ContourBase {
              ring.className = "c-isochrone__ring" + (slug ? " c-isochrone__ring--" + slug : "");
              ring.setAttribute("tabindex", i === 0 ? "0" : "-1");
              ring.setAttribute("aria-label", ringLabel || "Isochrone ring " + (i + 1));
-             if (ringLabel) ring.setAttribute("title", ringLabel);
+             if (ringLabel) ring.setAttribute("data-title", ringLabel);
              this.appendChild(ring);
            });
            const tip = this.ensure(".c-isochrone__tooltip", () => { const el = document.createElement("div"); el.className = "c-isochrone__tooltip"; el.setAttribute("role", "tooltip"); el.setAttribute("hidden", ""); return el; });

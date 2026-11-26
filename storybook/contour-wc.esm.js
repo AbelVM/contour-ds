@@ -7148,7 +7148,7 @@ if (!series && this._pushedBins && this._pushedBins.length) {
                     path.dataset.index = String(si);
                     path.style.setProperty("--c", safeColor("var(--chart-" + ((si % 8) + 1) + ")") || "var(--chart-1)");
                     path.setAttribute("d", sl.path);
-                    path.setAttribute("title", String(s.values[si]));
+                    path.setAttribute("data-title", String(s.values[si]));
                     path.setAttribute("aria-label", "Series " + (i + 1) + ": " + String(s.values[si]));
                     // R28-36: a clickable, focusable mark is a button, and the
                     // ring is ONE tab stop — the same contract the bar and point
@@ -7180,7 +7180,7 @@ if (!series && this._pushedBins && this._pushedBins.length) {
                     rect.setAttribute("y", r.y);
                     rect.setAttribute("width", r.width);
                     rect.setAttribute("height", r.height);
-                    rect.setAttribute("title", String(vals[ri]));
+                    rect.setAttribute("data-title", String(vals[ri]));
                     rect.setAttribute("aria-label", "Series " + (i + 1) + ": " + String(vals[ri]));
                     rect.setAttribute("tabindex", "0");
                     rect.setAttribute("role", "button");
@@ -7265,7 +7265,7 @@ if (!series && this._pushedBins && this._pushedBins.length) {
                     rect.setAttribute("width", r.width);
                     rect.setAttribute("height", r.height);
                     const markValue = bins ? bins[ri].count : (Array.isArray(s.values) ? s.values[ri] : ri);
-                    rect.setAttribute("title", String(markValue));
+                    rect.setAttribute("data-title", String(markValue));
                     rect.setAttribute("aria-label", "Series " + (i + 1) + ": " + String(markValue));
                     rect.setAttribute("tabindex", "0");
                     rect.setAttribute("role", "button");
@@ -7303,7 +7303,7 @@ if (!series && this._pushedBins && this._pushedBins.length) {
                    circle.setAttribute("r", "3");
                    circle.setAttribute("tabindex", pi === 0 ? "0" : "-1");
                    circle.setAttribute("role", "button");
-                   circle.setAttribute("title", p.x + ", " + p.y);
+                   circle.setAttribute("data-title", p.x + ", " + p.y);
                    circle.setAttribute("aria-label", "Series " + (i + 1) + ": " + p.x + ", " + p.y);
                    svg.appendChild(circle);
                  });
@@ -7332,7 +7332,7 @@ if (!series && this._pushedBins && this._pushedBins.length) {
                    circle.setAttribute("r", "3");
                    circle.setAttribute("tabindex", pi === 0 ? "0" : "-1");
                    circle.setAttribute("role", "button");
-                    circle.setAttribute("title", String(s.values[pi]));
+                    circle.setAttribute("data-title", String(s.values[pi]));
                     circle.setAttribute("aria-label", "Series " + (i + 1) + ": " + String(s.values[pi]));
                    svg.appendChild(circle);
                  });
@@ -7569,7 +7569,7 @@ if (!series && this._pushedBins && this._pushedBins.length) {
         if (!plot || !tip) return;
         const mark = e.target && e.target.closest ? e.target.closest(".c-chart__bar, .c-chart__point, .c-chart__line, .c-donut__slice") : null;
         if (!mark || !plot.contains(mark)) { tip.setAttribute("hidden", ""); return; }
-        const title = mark.getAttribute("title");
+        const title = mark.getAttribute("data-title") || mark.getAttribute("title");
         if (title) tip.textContent = title;
         if (!plotRectCache) {
           plotRectCache = plot.getBoundingClientRect();
@@ -7632,7 +7632,7 @@ if (!series && this._pushedBins && this._pushedBins.length) {
           if (slice && plot2.contains(slice)) {
             const series = parseInt(slice.getAttribute("data-series") || "1", 10);
             const index = parseInt(slice.dataset.index || "0", 10);
-            this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series, index, value: slice.getAttribute("title") } }));
+            this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series, index, value: slice.getAttribute("data-title") || slice.getAttribute("title") } }));
           }
         });
         this.addEventListener("keydown", (e) => {
@@ -7671,7 +7671,7 @@ if (!series && this._pushedBins && this._pushedBins.length) {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
               const index = parseInt(slice.dataset.index || "0", 10);
-              this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series, index, value: slice.getAttribute("title") } }));
+              this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series, index, value: slice.getAttribute("data-title") || slice.getAttribute("title") } }));
               return;
             }
             const slices = Array.from(plot2.querySelectorAll('.c-donut__slice[data-series="' + series + '"]'));
@@ -8691,7 +8691,7 @@ class ContourStackedBar extends ContourBase {
       let segments = [];
       if (authoredSegments.length) {
         segments = authoredSegments.map((el) => ({
-          label: el.getAttribute("title") || el.textContent || "",
+          label: el.getAttribute("data-title") || el.getAttribute("title") || el.textContent || "",
           value: parseFloat(el.style.inlineSize) || 0,
           color: (el.dataset && el.dataset.color) || el.style.background || undefined,
         }));
@@ -8711,7 +8711,7 @@ class ContourStackedBar extends ContourBase {
         el.style.inlineSize = ((v / denom) * 100) + "%";
         el.style.background = safeColor((typeof seg === "object" && seg.color) ? seg.color : "var(--chart-" + ((i % 8) + 1) + ")");
         el.dataset.color = (typeof seg === "object" && seg.color) ? seg.color : el.style.background;
-        el.setAttribute("title", (typeof seg === "object" ? (seg.label || "") : "") + " " + v);
+        el.setAttribute("data-title", (typeof seg === "object" ? (seg.label || "") : "") + " " + v);
         this.appendChild(el);
       });
       if (!segments.length) renderEmpty(this, "stacked-bar");
@@ -8922,7 +8922,7 @@ class ContourDonut extends ContourBase {
           path.style.setProperty("--c", safeColor(layerColor || (typeof it === "object" && it.color ? it.color : "var(--chart-" + ((sl.index % 8) + 1) + ")")) || "var(--chart-1)");
           path.dataset.index = String(sl.index);
           const lbl = (typeof it === "object" ? (it.label || "") : String(it)) + " — " + sl.value;
-          path.setAttribute("title", lbl);
+          path.setAttribute("data-title", lbl);
           path.setAttribute("aria-label", lbl);
           // R28-35 (CD-14): roving tabindex FROM THE FIRST RENDER — one tab
           // stop for the ring, not one per slice. The arrow-key handler roves
@@ -8979,7 +8979,7 @@ class ContourDonut extends ContourBase {
       const activate = (s) => {
         const idx = Number(s.dataset.index);
         if (!Number.isFinite(idx)) return;
-        this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series: 1, index: idx, value: s.getAttribute("title") } }));
+        this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series: 1, index: idx, value: s.getAttribute("data-title") || s.getAttribute("title") } }));
       };
       this.addEventListener("keydown", (e) => {
         const s = e.target && e.target.closest ? e.target.closest(".c-donut__slice") : null;
@@ -9098,7 +9098,7 @@ class ContourTimeSeries extends ContourBase {
             c.setAttribute("r", "3");
             c.setAttribute("tabindex", i === 0 && si === 0 ? "0" : "-1");
             c.setAttribute("role", "button");
-            c.setAttribute("title", String(v));
+            c.setAttribute("data-title", String(v));
             c.setAttribute("aria-label", label + ": " + String(v));
             svg.appendChild(c);
           });
@@ -9111,7 +9111,7 @@ class ContourTimeSeries extends ContourBase {
             bar.setAttribute("data-index", String(i));
             bar.style.blockSize = ((v / max) * 100) + "%";
             bar.style.background = safeColor(color);
-            bar.setAttribute("title", String(v));
+            bar.setAttribute("data-title", String(v));
             // A clickable, focusable mark is a button, not an image; the point
             // marks above already carry this role.
             bar.setAttribute("role", "button");
@@ -9147,7 +9147,7 @@ class ContourTimeSeries extends ContourBase {
         if (!bar || !this.contains(bar)) return;
         const seriesIdx = Number(bar.dataset.series || "0");
         const idx = Number(bar.dataset.index || "0");
-        this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series: seriesIdx, index: idx, value: bar.getAttribute("title") } }));
+        this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series: seriesIdx, index: idx, value: bar.getAttribute("data-title") || bar.getAttribute("title") } }));
         return;
       });
       const pointClick = (e) => {
@@ -9155,7 +9155,7 @@ class ContourTimeSeries extends ContourBase {
         if (!point || !this.contains(point)) return;
         const seriesIdx = Number(point.dataset.series || "0");
         const idx = Number(point.dataset.index || "0");
-        this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series: seriesIdx, index: idx, value: point.getAttribute("title") } }));
+        this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series: seriesIdx, index: idx, value: point.getAttribute("data-title") || point.getAttribute("title") } }));
       };
       this.addEventListener("click", pointClick);
       this.addEventListener("keydown", (e) => {
@@ -9168,7 +9168,7 @@ class ContourTimeSeries extends ContourBase {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           const seriesIdx = Number(mark.dataset.series || "0");
-          this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series: seriesIdx, index: idx, value: mark.getAttribute("title") } }));
+          this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series: seriesIdx, index: idx, value: mark.getAttribute("data-title") || mark.getAttribute("title") } }));
           return;
         }
         navKey(e, all, {
@@ -9184,12 +9184,12 @@ class ContourTimeSeries extends ContourBase {
         const bar = e.target && e.target.closest ? e.target.closest(".c-time-series__bar") : null;
         if (bar && this.contains(bar)) {
           const tip = this.querySelector(".c-time-series__tooltip");
-          if (tip) { tip.textContent = bar.getAttribute("title"); tip.removeAttribute("hidden"); if (tip.id) bar.setAttribute("aria-describedby", tip.id); }
+          if (tip) { tip.textContent = bar.getAttribute("data-title") || bar.getAttribute("title"); tip.removeAttribute("hidden"); if (tip.id) bar.setAttribute("aria-describedby", tip.id); }
         }
         const point = e.target && e.target.closest ? e.target.closest(".c-time-series__point") : null;
         if (point && this.contains(point)) {
           const tip = this.querySelector(".c-time-series__tooltip");
-          if (tip) { tip.textContent = point.getAttribute("title"); tip.removeAttribute("hidden"); if (tip.id) point.setAttribute("aria-describedby", tip.id); }
+          if (tip) { tip.textContent = point.getAttribute("data-title") || point.getAttribute("title"); tip.removeAttribute("hidden"); if (tip.id) point.setAttribute("aria-describedby", tip.id); }
         }
       });
       this.addEventListener("focusout", (e) => {
@@ -10525,7 +10525,7 @@ class ContourHeatmap extends ContourBase {
               cell.style.setProperty("--c", "var(--chart-seq-" + band + ")");
               cell.dataset.band = String(band);
             }
-            if (values[i] !== undefined) cell.setAttribute("title", String(values[i]));
+            if (values[i] !== undefined) cell.setAttribute("data-title", String(values[i]));
             row.appendChild(cell);
             col++;
             if (col === cols && i < count - 1) newRow();
@@ -10571,7 +10571,7 @@ class ContourHeatmap extends ContourBase {
         if (!tip) return;
         const cell = e.target && e.target.closest ? e.target.closest(".c-heatmap__cell") : null;
         if (!cell || !this.contains(cell)) { tip.setAttribute("hidden", ""); return; }
-        const title = cell.getAttribute("title");
+        const title = cell.getAttribute("data-title") || cell.getAttribute("title");
         if (title) tip.textContent = title;
         else tip.textContent = labelText(this, "cell", "Cell") + " " + (cell.dataset.index || "");
         const rect = this.getBoundingClientRect();
@@ -15554,7 +15554,7 @@ function wireMapItems(host, itemSelector, tooltipClass) {
     if (!tip) return;
     const item = e && e.target && typeof e.target.closest === "function" ? e.target.closest(itemSelector) : null;
     if (!item || !host.contains(item)) { tip.setAttribute("hidden", ""); return; }
-    const title = item.getAttribute("title");
+    const title = item.getAttribute("data-title") || item.getAttribute("title");
     if (title) tip.textContent = title;
     const rect = host.getBoundingClientRect();
     const ir = item.getBoundingClientRect();
@@ -15579,7 +15579,7 @@ function wireMapItems(host, itemSelector, tooltipClass) {
     const all = items();
     const index = all.indexOf(item);
     if (index < 0) return;
-    host.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { index, label: item.getAttribute("title") || item.textContent.trim() } }));
+    host.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { index, label: item.getAttribute("data-title") || item.getAttribute("title") || item.textContent.trim() } }));
   });
   host.addEventListener("keydown", (e) => {
     const item = e && e.target && typeof e.target.closest === "function" ? e.target.closest(itemSelector) : null;
@@ -15588,7 +15588,7 @@ function wireMapItems(host, itemSelector, tooltipClass) {
       e.preventDefault();
       const all = items();
       const index = all.indexOf(item);
-      if (index >= 0) host.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { index, label: item.getAttribute("title") || item.textContent.trim() } }));
+      if (index >= 0) host.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { index, label: item.getAttribute("data-title") || item.getAttribute("title") || item.textContent.trim() } }));
     } else {
       const all = items();
       navKey(e, all, { wrap: false, homeEnd: true, rtl: isRtl(host), onNavigate: (i) => all.forEach((c, j) => c.setAttribute("tabindex", j === i ? "0" : "-1")) });
@@ -16308,7 +16308,7 @@ class ContourHexbin extends ContourBase {
               cell.className = "c-hexbin__cell";
               cell.setAttribute("tabindex", i === 0 ? "0" : "-1");
               const val = (typeof c === "object" && c !== null && c.value != null) ? c.value : c;
-              if (val != null && val !== "") { cell.textContent = val; cell.setAttribute("title", String(val)); }
+              if (val != null && val !== "") { cell.textContent = val; cell.setAttribute("data-title", String(val)); }
               const n = Number(val);
               if (Number.isFinite(n)) {
                 const t = span > 0 ? (n - min) / span : 1;
@@ -16368,7 +16368,7 @@ class ContourFlowMap extends ContourBase {
       const authoredNodes = Array.from(this.querySelectorAll(":scope > .c-flow-map__node"));
       let parsed = null;
       if (authoredNodes.length) {
-        parsed = authoredNodes.map((el) => el.textContent || el.getAttribute("title") || "");
+        parsed = authoredNodes.map((el) => el.textContent || el.getAttribute("data-title") || el.getAttribute("title") || "");
         authoredNodes.forEach((el) => el.remove());
       } else if (effectiveNodes) {
         try { parsed = JSON.parse(effectiveNodes); } catch (e) { parsed = null; }
@@ -16381,7 +16381,7 @@ class ContourFlowMap extends ContourBase {
             node.className = "c-flow-map__node" + (n.source ? " c-flow-map__node--source" : "") + (n.target ? " c-flow-map__node--target" : "");
             node.setAttribute("tabindex", i === 0 ? "0" : "-1");
             node.textContent = typeof n === "string" ? n : (n.label || n.name || "");
-            if (typeof n === "object" && (n.label || n.name)) node.setAttribute("title", n.label || n.name);
+            if (typeof n === "object" && (n.label || n.name)) node.setAttribute("data-title", n.label || n.name);
             this.appendChild(node);
           });
           const tip = this.ensure(".c-flow-map__tooltip", () => { const el = document.createElement("div"); el.className = "c-flow-map__tooltip"; el.setAttribute("role", "tooltip"); el.setAttribute("hidden", ""); return el; });
@@ -16494,7 +16494,7 @@ class ContourIsochrone extends ContourBase {
       const authoredRings = Array.from(this.querySelectorAll(":scope > .c-isochrone__ring"));
       let parsed = null;
       if (authoredRings.length) {
-        parsed = authoredRings.map((el) => el.textContent || el.getAttribute("title") || "");
+        parsed = authoredRings.map((el) => el.textContent || el.getAttribute("data-title") || el.getAttribute("title") || "");
         authoredRings.forEach((el) => el.remove());
       } else if (effectiveRings) {
         try { parsed = JSON.parse(effectiveRings); } catch (e) { parsed = null; }
@@ -16513,7 +16513,7 @@ class ContourIsochrone extends ContourBase {
              ring.className = "c-isochrone__ring" + (slug ? " c-isochrone__ring--" + slug : "");
              ring.setAttribute("tabindex", i === 0 ? "0" : "-1");
              ring.setAttribute("aria-label", ringLabel || "Isochrone ring " + (i + 1));
-             if (ringLabel) ring.setAttribute("title", ringLabel);
+             if (ringLabel) ring.setAttribute("data-title", ringLabel);
              this.appendChild(ring);
            });
            const tip = this.ensure(".c-isochrone__tooltip", () => { const el = document.createElement("div"); el.className = "c-isochrone__tooltip"; el.setAttribute("role", "tooltip"); el.setAttribute("hidden", ""); return el; });
