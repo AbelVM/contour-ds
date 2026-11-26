@@ -3,6 +3,16 @@ import { test, expect } from "@playwright/test";
 const BUDGET_MS = 100;
 const RUNS = 5;
 
+// R24-94 decision: this budget stays CI-only enforced and is NOT weakened by a
+// load-guard. The one red run at R24 was a wall-clock artifact measured while
+// eight audit agents ran browsers concurrently (p75 127.9 ms under load); the
+// idle re-run after the agents finished passed 2/2 with wide margin
+// (chromium p75 62.5 ms, firefox 60.0 ms vs the 100 ms budget). A load-guard
+// that skipped or relaxed the assertion under contention would silently turn a
+// real performance contract into a sometimes-test, which is the failure mode
+// the review warns against. The budget is a genuine p75 render contract; CI
+// runs the lane on an unloaded runner, so enforcement stays unconditional.
+
 test("1K table rows render within 100 ms p75 (CDS-064)", async ({ page, context }) => {
   const times = [];
 

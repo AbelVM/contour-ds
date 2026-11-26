@@ -14,6 +14,3 @@ npx style-dictionary@^5 build --config integrations/native/style-dictionary.conf
 
 Spatial interfaces often ship native companions (iOS/Android field apps); this
 keeps their palette in sync with the web system.
-
-Spatial interfaces often ship native companions (iOS/Android field apps); this
-keeps their palette in sync with the web system.

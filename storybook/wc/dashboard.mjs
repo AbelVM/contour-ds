@@ -57,6 +57,7 @@ class ContourDashShell extends ContourBase {
         // on the toolbar as `.c-dash-toolbar__title`, so the shell composes that
         // block instead of inventing a part of its own.
         const bar = this.ensure(".c-dash-toolbar", () => { const el = document.createElement("div"); el.className = "c-dash-toolbar"; return el; });
+        if (bar.parentNode === this && this.firstChild !== bar) this.prepend(bar);
         const h = bar.querySelector(".c-dash-toolbar__title") || (() => { const el = document.createElement("span"); el.className = "c-dash-toolbar__title"; bar.appendChild(el); return el; })();
         h.textContent = title;
         this.setAttribute("aria-label", title);

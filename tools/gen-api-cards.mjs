@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { inventory } from "./lib/inventory.mjs";
 import { buildComponentsDocument } from "./lib/components.mjs";
@@ -12,6 +12,36 @@ const doc = buildComponentsDocument(inventory());
 const blocks = doc.blocks;
 if (!blocks.length) throw new Error("refusing to emit API cards from an empty component document");
 
+// Tag → emitted `contour:*` events, parsed from the WC source (brace-bounded so
+// a class that inherits `observed`/emits nothing does not pick up a later
+// class's events). The CSS-derived block document carries no events, so the
+// Events row is joined from the layer that actually emits them (R24-176).
+function classBody(src, cls) {
+  const re = new RegExp("class\\s+" + cls + "\\s+extends\\s+ContourBase\\s*\\{");
+  const m = re.exec(src);
+  if (!m) return null;
+  let i = m.index + m[0].length, depth = 1;
+  const start = i;
+  for (; i < src.length && depth > 0; i++) { if (src[i] === "{") depth++; else if (src[i] === "}") depth--; }
+  return src.slice(start, i - 1);
+}
+const eventsByTag = {};
+for (const f of readdirSync(join(ROOT, "src", "js", "wc"))) {
+  if (!f.endsWith(".mjs")) continue;
+  const src = readFileSync(join(ROOT, "src", "js", "wc", f), "utf8");
+  for (const m of src.matchAll(/define\("(contour-[a-z0-9-]+)",\s*([A-Za-z0-9_$]+)\)/g)) {
+    const body = classBody(src, m[2]);
+    if (!body) continue;
+    const ev = new Set();
+    for (const x of body.matchAll(/new CustomEvent\(\s*"(contour:[a-z-]+)"/g)) ev.add(x[1]);
+    for (const x of body.matchAll(/\bemit\(\s*"(contour:[a-z-]+)"/g)) ev.add(x[1]);
+    // Form controls emit input/change through the shared `_emitForm(type)` helper
+    // with a dynamic type, so the literal scan cannot see them.
+    if (/_emitForm\(/.test(body)) { ev.add("contour:input"); ev.add("contour:change"); }
+    if (ev.size) eventsByTag[m[1]] = [...ev].sort();
+  }
+}
+
 // Build a compact API card per block from inventory data.
 const cards = blocks.map((b) => {
   const name = b.name;
@@ -21,6 +51,8 @@ const cards = blocks.map((b) => {
   const variants = (b.variants || []).map((v) => `<code>${v}</code>`).join(", ") || "—";
   const elems = (b.elements || []).length;
   const toks = (b.tokens || []).length;
+  const events = eventsByTag[tag] || [];
+  const evStr = events.map((e) => `<code>${e}</code>`).join(", ") || "—";
   // Stable per-card anchor (R26-59): documentation links component names to
   // `#api-c-<block>`, so the id is derived from the block name alone and must
   // not depend on card order or count.
@@ -31,6 +63,7 @@ const cards = blocks.map((b) => {
                 <dt>Inputs</dt><dd>${inputs}</dd>
                 <dt>Vars</dt><dd>${vars}</dd>
                 <dt>Variants</dt><dd>${variants}</dd>
+                <dt>Events</dt><dd>${evStr}</dd>
                 <dt>Elements</dt><dd>${elems}</dd>
                 <dt>Tokens</dt><dd>${toks}</dd>
               </dl>
@@ -40,7 +73,7 @@ const cards = blocks.map((b) => {
 
 const marker = "<!-- API-CARDS:GENERATED -->";
 const endMarker = "<!-- /API-CARDS:GENERATED -->";
-const block = `${marker}\n          <div class="c-panel">\n            <div class="c-panel__head"><div><h3 class="c-panel__title">Component API reference</h3></div></div>\n            <div class="c-panel__body">\n              <div class="c-stack">\n                <p>Per-element reference generated from <code>contour.components.json</code>: host-set inputs, sheet-defaulted vars, variants, element count and token count. Regenerate with <code>node tools/gen-api-cards.mjs</code>.</p>\n${cards}\n              </div>\n            </div>\n          </div>\n${endMarker}`;
+const block = `${marker}\n          <div class="c-panel">\n            <div class="c-panel__head"><div><h3 class="c-panel__title">Component API reference</h3></div></div>\n            <div class="c-panel__body">\n              <div class="c-stack">\n                <p>Per-element reference generated from <code>contour.components.json</code> (inputs, vars, variants, element/token counts) joined with the emitted <code>contour:*</code> events from the web-component layer. Regenerate with <code>node tools/gen-api-cards.mjs</code>.</p>\n${cards}\n              </div>\n            </div>\n          </div>\n${endMarker}`;
 
 const indexPath = join(ROOT, "index.html");
 const html = readFileSync(indexPath, "utf-8");

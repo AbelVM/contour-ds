@@ -48,8 +48,13 @@ export const Reactivity = {
   play: async ({ canvasElement }) => {
     const t = canvasElement.querySelector("contour-textarea");
     await expect(t).toBeTruthy();
+    const ta = canvasElement.querySelector("textarea");
+    await expect(ta).toHaveAttribute("aria-label", "Notes");
     t.setAttribute("label", "Comments");
-    await expect(t).toHaveAttribute("label", "Comments");
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    // The label is rendered as the textarea's aria-label; a no-op re-render
+    // leaves the old accessible name and fails this assertion.
+    await expect(canvasElement.querySelector("textarea")).toHaveAttribute("aria-label", "Comments");
   },
 };
 

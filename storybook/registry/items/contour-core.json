@@ -3,7 +3,7 @@
   "name": "contour-core",
   "type": "registry:style",
   "title": "Contour core",
-  "description": "Contour core surface: 192.1 kB of layered CSS, self-contained (the core layer is already inside it), 249 blocks and 310 custom properties declared under src/.",
+  "description": "Contour core surface: 192.5 kB of layered CSS, self-contained (the core layer is already inside it), 249 blocks and 310 custom properties declared under src/.",
   "registryDependencies": [],
   "files": [
     {
@@ -35,7 +35,7 @@
   "meta": {
     "distribution": "pointer",
     "selfContained": true,
-    "bundleBytes": 196758,
+    "bundleBytes": 197072,
     "shared": [
       {
         "path": "contour.tokens.json",

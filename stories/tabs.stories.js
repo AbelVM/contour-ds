@@ -55,7 +55,7 @@ export const TabChangeEvent = {
     tabButtons[0].focus();
     await userEvent.keyboard("{ArrowRight}");
     await expect(detail.index).toBe(1);
-    await expect(detail.label).toBe(tabButtons[1].getAttribute("aria-controls"));
+    await expect(detail.label).toBe(tabButtons[1].textContent.trim());
     await expect(tabButtons[1]).toHaveAttribute("aria-selected", "true");
   },
 };
@@ -94,7 +94,10 @@ export const Reactivity = {
   render,
   play: async ({ canvasElement }) => {
     const tabs = canvasElement.querySelector("contour-tabs");
-    const before = tabs.querySelectorAll("[role='tab']").length;
-    await expect(before).toBe(3);
+    await expect(tabs.querySelectorAll("[role='tab']").length).toBe(3);
+    tabs.setAttribute("tabs", JSON.stringify(["Overview", "Details", "Settings", "Billing"]));
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    // The rendered tab set must follow the attribute; a no-op re-render keeps 3.
+    await expect(tabs.querySelectorAll("[role='tab']").length).toBe(4);
   },
 };

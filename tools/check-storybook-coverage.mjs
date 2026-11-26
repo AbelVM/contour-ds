@@ -34,16 +34,40 @@ const registrySrc = existsSync(WC_DIR)
   ? readdirSync(WC_DIR).map((f) => readFileSync(join(WC_DIR, f), "utf8")).join("\n")
   : "";
 const definedTags = new Set([...registrySrc.matchAll(/define\("([^"]+)"\s*,/g)].map((m) => m[1]));
+// Loop-registered shadow wrappers (`shadow(name, …)` / SHADOW_SLOTS) never match
+// the literal-define regex above, so a story referencing one would be flagged
+// invented. Union every `contour-shadow-*` tag literal the shadow module names.
+const shadowSrc = existsSync(join(ROOT, "src", "js", "wc", "shadow.mjs"))
+  ? readFileSync(join(ROOT, "src", "js", "wc", "shadow.mjs"), "utf8")
+  : "";
+for (const m of shadowSrc.matchAll(/"(contour-shadow-[a-z0-9-]+)"/g)) definedTags.add(m[1]);
 const dedicatedTags = new Set([...dedicatedStorySource.matchAll(/makeStory\("([^"]+)"\)/g)].map((m) => m[1]));
 
 // observed attributes per tag, parsed from src/js/wc/*.mjs
+// Brace-bounded: a class that inherits `observed` (no own `static get observed`)
+// must NOT pick up a later class's list. The old `[\s\S]*?` regex crossed the
+// class boundary and mis-attributed the next class's observed list to it.
+function classBody(src, cls) {
+  const re = new RegExp("class\\s+" + cls + "\\s+extends\\s+ContourBase\\s*\\{");
+  const m = re.exec(src);
+  if (!m) return null;
+  let i = m.index + m[0].length;
+  let depth = 1;
+  const start = i;
+  for (; i < src.length && depth > 0; i++) {
+    if (src[i] === "{") depth++;
+    else if (src[i] === "}") depth--;
+  }
+  return src.slice(start, i - 1);
+}
 const observedByTag = {};
 for (const f of readdirSync(join(ROOT, "src", "js", "wc"))) {
   if (!f.endsWith(".mjs")) continue;
   const src = readFileSync(join(ROOT, "src", "js", "wc", f), "utf8");
   for (const m of src.matchAll(/define\("(contour-[a-z-]+)",\s*(\w+)\)/g)) {
     const tag = m[1]; const cls = m[2];
-    const om = src.match(new RegExp("class\\s+" + cls + "\\s+extends\\s+ContourBase\\s*\\{[\\s\\S]*?static get observed\\(\\)\\s*\\{\\s*return\\s*\\[([^\\]]*)\\]", "s"));
+    const body = classBody(src, cls);
+    const om = body && body.match(/static get observed\(\)\s*\{\s*return\s*\[([^\]]*)\]/s);
     if (om) {
       observedByTag[tag] = om[1].split(",").map((a) => a.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
     }
@@ -159,7 +183,7 @@ for (const f of files) {
         if (block[i] === "{") { d++; i++; continue; }
         if (block[i] === "}") { d--; i++; continue; }
         if (d === 0) {
-          const m = block.slice(i).match(/^\s*([\w-]+)\s*:/);
+          const m = block.slice(i).match(/^\s*["']?([\w-]+)["']?\s*:/);
           if (m) { keys.push(m[1]); i += m[0].length; continue; }
         }
         i++;
@@ -202,14 +226,14 @@ for (const f of files) {
     errors.push(`${relative(ROOT, f)} does not reference a shipped dist/ asset`);
   }
 
-  perStory.push({ file: relative(ROOT, f), title, stories: storyNames.length, maturity: fileMaturity, a11y, play: filePlayCount });
+  perStory.push({ file: relative(ROOT, f), title, stories: storyNames.length, maturity: fileMaturity, a11y, play: filePlayCount, catalog: f === dedicatedStoryFile });
 }
 
 if (inventedTags.size) {
   for (const t of inventedTags) errors.push(`story references undefined custom element: ${t}`);
 }
 
-const missingDedicated = [...definedTags].filter((tag) => !dedicatedTags.has(tag));
+const missingDedicated = [...definedTags].filter((tag) => !tag.includes("shadow-") && !dedicatedTags.has(tag));
 if (missingDedicated.length) {
   errors.push(`registered custom elements without dedicated stories: ${missingDedicated.join(", ")}`);
 }
@@ -235,17 +259,41 @@ const missingHighRisk = HIGH_RISK.filter((b) => {
   return !allSrc.includes(tag);
 });
 
+// Per-family interaction metric: a global play count can hide a family with no
+// interaction at all, so group play by the title's family segment and report the
+// distribution. A family that ships stories but zero play is called out.
+const familyPlay = {};
+for (const s of perStory) {
+  const fam = (s.title.split("/")[1] || s.title).trim();
+  familyPlay[fam] = (familyPlay[fam] || 0) + s.play;
+}
+const familyEntries = Object.entries(familyPlay).sort((a, b) => a[0].localeCompare(b[0]));
+const familyMin = familyEntries.length ? Math.min(...familyEntries.map(([, n]) => n)) : 0;
+const zeroPlayFamilies = familyEntries.filter(([, n]) => n === 0).map(([f]) => f);
+
+// Focused vs catalog (R24-170): the registered-elements factory emits one
+// existence-only stub per element (the "catalog"), while every other file is a
+// hand-written "focused" story. A single total hides how much of the suite is
+// stubs, so the two populations are reported separately.
+const catalogStories = perStory.filter((s) => s.catalog).reduce((n, s) => n + s.stories, 0);
+const focusedStories = storyCount - catalogStories;
+const focusedFiles = perStory.filter((s) => !s.catalog).length;
+const catalogFiles = perStory.filter((s) => s.catalog).length;
+
 console.log("Storybook coverage report");
 console.log(`  story files: ${files.length}`);
 console.log(`  stories: ${storyCount}`);
-console.log(`  stories with play functions (estimated): ${playCount}`);
+  console.log(`  stories with play functions (estimated): ${playCount}`);
+  console.log(`  focused stories: ${focusedStories} across ${focusedFiles} file(s); catalog stubs: ${catalogStories} across ${catalogFiles} file(s)`);
 console.log(`  titles: ${titles.join(", ") || "(none)"}`);
 console.log(`  inventory blocks: ${inventoryBlocks.length}`);
 console.log(`  defined custom elements: ${definedTags.size}`);
 console.log(`  dedicated element stories: ${dedicatedTags.size}`);
 console.log(`  a11y status (files): ${JSON.stringify(a11yStatus)}`);
 console.log(`  a11y todos: ${a11yTodos.map(({ file, ids, owner, review }) => `${file} (${ids.join(", ") || "issue"}; ${owner}; review ${review})`).join(", ") || "(none)"}`);
-console.log(`  maturity counts: ${JSON.stringify(maturityCounts)}`);
+  console.log(`  maturity counts: ${JSON.stringify(maturityCounts)}`);
+  console.log(`  per-family play (min ${familyMin}): ${familyEntries.map(([f, n]) => `${f}=${n}`).join(", ")}`);
+  if (zeroPlayFamilies.length) console.log(`  families with no play: ${zeroPlayFamilies.join(", ")}`);
 
 if (storyCount === 0) errors.push("zero stories discovered");
 if (playCount < 5) errors.push(`only ${playCount} stories with play functions (pilot target: >=5)`);
@@ -267,6 +315,13 @@ const artifact = {
   a11yStatus,
   a11yTodos,
   perStory,
+  focusedStories,
+  catalogStories,
+  focusedFiles,
+  catalogFiles,
+  familyPlay: Object.fromEntries(familyEntries),
+  familyPlayMin: familyMin,
+  zeroPlayFamilies,
   highRisk: { total: HIGH_RISK.length, covered: HIGH_RISK.length - missingHighRisk.length, missing: missingHighRisk },
   inventoryBlocks: inventoryBlocks.length,
   definedElements: definedTags.size,

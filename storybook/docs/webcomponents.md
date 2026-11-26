@@ -128,8 +128,11 @@ Flow summary. contour-flow-map accepts a flows (alias edges) JSON array and rend
 - Attribute & property reference
 - Attribute & property reference
 - Attribute & property reference
+- Attribute & property reference
 - Attribute contracts
 - Contract notes
+- Attribute & property reference
+- Attribute & property reference
 
 ## Blocks documented here
 
@@ -166,4 +169,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4f58ed8c7639d2bf` · last committed 2026-11-25T16:55:21+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T13:13:16+01:00 · no URL: the project is private until v1.0.

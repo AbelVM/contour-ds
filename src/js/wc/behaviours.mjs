@@ -189,8 +189,11 @@ export function wireTabs(host) {
         panels.forEach((p, i) => { p.hidden = i !== index; });
       }
       if (focus) try { tab.focus(); } catch (e) { /* detached mid-key */ }
-      // Emit activation so consumers can observe tab changes (B3-10).
-      const name = tab.getAttribute("aria-controls") || tab.textContent || "";
+      // Emit activation so consumers can observe tab changes (B3-10). The label
+      // is the tab's own text (what the reader sees), not the panel id it
+      // controls — a consumer matching a tab by name should not have to know the
+      // aria-controls target (R24-75 NAV-22).
+      const name = tab.textContent.trim() || tab.getAttribute("aria-controls") || "";
       host.dispatchEvent(new CustomEvent("contour:tab-change", { bubbles: true, composed: true, detail: { index: tabs.indexOf(tab), label: name } }));
     };
     // Same-document View Transitions (BY-24). A tab swap runs inside
@@ -1091,8 +1094,10 @@ export function wireCopy(host) {
         if (icon && originalHref) icon.setAttribute("href", originalHref);
         btn.setAttribute("aria-label", originalLabel);
         delete btn.dataset.copied;
+        btn._copyTimer = null;
       }, 1600);
-      onDispose(host, () => clearTimeout(timer));
+      if (btn._copyTimer) clearTimeout(btn._copyTimer);
+      btn._copyTimer = timer;
     };
     const doCopy = async () => {
       try {

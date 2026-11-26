@@ -3071,6 +3071,14 @@
     border-color: var(--color-danger);
   }
 
+  /* :user-valid mirrors :user-invalid for the success state — only matches
+     after interaction, so a valid field doesn't flash green on load. */
+  .c-input:user-valid,
+  .c-select:user-valid,
+  .c-textarea:user-valid {
+    border-color: var(--color-success);
+  }
+
   .c-input[aria-invalid="true"]:focus-visible,
   .c-textarea[aria-invalid="true"]:focus-visible {
     outline: none;
@@ -3377,7 +3385,7 @@
 
   /* Fieldset (R18-34): the platform draws the group boundary; the component
      only adds the legend spacing. */
-  .c-fieldset { border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 0.75rem 1rem; }
+  .c-fieldset { border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: calc(0.75rem * var(--density, 1)) calc(1rem * var(--density, 1)); }
   .c-fieldset__legend { padding-inline: 0.25rem; font-weight: var(--weight-semibold); color: var(--color-text); }
 
   /* Checkbox group (R18-34): a fieldset of checkboxes. */
@@ -4061,6 +4069,8 @@
   }
 
   .c-alert__icon {
+    grid-column: 1;
+    grid-row: 1;
     inline-size: calc(1.15rem * var(--density, 1));
     block-size: calc(1.15rem * var(--density, 1));
     margin-block-start: calc(0.1rem * var(--density, 1));
@@ -4073,16 +4083,19 @@
   }
 
   .c-alert__title {
+    grid-column: 2;
     font-weight: var(--weight-semibold);
     color: var(--color-text-strong);
     margin-block-end: calc(0.15rem * var(--density, 1));
   }
 
   .c-alert__body {
+    grid-column: 2;
     color: var(--color-text-muted);
   }
 
   .c-alert__actions {
+    grid-column: 2;
     display: flex;
     flex-wrap: wrap;
     gap: calc(var(--space-xs) * var(--density, 1));
@@ -4134,6 +4147,9 @@
   }
 
   .c-alert__close {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
     color: var(--color-text-subtle);
     cursor: pointer;
     padding: calc(0.35rem * var(--density, 1));
@@ -4207,6 +4223,7 @@
     overflow: hidden;
     contain: layout;
     position: relative;
+    touch-action: pan-x;
   }
   /* The indicator rides the pull offset (R20 T-25): --ptr-offset had no
      consumer at all, so the gesture was visually inert. It hides above the
@@ -6037,7 +6054,7 @@
     block-size: calc(1.5rem * var(--density, 1));
     border-radius: var(--radius-sm);
     border: 1px solid var(--color-border);
-    background: var(--swatch-color, #000);
+    background: var(--swatch-color, var(--color-surface-1));
     cursor: pointer; }
   .c-swatch.is-selected { outline: 2px solid var(--color-primary); outline-offset: 2px; }
   .c-swatch__btn { inline-size: 100%; block-size: 100%; border: none; background: transparent; cursor: pointer; }
@@ -6647,7 +6664,7 @@
   .c-map-popup__cluster-item { font-size: var(--type-sm); }
   .c-map-popup__cluster-list { margin: 0; padding: 0; list-style: none; }
 
-  .c-measure__unit-select { font-size: var(--type-sm); }
+  .c-measure__unit-select { font-size: var(--type-sm); pointer-events: auto; }
 
   .c-menu__group { padding-block: calc(0.25rem * var(--density, 1)); }
   .c-menu__group-label {
@@ -7685,9 +7702,22 @@
     color: var(--color-danger-text);
   }
 
-   .c-delta--flat {
-      color: var(--color-text-subtle);
-    }
+  .c-delta--flat {
+    color: var(--color-text-subtle);
+  }
+
+  /* Tone overrides direction so polarity (e.g. down-good / up-bad) wins. */
+  .c-delta--good {
+    color: var(--color-success-text);
+  }
+
+  .c-delta--bad {
+    color: var(--color-danger-text);
+  }
+
+  .c-delta--neutral {
+    color: var(--color-text-subtle);
+  }
 
    .c-kpi__note {
     font-size: var(--type-xs);
@@ -9848,8 +9878,8 @@
      position: absolute;
      inset-block-start: 50%;
      inset-inline-start: 50%;
-     inline-size: calc(1.5rem * var(--density, 1));
-     block-size: calc(1.5rem * var(--density, 1));
+     inline-size: calc(2rem * var(--density, 1));
+     block-size: calc(2rem * var(--density, 1));
     background: var(--color-primary);
     border-radius: 50%;
     transform: translate(-50%, -50%);

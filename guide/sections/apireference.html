@@ -5,7 +5,7 @@
             <div class="c-panel__head"><div><h3 class="c-panel__title">Component API reference</h3></div></div>
             <div class="c-panel__body">
               <div class="c-stack">
-                <p>Per-element reference generated from <code>contour.components.json</code>: host-set inputs, sheet-defaulted vars, variants, element count and token count. Regenerate with <code>node tools/gen-api-cards.mjs</code>.</p>
+                <p>Per-element reference generated from <code>contour.components.json</code> (inputs, vars, variants, element/token counts) joined with the emitted <code>contour:*</code> events from the web-component layer. Regenerate with <code>node tools/gen-api-cards.mjs</code>.</p>
           <details class="c-disclosure" id="api-c-c-accordion" data-api-card="c-accordion">
             <summary class="c-disclosure__summary"><code>contour-accordion</code></summary>
             <div class="c-disclosure__body">
@@ -13,6 +13,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:toggle</code></dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>5</dd>
               </dl>
@@ -25,6 +26,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:activity-select</code></dd>
                 <dt>Elements</dt><dd>10</dd>
                 <dt>Tokens</dt><dd>11</dd>
               </dl>
@@ -37,6 +39,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:activity-clear</code>, <code>contour:activity-filter</code>, <code>contour:activity-select</code></dd>
                 <dt>Elements</dt><dd>15</dd>
                 <dt>Tokens</dt><dd>22</dd>
               </dl>
@@ -49,6 +52,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:advanced-toggle</code></dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>3</dd>
               </dl>
@@ -61,6 +65,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:affordance-activate</code></dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>17</dd>
               </dl>
@@ -73,6 +78,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>2</dd>
               </dl>
@@ -85,6 +91,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-alert--accent</code>, <code>c-alert--danger</code>, <code>c-alert--info</code>, <code>c-alert--success</code>, <code>c-alert--warning</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>8</dd>
                 <dt>Tokens</dt><dd>33</dd>
               </dl>
@@ -97,6 +104,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>2</dd>
                 <dt>Tokens</dt><dd>3</dd>
               </dl>
@@ -109,6 +117,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>4</dd>
               </dl>
@@ -121,6 +130,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:loop-change</code>, <code>contour:seek</code>, <code>contour:speed-change</code>, <code>contour:time-change</code>, <code>contour:toggle</code></dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>5</dd>
               </dl>
@@ -133,6 +143,7 @@
                 <dt>Inputs</dt><dd><code>--annotation-x</code>, <code>--annotation-y</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:drag</code>, <code>contour:dragend</code></dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>11</dd>
               </dl>
@@ -145,6 +156,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>8</dd>
               </dl>
@@ -157,6 +169,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>2</dd>
                 <dt>Tokens</dt><dd>3</dd>
               </dl>
@@ -169,6 +182,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-avatar--accent</code>, <code>c-avatar--lg</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>13</dd>
               </dl>
@@ -181,6 +195,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>5</dd>
               </dl>
@@ -193,6 +208,7 @@
                 <dt>Inputs</dt><dd><code>--tick-pos</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-axis--horizontal</code>, <code>c-axis--value-ticks</code>, <code>c-axis--vertical</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>6</dd>
               </dl>
@@ -205,6 +221,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-badge--accent</code>, <code>c-badge--danger</code>, <code>c-badge--data</code>, <code>c-badge--dot</code>, <code>c-badge--outline</code>, <code>c-badge--primary</code>, <code>c-badge--success</code>, <code>c-badge--warning</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>23</dd>
               </dl>
@@ -217,6 +234,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>3</dd>
               </dl>
@@ -229,6 +247,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-banner--danger</code>, <code>c-banner--error</code>, <code>c-banner--info</code>, <code>c-banner--success</code>, <code>c-banner--warning</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>12</dd>
               </dl>
@@ -241,6 +260,7 @@
                 <dt>Inputs</dt><dd><code>--bv-cell</code>, <code>--bv-cols</code>, <code>--bv-rows</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:clear</code>, <code>contour:select</code></dd>
                 <dt>Elements</dt><dd>6</dd>
                 <dt>Tokens</dt><dd>12</dd>
               </dl>
@@ -253,6 +273,7 @@
                 <dt>Inputs</dt><dd><code>--bv-cell</code>, <code>--bv-cols</code>, <code>--bv-rows</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>6</dd>
                 <dt>Tokens</dt><dd>9</dd>
               </dl>
@@ -265,6 +286,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-box--border</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>5</dd>
               </dl>
@@ -277,6 +299,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>2</dd>
                 <dt>Tokens</dt><dd>10</dd>
               </dl>
@@ -289,6 +312,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:select</code></dd>
                 <dt>Elements</dt><dd>5</dd>
                 <dt>Tokens</dt><dd>6</dd>
               </dl>
@@ -301,6 +325,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>2</dd>
                 <dt>Tokens</dt><dd>2</dd>
               </dl>
@@ -313,6 +338,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:brush</code>, <code>contour:brush-end</code>, <code>contour:brush-start</code>, <code>contour:filter-change</code></dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>11</dd>
               </dl>
@@ -325,6 +351,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd><code>--btn-bg</code>, <code>--btn-border</code>, <code>--btn-fg</code>, <code>--btn-shadow</code></dd>
                 <dt>Variants</dt><dd><code>c-btn--accent</code>, <code>c-btn--block</code>, <code>c-btn--danger</code>, <code>c-btn--ghost</code>, <code>c-btn--icon</code>, <code>c-btn--lg</code>, <code>c-btn--outline</code>, <code>c-btn--primary</code>, <code>c-btn--quiet-danger</code>, <code>c-btn--secondary</code>, <code>c-btn--sm</code></dd>
+                <dt>Events</dt><dd><code>contour:activate</code></dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>44</dd>
               </dl>
@@ -337,6 +364,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-btn-group--attached</code></dd>
+                <dt>Events</dt><dd><code>contour:btn-group-change</code></dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>3</dd>
               </dl>
@@ -349,6 +377,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code>, <code>contour:select</code></dd>
                 <dt>Elements</dt><dd>11</dd>
                 <dt>Tokens</dt><dd>14</dd>
               </dl>
@@ -361,6 +390,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-callout--accent</code>, <code>c-callout--danger</code>, <code>c-callout--note</code>, <code>c-callout--tip</code>, <code>c-callout--warning</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>4</dd>
                 <dt>Tokens</dt><dd>30</dd>
               </dl>
@@ -373,6 +403,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>22</dd>
               </dl>
@@ -385,6 +416,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code></dd>
                 <dt>Elements</dt><dd>7</dd>
                 <dt>Tokens</dt><dd>7</dd>
               </dl>
@@ -397,6 +429,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:select</code></dd>
                 <dt>Elements</dt><dd>4</dd>
                 <dt>Tokens</dt><dd>14</dd>
               </dl>
@@ -409,6 +442,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:filter-change</code>, <code>contour:select</code></dd>
                 <dt>Elements</dt><dd>5</dd>
                 <dt>Tokens</dt><dd>12</dd>
               </dl>
@@ -421,6 +455,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>8</dd>
                 <dt>Tokens</dt><dd>16</dd>
               </dl>
@@ -433,6 +468,7 @@
                 <dt>Inputs</dt><dd><code>--c</code>, <code>--h</code>, <code>--w</code>, <code>--x</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-chart--donut</code>, <code>c-chart--histogram</code></dd>
+                <dt>Events</dt><dd><code>contour:filter-change</code>, <code>contour:select</code></dd>
                 <dt>Elements</dt><dd>30</dd>
                 <dt>Tokens</dt><dd>44</dd>
               </dl>
@@ -445,6 +481,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>2</dd>
                 <dt>Tokens</dt><dd>5</dd>
               </dl>
@@ -457,6 +494,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code>, <code>contour:input</code></dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>16</dd>
               </dl>
@@ -469,6 +507,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code></dd>
                 <dt>Elements</dt><dd>2</dd>
                 <dt>Tokens</dt><dd>2</dd>
               </dl>
@@ -481,6 +520,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-chip--accent</code>, <code>c-chip--primary</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>2</dd>
                 <dt>Tokens</dt><dd>20</dd>
               </dl>
@@ -493,6 +533,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>2</dd>
               </dl>
@@ -505,6 +546,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-code--numbered</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>5</dd>
                 <dt>Tokens</dt><dd>12</dd>
               </dl>
@@ -517,6 +559,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>7</dd>
                 <dt>Tokens</dt><dd>16</dd>
               </dl>
@@ -529,6 +572,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>2</dd>
               </dl>
@@ -541,6 +585,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code></dd>
                 <dt>Elements</dt><dd>8</dd>
                 <dt>Tokens</dt><dd>9</dd>
               </dl>
@@ -553,6 +598,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code></dd>
                 <dt>Elements</dt><dd>9</dd>
                 <dt>Tokens</dt><dd>16</dd>
               </dl>
@@ -565,6 +611,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>0</dd>
               </dl>
@@ -577,6 +624,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>1</dd>
               </dl>
@@ -589,6 +637,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:select</code></dd>
                 <dt>Elements</dt><dd>16</dd>
                 <dt>Tokens</dt><dd>33</dd>
               </dl>
@@ -601,6 +650,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>0</dd>
               </dl>
@@ -613,6 +663,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:close</code>, <code>contour:open</code>, <code>contour:select</code></dd>
                 <dt>Elements</dt><dd>4</dd>
                 <dt>Tokens</dt><dd>15</dd>
               </dl>
@@ -625,6 +676,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>6</dd>
                 <dt>Tokens</dt><dd>18</dd>
               </dl>
@@ -637,6 +689,7 @@
                 <dt>Inputs</dt><dd><code>--comparison-pos</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:drag</code></dd>
                 <dt>Elements</dt><dd>6</dd>
                 <dt>Tokens</dt><dd>12</dd>
               </dl>
@@ -649,6 +702,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:bearing</code></dd>
                 <dt>Elements</dt><dd>11</dd>
                 <dt>Tokens</dt><dd>10</dd>
               </dl>
@@ -661,6 +715,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-container--scrollable</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>5</dd>
               </dl>
@@ -673,6 +728,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:select</code></dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>8</dd>
               </dl>
@@ -685,6 +741,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:select</code></dd>
                 <dt>Elements</dt><dd>7</dd>
                 <dt>Tokens</dt><dd>10</dd>
               </dl>
@@ -697,6 +754,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:copy</code></dd>
                 <dt>Elements</dt><dd>5</dd>
                 <dt>Tokens</dt><dd>12</dd>
               </dl>
@@ -709,6 +767,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>14</dd>
               </dl>
@@ -721,6 +780,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>3</dd>
               </dl>
@@ -733,6 +793,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:select</code></dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>2</dd>
               </dl>
@@ -745,6 +806,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>2</dd>
               </dl>
@@ -757,6 +819,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:dash-action</code></dd>
                 <dt>Elements</dt><dd>2</dd>
                 <dt>Tokens</dt><dd>14</dd>
               </dl>
@@ -769,6 +832,7 @@
                 <dt>Inputs</dt><dd><code>--dashboard-grid-cols</code>, <code>--dashboard-grid-gap</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>0</dd>
               </dl>
@@ -781,6 +845,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:export</code></dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>2</dd>
               </dl>
@@ -793,8 +858,9 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
-                <dt>Elements</dt><dd>3</dd>
-                <dt>Tokens</dt><dd>5</dd>
+                <dt>Events</dt><dd><code>contour:resize</code>, <code>contour:select</code>, <code>contour:sort</code></dd>
+                <dt>Elements</dt><dd>2</dd>
+                <dt>Tokens</dt><dd>1</dd>
               </dl>
             </div>
           </details>
@@ -805,6 +871,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>1</dd>
               </dl>
@@ -817,6 +884,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-datamark--catchment</code>, <code>c-datamark--hex</code>, <code>c-datamark--isoline</code>, <code>c-datamark--route</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>7</dd>
               </dl>
@@ -829,6 +897,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code></dd>
                 <dt>Elements</dt><dd>12</dd>
                 <dt>Tokens</dt><dd>18</dd>
               </dl>
@@ -841,6 +910,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code></dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>5</dd>
               </dl>
@@ -852,7 +922,8 @@
               <dl class="c-stack">
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
-                <dt>Variants</dt><dd><code>c-delta--down</code>, <code>c-delta--flat</code>, <code>c-delta--up</code></dd>
+                <dt>Variants</dt><dd><code>c-delta--bad</code>, <code>c-delta--down</code>, <code>c-delta--flat</code>, <code>c-delta--good</code>, <code>c-delta--neutral</code>, <code>c-delta--up</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>8</dd>
               </dl>
@@ -865,6 +936,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code></dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>0</dd>
               </dl>
@@ -877,6 +949,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>2</dd>
               </dl>
@@ -889,6 +962,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:close</code>, <code>contour:open</code></dd>
                 <dt>Elements</dt><dd>5</dd>
                 <dt>Tokens</dt><dd>25</dd>
               </dl>
@@ -901,6 +975,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:diff-activate</code></dd>
                 <dt>Elements</dt><dd>5</dd>
                 <dt>Tokens</dt><dd>10</dd>
               </dl>
@@ -913,6 +988,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:toggle</code></dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>20</dd>
               </dl>
@@ -925,6 +1001,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>6</dd>
               </dl>
@@ -937,6 +1014,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:do-dont-activate</code></dd>
                 <dt>Elements</dt><dd>4</dd>
                 <dt>Tokens</dt><dd>13</dd>
               </dl>
@@ -949,6 +1027,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:docs-nav-select</code></dd>
                 <dt>Elements</dt><dd>11</dd>
                 <dt>Tokens</dt><dd>22</dd>
               </dl>
@@ -961,6 +1040,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>7</dd>
                 <dt>Tokens</dt><dd>23</dd>
               </dl>
@@ -973,6 +1053,7 @@
                 <dt>Inputs</dt><dd><code>--c</code></dd>
                 <dt>Vars</dt><dd><code>--donut-stroke-width</code></dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:select</code></dd>
                 <dt>Elements</dt><dd>8</dd>
                 <dt>Tokens</dt><dd>16</dd>
               </dl>
@@ -985,6 +1066,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>0</dd>
               </dl>
@@ -997,6 +1079,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-dot--accent</code>, <code>c-dot--danger</code>, <code>c-dot--live</code>, <code>c-dot--primary</code>, <code>c-dot--success</code>, <code>c-dot--warning</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>13</dd>
               </dl>
@@ -1009,6 +1092,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-drag-handle--dots</code></dd>
+                <dt>Events</dt><dd><code>contour:drag</code></dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>7</dd>
               </dl>
@@ -1021,6 +1105,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-draggable--dragging</code></dd>
+                <dt>Events</dt><dd><code>contour:activate</code>, <code>contour:dragend</code>, <code>contour:dragstart</code>, <code>contour:move</code></dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>2</dd>
               </dl>
@@ -1033,6 +1118,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-drawer--inline</code></dd>
+                <dt>Events</dt><dd><code>contour:close</code>, <code>contour:open</code></dd>
                 <dt>Elements</dt><dd>5</dd>
                 <dt>Tokens</dt><dd>22</dd>
               </dl>
@@ -1045,6 +1131,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-drop-indicator--visible</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>3</dd>
               </dl>
@@ -1057,6 +1144,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-drop-zone--active</code>, <code>c-drop-zone--reject</code></dd>
+                <dt>Events</dt><dd><code>contour:drop</code></dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>8</dd>
               </dl>
@@ -1069,6 +1157,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:select</code></dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>4</dd>
               </dl>
@@ -1081,6 +1170,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>1</dd>
               </dl>
@@ -1093,6 +1183,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>4</dd>
                 <dt>Tokens</dt><dd>18</dd>
               </dl>
@@ -1105,6 +1196,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:error</code></dd>
                 <dt>Elements</dt><dd>2</dd>
                 <dt>Tokens</dt><dd>15</dd>
               </dl>
@@ -1117,6 +1209,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:toggle</code></dd>
                 <dt>Elements</dt><dd>2</dd>
                 <dt>Tokens</dt><dd>7</dd>
               </dl>
@@ -1129,6 +1222,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:activate</code></dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>7</dd>
               </dl>
@@ -1141,6 +1235,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>7</dd>
                 <dt>Tokens</dt><dd>22</dd>
               </dl>
@@ -1153,6 +1248,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>15</dd>
               </dl>
@@ -1165,6 +1261,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:inspect-action</code></dd>
                 <dt>Elements</dt><dd>8</dd>
                 <dt>Tokens</dt><dd>15</dd>
               </dl>
@@ -1177,6 +1274,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>10</dd>
               </dl>
@@ -1189,6 +1287,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>4</dd>
                 <dt>Tokens</dt><dd>15</dd>
               </dl>
@@ -1201,8 +1300,9 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>1</dd>
-                <dt>Tokens</dt><dd>4</dd>
+                <dt>Tokens</dt><dd>5</dd>
               </dl>
             </div>
           </details>
@@ -1213,6 +1313,7 @@
                 <dt>Inputs</dt><dd><code>--depth</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>4</dd>
                 <dt>Tokens</dt><dd>5</dd>
               </dl>
@@ -1225,6 +1326,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code></dd>
                 <dt>Elements</dt><dd>7</dd>
                 <dt>Tokens</dt><dd>14</dd>
               </dl>
@@ -1237,6 +1339,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code>, <code>contour:clear-all</code>, <code>contour:input</code>, <code>contour:mode-change</code>, <code>contour:scope-change</code></dd>
                 <dt>Elements</dt><dd>9</dd>
                 <dt>Tokens</dt><dd>23</dd>
               </dl>
@@ -1249,6 +1352,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>17</dd>
               </dl>
@@ -1261,6 +1365,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-flag--primary</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>11</dd>
               </dl>
@@ -1273,6 +1378,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>9</dd>
                 <dt>Tokens</dt><dd>21</dd>
               </dl>
@@ -1285,6 +1391,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>6</dd>
                 <dt>Tokens</dt><dd>15</dd>
               </dl>
@@ -1297,6 +1404,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:submit</code></dd>
                 <dt>Elements</dt><dd>4</dd>
                 <dt>Tokens</dt><dd>11</dd>
               </dl>
@@ -1309,6 +1417,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>13</dd>
                 <dt>Tokens</dt><dd>17</dd>
               </dl>
@@ -1321,6 +1430,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:search</code>, <code>contour:select</code></dd>
                 <dt>Elements</dt><dd>4</dd>
                 <dt>Tokens</dt><dd>7</dd>
               </dl>
@@ -1333,6 +1443,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-header--scrolled</code></dd>
+                <dt>Events</dt><dd><code>contour:toggle</code></dd>
                 <dt>Elements</dt><dd>4</dd>
                 <dt>Tokens</dt><dd>22</dd>
               </dl>
@@ -1345,6 +1456,7 @@
                 <dt>Inputs</dt><dd><code>--c</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:select</code></dd>
                 <dt>Elements</dt><dd>4</dd>
                 <dt>Tokens</dt><dd>19</dd>
               </dl>
@@ -1357,6 +1469,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>9</dd>
                 <dt>Tokens</dt><dd>16</dd>
               </dl>
@@ -1369,6 +1482,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:close</code>, <code>contour:open</code></dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>13</dd>
               </dl>
@@ -1381,6 +1495,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>0</dd>
               </dl>
@@ -1393,6 +1508,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-icon-badge--accent</code>, <code>c-icon-badge--data</code>, <code>c-icon-badge--warning</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>10</dd>
               </dl>
@@ -1405,8 +1521,9 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code>, <code>contour:input</code></dd>
                 <dt>Elements</dt><dd>2</dd>
-                <dt>Tokens</dt><dd>20</dd>
+                <dt>Tokens</dt><dd>21</dd>
               </dl>
             </div>
           </details>
@@ -1417,6 +1534,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code>, <code>contour:input</code></dd>
                 <dt>Elements</dt><dd>2</dd>
                 <dt>Tokens</dt><dd>4</dd>
               </dl>
@@ -1429,6 +1547,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>9</dd>
               </dl>
@@ -1441,6 +1560,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>5</dd>
                 <dt>Tokens</dt><dd>9</dd>
               </dl>
@@ -1453,6 +1573,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>7</dd>
                 <dt>Tokens</dt><dd>17</dd>
               </dl>
@@ -1465,6 +1586,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd><code>--kbd-font-size</code>, <code>--kbd-padding</code></dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>7</dd>
               </dl>
@@ -1477,6 +1599,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>11</dd>
                 <dt>Tokens</dt><dd>20</dd>
               </dl>
@@ -1489,6 +1612,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>7</dd>
                 <dt>Tokens</dt><dd>15</dd>
               </dl>
@@ -1501,6 +1625,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>7</dd>
                 <dt>Tokens</dt><dd>22</dd>
               </dl>
@@ -1513,6 +1638,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:layer-duplicate</code>, <code>contour:layer-opacity</code>, <code>contour:layer-projection</code>, <code>contour:layer-remove</code>, <code>contour:layer-rename</code>, <code>contour:layer-reorder</code>, <code>contour:layer-visibility</code>, <code>contour:layer-zoom</code></dd>
                 <dt>Elements</dt><dd>16</dd>
                 <dt>Tokens</dt><dd>19</dd>
               </dl>
@@ -1525,6 +1651,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:layer-toggle</code></dd>
                 <dt>Elements</dt><dd>8</dd>
                 <dt>Tokens</dt><dd>20</dd>
               </dl>
@@ -1537,6 +1664,7 @@
                 <dt>Inputs</dt><dd><code>--c</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-legend--graduated</code>, <code>c-legend--inline</code>, <code>c-legend--interactive</code></dd>
+                <dt>Events</dt><dd><code>contour:break-change</code>, <code>contour:clear</code>, <code>contour:filter-change</code>, <code>contour:legend-toggle</code>, <code>contour:select</code>, <code>contour:style-resolved</code></dd>
                 <dt>Elements</dt><dd>28</dd>
                 <dt>Tokens</dt><dd>41</dd>
               </dl>
@@ -1549,6 +1677,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>6</dd>
               </dl>
@@ -1561,6 +1690,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>1</dd>
               </dl>
@@ -1573,6 +1703,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-live-badge--connected</code>, <code>c-live-badge--disconnected</code>, <code>c-live-badge--stale</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>11</dd>
               </dl>
@@ -1585,6 +1716,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>2</dd>
               </dl>
@@ -1597,6 +1729,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>9</dd>
               </dl>
@@ -1609,6 +1742,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:map-attach</code>, <code>contour:map-control</code>, <code>contour:map-detach</code></dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>1</dd>
               </dl>
@@ -1621,6 +1755,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>6</dd>
               </dl>
@@ -1633,6 +1768,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-map-panel--bottom</code>, <code>c-map-panel--left</code>, <code>c-map-panel--right</code>, <code>c-map-panel--top</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>9</dd>
               </dl>
@@ -1645,6 +1781,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-map-popup--flip-both</code>, <code>c-map-popup--flip-x</code>, <code>c-map-popup--flip-y</code></dd>
+                <dt>Events</dt><dd><code>contour:close</code>, <code>contour:cluster-toggle</code>, <code>contour:map-popup-reposition</code></dd>
                 <dt>Elements</dt><dd>5</dd>
                 <dt>Tokens</dt><dd>13</dd>
               </dl>
@@ -1657,6 +1794,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd><code>--map-ctrl-border</code>, <code>--map-ctrl-gap</code>, <code>--map-ctrl-icon</code>, <code>--map-ctrl-radius</code>, <code>--map-ctrl-size</code>, <code>--map-ctrl-surface</code></dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>6</dd>
                 <dt>Tokens</dt><dd>21</dd>
               </dl>
@@ -1669,6 +1807,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>4</dd>
               </dl>
@@ -1681,6 +1820,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code></dd>
                 <dt>Elements</dt><dd>8</dd>
                 <dt>Tokens</dt><dd>16</dd>
               </dl>
@@ -1693,6 +1833,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>10</dd>
                 <dt>Tokens</dt><dd>24</dd>
               </dl>
@@ -1705,6 +1846,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd><code>--meter-color</code>, <code>--meter-size</code>, <code>--meter-value</code></dd>
                 <dt>Variants</dt><dd><code>c-meter--accent</code>, <code>c-meter--data</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>6</dd>
                 <dt>Tokens</dt><dd>16</dd>
               </dl>
@@ -1717,6 +1859,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>4</dd>
                 <dt>Tokens</dt><dd>10</dd>
               </dl>
@@ -1729,6 +1872,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:move</code></dd>
                 <dt>Elements</dt><dd>5</dd>
                 <dt>Tokens</dt><dd>11</dd>
               </dl>
@@ -1741,6 +1885,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:read</code>, <code>contour:select</code></dd>
                 <dt>Elements</dt><dd>11</dd>
                 <dt>Tokens</dt><dd>13</dd>
               </dl>
@@ -1753,6 +1898,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code></dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>8</dd>
               </dl>
@@ -1765,6 +1911,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>4</dd>
                 <dt>Tokens</dt><dd>19</dd>
               </dl>
@@ -1777,6 +1924,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>7</dd>
                 <dt>Tokens</dt><dd>13</dd>
               </dl>
@@ -1789,6 +1937,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:add</code>, <code>contour:change</code>, <code>contour:remove</code></dd>
                 <dt>Elements</dt><dd>5</dd>
                 <dt>Tokens</dt><dd>8</dd>
               </dl>
@@ -1801,6 +1950,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-panel--collapsed</code></dd>
+                <dt>Events</dt><dd><code>contour:collapse</code></dd>
                 <dt>Elements</dt><dd>11</dd>
                 <dt>Tokens</dt><dd>26</dd>
               </dl>
@@ -1813,6 +1963,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-pill--danger</code>, <code>c-pill--live</code>, <code>c-pill--success</code>, <code>c-pill--warning</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>25</dd>
               </dl>
@@ -1825,6 +1976,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:aggregate</code>, <code>contour:filter</code>, <code>contour:filter-change</code>, <code>contour:select</code>, <code>contour:sort</code></dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>10</dd>
               </dl>
@@ -1837,6 +1989,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-plate--contour</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>6</dd>
               </dl>
@@ -1849,6 +2002,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>13</dd>
               </dl>
@@ -1861,6 +2015,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:activate</code></dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>2</dd>
               </dl>
@@ -1873,6 +2028,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-price--featured</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>6</dd>
                 <dt>Tokens</dt><dd>24</dd>
               </dl>
@@ -1885,6 +2041,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>2</dd>
               </dl>
@@ -1897,6 +2054,7 @@
                 <dt>Inputs</dt><dd><code>--progress</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-progress--accent</code>, <code>c-progress--indeterminate</code>, <code>c-progress--paused</code></dd>
+                <dt>Events</dt><dd><code>contour:change</code></dd>
                 <dt>Elements</dt><dd>2</dd>
                 <dt>Tokens</dt><dd>8</dd>
               </dl>
@@ -1909,6 +2067,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>20</dd>
               </dl>
@@ -1921,6 +2080,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>10</dd>
                 <dt>Tokens</dt><dd>13</dd>
               </dl>
@@ -1933,6 +2093,7 @@
                 <dt>Inputs</dt><dd><code>--ptr-offset</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:error</code>, <code>contour:refresh</code></dd>
                 <dt>Elements</dt><dd>2</dd>
                 <dt>Tokens</dt><dd>9</dd>
               </dl>
@@ -1945,6 +2106,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>10</dd>
               </dl>
@@ -1957,6 +2119,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>0</dd>
               </dl>
@@ -1969,6 +2132,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code></dd>
                 <dt>Elements</dt><dd>15</dd>
                 <dt>Tokens</dt><dd>4</dd>
               </dl>
@@ -1981,6 +2145,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code>, <code>contour:input</code></dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>16</dd>
               </dl>
@@ -1993,6 +2158,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code>, <code>contour:input</code></dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>4</dd>
               </dl>
@@ -2005,6 +2171,7 @@
                 <dt>Inputs</dt><dd><code>--fill</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>12</dd>
               </dl>
@@ -2017,6 +2184,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:range-change</code></dd>
                 <dt>Elements</dt><dd>2</dd>
                 <dt>Tokens</dt><dd>8</dd>
               </dl>
@@ -2029,6 +2197,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code></dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>7</dd>
               </dl>
@@ -2041,6 +2210,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>10</dd>
                 <dt>Tokens</dt><dd>13</dd>
               </dl>
@@ -2053,6 +2223,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>10</dd>
                 <dt>Tokens</dt><dd>27</dd>
               </dl>
@@ -2065,6 +2236,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>4</dd>
               </dl>
@@ -2077,6 +2249,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-resizable--horizontal</code>, <code>c-resizable--vertical</code></dd>
+                <dt>Events</dt><dd><code>contour:resize</code></dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>5</dd>
               </dl>
@@ -2089,6 +2262,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-resize-handle--dragging</code></dd>
+                <dt>Events</dt><dd><code>contour:resize</code></dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>10</dd>
               </dl>
@@ -2101,6 +2275,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:resize</code></dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>1</dd>
               </dl>
@@ -2113,6 +2288,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>1</dd>
               </dl>
@@ -2125,6 +2301,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>2</dd>
               </dl>
@@ -2137,6 +2314,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:activate</code></dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>0</dd>
               </dl>
@@ -2149,6 +2327,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-saved-view--active</code></dd>
+                <dt>Events</dt><dd><code>contour:apply</code>, <code>contour:remove</code></dd>
                 <dt>Elements</dt><dd>4</dd>
                 <dt>Tokens</dt><dd>15</dd>
               </dl>
@@ -2161,6 +2340,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>7</dd>
                 <dt>Tokens</dt><dd>12</dd>
               </dl>
@@ -2173,6 +2353,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:theme-change</code></dd>
                 <dt>Elements</dt><dd>4</dd>
                 <dt>Tokens</dt><dd>13</dd>
               </dl>
@@ -2185,6 +2366,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-scrim--inline</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>2</dd>
               </dl>
@@ -2197,6 +2379,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>5</dd>
               </dl>
@@ -2209,6 +2392,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code>, <code>contour:input</code></dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>0</dd>
               </dl>
@@ -2221,6 +2405,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>2</dd>
                 <dt>Tokens</dt><dd>11</dd>
               </dl>
@@ -2233,6 +2418,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>2</dd>
                 <dt>Tokens</dt><dd>12</dd>
               </dl>
@@ -2245,6 +2431,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>18</dd>
               </dl>
@@ -2257,8 +2444,9 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code>, <code>contour:input</code></dd>
                 <dt>Elements</dt><dd>3</dd>
-                <dt>Tokens</dt><dd>21</dd>
+                <dt>Tokens</dt><dd>22</dd>
               </dl>
             </div>
           </details>
@@ -2269,6 +2457,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:close</code>, <code>contour:open</code></dd>
                 <dt>Elements</dt><dd>5</dd>
                 <dt>Tokens</dt><dd>22</dd>
               </dl>
@@ -2281,6 +2470,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:activate</code></dd>
                 <dt>Elements</dt><dd>2</dd>
                 <dt>Tokens</dt><dd>9</dd>
               </dl>
@@ -2293,6 +2483,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>6</dd>
               </dl>
@@ -2305,6 +2496,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:close</code>, <code>contour:open</code></dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>4</dd>
               </dl>
@@ -2317,6 +2509,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>9</dd>
               </dl>
@@ -2329,6 +2522,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>2</dd>
                 <dt>Tokens</dt><dd>4</dd>
               </dl>
@@ -2341,6 +2535,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-showcase--reverse</code></dd>
+                <dt>Events</dt><dd><code>contour:showcase-activate</code></dd>
                 <dt>Elements</dt><dd>8</dd>
                 <dt>Tokens</dt><dd>20</dd>
               </dl>
@@ -2353,6 +2548,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-side-sheet--end</code>, <code>c-side-sheet--lg</code>, <code>c-side-sheet--md</code>, <code>c-side-sheet--sm</code>, <code>c-side-sheet--start</code></dd>
+                <dt>Events</dt><dd><code>contour:close</code>, <code>contour:open</code></dd>
                 <dt>Elements</dt><dd>2</dd>
                 <dt>Tokens</dt><dd>10</dd>
               </dl>
@@ -2365,6 +2561,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-sidebar--collapsed</code></dd>
+                <dt>Events</dt><dd><code>contour:toggle</code></dd>
                 <dt>Elements</dt><dd>4</dd>
                 <dt>Tokens</dt><dd>13</dd>
               </dl>
@@ -2377,6 +2574,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-skeleton--static</code>, <code>c-skeleton--text</code>, <code>c-skeleton--text-short</code>, <code>c-skeleton--title</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>6</dd>
               </dl>
@@ -2389,6 +2587,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>2</dd>
               </dl>
@@ -2401,6 +2600,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>7</dd>
               </dl>
@@ -2413,6 +2613,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:move</code>, <code>contour:reorder</code></dd>
                 <dt>Elements</dt><dd>5</dd>
                 <dt>Tokens</dt><dd>8</dd>
               </dl>
@@ -2425,6 +2626,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:select</code></dd>
                 <dt>Elements</dt><dd>4</dd>
                 <dt>Tokens</dt><dd>11</dd>
               </dl>
@@ -2437,6 +2639,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>0</dd>
               </dl>
@@ -2449,6 +2652,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-spatial-filter--active</code></dd>
+                <dt>Events</dt><dd><code>contour:clear</code>, <code>contour:draw-start</code>, <code>contour:spatial-filter</code></dd>
                 <dt>Elements</dt><dd>5</dd>
                 <dt>Tokens</dt><dd>16</dd>
               </dl>
@@ -2461,6 +2665,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-spinner--lg</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>6</dd>
               </dl>
@@ -2473,6 +2678,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:activate</code>, <code>contour:select</code>, <code>contour:toggle</code></dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>4</dd>
               </dl>
@@ -2485,6 +2691,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>5</dd>
               </dl>
@@ -2497,6 +2704,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-split-pane--vertical</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>2</dd>
               </dl>
@@ -2509,6 +2717,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-split-view--horizontal</code>, <code>c-split-view--vertical</code></dd>
+                <dt>Events</dt><dd><code>contour:split-change</code></dd>
                 <dt>Elements</dt><dd>5</dd>
                 <dt>Tokens</dt><dd>12</dd>
               </dl>
@@ -2521,6 +2730,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>2</dd>
               </dl>
@@ -2533,6 +2743,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>3</dd>
               </dl>
@@ -2545,6 +2756,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>7</dd>
                 <dt>Tokens</dt><dd>12</dd>
               </dl>
@@ -2557,6 +2769,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-status-light--danger</code>, <code>c-status-light--error</code>, <code>c-status-light--info</code>, <code>c-status-light--neutral</code>, <code>c-status-light--success</code>, <code>c-status-light--warning</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>10</dd>
               </dl>
@@ -2569,6 +2782,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:step-change</code></dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>7</dd>
               </dl>
@@ -2581,6 +2795,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:step-activate</code>, <code>contour:step-change</code></dd>
                 <dt>Elements</dt><dd>7</dd>
                 <dt>Tokens</dt><dd>17</dd>
               </dl>
@@ -2593,6 +2808,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:stream-state</code>, <code>contour:tick</code></dd>
                 <dt>Elements</dt><dd>6</dd>
                 <dt>Tokens</dt><dd>13</dd>
               </dl>
@@ -2605,6 +2821,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:break-change</code>, <code>contour:layer-opacity</code>, <code>contour:style-resolved</code></dd>
                 <dt>Elements</dt><dd>12</dd>
                 <dt>Tokens</dt><dd>13</dd>
               </dl>
@@ -2617,6 +2834,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code></dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>4</dd>
               </dl>
@@ -2629,6 +2847,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>5</dd>
                 <dt>Tokens</dt><dd>11</dd>
               </dl>
@@ -2641,8 +2860,9 @@
                 <dt>Inputs</dt><dd><code>--swatch-color</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:select</code></dd>
                 <dt>Elements</dt><dd>1</dd>
-                <dt>Tokens</dt><dd>4</dd>
+                <dt>Tokens</dt><dd>5</dd>
               </dl>
             </div>
           </details>
@@ -2653,6 +2873,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code>, <code>contour:input</code></dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>19</dd>
               </dl>
@@ -2665,6 +2886,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-table--compact</code>, <code>c-table--dense</code>, <code>c-table--virtual</code></dd>
+                <dt>Events</dt><dd><code>contour:activate</code>, <code>contour:filter-change</code>, <code>contour:hover</code>, <code>contour:leave</code>, <code>contour:page</code>, <code>contour:retry</code>, <code>contour:select</code>, <code>contour:sort</code>, <code>contour:zoom</code></dd>
                 <dt>Elements</dt><dd>8</dd>
                 <dt>Tokens</dt><dd>32</dd>
               </dl>
@@ -2677,6 +2899,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>4</dd>
               </dl>
@@ -2689,6 +2912,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-tabs--vertical</code></dd>
+                <dt>Events</dt><dd><code>contour:close</code></dd>
                 <dt>Elements</dt><dd>8</dd>
                 <dt>Tokens</dt><dd>20</dd>
               </dl>
@@ -2701,6 +2925,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>2</dd>
               </dl>
@@ -2713,6 +2938,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-tag--primary</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>15</dd>
               </dl>
@@ -2725,6 +2951,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:add</code>, <code>contour:remove</code></dd>
                 <dt>Elements</dt><dd>6</dd>
                 <dt>Tokens</dt><dd>13</dd>
               </dl>
@@ -2737,6 +2964,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>4</dd>
                 <dt>Tokens</dt><dd>14</dd>
               </dl>
@@ -2749,8 +2977,9 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code>, <code>contour:input</code></dd>
                 <dt>Elements</dt><dd>2</dd>
-                <dt>Tokens</dt><dd>20</dd>
+                <dt>Tokens</dt><dd>21</dd>
               </dl>
             </div>
           </details>
@@ -2761,6 +2990,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>14</dd>
               </dl>
@@ -2773,6 +3003,7 @@
                 <dt>Inputs</dt><dd><code>--target</code>, <code>--value</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:filter-change</code></dd>
                 <dt>Elements</dt><dd>5</dd>
                 <dt>Tokens</dt><dd>9</dd>
               </dl>
@@ -2785,6 +3016,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code></dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>6</dd>
               </dl>
@@ -2797,6 +3029,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:time-range-change</code></dd>
                 <dt>Elements</dt><dd>2</dd>
                 <dt>Tokens</dt><dd>8</dd>
               </dl>
@@ -2809,6 +3042,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:select</code></dd>
                 <dt>Elements</dt><dd>6</dd>
                 <dt>Tokens</dt><dd>23</dd>
               </dl>
@@ -2821,6 +3055,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:loop-change</code>, <code>contour:pause</code>, <code>contour:play</code>, <code>contour:speed-change</code>, <code>contour:time-change</code></dd>
                 <dt>Elements</dt><dd>5</dd>
                 <dt>Tokens</dt><dd>12</dd>
               </dl>
@@ -2833,6 +3068,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:select</code></dd>
                 <dt>Elements</dt><dd>5</dd>
                 <dt>Tokens</dt><dd>13</dd>
               </dl>
@@ -2845,6 +3081,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:close</code></dd>
                 <dt>Elements</dt><dd>2</dd>
                 <dt>Tokens</dt><dd>11</dd>
               </dl>
@@ -2857,6 +3094,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:close</code></dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>4</dd>
               </dl>
@@ -2869,6 +3107,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:select</code></dd>
                 <dt>Elements</dt><dd>7</dd>
                 <dt>Tokens</dt><dd>15</dd>
               </dl>
@@ -2881,6 +3120,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:activate</code></dd>
                 <dt>Elements</dt><dd>5</dd>
                 <dt>Tokens</dt><dd>16</dd>
               </dl>
@@ -2893,6 +3133,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-tooltip--flip-x</code>, <code>c-tooltip--flip-y</code></dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>10</dd>
               </dl>
@@ -2905,6 +3146,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:close</code>, <code>contour:step-change</code></dd>
                 <dt>Elements</dt><dd>4</dd>
                 <dt>Tokens</dt><dd>13</dd>
               </dl>
@@ -2917,6 +3159,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:select</code></dd>
                 <dt>Elements</dt><dd>11</dd>
                 <dt>Tokens</dt><dd>10</dd>
               </dl>
@@ -2926,9 +3169,10 @@
             <summary class="c-disclosure__summary"><code>contour-tree-grid</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Inputs</dt><dd>—</dd>
+                <dt>Inputs</dt><dd><code>--tree-depth</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:select</code>, <code>contour:toggle</code></dd>
                 <dt>Elements</dt><dd>4</dd>
                 <dt>Tokens</dt><dd>2</dd>
               </dl>
@@ -2941,6 +3185,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:change</code>, <code>contour:input</code></dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>12</dd>
               </dl>
@@ -2953,6 +3198,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:close</code></dd>
                 <dt>Elements</dt><dd>2</dd>
                 <dt>Tokens</dt><dd>6</dd>
               </dl>
@@ -2965,6 +3211,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:select</code></dd>
                 <dt>Elements</dt><dd>6</dd>
                 <dt>Tokens</dt><dd>6</dd>
               </dl>
@@ -2977,6 +3224,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>4</dd>
                 <dt>Tokens</dt><dd>5</dd>
               </dl>
@@ -2989,6 +3237,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>6</dd>
                 <dt>Tokens</dt><dd>12</dd>
               </dl>

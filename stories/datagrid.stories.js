@@ -1,4 +1,4 @@
-import { expect, userEvent } from "storybook/test";
+import { expect } from "storybook/test";
 import "../dist/wc/ui.mjs";
 
 export default {
@@ -30,6 +30,34 @@ const render = (args = {}) => {
   return g;
 };
 
+export const Default = {
+  args: { columns: COLS, rows: ROWS, "page-size": "10" },
+  render,
+  play: async ({ canvasElement }) => {
+    const g = canvasElement.querySelector("contour-data-grid");
+    await expect(g).toHaveClass(/c-data-grid/);
+    const table = g.querySelector(".c-data-grid__table");
+    await expect(table).toBeTruthy();
+    await expect(table.querySelectorAll("tbody tr").length).toBeGreaterThan(0);
+  },
+};
+
+export const Filterable = {
+  args: { columns: COLS, rows: ROWS, filter: "Row 1" },
+  render,
+  play: async ({ canvasElement }) => {
+    const g = canvasElement.querySelector("contour-data-grid");
+    await expect(g).toHaveClass(/c-data-grid/);
+    const table = g.querySelector(".c-data-grid__table");
+    await expect(table).toBeTruthy();
+    const rows = table.querySelectorAll("tbody tr");
+    // The filter must actually narrow the rendered rows, not just be set.
+    await expect(rows.length).toBeLessThan(100);
+    await expect(rows.length).toBeGreaterThan(0);
+    for (const row of rows) await expect(row.textContent).toContain("Row 1");
+  },
+};
+
 export const VirtualWindowing = {
   args: { columns: COLS, rows: ROWS, virtual: true },
   render,
@@ -55,5 +83,23 @@ export const SortAndFilter = {
     await expect(table).toBeTruthy();
     const rows = table.querySelectorAll("tbody tr");
     await expect(rows.length).toBeLessThan(100);
+  },
+};
+
+export const Reactivity = {
+  args: { columns: COLS, rows: JSON.stringify(Array.from({ length: 5 }, (_, i) => ({ Name: `Row ${i}`, Value: i }))) },
+  render,
+  play: async ({ canvasElement }) => {
+    const g = canvasElement.querySelector("contour-data-grid");
+    await expect(g).toBeTruthy();
+    const before = g.querySelectorAll("tbody tr").length;
+    g.setAttribute("rows", JSON.stringify(Array.from({ length: 3 }, (_, i) => ({ Name: `New ${i}`, Value: i }))));
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    // The rendered row set must follow the attribute; a no-op re-render keeps
+    // the original rows and fails this assertion.
+    const after = g.querySelectorAll("tbody tr").length;
+    await expect(after).toBe(3);
+    await expect(after).not.toBe(before);
+    await expect(g.textContent).toContain("New 0");
   },
 };

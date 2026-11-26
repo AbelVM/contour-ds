@@ -114,6 +114,9 @@ export const Reactivity = {
     const chart = canvasElement.querySelector("contour-chart");
     await expect(chart).toHaveAttribute("aria-label", "Sales by category");
     chart.setAttribute("axis", "Updated axis");
-    await expect(chart).toBeTruthy();
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    // The aria-label is rendered output derived from the attribute; a no-op
+    // re-render leaves the old label and fails this assertion.
+    await expect(chart).toHaveAttribute("aria-label", "Updated axis");
   },
 };

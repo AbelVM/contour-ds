@@ -4493,7 +4493,7 @@
       "c-tree-grid"
     ],
     "body": [
-      "<contour-tree-grid items=\"${1:items}\">$0</contour-tree-grid>"
+      "<contour-tree-grid items=\"${1:items}\" rows=\"${2:rows}\">$0</contour-tree-grid>"
     ],
     "description": "Contour c-tree-grid (complete-widget)",
     "scope": "html,vue,jsx,tsx"

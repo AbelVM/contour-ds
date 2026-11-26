@@ -41,8 +41,11 @@ export const Reactivity = {
   play: async ({ canvasElement }) => {
     const t = canvasElement.querySelector("contour-toast");
     await expect(t).toBeTruthy();
-    t.textContent = "Updated";
-    await expect(canvasElement.textContent).toContain("Updated");
+    await expect(t).not.toHaveClass(/c-toast--success/);
+    t.setAttribute("variant", "success");
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    // The variant class is rendered output; a no-op re-render never adds it.
+    await expect(t).toHaveClass(/c-toast--success/);
   },
 };
 

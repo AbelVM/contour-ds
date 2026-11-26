@@ -203,7 +203,7 @@
     "contour:remove": { payload: ["key", "label", "name", "value"], composed: true },
     "contour:reorder": { payload: ["from", "to"], composed: true },
     "contour:range-change": { payload: ["value"], composed: true },
-    "contour:resize": { payload: ["delta", "height", "value", "width"], composed: true },
+    "contour:resize": { payload: ["column", "delta", "height", "value", "width"], composed: true },
     "contour:retry": { payload: ["src"], composed: true },
     "contour:loop-change": { payload: ["loop"], composed: true },
     "contour:pause": { payload: [], composed: true },
@@ -455,7 +455,6 @@
     "bucket-count", "limit-values",
     "autocomplete", "levels", "submit-label",
     "fields", "gap",
-    "controls",
     "flush", "head", "preview", "tags", "url",
     "custom-error",
   ];
@@ -1575,6 +1574,11 @@
       shed(kind, threshold) { return this.brownoutLevel() >= (threshold || 1); }
     };
   }
+  /** Pure helper: compute brownout level from an attribute bag (framework-neutral). */
+  export function levelFromAttributes(attrs = {}) {
+    const raw = (attrs && (attrs["brownout-level"] || attrs["brownout"])) || "0";
+    return parseInt(raw, 10) || 0;
+  }
 
   // Simple component: just adds CSS classes.
   /** Create a light-DOM component that only applies block and modifier classes. */
@@ -1923,8 +1927,11 @@ export function smoothPath(values, opts) {
  */
 /** Compute compass needle geometry. */
 export function compassNeedle(cx, cy, length, angleDeg, width) {
-  angleDeg = angleDeg == null ? 0 : angleDeg;
-  width = width == null ? 3 : width;
+  cx = Number.isFinite(Number(cx)) ? Number(cx) : 0;
+  cy = Number.isFinite(Number(cy)) ? Number(cy) : 0;
+  length = Number.isFinite(Number(length)) ? Number(length) : 0;
+  angleDeg = angleDeg == null ? 0 : (Number.isFinite(Number(angleDeg)) ? Number(angleDeg) : 0);
+  width = width == null ? 3 : (Number.isFinite(Number(width)) ? Number(width) : 3);
   const a = (angleDeg - 90) * Math.PI / 180; // 0deg = up
   const tipX = cx + length * Math.cos(a);
   const tipY = cy + length * Math.sin(a);
@@ -2270,8 +2277,11 @@ export function wireTabs(host) {
         panels.forEach((p, i) => { p.hidden = i !== index; });
       }
       if (focus) try { tab.focus(); } catch (e) { /* detached mid-key */ }
-      // Emit activation so consumers can observe tab changes (B3-10).
-      const name = tab.getAttribute("aria-controls") || tab.textContent || "";
+      // Emit activation so consumers can observe tab changes (B3-10). The label
+      // is the tab's own text (what the reader sees), not the panel id it
+      // controls — a consumer matching a tab by name should not have to know the
+      // aria-controls target (R24-75 NAV-22).
+      const name = tab.textContent.trim() || tab.getAttribute("aria-controls") || "";
       host.dispatchEvent(new CustomEvent("contour:tab-change", { bubbles: true, composed: true, detail: { index: tabs.indexOf(tab), label: name } }));
     };
     // Same-document View Transitions (BY-24). A tab swap runs inside
@@ -2292,7 +2302,12 @@ export function wireTabs(host) {
       const can = !focus && typeof document.startViewTransition === "function"
         && !(typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches);
       if (can) {
-        try { document.startViewTransition(() => activate(tab, focus)); return; }
+        try {
+          const vt = document.startViewTransition(() => activate(tab, focus));
+          if (vt && vt.ready) vt.ready.catch(() => {});
+          if (vt && vt.finished) vt.finished.catch(() => {});
+          return;
+        }
         catch (e) { /* an in-flight transition or a private context: plain swap */ }
       }
       activate(tab, focus);
@@ -2693,6 +2708,16 @@ export function wireTree(host) {
   // Checkbox selection (F-08): track checked nodes and emit contour:select.
   host._selectedTree = host._selectedTree || new Set();
   let lastTreeIndex = -1;
+  let treeModShift = false;
+  let treeModCtrl = false;
+  wcListen(host, "pointerdown", (e) => {
+    treeModShift = Boolean(e.shiftKey);
+    treeModCtrl = Boolean(e.ctrlKey || e.metaKey);
+  });
+  wcListen(host, "keydown", (e) => {
+    treeModShift = Boolean(e.shiftKey);
+    treeModCtrl = Boolean(e.ctrlKey || e.metaKey);
+  });
   wcListen(host, "change", (e) => {
     const cb = e.target && e.target.closest ? e.target.closest(".c-tree__select") : null;
     if (!cb || !host.contains(cb)) return;
@@ -2701,7 +2726,11 @@ export function wireTree(host) {
     const nodeOf = (el) => el && el.closest ? el.closest(".c-tree__node") : null;
     const pathOf = (el) => { const n = nodeOf(el); return n && n.dataset ? n.dataset.path : null; };
     const path = pathOf(cb);
-    if (e.shiftKey && lastTreeIndex >= 0) {
+    const shift = Boolean(e.shiftKey || treeModShift);
+    const mod = Boolean(e.ctrlKey || e.metaKey || treeModCtrl);
+    treeModShift = false;
+    treeModCtrl = false;
+    if (shift && lastTreeIndex >= 0) {
       const from = Math.min(lastTreeIndex, idx);
       const to = Math.max(lastTreeIndex, idx);
       for (let i = from; i <= to; i++) {
@@ -2709,7 +2738,7 @@ export function wireTree(host) {
         const p = pathOf(cbs[i]);
         if (p) { if (cb.checked) host._selectedTree.add(p); else host._selectedTree.delete(p); }
       }
-    } else if (!e.ctrlKey && !e.metaKey) {
+    } else if (!mod) {
       // single select: clear others unless ctrl
       if (cb.checked) {
         cbs.forEach((c, i) => {
@@ -3153,8 +3182,10 @@ export function wireCopy(host) {
         if (icon && originalHref) icon.setAttribute("href", originalHref);
         btn.setAttribute("aria-label", originalLabel);
         delete btn.dataset.copied;
+        btn._copyTimer = null;
       }, 1600);
-      onDispose(host, () => clearTimeout(timer));
+      if (btn._copyTimer) clearTimeout(btn._copyTimer);
+      btn._copyTimer = timer;
     };
     const doCopy = async () => {
       try {
@@ -3498,12 +3529,11 @@ export function loadRemote(host, fields) {
   }
   // The shared cache is keyed by `cache-key` when the author names one,
   // otherwise by the URL itself. `no-cache` opts a host OUT of the shared
-  // read: it always asks the network fresh, and the fresh bytes it received
-  // are its own for this mount (the guard below re-reads `_remoteData`, so a
-  // re-render must not fire a second request). The settle still writes the
-  // fresh result to the shared cache — "don't reuse" and "don't store" are
-  // different policies, and this is the former; `remoteInvalidate` gives the
-  // page the latter.
+  // read: it does not reuse a cached result and asks the network fresh. It
+  // still piggybacks on an in-flight request for the same URL (one request
+  // per URL per settle) and stores the fresh result in the shared cache for
+  // other hosts — "don't reuse" and "don't store" are different policies;
+  // `remoteInvalidate` gives the latter.
   const noCache = host.hasAttribute("no-cache");
   const cacheKey = host.getAttribute("cache-key") || src;
   if (noCache) {
@@ -3517,6 +3547,9 @@ export function loadRemote(host, fields) {
       host._remoteSrc = src;
       host._remoteData = cached;
       setStatus(host, "ready");
+      return;
+    }
+    if (host._remoteSrc === src && host._remoteStatus === "ready" && host._remoteData !== undefined) {
       return;
     }
   }
@@ -3535,7 +3568,7 @@ export function loadRemote(host, fields) {
 
   let entry = remoteInflight.get(src);
   if (!entry) {
-    entry = { hosts: new Set(), controller: new AbortController(), cacheKey };
+    entry = { hosts: new Set(), controller: new AbortController(), cacheKey, cacheKeys: new Set() };
     remoteInflight.set(src, entry);
     // All three arguments: `host` carries the timeout attribute and owns the
     // disposer, `src` is the URL to ask, `entry` holds the shared controller.
@@ -3548,11 +3581,12 @@ export function loadRemote(host, fields) {
         if (remoteInflight.get(src) === entry) remoteInflight.delete(src);
         // The entry is keyed by URL, but a host that named a cache-key must be
         // able to paint from cache on a re-mount: the fresh result is filed
-        // under both the URL and its named key, so the key is not a private
-        // lane that only ever misses.
+        // under both the URL and every joiner's named key, so no joiner
+        // cache-misses on a subsequent mount.
         cacheResult(src, data);
-        const namedKey = entry.cacheKey;
-        if (namedKey && namedKey !== src) cacheResult(namedKey, data);
+        for (const k of entry.cacheKeys) {
+          if (k && k !== src) cacheResult(k, data);
+        }
         for (const h of entry.hosts) {
           h._remoteData = data;
           h._remoteEntry = null;
@@ -3580,6 +3614,7 @@ export function loadRemote(host, fields) {
     });
   }
   entry.hosts.add(host);
+  if (!noCache && cacheKey) entry.cacheKeys.add(cacheKey);
   host._remoteEntry = entry;
   // Leaving the page is not failing the request; the host simply stops caring.
   // Registered once per mount, because `loadRemote` runs from `render()` and a
@@ -3964,12 +3999,25 @@ export function wireStates(host) {
   // next instance a parse of the sheet that is no longer on the page.
   let ADOPTED = null;
   let ADOPTED_KEY = "";
-  const adoptedSheets = () => {
+  const _hashCss = (str) => {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(36);
+  };
+  export const adoptedSheets = () => {
     let key = document.styleSheets.length + ":";
     for (const sheet of document.styleSheets) {
-      let rules = -1;
-      try { rules = sheet.cssRules.length; } catch (e) { /* cross-origin: unreadable */ }
-      key += (sheet.href || "") + "~" + rules + "|";
+      let sig = "-1";
+      try {
+        const rules = sheet.cssRules;
+        let text = "";
+        for (let i = 0; i < rules.length; i++) text += rules[i].cssText + "\n";
+        sig = rules.length + ":" + _hashCss(text);
+      } catch (e) { /* cross-origin: unreadable */ }
+      key += (sheet.href || "inline") + "~" + sig + "|";
     }
     if (ADOPTED && key === ADOPTED_KEY) return ADOPTED;
     ADOPTED_KEY = key;
@@ -3993,7 +4041,8 @@ export function wireStates(host) {
     };
     for (const sheet of document.styleSheets) {
       try {
-        if (sheet.href && new URL(sheet.href).origin === location.origin) {
+        // Include same-origin linked sheets AND same-origin inline <style> sheets (!sheet.href).
+        if (!sheet.href || new URL(sheet.href).origin === location.origin) {
           const collected = [];
           collect(sheet, collected);
           const built = new CSSStyleSheet();
@@ -4472,8 +4521,8 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
  * Attributes: `rows`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `format`, `locale`.
  */
 class ContourReadout extends ContourBase {
-    static get observed() { return ["rows", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "format", "locale", "unit", "cache-key", "no-cache"]; }
-    static get properties() { return { rows: { attribute: "rows" }, format: { attribute: "format" }, locale: { attribute: "locale" }, src: { attribute: "src" } }; }
+    static get observed() { return ["rows", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "format", "locale", "unit", "precision", "cache-key", "no-cache"]; }
+    static get properties() { return { rows: { attribute: "rows" }, format: { attribute: "format" }, locale: { attribute: "locale" }, precision: { attribute: "precision" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-readout");
       wireStates(this);
@@ -4495,7 +4544,13 @@ class ContourReadout extends ContourBase {
             const val = document.createElement("span");
              val.className = "c-readout__value" + (r.primary ? " c-readout__value--primary" : "") + (r.accent ? " c-readout__value--accent" : "") + (r.coord ? " c-readout__value--coord" : "");
              val.setAttribute("aria-live", "polite");
-            val.textContent = formatValue(r.value || r[1], this.getAttribute("format"), this.getAttribute("locale"), (r.unit !== undefined ? r.unit : this.getAttribute("unit")));
+            const rawVal = r.value !== undefined ? r.value : r[1];
+            const prec = r.precision !== undefined ? r.precision : this.getAttribute("precision");
+            if (prec !== null && prec !== "") val.dataset.precision = String(prec);
+            const displayVal = (prec !== null && prec !== "" && typeof rawVal === "number" && Number.isFinite(rawVal))
+              ? rawVal.toFixed(Math.max(0, Math.min(20, Number(prec) || 0)))
+              : rawVal;
+            val.textContent = formatValue(displayVal, this.getAttribute("format"), this.getAttribute("locale"), (r.unit !== undefined ? r.unit : this.getAttribute("unit")));
             row.appendChild(key);
             row.appendChild(val);
             if (r.order) {
@@ -4557,8 +4612,11 @@ class ContourKpi extends ContourBase {
          const dir = this.getAttribute("direction") || "up";
          const polarity = this.getAttribute("polarity") || "neutral";
          let tone = "neutral";
-         if (polarity === "good") tone = (dir === "up") ? "good" : "bad";
-         else if (polarity === "bad") tone = (dir === "up") ? "bad" : "good";
+         if (polarity === "good" || polarity === "up-good" || polarity === "auto") {
+           tone = (dir === "up") ? "good" : (dir === "down" ? "bad" : "neutral");
+         } else if (polarity === "bad" || polarity === "down-good") {
+           tone = (dir === "up") ? "bad" : (dir === "down" ? "good" : "neutral");
+         }
          d.className = "c-delta c-delta--" + dir + " c-delta--" + tone;
          d.textContent = delta;
        } else {
@@ -4715,7 +4773,7 @@ define("contour-kpi", ContourKpi);
  */
 class ContourTable extends ContourBase {
     static get updateMode() { return "keyed"; }
-    static get observed() { return ["columns", "rows", "page", "page-size", "sort", "sort-dir", "virtual", "title", "selected", "empty", "loading", "error", "retry", "skeleton", "persist", "cache-key", "lazy", "no-cache", "refresh", "src", "timeout"]; }
+    static get observed() { return ["columns", "rows", "page", "page-size", "sort", "sort-dir", "virtual", "title", "selected", "empty", "loading", "error", "retry", "skeleton", "persist", "density", "cache-key", "lazy", "no-cache", "refresh", "src", "timeout"]; }
     static get properties() { return { columns: { attribute: "columns" }, rows: { attribute: "rows" }, page: { attribute: "page", type: Number }, pageSize: { attribute: "page-size", type: Number } }; }
     // R25-04: the property door. A push re-renders; a read returns the keys
     // actually selected (identity), whichever mode the table is in.
@@ -4792,9 +4850,12 @@ class ContourTable extends ContourBase {
         try {
           const cols = JSON.parse(columns);
           const data = JSON.parse(rows);
-          // Initialise sort state from attributes on first render.
-          if (this._sortCol === undefined) {
-            const sortAttr = this.getAttribute("sort");
+          // Sync sort state from attributes on first render or external change.
+          const sortAttr = this.getAttribute("sort");
+          const dirAttr = this.getAttribute("sort-dir");
+          if (this._sortCol === undefined || sortAttr !== this._sortAttrLast || dirAttr !== this._sortDirAttrLast) {
+            this._sortAttrLast = sortAttr;
+            this._sortDirAttrLast = dirAttr;
             if (sortAttr !== null) {
               const idx = Number(sortAttr);
               this._sortCol = Number.isFinite(idx) ? idx : cols.findIndex((c) => (typeof c === "object" && c && (c.label || c.title || c) === sortAttr));
@@ -4802,7 +4863,6 @@ class ContourTable extends ContourBase {
             } else {
               this._sortCol = null;
             }
-            const dirAttr = this.getAttribute("sort-dir");
             this._sortDir = dirAttr === "descending" || dirAttr === "desc" ? -1 : 1;
           }
           // Apply sort.
@@ -4841,7 +4901,7 @@ class ContourTable extends ContourBase {
             const mode = this.getAttribute("persist");
             let stored = null;
             if (mode === "storage") { try { stored = localStorage.getItem("contour-table:" + this.id); } catch (e) {} }
-            else if (mode === "url") { try { stored = new URLSearchParams(window.location.search).get("c-table"); } catch (e) {} }
+            else if (mode === "url") { try { stored = new URLSearchParams(window.location.search).get("c-table-" + this.id); } catch (e) {} }
             if (stored !== null) pageAttr = stored;
           }
           if (this._pageInternal) {
@@ -4939,7 +4999,7 @@ class ContourTable extends ContourBase {
                   const isSelect = (typeof c === "object" && c !== null && c.select);
                   const isFilter = (typeof c === "object" && c !== null && c.filter);
                   if (isFilter) {
-                    th.className = (th.className + " c-table__filter").trim();
+                     th.className = th.className.trim();
                     const inp = document.createElement("input");
                     inp.type = "search";
                     inp.className = "c-table__filter-input";
@@ -5253,7 +5313,7 @@ class ContourTable extends ContourBase {
             this.dispatchEvent(new CustomEvent("contour:filter-change", { bubbles: true, composed: true, detail: { source: "table", filter: { page } } }));
           const persist = this.getAttribute("persist");
           if (persist === "storage" && this.id) { try { localStorage.setItem("contour-table:" + this.id, String(page)); } catch (e) {} }
-          else if (persist === "url") { try { const url = new URL(window.location.href); url.searchParams.set("c-table", String(page)); window.history.replaceState(null, "", url.toString()); } catch (e) {} }
+          else if (persist === "url" && this.id) { try { const url = new URL(window.location.href); url.searchParams.set("c-table-" + this.id, String(page)); window.history.replaceState(null, "", url.toString()); } catch (e) {} }
        }
        });
        this.addEventListener("keydown", (e) => {
@@ -5375,9 +5435,11 @@ class ContourTable extends ContourBase {
       // a map consumer can zoom to the corresponding feature. Contour stays
       // engine-agnostic: it only announces the row index and data.
       this.addEventListener("click", (e) => {
+        if (e.target && e.target.closest && e.target.closest("input, button, select, textarea, a[href], label")) return;
         const tr = e.target && e.target.closest ? e.target.closest("tbody tr") : null;
         if (!tr || !this.contains(tr)) return;
-        const idx = Number(tr.dataset.rowIndex);
+        const rawIdx = tr.dataset.rowIndex !== undefined ? tr.dataset.rowIndex : tr.dataset.row;
+        const idx = Number(rawIdx);
         if (!Number.isFinite(idx)) return;
         const rowData = (this._rowData && this._rowData[idx]) || null;
         this.dispatchEvent(new CustomEvent("contour:zoom", { bubbles: true, composed: true, detail: { row: idx, index: idx, data: rowData } }));
@@ -5408,13 +5470,20 @@ class ContourTable extends ContourBase {
         e.preventDefault();
         this.dispatchEvent(new CustomEvent("contour:activate", { bubbles: true, composed: true, detail: { row: idx } }));
       });
-      // Cross-filter contract (R16-16): clear-all resets table sort/page/filter state.
+      // Cross-filter contract (R16-16): clear-all resets table sort/page/filter/selection state.
       this.addEventListener("contour:clear-all", () => {
         let changed = false;
         if (this.hasAttribute("sort")) { this.removeAttribute("sort"); changed = true; }
         if (this.hasAttribute("sort-dir")) { this.removeAttribute("sort-dir"); changed = true; }
+        if (this._sortCol !== null && this._sortCol !== undefined) { this._sortCol = null; this._sortDir = 1; changed = true; }
         if (this.hasAttribute("page")) { this.removeAttribute("page"); changed = true; }
-        if (this._filters && Object.keys(this._filters).length) { this._filters = {}; changed = true; }
+        if (this._filters && Object.keys(this._filters).length) {
+          this._filters = {};
+          this.querySelectorAll(".c-table__filter-input").forEach((inp) => { inp.value = ""; });
+          changed = true;
+        }
+        if (this._selectedRows && this._selectedRows.size) { this._selectedRows.clear(); changed = true; }
+        if (!this._selectionControlled && this._selectedKeys && this._selectedKeys.size) { this._selectedKeys.clear(); changed = true; }
         if (changed) {
           this.dispatchEvent(new CustomEvent("contour:filter-change", { bubbles: true, composed: true, detail: { source: "table", filter: { sort: null, sortDir: null, page: null, filters: null } } }));
           this.requestRender();
@@ -7882,10 +7951,10 @@ class ContourPivot extends ContourBase {
       wireStates(this);
       loadRemote(this, ["data"]);
       if (renderStates(this, "pivot")) return;
-      Array.from(this.querySelectorAll("table, .c-pivot__toolbar")).forEach((n) => n.remove());
+      Array.from(this.querySelectorAll("table, .c-pivot__wrap, .c-pivot__toolbar, .c-pivot__empty")).forEach((n) => n.remove());
       let data = [];
       const dAttr = this.getAttribute("data");
-      if (dAttr) { try { data = JSON.parse(dAttr); } catch (e) { data = []; } }
+      if (dAttr) { try { data = JSON.parse(dAttr); } catch (e) { warnBadJson(this, "data", e); data = []; } }
       const rows = this.getAttribute("rows") ? this.getAttribute("rows").split(",").map((s)=>s.trim()).filter(Boolean) : [];
       const cols = this.getAttribute("columns") ? this.getAttribute("columns").split(",").map((s)=>s.trim()).filter(Boolean) : [];
       const aggName = this.getAttribute("aggregate") || "sum";
@@ -7919,10 +7988,23 @@ class ContourPivot extends ContourBase {
       if (filterQ) {
         visibleRows = rows.filter((r) => r.toLowerCase().includes(filterQ) || data.some((d) => d.row === r && String(d.value).toLowerCase().includes(filterQ)));
         visibleCols = cols.filter((c) => c.toLowerCase().includes(filterQ) || data.some((d) => d.col === c && String(d.value).toLowerCase().includes(filterQ)));
-        if (!visibleRows.length) visibleRows = rows;
-        if (!visibleCols.length) visibleCols = cols;
       }
+      if (!data.length && !rows.length && !cols.length) {
+        renderEmpty(this, "pivot");
+        return;
+      }
+      if (filterQ && (!visibleRows.length || !visibleCols.length)) {
+        const empty = document.createElement("div");
+        empty.className = "c-pivot__empty";
+        empty.setAttribute("role", "status");
+        empty.textContent = this.getAttribute("empty") || labelText(this, "empty", "No matching data");
+        this.appendChild(empty);
+        return;
+      }
+      const wrap = document.createElement("div");
+      wrap.className = "c-table-wrap c-pivot__wrap";
       const table = document.createElement("table");
+      table.className = "c-table c-pivot__table";
       table.setAttribute("role", "grid");
       table.setAttribute("aria-rowcount", String(visibleRows.length + 1));
       table.setAttribute("aria-colcount", String(visibleCols.length + 1));
@@ -7933,7 +8015,15 @@ class ContourPivot extends ContourBase {
       corner.setAttribute("role", "columnheader");
       corner.setAttribute("aria-label", "Row");
       hr.appendChild(corner);
-      visibleCols.forEach((c) => { const th = document.createElement("th"); th.textContent = c; th.setAttribute("role", "columnheader"); th.setAttribute("tabindex", "0"); hr.appendChild(th); });
+      let firstCellSeeded = false;
+      visibleCols.forEach((c) => {
+        const th = document.createElement("th");
+        th.textContent = c;
+        th.setAttribute("role", "columnheader");
+        th.setAttribute("tabindex", firstCellSeeded ? "-1" : "0");
+        firstCellSeeded = true;
+        hr.appendChild(th);
+      });
       thead.appendChild(hr);
       table.appendChild(thead);
       const tbody = document.createElement("tbody");
@@ -7943,12 +8033,15 @@ class ContourPivot extends ContourBase {
         const th = document.createElement("th");
         th.textContent = r;
         th.setAttribute("role", "rowheader");
-        th.setAttribute("tabindex", "0");
+        th.setAttribute("tabindex", firstCellSeeded ? "-1" : "0");
+        firstCellSeeded = true;
         tr.appendChild(th);
         visibleCols.forEach((c) => {
           const td = document.createElement("td");
           td.setAttribute("role", "gridcell");
-          td.setAttribute("tabindex", "0");
+          td.setAttribute("tabindex", "-1");
+          td.dataset.row = r;
+          td.dataset.col = c;
           const cellData = data.filter((d) => d.row === r && d.col === c);
           const vals = cellData.map((d) => Number(d.value)).filter((n) => Number.isFinite(n));
           if (cellData.length && vals.length === cellData.length && vals.length) {
@@ -7965,8 +8058,8 @@ class ContourPivot extends ContourBase {
         tbody.appendChild(tr);
       });
       table.appendChild(tbody);
-      this.appendChild(table);
-      if (!data.length && !rows.length && !cols.length) renderEmpty(this, "pivot");
+      wrap.appendChild(table);
+      this.appendChild(wrap);
     }
     enhance() {
       if (this._wiredPivot) return;
@@ -7983,7 +8076,7 @@ class ContourPivot extends ContourBase {
           return;
         }
         if (td && this.contains(td)) {
-          this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { value: td.textContent } }));
+          this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { row: td.dataset.row || "", col: td.dataset.col || "", value: td.textContent } }));
         }
       });
       this.addEventListener("input", (e) => {
@@ -8938,8 +9031,8 @@ define("contour-legend", ContourLegend);
  * Attributes: `label`, `value`, `point`, `line`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourMeasure extends ContourBase {
-    static get observed() { return ["label", "value", "point", "line", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
-    static get properties() { return { label: { attribute: "label" }, value: { attribute: "value" }, point: { attribute: "point" }, line: { attribute: "line" }, src: { attribute: "src" } }; }
+    static get observed() { return ["label", "value", "point", "line", "unit", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
+    static get properties() { return { label: { attribute: "label" }, value: { attribute: "value" }, point: { attribute: "point" }, line: { attribute: "line" }, unit: { attribute: "unit" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-measure");
       this.setAttribute("role", "group");
@@ -8975,6 +9068,8 @@ class ContourMeasure extends ContourBase {
       ["m","km","mi","ft"].forEach((u) => {
         if (!sel.querySelector('option[value="' + u + '"]')) { const o = document.createElement("option"); o.value = u; o.textContent = u; sel.appendChild(o); }
       });
+      const curUnit = this.getAttribute("unit");
+      if (curUnit && sel.querySelector('option[value="' + curUnit + '"]')) sel.value = curUnit;
       if (rPoint) {
         const p = this.ensure(".c-measure__point", () => { const el = document.createElement("span"); el.className = "c-measure__point"; return el; });
         p.textContent = rPoint;
@@ -9001,6 +9096,7 @@ class ContourMeasure extends ContourBase {
       this.addEventListener("change", (e) => {
         const sel = e.target && e.target.closest ? e.target.closest(".c-measure__unit-select") : null;
         if (sel && this.contains(sel)) {
+          this.setAttribute("unit", sel.value);
           this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { unit: sel.value } }));
         }
       });
@@ -9029,10 +9125,10 @@ class ContourTimeline extends ContourBase {
         Array.from(list.querySelectorAll(".c-timeline__item")).forEach((n) => n.remove());
         try {
           const parsed = JSON.parse(items);
-          parsed.forEach((it) => {
+          parsed.forEach((it, idx) => {
             const item = document.createElement("li");
             item.className = "c-timeline__item";
-            item.setAttribute("tabindex", "-1");
+            item.setAttribute("tabindex", idx === 0 ? "0" : "-1");
             if (it.time) {
               const t = document.createElement("time");
               t.className = "c-timeline__time";
@@ -9639,26 +9735,30 @@ class ContourErrorBoundary extends ContourBase {
           fb = document.createElement("div");
           fb.className = "c-error-boundary__fallback";
           fb.dataset.fallback = "";
+          fb.dataset.contourGenerated = "1";
           fb.textContent = this.getAttribute("fallback") || "Something went wrong.";
           this.appendChild(fb);
         } else {
-          fb.textContent = this.getAttribute("fallback") || fb.textContent || "Something went wrong.";
+          if (fb.style.display === "none") fb.style.display = "";
+          if (fb.dataset.contourGenerated === "1" || this.hasAttribute("fallback")) {
+            fb.textContent = this.getAttribute("fallback") || fb.textContent || "Something went wrong.";
+          }
         }
       } else {
         this.dataset.state = "ready";
         Array.from(this.children).forEach((c) => {
+          if (c.hasAttribute("data-fallback")) {
+            if (c.dataset.contourGenerated === "1") c.remove();
+            else c.style.display = "none";
+            return;
+          }
           if (c.dataset.contourDisplay !== undefined) {
             c.style.display = c.dataset.contourDisplay;
             delete c.dataset.contourDisplay;
-          } else if (c.style.display === "none" && !c.hasAttribute("data-fallback")) {
-            // No saved value (the child was hidden by something else, or the
-            // error state was set before this render): clear the inline value
-            // rather than leaving it hidden.
+          } else if (c.style.display === "none") {
             c.style.display = "";
           }
         });
-        const fb = this.querySelector("[data-fallback]");
-        if (fb) fb.remove();
       }
     }
     enhance() {
@@ -9668,8 +9768,9 @@ class ContourErrorBoundary extends ContourBase {
       this.addEventListener("error", (e) => {
         e.stopPropagation();
         const msg = (e && e.error && e.error.message) ? e.error.message : (e && e.message) ? e.message : "Unknown error";
+        const src = e && e.target && (e.target.src || e.target.href) ? (e.target.src || e.target.href) : undefined;
         this.setAttribute("error", msg);
-        this.dispatchEvent(new CustomEvent("contour:error", { bubbles: true, composed: true, detail: { message: msg } }));
+        this.dispatchEvent(new CustomEvent("contour:error", { bubbles: true, composed: true, detail: src ? { message: msg, src } : { message: msg } }));
       }, true);
     }
   }
@@ -9682,7 +9783,8 @@ class ContourDataExport extends ContourBase {
       this.classList.add("c-data-export");
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Data export");
-      const fmt = (this.getAttribute("format") || "json").toLowerCase();
+      const rawFmt = (this.getAttribute("format") || "json").toLowerCase();
+      const fmt = (rawFmt === "csv" || rawFmt === "json") ? rawFmt : "json";
       const btn = this.ensure(".c-data-export__btn", () => {
         const b = document.createElement("button");
         // `c-btn` carries the control contract — press language, focus ring,
@@ -9692,26 +9794,35 @@ class ContourDataExport extends ContourBase {
         b.type = "button";
         return b;
       });
-      btn.textContent = this.getAttribute("label") || ("Export " + fmt.toUpperCase());
+      btn.textContent = this.getAttribute("label") || (labelText(this, "export", "Export") + " " + fmt.toUpperCase());
       if (btn.parentNode !== this) this.appendChild(btn);
     }
     enhance() {
       if (this._wiredDataExport) return;
       this._wiredDataExport = true;
+      const csvCell = (v) => {
+        const s = v == null ? "" : String(v);
+        return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      };
       this.addEventListener("click", (e) => {
         const btn = e.target && e.target.closest ? e.target.closest(".c-data-export__btn") : null;
         if (!btn || !this.contains(btn)) return;
-        const fmt = (this.getAttribute("format") || "json").toLowerCase();
+        const rawFmt = (this.getAttribute("format") || "json").toLowerCase();
+        const fmt = (rawFmt === "csv" || rawFmt === "json") ? rawFmt : (console.warn("[contour-data-export] unsupported format:", rawFmt), "json");
         const raw = this.getAttribute("data") || "[]";
         let text = raw;
         if (fmt === "csv") {
           try {
             const arr = JSON.parse(raw);
-            if (Array.isArray(arr) && arr.length) {
-              const keys = Object.keys(arr[0]);
-              text = [keys.join(",")].concat(arr.map((r) => keys.map((k) => JSON.stringify(r[k] ?? "")).join(","))).join("\n");
+            if (Array.isArray(arr)) {
+              if (arr.length === 0) {
+                text = "";
+              } else {
+                const keys = Object.keys(arr[0]);
+                text = [keys.map(csvCell).join(",")].concat(arr.map((r) => keys.map((k) => csvCell(r[k])).join(","))).join("\r\n");
+              }
             }
-          } catch (e) {}
+          } catch (err) { warnBadJson(this, "data", err); }
         }
         const blob = new Blob([text], { type: fmt === "csv" ? "text/csv" : "application/json" });
         const url = URL.createObjectURL(blob);
@@ -9804,9 +9915,13 @@ class ContourQueryBuilder extends ContourBase {
     Array.from(list.querySelectorAll(".c-query-builder__row, .c-query-builder__connector, .c-query-builder__group")).forEach((n) => n.remove());
     let currentGroup = null;
     rules.forEach((rule, i) => {
-      // Connector between rows (AND/OR).
+      // Grouping: consecutive rules sharing a non-empty `group` label are
+      // wrapped in a .c-query-builder__group with a .c-query-builder__group-label.
+      const groupName = (rule && rule.group) ? String(rule.group) : "";
+      const sameGroup = !!(groupName && currentGroup && currentGroup._groupName === groupName);
+      let conn = null;
       if (i > 0) {
-        const conn = document.createElement("div");
+        conn = document.createElement("div");
         conn.className = "c-query-builder__connector";
         const sel = document.createElement("select");
         sel.className = "c-input c-query-builder__connector__op";
@@ -9818,13 +9933,10 @@ class ContourQueryBuilder extends ContourBase {
           sel.appendChild(opt);
         });
         conn.appendChild(sel);
-        list.appendChild(conn);
       }
-      // Grouping: consecutive rules sharing a non-empty `group` label are
-      // wrapped in a .c-query-builder__group with a .c-query-builder__group-label.
-      const groupName = (rule && rule.group) ? String(rule.group) : "";
       if (groupName) {
-        if (!currentGroup || currentGroup._groupName !== groupName) {
+        if (!sameGroup) {
+          if (conn) list.appendChild(conn);
           currentGroup = document.createElement("div");
           currentGroup.className = "c-query-builder__group";
           currentGroup._groupName = groupName;
@@ -9845,8 +9957,11 @@ class ContourQueryBuilder extends ContourBase {
           head.appendChild(rm);
           currentGroup.appendChild(head);
           list.appendChild(currentGroup);
+        } else if (conn) {
+          currentGroup.appendChild(conn);
         }
       } else {
+        if (conn) list.appendChild(conn);
         currentGroup = null;
       }
       const row = document.createElement("div");
@@ -9891,11 +10006,13 @@ class ContourQueryBuilder extends ContourBase {
       up.className = "c-btn c-btn--sm c-btn--ghost c-query-builder__move c-query-builder__move--up";
       up.setAttribute("aria-label", "Move rule " + (i + 1) + " up");
       up.textContent = "\u2191";
+      if (i === 0) up.disabled = true;
       const down = document.createElement("button");
       down.type = "button";
       down.className = "c-btn c-btn--sm c-btn--ghost c-query-builder__move c-query-builder__move--down";
       down.setAttribute("aria-label", "Move rule " + (i + 1) + " down");
       down.textContent = "\u2193";
+      if (i === rules.length - 1) down.disabled = true;
       const remove = document.createElement("button");
       remove.type = "button";
       remove.className = "c-btn c-btn--sm c-btn--ghost c-query-builder__remove";
@@ -9933,16 +10050,24 @@ class ContourQueryBuilder extends ContourBase {
         const rows = this.readRules();
         rows.push({ field: "", op: "=", value: "" });
         this.commit(ContourQueryBuilder.reindexConnectors(rows, conns));
+        const all = this.querySelectorAll(".c-query-builder__row");
+        const added = all[all.length - 1];
+        const f = added && added.querySelector(".c-query-builder__field");
+        if (f) try { f.focus(); } catch (err) {}
         return;
       }
       if (t.closest(".c-query-builder__add-group")) {
         const conns = this.readRules().map((r) => r.connector);
         const rows = this.readRules();
-        // A group with no rules cannot be seen, so a new group starts with one
-        // empty rule in it.
-        const n = this.querySelectorAll(".c-query-builder__group").length + 1;
+        const used = new Set(rows.map((r) => r.group).filter(Boolean));
+        let n = 1;
+        while (used.has("Group " + n)) n++;
         rows.push({ field: "", op: "=", value: "", group: "Group " + n });
         this.commit(ContourQueryBuilder.reindexConnectors(rows, conns));
+        const all = this.querySelectorAll(".c-query-builder__row");
+        const added = all[all.length - 1];
+        const f = added && added.querySelector(".c-query-builder__field");
+        if (f) try { f.focus(); } catch (err) {}
         return;
       }
       const groupBtn = t.closest(".c-query-builder__group-remove");
@@ -9957,15 +10082,19 @@ class ContourQueryBuilder extends ContourBase {
       if (moveBtn) {
         const row = moveBtn.closest(".c-query-builder__row");
         if (!row) return;
+        const isUp = moveBtn.classList.contains("c-query-builder__move--up");
         const conns = this.readRules().map((r) => r.connector);
         const rows = this.readRules();
         const nodes = Array.from(this.querySelectorAll(".c-query-builder__row"));
         const idx = nodes.indexOf(row);
         if (idx < 0) return;
-        const to = moveBtn.classList.contains("c-query-builder__move--up") ? idx - 1 : idx + 1;
+        const to = isUp ? idx - 1 : idx + 1;
         if (to < 0 || to >= rows.length) return;
         const tmp = rows[to]; rows[to] = rows[idx]; rows[idx] = tmp;
         this.commit(ContourQueryBuilder.reindexConnectors(rows, conns));
+        const movedRow = this.querySelectorAll(".c-query-builder__row")[to];
+        const focusBtn = movedRow && movedRow.querySelector(isUp ? ".c-query-builder__move--up" : ".c-query-builder__move--down");
+        if (focusBtn && !focusBtn.disabled) try { focusBtn.focus(); } catch (err) {}
         return;
       }
       if (t.closest(".c-query-builder__remove")) {
@@ -10376,6 +10505,7 @@ class ContourDashShell extends ContourBase {
         // on the toolbar as `.c-dash-toolbar__title`, so the shell composes that
         // block instead of inventing a part of its own.
         const bar = this.ensure(".c-dash-toolbar", () => { const el = document.createElement("div"); el.className = "c-dash-toolbar"; return el; });
+        if (bar.parentNode === this && this.firstChild !== bar) this.prepend(bar);
         const h = bar.querySelector(".c-dash-toolbar__title") || (() => { const el = document.createElement("span"); el.className = "c-dash-toolbar__title"; bar.appendChild(el); return el; })();
         h.textContent = title;
         this.setAttribute("aria-label", title);

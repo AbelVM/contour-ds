@@ -189,6 +189,14 @@
     border-color: var(--color-danger);
   }
 
+  /* :user-valid mirrors :user-invalid for the success state — only matches
+     after interaction, so a valid field doesn't flash green on load. */
+  .c-input:user-valid,
+  .c-select:user-valid,
+  .c-textarea:user-valid {
+    border-color: var(--color-success);
+  }
+
   .c-input[aria-invalid="true"]:focus-visible,
   .c-textarea[aria-invalid="true"]:focus-visible {
     outline: none;
@@ -495,7 +503,7 @@
 
   /* Fieldset (R18-34): the platform draws the group boundary; the component
      only adds the legend spacing. */
-  .c-fieldset { border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 0.75rem 1rem; }
+  .c-fieldset { border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: calc(0.75rem * var(--density, 1)) calc(1rem * var(--density, 1)); }
   .c-fieldset__legend { padding-inline: 0.25rem; font-weight: var(--weight-semibold); color: var(--color-text); }
 
   /* Checkbox group (R18-34): a fieldset of checkboxes. */

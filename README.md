@@ -193,9 +193,24 @@ import "contour-ds/contour.min.css";
 import "contour-ds/contour-wc.esm.js"; // optional web components
 
 export default function Root({ children }) {
-  return <html data-theme="dark"><body>{children}</body></html>;
+  return (
+    <html lang="en">
+      <head><meta name="color-scheme" content="light dark" /></head>
+      <body>{children}</body>
+    </html>
+  );
 }
 ```
+
+> **Theming note.** Stock Contour ships exactly two themes — light and dark —
+> expressed with `light-dark()` and the `color-scheme` property. Set
+> `<meta name="color-scheme" content="light dark" />` (above) and the page
+> follows the OS preference; set `content="dark"` to pin dark. There is **no
+> `data-theme` attribute in the system**: a *named* theme set (a third brand
+> palette) is a product decision, declared by re-pointing the semantic tokens
+> on a subtree and setting `color-scheme` in the same block (see
+> [Theming](#theming)). A `data-theme="dark"` attribute on its own is a no-op
+> against the shipped stylesheets.
 
 ```jsx
 // Component.jsx
@@ -258,8 +273,11 @@ import "contour-ds/contour-wc.esm.js";
 // src/layouts/Base.astro
 import "contour-ds/contour.min.css";
 ---
-<html data-theme="dark">
-  <head><title>Contour</title></head>
+<html lang="en">
+  <head>
+    <title>Contour</title>
+    <meta name="color-scheme" content="light dark" />
+  </head>
   <body><slot /></body>
 </html>
 ```
@@ -382,6 +400,23 @@ The full token-to-vendor mapping lives in `dist/map-chrome-contract.json`.
 <meta name="color-scheme" content="light dark" />
 ```
 
+### Density
+
+Density is a scoped multiplier, not a build variant. Set `data-density` on any
+element and its subtree re-derives row heights, control targets and spacing from
+the same tokens:
+
+```html
+<div data-density="compact">…dense table / dashboard…</div>
+<div data-density="roomy">…comfortable marketing surface…</div>
+```
+
+`compact` (0.72), the default (1) and `roomy` (1.28) are the shipped steps;
+`--density` is a registered `<number>` property, so a product can set any value
+inline (`style="--density: 0.9"`). The `<contour-density-toggle>` element is a
+local-scope control that flips `data-density` on itself and emits
+`contour:change`; forward that event to the scope you want to resize.
+
 ## Tokens
 
 Four layers: primitives → semantic → component → utilities. Primitives never change between themes.
@@ -439,6 +474,47 @@ Full reference: [style guide](index.html).
 ```
 
 Light DOM (`<contour-*>`) and Shadow DOM (`<contour-shadow-*>`) wrappers. Attribute-reactive, form-associated, keyboard-navigable. See [§23](https://abelvm.github.io/contour-ds/index.html#webcomponents).
+
+### Attributes are strings
+
+Attributes are the canonical wire format; properties mirror them. An attribute
+value is always a string, so structured inputs (arrays, objects) are written as
+JSON and parsed by the element:
+
+```html
+<contour-dropdown items='[{"label":"Alpha"},{"label":"Beta"}]'></contour-dropdown>
+```
+
+Setting the matching **property** with a real array/object also works — the
+setter JSON-stringifies it (`el.items = [{ label: "Alpha" }]` writes the same
+attribute) — so a framework that assigns DOM properties (React 19, Vue 3) does
+not corrupt the value. Two string traps to avoid:
+
+- **Boolean presence.** A bare attribute (`disabled`, `removable`) is *on*.
+  `disabled="false"` is still **on** for the native-`disabled` interaction
+  family (btn/pressable/row-action), because they follow the HTML presence
+  convention; components that use the `flagOn` vocabulary (closable, live,
+  pausable, shimmer, removable, readonly) treat `"false"`/`"0"`/`"no"`/`"off"`
+  as off. Write `el.disabled = false` (boolean) or remove the attribute to turn
+  it off.
+- **Numbers and strings.** `value="70"` reflects as the string `"70"`; read it
+  back as a number where the API documents a number.
+
+### Internationalisation (`labels`)
+
+User-facing strings the system ships (a form's submit label, a feed's clear-all,
+a spatial operator, a changelog's "Copied") are overridable through a `labels`
+JSON attribute — a flat `{ key: "text" }` map merged over the built-in English
+defaults:
+
+```html
+<contour-form labels='{"submit":"Enregistrer"}'></contour-form>
+```
+
+Keys are component-specific and listed with each element's API; an unknown key
+is ignored, and an omitted key keeps its default. This is the only i18n seam —
+there is no locale negotiation, so a page localises by writing `labels` (and
+`lang`) at the point of use.
 
 ### Server-side rendering
 

@@ -49,7 +49,12 @@ export const Reactivity = {
   play: async ({ canvasElement }) => {
     const c = canvasElement.querySelector("contour-calendar");
     await expect(c).toBeTruthy();
+    const grid = c.querySelector('[role="grid"]');
+    const before = grid.innerHTML;
     c.setAttribute("month", "12");
-    await expect(c).toHaveAttribute("month", "12");
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    // Assert the RENDERED grid changed, not the attribute we just set: a
+    // component that never re-renders leaves innerHTML identical and fails here.
+    await expect(c.querySelector('[role="grid"]').innerHTML).not.toBe(before);
   },
 };

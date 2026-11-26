@@ -3,15 +3,23 @@
 // in a real browser against the rendered guide.
 // Run: node tools/audit/contrast-and-aria.mjs   (exit 1 when the contract fails)
 import { chromium } from "./lib/browser.mjs";
-import fs from "node:fs";
-import { join } from "node:path";
-
-const ROOT = new URL("../..", import.meta.url).pathname.replace(/\/$/, "");
+import { createServer } from "node:http";
+import { readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const browser = await chromium.launch({ args: ["--no-sandbox"] });
+const server = createServer((req, res) => {
+  const p = join(ROOT, req.url.split("?")[0]);
+  if (!existsSync(p)) { res.statusCode = 404; res.end(); return; }
+  res.end(readFileSync(p));
+});
+await new Promise((r) => server.listen(0, r));
+const port = server.address().port;
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
-await page.goto("file://" + ROOT + "/index.html", { waitUntil: "load" });
+await page.goto(`http://localhost:${port}/index.html`, { waitUntil: "load" });
 await page.waitForTimeout(1000);
 
 const RESOLVER = `
@@ -576,8 +584,8 @@ results.errors = errors;
 // directory outside it: the harnesses are the system's test suite, and a test
 // suite whose artefacts vanish with the machine is not a test suite.
 const OUT_DIR = join(ROOT, "tmp/audit");
-fs.mkdirSync(OUT_DIR, { recursive: true });
-fs.writeFileSync(join(OUT_DIR, "contrast-and-aria.json"), JSON.stringify(results, null, 2));
+mkdirSync(OUT_DIR, { recursive: true });
+writeFileSync(join(OUT_DIR, "contrast-and-aria.json"), JSON.stringify(results, null, 2));
 
 /* ---------------------------------------------------------------------------
    THE CONTRACT

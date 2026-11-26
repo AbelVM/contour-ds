@@ -14,14 +14,9 @@ export default {
 
 const render = (args = {}) => {
   const c = document.createElement("contour-carousel");
+  c.setAttribute("items", args.items || JSON.stringify(["Slide 1", "Slide 2", "Slide 3"]));
   if (args.autoplay) c.setAttribute("autoplay", args.autoplay);
   if (args.index) c.setAttribute("index", args.index);
-  for (let i = 1; i <= 3; i++) {
-    const slide = document.createElement("div");
-    slide.className = "c-carousel__slide";
-    slide.textContent = `Slide ${i}`;
-    c.appendChild(slide);
-  }
   return c;
 };
 
@@ -55,7 +50,10 @@ export const Reactivity = {
   play: async ({ canvasElement }) => {
     const c = canvasElement.querySelector("contour-carousel");
     await expect(c).toBeTruthy();
+    await expect(c.querySelector(".c-carousel__slide.is-active")).toHaveTextContent("Slide 1");
     c.setAttribute("index", "1");
-    await expect(c).toHaveAttribute("index", "1");
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    // The active slide is rendered output; a no-op re-render keeps Slide 1 active.
+    await expect(c.querySelector(".c-carousel__slide.is-active")).toHaveTextContent("Slide 2");
   },
 };

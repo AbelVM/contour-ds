@@ -203,7 +203,7 @@
     "contour:remove": { payload: ["key", "label", "name", "value"], composed: true },
     "contour:reorder": { payload: ["from", "to"], composed: true },
     "contour:range-change": { payload: ["value"], composed: true },
-    "contour:resize": { payload: ["delta", "height", "value", "width"], composed: true },
+    "contour:resize": { payload: ["column", "delta", "height", "value", "width"], composed: true },
     "contour:retry": { payload: ["src"], composed: true },
     "contour:loop-change": { payload: ["loop"], composed: true },
     "contour:pause": { payload: [], composed: true },
@@ -455,7 +455,6 @@
     "bucket-count", "limit-values",
     "autocomplete", "levels", "submit-label",
     "fields", "gap",
-    "controls",
     "flush", "head", "preview", "tags", "url",
     "custom-error",
   ];
@@ -1575,6 +1574,11 @@
       shed(kind, threshold) { return this.brownoutLevel() >= (threshold || 1); }
     };
   }
+  /** Pure helper: compute brownout level from an attribute bag (framework-neutral). */
+  export function levelFromAttributes(attrs = {}) {
+    const raw = (attrs && (attrs["brownout-level"] || attrs["brownout"])) || "0";
+    return parseInt(raw, 10) || 0;
+  }
 
   // Simple component: just adds CSS classes.
   /** Create a light-DOM component that only applies block and modifier classes. */
@@ -1923,8 +1927,11 @@ export function smoothPath(values, opts) {
  */
 /** Compute compass needle geometry. */
 export function compassNeedle(cx, cy, length, angleDeg, width) {
-  angleDeg = angleDeg == null ? 0 : angleDeg;
-  width = width == null ? 3 : width;
+  cx = Number.isFinite(Number(cx)) ? Number(cx) : 0;
+  cy = Number.isFinite(Number(cy)) ? Number(cy) : 0;
+  length = Number.isFinite(Number(length)) ? Number(length) : 0;
+  angleDeg = angleDeg == null ? 0 : (Number.isFinite(Number(angleDeg)) ? Number(angleDeg) : 0);
+  width = width == null ? 3 : (Number.isFinite(Number(width)) ? Number(width) : 3);
   const a = (angleDeg - 90) * Math.PI / 180; // 0deg = up
   const tipX = cx + length * Math.cos(a);
   const tipY = cy + length * Math.sin(a);
@@ -2270,8 +2277,11 @@ export function wireTabs(host) {
         panels.forEach((p, i) => { p.hidden = i !== index; });
       }
       if (focus) try { tab.focus(); } catch (e) { /* detached mid-key */ }
-      // Emit activation so consumers can observe tab changes (B3-10).
-      const name = tab.getAttribute("aria-controls") || tab.textContent || "";
+      // Emit activation so consumers can observe tab changes (B3-10). The label
+      // is the tab's own text (what the reader sees), not the panel id it
+      // controls — a consumer matching a tab by name should not have to know the
+      // aria-controls target (R24-75 NAV-22).
+      const name = tab.textContent.trim() || tab.getAttribute("aria-controls") || "";
       host.dispatchEvent(new CustomEvent("contour:tab-change", { bubbles: true, composed: true, detail: { index: tabs.indexOf(tab), label: name } }));
     };
     // Same-document View Transitions (BY-24). A tab swap runs inside
@@ -2292,7 +2302,12 @@ export function wireTabs(host) {
       const can = !focus && typeof document.startViewTransition === "function"
         && !(typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches);
       if (can) {
-        try { document.startViewTransition(() => activate(tab, focus)); return; }
+        try {
+          const vt = document.startViewTransition(() => activate(tab, focus));
+          if (vt && vt.ready) vt.ready.catch(() => {});
+          if (vt && vt.finished) vt.finished.catch(() => {});
+          return;
+        }
         catch (e) { /* an in-flight transition or a private context: plain swap */ }
       }
       activate(tab, focus);
@@ -2693,6 +2708,16 @@ export function wireTree(host) {
   // Checkbox selection (F-08): track checked nodes and emit contour:select.
   host._selectedTree = host._selectedTree || new Set();
   let lastTreeIndex = -1;
+  let treeModShift = false;
+  let treeModCtrl = false;
+  wcListen(host, "pointerdown", (e) => {
+    treeModShift = Boolean(e.shiftKey);
+    treeModCtrl = Boolean(e.ctrlKey || e.metaKey);
+  });
+  wcListen(host, "keydown", (e) => {
+    treeModShift = Boolean(e.shiftKey);
+    treeModCtrl = Boolean(e.ctrlKey || e.metaKey);
+  });
   wcListen(host, "change", (e) => {
     const cb = e.target && e.target.closest ? e.target.closest(".c-tree__select") : null;
     if (!cb || !host.contains(cb)) return;
@@ -2701,7 +2726,11 @@ export function wireTree(host) {
     const nodeOf = (el) => el && el.closest ? el.closest(".c-tree__node") : null;
     const pathOf = (el) => { const n = nodeOf(el); return n && n.dataset ? n.dataset.path : null; };
     const path = pathOf(cb);
-    if (e.shiftKey && lastTreeIndex >= 0) {
+    const shift = Boolean(e.shiftKey || treeModShift);
+    const mod = Boolean(e.ctrlKey || e.metaKey || treeModCtrl);
+    treeModShift = false;
+    treeModCtrl = false;
+    if (shift && lastTreeIndex >= 0) {
       const from = Math.min(lastTreeIndex, idx);
       const to = Math.max(lastTreeIndex, idx);
       for (let i = from; i <= to; i++) {
@@ -2709,7 +2738,7 @@ export function wireTree(host) {
         const p = pathOf(cbs[i]);
         if (p) { if (cb.checked) host._selectedTree.add(p); else host._selectedTree.delete(p); }
       }
-    } else if (!e.ctrlKey && !e.metaKey) {
+    } else if (!mod) {
       // single select: clear others unless ctrl
       if (cb.checked) {
         cbs.forEach((c, i) => {
@@ -3153,8 +3182,10 @@ export function wireCopy(host) {
         if (icon && originalHref) icon.setAttribute("href", originalHref);
         btn.setAttribute("aria-label", originalLabel);
         delete btn.dataset.copied;
+        btn._copyTimer = null;
       }, 1600);
-      onDispose(host, () => clearTimeout(timer));
+      if (btn._copyTimer) clearTimeout(btn._copyTimer);
+      btn._copyTimer = timer;
     };
     const doCopy = async () => {
       try {
@@ -3498,12 +3529,11 @@ export function loadRemote(host, fields) {
   }
   // The shared cache is keyed by `cache-key` when the author names one,
   // otherwise by the URL itself. `no-cache` opts a host OUT of the shared
-  // read: it always asks the network fresh, and the fresh bytes it received
-  // are its own for this mount (the guard below re-reads `_remoteData`, so a
-  // re-render must not fire a second request). The settle still writes the
-  // fresh result to the shared cache — "don't reuse" and "don't store" are
-  // different policies, and this is the former; `remoteInvalidate` gives the
-  // page the latter.
+  // read: it does not reuse a cached result and asks the network fresh. It
+  // still piggybacks on an in-flight request for the same URL (one request
+  // per URL per settle) and stores the fresh result in the shared cache for
+  // other hosts — "don't reuse" and "don't store" are different policies;
+  // `remoteInvalidate` gives the latter.
   const noCache = host.hasAttribute("no-cache");
   const cacheKey = host.getAttribute("cache-key") || src;
   if (noCache) {
@@ -3517,6 +3547,9 @@ export function loadRemote(host, fields) {
       host._remoteSrc = src;
       host._remoteData = cached;
       setStatus(host, "ready");
+      return;
+    }
+    if (host._remoteSrc === src && host._remoteStatus === "ready" && host._remoteData !== undefined) {
       return;
     }
   }
@@ -3535,7 +3568,7 @@ export function loadRemote(host, fields) {
 
   let entry = remoteInflight.get(src);
   if (!entry) {
-    entry = { hosts: new Set(), controller: new AbortController(), cacheKey };
+    entry = { hosts: new Set(), controller: new AbortController(), cacheKey, cacheKeys: new Set() };
     remoteInflight.set(src, entry);
     // All three arguments: `host` carries the timeout attribute and owns the
     // disposer, `src` is the URL to ask, `entry` holds the shared controller.
@@ -3548,11 +3581,12 @@ export function loadRemote(host, fields) {
         if (remoteInflight.get(src) === entry) remoteInflight.delete(src);
         // The entry is keyed by URL, but a host that named a cache-key must be
         // able to paint from cache on a re-mount: the fresh result is filed
-        // under both the URL and its named key, so the key is not a private
-        // lane that only ever misses.
+        // under both the URL and every joiner's named key, so no joiner
+        // cache-misses on a subsequent mount.
         cacheResult(src, data);
-        const namedKey = entry.cacheKey;
-        if (namedKey && namedKey !== src) cacheResult(namedKey, data);
+        for (const k of entry.cacheKeys) {
+          if (k && k !== src) cacheResult(k, data);
+        }
         for (const h of entry.hosts) {
           h._remoteData = data;
           h._remoteEntry = null;
@@ -3580,6 +3614,7 @@ export function loadRemote(host, fields) {
     });
   }
   entry.hosts.add(host);
+  if (!noCache && cacheKey) entry.cacheKeys.add(cacheKey);
   host._remoteEntry = entry;
   // Leaving the page is not failing the request; the host simply stops caring.
   // Registered once per mount, because `loadRemote` runs from `render()` and a
@@ -3964,12 +3999,25 @@ export function wireStates(host) {
   // next instance a parse of the sheet that is no longer on the page.
   let ADOPTED = null;
   let ADOPTED_KEY = "";
-  const adoptedSheets = () => {
+  const _hashCss = (str) => {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(36);
+  };
+  export const adoptedSheets = () => {
     let key = document.styleSheets.length + ":";
     for (const sheet of document.styleSheets) {
-      let rules = -1;
-      try { rules = sheet.cssRules.length; } catch (e) { /* cross-origin: unreadable */ }
-      key += (sheet.href || "") + "~" + rules + "|";
+      let sig = "-1";
+      try {
+        const rules = sheet.cssRules;
+        let text = "";
+        for (let i = 0; i < rules.length; i++) text += rules[i].cssText + "\n";
+        sig = rules.length + ":" + _hashCss(text);
+      } catch (e) { /* cross-origin: unreadable */ }
+      key += (sheet.href || "inline") + "~" + sig + "|";
     }
     if (ADOPTED && key === ADOPTED_KEY) return ADOPTED;
     ADOPTED_KEY = key;
@@ -3993,7 +4041,8 @@ export function wireStates(host) {
     };
     for (const sheet of document.styleSheets) {
       try {
-        if (sheet.href && new URL(sheet.href).origin === location.origin) {
+        // Include same-origin linked sheets AND same-origin inline <style> sheets (!sheet.href).
+        if (!sheet.href || new URL(sheet.href).origin === location.origin) {
           const collected = [];
           collect(sheet, collected);
           const built = new CSSStyleSheet();

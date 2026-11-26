@@ -485,7 +485,7 @@ class ContourTable extends ContourBase {
                   const isSelect = (typeof c === "object" && c !== null && c.select);
                   const isFilter = (typeof c === "object" && c !== null && c.filter);
                   if (isFilter) {
-                    th.className = (th.className + " c-table__filter").trim();
+                     th.className = th.className.trim();
                     const inp = document.createElement("input");
                     inp.type = "search";
                     inp.className = "c-table__filter-input";

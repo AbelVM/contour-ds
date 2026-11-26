@@ -54,8 +54,12 @@ export const Reactivity = {
   play: async ({ canvasElement }) => {
     const s = canvasElement.querySelector("contour-select");
     await expect(s).toBeTruthy();
+    await expect(canvasElement.textContent).toContain("Country");
     s.setAttribute("label", "Region");
-    await expect(s).toHaveAttribute("label", "Region");
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    // The rendered <label> text must follow the attribute, not just the attribute.
+    await expect(canvasElement.textContent).toContain("Region");
+    await expect(canvasElement.textContent).not.toContain("Country");
   },
 };
 

@@ -8,22 +8,22 @@ export default {
     a11y: { test: "error" }, contour: { maturity: "complete-widget" } },
   argTypes: {
     current: { control: "number" },
-    "page-size": { control: "number" },
+    pages: { control: "number" },
   },
 };
 
 export const Default = {
   render: (args = {}) => {
     const p = document.createElement("contour-pagination");
-    if (args.page) p.setAttribute("page", String(args.page)); else p.setAttribute("page", "2");
-    if (args["page-size"]) p.setAttribute("page-size", String(args["page-size"])); else p.setAttribute("page-size", "10");
-    if (args.total) p.setAttribute("total", String(args.total)); else p.setAttribute("total", "50");
+    p.setAttribute("pages", String(args.pages ?? 5));
+    p.setAttribute("current", String(args.current ?? 3));
     return p;
   },
   play: async ({ canvasElement }) => {
     const p = canvasElement.querySelector("contour-pagination");
     await expect(p).toBeTruthy();
     await expect(p).toHaveClass(/c-pagination/);
+    await expect(p.querySelector("[aria-current='page']")).toHaveTextContent("3");
   },
 };
 

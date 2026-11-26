@@ -2779,7 +2779,7 @@
       "name": "contour-delta",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-delta` (complete-widget). Variants: c-delta--down, c-delta--flat, c-delta--up. Elements: c-delta__empty, c-delta__error, c-delta__loading. Parts: delta. Slots: (default)."
+        "value": "Contour component `c-delta` (complete-widget). Variants: c-delta--bad, c-delta--down, c-delta--flat, c-delta--good, c-delta--neutral, c-delta--up. Elements: c-delta__empty, c-delta__error, c-delta__loading. Parts: delta. Slots: (default)."
       },
       "attributes": [
         {
@@ -4351,6 +4351,10 @@
           "description": "Attribute for c-header."
         },
         {
+          "name": "brand-href",
+          "description": "Attribute for c-header."
+        },
+        {
           "name": "links",
           "description": "Attribute for c-header."
         }
@@ -5694,6 +5698,10 @@
           "description": "Attribute for c-measure."
         },
         {
+          "name": "unit",
+          "description": "Attribute for c-measure."
+        },
+        {
           "name": "value",
           "description": "Attribute for c-measure."
         }
@@ -6961,6 +6969,10 @@
         },
         {
           "name": "no-cache",
+          "description": "Attribute for c-readout."
+        },
+        {
+          "name": "precision",
           "description": "Attribute for c-readout."
         },
         {
@@ -9998,6 +10010,10 @@
           "description": "Attribute for c-table."
         },
         {
+          "name": "density",
+          "description": "Attribute for c-table."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-table."
         },
@@ -11038,6 +11054,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-tree-grid."
+        },
+        {
+          "name": "rows",
           "description": "Attribute for c-tree-grid."
         }
       ],

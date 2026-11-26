@@ -137,11 +137,6 @@ if (!present.length) {
   process.exit(1);
 }
 
-const JOBS = Math.max(
-  1,
-  Number(process.env.DOCTOR_JOBS) || Math.min(4, availableParallelism?.() ?? 1),
-);
-
 /** Run one gate and resolve to its result row. Never rejects. */
 function runGate([name, cmd, args]) {
   return new Promise((resolve) => {
@@ -163,8 +158,25 @@ function runGate([name, cmd, args]) {
   });
 }
 
+/** Drain a worklist through a bounded pool, writing results by index. */
+async function drain(worklist, jobs) {
+  let wi = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(jobs, worklist.length) }, async () => {
+      for (;;) {
+        const i = wi;
+        wi += 1;
+        if (i >= worklist.length) return;
+        const [gate, idx] = worklist[i];
+        if (results[idx]) continue; // already done in the serial phase
+        results[idx] = await runGate(gate);
+        flush();
+      }
+    }),
+  );
+}
+
 const results = new Array(present.length);
-let next = 0;
 let printed = 0;
 
 // Print in declaration order as soon as the next row is known, so the log reads
@@ -184,19 +196,27 @@ for (let i = 0; i < present.length; i += 1) {
   flush();
 }
 
-// Phase 2 — every reader, through a bounded pool.
-await Promise.all(
-  Array.from({ length: Math.min(JOBS, present.length) }, async () => {
-    for (;;) {
-      const i = next;
-      next += 1;
-      if (i >= present.length) return;
-      if (results[i]) continue; // already done in the serial phase
-      results[i] = await runGate(present[i]);
-      flush();
-    }
-  }),
+// Phase 2 — readers through two bounded pools:
+//   Node gates: higher concurrency (lightweight file readers)
+//   Browser gates: lower concurrency (each launches its own Chromium)
+// The two pools run concurrently since they use different resources.
+const nodeJobs = Math.max(
+  1,
+  Number(process.env.DOCTOR_JOBS_NODE) || Math.min(8, availableParallelism?.() ?? 1),
 );
+const browserJobs = Math.max(
+  1,
+  Number(process.env.DOCTOR_JOBS_BROWSER) || Math.min(2, availableParallelism?.() ?? 1),
+);
+
+const nodeWork = present
+  .map((g, i) => [g, i])
+  .filter(([g]) => !BROWSER_GATES.has(g[0]));
+const browserWork = present
+  .map((g, i) => [g, i])
+  .filter(([g]) => BROWSER_GATES.has(g[0]));
+
+await Promise.all([drain(nodeWork, nodeJobs), drain(browserWork, browserJobs)]);
 
 const allOk = results.every((r) => r.ok);
 

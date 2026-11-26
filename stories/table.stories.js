@@ -26,6 +26,8 @@ export const Default = {
     table.setAttribute("columns", args.columns || COLS);
     table.setAttribute("rows", args.rows || ROWS);
     if (args.page) table.setAttribute("page", args.page);
+    if (args["page-size"]) table.setAttribute("page-size", String(args["page-size"]));
+    if (args["sort-dir"]) table.setAttribute("sort-dir", String(args["sort-dir"]));
     wrap.appendChild(table);
     return wrap;
   },
@@ -49,6 +51,10 @@ export const Loading = {
   play: async ({ canvasElement }) => {
     const table = canvasElement.querySelector("contour-table");
     await expect(table).toBeTruthy();
+    // The loading state renders its message; assert the rendered output, not
+    // just that the element exists (which an empty render also satisfies).
+    await expect(table.textContent).toContain("Loading");
+    await expect(canvasElement.querySelector("table.c-table")).toBeFalsy();
   },
 };
 
@@ -64,6 +70,9 @@ export const Empty = {
   play: async ({ canvasElement }) => {
     const table = canvasElement.querySelector("contour-table");
     await expect(table).toBeTruthy();
+    // Distinct from Loading: the empty state renders its own message and no rows.
+    await expect(table.textContent).toContain("No rows");
+    await expect(table.textContent).not.toContain("Loading");
   },
 };
 

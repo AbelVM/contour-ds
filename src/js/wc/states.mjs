@@ -167,12 +167,11 @@ export function loadRemote(host, fields) {
   }
   // The shared cache is keyed by `cache-key` when the author names one,
   // otherwise by the URL itself. `no-cache` opts a host OUT of the shared
-  // read: it always asks the network fresh, and the fresh bytes it received
-  // are its own for this mount (the guard below re-reads `_remoteData`, so a
-  // re-render must not fire a second request). The settle still writes the
-  // fresh result to the shared cache — "don't reuse" and "don't store" are
-  // different policies, and this is the former; `remoteInvalidate` gives the
-  // page the latter.
+  // read: it does not reuse a cached result and asks the network fresh. It
+  // still piggybacks on an in-flight request for the same URL (one request
+  // per URL per settle) and stores the fresh result in the shared cache for
+  // other hosts — "don't reuse" and "don't store" are different policies;
+  // `remoteInvalidate` gives the latter.
   const noCache = host.hasAttribute("no-cache");
   const cacheKey = host.getAttribute("cache-key") || src;
   if (noCache) {

@@ -186,8 +186,9 @@
         activate(next);
       });
     });
-    // Initialise: hide non-default panels (progressive enhancement).
-    if (tabs[0]) activate(tabs[0], false);
+    // Initialise: honor author-marked selection or default to first tab.
+    const initialTab = tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0];
+    if (initialTab) activate(initialTab, false);
   });
 
   /* ---------------------------------------------------------------------
@@ -199,7 +200,7 @@
       option.addEventListener("click", () => {
         options.forEach((o) => o.setAttribute("aria-pressed", String(o === option)));
         group.dispatchEvent(
-          new CustomEvent("contour:change", { detail: { value: option.dataset.value } }),
+          new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { value: option.dataset.value } }),
         );
       });
     });

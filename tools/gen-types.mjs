@@ -256,7 +256,7 @@ for (const comp of allComponents) {
 
 const lines = [];
 lines.push("type S=string|null;");
-lines.push("export interface ContourAPI{__loaded:true;version:string;toast:(m:string)=>void;setScheme:(s:'dark'|'light')=>void;scrollTo:(id:string|HTMLElement)=>void;copy:(t:string)=>Promise<void>;chart:{scale:(d:[number,number],r:[number,number])=>(v:number)=>number;ticks:(min:number,max:number,c:number)=>number[];datum:(x:number,y:number)=>{x:number;y:number};};commands:{register:(cmd:{title:string;hint?:S;icon?:S;shortcut?:S;run:()=>void})=>void;list:()=>Array<{title:string;hint:S;icon:S;shortcut:S|null}>;};};");
+lines.push("export interface ContourAPI{__loaded:true;version:string;toast:(m:string)=>void;setScheme:(s:'dark'|'light')=>void;scrollTo:(id:string|HTMLElement)=>void;copy:(t:string)=>Promise<void>;format:{number:(value:any,format?:string,locale?:string)=>string;time:(value:any,locale?:string)=>string;locale:(locale?:string)=>string;};chart:{scale:(d:[number,number],r:[number,number])=>(v:number)=>number;ticks:(min:number,max:number,c:number)=>number[];datum:(x:number,y:number)=>{x:number;y:number};};commands:{register:(cmd:{title:string;hint?:S;icon?:S;shortcut?:S;run:()=>void})=>void;list:()=>Array<{title:string;hint:S;icon:S;shortcut:S|null}>;};};");
 lines.push("");
 lines.push("export interface ContourProps{action?:S;actions?:S;after?:S;anchor?:S;answer?:S;area?:S;article?:S;attribution?:S;attribution-mark?:S;axis?:S;axis-x?:S;axis-y?:S;before?:S;body?:S;brand?:S;canvas?:S;cells?:S;center?:S;chrome?:S;closable?:S;color?:S;cols?:S;columns?:S;command?:S;controls?:S;copyable?:S;count?:S;current?:S;date?:S;delta?:S;demo?:S;desc?:S;direction?:S;divider?:S;do?:S;dont?:S;dot?:S;empty?:S;error?:S;hint?:S;href?:S;icon?:S;index?:S;instrument?:S;items?:S;key?:S;label?:S;lede?:S;legend?:S;line?:S;links?:S;live?:S;max?:S;media?:S;message?:S;method?:S;min?:S;name?:S;needle?:S;next?:S;no?:S;nodes?:S;norm?:S;note?:S;options?:S;pages?:S;placeholder?:S;point?:S;points?:S;prev?:S;prompt?:S;question?:S;quote?:S;ramp?:S;removable?:S;required?:S;reverse?:S;rings?:S;rows?:S;scale?:S;separator?:S;series?:S;shortcut?:S;size?:S;state?:S;status?:S;steps?:S;subtitle?:S;summary?:S;tabs?:S;tag?:S;text?:S;title?:S;type?:S;unit?:S;value?:S;variant?:S;viewport?:S;yes?:S;}");
 lines.push("");
@@ -307,6 +307,23 @@ lines.push("export type ContourShadowMarkup = Record<string, string>;");
 lines.push("export declare function renderShadowDSD(tag: string, attrs?: string, light?: string): string | null;");
 lines.push("export declare const SHADOW_MARKUP: ContourShadowMarkup;");
 lines.push("interface Window { Contour: ContourAPI; ContourShadowTemplates: ContourShadowMarkup; ContourShadowParts: Record<string, string[]>; ContourEvents: Record<string, { payload: string[]; composed: boolean }>; } }");
+
+// Typed event map (R24-175): every bubbling `contour:*` event mapped to its
+// detail payload shape. The keys come from CONTOUR_EVENTS; the values are
+// `unknown` because the source declares the field names, not their types, and
+// inventing types here would be a claim the component does not make.
+if (events.length) {
+  lines.push("");
+  lines.push("export type ContourEventName = " + events.map((e) => JSON.stringify(e.name)).join(" | ") + ";");
+  lines.push("export interface ContourEventMap {");
+  for (const e of events) {
+    const detail = e.keys.length
+      ? "{ " + e.keys.map((k) => (/^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(k) ? k : JSON.stringify(k)) + ": unknown").join("; ") + " }"
+      : "Record<string, unknown>";
+    lines.push("  " + JSON.stringify(e.name) + ": " + detail + ";");
+  }
+  lines.push("}");
+}
 
 const out = join(ROOT, "dist", "contour.d.ts");
 

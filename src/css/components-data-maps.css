@@ -491,8 +491,8 @@
      position: absolute;
      inset-block-start: 50%;
      inset-inline-start: 50%;
-     inline-size: calc(1.5rem * var(--density, 1));
-     block-size: calc(1.5rem * var(--density, 1));
+     inline-size: calc(2rem * var(--density, 1));
+     block-size: calc(2rem * var(--density, 1));
     background: var(--color-primary);
     border-radius: 50%;
     transform: translate(-50%, -50%);

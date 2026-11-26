@@ -203,7 +203,7 @@
     "contour:remove": { payload: ["key", "label", "name", "value"], composed: true },
     "contour:reorder": { payload: ["from", "to"], composed: true },
     "contour:range-change": { payload: ["value"], composed: true },
-    "contour:resize": { payload: ["delta", "height", "value", "width"], composed: true },
+    "contour:resize": { payload: ["column", "delta", "height", "value", "width"], composed: true },
     "contour:retry": { payload: ["src"], composed: true },
     "contour:loop-change": { payload: ["loop"], composed: true },
     "contour:pause": { payload: [], composed: true },
@@ -455,7 +455,6 @@
     "bucket-count", "limit-values",
     "autocomplete", "levels", "submit-label",
     "fields", "gap",
-    "controls",
     "flush", "head", "preview", "tags", "url",
     "custom-error",
   ];
@@ -1574,6 +1573,11 @@
       brownoutLevel() { return super.brownoutLevel ? super.brownoutLevel() : (parseInt(this.getAttribute("brownout-level") || this.getAttribute("brownout") || "0", 10) || 0); }
       shed(kind, threshold) { return this.brownoutLevel() >= (threshold || 1); }
     };
+  }
+  /** Pure helper: compute brownout level from an attribute bag (framework-neutral). */
+  export function levelFromAttributes(attrs = {}) {
+    const raw = (attrs && (attrs["brownout-level"] || attrs["brownout"])) || "0";
+    return parseInt(raw, 10) || 0;
   }
 
   // Simple component: just adds CSS classes.

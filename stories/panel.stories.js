@@ -69,5 +69,14 @@ export const Collapsible = {
     await expect(p).toBeTruthy();
     const btn = p.querySelector(".c-panel__collapse");
     await expect(btn).toBeTruthy();
+    // Clicking the toggle must actually collapse: the panel gains the collapsed
+    // attribute (rendered state) and the re-queried button flips aria-expanded.
+    // A no-op toggle fails this.
+    await expect(p).not.toHaveAttribute("collapsed");
+    btn.click();
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    await expect(p).toHaveAttribute("collapsed");
+    await expect(p).toHaveClass(/c-panel--collapsed/);
+    await expect(p.querySelector(".c-panel__collapse")).toHaveAttribute("aria-expanded", "false");
   },
 };

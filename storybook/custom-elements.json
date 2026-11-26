@@ -12487,13 +12487,20 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourHeaderElement",
           "tagName": "contour-header",
           "customElement": true,
           "description": "Contour component c-header (composition).",
           "attributes": [
             {
               "name": "brand",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-header."
+            },
+            {
+              "name": "brand-href",
               "type": {
                 "text": "string"
               },
@@ -12515,6 +12522,14 @@
                 "text": "string | null"
               },
               "attribute": "brand"
+            },
+            {
+              "kind": "field",
+              "name": "brandHref",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "brand-href"
             },
             {
               "kind": "field",
@@ -16455,6 +16470,13 @@
               "description": "Attribute for c-measure."
             },
             {
+              "name": "unit",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-measure."
+            },
+            {
               "name": "value",
               "type": {
                 "text": "string"
@@ -16574,6 +16596,14 @@
                 "text": "string | null"
               },
               "attribute": "timeout"
+            },
+            {
+              "kind": "field",
+              "name": "unit",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "unit"
             },
             {
               "kind": "field",
@@ -20146,6 +20176,13 @@
               "description": "Attribute for c-readout."
             },
             {
+              "name": "precision",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-readout."
+            },
+            {
               "name": "refresh",
               "type": {
                 "text": "string"
@@ -20259,6 +20296,14 @@
                 "text": "string | null"
               },
               "attribute": "no-cache"
+            },
+            {
+              "kind": "field",
+              "name": "precision",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "precision"
             },
             {
               "kind": "field",
@@ -26356,6 +26401,13 @@
               "description": "Attribute for c-table."
             },
             {
+              "name": "density",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-table."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -26505,6 +26557,14 @@
                 "text": "string | null"
               },
               "attribute": "columns"
+            },
+            {
+              "kind": "field",
+              "name": "density",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "density"
             },
             {
               "kind": "field",
@@ -29520,6 +29580,13 @@
                 "text": "string"
               },
               "description": "Attribute for c-tree-grid."
+            },
+            {
+              "name": "rows",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-tree-grid."
             }
           ],
           "members": [
@@ -29562,6 +29629,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "rows",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "rows"
             }
           ]
         },
@@ -30826,7 +30901,7 @@
           "kind": "custom-element-definition",
           "name": "contour-header",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourHeaderElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -33787,6 +33862,7 @@
     {
       "name": "contour:resize",
       "keys": [
+        "column",
         "delta",
         "height",
         "value",

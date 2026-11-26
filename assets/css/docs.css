@@ -1479,6 +1479,17 @@
   margin-block-start: var(--space-cluster);
 }
 
+/* Standalone panels and examples that follow a specimen block also take the
+   cluster air, so a narrative panel or a bare example never collapses against
+   the specimen above it. */
+.section > .ds-spec + .ds-panel,
+.section > .ds-example + .ds-panel,
+.section > .ds-panel + .ds-panel,
+.section > .ds-spec + .ds-example,
+.section > .ds-example + .ds-example {
+  margin-block-start: var(--space-cluster);
+}
+
 /* A sub-spec head inside a specimen (a family grouped under one token) takes
    the same cluster air as a new specimen block. */
 .ds-spec > .ds-example + .ds-spec__head {

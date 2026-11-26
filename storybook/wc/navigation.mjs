@@ -349,8 +349,8 @@ class ContourTabs extends ContourBase {
   }
 define("contour-tabs", ContourTabs);
 class ContourHeader extends ContourBase {
-    static get observed() { return ["brand", "links"]; }
-    static get properties() { return { brand: { attribute: "brand" }, links: { attribute: "links" } }; }
+    static get observed() { return ["brand", "brand-href", "links"]; }
+    static get properties() { return { brand: { attribute: "brand" }, "brand-href": { attribute: "brand-href" }, links: { attribute: "links" } }; }
     render() {
       this.classList.add("c-header");
       if (!this.hasAttribute("role")) this.setAttribute("role", "banner");
@@ -366,7 +366,7 @@ class ContourHeader extends ContourBase {
           brandEl = document.createElement("a");
           brandEl.className = "c-brand";
           brandEl.setAttribute("data-contour-generated", "");
-          brandEl.href = "#";
+          brandEl.href = safeHref(this.getAttribute("brand-href") || "#");
           brandEl.innerHTML = `<span class="c-mark"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mark" /></svg></span>`;
           const brandName = document.createElement("span");
           brandName.className = "c-brand__name";
@@ -1089,6 +1089,10 @@ class ContourPagerFull extends ContourBase {
     static get properties() { return { prev: { attribute: "prev" }, next: { attribute: "next" } }; }
     render() {
       this.classList.add("c-pager");
+      // A pager is a navigation landmark, like the pagination control: a
+      // screen reader's landmark list is where a reader looks for prev/next.
+      if (!this.hasAttribute("role")) this.setAttribute("role", "navigation");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Pagination");
       // Drop previously generated links so a re-render cannot stack a second set.
       Array.from(this.querySelectorAll(".c-pager__link")).forEach((n) => n.remove());
       const prev = this.getAttribute("prev");
