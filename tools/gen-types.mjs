@@ -186,53 +186,27 @@ const baseInterfaceFor = (comp) => {
     "contour-axis", "contour-legend", "contour-sparkline", "contour-streaming-chart", "contour-timeline",
     "contour-time-series", "contour-pivot", "contour-threshold", "contour-dash-kpi-row", "contour-dash-freshness",
     "contour-instrument", "contour-plot"];
-  if (formTags.includes(comp.tag)) return "ContourFormElement";
+  if (formTags.includes(comp.tag)) return "ContourFormElementBase";
   if (dataTags.includes(comp.tag)) return "ContourDataElement";
   return "ContourElement";
 };
 
-// Properties covered by each base interface (so we don't duplicate them).
-const baseProps = new Map([
-  ["ContourElement", new Set([
-    "action","actions","after","anchor","answer","area","article","attribution","attribution-mark","axis","axis-x","axis-y",
-    "before","body","brand","canvas","cells","center","chrome","closable","color","cols","columns","command","controls",
-    "copyable","count","current","date","delta","demo","desc","direction","divider","do","dont","dot","empty","error","hint",
-    "href","icon","index","instrument","items","key","label","lede","legend","line","links","live","max","media","message",
-    "method","min","name","needle","next","no","nodes","norm","note","options","pages","placeholder","point","points","prev",
-    "prompt","question","quote","ramp","removable","required","reverse","rings","rows","scale","separator","series","shortcut",
-    "size","state","status","steps","subtitle","summary","tabs","tag","text","title","type","unit","value","variant","viewport","yes"
-  ])],
-  ["ContourFormElement", new Set([
-    "value","checked","disabled","required","name","placeholder","min","max","step"
-  ])],
-  ["ContourDataElement", new Set([
-    "data","series","src","loading","error","empty","skeleton"
-  ])],
-]);
-
-// Generate per-component interfaces only for components with properties
-// not already covered by their base interface.
+// R24-175: every component declares its OWN complete attribute set. The base
+// interfaces are bare markers (no union), so an element rejects foreign
+// attributes. A component with no properties maps to its bare base.
 const componentInterfaces = [];
 for (const comp of allComponents) {
   const ifaceName = "Contour" + comp.className.replace(/^Contour/, "") + "Element";
   const base = baseInterfaceFor(comp);
   const props = comp.properties;
-  const observed = comp.observed;
-
-  // Skip if all props are already in the base interface.
-  const covered = baseProps.get(base) || new Set();
-  const uniqueProps = {};
-  for (const [propName, spec] of Object.entries(props)) {
-    if (!covered.has(propName)) uniqueProps[propName] = spec;
-  }
-  if (Object.keys(uniqueProps).length === 0) continue;
+  if (Object.keys(props).length === 0) continue;
 
   componentInterfaces.push({
     ifaceName,
     base,
     tag: comp.tag,
-    props: uniqueProps,
-    observed,
+    props,
+    observed: comp.observed,
     events: comp.events,
   });
 }
@@ -260,11 +234,15 @@ lines.push("export interface ContourAPI{__loaded:true;version:string;toast:(m:st
 lines.push("");
 lines.push("export interface ContourProps{action?:S;actions?:S;after?:S;anchor?:S;answer?:S;area?:S;article?:S;attribution?:S;attribution-mark?:S;axis?:S;axis-x?:S;axis-y?:S;before?:S;body?:S;brand?:S;canvas?:S;cells?:S;center?:S;chrome?:S;closable?:S;color?:S;cols?:S;columns?:S;command?:S;controls?:S;copyable?:S;count?:S;current?:S;date?:S;delta?:S;demo?:S;desc?:S;direction?:S;divider?:S;do?:S;dont?:S;dot?:S;empty?:S;error?:S;hint?:S;href?:S;icon?:S;index?:S;instrument?:S;items?:S;key?:S;label?:S;lede?:S;legend?:S;line?:S;links?:S;live?:S;max?:S;media?:S;message?:S;method?:S;min?:S;name?:S;needle?:S;next?:S;no?:S;nodes?:S;norm?:S;note?:S;options?:S;pages?:S;placeholder?:S;point?:S;points?:S;prev?:S;prompt?:S;question?:S;quote?:S;ramp?:S;removable?:S;required?:S;reverse?:S;rings?:S;rows?:S;scale?:S;separator?:S;series?:S;shortcut?:S;size?:S;state?:S;status?:S;steps?:S;subtitle?:S;summary?:S;tabs?:S;tag?:S;text?:S;title?:S;type?:S;unit?:S;value?:S;variant?:S;viewport?:S;yes?:S;}");
 lines.push("");
-lines.push("export interface ContourElement extends HTMLElement,ContourProps{}");
+// R24-175: the base carries NO attribute union. Each element's own interface
+// declares exactly the attributes it reads, so a typed consumer gets an error
+// for a foreign attribute (<contour-btn unit="…">) instead of silent acceptance.
+// ContourProps stays exported for source compatibility but nothing extends it.
+lines.push("export interface ContourElement extends HTMLElement{}");
 lines.push("");
-lines.push("export interface ContourFormElement extends ContourElement{value?:S;checked?:boolean;disabled?:boolean;required?:boolean;name?:S;placeholder?:S;min?:S;max?:S;step?:S;}");
+lines.push("export interface ContourFormElementBase extends ContourElement{}");
 lines.push("");
-lines.push("export interface ContourDataElement extends ContourElement{data?:S;series?:S;src?:S;loading?:S;error?:S;empty?:S;skeleton?:S;}");
+lines.push("export interface ContourDataElement extends ContourElement{}");
 lines.push("");
 
 // Per-component interfaces.
