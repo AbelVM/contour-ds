@@ -329,12 +329,12 @@ for (const [name, files] of Object.entries(SURFACES)) {
 // -- The script -------------------------------------------------------------
 const js = readFileSync(join(root, "src/js/ds.js"), "utf-8");
 writeFileSync(join(dist, "contour.js"), js, "utf-8");
-writeFileSync(join(dist, "contour.min.js"), `${minifyJs(js)}\n`, "utf-8");
+writeFileSync(join(dist, "contour.min.js"), `${await minifyJs(js)}\n`, "utf-8");
 
 // ESM variant of the enhancement script (side-effectful; registers behaviour on import).
 const jsEsm = `${js}\nexport {};\n`;
 writeFileSync(join(dist, "contour.esm.js"), jsEsm, "utf-8");
-writeFileSync(join(dist, "contour.esm.min.js"), `${minifyJs(jsEsm)}\n`, "utf-8");
+writeFileSync(join(dist, "contour.esm.min.js"), `${await minifyJs(jsEsm)}\n`, "utf-8");
 
 // -- Web components (optional progressive enhancement) ---------------------
 // Source lives as ES modules under src/js/wc/; bundle into a classic script.
@@ -369,7 +369,7 @@ if (typeof window !== "undefined") {
 `;
 const wc = `(function () {\n  "use strict";\n${wcVersionStamp}${wcBody}\n${wcPublish}})();\n`;
 writeFileSync(join(dist, "contour-wc.js"), wc, "utf-8");
-writeFileSync(join(dist, "contour-wc.min.js"), `${minifyJs(wc)}\n`, "utf-8");
+writeFileSync(join(dist, "contour-wc.min.js"), `${await minifyJs(wc)}\n`, "utf-8");
 console.log("  BUILD: WC IIFE minified");
 
 // -- Web components (ESM modules, preserved for tree-shaking) --------------
@@ -425,7 +425,7 @@ if (typeof window !== "undefined") {
 `;
 const wcEsm = `${wcEsmVersionStamp}${wcEsmBody}\n${wcEsmPublish}`;
 writeFileSync(join(dist, "contour-wc.esm.js"), wcEsm, "utf-8");
-writeFileSync(join(dist, "contour-wc.esm.min.js"), `${minifyJs(wcEsm)}\n`, "utf-8");
+writeFileSync(join(dist, "contour-wc.esm.min.js"), `${await minifyJs(wcEsm)}\n`, "utf-8");
 console.log("  BUILD: WC ESM monolith minified");
 
 // -- Web components (per-family ESM bundles, tree-shakeable) --------------
@@ -521,7 +521,7 @@ for (const [family, files] of Object.entries(WC_FAMILIES)) {
   const familyBody = [...WC_CORE, ...depFiles, ...files].map((f) => stampVersion(stripWcEsm(readFileSync(join(root, "src/js/wc", f), "utf-8")))).join("\n");
   const familyEsm = `${familyBody}\n${familyPublish}`;
   writeFileSync(join(dist, `contour-wc-${family}.esm.js`), familyEsm, "utf-8");
-  const familyMin = `${minifyJs(familyEsm)}\n`;
+  const familyMin = `${await minifyJs(familyEsm)}\n`;
   writeFileSync(join(dist, `contour-wc-${family}.esm.min.js`), familyMin, "utf-8");
   familySizes[`contour-wc-${family}.esm.min.js`] = Buffer.byteLength(familyMin, "utf8");
   console.log(`  BUILD: WC family ${family} done`);
@@ -538,7 +538,7 @@ console.log("  BUILD: types done, starting tokens");
 
 if (process.argv.includes("--single") && existsSync(join(dist, "contour.single.min.css"))) {
   const singleMinCss = readFileSync(join(dist, "contour.single.min.css"), "utf-8");
-  const singleHtml = `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8" />\n<meta name="viewport" content="width=device-width, initial-scale=1" />\n<title>Contour — single file</title>\n<style>\n${singleMinCss.trim()}\n</style>\n</head>\n<body>\n<main class="container section"><h1>Contour</h1><p>Single-file build.</p></main>\n<script>\n${minifyJs(js)}\n</script>\n</body>\n</html>\n`;
+  const singleHtml = `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8" />\n<meta name="viewport" content="width=device-width, initial-scale=1" />\n<title>Contour — single file</title>\n<style>\n${singleMinCss.trim()}\n</style>\n</head>\n<body>\n<main class="container section"><h1>Contour</h1><p>Single-file build.</p></main>\n<script>\n${await minifyJs(js)}\n</script>\n</body>\n</html>\n`;
   writeFileSync(join(dist, "contour.single.html"), singleHtml, "utf-8");
   console.log(`  contour.single.html written`);
 }
@@ -547,7 +547,7 @@ if (process.argv.includes("--single") && existsSync(join(dist, "contour.single.m
 // The JS is already a single file (contour.min.js); this flag emits a copy
 // under the single.* name so a consumer can reference one consistent prefix.
 if (process.argv.includes("--single-js")) {
-  writeFileSync(join(dist, "contour.single.min.js"), `${minifyJs(js)}\n`, "utf-8");
+  writeFileSync(join(dist, "contour.single.min.js"), `${await minifyJs(js)}\n`, "utf-8");
   console.log(`  contour.single.min.js written`);
 }
 

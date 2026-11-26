@@ -2,14 +2,16 @@
  * Conservative minifiers.
  *
  * CSS is minified by a small custom walker that preserves strings and
- * comments are stripped. JavaScript is minified with esbuild, which is a
+ * comments are stripped. JavaScript is minified with terser, which is a
  * battle-tested third-party minifier. The custom JS minifier was replaced
  * because its hand-rolled string/regex boundary detection could corrupt
  * output on large inputs (e.g. `http://` inside a string being mistaken for
- * a line comment).
+ * a line comment). esbuild was tried first but converts `const`/`let` to
+ * `var` during minification, which leaks globals in ESM output; terser
+ * preserves block scoping correctly.
  */
 
-import { buildSync } from "esbuild";
+import { minify } from "terser";
 
 /**
  * Minify CSS.
@@ -167,21 +169,19 @@ export function minifyCss(css) {
 }
 
 /**
- * Minify JavaScript using esbuild.
+ * Minify JavaScript using terser.
  * @param {string} code
- * @returns {string}
+ * @returns {Promise<string>}
  */
-export function minifyJs(code) {
-  const result = buildSync({
-    stdin: { contents: code, loader: "js" },
-    write: false,
-    minify: true,
-    bundle: true,
-    format: "esm",
-    target: "es2020",
-    legalComments: "none",
+export async function minifyJs(code) {
+  const result = await minify(code, {
+    mangle: true,
+    compress: true,
+    format: {
+      comments: false,
+    },
   });
-  return result.outputFiles[0].text;
+  return result.code;
 }
 
 /**

@@ -2154,6 +2154,9 @@ class ContourSpatialFilter extends ContourBase {
     static get properties() { return { modes: { attribute: "modes" }, mode: { attribute: "mode" }, active: { attribute: "active" }, bounds: { attribute: "bounds" }, operator: { attribute: "operator" } }; }
     render() {
       this.classList.add("c-spatial-filter");
+      // The host is a labelled group; the mode bar is a labelled toolbar, so a
+      // screen reader announces both the filter and its control set (NAV-19).
+      if (!this.hasAttribute("role")) this.setAttribute("role", "group");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Spatial filter");
       wireStates(this);
       // R24-43: no remote src — the spatial filter is a pure UI component, so
@@ -2165,7 +2168,7 @@ class ContourSpatialFilter extends ContourBase {
       if (modesAttr) { try { modes = JSON.parse(modesAttr); } catch (e) { modes = modesAttr.split(",").map((s) => s.trim()); } }
       const list = Array.isArray(modes) ? modes : ["rect", "circle", "polygon", "clear"];
       let bar = this.querySelector(".c-spatial-filter__modes");
-      if (!bar) { bar = document.createElement("div"); bar.className = "c-spatial-filter__modes"; bar.setAttribute("role", "toolbar"); this.appendChild(bar); }
+      if (!bar) { bar = document.createElement("div"); bar.className = "c-spatial-filter__modes"; bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", "Spatial filter modes"); this.appendChild(bar); }
       bar.innerHTML = "";
       // R24-43: the clicked mode persists across re-renders (e.g. a bounds
       // update after a draw) without writing the observed `mode` attribute —
