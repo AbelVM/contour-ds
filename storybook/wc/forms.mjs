@@ -28,13 +28,13 @@ class ContourCombobox extends ContourBase {
     static get properties() { return { options: { attribute: "options" }, placeholder: { attribute: "placeholder" }, label: { attribute: "label" }, value: { attribute: "value" }, multiple: { attribute: "multiple", type: Boolean }, virtual: { attribute: "virtual", type: Boolean }, src: { attribute: "src" }, disabled: { attribute: "disabled", type: Boolean }, required: { attribute: "required", type: Boolean }, name: { attribute: "name" } }; }
     render() {
       this.classList.add("c-combobox");
-// Authored default captured before any commit; form reset restores this, not the last committed value.
+// Authored default captured before commit; form reset restores this.
       if (this._comboboxDefault === undefined) this._comboboxDefault = this.getAttribute("value");
       wireStates(this);
       loadRemote(this, "options");
       if (renderStates(this, "combobox")) return;
       const options = remoteData(this, "options");
-      // Slot composition: authored <li> options win over the JSON attribute.
+      // Slot composition: authored <li> wins over JSON attribute.
       const authored = Array.from(this.children).filter((n) => !n.classList || (!n.classList.contains("c-combobox__input") && !n.classList.contains("c-combobox__list")));
       if ((options) && !authored.length) {
         try {
@@ -44,7 +44,7 @@ class ContourCombobox extends ContourBase {
           input.type = "text";
           input.placeholder = this.getAttribute("placeholder") || "Search…";
           input.setAttribute("aria-label", this.getAttribute("label") || "Search");
-// Reflect native constraint state so the platform validates and FormData sees the name.
+// Reflect native constraints so platform validates and FormData sees name.
           if (this.hasAttribute("disabled")) { input.setAttribute("disabled", ""); this.classList.add("is-disabled"); }
           else { input.removeAttribute("disabled"); this.classList.remove("is-disabled"); }
           if (this.hasAttribute("required")) { input.setAttribute("required", ""); input.setAttribute("aria-required", "true"); }
@@ -52,7 +52,7 @@ class ContourCombobox extends ContourBase {
           if (this.hasAttribute("name")) input.setAttribute("name", this.getAttribute("name"));
           const val = this.getAttribute("value");
           if (val !== null) {
-// The attribute holds the submitted value; the field shows the option's label, so they can differ.
+// Attribute holds submitted value; field shows option label, so they can differ.
             const match = parsed.find((o) => String(typeof o === "string" ? o : o.value) === String(val));
             input.value = match ? String(typeof match === "string" ? match : match.label) : val;
           }
@@ -162,7 +162,7 @@ class ContourCombobox extends ContourBase {
     }
      _syncFormValue() {
        if (!this._internals) return;
-// The committed value lives on the host attribute (the field shows the label), so the form submits the value.
+// Committed value on host attribute; form submits value, field shows label.
        const raw = this.getAttribute("value");
        const value = raw != null && raw !== "" ? raw : null;
        this._internals.setFormValue(value);
@@ -170,7 +170,7 @@ class ContourCombobox extends ContourBase {
      }
      enhance() {
        wireCombobox(this);
-// Form sync: mirror the committed input value into the form association so the host submits.
+// Mirror committed input value into form association so host submits.
        if (this._internals && !this._wiredComboboxForm) {
          this._wiredComboboxForm = true;
          this._syncFormValue();
@@ -195,7 +195,7 @@ class ContourCombobox extends ContourBase {
        }
      }
     formResetCallback() {
-// Restore the authored default; render maps it to the option's label — the base reset writes raw values, which show as labels.
+// Restore authored default; render maps to option label, base reset writes raw values.
       this._contourResetting = true;
       try {
         const def = this._comboboxDefault ?? null;
@@ -232,7 +232,7 @@ class ContourField extends ContourBase {
         const lbl = this.querySelector(".c-field__label");
         if (lbl) lbl.remove();
       }
-// Skip generating a sibling <input> when a nested form host (e.g. contour-combobox) already submits its own value — a second input would double the form entry.
+// Skip generating input when nested form host submits its own value.
       const nestedFormHost = Array.from(this.children).find((c) => c.constructor && c.constructor.formAssociated);
       const input = nestedFormHost ? null : this.ensure("input.c-input, textarea, select", () => {
         const el = document.createElement("input");
@@ -242,7 +242,7 @@ class ContourField extends ContourBase {
       if (input) {
       input.type = this.getAttribute("type") || "text";
       input.placeholder = placeholder;
-// Stable id across renders — a fresh id breaks the base class's keyed value/focus matching.
+// Stable id across renders; fresh id breaks keyed value/focus matching.
       if (!input.id) input.id = this._fieldInputId || (this._fieldInputId = contourId("contour-field"));
 
       const lbl = this.querySelector(".c-field__label");
@@ -262,9 +262,7 @@ class ContourField extends ContourBase {
         const e = this.querySelector(".c-field__error");
         if (e) e.remove();
       }
-      // R22 WC4-26: custom-error attribute — declarative setCustomValidity().
-      // When set, the input's validation message is overridden and the field
-      // is marked invalid, matching the platform's customError semantics.
+      // R22 WC4-26: custom-error attribute — declarative setCustomValidity.
       const customError = this.getAttribute("custom-error");
       if (customError !== null) {
         input.setAttribute("aria-invalid", "true");
@@ -280,18 +278,14 @@ class ContourField extends ContourBase {
         if (!errEl.id) errEl.id = contourId("err");
         input.setAttribute("aria-describedby", (input.getAttribute("aria-describedby") || "").split(" ").filter((x) => x && x !== errEl.id).concat(errEl.id).join(" "));
       }
-      // ARIA: link the input to its hint and its error message (parity with the
-      // shadow layer's bootstrap). The ids are generated so a screen reader does
-      // not hear one message without the other.
+      // Link input to hint/error via aria-describedby; generated ids ensure both are announced.
       const hintEl = this.querySelector(".c-field__hint");
       const errEl = this.querySelector(".c-field__error");
       const describedBy = [];
       if (hintEl) { if (!hintEl.id) hintEl.id = contourId("hint"); describedBy.push(hintEl.id); }
       if (errEl) { if (!errEl.id) errEl.id = contourId("err"); describedBy.push(errEl.id); }
       if (describedBy.length) input.setAttribute("aria-describedby", describedBy.join(" "));
-      // Reflect the native constraint state, not only ARIA: `checkValidity()`
-      // and the form's own validation must see `required`, and FormData must
-      // see `name`/`value`. ARIA alone never blocks submit.
+      // Reflect native constraints: checkValidity and FormData must see required/name/value.
       if (this.hasAttribute("required")) { input.setAttribute("aria-required", "true"); input.setAttribute("required", ""); }
       else { input.removeAttribute("aria-required"); input.removeAttribute("required"); }
       if (this.hasAttribute("name")) input.setAttribute("name", this.getAttribute("name"));
@@ -308,11 +302,7 @@ class ContourField extends ContourBase {
       const input = this.querySelector("input, textarea, select");
       if (!input || !this._internals) return;
       this._internals.setFormValue(input.value);
-      // Mirror the required-missing state into the form association, not only
-      // into ARIA (FF-1): a required field that is empty must make the form's
-      // own checkValidity() fail, or the form submits an invalid value. The
-      // combobox (ContourInputFull._syncFormValue) already does this; the field
-      // did not, so `required` was visual only.
+      // Mirror required-missing into form association (not just ARIA) so checkValidity fails.
       this._syncValidity(this.hasAttribute("required") && !input.value);
     };
     this.addEventListener("input", (e) => {
@@ -327,11 +317,7 @@ class ContourField extends ContourBase {
       sync();
       this._emitForm("contour:change");
     });
-    // Inline validation (BY2-U6): on blur, reflect validity on the input via
-    // aria-invalid and toggle the error/success state. The CSS already paints
-    // the invalid ring (components.css aria-invalid rules); this just drives it.
-    // `focusout` bubbles; `blur` does not, so a listener on the host would
-    // never see the input lose focus.
+// Inline validation on blur: reflect validity via aria-invalid; focusout bubbles, blur doesn't.
     this.addEventListener("focusout", (e) => {
       const input = this.querySelector("input, textarea, select");
       if (!input || e.target !== input) return;
@@ -340,8 +326,7 @@ class ContourField extends ContourBase {
         input.setAttribute("aria-invalid", "false");
         this.classList.remove("is-invalid");
         this.removeAttribute("data-invalid");
-        // Clear a transient validation error the blur handler surfaced, but
-        // never an error the author set explicitly.
+        // Clear transient validation error, not author-set error.
         if (!this.getAttribute("error")) {
           const stale = this.querySelector(".c-field__error");
           if (stale) {
@@ -354,9 +339,7 @@ class ContourField extends ContourBase {
         input.setAttribute("aria-invalid", "true");
         this.classList.add("is-invalid");
         this.setAttribute("data-invalid", "");
-        // R22 WC4-26: emit a cancelable contour:invalid event. A listener
-        // can preventDefault() to suppress the invalid state (e.g. to show
-        // a custom message instead of the browser's).
+        // R22 WC4-26: emit cancelable contour:invalid; listener can suppress invalid state.
         const invalidEvent = new CustomEvent("contour:invalid", {
           bubbles: true,
           composed: true,
@@ -365,7 +348,7 @@ class ContourField extends ContourBase {
         });
         const notCancelled = this.dispatchEvent(invalidEvent);
         if (notCancelled) {
-          // Surface the browser's validation message when no explicit error attr.
+          // Surface browser validation message when no explicit error/custom-error attr.
           if (!this.getAttribute("error") && !this.getAttribute("custom-error")) {
             const msg = input.validationMessage || "Invalid value";
             let errEl = this.querySelector(".c-field__error");
@@ -422,9 +405,7 @@ class ContourFieldGroup extends ContourBase {
         if (e) e.remove();
       }
       if (error) this.classList.add("is-error"); else this.classList.remove("is-error");
-      // `aria-required` is not allowed on role="group" (axe aria-allowed-attr).
-      // The required semantics belong on the controls the group wraps, so the
-      // host stays a plain group and each inner control carries the state.
+      // aria-required not allowed on role="group"; required semantics go on inner controls.
       const required = this.hasAttribute("required");
       this.querySelectorAll("input, select, textarea").forEach((el) => {
         if (required) { if (!el.hasAttribute("aria-required")) el.setAttribute("aria-required", "true"); }
@@ -475,9 +456,7 @@ class ContourForm extends ContourBase {
       } else if (summary) {
         summary.setAttribute("hidden", "");
       }
-      // The component owns submission: it renders its own submit control when
-      // the author gives a `submit-label`, so an empty <contour-form> still
-      // shows a title and a button instead of rendering nothing.
+      // Component owns submission: renders submit control when submit-label given.
       const submitLabel = this.getAttribute("submit-label");
       let submit = this.querySelector(".c-form__submit");
       if (!submit) {
@@ -486,10 +465,7 @@ class ContourForm extends ContourBase {
         submit.className = "c-btn c-btn--primary c-form__submit";
         this.appendChild(submit);
       }
-      // `submit-label` is the authored override; `labels.submit` is the localised
-      // default. `applyLabel` re-applies the default on every render — so a
-      // `labels` change reaches a button an earlier render created — while an
-      // author's own button text still wins.
+      // submit-label is authored override; labels.submit is localised default; applyLabel re-applies default each render.
       if (submitLabel) {
         submit.textContent = submitLabel;
         if (submit.dataset) delete submit.dataset.contourLabel;
@@ -502,17 +478,13 @@ class ContourForm extends ContourBase {
     enhance() {
       if (this._wiredForm) return;
       this._wiredForm = true;
-      // Nesting contract: when contour-form sits inside a real <form>, the
-      // submit event bubbles to that form, not to this host. Listen on the
-      // closest form so contour:submit fires whether the form is standalone
-      // or nested. When there is no enclosing form, listen on the host itself.
+      // Nesting contract: submit bubbles to enclosing form; listen on closest form or host.
       const closestForm = this.closest("form");
       const submitTarget = closestForm || this;
 
       const onSubmit = (e) => {
         const form = e.target;
-        // The component claims ownership of submission: never let a nested
-        // real <form> navigate away.
+// Component claims submission ownership: never let nested form navigate.
         e.preventDefault();
         if (form && typeof form.checkValidity === "function" && !form.checkValidity()) {
           const invalid = Array.from(form.querySelectorAll(":invalid"));
@@ -526,9 +498,7 @@ class ContourForm extends ContourBase {
         this._submit();
       };
 
-      // A click on the component's own submit control is the submission path
-      // when there is no nested real <form>; prevent the default (there is no
-      // form to submit) and run the same validate-then-emit flow.
+      // Click on component's submit control is submission path when no nested form.
       this.addEventListener("click", (e) => {
         const btn = e.target && e.target.closest ? e.target.closest(".c-form__submit") : null;
         if (!btn || !this.contains(btn)) return;
@@ -598,13 +568,7 @@ class ContourRange extends ContourBase {
          else { highInput.value = highVal; this._rangeUserHigh = null; this._rangeAttrHighAtDirty = null; }
          const label = this.getAttribute("label");
          if (label) { lowInput.setAttribute("aria-label", label + " low"); highInput.setAttribute("aria-label", label + " high"); }
-         // A dual range submits two entries under the host's name through
-         // the ElementInternals FormData form value (_syncFormValue below).
-         // The old hidden native mirrors submitted NOTHING: the base class's
-         // form="" detachment cannot tell a mirror from a double submission,
-         // so it detached them too — measured as zero entries by the R20
-         // form-participation arm. Remove any a previous render left behind.
-         Array.from(this.querySelectorAll('input[type="hidden"][data-range]')).forEach((n) => n.remove());
+// Remove hidden mirrors from previous dual render.
        } else {
          // remove dual inputs and any leftover mirrors from a dual render
          Array.from(this.querySelectorAll("input.c-range__low, input.c-range__high, input[type='hidden'][data-range]")).forEach((n) => n.remove());
@@ -651,10 +615,7 @@ class ContourRange extends ContourBase {
      if (name === "high") { this._rangeUserHigh = null; this._rangeAttrHighAtDirty = null; }
      return ContourBase.prototype.attributeChangedCallback.call(this, name, oldValue, newValue);
    };
-   // Form value (R20 T-08): single submits the handle's value; dual submits
-   // TWO entries under the one host name via the FormData form value. The
-   // base generic would submit only the first handle, and the formdata
-   // re-sync calls THIS, so the override is what keeps the entry list right.
+// Form value (R20 T-08): single submits handle value; dual submits two entries via FormData.
    ContourRange.prototype._syncFormValue = function() {
      if (!this._internals) return;
      const low = this.querySelector("input.c-range__low");
@@ -675,9 +636,7 @@ class ContourRange extends ContourBase {
      }
    };
    ContourRange.prototype.formResetCallback = function() {
-     // The authored defaults are the value/low/high attributes; clear the
-     // user-drag tracking so the re-render reads them, under the resetting
-     // flag so the base restore cannot resurrect the dragged handles.
+// Clear user-drag tracking so re-render reads authored defaults under resetting flag.
      this._contourResetting = true;
      try {
        this._rangeUserValue = null; this._rangeAttrAtDirty = null;
@@ -754,11 +713,10 @@ class ContourSwitch extends ContourBase {
     static get formAssociated() { return true; }
     render() {
       this.classList.add("c-switch");
-      // Authored default captured before any toggle reflects into `checked`.
+      // Authored default captured before toggle reflects into checked.
       if (this._switchDefaultChecked === undefined) this._switchDefaultChecked = this.hasAttribute("checked");
       const label = this.getAttribute("label");
-      // The guide's control is `label.c-switch` wrapping `input.c-switch__input`
-      // and a bare span of text; the sheet paints the track on the input itself.
+      // Guide's control is label.c-switch wrapping input; sheet paints track on input.
        const input = this.ensure("input.c-switch__input", () => { const el = document.createElement("input"); el.className = "c-switch__input"; el.type = "checkbox"; return el; });
        input.checked = this.hasAttribute("checked");
        input.setAttribute("role", "switch");
@@ -775,8 +733,7 @@ class ContourSwitch extends ContourBase {
         msg.classList.toggle("c-switch__message--error", !!err);
       } else if (msg) { msg.remove(); }
       if (err) this.classList.add("is-error"); else this.classList.remove("is-error");
-      // The input's ::after draws the track; a separate .c-switch__track span
-      // would be a second, unstyled element the CSS never reaches (R18-41).
+      // Input's ::after draws track; separate track span would be unstyled (R18-41).
       if (label) {
         input.setAttribute("aria-label", label);
         const txt = this.querySelector(":scope > span:not([class])") || (() => { const el = document.createElement("span"); this.appendChild(el); return el; })();
@@ -794,9 +751,7 @@ class ContourSwitch extends ContourBase {
       }
       if (this._wiredSwitch) return;
       this._wiredSwitch = true;
-      // Label activation: the host is not a native <label>, so a click on the
-      // text or track must toggle the input. The input's own click is left to
-      // the platform (early return) so it toggles exactly once.
+      // Label activation: host not native label, click text/track toggles input; input click left to platform.
       this.addEventListener("click", (e) => {
         if (e.target && e.target.closest && e.target.closest("input")) return;
         const inp = this.querySelector("input");
@@ -816,9 +771,7 @@ class ContourSwitch extends ContourBase {
       });
     }
     formResetCallback() {
-      // `checked` is reflected on every toggle, so the authored default must
-      // come from the first-render capture — native defaultChecked semantics,
-      // not the last reflected state (R20 T-08).
+      // checked reflected on toggle; authored default from first-render capture (R20 T-08).
       this._contourResetting = true;
       try {
         this.toggleAttribute("checked", !!this._switchDefaultChecked);
@@ -843,13 +796,12 @@ class ContourCheck extends ContourBase {
     static get formAssociated() { return true; }
     render() {
       this.classList.add("c-check");
-      // Authored default captured before any toggle reflects into `checked`.
+      // Authored default captured before toggle reflects into checked.
       if (this._checkDefaultChecked === undefined) this._checkDefaultChecked = this.hasAttribute("checked");
       const label = this.getAttribute("label");
        const input = this.ensure("input.c-check__input", () => { const el = document.createElement("input"); el.className = "c-check__input"; el.type = this.getAttribute("type") === "radio" ? "radio" : "checkbox"; return el; });
        input.checked = this.hasAttribute("checked");
-      // The input's ::after draws the box; a separate .c-check__box span would
-      // be a second, unstyled element the CSS never reaches (R18-41).
+      // Input's ::after draws box; separate box span would be unstyled (R18-41).
       if (label) {
         input.setAttribute("aria-label", label);
         const txt = this.querySelector(":scope > span:not([class])") || (() => { const el = document.createElement("span"); this.appendChild(el); return el; })();
@@ -879,9 +831,7 @@ class ContourCheck extends ContourBase {
       }
       if (this._wiredCheck) return;
       this._wiredCheck = true;
-      // Label activation: the host is not a native <label>, so a click on the
-      // text or box must toggle the input. The input's own click is left to
-      // the platform (early return) so it toggles exactly once.
+      // Label activation: host not native label, click text/box toggles input; input click left to platform.
       this.addEventListener("click", (e) => {
         if (e.target && e.target.closest && e.target.closest("input")) return;
         const inp = this.querySelector("input");
@@ -956,9 +906,7 @@ class ContourRadio extends ContourBase {
       }
       if (this._wiredRadio) return;
       this._wiredRadio = true;
-      // Label activation: the host is not a native <label>, so a click on the
-      // text must select the radio. The input's own click is left to the
-      // platform (early return) so it toggles exactly once.
+      // Label activation: host not native label, click text selects radio; input click left to platform.
       this.addEventListener("click", (e) => {
         if (e.target && e.target.closest && e.target.closest("input")) return;
         const inp = this.querySelector("input");
@@ -969,8 +917,7 @@ class ContourRadio extends ContourBase {
       this.addEventListener("change", (e) => {
         const inp = this.querySelector("input");
         if (!inp || e.target !== inp || !this._internals) return;
-        // Unchecking (group movement) must clear the stale FormData entry,
-        // not leave it behind beside the new selection.
+        // Unchecking (group movement) must clear stale FormData entry.
         this._setCustomState("data-checked", inp.checked);
         this._internals.setFormValue(inp.checked ? (inp.value || "on") : null);
         this._emitForm("contour:change");
@@ -990,10 +937,10 @@ class ContourSelect extends ContourBase {
     static get formAssociated() { return true; }
     render() {
       this.classList.add("c-select");
-      // Authored default captured before any commit reflects into `value`.
+      // Authored default captured before commit reflects into value.
       if (this._selectDefault === undefined) this._selectDefault = this.getAttribute("value");
       const options = this.getAttribute("options");
-      // Slot composition: an authored <select> wins over the JSON attribute.
+      // Slot composition: authored <select> wins over JSON attribute.
       const generated = new Set(this._contourGenerated || []);
       const authored = Array.from(this.children).filter((n) => !generated.has(n));
       if (options && !authored.length) {
@@ -1047,9 +994,7 @@ class ContourSelect extends ContourBase {
       if (sel) {
         if (this.hasAttribute("disabled")) { sel.setAttribute("disabled", ""); this.classList.add("is-disabled"); }
         else { sel.removeAttribute("disabled"); this.classList.remove("is-disabled"); }
-        // Reflect the native attributes the platform reads: FormData needs
-        // `name`, a multi-select needs `multiple`, and the value must be the
-        // committed selection rather than whatever the first option happens to be.
+        // Reflect native attrs: FormData needs name, multi-select needs multiple, value is committed selection.
         if (this.hasAttribute("name")) sel.setAttribute("name", this.getAttribute("name"));
         if (this.hasAttribute("multiple")) sel.setAttribute("multiple", ""); else sel.removeAttribute("multiple");
         if (this.hasAttribute("autocomplete")) sel.setAttribute("autocomplete", this.getAttribute("autocomplete"));
@@ -1102,9 +1047,7 @@ class ContourSelect extends ContourBase {
       this.addEventListener("change", (e) => {
         const sel = this.querySelector("select");
         if (!sel || e.target !== sel || !this._internals) return;
-        // Reflect the WHOLE selection: for a multi-select sel.value is only
-        // the first selected option, and the reflected attribute is what a
-        // re-render rebuilds from (R20 T-06).
+        // Reflect whole selection: multi-select sel.value is first only; reflected attr rebuilds on re-render (R20 T-06).
         const committed = sel.multiple ? Array.from(sel.selectedOptions).map((o) => o.value).join(",") : sel.value;
         this.setAttribute("value", committed);
         this._syncFormValue();

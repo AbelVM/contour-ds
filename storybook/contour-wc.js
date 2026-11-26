@@ -1997,22 +1997,7 @@ function contourPaths(grid, levels, width, height) {
   });
 }
 
-/* ============================================================================
-   CONTOUR — Glyph-scale canvas painting (zero DOM, zero dependencies)
-   ----------------------------------------------------------------------------
-   Pure functions that paint chart primitives onto a 2D canvas context at
-   sprite scale (24–32 px), for use inside MapLibre symbol layers and other
-   canvas-first surfaces. They are the design-system primitives that the
-   bridge delegates to instead of duplicating ring/sparkline/purity-ring
-   painting logic.
-
-   Every function is pure: it reads only its arguments and writes only to the
-   supplied context. No DOM, no state, no side effects beyond the context.
-
-   Solid fills only — no gradients, because canvas cannot resolve `var()`
-   and a MapLibre sprite is a bitmap. Stroke widths are scaled to the sprite
-   (1–2 px at 24–32 px), not the 4+ px used by the DOM widgets.
-   ========================================================================= */
+/* CONTOUR — Glyph-scale canvas painting (zero DOM, zero dependencies) */
 "use strict";
 
 /** Clamp a value to [0, 1]. */
@@ -2056,7 +2041,6 @@ function paintDonutGlyph(ctx, {
   const cy = s / 2;
   const r = (s - sw) / 2;
 
-  // Background (optional solid fill).
   if (bgColor && bgColor !== "transparent") {
     ctx.fillStyle = bgColor;
     ctx.fillRect(0, 0, s, s);
@@ -5458,9 +5442,7 @@ class ContourDashShell extends ContourBase {
       this.setAttribute("role", "region");
       const title = this.getAttribute("title");
       if (title) {
-        // `.c-dash-shell` is the grid and owns no title; the guide's title lives
-        // on the toolbar as `.c-dash-toolbar__title`, so the shell composes that
-        // block instead of inventing a part of its own.
+// `.c-dash-shell` owns no title; toolbar carries `.c-dash-toolbar__title`.
         const bar = this.ensure(".c-dash-toolbar", () => { const el = document.createElement("div"); el.className = "c-dash-toolbar"; return el; });
         if (bar.parentNode === this && this.firstChild !== bar) this.prepend(bar);
         const h = bar.querySelector(".c-dash-toolbar__title") || (() => { const el = document.createElement("span"); el.className = "c-dash-toolbar__title"; bar.appendChild(el); return el; })();
@@ -5535,17 +5517,13 @@ class ContourDashKpiRow extends ContourBase {
       this.classList.add("c-dash-kpi-row");
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("title") || "KPI row");
-      // Drop previously generated kpis so re-render doesn't stack. Only the ones
-      // this component generated: an authored <contour-kpi> is the author's own
-      // child, and removing it destroyed their content on every render (F-FC13).
+// Remove only generated kpis on re-render; authored ones stay (F-FC13).
       Array.from(this.querySelectorAll("contour-kpi[data-contour-generated]")).forEach((n) => n.remove());
       const items = this.getAttribute("items");
       let parsed = null;
       if (items) { try { parsed = JSON.parse(items); } catch (e) { parsed = null; } }
       if (Array.isArray(parsed) && parsed.length) {
-        // The row is a projection of the KPI API, not a two-attribute subset: a
-        // dashboard cannot read delta/direction/note/unit through the row if the
-        // row drops them here.
+// Row projects the full KPI API (delta, direction, note, unit...).
         const passthrough = ["value", "label", "delta", "direction", "note", "unit", "format", "variant", "thresholds", "threshold", "sparkline", "polarity", "locale"];
         parsed.forEach((it, i) => {
           const k = document.createElement("contour-kpi");
@@ -5553,24 +5531,20 @@ class ContourDashKpiRow extends ContourBase {
             for (const key of passthrough) {
               const val = it[key];
               if (val !== undefined && val !== null) {
-                // R24-141: JSON.stringify non-string values so thresholds
-                // objects/arrays survive as attributes instead of
-                // "[object Object]" / "10,20".
+// R24-141: JSON.stringify non-string values so thresholds survive as attributes.
                 k.setAttribute(key, typeof val === "string" ? val : JSON.stringify(val));
               }
             }
           } else {
             k.setAttribute("value", String(it));
           }
-          // One tab stop for the row; arrow keys rove. The keydown handler below
-          // needs a tabbable item or document.activeElement is never in the list.
+// One tab stop; roving keydown needs a tabbable item.
           k.setAttribute("tabindex", i === 0 ? "0" : "-1");
           k.dataset.contourGenerated = "";
           this.appendChild(k);
         });
       }
-      // No placeholder: an empty row renders the author's own children or
-      // nothing. A generated "KPI 0" is invented data.
+// Empty row keeps authored children or nothing; no invented KPI.
     }
     enhance() {
       if (this._wiredDashKpiRow) return;
@@ -5610,9 +5584,7 @@ class ContourDashFreshness extends ContourBase {
       this.setAttribute("aria-live", "polite");
       const label = this.getAttribute("label");
       const value = this.getAttribute("value");
-      // The block defines no elements of its own: the guide's chip is a live dot
-      // followed by its text, so the dot is the real `.c-dot` and the words are a
-      // text node rather than two invented parts.
+// `.c-dot` is the live dot; words are a text node.
       const dot = this.ensure(".c-dot", () => { const el = document.createElement("span"); el.className = "c-dot c-dot--live c-dot--accent"; el.setAttribute("aria-hidden", "true"); return el; });
       if (dot.parentNode !== this) this.appendChild(dot);
       // Reset stale text node reference after base-class cleanup.
@@ -5637,17 +5609,13 @@ class ContourSavedView extends ContourBase {
       } else {
         this.classList.remove("c-saved-view--active");
       }
-      // The thumbnail is a picture of the view, so it is named rather than
-      // hidden: `aria-hidden` told a screen reader the view had no preview at
-      // all (F-CSS22). It carries no information the name does not already
-      // give, so the label repeats the name instead of inventing one.
+// Thumb named, not aria-hidden: name already covers it (F-CSS22).
       const thumb = this.ensure(".c-saved-view__thumb", () => {
         const el = document.createElement("div");
         el.className = "c-saved-view__thumb";
         return el;
       });
-      // R24-145: role + aria-label on the thumb every render, including authored
-      // thumbs — the factory alone only covers generated ones.
+// R24-145: role + aria-label on thumb every render; factory covers generated only.
       thumb.setAttribute("role", "img");
       thumb.setAttribute("aria-label", `${labelText(this, "preview", "Preview")} — ${this.getAttribute("name") || labelText(this, "unnamed", "Saved view")}`);
       if (thumb.parentNode !== this) this.appendChild(thumb);
@@ -5671,9 +5639,7 @@ class ContourSavedView extends ContourBase {
       }
       let actions = this.querySelector(".c-saved-view__actions");
       if (!actions) { actions = document.createElement("div"); actions.className = "c-saved-view__actions"; this.appendChild(actions); }
-      // The controls are matched by `data-*` in enhance(), not by their words:
-      // a localised `labels` value changes the text, and an equality test on
-      // "Apply" then left the button inert (the activity-feed defect, R18-80).
+// Controls matched by data-*, not text (localisation + R18-80 defect).
       const apply = actions.querySelector(".c-saved-view__apply") || (() => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--ghost c-btn--sm"; b.setAttribute("data-saved-view-apply", ""); actions.appendChild(b); return b; })();
       applyLabel(apply, this, "apply", "Apply");
       const remove = actions.querySelector(".c-saved-view__remove") || (() => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--ghost c-btn--sm"; b.setAttribute("data-saved-view-remove", ""); actions.appendChild(b); return b; })();
@@ -5701,10 +5667,7 @@ class ContourProvenance extends ContourBase {
       this.classList.add("c-provenance");
       this.setAttribute("role", "group");
       this.setAttribute("aria-label", labelText(this, "provenance", "Data provenance"));
-      // Provenance is a readout that changes underneath the reader (a new
-      // source is resolved, a confidence is revised). Without a live region the
-      // change is silent unless the reader goes looking for it (F-CSS23). An
-      // author's own live-region choice is left alone.
+// Provenance updates silently without a live region; polite one set unless authored (F-CSS23).
       if (!this.hasAttribute("aria-live")) this.setAttribute("aria-live", "polite");
       const source = this.getAttribute("source");
       if (source) {
@@ -5719,10 +5682,7 @@ class ContourProvenance extends ContourBase {
       const confidence = this.getAttribute("confidence");
       if (confidence) {
         const c = this.ensure(".c-provenance__confidence", () => { const el = document.createElement("span"); el.className = "c-provenance__confidence"; return el; });
-        // Only the three modelled levels get a modifier. An unknown value used
-        // to produce `c-provenance__confidence--high-ish`, a class with no rule
-        // behind it, so the confidence silently lost its colour coding
-        // (F-CSS23). The text still names what the consumer passed.
+// Only high/medium/low get a modifier; unknown → --unknown (no-rule class dropped, F-CSS23).
         const level = String(confidence).toLowerCase();
         const known = level === "high" || level === "medium" || level === "low";
         c.className = "c-provenance__confidence" + (known ? " c-provenance__confidence--" + level : " c-provenance__confidence--unknown");
@@ -5773,8 +5733,7 @@ class ContourFeatureInspector extends ContourBase {
       this.classList.add("c-feature-inspector");
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
       if (this.getAttribute("title")) this.setAttribute("aria-label", this.getAttribute("title"));
-      // R24-142: read the open value — open="false" must close; presence alone
-      // is not "open".
+// R24-142: open="false" closes; presence alone is not open.
       const openAttr = this.getAttribute("open");
       const open = openAttr !== null && openAttr !== "false";
       if (open) this.setAttribute("open", "");
@@ -5790,8 +5749,7 @@ class ContourFeatureInspector extends ContourBase {
       if (data) {
         try {
           const parsed = JSON.parse(data);
-          // R24-142: only plain objects become fields — arrays and other JSON
-          // shapes stay out so indices never leak as labels.
+// R24-142: only plain objects become fields; arrays stay out.
           if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
             for (const [k, v] of Object.entries(parsed)) {
               const field = document.createElement("div");
@@ -5810,10 +5768,7 @@ class ContourFeatureInspector extends ContourBase {
         } catch (e) { warnBadJson(this, "attribute", e); }
       }
       const actions = this.ensure(".c-feature-inspector__actions", () => { const el = document.createElement("div"); el.className = "c-feature-inspector__actions"; return el; });
-      // The actions container used to be created and left empty, so the
-      // `contour:inspect-action` event it forwards could never fire from the
-      // component's own UI. `actions` (a JSON array of labels or {label,value})
-      // fills it; authored buttons still work.
+// Empty actions strip could never fire contour:inspect-action; `actions` fills it.
       Array.from(actions.querySelectorAll("[data-inspect-action]")).forEach((n) => n.remove());
       const actionsAttr = this.getAttribute("actions");
       if (actionsAttr) {
@@ -5832,9 +5787,7 @@ class ContourFeatureInspector extends ContourBase {
           }
         } catch (e) { warnBadJson(this, "attribute", e); }
       }
-      // R24-142: hide the actions strip when it holds nothing — generated or
-      // authored. Authored buttons are never removed (only [data-inspect-action]
-      // nodes above are), so an authored-only strip stays visible.
+// R24-142: hide strip when empty; authored buttons stay (generated nodes only).
       actions.style.display = actions.hasChildNodes() ? "" : "none";
     }
     enhance() {
@@ -5866,7 +5819,6 @@ class ContourReadout extends ContourBase {
       loadRemote(this, "rows");
       if (renderStates(this, "readout")) return;
       const rows = remoteData(this, "rows");
-      // Drop previously generated rows so a re-render cannot stack a second set.
       Array.from(this.querySelectorAll(".c-readout__row")).forEach((n) => n.remove());
       const authored = Array.from(this.children).filter((n) => !n.classList || !n.classList.contains("c-readout__row"));
       if (rows && !authored.length) {
@@ -5995,7 +5947,7 @@ class ContourKpi extends ContourBase {
       // remove orphaned foot container when no children remain
       const foot = this.querySelector(".c-kpi__foot");
       if (foot && !foot.querySelector(".c-delta, .c-kpi__note, .c-kpi__threshold-badge")) foot.remove();
-      // Sparkline: honour `sparkline="0"/"false"` as off; draw series via contour-sparkline geometry (F-FC11).
+      // Sparkline: draw series via contour-sparkline geometry (F-FC11).
       const spark = this.getAttribute("sparkline");
       const sparkOn = spark !== null && spark !== "" && spark !== "0" && spark.toLowerCase() !== "false";
       const oldCanvas = this.querySelector(".c-kpi__sparkline-canvas");
@@ -11921,11 +11873,7 @@ class ContourChangelog extends ContourBase {
 class ContourDialog extends ContourBase {
     static get observed() { return ["title", "size", "heading"]; }
     static get properties() { return { title: { attribute: "title" }, size: { attribute: "size" } }; }
-    // Native-dialog parity (R20 T-32): show() is already the modal path (it
-    // locks the document and inerts the background), so showModal() is its
-    // native-named alias, and the open property routes through show()/close()
-    // so events, focus and containment run on every transition. returnValue
-    // persists after close, like the platform's.
+// Native-dialog parity (R20 T-32): showModal() aliases show(); open routes through show()/close(); returnValue persists.
     showModal() { this.show(); }
     get open() { return this.hasAttribute("open"); }
     set open(v) { if (v) this.show(); else this.close(); }
@@ -11974,10 +11922,7 @@ class ContourDialog extends ContourBase {
       this._wiredDialog = true;
       this.returnValue = "";
       onDispose(this, () => { if (this.hasAttribute("open")) modalContain(this, false); });
-      // The open state is carried by the `open` attribute so CSS can target it
-      // and a caller can read host.open; it is written here and never observed,
-      // so changing it cannot re-enter the render (the shared list excludes it
-      // for exactly this reason).
+// open attribute is written, never observed — no render re-entry.
       this.show = () => {
         if (this.hasAttribute("open")) return;
         this._dialogLastFocus = document.activeElement;
@@ -12017,9 +11962,7 @@ class ContourDialog extends ContourBase {
         // Backdrop click: clicking the host surface (not its content) closes.
         if (e.target === this) this.close();
       });
-      // Close on Escape, only while open: a dialog that is not open has no
-      // close to report, and an unconditional event is a claim the component
-      // cannot back (F-18).
+// Escape closes only while open; unconditional event is a claim it can't back (F-18).
       this.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && this.hasAttribute("open")) this.close();
       });
@@ -12033,17 +11976,11 @@ class ContourAlert extends ContourBase {
     }
     render() {
       this.classList.add("c-alert");
-      // ARIA: the variant decides how loudly the message speaks. Warning and
-      // danger interrupt (role=alert / assertive); info, success and accent are
-      // announced politely (role=status / polite), because a static information
-      // alert that asserts itself on load talks over whatever the reader was
-      // already doing. The shadow layer carries the same rule.
+// Urgent variants (warning/danger) = alert/assertive; others = status/polite (don't talk over reader).
       const urgent = /^(warning|danger)$/.test(this.getAttribute("variant") || "");
       const role = urgent ? "alert" : "status";
       const live = urgent ? "assertive" : "polite";
-      // Written on the host so the loader's state nodes announce inside the
-      // region. Remember what this component wrote: an authored role/aria-live
-      // wins, and a variant change updates only a value the component itself set.
+// Host-written role/aria-live so loader state announces inside region; authored wins.
       if (!this.hasAttribute("role") || this.getAttribute("role") === this._autoRole) {
         this.setAttribute("role", role);
         this._autoRole = role;
@@ -12076,12 +12013,7 @@ class ContourAlert extends ContourBase {
         const t = this.querySelector(".c-alert__title");
         if (t) t.remove();
       }
-      // Default content area (the light-DOM equivalent of a default <slot>): the
-      // author's own child nodes are moved into `.c-alert__body`, so an alert can
-      // carry rich markup (a list, a link, an image) rather than a single `body`
-      // string. The `body` attribute still fills the body when the author supplies
-      // no children; authored children win when both exist. The base class unwraps
-      // `.c-alert__body` before dropping generated nodes on re-render (see core.mjs).
+// Authored children move into .c-alert__body (default slot); `body` attribute fills when no children.
       const body = this.getAttribute("body");
       const authored = Array.from(this.childNodes).filter((n) => {
         if (n.nodeType === 1 && n.classList && (n.classList.contains("c-alert__icon") || n.classList.contains("c-alert__title") || n.classList.contains("c-alert__body"))) return false;
@@ -12099,8 +12031,7 @@ class ContourAlert extends ContourBase {
         const b = this.querySelector(".c-alert__body");
         if (b) b.remove();
       }
-      // Remove any previously rendered action buttons so a re-render with a
-      // different `action`/`actions` value does not leave stale buttons behind.
+// Remove stale action buttons on re-render.
       Array.from(this.querySelectorAll(".c-alert__action")).forEach((n) => n.remove());
       const actionsAttr = this.getAttribute("actions");
       let actionList = [];
@@ -12165,8 +12096,7 @@ class ContourDisclosure extends ContourBase {
       super.connectedCallback();
     }
     attributeChangedCallback(name, oldValue, newValue) {
-      // Preserve authored content before the base reset removes the generated
-      // container that holds it.
+// Preserve authored content before base reset removes generated container.
       const details = this.querySelector("details");
       if (details) {
         const body = details.querySelector(".c-disclosure__body");
@@ -12201,7 +12131,6 @@ class ContourDisclosure extends ContourBase {
           d.appendChild(content);
           return d;
         });
-        // update summary if already existed
         const summ = details.querySelector("summary");
         if (summ) {
           const ic = summ.querySelector(".c-disclosure__icon");
@@ -12213,7 +12142,6 @@ class ContourDisclosure extends ContourBase {
           } else if (!icon && ic) {
             ic.remove();
           }
-          // Update text content (remove icon text, set summary)
           const textNodes = Array.from(summ.childNodes).filter(n => n.nodeType === 3);
           textNodes.forEach(n => n.remove());
           summ.appendChild(document.createTextNode(summary));
@@ -12352,9 +12280,7 @@ class ContourEmpty extends ContourBase {
       }
     }
     enhance() {
-      // Interaction lives in behaviours.mjs, which the shadow wrappers call too.
-      // One implementation, so the two layers cannot drift apart again: the shadow
-      // copy queried its root for slotted nodes, found none, and wired nothing.
+// Interaction in behaviours.mjs; one impl so layers can't drift.
       wireRemovable(this);
     }
   }
@@ -12376,9 +12302,7 @@ class ContourFaq extends ContourBase {
           const parsed = JSON.parse(items);
           Array.from(this.querySelectorAll(".c-faq__item")).forEach((n) => n.remove());
           parsed.forEach((it, i) => {
-            // Native disclosure, the same shape the guide authors: details +
-            // summary, so the [open] styling and the marker hiding apply. The
-            // first item opens like the guide's own FAQ section does.
+// Native details+summary; [open] styling and marker hiding apply. First item opens.
             const item = document.createElement("details");
             item.className = "c-faq__item";
             if (i === 0) item.setAttribute("open", "");
@@ -12420,9 +12344,7 @@ class ContourAccordion extends ContourBase {
     static get observed() { return ["items", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "persist", "exclusive", "cache-key", "no-cache"]; }
     static get properties() { return { items: { attribute: "items" }, exclusive: { attribute: "exclusive", type: Boolean }, src: { attribute: "src" } }; }
     render() {
-      // The host is a plain container; the children carry .c-disclosure, which
-      // is the block that owns the styling. No .c-accordion rule exists, so the
-      // host class is dropped rather than invented.
+// Host is plain container; children carry .c-disclosure styling (no .c-accordion rule).
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Accordion");
       const authored = Array.from(this.children).filter((n) => n.tagName === "DETAILS");
@@ -12974,13 +12896,13 @@ class ContourCombobox extends ContourBase {
     static get properties() { return { options: { attribute: "options" }, placeholder: { attribute: "placeholder" }, label: { attribute: "label" }, value: { attribute: "value" }, multiple: { attribute: "multiple", type: Boolean }, virtual: { attribute: "virtual", type: Boolean }, src: { attribute: "src" }, disabled: { attribute: "disabled", type: Boolean }, required: { attribute: "required", type: Boolean }, name: { attribute: "name" } }; }
     render() {
       this.classList.add("c-combobox");
-// Authored default captured before any commit; form reset restores this, not the last committed value.
+// Authored default captured before commit; form reset restores this.
       if (this._comboboxDefault === undefined) this._comboboxDefault = this.getAttribute("value");
       wireStates(this);
       loadRemote(this, "options");
       if (renderStates(this, "combobox")) return;
       const options = remoteData(this, "options");
-      // Slot composition: authored <li> options win over the JSON attribute.
+      // Slot composition: authored <li> wins over JSON attribute.
       const authored = Array.from(this.children).filter((n) => !n.classList || (!n.classList.contains("c-combobox__input") && !n.classList.contains("c-combobox__list")));
       if ((options) && !authored.length) {
         try {
@@ -12990,7 +12912,7 @@ class ContourCombobox extends ContourBase {
           input.type = "text";
           input.placeholder = this.getAttribute("placeholder") || "Search…";
           input.setAttribute("aria-label", this.getAttribute("label") || "Search");
-// Reflect native constraint state so the platform validates and FormData sees the name.
+// Reflect native constraints so platform validates and FormData sees name.
           if (this.hasAttribute("disabled")) { input.setAttribute("disabled", ""); this.classList.add("is-disabled"); }
           else { input.removeAttribute("disabled"); this.classList.remove("is-disabled"); }
           if (this.hasAttribute("required")) { input.setAttribute("required", ""); input.setAttribute("aria-required", "true"); }
@@ -12998,7 +12920,7 @@ class ContourCombobox extends ContourBase {
           if (this.hasAttribute("name")) input.setAttribute("name", this.getAttribute("name"));
           const val = this.getAttribute("value");
           if (val !== null) {
-// The attribute holds the submitted value; the field shows the option's label, so they can differ.
+// Attribute holds submitted value; field shows option label, so they can differ.
             const match = parsed.find((o) => String(typeof o === "string" ? o : o.value) === String(val));
             input.value = match ? String(typeof match === "string" ? match : match.label) : val;
           }
@@ -13108,7 +13030,7 @@ class ContourCombobox extends ContourBase {
     }
      _syncFormValue() {
        if (!this._internals) return;
-// The committed value lives on the host attribute (the field shows the label), so the form submits the value.
+// Committed value on host attribute; form submits value, field shows label.
        const raw = this.getAttribute("value");
        const value = raw != null && raw !== "" ? raw : null;
        this._internals.setFormValue(value);
@@ -13116,7 +13038,7 @@ class ContourCombobox extends ContourBase {
      }
      enhance() {
        wireCombobox(this);
-// Form sync: mirror the committed input value into the form association so the host submits.
+// Mirror committed input value into form association so host submits.
        if (this._internals && !this._wiredComboboxForm) {
          this._wiredComboboxForm = true;
          this._syncFormValue();
@@ -13141,7 +13063,7 @@ class ContourCombobox extends ContourBase {
        }
      }
     formResetCallback() {
-// Restore the authored default; render maps it to the option's label — the base reset writes raw values, which show as labels.
+// Restore authored default; render maps to option label, base reset writes raw values.
       this._contourResetting = true;
       try {
         const def = this._comboboxDefault ?? null;
@@ -13178,7 +13100,7 @@ class ContourField extends ContourBase {
         const lbl = this.querySelector(".c-field__label");
         if (lbl) lbl.remove();
       }
-// Skip generating a sibling <input> when a nested form host (e.g. contour-combobox) already submits its own value — a second input would double the form entry.
+// Skip generating input when nested form host submits its own value.
       const nestedFormHost = Array.from(this.children).find((c) => c.constructor && c.constructor.formAssociated);
       const input = nestedFormHost ? null : this.ensure("input.c-input, textarea, select", () => {
         const el = document.createElement("input");
@@ -13188,7 +13110,7 @@ class ContourField extends ContourBase {
       if (input) {
       input.type = this.getAttribute("type") || "text";
       input.placeholder = placeholder;
-// Stable id across renders — a fresh id breaks the base class's keyed value/focus matching.
+// Stable id across renders; fresh id breaks keyed value/focus matching.
       if (!input.id) input.id = this._fieldInputId || (this._fieldInputId = contourId("contour-field"));
 
       const lbl = this.querySelector(".c-field__label");
@@ -13208,9 +13130,7 @@ class ContourField extends ContourBase {
         const e = this.querySelector(".c-field__error");
         if (e) e.remove();
       }
-      // R22 WC4-26: custom-error attribute — declarative setCustomValidity().
-      // When set, the input's validation message is overridden and the field
-      // is marked invalid, matching the platform's customError semantics.
+      // R22 WC4-26: custom-error attribute — declarative setCustomValidity.
       const customError = this.getAttribute("custom-error");
       if (customError !== null) {
         input.setAttribute("aria-invalid", "true");
@@ -13226,18 +13146,14 @@ class ContourField extends ContourBase {
         if (!errEl.id) errEl.id = contourId("err");
         input.setAttribute("aria-describedby", (input.getAttribute("aria-describedby") || "").split(" ").filter((x) => x && x !== errEl.id).concat(errEl.id).join(" "));
       }
-      // ARIA: link the input to its hint and its error message (parity with the
-      // shadow layer's bootstrap). The ids are generated so a screen reader does
-      // not hear one message without the other.
+      // Link input to hint/error via aria-describedby; generated ids ensure both are announced.
       const hintEl = this.querySelector(".c-field__hint");
       const errEl = this.querySelector(".c-field__error");
       const describedBy = [];
       if (hintEl) { if (!hintEl.id) hintEl.id = contourId("hint"); describedBy.push(hintEl.id); }
       if (errEl) { if (!errEl.id) errEl.id = contourId("err"); describedBy.push(errEl.id); }
       if (describedBy.length) input.setAttribute("aria-describedby", describedBy.join(" "));
-      // Reflect the native constraint state, not only ARIA: `checkValidity()`
-      // and the form's own validation must see `required`, and FormData must
-      // see `name`/`value`. ARIA alone never blocks submit.
+      // Reflect native constraints: checkValidity and FormData must see required/name/value.
       if (this.hasAttribute("required")) { input.setAttribute("aria-required", "true"); input.setAttribute("required", ""); }
       else { input.removeAttribute("aria-required"); input.removeAttribute("required"); }
       if (this.hasAttribute("name")) input.setAttribute("name", this.getAttribute("name"));
@@ -13254,11 +13170,7 @@ class ContourField extends ContourBase {
       const input = this.querySelector("input, textarea, select");
       if (!input || !this._internals) return;
       this._internals.setFormValue(input.value);
-      // Mirror the required-missing state into the form association, not only
-      // into ARIA (FF-1): a required field that is empty must make the form's
-      // own checkValidity() fail, or the form submits an invalid value. The
-      // combobox (ContourInputFull._syncFormValue) already does this; the field
-      // did not, so `required` was visual only.
+      // Mirror required-missing into form association (not just ARIA) so checkValidity fails.
       this._syncValidity(this.hasAttribute("required") && !input.value);
     };
     this.addEventListener("input", (e) => {
@@ -13273,11 +13185,7 @@ class ContourField extends ContourBase {
       sync();
       this._emitForm("contour:change");
     });
-    // Inline validation (BY2-U6): on blur, reflect validity on the input via
-    // aria-invalid and toggle the error/success state. The CSS already paints
-    // the invalid ring (components.css aria-invalid rules); this just drives it.
-    // `focusout` bubbles; `blur` does not, so a listener on the host would
-    // never see the input lose focus.
+// Inline validation on blur: reflect validity via aria-invalid; focusout bubbles, blur doesn't.
     this.addEventListener("focusout", (e) => {
       const input = this.querySelector("input, textarea, select");
       if (!input || e.target !== input) return;
@@ -13286,8 +13194,7 @@ class ContourField extends ContourBase {
         input.setAttribute("aria-invalid", "false");
         this.classList.remove("is-invalid");
         this.removeAttribute("data-invalid");
-        // Clear a transient validation error the blur handler surfaced, but
-        // never an error the author set explicitly.
+        // Clear transient validation error, not author-set error.
         if (!this.getAttribute("error")) {
           const stale = this.querySelector(".c-field__error");
           if (stale) {
@@ -13300,9 +13207,7 @@ class ContourField extends ContourBase {
         input.setAttribute("aria-invalid", "true");
         this.classList.add("is-invalid");
         this.setAttribute("data-invalid", "");
-        // R22 WC4-26: emit a cancelable contour:invalid event. A listener
-        // can preventDefault() to suppress the invalid state (e.g. to show
-        // a custom message instead of the browser's).
+        // R22 WC4-26: emit cancelable contour:invalid; listener can suppress invalid state.
         const invalidEvent = new CustomEvent("contour:invalid", {
           bubbles: true,
           composed: true,
@@ -13311,7 +13216,7 @@ class ContourField extends ContourBase {
         });
         const notCancelled = this.dispatchEvent(invalidEvent);
         if (notCancelled) {
-          // Surface the browser's validation message when no explicit error attr.
+          // Surface browser validation message when no explicit error/custom-error attr.
           if (!this.getAttribute("error") && !this.getAttribute("custom-error")) {
             const msg = input.validationMessage || "Invalid value";
             let errEl = this.querySelector(".c-field__error");
@@ -13368,9 +13273,7 @@ class ContourFieldGroup extends ContourBase {
         if (e) e.remove();
       }
       if (error) this.classList.add("is-error"); else this.classList.remove("is-error");
-      // `aria-required` is not allowed on role="group" (axe aria-allowed-attr).
-      // The required semantics belong on the controls the group wraps, so the
-      // host stays a plain group and each inner control carries the state.
+      // aria-required not allowed on role="group"; required semantics go on inner controls.
       const required = this.hasAttribute("required");
       this.querySelectorAll("input, select, textarea").forEach((el) => {
         if (required) { if (!el.hasAttribute("aria-required")) el.setAttribute("aria-required", "true"); }
@@ -13421,9 +13324,7 @@ class ContourForm extends ContourBase {
       } else if (summary) {
         summary.setAttribute("hidden", "");
       }
-      // The component owns submission: it renders its own submit control when
-      // the author gives a `submit-label`, so an empty <contour-form> still
-      // shows a title and a button instead of rendering nothing.
+      // Component owns submission: renders submit control when submit-label given.
       const submitLabel = this.getAttribute("submit-label");
       let submit = this.querySelector(".c-form__submit");
       if (!submit) {
@@ -13432,10 +13333,7 @@ class ContourForm extends ContourBase {
         submit.className = "c-btn c-btn--primary c-form__submit";
         this.appendChild(submit);
       }
-      // `submit-label` is the authored override; `labels.submit` is the localised
-      // default. `applyLabel` re-applies the default on every render — so a
-      // `labels` change reaches a button an earlier render created — while an
-      // author's own button text still wins.
+      // submit-label is authored override; labels.submit is localised default; applyLabel re-applies default each render.
       if (submitLabel) {
         submit.textContent = submitLabel;
         if (submit.dataset) delete submit.dataset.contourLabel;
@@ -13448,17 +13346,13 @@ class ContourForm extends ContourBase {
     enhance() {
       if (this._wiredForm) return;
       this._wiredForm = true;
-      // Nesting contract: when contour-form sits inside a real <form>, the
-      // submit event bubbles to that form, not to this host. Listen on the
-      // closest form so contour:submit fires whether the form is standalone
-      // or nested. When there is no enclosing form, listen on the host itself.
+      // Nesting contract: submit bubbles to enclosing form; listen on closest form or host.
       const closestForm = this.closest("form");
       const submitTarget = closestForm || this;
 
       const onSubmit = (e) => {
         const form = e.target;
-        // The component claims ownership of submission: never let a nested
-        // real <form> navigate away.
+// Component claims submission ownership: never let nested form navigate.
         e.preventDefault();
         if (form && typeof form.checkValidity === "function" && !form.checkValidity()) {
           const invalid = Array.from(form.querySelectorAll(":invalid"));
@@ -13472,9 +13366,7 @@ class ContourForm extends ContourBase {
         this._submit();
       };
 
-      // A click on the component's own submit control is the submission path
-      // when there is no nested real <form>; prevent the default (there is no
-      // form to submit) and run the same validate-then-emit flow.
+      // Click on component's submit control is submission path when no nested form.
       this.addEventListener("click", (e) => {
         const btn = e.target && e.target.closest ? e.target.closest(".c-form__submit") : null;
         if (!btn || !this.contains(btn)) return;
@@ -13544,13 +13436,7 @@ class ContourRange extends ContourBase {
          else { highInput.value = highVal; this._rangeUserHigh = null; this._rangeAttrHighAtDirty = null; }
          const label = this.getAttribute("label");
          if (label) { lowInput.setAttribute("aria-label", label + " low"); highInput.setAttribute("aria-label", label + " high"); }
-         // A dual range submits two entries under the host's name through
-         // the ElementInternals FormData form value (_syncFormValue below).
-         // The old hidden native mirrors submitted NOTHING: the base class's
-         // form="" detachment cannot tell a mirror from a double submission,
-         // so it detached them too — measured as zero entries by the R20
-         // form-participation arm. Remove any a previous render left behind.
-         Array.from(this.querySelectorAll('input[type="hidden"][data-range]')).forEach((n) => n.remove());
+// Remove hidden mirrors from previous dual render.
        } else {
          // remove dual inputs and any leftover mirrors from a dual render
          Array.from(this.querySelectorAll("input.c-range__low, input.c-range__high, input[type='hidden'][data-range]")).forEach((n) => n.remove());
@@ -13597,10 +13483,7 @@ class ContourRange extends ContourBase {
      if (name === "high") { this._rangeUserHigh = null; this._rangeAttrHighAtDirty = null; }
      return ContourBase.prototype.attributeChangedCallback.call(this, name, oldValue, newValue);
    };
-   // Form value (R20 T-08): single submits the handle's value; dual submits
-   // TWO entries under the one host name via the FormData form value. The
-   // base generic would submit only the first handle, and the formdata
-   // re-sync calls THIS, so the override is what keeps the entry list right.
+// Form value (R20 T-08): single submits handle value; dual submits two entries via FormData.
    ContourRange.prototype._syncFormValue = function() {
      if (!this._internals) return;
      const low = this.querySelector("input.c-range__low");
@@ -13621,9 +13504,7 @@ class ContourRange extends ContourBase {
      }
    };
    ContourRange.prototype.formResetCallback = function() {
-     // The authored defaults are the value/low/high attributes; clear the
-     // user-drag tracking so the re-render reads them, under the resetting
-     // flag so the base restore cannot resurrect the dragged handles.
+// Clear user-drag tracking so re-render reads authored defaults under resetting flag.
      this._contourResetting = true;
      try {
        this._rangeUserValue = null; this._rangeAttrAtDirty = null;
@@ -13700,11 +13581,10 @@ class ContourSwitch extends ContourBase {
     static get formAssociated() { return true; }
     render() {
       this.classList.add("c-switch");
-      // Authored default captured before any toggle reflects into `checked`.
+      // Authored default captured before toggle reflects into checked.
       if (this._switchDefaultChecked === undefined) this._switchDefaultChecked = this.hasAttribute("checked");
       const label = this.getAttribute("label");
-      // The guide's control is `label.c-switch` wrapping `input.c-switch__input`
-      // and a bare span of text; the sheet paints the track on the input itself.
+      // Guide's control is label.c-switch wrapping input; sheet paints track on input.
        const input = this.ensure("input.c-switch__input", () => { const el = document.createElement("input"); el.className = "c-switch__input"; el.type = "checkbox"; return el; });
        input.checked = this.hasAttribute("checked");
        input.setAttribute("role", "switch");
@@ -13721,8 +13601,7 @@ class ContourSwitch extends ContourBase {
         msg.classList.toggle("c-switch__message--error", !!err);
       } else if (msg) { msg.remove(); }
       if (err) this.classList.add("is-error"); else this.classList.remove("is-error");
-      // The input's ::after draws the track; a separate .c-switch__track span
-      // would be a second, unstyled element the CSS never reaches (R18-41).
+      // Input's ::after draws track; separate track span would be unstyled (R18-41).
       if (label) {
         input.setAttribute("aria-label", label);
         const txt = this.querySelector(":scope > span:not([class])") || (() => { const el = document.createElement("span"); this.appendChild(el); return el; })();
@@ -13740,9 +13619,7 @@ class ContourSwitch extends ContourBase {
       }
       if (this._wiredSwitch) return;
       this._wiredSwitch = true;
-      // Label activation: the host is not a native <label>, so a click on the
-      // text or track must toggle the input. The input's own click is left to
-      // the platform (early return) so it toggles exactly once.
+      // Label activation: host not native label, click text/track toggles input; input click left to platform.
       this.addEventListener("click", (e) => {
         if (e.target && e.target.closest && e.target.closest("input")) return;
         const inp = this.querySelector("input");
@@ -13762,9 +13639,7 @@ class ContourSwitch extends ContourBase {
       });
     }
     formResetCallback() {
-      // `checked` is reflected on every toggle, so the authored default must
-      // come from the first-render capture — native defaultChecked semantics,
-      // not the last reflected state (R20 T-08).
+      // checked reflected on toggle; authored default from first-render capture (R20 T-08).
       this._contourResetting = true;
       try {
         this.toggleAttribute("checked", !!this._switchDefaultChecked);
@@ -13789,13 +13664,12 @@ class ContourCheck extends ContourBase {
     static get formAssociated() { return true; }
     render() {
       this.classList.add("c-check");
-      // Authored default captured before any toggle reflects into `checked`.
+      // Authored default captured before toggle reflects into checked.
       if (this._checkDefaultChecked === undefined) this._checkDefaultChecked = this.hasAttribute("checked");
       const label = this.getAttribute("label");
        const input = this.ensure("input.c-check__input", () => { const el = document.createElement("input"); el.className = "c-check__input"; el.type = this.getAttribute("type") === "radio" ? "radio" : "checkbox"; return el; });
        input.checked = this.hasAttribute("checked");
-      // The input's ::after draws the box; a separate .c-check__box span would
-      // be a second, unstyled element the CSS never reaches (R18-41).
+      // Input's ::after draws box; separate box span would be unstyled (R18-41).
       if (label) {
         input.setAttribute("aria-label", label);
         const txt = this.querySelector(":scope > span:not([class])") || (() => { const el = document.createElement("span"); this.appendChild(el); return el; })();
@@ -13825,9 +13699,7 @@ class ContourCheck extends ContourBase {
       }
       if (this._wiredCheck) return;
       this._wiredCheck = true;
-      // Label activation: the host is not a native <label>, so a click on the
-      // text or box must toggle the input. The input's own click is left to
-      // the platform (early return) so it toggles exactly once.
+      // Label activation: host not native label, click text/box toggles input; input click left to platform.
       this.addEventListener("click", (e) => {
         if (e.target && e.target.closest && e.target.closest("input")) return;
         const inp = this.querySelector("input");
@@ -13902,9 +13774,7 @@ class ContourRadio extends ContourBase {
       }
       if (this._wiredRadio) return;
       this._wiredRadio = true;
-      // Label activation: the host is not a native <label>, so a click on the
-      // text must select the radio. The input's own click is left to the
-      // platform (early return) so it toggles exactly once.
+      // Label activation: host not native label, click text selects radio; input click left to platform.
       this.addEventListener("click", (e) => {
         if (e.target && e.target.closest && e.target.closest("input")) return;
         const inp = this.querySelector("input");
@@ -13915,8 +13785,7 @@ class ContourRadio extends ContourBase {
       this.addEventListener("change", (e) => {
         const inp = this.querySelector("input");
         if (!inp || e.target !== inp || !this._internals) return;
-        // Unchecking (group movement) must clear the stale FormData entry,
-        // not leave it behind beside the new selection.
+        // Unchecking (group movement) must clear stale FormData entry.
         this._setCustomState("data-checked", inp.checked);
         this._internals.setFormValue(inp.checked ? (inp.value || "on") : null);
         this._emitForm("contour:change");
@@ -13936,10 +13805,10 @@ class ContourSelect extends ContourBase {
     static get formAssociated() { return true; }
     render() {
       this.classList.add("c-select");
-      // Authored default captured before any commit reflects into `value`.
+      // Authored default captured before commit reflects into value.
       if (this._selectDefault === undefined) this._selectDefault = this.getAttribute("value");
       const options = this.getAttribute("options");
-      // Slot composition: an authored <select> wins over the JSON attribute.
+      // Slot composition: authored <select> wins over JSON attribute.
       const generated = new Set(this._contourGenerated || []);
       const authored = Array.from(this.children).filter((n) => !generated.has(n));
       if (options && !authored.length) {
@@ -13993,9 +13862,7 @@ class ContourSelect extends ContourBase {
       if (sel) {
         if (this.hasAttribute("disabled")) { sel.setAttribute("disabled", ""); this.classList.add("is-disabled"); }
         else { sel.removeAttribute("disabled"); this.classList.remove("is-disabled"); }
-        // Reflect the native attributes the platform reads: FormData needs
-        // `name`, a multi-select needs `multiple`, and the value must be the
-        // committed selection rather than whatever the first option happens to be.
+        // Reflect native attrs: FormData needs name, multi-select needs multiple, value is committed selection.
         if (this.hasAttribute("name")) sel.setAttribute("name", this.getAttribute("name"));
         if (this.hasAttribute("multiple")) sel.setAttribute("multiple", ""); else sel.removeAttribute("multiple");
         if (this.hasAttribute("autocomplete")) sel.setAttribute("autocomplete", this.getAttribute("autocomplete"));
@@ -14048,9 +13915,7 @@ class ContourSelect extends ContourBase {
       this.addEventListener("change", (e) => {
         const sel = this.querySelector("select");
         if (!sel || e.target !== sel || !this._internals) return;
-        // Reflect the WHOLE selection: for a multi-select sel.value is only
-        // the first selected option, and the reflected attribute is what a
-        // re-render rebuilds from (R20 T-06).
+        // Reflect whole selection: multi-select sel.value is first only; reflected attr rebuilds on re-render (R20 T-06).
         const committed = sel.multiple ? Array.from(sel.selectedOptions).map((o) => o.value).join(",") : sel.value;
         this.setAttribute("value", committed);
         this._syncFormValue();
@@ -14749,9 +14614,7 @@ class ContourPressableFull extends ContourBase {
     enhance() {
       if (this._wiredPressable) return;
       this._wiredPressable = true;
-      // R24-05: disabled activation guard. A disabled pressable must not
-      // activate on click or keydown. Capture-phase so the guard fires before
-      // any inner handler.
+// R24-05: disabled pressable must not activate (capture phase fires first).
       const isDisabled = () => this.hasAttribute("disabled") || this.getAttribute("aria-disabled") === "true";
       this.addEventListener("click", (e) => {
         if (isDisabled()) { e.preventDefault(); e.stopImmediatePropagation(); }
@@ -14775,12 +14638,9 @@ class ContourResizeHandleFull extends ContourBase {
     enhance() {
       if (this._wiredResizeHandle) return;
       this._wiredResizeHandle = true;
-      // Keyboard alternative for pointer resize: arrow keys nudge the split
-      // value by 5%, Home/End jump to min/max. Dispatches contour:resize so a
-      // host (c-resizable, c-split-view) can apply the change.
+// Keyboard resize: arrows nudge 5%, Home/End to min/max; dispatches contour:resize.
       this.addEventListener("keydown", (e) => {
-        // R24-84: Home/End must send a finite delta (±Infinity serialises to
-        // null across an event boundary and corrupts the resize detail).
+// R24-84: Home/End send finite delta (±Infinity serialises to null).
         const cur = Number(this.getAttribute("aria-valuenow")) || 0;
         let delta = 0;
         if (e.key === "ArrowLeft" || e.key === "ArrowDown") delta = -5;
@@ -14831,8 +14691,7 @@ class ContourShortcutRowFull extends ContourBase {
     static get properties() { return { desc: { attribute: "desc" }, key: { attribute: "key" } }; }
     render() {
       this.classList.add("c-shortcut-row");
-      // R24-62: shortcut-list rows are role-less; expose listitem so a
-      // role="list" container's children resolve validly (list > listitem).
+// R24-62: rows get role=listitem so list > listitem is valid.
       if (!this.hasAttribute("role")) this.setAttribute("role", "listitem");
       const key = this.getAttribute("key");
       const desc = this.getAttribute("desc");
@@ -14888,8 +14747,7 @@ class ContourShortcutPanelFull extends ContourBase {
       else if (!this.hasAttribute("hidden")) this.setAttribute("hidden", "");
     }
     show() {
-      // R24-65: capture the opener, then move focus into the overlay's first
-      // focusable element instead of leaving it on <body>.
+// R24-65: capture opener, focus first focusable element.
       this._opener = document.activeElement;
       this.setAttribute("open", "");
       this.removeAttribute("hidden");
@@ -14911,14 +14769,7 @@ class ContourShortcutPanelFull extends ContourBase {
     enhance() {
       if (this._wiredShortcutOverlay) return;
       this._wiredShortcutOverlay = true;
-      // The global "?" (Shift+/) toggle is OPT-IN through `keybind` (R26-74):
-      // a component that captures a page-wide key by default hijacks the
-      // reader's keyboard — a specimen on a documentation page stole "?" from
-      // the page's own overlay handler. Absent means off; a bare `keybind`
-      // means on; `keybind="false"` means off (flagOn). The attribute is
-      // re-read per event, so changing it takes effect without re-wiring.
-      // Escape closes while open regardless: that is the dialog's own modal
-      // behaviour, guarded by `open`, not a capture of the page's keys.
+// `keybind` opts into global "?" toggle (R26-74): absent=off, bare=on, "false"=off. Escape closes while open regardless.
       const keyHandler = (e) => {
         if (e.key === "?" && flagOn(this, "keybind") && !e.metaKey && !e.ctrlKey && !e.altKey) {
           const tag = (e.target && e.target.tagName) || "";
@@ -14979,7 +14830,6 @@ class ContourSegmented extends ContourBase {
         let parsed = null;
         try { parsed = JSON.parse(options); } catch (e) { parsed = null; }
         if (Array.isArray(parsed)) {
-          // Drop previously generated buttons.
           Array.from(this.querySelectorAll("button.c-segmented__option")).forEach((n) => n.remove());
           const selected = this.getAttribute("selected") || this.getAttribute("value");
           parsed.forEach((opt, i) => {
@@ -15011,22 +14861,14 @@ class ContourDraggable extends ContourBase {
       if (!this.hasAttribute("draggable")) this.setAttribute("draggable", "true");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("label") || "Draggable item");
     }
-    // The value a drop partner receives: the authored `value` attribute, else
-    // the `label`, else the element's own text. One shape, so a consumer's
-    // contour:drop handler sees the same detail a contour:dragstart carried.
-    // `label` and `value` are shared-list attributes (they are not overridden
-    // here), so the inherited full shared list stays the observed contract.
+// _dragValue: value || label || textContent. Same detail for dragstart and drop.
     _dragValue() {
       return this.getAttribute("value") || this.getAttribute("label") || (this.textContent || "").trim() || "draggable";
     }
     enhance() {
       if (this._wiredDraggable) return;
       this._wiredDraggable = true;
-      // Native drag-and-drop (BY-26). The platform owns the drag gesture; the
-      // component owns the payload and the visual state. dragstart writes
-      // text/plain (the portable payload nearly every drop partner can read),
-      // marks the item with the shipped .c-draggable--dragging state, and
-      // announces contour:dragstart so a dashboard can react before the drop.
+// Native DnD (BY-26): dragstart writes text/plain payload, adds dragging state, dispatches contour:dragstart.
       this.addEventListener("dragstart", (e) => {
         if (!e.dataTransfer) return;
         const value = this._dragValue();
@@ -15039,11 +14881,7 @@ class ContourDraggable extends ContourBase {
         this.classList.remove("c-draggable--dragging");
         this.dispatchEvent(new CustomEvent("contour:dragend", { bubbles: true, composed: true, detail: { value: this._dragValue() } }));
       });
-      // Keyboard alternative: HTML5 DnD has no keyboard story, so the focused
-      // draggable offers ArrowUp/ArrowDown as a move action the consumer
-      // handles exactly like a drop (the accessible reorder pattern). It rides
-      // the same event vocabulary — contour:move {direction} — and never fakes
-      // a drag it cannot perform.
+// Keyboard move: ArrowUp/Down dispatches contour:move (DnD has no keyboard story).
       this.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); this.dispatchEvent(new CustomEvent("contour:activate", { bubbles: true, composed: true })); return; }
         if (e.key === "ArrowUp" || e.key === "ArrowDown") {
@@ -15058,8 +14896,7 @@ class ContourDragHandle extends ContourBase {
     render() {
       this.classList.add("c-drag-handle");
       if (!this.hasAttribute("role")) this.setAttribute("role", "separator");
-      // A focusable separator is a range widget: a value without a range is an
-      // incomplete one, and some AT expose it as an unlabelled slider.
+// Focusable separator = range widget; needs value range for AT.
       const min = this.getAttribute("min") || "0";
       const max = this.getAttribute("max") || "100";
       if (!this.hasAttribute("aria-valuenow")) this.setAttribute("aria-valuenow", min);
@@ -15071,9 +14908,7 @@ class ContourDragHandle extends ContourBase {
       // Name the pane the handle resizes, when the author says which.
       const controls = this.getAttribute("controls");
       if (controls && !this.hasAttribute("aria-controls")) this.setAttribute("aria-controls", controls);
-      // R27-04: render the grip. The handle used to set ARIA only and paint
-      // nothing — an invisible tab stop. The glyph is the signifier; the
-      // .c-drag-handle base rule gives it size, cursor and a focus ring.
+// R27-04: grip glyph is the signifier; base rule gives size/cursor/ring.
       const grip = this.ensure(".c-drag-handle__grip", () => {
         const s = document.createElement("span");
         s.className = "c-drag-handle__grip";
@@ -15093,9 +14928,7 @@ class ContourDragHandle extends ContourBase {
         let delta = 0;
         if (e.key === "ArrowLeft" || e.key === "ArrowDown") delta = -1;
         else if (e.key === "ArrowRight" || e.key === "ArrowUp") delta = 1;
-        // Home/End are absolute moves. A delta of ±Infinity serialises to null
-        // the moment it crosses an event boundary, so send the finite distance
-        // from the current value to the end it names.
+// Home/End: finite delta to min/max (±Infinity serialises to null).
         else if (e.key === "Home") delta = min - now;
         else if (e.key === "End") delta = max - now;
         else return;
@@ -15110,13 +14943,10 @@ class ContourDropIndicator extends ContourBase {
     static get properties() { return { label: { attribute: "label" }, open: { attribute: "open", type: Boolean } }; }
     render() {
       this.classList.add("c-drop-indicator");
-      // Visibility is a state, not a constant: the indicator is shown while a
-      // drag is over a drop target, so it is only visible when `open` is set.
-      // The old code stamped --visible on every render, so it was always on.
+// Visible only while `open` is set (old code stamped --visible always on).
       this.classList.toggle("c-drop-indicator--visible", this.hasAttribute("open"));
       if (!this.hasAttribute("role")) this.setAttribute("role", "presentation");
-      // A presentation role is purely decorative: strip any accessible name
-      // so axe does not flag aria-label/aria-labelledby as prohibited.
+// presentation role strips accessible name (axe prohibits on role=presentation).
       if (this.getAttribute("role") === "presentation") {
         this.removeAttribute("aria-label");
         this.removeAttribute("aria-labelledby");
@@ -15147,10 +14977,7 @@ class ContourDropZone extends ContourBase {
     enhance() {
       if (this._wiredDropZone) return;
       this._wiredDropZone = true;
-      // Native drop target (BY-26), delegated on the host (rule 12). dragover
-      // is where the platform asks "may it land here?": a text/plain payload
-      // is allowed (preventDefault + the shipped --active state), anything
-      // else is refused (--reject, no preventDefault so the drop never lands).
+// Native drop target (BY-26, host-delegated): dragover allows text/plain (--active), refuses others (--reject).
       const accepts = (e) => e.dataTransfer && Array.from(e.dataTransfer.types).includes("text/plain");
       const clear = () => { this.classList.remove("c-drop-zone--active", "c-drop-zone--reject"); };
       this.addEventListener("dragenter", (e) => {
@@ -15171,9 +14998,7 @@ class ContourDropZone extends ContourBase {
         const value = e.dataTransfer.getData("text/plain") || "";
         this.dispatchEvent(new CustomEvent("contour:drop", { bubbles: true, composed: true, detail: { value, label: this.getAttribute("label") } }));
       });
-      // The keyboard path lives on the draggable (contour:move, BY-26):
-      // HTML5 DnD has no keyboard story, and a target that only receives a
-      // pointer gesture does not get a focus role it cannot act on alone.
+// Keyboard path on the draggable (contour:move); target only needs pointer role.
     }
   }
   define("contour-drop-zone", ContourDropZone);
@@ -15186,8 +15011,7 @@ class ContourResizable extends ContourBase {
       const vertical = this.getAttribute("direction") === "vertical";
       this.classList.add(vertical ? "c-resizable--vertical" : "c-resizable--horizontal");
       if (!this.querySelector(".c-resizable__pane")) {
-        // Structural panes only: the author fills them. The old code wrote
-        // "Pane A"/"Pane B" into a shipped component.
+// Structural panes only; author fills them (no invented Pane A/B).
         const p1 = document.createElement("div");
         p1.className = "c-resizable__pane";
         const handle = document.createElement("div");
@@ -15210,19 +15034,12 @@ class ContourResizable extends ContourBase {
     enhance() {
       if (this._wiredResizable) return;
       this._wiredResizable = true;
-      // Pointer resize (BY-27): the handle is generated on every render, so
-      // the listeners are delegated on the host and re-query per event (rule
-      // 12). Dragging sets the first pane's flex-basis; the second pane's
-      // `flex: 1 1 0` takes the rest, so the split is the drag's own number.
-      // One split writer for pointer and keyboard (F-FC12): both paths set the
-      // first pane's flex-basis and mirror the percentage onto the host, so a
-      // keyboard resize lands on exactly the same state a drag leaves behind.
+// Pointer resize (BY-27): host-delegated listeners; first pane flex-basis = drag value. One split writer for pointer+keyboard (F-FC12).
       const applySplit = (pct) => {
         const p1 = this.querySelector(".c-resizable__pane");
         if (p1) p1.style.flex = `0 0 ${pct}%`;
         this._splitValue = String(pct);
-        // R24-21: sync ARIA on the handle so screen readers announce the
-        // split position. The handle is the separator; the host is the group.
+// R24-21: sync ARIA on handle so readers announce split position.
         const handle = this.querySelector(".c-resize-handle");
         if (handle) {
           const vertical = this.classList.contains("c-resizable--vertical");
@@ -15321,8 +15138,7 @@ class ContourSplitView extends ContourBase {
         this.appendChild(divider);
         this.appendChild(p2);
       }
-      // The divider is the control surface: an author who supplies their own
-      // panes still needs it, so create it independently of the pane guard.
+// Divider created independently of pane guard; author panes still need it.
       if (!this.querySelector(".c-split-view__divider")) {
         const divider = document.createElement("div");
         divider.className = "c-split-view__divider";
@@ -15407,8 +15223,7 @@ class ContourTableWrap extends ContourBase {
     render() {
       this.classList.add("c-table-wrap");
       Array.from(this.childNodes).forEach((n) => { if (n.nodeType === Node.TEXT_NODE) n.remove(); else if (n.nodeType === Node.ELEMENT_NODE && n.tagName === "SPAN") n.remove(); });
-      // A shipped component must not invent a table: the author supplies the
-      // <table>. The old code rendered an A/B/1/2 grid when empty.
+// Author supplies the <table>; component doesn't invent one (old code rendered A/B/1/2).
     }
   }
   define("contour-table-wrap", ContourTableWrap);
@@ -15500,10 +15315,7 @@ class ContourBtn extends ContourBase {
       const main = this.ensure(".c-app__main", () => { const el = document.createElement("main"); el.className = "c-app__main"; return el; });
       if (main.parentNode !== this) this.appendChild(main);
       if (header.parentNode !== this) this.insertBefore(header, main);
-      // The shell has one content region. Authored children left as siblings of
-      // the generated <main> took a share of the flex column and sat outside the
-      // document's only main landmark, which is neither the layout nor the
-      // outline the block describes.
+// Authored children move into <main>; siblings took flex share and sat outside the only main landmark.
       Array.from(this.children).forEach((child) => {
         if (child === header || child === main) return;
         main.appendChild(child);
@@ -15516,9 +15328,7 @@ class ContourBtn extends ContourBase {
     static get properties() { return { title: { attribute: "title" } }; }
     render() {
       this.classList.add("c-app-body");
-      // A document may have one visible <main>. Nested inside `contour-app` the
-      // shell already owns it, so the body's content region is a plain div; on
-      // its own it is the page's landmark.
+// One visible <main> per document; nested → plain div, standalone → main.
       const nested = !!(this.parentElement && this.parentElement.closest && this.parentElement.closest("contour-app"));
       const tag = nested ? "div" : "main";
       let main = this.querySelector(":scope > .c-app-body__main");
@@ -15545,8 +15355,7 @@ class ContourBtnGroup extends ContourBase {
       this.classList.add("c-btn-group");
       this.setAttribute("role", "group");
       if (this.getAttribute("title")) this.setAttribute("aria-label", this.getAttribute("title"));
-      // A shipped component must not invent its own buttons: the author supplies
-      // the <button> children. The old code rendered One/Two/Three when empty.
+// Author supplies <button> children; component doesn't invent them.
     }
     enhance() {
       if (this._wiredBtnGroup) return;
@@ -15621,12 +15430,10 @@ class ContourBtnGroup extends ContourBase {
         const t = this.ensure(".c-time-range__label", () => { const el = document.createElement("span"); el.className = "c-time-range__label"; return el; });
         t.textContent = label;
       }
-      // The slotted range input is the control the host names: give it the
-      // host's label when the author hasn't named it themselves.
+// Slotted input gets host's label when unnamed.
       const inp = this.querySelector("input");
       if (inp && label && !inp.hasAttribute("aria-label") && !(inp.labels && inp.labels.length)) inp.setAttribute("aria-label", label);
-      // R24-66: the `value` attribute was observed but never applied — sync it
-      // onto the slotted input so it stops being dead.
+// R24-66: sync observed `value` onto slotted input.
       const value = this.getAttribute("value");
       if (value !== null && inp && inp.value !== value) inp.value = value;
       const ticksAttr = this.getAttribute("ticks");
@@ -15659,9 +15466,7 @@ class ContourBtnGroup extends ContourBase {
   }
   define("contour-time-range", ContourTimeRange);
 
-// Skip link: an <a> that is visually hidden until focused, then slides in at
-// the top-left. The class does the work; the component wraps it so a consumer
-// can drop <contour-skip-link href="#main"> into a page and get the link.
+// Skip link: visually hidden until focused; class does the work.
 class ContourSkipLink extends ContourBase {
   static get observed() { return ["href", "label"]; }
   static get properties() { return { href: { attribute: "href" }, label: { attribute: "label" } }; }
@@ -15676,16 +15481,13 @@ class ContourSkipLink extends ContourBase {
 }
 define("contour-skip-link", ContourSkipLink);
 
-// Icon: renders a sprite <use> by name. The icon set is the guide's sprite;
-// a consumer points `name` at an id and the <use> resolves it.
+// Icon: renders sprite <use> by name; consumer points name at an id.
 class ContourIcon extends ContourBase {
   static get observed() { return ["name", "size", "label"]; }
   static get properties() { return { name: { attribute: "name" }, size: { attribute: "size" }, label: { attribute: "label" } }; }
   render() {
     const name = this.getAttribute("name") || "";
-    // R24-22: accept both `name="check"` and `name="i-check"`. The guide
-    // specimen uses the `i-` prefix; the component prepends it, so without
-    // this the href becomes "#i-i-check" and the icon is blank.
+// R24-22: accept `name="check"` or `name="i-check"` (prevents "#i-i-check").
     const iconName = name.startsWith("i-") ? name.slice(2) : name;
     const size = this.getAttribute("size");
     const label = this.getAttribute("label");
@@ -15704,8 +15506,7 @@ class ContourIcon extends ContourBase {
 }
 define("contour-icon", ContourIcon);
 
-// Dashboard grid: a CSS grid of widget cells. The component is a layout
-// primitive — it lays out its authored children in a responsive grid.
+// Dashboard grid: layout primitive for responsive grid of widget cells.
 class ContourDashboardGrid extends ContourBase {
   static get observed() { return ["cols", "gap"]; }
   static get properties() { return { cols: { attribute: "cols" }, gap: { attribute: "gap" } }; }
@@ -15719,7 +15520,7 @@ class ContourDashboardGrid extends ContourBase {
 }
 define("contour-dashboard-grid", ContourDashboardGrid);
 
-// Analysis stack: a vertical stack of analysis panels with a shared header.
+// Analysis stack: vertical stack of panels with shared header.
 class ContourAnalysisStack extends ContourBase {
   static get observed() { return ["title", "heading"]; }
   static get properties() { return { title: { attribute: "title" }, heading: { attribute: "heading" } }; }
@@ -17299,9 +17100,7 @@ class ContourActivity extends ContourBase {
     static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-activity");
-      // R24-62: the items are role=button activation targets, so a role="list"
-      // container would be invalid (list must only contain listitems). Use
-      // "group" instead so the button children are valid.
+// R24-62: role=group so button children are valid (list > listitem only).
       this.setAttribute("role", "group");
       wireStates(this);
       loadRemote(this, "items");
@@ -19877,6 +19676,8 @@ class ContourAvatar extends ContourBase {
         this.appendChild(img);
       } else if (name) {
         const initials = name.split(" ").map((w) => w[0]).join("").toUpperCase().slice(0, 2);
+        if (!this.querySelector("img.c-avatar__img")) {
+        }
         this.textContent = initials;
       }
       const status = this.getAttribute("status");
@@ -20555,9 +20356,7 @@ class ContourDatamark extends ContourBase {
     static get properties() { return { value: { attribute: "value" }, unit: { attribute: "unit" }, label: { attribute: "label" }, format: { attribute: "format" }, locale: { attribute: "locale" } }; }
     render() {
       this.classList.add("c-datamark");
-      // The guide sets `value` on this element (`<contour-datamark value="42">`),
-      // and the block's own specimen is the number with an optional unit — reading
-      // only `label` meant the published specimen rendered an empty box.
+      // The guide sets value on this element; read value, not only label.
       const value = this.getAttribute("value");
       const unit = this.getAttribute("unit");
       const label = this.getAttribute("label");

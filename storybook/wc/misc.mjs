@@ -58,9 +58,7 @@ class ContourActivity extends ContourBase {
     static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-activity");
-      // R24-62: the items are role=button activation targets, so a role="list"
-      // container would be invalid (list must only contain listitems). Use
-      // "group" instead so the button children are valid.
+// R24-62: role=group so button children are valid (list > listitem only).
       this.setAttribute("role", "group");
       wireStates(this);
       loadRemote(this, "items");

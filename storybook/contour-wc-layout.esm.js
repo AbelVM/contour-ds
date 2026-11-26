@@ -4430,10 +4430,7 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
       const main = this.ensure(".c-app__main", () => { const el = document.createElement("main"); el.className = "c-app__main"; return el; });
       if (main.parentNode !== this) this.appendChild(main);
       if (header.parentNode !== this) this.insertBefore(header, main);
-      // The shell has one content region. Authored children left as siblings of
-      // the generated <main> took a share of the flex column and sat outside the
-      // document's only main landmark, which is neither the layout nor the
-      // outline the block describes.
+// Authored children move into <main>; siblings took flex share and sat outside the only main landmark.
       Array.from(this.children).forEach((child) => {
         if (child === header || child === main) return;
         main.appendChild(child);
@@ -4446,9 +4443,7 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
     static get properties() { return { title: { attribute: "title" } }; }
     render() {
       this.classList.add("c-app-body");
-      // A document may have one visible <main>. Nested inside `contour-app` the
-      // shell already owns it, so the body's content region is a plain div; on
-      // its own it is the page's landmark.
+// One visible <main> per document; nested → plain div, standalone → main.
       const nested = !!(this.parentElement && this.parentElement.closest && this.parentElement.closest("contour-app"));
       const tag = nested ? "div" : "main";
       let main = this.querySelector(":scope > .c-app-body__main");
@@ -4475,8 +4470,7 @@ class ContourBtnGroup extends ContourBase {
       this.classList.add("c-btn-group");
       this.setAttribute("role", "group");
       if (this.getAttribute("title")) this.setAttribute("aria-label", this.getAttribute("title"));
-      // A shipped component must not invent its own buttons: the author supplies
-      // the <button> children. The old code rendered One/Two/Three when empty.
+// Author supplies <button> children; component doesn't invent them.
     }
     enhance() {
       if (this._wiredBtnGroup) return;
@@ -4551,12 +4545,10 @@ class ContourBtnGroup extends ContourBase {
         const t = this.ensure(".c-time-range__label", () => { const el = document.createElement("span"); el.className = "c-time-range__label"; return el; });
         t.textContent = label;
       }
-      // The slotted range input is the control the host names: give it the
-      // host's label when the author hasn't named it themselves.
+// Slotted input gets host's label when unnamed.
       const inp = this.querySelector("input");
       if (inp && label && !inp.hasAttribute("aria-label") && !(inp.labels && inp.labels.length)) inp.setAttribute("aria-label", label);
-      // R24-66: the `value` attribute was observed but never applied — sync it
-      // onto the slotted input so it stops being dead.
+// R24-66: sync observed `value` onto slotted input.
       const value = this.getAttribute("value");
       if (value !== null && inp && inp.value !== value) inp.value = value;
       const ticksAttr = this.getAttribute("ticks");
@@ -4589,9 +4581,7 @@ class ContourBtnGroup extends ContourBase {
   }
   define("contour-time-range", ContourTimeRange);
 
-// Skip link: an <a> that is visually hidden until focused, then slides in at
-// the top-left. The class does the work; the component wraps it so a consumer
-// can drop <contour-skip-link href="#main"> into a page and get the link.
+// Skip link: visually hidden until focused; class does the work.
 class ContourSkipLink extends ContourBase {
   static get observed() { return ["href", "label"]; }
   static get properties() { return { href: { attribute: "href" }, label: { attribute: "label" } }; }
@@ -4606,16 +4596,13 @@ class ContourSkipLink extends ContourBase {
 }
 define("contour-skip-link", ContourSkipLink);
 
-// Icon: renders a sprite <use> by name. The icon set is the guide's sprite;
-// a consumer points `name` at an id and the <use> resolves it.
+// Icon: renders sprite <use> by name; consumer points name at an id.
 class ContourIcon extends ContourBase {
   static get observed() { return ["name", "size", "label"]; }
   static get properties() { return { name: { attribute: "name" }, size: { attribute: "size" }, label: { attribute: "label" } }; }
   render() {
     const name = this.getAttribute("name") || "";
-    // R24-22: accept both `name="check"` and `name="i-check"`. The guide
-    // specimen uses the `i-` prefix; the component prepends it, so without
-    // this the href becomes "#i-i-check" and the icon is blank.
+// R24-22: accept `name="check"` or `name="i-check"` (prevents "#i-i-check").
     const iconName = name.startsWith("i-") ? name.slice(2) : name;
     const size = this.getAttribute("size");
     const label = this.getAttribute("label");
@@ -4634,8 +4621,7 @@ class ContourIcon extends ContourBase {
 }
 define("contour-icon", ContourIcon);
 
-// Dashboard grid: a CSS grid of widget cells. The component is a layout
-// primitive — it lays out its authored children in a responsive grid.
+// Dashboard grid: layout primitive for responsive grid of widget cells.
 class ContourDashboardGrid extends ContourBase {
   static get observed() { return ["cols", "gap"]; }
   static get properties() { return { cols: { attribute: "cols" }, gap: { attribute: "gap" } }; }
@@ -4649,7 +4635,7 @@ class ContourDashboardGrid extends ContourBase {
 }
 define("contour-dashboard-grid", ContourDashboardGrid);
 
-// Analysis stack: a vertical stack of analysis panels with a shared header.
+// Analysis stack: vertical stack of panels with shared header.
 class ContourAnalysisStack extends ContourBase {
   static get observed() { return ["title", "heading"]; }
   static get properties() { return { title: { attribute: "title" }, heading: { attribute: "heading" } }; }

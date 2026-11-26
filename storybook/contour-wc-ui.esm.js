@@ -4456,6 +4456,8 @@ class ContourAvatar extends ContourBase {
         this.appendChild(img);
       } else if (name) {
         const initials = name.split(" ").map((w) => w[0]).join("").toUpperCase().slice(0, 2);
+        if (!this.querySelector("img.c-avatar__img")) {
+        }
         this.textContent = initials;
       }
       const status = this.getAttribute("status");
@@ -5134,9 +5136,7 @@ class ContourDatamark extends ContourBase {
     static get properties() { return { value: { attribute: "value" }, unit: { attribute: "unit" }, label: { attribute: "label" }, format: { attribute: "format" }, locale: { attribute: "locale" } }; }
     render() {
       this.classList.add("c-datamark");
-      // The guide sets `value` on this element (`<contour-datamark value="42">`),
-      // and the block's own specimen is the number with an optional unit — reading
-      // only `label` meant the published specimen rendered an empty box.
+      // The guide sets value on this element; read value, not only label.
       const value = this.getAttribute("value");
       const unit = this.getAttribute("unit");
       const label = this.getAttribute("label");

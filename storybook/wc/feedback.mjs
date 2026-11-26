@@ -4,11 +4,7 @@ import { wireRemovable, modalContain } from './behaviours.mjs';
 class ContourDialog extends ContourBase {
     static get observed() { return ["title", "size", "heading"]; }
     static get properties() { return { title: { attribute: "title" }, size: { attribute: "size" } }; }
-    // Native-dialog parity (R20 T-32): show() is already the modal path (it
-    // locks the document and inerts the background), so showModal() is its
-    // native-named alias, and the open property routes through show()/close()
-    // so events, focus and containment run on every transition. returnValue
-    // persists after close, like the platform's.
+// Native-dialog parity (R20 T-32): showModal() aliases show(); open routes through show()/close(); returnValue persists.
     showModal() { this.show(); }
     get open() { return this.hasAttribute("open"); }
     set open(v) { if (v) this.show(); else this.close(); }
@@ -57,10 +53,7 @@ class ContourDialog extends ContourBase {
       this._wiredDialog = true;
       this.returnValue = "";
       onDispose(this, () => { if (this.hasAttribute("open")) modalContain(this, false); });
-      // The open state is carried by the `open` attribute so CSS can target it
-      // and a caller can read host.open; it is written here and never observed,
-      // so changing it cannot re-enter the render (the shared list excludes it
-      // for exactly this reason).
+// open attribute is written, never observed — no render re-entry.
       this.show = () => {
         if (this.hasAttribute("open")) return;
         this._dialogLastFocus = document.activeElement;
@@ -100,9 +93,7 @@ class ContourDialog extends ContourBase {
         // Backdrop click: clicking the host surface (not its content) closes.
         if (e.target === this) this.close();
       });
-      // Close on Escape, only while open: a dialog that is not open has no
-      // close to report, and an unconditional event is a claim the component
-      // cannot back (F-18).
+// Escape closes only while open; unconditional event is a claim it can't back (F-18).
       this.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && this.hasAttribute("open")) this.close();
       });
@@ -116,17 +107,11 @@ class ContourAlert extends ContourBase {
     }
     render() {
       this.classList.add("c-alert");
-      // ARIA: the variant decides how loudly the message speaks. Warning and
-      // danger interrupt (role=alert / assertive); info, success and accent are
-      // announced politely (role=status / polite), because a static information
-      // alert that asserts itself on load talks over whatever the reader was
-      // already doing. The shadow layer carries the same rule.
+// Urgent variants (warning/danger) = alert/assertive; others = status/polite (don't talk over reader).
       const urgent = /^(warning|danger)$/.test(this.getAttribute("variant") || "");
       const role = urgent ? "alert" : "status";
       const live = urgent ? "assertive" : "polite";
-      // Written on the host so the loader's state nodes announce inside the
-      // region. Remember what this component wrote: an authored role/aria-live
-      // wins, and a variant change updates only a value the component itself set.
+// Host-written role/aria-live so loader state announces inside region; authored wins.
       if (!this.hasAttribute("role") || this.getAttribute("role") === this._autoRole) {
         this.setAttribute("role", role);
         this._autoRole = role;
@@ -159,12 +144,7 @@ class ContourAlert extends ContourBase {
         const t = this.querySelector(".c-alert__title");
         if (t) t.remove();
       }
-      // Default content area (the light-DOM equivalent of a default <slot>): the
-      // author's own child nodes are moved into `.c-alert__body`, so an alert can
-      // carry rich markup (a list, a link, an image) rather than a single `body`
-      // string. The `body` attribute still fills the body when the author supplies
-      // no children; authored children win when both exist. The base class unwraps
-      // `.c-alert__body` before dropping generated nodes on re-render (see core.mjs).
+// Authored children move into .c-alert__body (default slot); `body` attribute fills when no children.
       const body = this.getAttribute("body");
       const authored = Array.from(this.childNodes).filter((n) => {
         if (n.nodeType === 1 && n.classList && (n.classList.contains("c-alert__icon") || n.classList.contains("c-alert__title") || n.classList.contains("c-alert__body"))) return false;
@@ -182,8 +162,7 @@ class ContourAlert extends ContourBase {
         const b = this.querySelector(".c-alert__body");
         if (b) b.remove();
       }
-      // Remove any previously rendered action buttons so a re-render with a
-      // different `action`/`actions` value does not leave stale buttons behind.
+// Remove stale action buttons on re-render.
       Array.from(this.querySelectorAll(".c-alert__action")).forEach((n) => n.remove());
       const actionsAttr = this.getAttribute("actions");
       let actionList = [];
@@ -248,8 +227,7 @@ class ContourDisclosure extends ContourBase {
       super.connectedCallback();
     }
     attributeChangedCallback(name, oldValue, newValue) {
-      // Preserve authored content before the base reset removes the generated
-      // container that holds it.
+// Preserve authored content before base reset removes generated container.
       const details = this.querySelector("details");
       if (details) {
         const body = details.querySelector(".c-disclosure__body");
@@ -284,7 +262,6 @@ class ContourDisclosure extends ContourBase {
           d.appendChild(content);
           return d;
         });
-        // update summary if already existed
         const summ = details.querySelector("summary");
         if (summ) {
           const ic = summ.querySelector(".c-disclosure__icon");
@@ -296,7 +273,6 @@ class ContourDisclosure extends ContourBase {
           } else if (!icon && ic) {
             ic.remove();
           }
-          // Update text content (remove icon text, set summary)
           const textNodes = Array.from(summ.childNodes).filter(n => n.nodeType === 3);
           textNodes.forEach(n => n.remove());
           summ.appendChild(document.createTextNode(summary));
@@ -435,9 +411,7 @@ class ContourEmpty extends ContourBase {
       }
     }
     enhance() {
-      // Interaction lives in behaviours.mjs, which the shadow wrappers call too.
-      // One implementation, so the two layers cannot drift apart again: the shadow
-      // copy queried its root for slotted nodes, found none, and wired nothing.
+// Interaction in behaviours.mjs; one impl so layers can't drift.
       wireRemovable(this);
     }
   }
@@ -459,9 +433,7 @@ class ContourFaq extends ContourBase {
           const parsed = JSON.parse(items);
           Array.from(this.querySelectorAll(".c-faq__item")).forEach((n) => n.remove());
           parsed.forEach((it, i) => {
-            // Native disclosure, the same shape the guide authors: details +
-            // summary, so the [open] styling and the marker hiding apply. The
-            // first item opens like the guide's own FAQ section does.
+// Native details+summary; [open] styling and marker hiding apply. First item opens.
             const item = document.createElement("details");
             item.className = "c-faq__item";
             if (i === 0) item.setAttribute("open", "");
@@ -503,9 +475,7 @@ class ContourAccordion extends ContourBase {
     static get observed() { return ["items", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "persist", "exclusive", "cache-key", "no-cache"]; }
     static get properties() { return { items: { attribute: "items" }, exclusive: { attribute: "exclusive", type: Boolean }, src: { attribute: "src" } }; }
     render() {
-      // The host is a plain container; the children carry .c-disclosure, which
-      // is the block that owns the styling. No .c-accordion rule exists, so the
-      // host class is dropped rather than invented.
+// Host is plain container; children carry .c-disclosure styling (no .c-accordion rule).
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Accordion");
       const authored = Array.from(this.children).filter((n) => n.tagName === "DETAILS");

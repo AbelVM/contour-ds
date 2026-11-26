@@ -15,7 +15,6 @@ class ContourReadout extends ContourBase {
       loadRemote(this, "rows");
       if (renderStates(this, "readout")) return;
       const rows = remoteData(this, "rows");
-      // Drop previously generated rows so a re-render cannot stack a second set.
       Array.from(this.querySelectorAll(".c-readout__row")).forEach((n) => n.remove());
       const authored = Array.from(this.children).filter((n) => !n.classList || !n.classList.contains("c-readout__row"));
       if (rows && !authored.length) {
@@ -144,7 +143,7 @@ class ContourKpi extends ContourBase {
       // remove orphaned foot container when no children remain
       const foot = this.querySelector(".c-kpi__foot");
       if (foot && !foot.querySelector(".c-delta, .c-kpi__note, .c-kpi__threshold-badge")) foot.remove();
-      // Sparkline: honour `sparkline="0"/"false"` as off; draw series via contour-sparkline geometry (F-FC11).
+      // Sparkline: draw series via contour-sparkline geometry (F-FC11).
       const spark = this.getAttribute("sparkline");
       const sparkOn = spark !== null && spark !== "" && spark !== "0" && spark.toLowerCase() !== "false";
       const oldCanvas = this.querySelector(".c-kpi__sparkline-canvas");

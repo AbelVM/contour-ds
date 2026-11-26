@@ -4431,7 +4431,6 @@ class ContourReadout extends ContourBase {
       loadRemote(this, "rows");
       if (renderStates(this, "readout")) return;
       const rows = remoteData(this, "rows");
-      // Drop previously generated rows so a re-render cannot stack a second set.
       Array.from(this.querySelectorAll(".c-readout__row")).forEach((n) => n.remove());
       const authored = Array.from(this.children).filter((n) => !n.classList || !n.classList.contains("c-readout__row"));
       if (rows && !authored.length) {
@@ -4560,7 +4559,7 @@ class ContourKpi extends ContourBase {
       // remove orphaned foot container when no children remain
       const foot = this.querySelector(".c-kpi__foot");
       if (foot && !foot.querySelector(".c-delta, .c-kpi__note, .c-kpi__threshold-badge")) foot.remove();
-      // Sparkline: honour `sparkline="0"/"false"` as off; draw series via contour-sparkline geometry (F-FC11).
+      // Sparkline: draw series via contour-sparkline geometry (F-FC11).
       const spark = this.getAttribute("sparkline");
       const sparkOn = spark !== null && spark !== "" && spark !== "0" && spark.toLowerCase() !== "false";
       const oldCanvas = this.querySelector(".c-kpi__sparkline-canvas");
@@ -10111,22 +10110,7 @@ class ContourPurityRing extends ContourBase {
   }
   define("contour-purity-ring", ContourPurityRing);
 
-/* ============================================================================
-   CONTOUR — Glyph-scale canvas painting (zero DOM, zero dependencies)
-   ----------------------------------------------------------------------------
-   Pure functions that paint chart primitives onto a 2D canvas context at
-   sprite scale (24–32 px), for use inside MapLibre symbol layers and other
-   canvas-first surfaces. They are the design-system primitives that the
-   bridge delegates to instead of duplicating ring/sparkline/purity-ring
-   painting logic.
-
-   Every function is pure: it reads only its arguments and writes only to the
-   supplied context. No DOM, no state, no side effects beyond the context.
-
-   Solid fills only — no gradients, because canvas cannot resolve `var()`
-   and a MapLibre sprite is a bitmap. Stroke widths are scaled to the sprite
-   (1–2 px at 24–32 px), not the 4+ px used by the DOM widgets.
-   ========================================================================= */
+/* CONTOUR — Glyph-scale canvas painting (zero DOM, zero dependencies) */
 "use strict";
 
 /** Clamp a value to [0, 1]. */
@@ -10170,7 +10154,6 @@ export function paintDonutGlyph(ctx, {
   const cy = s / 2;
   const r = (s - sw) / 2;
 
-  // Background (optional solid fill).
   if (bgColor && bgColor !== "transparent") {
     ctx.fillStyle = bgColor;
     ctx.fillRect(0, 0, s, s);

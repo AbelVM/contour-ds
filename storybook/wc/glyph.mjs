@@ -1,19 +1,4 @@
-/* ============================================================================
-   CONTOUR — Glyph-scale canvas painting (zero DOM, zero dependencies)
-   ----------------------------------------------------------------------------
-   Pure functions that paint chart primitives onto a 2D canvas context at
-   sprite scale (24–32 px), for use inside MapLibre symbol layers and other
-   canvas-first surfaces. They are the design-system primitives that the
-   bridge delegates to instead of duplicating ring/sparkline/purity-ring
-   painting logic.
-
-   Every function is pure: it reads only its arguments and writes only to the
-   supplied context. No DOM, no state, no side effects beyond the context.
-
-   Solid fills only — no gradients, because canvas cannot resolve `var()`
-   and a MapLibre sprite is a bitmap. Stroke widths are scaled to the sprite
-   (1–2 px at 24–32 px), not the 4+ px used by the DOM widgets.
-   ========================================================================= */
+/* CONTOUR — Glyph-scale canvas painting (zero DOM, zero dependencies) */
 "use strict";
 
 /** Clamp a value to [0, 1]. */
@@ -57,7 +42,6 @@ export function paintDonutGlyph(ctx, {
   const cy = s / 2;
   const r = (s - sw) / 2;
 
-  // Background (optional solid fill).
   if (bgColor && bgColor !== "transparent") {
     ctx.fillStyle = bgColor;
     ctx.fillRect(0, 0, s, s);
