@@ -4,7 +4,7 @@
  * Output: dist/custom-elements.json
  * Sources: dist/contour.components.json, dist/contour.d.ts, src/js/wc/core.mjs (events)
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
@@ -39,12 +39,39 @@ function parseEvents(coreSrc) {
   return events;
 }
 
+// R24-175: per-element events. Parse each Contour class body for the
+// `contour:*` CustomEvents it dispatches, then map the class to the tag it is
+// registered under via define(). A declaration lists only the events its own
+// class emits, so a consumer's handler is not promised an event the element
+// never fires.
+function parseEmittedEventsByTag(wcDir) {
+  const byTag = new Map();
+  const files = readdirSync(wcDir).filter(f => f.endsWith(".mjs") && f !== "core.mjs" && f !== "shadow.mjs");
+  for (const file of files) {
+    const src = readFileSync(join(wcDir, file), "utf8");
+    const defineMap = new Map();
+    for (const m of src.matchAll(/define\("(contour-[a-z0-9-]+)",\s*([A-Za-z0-9_$]+)\)/g)) defineMap.set(m[2], m[1]);
+    const classRegex = /class\s+(Contour\w+)\s+extends\s+ContourBase\s*\{([\s\S]*?)(?=\nclass\s+Contour|\n\/\/\s*==|$)/g;
+    let m;
+    while ((m = classRegex.exec(src)) !== null) {
+      const tag = defineMap.get(m[1]);
+      if (!tag) continue;
+      const emitted = new Set();
+      for (const em of m[2].matchAll(/new\s+CustomEvent\(\s*"(contour:[a-z-]+)"/g)) emitted.add(em[1]);
+      if (emitted.size) byTag.set(tag, [...emitted].sort());
+    }
+  }
+  return byTag;
+}
+
 function main() {
   const components = readJson("contour.components.json");
   const dts = readFileSync(join(DIST, "contour.d.ts"), "utf8");
   const coreSrc = readFileSync(join(ROOT, "src/js/wc/core.mjs"), "utf8");
   const registeredTags = parseRegisteredTags(dts);
   const globalEvents = parseEvents(coreSrc);
+  const eventsByTag = parseEmittedEventsByTag(join(ROOT, "src/js/wc"));
+  const eventKeys = new Map(globalEvents.map(e => [e.name, e.keys]));
 
   const blocksByTag = new Map();
   for (const b of components.blocks) blocksByTag.set(blockToTag(b.name), b);
@@ -90,7 +117,16 @@ function main() {
     } else {
       decl.description = `Contour custom element ${tag}.`;
     }
-    // Do not invent per-element events; global event vocabulary is documented separately.
+    // R24-175: per-element events — only the contour:* events this element's
+    // own class dispatches, with the detail keys the manifest declares.
+    const emitted = eventsByTag.get(tag);
+    if (emitted && emitted.length) {
+      decl.events = emitted.map(name => {
+        const keys = eventKeys.get(name) || [];
+        const detail = keys.length ? `{ ${keys.join(", ")} }` : "Record<string, unknown>";
+        return { name, type: { text: `CustomEvent<${detail}>` }, description: `Dispatched by ${tag}.` };
+      });
+    }
     declarations.push(decl);
   }
 
