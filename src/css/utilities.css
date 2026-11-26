@@ -1,11 +1,7 @@
-/* ============================================================================
-   CONTOUR — Utilities
-   Single-purpose helpers. Anything used by more than two components should
-   become a component instead.
-   ========================================================================= */
+/* CONTOUR — Utilities: single-purpose helpers */
 
 @layer utilities {
-  /* -- Flow ---------------------------------------------------------- */
+  /* -- Flow */
   .u-flow > * + * {
     margin-block-start: var(--flow-space, var(--space-md));
   }
@@ -17,7 +13,7 @@
     --flow-space: var(--space-xl);
   }
 
-  /* -- Alignment ------------------------------------------------------ */
+  /* -- Alignment */
   .u-between {
     display: flex;
     align-items: center;
@@ -46,7 +42,7 @@
     align-items: baseline;
   }
 
-  /* -- Text ----------------------------------------------------------- */
+  /* -- Text */
   .u-truncate {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -98,7 +94,7 @@
     font-family: var(--font-display);
   }
 
-  /* -- Color ---------------------------------------------------------- */
+  /* -- Color */
   .u-primary {
     color: var(--color-primary-text);
   }
@@ -127,7 +123,7 @@
     color: var(--color-text-strong);
   }
 
-  /* -- Surfaces -------------------------------------------------------- */
+  /* -- Surfaces */
   .u-surface {
     background: var(--color-surface-1);
   }
@@ -148,7 +144,7 @@
     background: var(--gradient-canvas);
   }
 
-  /* -- Border ---------------------------------------------------------- */
+  /* -- Border */
   .u-bordered {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
@@ -165,7 +161,7 @@
     border: 0;
   }
 
-  /* -- Radius ---------------------------------------------------------- */
+  /* -- Radius */
   .u-rounded-sm {
     border-radius: var(--radius-sm);
   }
@@ -182,7 +178,7 @@
     border-radius: var(--radius-pill);
   }
 
-  /* -- Sizing ---------------------------------------------------------- */
+  /* -- Sizing */
   .u-w-full {
     inline-size: 100%;
   }
@@ -193,7 +189,7 @@
     min-block-size: 100%;
   }
 
-  /* -- Grid ------------------------------------------------------------ */
+  /* -- Grid */
   /* @deprecated (C-35) — no consumer anywhere in src/, the guide or any shipped
      template; `.grid--2` is the same rule, same gap token, and is what the guide
      and the landing template actually use. Kept by name per the deprecation
@@ -222,7 +218,7 @@
   }
 
 
-  /* -- Position -------------------------------------------------------- */
+  /* -- Position */
   .u-relative {
     position: relative;
   }
@@ -233,7 +229,7 @@
     inset-block-start: calc(var(--header-height) + 1rem);
   }
 
-  /* -- Motion ---------------------------------------------------------- */
+  /* -- Motion */
   .u-fade-in {
     animation: c-fade-in var(--dur-slow) var(--ease-out-expo) both;
   }
@@ -260,7 +256,7 @@
     animation: c-spin var(--dur-spin-slow) var(--ease-linear) infinite;
   }
 
-  /* -- Forced colours -------------------------------------------------- */
+  /* -- Forced colours */
   @media (forced-colors: active) {
     .u-bordered,
     .c-card,
@@ -327,8 +323,7 @@
       forced-color-adjust: none;
     }
 
-    /* Checked/selected states must use system colours in forced-colors mode
-       (BY3-U5): custom fills collapse to environment colours otherwise. */
+    /* Checked/selected states use system colours (BY3-U5). */
     .c-switch__input:checked {
       background: Highlight;
       border-color: Highlight;
@@ -361,7 +356,7 @@
       color: Highlight;
     }
 
-    /* Selected states for the newer form controls (R16-08). */
+    /* Selected states for newer form controls (R16-08). */
     .c-date-picker__calendar-day.is-selected {
       background: Highlight;
       color: HighlightText;
@@ -376,8 +371,7 @@
       border-color: Highlight;
     }
 
-    /* Remaining form controls — borders must use system colours so they
-       remain visible in Forced Colors Mode (F-RO11). */
+    /* Form control borders use system colours (F-RO11). */
     .c-select,
     .c-input,
     .c-textarea,
@@ -389,7 +383,7 @@
       border: 1px solid CanvasText;
     }
 
-    /* Disabled states must dim in forced-colors (F-RO12). */
+    /* Disabled states dim in forced-colors (F-RO12). */
     .c-switch__input:disabled,
     .c-check__input:disabled,
     .c-radio__input:disabled {
@@ -401,9 +395,7 @@
       opacity: 0.5;
     }
 
-    /* Double focus ring: text controls already suppress outline on
-       :focus-visible; ensure the ring doesn't double with the border
-       (F-RO13). */
+    /* Prevent double focus ring with border (F-RO13). */
     .c-input:focus-visible,
     .c-select:focus-visible,
     .c-textarea:focus-visible,
@@ -415,14 +407,13 @@
       outline: none;
     }
 
-    /* Ringless command field: ensure a visible focus ring (F-RO14). */
+    /* Ringless command field: visible focus ring (F-RO14). */
     .c-command__field:focus-visible {
       outline: 2px solid Highlight;
       outline-offset: 2px;
     }
 
-    /* WebKit-only range focus: give all range thumbs a focus style
-       (F-RO15). */
+    /* Range thumbs get focus style (F-RO15). */
     .c-range:focus-visible::-webkit-slider-thumb,
     .c-range:focus-visible::-moz-range-thumb,
     .c-range:focus-visible::-ms-thumb {
@@ -430,20 +421,9 @@
       outline-offset: 2px;
     }
 
-    /* Mark-level fallbacks (R25-05 / UG-05). The rules above border the
-       CONTAINERS; these keep the MARKS visible. Under forced colors the UA
-       forces author backgrounds to Canvas and SVG fill/stroke to CanvasText,
-       so a mark painted only by background collapses into the surface.
-       System colours are the sanctioned vocabulary here —
-       `forced-color-adjust: none` is deliberately NOT used: it would keep the
-       author colours the reader's environment overrode. Measured by
-       tools/audit/forced-colors-marks.mjs. */
+    /* Mark-level fallbacks (R25-05/UG-05): container rules above; these keep MARKS visible. UA forces backgrounds to Canvas, fills to CanvasText — system colours are the sanctioned vocabulary. Measured by forced-colors-marks.mjs. */
 
-    /* Heatmap: a CanvasText border per cell, plus a per-band border
-       signature so the value bands stay distinguishable without colour
-       (seven bands, seven style/width pairs). The cell's title text — the
-       raw value the component writes — is the second channel. A cell with
-       no band ("no data") dims to GrayText so it cannot read as a value. */
+    /* Heatmap: CanvasText border per cell, per-band border signatures distinguish values without colour (7 bands, 7 style/width pairs). Title text is second channel; no-band cells dim to GrayText. */
     .c-heatmap__cell {
       border: 1px solid CanvasText;
     }
@@ -457,9 +437,7 @@
     .c-heatmap__cell[data-band="6"] { border-style: dashed; border-width: 2px; }
     .c-heatmap__cell[data-band="7"] { border-style: dotted; border-width: 2px; }
 
-    /* Donut slices are filled SVG paths: the UA forces every fill to
-       CanvasText, so the ring would read as one solid disc. A Canvas stroke
-       between slices restores the segment boundaries. */
+    /* Donut slices: UA forces fills to CanvasText → solid disc. Canvas stroke between slices restores boundaries. */
     .c-donut__slice {
       stroke: Canvas;
       stroke-width: 0.5;
@@ -478,11 +456,7 @@
       border: 1px solid CanvasText;
     }
 
-    /* Line legend keys preview the dash with a background-image, which
-       forced colors removes. A border keeps the key reading as a LINE:
-       solid for series 1, broken for the rest. border-style cannot carry the
-       exact dash lengths; the chart's own lines keep their precise
-       stroke-dasharray, which forced colors does not touch. */
+    /* Legend line keys: forced colors removes background-image; border keeps key reading as LINE (solid for series 1, dashed for rest). Chart lines keep precise stroke-dasharray. */
     .c-legend__swatch--line {
       border: 0;
       border-block-start: 2px solid CanvasText;
@@ -499,7 +473,7 @@
   }
 
 
-  /* -- Fill patterns (for polygon marks) ------------------------------ */
+  /* -- Fill patterns (for polygon marks) */
   .u-hatch-1 { background-image: var(--fill-hatch-1); }
   .u-hatch-2 { background-image: var(--fill-hatch-2); }
   .u-hatch-3 { background-image: var(--fill-hatch-3); }
@@ -507,7 +481,7 @@
   .u-hatch-5 { background-image: var(--fill-hatch-5); }
   .u-dot { background-image: var(--fill-dot); background-size: 8px 8px; }
 
-  /* -- Graticule (measurement grid for dense surfaces) ----------------- */
+  /* -- Graticule (measurement grid for dense surfaces) */
   .u-graticule {
     background-image:
       repeating-linear-gradient(0deg, transparent 0 calc(var(--graticule-pitch, 1.5rem) - 1px), var(--color-border-subtle) calc(var(--graticule-pitch, 1.5rem) - 1px) var(--graticule-pitch, 1.5rem)),
@@ -515,7 +489,7 @@
     background-size: var(--graticule-pitch, 1.5rem) var(--graticule-pitch, 1.5rem);
   }
 
-  /* -- Isoline field (asset-free topographic substrate) --------------- */
+  /* -- Isoline field (asset-free topographic substrate) */
   .u-isoline-field {
     position: relative;
     isolation: isolate;
@@ -534,32 +508,30 @@
     pointer-events: none;
   }
 
-  /* -- Selection (data selection highlight) --------------------------- */
+  /* -- Selection (data selection highlight) */
   .u-selection {
     background: var(--color-selection);
   }
 
-  /* -- Ring geometry (one pitch for every circle) --------------------- */
+  /* -- Ring geometry (one pitch for every circle) */
   .u-ring-1 { inline-size: var(--ring-1); block-size: var(--ring-1); border-width: var(--ring-weight); }
   .u-ring-2 { inline-size: var(--ring-2); block-size: var(--ring-2); }
   .u-ring-3 { inline-size: var(--ring-3); block-size: var(--ring-3); gap: var(--ring-pitch); }
 
-  /* -- Chart series swatches (series 5-8) ----------------------------- */
+  /* -- Chart series swatches (series 5-8) */
   .u-series-5 { background: var(--chart-5); }
   .u-series-6 { background: var(--chart-6); }
   .u-series-7 { background: var(--chart-7); }
   .u-series-8 { background: var(--chart-8); }
 
-  /* -- Hazard hatch (stale data) -------------------------------------- */
+  /* -- Hazard hatch (stale data) */
   .u-hatch-stale {
     background-image: var(--fill-hatch-1);
   }
 
-  /* -- Colour-vision preview moved to components-data.css (C-34): owned by
-     the chart component rather than the utilities layer. Selectors kept as
-     descendant rules because [data-cvd] is set on a scope, not on the chart. */
+/* Colour-vision preview moved to components-data.css (C-34): owned by chart component; selectors are descendant rules as [data-cvd] is on scope. */
 
-  /* -- Interface profiles (capability-based disclosure) ---------------- */
+  /* -- Interface profiles (capability-based disclosure) */
   [data-profile="viewer"] .c-advanced {
     display: none;
   }
@@ -568,32 +540,8 @@
     display: revert;
   }
 
-  /* -- Motion pause (WCAG 2.2.2) --------------------------------------- */
-  /* 2.2.2 is Level A and `prefers-reduced-motion` does not discharge it: that
-     is an operating-system setting a reader may never have touched, and it
-     cannot be reached for one piece of content on one page. The criterion wants
-     a control on the page, so the system ships the mechanism and the author
-     ships the button that drives it.
-
-     One attribute, two values, no second switch: `paused` and `running` are the
-     reader's override and beat the media query; `auto` — the default, and any
-     value you do not set — leaves the media query in charge.
-
-     `running` has a second job (R25-07): it is also the consumer's opt-in to
-     the calm-by-default motion reset in base.css. That reset is outer-tree
-     and clamps a foreign shadow host's own `:host` durations; inside a
-     `data-motion="running"` scope the reset stops matching, so the consumer's
-     declared motion runs. `prefers-reduced-motion: reduce` still collapses
-     everything — its block is !important and outranks the opt-in.
-
-     A pause holds the frame rather than deleting the animation, so a spinner
-     mid-rotation stays mid-rotation and still means "working", and the page
-     does not reflow when the pause is released.
-
-     The selector descends through pseudo-elements on purpose: the infinite
-     motion lives there. The live dot, the skeleton's sweep and the loading
-     button's ring are all `::after`, so a mechanism that stops only the element
-     would stop nothing. */
+  /* -- Motion pause (WCAG 2.2.2) */
+  /* Level A requires a page control; prefers-reduced-motion is OS-level, not per-page. One attribute (paused/running/auto) beats media query. running also opts into calm-by-default reset (R25-07). Pause holds frame (no reflow). Selector descends into pseudo-elements where infinite motion lives. */
   [data-motion="paused"],
   [data-motion="paused"] *,
   [data-motion="paused"] *::before,
@@ -608,7 +556,7 @@
     animation-play-state: running;
   }
 
-  /* -- prefers-contrast: more ----------------------------------------- */
+  /* -- prefers-contrast: more */
   @media (prefers-contrast: more) {
     :root {
       --color-border: light-dark(oklch(78% 0.012 230), oklch(42% 0.016 230));
@@ -685,7 +633,7 @@
     }
   }
 
-  /* -- prefers-reduced-data ------------------------------------------- */
+  /* -- prefers-reduced-data */
   @media (prefers-reduced-data: reduce) {
     .u-raised,
     .c-card,
@@ -732,7 +680,7 @@
     }
   }
 
-  /* -- prefers-reduced-transparency ----------------------------------- */
+  /* -- prefers-reduced-transparency */
   @media (prefers-reduced-transparency: reduce) {
     .u-backdrop,
     .c-header,
@@ -745,10 +693,7 @@
     }
   }
 
-  /* -- State contract (T-31) -----------------------------------------
-     Every interactive component renders three async states and one
-     disabled state through these modifiers, so a new component inherits
-     the contract for free. */
+  /* -- State contract (T-31): three async states + disabled via modifiers for free inheritance. */
   .is-disabled,
   [aria-disabled="true"] {
     opacity: 0.5;
@@ -811,7 +756,7 @@
     cursor: not-allowed;
   }
 
-  /* -- Data grid (T-49): row selection + pagination ------------------ */
+  /* -- Data grid (T-49): row selection + pagination */
   .c-table tbody tr.is-selected {
     background: var(--color-selection);
   }
@@ -835,7 +780,7 @@
     overflow-wrap: anywhere;
   }
 
-  /* -- Undo / reset affordance (T-48) -------------------------------- */
+  /* -- Undo / reset affordance (T-48) */
   .u-reset {
     display: inline-flex;
     align-items: center;

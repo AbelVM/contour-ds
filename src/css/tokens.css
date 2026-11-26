@@ -1,17 +1,8 @@
-/* ============================================================================
-   CONTOUR — Design tokens
-   ----------------------------------------------------------------------------
-   Layer order: tokens → base → components → utilities
-   Theme model : `color-scheme` on :root, flipped by a <meta name="color-scheme">
-                 override. Colours use light-dark() so the system follows the OS
-                 by default and never depends on JavaScript to be readable.
-   ========================================================================= */
+/* CONTOUR — Design tokens */
 
 @layer tokens {
   :root {
-    /* ---------------------------------------------------------------------
-       1. PRIMITIVES — Basalt (cool ink neutrals)
-       --------------------------------------------------------------------- */
+/* 1. PRIMITIVES — Basalt (cool ink neutrals) */
     --basalt-50: oklch(99% 0.002 230);
     --basalt-100: oklch(95.5% 0.005 230);
     --basalt-200: oklch(90% 0.008 230);
@@ -25,10 +16,7 @@
     --basalt-950: oklch(17% 0.018 230);
     --basalt-1000: oklch(12% 0.016 230);
 
-    /* ---------------------------------------------------------------------
-       2. PRIMITIVES — Tidal (teal · primary · success)
-       Anchored on the reference brand teal #14b8a6 at the 500 step.
-     --------------------------------------------------------------------- */
+/* 2. PRIMITIVES — Tidal (teal · primary · success). Anchored on brand teal #14b8a6 at 500. */
     --tidal-100: oklch(96% 0.025 182.5);
     --tidal-200: oklch(92% 0.05 182.5);
     --tidal-300: oklch(85% 0.09 182.5);
@@ -39,9 +27,7 @@
     --tidal-800: oklch(41% 0.082 183);
     --tidal-900: oklch(31% 0.06 184);
 
-    /* ---------------------------------------------------------------------
-       3. PRIMITIVES — Lumen (azure · data · info)
-       --------------------------------------------------------------------- */
+/* 3. PRIMITIVES — Lumen (azure · data · info) */
     --lumen-100: oklch(96% 0.02 236);
     --lumen-200: oklch(91% 0.045 236);
     --lumen-300: oklch(85% 0.08 236);
@@ -51,10 +37,7 @@
     --lumen-700: oklch(52% 0.105 240);
     --lumen-800: oklch(42% 0.08 242);
 
-    /* ---------------------------------------------------------------------
-       4. PRIMITIVES — Plasma (magenta · accent · live data)
-       Anchored on the reference brand magenta #f20084 at the 500 step.
-     --------------------------------------------------------------------- */
+/* 4. PRIMITIVES — Plasma (magenta · accent · live data). Anchored on brand magenta #f20084 at 500. */
     --plasma-100: oklch(96% 0.024 358.92);
     --plasma-200: oklch(92% 0.06 358.92);
     --plasma-300: oklch(85% 0.12 358.92);
@@ -64,9 +47,7 @@
     --plasma-700: oklch(42% 0.185 358.92);
     --plasma-800: oklch(32% 0.13 358.92);
 
-    /* ---------------------------------------------------------------------
-       5. PRIMITIVES — Sol (amber · caution · mid isoline bands)
-       --------------------------------------------------------------------- */
+/* 5. PRIMITIVES — Sol (amber · caution · mid isoline bands) */
     --sol-100: oklch(97% 0.025 85);
     --sol-200: oklch(94% 0.055 85);
     --sol-300: oklch(88% 0.105 80);
@@ -76,9 +57,7 @@
     --sol-700: oklch(54% 0.11 65);
     --sol-800: oklch(42% 0.085 60);
 
-    /* ---------------------------------------------------------------------
-       6. PRIMITIVES — Clay (red-orange · alarm · destructive)
-       --------------------------------------------------------------------- */
+/* 6. PRIMITIVES — Clay (red-orange · alarm · destructive) */
     --clay-100: oklch(96% 0.02 32);
     --clay-200: oklch(92% 0.045 31);
     --clay-300: oklch(86% 0.08 30);
@@ -88,21 +67,14 @@
     --clay-700: oklch(47% 0.15 26);
     --clay-800: oklch(36% 0.1 28);
 
-    /* ---------------------------------------------------------------------
-       6b. COLOR ALIASES — brand primitives exposed as color tokens
-       Tailwind v4 bridge and Style Dictionary consumers reference brand
-       colors as --color-*; these aliases make them first-class color tokens
-       and export them under color.* in the DTCG document.
-       --------------------------------------------------------------------- */
+/* 6b. COLOR ALIASES — brand primitives as color tokens for Tailwind v4 bridge and Style Dictionary */
     --color-tidal-500: var(--tidal-500);
     --color-plasma-500: var(--plasma-500);
     --color-lumen-500: var(--lumen-500);
     --color-sol-500: var(--sol-500);
     --color-clay-500: var(--clay-500);
 
-    /* ---------------------------------------------------------------------
-       7. TYPOGRAPHY
-       --------------------------------------------------------------------- */
+/* 7. TYPOGRAPHY */
     --font-display: "Contour Plex Sans Condensed", "Contour Plex Sans", "Contour Plex Sans Fallback", ui-sans-serif,
       system-ui, sans-serif;
     --font-sans: "Contour Plex Sans", "Contour Plex Sans Fallback", ui-sans-serif, system-ui, -apple-system,
@@ -110,8 +82,7 @@
     --font-mono: "Contour Plex Mono", ui-monospace, "SFMono-Regular", "Cascadia Mono",
       Menlo, monospace;
 
-    /* Display scale is fluid; the UI scale below it is fixed (product UIs need
-       spatial predictability). */
+/* Display scale is fluid; UI scale below is fixed (product UIs need spatial predictability). */
     --type-display-1: clamp(2.75rem, 1.1rem + 6.4vw, 6rem);
     --type-display-2: clamp(2.25rem, 1.4rem + 3.4vw, 4rem);
     --type-h1: clamp(1.75rem, 1.45rem + 1.4vw, 2.5rem);
@@ -145,12 +116,7 @@
     --measure-prose: 68ch;
     --measure-tight: 46ch;
 
-    /* ---------------------------------------------------------------------
-       8. SPACE — 4px base, semantic aliases for the rhythm layer
-       Hand-picked steps, not a single ratio: the bottom half (0.25–1.25)
-       serves component internals; the top half (1.75–5) is a ~1.4 ratio
-       for page-level rhythm. A single ratio would not serve both.
-       --------------------------------------------------------------------- */
+/* 8. SPACE — 4px base, semantic aliases for rhythm layer. Hand-picked steps: bottom half (0.25–1.25) for component internals, top half (1.75–5) ~1.4 ratio for page rhythm. */
     --space-3xs: 0.25rem;
     --space-2xs: 0.5rem;
     --space-xs: 0.75rem;
@@ -167,11 +133,7 @@
     --space-section: clamp(4rem, 2.5rem + 6vw, 7.5rem); /* page sections */
     --gutter: clamp(1.25rem, 0.6rem + 2.4vw, 2.5rem);
 
-    /* ---------------------------------------------------------------------
-       9. RADIUS — generously round, but not uniformly soft
-       Driven by --radius-scale so a whole product can be tightened or
-       softened from one value.
-     --------------------------------------------------------------------- */
+/* 9. RADIUS — generously round, driven by --radius-scale so product can tighten/soften from one value. */
     --radius-scale: 1;
     --radius-xs: calc(6px * var(--radius-scale));
     --radius-sm: calc(10px * var(--radius-scale));
@@ -188,15 +150,7 @@
     --ring-3: 3rem;
     --radius-pill: 999px;
 
-    /* ---------------------------------------------------------------------
-       10. ELEVATION
-
-       A shadow is black on a light surface and black on a dark one, but it
-       has to be much stronger on the dark one: a shadow of the same
-       strength simply disappears into the surface it falls on. The dark
-       values are near-black and opaque, so the elevation reads in both
-       themes.
-       --------------------------------------------------------------------- */
+/* 10. ELEVATION — shadow is black on light and dark surfaces, but must be stronger on dark: same strength disappears. Dark values near-black/opaque so elevation reads in both themes. */
     --shadow-xs: 0 1px 2px light-dark(oklch(10% 0.02 230 / 0.24), oklch(0% 0 0 / 0.45));
     --shadow-sm: 0 2px 6px light-dark(oklch(10% 0.02 230 / 0.26), oklch(0% 0 0 / 0.5));
     --shadow-md: 0 8px 24px light-dark(oklch(10% 0.02 230 / 0.3), oklch(0% 0 0 / 0.55));
@@ -206,9 +160,7 @@
     --shadow-color-primary: oklch(20% 0.04 var(--brand-hue) / 0.22);
     --shadow-color-accent: oklch(20% 0.06 356 / 0.24);
     --shadow-color-range: oklch(20% 0.04 var(--brand-hue) / 0.3);
-    /* ---------------------------------------------------------------------
-       11. MOTION
-       --------------------------------------------------------------------- */
+/* 11. MOTION */
     --dur-fast: 180ms;
     --dur-base: 260ms;
     --dur-slow: 420ms;
@@ -229,9 +181,7 @@
     --ease-exit: cubic-bezier(0.4, 0, 1, 1);
     --ease-linear: linear;
 
-    /* ---------------------------------------------------------------------
-       12. LAYOUT & STACKING
-       --------------------------------------------------------------------- */
+/* 12. LAYOUT & STACKING */
     --container-sm: 40rem;
     --container-md: 54rem;
     --container-xl: 84rem;
@@ -261,16 +211,9 @@
     --hairline: var(--border-width) solid var(--color-border);
   }
 
-  /* =======================================================================
-     14. SEMANTIC TOKENS
-     Every theme-sensitive value resolves through light-dark(), so the palette
-     follows the OS by default and follows the manual override when set.
-     ======================================================================= */
+/* 14. SEMANTIC TOKENS — theme-sensitive values via light-dark() so palette follows OS default and manual override. */
   :root {
-    /* -- Brand knob ----------------------------------------------------
-       One hue drives the whole brand layer. Change it and every primary
-       surface, ring and tint follows. The documented ramps above stay
-       fixed, so the palette reference never drifts. */
+/* Brand knob: one hue drives whole brand layer. Change it and every primary surface, ring, tint follows. Documented ramps stay fixed. */
     --brand-hue: 182.5;
     --brand-200: oklch(92% 0.05 var(--brand-hue));
     --brand-300: oklch(85% 0.09 var(--brand-hue));
@@ -299,20 +242,10 @@
     --color-border-subtle: light-dark(oklch(88% 0.008 230), oklch(27% 0.018 230));
     --color-border: light-dark(oklch(85% 0.01 230), oklch(33% 0.02 230));
     --color-border-strong: light-dark(oklch(72% 0.014 230), oklch(46% 0.022 230));
-    /* Control edge: the border of an input, select, textarea or
-       secondary/outline button. Must clear 3:1 against every
-       surface it can sit on (WCAG 1.4.11).
-       The binding surface is --color-surface-3 in both themes: at the previous
-       62%/56% the edge measured 3.01:1 light and 2.84:1 dark there, so the dark
-       step failed the contract this comment states. 61%/58% measures 3.14 and
-       3.09 — the smallest change that clears 3:1 with margin, chosen by
-       sweeping the same canvas estimator the gate certifies with. */
+/* Control edge: border of input/select/textarea/secondary button. Must clear 3:1 against all surfaces (WCAG 1.4.11). Binding surface is --color-surface-3; 61%/58% measures 3.14/3.09 — smallest change clearing 3:1 with margin. */
     --color-control-edge: light-dark(oklch(61% 0.016 230), oklch(58% 0.022 230));
 
-    /* -- Density ------------------------------------------------------
-       A single multiplier that compresses row padding and gaps, so the
-       same table can serve a 34-inch analyst monitor and an embedded
-       widget. 1 = comfortable, 0.72 = compact. */
+/* Density: single multiplier compressing row padding/gaps for 34" monitor to embedded widget. 1 = comfortable, 0.72 = compact. */
     --density: 1;
     --density-compact: 0.72;
    --density-roomy: 1.28;
@@ -326,8 +259,7 @@
     --color-primary-active: light-dark(var(--brand-800), var(--brand-500));
     --color-primary-text: light-dark(var(--brand-700), var(--brand-300));
     --color-on-primary: light-dark(oklch(99% 0.01 var(--brand-hue)), var(--basalt-1000));
-    /* Filled surfaces need one extra step of depth so white text clears
-       4.5:1 on a light background. */
+/* Filled surfaces need extra depth so white text clears 4.5:1 on light background. */
     --color-primary-solid: light-dark(var(--brand-700), var(--brand-400));
     --color-on-primary-solid: light-dark(
       oklch(99% 0.01 var(--brand-hue)),
@@ -411,21 +343,9 @@
     --color-heat-5: light-dark(var(--sol-500), var(--sol-500));
     --color-heat-6: light-dark(var(--plasma-500), var(--plasma-500));
 
-    /* ==================================================================
-       CHART TOKEN LAYER
-       ------------------------------------------------------------------
-       A chart token maps a value to a *data role*; a semantic token maps a
-       value to *product meaning*. The two must stay separate: the same
-       magenta is a live-data accent in the UI and "series 4" in a chart.
-       ================================================================== */
+/* CHART TOKEN LAYER — chart token maps value to data role; semantic token maps value to product meaning. Two must stay separate: same magenta is live-data accent in UI and "series 4" in chart. */
 
-    /* Categorical — eight series, ordered so neighbouring hues stay apart.
-       Cap at eight: past that, adjacent colours stop being reliably
-       distinguishable and the tail should fold into "other".
-       Closest pairs by luminance (C-20, measured): light 2↔8 (ΔL .0053),
-       dark 1↔5 (ΔL .0001, ratio 1.00). Series 1 stays the default (brand
-       hue) by design; separation is reported, not gated, and the dash
-       pattern discharges WCAG 1.4.1. No reordering performed. */
+/* Categorical — eight series, ordered so neighbouring hues stay apart. Cap at eight: past that, adjacent colours stop being reliably distinguishable. Closest pairs by luminance (C-20): light 2↔8 (ΔL .0053), dark 1↔5 (ΔL .0001, ratio 1.00). Series 1 is default (brand hue); separation reported, not gated; dash pattern discharges WCAG 1.4.1. */
     --chart-1: light-dark(oklch(55% 0.12 182), oklch(72% 0.13 182));
     --chart-2: light-dark(oklch(52% 0.14 243), oklch(70% 0.14 243));
     --chart-3: light-dark(oklch(50% 0.19 300), oklch(70% 0.18 300));
@@ -444,11 +364,7 @@
     --chart-seq-6: light-dark(oklch(45% 0.11 182), oklch(80% 0.11 182));
     --chart-seq-7: light-dark(oklch(35% 0.08 182), oklch(90% 0.07 182));
 
-    /* Cyclic — equal lightness, hue carries the encoding, wraps seamlessly.
-       For bearing/aspect/phase/time-of-day data where 0 and 360 are the same
-       value: index mod N, so the last stop meets the first. The seam is a
-       neutral (low chroma) so the wrap reads as continuous rather than as a
-       hard edge. */
+/* Cyclic — equal lightness, hue carries encoding, wraps seamlessly. For bearing/aspect/phase/time-of-day where 0 and 360 are same value. Seam is neutral (low chroma) so wrap reads continuous. */
     --chart-cyc-1: light-dark(oklch(62% 0.02 182), oklch(72% 0.02 182));
     --chart-cyc-2: light-dark(oklch(62% 0.12 227), oklch(72% 0.12 227));
     --chart-cyc-3: light-dark(oklch(62% 0.12 272), oklch(72% 0.12 272));
@@ -458,7 +374,7 @@
     --chart-cyc-7: light-dark(oklch(62% 0.12 92), oklch(72% 0.12 92));
     --chart-cyc-8: light-dark(oklch(62% 0.02 137), oklch(72% 0.02 137));
 
-    /* Diverging — reserved for a real midpoint (above/below target). */
+    /* Diverging — reserved for real midpoint (above/below target). */
     --chart-div-neg: light-dark(var(--clay-500), var(--clay-400));
     --chart-div-mid: light-dark(oklch(92% 0.01 230), var(--basalt-800));
     --chart-div-pos: light-dark(var(--tidal-600), var(--tidal-400));

@@ -11,10 +11,7 @@ class ContourMenu extends ContourBase {
       loadRemote(this, "items");
       if (renderStates(this, "menu")) return;
       const items = remoteData(this, "items");
-      // Slot composition wins over the JSON attribute.
-      // Authored menu items (li[role="menuitem"] or li.c-menu__item in light DOM)
-      // are used as-is; the JSON `items` attribute only fills in when the host
-      // has no authored menu content.
+      // Slot composition wins over JSON attribute: authored items used as-is; JSON fills gaps only.
       const authoredItems = Array.from(this.querySelectorAll("li[role='menuitem'], li.c-menu__item, [role='menuitem']"));
       const authoredUl = this.querySelector("ul.c-menu");
       if (authoredItems.length) {
@@ -29,14 +26,14 @@ class ContourMenu extends ContourBase {
           }
           this.appendChild(ul);
         } else {
-          // Ensure classes/roles on authored items inside the existing wrapper.
+          // Ensure classes/roles on authored items inside existing wrapper.
           for (const item of authoredItems) {
             if (!item.classList.contains("c-menu__item")) item.classList.add("c-menu__item");
             if (!item.getAttribute("role")) item.setAttribute("role", "menuitem");
             if (!item.hasAttribute("tabindex")) item.setAttribute("tabindex", "-1");
           }
         }
-        // Set the first enabled item to tabindex 0 for roving focus.
+        // Set first enabled item to tabindex 0 for roving focus.
         const first = authoredItems.find((it) => it.getAttribute("aria-disabled") !== "true");
         if (first) first.setAttribute("tabindex", "0");
         this.classList.remove("c-menu");
@@ -44,7 +41,7 @@ class ContourMenu extends ContourBase {
         return;
       }
       if (authoredUl) {
-        // Authored ul.c-menu exists but no menu items yet: keep it, don't generate.
+        // Authored ul.c-menu exists but no items yet: keep it, don't generate.
         return;
       }
       if (items) {
@@ -118,8 +115,7 @@ class ContourMenu extends ContourBase {
                  sc.textContent = item.shortcut;
                  li.appendChild(sc);
                }
-               // Build the nested submenu the haspopup promised: without it the
-               // item advertises a menu that opens onto nothing.
+               // Build nested submenu for haspopup: without it the item advertises a menu that opens onto nothing.
                if (item.items && Array.isArray(item.items)) {
                  const sub = document.createElement("ul");
                  sub.className = "c-menu";
@@ -163,14 +159,9 @@ class ContourTabs extends ContourBase {
       wireStates(this);
       loadRemote(this, "tabs");
       if (renderStates(this, "tabs")) return;
-      // `items` is the attribute the guide's counterpart markup uses (it is the
-      // same name the CSS block reads); `tabs` is the legacy spelling. Accept
-      // both — a consumer writing the documented markup must not get "No data".
+      // `items` is the attribute the guide's counterpart markup uses (same name CSS block reads); `tabs` is legacy. Accept both so documented markup works.
       const tabs = remoteData(this, "tabs") || remoteData(this, "items") || this.getAttribute("tabs") || this.getAttribute("items");
-      // Slot composition wins over the JSON attribute, same as ContourMenu:
-      // authored tab buttons ([role='tab']) and panels (.c-tabs__panel) in light
-      // DOM are used as-is; the JSON `tabs` attribute only fills in when the host
-      // has no authored tab content.
+      // Slot composition wins over JSON attribute (same as ContourMenu): authored tabs/panels used as-is; JSON fills gaps only.
       const authoredTabs = Array.from(this.querySelectorAll("[role='tab']"));
       const authoredList = this.querySelector(".c-tabs__list");
       const authoredPanels = Array.from(this.querySelectorAll(".c-tabs__panel"));
@@ -199,10 +190,7 @@ class ContourTabs extends ContourBase {
           if (!tab.getAttribute("role")) tab.setAttribute("role", "tab");
           let panelId = tab.getAttribute("aria-controls");
           if (!panelId) {
-            // R24-08: only generate a panel if there's authored content to
-            // pair with. An empty generated panel is worse than no panel —
-            // it creates a tabpanel with no content that a screen reader
-            // announces as "blank".
+            // Only generate a panel if there's authored content to pair with. Empty generated panel is worse — screen reader announces "blank".
             const authoredPanel = authoredPanels[i];
             if (authoredPanel) {
               panelId = authoredPanel.id || contourId("c-tabs-panel");
@@ -249,11 +237,7 @@ class ContourTabs extends ContourBase {
              parsed.forEach((t, i) => {
                const label = typeof t === "string" ? t : (t.label || t.title || "");
                const panelId = contourId("c-tabs-panel");
-               // A tab is not a <button> when it is closable: HTML forbids
-               // interactive content inside a button, so the close control would
-               // be invalid markup and unreachable as its own target. The tab is
-               // a focusable element with role=tab, and the close is a sibling
-               // control inside it.
+               // A tab is not a <button> when closable: HTML forbids interactive content inside a button, so close control would be invalid markup and unreachable.
                const btn = document.createElement(this.hasAttribute("closable") ? "div" : "button");
                btn.className = "c-tabs__tab";
                if (btn.tagName === "BUTTON") btn.type = "button";
@@ -307,15 +291,7 @@ class ContourTabs extends ContourBase {
      }
     enhance() {
       wireTabs(this);
-      // Tabs autoplay (BY-29). Mirrors the streaming chart's interval contract
-      // (data.mjs): `autoplay` (seconds) advances the selection, `pause` stops
-      // it, the timer is owned once and disposed with the host, and the whole
-      // thing is gated on reduced motion. The advance is a click on the next
-      // tab, so wireTabs' own listener performs the activation and emits the
-      // manifest's contour:tab-change — this component never re-emits what its
-      // wiring already announced. Hover and focus also stop the loop (WCAG
-      // 2.2.2: auto-updating content needs a mechanism to pause, stop or hide;
-      // the pause attribute is the explicit one, hover/focus the implicit two).
+      // Tabs autoplay mirrors streaming chart's interval contract (data.mjs): autoplay advances, pause stops, timer owned once, gated on reduced motion. Advance is a click on next tab, so wireTabs' listener handles activation and emits contour:tab-change. Hover/focus also stop loop (WCAG 2.2.2).
       const sync = () => {
         const seconds = parseFloat(this.getAttribute("autoplay") || "");
         const paused = this.hasAttribute("pause") || this._tabsHover || this._tabsFocus;
@@ -335,8 +311,7 @@ class ContourTabs extends ContourBase {
           if (next) next.click();
         }, Math.max(1000, seconds * 1000));
       };
-      // Re-run on every render so autoplay/pause attribute changes are picked
-      // up; the listeners and the disposer are installed exactly once.
+      // Re-run on every render so autoplay/pause attribute changes are picked up; listeners and disposer installed once.
       sync();
       if (this._wiredTabsAutoplay) return;
       this._wiredTabsAutoplay = true;
@@ -410,18 +385,10 @@ class ContourHeader extends ContourBase {
         actions.className = "c-header__actions";
         inner.appendChild(actions);
       }
-      // Mobile toggle (BY-29). Below 60rem the sheet hides .c-header__nav with
-      // no way to open it; the toggle is the way. It is created only when a nav
-      // exists, controls that nav by id, and starts closed so the first paint
-      // matches the closed CSS state. It rides inside .c-header__actions so the
-      // group's margin-inline-start:auto keeps it at the far right under 60rem.
-      // `i-grid` stands in for a hamburger: the sprite ships no i-menu symbol
-      // (index.html is the guide's own, and a dead <use> would be a defect), so
-      // the closest existing menu-like glyph is used with the real label.
+      // Mobile toggle: below 60rem the sheet hides .c-header__nav; toggle is the way. Created only when nav exists, controls it by id, starts closed to match CSS. `i-grid` stands in for hamburger (no i-menu in sprite).
       const navEl = inner.querySelector(".c-header__nav");
       if (navEl) {
-        // A page may carry two headers; a fixed id makes both toggles point at the
-        // first nav in document order. Each generated nav gets its own id.
+        // A page may carry two headers; fixed id makes both toggles point at first nav in document order. Each generated nav gets its own id.
         if (!navEl.id) navEl.id = contourId("header-nav");
         const actions = inner.querySelector(".c-header__actions");
         if (actions && !actions.querySelector(".c-header__toggle")) {
@@ -440,8 +407,7 @@ class ContourHeader extends ContourBase {
     enhance() {
       if (this._wiredHeader) return;
       this._wiredHeader = true;
-      // Scroll state (BY-29): past a small threshold the header gains
-      // c-header--scrolled so the sheet can raise it above the page.
+      // Scroll state: past threshold header gains c-header--scrolled so sheet can raise it.
       const update = () => {
         const y = window.scrollY || document.documentElement.scrollTop || 0;
         this.classList.toggle("c-header--scrolled", y > 8);
@@ -449,8 +415,7 @@ class ContourHeader extends ContourBase {
       update();
       window.addEventListener("scroll", update, { passive: true });
       onDispose(this, () => window.removeEventListener("scroll", update));
-      // Toggle: the button shows/hides the nav under 60rem and keeps
-      // aria-expanded in step. Close on Escape while open.
+      // Toggle: button shows/hides nav under 60rem and keeps aria-expanded in step. Close on Escape while open.
       this.addEventListener("click", (e) => {
         const toggle = e.target && e.target.closest ? e.target.closest(".c-header__toggle") : null;
         if (!toggle || !this.contains(toggle)) return;
@@ -565,8 +530,7 @@ class ContourTree extends ContourBase {
         li.setAttribute("aria-expanded", String(f.expanded));
         const row = document.createElement("div");
         row.className = "c-tree__row" + (node.active ? " c-tree__row--active" : "") + (node.dir ? " c-tree__row--dir" : "");
-        // R24-73: density-aware indent matching the plain tree's indent token,
-        // not a hardcoded rem that ignores scoped density.
+        // Density-aware indent matching plain tree's indent token, not hardcoded rem ignoring scoped density.
         row.style.paddingInlineStart = `calc(${depth - 1} * 1rem * var(--density, 1))`;
         const toggle = document.createElement("button");
         toggle.className = "c-tree__toggle";
@@ -588,8 +552,7 @@ class ContourTree extends ContourBase {
           cb.type = "checkbox";
           cb.className = "c-tree__select";
           cb.setAttribute("aria-label", "Select " + (node.label || node));
-          // R24-73: key selection by path, not label, so duplicate labels
-          // (e.g. two "Dups") do not collide.
+          // Key selection by path, not label, so duplicate labels (e.g. two "Dups") don't collide.
           if (this._selectedTree && this._selectedTree.has(f.path)) cb.checked = true;
           leaf.insertBefore(cb, leaf.firstChild);
         }
@@ -639,9 +602,7 @@ class ContourTree extends ContourBase {
     }
 render() {
        this.classList.add("c-tree");
-       // Slot composition wins over the JSON attribute, same as ContourMenu:
-       // an authored tree is preserved across re-renders instead of being
-       // rebuilt from `items` and losing whatever the reader put in it.
+       // Slot composition wins over JSON attribute (same as ContourMenu): authored tree preserved across re-renders instead of rebuilt from items.
         const authored = Array.from(this.children).filter((n) => !n.classList || !n.classList.contains("c-tree"));
         wireStates(this);
         loadRemote(this, "items");
@@ -740,11 +701,7 @@ toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ch
       }
     }
     enhance() {
-      // Toggle handling for virtual trees only. Non-virtual trees are handled
-      // by wireTree in behaviours.mjs, which manages children show/hide and
-      // persistence. Having both handlers fire on the same click caused them
-      // to cancel each other out: ContourTree set aria-expanded to !expanded,
-      // then wireTree read that new value and set it back.
+      // Toggle handling for virtual trees only. Non-virtual handled by wireTree in behaviours.mjs. Both firing on same click canceled each other: ContourTree set aria-expanded to !expanded, then wireTree read new value and set it back.
       if (!this._wiredTreeToggle) {
         this._wiredTreeToggle = true;
         this.addEventListener("click", (e) => {
@@ -836,9 +793,7 @@ toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ch
         this.addEventListener("dragend", stop);
         this.addEventListener("drop", stop);
       }
-      // Interaction lives in behaviours.mjs, which the shadow wrappers call too.
-      // One implementation, so the two layers cannot drift apart again: the shadow
-      // copy queried its root for slotted nodes, found none, and wired nothing.
+      // Interaction lives in behaviours.mjs (shared with shadow wrappers). One implementation prevents drift: shadow copy queried root for slotted nodes, found none, wired nothing.
       wireTree(this);
     }
   }
@@ -881,13 +836,13 @@ class ContourCodeTabs extends ContourBase {
              panel.id = panelId;
              panel.setAttribute("role", "tabpanel");
              if (typeof t === "object" && t !== null && t.content !== undefined) {
-               // R24-42: use <pre><code> for code panels.
+               // Use <pre><code> for code panels.
                const pre = document.createElement("pre");
                const code = document.createElement("code");
                code.textContent = String(t.content);
                pre.appendChild(code);
                panel.appendChild(pre);
-               // R24-42: copy button.
+               // Copy button.
                const copyBtn = document.createElement("button");
                copyBtn.className = "c-btn c-btn--ghost c-btn--sm c-code-tabs__copy";
                copyBtn.type = "button";
@@ -1014,8 +969,7 @@ class ContourPagination extends ContourBase {
     static get properties() { return { pages: { attribute: "pages" }, current: { attribute: "current" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-pagination");
-      // A pagination control is a navigation landmark: the APG names it, and a
-      // screen reader's landmark list is where a reader looks for "page N of M".
+      // Pagination is a navigation landmark: APG names it; screen reader's landmark list is where readers look for "page N of M".
       if (!this.hasAttribute("role")) this.setAttribute("role", "navigation");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Pagination");
       wireStates(this);
@@ -1031,8 +985,7 @@ class ContourPagination extends ContourBase {
         try { const v = new URLSearchParams(window.location.search).get("c-pagination"); if (v !== null) currentAttr = v; } catch (e) {}
       }
       const current = parseInt(currentAttr, "10") || 1;
-      // R24-39: publish the current page as a `page` attribute so the state is
-      // readable without a click (the activate handler sets it on navigation).
+      // Publish current page as `page` attribute so state is readable without a click (activate handler sets it on navigation).
       this.setAttribute("page", String(current));
       if (pages) {
         let count = parseInt(pages, 10);
@@ -1046,12 +999,10 @@ class ContourPagination extends ContourBase {
         prev.setAttribute("data-action", "prev");
         prev.textContent = "‹";
         prev.setAttribute("aria-label", labelText(this, "prev", "Previous page"));
-        // R24-39: disable prev at page 1.
+        // Disable prev at page 1.
         if (current <= 1) prev.setAttribute("disabled", "");
         this.appendChild(prev);
-        // R24-39: ellipsis windowing. Show first, last, current±1, with
-        // ellipsis for gaps. This keeps the button count bounded for large
-        // page counts (60 pages → ~7 buttons instead of 62).
+        // Ellipsis windowing: show first, last, current±1, with ellipsis for gaps. Keeps button count bounded for large page counts (60 pages → ~7 buttons).
         const window = new Set([1, count, current]);
         if (current > 1) window.add(current - 1);
         if (current < count) window.add(current + 1);
@@ -1082,7 +1033,7 @@ class ContourPagination extends ContourBase {
         next.setAttribute("data-action", "next");
         next.textContent = "›";
         next.setAttribute("aria-label", labelText(this, "next", "Next page"));
-        // R24-39: disable next on last page.
+        // Disable next on last page.
         if (current >= count) next.setAttribute("disabled", "");
         this.appendChild(next);
       } else {
@@ -1099,8 +1050,7 @@ class ContourPagerFull extends ContourBase {
     static get properties() { return { prev: { attribute: "prev" }, next: { attribute: "next" } }; }
     render() {
       this.classList.add("c-pager");
-      // A pager is a navigation landmark, like the pagination control: a
-      // screen reader's landmark list is where a reader looks for prev/next.
+      // Pager is a navigation landmark like pagination: screen reader's landmark list is where readers look for prev/next.
       if (!this.hasAttribute("role")) this.setAttribute("role", "navigation");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Pagination");
       // Drop previously generated links so a re-render cannot stack a second set.
@@ -1600,6 +1550,10 @@ class ContourFilterBar extends ContourBase {
       if (empty) {
         const e = this.ensure(".c-command__empty", () => { const el = document.createElement("div"); el.className = "c-command__empty"; return el; });
         e.textContent = empty;
+        // NAV-23: the empty message is shown only when a query yields nothing —
+        // hidden at render when the list already has items, toggled by the input
+        // handler as the filter narrows.
+        e.hidden = this.querySelectorAll(".c-command__item").length > 0;
       } else {
         const e = this.querySelector(".c-command__empty");
         if (e) e.remove();
@@ -1725,6 +1679,7 @@ class ContourFilterBar extends ContourBase {
              const item = its[cursor];
              const idx = items().indexOf(item);
              this.dispatchEvent(new CustomEvent("contour:select", { detail: { index: idx, label: item.textContent.trim() }, bubbles: true, composed: true }));
+             this.hide();
            }
           } else if (e.key === "Escape") {
            this.hide();
@@ -1735,6 +1690,7 @@ class ContourFilterBar extends ContourBase {
         if (item && this.contains(item)) {
           const idx = items().indexOf(item);
           this.dispatchEvent(new CustomEvent("contour:select", { detail: { index: idx, label: item.textContent.trim() }, bubbles: true, composed: true }));
+          this.hide();
         }
       });
       // Filter (BY-29): typing narrows the option set. The region was created
@@ -1757,8 +1713,14 @@ class ContourFilterBar extends ContourBase {
           const hasVisible = Array.from(g.querySelectorAll(".c-command__item")).some((it) => !it.hidden);
           g.hidden = !hasVisible;
         });
-        cursor = -1;
+        // NAV-23: highlight the first *visible* result (not index 0, which may
+        // be a hidden non-match) so the reader can act on it immediately, and
+        // reveal the empty message only when nothing matched.
+        const firstVisible = all.findIndex((it) => !it.hidden);
+        cursor = firstVisible >= 0 ? firstVisible : -1;
         mark();
+        const emptyEl = this.querySelector(".c-command__empty");
+        if (emptyEl) emptyEl.hidden = visible !== 0;
         const status = this.querySelector(".c-command__status");
         if (status) status.textContent = q ? `${visible} of ${all.length}` : "";
       });

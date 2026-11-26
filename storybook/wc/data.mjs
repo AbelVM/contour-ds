@@ -130,7 +130,6 @@ class ContourKpi extends ContourBase {
           if (u) u.remove();
         }
       }
-      // threshold badge
       const threshold = this.getAttribute("threshold") || this.getAttribute("thresholds");
       if (threshold) {
         const f = this.ensure(".c-kpi__foot", () => { const el = document.createElement("div"); el.className = "c-kpi__foot"; return el; });
@@ -145,15 +144,7 @@ class ContourKpi extends ContourBase {
       // remove orphaned foot container when no children remain
       const foot = this.querySelector(".c-kpi__foot");
       if (foot && !foot.querySelector(".c-delta, .c-kpi__note, .c-kpi__threshold-badge")) foot.remove();
-      // Sparkline. A boolean flag is presence, but `sparkline="0"` and
-      // `sparkline="false"` are non-empty strings — a consumer who writes the
-      // value out from a template means "off", so honour it (F-FC11).
-      //
-      // The attribute carries the series (`sparkline="[1,4,2,8]"`), not just a
-      // flag: the canvas used to be created and never drawn to, so the
-      // attribute was a stub that shipped an empty box (DW-6). The series is
-      // drawn with the same geometry `contour-sparkline` uses, scaled into the
-      // canvas' own box.
+      // Sparkline: honour `sparkline="0"/"false"` as off; draw series via contour-sparkline geometry (F-FC11).
       const spark = this.getAttribute("sparkline");
       const sparkOn = spark !== null && spark !== "" && spark !== "0" && spark.toLowerCase() !== "false";
       const oldCanvas = this.querySelector(".c-kpi__sparkline-canvas");
@@ -190,15 +181,7 @@ class ContourKpi extends ContourBase {
             const pad = 2;
             const x = (i) => (i / (nums.length - 1)) * (w - pad * 2) + pad;
             const y = (v) => h - pad - ((v - lo) / range) * (h - pad * 2);
-            // R25-01: --chart-1 is a registered <color> (tokens.css), so its
-            // computed value is a resolved colour canvas can parse. On an
-            // engine without @property the computed value is still the raw
-            // `light-dark(…)` TEXT, which canvas silently ignores — assigning
-            // it kept the default #000 stroke in BOTH themes (the || "#666"
-            // fallback never fired because the text is non-empty). Resolve
-            // such text through a probe element's computed `color:` — the
-            // __tok pattern from tools/audit/contrast-and-aria.mjs — which
-            // resolves light-dark()/var() against the host's own scheme.
+            // Resolve --chart-1 through a probe element so light-dark()/var() resolve against host scheme (R25-01).
             let stroke = getComputedStyle(this).getPropertyValue("--chart-1").trim();
             if (!stroke || /^(var|light-dark)\(/.test(stroke)) {
               const probe = document.createElement("span");

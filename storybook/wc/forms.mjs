@@ -28,8 +28,7 @@ class ContourCombobox extends ContourBase {
     static get properties() { return { options: { attribute: "options" }, placeholder: { attribute: "placeholder" }, label: { attribute: "label" }, value: { attribute: "value" }, multiple: { attribute: "multiple", type: Boolean }, virtual: { attribute: "virtual", type: Boolean }, src: { attribute: "src" }, disabled: { attribute: "disabled", type: Boolean }, required: { attribute: "required", type: Boolean }, name: { attribute: "name" } }; }
     render() {
       this.classList.add("c-combobox");
-      // The authored default, captured before any commit reflects into the
-      // attribute: form reset restores THIS, not the last committed value.
+// Authored default captured before any commit; form reset restores this, not the last committed value.
       if (this._comboboxDefault === undefined) this._comboboxDefault = this.getAttribute("value");
       wireStates(this);
       loadRemote(this, "options");
@@ -45,8 +44,7 @@ class ContourCombobox extends ContourBase {
           input.type = "text";
           input.placeholder = this.getAttribute("placeholder") || "Search…";
           input.setAttribute("aria-label", this.getAttribute("label") || "Search");
-          // Reflect the native constraint state so the platform validates the
-          // field and FormData sees the name.
+// Reflect native constraint state so the platform validates and FormData sees the name.
           if (this.hasAttribute("disabled")) { input.setAttribute("disabled", ""); this.classList.add("is-disabled"); }
           else { input.removeAttribute("disabled"); this.classList.remove("is-disabled"); }
           if (this.hasAttribute("required")) { input.setAttribute("required", ""); input.setAttribute("aria-required", "true"); }
@@ -54,8 +52,7 @@ class ContourCombobox extends ContourBase {
           if (this.hasAttribute("name")) input.setAttribute("name", this.getAttribute("name"));
           const val = this.getAttribute("value");
           if (val !== null) {
-            // The attribute holds the submitted value; the field shows the
-            // matching option's label so the two can differ (value "us" -> "United States").
+// The attribute holds the submitted value; the field shows the option's label, so they can differ.
             const match = parsed.find((o) => String(typeof o === "string" ? o : o.value) === String(val));
             input.value = match ? String(typeof match === "string" ? match : match.label) : val;
           }
@@ -78,7 +75,7 @@ class ContourCombobox extends ContourBase {
       } else if (!authored.length && !options) {
         renderEmpty(this, "combobox");
       }
-      // Clear button (F-11).
+
       if (this.getAttribute("value")) {
         this.ensure(".c-combobox__clear", () => {
           const btn = document.createElement("button");
@@ -165,8 +162,7 @@ class ContourCombobox extends ContourBase {
     }
      _syncFormValue() {
        if (!this._internals) return;
-       // The committed value lives on the host attribute, not in the text field
-       // (which shows the option label), so the form submits the value.
+// The committed value lives on the host attribute (the field shows the label), so the form submits the value.
        const raw = this.getAttribute("value");
        const value = raw != null && raw !== "" ? raw : null;
        this._internals.setFormValue(value);
@@ -174,8 +170,7 @@ class ContourCombobox extends ContourBase {
      }
      enhance() {
        wireCombobox(this);
-       // Form sync (D-02): commit writes the input value; mirror it into the
-       // form association so the host actually submits.
+// Form sync: mirror the committed input value into the form association so the host submits.
        if (this._internals && !this._wiredComboboxForm) {
          this._wiredComboboxForm = true;
          this._syncFormValue();
@@ -200,9 +195,7 @@ class ContourCombobox extends ContourBase {
        }
      }
     formResetCallback() {
-      // Restore the authored default and let render map it back to the
-      // option's LABEL — the generic base reset wrote the raw value into the
-      // text field, which shows labels, not values.
+// Restore the authored default; render maps it to the option's label — the base reset writes raw values, which show as labels.
       this._contourResetting = true;
       try {
         const def = this._comboboxDefault ?? null;
@@ -239,10 +232,7 @@ class ContourField extends ContourBase {
         const lbl = this.querySelector(".c-field__label");
         if (lbl) lbl.remove();
       }
-      // R24-100: if the field contains a nested form-associated host (e.g.
-      // contour-combobox), skip generating a sibling <input>. The nested host
-      // already submits its own value; a second input would create a double
-      // form entry (measured: formEntries [["n",""],["n","v"]]).
+// Skip generating a sibling <input> when a nested form host (e.g. contour-combobox) already submits its own value — a second input would double the form entry.
       const nestedFormHost = Array.from(this.children).find((c) => c.constructor && c.constructor.formAssociated);
       const input = nestedFormHost ? null : this.ensure("input.c-input, textarea, select", () => {
         const el = document.createElement("input");
@@ -252,10 +242,9 @@ class ContourField extends ContourBase {
       if (input) {
       input.type = this.getAttribute("type") || "text";
       input.placeholder = placeholder;
-      // Stable across renders: a fresh id per render breaks the base class's
-      // keyed value/focus matching for a field with no `name` (R20 T-02).
+// Stable id across renders — a fresh id breaks the base class's keyed value/focus matching.
       if (!input.id) input.id = this._fieldInputId || (this._fieldInputId = contourId("contour-field"));
-      // Associate the label with the input so the control is labelled.
+
       const lbl = this.querySelector(".c-field__label");
       if (lbl) { if (!input.id) input.id = contourId("contour-field"); lbl.setAttribute("for", input.id); input.setAttribute("aria-label", lbl.textContent); }
       else if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", "Field");

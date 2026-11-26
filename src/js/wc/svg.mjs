@@ -1,17 +1,4 @@
-/* ============================================================================
-   CONTOUR — SVG geometry helpers (pure functions, zero dependencies)
-   ----------------------------------------------------------------------------
-   Lightweight path generators for the spatial chart variants that Contour's
-   CSS already styles (.c-chart--donut, .c-chart--histogram, .c-sparkline).
-   They return strings suitable for an SVG `d` attribute or a list of
-   {x, y, width, height} rectangles, so a consumer never has to hand-compute
-   arc math or bar widths for a basic cartographic control.
-
-   Every function is pure: no DOM, no state, no side effects. They are
-   exported so a consumer can import them directly, and the chart component
-   uses them when its `series` attribute carries structured data rather than
-   a pre-computed path string.
-   ========================================================================= */
+/* CONTOUR — SVG geometry helpers: pure path generators, zero dependencies. */
 "use strict";
 
 /**
@@ -27,8 +14,7 @@
  */
 /** Build an SVG arc path string. */
 export function arcPath(cx, cy, r, inner, startAngle, endAngle) {
-  // Clamp non-finite inputs so a bad value cannot emit NaN/Infinity into the
-  // path string (B3-22). A degenerate slice collapses to a point.
+  // Clamp non-finite inputs so a bad value cannot emit NaN/Infinity into the path.
   cx = Number.isFinite(cx) ? cx : 0;
   cy = Number.isFinite(cy) ? cy : 0;
   r = Number.isFinite(r) && r > 0 ? r : 0;
@@ -234,15 +220,7 @@ export function assignMarkers(items) {
   return (items || []).map((it, i) => ({ ...it, marker: MARKER_SHAPES[i % MARKER_SHAPES.length] }));
 }
 
-/* ---------------------------------------------------------------------------
- * Contour lines — marching squares over a 2D field.
- *
- * The same algorithm as tools/contour-gen.py, ported to the browser. Iso-lines
- * of different levels of one continuous field cannot cross; the asymptotic
- * saddle decider below is what guarantees that, so a hand-drawn path is never
- * a substitute. Shared by the `contour-contour-plot` element and the guide's
- * `data-contour-plot` renderer so the two cannot drift.
- * ------------------------------------------------------------------------- */
+/* Contour lines — marching squares over a 2D field; iso-lines of one field cannot cross. */
 
 /**
  * Extract the iso-line segments of a scalar field at one level.

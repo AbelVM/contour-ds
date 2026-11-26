@@ -1,44 +1,11 @@
-/* ============================================================================
-   CONTOUR — Web Components (progressive enhancement)
-   ----------------------------------------------------------------------------
-   Two layers over the same blocks. The light-DOM wrappers add the CSS classes
-   the block already has and, where a block needs scaffolding, generate it from
-   attributes; styles come straight from ds.css. The contour-shadow-* wrappers
-   are an opt-in alternative for consumers who want an isolated root with named
-   parts to style through ::part(); they hold a template and slots and share the
-   document's sheets. Neither layer replaces a native element, and nothing here
-   is required for a page to work.
-
-   What this file registers is published as the frozen array
-   `window.ContourElements`, because `customElements` cannot be enumerated and a
-   reader should not have to infer the registry by scraping quoted strings out of
-   the source. A scrape counts whatever shape the prose happens to be in: it is
-   how a gate came to certify a fraction of this file's elements as the whole of
-   them, and call the difference a pass. No number is written down here for that
-   reason — the array is the count, and the contract gate reads it.
-   ========================================================================= */
+/* CONTOUR Web Components — two light-DOM layers over ds.css blocks; publishes the frozen `window.ContourElements` registry. */
 "use strict";
 
-  // Every name this file actually registers, in registration order. define() is
-  // the only door to the registry, so the list cannot drift from what the
-  // browser was handed.
   /** Names registered by this module, in registration order. */
   export const REGISTERED = [];
 
-  // Per-host teardown, run when a host leaves the page.
-  //
-  // The layer had no way to stop anything: `grep -c removeEventListener src/js/wc`
-  // returned 0, and each component relied on GC. That is sound for a listener on a
-  // node the host owns, because the node and its listeners die together — but a
-  // fetch, a timer, or an IntersectionObserver is not owned by a node. It is owned
-  // by the document, and it outlives the host that asked for it. Measured
-  // (tmp/wc9/probe.mjs, 2026-10-27): a `contour-readout src=…` removed from the page
-  // mid-request kept `loadingAfterDetach: 2` stale nodes and was still written to
-  // after `isConnected` went false.
-  //
-  // So anything a host starts against the document registers its cleanup here, and
-  // `disconnectedCallback` runs the list. A reconnect re-renders and re-registers,
-  // which is why the list is dropped rather than kept: one disposal per mount.
+  // Anything a host starts against the document (fetch, timer, observer) registers
+  // cleanup here; `disconnectedCallback` runs the list, one disposal per mount.
   const DISPOSERS = new WeakMap();
   /** Register teardown work for the host's current connection. */
   export const onDispose = (host, fn) => {
@@ -78,49 +45,31 @@
 
   /** Define a custom element once, while remaining safe in SSR runtimes. */
   export const define = (name, cls) => {
-    // SSR-safe / constrained-runtime boundary: if the Custom Elements registry
-    // is unavailable, do not throw on import; registration is a no-op and the
-    // element remains an unknown (upgradable) tag until a browser defines it.
+    // No-op when the Custom Elements registry is unavailable (SSR-safe); the tag
+    // stays unknown until a browser defines it.
     if (typeof customElements === "undefined" || !customElements || typeof customElements.define !== "function") return;
     if (customElements.get(name)) return;
-    // Opt-in lazy hydration (R26-92). A document that marks itself
-    // data-hydrate="lazy" gets definitions deferred until the section holding
-    // the element is near the viewport, so a long guide does not upgrade every
-    // instance on load. DEFAULT OFF: a consumer that does not opt in registers
-    // immediately, exactly as before. The registry invariant is preserved —
-    // REGISTERED and window.ContourElements only ever name elements the browser
-    // has actually been handed, so a pending definition is not yet registered.
-    // Optional deferral hook. A document that loads wc/hydrate.mjs (the guide)
-    // installs it; a consumer that does not pays two lines and registers now.
+    // Opt-in lazy hydration (data-hydrate="lazy"): definitions defer until the
+    // section is near the viewport. Default off; REGISTERED only names elements
+    // the browser has actually been handed.
     if (typeof window !== "undefined" && typeof window.__contourDefineDefer === "function" && window.__contourDefineDefer(name, cls)) return;
     customElements.define(name, cls);
     REGISTERED.push(name);
-    // Publish the registry on EVERY registration, not once at the end of the
-    // layer (R25-06). A raw-fragment import (dist/wc/data.mjs) never loads
-    // shadow.mjs, and every bundle concatenates core first — a single
-    // end-of-module publish would freeze an empty or core-only array for
-    // every subset consumer. Each snapshot is frozen and holds exactly what
-    // the browser was handed so far; the next define() republishes, so the
-    // global always equals the registry, on any import path, exactly once
-    // per registration.
+    // Publish on every registration (R25-06): raw-fragment imports never load
+    // shadow.mjs, so an end-of-module publish would freeze a stale array for
+    // subset consumers. Each slice is frozen and current.
     if (typeof window !== "undefined") {
       window.ContourElements = Object.freeze(REGISTERED.slice());
     }
   };
 
-  // The attributes a consumer may set to ask for a modifier class. Both layers
-  // read this one list: a wrapper that added a modifier from a different list is
-  // how the light and shadow halves drifted apart over "color".
+  // One list for both layers — a separate modifier list is how light and shadow
+  // drifted apart over "color".
   /** Attribute names that map to component modifier classes. */
   export const MODS = ["variant", "size", "color"];
 
-  // Every event this layer emits, with the payload keys each one carries and
-  // its composed flag. This is the count — a number written anywhere would go
-  // stale silently, so the gate compares the emitted names in the source
-  // against THIS object, and the publish freezes it exactly like ContourElements.
-  // Payload keys are the union of keys every emission site passes, read from
-  // the source rather than invented: contour:select carries {series, index},
-  // {index, label} and {value} across its sites, so all three are listed.
+  // The count — the gate compares emitted names against this object, so no
+  // number is written anywhere else; payload keys are the union across sites.
   /**
    * Sentinel type for JSON-typed reflected properties (R24-90). A property
    * declared `type: JSON_TYPE` serialises objects/arrays with JSON.stringify and
@@ -231,29 +180,9 @@
     "contour:view-leave": { payload: [], composed: true },
   });
 
-  // Shared HTML sanitizer (B3-18): allowlist via DOMParser instead of a
-  // blacklist regex, so single-quoted, unquoted and javascript: payloads
-  // cannot slip through.
-  //
-  // Three bypasses were measured in R24 (INF-1/2/11/12) and closed here:
-  //
-  //   1. `java\tscript:`, `jav\nascript:` and a leading C0 control are not
-  //      stripped by `trim()` (which only removes leading whitespace) but the
-  //      URL parser removes tabs/newlines/CR *inside* the scheme before it
-  //      resolves, so the control arm executed while the plain arm did not.
-  //      The scheme test now runs against a control-stripped, percent-decoded
-  //      candidate — the same normalisation the URL parser applies.
-  //   2. SVG SMIL `<animate attributeName="href" values="javascript:…">`
-  //      survives an attribute walk (the value is on `values`, not `href`) and
-  //      executes once the animation runs. Animation elements that target a
-  //      URL-bearing attribute are dropped with their target attribute.
-  //   3. `<template>.content` is a separate document the walk never enters, so
-  //      the payload sat inert until a consumer cloned it. Templates are
-  //      walked too.
-  //
-  // `style` attributes are dropped outright: a `position:fixed` overlay is a
-  // UI-redress primitive, and no allowlist of declarations is worth the
-  // maintenance. Components that need colour take it through `safeColor`.
+  // DOMParser allowlist (blocklist regexes let `javascript:` variants through).
+  // `style` is dropped outright — a UI-redress primitive; colour comes via
+  // `safeColor`.
   const SANITIZE_DROP = new Set(["script", "iframe", "object", "embed", "style", "link", "meta", "base", "form", "input", "button"]);
   const SANITIZE_ANIMATE = new Set(["animate", "animatemotion", "animatetransform", "set", "discard"]);
   const SANITIZE_URL_ATTRS = new Set(["href", "src", "xlink:href", "from", "to", "values", "by", "attributename"]);

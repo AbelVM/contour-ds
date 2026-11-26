@@ -18,9 +18,7 @@ class ContourPressableFull extends ContourBase {
     enhance() {
       if (this._wiredPressable) return;
       this._wiredPressable = true;
-      // R24-05: disabled activation guard. A disabled pressable must not
-      // activate on click or keydown. Capture-phase so the guard fires before
-      // any inner handler.
+// R24-05: disabled pressable must not activate (capture phase fires first).
       const isDisabled = () => this.hasAttribute("disabled") || this.getAttribute("aria-disabled") === "true";
       this.addEventListener("click", (e) => {
         if (isDisabled()) { e.preventDefault(); e.stopImmediatePropagation(); }
@@ -44,12 +42,9 @@ class ContourResizeHandleFull extends ContourBase {
     enhance() {
       if (this._wiredResizeHandle) return;
       this._wiredResizeHandle = true;
-      // Keyboard alternative for pointer resize: arrow keys nudge the split
-      // value by 5%, Home/End jump to min/max. Dispatches contour:resize so a
-      // host (c-resizable, c-split-view) can apply the change.
+// Keyboard resize: arrows nudge 5%, Home/End to min/max; dispatches contour:resize.
       this.addEventListener("keydown", (e) => {
-        // R24-84: Home/End must send a finite delta (±Infinity serialises to
-        // null across an event boundary and corrupts the resize detail).
+// R24-84: Home/End send finite delta (±Infinity serialises to null).
         const cur = Number(this.getAttribute("aria-valuenow")) || 0;
         let delta = 0;
         if (e.key === "ArrowLeft" || e.key === "ArrowDown") delta = -5;
@@ -100,8 +95,7 @@ class ContourShortcutRowFull extends ContourBase {
     static get properties() { return { desc: { attribute: "desc" }, key: { attribute: "key" } }; }
     render() {
       this.classList.add("c-shortcut-row");
-      // R24-62: shortcut-list rows are role-less; expose listitem so a
-      // role="list" container's children resolve validly (list > listitem).
+// R24-62: rows get role=listitem so list > listitem is valid.
       if (!this.hasAttribute("role")) this.setAttribute("role", "listitem");
       const key = this.getAttribute("key");
       const desc = this.getAttribute("desc");
@@ -157,8 +151,7 @@ class ContourShortcutPanelFull extends ContourBase {
       else if (!this.hasAttribute("hidden")) this.setAttribute("hidden", "");
     }
     show() {
-      // R24-65: capture the opener, then move focus into the overlay's first
-      // focusable element instead of leaving it on <body>.
+// R24-65: capture opener, focus first focusable element.
       this._opener = document.activeElement;
       this.setAttribute("open", "");
       this.removeAttribute("hidden");
@@ -180,14 +173,7 @@ class ContourShortcutPanelFull extends ContourBase {
     enhance() {
       if (this._wiredShortcutOverlay) return;
       this._wiredShortcutOverlay = true;
-      // The global "?" (Shift+/) toggle is OPT-IN through `keybind` (R26-74):
-      // a component that captures a page-wide key by default hijacks the
-      // reader's keyboard — a specimen on a documentation page stole "?" from
-      // the page's own overlay handler. Absent means off; a bare `keybind`
-      // means on; `keybind="false"` means off (flagOn). The attribute is
-      // re-read per event, so changing it takes effect without re-wiring.
-      // Escape closes while open regardless: that is the dialog's own modal
-      // behaviour, guarded by `open`, not a capture of the page's keys.
+// `keybind` opts into global "?" toggle (R26-74): absent=off, bare=on, "false"=off. Escape closes while open regardless.
       const keyHandler = (e) => {
         if (e.key === "?" && flagOn(this, "keybind") && !e.metaKey && !e.ctrlKey && !e.altKey) {
           const tag = (e.target && e.target.tagName) || "";
@@ -248,7 +234,6 @@ class ContourSegmented extends ContourBase {
         let parsed = null;
         try { parsed = JSON.parse(options); } catch (e) { parsed = null; }
         if (Array.isArray(parsed)) {
-          // Drop previously generated buttons.
           Array.from(this.querySelectorAll("button.c-segmented__option")).forEach((n) => n.remove());
           const selected = this.getAttribute("selected") || this.getAttribute("value");
           parsed.forEach((opt, i) => {
@@ -280,22 +265,14 @@ class ContourDraggable extends ContourBase {
       if (!this.hasAttribute("draggable")) this.setAttribute("draggable", "true");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("label") || "Draggable item");
     }
-    // The value a drop partner receives: the authored `value` attribute, else
-    // the `label`, else the element's own text. One shape, so a consumer's
-    // contour:drop handler sees the same detail a contour:dragstart carried.
-    // `label` and `value` are shared-list attributes (they are not overridden
-    // here), so the inherited full shared list stays the observed contract.
+// _dragValue: value || label || textContent. Same detail for dragstart and drop.
     _dragValue() {
       return this.getAttribute("value") || this.getAttribute("label") || (this.textContent || "").trim() || "draggable";
     }
     enhance() {
       if (this._wiredDraggable) return;
       this._wiredDraggable = true;
-      // Native drag-and-drop (BY-26). The platform owns the drag gesture; the
-      // component owns the payload and the visual state. dragstart writes
-      // text/plain (the portable payload nearly every drop partner can read),
-      // marks the item with the shipped .c-draggable--dragging state, and
-      // announces contour:dragstart so a dashboard can react before the drop.
+// Native DnD (BY-26): dragstart writes text/plain payload, adds dragging state, dispatches contour:dragstart.
       this.addEventListener("dragstart", (e) => {
         if (!e.dataTransfer) return;
         const value = this._dragValue();
@@ -308,11 +285,7 @@ class ContourDraggable extends ContourBase {
         this.classList.remove("c-draggable--dragging");
         this.dispatchEvent(new CustomEvent("contour:dragend", { bubbles: true, composed: true, detail: { value: this._dragValue() } }));
       });
-      // Keyboard alternative: HTML5 DnD has no keyboard story, so the focused
-      // draggable offers ArrowUp/ArrowDown as a move action the consumer
-      // handles exactly like a drop (the accessible reorder pattern). It rides
-      // the same event vocabulary — contour:move {direction} — and never fakes
-      // a drag it cannot perform.
+// Keyboard move: ArrowUp/Down dispatches contour:move (DnD has no keyboard story).
       this.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); this.dispatchEvent(new CustomEvent("contour:activate", { bubbles: true, composed: true })); return; }
         if (e.key === "ArrowUp" || e.key === "ArrowDown") {
@@ -327,8 +300,7 @@ class ContourDragHandle extends ContourBase {
     render() {
       this.classList.add("c-drag-handle");
       if (!this.hasAttribute("role")) this.setAttribute("role", "separator");
-      // A focusable separator is a range widget: a value without a range is an
-      // incomplete one, and some AT expose it as an unlabelled slider.
+// Focusable separator = range widget; needs value range for AT.
       const min = this.getAttribute("min") || "0";
       const max = this.getAttribute("max") || "100";
       if (!this.hasAttribute("aria-valuenow")) this.setAttribute("aria-valuenow", min);
@@ -340,9 +312,7 @@ class ContourDragHandle extends ContourBase {
       // Name the pane the handle resizes, when the author says which.
       const controls = this.getAttribute("controls");
       if (controls && !this.hasAttribute("aria-controls")) this.setAttribute("aria-controls", controls);
-      // R27-04: render the grip. The handle used to set ARIA only and paint
-      // nothing — an invisible tab stop. The glyph is the signifier; the
-      // .c-drag-handle base rule gives it size, cursor and a focus ring.
+// R27-04: grip glyph is the signifier; base rule gives size/cursor/ring.
       const grip = this.ensure(".c-drag-handle__grip", () => {
         const s = document.createElement("span");
         s.className = "c-drag-handle__grip";
@@ -362,9 +332,7 @@ class ContourDragHandle extends ContourBase {
         let delta = 0;
         if (e.key === "ArrowLeft" || e.key === "ArrowDown") delta = -1;
         else if (e.key === "ArrowRight" || e.key === "ArrowUp") delta = 1;
-        // Home/End are absolute moves. A delta of ±Infinity serialises to null
-        // the moment it crosses an event boundary, so send the finite distance
-        // from the current value to the end it names.
+// Home/End: finite delta to min/max (±Infinity serialises to null).
         else if (e.key === "Home") delta = min - now;
         else if (e.key === "End") delta = max - now;
         else return;
@@ -379,13 +347,10 @@ class ContourDropIndicator extends ContourBase {
     static get properties() { return { label: { attribute: "label" }, open: { attribute: "open", type: Boolean } }; }
     render() {
       this.classList.add("c-drop-indicator");
-      // Visibility is a state, not a constant: the indicator is shown while a
-      // drag is over a drop target, so it is only visible when `open` is set.
-      // The old code stamped --visible on every render, so it was always on.
+// Visible only while `open` is set (old code stamped --visible always on).
       this.classList.toggle("c-drop-indicator--visible", this.hasAttribute("open"));
       if (!this.hasAttribute("role")) this.setAttribute("role", "presentation");
-      // A presentation role is purely decorative: strip any accessible name
-      // so axe does not flag aria-label/aria-labelledby as prohibited.
+// presentation role strips accessible name (axe prohibits on role=presentation).
       if (this.getAttribute("role") === "presentation") {
         this.removeAttribute("aria-label");
         this.removeAttribute("aria-labelledby");
@@ -416,10 +381,7 @@ class ContourDropZone extends ContourBase {
     enhance() {
       if (this._wiredDropZone) return;
       this._wiredDropZone = true;
-      // Native drop target (BY-26), delegated on the host (rule 12). dragover
-      // is where the platform asks "may it land here?": a text/plain payload
-      // is allowed (preventDefault + the shipped --active state), anything
-      // else is refused (--reject, no preventDefault so the drop never lands).
+// Native drop target (BY-26, host-delegated): dragover allows text/plain (--active), refuses others (--reject).
       const accepts = (e) => e.dataTransfer && Array.from(e.dataTransfer.types).includes("text/plain");
       const clear = () => { this.classList.remove("c-drop-zone--active", "c-drop-zone--reject"); };
       this.addEventListener("dragenter", (e) => {
@@ -440,9 +402,7 @@ class ContourDropZone extends ContourBase {
         const value = e.dataTransfer.getData("text/plain") || "";
         this.dispatchEvent(new CustomEvent("contour:drop", { bubbles: true, composed: true, detail: { value, label: this.getAttribute("label") } }));
       });
-      // The keyboard path lives on the draggable (contour:move, BY-26):
-      // HTML5 DnD has no keyboard story, and a target that only receives a
-      // pointer gesture does not get a focus role it cannot act on alone.
+// Keyboard path on the draggable (contour:move); target only needs pointer role.
     }
   }
   define("contour-drop-zone", ContourDropZone);
@@ -455,8 +415,7 @@ class ContourResizable extends ContourBase {
       const vertical = this.getAttribute("direction") === "vertical";
       this.classList.add(vertical ? "c-resizable--vertical" : "c-resizable--horizontal");
       if (!this.querySelector(".c-resizable__pane")) {
-        // Structural panes only: the author fills them. The old code wrote
-        // "Pane A"/"Pane B" into a shipped component.
+// Structural panes only; author fills them (no invented Pane A/B).
         const p1 = document.createElement("div");
         p1.className = "c-resizable__pane";
         const handle = document.createElement("div");
@@ -479,19 +438,12 @@ class ContourResizable extends ContourBase {
     enhance() {
       if (this._wiredResizable) return;
       this._wiredResizable = true;
-      // Pointer resize (BY-27): the handle is generated on every render, so
-      // the listeners are delegated on the host and re-query per event (rule
-      // 12). Dragging sets the first pane's flex-basis; the second pane's
-      // `flex: 1 1 0` takes the rest, so the split is the drag's own number.
-      // One split writer for pointer and keyboard (F-FC12): both paths set the
-      // first pane's flex-basis and mirror the percentage onto the host, so a
-      // keyboard resize lands on exactly the same state a drag leaves behind.
+// Pointer resize (BY-27): host-delegated listeners; first pane flex-basis = drag value. One split writer for pointer+keyboard (F-FC12).
       const applySplit = (pct) => {
         const p1 = this.querySelector(".c-resizable__pane");
         if (p1) p1.style.flex = `0 0 ${pct}%`;
         this._splitValue = String(pct);
-        // R24-21: sync ARIA on the handle so screen readers announce the
-        // split position. The handle is the separator; the host is the group.
+// R24-21: sync ARIA on handle so readers announce split position.
         const handle = this.querySelector(".c-resize-handle");
         if (handle) {
           const vertical = this.classList.contains("c-resizable--vertical");
@@ -590,8 +542,7 @@ class ContourSplitView extends ContourBase {
         this.appendChild(divider);
         this.appendChild(p2);
       }
-      // The divider is the control surface: an author who supplies their own
-      // panes still needs it, so create it independently of the pane guard.
+// Divider created independently of pane guard; author panes still need it.
       if (!this.querySelector(".c-split-view__divider")) {
         const divider = document.createElement("div");
         divider.className = "c-split-view__divider";
@@ -676,8 +627,7 @@ class ContourTableWrap extends ContourBase {
     render() {
       this.classList.add("c-table-wrap");
       Array.from(this.childNodes).forEach((n) => { if (n.nodeType === Node.TEXT_NODE) n.remove(); else if (n.nodeType === Node.ELEMENT_NODE && n.tagName === "SPAN") n.remove(); });
-      // A shipped component must not invent a table: the author supplies the
-      // <table>. The old code rendered an A/B/1/2 grid when empty.
+// Author supplies the <table>; component doesn't invent one (old code rendered A/B/1/2).
     }
   }
   define("contour-table-wrap", ContourTableWrap);

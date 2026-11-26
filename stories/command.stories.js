@@ -62,6 +62,17 @@ export const KeyboardNavigation = {
     await expect(input).toBeTruthy();
     await expect(input).toHaveAttribute("aria-autocomplete", "list");
     await userEvent.click(input);
+    // NAV-23: typing highlights the first result so it is immediately actionable.
+    input.value = "settings";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const first = cmd.querySelector(".c-command__item:not([hidden])");
+    await expect(first).toBeTruthy();
+    await expect(first).toHaveAttribute("aria-selected", "true");
+    await expect(input).toHaveAttribute("aria-activedescendant", first.id);
+    // Clear, then walk to the last item.
+    input.value = "";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
     input.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
     input.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
     const items = cmd.querySelectorAll(".c-command__item");
@@ -69,5 +80,7 @@ export const KeyboardNavigation = {
     const selected = new Promise((resolve) => cmd.addEventListener("contour:select", (event) => resolve(event.detail), { once: true }));
     input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     await expect(await selected).toEqual({ index: 2, label: "Search docs" });
+    // NAV-23: selecting a result closes the palette.
+    await expect(cmd).not.toHaveAttribute("open");
   },
 };

@@ -1,44 +1,11 @@
-/* ============================================================================
-   CONTOUR — Web Components (progressive enhancement)
-   ----------------------------------------------------------------------------
-   Two layers over the same blocks. The light-DOM wrappers add the CSS classes
-   the block already has and, where a block needs scaffolding, generate it from
-   attributes; styles come straight from ds.css. The contour-shadow-* wrappers
-   are an opt-in alternative for consumers who want an isolated root with named
-   parts to style through ::part(); they hold a template and slots and share the
-   document's sheets. Neither layer replaces a native element, and nothing here
-   is required for a page to work.
-
-   What this file registers is published as the frozen array
-   `window.ContourElements`, because `customElements` cannot be enumerated and a
-   reader should not have to infer the registry by scraping quoted strings out of
-   the source. A scrape counts whatever shape the prose happens to be in: it is
-   how a gate came to certify a fraction of this file's elements as the whole of
-   them, and call the difference a pass. No number is written down here for that
-   reason — the array is the count, and the contract gate reads it.
-   ========================================================================= */
+/* CONTOUR Web Components — two light-DOM layers over ds.css blocks; publishes the frozen `window.ContourElements` registry. */
 "use strict";
 
-  // Every name this file actually registers, in registration order. define() is
-  // the only door to the registry, so the list cannot drift from what the
-  // browser was handed.
   /** Names registered by this module, in registration order. */
   export const REGISTERED = [];
 
-  // Per-host teardown, run when a host leaves the page.
-  //
-  // The layer had no way to stop anything: `grep -c removeEventListener src/js/wc`
-  // returned 0, and each component relied on GC. That is sound for a listener on a
-  // node the host owns, because the node and its listeners die together — but a
-  // fetch, a timer, or an IntersectionObserver is not owned by a node. It is owned
-  // by the document, and it outlives the host that asked for it. Measured
-  // (tmp/wc9/probe.mjs, 2026-10-27): a `contour-readout src=…` removed from the page
-  // mid-request kept `loadingAfterDetach: 2` stale nodes and was still written to
-  // after `isConnected` went false.
-  //
-  // So anything a host starts against the document registers its cleanup here, and
-  // `disconnectedCallback` runs the list. A reconnect re-renders and re-registers,
-  // which is why the list is dropped rather than kept: one disposal per mount.
+  // Anything a host starts against the document (fetch, timer, observer) registers
+  // cleanup here; `disconnectedCallback` runs the list, one disposal per mount.
   const DISPOSERS = new WeakMap();
   /** Register teardown work for the host's current connection. */
   export const onDispose = (host, fn) => {
@@ -78,49 +45,31 @@
 
   /** Define a custom element once, while remaining safe in SSR runtimes. */
   export const define = (name, cls) => {
-    // SSR-safe / constrained-runtime boundary: if the Custom Elements registry
-    // is unavailable, do not throw on import; registration is a no-op and the
-    // element remains an unknown (upgradable) tag until a browser defines it.
+    // No-op when the Custom Elements registry is unavailable (SSR-safe); the tag
+    // stays unknown until a browser defines it.
     if (typeof customElements === "undefined" || !customElements || typeof customElements.define !== "function") return;
     if (customElements.get(name)) return;
-    // Opt-in lazy hydration (R26-92). A document that marks itself
-    // data-hydrate="lazy" gets definitions deferred until the section holding
-    // the element is near the viewport, so a long guide does not upgrade every
-    // instance on load. DEFAULT OFF: a consumer that does not opt in registers
-    // immediately, exactly as before. The registry invariant is preserved —
-    // REGISTERED and window.ContourElements only ever name elements the browser
-    // has actually been handed, so a pending definition is not yet registered.
-    // Optional deferral hook. A document that loads wc/hydrate.mjs (the guide)
-    // installs it; a consumer that does not pays two lines and registers now.
+    // Opt-in lazy hydration (data-hydrate="lazy"): definitions defer until the
+    // section is near the viewport. Default off; REGISTERED only names elements
+    // the browser has actually been handed.
     if (typeof window !== "undefined" && typeof window.__contourDefineDefer === "function" && window.__contourDefineDefer(name, cls)) return;
     customElements.define(name, cls);
     REGISTERED.push(name);
-    // Publish the registry on EVERY registration, not once at the end of the
-    // layer (R25-06). A raw-fragment import (dist/wc/data.mjs) never loads
-    // shadow.mjs, and every bundle concatenates core first — a single
-    // end-of-module publish would freeze an empty or core-only array for
-    // every subset consumer. Each snapshot is frozen and holds exactly what
-    // the browser was handed so far; the next define() republishes, so the
-    // global always equals the registry, on any import path, exactly once
-    // per registration.
+    // Publish on every registration (R25-06): raw-fragment imports never load
+    // shadow.mjs, so an end-of-module publish would freeze a stale array for
+    // subset consumers. Each slice is frozen and current.
     if (typeof window !== "undefined") {
       window.ContourElements = Object.freeze(REGISTERED.slice());
     }
   };
 
-  // The attributes a consumer may set to ask for a modifier class. Both layers
-  // read this one list: a wrapper that added a modifier from a different list is
-  // how the light and shadow halves drifted apart over "color".
+  // One list for both layers — a separate modifier list is how light and shadow
+  // drifted apart over "color".
   /** Attribute names that map to component modifier classes. */
   export const MODS = ["variant", "size", "color"];
 
-  // Every event this layer emits, with the payload keys each one carries and
-  // its composed flag. This is the count — a number written anywhere would go
-  // stale silently, so the gate compares the emitted names in the source
-  // against THIS object, and the publish freezes it exactly like ContourElements.
-  // Payload keys are the union of keys every emission site passes, read from
-  // the source rather than invented: contour:select carries {series, index},
-  // {index, label} and {value} across its sites, so all three are listed.
+  // The count — the gate compares emitted names against this object, so no
+  // number is written anywhere else; payload keys are the union across sites.
   /**
    * Sentinel type for JSON-typed reflected properties (R24-90). A property
    * declared `type: JSON_TYPE` serialises objects/arrays with JSON.stringify and
@@ -231,29 +180,9 @@
     "contour:view-leave": { payload: [], composed: true },
   });
 
-  // Shared HTML sanitizer (B3-18): allowlist via DOMParser instead of a
-  // blacklist regex, so single-quoted, unquoted and javascript: payloads
-  // cannot slip through.
-  //
-  // Three bypasses were measured in R24 (INF-1/2/11/12) and closed here:
-  //
-  //   1. `java\tscript:`, `jav\nascript:` and a leading C0 control are not
-  //      stripped by `trim()` (which only removes leading whitespace) but the
-  //      URL parser removes tabs/newlines/CR *inside* the scheme before it
-  //      resolves, so the control arm executed while the plain arm did not.
-  //      The scheme test now runs against a control-stripped, percent-decoded
-  //      candidate — the same normalisation the URL parser applies.
-  //   2. SVG SMIL `<animate attributeName="href" values="javascript:…">`
-  //      survives an attribute walk (the value is on `values`, not `href`) and
-  //      executes once the animation runs. Animation elements that target a
-  //      URL-bearing attribute are dropped with their target attribute.
-  //   3. `<template>.content` is a separate document the walk never enters, so
-  //      the payload sat inert until a consumer cloned it. Templates are
-  //      walked too.
-  //
-  // `style` attributes are dropped outright: a `position:fixed` overlay is a
-  // UI-redress primitive, and no allowlist of declarations is worth the
-  // maintenance. Components that need colour take it through `safeColor`.
+  // DOMParser allowlist (blocklist regexes let `javascript:` variants through).
+  // `style` is dropped outright — a UI-redress primitive; colour comes via
+  // `safeColor`.
   const SANITIZE_DROP = new Set(["script", "iframe", "object", "embed", "style", "link", "meta", "base", "form", "input", "button"]);
   const SANITIZE_ANIMATE = new Set(["animate", "animatemotion", "animatetransform", "set", "discard"]);
   const SANITIZE_URL_ATTRS = new Set(["href", "src", "xlink:href", "from", "to", "values", "by", "attributename"]);
@@ -1747,20 +1676,7 @@
     window.ContourEvents = Object.freeze(CONTOUR_EVENTS);
   }
 
-/* ============================================================================
-   CONTOUR — SVG geometry helpers (pure functions, zero dependencies)
-   ----------------------------------------------------------------------------
-   Lightweight path generators for the spatial chart variants that Contour's
-   CSS already styles (.c-chart--donut, .c-chart--histogram, .c-sparkline).
-   They return strings suitable for an SVG `d` attribute or a list of
-   {x, y, width, height} rectangles, so a consumer never has to hand-compute
-   arc math or bar widths for a basic cartographic control.
-
-   Every function is pure: no DOM, no state, no side effects. They are
-   exported so a consumer can import them directly, and the chart component
-   uses them when its `series` attribute carries structured data rather than
-   a pre-computed path string.
-   ========================================================================= */
+/* CONTOUR — SVG geometry helpers: pure path generators, zero dependencies. */
 "use strict";
 
 /**
@@ -1776,8 +1692,7 @@
  */
 /** Build an SVG arc path string. */
 export function arcPath(cx, cy, r, inner, startAngle, endAngle) {
-  // Clamp non-finite inputs so a bad value cannot emit NaN/Infinity into the
-  // path string (B3-22). A degenerate slice collapses to a point.
+  // Clamp non-finite inputs so a bad value cannot emit NaN/Infinity into the path.
   cx = Number.isFinite(cx) ? cx : 0;
   cy = Number.isFinite(cy) ? cy : 0;
   r = Number.isFinite(r) && r > 0 ? r : 0;
@@ -1983,15 +1898,7 @@ export function assignMarkers(items) {
   return (items || []).map((it, i) => ({ ...it, marker: MARKER_SHAPES[i % MARKER_SHAPES.length] }));
 }
 
-/* ---------------------------------------------------------------------------
- * Contour lines — marching squares over a 2D field.
- *
- * The same algorithm as tools/contour-gen.py, ported to the browser. Iso-lines
- * of different levels of one continuous field cannot cross; the asymptotic
- * saddle decider below is what guarantees that, so a hand-drawn path is never
- * a substitute. Shared by the `contour-contour-plot` element and the guide's
- * `data-contour-plot` renderer so the two cannot drift.
- * ------------------------------------------------------------------------- */
+/* Contour lines — marching squares over a 2D field; iso-lines of one field cannot cross. */
 
 /**
  * Extract the iso-line segments of a scalar field at one level.
@@ -3961,14 +3868,9 @@ export function wireStates(host) {
 }
 
 
-  // ---- Registration: the class-only wrappers run last ------------------
-  //
-  // Order is the contract. Every complex component above claims its own name and
-  // define() skips a name already claimed -- which is why
-  // <contour-menu items='["Cut"]'> builds a <ul> instead of only gaining a class.
-  // Move this loop back above the complex components and the scaffolding half of
-  // this file becomes dead code again: it did, and no gate noticed.
-  // Explicit defines (not a loop) so the coverage gate and tooling can see them.
+  // ---- Registration: class-only wrappers run last ------------------
+  // define() skips an already-claimed name, so these must run after the
+  // complex components above. Explicit defines keep them visible to tooling.
   define("contour-box", simple(["c-box"]));
   define("contour-cluster", simple(["c-cluster"]));
   define("contour-container", simple(["c-container"]));
@@ -4525,10 +4427,7 @@ class ContourMenu extends ContourBase {
       loadRemote(this, "items");
       if (renderStates(this, "menu")) return;
       const items = remoteData(this, "items");
-      // Slot composition wins over the JSON attribute.
-      // Authored menu items (li[role="menuitem"] or li.c-menu__item in light DOM)
-      // are used as-is; the JSON `items` attribute only fills in when the host
-      // has no authored menu content.
+      // Slot composition wins over JSON attribute: authored items used as-is; JSON fills gaps only.
       const authoredItems = Array.from(this.querySelectorAll("li[role='menuitem'], li.c-menu__item, [role='menuitem']"));
       const authoredUl = this.querySelector("ul.c-menu");
       if (authoredItems.length) {
@@ -4543,14 +4442,14 @@ class ContourMenu extends ContourBase {
           }
           this.appendChild(ul);
         } else {
-          // Ensure classes/roles on authored items inside the existing wrapper.
+          // Ensure classes/roles on authored items inside existing wrapper.
           for (const item of authoredItems) {
             if (!item.classList.contains("c-menu__item")) item.classList.add("c-menu__item");
             if (!item.getAttribute("role")) item.setAttribute("role", "menuitem");
             if (!item.hasAttribute("tabindex")) item.setAttribute("tabindex", "-1");
           }
         }
-        // Set the first enabled item to tabindex 0 for roving focus.
+        // Set first enabled item to tabindex 0 for roving focus.
         const first = authoredItems.find((it) => it.getAttribute("aria-disabled") !== "true");
         if (first) first.setAttribute("tabindex", "0");
         this.classList.remove("c-menu");
@@ -4558,7 +4457,7 @@ class ContourMenu extends ContourBase {
         return;
       }
       if (authoredUl) {
-        // Authored ul.c-menu exists but no menu items yet: keep it, don't generate.
+        // Authored ul.c-menu exists but no items yet: keep it, don't generate.
         return;
       }
       if (items) {
@@ -4632,8 +4531,7 @@ class ContourMenu extends ContourBase {
                  sc.textContent = item.shortcut;
                  li.appendChild(sc);
                }
-               // Build the nested submenu the haspopup promised: without it the
-               // item advertises a menu that opens onto nothing.
+               // Build nested submenu for haspopup: without it the item advertises a menu that opens onto nothing.
                if (item.items && Array.isArray(item.items)) {
                  const sub = document.createElement("ul");
                  sub.className = "c-menu";
@@ -4677,14 +4575,9 @@ class ContourTabs extends ContourBase {
       wireStates(this);
       loadRemote(this, "tabs");
       if (renderStates(this, "tabs")) return;
-      // `items` is the attribute the guide's counterpart markup uses (it is the
-      // same name the CSS block reads); `tabs` is the legacy spelling. Accept
-      // both — a consumer writing the documented markup must not get "No data".
+      // `items` is the attribute the guide's counterpart markup uses (same name CSS block reads); `tabs` is legacy. Accept both so documented markup works.
       const tabs = remoteData(this, "tabs") || remoteData(this, "items") || this.getAttribute("tabs") || this.getAttribute("items");
-      // Slot composition wins over the JSON attribute, same as ContourMenu:
-      // authored tab buttons ([role='tab']) and panels (.c-tabs__panel) in light
-      // DOM are used as-is; the JSON `tabs` attribute only fills in when the host
-      // has no authored tab content.
+      // Slot composition wins over JSON attribute (same as ContourMenu): authored tabs/panels used as-is; JSON fills gaps only.
       const authoredTabs = Array.from(this.querySelectorAll("[role='tab']"));
       const authoredList = this.querySelector(".c-tabs__list");
       const authoredPanels = Array.from(this.querySelectorAll(".c-tabs__panel"));
@@ -4713,10 +4606,7 @@ class ContourTabs extends ContourBase {
           if (!tab.getAttribute("role")) tab.setAttribute("role", "tab");
           let panelId = tab.getAttribute("aria-controls");
           if (!panelId) {
-            // R24-08: only generate a panel if there's authored content to
-            // pair with. An empty generated panel is worse than no panel —
-            // it creates a tabpanel with no content that a screen reader
-            // announces as "blank".
+            // Only generate a panel if there's authored content to pair with. Empty generated panel is worse — screen reader announces "blank".
             const authoredPanel = authoredPanels[i];
             if (authoredPanel) {
               panelId = authoredPanel.id || contourId("c-tabs-panel");
@@ -4763,11 +4653,7 @@ class ContourTabs extends ContourBase {
              parsed.forEach((t, i) => {
                const label = typeof t === "string" ? t : (t.label || t.title || "");
                const panelId = contourId("c-tabs-panel");
-               // A tab is not a <button> when it is closable: HTML forbids
-               // interactive content inside a button, so the close control would
-               // be invalid markup and unreachable as its own target. The tab is
-               // a focusable element with role=tab, and the close is a sibling
-               // control inside it.
+               // A tab is not a <button> when closable: HTML forbids interactive content inside a button, so close control would be invalid markup and unreachable.
                const btn = document.createElement(this.hasAttribute("closable") ? "div" : "button");
                btn.className = "c-tabs__tab";
                if (btn.tagName === "BUTTON") btn.type = "button";
@@ -4821,15 +4707,7 @@ class ContourTabs extends ContourBase {
      }
     enhance() {
       wireTabs(this);
-      // Tabs autoplay (BY-29). Mirrors the streaming chart's interval contract
-      // (data.mjs): `autoplay` (seconds) advances the selection, `pause` stops
-      // it, the timer is owned once and disposed with the host, and the whole
-      // thing is gated on reduced motion. The advance is a click on the next
-      // tab, so wireTabs' own listener performs the activation and emits the
-      // manifest's contour:tab-change — this component never re-emits what its
-      // wiring already announced. Hover and focus also stop the loop (WCAG
-      // 2.2.2: auto-updating content needs a mechanism to pause, stop or hide;
-      // the pause attribute is the explicit one, hover/focus the implicit two).
+      // Tabs autoplay mirrors streaming chart's interval contract (data.mjs): autoplay advances, pause stops, timer owned once, gated on reduced motion. Advance is a click on next tab, so wireTabs' listener handles activation and emits contour:tab-change. Hover/focus also stop loop (WCAG 2.2.2).
       const sync = () => {
         const seconds = parseFloat(this.getAttribute("autoplay") || "");
         const paused = this.hasAttribute("pause") || this._tabsHover || this._tabsFocus;
@@ -4849,8 +4727,7 @@ class ContourTabs extends ContourBase {
           if (next) next.click();
         }, Math.max(1000, seconds * 1000));
       };
-      // Re-run on every render so autoplay/pause attribute changes are picked
-      // up; the listeners and the disposer are installed exactly once.
+      // Re-run on every render so autoplay/pause attribute changes are picked up; listeners and disposer installed once.
       sync();
       if (this._wiredTabsAutoplay) return;
       this._wiredTabsAutoplay = true;
@@ -4924,18 +4801,10 @@ class ContourHeader extends ContourBase {
         actions.className = "c-header__actions";
         inner.appendChild(actions);
       }
-      // Mobile toggle (BY-29). Below 60rem the sheet hides .c-header__nav with
-      // no way to open it; the toggle is the way. It is created only when a nav
-      // exists, controls that nav by id, and starts closed so the first paint
-      // matches the closed CSS state. It rides inside .c-header__actions so the
-      // group's margin-inline-start:auto keeps it at the far right under 60rem.
-      // `i-grid` stands in for a hamburger: the sprite ships no i-menu symbol
-      // (index.html is the guide's own, and a dead <use> would be a defect), so
-      // the closest existing menu-like glyph is used with the real label.
+      // Mobile toggle: below 60rem the sheet hides .c-header__nav; toggle is the way. Created only when nav exists, controls it by id, starts closed to match CSS. `i-grid` stands in for hamburger (no i-menu in sprite).
       const navEl = inner.querySelector(".c-header__nav");
       if (navEl) {
-        // A page may carry two headers; a fixed id makes both toggles point at the
-        // first nav in document order. Each generated nav gets its own id.
+        // A page may carry two headers; fixed id makes both toggles point at first nav in document order. Each generated nav gets its own id.
         if (!navEl.id) navEl.id = contourId("header-nav");
         const actions = inner.querySelector(".c-header__actions");
         if (actions && !actions.querySelector(".c-header__toggle")) {
@@ -4954,8 +4823,7 @@ class ContourHeader extends ContourBase {
     enhance() {
       if (this._wiredHeader) return;
       this._wiredHeader = true;
-      // Scroll state (BY-29): past a small threshold the header gains
-      // c-header--scrolled so the sheet can raise it above the page.
+      // Scroll state: past threshold header gains c-header--scrolled so sheet can raise it.
       const update = () => {
         const y = window.scrollY || document.documentElement.scrollTop || 0;
         this.classList.toggle("c-header--scrolled", y > 8);
@@ -4963,8 +4831,7 @@ class ContourHeader extends ContourBase {
       update();
       window.addEventListener("scroll", update, { passive: true });
       onDispose(this, () => window.removeEventListener("scroll", update));
-      // Toggle: the button shows/hides the nav under 60rem and keeps
-      // aria-expanded in step. Close on Escape while open.
+      // Toggle: button shows/hides nav under 60rem and keeps aria-expanded in step. Close on Escape while open.
       this.addEventListener("click", (e) => {
         const toggle = e.target && e.target.closest ? e.target.closest(".c-header__toggle") : null;
         if (!toggle || !this.contains(toggle)) return;
@@ -5079,8 +4946,7 @@ class ContourTree extends ContourBase {
         li.setAttribute("aria-expanded", String(f.expanded));
         const row = document.createElement("div");
         row.className = "c-tree__row" + (node.active ? " c-tree__row--active" : "") + (node.dir ? " c-tree__row--dir" : "");
-        // R24-73: density-aware indent matching the plain tree's indent token,
-        // not a hardcoded rem that ignores scoped density.
+        // Density-aware indent matching plain tree's indent token, not hardcoded rem ignoring scoped density.
         row.style.paddingInlineStart = `calc(${depth - 1} * 1rem * var(--density, 1))`;
         const toggle = document.createElement("button");
         toggle.className = "c-tree__toggle";
@@ -5102,8 +4968,7 @@ class ContourTree extends ContourBase {
           cb.type = "checkbox";
           cb.className = "c-tree__select";
           cb.setAttribute("aria-label", "Select " + (node.label || node));
-          // R24-73: key selection by path, not label, so duplicate labels
-          // (e.g. two "Dups") do not collide.
+          // Key selection by path, not label, so duplicate labels (e.g. two "Dups") don't collide.
           if (this._selectedTree && this._selectedTree.has(f.path)) cb.checked = true;
           leaf.insertBefore(cb, leaf.firstChild);
         }
@@ -5153,9 +5018,7 @@ class ContourTree extends ContourBase {
     }
 render() {
        this.classList.add("c-tree");
-       // Slot composition wins over the JSON attribute, same as ContourMenu:
-       // an authored tree is preserved across re-renders instead of being
-       // rebuilt from `items` and losing whatever the reader put in it.
+       // Slot composition wins over JSON attribute (same as ContourMenu): authored tree preserved across re-renders instead of rebuilt from items.
         const authored = Array.from(this.children).filter((n) => !n.classList || !n.classList.contains("c-tree"));
         wireStates(this);
         loadRemote(this, "items");
@@ -5254,11 +5117,7 @@ toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ch
       }
     }
     enhance() {
-      // Toggle handling for virtual trees only. Non-virtual trees are handled
-      // by wireTree in behaviours.mjs, which manages children show/hide and
-      // persistence. Having both handlers fire on the same click caused them
-      // to cancel each other out: ContourTree set aria-expanded to !expanded,
-      // then wireTree read that new value and set it back.
+      // Toggle handling for virtual trees only. Non-virtual handled by wireTree in behaviours.mjs. Both firing on same click canceled each other: ContourTree set aria-expanded to !expanded, then wireTree read new value and set it back.
       if (!this._wiredTreeToggle) {
         this._wiredTreeToggle = true;
         this.addEventListener("click", (e) => {
@@ -5350,9 +5209,7 @@ toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ch
         this.addEventListener("dragend", stop);
         this.addEventListener("drop", stop);
       }
-      // Interaction lives in behaviours.mjs, which the shadow wrappers call too.
-      // One implementation, so the two layers cannot drift apart again: the shadow
-      // copy queried its root for slotted nodes, found none, and wired nothing.
+      // Interaction lives in behaviours.mjs (shared with shadow wrappers). One implementation prevents drift: shadow copy queried root for slotted nodes, found none, wired nothing.
       wireTree(this);
     }
   }
@@ -5395,13 +5252,13 @@ class ContourCodeTabs extends ContourBase {
              panel.id = panelId;
              panel.setAttribute("role", "tabpanel");
              if (typeof t === "object" && t !== null && t.content !== undefined) {
-               // R24-42: use <pre><code> for code panels.
+               // Use <pre><code> for code panels.
                const pre = document.createElement("pre");
                const code = document.createElement("code");
                code.textContent = String(t.content);
                pre.appendChild(code);
                panel.appendChild(pre);
-               // R24-42: copy button.
+               // Copy button.
                const copyBtn = document.createElement("button");
                copyBtn.className = "c-btn c-btn--ghost c-btn--sm c-code-tabs__copy";
                copyBtn.type = "button";
@@ -5528,8 +5385,7 @@ class ContourPagination extends ContourBase {
     static get properties() { return { pages: { attribute: "pages" }, current: { attribute: "current" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-pagination");
-      // A pagination control is a navigation landmark: the APG names it, and a
-      // screen reader's landmark list is where a reader looks for "page N of M".
+      // Pagination is a navigation landmark: APG names it; screen reader's landmark list is where readers look for "page N of M".
       if (!this.hasAttribute("role")) this.setAttribute("role", "navigation");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Pagination");
       wireStates(this);
@@ -5545,8 +5401,7 @@ class ContourPagination extends ContourBase {
         try { const v = new URLSearchParams(window.location.search).get("c-pagination"); if (v !== null) currentAttr = v; } catch (e) {}
       }
       const current = parseInt(currentAttr, "10") || 1;
-      // R24-39: publish the current page as a `page` attribute so the state is
-      // readable without a click (the activate handler sets it on navigation).
+      // Publish current page as `page` attribute so state is readable without a click (activate handler sets it on navigation).
       this.setAttribute("page", String(current));
       if (pages) {
         let count = parseInt(pages, 10);
@@ -5560,12 +5415,10 @@ class ContourPagination extends ContourBase {
         prev.setAttribute("data-action", "prev");
         prev.textContent = "‹";
         prev.setAttribute("aria-label", labelText(this, "prev", "Previous page"));
-        // R24-39: disable prev at page 1.
+        // Disable prev at page 1.
         if (current <= 1) prev.setAttribute("disabled", "");
         this.appendChild(prev);
-        // R24-39: ellipsis windowing. Show first, last, current±1, with
-        // ellipsis for gaps. This keeps the button count bounded for large
-        // page counts (60 pages → ~7 buttons instead of 62).
+        // Ellipsis windowing: show first, last, current±1, with ellipsis for gaps. Keeps button count bounded for large page counts (60 pages → ~7 buttons).
         const window = new Set([1, count, current]);
         if (current > 1) window.add(current - 1);
         if (current < count) window.add(current + 1);
@@ -5596,7 +5449,7 @@ class ContourPagination extends ContourBase {
         next.setAttribute("data-action", "next");
         next.textContent = "›";
         next.setAttribute("aria-label", labelText(this, "next", "Next page"));
-        // R24-39: disable next on last page.
+        // Disable next on last page.
         if (current >= count) next.setAttribute("disabled", "");
         this.appendChild(next);
       } else {
@@ -5613,8 +5466,7 @@ class ContourPagerFull extends ContourBase {
     static get properties() { return { prev: { attribute: "prev" }, next: { attribute: "next" } }; }
     render() {
       this.classList.add("c-pager");
-      // A pager is a navigation landmark, like the pagination control: a
-      // screen reader's landmark list is where a reader looks for prev/next.
+      // Pager is a navigation landmark like pagination: screen reader's landmark list is where readers look for prev/next.
       if (!this.hasAttribute("role")) this.setAttribute("role", "navigation");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Pagination");
       // Drop previously generated links so a re-render cannot stack a second set.
@@ -6114,6 +5966,10 @@ class ContourFilterBar extends ContourBase {
       if (empty) {
         const e = this.ensure(".c-command__empty", () => { const el = document.createElement("div"); el.className = "c-command__empty"; return el; });
         e.textContent = empty;
+        // NAV-23: the empty message is shown only when a query yields nothing —
+        // hidden at render when the list already has items, toggled by the input
+        // handler as the filter narrows.
+        e.hidden = this.querySelectorAll(".c-command__item").length > 0;
       } else {
         const e = this.querySelector(".c-command__empty");
         if (e) e.remove();
@@ -6239,6 +6095,7 @@ class ContourFilterBar extends ContourBase {
              const item = its[cursor];
              const idx = items().indexOf(item);
              this.dispatchEvent(new CustomEvent("contour:select", { detail: { index: idx, label: item.textContent.trim() }, bubbles: true, composed: true }));
+             this.hide();
            }
           } else if (e.key === "Escape") {
            this.hide();
@@ -6249,6 +6106,7 @@ class ContourFilterBar extends ContourBase {
         if (item && this.contains(item)) {
           const idx = items().indexOf(item);
           this.dispatchEvent(new CustomEvent("contour:select", { detail: { index: idx, label: item.textContent.trim() }, bubbles: true, composed: true }));
+          this.hide();
         }
       });
       // Filter (BY-29): typing narrows the option set. The region was created
@@ -6271,8 +6129,14 @@ class ContourFilterBar extends ContourBase {
           const hasVisible = Array.from(g.querySelectorAll(".c-command__item")).some((it) => !it.hidden);
           g.hidden = !hasVisible;
         });
-        cursor = -1;
+        // NAV-23: highlight the first *visible* result (not index 0, which may
+        // be a hidden non-match) so the reader can act on it immediately, and
+        // reveal the empty message only when nothing matched.
+        const firstVisible = all.findIndex((it) => !it.hidden);
+        cursor = firstVisible >= 0 ? firstVisible : -1;
         mark();
+        const emptyEl = this.querySelector(".c-command__empty");
+        if (emptyEl) emptyEl.hidden = visible !== 0;
         const status = this.querySelector(".c-command__status");
         if (status) status.textContent = q ? `${visible} of ${all.length}` : "";
       });

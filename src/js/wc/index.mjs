@@ -29,11 +29,8 @@ import "./registration.mjs";
 import { SHADOW_MARKUP, renderShadowDSD } from "./shadow.mjs";
 export { SHADOW_MARKUP, renderShadowDSD };
 
-// Published version + readiness signal. Fires after every fragment has run, so
-// a consumer listening for `contour:ready` can assume the full registry exists.
-// The version is stamped from package.json at build time (tools/build.mjs
-// `stampVersion`); the literal here is the source-time fallback and is never
-// shipped — the build replaces it with the package.json version.
+// Published version + readiness signal, fired after every fragment runs. The
+// literal is a source-time fallback; the build stamps the package.json version.
 /** Published component runtime version. */
 export const CONTOUR_VERSION = "1.8.1";
 if (typeof window !== "undefined") {
@@ -55,8 +52,8 @@ if (typeof window !== "undefined") {
       },
     };
   } else {
-    // ds.js may have already published window.Contour (frozen); top up
-    // non-frozen namespaces only when writable.
+    // ds.js may have already published a frozen window.Contour; top up only
+    // non-frozen namespaces when writable.
     try { if (!window.Contour.format) window.Contour.format = { value: formatValue, number: (v, f, l) => formatValue(v, f, l), time: (v, l) => { try { return new Intl.DateTimeFormat(l || undefined).format(new Date(v)); } catch (e) { return String(v); } }, locale: (l) => l || (typeof navigator !== "undefined" ? navigator.language : "en") }; } catch (e) {}
     try { if (!window.Contour.markers) window.Contour.markers = { shapes: MARKER_SHAPES, styles: markerStyles, assign: assignMarkers }; } catch (e) {}
   }

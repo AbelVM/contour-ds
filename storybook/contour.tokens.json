@@ -145,8 +145,7 @@
           0.025,
           182.5
         ]
-      },
-      "$description": "2. PRIMITIVES — Tidal (teal · primary · success) Anchored on the reference brand teal #14b8a6 at the 500 step."
+      }
     },
     "200": {
       "$type": "color",
@@ -339,8 +338,7 @@
           0.024,
           358.92
         ]
-      },
-      "$description": "4. PRIMITIVES — Plasma (magenta · accent · live data) Anchored on the reference brand magenta #f20084 at the 500 step."
+      }
     },
     "200": {
       "$type": "color",
@@ -605,8 +603,7 @@
   },
   "color": {
     "tidal-500": {
-      "$value": "{tidal.500}",
-      "$description": "6b. COLOR ALIASES — brand primitives exposed as color tokens Tailwind v4 bridge and Style Dictionary consumers reference brand colors as --color-*; these aliases make them first-class color tokens and export them under color.* in the DTCG document."
+      "$value": "{tidal.500}"
     },
     "plasma-500": {
       "$value": "{plasma.500}"
@@ -784,8 +781,7 @@
           0.016,
           230
         ]
-      },
-      "$description": "Control edge: the border of an input, select, textarea or secondary/outline button. Must clear 3:1 against every surface it can sit on (WCAG 1.4.11). The binding surface is --color-surface-3 in both themes: at the previous 62%/56% the edge measured 3.01:1 light and 2.84:1 dark there, so the dark step failed the contract this comment states. 61%/58% measures 3.14 and 3.09 — the smallest change that clears 3:1 with margin, chosen by sweeping the same canvas estimator the gate certifies with."
+      }
     },
     "primary": {
       "$value": "{brand.600}"
@@ -819,8 +815,7 @@
       }
     },
     "primary-solid": {
-      "$value": "{brand.700}",
-      "$description": "Filled surfaces need one extra step of depth so white text clears 4.5:1 on a light background."
+      "$value": "{brand.700}"
     },
     "on-primary-solid": {
       "$type": "color",
@@ -1301,8 +1296,7 @@
       "$value": {
         "value": 0.25,
         "unit": "rem"
-      },
-      "$description": "8. SPACE — 4px base, semantic aliases for the rhythm layer Hand-picked steps, not a single ratio: the bottom half (0.25–1.25) serves component internals; the top half (1.75–5) is a ~1.4 ratio for page-level rhythm. A single ratio would not serve both."
+      }
     },
     "2xs": {
       "$type": "dimension",
@@ -1380,8 +1374,7 @@
   "radius": {
     "scale": {
       "$type": "number",
-      "$value": 1,
-      "$description": "9. RADIUS — generously round, but not uniformly soft Driven by --radius-scale so a whole product can be tightened or softened from one value."
+      "$value": 1
     },
     "xs": {
       "$type": "dimension",
@@ -1976,16 +1969,14 @@
     },
     "hue": {
       "$type": "number",
-      "$value": 182.5,
-      "$description": "One hue drives the whole brand layer. Change it and every primary surface, ring and tint follows. The documented ramps above stay fixed, so the palette reference never drifts."
+      "$value": 182.5
     },
-    "$description": "Brand knob"
+    "$description": "BORDERS"
   },
   "density": {
     "density": {
       "$type": "number",
-      "$value": 1,
-      "$description": "A single multiplier that compresses row padding and gaps, so the same table can serve a 34-inch analyst monitor and an embedded widget. 1 = comfortable, 0.72 = compact."
+      "$value": 1
     },
     "compact": {
       "$type": "number",
@@ -2003,7 +1994,7 @@
       "$type": "number",
       "$value": 0.875
     },
-    "$description": "Density"
+    "$description": "Borders"
   },
   "focus": {
     "width": {
@@ -2025,8 +2016,7 @@
           0.12,
           182
         ]
-      },
-      "$description": "Categorical — eight series, ordered so neighbouring hues stay apart. Cap at eight: past that, adjacent colours stop being reliably distinguishable and the tail should fold into \"other\". Closest pairs by luminance (C-20, measured): light 2↔8 (ΔL .0053), dark 1↔5 (ΔL .0001, ratio 1.00). Series 1 stays the default (brand hue) by design; separation is reported, not gated, and the dash pattern discharges WCAG 1.4.1. No reordering performed."
+      }
     },
     "2": {
       "$type": "color",
@@ -2191,8 +2181,7 @@
           0.02,
           182
         ]
-      },
-      "$description": "Cyclic — equal lightness, hue carries the encoding, wraps seamlessly. For bearing/aspect/phase/time-of-day data where 0 and 360 are the same value: index mod N, so the last stop meets the first. The seam is a neutral (low chroma) so the wrap reads as continuous rather than as a hard edge."
+      }
     },
     "cyc-2": {
       "$type": "color",
@@ -2441,7 +2430,7 @@
     "attribution-surface": {
       "$value": "{color.surface-1}"
     },
-    "$description": "Sequential — one hue, rising lightness."
+    "$description": "Diverging — reserved for real midpoint (above/below target)."
   },
   "data": {
     "grid-max-height": {

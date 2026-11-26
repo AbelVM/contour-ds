@@ -17,7 +17,6 @@ class ContourAvatar extends ContourBase {
       if (size) this.classList.add("c-avatar--" + size);
       const variant = this.getAttribute("variant");
       if (variant) this.classList.add("c-avatar--" + variant);
-      // Drop previously generated img/status so re-render doesn't stack.
       const oldImg = this.querySelector("img.c-avatar__img");
       if (oldImg) oldImg.remove();
       const oldDot = this.querySelector(".c-avatar__status");
@@ -31,7 +30,6 @@ class ContourAvatar extends ContourBase {
         img.alt = name || "";
         img.loading = "lazy";
         img.decoding = "async";
-        // R24-55: img-error → initials fallback.
         img.addEventListener("error", () => {
           img.remove();
           if (name) {
@@ -42,9 +40,7 @@ class ContourAvatar extends ContourBase {
         this.appendChild(img);
       } else if (name) {
         const initials = name.split(" ").map((w) => w[0]).join("").toUpperCase().slice(0, 2);
-        // Keep initials as text only when no img.
         if (!this.querySelector("img.c-avatar__img")) {
-          // Remove any stray text nodes? Keep simple: set textContent if no img.
         }
         this.textContent = initials;
       }
@@ -74,7 +70,6 @@ class ContourBadgeFull extends ContourBase {
       if (size) this.classList.add("c-badge--" + size);
       const label = this.getAttribute("label");
       if (label) {
-        // Preserve remove button if present.
         let textNode = null;
         for (const n of this.childNodes) { if (n.nodeType === 3) { textNode = n; break; } }
         if (textNode) textNode.nodeValue = label;
@@ -108,9 +103,6 @@ class ContourChipFull extends ContourBase {
     static get properties() { return { variant: { attribute: "variant" }, key: { attribute: "key" }, value: { attribute: "value" }, live: { attribute: "live", type: Boolean } }; }
     render() {
       this.classList.add("c-chip");
-      // A static filter chip is a label, not a live region. Only a chip the
-      // author marks `live` announces; otherwise a page with 50 chips creates
-      // 50 politeness regions that may speak on load.
       if (flagOn(this, "live") && !this.hasAttribute("role")) this.setAttribute("role", "status");
       else if (!flagOn(this, "live") && this.getAttribute("role") === "status" && this._autoChipRole) this.removeAttribute("role");
       this._autoChipRole = flagOn(this, "live");
@@ -145,8 +137,6 @@ class ContourTag extends ContourBase {
     static get properties() { return { label: { attribute: "label" }, removable: { attribute: "removable", type: Boolean }, variant: { attribute: "variant" }, live: { attribute: "live", type: Boolean } }; }
     render() {
       this.classList.add("c-tag");
-      // A tag is normally a static label. `live` opts it into a polite region,
-      // so a wall of tags does not create a wall of announcements.
       if (flagOn(this, "live") && !this.hasAttribute("role")) this.setAttribute("role", "status");
       else if (!flagOn(this, "live") && this.getAttribute("role") === "status" && this._autoTagRole) this.removeAttribute("role");
       this._autoTagRole = flagOn(this, "live");
@@ -155,7 +145,6 @@ class ContourTag extends ContourBase {
       if (variant) this.classList.add("c-tag--" + variant);
       const label = this.getAttribute("label");
       if (label) {
-        // Update the text node without clobbering the remove button.
         let textNode = null;
         for (const n of this.childNodes) {
           if (n.nodeType === 3) { textNode = n; break; }
@@ -178,9 +167,6 @@ class ContourTag extends ContourBase {
       }
     }
     enhance() {
-      // Interaction lives in behaviours.mjs, which the shadow wrappers call too.
-      // One implementation, so the two layers cannot drift apart again: the shadow
-      // copy queried its root for slotted nodes, found none, and wired nothing.
       wireRemovable(this);
     }
   }
@@ -212,8 +198,6 @@ class ContourPill extends ContourBase {
     static get properties() { return { label: { attribute: "label" }, live: { attribute: "live", type: Boolean }, variant: { attribute: "variant" } }; }
     render() {
       this.classList.add("c-pill");
-      // `live` is the pill's opt-in to a polite region. A static pill is a label:
-      // role=status on every instance makes a page of pills announce itself.
       if (flagOn(this, "live") && !this.hasAttribute("role")) this.setAttribute("role", "status");
       else if (!flagOn(this, "live") && this.getAttribute("role") === "status" && this._autoPillRole) this.removeAttribute("role");
       this._autoPillRole = flagOn(this, "live");
@@ -271,10 +255,6 @@ class ContourSkeleton extends ContourBase {
       Array.from(this.classList).forEach((c) => { if (c.startsWith("c-skeleton--")) this.classList.remove(c); });
       const size = this.getAttribute("size");
       if (size) this.classList.add("c-skeleton--" + size);
-      // A skeleton is a decorative placeholder: it is hidden from assistive
-      // technology, and the loading state (contour-loading) is what announces.
-      // The old code set role=status AND aria-hidden=true, which is a live
-      // region that can never speak.
       if (!this.hasAttribute("aria-hidden")) this.setAttribute("aria-hidden", "true");
       const shimmer = this.getAttribute("shimmer");
       if (!flagOn(this, "shimmer") || shimmer === "off") this.classList.add("c-skeleton--static");
@@ -740,9 +720,7 @@ class ContourDatamark extends ContourBase {
     static get properties() { return { value: { attribute: "value" }, unit: { attribute: "unit" }, label: { attribute: "label" }, format: { attribute: "format" }, locale: { attribute: "locale" } }; }
     render() {
       this.classList.add("c-datamark");
-      // The guide sets `value` on this element (`<contour-datamark value="42">`),
-      // and the block's own specimen is the number with an optional unit — reading
-      // only `label` meant the published specimen rendered an empty box.
+      // The guide sets value on this element; read value, not only label.
       const value = this.getAttribute("value");
       const unit = this.getAttribute("unit");
       const label = this.getAttribute("label");

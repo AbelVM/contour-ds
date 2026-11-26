@@ -53,9 +53,7 @@ class ContourDashShell extends ContourBase {
       this.setAttribute("role", "region");
       const title = this.getAttribute("title");
       if (title) {
-        // `.c-dash-shell` is the grid and owns no title; the guide's title lives
-        // on the toolbar as `.c-dash-toolbar__title`, so the shell composes that
-        // block instead of inventing a part of its own.
+// `.c-dash-shell` owns no title; toolbar carries `.c-dash-toolbar__title`.
         const bar = this.ensure(".c-dash-toolbar", () => { const el = document.createElement("div"); el.className = "c-dash-toolbar"; return el; });
         if (bar.parentNode === this && this.firstChild !== bar) this.prepend(bar);
         const h = bar.querySelector(".c-dash-toolbar__title") || (() => { const el = document.createElement("span"); el.className = "c-dash-toolbar__title"; bar.appendChild(el); return el; })();
@@ -130,17 +128,13 @@ class ContourDashKpiRow extends ContourBase {
       this.classList.add("c-dash-kpi-row");
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("title") || "KPI row");
-      // Drop previously generated kpis so re-render doesn't stack. Only the ones
-      // this component generated: an authored <contour-kpi> is the author's own
-      // child, and removing it destroyed their content on every render (F-FC13).
+// Remove only generated kpis on re-render; authored ones stay (F-FC13).
       Array.from(this.querySelectorAll("contour-kpi[data-contour-generated]")).forEach((n) => n.remove());
       const items = this.getAttribute("items");
       let parsed = null;
       if (items) { try { parsed = JSON.parse(items); } catch (e) { parsed = null; } }
       if (Array.isArray(parsed) && parsed.length) {
-        // The row is a projection of the KPI API, not a two-attribute subset: a
-        // dashboard cannot read delta/direction/note/unit through the row if the
-        // row drops them here.
+// Row projects the full KPI API (delta, direction, note, unit...).
         const passthrough = ["value", "label", "delta", "direction", "note", "unit", "format", "variant", "thresholds", "threshold", "sparkline", "polarity", "locale"];
         parsed.forEach((it, i) => {
           const k = document.createElement("contour-kpi");
@@ -148,24 +142,20 @@ class ContourDashKpiRow extends ContourBase {
             for (const key of passthrough) {
               const val = it[key];
               if (val !== undefined && val !== null) {
-                // R24-141: JSON.stringify non-string values so thresholds
-                // objects/arrays survive as attributes instead of
-                // "[object Object]" / "10,20".
+// R24-141: JSON.stringify non-string values so thresholds survive as attributes.
                 k.setAttribute(key, typeof val === "string" ? val : JSON.stringify(val));
               }
             }
           } else {
             k.setAttribute("value", String(it));
           }
-          // One tab stop for the row; arrow keys rove. The keydown handler below
-          // needs a tabbable item or document.activeElement is never in the list.
+// One tab stop; roving keydown needs a tabbable item.
           k.setAttribute("tabindex", i === 0 ? "0" : "-1");
           k.dataset.contourGenerated = "";
           this.appendChild(k);
         });
       }
-      // No placeholder: an empty row renders the author's own children or
-      // nothing. A generated "KPI 0" is invented data.
+// Empty row keeps authored children or nothing; no invented KPI.
     }
     enhance() {
       if (this._wiredDashKpiRow) return;
@@ -205,9 +195,7 @@ class ContourDashFreshness extends ContourBase {
       this.setAttribute("aria-live", "polite");
       const label = this.getAttribute("label");
       const value = this.getAttribute("value");
-      // The block defines no elements of its own: the guide's chip is a live dot
-      // followed by its text, so the dot is the real `.c-dot` and the words are a
-      // text node rather than two invented parts.
+// `.c-dot` is the live dot; words are a text node.
       const dot = this.ensure(".c-dot", () => { const el = document.createElement("span"); el.className = "c-dot c-dot--live c-dot--accent"; el.setAttribute("aria-hidden", "true"); return el; });
       if (dot.parentNode !== this) this.appendChild(dot);
       // Reset stale text node reference after base-class cleanup.
@@ -232,17 +220,13 @@ class ContourSavedView extends ContourBase {
       } else {
         this.classList.remove("c-saved-view--active");
       }
-      // The thumbnail is a picture of the view, so it is named rather than
-      // hidden: `aria-hidden` told a screen reader the view had no preview at
-      // all (F-CSS22). It carries no information the name does not already
-      // give, so the label repeats the name instead of inventing one.
+// Thumb named, not aria-hidden: name already covers it (F-CSS22).
       const thumb = this.ensure(".c-saved-view__thumb", () => {
         const el = document.createElement("div");
         el.className = "c-saved-view__thumb";
         return el;
       });
-      // R24-145: role + aria-label on the thumb every render, including authored
-      // thumbs — the factory alone only covers generated ones.
+// R24-145: role + aria-label on thumb every render; factory covers generated only.
       thumb.setAttribute("role", "img");
       thumb.setAttribute("aria-label", `${labelText(this, "preview", "Preview")} — ${this.getAttribute("name") || labelText(this, "unnamed", "Saved view")}`);
       if (thumb.parentNode !== this) this.appendChild(thumb);
@@ -266,9 +250,7 @@ class ContourSavedView extends ContourBase {
       }
       let actions = this.querySelector(".c-saved-view__actions");
       if (!actions) { actions = document.createElement("div"); actions.className = "c-saved-view__actions"; this.appendChild(actions); }
-      // The controls are matched by `data-*` in enhance(), not by their words:
-      // a localised `labels` value changes the text, and an equality test on
-      // "Apply" then left the button inert (the activity-feed defect, R18-80).
+// Controls matched by data-*, not text (localisation + R18-80 defect).
       const apply = actions.querySelector(".c-saved-view__apply") || (() => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--ghost c-btn--sm"; b.setAttribute("data-saved-view-apply", ""); actions.appendChild(b); return b; })();
       applyLabel(apply, this, "apply", "Apply");
       const remove = actions.querySelector(".c-saved-view__remove") || (() => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--ghost c-btn--sm"; b.setAttribute("data-saved-view-remove", ""); actions.appendChild(b); return b; })();
@@ -296,10 +278,7 @@ class ContourProvenance extends ContourBase {
       this.classList.add("c-provenance");
       this.setAttribute("role", "group");
       this.setAttribute("aria-label", labelText(this, "provenance", "Data provenance"));
-      // Provenance is a readout that changes underneath the reader (a new
-      // source is resolved, a confidence is revised). Without a live region the
-      // change is silent unless the reader goes looking for it (F-CSS23). An
-      // author's own live-region choice is left alone.
+// Provenance updates silently without a live region; polite one set unless authored (F-CSS23).
       if (!this.hasAttribute("aria-live")) this.setAttribute("aria-live", "polite");
       const source = this.getAttribute("source");
       if (source) {
@@ -314,10 +293,7 @@ class ContourProvenance extends ContourBase {
       const confidence = this.getAttribute("confidence");
       if (confidence) {
         const c = this.ensure(".c-provenance__confidence", () => { const el = document.createElement("span"); el.className = "c-provenance__confidence"; return el; });
-        // Only the three modelled levels get a modifier. An unknown value used
-        // to produce `c-provenance__confidence--high-ish`, a class with no rule
-        // behind it, so the confidence silently lost its colour coding
-        // (F-CSS23). The text still names what the consumer passed.
+// Only high/medium/low get a modifier; unknown → --unknown (no-rule class dropped, F-CSS23).
         const level = String(confidence).toLowerCase();
         const known = level === "high" || level === "medium" || level === "low";
         c.className = "c-provenance__confidence" + (known ? " c-provenance__confidence--" + level : " c-provenance__confidence--unknown");
@@ -368,8 +344,7 @@ class ContourFeatureInspector extends ContourBase {
       this.classList.add("c-feature-inspector");
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
       if (this.getAttribute("title")) this.setAttribute("aria-label", this.getAttribute("title"));
-      // R24-142: read the open value — open="false" must close; presence alone
-      // is not "open".
+// R24-142: open="false" closes; presence alone is not open.
       const openAttr = this.getAttribute("open");
       const open = openAttr !== null && openAttr !== "false";
       if (open) this.setAttribute("open", "");
@@ -385,8 +360,7 @@ class ContourFeatureInspector extends ContourBase {
       if (data) {
         try {
           const parsed = JSON.parse(data);
-          // R24-142: only plain objects become fields — arrays and other JSON
-          // shapes stay out so indices never leak as labels.
+// R24-142: only plain objects become fields; arrays stay out.
           if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
             for (const [k, v] of Object.entries(parsed)) {
               const field = document.createElement("div");
@@ -405,10 +379,7 @@ class ContourFeatureInspector extends ContourBase {
         } catch (e) { warnBadJson(this, "attribute", e); }
       }
       const actions = this.ensure(".c-feature-inspector__actions", () => { const el = document.createElement("div"); el.className = "c-feature-inspector__actions"; return el; });
-      // The actions container used to be created and left empty, so the
-      // `contour:inspect-action` event it forwards could never fire from the
-      // component's own UI. `actions` (a JSON array of labels or {label,value})
-      // fills it; authored buttons still work.
+// Empty actions strip could never fire contour:inspect-action; `actions` fills it.
       Array.from(actions.querySelectorAll("[data-inspect-action]")).forEach((n) => n.remove());
       const actionsAttr = this.getAttribute("actions");
       if (actionsAttr) {
@@ -427,9 +398,7 @@ class ContourFeatureInspector extends ContourBase {
           }
         } catch (e) { warnBadJson(this, "attribute", e); }
       }
-      // R24-142: hide the actions strip when it holds nothing — generated or
-      // authored. Authored buttons are never removed (only [data-inspect-action]
-      // nodes above are), so an authored-only strip stays visible.
+// R24-142: hide strip when empty; authored buttons stay (generated nodes only).
       actions.style.display = actions.hasChildNodes() ? "" : "none";
     }
     enhance() {

@@ -1,17 +1,10 @@
 /* ============================================================================
-   CONTOUR — Data & dashboard components
-   ----------------------------------------------------------------------------
-   For technical dashboards: KPI tiles, panels, filter bars, dense tables,
-   chart frames and legends. These components read data; they are tuned for
-   scanning and comparison rather than for narrative.
+   CONTOUR — Data & dashboard components (charts, gauges, axes, marks)
    ========================================================================= */
 
 @layer components {
 
-  /* =======================================================================
-     4a. HEATMAP
-     2D grid with colour-encoded cells for density or magnitude.
-     ======================================================================= */
+  /* 4a. HEATMAP */
   .c-heatmap {
     display: grid;
     gap: 1px;
@@ -23,8 +16,7 @@
 
   .c-heatmap__cell {
     aspect-ratio: 1;
-    /* --c is the encoded value band the component writes per cell; the
-       surface is the "no data" floor, not the value colour. */
+    /* --c is the encoded value band; the surface is the "no data" floor. */
     background: var(--c, var(--color-surface-1));
     transition: opacity var(--dur-fast) var(--ease-standard);
   }
@@ -68,10 +60,7 @@
     background: var(--gradient-heat);
   }
 
-  /* =======================================================================
-     4b. CONTOUR PLOT
-     2D density with isoline overlay — the signature motif as function.
-     ======================================================================= */
+  /* 4b. CONTOUR PLOT */
   .c-contour-plot {
     display: block;
     position: relative;
@@ -116,10 +105,7 @@
     color: var(--color-text-subtle);
   }
 
-  /* =======================================================================
-     5. CHART FRAME
-     A slot for a visualisation: grid lines, axis labels, and a legend.
-     ======================================================================= */
+  /* 5. CHART FRAME */
   .c-chart__plot {
     position: relative;
     aspect-ratio: 16 / 7;
@@ -128,18 +114,8 @@
     max-inline-size: 100%;
     overflow: hidden;
     border-block-end: 1px solid var(--chart-axis);
-    /* One band per VALUE-axis interval, so a gridline lands on every value tick
-       BY CONSTRUCTION: a band is `100% / (ticks - 1)` tall. `--chart-ticks` is
-       how many values the author's scale produces — `Contour.chart.ticks()`
-       returns them — and a y-axis element, when the vocabulary grows one, uses
-       that same count, which is the whole point of making it a number rather
-       than a literal 25%.
-
-       It is NOT the category axis. `.c-chart__axis` below runs left-to-right
-       with `space-between` category labels (Mon…Sun); the bands are horizontal,
-       so they mark the value axis and never the category one. Measured: seven
-       category labels sit at 1.03…98.97% across, while the bands step 25% up —
-       two different axes, and no count of category labels can align with them. */
+    /* One band per VALUE-axis interval, so a gridline lands on a value tick by
+       construction (not the category axis). --chart-ticks is the value count. */
     background-image: repeating-linear-gradient(
       to top,
       var(--chart-grid) 0 1px,
@@ -161,9 +137,7 @@
     align-items: flex-end;
     gap: calc(var(--space-2xs) * var(--density, 1));
   }
-  /* The histogram's own bars are SVG rects (see the div-bar note below); the
-     flex rule is for a div bar in a flex plot, so it is element-scoped rather
-     than leaking `flex` onto a rect. */
+  /* The histogram's bars are SVG rects; this flex rule is for a div bar only. */
   .c-chart--histogram div.c-chart__bar {
     flex: 1 1 0;
   }
@@ -177,9 +151,7 @@
     gap: calc(var(--space-2xs) * var(--density, 1));
   }
 
-  /* Colour-vision preview (C-34): owned by the component root. The filter
-     keys on the element's own [data-cvd] attribute, set by ds.js, so no
-     descendant selector reaches into another component. */
+  /* Colour-vision preview (C-34): keyed on the element's own [data-cvd]. */
   .u-cvd-target[data-cvd="deuteranopia"],
   .c-chart[data-cvd="deuteranopia"],
   .c-datamark[data-cvd="deuteranopia"] {
@@ -252,14 +224,8 @@
     }
   }
 
-  /* The div bar is the no-script paint route: a consumer (or the guide's own
-     specimen) positions a span with --x/--h/--w and gets a bar with no JS at
-     all. It must be qualified with the element, because the *same class* is
-     what the chart component puts on an SVG <rect> — and an unqualified rule
-     here set `inline-size`/`block-size`/`inset-*` on those rects, which
-     overrode the geometry attributes `barRects()` had just computed. Five
-     values [1,5,3,9,2] rendered as five equal 104.5px bars (DC-1). Geometry
-     on a rect comes from x/y/width/height; CSS geometry is for the div only. */
+  /* The no-script paint route. Element-qualified because the same class on an
+     SVG <rect> must keep its geometry attributes, not CSS geometry. */
   div.c-chart__bar {
     position: absolute;
     inset-block-end: 0;
@@ -270,17 +236,14 @@
     background: var(--c, var(--chart-1));
   }
 
-  /* SVG marks: the web component renders rect.c-chart__bar, which the div
-     block rule above cannot reach — without a fill rule the rects default to
-     black and the series colour (--c) is never consumed (R28-07 / CD-01). */
+  /* SVG marks: the web component renders rect.c-chart__bar, which the div rule
+     cannot reach — without a fill the rects default to black. */
   rect.c-chart__bar {
     fill: var(--c, var(--chart-1));
   }
 
   /* The unfiltered distribution behind a histogram selection. Keyed on the
-     attribute, not a variant class: a `--context` class would make
-     `_applyParts` publish `part="bar--context"`, inventing a part surface for
-     a decoration. */
+     attribute, not a variant class, so no part surface is invented. */
   .c-chart__bar[data-context] {
     opacity: 0.3;
     pointer-events: none;
@@ -295,10 +258,8 @@
     vector-effect: non-scaling-stroke;
   }
 
-  /* Series redundancy. The palette separates eight hues by hue, not by
-     lightness, so a line also carries a dash pattern. One rule, applied by
-     series index — the chart never asks the reader to tell two colours
-     apart. */
+  /* Series redundancy: a line also carries a dash pattern, so the reader never
+     has to tell two hues apart. */
   .c-chart__line[data-series="1"],
   .c-time-series__line[data-series="1"] {
     stroke-dasharray: var(--chart-dash-1);
@@ -333,31 +294,13 @@
     stroke-dasharray: var(--chart-dash-8);
   }
 
-  /* -- Chart geometry contract (T-136, superseded by C-24) -------------
-     The band is derived from `--chart-ticks`, so a gridline lands on every
-     value tick by construction; a literal 25% could only ever agree with one
-     particular tick count, which is what the earlier version of this note
-     called a permanent ceiling. It was not permanent, only un-parameterised.
+  /* -- Chart geometry contract: the band derives from --chart-ticks so a
+     gridline lands on a value tick; the value ticks are the consumer's. */
 
-     Still the honest limit, and it is a different one: the frame ships the
-     vocabulary (plot, axis, line, bar, point, band, missing, hover, tooltip)
-     and the VALUE ticks are the consumer's, computed from
-     Contour.chart.ticks(). There is no y-axis element, so the number lives in
-     `--chart-ticks` and nothing renders it; the category axis is a separate
-     axis and is not what the bands measure. `node
-     tools/check-chart-geometry.mjs` asserts the derivation.
-     ------------------------------------------------------------------ */
-
-  /* -- Chart states -------------------------------------------------- */
-  /* These tokens were declared and never read. They are the vocabulary the
-     chart frame needs for the states a real chart has: missing data, hover,
-     and a tooltip. Wiring them here makes them live. */
+  /* -- Chart states: vocabulary for missing data, hover and tooltip. */
   .c-chart__missing {
-    /* The pattern is a def the host inlines (src/svg/chart-patterns.svg). SVG
-       paint takes a fallback colour, so a page that never inlines the sprite
-       still paints missing data instead of falling through to initial black.
-       `node tools/check-defs.mjs` requires both: a definition inside src/, and
-       a fallback on a paint property. */
+    /* A def the host inlines; the fallback colour keeps a page that never
+       inlines the sprite from painting initial black. */
     fill: url(#contour-hatch-missing) var(--chart-missing);
   }
 
@@ -365,13 +308,8 @@
     fill: var(--chart-missing);
   }
 
-  /* Hover is a STATE, not a class. `.c-chart__hover` was declared with zero
-     consumers in the guide, the templates and ds.js — a rule no author could
-     reach, which is the same failure as a token nobody reads. So the highlight
-     hangs off the marks themselves: it works with no script at all, and the two
-     paint routes are covered because a bar is a div (background) and a point is
-     an SVG mark (fill). A `fill` on a div and a `background` on an SVG element
-     are both ignored, so one rule serves both. */
+  /* Hover is a STATE on the marks themselves, so it works with no script; one
+     rule serves both paint routes (div background, SVG fill). */
   .c-chart__bar:hover,
   .c-chart__point:hover,
   .c-chart__band:hover {
@@ -379,12 +317,8 @@
     background: var(--chart-hover);
   }
 
-  /* The tooltip is positioned by its plot, not by a script: --chart-tip-* are
-     the anchors a consumer sets from the datum it is showing, declared in
-     tokens.css rather than invented here — a var() to a token that exists
-     nowhere is what check-tokens fails the build on. Before this the class
-     carried only a colour pair, so a tooltip had no size, no offset and no
-     stacking — it could not appear on top of the mark it describes. */
+  /* The tooltip is positioned by its plot via --chart-tip-* anchors, not a
+     script. */
   .c-chart__tooltip,
   .c-time-series__tooltip {
     position: absolute;
@@ -398,17 +332,12 @@
     font-family: var(--font-mono);
     font-size: var(--type-micro);
     white-space: nowrap;
-    /* The tooltip follows the pointer; it must not become the target. A tip that
-       captures pointer events sits over its own mark, cancels the :hover that
-       opened it, and flickers. */
+    /* The tooltip must not capture the pointer, or it cancels its own :hover. */
     pointer-events: none;
   }
 
   /* -- Sequential and diverging bands -------------------------------- */
-  /* The sequential ramp is for ordered data (isolines, density, choropleth
-     classes). The diverging ramp is for data with a real midpoint. Both
-     were declared and never consumed; they are the vocabulary the spatial
-     marks (T-50) will be built on. */
+  /* Sequential ramp for ordered data; diverging for data with a real midpoint. */
   .c-chart__band--seq-1 { fill: var(--chart-seq-1); }
   .c-chart__band--seq-2 { fill: var(--chart-seq-2); }
   .c-chart__band--seq-3 { fill: var(--chart-seq-3); }
@@ -421,11 +350,9 @@
   .c-chart__band--div-mid { fill: var(--chart-div-mid); }
   .c-chart__band--div-pos { fill: var(--chart-div-pos); }
 
-  /* The legend previews the pattern, so the key and the chart agree. */
-  /* Series 1 is the solid line — --chart-dash-1 is `none` — so its key is a
-     solid bar, not a pattern. Painted with background-color, because the base
-     .c-legend__swatch--line is deliberately transparent to let a dashed key
-     show the surface through its gaps. */
+  /* The legend previews the pattern so key and chart agree. Series 1 is solid
+     (--chart-dash-1 is none); painted with background-color because the base
+     swatch is transparent to let a dashed key show the surface through. */
   .c-legend__swatch--line[data-series="1"] {
     background-color: var(--c, var(--chart-1));
   }
@@ -522,13 +449,8 @@
     background-color: transparent;
   }
 
-  /* Classification disclosure (C-13). A choropleth is a claim about the data,
-     not a picture of it: identical hues mean different places under equal
-     intervals and under quantiles, and an unnormalised count reads as density
-     wherever the population happens to be. So the method and the normalisation
-     are part of the legend rather than a caption an author might skip — and a
-     classified specimen that omits either is refused by the spatial contract
-     gate, which is the only way this rule survives the next refactor. */
+  /* Classification disclosure (C-13): a choropleth is a claim about the data,
+     so the method and normalisation are part of the legend. */
   .c-legend__method,
   .c-legend__norm {
     grid-column: 1 / -1;
@@ -537,14 +459,12 @@
     color: var(--color-text-subtle);
   }
 
-  /* The method carries the claim, so it is not printed as a footnote. */
+  /* The method carries the claim, so it is not a footnote. */
   .c-legend__method {
     color: var(--color-text-muted);
   }
 
-  /* =======================================================================
-     8l. STREAMING CHART — chart that appends data points
-     ======================================================================= */
+  /* 8l. STREAMING CHART */
   .c-streaming-chart {
     position: relative;
     inline-size: 100%;
@@ -586,17 +506,13 @@
   .c-streaming-chart__live-dot {
     fill: var(--color-accent);
     animation: c-ping var(--dur-ping) var(--ease-out-expo) infinite;
-    /* The ping scales about the SVG origin by default, which for a dot at
-       cx=300 in a 300-wide viewBox flings it off the right edge of its own
-       chart and out of the page at narrow widths. Scaling about the dot's
-       own fill keeps the pulse inside the chart. */
+    /* Scale about the dot's own fill, not the SVG origin, or the ping flings
+       off the chart at narrow widths. */
     transform-box: fill-box;
     transform-origin: center;
   }
 
-  /* =======================================================================
-     GAUGE — threshold-zoned dial
-     ======================================================================= */
+  /* GAUGE — threshold-zoned dial */
   .c-gauge {
     display: grid;
     gap: calc(var(--space-2xs) * var(--density, 1));
@@ -651,9 +567,7 @@
     padding: calc(var(--space-md) * var(--density, 1));
   }
 
-  /* =======================================================================
-     AXIS — chart axis with ticks
-     ======================================================================= */
+  /* AXIS — chart axis with ticks */
   .c-axis {
     position: relative;
     display: flex;
@@ -663,26 +577,20 @@
   }
   .c-axis--horizontal { flex-direction: row; justify-content: space-between; }
   .c-axis--vertical { flex-direction: column; justify-content: space-between; }
-  /* Default tick layout: flex, for authored `.c-axis__tick` children that a
-     consumer writes by hand (the guide's own specimen). */
+  /* Default tick layout for hand-authored .c-axis__tick children. */
   .c-axis__tick {
     display: flex;
     align-items: center;
     gap: calc(var(--space-3xs) * var(--density, 1));
   }
-  /* R24-34: ticks positioned by VALUE. The old rule laid every tick out with
-     `justify-content: space-between`, so on a 0–100 scale "1" sat at the
-     midpoint of a 0–10 range — the axis lied about where its own ticks sit.
-     The component now writes `--tick-pos` (a percent of the numeric range)
-     on each generated tick and toggles this class on the host; the sheet
-     pins the tick to that position instead of letting flex space it out.
-     Authored ticks keep the flex rule above. */
+  /* Value ticks positioned by --tick-pos (a percent of the numeric range), not
+     flex space-between, so a tick sits where its value is. Authored ticks keep
+     the flex rule above. */
   .c-axis--value-ticks {
     display: block;
     inline-size: 100%;
     min-inline-size: 0;
-    /* Absolute ticks are out of flow, so the axis needs its own height or it
-       collapses to zero (guide-contract zero-size arm). */
+    /* Absolute ticks are out of flow, so the axis needs its own height. */
     min-block-size: calc(var(--type-micro) * 2);
   }
   .c-axis--value-ticks .c-axis__tick {
@@ -690,7 +598,7 @@
     inset-inline-start: var(--tick-pos, 0%);
     transform: translateX(-50%);
   }
-  /* Vertical axis: ticks run down the block axis, so pin them by block-start. */
+  /* Vertical axis: ticks run down the block axis, so pin by block-start. */
   .c-axis--vertical.c-axis--value-ticks {
     inline-size: auto;
     block-size: 100%;
@@ -707,9 +615,7 @@
     stroke-width: 1;
   }
 
-  /* =======================================================================
-     BRUSH — range-selection overlay
-     ======================================================================= */
+  /* BRUSH — range-selection overlay */
   .c-brush {
     position: relative;
     display: block;
@@ -740,9 +646,8 @@
     inline-size: 6px;
     background: var(--color-primary);
     cursor: ew-resize;
-    /* R24-153: the visible bar stays 6px, but the hit target is grown to
-       ≥24px (WCAG 2.5.8) with a transparent centred pseudo-element so a
-       pointer — and the focus ring — have a usable area to land on. */
+    /* Visible bar stays 6px; a transparent centred ::before grows the hit
+       target to ≥24px (WCAG 2.5.8). */
   }
   .c-brush__handle::before {
     content: "";

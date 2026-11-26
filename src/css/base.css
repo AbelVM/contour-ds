@@ -1,12 +1,7 @@
-/* ============================================================================
-   CONTOUR — Base layer
-   Reset · document theme · typography · layout primitives.
-   ========================================================================= */
+/* CONTOUR — Base: reset, theme, typography, layout primitives */
 
 @layer base {
-  /* -----------------------------------------------------------------------
-     Reset
-     ----------------------------------------------------------------------- */
+  /* -- Reset */
   *,
   *::before,
   *::after {
@@ -26,18 +21,13 @@
     color-scheme: light dark;
   }
 
-  /* Theme switches must be instant: the colour/background transitions that
-     make hover states feel alive would otherwise animate every element on
-     the page one after another. The class is toggled around the switch in
-     ds.js / the WC scheme toggle and removed on the next frame. */
+  /* Theme switch must be instant: colour/background transitions would animate every element. Class toggled by ds.js/WC toggle, removed next frame. */
   html.is-theme-switching,
   html.is-theme-switching * {
     transition: none !important;
   }
 
-  /* Manual theme override. The meta element reflects the stored choice; CSS
-     maps it onto `color-scheme` so the cascade stays the source of truth and
-     the page still follows the OS when no override is set. */
+  /* Manual theme override: meta reflects stored choice; CSS maps to color-scheme so cascade stays source of truth, page follows OS when no override. */
   :root:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
   }
@@ -62,25 +52,7 @@
     overflow-x: hidden;
   }
 
-  /* Calm by default (C-30, R25-07). Every element gets the still version
-     unless something opts in. Contour's own components opt in by declaring
-     `transition:` shorthands in the components layer, which outranks this
-     base-layer reset. There is NO `no-preference` restore: an earlier comment
-     claimed one that never shipped, and the claim was false — motion is
-     opt-in, not preference-gated.
-
-     This reset is outer-tree, and an outer-tree normal declaration beats an
-     inner `:host` normal declaration regardless of specificity or layers — so
-     a foreign custom element's own shadow-tree motion (a Lit widget's entry
-     fade, say) is clamped by it too. The documented opt-in extends the
-     existing [data-motion] vocabulary: mark a scope — or the host itself —
-     `data-motion="running"` and the reset stops matching inside it, so the
-     consumer's own declared durations run. `paused` still holds
-     animation-play-state (utilities.css), and the reduced-motion block below
-     is !important: it collapses everything, opt-in or not.
-
-     :where() keeps the reset at zero specificity, so base-layer rules that
-     opt in (`a`, `.skip-link`, `:focus-visible`) keep outranking it. */
+  /* Calm by default (C-30, R25-07): all elements still unless opted in. Components opt in via transition shorthands in components layer (outranks this). Outer-tree reset clamps foreign shadow host motion too. Opt-in: [data-motion="running"] stops reset matching. prefers-reduced-motion is !important, collapses everything. :where() keeps reset at zero specificity so opt-in rules outrank it. */
   *:not(:where([data-motion="running"], [data-motion="running"] *)),
   *:not(:where([data-motion="running"], [data-motion="running"] *))::before,
   *:not(:where([data-motion="running"], [data-motion="running"] *))::after {
@@ -188,9 +160,7 @@
     background-clip: padding-box;
   }
 
-  /* -----------------------------------------------------------------------
-     Typography
-     ----------------------------------------------------------------------- */
+  /* -- Typography */
   h1,
   h2,
   h3,
@@ -257,8 +227,7 @@
     margin-block-start: var(--space-md);
   }
 
-  /* The system's "eyebrow": a mono micro-label. Used above every section
-     title, and as the only all-caps treatment in the system. */
+  /* System "eyebrow": mono micro-label, used above section titles; only all-caps treatment. */
   .label {
     display: inline-flex;
     align-items: center;
@@ -300,9 +269,7 @@
     color: var(--color-text-subtle);
   }
 
-  /* -----------------------------------------------------------------------
-     Layout primitives
-     ----------------------------------------------------------------------- */
+  /* -- Layout primitives */
   .container {
     inline-size: min(100% - (var(--container-gutter) * 2), var(--container-xl));
     margin-inline: auto;
@@ -342,11 +309,7 @@
     position: relative;
   }
 
-  /* Section bands are drawn on a pseudo-element rather than as a background,
-     so they can bleed past the content frame and reach the viewport edges.
-     The bleed offsets are supplied by the layout; without them the band
-     simply fills the section, which is the correct behaviour for a component
-     used inside a narrower column. */
+  /* Section bands on pseudo-element to bleed past content frame to viewport edges. Without bleed offsets, band fills section (correct for narrower column use). */
   .section--sunken,
   .section--raised {
     isolation: isolate;
@@ -392,8 +355,7 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: calc(var(--space-cluster) * var(--density, 1));
     align-items: center;
-    /* The split is a page-level layout, so it responds to the viewport.
-       Components that need to adapt to their own box use @container. */
+    /* Split is page-level layout (responds to viewport). Components adapting to own box use @container. */
     container: split / inline-size;
   }
 
@@ -403,14 +365,10 @@
     }
   }
 
-  /* -----------------------------------------------------------------------
-     Utilities that need to live in base
-     ----------------------------------------------------------------------- */
+  /* -- Utilities (need base) */
   .visually-hidden {
     position: absolute !important;
-    /* Anchored to the containing block, not to the static position. A hidden
-       label inside a horizontally scrolling table would otherwise sit past the
-       edge of the scroller and stretch the page. */
+    /* Anchored to containing block, not static position: prevents hidden label in scrolling table from stretching page. */
     inset-block-start: 0;
     inset-inline-start: 0;
     inline-size: 1px;

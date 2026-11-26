@@ -39,14 +39,14 @@
     {
       "id": "C-06-i",
       "doc": "src/css/tokens.css",
-      "sentence": "One hue drives the whole brand layer. Change it and every primary surface, ring and tint follows.",
+      "sentence": "one hue drives whole brand layer. Change it and every primary surface, ring, tint follows.",
       "owner": "node tools/audit/theme-render-probe.mjs",
       "threshold": "a root --brand-hue re-point must move a freshly mounted .c-btn--primary"
     },
     {
       "id": "C-06-j",
       "doc": "src/css/components-data-charts.css",
-      "sentence": "The pattern is a def the host inlines",
+      "sentence": "A def the host inlines; the fallback colour keeps a page that never inlines the sprite from painting initial black.",
       "owner": "node tools/check-defs.mjs",
       "threshold": "every url(#id) in src/css resolves to a def inside src/, with a fallback on a paint"
     },
