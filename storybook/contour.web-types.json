@@ -806,7 +806,7 @@
         },
         {
           "name": "contour-breadcrumb",
-          "description": "Contour component `c-breadcrumb` (complete-widget). Elements: c-breadcrumb__empty, c-breadcrumb__error, c-breadcrumb__loading, c-breadcrumb__overflow, c-breadcrumb__sep. Parts: breadcrumb. Slots: (default).",
+          "description": "Contour component `c-breadcrumb` (complete-widget). Elements: c-breadcrumb__empty, c-breadcrumb__error, c-breadcrumb__list, c-breadcrumb__loading, c-breadcrumb__overflow, c-breadcrumb__sep. Parts: breadcrumb. Slots: (default).",
           "attributes": [
             {
               "name": "cache-key",

@@ -5,7 +5,7 @@
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
     "blocks": 249,
-    "elements": 930,
+    "elements": 931,
     "variants": 133,
     "states": 377,
     "tokens": 2735,
@@ -1187,10 +1187,11 @@
         "components-misc.css",
         "utilities.css"
       ],
-      "rules": 10,
+      "rules": 12,
       "elements": [
         "c-breadcrumb__empty",
         "c-breadcrumb__error",
+        "c-breadcrumb__list",
         "c-breadcrumb__loading",
         "c-breadcrumb__overflow",
         "c-breadcrumb__sep"

@@ -4685,6 +4685,24 @@
     text-decoration: none;
   }
 
+  /* NAV-21: the items are an <ol>, so the list itself carries the row layout
+     (the host's flex is for the nav, not the items). */
+  .c-breadcrumb__list {
+    display: flex;
+    align-items: center;
+    gap: calc(0.4rem * var(--density, 1));
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .c-breadcrumb__list > li {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(0.4rem * var(--density, 1));
+  }
+
   .c-breadcrumb a:hover {
     color: var(--color-text-strong);
   }

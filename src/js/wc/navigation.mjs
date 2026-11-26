@@ -949,6 +949,12 @@ class ContourBreadcrumb extends ContourBase {
           // one, and the overflow button points at this one through aria-controls.
           if (!n.id) n.id = contourId("contour-breadcrumb-list");
           n.innerHTML = "";
+          // NAV-21: the items are an ordered list, so a screen reader announces
+          // "list, N items" and the position of the current page. The authored
+          // path already reads nav > ol > li; the JSON path now matches it.
+          const ol = document.createElement("ol");
+          ol.className = "c-breadcrumb__list";
+          n.appendChild(ol);
           const sep = this.getAttribute("separator") || "/";
           const max = this._overflowExpanded ? null : this.max;
           const shown = Number.isFinite(max) && max > 1 && parsed.length > max
@@ -970,25 +976,29 @@ class ContourBreadcrumb extends ContourBase {
               this.requestRender();
               this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { expanded: true } }));
             });
-            n.appendChild(btn);
+            const li = document.createElement("li");
+            li.appendChild(btn);
+            ol.appendChild(li);
           }
           shown.forEach((item, i) => {
+            const li = document.createElement("li");
             if (i < shown.length - 1) {
               const a = document.createElement("a");
               a.href = safeHref(item.href || "#");
               a.textContent = item.label || item;
-              n.appendChild(a);
+              li.appendChild(a);
               const s = document.createElement("span");
               s.className = "c-breadcrumb__sep";
               s.setAttribute("aria-hidden", "true");
               s.textContent = sep;
-              n.appendChild(s);
+              li.appendChild(s);
             } else {
               const span = document.createElement("span");
               span.textContent = item.label || item;
               span.setAttribute("aria-current", "page");
-              n.appendChild(span);
+              li.appendChild(span);
             }
+            ol.appendChild(li);
           });
         } catch (e) { warnBadJson(this, "attribute", e); }
        } else if (!items && nav) {
