@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{t}from"./feedback-ByHxLVkR.js";import{t as n}from"./data-C14ePGNu.js";import{t as r}from"./forms-BbnDEm3c.js";var i,a,o,s,c,l,u;function d(){return(d=e((()=>{n(),r(),t(),{expect:i}=__STORYBOOK_MODULE_TEST__,a={title:`Contour/Compositions/FilterBuilder`,tags:[`autodocs`],parameters:{a11y:{test:`error`},contour:{maturity:`composition`},docs:{description:{component:`Filter builder: rules become pills, pills become a table, and an empty result
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{t}from"./feedback-ByHxLVkR.js";import{t as n}from"./data-BMmGIrk_.js";import{t as r}from"./forms-BbnDEm3c.js";var i,a,o,s,c,l,u;function d(){return(d=e((()=>{n(),r(),t(),{expect:i}=__STORYBOOK_MODULE_TEST__,a={title:`Contour/Compositions/FilterBuilder`,tags:[`autodocs`],parameters:{a11y:{test:`error`},contour:{maturity:`composition`},docs:{description:{component:`Filter builder: rules become pills, pills become a table, and an empty result
 is a state with a way out.
 
 The composition rule is that the filter model is the single source of truth —

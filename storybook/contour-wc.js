@@ -10340,7 +10340,7 @@ class ContourMeasure extends ContourBase {
       ["m","km","mi","ft"].forEach((u) => {
         if (!sel.querySelector('option[value="' + u + '"]')) { const o = document.createElement("option"); o.value = u; o.textContent = u; sel.appendChild(o); }
       });
-      const curUnit = this.getAttribute("unit");
+      const curUnit = this._measureUnit !== undefined ? this._measureUnit : this.getAttribute("unit");
       if (curUnit && sel.querySelector('option[value="' + curUnit + '"]')) sel.value = curUnit;
       if (rPoint) {
         const p = this.ensure(".c-measure__point", () => { const el = document.createElement("span"); el.className = "c-measure__point"; return el; });
@@ -10368,7 +10368,10 @@ class ContourMeasure extends ContourBase {
       this.addEventListener("change", (e) => {
         const sel = e.target && e.target.closest ? e.target.closest(".c-measure__unit-select") : null;
         if (sel && this.contains(sel)) {
-          this.setAttribute("unit", sel.value);
+          // Hold the user's choice in a private field, not the observed `unit`
+          // attribute: writing an attribute the element observes re-enters
+          // render. The select already shows the value; render reads the field.
+          this._measureUnit = sel.value;
           this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { unit: sel.value } }));
         }
       });
