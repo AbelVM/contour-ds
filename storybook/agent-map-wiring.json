@@ -1,0 +1,152 @@
+{
+  "version": "1.0",
+  "name": "contour-map-wiring",
+  "audience": "an agent wiring Contour map chrome to a real map engine",
+  "statement": "How Contour's map chrome attaches to an engine. Contour stops at chrome (LIBRESHIP.md §1): the engine, tile pipeline and projection stay consumer-owned. The seam is contour-map-area.attachMap(instance); after that, chrome listens to the engine's viewport and forwards requests. This file gives, per vendor (MapLibre / Mapbox / Leaflet), the mount call, the engine event that feeds each contour:* event, the chrome blocks to mount and the tokens that theme them. Every event, block and token is validated against CONTOUR_EVENTS, the component contract and the token census at build time. No counts are stated here.",
+  "source": "tools/lib/map-wiring.mjs",
+  "seam": {
+    "host": "c-map-area",
+    "method": "attachMap(mapInstance)",
+    "notes": [
+      "Contour chrome is engine-agnostic: attachMap() is duck-typed, so the same chrome works across MapLibre, Mapbox and Leaflet.",
+      "Put chrome in the host's slots (top-right, bottom-left, bottom); the engine container is the light-DOM child."
+    ]
+  },
+  "vendors": [
+    {
+      "id": "maplibre",
+      "label": "MapLibre GL JS",
+      "mount": "new maplibregl.Map({ container, style, center, zoom })",
+      "events": [
+        {
+          "event": "contour:map-attach",
+          "engine": "map.on('load', () => mapArea.attachMap(map))"
+        },
+        {
+          "event": "contour:map-viewport",
+          "engine": "map.on('moveend', () => …) — feed center/zoom/bearing to the chrome"
+        },
+        {
+          "event": "contour:bearing",
+          "engine": "map.on('rotateend', () => …)"
+        },
+        {
+          "event": "contour:zoom",
+          "engine": "map.on('zoomend', () => …)"
+        },
+        {
+          "event": "contour:select",
+          "engine": "map.on('click', layerId, (e) => …) — emit { index, label }"
+        },
+        {
+          "event": "contour:map-popup-reposition",
+          "engine": "map.on('move', () => popup.reposition())"
+        }
+      ],
+      "chrome": [
+        "c-scale-bar",
+        "c-coordinate",
+        "c-map-footer",
+        "c-map-popup"
+      ],
+      "tokens": [
+        "--color-surface-1",
+        "--color-border",
+        "--z-tooltip"
+      ],
+      "notes": [
+        "Contour chrome is engine-agnostic: attachMap() takes the MapLibre instance and chrome queries getViewport() / forwards zoom/bearing without a hard dependency."
+      ]
+    },
+    {
+      "id": "mapbox",
+      "label": "Mapbox GL JS",
+      "mount": "new mapboxgl.Map({ container, style, center, zoom, accessToken })",
+      "events": [
+        {
+          "event": "contour:map-attach",
+          "engine": "map.on('load', () => mapArea.attachMap(map))"
+        },
+        {
+          "event": "contour:map-viewport",
+          "engine": "map.on('moveend', () => …)"
+        },
+        {
+          "event": "contour:bearing",
+          "engine": "map.on('rotateend', () => …)"
+        },
+        {
+          "event": "contour:zoom",
+          "engine": "map.on('zoomend', () => …)"
+        },
+        {
+          "event": "contour:select",
+          "engine": "map.on('click', layerId, (e) => …)"
+        },
+        {
+          "event": "contour:map-popup-reposition",
+          "engine": "map.on('move', () => popup.reposition())"
+        }
+      ],
+      "chrome": [
+        "c-scale-bar",
+        "c-coordinate",
+        "c-map-footer",
+        "c-map-popup"
+      ],
+      "tokens": [
+        "--color-surface-1",
+        "--color-border",
+        "--z-tooltip"
+      ],
+      "notes": [
+        "Mapbox GL JS shares MapLibre's event names (moveend/rotateend/zoomend/click), so the same chrome wiring applies; only the constructor and accessToken differ."
+      ]
+    },
+    {
+      "id": "leaflet",
+      "label": "Leaflet",
+      "mount": "L.map(container, { center, zoom })",
+      "events": [
+        {
+          "event": "contour:map-attach",
+          "engine": "map.whenReady(() => mapArea.attachMap(map))"
+        },
+        {
+          "event": "contour:map-viewport",
+          "engine": "map.on('moveend', () => …)"
+        },
+        {
+          "event": "contour:bearing",
+          "engine": "map.on('rotateend', () => …) — Leaflet needs a rotate plugin for bearing"
+        },
+        {
+          "event": "contour:zoom",
+          "engine": "map.on('zoomend', () => …)"
+        },
+        {
+          "event": "contour:select",
+          "engine": "map.on('click', (e) => …) or layer.on('click', …)"
+        },
+        {
+          "event": "contour:map-popup-reposition",
+          "engine": "map.on('move', () => popup.update())"
+        }
+      ],
+      "chrome": [
+        "c-scale-bar",
+        "c-coordinate",
+        "c-map-footer",
+        "c-map-popup"
+      ],
+      "tokens": [
+        "--color-surface-1",
+        "--color-border",
+        "--z-tooltip"
+      ],
+      "notes": [
+        "Leaflet is raster/vector (no WebGL); bearing needs a rotate plugin. The chrome contract is identical — attachMap() is duck-typed."
+      ]
+    }
+  ]
+}

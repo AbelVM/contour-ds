@@ -1,0 +1,65 @@
+{
+  "version": "1.0",
+  "name": "contour-agent-examples",
+  "audience": "an agent that has picked a block and needs working markup",
+  "statement": "Clean, copy-pasteable markup for the blocks an agent reaches for most: real classes, real attributes, the required ARIA, no editor placeholders. Every example is validated by the gate against the shipped CSS and the component contract (every class must resolve), so an example cannot teach a class the system does not style. The full element/state/token slice for a block is in contour.components.json; this file is the last mile from 'which block' to 'working markup'.",
+  "source": "tools/lib/examples.mjs",
+  "examples": [
+    {
+      "block": "c-btn",
+      "html": "<button class=\"c-btn c-btn--primary\" type=\"button\">Compute route</button>\n<button class=\"c-btn c-btn--icon\" type=\"button\" aria-label=\"Refresh results\">\n  <svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M8 2a6 6 0 1 0 6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>\n</button>"
+    },
+    {
+      "block": "c-kpi",
+      "html": "<div class=\"c-kpi\">\n  <div class=\"c-kpi__value\">42</div>\n  <div class=\"c-kpi__label\">Routes matched</div>\n</div>"
+    },
+    {
+      "block": "c-panel",
+      "html": "<section class=\"c-panel\">\n  <h3 class=\"c-panel__title\">Network status</h3>\n  <div class=\"c-panel__body\">\n    <p>All corridors nominal.</p>\n  </div>\n</section>"
+    },
+    {
+      "block": "c-table",
+      "html": "<div class=\"c-table-wrap\">\n  <table class=\"c-table\">\n    <caption class=\"visually-hidden\">Road segments</caption>\n    <thead><tr><th scope=\"col\">Segment</th><th scope=\"col\">Length</th></tr></thead>\n    <tbody><tr><td>A1</td><td>12.4 km</td></tr></tbody>\n  </table>\n</div>"
+    },
+    {
+      "block": "c-dialog",
+      "html": "<dialog class=\"c-dialog\" aria-labelledby=\"dlg-title\">\n  <div class=\"c-dialog__head\"><h2 class=\"c-dialog__title\" id=\"dlg-title\">Confirm reroute</h2></div>\n  <div class=\"c-dialog__body\"><p>Reroute 8 vehicles?</p></div>\n  <div class=\"c-dialog__foot\">\n    <button class=\"c-btn c-btn--secondary\" type=\"button\">Cancel</button>\n    <button class=\"c-btn c-btn--primary\" type=\"button\">Reroute</button>\n  </div>\n</dialog>"
+    },
+    {
+      "block": "c-field",
+      "html": "<div class=\"c-field\">\n  <label class=\"c-field__label\" for=\"origin\">Origin</label>\n  <input class=\"c-input\" id=\"origin\" name=\"origin\" type=\"text\" placeholder=\"Lat, lon\" aria-describedby=\"origin-hint\">\n  <p class=\"c-field__hint\" id=\"origin-hint\">Decimal degrees, WGS84.</p>\n</div>"
+    },
+    {
+      "block": "c-alert",
+      "html": "<div class=\"c-alert c-alert--info\" role=\"status\">\n  <p>Elevation tiles are loading.</p>\n</div>"
+    },
+    {
+      "block": "c-tabs",
+      "html": "<div class=\"c-tabs\">\n  <div class=\"c-tabs__list\" role=\"tablist\" aria-label=\"Layers\">\n    <button class=\"c-tabs__tab\" role=\"tab\" aria-selected=\"true\" type=\"button\">Roads</button>\n    <button class=\"c-tabs__tab\" role=\"tab\" aria-selected=\"false\" type=\"button\">Elevation</button>\n  </div>\n  <div class=\"c-tabs__panel\" role=\"tabpanel\">Road layer</div>\n</div>"
+    },
+    {
+      "block": "c-badge",
+      "html": "<span class=\"c-badge c-badge--success\">Live</span>"
+    },
+    {
+      "block": "c-progress",
+      "html": "<div class=\"c-progress\" role=\"progressbar\" aria-valuenow=\"60\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"Tile load\">\n  <div class=\"c-progress__bar\" style=\"inline-size:60%\"></div>\n</div>"
+    },
+    {
+      "block": "c-toast",
+      "html": "<div class=\"c-toast\" role=\"status\" aria-live=\"polite\">\n  <span class=\"c-toast__text\">Route computed.</span>\n</div>"
+    },
+    {
+      "block": "c-map-area",
+      "html": "<contour-map-area id=\"map\" controls=\"scale,zoom\">\n  <div id=\"map-container\"></div>\n  <contour-coordinate slot=\"bottom-left\" value=\"{ lat: 51.5, lon: -0.12, zoom: 12 }\"></contour-coordinate>\n  <contour-scale-bar slot=\"bottom-left\" units=\"metric\"></contour-scale-bar>\n  <contour-map-footer slot=\"bottom\"></contour-map-footer>\n</contour-map-area>"
+    },
+    {
+      "block": "c-layer-panel",
+      "html": "<contour-layer-panel label=\"Layers\" items='[{\"id\":\"roads\",\"name\":\"Roads\",\"visible\":true}]'></contour-layer-panel>"
+    },
+    {
+      "block": "c-coordinate",
+      "html": "<contour-coordinate value=\"{ lat: 51.5, lon: -0.12, zoom: 12 }\" precision=\"4\"></contour-coordinate>"
+    }
+  ]
+}

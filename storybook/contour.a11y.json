@@ -1,0 +1,402 @@
+{
+  "version": "1.0",
+  "name": "contour-a11y",
+  "audience": "an agent generating accessible markup with Contour",
+  "statement": "Per-block accessibility and gotchas: the role a block must carry, the ARIA it cannot work without, the keys that must operate it, and the traps that make a correct-looking block wrong. Every entry is validated against contour.components.json at build time — a block the system does not ship, or a required attribute that is not real, fails the build. Blocks with no special requirement are absent rather than padded. The element/state/token slice for a block is in contour.components.json; this file carries only what it takes to make that block usable and correct.",
+  "source": "tools/lib/a11y.mjs",
+  "blocks": [
+    {
+      "name": "c-btn",
+      "gotchas": [
+        "An icon-only button (c-btn--icon) must carry an aria-label — it has no text to name it."
+      ]
+    },
+    {
+      "name": "c-dialog",
+      "role": "dialog",
+      "requiredAttrs": [
+        "aria-modal",
+        "aria-labelledby"
+      ],
+      "keyboard": [
+        "Escape closes",
+        "focus is trapped inside while open",
+        "focus returns to the trigger on close"
+      ],
+      "gotchas": [
+        "The reset sets * { margin: 0 }, which removes the platform's margin:auto that centres a <dialog> — .c-dialog puts it back; a new centring component must too."
+      ]
+    },
+    {
+      "name": "c-drawer",
+      "role": "dialog",
+      "requiredAttrs": [
+        "aria-modal",
+        "aria-labelledby"
+      ],
+      "keyboard": [
+        "Escape closes",
+        "focus is trapped inside while open",
+        "focus returns to the trigger on close"
+      ],
+      "gotchas": []
+    },
+    {
+      "name": "c-sheet",
+      "role": "dialog",
+      "requiredAttrs": [
+        "aria-modal",
+        "aria-labelledby"
+      ],
+      "keyboard": [
+        "Escape closes",
+        "focus is trapped inside while open"
+      ],
+      "gotchas": []
+    },
+    {
+      "name": "c-popover",
+      "requiredAttrs": [
+        "aria-expanded"
+      ],
+      "keyboard": [
+        "Escape closes",
+        "focus moves into the panel when it opens"
+      ],
+      "gotchas": [
+        "An author `display` on a popover element overrides the UA's display:none, so a closed popover becomes visible — set display only when it is open (:popover-open / .is-open)."
+      ]
+    },
+    {
+      "name": "c-command",
+      "role": "dialog",
+      "requiredAttrs": [
+        "aria-label"
+      ],
+      "keyboard": [
+        "Arrow keys move the cursor",
+        "Enter runs the active command",
+        "Escape closes"
+      ],
+      "gotchas": [
+        "Set display only while open (:popover-open / .is-open) — an unconditional display makes a closed palette visible."
+      ]
+    },
+    {
+      "name": "c-menu",
+      "role": "menu",
+      "requiredAttrs": [
+        "aria-label"
+      ],
+      "keyboard": [
+        "Arrow keys move between items",
+        "Home/End jump",
+        "Escape closes and returns focus"
+      ],
+      "gotchas": []
+    },
+    {
+      "name": "c-context-menu",
+      "role": "menu",
+      "requiredAttrs": [
+        "aria-label"
+      ],
+      "keyboard": [
+        "Arrow keys move between items",
+        "Escape closes"
+      ],
+      "gotchas": []
+    },
+    {
+      "name": "c-tabs",
+      "role": "tablist",
+      "requiredAttrs": [
+        "aria-selected",
+        "aria-controls"
+      ],
+      "keyboard": [
+        "Left/Right move between tabs",
+        "the active tab is the only tab stop (roving tabindex)"
+      ],
+      "gotchas": [
+        "Each tab needs aria-controls pointing at its panel, and each panel needs role=tabpanel + aria-labelledby."
+      ]
+    },
+    {
+      "name": "c-segmented",
+      "requiredAttrs": [
+        "aria-checked"
+      ],
+      "keyboard": [
+        "Arrow keys move the selection"
+      ],
+      "gotchas": []
+    },
+    {
+      "name": "c-switch",
+      "role": "switch",
+      "requiredAttrs": [
+        "aria-checked"
+      ],
+      "keyboard": [
+        "Space/Enter toggle"
+      ],
+      "gotchas": [
+        "State is never colour alone — the switch must expose aria-checked, not just a hue."
+      ]
+    },
+    {
+      "name": "c-check",
+      "requiredAttrs": [
+        "aria-label"
+      ],
+      "keyboard": [
+        "Space toggles"
+      ],
+      "gotchas": [
+        "A checkbox with no visible label needs an aria-label or an associated <label>."
+      ]
+    },
+    {
+      "name": "c-radio",
+      "requiredAttrs": [
+        "aria-label"
+      ],
+      "keyboard": [
+        "Arrow keys move within the group"
+      ],
+      "gotchas": []
+    },
+    {
+      "name": "c-combobox",
+      "role": "combobox",
+      "requiredAttrs": [
+        "aria-expanded",
+        "aria-controls",
+        "aria-activedescendant"
+      ],
+      "keyboard": [
+        "Arrow keys move the highlight",
+        "Enter selects",
+        "Escape closes"
+      ],
+      "gotchas": []
+    },
+    {
+      "name": "c-toast",
+      "requiredAttrs": [
+        "aria-live"
+      ],
+      "gotchas": [
+        "A status message is announced from a live region that exists, empty, before anything is said (#toast-host carries the role; the toast carries none) — a region that already holds text at load announces nothing."
+      ]
+    },
+    {
+      "name": "c-alert",
+      "requiredAttrs": [
+        "aria-live"
+      ],
+      "gotchas": [
+        "A persistent alert uses role=alert; a transient one is a toast, not an alert."
+      ]
+    },
+    {
+      "name": "c-tooltip",
+      "role": "tooltip",
+      "requiredAttrs": [
+        "aria-describedby"
+      ],
+      "keyboard": [
+        "shows on focus as well as hover"
+      ],
+      "gotchas": [
+        "The trigger references the tooltip via aria-describedby; a tooltip is not focusable itself."
+      ]
+    },
+    {
+      "name": "c-pagination",
+      "role": "navigation",
+      "requiredAttrs": [
+        "aria-label"
+      ],
+      "gotchas": []
+    },
+    {
+      "name": "c-breadcrumb",
+      "role": "navigation",
+      "requiredAttrs": [
+        "aria-label"
+      ],
+      "gotchas": [
+        "The current page is aria-current=page, not a link."
+      ]
+    },
+    {
+      "name": "c-tree",
+      "role": "tree",
+      "requiredAttrs": [
+        "aria-expanded"
+      ],
+      "keyboard": [
+        "Up/Down move",
+        "Right expands, Left collapses",
+        "Enter selects"
+      ],
+      "gotchas": []
+    },
+    {
+      "name": "c-table",
+      "gotchas": [
+        "A rendered table.c-table must sit inside a .c-table-wrap scroller — a bare table overflows the page instead of scrolling."
+      ]
+    },
+    {
+      "name": "c-progress",
+      "role": "progressbar",
+      "requiredAttrs": [
+        "aria-valuenow",
+        "aria-valuemin",
+        "aria-valuemax"
+      ],
+      "gotchas": [
+        "An indeterminate bar omits aria-valuenow and is announced as busy."
+      ]
+    },
+    {
+      "name": "c-meter",
+      "role": "meter",
+      "requiredAttrs": [
+        "aria-valuenow",
+        "aria-valuemin",
+        "aria-valuemax"
+      ],
+      "gotchas": []
+    },
+    {
+      "name": "c-range",
+      "role": "slider",
+      "requiredAttrs": [
+        "aria-valuenow",
+        "aria-valuemin",
+        "aria-valuemax"
+      ],
+      "keyboard": [
+        "Arrow keys change the value",
+        "Home/End jump to the ends"
+      ],
+      "gotchas": []
+    },
+    {
+      "name": "c-spinner",
+      "role": "status",
+      "requiredAttrs": [
+        "aria-label"
+      ],
+      "gotchas": []
+    },
+    {
+      "name": "c-skeleton",
+      "gotchas": [
+        "A skeleton is decorative: aria-hidden=true, with the region marked aria-busy while it loads."
+      ]
+    },
+    {
+      "name": "c-avatar",
+      "role": "img",
+      "requiredAttrs": [
+        "aria-label"
+      ],
+      "gotchas": []
+    },
+    {
+      "name": "c-status-light",
+      "role": "status",
+      "gotchas": [
+        "State is never colour alone — a status light pairs its hue with a word or shape."
+      ]
+    },
+    {
+      "name": "c-chart",
+      "role": "img",
+      "requiredAttrs": [
+        "aria-label"
+      ],
+      "gotchas": [
+        "Every series carries a dash pattern as well as a hue, so no chart asks the reader to tell two colours apart."
+      ]
+    },
+    {
+      "name": "c-legend",
+      "gotchas": [
+        "A legend is the accessible-name surface for a chart's series; an interactive legend exposes selection state, not colour alone."
+      ]
+    },
+    {
+      "name": "c-select",
+      "gotchas": [
+        "The option list of a native select is drawn by the platform and cannot be styled — design the closed control (surface, border, chevron, focus ring) and keep the native select."
+      ]
+    },
+    {
+      "name": "c-field",
+      "requiredAttrs": [
+        "aria-describedby"
+      ],
+      "gotchas": [
+        "A hidden label must be anchored (position:absolute with an inset), not static — a static one escapes a horizontal scroller and stretches the page."
+      ]
+    },
+    {
+      "name": "c-section-head",
+      "gotchas": [
+        "A component must not own its heading level — ship the heading as a class (.c-section-head__title) on whatever heading element the author's outline needs."
+      ]
+    },
+    {
+      "name": "c-code",
+      "gotchas": [
+        "Mono type is for data, labels and code — never body copy."
+      ]
+    },
+    {
+      "name": "c-docs-nav",
+      "role": "navigation",
+      "requiredAttrs": [
+        "aria-label"
+      ],
+      "gotchas": [
+        "The current page is aria-current=page."
+      ]
+    },
+    {
+      "name": "c-toc",
+      "role": "navigation",
+      "requiredAttrs": [
+        "aria-label"
+      ],
+      "gotchas": []
+    },
+    {
+      "name": "c-toolbar",
+      "role": "toolbar",
+      "requiredAttrs": [
+        "aria-label"
+      ],
+      "keyboard": [
+        "Arrow keys move between controls (roving tabindex)"
+      ],
+      "gotchas": []
+    },
+    {
+      "name": "c-disclosure",
+      "requiredAttrs": [
+        "aria-expanded",
+        "aria-controls"
+      ],
+      "keyboard": [
+        "Enter/Space toggle"
+      ],
+      "gotchas": []
+    }
+  ]
+}
