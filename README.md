@@ -115,7 +115,7 @@ no document — a bundle nobody names is a bundle nobody finds.
 | `contour.web-types.json` | JetBrains web-types metadata for Contour custom elements |
 | `contour.react.d.ts` | React JSX `IntrinsicElements` augmentation for Contour custom elements |
 | `contour.vue.d.ts` | Vue `GlobalComponents` augmentation for Contour custom elements |
-| `custom-elements.json` | Custom Elements Manifest (CEM 1.0) for Contour custom elements and global event vocabulary |
+| `custom-elements.json` | Custom Elements Manifest (CEM 1.0) for Contour custom elements, with per-element emitted events |
 | `contour.code-snippets` | VS Code editor snippets for Contour custom elements |
 | `docs/index.json` | the guide's prose as a machine-readable package, one file per section, re-derived from `index.html` |
 | `registry/registry.json` | a shadcn registry: one item per surface, pointing at the bundles rather than copying them |
