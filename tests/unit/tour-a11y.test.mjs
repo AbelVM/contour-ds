@@ -118,7 +118,10 @@ describe("ContourTour a11y trio (R25-12)", () => {
   it("ArrowRight stepping still works (R24-129 territory untouched)", async () => {
     const host = mountTour([{ text: "First" }, { text: "Second" }]);
     await tick();
-    document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+    // The tour is a coach mark: its key handler only steps while focus is within
+    // the tour (or its target), never on a page-wide arrow. Dispatch on the host
+    // so the event target is inside the tour, as it is when the user tabs to it.
+    host.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
     await tick();
     expect(host.getAttribute("current")).toBe("1");
     host.remove();

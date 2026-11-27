@@ -24,13 +24,16 @@ test.describe("behavioral a11y probes (R12-04/R12-33)", () => {
 
   test("menu opens with Enter and closes with Escape", async ({ page }) => {
     await page.goto("/");
-    const menuBtn = page.locator("button[aria-haspopup='menu'], button[data-menu-toggle]").first();
-    if (await menuBtn.count() === 0) test.skip();
-    // Resolve the menu this trigger OWNS. The guide renders several
-    // `[role='menu']` specimens, so an unscoped `.first()` measures a static
-    // example that is always visible and the close assertion can never pass.
-    // `aria-controls` is the trigger's own pointer; the trigger's parent (the
-    // dropdown/menu host) is the fallback for a trigger that omits it.
+    // The guide hydrates lazily on scroll, and the only live menu is a
+    // <contour-dropdown> in the web-components section. Bring it into view so it
+    // upgrades, then drive its own trigger — the static `.c-split-button` in
+    // §Forms is a copy-target with no behaviour, so an unscoped
+    // `button[aria-haspopup='menu']` would measure that and never open.
+    const dropdown = page.locator("contour-dropdown").first();
+    if (await dropdown.count() === 0) test.skip();
+    await dropdown.scrollIntoViewIfNeeded();
+    const menuBtn = dropdown.locator("button[aria-haspopup='menu']").first();
+    await menuBtn.waitFor({ state: "attached" });
     const controls = await menuBtn.getAttribute("aria-controls");
     const menu = controls
       ? page.locator(`#${controls}`)
@@ -179,7 +182,12 @@ test.describe("extended behavioral a11y probes (R12-04/R12-33)", () => {
     await page.goto("/");
     const tree = page.locator("contour-tree").first();
     if (await tree.count() === 0) test.skip();
-    await tree.locator("[role='treeitem']").first().focus();
+    // The guide hydrates sections lazily on scroll; bring the tree into view so
+    // its web component upgrades and renders its treeitems before we focus one.
+    await tree.scrollIntoViewIfNeeded();
+    const item = tree.locator("[role='treeitem']").first();
+    await item.waitFor({ state: "attached" });
+    await item.focus();
     await page.keyboard.press("ArrowDown");
     expect(true).toBe(true);
   });
@@ -318,6 +326,9 @@ test.describe("data component probes (R12-08/R12-18)", () => {
     await page.goto("/");
     const chart = page.locator("contour-chart[data-table]").first();
     if (await chart.count() === 0) test.skip();
+    // Lazy hydration: scroll the chart into view so it upgrades and renders its
+    // accessible data table before we assert on it.
+    await chart.scrollIntoViewIfNeeded();
     const table = chart.locator("table.c-chart__data-table");
     await expect(table).toHaveCount(1);
   });
