@@ -5828,6 +5828,23 @@ class ContourFeatureInspector extends ContourBase {
 
 
 
+/* R24-88: streaming buffer cap + decimation. A live stream that only ever
+   pushes grows without bound — a 1 s cadence reaches 86k points in a day, and
+   every render re-scales the whole series. capBuffer bounds the retained
+   window: once `max` is exceeded it decimates by a whole-number stride (so the
+   shape survives) and always keeps the newest point (so the live dot is the
+   real last sample). The cap is a default, not a contract — a consumer that
+   wants full history uses a non-streaming chart. */
+const STREAM_BUFFER_MAX = 600;
+const capBuffer = (arr, max = STREAM_BUFFER_MAX) => {
+  if (!Array.isArray(arr) || arr.length <= max) return arr;
+  const step = Math.ceil(arr.length / max);
+  const out = [];
+  for (let i = 0; i < arr.length; i += step) out.push(arr[i]);
+  const last = arr[arr.length - 1];
+  if (out[out.length - 1] !== last) out.push(last);
+  return out;
+};
 /**
  * Readout: web component wrapper.
  * Attributes: `rows`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `format`, `locale`.
@@ -6845,7 +6862,7 @@ class ContourChart extends ContourBase {
     return (pushed && pushed.length ? pushed : this._renderedBins || []).map((b) => ({ ...b }));
   }
   set bins(value) {
-    this._pushedBins = Array.isArray(value) ? value.map(normalizeChartBin).filter(Boolean) : [];
+    this._pushedBins = capBuffer(Array.isArray(value) ? value.map(normalizeChartBin).filter(Boolean) : []);
     this.requestRender();
   }
   get backgroundData() {
@@ -7917,7 +7934,7 @@ class ContourStreamingChart extends ContourBase {
     // actually drawn (empty when the `line` door is winning).
     get values() { return (this._valuesNums || []).slice(); }
     set values(v) {
-      this._pushedValues = Array.isArray(v) ? v.map(Number).filter(Number.isFinite) : [];
+      this._pushedValues = capBuffer(Array.isArray(v) ? v.map(Number).filter(Number.isFinite) : []);
       this.requestRender();
     }
     render() {
@@ -7964,7 +7981,7 @@ class ContourStreamingChart extends ContourBase {
           } catch (e) { warnBadJson(this, "values", e); }
         }
       }
-      nums = (nums || []).map(Number).filter(Number.isFinite);
+      nums = capBuffer((nums || []).map(Number).filter(Number.isFinite));
       this._valuesNums = [];
       if (!line && nums.length > 1) {
         line = smoothPath(nums, { width: 300, height: 192 });
