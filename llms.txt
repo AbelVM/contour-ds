@@ -101,6 +101,38 @@ Optional progressive-enhancement layer: `src/js/wc/index.mjs` (also `dist/contou
 - Map chrome: `src/css/map-chrome.css` re-keys a map engine's own control cluster (`.maplibregl-ctrl`, `.mapboxgl-ctrl`) onto the tokens Contour uses for its own controls — surface, edge, radius, glyph colour — and never geometry. Load it after the engine's stylesheet. It is the sheet in `src/css/` that `ds.css` does not import and that sits outside the cascade layers, because a layered rule cannot out-rule an unlayered vendor one. `node tools/build.mjs` publishes it as `dist/map-chrome.maplibre.css` and `dist/map-chrome.mapbox.css`, with the token map and the controls each engine ships in `dist/map-chrome-contract.json`.
 - A bundler is provided for distribution only: `node tools/build.mjs` writes a minified stylesheet, the script, and the token layer as JSON.
 
+## Geospatial quickstart
+
+Contour is a strong fit for routing engines, pedestrian simulators and geospatial dashboards: it ships the map *chrome* (controls, scale bar, coordinate readout, layer panel, legend, inspector) and stops there — the map engine, tile pipeline and projection stay yours.
+
+1. Pick a composition from `dist/agent-cookbook.json` (`blueprints`): `map-workspace`, `choropleth`, `temporal-playback`, `spatial-filter-panel`, `feature-inspector`, `bivariate-matrix`, `origin-destination`, `isochrone-cluster`, `elevation-profile`, `layer-stack`, `map-chrome`.
+2. Wire the engine with `dist/agent-map-wiring.json`: mount MapLibre / Mapbox / Leaflet, call `attachMap(instance)` on the host, and map the engine's viewport events onto the `contour:*` events the chrome listens for.
+3. Make it correct with `dist/contour.a11y.json` (roles, required ARIA, the gotchas) and copy working markup from `dist/agent-examples.json`.
+
+```html
+<contour-map-area id="map" controls="scale,zoom">
+  <div id="map-container"></div>
+  <contour-coordinate slot="bottom-left" value="{ lat: 51.5, lon: -0.12, zoom: 12 }"></contour-coordinate>
+  <contour-scale-bar slot="bottom-left" units="metric"></contour-scale-bar>
+  <contour-map-footer slot="bottom"></contour-map-footer>
+</contour-map-area>
+```
+
+```js
+document.querySelector("#map").attachMap(maplibreMapInstance);
+```
+
+The chrome is engine-agnostic (`attachMap` is duck-typed), so the same markup works across engines; only the constructor and the event wiring differ.
+
+## Verify your output
+
+An agent cannot see the rendered page, so check the markup before shipping it:
+
+- Every `class` must resolve in `dist/contour.css` or `dist/contour.components.json` — a class the system does not style renders unstyled. `dist/agent-examples.json` is pre-validated this way.
+- A `table.c-table` must sit inside a `.c-table-wrap` scroller, or it overflows the page instead of scrolling.
+- An icon-only button needs an `aria-label`; a dialog needs `role="dialog"`, `aria-modal` and `aria-labelledby`; a toast's live region must exist empty before it speaks.
+- Validate the HTML itself with `npx html-validate your-page.html`.
+
 ## Tokens
 
 - 310 custom properties in the token layer, in four layers: primitives, semantic, component, utility.

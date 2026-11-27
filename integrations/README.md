@@ -11,5 +11,8 @@ to use the system; `src/` and `dist/` remain the product. All ship in the npm ta
 | `.cursorrules` | Drop-in rules file for Cursor / Claude Code / similar agents (repo root) |
 | `integrations/ai/v0-prompt.md` | System prompt for v0 / Bolt / Lovable / similar generators |
 | `integrations/ai/CLAUDE.md` | Snippet to append to a project's `CLAUDE.md` |
+| `integrations/ai/COPILOT.md` | Drop-in for GitHub Copilot (`.github/copilot-instructions.md`, or copy the body) |
+| `integrations/ai/GEMINI.md` | Drop-in for Gemini / Code Assist (`GEMINI.md`) |
+| `integrations/ai/WINDSURF.md` | Drop-in for Windsurf (`.windsurfrules`, or copy the body) |
 | `integrations/frameworks/README.md` | React, Vue, Svelte and Astro recipes; every import, tag and event is checked by `node tools/check-recipes.mjs` |
 | `LIBRESHIP.md` | Libreship geospatial integration guide: imports, bundles, map chrome, stability matrix |
