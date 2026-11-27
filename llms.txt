@@ -132,6 +132,7 @@ An agent cannot see the rendered page, so check the markup before shipping it:
 - A `table.c-table` must sit inside a `.c-table-wrap` scroller, or it overflows the page instead of scrolling.
 - An icon-only button needs an `aria-label`; a dialog needs `role="dialog"`, `aria-modal` and `aria-labelledby`; a toast's live region must exist empty before it speaks.
 - Validate the HTML itself with `npx html-validate your-page.html`.
+- Run the Contour validator over your page: `node integrations/validate-markup.mjs your-page.html` — it resolves the installed `contour-ds` package and checks class resolution, the table-wrap rule, icon-button / dialog ARIA, `<img alt>` and raw hex/px, exiting non-zero on errors.
 
 ## Tokens
 
