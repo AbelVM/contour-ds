@@ -138,6 +138,7 @@
     "contour:map-attach": { payload: [], composed: true },
     "contour:map-detach": { payload: [], composed: true },
     "contour:map-popup-reposition": { payload: ["anchor", "flippedX", "flippedY", "left", "top"], composed: true },
+    "contour:map-viewport": { payload: ["west", "south", "east", "north", "zoom", "center"], composed: true },
     "contour:mode-change": { payload: ["mode"], composed: true },
     "contour:scope-change": { payload: ["scope"], composed: true },
     "contour:move": { payload: ["direction", "from", "to", "dx", "dy"], composed: true },
@@ -3820,48 +3821,26 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
 
   export { SHADOW_MARKUP, renderShadowDSD };
 
+/**
+ * Data family barrel — the data-surface web components, split into semantic
+ * fragments. Importing this module registers every data component (the
+ * fragments are side-effectful: each defines its own custom elements). The
+ * build concatenates the fragments for the IIFE/ESM bundles; this barrel keeps
+ * `contour-ds/wc/data.mjs` working for consumers who import the family by name.
+ */
 
 
 
 
-/* R24-88: streaming buffer cap + decimation. Bounds retained window by decimating with a whole-number stride, keeping the newest point so the live dot is the real last sample. */
-const STREAM_BUFFER_MAX = 600;
-const capBuffer = (arr, max = STREAM_BUFFER_MAX) => {
-  if (!Array.isArray(arr) || arr.length <= max) return arr;
-  const step = Math.ceil(arr.length / max);
-  const out = [];
-  for (let i = 0; i < arr.length; i += step) out.push(arr[i]);
-  const last = arr[arr.length - 1];
-  if (out[out.length - 1] !== last) out.push(last);
-  return out;
-};
 
-/* R24-88: keyed mark diffing. Reuses DOM nodes by position+tag instead of wiping with innerHTML, preserving focus and avoiding subtree re-allocation on minor edits. */
-const patchChildren = (parent, src) => {
-  const newNodes = Array.from(src.childNodes);
-  const oldNodes = Array.from(parent.childNodes);
-  const n = Math.max(newNodes.length, oldNodes.length);
-  for (let i = 0; i < n; i++) {
-    const oldN = oldNodes[i];
-    const newN = newNodes[i];
-    if (!oldN) { if (newN) parent.appendChild(newN); continue; }
-    if (!newN) { parent.removeChild(oldN); continue; }
-    if (oldN.nodeType === 1 && newN.nodeType === 1 && oldN.tagName === newN.tagName) {
-      for (const a of Array.from(oldN.attributes)) {
-        if (!newN.hasAttribute(a.name)) oldN.removeAttribute(a.name);
-      }
-      for (const a of Array.from(newN.attributes)) {
-        const v = newN.getAttribute(a.name);
-        if (oldN.getAttribute(a.name) !== v) oldN.setAttribute(a.name, v);
-      }
-      patchChildren(oldN, newN);
-    } else if (oldN.nodeType === 3 && newN.nodeType === 3) {
-      if (oldN.textContent !== newN.textContent) oldN.textContent = newN.textContent;
-    } else {
-      parent.replaceChild(newN, oldN);
-    }
-  }
-};
+
+
+
+
+
+
+
+
 /**
  * Readout: web component wrapper.
  * Attributes: `rows`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `format`, `locale`.
@@ -4073,6 +4052,11 @@ class ContourKpi extends ContourBase {
     }
   }
 define("contour-kpi", ContourKpi);
+
+
+
+
+
 /**
  * Table: web component wrapper.
  * Attributes: `columns`, `rows`, `page`, `page-size`, `sort`, `sort-dir`, `virtual`, `title`, `selected`, `empty`, `loading`, `error`, `retry`, `skeleton`, `persist`.
@@ -4742,6 +4726,47 @@ class ContourDataTable extends ContourTable {
   }
   define("contour-data-table", ContourDataTable);
 
+
+
+
+
+const STREAM_BUFFER_MAX = 600;
+const capBuffer = (arr, max = STREAM_BUFFER_MAX) => {
+  if (!Array.isArray(arr) || arr.length <= max) return arr;
+  const step = Math.ceil(arr.length / max);
+  const out = [];
+  for (let i = 0; i < arr.length; i += step) out.push(arr[i]);
+  const last = arr[arr.length - 1];
+  if (out[out.length - 1] !== last) out.push(last);
+  return out;
+};
+
+/* R24-88: keyed mark diffing. Reuses DOM nodes by position+tag instead of wiping with innerHTML, preserving focus and avoiding subtree re-allocation on minor edits. */
+const patchChildren = (parent, src) => {
+  const newNodes = Array.from(src.childNodes);
+  const oldNodes = Array.from(parent.childNodes);
+  const n = Math.max(newNodes.length, oldNodes.length);
+  for (let i = 0; i < n; i++) {
+    const oldN = oldNodes[i];
+    const newN = newNodes[i];
+    if (!oldN) { if (newN) parent.appendChild(newN); continue; }
+    if (!newN) { parent.removeChild(oldN); continue; }
+    if (oldN.nodeType === 1 && newN.nodeType === 1 && oldN.tagName === newN.tagName) {
+      for (const a of Array.from(oldN.attributes)) {
+        if (!newN.hasAttribute(a.name)) oldN.removeAttribute(a.name);
+      }
+      for (const a of Array.from(newN.attributes)) {
+        const v = newN.getAttribute(a.name);
+        if (oldN.getAttribute(a.name) !== v) oldN.setAttribute(a.name, v);
+      }
+      patchChildren(oldN, newN);
+    } else if (oldN.nodeType === 3 && newN.nodeType === 3) {
+      if (oldN.textContent !== newN.textContent) oldN.textContent = newN.textContent;
+    } else {
+      parent.replaceChild(newN, oldN);
+    }
+  }
+};
 /**
  * Coerce a histogram bin into the published shape.
  *
@@ -5932,6 +5957,11 @@ class ContourStreamingChart extends ContourBase {
     }
   }
 define("contour-streaming-chart", ContourStreamingChart);
+
+
+
+
+
 /**
  * Meter: web component wrapper.
  * Attributes: `value`, `label`, `variant`, `min`, `max`, `low`, `high`, `optimum`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
@@ -6672,6 +6702,11 @@ class ContourCategory extends ContourBase {
     }
   }
 define("contour-category", ContourCategory);
+
+
+
+
+
 /**
  * Donut: web component wrapper.
  * Attributes: `value`, `values`, `items`, `label`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `brownout`, `brownout-level`.
@@ -7622,6 +7657,11 @@ class ContourMetricsFull extends ContourBase {
     enhance() { wireStates(this); }
   }
   define("contour-metrics", ContourMetricsFull);
+
+
+
+
+
 /**
  * Legend: web component wrapper.
  * Attributes: `title`, `ramp`, `scale`, `items`, `method`, `norm`, `selectable`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `glyphs`, `thresholds`, `breaks`, `no-data-color`, `size`, `table`, `classification`, `audit`, `continuous`, `ends`, `caption`.
@@ -8048,6 +8088,11 @@ class ContourLegend extends ContourBase {
     }
   }
 define("contour-legend", ContourLegend);
+
+
+
+
+
 /**
  * Measure: web component wrapper.
  * Attributes: `label`, `value`, `point`, `line`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
@@ -8700,6 +8745,11 @@ class ContourContourPlot extends ContourBase {
     }
   }
 define("contour-contour-plot", ContourContourPlot);
+
+
+
+
+
 /**
  * Error Boundary: web component wrapper.
  * Attributes: `fallback`, `error`.
@@ -9073,6 +9123,11 @@ class ContourQueryBuilder extends ContourBase {
   }
 }
 define("contour-query-builder", ContourQueryBuilder);
+
+
+
+
+
 /**
  * Donut Glyph: canvas-based glyph-scale donut for MapLibre symbol layers.
  * Fixed 24–32 px sprite, no DOM overhead, no labels, solid fill only.

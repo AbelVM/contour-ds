@@ -1,0 +1,618 @@
+/* CONTOUR — Components: Context Menu, Hover Card, Pickers, Popover, Sidebar & Layout */
+
+@layer components {
+  .c-context-menu {
+    padding: calc(var(--space-2xs) * var(--density, 1));
+    border-radius: var(--radius-md);
+    background: var(--color-surface-1);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    min-inline-size: calc(10rem * var(--density, 1));
+  }
+  @supports not (selector(:popover-open)) {
+    .c-context-menu[popover] { display: none; }
+    .c-context-menu[popover].is-open { display: block; }
+  }
+/* CDS-046: CSS anchor positioning — enhancement-only. When supported, context menu anchors to trigger and flips to stay in view. */
+  @supports (anchor-name: --x) {
+    .c-context-menu:popover-open {
+      position: absolute;
+      inset: auto;
+      margin: 0;
+      position-area: block-start;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+      position-try-order: most-block-size;
+    }
+  }
+  .c-hover-card {
+    padding: calc(var(--space-sm) * var(--density, 1)) calc(var(--space-md) * var(--density, 1));
+    border-radius: var(--radius-md);
+    background: var(--color-surface-1);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    max-inline-size: calc(18rem * var(--density, 1));
+  }
+  @supports not (selector(:popover-open)) {
+    .c-hover-card[popover] { display: none; }
+    .c-hover-card[popover].is-open { display: block; }
+  }
+  /* CDS-046: CSS anchor positioning — enhancement-only. */
+  @supports (anchor-name: --x) {
+    .c-hover-card:popover-open {
+      position-area: block-start;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+      position-try-order: most-block-size;
+    }
+  }
+  .c-hover-card__title {
+    font-weight: var(--weight-semibold);
+    margin-block-end: var(--space-2xs);
+  }
+  .c-hover-card__body {
+    font-size: var(--type-sm);
+    color: var(--color-text-muted);
+  }
+  .c-hover-card__content {
+    font-size: var(--type-sm);
+    color: var(--color-text);
+  }
+  .c-number-field {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--space-2xs) * var(--density, 1));
+  }
+  .c-number-field__label {
+    font-size: var(--type-xs);
+    color: var(--color-text-muted);
+  }
+  .c-number-field__input {
+    /* inherits c-input */
+  }
+  .c-color-picker {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--space-2xs) * var(--density, 1));
+  }
+  .c-color-picker__label {
+    font-size: var(--type-xs);
+    color: var(--color-text-muted);
+  }
+  .c-color-picker__input {
+    inline-size: calc(2rem * var(--density, 1));
+    block-size: calc(1.5rem * var(--density, 1));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+    padding: 0;
+  }
+  .c-color-picker__alpha {
+    inline-size: calc(6rem * var(--density, 1));
+  }
+  .c-color-picker__presets {
+    display: inline-flex;
+    gap: calc(var(--space-2xs) * var(--density, 1));
+    flex-wrap: wrap;
+  }
+  .c-color-picker__preset {
+    inline-size: calc(1.25rem * var(--density, 1));
+    block-size: calc(1.25rem * var(--density, 1));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+    padding: 0;
+  }
+  .c-color-picker__eyedropper {
+    font-size: var(--type-xs);
+    padding: calc(0.2rem * var(--density, 1)) calc(0.4rem * var(--density, 1));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
+    background: var(--color-surface-1);
+    cursor: pointer;
+  }
+  .c-time-picker {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--space-2xs) * var(--density, 1));
+  }
+  .c-time-picker__label {
+    font-size: var(--type-xs);
+    color: var(--color-text-muted);
+  }
+  .c-time-picker__input {
+    /* inherits c-input */
+  }
+  .c-rating {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: calc(var(--space-2xs) * var(--density, 1));
+  }
+  .c-rating > * {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .c-rating__star {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    min-inline-size: var(--target-option);
+    min-block-size: var(--target-option);
+    transition: color var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard);
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .c-rating__star > * {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .c-rating__swatch {
+    display: inline-block;
+    inline-size: calc(1rem * var(--density, 1));
+    block-size: calc(1rem * var(--density, 1));
+    border-radius: 50%;
+    border: 2px solid var(--color-text-subtle);
+    background: transparent;
+  }
+  .c-rating__swatch--filled {
+    background: var(--color-warning);
+    border-color: var(--color-warning);
+  }
+  .c-date-picker {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--space-2xs) * var(--density, 1));
+    max-inline-size: 100%;
+  }
+  .c-date-picker__label {
+    font-size: var(--type-xs);
+    color: var(--color-text-muted);
+  }
+  .c-date-picker__input {
+    /* inherits c-input */
+  }
+  .c-date-picker__calendar-toggle {
+    /* inherits c-btn */
+  }
+  .c-date-picker__calendar {
+    display: grid;
+    gap: calc(var(--space-2xs) * var(--density, 1));
+    padding: calc(var(--space-xs) * var(--density, 1));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-1);
+    box-shadow: var(--shadow-md);
+    max-inline-size: calc(20rem * var(--density, 1));
+  }
+  .c-date-picker__calendar[hidden] { display: none; }
+  .c-date-picker__calendar-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--space-2xs) * var(--density, 1));
+  }
+  .c-date-picker__calendar-title {
+    font-size: var(--type-sm);
+    font-weight: var(--weight-semibold);
+  }
+  .c-date-picker__calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(calc(2.75rem * var(--density, 1)), 1fr));
+    gap: 2px;
+  }
+/* Grid's ARIA rows must not become layout boxes: seven-column flow drawn by grid above, so row is `display: contents` and cells keep place. */
+  .c-date-picker__calendar-row {
+    display: contents;
+  }
+  .c-date-picker__calendar-weekday {
+    font-size: var(--type-xs);
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+  .c-date-picker__calendar-day {
+    font-size: var(--type-xs);
+    padding: calc(var(--space-3xs) * var(--density, 1));
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    cursor: pointer;
+  }
+  .c-date-picker__calendar-day.is-selected {
+    background: var(--color-primary-solid);
+    color: var(--color-primary-text);
+  }
+  .c-date-picker__calendar-day--empty {
+    visibility: hidden;
+  }
+  .c-popover {
+    padding: calc(var(--space-sm) * var(--density, 1)) calc(var(--space-md) * var(--density, 1));
+    border-radius: var(--radius-md);
+    background: var(--color-surface-1);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    max-inline-size: calc(20rem * var(--density, 1));
+  }
+  /* CDS-046: CSS anchor positioning — enhancement-only. */
+  @supports (anchor-name: --x) {
+    .c-popover:popover-open {
+      position-area: block-start;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+      position-try-order: most-block-size;
+    }
+  }
+  /* Popover hosts: the UA [popover] rule sets color:CanvasText, which ignores */
+  .c-popover, .c-hover-card, .c-context-menu, .c-map-popup {
+    color: var(--color-text);
+  }
+
+  .c-popover__title {
+    font-weight: var(--weight-semibold);
+    margin-block-end: var(--space-2xs);
+  }
+  .c-popover__body {
+    font-size: var(--type-sm);
+    color: var(--color-text-muted);
+  }
+  .c-popover__content {
+    font-size: var(--type-sm);
+    color: var(--color-text);
+  }
+  .c-shortcut {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--space-2xs) * var(--density, 1));
+    font-size: var(--type-xs);
+  }
+  .c-shortcut > * {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .c-shortcut__key {
+    padding: calc(0.1rem * var(--density, 1)) calc(0.35rem * var(--density, 1));
+    border-radius: var(--radius-xs);
+    background: var(--color-surface-3);
+    font-family: var(--font-mono);
+    font-size: var(--type-micro);
+  }
+  .c-date-range {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--space-2xs) * var(--density, 1));
+  }
+  .c-date-range > * {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .c-date-range__label {
+    font-size: var(--type-xs);
+    color: var(--color-text-muted);
+  }
+  .c-date-range__start,
+  .c-date-range__end {
+    /* inherits c-input */
+  }
+  .c-palette-editor {
+    display: inline-flex;
+    gap: calc(var(--space-2xs) * var(--density, 1));
+    flex-wrap: wrap;
+  }
+  .c-palette-editor__swatch {
+    inline-size: calc(1.5rem * var(--density, 1));
+    block-size: calc(1.5rem * var(--density, 1));
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    cursor: pointer;
+  }
+/* Editor controls (R20 T-15): native color input is edit surface, add/remove are plain controls, contrast readout names ratio. */
+  .c-palette-editor__edit {
+    inline-size: calc(1.5rem * var(--density, 1));
+    block-size: calc(1.5rem * var(--density, 1));
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: none;
+    cursor: pointer;
+  }
+  .c-palette-editor__remove,
+  .c-palette-editor__add {
+    border: 0;
+    background: none;
+    color: var(--color-text-subtle);
+    cursor: pointer;
+    line-height: 1;
+    font-size: var(--type-sm);
+  }
+  .c-palette-editor__contrast {
+    inline-size: 100%;
+    font-size: var(--type-xs);
+    color: var(--color-text-muted);
+  }
+  .c-status-light {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--space-2xs) * var(--density, 1));
+    font-size: var(--type-xs);
+  }
+  .c-status-light > * {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .c-status-light::before {
+    content: "";
+    inline-size: calc(0.5rem * var(--density, 1));
+    block-size: calc(0.5rem * var(--density, 1));
+    border-radius: 50%;
+    background: var(--color-text-subtle);
+  }
+  .c-status-light--success::before { background: var(--color-success); }
+  .c-status-light--neutral::before { background: var(--color-text-subtle); }
+  .c-status-light--info::before { background: var(--color-info); }
+  .c-status-light--warning::before { background: var(--color-warning); }
+  .c-status-light--danger::before { background: var(--color-danger); }
+  .c-status-light--error::before { background: var(--color-danger); }
+  .c-divider {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--space-sm) * var(--density, 1));
+    color: var(--color-text-subtle);
+    font-size: var(--type-xs);
+  }
+  .c-divider > * {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .c-divider::before,
+  .c-divider::after {
+    content: "";
+    flex: 1 1 auto;
+    block-size: 1px;
+    background: var(--color-border);
+  }
+  .c-avatar-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .c-avatar-group .c-avatar {
+    margin-inline-start: calc(-0.5rem * var(--density, 1));
+    border: 2px solid var(--color-surface-1);
+  }
+  .c-avatar-group .c-avatar:first-child {
+    margin-inline-start: 0;
+  }
+/* Responsive content (R20 T-13): breakpoint attribute selects container width steps (sm < 30rem, md < 40rem, lg < 64rem). Host must be inside container with container-type: inline-size; query resolves against ancestor, never host. */
+  .c-responsive-content {
+    display: block;
+  }
+  @container (inline-size < 30rem) {
+    .c-responsive-content[data-breakpoint="sm"] {
+      font-size: var(--type-sm);
+    }
+  }
+  @container (inline-size < 40rem) {
+    .c-responsive-content[data-breakpoint="md"] {
+      font-size: var(--type-sm);
+    }
+  }
+  @container (inline-size < 64rem) {
+    .c-responsive-content[data-breakpoint="lg"] {
+      font-size: var(--type-sm);
+    }
+  }
+  .c-style-panel {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--space-sm) * var(--density, 1));
+    padding: calc(var(--space-md) * var(--density, 1));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-1);
+  }
+  .c-style-panel__title {
+    font-weight: var(--weight-semibold);
+  }
+  .c-style-panel__body {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--space-2xs) * var(--density, 1));
+  }
+  .c-style-panel__body > * {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .c-style-panel__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--space-sm) * var(--density, 1));
+    justify-content: space-between;
+  }
+  .c-style-panel__row > * {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .c-style-panel__name {
+    font-size: var(--type-sm);
+  }
+   .c-style-panel__color {
+    inline-size: calc(2rem * var(--density, 1));
+    block-size: calc(1.5rem * var(--density, 1));
+     border: 1px solid var(--color-border);
+     border-radius: var(--radius-xs);
+     cursor: pointer;
+   }
+   .c-style-panel__opacity {
+     flex: 1;
+     min-inline-size: 0;
+     max-inline-size: 100%;
+     min-block-size: var(--target-option);
+     accent-color: var(--color-primary);
+   }
+   .c-style-panel__breaks,
+  .c-style-panel__palette,
+  .c-style-panel__classification {
+     flex: 1;
+     min-inline-size: 0;
+     max-inline-size: 100%;
+   }
+  .c-style-panel__classification {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .c-style-panel__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--space-xs) * var(--density, 1));
+    justify-content: flex-end;
+  }
+  .c-style-panel__actions > * {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .c-style-panel__colors {
+    display: flex;
+    gap: calc(var(--space-2xs) * var(--density, 1));
+    flex-wrap: wrap;
+  }
+  .c-style-panel__property {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .c-annotation {
+    position: absolute;
+    inset-inline-start: var(--annotation-x, 50%);
+    inset-block-start: var(--annotation-y, 50%);
+    transform: translate(-50%, -100%);
+    padding: calc(var(--space-2xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1));
+    background: var(--color-surface-1);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: var(--type-xs);
+    box-shadow: var(--shadow-sm);
+    white-space: nowrap;
+  }
+  .c-annotation__label {
+    font-weight: var(--weight-medium);
+    color: var(--color-text);
+  }
+  .c-map-popup {
+    padding: calc(var(--space-sm) * var(--density, 1)) calc(var(--space-md) * var(--density, 1));
+    border-radius: var(--radius-md);
+    background: var(--color-surface-1);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    max-inline-size: calc(16rem * var(--density, 1));
+    position: fixed;
+    margin: 0;
+/* CDS-072: anchor positioning with collision fallbacks. When unsupported, JS flip handler in ContourMapPopup repositions popup to stay in viewport. */
+    inset: auto auto auto auto;
+  }
+
+/* CDS-072: anchor positioning — enhancement-only, guarded by @supports. Anchor name set inline by ContourMapPopup.enhance() on both anchor and popup. */
+  @supports (anchor-name: --x) {
+    .c-map-popup[anchor] {
+      position-area: block-start;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+      position-try-order: most-block-size;
+    }
+  }
+
+  /* CDS-072: flip classes applied by JS when anchor positioning is unavailable. */
+  .c-map-popup--flip-x { inset-inline: auto calc(var(--space-2xs) * var(--density, 1)); }
+  .c-map-popup--flip-y { top: auto; bottom: calc(var(--space-2xs) * var(--density, 1)); }
+  .c-map-popup--flip-both { inset-inline: auto calc(var(--space-2xs) * var(--density, 1)); top: auto; bottom: calc(var(--space-2xs) * var(--density, 1)); }
+
+  .c-map-popup__title {
+    font-weight: var(--weight-semibold);
+    margin-block-end: var(--space-2xs);
+  }
+  .c-map-popup__body {
+    font-size: var(--type-sm);
+    color: var(--color-text-muted);
+  }
+
+  /* Per-component disabled treatment (T-154). */
+  .c-radio:has(input:disabled),
+  .c-switch:has(input:disabled),
+  .c-check:has(input:disabled),
+  .c-range:disabled,
+  .c-tabs__tab:disabled,
+  .c-menu__item:disabled,
+  .c-layer-switch__toggle:disabled,
+  .c-legend__item:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .c-row {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--space-sm) * var(--density, 1));
+  }
+
+  .c-stack {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--space-sm) * var(--density, 1));
+  }
+
+  .c-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--space-sm) * var(--density, 1));
+    align-items: center;
+  }
+
+  .c-sidebar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(calc(16rem * var(--density, 1)), calc(24rem * var(--density, 1)));
+    gap: calc(var(--space-lg) * var(--density, 1));
+  }
+
+  .c-sidebar__title {
+    font-family: var(--font-display);
+    font-size: var(--type-h4);
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.012em;
+    color: var(--color-text-strong);
+    margin-block-end: var(--space-sm);
+  }
+
+/* Collapsed sidebar narrows to icons-only strip so toggle stays reachable; title hidden, links ellipsis into narrow column. */
+  .c-sidebar[data-collapsed] {
+    inline-size: calc(5.5rem * var(--density, 1));
+    grid-template-columns: 1fr;
+  }
+  .c-sidebar[data-collapsed] .c-sidebar__title { display: none; }
+
+  .c-sidebar__toggle {
+    display: grid;
+    place-items: center;
+    inline-size: calc(2.4rem * var(--density, 1));
+    block-size: calc(2.4rem * var(--density, 1));
+    border: none;
+    background: none;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .c-sidebar__toggle:hover { color: var(--color-text-strong); }
+  .c-sidebar__toggle:focus-visible {
+    outline: var(--focus-width) solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  @media (width < 48rem) {
+    .c-sidebar { grid-template-columns: 1fr; }
+  }
+}

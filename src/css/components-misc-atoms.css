@@ -1,0 +1,231 @@
+/* CONTOUR — Components: Misc Atoms (Avatar, Breadcrumb, Pagination, Kbd, Timeline, Pullquote) */
+
+@layer components {
+/* 22. MISC ATOMS */
+  .c-avatar {
+    contain: layout;
+    display: grid;
+    place-items: center;
+    inline-size: calc(2.25rem * var(--density, 1));
+    block-size: calc(2.25rem * var(--density, 1));
+    border-radius: 50%;
+    background: var(--color-primary-soft);
+    color: var(--color-primary-text);
+    font-family: var(--font-mono);
+    font-size: var(--type-xs);
+    font-weight: var(--weight-semibold);
+    flex: none;
+  }
+
+  .c-avatar--lg {
+    inline-size: var(--ring-3);
+    block-size: var(--ring-3);
+    font-size: var(--type-sm);
+  }
+
+  .c-avatar--accent {
+    background: var(--color-accent-soft);
+    color: var(--color-accent-text);
+  }
+
+  .c-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: calc(0.4rem * var(--density, 1));
+    font-size: var(--type-xs);
+    color: var(--color-text-subtle);
+    flex-wrap: wrap;
+  }
+
+  .c-breadcrumb a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+/* Items are an <ol>; list carries row layout, not host flex */
+  .c-breadcrumb__list {
+    display: flex;
+    align-items: center;
+    gap: calc(0.4rem * var(--density, 1));
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .c-breadcrumb__list > li {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(0.4rem * var(--density, 1));
+  }
+
+  .c-breadcrumb a:hover {
+    color: var(--color-text-strong);
+  }
+
+  .c-breadcrumb__sep {
+    opacity: 0.5;
+  }
+
+  .c-breadcrumb__overflow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--color-text-muted);
+    font: inherit;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .c-breadcrumb__overflow:hover {
+    color: var(--color-text-strong);
+  }
+
+  .c-breadcrumb__empty,
+  .c-breadcrumb__loading,
+  .c-breadcrumb__error {
+    color: var(--color-text-muted);
+    padding: calc(var(--space-md) * var(--density, 1));
+  }
+
+  .c-pagination {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--space-3xs) * var(--density, 1));
+    flex-wrap: wrap;
+  }
+  .c-pagination__ellipsis {
+    padding-inline: calc(var(--space-3xs) * var(--density, 1));
+    color: var(--color-text-muted);
+    user-select: none;
+  }
+
+  .c-pagination__empty,
+  .c-pagination__loading,
+  .c-pagination__error {
+    color: var(--color-text-muted);
+    padding: calc(var(--space-md) * var(--density, 1));
+  }
+
+  .c-pagination__link {
+    display: grid;
+    place-items: center;
+    min-inline-size: calc(2.75rem * var(--density, 1));
+    block-size: calc(2.75rem * var(--density, 1));
+    padding-inline: calc(0.5rem * var(--density, 1));
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: var(--type-xs);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
+  }
+
+  .c-pagination__link:hover {
+    background: var(--color-surface-2);
+    color: var(--color-text-strong);
+  }
+
+  .c-pagination__link[aria-current="page"] {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .c-kbd {
+    display: inline-block;
+    vertical-align: baseline;
+    padding: var(--kbd-padding, calc(0.1rem * var(--density, 1)) calc(0.4rem * var(--density, 1)));
+    border: 1px solid var(--color-border);
+    border-block-end-width: var(--border-width-thick);
+    border-radius: var(--radius-xs);
+    background: var(--color-surface-2);
+    font-family: var(--font-mono);
+    font-size: var(--kbd-font-size, 0.75em);
+    line-height: 1;
+    color: var(--color-text-muted);
+  }
+
+  /* Timeline — an elevation profile of events */
+  .c-timeline {
+    display: grid;
+    gap: 0;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 200px;
+  }
+
+  .c-timeline__item {
+    position: relative;
+    padding-inline-start: calc(1.75rem * var(--density, 1));
+    padding-block-end: calc(1.25rem * var(--density, 1));
+  }
+
+  .c-timeline__item::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(0.3rem * var(--density, 1));
+    inset-block-start: calc(0.55rem * var(--density, 1));
+    inline-size: calc(0.55rem * var(--density, 1));
+    block-size: calc(0.55rem * var(--density, 1));
+    border-radius: 50%;
+    background: var(--color-surface-1);
+    border: var(--border-width-thick) solid var(--color-primary);
+  }
+
+  .c-timeline__item::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(0.56rem * var(--density, 1));
+    inset-block: calc(1.35rem * var(--density, 1)) 0;
+    inline-size: 1px;
+    background: var(--color-border);
+  }
+
+  .c-timeline__item:last-child::after {
+    display: none;
+  }
+
+  .c-timeline__time {
+    font-family: var(--font-mono);
+    font-size: var(--type-micro);
+    letter-spacing: 0.04em;
+    color: var(--color-text-subtle);
+  }
+
+  .c-timeline__title {
+    font-size: var(--type-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-strong);
+  }
+
+  .c-timeline__text {
+    font-size: var(--type-xs);
+    color: var(--color-text-muted);
+  }
+
+  /* Quote / callout */
+  .c-pullquote {
+    position: relative;
+    padding-inline-start: calc(1.5rem * var(--density, 1));
+    border-inline-start: var(--border-width-thick) solid var(--color-primary);
+    font-family: var(--font-display);
+    font-size: var(--type-h3);
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    color: var(--color-text-strong);
+    max-inline-size: 32ch;
+  }
+
+  .c-pullquote cite {
+    display: block;
+    margin-block-start: calc(0.75rem * var(--density, 1));
+    font-family: var(--font-mono);
+    font-size: var(--type-micro);
+    font-style: normal;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-text-subtle);
+  }
+}

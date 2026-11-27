@@ -4,11 +4,11 @@
   "generatedBy": "tools/build.mjs, from tools/lib/inventory.mjs",
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
-    "blocks": 249,
-    "elements": 930,
-    "variants": 130,
-    "states": 374,
-    "tokens": 2730,
+    "blocks": 250,
+    "elements": 931,
+    "variants": 134,
+    "states": 378,
+    "tokens": 2742,
     "vars": 16,
     "inputs": 27,
     "tokensIndexed": 199
@@ -214,7 +214,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-display.css",
-        "components-misc.css",
+        "components-misc-contract.css",
         "utilities.css"
       ],
       "rules": 4,
@@ -442,7 +442,7 @@
       "name": "c-analysis-stack",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 3,
       "elements": [
@@ -514,7 +514,8 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-data-widgets.css",
-        "components-misc.css"
+        "components-misc-contract.css",
+        "components-misc-inputs.css"
       ],
       "rules": 5,
       "elements": [
@@ -561,7 +562,7 @@
       "name": "c-annotation",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-overlays.css",
         "utilities.css"
       ],
       "rules": 5,
@@ -681,7 +682,9 @@
       "name": "c-avatar",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-atoms.css",
+        "components-misc-contract.css",
+        "components-misc-overlays.css"
       ],
       "rules": 8,
       "elements": [
@@ -736,7 +739,8 @@
       "name": "c-avatar-group",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-contract.css",
+        "components-misc-overlays.css"
       ],
       "rules": 4,
       "elements": [
@@ -834,7 +838,8 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-buttons.css",
-        "components-misc.css",
+        "components-misc-contract.css",
+        "components-misc-widgets.css",
         "utilities.css"
       ],
       "rules": 13,
@@ -907,7 +912,8 @@
       "name": "c-badge-overflow",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-contract.css",
+        "components-misc-widgets.css",
         "utilities.css"
       ],
       "rules": 3,
@@ -939,7 +945,8 @@
       "name": "c-banner",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-contract.css",
+        "components-misc-inputs.css"
       ],
       "rules": 13,
       "elements": [
@@ -1065,7 +1072,13 @@
         ":focus-visible",
         "[data-selected]"
       ],
-      "attributes": [],
+      "attributes": [
+        "size",
+        "axis-x",
+        "axis-y",
+        "colors",
+        "selected"
+      ],
       "booleanAttributes": [],
       "slots": [
         ""
@@ -1184,13 +1197,14 @@
       "name": "c-breadcrumb",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-atoms.css",
         "utilities.css"
       ],
-      "rules": 10,
+      "rules": 12,
       "elements": [
         "c-breadcrumb__empty",
         "c-breadcrumb__error",
+        "c-breadcrumb__list",
         "c-breadcrumb__loading",
         "c-breadcrumb__overflow",
         "c-breadcrumb__sep"
@@ -1340,7 +1354,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-buttons.css",
-        "components-misc.css",
+        "components-misc-contract.css",
         "components-shell.css",
         "utilities.css"
       ],
@@ -1495,7 +1509,7 @@
       "name": "c-calendar",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-widgets.css",
         "utilities.css"
       ],
       "rules": 16,
@@ -1711,7 +1725,8 @@
       "name": "c-carousel",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-contract.css",
+        "components-misc-widgets.css",
         "utilities.css"
       ],
       "rules": 12,
@@ -1945,7 +1960,7 @@
         "components-data-charts.css",
         "components-data-dashboard.css",
         "components-data-maps.css",
-        "components-misc.css",
+        "components-misc-contract.css",
         "utilities.css"
       ],
       "rules": 62,
@@ -2106,7 +2121,7 @@
       "sheets": [
         "components-data-dashboard.css",
         "components-data-widgets.css",
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 9,
       "elements": [
@@ -2164,7 +2179,8 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-forms.css",
-        "components-misc.css",
+        "components-misc-contract.css",
+        "components-misc-overlays.css",
         "utilities.css"
       ],
       "rules": 20,
@@ -2272,7 +2288,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-buttons.css",
-        "components-misc.css",
+        "components-misc-widgets.css",
         "utilities.css"
       ],
       "rules": 13,
@@ -2337,7 +2353,7 @@
       "maturity": "primitive",
       "sheets": [
         "components-data-dashboard.css",
-        "components-misc.css"
+        "components-misc-overlays.css"
       ],
       "rules": 2,
       "elements": [],
@@ -2498,7 +2514,7 @@
       "name": "c-code-tabs-panel",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 1,
       "elements": [],
@@ -2523,7 +2539,8 @@
       "name": "c-color-picker",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-contract.css",
+        "components-misc-overlays.css",
         "utilities.css"
       ],
       "rules": 14,
@@ -2583,7 +2600,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-forms.css",
-        "components-misc.css",
+        "components-misc-contract.css",
         "utilities.css"
       ],
       "rules": 20,
@@ -2669,7 +2686,7 @@
       "name": "c-combobox-list",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 1,
       "elements": [],
@@ -2691,7 +2708,7 @@
       "name": "c-combobox-option",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 1,
       "elements": [],
@@ -2716,7 +2733,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "base.css",
-        "components-misc.css",
+        "components-misc-contract.css",
         "components-shell.css",
         "utilities.css"
       ],
@@ -2819,7 +2836,7 @@
       "name": "c-command-list",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 1,
       "elements": [],
@@ -2841,7 +2858,7 @@
       "name": "c-command-palette",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-widgets.css",
         "utilities.css"
       ],
       "rules": 11,
@@ -3123,7 +3140,7 @@
       "name": "c-context-menu",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-overlays.css",
         "utilities.css"
       ],
       "rules": 8,
@@ -3483,7 +3500,7 @@
       "name": "c-dashboard-grid",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 1,
       "elements": [],
@@ -3546,7 +3563,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "base.css",
-        "components-misc.css"
+        "components-misc-widgets.css"
       ],
       "rules": 4,
       "elements": [
@@ -3596,10 +3613,7 @@
       "variants": [],
       "states": [],
       "attributes": [],
-      "booleanAttributes": [
-        "brush",
-        "zoomable"
-      ],
+      "booleanAttributes": [],
       "slots": [],
       "parts": [],
       "tokens": [
@@ -3668,7 +3682,8 @@
       "name": "c-date-picker",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-contract.css",
+        "components-misc-overlays.css",
         "utilities.css"
       ],
       "rules": 20,
@@ -3744,7 +3759,7 @@
       "name": "c-date-range",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-overlays.css",
         "utilities.css"
       ],
       "rules": 4,
@@ -3792,15 +3807,18 @@
       "sheets": [
         "components-data-dashboard.css"
       ],
-      "rules": 8,
+      "rules": 11,
       "elements": [
         "c-delta__empty",
         "c-delta__error",
         "c-delta__loading"
       ],
       "variants": [
+        "c-delta--bad",
         "c-delta--down",
         "c-delta--flat",
+        "c-delta--good",
+        "c-delta--neutral",
         "c-delta--up"
       ],
       "states": [],
@@ -4084,7 +4102,8 @@
       "name": "c-divider",
       "maturity": "primitive",
       "sheets": [
-        "components-misc.css"
+        "components-misc-contract.css",
+        "components-misc-overlays.css"
       ],
       "rules": 5,
       "elements": [
@@ -4175,7 +4194,7 @@
       "maturity": "composition",
       "sheets": [
         "components-docs.css",
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 35,
       "elements": [
@@ -4517,13 +4536,8 @@
         ":focus-visible",
         ":hover"
       ],
-      "attributes": [
-        "label",
-        "open"
-      ],
-      "booleanAttributes": [
-        "open"
-      ],
+      "attributes": [],
+      "booleanAttributes": [],
       "slots": [
         ""
       ],
@@ -4550,7 +4564,7 @@
       "name": "c-draggable",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-widgets.css"
       ],
       "rules": 3,
       "elements": [],
@@ -4560,13 +4574,8 @@
       "states": [
         ":active"
       ],
-      "attributes": [
-        "label",
-        "open"
-      ],
-      "booleanAttributes": [
-        "open"
-      ],
+      "attributes": [],
+      "booleanAttributes": [],
       "slots": [
         ""
       ],
@@ -4655,7 +4664,7 @@
       "name": "c-drop-indicator",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-widgets.css"
       ],
       "rules": 3,
       "elements": [
@@ -4694,7 +4703,7 @@
       "name": "c-drop-zone",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-widgets.css"
       ],
       "rules": 4,
       "elements": [
@@ -4736,7 +4745,7 @@
       "name": "c-dropdown",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-inputs.css",
         "utilities.css"
       ],
       "rules": 6,
@@ -4777,15 +4786,8 @@
       "elements": [],
       "variants": [],
       "states": [],
-      "attributes": [
-        "message",
-        "link",
-        "href",
-        "dismissible"
-      ],
-      "booleanAttributes": [
-        "dismissible"
-      ],
+      "attributes": [],
+      "booleanAttributes": [],
       "slots": [
         ""
       ],
@@ -4806,7 +4808,7 @@
       "name": "c-empty",
       "maturity": "scaffold",
       "sheets": [
-        "components-misc.css",
+        "components-misc-feedback.css",
         "utilities.css"
       ],
       "rules": 8,
@@ -4872,7 +4874,7 @@
       "maturity": "scaffold",
       "sheets": [
         "components-display.css",
-        "components-misc.css",
+        "components-misc-contract.css",
         "utilities.css"
       ],
       "rules": 5,
@@ -4957,10 +4959,47 @@
       }
     },
     {
+      "name": "c-eyebrow",
+      "maturity": "complete-widget",
+      "sheets": [
+        "base.css"
+      ],
+      "rules": 3,
+      "elements": [],
+      "variants": [
+        "c-eyebrow--plain"
+      ],
+      "states": [
+        "::before"
+      ],
+      "attributes": [],
+      "booleanAttributes": [],
+      "slots": [],
+      "parts": [],
+      "tokens": [
+        "--color-primary-text",
+        "--density",
+        "--font-mono",
+        "--space-2xs",
+        "--tracking-micro",
+        "--type-micro",
+        "--weight-medium"
+      ],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": true,
+        "templates": [
+          "landing",
+          "map"
+        ]
+      }
+    },
+    {
       "name": "c-fab",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-inputs.css",
         "utilities.css"
       ],
       "rules": 4,
@@ -5324,6 +5363,7 @@
       "tokens": [
         "--color-border",
         "--color-text",
+        "--density",
         "--radius-sm",
         "--weight-semibold"
       ],
@@ -5375,7 +5415,7 @@
       "name": "c-file-upload",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-widgets.css",
         "utilities.css"
       ],
       "rules": 12,
@@ -5434,7 +5474,7 @@
       "sheets": [
         "components-data-tables.css",
         "components-data-widgets.css",
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 13,
       "elements": [
@@ -5583,7 +5623,7 @@
       "name": "c-flag",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-inputs.css"
       ],
       "rules": 2,
       "elements": [],
@@ -5703,7 +5743,7 @@
       "maturity": "composition",
       "sheets": [
         "base.css",
-        "components-misc.css",
+        "components-misc-shell.css",
         "utilities.css"
       ],
       "rules": 11,
@@ -5769,7 +5809,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-forms.css",
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 8,
       "elements": [
@@ -5820,7 +5860,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-data-charts.css",
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 14,
       "elements": [
@@ -5985,6 +6025,7 @@
       ],
       "attributes": [
         "brand",
+        "brand-href",
         "links"
       ],
       "booleanAttributes": [],
@@ -6191,7 +6232,7 @@
       "name": "c-hover-card",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-overlays.css",
         "utilities.css"
       ],
       "rules": 11,
@@ -6240,7 +6281,7 @@
       "name": "c-icon",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 1,
       "elements": [],
@@ -6310,10 +6351,10 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-forms.css",
-        "components-misc.css",
+        "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 15,
+      "rules": 16,
       "elements": [
         "c-input__message",
         "c-input__message--error"
@@ -6324,6 +6365,7 @@
         ":focus-visible",
         ":hover",
         ":user-invalid",
+        ":user-valid",
         "[aria-invalid=\"true\"]"
       ],
       "attributes": [
@@ -6355,6 +6397,7 @@
         "--color-focus-halo",
         "--color-focus-ring",
         "--color-primary",
+        "--color-success",
         "--color-surface-1",
         "--color-surface-2",
         "--color-text",
@@ -6379,7 +6422,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-forms.css",
-        "components-misc.css",
+        "components-misc-contract.css",
         "utilities.css"
       ],
       "rules": 8,
@@ -6606,7 +6649,7 @@
       "name": "c-kbd",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-atoms.css"
       ],
       "rules": 1,
       "elements": [],
@@ -6951,7 +6994,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-data-maps.css",
-        "components-misc.css"
+        "components-misc-overlays.css"
       ],
       "rules": 14,
       "elements": [
@@ -7027,7 +7070,8 @@
       "sheets": [
         "components-data-charts.css",
         "components-display.css",
-        "components-misc.css",
+        "components-misc-contract.css",
+        "components-misc-overlays.css",
         "utilities.css"
       ],
       "rules": 69,
@@ -7301,7 +7345,7 @@
       "name": "c-loading",
       "maturity": "scaffold",
       "sheets": [
-        "components-misc.css"
+        "components-misc-feedback.css"
       ],
       "rules": 1,
       "elements": [],
@@ -7413,7 +7457,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-data-maps.css",
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 3,
       "elements": [
@@ -7498,7 +7542,8 @@
       "name": "c-map-popup",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-contract.css",
+        "components-misc-overlays.css",
         "utilities.css"
       ],
       "rules": 14,
@@ -7666,7 +7711,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-data-dashboard.css",
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 9,
       "elements": [
@@ -7686,6 +7731,7 @@
         "value",
         "point",
         "line",
+        "unit",
         "empty",
         "loading",
         "error",
@@ -7734,7 +7780,8 @@
       "name": "c-menu",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-contract.css",
+        "components-misc-overlays.css",
         "components-shell.css",
         "utilities.css"
       ],
@@ -8022,7 +8069,8 @@
       "name": "c-notification-center",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-contract.css",
+        "components-misc-widgets.css",
         "utilities.css"
       ],
       "rules": 19,
@@ -8078,7 +8126,8 @@
       "name": "c-number-field",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-contract.css",
+        "components-misc-overlays.css",
         "utilities.css"
       ],
       "rules": 9,
@@ -8186,7 +8235,8 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-data-widgets.css",
-        "components-misc.css",
+        "components-misc-atoms.css",
+        "components-misc-contract.css",
         "utilities.css"
       ],
       "rules": 11,
@@ -8253,7 +8303,7 @@
       "name": "c-palette-editor",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-overlays.css"
       ],
       "rules": 6,
       "elements": [
@@ -8294,7 +8344,7 @@
       "sheets": [
         "base.css",
         "components-data-dashboard.css",
-        "components-misc.css",
+        "components-misc-contract.css",
         "components-shell.css",
         "utilities.css"
       ],
@@ -8384,7 +8434,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-buttons.css",
-        "components-misc.css",
+        "components-misc-widgets.css",
         "utilities.css"
       ],
       "rules": 8,
@@ -8543,7 +8593,7 @@
       "name": "c-popover",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-overlays.css",
         "utilities.css"
       ],
       "rules": 10,
@@ -8725,7 +8775,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-display.css",
-        "components-misc.css",
+        "components-misc-contract.css",
         "utilities.css"
       ],
       "rules": 11,
@@ -8790,11 +8840,7 @@
         ":not(pre code)"
       ],
       "attributes": [],
-      "booleanAttributes": [
-        "collapsed",
-        "collapsible",
-        "flush"
-      ],
+      "booleanAttributes": [],
       "slots": [
         ""
       ],
@@ -8935,7 +8981,7 @@
       "name": "c-pullquote",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-atoms.css"
       ],
       "rules": 2,
       "elements": [],
@@ -9013,7 +9059,7 @@
       "name": "c-query-builder",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 16,
       "elements": [
@@ -9059,7 +9105,9 @@
       "name": "c-radio",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-contract.css",
+        "components-misc-inputs.css",
+        "components-misc-overlays.css",
         "utilities.css"
       ],
       "rules": 14,
@@ -9126,7 +9174,7 @@
       "name": "c-radio-list",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-inputs.css"
       ],
       "rules": 5,
       "elements": [
@@ -9177,7 +9225,8 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-forms.css",
-        "components-misc.css",
+        "components-misc-contract.css",
+        "components-misc-overlays.css",
         "utilities.css"
       ],
       "rules": 18,
@@ -9248,7 +9297,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-forms.css",
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 4,
       "elements": [
@@ -9291,7 +9340,7 @@
       "name": "c-rating",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-overlays.css"
       ],
       "rules": 6,
       "elements": [
@@ -9375,6 +9424,7 @@
         "format",
         "locale",
         "unit",
+        "precision",
         "cache-key",
         "no-cache"
       ],
@@ -9487,7 +9537,7 @@
       "name": "c-reserved",
       "maturity": "scaffold",
       "sheets": [
-        "components-misc.css",
+        "components-misc-contract.css",
         "components-shell.css"
       ],
       "rules": 2,
@@ -9523,7 +9573,8 @@
       "name": "c-resizable",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-contract.css",
+        "components-misc-widgets.css"
       ],
       "rules": 6,
       "elements": [
@@ -9565,7 +9616,7 @@
       "name": "c-resize-handle",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-contract.css",
         "components-shell.css"
       ],
       "rules": 13,
@@ -9579,10 +9630,7 @@
         ":focus-within",
         ":hover"
       ],
-      "attributes": [
-        "label",
-        "shortcut"
-      ],
+      "attributes": [],
       "booleanAttributes": [],
       "slots": [
         ""
@@ -9641,7 +9689,7 @@
       "name": "c-responsive-content",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-overlays.css"
       ],
       "rules": 4,
       "elements": [],
@@ -9671,7 +9719,7 @@
       "name": "c-row",
       "maturity": "primitive",
       "sheets": [
-        "components-misc.css"
+        "components-misc-overlays.css"
       ],
       "rules": 1,
       "elements": [],
@@ -9878,9 +9926,7 @@
         ":root"
       ],
       "attributes": [],
-      "booleanAttributes": [
-        "collapsed"
-      ],
+      "booleanAttributes": [],
       "slots": [
         ""
       ],
@@ -9952,7 +9998,7 @@
       "name": "c-scroll-area",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-widgets.css"
       ],
       "rules": 2,
       "elements": [
@@ -10121,7 +10167,7 @@
       "name": "c-segmented",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-widgets.css",
         "components-navigation.css",
         "utilities.css"
       ],
@@ -10187,10 +10233,11 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-forms.css",
-        "components-misc.css",
+        "components-misc-contract.css",
+        "components-misc-inputs.css",
         "utilities.css"
       ],
-      "rules": 16,
+      "rules": 17,
       "elements": [
         "c-select__label",
         "c-select__message",
@@ -10203,6 +10250,7 @@
         ":focus-visible",
         ":hover",
         ":user-invalid",
+        ":user-valid",
         "[dir=\"rtl\"]"
       ],
       "attributes": [
@@ -10239,6 +10287,7 @@
         "--color-focus-halo",
         "--color-focus-ring",
         "--color-primary",
+        "--color-success",
         "--color-surface-1",
         "--color-surface-2",
         "--color-text",
@@ -10263,7 +10312,7 @@
       "name": "c-sheet",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-shell.css",
         "utilities.css"
       ],
       "rules": 14,
@@ -10327,7 +10376,8 @@
       "name": "c-shortcut",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-contract.css",
+        "components-misc-overlays.css"
       ],
       "rules": 4,
       "elements": [
@@ -10366,7 +10416,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-buttons.css",
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 2,
       "elements": [
@@ -10524,7 +10574,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-landing.css",
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 13,
       "elements": [
@@ -10602,7 +10652,7 @@
       "name": "c-side-sheet",
       "maturity": "composition",
       "sheets": [
-        "components-misc.css",
+        "components-misc-widgets.css",
         "utilities.css"
       ],
       "rules": 17,
@@ -10658,7 +10708,8 @@
       "sheets": [
         "base.css",
         "components-data-maps.css",
-        "components-misc.css"
+        "components-misc-contract.css",
+        "components-misc-overlays.css"
       ],
       "rules": 16,
       "elements": [
@@ -10715,7 +10766,7 @@
       "name": "c-skeleton",
       "maturity": "scaffold",
       "sheets": [
-        "components-misc.css",
+        "components-misc-feedback.css",
         "utilities.css"
       ],
       "rules": 7,
@@ -10761,7 +10812,7 @@
       "name": "c-skeleton-group",
       "maturity": "scaffold",
       "sheets": [
-        "components-misc.css"
+        "components-misc-feedback.css"
       ],
       "rules": 1,
       "elements": [],
@@ -10792,7 +10843,7 @@
       "name": "c-skip-link",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 2,
       "elements": [],
@@ -10827,7 +10878,8 @@
       "name": "c-sortable-list",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-contract.css",
+        "components-misc-widgets.css"
       ],
       "rules": 7,
       "elements": [
@@ -10962,7 +11014,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-data-widgets.css",
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 13,
       "elements": [
@@ -11025,7 +11077,7 @@
       "name": "c-spinner",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-feedback.css",
         "utilities.css"
       ],
       "rules": 3,
@@ -11061,7 +11113,7 @@
       "name": "c-split-button",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-inputs.css"
       ],
       "rules": 4,
       "elements": [
@@ -11158,7 +11210,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-data-maps.css",
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 17,
       "elements": [
@@ -11211,7 +11263,7 @@
       "name": "c-stack",
       "maturity": "primitive",
       "sheets": [
-        "components-misc.css"
+        "components-misc-overlays.css"
       ],
       "rules": 1,
       "elements": [],
@@ -11361,7 +11413,8 @@
       "name": "c-status-light",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-contract.css",
+        "components-misc-overlays.css"
       ],
       "rules": 10,
       "elements": [
@@ -11408,7 +11461,7 @@
       "name": "c-stepper",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-widgets.css",
         "utilities.css"
       ],
       "rules": 10,
@@ -11450,7 +11503,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-docs.css",
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 16,
       "elements": [
@@ -11590,7 +11643,7 @@
       "name": "c-style-panel",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-overlays.css"
       ],
       "rules": 17,
       "elements": [
@@ -11651,7 +11704,7 @@
       "name": "c-style-switcher",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-inputs.css"
       ],
       "rules": 2,
       "elements": [
@@ -11743,7 +11796,7 @@
       "name": "c-swatch",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-widgets.css"
       ],
       "rules": 3,
       "elements": [
@@ -11766,6 +11819,7 @@
       "tokens": [
         "--color-border",
         "--color-primary",
+        "--color-surface-1",
         "--density",
         "--radius-sm"
       ],
@@ -11783,7 +11837,8 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-forms.css",
-        "components-misc.css",
+        "components-misc-contract.css",
+        "components-misc-overlays.css",
         "utilities.css"
       ],
       "rules": 18,
@@ -11854,7 +11909,7 @@
         "base.css",
         "components-data-tables.css",
         "components-display.css",
-        "components-misc.css",
+        "components-misc-contract.css",
         "utilities.css"
       ],
       "rules": 53,
@@ -11903,6 +11958,7 @@
         "retry",
         "skeleton",
         "persist",
+        "density",
         "cache-key",
         "lazy",
         "no-cache",
@@ -12003,7 +12059,8 @@
       "name": "c-tabs",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-overlays.css",
+        "components-misc-widgets.css",
         "components-navigation.css",
         "utilities.css"
       ],
@@ -12096,7 +12153,7 @@
       "name": "c-tabs-panel",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 1,
       "elements": [],
@@ -12121,7 +12178,7 @@
       "name": "c-tag",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-widgets.css",
         "components-shell.css",
         "utilities.css"
       ],
@@ -12181,7 +12238,8 @@
       "name": "c-tags-input",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-contract.css",
+        "components-misc-widgets.css",
         "utilities.css"
       ],
       "rules": 9,
@@ -12295,10 +12353,10 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-forms.css",
-        "components-misc.css",
+        "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 15,
+      "rules": 16,
       "elements": [
         "c-textarea__message",
         "c-textarea__message--error"
@@ -12309,6 +12367,7 @@
         ":focus-visible",
         ":hover",
         ":user-invalid",
+        ":user-valid",
         "[aria-invalid=\"true\"]"
       ],
       "attributes": [
@@ -12339,6 +12398,7 @@
         "--color-focus-halo",
         "--color-focus-ring",
         "--color-primary",
+        "--color-success",
         "--color-surface-1",
         "--color-surface-2",
         "--color-text",
@@ -12362,7 +12422,7 @@
       "name": "c-theme-scope",
       "maturity": "composition",
       "sheets": [
-        "components-misc.css",
+        "components-misc-contract.css",
         "light-dark-fallback.css",
         "tokens.css"
       ],
@@ -12479,7 +12539,8 @@
       "name": "c-time-picker",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-contract.css",
+        "components-misc-overlays.css",
         "utilities.css"
       ],
       "rules": 7,
@@ -12524,7 +12585,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-data-tables.css",
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 5,
       "elements": [
@@ -12575,7 +12636,7 @@
       "sheets": [
         "components-data-charts.css",
         "components-data-dashboard.css",
-        "components-misc.css",
+        "components-misc-contract.css",
         "utilities.css"
       ],
       "rules": 17,
@@ -12726,7 +12787,8 @@
       "name": "c-timeline",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-atoms.css",
+        "components-misc-contract.css"
       ],
       "rules": 9,
       "elements": [
@@ -12790,7 +12852,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-display.css",
-        "components-misc.css",
+        "components-misc-contract.css",
         "utilities.css"
       ],
       "rules": 7,
@@ -12838,7 +12900,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "base.css",
-        "components-misc.css"
+        "components-misc-inputs.css"
       ],
       "rules": 3,
       "elements": [],
@@ -12941,7 +13003,8 @@
       "name": "c-toolbar",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-contract.css",
+        "components-misc-shell.css",
         "utilities.css"
       ],
       "rules": 17,
@@ -12998,7 +13061,7 @@
       "name": "c-tooltip",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-contract.css",
         "components-overlay.css",
         "utilities.css"
       ],
@@ -13048,7 +13111,8 @@
       "name": "c-tour",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css",
+        "components-misc-contract.css",
+        "components-misc-widgets.css",
         "utilities.css"
       ],
       "rules": 8,
@@ -13100,7 +13164,8 @@
       "maturity": "complete-widget",
       "sheets": [
         "base.css",
-        "components-misc.css",
+        "components-misc-contract.css",
+        "components-misc-widgets.css",
         "utilities.css"
       ],
       "rules": 19,
@@ -13172,7 +13237,8 @@
       "name": "c-tree-grid",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-contract.css",
+        "components-misc-widgets.css"
       ],
       "rules": 6,
       "elements": [
@@ -13187,6 +13253,7 @@
       ],
       "attributes": [
         "items",
+        "rows",
         "expanded",
         "loading",
         "error",
@@ -13259,7 +13326,7 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-docs.css",
-        "components-misc.css"
+        "components-misc-contract.css"
       ],
       "rules": 4,
       "elements": [
@@ -13302,7 +13369,7 @@
       "name": "c-virtual-list",
       "maturity": "complete-widget",
       "sheets": [
-        "components-misc.css"
+        "components-misc-widgets.css"
       ],
       "rules": 7,
       "elements": [
@@ -14210,6 +14277,7 @@
       "c-date-picker",
       "c-disclosure",
       "c-dot",
+      "c-eyebrow",
       "c-faq",
       "c-file-tree",
       "c-filter-bar",
@@ -14248,10 +14316,13 @@
       "c-diff",
       "c-do-dont",
       "c-dot",
+      "c-input",
       "c-live-badge",
       "c-pill",
+      "c-select",
       "c-status-light",
-      "c-stepper"
+      "c-stepper",
+      "c-textarea"
     ],
     "--color-success-soft": [
       "c-alert",
@@ -14362,6 +14433,7 @@
       "c-split-view",
       "c-streaming-chart",
       "c-style-panel",
+      "c-swatch",
       "c-switch",
       "c-table",
       "c-table-wrap",
@@ -14925,12 +14997,14 @@
       "c-empty",
       "c-error-boundary",
       "c-expandable",
+      "c-eyebrow",
       "c-fab",
       "c-faq",
       "c-feature",
       "c-feature-inspector",
       "c-field",
       "c-field-group",
+      "c-fieldset",
       "c-file-tree",
       "c-file-upload",
       "c-filter-bar",
@@ -15302,6 +15376,7 @@
       "c-diff",
       "c-do-dont",
       "c-docs-nav",
+      "c-eyebrow",
       "c-feature",
       "c-field",
       "c-field-group",
@@ -15722,6 +15797,7 @@
       "c-drawer",
       "c-dropdown",
       "c-empty",
+      "c-eyebrow",
       "c-faq",
       "c-file-upload",
       "c-filter-bar",
@@ -16116,6 +16192,7 @@
     ],
     "--tracking-micro": [
       "c-brand",
+      "c-eyebrow",
       "c-survey"
     ],
     "--tracking-wide": [
@@ -16202,6 +16279,7 @@
       "c-dash-freshness",
       "c-do-dont",
       "c-docs-nav",
+      "c-eyebrow",
       "c-feature",
       "c-field",
       "c-field-group",
@@ -16441,6 +16519,7 @@
       "c-command",
       "c-compare",
       "c-docs-nav",
+      "c-eyebrow",
       "c-field",
       "c-field-group",
       "c-filter-pill",

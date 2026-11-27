@@ -8,7 +8,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
 beforeEach(async () => {
-  await import("../../src/js/wc/ui.mjs");
+  await import("../../src/js/wc/ui-data.mjs");
 });
 
 afterEach(() => {

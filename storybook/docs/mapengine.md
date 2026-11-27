@@ -10,8 +10,6 @@ Contour ships the interface and deliberately stays out of the map engine's turf.
 
 The seam is duck-typed and event-driven: a consumer attaches a live engine instance to a Contour component, reads viewport bounds back through a neutral accessor, and forwards Contour's bubbling events to the engine's own API. No engine symbol leaks into the system, and a page can drop the engine without touching Contour.
 
-The consumer owns this canvas; the system themes the chrome around it.
-
 Contract (R16-25): data components announce filter changes via contour:filter-change (bubbling, composed) with { source, filter } detail. A global contour:clear-all resets every filterable component to its default state. Contour owns the event contract; libreship owns the state store and re-applies filters by setting attributes.
 
 Contract (R16-26): a table row carries its identity in data-row (JSON row data) and emits contour:zoom with { row, index, data } on click. A map consumer listens for contour:zoom and zooms to the corresponding feature. Contour stays engine-agnostic: it announces the row and data, never touches the map canvas.
@@ -57,4 +55,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.

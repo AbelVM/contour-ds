@@ -1,6 +1,11 @@
 import { expect } from "storybook/test";
 import "../dist/wc/map.mjs";
-import "../dist/wc/ui.mjs";
+import "../dist/wc/ui-atoms.mjs";
+import "../dist/wc/ui-feedback.mjs";
+import "../dist/wc/ui-menus.mjs";
+import "../dist/wc/ui-overlays.mjs";
+import "../dist/wc/ui-inputs.mjs";
+import "../dist/wc/ui-data.mjs";
 
 export default {
   title: "Contour/Map/LayerAndStyle",

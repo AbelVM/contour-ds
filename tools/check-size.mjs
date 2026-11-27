@@ -67,7 +67,7 @@ const BUDGETS = {
   // exists to catch a jump nobody intended, not to keep the truth brief. A file
   // absent from this map is not budgeted at all, which is how an artifact can
   // grow without anyone noticing.
-  "contour.components.json": 334 * 1024,  // raised 2026-11-19: +R22 WC4-26 custom-error attribute on contour-field; measured 322.0 kB  // raised 2026-11-19: +R20 palette-editor/pull-to-refresh/style-panel generated-class CSS; measured 321.4 kB  // raised 2026-11-11: +R18-13 generated-class CSS; measured 311.6 kB raised 2026-11-09: +maturity field on all 225 blocks (R16-47); raised 2026-11-09: +3 new blocks (c-saved-view, c-provenance, c-feature-inspector); measured 289.5 kB  // raised 2026-11-22: +R25 chart/platform/selection contracts (review 25); measured 324.1 kB
+  "contour.components.json": 336 * 1024,  // raised 2026-11-27: split components-misc.css into 7 semantic sheets; longer sheet basenames in each block's `sheets` array; measured 335.4 kB  // raised 2026-11-19: +R22 WC4-26 custom-error attribute on contour-field; measured 322.0 kB  // raised 2026-11-19: +R20 palette-editor/pull-to-refresh/style-panel generated-class CSS; measured 321.4 kB  // raised 2026-11-11: +R18-13 generated-class CSS; measured 311.6 kB raised 2026-11-09: +maturity field on all 225 blocks (R16-47); raised 2026-11-09: +3 new blocks (c-saved-view, c-provenance, c-feature-inspector); measured 289.5 kB  // raised 2026-11-22: +R25 chart/platform/selection contracts (review 25); measured 324.1 kB
   // The docs package (C-45). Measured 2026-10-23 at 43.6 kB: 23 section files
   // (37.4 kB) plus the index (6.2 kB) — figures this gate recomputes and prints on
   // every run, so the numbers above are a dated record, not the thing enforced.
@@ -92,7 +92,7 @@ const BUDGETS = {
   // partition — and a directory key is measured by summing the files under it,
   // because `statSync` on a directory reports the inode's size, which would make
   // this budget a pass at 4 kB over a 42 kB package.
-  "docs/": 77 * 1024,  // raised 2026-11-23: +R26 guide restructure prose (246-entry index, grouped catalogue, contract panels); measured 76.5 kB  // raised 2026-11-19: +R20 T-32 overlay host-API prose and the full form-family participation contract in webcomponents.md; measured 72.0 kB  // raised 2026-11-10: added composition grammar sections for Landing (16a), Dashboard (17a) and Documentation (15a); measured 68.2 kB; raised 2026-11-11: +CDS-070/075 drawer prose and the workspace-shell specimen snippet; measured 70.2 kB
+  "docs/": 78 * 1024,  // raised 2026-11-27: measured 77.1 kB after the §22 attribute-table regeneration (census rows now reconcile to the corrected derivation); was 77.0 kB  // raised 2026-11-23: +R26 guide restructure prose (246-entry index, grouped catalogue, contract panels); measured 76.5 kB  // raised 2026-11-19: +R20 T-32 overlay host-API prose and the full form-family participation contract in webcomponents.md; measured 72.0 kB  // raised 2026-11-10: added composition grammar sections for Landing (16a), Dashboard (17a) and Documentation (15a); measured 68.2 kB; raised 2026-11-11: +CDS-070/075 drawer prose and the workspace-shell specimen snippet; measured 70.2 kB
   "docs/index.json": 8 * 1024,
   // The registry (C-46). Measured 2026-10-24 at 16,443 bytes across 5 files:
   // registry.json 8,952 B plus four item files of 1,869–1,884 B — figures this gate
@@ -117,6 +117,14 @@ const BUDGETS = {
   // Measured 2026-10-24 at 3,664 B.
   "hljs.css": 4 * 1024,
   "agent-rules.json": 12 * 1024,
+  // The agent cookbook: the intent layer over the component contract. No browser
+  // loads it, so it cannot regress the payload a consumer ships; the budget
+  // exists to catch a jump nobody intended, not to keep the routing brief.
+  "agent-cookbook.json": 32 * 1024,
+  // The a11y & gotchas layer: per-block role/ARIA/keyboard/traps. No browser
+  // loads it; the budget catches a jump nobody intended, not the cost of the
+  // guidance an agent needs to generate correct markup.
+  "contour.a11y.json": 24 * 1024,
   "contour.html-data.json": 299 * 1024,  // raised 2026-11-23: +R28 per-class observed attrs (table src, stacked-bar max, date-picker required, popover anchor, +139 attrs); measured 289.9 kB  // raised 2026-11-19: +R22 WC4-26 custom-error attribute on contour-field; measured 273.1 kB  // raised 2026-11-19: +R20 palette-editor/pull-to-refresh/style-panel attributes; measured 272.1 kB  // raised 2026-11-19: +R20 batch-4a widget attributes (date-range name/required/disabled, time-slider min/max); measured 270.3 kB  // raised 2026-11-12: +R18 pending-a11y attributes (live, controls, title, actions); measured 268.3 kB; previously 268 kB for R18-34  // raised 2026-11-22: +R25 chart/platform/selection contracts (review 25); measured 275.5 kB
   // raised 2026-11-21: +observed-attribute fixes (readout unit, pivot filter/aggregate, docs-nav current, tabs items, contour-plot empty, chart title, pressable label); measured 322.7 kB
   "contour.web-types.json": 352 * 1024,  // raised 2026-11-23: +R28 per-class observed attrs; measured 341.1 kB  // raised 2026-11-19: +R20 batch-4c widget attributes (side-sheet mode/size, tour open/persist); measured 320.3 kB  // raised 2026-11-19: +R20 T-30 time-slider min/max properties; measured 318.1 kB  // raised 2026-11-12: +R18 pending-a11y attributes; measured 316.2 kB; previously 316 kB for R18-34 (CDS-037)  // raised 2026-11-22: +R25 chart/platform/selection contracts (review 25); measured 324.5 kB

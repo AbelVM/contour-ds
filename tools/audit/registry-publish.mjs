@@ -29,7 +29,7 @@
 import { chromium } from "./lib/browser.mjs";
 import http from "node:http";
 import { readFile } from "node:fs/promises";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -76,9 +76,13 @@ const failures = [];
 const fail = (m) => failures.push(m);
 
 // -- Part A: browser — raw fragment import publishes the registry ------------
-const dataSrc = readFileSync(join(ROOT, "src/js/wc/data.mjs"), "utf-8");
+const dataDir = join(ROOT, "src/js/wc");
+const dataSrc = readdirSync(dataDir)
+  .filter((f) => /^data-.*\.mjs$/.test(f))
+  .map((f) => readFileSync(join(dataDir, f), "utf-8"))
+  .join("\n");
 const expectedDataTags = [...dataSrc.matchAll(/define\("(contour-[a-z0-9-]+)"/g)].map((m) => m[1]);
-if (!expectedDataTags.length) fail("src/js/wc/data.mjs defines no tags — the expected list is empty and part A would prove nothing");
+if (!expectedDataTags.length) fail("src/js/wc/data-*.mjs defines no tags — the expected list is empty and part A would prove nothing");
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage();

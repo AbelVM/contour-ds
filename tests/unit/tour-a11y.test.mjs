@@ -8,7 +8,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
 beforeEach(async () => {
-  await import("../../src/js/wc/ui.mjs");
+  await import("../../src/js/wc/ui-overlays.mjs");
   // jsdom has no layout: stub scrollIntoView so the call contract is assertable.
   Element.prototype.scrollIntoView = vi.fn();
   document.body.innerHTML = '<button id="t1" type="button">One</button><div id="plain">Plain</div><input id="outside" aria-label="Outside">';

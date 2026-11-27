@@ -94,6 +94,21 @@ jobs:
       - name: Check the agent-rules artifact
         run: node tools/check-agent-rules.mjs
 
+      # The agent cookbook is generated from the component contract, so it can go
+      # stale, hand-edited or invented. This re-derives it and holds every intent's
+      # block and variant against the contract — a mapping to a block the system
+      # does not ship is the failure an agent would otherwise trust.
+      - name: Check the agent cookbook resolves against the component contract
+        run: node tools/check-cookbook.mjs
+
+      # The a11y layer is generated from the component contract, so it can go
+      # stale, hand-edited or invented. This re-derives it and holds every entry's
+      # block and required attribute against the contract — guidance to a block the
+      # system does not ship, or an attribute it cannot carry, is the failure an
+      # agent would otherwise follow.
+      - name: Check the a11y layer resolves against the component contract
+        run: node tools/check-a11y.mjs
+
       # Layout primitives are a ratchet: a fourth vocabulary cannot appear
       # silently, and a @deprecated note must match the gate's ledger.
       # Cross-sheet CSS selector collisions: a selector defined in more than one

@@ -12,6 +12,7 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - Streaming buffer cap (`capBuffer`, default 600) and keyed chart-mark reconciliation, so a one-value edit reuses the SVG and mark nodes instead of wiping the subtree.
 - Gate coverage for the behaviours the R24 audit found unmeasured: `wc-contract` gains per-class observed-vs-read, native-IDL-shadow, reconnect-liveness, authored-child-survival, disabled-activation and stacked-modal arms; `guide-contract` gains a paint arm; `check-reflow` gains a standalone-host arm; `check-tokens` scans JS `var()` strings; `check-api-compat` is now owned. `doctor` is 50/50.
 - Twenty catalog widgets promoted to interactive stories; `custom-elements.json` now lists the events each element emits.
+- Map-engine seam: `contour-map-area` gains `attachChrome(map)` (wires the authored zoom / readout / compass to the engine), `fitBounds()` / `flyTo()` camera passthroughs, a `contour:map-viewport` event on every moveend, and `attribution="engine"` / `scale="engine"` to defer the credit and scale to the engine's own controls (no doubling).
 
 ### Changed
 - **Breaking:** the global `.label` eyebrow class is now `.c-eyebrow` / `.c-eyebrow--plain`.

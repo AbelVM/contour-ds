@@ -138,6 +138,7 @@
     "contour:map-attach": { payload: [], composed: true },
     "contour:map-detach": { payload: [], composed: true },
     "contour:map-popup-reposition": { payload: ["anchor", "flippedX", "flippedY", "left", "top"], composed: true },
+    "contour:map-viewport": { payload: ["west", "south", "east", "north", "zoom", "center"], composed: true },
     "contour:mode-change": { payload: ["mode"], composed: true },
     "contour:scope-change": { payload: ["scope"], composed: true },
     "contour:move": { payload: ["direction", "from", "to", "dx", "dy"], composed: true },

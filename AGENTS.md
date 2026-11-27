@@ -82,7 +82,7 @@ Anything that matches is either a leak or a false positive you must justify.
 | `node tools/audit/guide-hydration.mjs` | The lazy-hydration contract: JS-off renders every section; deferral is real on load; a full scroll hydrates every instance; a deep link arrives hydrated; the registry never names a pending definition |
 | `node tools/check-attr-tables.mjs` | Fails when §22's attribute table drifts from a fresh derivation of `src/css` — caption count, block population and every block's cells. Shares one derivation with `gen-attr-tables.mjs` |
 | `node tools/check-storybook-coverage.mjs` | Storybook coverage report; fails on zero discovered stories |
-| `node tools/gen-llms.mjs` | Regenerates `llms-full.txt` and `.well-known/llms.txt` from `dist/docs/` and `llms.txt`. Not a gate yet: the build does not emit those files and no lane runs this, so the copies it should keep current can drift; wiring it into the build is the open item |
+| `node tools/gen-llms.mjs` | Regenerates `llms-full.txt` and `.well-known/llms.txt` from `dist/docs/` and `llms.txt`. The build runs this step itself (so a fresh `dist/` also refreshes the agent-facing copies), and `node tools/check-llms.mjs` — in the `doctor` sweep and the `validate` CI job — fails when either committed copy has drifted from `dist/docs/`. `--check` is the CI form |
 | `node tools/check-layout.mjs` | The layout ratchet: frozen primitive set, the `@deprecated` ledger, and the two gap tokens that make `.stack`/`.c-stack` different values | 
 | `node tools/check-map-chrome.mjs` | Map chrome: no raw colours/geometry, contract controls covered, tokens only |
 | `node tools/snippets.mjs` | Regenerates the code snippets in `index.html` — **run after editing any specimen**. Also the spacing guard: it reads the **emitted** snippets and fails the build when one leads with guide spacing, so a warning is not a pass |
@@ -455,9 +455,12 @@ node tools/check-registry.mjs  # dist/registry/ points at files that exist, says
 node tools/check-css.mjs      # cross-sheet CSS selector collisions
 node tools/check-map-chrome.mjs # map chrome: no raw colours/geometry, contract controls covered, tokens only
 node tools/check-agent-rules.mjs # the agent-rules artifact cites only gates that exist and run in CI
+node tools/check-cookbook.mjs   # the agent cookbook's intents resolve against the component contract
+node tools/check-a11y.mjs       # the a11y layer's blocks and required ARIA resolve against the contract
 node tools/check-layout.mjs     # layout primitives are a ratchet; @deprecated must match the ledger
 node tools/gen-light-dark.mjs --check  # the light-dark() fallback matches src/css
 node tools/stamp.mjs --check   # published numbers match src/
+node tools/check-llms.mjs      # llms-full.txt and .well-known/llms.txt match dist/docs/
 node tools/check-claims.mjs    # every published sentence names the gate that owns it
 node tools/check-storybook-stale.mjs # the committed storybook/ is not behind src/ (Pages serves it)
 node tools/execute-docs.mjs    # every snippet the guide publishes is mounted and validated

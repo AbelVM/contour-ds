@@ -28,7 +28,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -81,7 +81,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -137,7 +137,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -181,7 +181,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -230,7 +230,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -293,7 +293,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -343,7 +343,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -437,7 +437,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -488,7 +488,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -561,7 +561,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -651,7 +651,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -750,7 +750,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -846,7 +846,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -967,7 +967,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -986,7 +986,7 @@ The cartographic half of the system, rendered. These are the parts a routing or 
 
 The same blocks as contour-* elements live in §22.
 
-The consumer owns this canvas; the system themes the chrome around it.
+A live MapLibre map on OpenFreeMap tiles. The consumer owns this canvas; the system themes the chrome around it.
 
 The spatial marks moved here from Data display: flow, travel-time and service-area geometry, plus the four tokenised mark glyphs.
 
@@ -1046,7 +1046,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1163,7 +1163,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1242,7 +1242,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1328,7 +1328,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1459,7 +1459,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1679,7 +1679,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1733,7 +1733,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1796,7 +1796,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1938,6 +1938,7 @@ Flow summary. contour-flow-map accepts a flows (alias edges) JSON array and rend
 - Contract notes
 - Attribute & property reference
 - Attribute & property reference
+- Attribute & property reference
 
 ## Blocks documented here
 
@@ -1975,7 +1976,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1993,8 +1994,6 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 Contour ships the interface and deliberately stays out of the map engine's turf. It never imports MapLibre, Mapbox or Leaflet, never renders GeoJSON, and never projects coordinates. The engine owns the canvas; Contour owns the chrome around it.
 
 The seam is duck-typed and event-driven: a consumer attaches a live engine instance to a Contour component, reads viewport bounds back through a neutral accessor, and forwards Contour's bubbling events to the engine's own API. No engine symbol leaks into the system, and a page can drop the engine without touching Contour.
-
-The consumer owns this canvas; the system themes the chrome around it.
 
 Contract (R16-25): data components announce filter changes via contour:filter-change (bubbling, composed) with { source, filter } detail. A global contour:clear-all resets every filterable component to its default state. Contour owns the event contract; libreship owns the state store and re-applies filters by setting attributes.
 
@@ -2041,7 +2040,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -2084,7 +2083,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -2124,7 +2123,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -2156,5 +2155,5 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.
 

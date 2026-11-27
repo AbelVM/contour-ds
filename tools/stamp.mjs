@@ -176,6 +176,26 @@ const REWRITES = [
     to: () => `- ${FIGURES.tokens} custom properties in the token layer`,
   },
   {
+    // The agent-facing web-component count. README's copy is owned above, but
+    // llms.txt — the file an agent fetches first — carried a hand-typed "320+"
+    // that no gate owned and that disagreed with the 243 the inventory registers.
+    // A machine file that lies about a count is worse than one with no count, so
+    // the index is pinned to the same figure README publishes.
+    file: "llms.txt",
+    label: "web component count",
+    re: /Defines \d+\+? custom elements/,
+    to: () => `Defines ${FIGURES.elements} custom elements`,
+  },
+  {
+    // v0 / Bolt / Lovable system prompt. It is read verbatim by a generator, so a
+    // stale "249 components" is a wrong instruction, not a typo. Own both counts
+    // in the one phrase they share.
+    file: "integrations/ai/v0-prompt.md",
+    label: "headline counts",
+    re: /(\d+) components, (\d+) design tokens/,
+    to: (_m, _c, _t) => `${FIGURES.components} components, ${FIGURES.tokens} design tokens`,
+  },
+  {
     // DESIGN.md said "contains ten rules" while AGENTS.md had grown an
     // eleventh. Spelled-out numbers are matched as words or digits, because
     // the fix below writes digits and a later edit may not.
@@ -287,6 +307,7 @@ const TARGETS = [
   "llms.txt",
   "DESIGN.md",
   "CHANGELOG.md",
+  "integrations/ai/v0-prompt.md",
   "index.html",
   "templates/landing.html",
   "templates/dashboard.html",

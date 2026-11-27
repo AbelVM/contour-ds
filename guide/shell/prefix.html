@@ -52,8 +52,12 @@
     <link rel="icon" href="src/svg/contour-mark.svg" type="image/svg+xml" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="stylesheet" href="src/css/ds.css" fetchpriority="high" />
-    <!-- Map chrome: unlayered, so it must be last — the same order a consumer
-         uses, with the engine's own stylesheet in between. See §21. -->
+    <!-- MapLibre GL's own sheet, then Contour's chrome on top. The engine sheet
+         is unlayered vendor CSS; map-chrome.css re-keys it onto Contour tokens
+         and must stay last. This is the same order a consumer uses (§21), and it
+         is what lets the map specimens below mount a real engine. jsdelivr is the
+         one off-origin the guide is allowed to load (check-markup OFF_ORIGIN_ALLOWLIST). -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6/dist/maplibre-gl.css" />
     <link rel="stylesheet" href="src/css/map-chrome.css" />
     <link rel="stylesheet" href="assets/css/docs.css" />
     <link rel="stylesheet" href="src/css/hljs.css" />

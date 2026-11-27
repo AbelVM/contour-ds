@@ -2385,6 +2385,85 @@
           "tagName": "contour-bivariate-legend",
           "customElement": true,
           "description": "Contour component c-bivariate-legend (complete-widget).",
+          "attributes": [
+            {
+              "name": "axis-x",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-bivariate-legend."
+            },
+            {
+              "name": "axis-y",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-bivariate-legend."
+            },
+            {
+              "name": "colors",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-bivariate-legend."
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-bivariate-legend."
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-bivariate-legend."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "axisX",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "axis-x"
+            },
+            {
+              "kind": "field",
+              "name": "axisY",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "axis-y"
+            },
+            {
+              "kind": "field",
+              "name": "colors",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "colors"
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "selected"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "size"
+            }
+          ],
           "slots": [
             {
               "name": "",
@@ -7953,41 +8032,7 @@
           "name": "ContourElement",
           "tagName": "contour-data-table",
           "customElement": true,
-          "description": "Contour component c-data-table (complete-widget).",
-          "attributes": [
-            {
-              "name": "brush",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Boolean attribute for c-data-table."
-            },
-            {
-              "name": "zoomable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Boolean attribute for c-data-table."
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "brush",
-              "type": {
-                "text": "boolean"
-              },
-              "attribute": "brush"
-            },
-            {
-              "kind": "field",
-              "name": "zoomable",
-              "type": {
-                "text": "boolean"
-              },
-              "attribute": "zoomable"
-            }
-          ]
+          "description": "Contour component c-data-table (complete-widget)."
         },
         {
           "kind": "class",
@@ -10008,40 +10053,6 @@
           "tagName": "contour-drag-handle",
           "customElement": true,
           "description": "Contour component c-drag-handle (complete-widget).",
-          "attributes": [
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-drag-handle."
-            },
-            {
-              "name": "open",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Boolean attribute for c-drag-handle."
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "open",
-              "type": {
-                "text": "boolean"
-              },
-              "attribute": "open"
-            }
-          ],
           "slots": [
             {
               "name": "",
@@ -10069,40 +10080,6 @@
           "tagName": "contour-draggable",
           "customElement": true,
           "description": "Contour component c-draggable (complete-widget).",
-          "attributes": [
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-draggable."
-            },
-            {
-              "name": "open",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Boolean attribute for c-draggable."
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "open",
-              "type": {
-                "text": "boolean"
-              },
-              "attribute": "open"
-            }
-          ],
           "slots": [
             {
               "name": "",
@@ -10397,70 +10374,6 @@
           "tagName": "contour-elevation",
           "customElement": true,
           "description": "Contour component c-elevation (complete-widget).",
-          "attributes": [
-            {
-              "name": "dismissible",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Boolean attribute for c-elevation."
-            },
-            {
-              "name": "href",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-elevation."
-            },
-            {
-              "name": "link",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-elevation."
-            },
-            {
-              "name": "message",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-elevation."
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "dismissible",
-              "type": {
-                "text": "boolean"
-              },
-              "attribute": "dismissible"
-            },
-            {
-              "kind": "field",
-              "name": "href",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "href"
-            },
-            {
-              "kind": "field",
-              "name": "link",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "link"
-            },
-            {
-              "kind": "field",
-              "name": "message",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "message"
-            }
-          ],
           "slots": [
             {
               "name": "",
@@ -16948,6 +16861,13 @@
                 "text": "CustomEvent<Record<string, unknown>>"
               },
               "description": "Dispatched by contour-map-area."
+            },
+            {
+              "name": "contour:map-viewport",
+              "type": {
+                "text": "CustomEvent<{ west, south, east, north, zoom, center }>"
+              },
+              "description": "Dispatched by contour-map-area."
             }
           ]
         },
@@ -19900,55 +19820,6 @@
           "tagName": "contour-prose",
           "customElement": true,
           "description": "Contour component c-prose (complete-widget).",
-          "attributes": [
-            {
-              "name": "collapsed",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Boolean attribute for c-prose."
-            },
-            {
-              "name": "collapsible",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Boolean attribute for c-prose."
-            },
-            {
-              "name": "flush",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Boolean attribute for c-prose."
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "collapsed",
-              "type": {
-                "text": "boolean"
-              },
-              "attribute": "collapsed"
-            },
-            {
-              "kind": "field",
-              "name": "collapsible",
-              "type": {
-                "text": "boolean"
-              },
-              "attribute": "collapsible"
-            },
-            {
-              "kind": "field",
-              "name": "flush",
-              "type": {
-                "text": "boolean"
-              },
-              "attribute": "flush"
-            }
-          ],
           "slots": [
             {
               "name": "",
@@ -21712,40 +21583,6 @@
           "tagName": "contour-resize-handle",
           "customElement": true,
           "description": "Contour component c-resize-handle (complete-widget).",
-          "attributes": [
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-resize-handle."
-            },
-            {
-              "name": "shortcut",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-resize-handle."
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "shortcut",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "shortcut"
-            }
-          ],
           "slots": [
             {
               "name": "",
@@ -22292,25 +22129,6 @@
           "tagName": "contour-scheme-toggle",
           "customElement": true,
           "description": "Contour component c-scheme-toggle (complete-widget).",
-          "attributes": [
-            {
-              "name": "collapsed",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Boolean attribute for c-scheme-toggle."
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "collapsed",
-              "type": {
-                "text": "boolean"
-              },
-              "attribute": "collapsed"
-            }
-          ],
           "slots": [
             {
               "name": "",
@@ -35438,6 +35256,17 @@
         "flippedY",
         "left",
         "top"
+      ]
+    },
+    {
+      "name": "contour:map-viewport",
+      "keys": [
+        "west",
+        "south",
+        "east",
+        "north",
+        "zoom",
+        "center"
       ]
     },
     {

@@ -57,6 +57,8 @@ const gates = [
   ["check-ssr", "node", ["tools/check-ssr.mjs"]],
   ["check-dist", "node", ["tools/check-dist.mjs"]],
   ["check-agent-rules", "node", ["tools/check-agent-rules.mjs"]],
+  ["check-cookbook", "node", ["tools/check-cookbook.mjs"]],
+  ["check-a11y", "node", ["tools/check-a11y.mjs"]],
   ["check-wc", "node", ["tools/check-wc.mjs"]],
   ["family-gate", "node", ["tools/audit/family-gate.mjs"]],
   ["wc-contract", "node", ["tools/audit/wc-contract.mjs"]],

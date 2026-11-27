@@ -10,7 +10,7 @@ The cartographic half of the system, rendered. These are the parts a routing or 
 
 The same blocks as contour-* elements live in §22.
 
-The consumer owns this canvas; the system themes the chrome around it.
+A live MapLibre map on OpenFreeMap tiles. The consumer owns this canvas; the system themes the chrome around it.
 
 The spatial marks moved here from Data display: flow, travel-time and service-area geometry, plus the four tokenised mark glyphs.
 
@@ -70,4 +70,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `c404b9f819e7ecfc` · last committed 2026-11-27T11:58:12+01:00 · no URL: the project is private until v1.0.

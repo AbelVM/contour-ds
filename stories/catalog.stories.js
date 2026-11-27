@@ -13,7 +13,12 @@ import "../dist/wc/misc.mjs";
 import "../dist/wc/navigation.mjs";
 import "../dist/wc/registration.mjs";
 import "../dist/wc/shadow.mjs";
-import "../dist/wc/ui.mjs";
+import "../dist/wc/ui-atoms.mjs";
+import "../dist/wc/ui-feedback.mjs";
+import "../dist/wc/ui-menus.mjs";
+import "../dist/wc/ui-overlays.mjs";
+import "../dist/wc/ui-inputs.mjs";
+import "../dist/wc/ui-data.mjs";
 import "../dist/contour.css";
 import { applyFixture } from "./fixtures.js";
 

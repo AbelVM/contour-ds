@@ -874,7 +874,7 @@
       "c-drag-handle"
     ],
     "body": [
-      "<contour-drag-handle label=\"${1:label}\">$0</contour-drag-handle>"
+      "<contour-drag-handle>$0</contour-drag-handle>"
     ],
     "description": "Contour c-drag-handle (complete-widget)",
     "scope": "html,vue,jsx,tsx"
@@ -885,7 +885,7 @@
       "c-draggable"
     ],
     "body": [
-      "<contour-draggable label=\"${1:label}\">$0</contour-draggable>"
+      "<contour-draggable>$0</contour-draggable>"
     ],
     "description": "Contour c-draggable (complete-widget)",
     "scope": "html,vue,jsx,tsx"
@@ -1864,7 +1864,7 @@
       "c-resize-handle"
     ],
     "body": [
-      "<contour-resize-handle label=\"${1:label}\">$0</contour-resize-handle>"
+      "<contour-resize-handle>$0</contour-resize-handle>"
     ],
     "description": "Contour c-resize-handle (complete-widget)",
     "scope": "html,vue,jsx,tsx"

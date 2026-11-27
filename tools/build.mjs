@@ -192,9 +192,9 @@ function assertNoUnlayeredRules(css) {
 // then exited 1 — and `npm pack`'s prepack, which is how the consumer tarball
 // is produced, took the built package down with it.
 const wcFragNames = [
-  "core.mjs", "svg.mjs", "glyph.mjs", "behaviours.mjs", "states.mjs", "content.mjs", "dashboard.mjs", "data.mjs", "docs.mjs",
-  "feedback.mjs", "forms.mjs", "interaction.mjs", "layout.mjs", "map.mjs",
-  "misc.mjs", "navigation.mjs", "ui.mjs", "registration.mjs", "shadow.mjs",
+  "core.mjs", "svg.mjs", "glyph.mjs", "behaviours.mjs", "states.mjs", "content.mjs", "dashboard.mjs", "data.mjs", "data-readout.mjs", "data-table.mjs", "data-chart.mjs", "data-gauge.mjs", "data-series.mjs", "data-legend.mjs", "data-geo.mjs", "data-export.mjs", "data-glyphs.mjs", "docs.mjs",
+  "feedback.mjs", "forms.mjs", "forms-field.mjs", "forms-controls.mjs", "forms-input.mjs", "forms-groups.mjs", "interaction.mjs", "layout.mjs", "map.mjs",
+  "misc.mjs", "navigation.mjs", "navigation-menu.mjs", "navigation-shell.mjs", "navigation-tree.mjs", "ui-atoms.mjs", "ui-feedback.mjs", "ui-menus.mjs", "ui-overlays.mjs", "ui-inputs.mjs", "ui-data.mjs", "registration.mjs", "shadow.mjs",
 ];
 // Assert the fragment list matches the directory (BY2-I7): a new fragment
 // landing in src/js/wc/ must not miss every surface bundle silently.
@@ -452,11 +452,11 @@ if (typeof window !== "undefined") {
 `;
 
 const WC_FAMILIES = {
-  navigation: ["navigation.mjs"],
-  data: ["data.mjs", "glyph.mjs"],
+  navigation: ["navigation.mjs", "navigation-menu.mjs", "navigation-shell.mjs", "navigation-tree.mjs"],
+  data: ["data.mjs", "data-readout.mjs", "data-table.mjs", "data-chart.mjs", "data-gauge.mjs", "data-series.mjs", "data-legend.mjs", "data-geo.mjs", "data-export.mjs", "data-glyphs.mjs", "glyph.mjs"],
   map: ["map.mjs"],
-  forms: ["forms.mjs"],
-  ui: ["ui.mjs"],
+  forms: ["forms.mjs", "forms-field.mjs", "forms-controls.mjs", "forms-input.mjs", "forms-groups.mjs"],
+  ui: ["ui-atoms.mjs", "ui-feedback.mjs", "ui-menus.mjs", "ui-overlays.mjs", "ui-inputs.mjs", "ui-data.mjs"],
   content: ["content.mjs"],
   dashboard: ["dashboard.mjs"],
   docs: ["docs.mjs"],
@@ -583,6 +583,14 @@ execSync("node tools/gen-editor-metadata.mjs", { cwd: root, stdio: "inherit" });
 execSync("node tools/gen-framework-types.mjs", { cwd: root, stdio: "inherit" });
 execSync("node tools/gen-cem.mjs", { cwd: root, stdio: "inherit" });
 execSync("node tools/gen-snippets-editor.mjs", { cwd: root, stdio: "inherit" });
+// The agent cookbook: an intent layer over the component contract, every block
+// and variant validated against it. Emitted here so it cannot drift from the
+// contract it routes over (check-cookbook re-derives and compares).
+execSync("node tools/gen-cookbook.mjs", { cwd: root, stdio: "inherit" });
+// The a11y & gotchas layer: per-block role/ARIA/keyboard/traps, every entry
+// validated against the component contract. Emitted here so it cannot drift from
+// the blocks it describes (check-a11y re-derives and compares).
+execSync("node tools/gen-a11y.mjs", { cwd: root, stdio: "inherit" });
 console.log("  BUILD: editor metadata done, starting docs");
 
 // -- The docs package (C-45) -------------------------------------------------

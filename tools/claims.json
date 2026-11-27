@@ -144,14 +144,14 @@
     {
       "id": "R4-19-a",
       "doc": "llms.txt",
-      "sentence": "5 external scripts (highlight.js from a CDN, `ds.js`, `wc/hydrate.mjs`, `wc/index.mjs`, `guide.js`)",
+      "sentence": "6 external scripts (highlight.js from a CDN, maplibre-gl from a CDN, `ds.js`, `wc/hydrate.mjs`, `wc/index.mjs`, `guide.js`)",
       "owner": "node tools/check-markup.mjs",
       "threshold": "the same re-derivation as README's copy of the sentence, because the gate now walks every document that publishes the figure rather than the one that happened to be right; this sentence replaced a published `20+ external scripts` that no tool ever counted, and the `587 kB` beside it was deleted rather than restamped, since nothing measures the guide's byte size and a hand-copied figure is how the first number went wrong"
     },
     {
       "id": "R4-08-a",
       "doc": "README.md",
-      "sentence": "5 external scripts (highlight.js from a CDN, `ds.js`, `wc/hy",
+      "sentence": "6 external scripts (highlight.js from a CDN,",
       "owner": "node tools/check-markup.mjs",
       "threshold": "the script list in README matches the page's script set"
     },

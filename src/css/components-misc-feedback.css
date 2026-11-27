@@ -1,0 +1,136 @@
+/* CONTOUR — Components: Skeleton, Spinner, Loading & Empty State */
+
+@layer components {
+/* 21. SKELETON & SPINNER & EMPTY STATE */
+  .c-skeleton-group {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--space-2xs) * var(--density, 1));
+  }
+
+  .c-skeleton {
+    block-size: calc(0.85rem * var(--density, 1));
+    border-radius: var(--radius-xs);
+    background: var(--color-skeleton);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .c-skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--color-text-strong) 8%, transparent),
+      transparent
+    );
+    animation: c-sweep var(--dur-sweep) var(--ease-in-out) infinite;
+  }
+
+  @keyframes c-sweep {
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  .c-skeleton--title {
+    block-size: calc(1.35rem * var(--density, 1));
+    inline-size: 60%;
+  }
+
+  .c-skeleton--text {
+    inline-size: 100%;
+  }
+
+  .c-skeleton--text-short {
+    inline-size: 40%;
+  }
+
+  .c-skeleton--static::after {
+    animation: none;
+    display: none;
+  }
+
+  .c-loading {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--space-xs) * var(--density, 1));
+  }
+
+  .c-spinner {
+    inline-size: var(--ring-2);
+    block-size: var(--ring-2);
+    border-radius: 50%;
+    border: 2px solid var(--color-track);
+    border-block-start-color: var(--color-primary);
+    animation: c-spin var(--dur-spin) var(--ease-linear) infinite;
+  }
+
+  .c-spinner--lg {
+    inline-size: calc(2.5rem * var(--density, 1));
+    block-size: calc(2.5rem * var(--density, 1));
+    border-width: 3px;
+  }
+
+/* Error state override: attribute selector wins specificity vs per-block rules (import order) */
+  div[data-contour-state="error"] {
+    color: var(--color-danger);
+  }
+
+  .c-empty {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 200px;
+    display: grid;
+    justify-items: center;
+    gap: calc(var(--space-2xs) * var(--density, 1));
+    padding: calc(var(--space-xl) * var(--density, 1)) calc(var(--space-lg) * var(--density, 1));
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    background:
+      radial-gradient(
+        60% 80% at 50% 0%,
+        color-mix(in oklab, var(--color-primary) 6%, transparent),
+        transparent
+      ),
+      var(--color-surface-1);
+  }
+
+  .c-empty__icon {
+    display: grid;
+    place-items: center;
+    inline-size: calc(2.75rem * var(--density, 1));
+    block-size: calc(2.75rem * var(--density, 1));
+    border-radius: var(--radius-md);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    margin-block-end: calc(0.25rem * var(--density, 1));
+  }
+
+  .c-empty__icon svg {
+    inline-size: 1.3rem;
+    block-size: 1.3rem;
+  }
+
+  .c-empty__title {
+    font-family: var(--font-display);
+    font-size: var(--type-h4);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-strong);
+  }
+
+  .c-empty__text {
+    font-size: var(--type-sm);
+    color: var(--color-text-muted);
+    max-inline-size: 30ch;
+  }
+
+  .c-empty__illustration {
+    display: grid;
+    place-items: center;
+    margin-block-end: var(--space-sm);
+  }
+}

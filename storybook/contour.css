@@ -4012,7 +4012,7 @@
   }
 }
 
-/* CONTOUR — Components: Misc Atoms, Footer, Toolbar, Sheet, and Utilities */
+/* CONTOUR — Components: Skeleton, Spinner, Loading & Empty State */
 
 @layer components {
 /* 21. SKELETON & SPINNER & EMPTY STATE */
@@ -4147,7 +4147,11 @@
     place-items: center;
     margin-block-end: var(--space-sm);
   }
+}
 
+/* CONTOUR — Components: Misc Atoms (Avatar, Breadcrumb, Pagination, Kbd, Timeline, Pullquote) */
+
+@layer components {
 /* 22. MISC ATOMS */
   .c-avatar {
     contain: layout;
@@ -4375,7 +4379,11 @@
     text-transform: uppercase;
     color: var(--color-text-subtle);
   }
+}
 
+/* CONTOUR — Components: Footer, Toolbar & Sheet/Panel */
+
+@layer components {
 /* 23. FOOTER */
   .c-footer {
     border-block-start: 1px solid var(--color-border);
@@ -4569,7 +4577,11 @@
     border-block-start: 1px solid var(--color-border-subtle);
     background: var(--color-surface-2);
   }
+}
 
+/* CONTOUR — Components: Radio, Flag, Dropdown, Banner, Split Button & FAB */
+
+@layer components {
   /* -- Standalone radio ----------------------------------------------- */
   .c-radio {
     display: inline-flex;
@@ -4777,6 +4789,11 @@
     z-index: var(--z-toast);
   }
   .c-fab svg { inline-size: 1.5rem; block-size: 1.5rem; }
+}
+
+/* CONTOUR — Components: Context Menu, Hover Card, Pickers, Popover, Sidebar & Layout */
+
+@layer components {
   .c-context-menu {
     padding: calc(var(--space-2xs) * var(--density, 1));
     border-radius: var(--radius-md);
@@ -5391,6 +5408,11 @@
   @media (width < 48rem) {
     .c-sidebar { grid-template-columns: 1fr; }
   }
+}
+
+/* CONTOUR — Components: File Upload, Notification, Stepper, Command Palette, Tree, Carousel & DnD */
+
+@layer components {
   /* -- File upload -------------------------------------------------------- */
   .c-file-upload { display: block; }
   .c-file-upload__dropzone { border: 2px dashed var(--color-border-strong); border-radius: var(--radius-md); padding: calc(var(--space-lg) * var(--density, 1)); text-align: center; cursor: pointer; color: var(--color-text-muted); }
@@ -5747,6 +5769,15 @@
     border-block-end: 1px solid var(--color-border-subtle);
   }
 
+  /* Notification item row layout + stepper step pointer (contract R18-13, kept
+     with the base rules so each selector lives in exactly one sheet). */
+  .c-notification-center__item { display: flex; align-items: center; gap: calc(0.4rem * var(--density, 1)); }
+  .c-stepper__step { cursor: pointer; }
+}
+
+/* CONTOUR — Components: Generated Class Contract (R18-13) */
+
+@layer components {
   /* GENERATED CLASS CONTRACT (R18-13) */
 
   /* message family — the error/help line under a control */
@@ -6009,7 +6040,6 @@
   }
   .c-carousel__dot.is-active { background: var(--color-primary); border-color: var(--color-primary); }
   /* Notification dismiss / empty / label */
-  .c-notification-center__item { display: flex; align-items: center; gap: calc(0.4rem * var(--density, 1)); }
   /* "Read" is a weight change, not an opacity change. `opacity: 0.6` on the */
   .c-notification-center__item.is-read .c-notification-center__item-label { font-weight: 400; }
   .c-notification-center__item:not(.is-read) .c-notification-center__item-label { font-weight: 600; }
@@ -6027,8 +6057,6 @@
   .c-notification-center__more { margin: calc(var(--space-2xs) * var(--density, 1)); }
   /* Tour target spotlight */
   .c-tour__target { outline: 2px solid var(--color-primary); outline-offset: 2px; }
-  /* Stepper step is clickable */
-  .c-stepper__step { cursor: pointer; }
   /* Native list containers: the <ol> carries the semantics, the class only
      removes the platform marker so the component's own counter shows. */
   .c-steps__list,

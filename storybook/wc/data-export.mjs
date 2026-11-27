@@ -1,0 +1,378 @@
+import { ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText } from './core.mjs';
+import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, parseArrayAttr, stateLabel } from './states.mjs';
+import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths } from './svg.mjs';
+import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.mjs';
+
+/**
+ * Error Boundary: web component wrapper.
+ * Attributes: `fallback`, `error`.
+ */
+class ContourErrorBoundary extends ContourBase {
+    static get observed() { return ["fallback", "error"]; }
+    static get properties() { return { fallback: { attribute: "fallback" }, error: { attribute: "error" } }; }
+    render() {
+      this.classList.add("c-error-boundary");
+// Author's role/live-region outranks boundary defaults; overwriting silently changed host semantics (F-RO18).
+      if (!this.hasAttribute("role")) this.setAttribute("role", "region");
+      if (!this.hasAttribute("aria-live")) this.setAttribute("aria-live", "polite");
+      const err = this.getAttribute("error");
+      if (err) {
+        this.dataset.state = "error";
+// Hide authored children, show fallback. `display: none` restored from prior value, not `""` (UA default turns span/tr into block, F-RO17).
+        Array.from(this.children).forEach((c) => {
+          if (c.hasAttribute("data-fallback")) return;
+          if (c.dataset.contourDisplay === undefined) {
+            c.dataset.contourDisplay = c.style.display;
+          }
+          c.style.display = "none";
+        });
+        let fb = this.querySelector("[data-fallback]");
+        if (!fb) {
+          fb = document.createElement("div");
+          fb.className = "c-error-boundary__fallback";
+          fb.dataset.fallback = "";
+          fb.dataset.contourGenerated = "1";
+          fb.textContent = this.getAttribute("fallback") || "Something went wrong.";
+          this.appendChild(fb);
+        } else {
+          if (fb.style.display === "none") fb.style.display = "";
+          if (fb.dataset.contourGenerated === "1" || this.hasAttribute("fallback")) {
+            fb.textContent = this.getAttribute("fallback") || fb.textContent || "Something went wrong.";
+          }
+        }
+      } else {
+        this.dataset.state = "ready";
+        Array.from(this.children).forEach((c) => {
+          if (c.hasAttribute("data-fallback")) {
+            if (c.dataset.contourGenerated === "1") c.remove();
+            else c.style.display = "none";
+            return;
+          }
+          if (c.dataset.contourDisplay !== undefined) {
+            c.style.display = c.dataset.contourDisplay;
+            delete c.dataset.contourDisplay;
+          } else if (c.style.display === "none") {
+            c.style.display = "";
+          }
+        });
+      }
+    }
+    enhance() {
+      if (this._wiredErrorBoundary) return;
+      this._wiredErrorBoundary = true;
+      // Catch errors thrown by descendants during render/event handling.
+      this.addEventListener("error", (e) => {
+        e.stopPropagation();
+        const msg = (e && e.error && e.error.message) ? e.error.message : (e && e.message) ? e.message : "Unknown error";
+        const src = e && e.target && (e.target.src || e.target.href) ? (e.target.src || e.target.href) : undefined;
+        this.setAttribute("error", msg);
+        this.dispatchEvent(new CustomEvent("contour:error", { bubbles: true, composed: true, detail: src ? { message: msg, src } : { message: msg } }));
+      }, true);
+    }
+  }
+  define("contour-error-boundary", ContourErrorBoundary);
+
+class ContourDataExport extends ContourBase {
+    static get observed() { return ["data", "format", "filename", "label"]; }
+    static get properties() { return { data: { attribute: "data" }, format: { attribute: "format" }, filename: { attribute: "filename" }, label: { attribute: "label" } }; }
+    render() {
+      this.classList.add("c-data-export");
+      if (!this.hasAttribute("role")) this.setAttribute("role", "group");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Data export");
+      const rawFmt = (this.getAttribute("format") || "json").toLowerCase();
+      const fmt = (rawFmt === "csv" || rawFmt === "json") ? rawFmt : "json";
+      const btn = this.ensure(".c-data-export__btn", () => {
+        const b = document.createElement("button");
+// `c-btn` carries control contract (press language, focus ring, disabled) — hand-rolled rule couldn't keep in step (F-CSS21).
+        b.className = "c-btn c-data-export__btn";
+        b.type = "button";
+        return b;
+      });
+      btn.textContent = this.getAttribute("label") || (labelText(this, "export", "Export") + " " + fmt.toUpperCase());
+      if (btn.parentNode !== this) this.appendChild(btn);
+    }
+    enhance() {
+      if (this._wiredDataExport) return;
+      this._wiredDataExport = true;
+      const csvCell = (v) => {
+        const s = v == null ? "" : String(v);
+        return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      };
+      this.addEventListener("click", (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest(".c-data-export__btn") : null;
+        if (!btn || !this.contains(btn)) return;
+        const rawFmt = (this.getAttribute("format") || "json").toLowerCase();
+        const fmt = (rawFmt === "csv" || rawFmt === "json") ? rawFmt : (console.warn("[contour-data-export] unsupported format:", rawFmt), "json");
+        const raw = this.getAttribute("data") || "[]";
+        let text = raw;
+        if (fmt === "csv") {
+          try {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) {
+              if (arr.length === 0) {
+                text = "";
+              } else {
+                const keys = Object.keys(arr[0]);
+                text = [keys.map(csvCell).join(",")].concat(arr.map((r) => keys.map((k) => csvCell(r[k])).join(","))).join("\r\n");
+              }
+            }
+          } catch (err) { warnBadJson(this, "data", err); }
+        }
+        const blob = new Blob([text], { type: fmt === "csv" ? "text/csv" : "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = this.getAttribute("filename") || ("export." + fmt);
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        this.dispatchEvent(new CustomEvent("contour:export", { bubbles: true, composed: true, detail: { format: fmt } }));
+      });
+    }
+  }
+  define("contour-data-export", ContourDataExport);
+
+// Query builder: field/operator/value rows with AND/OR connectors, remove button per row, Add rule button; renders from `query` JSON, emits contour:change.
+class ContourQueryBuilder extends ContourBase {
+  static get observed() { return ["query", "fields"]; }
+  static get properties() { return { query: { attribute: "query" }, fields: { attribute: "fields" } }; }
+// Single reader for whole component: add/remove/move/group-edit all need same DOM→query projection; three copies had drifted (connector never read, AND/OR edits silently dropped).
+  readRules() {
+    const rows = [];
+    const nodes = Array.from(this.querySelectorAll(".c-query-builder__row"));
+// One connector per gap (connector i-1 joins row i-1 to row i); siblings of rows/groups, lookup by position not parentage.
+    const conns = Array.from(this.querySelectorAll(".c-query-builder__connector__op"));
+    nodes.forEach((r, i) => {
+      const rule = {
+        field: r.querySelector(".c-query-builder__field")?.value || "",
+        op: r.querySelector(".c-query-builder__op")?.value || "=",
+        value: r.querySelector(".c-query-builder__value")?.value || "",
+      };
+      if (i > 0 && conns[i - 1]) rule.connector = conns[i - 1].value || "AND";
+      const g = r.closest(".c-query-builder__group");
+      if (g) rule.group = g._groupName || "";
+      rows.push(rule);
+    });
+    return rows;
+  }
+// Connectors belong to GAP between rules, not to a rule. Structural edit changes which rule sits on each side of gap, so connector re-applied by position after: carrying on rule made AND/OR travel with moved rule, left stray on first row.
+  static reindexConnectors(rows, conns) {
+    rows.forEach((r, i) => {
+      if (i > 0 && conns && conns[i]) r.connector = conns[i];
+      else delete r.connector;
+    });
+    return rows;
+  }
+// `query` write-back normally rebuilds rows; wrong during field edit: `change` fires on blur/select, rebuild destroys control (focus falls to body, WC5-76). Write allowed with re-render suppressed.
+  attributeChangedCallback(name, oldValue, newValue) {
+    if (name === "query" && this._suppressQueryRender) return;
+    super.attributeChangedCallback(name, oldValue, newValue);
+  }
+  // Write the model back and say so.
+  commit(rows, rerender = true) {
+    if (rerender) {
+      this.setAttribute("query", JSON.stringify(rows));
+    } else {
+      this._suppressQueryRender = true;
+      try { this.setAttribute("query", JSON.stringify(rows)); }
+      finally { this._suppressQueryRender = false; }
+    }
+    this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { query: rows } }));
+  }
+  render() {
+    this.classList.add("c-query-builder");
+    const fields = this.getAttribute("fields");
+    let fieldList = [];
+    if (fields) { try { fieldList = JSON.parse(fields); } catch (e) { fieldList = []; } }
+    const query = this.getAttribute("query");
+    let rules = [];
+    if (query) { try { rules = JSON.parse(query); } catch (e) { rules = []; } }
+    const list = this.ensure(".c-query-builder__list", () => { const el = document.createElement("div"); el.className = "c-query-builder__list"; return el; });
+    Array.from(list.querySelectorAll(".c-query-builder__row, .c-query-builder__connector, .c-query-builder__group")).forEach((n) => n.remove());
+    let currentGroup = null;
+    rules.forEach((rule, i) => {
+      // Grouping: consecutive rules sharing a non-empty `group` label are
+      // wrapped in a .c-query-builder__group with a .c-query-builder__group-label.
+      const groupName = (rule && rule.group) ? String(rule.group) : "";
+      const sameGroup = !!(groupName && currentGroup && currentGroup._groupName === groupName);
+      let conn = null;
+      if (i > 0) {
+        conn = document.createElement("div");
+        conn.className = "c-query-builder__connector";
+        const sel = document.createElement("select");
+        sel.className = "c-input c-query-builder__connector__op";
+        sel.setAttribute("aria-label", "Connector " + i);
+        ["AND", "OR"].forEach((c) => {
+          const opt = document.createElement("option");
+          opt.value = c; opt.textContent = c;
+          if (c === (rule.connector || "AND")) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        conn.appendChild(sel);
+      }
+      if (groupName) {
+        if (!sameGroup) {
+          if (conn) list.appendChild(conn);
+          currentGroup = document.createElement("div");
+          currentGroup.className = "c-query-builder__group";
+          currentGroup._groupName = groupName;
+          const head = document.createElement("div");
+          head.className = "c-query-builder__group-head";
+          const lbl = document.createElement("div");
+          lbl.className = "c-query-builder__group-label";
+          lbl.textContent = groupName;
+          // Groups are part of the model, so they have to be editable from the
+          // page rather than only from the JSON attribute (WC5-33).
+          const rm = document.createElement("button");
+          rm.type = "button";
+          rm.className = "c-btn c-btn--sm c-btn--ghost c-query-builder__group-remove";
+          rm.setAttribute("aria-label", "Remove group " + groupName);
+          rm.setAttribute("data-group", groupName);
+          rm.textContent = "\u00d7";
+          head.appendChild(lbl);
+          head.appendChild(rm);
+          currentGroup.appendChild(head);
+          list.appendChild(currentGroup);
+        } else if (conn) {
+          currentGroup.appendChild(conn);
+        }
+      } else {
+        if (conn) list.appendChild(conn);
+        currentGroup = null;
+      }
+      const row = document.createElement("div");
+      row.className = "c-query-builder__row";
+      const field = document.createElement("select");
+      field.className = "c-input c-query-builder__field";
+      field.setAttribute("aria-label", "Field " + (i + 1));
+      fieldList.forEach((f) => {
+        const opt = document.createElement("option");
+        opt.value = typeof f === "string" ? f : (f.value || f.label || "");
+        opt.textContent = typeof f === "string" ? f : (f.label || f.value || "");
+        if (opt.value === rule.field) opt.selected = true;
+        field.appendChild(opt);
+      });
+      const op = document.createElement("select");
+      op.className = "c-input c-query-builder__op";
+      op.setAttribute("aria-label", "Operator " + (i + 1));
+      ["=", "!=", ">", "<", "contains"].forEach((o) => {
+        const opt = document.createElement("option");
+        opt.value = o; opt.textContent = o;
+        if (o === rule.op) opt.selected = true;
+        op.appendChild(opt);
+      });
+      const val = document.createElement("input");
+      val.className = "c-input c-query-builder__value";
+      val.type = "text";
+// Value attr is identity for base class restore; without it, control matched by index which shifts after structural edits (DW-4).
+      val.setAttribute("value", rule.value || "");
+      val.value = rule.value || "";
+      val.setAttribute("aria-label", "Value " + (i + 1));
+// Reordering (WC5-75): buttons not drag handles (pointer-only), so keyboard can reach same operation.
+      const up = document.createElement("button");
+      up.type = "button";
+      up.className = "c-btn c-btn--sm c-btn--ghost c-query-builder__move c-query-builder__move--up";
+      up.setAttribute("aria-label", "Move rule " + (i + 1) + " up");
+      up.textContent = "\u2191";
+      if (i === 0) up.disabled = true;
+      const down = document.createElement("button");
+      down.type = "button";
+      down.className = "c-btn c-btn--sm c-btn--ghost c-query-builder__move c-query-builder__move--down";
+      down.setAttribute("aria-label", "Move rule " + (i + 1) + " down");
+      down.textContent = "\u2193";
+      if (i === rules.length - 1) down.disabled = true;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "c-btn c-btn--sm c-btn--ghost c-query-builder__remove";
+      remove.setAttribute("aria-label", "Remove rule " + (i + 1));
+      remove.textContent = "\u00d7";
+      row.appendChild(field); row.appendChild(op); row.appendChild(val);
+      row.appendChild(up); row.appendChild(down); row.appendChild(remove);
+      if (currentGroup) currentGroup.appendChild(row); else list.appendChild(row);
+    });
+    const add = this.ensure(".c-query-builder__add", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--sm c-query-builder__add"; return b; });
+    add.textContent = labelText(this, "add-rule", "Add rule");
+    if (add.parentNode !== this) this.appendChild(add);
+    const addGroup = this.ensure(".c-query-builder__add-group", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--sm c-btn--ghost c-query-builder__add-group"; return b; });
+    addGroup.textContent = labelText(this, "add-group", "Add group");
+    if (addGroup.parentNode !== this) this.appendChild(addGroup);
+  }
+  enhance() {
+    if (this._wiredQueryBuilder) return;
+    this._wiredQueryBuilder = true;
+// Field/op/value/connector edits reach consumer; connector <select> keyboard is platform's (WC5-76); changing it was a no-op.
+    this.addEventListener("change", (e) => {
+      const t = e.target;
+      if (!(t instanceof Element)) return;
+      if (!t.matches(".c-query-builder__field, .c-query-builder__op, .c-query-builder__value, .c-query-builder__connector__op")) return;
+      this.commit(this.readRules(), false);
+    });
+    this.addEventListener("click", (e) => {
+      const t = e.target;
+      if (!(t instanceof Element)) return;
+      if (t.closest(".c-query-builder__add")) {
+        const conns = this.readRules().map((r) => r.connector);
+        const rows = this.readRules();
+        rows.push({ field: "", op: "=", value: "" });
+        this.commit(ContourQueryBuilder.reindexConnectors(rows, conns));
+        const all = this.querySelectorAll(".c-query-builder__row");
+        const added = all[all.length - 1];
+        const f = added && added.querySelector(".c-query-builder__field");
+        if (f) try { f.focus(); } catch (err) {}
+        return;
+      }
+      if (t.closest(".c-query-builder__add-group")) {
+        const conns = this.readRules().map((r) => r.connector);
+        const rows = this.readRules();
+        const used = new Set(rows.map((r) => r.group).filter(Boolean));
+        let n = 1;
+        while (used.has("Group " + n)) n++;
+        rows.push({ field: "", op: "=", value: "", group: "Group " + n });
+        this.commit(ContourQueryBuilder.reindexConnectors(rows, conns));
+        const all = this.querySelectorAll(".c-query-builder__row");
+        const added = all[all.length - 1];
+        const f = added && added.querySelector(".c-query-builder__field");
+        if (f) try { f.focus(); } catch (err) {}
+        return;
+      }
+      const groupBtn = t.closest(".c-query-builder__group-remove");
+      if (groupBtn) {
+        const name = groupBtn.getAttribute("data-group") || "";
+        const conns = this.readRules().map((r) => r.connector);
+        const rows = this.readRules().filter((r) => (r.group || "") !== name);
+        this.commit(ContourQueryBuilder.reindexConnectors(rows, conns));
+        return;
+      }
+      const moveBtn = t.closest(".c-query-builder__move");
+      if (moveBtn) {
+        const row = moveBtn.closest(".c-query-builder__row");
+        if (!row) return;
+        const isUp = moveBtn.classList.contains("c-query-builder__move--up");
+        const conns = this.readRules().map((r) => r.connector);
+        const rows = this.readRules();
+        const nodes = Array.from(this.querySelectorAll(".c-query-builder__row"));
+        const idx = nodes.indexOf(row);
+        if (idx < 0) return;
+        const to = isUp ? idx - 1 : idx + 1;
+        if (to < 0 || to >= rows.length) return;
+        const tmp = rows[to]; rows[to] = rows[idx]; rows[idx] = tmp;
+        this.commit(ContourQueryBuilder.reindexConnectors(rows, conns));
+        const movedRow = this.querySelectorAll(".c-query-builder__row")[to];
+        const focusBtn = movedRow && movedRow.querySelector(isUp ? ".c-query-builder__move--up" : ".c-query-builder__move--down");
+        if (focusBtn && !focusBtn.disabled) try { focusBtn.focus(); } catch (err) {}
+        return;
+      }
+      if (t.closest(".c-query-builder__remove")) {
+        const row = t.closest(".c-query-builder__row");
+        if (!row) return;
+        const conns = this.readRules().map((r) => r.connector);
+        const rows = this.readRules();
+        const idx = Array.from(this.querySelectorAll(".c-query-builder__row")).indexOf(row);
+        if (idx >= 0) rows.splice(idx, 1);
+        this.commit(ContourQueryBuilder.reindexConnectors(rows, conns));
+      }
+    });
+  }
+}
+define("contour-query-builder", ContourQueryBuilder);

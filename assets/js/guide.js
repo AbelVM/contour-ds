@@ -303,4 +303,221 @@
     }
     close(current);
   });
+
+  /* §14/§23 map demos — a real engine, not a mock.
+     ----------------------------------------------------------------------------
+     Every map specimen in the guide mounts a live MapLibre map on OpenFreeMap
+     tiles, so the chrome the system ships around the canvas — the zoom
+     controls, the attribution, the scale bar, the layer switches, the readout,
+     the compass and the hover popup — is exercised against an engine that
+     actually pans, zooms and renders, rather than against a grey box.
+
+     Three rules keep this honest:
+
+       * Progressive. With JavaScript off, with the CDN unreachable, or with no
+         WebGL (headless CI), `window.maplibregl` is absent or `new Map()` throws
+         — both are swallowed, each canvas keeps its text fallback, and the
+         authored chrome still paints. Nothing on the page throws.
+       * Lazy. Maps mount through an IntersectionObserver as their specimen nears
+         the viewport, so a long page never holds nine WebGL contexts at once and
+         off-screen sections stay cheap.
+       * Scoped. Chrome is wired within the specimen that owns it, never across
+         the page, so two maps on one page cannot cross-wire. */
+  const initMaps = () => {
+    const lib = window.maplibregl;
+    if (!lib || typeof lib.Map !== "function") return;
+
+    const STYLE = "https://tiles.openfreemap.org/styles/liberty";
+    const CENTER = [-3.70379, 40.416775]; // Madrid — the readout specimens' centre
+    const mounted = new WeakSet();
+
+    // A tiny routing graph, contour line and catchment around the centre, so a
+    // layer switch toggles real geometry rather than a label. Coordinates are
+    // [lon, lat] GeoJSON, the engine's own order.
+    const DEMO = {
+      routing: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [[-3.72, 40.41], [-3.71, 40.418], [-3.70, 40.416], [-3.69, 40.425]] } },
+      contour: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [[-3.73, 40.42], [-3.71, 40.428], [-3.69, 40.42], [-3.67, 40.428]] } },
+      catchment: { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[[-3.72, 40.41], [-3.70, 40.405], [-3.68, 40.415], [-3.70, 40.425], [-3.72, 40.41]]] } },
+    };
+    const DEMO_LAYERS = [
+      { id: "demo-routing", type: "line", color: "var(--color-primary)", width: 3 },
+      { id: "demo-contour", type: "line", color: "var(--color-accent)", width: 2 },
+      { id: "demo-catchment", type: "fill", color: "var(--color-accent-soft)" },
+    ];
+
+    const addDemoLayers = (map) => {
+      DEMO_LAYERS.forEach((def) => {
+        const src = def.id.replace("demo-", "");
+        if (!map.getSource(def.id)) map.addSource(def.id, { type: "geojson", data: DEMO[src] });
+        if (!map.getLayer(def.id)) {
+          const paint = def.type === "fill"
+            ? { "fill-color": def.color, "fill-opacity": 0.25 }
+            : { "line-color": def.color, "line-width": def.width };
+          map.addLayer({ id: def.id, type: def.type, source: def.id, paint });
+        }
+      });
+    };
+
+    // Zoom buttons the specimen authors (aria-label "Zoom in"/"Zoom out", or the
+    // +/− glyphs) drive the live engine.
+    const wireZoom = (scope, map) => {
+      scope.querySelectorAll(".c-map-slot__control").forEach((btn) => {
+        if (btn.dataset.mapWired) return;
+        btn.dataset.mapWired = "1";
+        const label = (btn.getAttribute("aria-label") || btn.textContent || "").toLowerCase();
+        const out = /out|minus|−|-/.test(label) && !/in\b/.test(label);
+        btn.addEventListener("click", () => { try { out ? map.zoomOut() : map.zoomIn(); } catch (e) {} });
+      });
+    };
+
+    // Layer switches / layer panels toggle a real demo layer. The toggle's index
+    // maps onto the demo layer pool, so each authored row drives one layer.
+    const wireLayers = (scope, map) => {
+      const toggles = Array.from(scope.querySelectorAll(".c-layer-switch__toggle, .c-layer-panel__toggle"));
+      toggles.forEach((btn, i) => {
+        if (btn.dataset.mapWired) return;
+        btn.dataset.mapWired = "1";
+        const def = DEMO_LAYERS[i % DEMO_LAYERS.length];
+        const apply = () => {
+          if (!map.getLayer(def.id)) return;
+          const on = btn.getAttribute("aria-pressed") !== "false";
+          try { map.setLayoutProperty(def.id, "visibility", on ? "visible" : "none"); } catch (e) {}
+        };
+        btn.addEventListener("click", () => setTimeout(apply, 0));
+        map.on("load", apply);
+      });
+    };
+
+    // The readout carries the live centre and zoom.
+    const wireReadout = (scope, map) => {
+      const readout = scope.querySelector(".c-readout");
+      if (!readout || readout.dataset.mapWired) return;
+      readout.dataset.mapWired = "1";
+      const coord = readout.querySelector(".c-readout__value--coord");
+      const zoom = readout.querySelector(".c-readout__row:nth-child(2) .c-readout__value");
+      const write = () => {
+        const c = map.getCenter();
+        if (coord) coord.textContent = `${c.lng.toFixed(6)}, ${c.lat.toFixed(6)}`;
+        if (zoom) zoom.textContent = map.getZoom().toFixed(1);
+      };
+      map.on("move", write);
+      write();
+    };
+
+    // The compass needle follows the map bearing.
+    const wireCompass = (scope, map) => {
+      const needle = scope.querySelector(".c-compass__needle");
+      if (!needle || needle.dataset.mapWired) return;
+      needle.dataset.mapWired = "1";
+      const n = needle.querySelector(".c-compass__needle--n");
+      const s = needle.querySelector(".c-compass__needle--s");
+      map.on("rotate", () => {
+        const deg = -map.getBearing();
+        const pt = (a, d) => {
+          const r = (d * Math.PI) / 180;
+          return [20 + 16 * Math.sin(r), 20 - 16 * Math.cos(r)];
+        };
+        const [nx, ny] = pt(0, deg), [sx, sy] = pt(0, deg + 180);
+        if (n) n.setAttribute("d", `M ${nx} ${ny} L 20 20 Z`);
+        if (s) s.setAttribute("d", `M ${sx} ${sy} L 20 20 Z`);
+      });
+    };
+
+    // A hover popup, built from DOM nodes (never an HTML string): the content is
+    // coordinates, and setDOMContent keeps it textContent-safe.
+    const wirePopup = (map) => {
+      const popup = new lib.Popup({ closeButton: false, closeOnClick: false, offset: 12 });
+      map.on("mousemove", (e) => {
+        const body = document.createElement("div");
+        const strong = document.createElement("strong");
+        strong.textContent = "Cursor";
+        body.appendChild(strong);
+        body.appendChild(document.createElement("br"));
+        body.appendChild(document.createTextNode(`${e.lngLat.lng.toFixed(4)}, ${e.lngLat.lat.toFixed(4)}`));
+        popup.setLngLat(e.lngLat).setDOMContent(body).addTo(map);
+      });
+      map.on("mouseout", () => popup.remove());
+    };
+
+    const mount = (el, host) => {
+      if (mounted.has(el)) return;
+      mounted.add(el);
+      const area = el.closest(".c-map-area, .c-map-slot") || el;
+      // A contour-map-slot authored with `attribution` renders its own credit
+      // when it upgrades (a module, after this classic script runs), so read the
+      // attribute too — otherwise the engine's attribution is added and the two
+      // double once the host renders.
+      const slotHost = el.closest("contour-map-slot");
+      const authoredAttribution = !!area.querySelector(".c-map-slot__attribution")
+        || !!(slotHost && slotHost.hasAttribute("attribution"));
+      const authoredControls = !!area.querySelector(".c-map-slot__controls");
+      const authoredScale = !!area.querySelector(".c-map-slot__scale");
+      if (!host) el.textContent = ""; // drop the no-JS fallback; the canvas replaces it
+      let map;
+      try {
+        map = new lib.Map({
+          container: el,
+          style: STYLE,
+          center: CENTER,
+          zoom: 12,
+          // The engine's own attribution/scale are only added when the specimen
+          // does not already author them, so the credit line is never doubled.
+          attributionControl: !authoredAttribution && (host ? !el.hasAttribute("attribution") : true),
+        });
+      } catch (e) {
+        mounted.delete(el); // no WebGL — leave the fallback, try nothing else
+        return;
+      }
+      if (host && typeof el.attachMap === "function") { try { el.attachMap(map); } catch (e) {} }
+      if (!authoredControls) { try { map.addControl(new lib.NavigationControl({ showCompass: true }), "top-right"); } catch (e) {} }
+      if (!authoredScale) { try { map.addControl(new lib.ScaleControl({ unit: "metric" }), "bottom-left"); } catch (e) {} }
+      if (host && typeof el.attachChrome === "function") {
+        // The seam wires the authored zoom / readout / compass itself.
+        try { el.attachChrome(map); } catch (e) {}
+      } else {
+        wireZoom(area, map);
+        wireReadout(area, map);
+        wireCompass(area, map);
+      }
+      wireLayers(area, map);
+      wirePopup(map);
+      map.on("load", () => { try { addDemoLayers(map); } catch (e) {} });
+    };
+
+    const targets = [];
+    $$("[data-map]").forEach((el) => targets.push({ el, host: false }));
+    $$("contour-map-area").forEach((el) => {
+      if (el.querySelector("[data-map]")) return; // the [data-map] path owns it
+      targets.push({ el, host: true });
+    });
+    if (!targets.length) return;
+
+    if (!("IntersectionObserver" in window)) {
+      targets.forEach((t) => mount(t.el, t.host));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const t = targets.find((x) => x.el === entry.target);
+        if (t) mount(t.el, t.host);
+        io.unobserve(entry.target);
+      }
+    }, { rootMargin: "200px 0px" });
+    targets.forEach((t) => io.observe(t.el));
+  };
+
+  // guide.js is a classic script and runs while the document is still parsing;
+  // the MapLibre module (v6, ESM) runs after parsing and sets window.maplibregl
+  // before DOMContentLoaded. Start then, or on the module's ready event if the
+  // order ever differs.
+  const startMaps = () => {
+    if (window.maplibregl) initMaps();
+    else window.addEventListener("contour:maplibre-ready", initMaps, { once: true });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startMaps, { once: true });
+  } else {
+    startMaps();
+  }
 })();

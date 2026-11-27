@@ -12,18 +12,16 @@
 
           <div class="ds-panel">
             <h3 class="ds-panel__title">Mounting a live engine</h3>
-            <p class="ds-panel__prose">The consumer owns this canvas; the system themes the chrome around it.</p>
+            <p class="ds-panel__prose">The consumer owns this canvas; the system themes the chrome around it. <code>attachChrome()</code> wires the authored zoom, readout and compass to the engine; <code>fitBounds()</code>/<code>flyTo()</code> are camera passthroughs; and <code>attribution="engine"</code> / <code>scale="engine"</code> defer the credit and scale to the engine's own controls so the two never double.</p>
             <div class="ds-example" data-generated="wrap"><pre class="hljs" data-snippet><code class="language-javascript">// Plain JS — mount Contour chrome on a live MapLibre instance
 const map = new maplibregl.Map({ container: "map", style, center, zoom });
 const area = document.querySelector("contour-map-area");
 area.attachMap(map);                 // store the engine reference
-map.on("moveend", () =&gt; {
-  const vp = area.getViewport();    // { west, south, east, north } or { zoom, center }
-  console.log("viewport", vp);
+area.attachChrome(map);              // wire the authored zoom / readout / compass
+area.addEventListener("contour:map-viewport", (e) =&gt; {
+  console.log("viewport", e.detail); // { west, south, east, north } on every moveend
 });
-area.addEventListener("contour:map-control", (e) =&gt; {
-  console.log("control clicked:", e.detail.control);
-});
+area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.flyTo({ center, zoom }))
 // React — use a ref and attach on mount
 // const ref = useRef(null);
 // useEffect(() =&gt; { if (ref.current) ref.current.attachMap(map); return () =&gt; ref.current?.detachMap(); }, [map]);
@@ -43,13 +41,11 @@ area.addEventListener("contour:map-control", (e) =&gt; {
 const map = new maplibregl.Map({ container: "map", style, center, zoom });
 const area = document.querySelector("contour-map-area");
 area.attachMap(map);                 // store the engine reference
-map.on("moveend", () =&amp;gt; {
-  const vp = area.getViewport();    // { west, south, east, north } or { zoom, center }
-  console.log("viewport", vp);
+area.attachChrome(map);              // wire the authored zoom / readout / compass
+area.addEventListener("contour:map-viewport", (e) =&amp;gt; {
+  console.log("viewport", e.detail); // { west, south, east, north } on every moveend
 });
-area.addEventListener("contour:map-control", (e) =&amp;gt; {
-  console.log("control clicked:", e.detail.control);
-});
+area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.flyTo({ center, zoom }))
 // React — use a ref and attach on mount
 // const ref = useRef(null);
 // useEffect(() =&amp;gt; { if (ref.current) ref.current.attachMap(map); return () =&amp;gt; ref.current?.detachMap(); }, [map]);

@@ -1217,7 +1217,9 @@ class ContourMapArea extends ContourBase {
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Map area");
       const attribution = this.getAttribute("attribution");
-      if (attribution) {
+      // `attribution="engine"` means the engine draws its own credit (an
+      // AttributionControl): the seam renders nothing, so the two never double.
+      if (attribution && attribution !== "engine") {
         const a = this.ensure(".c-map-slot__attribution", () => { const el = document.createElement("div"); el.className = "c-map-slot__attribution"; return el; });
         a.textContent = attribution;
       } else {
@@ -1233,7 +1235,8 @@ class ContourMapArea extends ContourBase {
         if (m) m.remove();
       }
       const scale = this.getAttribute("scale");
-      if (scale) {
+      // `scale="engine"` defers to the engine's own ScaleControl (no doubling).
+      if (scale && scale !== "engine") {
         const sc = this.ensure(".c-map-slot__scale", () => { const el = document.createElement("div"); el.className = "c-map-slot__scale"; return el; });
         sc.textContent = scale;
       } else {
@@ -1263,12 +1266,10 @@ class ContourMapArea extends ContourBase {
       if (this._wiredMapArea) return;
       this._wiredMapArea = true;
       // Map-engine seam (BY3-I3): Contour never imports a map library. A
+      // consumer creates the engine (MapLibre, Mapbox, deck.gl …) and hands it
+      // over; the seam stores it, reports the viewport and drives the authored
+      // chrome, and stays engine-agnostic throughout.
       this._map = null;
-      this.attachMap = (map) => { this._map = map || null; this.dispatchEvent(new CustomEvent("contour:map-attach", { bubbles: true, composed: true })); };
-      this.detachMap = () => { this._map = null; this.dispatchEvent(new CustomEvent("contour:map-detach", { bubbles: true, composed: true })); };
-      if (!this.hasOwnProperty("map")) {
-        Object.defineProperty(this, "map", { get: () => this._map, set: (m) => this.attachMap(m) });
-      } // R24-76: avoid redefine on reconnect.
       this.getViewport = () => {
         const m = this._map;
         if (!m) return null;
@@ -1282,6 +1283,92 @@ class ContourMapArea extends ContourBase {
           }
         } catch (e) { /* engine API mismatch */ }
         return null;
+      };
+      // The viewport is announced on every moveend so a table, a filter or a
+      // minimap can follow the engine without polling getViewport().
+      this._emitViewport = () => {
+        this.dispatchEvent(new CustomEvent("contour:map-viewport", { bubbles: true, composed: true, detail: this.getViewport() }));
+      };
+      this.attachMap = (map) => {
+        this._map = map || null;
+        if (this._map && typeof this._map.on === "function") {
+          try { this._map.on("moveend", this._emitViewport); } catch (e) { /* engine without events */ }
+        }
+        this.dispatchEvent(new CustomEvent("contour:map-attach", { bubbles: true, composed: true }));
+        this._emitViewport();
+      };
+      this.detachMap = () => {
+        if (this._map && typeof this._map.off === "function") {
+          try { this._map.off("moveend", this._emitViewport); } catch (e) { /* engine without events */ }
+        }
+        this._map = null;
+        this.dispatchEvent(new CustomEvent("contour:map-detach", { bubbles: true, composed: true }));
+      };
+      if (!this.hasOwnProperty("map")) {
+        Object.defineProperty(this, "map", { get: () => this._map, set: (m) => this.attachMap(m) });
+      } // R24-76: avoid redefine on reconnect.
+      // Camera passthroughs. Both are no-ops when no engine is attached or the
+      // engine lacks the method, so a consumer can call them unconditionally.
+      this.fitBounds = (bounds, options) => {
+        const m = this._map;
+        if (!m || typeof m.fitBounds !== "function") return;
+        // MapLibre/Mapbox accept both [w, s, e, n] and [[w, s], [e, n]], so the
+        // GeoJSON bbox form a consumer already has passes straight through.
+        try { m.fitBounds(bounds, options); } catch (e) { /* engine API mismatch */ }
+      };
+      this.flyTo = (options) => {
+        const m = this._map;
+        if (!m || typeof m.flyTo !== "function") return;
+        try { m.flyTo(options); } catch (e) { /* engine API mismatch */ }
+      };
+      // Chrome wiring (the documented recipe): attachMap(map) then
+      // attachChrome(map) and the authored zoom buttons, readout and compass
+      // drive the live engine. Engine-agnostic — it only uses the map-like
+      // surface (zoomIn/zoomOut/getCenter/getZoom/getBearing/on). Layer
+      // toggles stay event-driven (contour:layer-*), so the consumer applies
+      // them; this does not reach into engine layers.
+      this.attachChrome = (map) => {
+        const m = map || this._map;
+        if (!m || this._chromeMap === m) return;
+        this._chromeMap = m;
+        // Zoom controls are delegated on the host so a render() that rebuilds
+        // the buttons (the `controls` attribute) cannot leave them unwired.
+        if (!this._chromeDelegated) {
+          this._chromeDelegated = true;
+          this.addEventListener("click", (e) => {
+            const btn = e.target && e.target.closest ? e.target.closest(".c-map-slot__control") : null;
+            if (!btn || !this.contains(btn)) return;
+            const label = (btn.getAttribute("aria-label") || btn.textContent || "").toLowerCase();
+            const out = /out|minus|−|-/.test(label) && !/in\b/.test(label);
+            try { out ? m.zoomOut() : m.zoomIn(); } catch (err) { /* engine without zoom */ }
+          });
+        }
+        const readout = this.querySelector(".c-readout");
+        if (readout && typeof m.getCenter === "function") {
+          const coord = readout.querySelector(".c-readout__value--coord");
+          const zoom = readout.querySelector(".c-readout__row:nth-child(2) .c-readout__value");
+          const write = () => {
+            const c = m.getCenter();
+            if (coord && c) coord.textContent = `${c.lng.toFixed(6)}, ${c.lat.toFixed(6)}`;
+            if (zoom && typeof m.getZoom === "function") zoom.textContent = m.getZoom().toFixed(1);
+          };
+          try { m.on("move", write); } catch (e) { /* engine without events */ }
+          write();
+        }
+        const needle = this.querySelector(".c-compass__needle");
+        if (needle && typeof m.getBearing === "function") {
+          const n = needle.querySelector(".c-compass__needle--n");
+          const s = needle.querySelector(".c-compass__needle--s");
+          const pt = (deg) => { const r = (deg * Math.PI) / 180; return [20 + 16 * Math.sin(r), 20 - 16 * Math.cos(r)]; };
+          const draw = () => {
+            const deg = -m.getBearing();
+            const [nx, ny] = pt(deg), [sx, sy] = pt(deg + 180);
+            if (n) n.setAttribute("d", `M ${nx} ${ny} L 20 20 Z`);
+            if (s) s.setAttribute("d", `M ${sx} ${sy} L 20 20 Z`);
+          };
+          try { m.on("rotate", draw); } catch (e) { /* engine without events */ }
+          draw();
+        }
       };
       this.addEventListener("click", (e) => {
         const btn = e.target && e.target.closest ? e.target.closest(".c-map-slot__control") : null;

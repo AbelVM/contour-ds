@@ -18,16 +18,20 @@
             <p class="ds-spec__desc">
               <strong>Map-engine seam:</strong> Contour never imports a map library. Attach a live engine via
                 <code>el.attachMap(map)</code> (or set <code>el.map = map</code>); read viewport bounds via
-                <code>el.getViewport()</code>. Events (<code>contour:map-control</code>, <code>contour:map-attach</code>,
-                <code>contour:map-detach</code>) are composed and bubble through shadow hosts. See
+                <code>el.getViewport()</code>; drive the camera with <code>el.fitBounds(bbox)</code> /
+                <code>el.flyTo(opts)</code>; and call <code>el.attachChrome(map)</code> to wire the authored
+                zoom, readout and compass to the engine. Events (<code>contour:map-control</code>,
+                <code>contour:map-attach</code>, <code>contour:map-detach</code>, <code>contour:map-viewport</code>)
+                are composed and bubble through shadow hosts. Set <code>attribution="engine"</code> /
+                <code>scale="engine"</code> to defer the credit and scale to the engine's own controls. See
                 <code>templates/map.html</code> for a working MapLibre example.
-              Mounting a live engine — the MapLibre seam, <code>attachMap</code> and the
+              Mounting a live engine — the MapLibre seam, <code>attachMap</code>, <code>attachChrome</code> and the
               viewport accessor — is documented once, in <a href="#mapengine">§23 Map engine</a>.
             </p>
-        <div class="ds-example" data-generated="wrap"><div class="c-map-area" data-snippet style="min-block-size: 8rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)">
-                <div data-map role="img" aria-label="Map canvas placeholder">
+        <div class="ds-example" data-generated="wrap"><div class="c-map-area" data-snippet style="min-block-size: 12rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)">
+                <div data-map role="region" aria-label="Map canvas — a live MapLibre map on OpenFreeMap tiles (map area)">
                   <p class="muted">
-                    The consumer owns this canvas; the system themes the chrome around it.
+                    A live MapLibre map on OpenFreeMap tiles. The consumer owns this canvas; the system themes the chrome around it.
                   </p>
                 </div>
               </div><details class="ds-code" data-generated="code">
@@ -42,10 +46,10 @@
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-162">&lt;div class="c-map-area" style="min-block-size: 8rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;
-  &lt;div data-map role="img" aria-label="Map canvas placeholder"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-162">&lt;div class="c-map-area" style="min-block-size: 12rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;
+  &lt;div data-map role="region" aria-label="Map canvas — a live MapLibre map on OpenFreeMap tiles (map area)"&gt;
     &lt;p class="muted"&gt;
-      The consumer owns this canvas; the system themes the chrome around it.
+      A live MapLibre map on OpenFreeMap tiles. The consumer owns this canvas; the system themes the chrome around it.
     &lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
@@ -72,7 +76,7 @@
             <div class="ds-example" data-generated="wrap"><div class="ds-panel">
               <div class="c-map-area" data-spatial-workspace style="min-block-size: 32rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)">
                 <div class="c-map-slot">
-                      <div data-map role="img" aria-label="Map canvas placeholder — the consumer owns this element"></div>
+                      <div data-map role="region" aria-label="Map canvas — a live MapLibre map on OpenFreeMap tiles (field workspace); the consumer owns this element"></div>
                       <div class="c-map-slot__chrome">
                         <div class="c-map-slot__controls">
                           <button class="c-map-slot__control" type="button" aria-label="Zoom in">+</button>
@@ -160,7 +164,7 @@
                       <div class="ds-code__body">
                         <pre class="ds-code__pre"><code id="ds-code-163">&lt;div class="c-map-area" data-spatial-workspace style="min-block-size: 32rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;
   &lt;div class="c-map-slot"&gt;
-    &lt;div data-map role="img" aria-label="Map canvas placeholder — the consumer owns this element"&gt;&lt;/div&gt;
+    &lt;div data-map role="region" aria-label="Map canvas — a live MapLibre map on OpenFreeMap tiles (field workspace); the consumer owns this element"&gt;&lt;/div&gt;
     &lt;div class="c-map-slot__chrome"&gt;
       &lt;div class="c-map-slot__controls"&gt;
         &lt;button class="c-map-slot__control" type="button" aria-label="Zoom in"&gt;+&lt;/button&gt;

@@ -11,7 +11,14 @@ interfaces. Read this before writing any markup or CSS.
 - The machine-readable contract is `dist/contour.components.json` (blocks,
   elements, variants, states, and the custom properties each reads) and
   `dist/contour.tokens.json` (DTCG 2025.10). `dist/agent-rules.json` is the
-  full rule set with enforcement pointers.
+  full rule set with enforcement pointers. `dist/agent-cookbook.json` maps a
+  UI intent ("a data table", "a modal", "a KPI tile") to the block and
+  variants that serve it — start there to pick a block, then read the
+  contract for its full slice. `dist/contour.a11y.json` gives the role,
+  required ARIA, keyboard and gotchas per block — read it before generating
+  markup so the result is accessible and avoids the known traps (a dialog that
+  lost its margin:auto, a table outside its scroller, a popover visible while
+  closed).
 
 ## Hard rules
 

@@ -374,7 +374,12 @@ describe("updateMode policy (R12-06)", () => {
   it("high-volume components declare keyed", async () => {
     await import("../../src/js/wc/data.mjs");
     await import("../../src/js/wc/navigation.mjs");
-    await import("../../src/js/wc/ui.mjs");
+    await import("../../src/js/wc/ui-atoms.mjs");
+    await import("../../src/js/wc/ui-feedback.mjs");
+    await import("../../src/js/wc/ui-menus.mjs");
+    await import("../../src/js/wc/ui-overlays.mjs");
+    await import("../../src/js/wc/ui-inputs.mjs");
+    await import("../../src/js/wc/ui-data.mjs");
     await import("../../src/js/wc/docs.mjs");
     const tags = ["contour-table","contour-chart","contour-tree","contour-virtual-list","contour-data-grid","contour-tree-grid","contour-file-tree"];
     for (const t of tags) {
@@ -406,7 +411,12 @@ describe("performance smoke (R12-07/R12-32)", () => {
 describe("mixed-page contention (R12-32/R12-34)", () => {
   it("renders mixed components within budget", async () => {
     await import("../../src/js/wc/data.mjs");
-    await import("../../src/js/wc/ui.mjs");
+    await import("../../src/js/wc/ui-atoms.mjs");
+    await import("../../src/js/wc/ui-feedback.mjs");
+    await import("../../src/js/wc/ui-menus.mjs");
+    await import("../../src/js/wc/ui-overlays.mjs");
+    await import("../../src/js/wc/ui-inputs.mjs");
+    await import("../../src/js/wc/ui-data.mjs");
     await import("../../src/js/wc/forms.mjs");
     const t0 = performance.now();
     const els = [];

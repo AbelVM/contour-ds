@@ -1,0 +1,1232 @@
+import { ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText } from './core.mjs';
+import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, parseArrayAttr, stateLabel } from './states.mjs';
+import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths } from './svg.mjs';
+import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.mjs';
+
+const STREAM_BUFFER_MAX = 600;
+const capBuffer = (arr, max = STREAM_BUFFER_MAX) => {
+  if (!Array.isArray(arr) || arr.length <= max) return arr;
+  const step = Math.ceil(arr.length / max);
+  const out = [];
+  for (let i = 0; i < arr.length; i += step) out.push(arr[i]);
+  const last = arr[arr.length - 1];
+  if (out[out.length - 1] !== last) out.push(last);
+  return out;
+};
+
+/* R24-88: keyed mark diffing. Reuses DOM nodes by position+tag instead of wiping with innerHTML, preserving focus and avoiding subtree re-allocation on minor edits. */
+const patchChildren = (parent, src) => {
+  const newNodes = Array.from(src.childNodes);
+  const oldNodes = Array.from(parent.childNodes);
+  const n = Math.max(newNodes.length, oldNodes.length);
+  for (let i = 0; i < n; i++) {
+    const oldN = oldNodes[i];
+    const newN = newNodes[i];
+    if (!oldN) { if (newN) parent.appendChild(newN); continue; }
+    if (!newN) { parent.removeChild(oldN); continue; }
+    if (oldN.nodeType === 1 && newN.nodeType === 1 && oldN.tagName === newN.tagName) {
+      for (const a of Array.from(oldN.attributes)) {
+        if (!newN.hasAttribute(a.name)) oldN.removeAttribute(a.name);
+      }
+      for (const a of Array.from(newN.attributes)) {
+        const v = newN.getAttribute(a.name);
+        if (oldN.getAttribute(a.name) !== v) oldN.setAttribute(a.name, v);
+      }
+      patchChildren(oldN, newN);
+    } else if (oldN.nodeType === 3 && newN.nodeType === 3) {
+      if (oldN.textContent !== newN.textContent) oldN.textContent = newN.textContent;
+    } else {
+      parent.replaceChild(newN, oldN);
+    }
+  }
+};
+/**
+ * Coerce a histogram bin into the published shape.
+ *
+ * A bin may arrive from the author (`series[].bins`) or be pushed by a binder
+ * (`chart.bins = …`). Both go through here so `bins` reads back the same way
+ * whichever door it came through, and a malformed entry is dropped rather than
+ * rendered as NaN geometry.
+ */
+const normalizeChartBin = (bin) => {
+  if (!bin || typeof bin !== "object") return null;
+  const x0 = Number(bin.x0);
+  const x1 = Number(bin.x1);
+  const count = Number(bin.count);
+  if (!Number.isFinite(x0) || !Number.isFinite(x1) || !Number.isFinite(count)) return null;
+  const out = { x0, x1, count };
+  const normalized = Number(bin.normalized);
+  if (Number.isFinite(normalized)) out.normalized = normalized;
+  return out;
+};
+
+/**
+ * Chart: web component wrapper.
+ * Attributes: `series`, `axis`, `color`, `label`, `legend`, `brownout`, `brownout-level`, `empty`, `loading`, `error`, `retry`, `skeleton`, `zoomable`, `data-table`, `brush`, `brush-min`, `brush-max`, `brush-start`, `brush-end`.
+ *
+ * Colour precedence (R25-02): `series[].color` (safeColor-validated) >
+ * chart-wide `color` attribute > the `--chart-N` categorical ramp.
+ * Naming (R25-13): `label` > the axis JSON's label (top-level `label`/
+ * `title`/`name`, or `x.label`) > author `aria-label` is never overwritten.
+ * Legend (R25-14): auto-renders from `series[].label`; `legend="off"`
+ * (also "false"/"none"/"0") suppresses it for consumers with their own chrome.
+ * Brownout (R25-03): level ≥2 sheds legend, tooltip and the decorative
+ * gridlines; level ≥3 is marks-only (axis, note and brush shed too). The
+ * visually-hidden data table is NOT shed — it is the accessible alternative,
+ * not chrome.
+ */
+class ContourChart extends ContourBase {
+    static get updateMode() { return "keyed"; }
+  static get observed() { return ["series", "axis", "color", "label", "legend", "brownout", "brownout-level", "empty", "loading", "error", "retry", "skeleton", "zoomable", "data-table", "brush", "brush-min", "brush-max", "brush-start", "brush-end", "note", "bucket-count", "limit-values", "title", "cache-key", "dir", "src"]; }
+  static get properties() { return { series: { attribute: "series" }, axis: { attribute: "axis" }, color: { attribute: "color" }, label: { attribute: "label" }, legend: { attribute: "legend" }, zoomable: { attribute: "zoomable", type: Boolean }, brush: { attribute: "brush", type: Boolean }, note: { attribute: "note" }, "bucket-count": { attribute: "bucket-count" }, "limit-values": { attribute: "limit-values" } }; }
+// Bindable histogram contract (R18-68): consumer drives via bins/backgroundData/range (JS props, not attrs); push re-renders, read returns drawn bins.
+  get bins() {
+    const pushed = this._pushedBins;
+    return (pushed && pushed.length ? pushed : this._renderedBins || []).map((b) => ({ ...b }));
+  }
+  set bins(value) {
+    this._pushedBins = capBuffer(Array.isArray(value) ? value.map(normalizeChartBin).filter(Boolean) : []);
+    this.requestRender();
+  }
+  get backgroundData() {
+    const pushed = this._pushedBackground;
+    return (pushed && pushed.length ? pushed : this._renderedBackground || []).map((b) => ({ ...b }));
+  }
+  set backgroundData(value) {
+    this._pushedBackground = Array.isArray(value) ? value.map(normalizeChartBin).filter(Boolean) : [];
+    this.requestRender();
+  }
+// `range` is JS property, not attr write: chart observes brush/start/end; setter calling setAttribute would re-enter render (wc-contract). Override consumed by render, never reflected back.
+  _showsBrush() {
+    return this.hasAttribute("brush") || this._rangeOverride !== undefined;
+  }
+  get range() {
+    const override = this._rangeOverride;
+    if (override !== undefined) return override ? override.slice() : null;
+    if (!this.hasAttribute("brush")) return null;
+    const start = parseFloat(this.getAttribute("brush-start"));
+    const end = parseFloat(this.getAttribute("brush-end"));
+    return Number.isFinite(start) && Number.isFinite(end) ? [start, end] : null;
+  }
+  set range(value) {
+    if (value == null) {
+      this._rangeOverride = null;
+      this.requestRender();
+      return;
+    }
+    const pair = Array.isArray(value) ? value : [value, value];
+    const start = Number(pair[0]);
+    const end = Number(pair[1]);
+    if (!Number.isFinite(start) || !Number.isFinite(end)) return;
+    this._rangeOverride = [start, end];
+    this.requestRender();
+  }
+    _axisLabel() {
+      const raw = this.getAttribute("axis");
+      if (!raw) return "";
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+// R25-13: top-level label/title/name names chart; x.label = category axis title (next fallback); y.label = value axis title (rendered by _renderValueAxis).
+          const x = parsed.x;
+          return parsed.label || parsed.title || parsed.name
+            || (x && typeof x === "object" && (x.label || x.title || x.name)) || "";
+        }
+        return String(parsed);
+      } catch (e) { return raw; }
+    }
+// R25-02: one colour decision for marks AND legend swatches (never disagree). Precedence: series.color > chart color attr > categorical ramp (wrapped at 8). safeColor guards injection.
+    _seriesColor(s, i) {
+      const own = safeColor(s && typeof s === "object" ? s.color : "");
+      if (own) return own;
+      const wide = safeColor(this.getAttribute("color"));
+      if (wide) return wide;
+      return "var(--chart-" + ((i % 8) + 1) + ")";
+    }
+    // R25-14: legend opt-out. Presence-with-value flags follow the sparkline
+    // convention (F-FC11): "off"/"false"/"none"/"0" all mean off.
+    _legendOff() {
+      const v = (this.getAttribute("legend") || "").trim().toLowerCase();
+      return v === "off" || v === "false" || v === "none" || v === "0";
+    }
+// Chart brownout shed: chrome (gridlines) at level ≥2; marks-only at ≥3 (axis, note, brush). Legend/tooltip shed at build sites.
+    _applyBrownout() {
+      const chrome = this.shed("chrome", 2);
+      const marksOnly = this.shed("marks", 3);
+      const plot = this.querySelector(".c-chart__plot");
+      if (plot) plot.style.backgroundImage = chrome ? "none" : "";
+      const axis = this.querySelector(".c-chart__axis");
+      if (axis) axis.style.display = marksOnly ? "none" : "";
+      const note = this.querySelector(".c-chart__note");
+      if (note) note.style.display = marksOnly ? "none" : "";
+      const brush = this.querySelector("contour-brush");
+      if (brush) brush.style.display = marksOnly ? "none" : "";
+    }
+    _axisConfig() {
+      const raw = this.getAttribute("axis");
+      if (!raw) return null;
+      try {
+        const parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === "object") ? parsed : null;
+      } catch (e) { return null; }
+    }
+    _valueDomain() {
+      const series = this.getAttribute("series");
+      if (!series) return null;
+      try {
+        const parsed = JSON.parse(series);
+        let min = Infinity, max = -Infinity;
+        (Array.isArray(parsed) ? parsed : []).forEach((s) => {
+          if (s && Array.isArray(s.values)) s.values.forEach((v) => {
+            const n = Number(v);
+            if (Number.isFinite(n)) { if (n < min) min = n; if (n > max) max = n; }
+          });
+        });
+        return Number.isFinite(min) && Number.isFinite(max) ? [min, max] : null;
+      } catch (e) { return null; }
+    }
+    _renderValueAxis() {
+      const ax = this.querySelector(".c-chart__axis");
+      if (!ax) return;
+      const cfg = this._axisConfig();
+      const y = cfg && cfg.y;
+      const domain = (y && y.domain) || this._valueDomain();
+      if (!domain) { ax.textContent = this._axisLabel(); return; }
+      const chart = (typeof window !== "undefined" && window.Contour && window.Contour.chart) || null;
+      const ticks = (y && y.ticks) || (chart && chart.ticks ? chart.ticks(domain[0], domain[1], 5) : [domain[0], domain[1]]);
+      const format = (y && y.format) || ((v) => String(v));
+      ax.textContent = "";
+// Per-axis titles: y.label titles value axis; category label (top-level or x.label) rides same row as trailing span with data-axis-title.
+      const title = (text, which) => {
+        const span = document.createElement("span");
+        span.className = "c-chart__tick";
+        span.dataset.axisTitle = which;
+        span.textContent = text;
+        return span;
+      };
+      if (y && typeof y === "object" && (y.label || y.title || y.name)) ax.appendChild(title(y.label || y.title || y.name, "y"));
+      ticks.forEach((t) => {
+        const span = document.createElement("span");
+        span.className = "c-chart__tick";
+        span.textContent = typeof format === "function" ? format(t) : String(t);
+        ax.appendChild(span);
+      });
+      const catLabel = this._axisLabel();
+      if (catLabel) ax.appendChild(title(catLabel, "x"));
+      this.style.setProperty("--chart-ticks", String(ticks.length));
+    }
+    _renderLegend() {
+      const series = this.getAttribute("series");
+      let legend = this.querySelector(".c-chart__legend");
+      // R25-14 opt-out and R25-03 shed both remove the legend outright, so a level change or attribute write re-renders it back in.
+      if (!series || this._legendOff() || this.shed("legend", 2)) { if (legend) legend.remove(); return; }
+      try {
+        const parsed = JSON.parse(series);
+        // Keep the ORIGINAL series index: the swatch must wear the same ramp stop as the mark; filtering used to shift every legend item's colour after an unlabelled series.
+        const labelled = (Array.isArray(parsed) ? parsed : []).map((s, i) => ({ s, i })).filter((p) => p.s && p.s.label);
+        if (!labelled.length) { if (legend) legend.remove(); return; }
+        if (!legend) { legend = document.createElement("div"); legend.className = "c-chart__legend"; this.appendChild(legend); }
+        legend.textContent = "";
+        labelled.forEach(({ s, i }) => {
+          const item = document.createElement("span");
+          item.className = "c-chart__legend-item";
+          const swatch = document.createElement("span");
+          swatch.className = "c-chart__legend-swatch";
+          swatch.style.setProperty("--c", this._seriesColor(s, i));
+          item.appendChild(swatch);
+          item.appendChild(document.createTextNode(s.label));
+          legend.appendChild(item);
+        });
+      } catch (e) { /* ignore */ }
+    }
+    render() {
+      this.classList.add("c-chart");
+      // A chart with brush handles has focusable descendants, which role="img" forbids (an img is a leaf). A named group exposes the marks and keeps the controls reachable; the data table remains the alternative.
+      if (!this.hasAttribute("role")) this.setAttribute("role", "group");
+      if (!this.hasAttribute("aria-roledescription")) this.setAttribute("aria-roledescription", "chart");
+      // R25-13: `label` names the chart, with the axis label as the fallback. An author's own aria-label is never overwritten; an aria-label WE wrote is refreshed when the name changes (tracked by its last value, so a later author edit is detected and left alone). An empty name writes nothing — the old code set aria-label="" for an axis JSON with only per-axis labels.
+      const name = this.getAttribute("label") || this._axisLabel();
+      const currentAria = this.getAttribute("aria-label");
+      if (name && (currentAria === null || currentAria === this._lastAutoAria)) {
+        this.setAttribute("aria-label", name);
+        this._lastAutoAria = name;
+      }
+      if (this.hasAttribute("loading")) {
+        this.setAttribute("aria-busy", "true");
+        const plot = this.ensure(".c-chart__plot", () => { const el = document.createElement("div"); el.className = "c-chart__plot"; return el; });
+        plot.innerHTML = "";
+        const loading = document.createElement("div");
+        loading.className = "c-chart__loading";
+        loading.textContent = this.getAttribute("loading") || "Loading…";
+        loading.style.display = "grid";
+        loading.style.placeItems = "center";
+        loading.style.height = "100%";
+        loading.style.color = "var(--color-text-muted)";
+        plot.appendChild(loading);
+        const axis = this.getAttribute("axis");
+        if (axis) {
+          const ax = this.ensure(".c-chart__axis", () => { const el = document.createElement("div"); el.className = "c-chart__axis"; return el; });
+          ax.textContent = this._axisLabel();
+        }
+        return;
+      } else {
+        this.removeAttribute("aria-busy");
+      }
+      if (this.hasAttribute("error")) {
+        const plot = this.ensure(".c-chart__plot", () => { const el = document.createElement("div"); el.className = "c-chart__plot"; return el; });
+        plot.innerHTML = "";
+        const err = document.createElement("div");
+        err.className = "c-chart__error";
+        err.textContent = this.getAttribute("error") || "Error";
+        err.style.display = "grid";
+        err.style.placeItems = "center";
+        err.style.height = "100%";
+        err.style.color = "var(--color-danger, var(--color-text))";
+        if (this.hasAttribute("retry")) {
+          const btn = document.createElement("button");
+          btn.className = "c-btn c-btn--ghost c-btn--sm";
+          btn.type = "button";
+          btn.textContent = this.getAttribute("retry") || "Retry";
+          btn.dataset.action = "retry";
+          btn.classList.add("u-mbs-sm");
+          err.appendChild(btn);
+        }
+        plot.appendChild(err);
+        const axis = this.getAttribute("axis");
+        if (axis) {
+          const ax = this.ensure(".c-chart__axis", () => { const el = document.createElement("div"); el.className = "c-chart__axis"; return el; });
+          ax.textContent = this._axisLabel();
+        }
+        return;
+      }
+      if (this.hasAttribute("skeleton")) {
+        const plot = this.ensure(".c-chart__plot", () => { const el = document.createElement("div"); el.className = "c-chart__plot"; return el; });
+        plot.innerHTML = "";
+        const count = Math.min(5, Math.max(1, parseInt(this.getAttribute("skeleton") || "3", 10) || 3));
+        for (let i = 0; i < count; i++) {
+          const sk = document.createElement("div");
+          sk.className = "c-skeleton";
+          sk.style.display = "block";
+          sk.style.inlineSize = "100%";
+          sk.style.blockSize = "0.6rem";
+          sk.classList.add("u-mbe-2xs");
+          plot.appendChild(sk);
+        }
+        const axis = this.getAttribute("axis");
+        if (axis) {
+          const ax = this.ensure(".c-chart__axis", () => { const el = document.createElement("div"); el.className = "c-chart__axis"; return el; });
+          ax.textContent = this._axisLabel();
+        }
+        return;
+      }
+      const axis = this.getAttribute("axis");
+      if (axis) {
+        const ax = this.ensure(".c-chart__axis", () => { const el = document.createElement("div"); el.className = "c-chart__axis"; return el; });
+        ax.textContent = this._axisLabel();
+} else {
+        const ax = this.querySelector(".c-chart__axis");
+        if (ax) ax.remove();
+      }
+      // Value axis: when `axis` is {y:{domain,ticks,format}} (or the series carries values), print the ticks and publish --chart-ticks.
+      this._renderValueAxis();
+      // Legend from series[].label, so a chart with named series is readable without the consumer hand-building a legend.
+      this._renderLegend();
+      // A bindable histogram may be driven by `bins` alone: a binder pushes the engine's distribution rather than serialising a `series` attribute, so with no series declared the pushed bins become the series this render reads.
+      let series = this.getAttribute("series");
+      if (!series && this._pushedBins && this._pushedBins.length) {
+        series = JSON.stringify([{ type: "histogram", bins: this._pushedBins }]);
+      }
+         if (series) {
+           const parsed = parseArrayAttr(this, "series", warnBadJson);
+           if (parsed.length === 0) { renderEmpty(this, "chart"); return; }
+           const plot = this.ensure(".c-chart__plot", () => { const el = document.createElement("div"); el.className = "c-chart__plot"; return el; });
+           // R24-88: keep the plot alive across renders so patchChildren can reuse its marks instead of the base dropping and rebuilding them.
+           this.keepNode(plot);
+           const frag = document.createDocumentFragment();
+            // Structured series: an item may carry `values` plus a `type` ("donut" | "histogram" | "line") instead of a pre-computed `d` path, or carry pre-binned `bins` instead of raw `values`. The helpers in svg.mjs turn those into geometry so a consumer does not have to hand-compute arc or bar math.
+            const hasStructured = parsed.some((s) => s && (Array.isArray(s.values) || Array.isArray(s.bins)));
+            if (hasStructured) {
+              // Each structured render rebuilds the published bins from the series it draws; without this a chart switched from a histogram to a line keeps reporting the old distribution.
+              this._renderedBins = [];
+              this._renderedBackground = [];
+              parsed.forEach((s, i) => {
+                // R25-02: series[].color > chart `color` > --chart-N ramp.
+                const color = this._seriesColor(s, i);
+               if (s.type === "donut") {
+                 const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+                 svg.setAttribute("viewBox", "0 0 200 200");
+                 svg.style.cssText = "position: absolute; inset: 0; width: 100%; height: 100%";
+// Donut slices are focusable marks (roving tabindex + arrows), so ring must not be aria-hidden (nested-interactive violation); ring is a group permitting focusable slices.
+svg.setAttribute("role", "group");
+                  svg.setAttribute("aria-label", s.label || "Donut chart");
+                   donutSlices(s.values).forEach((sl, si) => {
+                     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                     // R28-11 (CD-02): a donut slice is a FILLED annular sector, not a stroked line. The old c-chart__line class gave fill:none and one colour per slice (monochrome outlines). c-donut__slice carries fill:var(--c); each slice takes its own ramp colour, like contour-donut.
+                     path.setAttribute("class", "c-donut__slice");
+                     path.setAttribute("data-series", String(i + 1));
+                     path.dataset.index = String(si);
+                     path.style.setProperty("--c", safeColor("var(--chart-" + ((si % 8) + 1) + ")") || "var(--chart-1)");
+                     path.setAttribute("d", sl.path);
+                     path.setAttribute("data-title", String(s.values[si]));
+                     path.setAttribute("aria-label", "Series " + (i + 1) + ": " + String(s.values[si]));
+                     // R28-36: a clickable, focusable mark is a button, and the ring is ONE tab stop — the same contract the bar and point marks carry (and contour-donut after R28-35).
+                     path.setAttribute("role", "button");
+                     path.setAttribute("tabindex", si === 0 ? "0" : "-1");
+                     svg.appendChild(path);
+                   });
+                 frag.appendChild(svg);
+                } else if (s.type === "bar") {
+                  // A bar series is the histogram's geometry without bucketing: one rect per value in value order. The histogram branch bins into equal-width buckets and plots counts (a different question), so `bar` cannot be folded into it. `barRects()` already normalises values against the plot box; the only difference is that `plotVals` is the series itself.
+                  const vals = Array.isArray(s.values) ? s.values : [];
+                  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+                  svg.setAttribute("viewBox", "0 0 300 120");
+                  svg.setAttribute("preserveAspectRatio", "none");
+                  svg.style.cssText = "position: absolute; inset: 0; width: 100%; height: 100%";
+                  barRects(vals).forEach((r, ri) => {
+                    const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+                    rect.setAttribute("class", "c-chart__bar");
+                    rect.setAttribute("data-series", String(i + 1));
+                    rect.style.setProperty("--c", color);
+                    rect.setAttribute("x", r.x);
+                    rect.setAttribute("y", r.y);
+                    rect.setAttribute("width", r.width);
+                    rect.setAttribute("height", r.height);
+                    rect.setAttribute("data-title", String(vals[ri]));
+                    rect.setAttribute("aria-label", "Series " + (i + 1) + ": " + String(vals[ri]));
+                    rect.setAttribute("tabindex", "0");
+                    rect.setAttribute("role", "button");
+                    rect.dataset.index = String(ri);
+                    svg.appendChild(rect);
+                  });
+                  frag.appendChild(svg);
+                } else if (s.type === "histogram") {
+                  // R16-23: bucket-count / limit-values controls. `limit-values` truncates the input array; `bucket-count` bins values into equal-width buckets and renders per-bucket counts as bars. R18-68: a series may arrive pre-binned (`bins`) or be pushed whole by a binder; either way boundaries are published as `chart.bins` so a consumer can read them back.
+                  let vals = Array.isArray(s.values) ? s.values.slice() : [];
+                  const limitValues = parseInt(this.getAttribute("limit-values") || "0", 10);
+                  if (limitValues > 0) vals = vals.slice(0, limitValues);
+                  const bucketCount = parseInt(this.getAttribute("bucket-count") || "0", 10);
+                  const pushedBins = this._pushedBins && this._pushedBins.length ? this._pushedBins : null;
+                  const declaredBins = Array.isArray(s.bins) ? s.bins.map(normalizeChartBin).filter(Boolean) : null;
+                  let bins = pushedBins || (declaredBins && declaredBins.length ? declaredBins : null);
+                  let plotVals = vals;
+                  if (!bins && bucketCount > 0 && vals.length) {
+                    const nums = vals.map((v) => Number(v) || 0);
+                    const min = Math.min.apply(null, nums);
+                    const max = Math.max.apply(null, nums);
+                    const range = max - min || 1;
+                    const width = range / bucketCount;
+                    const buckets = new Array(bucketCount).fill(0);
+                    nums.forEach((v) => {
+                      const bi = Math.min(bucketCount - 1, Math.floor((v - min) / width));
+                      buckets[bi] += 1;
+                    });
+                    plotVals = buckets;
+                    bins = buckets.map((count, bi) => ({ x0: min + bi * width, x1: min + (bi + 1) * width, count }));
+                  }
+                  if (bins) plotVals = bins.map((b) => b.count);
+                  // Raw values with no bucket count have no boundaries to publish: those bars are counts at index positions, not a distribution over a domain, so `bins` stays empty and the consumer is told there is nothing to map a range onto.
+                  this._renderedBins = bins ? bins.slice() : [];
+                  const pushedBackground = this._pushedBackground && this._pushedBackground.length ? this._pushedBackground : null;
+                  const declaredBackground = Array.isArray(s.background) ? s.background.map(normalizeChartBin).filter(Boolean) : null;
+                  const background = pushedBackground || (declaredBackground && declaredBackground.length ? declaredBackground : []);
+                  this._renderedBackground = background.slice();
+                  const backgroundVals = background.map((b) => Number(b.count) || 0);
+                  let sharedMax = 1;
+                  if (backgroundVals.length) {
+                    plotVals.concat(backgroundVals).forEach((v) => { const n = Number(v) || 0; if (n > sharedMax) sharedMax = n; });
+                  }
+                  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+                  svg.setAttribute("viewBox", "0 0 300 120");
+                  svg.setAttribute("preserveAspectRatio", "none");
+                  svg.style.cssText = "position: absolute; inset: 0; width: 100%; height: 100%";
+                  if (backgroundVals.length) {
+// Context bars: unfiltered distribution backdrop, not focusable/announced — avoids doubling tab sequence.
+                    barRects(backgroundVals, { max: sharedMax }).forEach((r) => {
+                      const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+                      rect.setAttribute("class", "c-chart__bar");
+                      rect.setAttribute("data-context", "");
+                      rect.setAttribute("aria-hidden", "true");
+                      rect.style.setProperty("--c", color);
+                      rect.setAttribute("x", r.x);
+                      rect.setAttribute("y", r.y);
+                      rect.setAttribute("width", r.width);
+                      rect.setAttribute("height", r.height);
+                      svg.appendChild(rect);
+                    });
+                  }
+                  barRects(plotVals, backgroundVals.length ? { max: sharedMax } : undefined).forEach((r, ri) => {
+                    const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+                    rect.setAttribute("class", "c-chart__bar");
+                    rect.setAttribute("data-series", String(i + 1));
+                    rect.style.setProperty("--c", color);
+                    rect.setAttribute("x", r.x);
+                    rect.setAttribute("y", r.y);
+                    rect.setAttribute("width", r.width);
+                    rect.setAttribute("height", r.height);
+                    const markValue = bins ? bins[ri].count : (Array.isArray(s.values) ? s.values[ri] : ri);
+                    rect.setAttribute("data-title", String(markValue));
+                    rect.setAttribute("aria-label", "Series " + (i + 1) + ": " + String(markValue));
+                    rect.setAttribute("tabindex", "0");
+                    rect.setAttribute("role", "button");
+                    rect.dataset.index = String(ri);
+                    svg.appendChild(rect);
+                  });
+                  frag.appendChild(svg);
+               } else if (s.type === "scatter") {
+                 const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+                 svg.setAttribute("viewBox", "0 0 300 120");
+                 svg.setAttribute("preserveAspectRatio", "none");
+                 svg.style.cssText = "position: absolute; inset: 0; width: 100%; height: 100%";
+                 const pts = (Array.isArray(s.values) ? s.values : []).map((v) => {
+                   if (Array.isArray(v)) return { x: Number(v[0]) || 0, y: Number(v[1]) || 0 };
+                   return { x: Number(v && v.x) || 0, y: Number(v && v.y) || 0 };
+                 });
+                 const xs = pts.map((p) => p.x);
+                 const ys = pts.map((p) => p.y);
+                 const minX = xs.length ? Math.min.apply(null, xs) : 0;
+                 const maxX = xs.length ? Math.max.apply(null, xs) : 1;
+                 const minY = ys.length ? Math.min.apply(null, ys) : 0;
+                 const maxY = ys.length ? Math.max.apply(null, ys) : 1;
+                 const xRange = (maxX - minX) || 1;
+                 const yRange = (maxY - minY) || 1;
+                 pts.forEach((p, pi) => {
+                   const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                   circle.setAttribute("class", "c-chart__point");
+                   circle.setAttribute("data-series", String(i + 1));
+                   circle.setAttribute("data-index", String(pi));
+                   circle.style.setProperty("--c", color);
+                   const cx = ((p.x - minX) / xRange) * 300;
+                   const cy = 120 - ((p.y - minY) / yRange) * 120;
+                   circle.setAttribute("cx", cx.toFixed(2));
+                   circle.setAttribute("cy", cy.toFixed(2));
+                   circle.setAttribute("r", "3");
+                   circle.setAttribute("tabindex", pi === 0 ? "0" : "-1");
+                   circle.setAttribute("role", "button");
+                   circle.setAttribute("data-title", p.x + ", " + p.y);
+                   circle.setAttribute("aria-label", "Series " + (i + 1) + ": " + p.x + ", " + p.y);
+                   svg.appendChild(circle);
+                 });
+                 frag.appendChild(svg);
+               } else {
+                 const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+                 svg.setAttribute("viewBox", "0 0 300 120");
+                 svg.setAttribute("preserveAspectRatio", "none");
+                 svg.style.cssText = "position: absolute; inset: 0; width: 100%; height: 100%";
+                 const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                 path.setAttribute("class", "c-chart__line");
+                 path.setAttribute("data-series", String(i + 1));
+                 path.style.setProperty("--c", color);
+                 path.setAttribute("d", smoothPath(s.values));
+                 svg.appendChild(path);
+                 // Point markers for keyboard/click access.
+                 const pts = polylinePoints(s.values).split(" ").map((p) => p.split(",").map(Number));
+                 pts.forEach((pt, pi) => {
+                   const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                   circle.setAttribute("class", "c-chart__point");
+                   circle.setAttribute("data-series", String(i + 1));
+                   circle.setAttribute("data-index", String(pi));
+                   circle.style.setProperty("--c", color);
+                   circle.setAttribute("cx", String(pt[0]));
+                   circle.setAttribute("cy", String(pt[1]));
+                   circle.setAttribute("r", "3");
+                   circle.setAttribute("tabindex", pi === 0 ? "0" : "-1");
+                   circle.setAttribute("role", "button");
+                    circle.setAttribute("data-title", String(s.values[pi]));
+                    circle.setAttribute("aria-label", "Series " + (i + 1) + ": " + String(s.values[pi]));
+                   svg.appendChild(circle);
+                 });
+                 frag.appendChild(svg);
+               }
+             });
+           } else {
+             const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+             svg.setAttribute("viewBox", "0 0 300 120");
+             svg.setAttribute("preserveAspectRatio", "none");
+             svg.style.cssText = "position: absolute; inset: 0; width: 100%; height: 100%";
+             svg.setAttribute("aria-hidden", "true");
+             parsed.forEach((s, i) => {
+               const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+               path.setAttribute("class", "c-chart__line");
+               path.setAttribute("data-series", String(i + 1));
+// R25-02: the legacy precomputed-`d` branch used to ignore colour entirely — even the chart-wide attribute. It now shares the structured branch's precedence.
+               path.style.setProperty("--c", this._seriesColor(s, i));
+               path.setAttribute("d", (typeof s.d === "string" && s.d.trim()) ? s.d : (Array.isArray(s.values) ? smoothPath(s.values) : ""));
+               svg.appendChild(path);
+             });
+              frag.appendChild(svg);
+            }
+          patchChildren(plot, frag);
+// Styled tooltip element (positioned via --chart-tip-*). R25-03: shed at level ≥2. The hover/focus handlers re-query the tip per event and no-op when absent, so removing it is safe.
+          if (this.shed("tooltip", 2)) {
+            const oldTip = this.querySelector(".c-chart__tooltip");
+            if (oldTip) oldTip.remove();
+          } else {
+            const tip = this.ensure(".c-chart__tooltip", () => { const el = document.createElement("div"); el.className = "c-chart__tooltip"; el.setAttribute("role", "tooltip"); el.setAttribute("hidden", ""); el.id = contourId("chart-tip"); return el; });
+            tip.setAttribute("hidden", "");
+          }
+// Accessible data-table fallback (R12-18): opt-in via `data-table` attribute. Renders a visually-hidden table of the series values so screen readers and no-JS consumers can read the data behind the graphic. The graphic remains the primary presentation.
+          if (this.hasAttribute("data-table")) {
+            let table = this.querySelector(".c-chart__data-table");
+            if (!table) {
+              table = document.createElement("table");
+              table.className = "c-chart__data-table visually-hidden";
+              this.appendChild(table);
+            }
+            table.innerHTML = "";
+// A caption names the table: a reader who lands on it hears what it holds before the first cell, not "table, 5 rows, 3 columns".
+            const title = this.getAttribute("title") || this.getAttribute("aria-label") || labelText(this, "chart-data", "Chart data");
+            const cap = document.createElement("caption");
+            cap.textContent = title;
+            table.appendChild(cap);
+            const thead = document.createElement("thead");
+            const hr = document.createElement("tr");
+            const h = document.createElement("th");
+            h.setAttribute("scope", "col");
+            h.textContent = labelText(this, "series", "Series");
+            hr.appendChild(h);
+            const maxLen = parsed.reduce((m, s) => Math.max(m, Array.isArray(s.values) ? s.values.length : (Array.isArray(s) ? s.length : 0)), 0);
+            for (let i = 0; i < maxLen; i++) {
+              const th = document.createElement("th");
+              th.setAttribute("scope", "col");
+              th.textContent = labelText(this, "value", "Value") + " " + (i + 1);
+              hr.appendChild(th);
+            }
+            thead.appendChild(hr);
+            table.appendChild(thead);
+            const tbody = document.createElement("tbody");
+            parsed.forEach((s, si) => {
+              const vals = Array.isArray(s.values) ? s.values : (Array.isArray(s) ? s : []);
+              const tr = document.createElement("tr");
+              const td0 = document.createElement("th");
+              td0.setAttribute("scope", "row");
+              td0.textContent = s.label || ("Series " + (si + 1));
+              tr.appendChild(td0);
+              for (let i = 0; i < maxLen; i++) {
+                const td = document.createElement("td");
+                td.textContent = vals[i] != null ? String(vals[i]) : "";
+                tr.appendChild(td);
+              }
+              tbody.appendChild(tr);
+            });
+            table.appendChild(tbody);
+          } else {
+            const old = this.querySelector(".c-chart__data-table");
+            if (old) old.remove();
+          }
+            if (this._showsBrush()) {
+              const brush = this.ensure("contour-brush", () => document.createElement("contour-brush"));
+              // A binned histogram's brush is in data units, so the track defaults to the bins' own extent; a consumer that supplies brush-min/brush-max still wins. Without this a binder's `range` would be positioned against a 0–100 track it never set.
+              const drawnBins = this._renderedBins || [];
+              const trackMin = this.getAttribute("brush-min") || (drawnBins.length ? String(drawnBins[0].x0) : "0");
+              const trackMax = this.getAttribute("brush-max") || (drawnBins.length ? String(drawnBins[drawnBins.length - 1].x1) : "100");
+              const override = Array.isArray(this._rangeOverride) ? this._rangeOverride : null;
+              // `range = null` means "no constraint": the brush keeps its affordance and shows the full track, rather than vanishing.
+              const cleared = this._rangeOverride === null;
+              brush.setAttribute("min", trackMin);
+              brush.setAttribute("max", trackMax);
+              brush.setAttribute("start", override ? String(override[0]) : cleared ? trackMin : (this.getAttribute("brush-start") || trackMin));
+              brush.setAttribute("end", override ? String(override[1]) : cleared ? trackMax : (this.getAttribute("brush-end") || trackMax));
+              const plotEl = this.querySelector(".c-chart__plot");
+              if (brush.previousElementSibling !== plotEl) this.insertBefore(brush, plotEl ? plotEl.nextSibling : null);
+            } else {
+              const brush = this.querySelector("contour-brush");
+              if (brush) brush.remove();
+            }
+            const note = this.getAttribute("note");
+            let noteEl = this.querySelector(".c-chart__note");
+            if (note) {
+              if (!noteEl) { noteEl = document.createElement("div"); noteEl.className = "c-chart__note"; this.appendChild(noteEl); }
+              noteEl.textContent = note;
+            } else if (noteEl) {
+              noteEl.remove();
+            }
+} else {
+          // No series: nothing is drawn, so nothing is published either. A consumer reading `bins` must see the empty state, not the last one.
+          this._renderedBins = [];
+         this._renderedBackground = [];
+         const plot = this.ensure(".c-chart__plot", () => { const el = document.createElement("div"); el.className = "c-chart__plot"; return el; });
+         plot.innerHTML = "";
+         const empty = document.createElement("div");
+         empty.className = "c-chart__empty";
+         empty.textContent = this.getAttribute("empty") || "No data";
+         empty.style.display = "grid";
+         empty.style.placeItems = "center";
+         empty.style.height = "100%";
+         empty.style.color = "var(--color-text-muted)";
+         plot.appendChild(empty);
+         const note = this.getAttribute("note");
+         let noteEl2 = this.querySelector(".c-chart__note");
+         if (note) {
+           if (!noteEl2) { noteEl2 = document.createElement("div"); noteEl2.className = "c-chart__note"; this.appendChild(noteEl2); }
+           noteEl2.textContent = note;
+         } else if (noteEl2) {
+           noteEl2.remove();
+         }
+       }
+// R25-03: gridlines/axis/note/brush shed last, over whatever the branches above built. The loading/error/skeleton returns are state chrome, not data chrome, and deliberately skip the shed table.
+      this._applyBrownout();
+     }
+    enhance() {
+      if (this._wiredChart) return;
+      this._wiredChart = true;
+      // R24-25: wire retry button so clicking it re-fetches.
+      wireStates(this);
+// Series toggle responding to legend (F-10): hide/show series when a legend item is toggled. The legend may be a sibling of the chart, so listen on the shared parent (which catches both a child and a sibling legend) and match by key, data-key, or the item's index.
+      const legendHost = this.parentElement || document;
+      const onLegendToggle = (e) => {
+        const key = e && e.detail && (e.detail.key != null ? e.detail.key : e.detail.label);
+        const index = e && e.detail && e.detail.index;
+        const pressed = e && e.detail && e.detail.pressed;
+        if (key == null && index == null) return;
+        const nodes = this.querySelectorAll("[data-series]");
+        nodes.forEach((n) => {
+          const s = n.getAttribute("data-series");
+          const match = String(s) === String(key)
+            || n.getAttribute("data-key") === String(key)
+            || (index != null && String(s) === String(index + 1));
+          if (match) n.style.display = pressed === false ? "none" : "";
+        });
+      };
+      legendHost.addEventListener("contour:legend-toggle", onLegendToggle);
+      onDispose(this, () => legendHost.removeEventListener("contour:legend-toggle", onLegendToggle));
+      this.addEventListener("contour:brush-end", (e) => {
+        if (!this._showsBrush() || !e.target || !e.target.matches("contour-brush")) return;
+        // The brush moves its own attributes, so a chart already driven through the `range` property records the new pair here; an author-driven chart stays attribute-only and reads the brush itself. `undefined` is the switch: once the property has been written, drags keep it current.
+        if (this._rangeOverride !== undefined && e.detail && Array.isArray(e.detail.range)) {
+          this._rangeOverride = e.detail.range.slice();
+        }
+        this.dispatchEvent(new CustomEvent("contour:select", {
+          bubbles: true,
+          composed: true,
+          detail: e.detail,
+        }));
+      });
+      // Zoom/pan (F-10 deferred): wheel to zoom, drag to pan, double-click to reset.
+      if (this.hasAttribute("zoomable")) {
+        let zoom = 1, panX = 0, panY = 0;
+        const plot = this.querySelector(".c-chart__plot");
+        const apply = () => {
+          if (!plot) return;
+          plot.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+          plot.style.transformOrigin = "center center";
+        };
+        this.addEventListener("wheel", (e) => {
+          e.preventDefault();
+          const factor = e.deltaY < 0 ? 1.1 : 0.9;
+          zoom = Math.min(5, Math.max(0.5, zoom * factor));
+          apply();
+        }, { passive: false });
+        let dragging = false, startX = 0, startY = 0, startPanX = 0, startPanY = 0;
+        this.addEventListener("mousedown", (e) => {
+          if (e.button !== 0) return;
+          dragging = true; startX = e.clientX; startY = e.clientY; startPanX = panX; startPanY = panY;
+          this.style.cursor = "grabbing";
+        });
+        const onMove = (e) => {
+          if (!dragging) return;
+          panX = startPanX + (e.clientX - startX);
+          panY = startPanY + (e.clientY - startY);
+          apply();
+        };
+        const onUp = () => { if (dragging) { dragging = false; this.style.cursor = ""; } };
+        window.addEventListener("mousemove", onMove);
+        window.addEventListener("mouseup", onUp);
+        onDispose(this, () => { window.removeEventListener("mousemove", onMove); window.removeEventListener("mouseup", onUp); });
+        this.addEventListener("dblclick", () => { zoom = 1; panX = 0; panY = 0; apply(); });
+      }
+// Tooltip: show on hover of a mark. Cache the plot rect across mousemove events: it only changes on resize/scroll, so re-measuring on every pixel is wasted layout work (B3-22). A ResizeObserver invalidates the cache; scroll invalidates via the same observer-less fallback (recompute).
+      let plotRectCache = null;
+      let plotRectObserver = null;
+      const invalidatePlotRect = () => { plotRectCache = null; };
+      const showTip = (e) => {
+        const plot = this.querySelector(".c-chart__plot");
+        const tip = this.querySelector(".c-chart__tooltip");
+        if (!plot || !tip) return;
+        const mark = e.target && e.target.closest ? e.target.closest(".c-chart__bar, .c-chart__point, .c-chart__line, .c-donut__slice") : null;
+        if (!mark || !plot.contains(mark)) { tip.setAttribute("hidden", ""); return; }
+        const title = mark.getAttribute("data-title") || mark.getAttribute("title");
+        if (title) tip.textContent = title;
+        if (!plotRectCache) {
+          plotRectCache = plot.getBoundingClientRect();
+          if (!plotRectObserver && typeof ResizeObserver === "function") {
+            plotRectObserver = new ResizeObserver(invalidatePlotRect);
+            plotRectObserver.observe(plot);
+          }
+        }
+        const rect = plotRectCache;
+        const mr = mark.getBoundingClientRect();
+        const x = mr.left - rect.left + mr.width / 2;
+        const y = mr.top - rect.top;
+        plot.style.setProperty("--chart-tip-inline-start", x + "px");
+        plot.style.setProperty("--chart-tip-block-start", y + "px");
+        tip.removeAttribute("hidden");
+      };
+      const hideTip = () => {
+        const tip = this.querySelector(".c-chart__tooltip");
+        if (tip) tip.setAttribute("hidden", "");
+      };
+      // Host-delegated so the handlers survive re-renders (rule 12).
+      this.addEventListener("mousemove", showTip);
+      this.addEventListener("mouseleave", hideTip);
+      onDispose(this, () => { if (plotRectObserver) { plotRectObserver.disconnect(); plotRectObserver = null; } });
+// Keyboard path (BY-39): the marks already carry roving tabindex, so a focused mark shows the same tooltip as a hovered one.
+      this.addEventListener("focusin", (e) => {
+        const mark = e.target && e.target.closest ? e.target.closest(".c-chart__bar, .c-chart__point, .c-chart__line, .c-donut__slice") : null;
+        if (mark && this.contains(mark)) {
+          showTip({ target: mark });
+          const tip = this.querySelector(".c-chart__tooltip");
+          if (tip && tip.id) mark.setAttribute("aria-describedby", tip.id);
+        }
+      });
+      this.addEventListener("focusout", (e) => {
+        const mark = e.target && e.target.closest ? e.target.closest(".c-chart__bar, .c-chart__point, .c-chart__line, .c-donut__slice") : null;
+        if (mark && this.contains(mark)) mark.removeAttribute("aria-describedby");
+        if (!this.contains(e.relatedTarget)) hideTip();
+      });
+      // Per-bar keyboard/click handling for histogram bars (host-delegated).
+      this.addEventListener("click", (e) => {
+        const plot2 = this.querySelector(".c-chart__plot");
+        if (!plot2) return;
+        const bar = e.target && e.target.closest ? e.target.closest(".c-chart__bar") : null;
+        if (bar && plot2.contains(bar)) {
+            const series = parseInt(bar.getAttribute("data-series") || "1", 10);
+            const index = parseInt(bar.dataset.index || "0", 10);
+            this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series, index } }));
+            return;
+          }
+          const point = e.target && e.target.closest ? e.target.closest(".c-chart__point") : null;
+          if (point && plot2.contains(point)) {
+            const series = parseInt(point.getAttribute("data-series") || "1", 10);
+            const index = parseInt(point.dataset.index || "0", 10);
+            this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series, index } }));
+            return;
+          }
+          // R28-36: a structured donut slice is a mark like a bar or a point.
+          const slice = e.target && e.target.closest ? e.target.closest(".c-donut__slice") : null;
+          if (slice && plot2.contains(slice)) {
+            const series = parseInt(slice.getAttribute("data-series") || "1", 10);
+            const index = parseInt(slice.dataset.index || "0", 10);
+            this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series, index, value: slice.getAttribute("data-title") || slice.getAttribute("title") } }));
+          }
+        });
+        this.addEventListener("keydown", (e) => {
+          const plot2 = this.querySelector(".c-chart__plot");
+          if (!plot2) return;
+          const bar = e.target && e.target.closest ? e.target.closest(".c-chart__bar") : null;
+          if (bar && plot2.contains(bar)) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              const series = parseInt(bar.getAttribute("data-series") || "1", 10);
+              const index = parseInt(bar.dataset.index || "0", 10);
+              this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series, index } }));
+            }
+            // R24-87: roving arrow traversal for bars (parity with points/slices).
+            const seriesAttr = bar.getAttribute("data-series");
+            if (seriesAttr) {
+              const series = parseInt(seriesAttr, 10);
+              const bars = Array.from(plot2.querySelectorAll('.c-chart__bar[data-series="' + series + '"]'));
+              const idx = bars.indexOf(bar);
+              if (idx >= 0) {
+                navKey(e, bars, {
+                  wrap: false,
+                  rtl: isRtl(this),
+                  onNavigate: (i) => bars.forEach((b, j) => b.setAttribute("tabindex", j === i ? "0" : "-1")),
+                  onKey: () => {}
+                });
+              }
+            }
+            return;
+          }
+          // R28-36: roving arrow traversal across a donut series' slices,
+          // Enter/Space activation — the point-mark contract, slice-shaped.
+          const slice = e.target && e.target.closest ? e.target.closest(".c-donut__slice") : null;
+          if (slice && plot2.contains(slice)) {
+            const series = parseInt(slice.getAttribute("data-series") || "1", 10);
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              const index = parseInt(slice.dataset.index || "0", 10);
+              this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series, index, value: slice.getAttribute("data-title") || slice.getAttribute("title") } }));
+              return;
+            }
+            const slices = Array.from(plot2.querySelectorAll('.c-donut__slice[data-series="' + series + '"]'));
+            navKey(e, slices, {
+              wrap: false,
+              rtl: isRtl(this),
+              onNavigate: (i) => slices.forEach((p, j) => p.setAttribute("tabindex", j === i ? "0" : "-1")),
+              onKey: () => {}
+            });
+            return;
+          }
+          const point = e.target && e.target.closest ? e.target.closest(".c-chart__point") : null;
+          if (!point || !plot2.contains(point)) return;
+          const series = parseInt(point.getAttribute("data-series") || "1", 10);
+          const points = Array.from(plot2.querySelectorAll('.c-chart__point[data-series="' + series + '"]'));
+          const idx = points.indexOf(point);
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            const index = parseInt(point.dataset.index || "0", 10);
+            this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series, index } }));
+            return;
+          }
+          navKey(e, points, {
+            wrap: false,
+            rtl: isRtl(this),
+            onNavigate: (i) => points.forEach((p, j) => p.setAttribute("tabindex", j === i ? "0" : "-1")),
+            onKey: () => {}
+          });
+        });
+      this.addEventListener("keydown", (e) => {
+        // Only the host itself drives series switching; marks handle their own
+        // keys (B3-03). Without this gate one Enter fires contour:select twice.
+        if (e.target !== this) return;
+        let seriesCount = 0;
+        try { seriesCount = JSON.parse(this.getAttribute("series") || "[]").length; } catch (e) { seriesCount = 0; }
+        if (seriesCount === 0) return;
+        if (this._activeSeries === undefined) this._activeSeries = 0;
+        let next = this._activeSeries;
+        const rtl = (this.getAttribute("dir") || document.documentElement.getAttribute("dir") || "").toLowerCase() === "rtl";
+        if (e.key === "ArrowRight") next = rtl ? Math.max(this._activeSeries - 1, 0) : Math.min(this._activeSeries + 1, seriesCount - 1);
+        else if (e.key === "ArrowLeft") next = rtl ? Math.min(this._activeSeries + 1, seriesCount - 1) : Math.max(this._activeSeries - 1, 0);
+        else if (e.key === "ArrowDown") next = Math.min(this._activeSeries + 1, seriesCount - 1);
+        else if (e.key === "ArrowUp") next = Math.max(this._activeSeries - 1, 0);
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = seriesCount - 1;
+        else if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series: this._activeSeries } }));
+          return;
+        } else return;
+        if (next !== this._activeSeries) {
+          e.preventDefault();
+          this._activeSeries = next;
+          this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series: next } }));
+        }
+      });
+      // Cross-filter contract (R16-16): clear-all resets chart brush state.
+      this.addEventListener("contour:clear-all", () => {
+        if (this.hasAttribute("brush")) {
+          this.removeAttribute("brush");
+          this.dispatchEvent(new CustomEvent("contour:filter-change", { bubbles: true, composed: true, detail: { source: "chart", filter: { brush: null } } }));
+          this.requestRender();
+        }
+      });
+    }
+  }
+  define("contour-chart", ContourChart);
+/**
+ * Comparison: web component wrapper.
+ * Attributes: `divider`, `value`, `before`, `after`.
+ */
+class ContourComparison extends ContourBase {
+    static get observed() { return ["divider", "value", "before", "after"]; }
+    static get properties() { return { divider: { attribute: "divider" }, value: { attribute: "value" }, before: { attribute: "before" }, after: { attribute: "after" } }; }
+    render() {
+      this.classList.add("c-comparison");
+      this.setAttribute("role", "group");
+      // R24-36: avoid clobbering author-provided aria-label; track auto-set value
+      const name = "Comparison";
+      const currentAria = this.getAttribute("aria-label");
+      if (currentAria === null || currentAria === this._lastAutoAria) {
+        this.setAttribute("aria-label", name);
+        this._lastAutoAria = name;
+      }
+      if (!this.style.blockSize) this.style.blockSize = "12rem";
+// R24-34: sync the divider's aria-valuenow from the value attribute at creation. The old code hardcoded "50", so a `value="70"` host rendered a divider that announced 50 — the aria value was frozen at the markup and only `setPos` (drag/keyboard) ever moved it.
+      const v0 = this.getAttribute("value");
+      this.style.setProperty("--comparison-pos", (v0 ?? "50") + "%");
+      // Ensure two panes exist.
+      const beforeLabel = this.getAttribute("before") ?? "Before";
+      const afterLabel = this.getAttribute("after") ?? "After";
+      if (!this.querySelector(".c-comparison__pane--before")) {
+        const p = document.createElement("div");
+        p.className = "c-comparison__pane c-comparison__pane--before";
+        p.textContent = beforeLabel;
+        this.appendChild(p);
+      } else {
+        const p = this.querySelector(".c-comparison__pane--before");
+        if (p) p.textContent = beforeLabel;
+      }
+      if (!this.querySelector(".c-comparison__pane:not(.c-comparison__pane--before)")) {
+        const p = document.createElement("div");
+        p.className = "c-comparison__pane";
+        p.textContent = afterLabel;
+        this.appendChild(p);
+      } else {
+        const p = this.querySelector(".c-comparison__pane:not(.c-comparison__pane--before)");
+        if (p) p.textContent = afterLabel;
+      }
+      // Labels (CARTO-inspired): overlay the before/after text on each pane.
+      const beforePane = this.querySelector(".c-comparison__pane--before");
+      if (beforePane) {
+        let lbl = beforePane.querySelector(".c-comparison__label--before");
+        if (!lbl) { lbl = document.createElement("span"); lbl.className = "c-comparison__label c-comparison__label--before"; beforePane.appendChild(lbl); }
+        lbl.textContent = beforeLabel;
+      }
+      const afterPane = this.querySelector(".c-comparison__pane:not(.c-comparison__pane--before)");
+      if (afterPane) {
+        let lbl = afterPane.querySelector(".c-comparison__label--after");
+        if (!lbl) { lbl = document.createElement("span"); lbl.className = "c-comparison__label c-comparison__label--after"; afterPane.appendChild(lbl); }
+        lbl.textContent = afterLabel;
+      }
+      const divider = this.getAttribute("divider");
+      if (divider !== null) {
+        const d = this.ensure(".c-comparison__divider", () => { const el = document.createElement("div"); el.className = "c-comparison__divider"; el.setAttribute("role", "slider"); el.setAttribute("aria-orientation", "vertical"); el.setAttribute("aria-valuemin", "0"); el.setAttribute("aria-valuemax", "100"); el.setAttribute("aria-valuenow", String(Math.round(parseFloat(v0 ?? "50")))); el.setAttribute("aria-label", "Comparison divider"); el.setAttribute("tabindex", "0"); return el; });
+        if (divider) d.textContent = divider;
+      } else {
+        const d = this.querySelector(".c-comparison__divider");
+        if (d) d.remove();
+      }
+    }
+    enhance() {
+      if (this._wiredComparison) return;
+      this._wiredComparison = true;
+      const divider = () => this.querySelector(".c-comparison__divider");
+      const setPos = (pct) => {
+        const clamped = Math.max(0, Math.min(100, pct));
+        this.style.setProperty("--comparison-pos", clamped + "%");
+        this.setAttribute("value", String(Math.round(clamped)));
+        const divider = this.querySelector(".c-comparison__divider");
+        if (divider) divider.setAttribute("aria-valuenow", String(Math.round(clamped)));
+        this.dispatchEvent(new CustomEvent("contour:drag", { bubbles: true, composed: true, detail: { value: clamped } }));
+      };
+      let dragging = false;
+      const onMove = (e) => {
+        if (!dragging) return;
+        const rect = this.getBoundingClientRect();
+        const pct = ((e.clientX - rect.left) / rect.width) * 100;
+        setPos(pct);
+      };
+      const onUp = () => { dragging = false; window.removeEventListener("mousemove", onMove); window.removeEventListener("mouseup", onUp); };
+      onDispose(this, () => { dragging = false; window.removeEventListener("mousemove", onMove); window.removeEventListener("mouseup", onUp); });
+// R24-34: touch support. The old `mousedown`+`mousemove` on `window` never fires on touch — the sheet's `touch-action: none` cancelled scroll and the divider was dead on touch. Pointer events cover mouse and touch in one API, and `setPointerCapture` keeps move/up following the finger when it leaves the divider (same pattern the brush uses).
+      this.addEventListener("pointerdown", (e) => {
+        const d = divider();
+        if (!d || !d.contains(e.target)) return;
+        dragging = true;
+        try { this.setPointerCapture(e.pointerId); } catch (err) {}
+        const rect = this.getBoundingClientRect();
+        const pct = ((e.clientX - rect.left) / rect.width) * 100;
+        setPos(pct);
+        e.preventDefault();
+      });
+      this.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const rect = this.getBoundingClientRect();
+        const pct = ((e.clientX - rect.left) / rect.width) * 100;
+        setPos(pct);
+      });
+      const onPointerUp = () => { dragging = false; try { this.releasePointerCapture && this.releasePointerCapture(this._comparisonPointer); } catch (err) {} this._comparisonPointer = null; };
+      this.addEventListener("pointerup", onPointerUp);
+      this.addEventListener("pointercancel", onPointerUp);
+      onDispose(this, () => { this.removeEventListener("pointerup", onPointerUp); this.removeEventListener("pointercancel", onPointerUp); });
+      this.addEventListener("keydown", (e) => {
+        const d = divider();
+        if (!d || document.activeElement !== d) return;
+        const cur = parseFloat(this.style.getPropertyValue("--comparison-pos")) || 50;
+        // R24-34: Home/End were absent — a slider without them is an incomplete
+        // keyboard contract. ArrowLeft/Right step, Home jumps to 0, End to 100.
+        if (e.key === "ArrowLeft") { e.preventDefault(); setPos(cur - 5); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); setPos(cur + 5); }
+        else if (e.key === "Home") { e.preventDefault(); setPos(0); }
+        else if (e.key === "End") { e.preventDefault(); setPos(100); }
+      });
+    }
+  }
+  define("contour-comparison", ContourComparison);
+/**
+ * Streaming Chart: web component wrapper.
+ * Attributes: `line`, `dot`, `values`, `interval`, `pause`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
+ *
+ * Two data doors (R25-09, decision D7):
+ *   `line`   — the low-level door: a precomputed SVG path `d` in the
+ *              element's own viewBox `0 0 300 192` (x 0–300 left→right,
+ *              y 0–192 top→bottom). `dot` is "x,y" in the same space.
+ *   `values` — a JSON numeric array (attribute, `src` payload field, or the
+ *              `values` JS property) the element turns into its own path via
+ *              svg.mjs `smoothPath`/`polylinePoints` with {width:300,
+ *              height:192}: x spread across the box, y normalised to the
+ *              series' own min/max. The live dot defaults to the last point.
+ * Precedence: `line` (authored or remote) wins when both are set; within the
+ * values door, a pushed property > authored attribute > remote payload. An
+ * explicit `dot` always wins over the computed last point. Pause/a11y is
+ * R24-31; buffer/decimation is R24-88 — neither is touched here.
+ */
+class ContourStreamingChart extends ContourBase {
+    static get updateMode() { return "keyed"; }
+    static get observed() { return ["line", "dot", "values", "interval", "pause", "brownout", "brownout-level", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
+    static get properties() { return { line: { attribute: "line" }, dot: { attribute: "dot" }, interval: { attribute: "interval", type: Number }, pause: { attribute: "pause", type: Boolean }, src: { attribute: "src" } }; }
+    // R25-09: the property door. A push re-renders; a read returns the numbers
+    // actually drawn (empty when the `line` door is winning).
+    get values() { return (this._valuesNums || []).slice(); }
+    set values(v) {
+      this._pushedValues = capBuffer(Array.isArray(v) ? v.map(Number).filter(Number.isFinite) : []);
+      this.requestRender();
+    }
+    render() {
+      this.classList.add("c-streaming-chart");
+      // R24-31: role=group (not img) since the chart has an interactive
+      // pause/play button.
+      if (!this.hasAttribute("role")) this.setAttribute("role", "group");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Streaming chart");
+      if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
+// R24-31: visible pause/play button with aria-pressed. The button is a generated node rebuilt every render, so re-apply the paused state from the host on every render instead of baking it into creation.
+      let btn = this.querySelector(".c-streaming-chart__pause");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.className = "c-btn c-btn--icon c-btn--ghost c-btn--sm c-streaming-chart__pause";
+        btn.type = "button";
+        this.appendChild(btn);
+      }
+      const paused = !!this._streamPausedByUser;
+      btn.setAttribute("aria-pressed", String(paused));
+      btn.setAttribute("aria-label", paused ? "Play stream" : "Pause stream");
+      btn.innerHTML = paused
+        ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play" /></svg>'
+        : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause" /></svg>';
+      wireStates(this);
+      loadRemote(this, ["line", "values"]);
+      if (renderStates(this, "streaming-chart")) return;
+      let line = remoteData(this, "line");
+      let dot = remoteData(this, "dot");
+// R25-09: values door — `line` wins; pushed property > attribute/remote; geometry via svg.mjs helpers in 300×192 viewBox.
+      let nums = this._pushedValues;
+      if (nums === undefined) {
+        nums = null;
+        const raw = remoteData(this, "values");
+        if (raw) {
+          try {
+            const p = JSON.parse(raw);
+            if (Array.isArray(p)) nums = p;
+            else warnBadJson(this, "values", new Error("not an array"));
+          } catch (e) { warnBadJson(this, "values", e); }
+        }
+      }
+      nums = capBuffer((nums || []).map(Number).filter(Number.isFinite));
+      this._valuesNums = [];
+      if (!line && nums.length > 1) {
+        line = smoothPath(nums, { width: 300, height: 192 });
+        this._valuesNums = nums;
+        if (!dot) {
+          const pts = polylinePoints(nums, { width: 300, height: 192 }).split(" ");
+          dot = pts[pts.length - 1];
+        }
+      }
+      if (!line) {
+        const svg = this.querySelector("svg");
+        if (svg) svg.remove();
+        renderEmpty(this, "streaming-chart");
+        return;
+      }
+      if (line) {
+        let svg = this.querySelector("svg");
+        if (!svg) {
+          svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          svg.setAttribute("viewBox", "0 0 300 192");
+          svg.setAttribute("aria-hidden", "true");
+          this.appendChild(svg);
+        }
+        let path = svg.querySelector(".c-streaming-chart__line");
+        if (!path) {
+          path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("class", "c-streaming-chart__line");
+          svg.appendChild(path);
+        }
+        path.setAttribute("d", line);
+// Live dot is decorative motion (shed ≥2); line is mark (survives all levels); pause control never shed (WCAG 2.2.2).
+        if (dot && !this.shed("dot", 2)) {
+          let circle = svg.querySelector(".c-streaming-chart__live-dot");
+          if (!circle) {
+            circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            circle.setAttribute("class", "c-streaming-chart__live-dot");
+            circle.setAttribute("r", "4");
+            svg.appendChild(circle);
+          }
+          const parts = dot.split(/[ ,]+/);
+          if (parts.length >= 2) {
+            circle.setAttribute("cx", parts[0]);
+            circle.setAttribute("cy", parts[1]);
+          }
+        } else {
+          const circle = svg.querySelector(".c-streaming-chart__live-dot");
+          if (circle) circle.remove();
+        }
+      }
+    }
+    enhance() {
+// Stream cadence (BY-40). The layer had no timer at all — the literal gap the row names — so the chart gets its own `interval` loop rather than a second clock inside the loader. Each tick emits contour:tick and, when a src is present, re-validates through the loader's own cache path (remoteInvalidate + requestRender — the two steps the loader's refresh tick performs), so the shared cache and abort semantics stay the loader's. The loader's `refresh` attribute is NOT written here: an attribute a component writes to itself must never be observed, or the write re-enters render (measured by the gate). `pause` stops the loop; `interval` growth is clamped to the loader's own 1 s floor so the two cannot disagree.
+      const sync = () => {
+        const seconds = parseFloat(this.getAttribute("interval") || "");
+        const want = Number.isFinite(seconds) && seconds > 0 && !this.hasAttribute("pause") && !this._streamPausedByUser && this._viewVisible !== false;
+        if (want === this._streamRunning) return;
+        this._streamRunning = want;
+        if (this._streamTimer !== undefined) { clearInterval(this._streamTimer); this._streamTimer = undefined; }
+        this.dispatchEvent(new CustomEvent("contour:stream-state", { detail: { running: want }, bubbles: true, composed: true }));
+        if (!want) return;
+        this._streamTimer = setInterval(() => {
+          if (!this.isConnected || this.hasAttribute("pause")) return;
+          this._streamFrame += 1;
+          this.dispatchEvent(new CustomEvent("contour:tick", { detail: { frame: this._streamFrame }, bubbles: true, composed: true }));
+          const src = this.getAttribute("src");
+          if (src) { remoteInvalidate(src); this.requestRender(); }
+        }, Math.max(1000, seconds * 1000));
+      };
+      sync();
+// Pause the stream while the chart is off-screen (B3-22): watchViewport is the loader's own visibility seam, so the stream reuses it instead of a second observer. A user-set `pause` still wins; this only adds an off-screen pause on top.
+      if (!this._wiredStreamView) {
+        this._wiredStreamView = true;
+        this._viewVisible = true;
+        watchViewport(this);
+        this.addEventListener("contour:view-enter", () => { this._viewVisible = true; sync(); });
+        this.addEventListener("contour:view-leave", () => { this._viewVisible = false; sync(); });
+      }
+      // The base re-runs enhance after every render, so interval/pause changes
+      // are picked up by sync() above; the timer itself is owned exactly once.
+      if (this._wiredStream) return;
+      this._wiredStream = true;
+      this._streamFrame = 0;
+      onDispose(this, () => { if (this._streamTimer !== undefined) { clearInterval(this._streamTimer); this._streamTimer = undefined; } });
+// Keyboard: Space/Enter toggles pause (BY-08); internal flag prevents re-render re-entry.
+      this._streamPausedByUser = false;
+// Delegate pause/play click on host: generated button dies on re-render; host listener survives (rule 12).
+      this.addEventListener("click", (e) => {
+        const target = e.target;
+        const b = this.querySelector(".c-streaming-chart__pause");
+        if (!b || (target !== b && !b.contains(target))) return;
+        e.preventDefault();
+        this._streamPausedByUser = !this._streamPausedByUser;
+        b.setAttribute("aria-pressed", String(this._streamPausedByUser));
+        b.setAttribute("aria-label", this._streamPausedByUser ? "Play stream" : "Pause stream");
+        b.innerHTML = this._streamPausedByUser
+          ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play" /></svg>'
+          : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause" /></svg>';
+        if (this._streamPausedByUser) {
+          this.setAttribute("data-user-paused", "");
+          this.setAttribute("data-motion", "paused");
+        } else {
+          this.removeAttribute("data-user-paused");
+          this.removeAttribute("data-motion");
+        }
+        sync();
+      });
+      this.addEventListener("keydown", (e) => {
+        if (e.key === " " || e.key === "Enter") {
+          e.preventDefault();
+          this._streamPausedByUser = !this._streamPausedByUser;
+          if (this._streamPausedByUser) {
+            this.setAttribute("data-user-paused", "");
+            this.setAttribute("data-motion", "paused");
+          } else {
+            this.removeAttribute("data-user-paused");
+            this.removeAttribute("data-motion");
+          }
+          const btn = this.querySelector(".c-streaming-chart__pause");
+          if (btn) {
+            btn.setAttribute("aria-pressed", String(this._streamPausedByUser));
+            btn.setAttribute("aria-label", this._streamPausedByUser ? "Play stream" : "Pause stream");
+          }
+          sync();
+        }
+      });
+    }
+  }
+define("contour-streaming-chart", ContourStreamingChart);

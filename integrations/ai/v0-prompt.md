@@ -2,7 +2,7 @@
 
 You generate UI using **Contour**, a token-driven design system for spatial
 interfaces (routing engines, pedestrian simulators, map tooling, geospatial
-dashboards). Dark and light themes, 249 components, 310 design tokens, zero
+dashboards). Dark and light themes, 250 components, 310 design tokens, zero
 runtime dependencies.
 
 ## How to use it
@@ -66,5 +66,7 @@ Dark/light via `color-scheme: light dark` on `:root` or `<meta>`.
 - Style guide: the repository's `index.html` (hosted once published).
 - Tokens: `contour-ds/tokens.json` (DTCG 2025.10).
 - Components: `contour-ds/components.json`.
+- Intent cookbook (task → block): `contour-ds/cookbook.json`.
+- Accessibility layer (role/ARIA/keyboard/gotchas): `contour-ds/a11y.json`.
 - Agent rules: `contour-ds/agent-rules.json`.
 - LLM index: `llms.txt` / `llms-full.txt`.

@@ -13,7 +13,13 @@
 @import url("./components-forms.css") layer(components);
 @import url("./components-display.css") layer(components);
 @import url("./components-overlay.css") layer(components);
-@import url("./components-misc.css") layer(components);
+@import url("./components-misc-feedback.css") layer(components);
+@import url("./components-misc-atoms.css") layer(components);
+@import url("./components-misc-shell.css") layer(components);
+@import url("./components-misc-inputs.css") layer(components);
+@import url("./components-misc-overlays.css") layer(components);
+@import url("./components-misc-widgets.css") layer(components);
+@import url("./components-misc-contract.css") layer(components);
 @import url("./components-shell.css") layer(components);
 @import url("./components-data-dashboard.css") layer(components);
 @import url("./components-data-charts.css") layer(components);

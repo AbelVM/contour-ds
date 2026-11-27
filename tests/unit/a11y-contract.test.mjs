@@ -13,7 +13,7 @@ describe("accessibility contract (R12-17/R12-35)", () => {
   });
 
   it("CSS contains reduced-motion media query", () => {
-    const css = readFileSync("src/css/components-brand.css", "utf8") + readFileSync("src/css/components-buttons.css", "utf8") + readFileSync("src/css/components-cards.css", "utf8") + readFileSync("src/css/components-navigation.css", "utf8") + readFileSync("src/css/components-forms.css", "utf8") + readFileSync("src/css/components-display.css", "utf8") + readFileSync("src/css/components-overlay.css", "utf8") + readFileSync("src/css/components-misc.css", "utf8") + readFileSync("src/css/base.css", "utf8");
+    const css = readFileSync("src/css/components-brand.css", "utf8") + readFileSync("src/css/components-buttons.css", "utf8") + readFileSync("src/css/components-cards.css", "utf8") + readFileSync("src/css/components-navigation.css", "utf8") + readFileSync("src/css/components-forms.css", "utf8") + readFileSync("src/css/components-display.css", "utf8") + readFileSync("src/css/components-overlay.css", "utf8") + readFileSync("src/css/components-misc-feedback.css", "utf8") + readFileSync("src/css/components-misc-atoms.css", "utf8") + readFileSync("src/css/components-misc-shell.css", "utf8") + readFileSync("src/css/components-misc-inputs.css", "utf8") + readFileSync("src/css/components-misc-overlays.css", "utf8") + readFileSync("src/css/components-misc-widgets.css", "utf8") + readFileSync("src/css/components-misc-contract.css", "utf8") + readFileSync("src/css/base.css", "utf8");
     expect(css).toContain("prefers-reduced-motion");
   });
 

@@ -20,5 +20,7 @@ This project uses Contour (`contour-ds`) for all UI. Rules:
 - Mono type is for data, labels, code — never body copy.
 - Full contract: `contour-ds/agent-rules.json`.
 - Component inventory: `contour-ds/components.json`.
+- Intent cookbook (task → block): `contour-ds/cookbook.json`.
+- Accessibility layer (role/ARIA/keyboard/gotchas per block): `contour-ds/a11y.json`.
 - Tokens: `contour-ds/tokens.json`.
 ```

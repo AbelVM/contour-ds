@@ -34,7 +34,7 @@ Landing: logo wall, feature showcase, metrics band, testimonial, pricing, compar
 
 ## Web components
 
-Optional progressive-enhancement layer: `src/js/wc/index.mjs` (also `dist/contour-wc.js` / `dist/contour-wc.min.js`). Defines 320+ custom elements (`<contour-btn>`, `<contour-card>`, `<contour-shadow-card>`, …) that generate scaffolding from attributes and slotted content.
+Optional progressive-enhancement layer: `src/js/wc/index.mjs` (also `dist/contour-wc.js` / `dist/contour-wc.min.js`). Defines 243 custom elements (`<contour-btn>`, `<contour-card>`, `<contour-shadow-card>`, …) that generate scaffolding from attributes and slotted content.
 
 - Light DOM (`<contour-*>`): add CSS classes and generate structure from attributes; use the cascade directly. Interactive blocks (tabs, code-tabs, combobox, tree, segmented) wire their own keyboard and activation, so they work standalone without `ds.js`.
 - Shadow DOM (`<contour-shadow-*>`): named slots and adopted stylesheets for encapsulation; reflect `variant`, `size`, `color` onto the root and re-render on change; mirror the same interactive wiring inside the shadow root.
@@ -46,6 +46,8 @@ Optional progressive-enhancement layer: `src/js/wc/index.mjs` (also `dist/contou
 
 - [llms-full.txt](./llms-full.txt): the full concatenated guide (all sections, all specimens) for agents that want the complete text in one fetch.
 - [contour.components.json](./dist/contour.components.json): the component contract (blocks, elements, variants, states).
+- [agent-cookbook.json](./dist/agent-cookbook.json): the intent + blueprint layer — `intents` map a single task to the block (and variants) that serve it; `blueprints` compose several blocks into a working region (a map workspace, a choropleth, a time-slider playback, a feature inspector) with the `contour:*` events that wire it and the tokens that thread it. Every block, variant, event and token is validated against the component contract, `CONTOUR_EVENTS` and the token census. Start here to pick a block or a composition; read `contour.components.json` for a block's full slice.
+- [contour.a11y.json](./dist/contour.a11y.json): the accessibility layer — per-block role, required ARIA, keyboard, and the gotchas that make a correct-looking block wrong (a dialog that lost its margin:auto, a table outside its scroller, a popover visible while closed). Every entry is validated against the component contract.
 - [contour.html-data.json](./dist/contour.html-data.json): VS Code HTML custom data for Contour custom elements.
 - [contour.web-types.json](./dist/contour.web-types.json): JetBrains web-types metadata for Contour custom elements.
 - [contour.react.d.ts](./dist/contour.react.d.ts): React JSX IntrinsicElements augmentation for Contour custom elements.
@@ -120,7 +122,7 @@ Optional progressive-enhancement layer: `src/js/wc/index.mjs` (also `dist/contou
 ## Performance
 
 - The system ships two artefacts: `src/css/ds.css` (unminified source, ~22 kB gzipped) and `dist/contour.min.css` (minified). The source is unminified on purpose — zero build step, linkable off a disk. Use the minified bundle in production.
-- The guide (`index.html`) loads every component and 5 external scripts (highlight.js from a CDN, `ds.js`, `wc/hydrate.mjs`, `wc/index.mjs`, `guide.js`); its Lighthouse score is not the system's score. The system's score is measured on `templates/landing.html`.
+- The guide (`index.html`) loads every component and 6 external scripts (highlight.js from a CDN, maplibre-gl from a CDN, `ds.js`, `wc/hydrate.mjs`, `wc/index.mjs`, `guide.js`); its Lighthouse score is not the system's score. The system's score is measured on `templates/landing.html`.
 - Fonts: self-hosted. Variable IBM Plex (Sans, Mono) and the Condensed weights used by the display scale, subsetted to Latin + Latin Extended, served under renamed family names (`Contour Plex Sans`, `Contour Plex Mono`, `Contour Plex Sans Condensed`) because the OFL treats subsetting as a modification and reserves the "Plex" name. Files live in `src/css/fonts/` (and `dist/fonts/` after a build) with the OFL text beside them. No third-party request chain, no IP transfer (see LG München I, 3 O 17493/20). `display=swap` on every `@font-face`.
 
 ## Commands

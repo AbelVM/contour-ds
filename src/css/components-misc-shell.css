@@ -1,0 +1,197 @@
+/* CONTOUR — Components: Footer, Toolbar & Sheet/Panel */
+
+@layer components {
+/* 23. FOOTER */
+  .c-footer {
+    border-block-start: 1px solid var(--color-border);
+    padding-block: var(--space-xl) var(--space-2xl);
+    background: var(--color-surface-1);
+  }
+
+  .c-footer__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--space-xl) * var(--density, 1));
+    justify-content: space-between;
+  }
+
+  .c-footer__brand {
+    max-inline-size: calc(26rem * var(--density, 1));
+  }
+
+  .c-footer__note {
+    margin-block-start: calc(0.75rem * var(--density, 1));
+    font-size: var(--type-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-normal);
+  }
+
+  .c-footer__links {
+    display: flex;
+    gap: calc(var(--space-lg) * var(--density, 1));
+    flex-wrap: wrap;
+  }
+
+   .c-footer__col h3,
+   .c-footer__col-title {
+    font-family: var(--font-mono);
+    font-size: var(--type-micro);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-text-subtle);
+    margin-block-end: calc(0.6rem * var(--density, 1));
+   }
+
+  .c-footer__col a {
+    display: block;
+    font-size: var(--type-sm);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    padding-block: calc(0.18rem * var(--density, 1));
+  }
+
+  .c-footer__col a:hover {
+    color: var(--color-text-strong);
+  }
+
+/* 24. TOOLBAR (map-style floating control bar) */
+  .c-toolbar {
+/* No container-type: inline-size containment on shrink-to-fit inline-flex collapses children below WCAG 2.5.8 floor. Container must be wrapper. */
+    display: inline-flex;
+    align-items: center;
+    gap: calc(0.35rem * var(--density, 1));
+    padding: calc(0.35rem * var(--density, 1));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: color-mix(in oklab, var(--color-surface-1) 88%, transparent);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-md);
+  }
+
+/* Compact variant: @container query after base rule so 2rem wins at equal specificity; 32px stays above AA floor. */
+  .c-toolbar__btn {
+    display: grid;
+    place-items: center;
+    inline-size: calc(2.25rem * var(--density, 1));
+    block-size: calc(2.25rem * var(--density, 1));
+    border-radius: var(--radius-pill);
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-standard),
+      color var(--dur-fast) var(--ease-standard);
+  }
+
+  /* Text actions size to their label instead of a fixed square; icon-only
+     actions keep the fixed square above (already above the 24px floor). */
+  .c-toolbar__btn--text {
+    inline-size: auto;
+    block-size: auto;
+    padding: calc(0.35rem * var(--density, 1)) calc(0.65rem * var(--density, 1));
+    min-inline-size: calc(2.25rem * var(--density, 1));
+    min-block-size: calc(2.25rem * var(--density, 1));
+    text-align: center;
+  }
+
+  @container (inline-size < 16rem) {
+    .c-toolbar { gap: 0.2rem; padding: calc(var(--space-3xs) * var(--density, 1)); }
+    .c-toolbar__btn { inline-size: 2rem; block-size: 2rem; }
+    .c-toolbar__btn--text { inline-size: auto; block-size: auto; }
+  }
+
+  .c-toolbar__btn svg {
+    inline-size: 1.1rem;
+    block-size: 1.1rem;
+  }
+
+  .c-toolbar__btn:hover {
+    background: var(--color-surface-3);
+    color: var(--color-text-strong);
+  }
+
+  .c-toolbar__btn[aria-pressed="true"] {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+/* 25. SHEET / PANEL (map side panel) */
+  .c-sheet {
+    display: none;
+    z-index: var(--z-modal);
+    flex-direction: column;
+    inline-size: min(calc(24rem * var(--density, 1)), 100%);
+    block-size: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background: var(--color-surface-1);
+    overflow: hidden;
+/* Open/close transition (BY-50). Enhancement-only: engines without `transition-behavior: allow-discrete` drop the declaration. Fade, not translate: sheet is light host in normal flow. */
+    opacity: 0;
+    transition: opacity var(--dur-base) var(--ease-standard),
+      display var(--dur-base) var(--ease-standard) allow-discrete;
+  }
+
+  .c-sheet.is-open {
+    display: flex;
+    opacity: 1;
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  .c-sheet__head {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--space-sm) * var(--density, 1));
+    padding: calc(1rem * var(--density, 1)) calc(1.1rem * var(--density, 1));
+    border-block-end: 1px solid var(--color-border-subtle);
+  }
+  .c-sheet__head > * {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .c-sheet__title {
+    font-family: var(--font-display);
+    font-size: var(--type-h4);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-strong);
+  }
+
+  .c-sheet__close {
+    margin-inline-start: auto;
+    color: var(--color-text-subtle);
+    cursor: pointer;
+    padding: calc(var(--space-3xs) * var(--density, 1));
+    border-radius: var(--radius-xs);
+    transition: color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
+  }
+
+  .c-sheet__close:hover {
+    color: var(--color-text-strong);
+    background: var(--color-surface-3);
+  }
+
+  .c-sheet__close:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .c-sheet__body {
+    flex: 1;
+    overflow-y: auto;
+    padding: calc(1.1rem * var(--density, 1));
+    display: grid;
+    gap: calc(var(--space-md) * var(--density, 1));
+    align-content: start;
+    scrollbar-gutter: stable;
+    overscroll-behavior: contain;
+    scroll-padding: calc(var(--space-2xs) * var(--density, 1));
+  }
+
+  .c-sheet__foot {
+    padding: calc(0.9rem * var(--density, 1)) calc(1.1rem * var(--density, 1));
+    border-block-start: 1px solid var(--color-border-subtle);
+    background: var(--color-surface-2);
+  }
+}

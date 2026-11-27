@@ -418,16 +418,32 @@ export function inventory() {
   if (existsSync(wcDir)) {
     for (const f of readdirSync(wcDir).filter((x) => x.endsWith(".mjs"))) {
       const src = readFileSync(join(wcDir, f), "utf8");
+      // Extract a class body by balanced braces, so a class with no
+      // `static get observed()` is not credited with the NEXT class's list
+      // (the old unbounded `[\s\S]*?` ran past the closing brace).
+      const classBody = (source, name) => {
+        const start = source.search(new RegExp("class\\s+" + name + "\\s+extends\\s+[^\\{]+\\{"));
+        if (start < 0) return null;
+        const open = source.indexOf("{", start);
+        let depth = 0;
+        for (let i = open; i < source.length; i++) {
+          const ch = source[i];
+          if (ch === "{") depth++;
+          else if (ch === "}") { depth--; if (depth === 0) return source.slice(open + 1, i); }
+        }
+        return null;
+      };
       for (const m of src.matchAll(/define\("(contour-[a-z0-9-]+)",\s*(\w+)\)/g)) {
         const tag = m[1];
         const cls = m[2];
-        const om = src.match(new RegExp("class\\s+" + cls + "\\s+extends\\s+ContourBase\\s*\\{[\\s\\S]*?static get observed\\(\\)\\s*\\{\\s*return\\s*\\[([^\\]]*)\\]", "s"));
+        const body = classBody(src, cls);
+        const om = body && body.match(/static get observed\(\)\s*\{\s*return\s*\[([^\]]*)\]/);
         if (om) {
           const attrs = om[1].split(",").map((a) => a.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
           const blockName = "c-" + tag.replace("contour-", "");
           wcObserved[blockName] = attrs;
         }
-        const pm = src.match(new RegExp("class\\s+" + cls + "\\s+extends\\s+[^\\{]+\\{[\\s\\S]*?static get properties\\(\\)\\s*\\{\\s*return\\s+\\{([\\s\\S]*?)\\};\\s*\\}", "s"));
+        const pm = body && body.match(/static get properties\(\)\s*\{\s*return\s*\{([\s\S]*?)\};\s*\}/);
         if (pm) {
           const booleanAttrs = [...pm[1].matchAll(/attribute\s*:\s*["']([^"']+)["'][^{}]*type\s*:\s*Boolean/g)].map((property) => property[1]);
           if (booleanAttrs.length) wcBoolean["c-" + tag.replace("contour-", "")] = booleanAttrs.sort();
@@ -617,11 +633,11 @@ export function toJson(inv = inventory()) {
  */
 function registeredElements() {
   const names = new Set();
-  const files = ["core", "registration", "shadow", "behaviours", "content", "docs", "feedback", "forms", "interaction", "layout", "map", "misc", "navigation", "states", "ui", "data", "dashboard", "svg"];
-  for (const f of files) {
-    const p = join(ROOT, "src/js/wc", f + ".mjs");
-    if (!existsSync(p)) continue;
-    const text = readFileSync(p, "utf8");
+  const dir = join(ROOT, "src/js/wc");
+  if (!existsSync(dir)) return 0;
+  for (const f of readdirSync(dir)) {
+    if (!f.endsWith(".mjs")) continue;
+    const text = readFileSync(join(dir, f), "utf8");
     for (const m of text.matchAll(/define\(\s*["']([a-z][a-z0-9-]*)["']/g)) names.add(m[1]);
   }
   return names.size;

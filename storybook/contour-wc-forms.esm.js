@@ -138,6 +138,7 @@
     "contour:map-attach": { payload: [], composed: true },
     "contour:map-detach": { payload: [], composed: true },
     "contour:map-popup-reposition": { payload: ["anchor", "flippedX", "flippedY", "left", "top"], composed: true },
+    "contour:map-viewport": { payload: ["west", "south", "east", "north", "zoom", "center"], composed: true },
     "contour:mode-change": { payload: ["mode"], composed: true },
     "contour:scope-change": { payload: ["scope"], composed: true },
     "contour:move": { payload: ["direction", "from", "to", "dx", "dy"], composed: true },
@@ -3821,17 +3822,16 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
   export { SHADOW_MARKUP, renderShadowDSD };
 
 /**
- * Form controls: field, field-group, form, combobox, select, check, radio,
- * switch, textarea, input, input-group, range, radio-list, version.
- *
- * All form controls are `ContourBase` subclasses. They render light-DOM markup
- * from observed attributes, reflect properties back to attributes, take part in
- * form association (`formAssociated`, `_internals.setFormValue`) where the
- * platform allows it, and emit `contour:input` / `contour:change` / `contour:submit`
- * events. Inline validation (blur-driven `aria-invalid`) is handled by
- * `ContourField`; `ContourForm` owns submission state and a live-region summary.
- * @module contour-wc/forms
+ * Forms family barrel — the form-control web components, split into semantic
+ * fragments. Importing this module registers every form component (the
+ * fragments are side-effectful: each defines its own custom elements). The
+ * build concatenates the fragments for the IIFE/ESM bundles; this barrel keeps
+ * `contour-ds/wc/forms.mjs` working for consumers who import the family by name.
  */
+
+
+
+
 
 
 
@@ -4342,6 +4342,9 @@ class ContourForm extends ContourBase {
     }
   }
   define("contour-form", ContourForm);
+
+
+
 
   /**
  * Range: a native `<input type=range>` wrapper with optional dual-handle range
@@ -4931,6 +4934,10 @@ class ContourSelect extends ContourBase {
     }
   }
   define("contour-select", ContourSelect);
+
+
+
+
 /**
  * Version: a `<select>` of version options from a JSON `options` attribute,
  * with `selected` support per option. Form associated; emits `contour:change`.
@@ -5219,6 +5226,10 @@ class ContourInputGroup extends ContourBase {
     }
   }
   define("contour-input-group", ContourInputGroup);
+
+
+
+
 /**
  * RadioList: a `role="radiogroup"` of radio options from a JSON `items`
  * attribute (or remote `src`). Supports roving tabindex, Home/End navigation,

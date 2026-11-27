@@ -762,7 +762,28 @@
         {
           "name": "contour-bivariate-legend",
           "description": "Contour component `c-bivariate-legend` (complete-widget). Elements: c-bivariate-legend__axis, c-bivariate-legend__axis--x, c-bivariate-legend__axis--y, c-bivariate-legend__cell, c-bivariate-legend__live, c-bivariate-legend__matrix. Parts: legend, matrix. Slots: (default).",
-          "attributes": [],
+          "attributes": [
+            {
+              "name": "axis-x",
+              "description": "Attribute for c-bivariate-legend."
+            },
+            {
+              "name": "axis-y",
+              "description": "Attribute for c-bivariate-legend."
+            },
+            {
+              "name": "colors",
+              "description": "Attribute for c-bivariate-legend."
+            },
+            {
+              "name": "selected",
+              "description": "Attribute for c-bivariate-legend."
+            },
+            {
+              "name": "size",
+              "description": "Attribute for c-bivariate-legend."
+            }
+          ],
           "js": {
             "properties": [],
             "events": []
@@ -2484,16 +2505,7 @@
         {
           "name": "contour-data-table",
           "description": "Contour component `c-data-table` (complete-widget).",
-          "attributes": [
-            {
-              "name": "brush",
-              "description": "Boolean attribute for c-data-table."
-            },
-            {
-              "name": "zoomable",
-              "description": "Boolean attribute for c-data-table."
-            }
-          ],
+          "attributes": [],
           "js": {
             "properties": [],
             "events": []
@@ -3141,16 +3153,7 @@
         {
           "name": "contour-drag-handle",
           "description": "Contour component `c-drag-handle` (complete-widget). Variants: c-drag-handle--dots. Elements: c-drag-handle__grip. Parts: drag-handle. Slots: (default).",
-          "attributes": [
-            {
-              "name": "label",
-              "description": "Attribute for c-drag-handle."
-            },
-            {
-              "name": "open",
-              "description": "Boolean attribute for c-drag-handle."
-            }
-          ],
+          "attributes": [],
           "js": {
             "properties": [],
             "events": []
@@ -3162,16 +3165,7 @@
         {
           "name": "contour-draggable",
           "description": "Contour component `c-draggable` (complete-widget). Variants: c-draggable--dragging. Parts: draggable. Slots: (default).",
-          "attributes": [
-            {
-              "name": "label",
-              "description": "Attribute for c-draggable."
-            },
-            {
-              "name": "open",
-              "description": "Boolean attribute for c-draggable."
-            }
-          ],
+          "attributes": [],
           "js": {
             "properties": [],
             "events": []
@@ -3271,24 +3265,7 @@
         {
           "name": "contour-elevation",
           "description": "Contour component `c-elevation` (complete-widget). Parts: elevation. Slots: (default).",
-          "attributes": [
-            {
-              "name": "dismissible",
-              "description": "Boolean attribute for c-elevation."
-            },
-            {
-              "name": "href",
-              "description": "Attribute for c-elevation."
-            },
-            {
-              "name": "link",
-              "description": "Attribute for c-elevation."
-            },
-            {
-              "name": "message",
-              "description": "Attribute for c-elevation."
-            }
-          ],
+          "attributes": [],
           "js": {
             "properties": [],
             "events": []
@@ -6188,20 +6165,7 @@
         {
           "name": "contour-prose",
           "description": "Contour component `c-prose` (complete-widget). Parts: prose. Slots: (default).",
-          "attributes": [
-            {
-              "name": "collapsed",
-              "description": "Boolean attribute for c-prose."
-            },
-            {
-              "name": "collapsible",
-              "description": "Boolean attribute for c-prose."
-            },
-            {
-              "name": "flush",
-              "description": "Boolean attribute for c-prose."
-            }
-          ],
+          "attributes": [],
           "js": {
             "properties": [],
             "events": []
@@ -6779,16 +6743,7 @@
         {
           "name": "contour-resize-handle",
           "description": "Contour component `c-resize-handle` (complete-widget). Variants: c-resize-handle--dragging. Parts: resize-handle. Slots: (default).",
-          "attributes": [
-            {
-              "name": "label",
-              "description": "Attribute for c-resize-handle."
-            },
-            {
-              "name": "shortcut",
-              "description": "Attribute for c-resize-handle."
-            }
-          ],
+          "attributes": [],
           "js": {
             "properties": [],
             "events": []
@@ -6981,12 +6936,7 @@
         {
           "name": "contour-scheme-toggle",
           "description": "Contour component `c-scheme-toggle` (complete-widget). Elements: c-scheme-toggle__glyph, c-scheme-toggle__icons, c-scheme-toggle__moon, c-scheme-toggle__sun. Parts: scheme-toggle. Slots: (default).",
-          "attributes": [
-            {
-              "name": "collapsed",
-              "description": "Boolean attribute for c-scheme-toggle."
-            }
-          ],
+          "attributes": [],
           "js": {
             "properties": [],
             "events": []

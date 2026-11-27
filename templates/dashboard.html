@@ -18,6 +18,10 @@
     <link rel="preload" href="../src/css/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
     <link rel="icon" href="../src/svg/contour-mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../src/css/ds.css" fetchpriority="high" />
+    <!-- MapLibre GL's own sheet, then Contour's chrome on top (unlayered, last).
+         The map below mounts a real engine on OpenFreeMap tiles; delete both
+         this and the maplibre script at the end of <body> on a page with no map. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6/dist/maplibre-gl.css" />
     <!-- Map chrome: re-keys a map engine's own control cluster onto Contour
          tokens. Unlayered on purpose, so it has to come last — after ds.css and
          after the engine's stylesheet when the page has one. Delete this link on
@@ -208,7 +212,7 @@
           <div class="c-panel__body c-panel__body--flush">
             <div class="c-map-area" style="min-block-size: 22rem">
               <div class="c-map-slot">
-                <div data-map role="img" aria-label="Map canvas placeholder — connect a routing engine here"></div>
+                <div data-map role="region" aria-label="Map canvas — a live MapLibre map on OpenFreeMap tiles"></div>
                 <div class="c-map-slot__chrome">
                   <div class="c-map-slot__controls">
                     <button class="c-map-slot__control" type="button" aria-label="Zoom in">+</button>
@@ -478,5 +482,68 @@
 
     <script src="../src/js/ds.js"></script>
     <script type="module" src="../src/js/wc/index.mjs"></script>
+    <!-- A real MapLibre map on OpenFreeMap tiles, with the authored chrome wired
+         to it. v6 is an ES module; the whole init lives in the module so no
+         global is needed. Guarded so a page opened without the CDN, or without
+         WebGL, keeps the canvas fallback and throws nothing. -->
+    <script type="module">
+      import * as lib from "https://cdn.jsdelivr.net/npm/maplibre-gl@6/dist/maplibre-gl.mjs";
+      const el = document.querySelector("[data-map]");
+      if (el) {
+        const area = el.closest(".c-map-area, .c-map-slot") || el;
+        const authored = (sel) => !!area.querySelector(sel);
+        el.textContent = "";
+        let map;
+        try {
+          map = new lib.Map({
+            container: el,
+            style: "https://tiles.openfreemap.org/styles/liberty",
+            center: [-3.70379, 40.416775],
+            zoom: 12,
+            attributionControl: !authored(".c-map-slot__attribution"),
+          });
+        } catch (e) {
+          map = null; // no WebGL
+        }
+        if (map) {
+          if (!authored(".c-map-slot__controls")) map.addControl(new lib.NavigationControl({ showCompass: true }), "top-right");
+          if (!authored(".c-map-slot__scale")) map.addControl(new lib.ScaleControl({ unit: "metric" }), "bottom-left");
+          area.querySelectorAll(".c-map-slot__control").forEach((btn) => {
+            const label = (btn.getAttribute("aria-label") || btn.textContent || "").toLowerCase();
+            const out = /out|minus|−|-/.test(label) && !/in\b/.test(label);
+            btn.addEventListener("click", () => { try { out ? map.zoomOut() : map.zoomIn(); } catch (e) {} });
+          });
+          const readout = area.querySelector(".c-readout");
+          if (readout) {
+            const coord = readout.querySelector(".c-readout__value--coord");
+            const zoom = readout.querySelector(".c-readout__row:nth-child(2) .c-readout__value");
+            const write = () => {
+              const c = map.getCenter();
+              if (coord) coord.textContent = c.lng.toFixed(6) + ", " + c.lat.toFixed(6);
+              if (zoom) zoom.textContent = map.getZoom().toFixed(1);
+            };
+            map.on("move", write);
+            write();
+          }
+          const defs = [
+            { id: "demo-routing", type: "line", color: "var(--color-primary)", width: 3, data: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [[-3.72, 40.41], [-3.71, 40.418], [-3.70, 40.416], [-3.69, 40.425]] } } },
+            { id: "demo-catchment", type: "fill", color: "var(--color-accent)", data: { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[[-3.72, 40.41], [-3.70, 40.405], [-3.68, 40.415], [-3.70, 40.425], [-3.72, 40.41]]] } } },
+          ];
+          area.querySelectorAll(".c-layer-switch__toggle").forEach((btn, i) => {
+            const def = defs[i % defs.length];
+            const apply = () => {
+              if (!map.getLayer(def.id)) {
+                if (!map.getSource(def.id)) map.addSource(def.id, { type: "geojson", data: def.data });
+                map.addLayer({ id: def.id, type: def.type, source: def.id, paint: def.type === "fill" ? { "fill-color": def.color, "fill-opacity": 0.25 } : { "line-color": def.color, "line-width": def.width } });
+              }
+              const on = btn.getAttribute("aria-pressed") !== "false";
+              map.setLayoutProperty(def.id, "visibility", on ? "visible" : "none");
+            };
+            btn.addEventListener("click", () => setTimeout(apply, 0));
+            map.on("load", apply);
+          });
+        }
+      }
+    </script>
   </body>
 </html>
