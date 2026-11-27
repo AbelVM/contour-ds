@@ -125,7 +125,7 @@ try {
       CT: canon("CanvasText"),
       CV: canon("Canvas"),
       cells: [...document.querySelectorAll("#hm .c-heatmap__cell")].map((c) => ({
-        band: c.dataset.band || null, title: c.getAttribute("title"), ...border(c),
+        band: c.dataset.band || null, title: c.getAttribute("data-title") || c.getAttribute("title"), ...border(c),
       })),
       slices: [...document.querySelectorAll("#dn .c-donut__slice")].map((s) => ({
         fill: cs(s).fill, stroke: cs(s).stroke,
