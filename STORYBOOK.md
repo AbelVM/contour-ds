@@ -84,7 +84,7 @@ API stabilizes. `agent-rules.json` and `llms*.txt` remain authoritative.
 
 ## Measured evidence (SB-29)
 
-- Story files: 82; stories: 527; stories with play functions: 527.
+- Story files: 83; stories: 529; stories with play functions: 529.
 - A11y status (files): error 79, todo 3, off 0, unset 0.
 - Maturity counts (from `tmp/audit/storybook-coverage.json`): complete-widget 436, composition 64, primitive 18, scaffold 9.
 - Defined custom elements: 243; inventory blocks: 249.

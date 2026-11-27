@@ -10,9 +10,9 @@ describe("minify", () => {
     const css = '.a { content: "  x  "; }';
     expect(minifyCss(css)).toBe('.a{content:"  x  "}');
   });
-  it("minifies js basic", () => {
+  it("minifies js basic", async () => {
     const js = "// c\nfunction f() {\n  return 1;\n}\n";
-    const out = minifyJs(js);
+    const out = await minifyJs(js);
     expect(out).toContain("function f()");
     expect(out).not.toContain("// c");
   });
