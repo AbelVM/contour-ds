@@ -4435,6 +4435,39 @@ const capBuffer = (arr, max = STREAM_BUFFER_MAX) => {
   if (out[out.length - 1] !== last) out.push(last);
   return out;
 };
+
+/* R24-88 keyed mark diffing. The chart rebuilds its plot from a fresh fragment
+   every render; wiping with innerHTML="" replaced every mark node on a 1-value
+   edit (losing focus and re-allocating the whole subtree). patchChildren walks
+   the freshly built fragment against the live children by position + tag and
+   updates attributes in place, reusing the nodes that still match — the drawn
+   result is identical, only node identity is preserved. A position that changed
+   tag (a series switched type) is replaced; a removed tail is dropped. */
+const patchChildren = (parent, src) => {
+  const newNodes = Array.from(src.childNodes);
+  const oldNodes = Array.from(parent.childNodes);
+  const n = Math.max(newNodes.length, oldNodes.length);
+  for (let i = 0; i < n; i++) {
+    const oldN = oldNodes[i];
+    const newN = newNodes[i];
+    if (!oldN) { if (newN) parent.appendChild(newN); continue; }
+    if (!newN) { parent.removeChild(oldN); continue; }
+    if (oldN.nodeType === 1 && newN.nodeType === 1 && oldN.tagName === newN.tagName) {
+      for (const a of Array.from(oldN.attributes)) {
+        if (!newN.hasAttribute(a.name)) oldN.removeAttribute(a.name);
+      }
+      for (const a of Array.from(newN.attributes)) {
+        const v = newN.getAttribute(a.name);
+        if (oldN.getAttribute(a.name) !== v) oldN.setAttribute(a.name, v);
+      }
+      patchChildren(oldN, newN);
+    } else if (oldN.nodeType === 3 && newN.nodeType === 3) {
+      if (oldN.textContent !== newN.textContent) oldN.textContent = newN.textContent;
+    } else {
+      parent.replaceChild(newN, oldN);
+    }
+  }
+};
 /**
  * Readout: web component wrapper.
  * Attributes: `rows`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `format`, `locale`.
@@ -5739,7 +5772,10 @@ if (!series && this._pushedBins && this._pushedBins.length) {
           const parsed = parseArrayAttr(this, "series", warnBadJson);
           if (parsed.length === 0) { renderEmpty(this, "chart"); return; }
           const plot = this.ensure(".c-chart__plot", () => { const el = document.createElement("div"); el.className = "c-chart__plot"; return el; });
-          plot.innerHTML = "";
+          // R24-88: keep the plot alive across renders so patchChildren can
+          // reuse its marks instead of the base dropping and rebuilding them.
+          this.keepNode(plot);
+          const frag = document.createDocumentFragment();
            // Structured series: an item may carry `values` plus a `type`
            // ("donut" | "histogram" | "line") instead of a pre-computed `d`
            // path, or carry pre-binned `bins` instead of raw `values`. The
@@ -5788,7 +5824,7 @@ if (!series && this._pushedBins && this._pushedBins.length) {
                     path.setAttribute("tabindex", si === 0 ? "0" : "-1");
                     svg.appendChild(path);
                   });
-                 plot.appendChild(svg);
+                 frag.appendChild(svg);
                 } else if (s.type === "bar") {
                   // A bar series is the histogram's geometry without the
                   // bucketing: one rect per value, in value order. The
@@ -5818,7 +5854,7 @@ if (!series && this._pushedBins && this._pushedBins.length) {
                     rect.dataset.index = String(ri);
                     svg.appendChild(rect);
                   });
-                  plot.appendChild(svg);
+                  frag.appendChild(svg);
                 } else if (s.type === "histogram") {
                   // R16-23: bucket-count / limit-values controls.
                   // `limit-values` truncates the input array; `bucket-count`
@@ -5903,7 +5939,7 @@ if (!series && this._pushedBins && this._pushedBins.length) {
                     rect.dataset.index = String(ri);
                     svg.appendChild(rect);
                   });
-                  plot.appendChild(svg);
+                  frag.appendChild(svg);
                } else if (s.type === "scatter") {
                  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
                  svg.setAttribute("viewBox", "0 0 300 120");
@@ -5938,7 +5974,7 @@ if (!series && this._pushedBins && this._pushedBins.length) {
                    circle.setAttribute("aria-label", "Series " + (i + 1) + ": " + p.x + ", " + p.y);
                    svg.appendChild(circle);
                  });
-                 plot.appendChild(svg);
+                 frag.appendChild(svg);
                } else {
                  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
                  svg.setAttribute("viewBox", "0 0 300 120");
@@ -5967,7 +6003,7 @@ if (!series && this._pushedBins && this._pushedBins.length) {
                     circle.setAttribute("aria-label", "Series " + (i + 1) + ": " + String(s.values[pi]));
                    svg.appendChild(circle);
                  });
-                 plot.appendChild(svg);
+                 frag.appendChild(svg);
                }
              });
            } else {
@@ -5987,8 +6023,9 @@ if (!series && this._pushedBins && this._pushedBins.length) {
                path.setAttribute("d", (typeof s.d === "string" && s.d.trim()) ? s.d : (Array.isArray(s.values) ? smoothPath(s.values) : ""));
                svg.appendChild(path);
              });
-              plot.appendChild(svg);
+              frag.appendChild(svg);
             }
+          patchChildren(plot, frag);
           // Styled tooltip element (positioned via --chart-tip-*).
           // R25-03: shed at level ≥2. The hover/focus handlers re-query the
           // tip per event and no-op when it is absent, so removing it is safe.

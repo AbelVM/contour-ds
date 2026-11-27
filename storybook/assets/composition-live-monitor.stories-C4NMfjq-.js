@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{t}from"./feedback-ByHxLVkR.js";import{t as n}from"./data-C3ihdG7h.js";var r,i,a,o,s,c;function l(){return(l=e((()=>{n(),t(),{expect:r}=__STORYBOOK_MODULE_TEST__,i={title:`Contour/Compositions/LiveMonitor`,tags:[`autodocs`],parameters:{a11y:{test:`error`},contour:{maturity:`composition`},docs:{description:{component:`Live monitor: a streaming series, the numbers derived from it, and a control
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{t}from"./feedback-ByHxLVkR.js";import{t as n}from"./data-BMb7xaXv.js";var r,i,a,o,s,c;function l(){return(l=e((()=>{n(),t(),{expect:r}=__STORYBOOK_MODULE_TEST__,i={title:`Contour/Compositions/LiveMonitor`,tags:[`autodocs`],parameters:{a11y:{test:`error`},contour:{maturity:`composition`},docs:{description:{component:`Live monitor: a streaming series, the numbers derived from it, and a control
 that stops it.
 
 WCAG 2.2.2 is the reason the pause control is in this story rather than an

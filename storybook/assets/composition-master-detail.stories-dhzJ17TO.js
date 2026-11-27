@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{t}from"./interaction-DkoD36jG.js";import{t as n}from"./feedback-ByHxLVkR.js";import{t as r}from"./data-C3ihdG7h.js";var i,a,o,s,c,l,u;function d(){return(d=e((()=>{r(),t(),n(),{expect:i}=__STORYBOOK_MODULE_TEST__,a={title:`Contour/Compositions/MasterDetail`,tags:[`autodocs`],parameters:{a11y:{test:`error`},contour:{maturity:`composition`},docs:{description:{component:`Master–detail: a list that selects, a pane that follows, and a drawer that
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{t}from"./interaction-DkoD36jG.js";import{t as n}from"./feedback-ByHxLVkR.js";import{t as r}from"./data-BMb7xaXv.js";var i,a,o,s,c,l,u;function d(){return(d=e((()=>{r(),t(),n(),{expect:i}=__STORYBOOK_MODULE_TEST__,a={title:`Contour/Compositions/MasterDetail`,tags:[`autodocs`],parameters:{a11y:{test:`error`},contour:{maturity:`composition`},docs:{description:{component:`Master–detail: a list that selects, a pane that follows, and a drawer that
 edits the selection.
 
 The composition rule is that the detail pane always describes *something* —
