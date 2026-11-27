@@ -93,7 +93,7 @@ class ContourDialog extends ContourBase {
         // Backdrop click: clicking the host surface (not its content) closes.
         if (e.target === this) this.close();
       });
-// Escape closes only while open; unconditional event is a claim it can't back (F-18).
+// Escape closes only while open; unconditional event is a claim it can't back.
       this.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && this.hasAttribute("open")) this.close();
       });
@@ -393,10 +393,7 @@ class ContourEmpty extends ContourBase {
         if (b) b.remove();
       }
       if (action) {
-        // `.c-empty` defines `__icon`, `__title` and `__text`, and no action
-        // element: the action is a real `.c-btn`. The invented action class
-        // matched no rule, so it styled nothing yet was the click hook in both
-        // layers — `data-empty-action` is the same hook without the invented name.
+            // empty state: real .c-btn action, hooked via data-empty-action.
         const a = this.ensure("button.c-btn[data-empty-action]", () => {
           const el = document.createElement("button");
           el.className = "c-btn c-btn--primary";
@@ -597,17 +594,9 @@ class ContourDrawer extends ContourBase {
         if (t && t.id && this.getAttribute("aria-labelledby") === t.id) this.removeAttribute("aria-labelledby");
         head.remove();
       }
-      // Open state is the `open` attribute (written, never observed, so it
-      // cannot re-enter the render — see the dialog); the `.is-open` class the
-      // CSS keys off is re-derived here because the base restores the authored
-      // class on every render and would otherwise drop it mid-lock.
+          // open state re-derived each render; base restores authored class.
       if (this.hasAttribute("open")) this.classList.add("is-open"); else this.classList.remove("is-open");
-      // Default content area (the light-DOM equivalent of a default <slot>): the
-      // author's own child nodes are moved into `.c-drawer__body`, so a drawer can
-      // host rich markup rather than a single `body` string. The `body` attribute
-      // still fills the body when the author supplies no children; authored
-      // children win when both exist. The base class unwraps `.c-drawer__body`
-      // before dropping generated nodes on re-render (see core.mjs).
+          // authored children move into .c-drawer__body; body attr fills if none.
       const body = this.getAttribute("body");
       const authored = Array.from(this.childNodes).filter((n) => {
         if (n.nodeType === 1 && n.classList && (n.classList.contains("c-drawer__head") || n.classList.contains("c-drawer__body"))) return false;
@@ -717,16 +706,9 @@ class ContourSheet extends ContourBase {
         if (t && t.id && this.getAttribute("aria-labelledby") === t.id) this.removeAttribute("aria-labelledby");
         head.remove();
       }
-      // Open state is the `open` attribute (written, never observed, so it
-      // cannot re-enter the render); the `.is-open` class is re-derived because
-      // the base restores the authored class on every render (see the drawer).
+          // open state re-derived each render (see drawer).
       if (this.hasAttribute("open")) this.classList.add("is-open"); else this.classList.remove("is-open");
-      // Default content area (the light-DOM equivalent of a default <slot>): the
-      // author's own child nodes are moved into `.c-sheet__body`, so a sheet can
-      // host rich markup rather than a single `body` string. The `body` attribute
-      // still fills the body when the author supplies no children; authored
-      // children win when both exist. The base class unwraps `.c-sheet__body`
-      // before dropping generated nodes on re-render (see core.mjs).
+          // authored children move into .c-sheet__body; body attr fills if none.
       const body = this.getAttribute("body");
       const authored = Array.from(this.childNodes).filter((n) => {
         if (n.nodeType === 1 && n.classList && (n.classList.contains("c-sheet__head") || n.classList.contains("c-sheet__body"))) return false;

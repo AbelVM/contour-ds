@@ -1,7 +1,8 @@
 # Integrations
 
-Optional, non-core artifacts that help Contour fit into other toolchains. None
-of these are required to use the system; `src/` and `dist/` remain the product.
+Optional, non-core artifacts that help Contour fit into other toolchains. None are required
+to use the system; `src/` and `dist/` remain the product. All ship in the npm tarball under
+`integrations/` (see `package.json` `files`).
 
 | Path | What it is |
 |---|---|
@@ -12,5 +13,3 @@ of these are required to use the system; `src/` and `dist/` remain the product.
 | `integrations/ai/CLAUDE.md` | Snippet to append to a project's `CLAUDE.md` |
 | `integrations/frameworks/README.md` | React, Vue, Svelte and Astro recipes; every import, tag and event is checked by `node tools/check-recipes.mjs` |
 | `LIBRESHIP.md` | Libreship geospatial integration guide: imports, bundles, map chrome, stability matrix |
-
-These ship in the npm tarball under `integrations/` (see `package.json` `files`).

@@ -165,7 +165,7 @@
     {
       "id": "R24-b",
       "doc": "index.html",
-      "sentence": "themes, 249 components, 310 design tokens",
+      "sentence": "themes, 250 components, 310 design tokens",
       "owner": "node tools/stamp.mjs",
       "threshold": "the counts are inv.components.count and inv.tokens.unique; stamp rewrites this substring on every run"
     }

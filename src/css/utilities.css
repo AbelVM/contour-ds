@@ -190,27 +190,21 @@
   }
 
   /* -- Grid */
-  /* @deprecated (C-35) — no consumer anywhere in src/, the guide or any shipped
-     template; `.grid--2` is the same rule, same gap token, and is what the guide
-     and the landing template actually use. Kept by name per the deprecation
-     policy: removal is a major-release act, not a cleanup.
-     `tools/check-layout.mjs` fails if this marker and the ledger drift apart. */
+  /* @deprecated (C-35) — no consumer in src/, guide, or templates; .grid--2 is the used form. Kept per deprecation policy; tools/check-layout.mjs enforces ledger sync. */
   .u-cols-2 {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
     gap: calc(var(--space-cluster) * var(--density, 1));
   }
 
-  /* @deprecated (C-35) — see .u-cols-2; `.grid--3` (min 17rem) is the used form. */
+  /* @deprecated (C-35) — see .u-cols-2; .grid--3 (min 17rem) is the used form. */
   .u-cols-3 {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
     gap: calc(var(--space-cluster) * var(--density, 1));
   }
 
-  /* @deprecated (C-35) — auto-fill differs from auto-fit only where tracks are
-     empty, and nothing in the system depends on that; `.grid` with a
-     `--grid-min` override, or `.grid--4`, is the live path. */
+  /* @deprecated (C-35) — auto-fill differs from auto-fit only on empty tracks; .grid with --grid-min or .grid--4 is the live path. */
   .u-auto-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
@@ -421,9 +415,9 @@
       outline-offset: 2px;
     }
 
-    /* Mark-level fallbacks (R25-05/UG-05): container rules above; these keep MARKS visible. UA forces backgrounds to Canvas, fills to CanvasText — system colours are the sanctioned vocabulary. Measured by forced-colors-marks.mjs. */
+    /* Mark-level fallbacks (R25-05/UG-05): UA forces backgrounds to Canvas, fills to CanvasText — system colours are the sanctioned vocabulary. Measured by forced-colors-marks.mjs. */
 
-    /* Heatmap: CanvasText border per cell, per-band border signatures distinguish values without colour (7 bands, 7 style/width pairs). Title text is second channel; no-band cells dim to GrayText. */
+    /* Heatmap: CanvasText border per cell, per-band border signatures distinguish values without colour (7 bands). Title text is second channel; no-band cells dim to GrayText. */
     .c-heatmap__cell {
       border: 1px solid CanvasText;
     }
@@ -443,8 +437,7 @@
       stroke-width: 0.5;
     }
 
-    /* Swatches and div-bars are painted by background alone; the border is
-       what survives the collapse. */
+    /* Swatches and div-bars are painted by background alone; the border is what survives the collapse. */
     .c-legend__swatch,
     .c-chart__legend-swatch,
     .c-donut__swatch,
@@ -529,7 +522,7 @@
     background-image: var(--fill-hatch-1);
   }
 
-/* Colour-vision preview moved to components-data.css (C-34): owned by chart component; selectors are descendant rules as [data-cvd] is on scope. */
+  /* Colour-vision preview moved to components-data.css (C-34): owned by chart component; selectors are descendant rules as [data-cvd] is on scope. */
 
   /* -- Interface profiles (capability-based disclosure) */
   [data-profile="viewer"] .c-advanced {
@@ -540,8 +533,7 @@
     display: revert;
   }
 
-  /* -- Motion pause (WCAG 2.2.2) */
-  /* Level A requires a page control; prefers-reduced-motion is OS-level, not per-page. One attribute (paused/running/auto) beats media query. running also opts into calm-by-default reset (R25-07). Pause holds frame (no reflow). Selector descends into pseudo-elements where infinite motion lives. */
+  /* -- Motion pause (WCAG 2.2.2): Level A requires a page control; prefers-reduced-motion is OS-level. One attribute (paused/running/auto) beats media query. running opts into calm-by-default reset (R25-07). Pause holds frame (no reflow). Selector descends into pseudo-elements where infinite motion lives. */
   [data-motion="paused"],
   [data-motion="paused"] *,
   [data-motion="paused"] *::before,

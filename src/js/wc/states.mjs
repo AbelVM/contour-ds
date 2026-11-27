@@ -46,8 +46,6 @@
 import { onDispose } from './core.mjs';
 
 // Copy. A component overrides any of these through its own attribute, because a
-// legend and a table should not both say "No data" — but a default must exist,
-// because a state with no text is a state the reader cannot see.
 /** Fallback state copy used when remote data is unavailable. */
 export const STATE_FALLBACK = {
   empty: "No data",
@@ -79,9 +77,6 @@ export function stateLabel(host, key) {
 // One in-flight request per URL, shared by every host that asked for it.
 const remoteInflight = new Map();
 // The last result per URL, so a re-mounted host paints instead of re-asking. A
-// refused URL is never cached: one blip must not black out a widget until reload.
-// Bounded, because a page that routes through a hundred tile URLs is not going to
-// re-ask the first ten, and an unbounded Map is a leak with a cache's vocabulary.
 const REMOTE_CACHE_MAX = 64;
 const remoteCache = new Map();
 
@@ -94,15 +89,9 @@ function setStatus(host, status) {
   host._remoteStatus = status;
   if (status !== "error") host._remoteError = null;
   // `aria-busy` is the platform's own word for "this region is mid-update", it is
-  // not in OBSERVED, so writing it cannot re-enter this render, and it is cleared
-  // the moment a request is not open.
   if (status === "loading") host.setAttribute("aria-busy", "true");
   else host.removeAttribute("aria-busy");
   // The same status drives the `:state(data-loading)` custom state (BY-32): a
-  // consumer's CSS can select a mid-request host without an attribute round
-  // trip. Loader hosts are not formAssociated, so the base mirrors internals
-  // lazily (probed legal in the gate's Chromium); a host without internals or
-  // without CustomStateSet simply keeps the attribute path.
   if (typeof host._setCustomState === "function") host._setCustomState("data-loading", status === "loading");
 }
 
@@ -158,20 +147,11 @@ export function loadRemote(host, fields) {
     return;
   }
   // A host below the fold must not compete with the forty above it for the same
-  // connection. It reports `loading` while it waits, because that is what it is —
-  // painting "No data" here would claim an empty dataset for data that has not
-  // been asked for yet.
   if (!remoteVisible(host)) {
     setStatus(host, "loading");
     return;
   }
   // The shared cache is keyed by `cache-key` when the author names one,
-  // otherwise by the URL itself. `no-cache` opts a host OUT of the shared
-  // read: it does not reuse a cached result and asks the network fresh. It
-  // still piggybacks on an in-flight request for the same URL (one request
-  // per URL per settle) and stores the fresh result in the shared cache for
-  // other hosts — "don't reuse" and "don't store" are different policies;
-  // `remoteInvalidate` gives the latter.
   const noCache = host.hasAttribute("no-cache");
   const cacheKey = host.getAttribute("cache-key") || src;
   if (noCache) {
@@ -192,12 +172,6 @@ export function loadRemote(host, fields) {
     }
   }
   // Already asked: a host still waiting, or one whose last ask settled in
-  // error, must not re-ask on its own. The retry button (wireStates) and the
-  // refresh timer are the only re-askers, and both clear `_remoteSrc` first —
-  // without this guard, an errored host re-fetched on every settle's re-render,
-  // so a permanent 404 looped forever painting `loading`, and a flaky endpoint
-  // "recovered" to rows without the user ever clicking retry (both measured by
-  // the state-contract arm in wc-contract, which is the first lane to mount src).
   if (host._remoteSrc === src && (host._remoteStatus === "loading" || host._remoteStatus === "error")) return; // already asked
 
   leaveRequest(host);
@@ -209,18 +183,10 @@ export function loadRemote(host, fields) {
     entry = { hosts: new Set(), controller: new AbortController(), cacheKey, cacheKeys: new Set() };
     remoteInflight.set(src, entry);
     // All three arguments: `host` carries the timeout attribute and owns the
-    // disposer, `src` is the URL to ask, `entry` holds the shared controller.
-    // Dropping `host` (as the call did between 8cde6ba and 566b85a) shifts
-    // `entry` into its slot, so `host.getAttribute` runs against the URL
-    // string and every fetch throws before it starts — caught by the
-    // state-contract arm in wc-contract, which is the first lane to mount src.
     entry.promise = startFetch(host, src, entry).then(
       (data) => {
         if (remoteInflight.get(src) === entry) remoteInflight.delete(src);
         // The entry is keyed by URL, but a host that named a cache-key must be
-        // able to paint from cache on a re-mount: the fresh result is filed
-        // under both the URL and every joiner's named key, so no joiner
-        // cache-misses on a subsequent mount.
         cacheResult(src, data);
         for (const k of entry.cacheKeys) {
           if (k && k !== src) cacheResult(k, data);
@@ -255,9 +221,6 @@ export function loadRemote(host, fields) {
   if (!noCache && cacheKey) entry.cacheKeys.add(cacheKey);
   host._remoteEntry = entry;
   // Leaving the page is not failing the request; the host simply stops caring.
-  // Registered once per mount, because `loadRemote` runs from `render()` and a
-  // disposers list that grows with the render count is the leak this file exists
-  // to stop. The flag is cleared inside the disposer, so a reconnect re-registers.
   if (!host._remoteDisposeRegistered) {
     host._remoteDisposeRegistered = true;
     onDispose(host, () => {
@@ -280,8 +243,6 @@ export function remoteInvalidate(srcOrKey) {
 }
 
 // `AbortSignal.timeout` is the platform's own deadline; where it is missing, the
-// same thing is a timer and an abort. Either way an unreachable internal tile
-// server cannot leave a widget in `loading` for the life of the page.
 function startFetch(host, src, entry) {
   const ms = parseInt(host.getAttribute("timeout") || "", 10);
   let timer = null;
@@ -303,8 +264,6 @@ function startFetch(host, src, entry) {
     .then((res) => {
       if (timer) clearTimeout(timer);
       // The status line is the boundary. `fetch` resolves on 404 and on 500, so
-      // without this test a failed request became an empty dataset and the
-      // component told the reader there was nothing to show.
       if (!res.ok) {
         const e = new Error(`Could not load (${res.status})`);
         e.name = "HttpError";
@@ -394,14 +353,6 @@ export function remoteRefresh(host) {
 }
 
 // `loading="lazy"` belongs to the markup, not to the platform: an element below
-// the fold must not compete with the forty above it. Where IntersectionObserver
-// is missing the host simply asks, which is the honest fallback rather than never
-// asking at all.
-// One shared IntersectionObserver for every lazy host (B3-22): the previous
-// shape opened a fresh observer per host, so a dashboard with N lazy blocks
-// paid N observers for a single viewport. The shared observer fans entries out
-// to the host that owns each target; a host is unobserved (not the whole
-// observer disconnected) once it enters, so siblings keep watching.
 let _sharedLazyIO = null;
 const _sharedLazyTargets = new Map();
 /** Whether remote data is currently visible. */
@@ -473,21 +424,8 @@ export function watchViewport(host) {
 }
 
 // ---------------------------------------------------------------------------
-// The states themselves
-// ---------------------------------------------------------------------------
 
 // A state node carries the block-scoped element class the sheet already defines
-// (`c-readout__loading`, `c-tree__empty`, …) so an author can theme one block's
-// state without reaching for the whole system, and never carries a `style`
-// attribute — which is the defect that made the matching CSS rule dead.
-//
-// It also carries `data-contour-state`, the only new hook here. The error state has
-// to read as a failure, but the per-block rules group `__error` with `__empty` and
-// `__loading` as muted text, so a failure looks exactly like a placeholder that
-// simply has not arrived yet. Colouring it by name would mean editing 34 rules in
-// the four sheets another writer is landing changes into; one rule on this
-// attribute does it, and an attribute is a host-set input rather than a published
-// class — no specimen, no inventory entry, nothing to deprecate.
 function stateNode(block, kind, text) {
   const node = document.createElement("div");
   node.className = "c-" + block + "__" + kind;
@@ -498,9 +436,6 @@ function stateNode(block, kind, text) {
 
 function skeletonRow(i, total) {
   // The system's own skeleton block and its own modifiers: `--title` for the first
-  // line so a placeholder has a shape instead of a uniform stack of bars, `--text`
-  // for the rest. No per-block name is invented here, which is how the 33
-  // undefined `c-*__skeleton` classes stop being generated at all.
   const node = document.createElement("div");
   node.className = "c-skeleton " + (i === 0 && total > 1 ? "c-skeleton--title" : "c-skeleton--text");
   node.dataset.contourState = "skeleton";
@@ -528,8 +463,6 @@ export function renderStates(host, block, opts) {
     const message = (error !== null && error !== "") ? error : (host._remoteError || stateLabel(host, "error"));
     const node = stateNode(block, "error", message);
     // `retry` is the actionable half of an error. It reuses the button the system
-    // already ships and the `contour:retry` event three components already emit,
-    // rather than inventing a control for the same job.
     if (host.hasAttribute("retry")) {
       const btn = document.createElement("button");
       btn.type = "button";

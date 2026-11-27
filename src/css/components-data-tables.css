@@ -1,16 +1,8 @@
-/* ============================================================================
-   CONTOUR — Data & dashboard components
-   ----------------------------------------------------------------------------
-   For technical dashboards: KPI tiles, panels, filter bars, dense tables,
-   chart frames and legends. These components read data; they are tuned for
-   scanning and comparison rather than for narrative.
-   ========================================================================= */
+/* CONTOUR — Data & dashboard components: KPI tiles, panels, filter bars, dense tables, chart frames. */
 
 @layer components {
 
-  /* =======================================================================
-     6. FILTER BAR & PILLS
-     ======================================================================= */
+/* 6. FILTER BAR & PILLS */
   .c-filter-bar {
     display: flex;
     align-items: center;
@@ -126,9 +118,7 @@
     outline-offset: 2px;
   }
 
-  /* =======================================================================
-     7. TABLE — sortable, selectable, density-aware
-     ======================================================================= */
+/* 7. TABLE — sortable, selectable, density-aware */
 .c-table th[aria-sort] {
      cursor: pointer;
      user-select: none;
@@ -210,9 +200,7 @@
     }
   }
 
-  /* =======================================================================
-     8. TIME RANGE
-     ======================================================================= */
+/* 8. TIME RANGE */
   .c-time-range {
     display: inline-flex;
     flex-wrap: wrap;
@@ -222,10 +210,7 @@
     font-size: var(--type-micro);
     letter-spacing: 0.04em;
     color: var(--color-text-subtle);
-    /* R24-66: the ticks are `position: absolute`, so the host must establish a
-       containing block or they position against BODY (top 0) instead of the
-       host. The class rule covers the upgraded host; the element selector
-       covers the pre-upgrade custom element. */
+/* position:relative establishes containing block for absolute-positioned ticks (R24-66); covers both class and element. */
     position: relative;
   }
   contour-time-range {
@@ -236,9 +221,7 @@
     overflow-wrap: anywhere;
   }
 
-  /* =======================================================================
-     9. ACTIVITY FEED
-     ======================================================================= */
+/* 9. ACTIVITY FEED */
   .c-activity {
     display: grid;
     gap: calc(var(--space-sm) * var(--density, 1));
@@ -293,10 +276,7 @@
     max-inline-size: calc(8rem * var(--density, 1));
   }
 
-  /* =======================================================================
-     10. ACTIVITY FEED
-     A chronological event feed with severity levels, timestamps, and filtering.
-     ======================================================================= */
+/* 10. ACTIVITY FEED — chronological event feed with severity, timestamps, filtering. */
   .c-activity-feed {
     display: flex;
     flex-direction: column;

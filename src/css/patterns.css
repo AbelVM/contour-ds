@@ -1,19 +1,7 @@
-/* ============================================================================
-   CONTOUR — Patterns
-   ----------------------------------------------------------------------------
-   The three shells the system is built for. A pattern composes components
-   into a complete screen; a component is never designed for one pattern
-   alone.
-
-     1. Landing     — a marketing page that has to earn a click
-     2. Docs        — a reading surface where the URL is the state
-     3. Dashboard   — a scanning surface where density is the feature
-   ========================================================================= */
+/* CONTOUR — Patterns: landing, docs and dashboard shells compose components into complete screens. */
 
 @layer components {
-  /* =======================================================================
-     1. LANDING PAGE
-     ======================================================================= */
+/* 1. LANDING PAGE — marketing page that has to earn a click. */
   .c-landing-hero {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
@@ -136,10 +124,7 @@
     line-height: var(--leading-relaxed);
   }
 
-  /* =======================================================================
-     2. DOCUMENTATION SHELL
-     Left tree · reading column · on-this-page rail.
-     ======================================================================= */
+/* DOCUMENTATION SHELL — left tree, reading column, on-this-page rail. */
   .c-docs-shell {
     display: grid;
     grid-template-columns: 15rem minmax(0, 1fr) 13rem;
@@ -165,9 +150,7 @@
     cursor: pointer;
   }
 
-  /* Both drawers are the same surface when open; each sets its own edge and
-     width below. Only the open state paints: an author `display` on a closed
-     popover is how a drawer becomes visible while it is shut (AGENTS rule 2). */
+/* Both drawers share one open surface; only the open state paints (closed popover stays hidden). */
   .c-docs-shell__nav[popover]:popover-open,
   .c-workspace-shell__inspector[popover]:popover-open {
     display: block;
@@ -200,9 +183,7 @@
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto minmax(0, 1fr);
     }
-    /* The nav left the page and became a drawer (CDS-075). Its controller is a
-       native popover button, so Escape, light-dismiss and focus return are the
-       platform's; no script is involved. */
+/* Below 56rem the nav becomes a drawer (native popover: Escape, light-dismiss, focus return from the platform). */
     .c-docs-shell__nav {
       display: none;
     }
@@ -281,13 +262,7 @@
     max-inline-size: 62ch;
   }
 
-  /* =======================================================================
-     2b. WORKSPACE SHELL
-     Header · navigation · central stage · docked inspector. The inspector is a
-     native popover: on a wide screen it is an in-flow column; below 64rem it
-     becomes an overlay drawer opened by its toggle. Escape, light-dismiss and
-     focus return come from the platform, not from a script.
-     ======================================================================= */
+/* WORKSPACE SHELL — header, navigation, central stage, docked inspector. */
   .c-workspace-shell {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
@@ -361,10 +336,7 @@
     }
   }
 
-  /* =======================================================================
-     3. DASHBOARD SHELL
-     Sticky toolbar, filter bar, KPI row, chart grid, detail table.
-     ======================================================================= */
+/* DASHBOARD SHELL — sticky toolbar, filter bar, KPI row, chart grid, detail table. */
   .c-dash-shell {
     display: grid;
     gap: calc(var(--space-md) * var(--density, 1));
@@ -419,11 +391,7 @@
     color: var(--color-text-subtle);
   }
 
-  /* =======================================================================
-     4. RECIPE FRAME
-     A recipe presents a complete screen inside the guide, so the system can
-     be judged in context rather than as a list of parts.
-     ======================================================================= */
+/* RECIPE FRAME — complete screen rendered in a device frame for in-context judgment. */
   .c-recipe {
     display: grid;
     gap: calc(var(--space-md) * var(--density, 1));
@@ -523,10 +491,7 @@
     }
   }
 
-  /* =======================================================================
-     5. AFFORDANCE SPECIMEN
-     Every interactive class, with the signifier that announces it.
-     ======================================================================= */
+/* AFFORDANCE SPECIMEN — every interactive class with its signifier. */
   .c-affordances {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));

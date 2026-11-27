@@ -19,15 +19,16 @@ A token-driven interface system for three kinds of page: a landing page that has
 
 ## Blocks documented here
 
-1 block(s). Their facts live in `../contour.components.json`;
+2 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-btn`
+- `.c-eyebrow`
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -67,19 +68,20 @@ A landing page, a documentation site and a dashboard read as the same product: t
 
 ## Blocks documented here
 
-5 block(s). Their facts live in `../contour.components.json`;
+6 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-btn`
 - `.c-cluster`
+- `.c-eyebrow`
 - `.c-feature`
 - `.c-icon-badge`
 - `.c-section-head`
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -119,12 +121,13 @@ For values with a real midpoint — anomalies, residuals, change. Two hues meet 
 
 ## Blocks documented here
 
-8 block(s). Their facts live in `../contour.components.json`;
+9 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-badge`
 - `.c-btn`
+- `.c-eyebrow`
 - `.c-icon-badge`
 - `.c-legend`
 - `.c-row`
@@ -134,7 +137,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -167,17 +170,18 @@ Body copy is capped at 68 characters (--measure-prose) and inherits the page's 1
 
 ## Blocks documented here
 
-3 block(s). Their facts live in `../contour.components.json`;
+4 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-btn`
+- `.c-eyebrow`
 - `.c-icon-badge`
 - `.c-section-head`
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -209,7 +213,7 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-9 block(s). Their facts live in `../contour.components.json`;
+10 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -218,6 +222,7 @@ starts disagreeing with itself.
 - `.c-card`
 - `.c-divider`
 - `.c-elevation`
+- `.c-eyebrow`
 - `.c-icon-badge`
 - `.c-kbd`
 - `.c-section-head`
@@ -225,7 +230,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -265,7 +270,7 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-15 block(s). Their facts live in `../contour.components.json`;
+16 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -275,6 +280,7 @@ starts disagreeing with itself.
 - `.c-card`
 - `.c-cluster`
 - `.c-dot`
+- `.c-eyebrow`
 - `.c-icon-badge`
 - `.c-kbd`
 - `.c-pill`
@@ -287,7 +293,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -320,13 +326,14 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-9 block(s). Their facts live in `../contour.components.json`;
+10 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-btn`
 - `.c-btn-group`
 - `.c-cluster`
+- `.c-eyebrow`
 - `.c-fab`
 - `.c-icon-badge`
 - `.c-kbd`
@@ -336,7 +343,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -384,7 +391,7 @@ The same controls as elements. Attributes are the canonical wire format; the ful
 
 ## Blocks documented here
 
-38 block(s). Their facts live in `../contour.components.json`;
+39 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -397,6 +404,7 @@ starts disagreeing with itself.
 - `.c-date-picker`
 - `.c-date-range`
 - `.c-density-toggle`
+- `.c-eyebrow`
 - `.c-field`
 - `.c-field-group`
 - `.c-fieldset`
@@ -429,7 +437,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -456,7 +464,7 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-16 block(s). Their facts live in `../contour.components.json`;
+17 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -468,6 +476,7 @@ starts disagreeing with itself.
 - `.c-chip`
 - `.c-cluster`
 - `.c-dot`
+- `.c-eyebrow`
 - `.c-flag`
 - `.c-icon-badge`
 - `.c-kbd`
@@ -479,7 +488,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -531,7 +540,7 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-13 block(s). Their facts live in `../contour.components.json`;
+14 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -540,6 +549,7 @@ starts disagreeing with itself.
 - `.c-calendar`
 - `.c-card`
 - `.c-carousel`
+- `.c-eyebrow`
 - `.c-feature`
 - `.c-icon-badge`
 - `.c-kbd`
@@ -551,7 +561,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -608,7 +618,7 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-25 block(s). Their facts live in `../contour.components.json`;
+26 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -621,6 +631,7 @@ starts disagreeing with itself.
 - `.c-cluster`
 - `.c-disclosure`
 - `.c-expandable`
+- `.c-eyebrow`
 - `.c-footer`
 - `.c-header`
 - `.c-icon-badge`
@@ -640,7 +651,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -711,7 +722,7 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-20 block(s). Their facts live in `../contour.components.json`;
+21 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -722,6 +733,7 @@ starts disagreeing with itself.
 - `.c-dot`
 - `.c-empty`
 - `.c-error-boundary`
+- `.c-eyebrow`
 - `.c-icon-badge`
 - `.c-kbd`
 - `.c-loading`
@@ -738,7 +750,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -801,7 +813,7 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-25 block(s). Their facts live in `../contour.components.json`;
+26 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -816,6 +828,7 @@ starts disagreeing with itself.
 - `.c-dialog`
 - `.c-drawer`
 - `.c-dropdown`
+- `.c-eyebrow`
 - `.c-field`
 - `.c-hover-card`
 - `.c-icon-badge`
@@ -833,7 +846,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -909,7 +922,7 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-37 block(s). Their facts live in `../contour.components.json`;
+38 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -930,6 +943,7 @@ starts disagreeing with itself.
 - `.c-data-table`
 - `.c-delta`
 - `.c-donut`
+- `.c-eyebrow`
 - `.c-gauge`
 - `.c-heatmap`
 - `.c-icon-badge`
@@ -953,7 +967,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -992,7 +1006,7 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-32 block(s). Their facts live in `../contour.components.json`;
+33 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -1004,6 +1018,7 @@ starts disagreeing with itself.
 - `.c-coordinate`
 - `.c-datamark`
 - `.c-drag-handle`
+- `.c-eyebrow`
 - `.c-flow-map`
 - `.c-hexbin`
 - `.c-icon-badge`
@@ -1031,7 +1046,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1123,7 +1138,7 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-17 block(s). Their facts live in `../contour.components.json`;
+18 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -1135,6 +1150,7 @@ starts disagreeing with itself.
 - `.c-code-tabs`
 - `.c-diff`
 - `.c-do-dont`
+- `.c-eyebrow`
 - `.c-file-tree`
 - `.c-icon-badge`
 - `.c-install`
@@ -1147,7 +1163,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1203,13 +1219,14 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-15 block(s). Their facts live in `../contour.components.json`;
+16 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-btn`
 - `.c-compare`
 - `.c-cta`
+- `.c-eyebrow`
 - `.c-faq`
 - `.c-icon-badge`
 - `.c-kbd`
@@ -1225,7 +1242,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1283,7 +1300,7 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-20 block(s). Their facts live in `../contour.components.json`;
+21 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -1292,6 +1309,7 @@ starts disagreeing with itself.
 - `.c-btn`
 - `.c-cluster`
 - `.c-docs-nav`
+- `.c-eyebrow`
 - `.c-field`
 - `.c-filter-bar`
 - `.c-icon-badge`
@@ -1310,7 +1328,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1403,7 +1421,7 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-30 block(s). Their facts live in `../contour.components.json`;
+31 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -1418,6 +1436,7 @@ starts disagreeing with itself.
 - `.c-draggable`
 - `.c-drop-indicator`
 - `.c-drop-zone`
+- `.c-eyebrow`
 - `.c-filter-pill`
 - `.c-icon-badge`
 - `.c-kbd`
@@ -1440,7 +1459,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1596,7 +1615,7 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-56 block(s). Their facts live in `../contour.components.json`;
+57 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -1625,6 +1644,7 @@ starts disagreeing with itself.
 - `.c-docs-nav`
 - `.c-docs-shell`
 - `.c-dot`
+- `.c-eyebrow`
 - `.c-filter-bar`
 - `.c-filter-pill`
 - `.c-icon-badge`
@@ -1659,7 +1679,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1693,7 +1713,7 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-12 block(s). Their facts live in `../contour.components.json`;
+13 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -1702,6 +1722,7 @@ starts disagreeing with itself.
 - `.c-card`
 - `.c-chip`
 - `.c-dot`
+- `.c-eyebrow`
 - `.c-field`
 - `.c-icon-badge`
 - `.c-kbd`
@@ -1712,7 +1733,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1756,13 +1777,14 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-11 block(s). Their facts live in `../contour.components.json`;
+12 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-badge`
 - `.c-btn`
 - `.c-dot`
+- `.c-eyebrow`
 - `.c-icon-badge`
 - `.c-kbd`
 - `.c-palette-editor`
@@ -1774,7 +1796,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1919,7 +1941,7 @@ Flow summary. contour-flow-map accepts a flows (alias edges) JSON array and rend
 
 ## Blocks documented here
 
-26 block(s). Their facts live in `../contour.components.json`;
+27 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -1928,6 +1950,7 @@ starts disagreeing with itself.
 - `.c-card`
 - `.c-cluster`
 - `.c-code`
+- `.c-eyebrow`
 - `.c-feature-inspector`
 - `.c-filter-pill`
 - `.c-geocoder`
@@ -1952,7 +1975,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -2001,12 +2024,13 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-9 block(s). Their facts live in `../contour.components.json`;
+10 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-btn`
 - `.c-cluster`
+- `.c-eyebrow`
 - `.c-icon-badge`
 - `.c-map-popup`
 - `.c-section-head`
@@ -2017,7 +2041,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -2046,20 +2070,21 @@ The contract a third party follows. A component is a CSS block in the right laye
 
 ## Blocks documented here
 
-6 block(s). Their facts live in `../contour.components.json`;
+7 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-badge`
 - `.c-btn`
 - `.c-code`
+- `.c-eyebrow`
 - `.c-icon-badge`
 - `.c-kbd`
 - `.c-section-head`
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -2086,11 +2111,12 @@ Per-element reference generated from contour.components.json (inputs, vars, vari
 
 ## Blocks documented here
 
-5 block(s). Their facts live in `../contour.components.json`;
+6 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
 - `.c-disclosure`
+- `.c-eyebrow`
 - `.c-icon-badge`
 - `.c-panel`
 - `.c-section-head`
@@ -2098,7 +2124,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -2117,10 +2143,11 @@ Every shipped block, grouped by the family section that documents it in context,
 
 ## Blocks documented here
 
-5 block(s). Their facts live in `../contour.components.json`;
+6 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
+- `.c-eyebrow`
 - `.c-icon-badge`
 - `.c-kbd`
 - `.c-section-head`
@@ -2129,5 +2156,5 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
 

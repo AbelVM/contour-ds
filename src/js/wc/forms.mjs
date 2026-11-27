@@ -1054,10 +1054,7 @@ class ContourSelect extends ContourBase {
         this._emitForm("contour:change");
       });
     }
-    // Multi-select submits every selected option as its own entry under the
-    // host name — the FormData form value, not select.value (first option
-    // only). The formdata re-sync in _wireFormData calls THIS, so the base
-    // generic must not collapse the selection back to one entry.
+    // Multi-select submits every selected option under the host name (not select.value); base generic must not collapse to one entry.
     _syncFormValue() {
       if (!this._internals) return;
       const sel = this.querySelector("select");
@@ -1079,9 +1076,7 @@ class ContourSelect extends ContourBase {
       }
     }
     formResetCallback() {
-      // Restore the authored default, not the first option and not the last
-      // reflected commit (R20 T-08). The attribute write re-renders the
-      // selection; the resetting flag keeps the base restore out of it.
+      // Restore authored default (not first option or last commit); resetting flag keeps base restore out.
       this._contourResetting = true;
       try {
         const def = this._selectDefault ?? null;
@@ -1200,9 +1195,7 @@ class ContourTextarea extends ContourBase {
     render() {
       const ta = this.ensure("textarea", () => { const el = document.createElement("textarea"); el.className = "c-textarea"; return el; });
       ta.className = "c-textarea";
-      // value and name reach the generated control (R20 T-01): without them
-      // the host submitted an empty entry under no name at all. Typed text
-      // survives re-renders through the base class's user-dirty tracking.
+      // value and name reach the generated control; typed text survives re-renders via base user-dirty tracking.
       if (this.hasAttribute("name")) ta.name = this.getAttribute("name");
       else ta.removeAttribute("name");
       if (this.hasAttribute("value")) ta.value = this.getAttribute("value");
@@ -1494,12 +1487,7 @@ class ContourRadioList extends ContourBase {
       });
     }
     formResetCallback() {
-      // The authored default lives in the `items` payload (`it.checked`), not
-      // in checked attributes on generated radios, so re-render from the data
-      // rather than blanking every selection like the generic base reset.
-      // Synchronous and under the resetting flag: the base class's checked
-      // restore would otherwise resurrect the user's selection over the
-      // payload (measured by the R20 form-participation arm).
+      // Authored default lives in the `items` payload (it.checked); re-render from data under the resetting flag so base checked-restore doesn't resurrect the user's selection.
       this._contourResetting = true;
       try {
         if (this.isConnected && this._contourAuthored) this.attributeChangedCallback("__rerender__", null, "");
@@ -1511,9 +1499,7 @@ class ContourRadioList extends ContourBase {
   }
 define("contour-radio-list", ContourRadioList);
 
-// Fieldset: a <fieldset> with a <legend>, for grouping related controls. The
-// platform already draws the group boundary; the component wraps it so a
-// consumer can drop <contour-fieldset legend="…"> and get the semantics.
+// Fieldset: a <fieldset> with a <legend> for grouping controls; platform draws the boundary.
 class ContourFieldset extends ContourBase {
   static get observed() { return ["legend", "disabled"]; }
   static get properties() { return { legend: { attribute: "legend" }, disabled: { attribute: "disabled", type: Boolean } }; }
@@ -1533,12 +1519,7 @@ class ContourFieldset extends ContourBase {
 }
 define("contour-fieldset", ContourFieldset);
 
-// Checkbox group: a fieldset of checkboxes with a shared name. Form
-// associated (R20 T-03): the host owns the group value — each checked box
-// submits as its own entry under the host name (the FormData form value),
-// `value` reflects the comma-joined selection, reset restores the authored
-// default, and `required` reports group validity. Emits contour:change with
-// { value, values }.
+// Checkbox group: a fieldset of checkboxes with a shared name. Form associated: host owns group value, value reflects comma-joined selection, required reports group validity, emits contour:change { value, values }.
 class ContourCheckboxGroup extends ContourBase {
   static get observed() { return ["legend", "name", "options", "value", "required", "disabled"]; }
   static get properties() { return { legend: { attribute: "legend" }, name: { attribute: "name" }, options: { attribute: "options" }, value: { attribute: "value" }, required: { attribute: "required", type: Boolean }, disabled: { attribute: "disabled", type: Boolean } }; }
@@ -1573,9 +1554,7 @@ class ContourCheckboxGroup extends ContourBase {
           input.className = "c-check__input";
           input.name = name;
           input.value = value;
-          // Every box shares the group name, so name-based focus matching
-          // would land on the FIRST box after the reflection re-render; the
-          // per-option preserve key puts focus back on the box clicked.
+          // Boxes share the group name, so name-based focus matching lands on the first; per-option preserve key restores focus to the clicked box.
           input.setAttribute("data-contour-preserve-key", value);
           if (selected.includes(value)) input.checked = true;
           const span = document.createElement("span");
@@ -1603,9 +1582,7 @@ class ContourCheckboxGroup extends ContourBase {
       }
     });
   }
-  // Each checked box is its own entry under the host name — the FormData
-  // form value, which keeps the native repeated-entry wire shape while the
-  // host owns reset and validity. The formdata re-sync calls THIS.
+  // Each checked box is its own entry under the host name (native repeated-entry shape); host owns reset/validity; formdata re-sync calls this.
   _syncFormValue() {
     if (!this._internals) return;
     const checked = Array.from(this.querySelectorAll("input[type=checkbox]:checked"));
@@ -1646,10 +1623,7 @@ class ContourCheckboxGroup extends ContourBase {
 }
 define("contour-checkbox-group", ContourCheckboxGroup);
 
-// Search field: a text input with a search icon and a clear button. The
-// platform's type=search gives the clear affordance; the component adds the
-// icon and the accessible name. Form associated (R20 T-04): the host submits
-// its value through ElementInternals, with reset and required validity.
+// Search field: type=search with a search icon and accessible name; form associated via ElementInternals with reset/required validity.
 class ContourSearchField extends ContourBase {
   static get observed() { return ["value", "placeholder", "label", "name", "required", "disabled"]; }
   static get properties() { return { value: { attribute: "value" }, placeholder: { attribute: "placeholder" }, label: { attribute: "label" }, name: { attribute: "name" }, required: { attribute: "required", type: Boolean }, disabled: { attribute: "disabled", type: Boolean } }; }

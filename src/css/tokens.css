@@ -196,14 +196,10 @@
     --z-toast: 700;
     --z-tooltip: 800;
 
-    /* ---------------------------------------------------------------------
-       13. BORDERS
-       --------------------------------------------------------------------- */
+    /* 13. BORDERS */
     --border-width: 1px;
     --border-width-thick: 2px;
-    /* Target sizes by kind (WCAG 2.5.8). A control is pressed (44 px),
-       a listbox option is selected (24 px), a chart control is 24 px,
-       and a data mark is not a target at all. */
+    /* Target sizes by kind (WCAG 2.5.8). A control is pressed (44 px), */
     --target-control: 2.75rem;
     --target-option: 1.5rem;
     --target-chart: 1.5rem;
@@ -333,9 +329,7 @@
     --color-syntax-comment: light-dark(oklch(55% 0.016 230), oklch(56% 0.016 230));
     --color-syntax-number: light-dark(var(--sol-700), var(--sol-300));
 
-    /* -- Heat scale (multi-hue, for density and continuous surfaces) --
-       NOT a sequential ramp: luminance is not monotonic across the
-       six steps. Use --chart-seq-* for any ordered band. */
+    /* Heat scale (multi-hue, for density and continuous surfaces) */
     --color-heat-1: light-dark(var(--lumen-500), var(--lumen-600));
     --color-heat-2: light-dark(var(--lumen-400), var(--lumen-500));
     --color-heat-3: light-dark(var(--tidal-400), var(--tidal-500));
@@ -379,31 +373,14 @@
     --chart-div-mid: light-dark(oklch(92% 0.01 230), var(--basalt-800));
     --chart-div-pos: light-dark(var(--tidal-600), var(--tidal-400));
 
-    /* The chart's tick count, and the reason the grid can align at all.
-       Gridlines are one repeating band, so a band is exactly
-       `100% / (ticks - 1)` wide and every line falls on a tick by
-       construction — see `.c-chart__plot`. An author sets this to the number
-       of labels their axis actually renders; `Contour.chart.ticks()` returns
-       that many values. Five is the CSS convention, not a ceiling. */
+    /* The chart's tick count, and the reason the grid can align at all. */
     --chart-ticks: 5;
 
-    /* Where a tooltip sits inside its plot. Declared here rather than invented
-       at the point of use: a `var()` reference to a token that exists nowhere is
-       the exact discrepancy `node tools/check-tokens.mjs` fails the build on, and
-       a consumer overriding an undeclared knob gets nothing. Both default to the
-       plot's own origin, so a tooltip with no anchors is still positioned. */
+    /* Where a tooltip sits inside its plot. Declared here rather than invented */
     --chart-tip-block-start: 0;
     --chart-tip-inline-start: 0;
 
-    /* The attribution band (C-15). A map's credit line is the one piece of
-       chrome a consumer does not own: the vendor's terms say it must be visible
-       over the map, and let us choose its colour and size but not its presence.
-       So the geometry lives here rather than in the rule, because a dashboard
-       that wants the bottom-right corner has to move the band, and moving a
-       token is a reviewable act while overriding a rule is not.
-       The logo box is the size the vendor ships — 65px by 20px, published in
-       their own CSS — and it is a MINIMUM: the band reserves room for the mark
-       and never resizes it. */
+    /* The attribution band (C-15). A map's credit line is the one piece of */
     --map-attribution-inset-block: 0.1875rem;
     --map-attribution-inset-inline: 0.1875rem;
     --map-attribution-logo-inline: 4.0625rem; /* 65px, the shipped mark */
@@ -412,12 +389,7 @@
     --map-attribution-gap: var(--space-2xs);
     --map-attribution-surface: var(--color-surface-1);
 
-    /* Dash patterns, one per series. Eight hues cannot all be separated by
-       lightness (series 2/4/8 collide in light mode, 1/4 in dark), so a chart
-       never leans on hue alone: the line also carries a pattern, and the legend
-       previews that pattern. Readability in greyscale, in print, and for a
-       reader who cannot separate the hues comes from the dash pattern, not
-       from lightness. */
+    /* Dash patterns, one per series. Eight hues cannot all be separated by */
     --chart-dash-1: none;
     --chart-dash-2: 7 4;
     --chart-dash-3: 2 4;
@@ -427,9 +399,7 @@
     --chart-dash-7: 3 3 9 3;
     --chart-dash-8: 1 3;
 
-    /* Fill patterns for polygon marks. A dash pattern is a stroke property
-       and cannot go on a filled polygon, so a separate vocabulary carries
-       the non-colour channel for choropleths, catchments and hex cells. */
+    /* Fill patterns for polygon marks. A dash pattern is a stroke property */
     --fill-hatch-1: repeating-linear-gradient(45deg, transparent 0 3px, var(--color-text-subtle) 3px 4px);
     --fill-hatch-2: repeating-linear-gradient(45deg, transparent 0 6px, var(--color-text-subtle) 6px 7px);
     --fill-hatch-3: repeating-linear-gradient(0deg, transparent 0 3px, var(--color-text-subtle) 3px 4px);
@@ -441,10 +411,7 @@
     /* Chart chrome and states. */
     --chart-grid: light-dark(oklch(91% 0.006 230), oklch(24% 0.016 230));
     --chart-axis: light-dark(oklch(78% 0.01 230), oklch(40% 0.018 230));
-    /* Axis labels are text, not furniture: --type-micro is below the large-text
-       exemption, so this must clear the same 4.5:1 body copy does. Measured, the
-       dark value sat at 4.23:1 on --color-surface-3 (basalt-800) — the one surface
-       in the set it failed — which is why the floor is 70% and not 66%. */
+    /* Axis labels are text, not furniture: --type-micro is below the large-text */
     --chart-label: light-dark(oklch(48% 0.018 230), oklch(70% 0.016 230));
     --chart-missing: light-dark(oklch(50% 0.02 230), oklch(65% 0.02 230));
     --chart-hover: light-dark(oklch(96% 0.006 230), oklch(27% 0.018 230));
@@ -492,40 +459,15 @@
        it so the height is a token a product can re-point, not an inline 400px. */
     --data-grid-max-height: 400px;
 
-    /* Virtualized row heights, derived from density so a compact page packs
-       more rows. The JS reads the computed value rather than hard-coding 36/32/28.
-       These sit on :root, not only in .c-theme-scope below: a virtualized table
-       on a plain page resolves them through the document root, and while they
-       lived only in the theme scope `getComputedStyle(document.documentElement)
-       .getPropertyValue("--data-grid-row-height")` returned "" — so the JS fell
-       back to its hard-coded guess and the scope's density derivation was
-       unreachable outside a theme scope (DW-5). */
+    /* Virtualized row heights, derived from density so a compact page packs */
     --data-grid-row-height: calc(32px * var(--density, 1));
     --combobox-row-height: calc(32px * var(--density, 1));
     --virtual-list-item-height: calc(28px * var(--density, 1));
   }
 
-  /* =======================================================================
-     15. OVERRIDE CONTRACT
-     These two values are the global retheming surface. A consumer only ever
-     needs to set them on :root to retint and reshape the whole system.
-     (Declared earlier in the token layer; repeated here for documentation.)
-     ======================================================================= */
+  /* 15. OVERRIDE CONTRACT */
 
-  /* =======================================================================
-     16. THEME SCOPE
-     -------------------------------------------------------------------------
-     A custom property that contains var() is resolved against the element it
-     is declared on, then inherits that finished value. So a descendant that
-     merely changes --brand-hue would have no effect: --brand-600 was already
-     substituted on :root.
-
-     A theme scope solves this by re-deriving the whole brand layer from
-     local knobs. Declared on any element, it re-tints that subtree without
-     touching the document root.
-
-         <div class="c-theme-scope" style="--brand-hue: 250">
-     ======================================================================= */
+  /* 16. THEME SCOPE */
   .c-theme-scope {
     --brand-200: oklch(92% 0.05 var(--brand-hue));
     --brand-300: oklch(85% 0.09 var(--brand-hue));
@@ -565,21 +507,7 @@
     --color-link: light-dark(var(--brand-700), var(--brand-300));
     --color-link-hover: light-dark(var(--brand-800), var(--brand-200));
   }
-  /* =======================================================================
-     17. THEME SET — the extension point, not a set of themes
-     light-dark() is a two-valued switch, so a third theme is expressed by
-     re-pointing the semantic tokens on a subtree. `[data-theme]` is that
-     mechanism, and it is declared nowhere in src/: a named set is a product
-     decision, not a system one. The two system themes (light, dark) are the
-     whole shipped set.
-
-     A product declares its own — airship/libreship does, in
-     packages/styles/src/tokens/index.css — and the guide carries a worked
-     example in assets/css/docs.css, because the guide is a consumer too.
-     What stays here is the contract: a set re-points the semantic tokens it
-     changes and sets `color-scheme` in the same block, or form controls,
-     scrollbars and the <select> picker keep the previous scheme.
-     ======================================================================= */
+  /* 17. THEME SET — the extension point, not a set of themes */
 
 
 
@@ -600,23 +528,7 @@
     initial-value: 1;
   }
 
-  /* -- Chart ramps, registered (R25-01) -----------------------------------
-     An UNREGISTERED custom property stores text: the computed value of
-     `--chart-1` was the literal string `light-dark(oklch(…), oklch(…))`,
-     which CSS resolves at var() substitution but canvas silently ignores —
-     the KPI sparkline assigned that text to ctx.strokeStyle and drew black
-     in both themes. Registering the ramp families as <color> makes the
-     COMPUTED value a resolved colour, so getPropertyValue() is usable from
-     JS/canvas consumers directly.
-
-     initial-value must be a computationally independent literal: neither
-     light-dark() nor var() is valid there, so each registration carries the
-     LIGHT-branch colour (the diverging pair's light branch is a palette
-     literal, spelled out here). The :root light-dark() declarations above
-     remain the theme switch — registration changes how the value is
-     computed, not which branch is used. The @supports fallback sheet
-     (light-dark-fallback.css) redeclares plain literals per scheme, which
-     are valid registered values on engines that lack light-dark(). */
+  /* Chart ramps, registered (R25-01) */
   @property --chart-1 { syntax: "<color>"; inherits: true; initial-value: oklch(55% 0.12 182); }
   @property --chart-2 { syntax: "<color>"; inherits: true; initial-value: oklch(52% 0.14 243); }
   @property --chart-3 { syntax: "<color>"; inherits: true; initial-value: oklch(50% 0.19 300); }

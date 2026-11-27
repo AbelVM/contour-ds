@@ -132,7 +132,7 @@ class ContourBtnGroup extends ContourBase {
 // Slotted input gets host's label when unnamed.
       const inp = this.querySelector("input");
       if (inp && label && !inp.hasAttribute("aria-label") && !(inp.labels && inp.labels.length)) inp.setAttribute("aria-label", label);
-// R24-66: sync observed `value` onto slotted input.
+// sync observed `value` onto slotted input.
       const value = this.getAttribute("value");
       if (value !== null && inp && inp.value !== value) inp.value = value;
       const ticksAttr = this.getAttribute("ticks");
@@ -170,7 +170,7 @@ class ContourSkipLink extends ContourBase {
   static get observed() { return ["href", "label"]; }
   static get properties() { return { href: { attribute: "href" }, label: { attribute: "label" } }; }
   render() {
-    // R24-84: drop authored text nodes so the authored label isn't rendered a
+    // drop authored text nodes so the authored label isn't rendered a
     // second time beside the generated <a> (which carries the `label` attribute).
     Array.from(this.childNodes).forEach((n) => { if (n.nodeType === Node.TEXT_NODE) n.remove(); });
     const a = this.ensure("a", () => { const el = document.createElement("a"); el.className = "c-skip-link"; return el; });
@@ -186,7 +186,7 @@ class ContourIcon extends ContourBase {
   static get properties() { return { name: { attribute: "name" }, size: { attribute: "size" }, label: { attribute: "label" } }; }
   render() {
     const name = this.getAttribute("name") || "";
-// R24-22: accept `name="check"` or `name="i-check"` (prevents "#i-i-check").
+// accept `name="check"` or `name="i-check"` (prevents "#i-i-check").
     const iconName = name.startsWith("i-") ? name.slice(2) : name;
     const size = this.getAttribute("size");
     const label = this.getAttribute("label");

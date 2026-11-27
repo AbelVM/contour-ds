@@ -31,32 +31,17 @@
    ========================================================================= */
 
 // `contourId` is the shared counter: a generated node that needs an id (a
-// listbox's options, an aria-controls target) takes it from here rather than
-// calling Math.random(), which can hand two instances the same id and then point
-// one control at another's list.
 import { contourId, supportsUntilFound, onDispose, navKey, isRtl } from './core.mjs';
 
 // A host is wired once per behaviour. Re-entering is normal — the base class
-// calls enhance() after every render — so the guard lives in a WeakMap keyed on
-// the node, where a re-render cannot drop it.
 const WIRED_HOSTS = new WeakMap();
 // R28-09 (CD-06): the listeners a behaviour attaches for a host. wcReset (the
-// shadow layer's reconnect signal) used to drop only the claim set, so wire*
-// re-claimed and attached a SECOND closure while the first survived on the host
-// and shadow root — contour:change per click grew 1→2→3 across reconnects. The
-// registry lets wcReset remove the old listeners before the re-wire adds one
-// fresh set. The light layer never calls wcReset (its claims persist across a
-// reconnect), so its single set is tracked but never removed.
 const WIRED_LISTENERS = new WeakMap();
 const wcTrack = (host, target, type, fn, options) => {
   let arr = WIRED_LISTENERS.get(host);
   if (!arr) { arr = []; WIRED_LISTENERS.set(host, arr); }
   arr.push({ target, type, fn, options });
   // Mark the listener as behaviour-managed so the light base class's host
-  // listener cleanup (core.mjs _contourHostListeners) leaves it alone: a
-  // behaviour's claim persists across a light reconnect (wcClaim is not reset),
-  // so its listener must survive the detach too. The shadow layer removes these
-  // via wcReset on reconnect instead.
   try { fn._contourBehaviour = true; } catch (e) { /* frozen fn */ }
   target.addEventListener(type, fn, options);
 };
@@ -91,18 +76,12 @@ const wcAll = (host, sel) => {
 };
 const wcOne = (host, sel) => wcAll(host, sel)[0] || null;
 // A custom element carries its own block class, and `querySelectorAll` never
-// returns the node it was called on, so a group element that IS the host has to
-// be added explicitly or the light wrappers find no group at all.
 const wcSelfOrAll = (host, sel) => {
   const found = typeof host.matches === "function" && host.matches(sel) ? [host] : [];
   for (const el of wcAll(host, sel)) if (!found.includes(el)) found.push(el);
   return found;
 };
 // The flat tree is not the node tree. A group element inside a shadow root and
-// the nodes slotted into it are in different trees, so `group.contains(node)` is
-// false for exactly the authored content the group exists to hold. A group's
-// nodes are therefore its own subtree plus, when the group is template-owned,
-// the host's light DOM — which is what a reader actually slotted into it.
 const wcShadowOf = (node) => {
   const root = node && node.getRootNode ? node.getRootNode() : null;
   return root && root.host ? root : null;
@@ -115,15 +94,6 @@ const wcGroup = (host, group, sel) => {
   return found;
 };
 // Both scopes are listened to because retargeting is the asymmetry that decides
-// where a node is visible from: a listener on the host sees the author's slotted
-// nodes with their real target, but an event that started inside a shadow tree
-// arrives there retargeted to the host, so `closest` finds nothing. The root
-// listener sees those inner nodes unretargeted.
-//
-// A composed event is therefore heard twice on its way out, so each handler runs
-// once per event — but keyed on the handler too. A set of events alone would let
-// one component swallow the click of a component nested inside it, and each host
-// owns its own interaction.
 const HEARD = new WeakMap();
 const wcListen = (host, type, handler) => {
   const scoped = (e) => {
@@ -142,11 +112,6 @@ const wcOwned = (host, node) =>
 const wcClosest = (host, target, sel) =>
   (typeof target?.closest === "function" && wcOwned(host, target)) ? target.closest(sel) : null;
 // Dispatched on the HOST, so a listener outside this layer hears it whatever the flag
-// says — which is why an event reaching the document proves nothing about `composed`.
-// The flag is for a boundary this layer does not own: A/B on a wrapper mounted inside a
-// foreign component's shadow root, the option pressed in both runs, and the document
-// heard the event in one of them — `composed: false` arrived 0 times, `composed: true`
-// once. Consumers that wrap contour inside their own shadow tree are who it serves.
 const wcEmit = (host, name, detail) => {
   host.dispatchEvent(new CustomEvent(name, { detail, bubbles: true, composed: true }));
 };
@@ -163,8 +128,6 @@ export function wireTabs(host) {
     const isCode = list.classList.contains("c-code-tabs__list");
     const panelSel = isCode ? ".c-code-tabs__panel" : ".c-tabs__panel";
     // `list.contains(tab)` is the test that fails on a shadow wrapper: the list
-    // is in the root and the tabs the author wrote are slotted light DOM, so the
-    // node tree says they are unrelated even though the flat tree does not.
     const tabsOf = () => wcGroup(host, list, "[role='tab']");
     const activate = (tab, focus) => {
       const tabs = tabsOf();
@@ -190,27 +153,12 @@ export function wireTabs(host) {
       }
       if (focus) try { tab.focus(); } catch (e) { /* detached mid-key */ }
       // Emit activation so consumers can observe tab changes (B3-10). The label
-      // is the tab's own text (what the reader sees), not the panel id it
-      // controls — a consumer matching a tab by name should not have to know the
-      // aria-controls target (R24-75 NAV-22).
       const name = tab.textContent.trim() || tab.getAttribute("aria-controls") || "";
       host.dispatchEvent(new CustomEvent("contour:tab-change", { bubbles: true, composed: true, detail: { index: tabs.indexOf(tab), label: name } }));
     };
     // Same-document View Transitions (BY-24). A tab swap runs inside
-    // document.startViewTransition, so the browser cross-fades the whole
-    // document between the old and new panel. This is a document cross-fade,
-    // not a named-element morph: the component does not set
-    // --view-transition-name, and a consumer who names elements gets the
-    // browser's own morph on top of this. The initial mount activation below
-    // stays direct — a transition on load is a page fade nobody asked for —
-    // and the plain swap is the entire fallback, because the CSS harness
-    // (components.css) is enhancement-only too.
     const runActivation = (tab, focus) => {
       // Keyboard activation must update aria-selected synchronously so assistive
-      // tech and keyboard users see the new state immediately; view transitions
-      // are a visual enhancement and must not defer the state change (a deferred
-      // activation leaves the previous tab marked selected until the transition
-      // callback runs, which breaks keyboard roving and any synchronous test).
       const can = !focus && typeof document.startViewTransition === "function"
         && !(typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches);
       if (can) {
@@ -255,10 +203,6 @@ export function wireTabs(host) {
       if (next) runActivation(next, true);
     });
     // Respect an author-marked selected tab; fall back to the first. With
-    // `persist="storage"` (BY-49) the last user choice wins over both, so a
-    // reload lands on the tab the reader left. The key is the host id (a
-    // stable identity the author provides); without one persistence is a
-    // no-op rather than a collision across every unnamed tabs instance.
     const tabs = tabsOf();
     const persist = host.getAttribute("persist");
     let restored = null;
@@ -304,20 +248,8 @@ export function wireTabs(host) {
 export function wireSegmented(host) {
   const groups = wcSelfOrAll(host, ".c-segmented");
   // The block's contract is the option class, a group role and an explicit
-  // pressed state — that is what the sheet styles (`.c-segmented__option
-  // [aria-pressed="true"]`) and what the guide's raw specimens write by hand. A
-  // wrapper that only classes the host leaves the author's buttons unstyled:
-  // measured in §23, three buttons with no class and no `aria-pressed` at all.
-  // Normalised here, on every pass, so both layers and slotted markup agree.
   const normalize = () => {
     // Who owns the pressed state. The author's `value` wins when it CHANGES — an
-    // attribute the author writes again is a new instruction — and the reader's own
-    // click wins in between, because the pressed attribute on the option is that
-    // choice and these buttons are the author's nodes, which survive a re-render.
-    // The one remembered value is what makes both halves hold: without it a click
-    // would move the state and the next re-render would move it back to `value`;
-    // with a bare "reader has picked" flag, an author writing `value` later would
-    // be ignored forever.
     const authored = host.getAttribute("value");
     const chosen = authored !== host._segAuthorValue ? authored : null;
     if (chosen !== null) host._segAuthorValue = authored;
@@ -340,13 +272,6 @@ export function wireSegmented(host) {
     return seen;
   };
   // A classic `<script src="dist/contour-wc.js">` in `<head>` upgrades the host
-  // while the parser is still inside it, so the author's buttons do not exist yet
-  // and this pass normalises nothing — measured across three arms: head gave 0
-  // option classes, 0 pressed states and 2 tab stops, where the same bundle with
-  // `defer` and the ESM entry (deferred by spec) both gave 2, 2, 1. The listeners
-  // below are unaffected because they delegate on the host, which outlives the
-  // parse. One retry on a later task is all the missing children need; a group
-  // that is genuinely empty just re-runs an idempotent pass once.
   if (!normalize()) {
     if (!host._segRetryScheduled) {
       host._segRetryScheduled = true;
@@ -358,9 +283,6 @@ export function wireSegmented(host) {
     const seg = groups.find((g) => wcGroup(host, g, "button").includes(btn));
     if (!seg) return;
     // `value` is deliberately not written back to the host here: it sits in the
-    // shared OBSERVED list, so writing it would spend a full re-render on every
-    // click. The pressed attribute on the option is the state, and it survives a
-    // re-render because these buttons are the author's nodes, not generated ones.
     wcGroup(host, seg, "button").forEach((o) => {
       const on = o === btn;
       o.setAttribute("aria-pressed", String(on));
@@ -397,10 +319,6 @@ export function wireCombobox(host) {
   const optionList = () => wcAll(host, ".c-combobox__option");
 
   // Roles are re-applied on every pass, not claimed once. A re-render drops the
-  // generated input and list and rebuilds them, so an attribute set on the first
-  // pass is simply gone; the roles also belong to the markup, which the shared
-  // implementation is what both layers have in common. Idempotent, so re-running
-  // it cannot stack anything.
   if (!list.id) list.id = contourId("c-combobox-list");
   list.setAttribute("role", "listbox");
   input.setAttribute("role", "combobox");
@@ -415,12 +333,6 @@ export function wireCombobox(host) {
   });
 
   // Listeners are claimed once, and they are delegated on the HOST for the same
-  // reason the other behaviours are: a listener bound to the generated input died
-  // with it on the next render while the per-host claim was already spent, so a
-  // combobox that changed any attribute stopped opening and stopped answering the
-  // arrow keys. Measured: fresh -> openedOnFocus true, activeOptionCount 1; after
-  // a placeholder change -> false and 0. The host outlives every rebuild, so the
-  // nodes are looked up again per event instead of captured.
   if (!wcClaim(host, "combobox")) return;
   const liveInput = () => wcOne(host, ".c-combobox__input");
   const liveList = () => wcOne(host, ".c-combobox__list");
@@ -465,8 +377,6 @@ export function wireCombobox(host) {
     }
     cursor = -1;
     // Cleared across every option, not the visible subset: an option that was
-    // cursorred and then filtered out would otherwise keep `aria-selected="true"`
-    // into the next open, and a listbox may report only one selected option.
     optionList().forEach((o) => {
       o.classList.remove("c-combobox__option--active");
       o.setAttribute("aria-selected", "false");
@@ -510,8 +420,6 @@ export function wireCombobox(host) {
   };
 
   // `input` and `focus` do not both bubble out of a shadow root in the same way,
-  // so `focusin` is what the focus-driven open listens to, and every handler
-  // checks the event actually came from this host's field.
   const isField = (target) => wcClosest(host, target, ".c-combobox__input") !== null;
   wcListen(host, "input", (e) => {
     if (!isField(e.target)) return;
@@ -545,8 +453,6 @@ export function wireCombobox(host) {
 }
 
 // Outside-click dismissal for comboboxes. A single document listener is cheaper and
-// leak-free compared to one per instance; it closes every open list whose host
-// does not contain the click target.
 let _comboboxDocWired = false;
 function wireComboboxDocDismiss() {
   if (_comboboxDocWired) return;
@@ -575,12 +481,6 @@ const visibleStops = (host) => wcAll(host, ".c-tree__toggle, .c-tree__leaf").fil
 /** Wire tree toggle and keyboard navigation for a host. */
 export function wireTree(host) {
   // The ARIA shape and the tab stop are re-applied on every pass, before the
-  // claim. Two reasons, both measured on the shipped guide: the generated items
-  // carried `role="tree"` on the list and NO `role="treeitem"` anywhere, so the
-  // structure announced nothing to a screen reader; and every toggle and leaf was
-  // stamped `tabindex="-1"` with nothing ever set to 0, so the tree had no tab
-  // stop and a keyboard reader could not reach it at all. Roles cannot be guarded
-  // by a one-shot claim, because a re-render rebuilds the nodes that carry them.
   const nodes = () => wcAll(host, ".c-tree__node");
   const rootList = wcSelfOrAll(host, "ul.c-tree")[0];
   if (rootList && !rootList.hasAttribute("role")) rootList.setAttribute("role", "tree");
@@ -600,12 +500,6 @@ export function wireTree(host) {
     else if (node.hasAttribute("aria-expanded")) node.removeAttribute("aria-expanded");
   });
   // Exactly one tab stop. The author's own `tabindex="0"` is the choice, then the
-  // element that already holds focus, then the first item — in that order, so the
-  // invariant (one stop, never none, never N) holds without overriding intent.
-  // Only the VISIBLE items count: a collapsed branch is `hidden`, and a stop on a
-  // node the browser will not focus is a stop the reader never reaches. Measured
-  // when this was missed — ArrowDown left focus on item 0 and moved the stop onto
-  // a hidden child, so the tree reported one tab stop that nothing could hold.
   const stops = visibleStops(host);
   const authored = stops.find((el) => el.getAttribute("tabindex") === "0");
   const active = authored || stops.find((el) => el === document.activeElement) || stops[0];
@@ -694,11 +588,6 @@ export function wireTree(host) {
     dragLabel = null;
   });
   // Expanded-state persistence (BY-49), one path per component like tabs:
-  // restore runs once at connect, the write fires from the same handler that
-  // emits contour:toggle. Identity is the emitted label — the row's text
-  // trimmed and sliced to 120 chars — because the generated DOM stamps no node
-  // ids (route table tmp/persist-route-table.md). Storage requires a host id;
-  // url mode is the single `c-tree` search param, never a hash write.
   const persist = host.getAttribute("persist");
   if (persist === "storage" && host.id) {
     try {
@@ -794,10 +683,6 @@ export function wireTree(host) {
     wcAll(host, ".c-tree__toggle, .c-tree__leaf").forEach((el) => el.setAttribute("tabindex", el === keep ? "0" : "-1"));
   };
   // R24-17: virtual trees render from host._expanded (a Set of paths), so a
-  // keyboard toggle must update the model BEFORE the window re-renders —
-  // otherwise _renderWindow flattens the stale (collapsed) set and the
-  // children never paint. Re-creates the toggle for the same path and restores
-  // focus after the rebuild (the old node is discarded by innerHTML="").
   const virtualToggle = (toggle, open) => {
     const nodeEl = toggle.closest(".c-tree__node");
     const path = nodeEl && nodeEl.dataset ? nodeEl.dataset.path : null;
@@ -814,8 +699,6 @@ export function wireTree(host) {
   };
   wcListen(host, "click", (e) => {
     // Virtual trees are handled by ContourTree's own click handler in
-    // navigation.mjs, which re-renders the window. Non-virtual trees are
-    // handled here: toggle button or row label click both expand/collapse.
     if (host.hasAttribute("virtual")) return;
     let toggle = wcClosest(host, e.target, ".c-tree__toggle");
     if (!toggle) {
@@ -1067,9 +950,6 @@ export function wireCopy(host) {
     const owner = wcClosest(host, btn, ".c-code") || wcClosest(host, btn, ".c-install") || host;
     const src = owner.querySelector("code, .c-install__command");
     // A numbered block carries its gutter as elements inside the <code>, so
-    // `textContent` would copy the numbers and lose the line breaks between the
-    // line spans. Read the lines back instead: the gutter is dropped, the breaks
-    // are restored, and the clipboard gets the code the reader sees.
     const readSource = (el) => {
       const lines = el && el.querySelectorAll ? el.querySelectorAll(".c-code__line") : null;
       if (!lines || !lines.length) return el ? el.textContent || "" : "";
@@ -1079,9 +959,6 @@ export function wireCopy(host) {
     };
     const text = readSource(src) || (src ? "" : owner.textContent) || "";
     // The confirmation is the one the system script paints for the guide's own
-    // copy buttons: a label swap, `data-copied` (which the shipped CSS styles)
-    // and an icon check on the trigger, reverted after the same beat. The
-    // trigger keeps focus, so the label change is what a screen reader hears.
     const confirm = (ok) => {
       const icon = btn.querySelector("use");
       const originalHref = icon && icon.getAttribute("href");
@@ -1176,13 +1053,6 @@ export function wireRemovable(host) {
 }
 
 // Modal containment for the light dialog family (BY-46). A native <dialog> in
-// showModal() modalises the page for free — top layer, backdrop, background
-// inert — but the light contour-dialog/drawer/sheet have no platform modal, so
-// opening one must lock the document scroll and inert the background or the
-// page behind it stays reachable. Stacked: two open surfaces must not unlock
-// the page on the first close. The guide's own modalise() is the pattern; this
-// is the system's copy, since a rule that only works inside the guide does not
-// ship.
 const modalDepth = { n: 0 };
 let modalSavedOverflow = null;
 let modalSavedX = 0;
@@ -1191,10 +1061,6 @@ const modalInerted = new Set();
 const modalStack = [];
 let modalTrapWired = false;
 // R24-15: per-host inert tracking. When modal B opens on top of modal A,
-// B inerts A's host (it is a sibling of B's ancestor chain). When B closes,
-// A's host must be un-inerted. The old code only released inert when depth
-// reached 0, so A stayed inert and unreachable. Each host now tracks which
-// siblings it inerted, and releases only those on close.
 const modalInertedBy = new Map(); // host -> Set of inerted siblings
 
 function modalFocusables(host) {
@@ -1223,8 +1089,6 @@ export function modalContain(host, open) {
   if (open) {
     if (modalDepth.n === 0) {
       // The lock itself clamps the scroll (overflow:hidden on the scroller),
-      // so the position must be captured BEFORE it is applied or the restore
-      // puts a clamped 0 back (measured: open-after-scrollTo read scrollY 0).
       modalSavedX = window.scrollX;
       modalSavedY = window.scrollY;
       modalSavedOverflow = document.documentElement.style.overflow;
@@ -1237,8 +1101,6 @@ export function modalContain(host, open) {
       document.addEventListener("keydown", modalTrapHandler);
     }
     // An ancestor cannot be inert (it would inert the whole subtree); the
-    // background is therefore each ancestor's SIBLINGS, walked out to the body.
-    // Track per-host so a closing modal releases only what it inerted (R24-15).
     const inerted = new Set();
     for (let el = host; el && el !== document.body; el = el.parentElement) {
       for (const sib of el.parentElement.children) {

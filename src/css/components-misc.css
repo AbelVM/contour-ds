@@ -1008,10 +1008,7 @@
       position-try-order: most-block-size;
     }
   }
-  /* Popover hosts: the UA [popover] rule sets color:CanvasText, which ignores
-     the theme text colour, so an upgraded host reads black/white while the
-     static specimen reads the theme ink (R28-29 / CONS-01). Pin the theme text
-     colour on every popover host. */
+  /* Popover hosts: the UA [popover] rule sets color:CanvasText, which ignores */
   .c-popover, .c-hover-card, .c-context-menu, .c-map-popup {
     color: var(--color-text);
   }
@@ -1487,9 +1484,7 @@
   .c-tags-input { display: flex; flex-wrap: wrap; gap: calc(var(--space-2xs) * var(--density, 1)); align-items: center; border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: calc(var(--space-2xs) * var(--density, 1)); transition: border-color var(--dur-fast) var(--ease-standard); }
   .c-tags-input__input { border: none; outline: none; flex: 1;     min-inline-size: calc(6rem * var(--density, 1)); font-size: var(--type-sm); background: transparent; color: var(--color-text); }
   .c-tags-input__tag { display: inline-flex; align-items: center; gap: calc(var(--space-2xs) * var(--density, 1)); }
-  /* A pointer target: WCAG 2.2 AA asks for 24×24. Without a size this button
-     measured 18.9×20.1 in the guide's specimen, which component-inventory
-     caught. The glyph stays small; the hit area does not. */
+  /* A pointer target: WCAG 2.2 AA asks for 24×24. Without a size this button */
   .c-tags-input__remove {
     display: inline-flex;
     align-items: center;
@@ -1523,9 +1518,7 @@
   /* -- Calendar ---------------------------------------------------------- */
   .c-calendar { display: block; }
   .c-calendar__grid { display: grid;     grid-template-columns: repeat(7, minmax(calc(2.75rem * var(--density, 1)), 1fr)); gap: 2px; }
-  /* The ARIA rows must not become layout boxes: the seven-column flow is drawn
-     by the grid, so a row is display:contents (the date-picker's own pattern).
-     Without this each row was one grid item and the days stacked in columns. */
+  /* The ARIA rows must not become layout boxes: the seven-column flow is drawn */
   .c-calendar__row { display: contents; }
   .c-calendar__weekday { font-size: var(--type-xs); color: var(--color-text-muted); text-align: center; }
   .c-calendar__day { aspect-ratio: 1; min-inline-size: var(--target-option); min-block-size: var(--target-option); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface-1); color: var(--color-text); cursor: pointer; font-size: var(--type-xs); }
@@ -1557,13 +1550,7 @@
   .c-tree-grid { display: block; overflow: auto; content-visibility: auto; contain-intrinsic-size: auto 300px; }
   .c-tree-grid__table { inline-size: 100%; }
 
-  /* -- Tree -------------------------------------------------------------
-     A tree is a list of nodes; the block class is the only thing a consumer
-     writes, and the element classes below are what the component renders.
-     The toggle rotates on expand, the leaf is a node with no children, and
-     the select is an optional checkbox column — all styled here so a reader
-     who copies the markup gets a working tree without the script.
-     --------------------------------------------------------------------- */
+  /* -- Tree ------------------------------------------------------------- */
   .c-tree {
     display: block;
     font-size: var(--type-sm);
@@ -1655,9 +1642,7 @@
     transform: translateY(1px);
   }
 
-  /* =======================================================================
-     DRAGGABLE — drag source with native DnD + keyboard move
-     ======================================================================= */
+  /* DRAGGABLE — drag source with native DnD + keyboard move */
   .c-draggable {
     cursor: grab;
     user-select: none;
@@ -1671,9 +1656,7 @@
     border: 1px dashed var(--color-border);
   }
 
-  /* =======================================================================
-     DROP-INDICATOR — shows where a dragged item will land
-     ======================================================================= */
+  /* DROP-INDICATOR — shows where a dragged item will land */
   .c-drop-indicator {
     position: relative;
     contain: layout;
@@ -1688,9 +1671,7 @@
     white-space: nowrap;
   }
 
-  /* =======================================================================
-     DROP-ZONE — drop target with active/reject states
-     ======================================================================= */
+  /* DROP-ZONE — drop target with active/reject states */
   .c-drop-zone {
     border: 2px dashed var(--color-border-subtle);
     border-radius: var(--radius-md);
@@ -1714,9 +1695,7 @@
     color: var(--color-text);
   }
 
-  /* =======================================================================
-     RESIZABLE — split pane with draggable handle
-     ======================================================================= */
+  /* RESIZABLE — split pane with draggable handle */
   .c-resizable {
     display: flex;
     gap: calc(0.25rem * var(--density, 1));
@@ -1741,9 +1720,7 @@
     overflow: auto;
   }
 
-  /* =======================================================================
-     SCROLL-AREA — scrollable region with optional title
-     ======================================================================= */
+  /* SCROLL-AREA — scrollable region with optional title */
   .c-scroll-area {
     overflow: auto;
     contain: layout;
@@ -1756,11 +1733,7 @@
     border-block-end: 1px solid var(--color-border-subtle);
   }
 
-  /* =======================================================================
-     GENERATED CLASS CONTRACT (R18-13)
-     Classes the components build at runtime that had no rule. Each is a real
-     element the system emits; without a rule it renders as unstyled text.
-     ======================================================================= */
+  /* GENERATED CLASS CONTRACT (R18-13) */
 
   /* message family — the error/help line under a control */
   .c-input__message,
@@ -2007,9 +1980,7 @@
   }
 
 
-  /* =======================================================================
-     GENERATED CLASS CONTRACT (R18-13, batch 2)
-     ======================================================================= */
+  /* GENERATED CLASS CONTRACT (R18-13, batch 2) */
   .c-badge--dot { inline-size: 0.5rem; block-size: 0.5rem; padding: 0; border-radius: 50%; }
   /* Carousel indicators */
   .c-carousel__dots { display: flex; gap: calc(0.3rem * var(--density, 1)); justify-content: center; }
@@ -2025,10 +1996,7 @@
   .c-carousel__dot.is-active { background: var(--color-primary); border-color: var(--color-primary); }
   /* Notification dismiss / empty / label */
   .c-notification-center__item { display: flex; align-items: center; gap: calc(0.4rem * var(--density, 1)); }
-  /* "Read" is a weight change, not an opacity change. `opacity: 0.6` on the
-     whole row dropped the label under 4.5:1 — a WCAG 1.4.3 failure the a11y
-     addon caught — and it carried the state by dimming alone. Weight keeps the
-     text at full contrast and gives the state a shape. */
+  /* "Read" is a weight change, not an opacity change. `opacity: 0.6` on the */
   .c-notification-center__item.is-read .c-notification-center__item-label { font-weight: 400; }
   .c-notification-center__item:not(.is-read) .c-notification-center__item-label { font-weight: 600; }
   .c-notification-center__item-label { flex: 1; }
@@ -2144,9 +2112,7 @@
 
   .c-range__sparkline { inline-size: 100%; block-size: 2rem; display: block; }
 
-  /* R24-21: base resize handle. The handle had no CSS rule — only the
-     --dragging modifier — so it was a 0-width, unnamed, frozen element.
-     Give it a ≥24px hit band, a grip, and a resize cursor. */
+  /* R24-21: base resize handle. The handle had no CSS rule — only the */
   .c-resize-handle {
     display: grid;
     place-items: center;
@@ -2155,9 +2121,7 @@
     cursor: col-resize;
     background: var(--color-border-subtle);
     border-radius: var(--radius-sm);
-    /* The same grip the .c-panel edge handle wears (components-shell.css), so
-       the Resizable panels specimen and the dedicated Resize handle specimen
-       read as one affordance (R28). */
+    /* The same grip the .c-panel edge handle wears (components-shell.css), so */
     color: var(--color-control-edge);
     transition: background var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
   }
@@ -2238,9 +2202,7 @@
     flex: none;
     vertical-align: -0.125em;
   }
-  /* R24-22: toggle state for icon buttons. When the sprite is missing
-     (dist-only consumer without icons.svg), the icon is blank — but the
-     [aria-pressed] state must still be visible so the toggle is not silent. */
+  /* R24-22: toggle state for icon buttons. When the sprite is missing */
   .c-btn[aria-pressed="true"] {
     background: var(--color-primary-soft);
     color: var(--color-primary);
@@ -2258,19 +2220,14 @@
   .c-analysis-stack__header { margin: 0; }
   .c-analysis-stack__title { font-size: var(--type-sm); font-weight: var(--weight-semibold); color: var(--color-text); }
 
-  /* Query builder (R18-34): a list of field/operator/value rows. The controls
-     carry `c-input` (they are real inputs, not bare natives) — which sets
-     `inline-size: 100%` — so the flex items size by flex-basis, not by that
-     declaration. */
+  /* Query builder (R18-34): a list of field/operator/value rows. The controls */
   .c-query-builder { display: flex; flex-direction: column; gap: 0.5rem; }
   .c-query-builder__list { display: flex; flex-direction: column; gap: 0.5rem; }
   .c-query-builder__row { display: flex; gap: 0.5rem; align-items: center; }
   .c-query-builder__field, .c-query-builder__op { flex: 1 1 0; min-inline-size: 0; }
   .c-query-builder__value { flex: 2 1 0; min-inline-size: 0; }
   .c-query-builder__remove { flex: 0 0 auto; }
-  /* Reordering controls (WC5-75). They sit with the remove button at the end
-     of the row and never shrink, so a narrow row scrolls its controls rather
-     than crushing them. */
+  /* Reordering controls (WC5-75). They sit with the remove button at the end */
   .c-query-builder__move { flex: 0 0 auto; }
   .c-query-builder__connector { flex: 0 0 auto; align-self: center; font-size: var(--type-sm); color: var(--color-text-muted); }
   .c-query-builder__connector__op { inline-size: auto; }

@@ -52,7 +52,7 @@
     overflow-x: hidden;
   }
 
-  /* Calm by default (C-30, R25-07): all elements still unless opted in. Components opt in via transition shorthands in components layer (outranks this). Outer-tree reset clamps foreign shadow host motion too. Opt-in: [data-motion="running"] stops reset matching. prefers-reduced-motion is !important, collapses everything. :where() keeps reset at zero specificity so opt-in rules outrank it. */
+  /* Calm by default: all elements still unless opted in via [data-motion="running"]; prefers-reduced-motion collapses everything (!important). :where() keeps reset at zero specificity. */
   *:not(:where([data-motion="running"], [data-motion="running"] *)),
   *:not(:where([data-motion="running"], [data-motion="running"] *))::before,
   *:not(:where([data-motion="running"], [data-motion="running"] *))::after {
@@ -228,7 +228,7 @@
   }
 
   /* System "eyebrow": mono micro-label, used above section titles; only all-caps treatment. */
-  .label {
+  .c-eyebrow {
     display: inline-flex;
     align-items: center;
     gap: calc(var(--space-2xs) * var(--density, 1));
@@ -240,7 +240,7 @@
     color: var(--color-primary-text);
   }
 
-  .label::before {
+  .c-eyebrow::before {
     content: "";
     inline-size: 1.25rem;
     block-size: 1px;
@@ -248,7 +248,7 @@
     opacity: 0.55;
   }
 
-  .label--plain::before {
+  .c-eyebrow--plain::before {
     display: none;
   }
 
@@ -309,7 +309,7 @@
     position: relative;
   }
 
-  /* Section bands on pseudo-element to bleed past content frame to viewport edges. Without bleed offsets, band fills section (correct for narrower column use). */
+  /* Section bands bleed to viewport edges via pseudo-element; without bleed offsets, band fills section. */
   .section--sunken,
   .section--raised {
     isolation: isolate;
@@ -355,7 +355,7 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: calc(var(--space-cluster) * var(--density, 1));
     align-items: center;
-    /* Split is page-level layout (responds to viewport). Components adapting to own box use @container. */
+    /* Split is page-level layout (viewport-responsive); components adapting to own box use @container. */
     container: split / inline-size;
   }
 
@@ -425,7 +425,7 @@
 }
 
 @media print {
-    /* Paper is light (R28-25): force light scheme so light-dark() resolves to light branch. Dark page prints near-white ink on white paper. !important outranks meta-driven dark override. */
+    /* Paper is light: force light scheme so light-dark() resolves to light branch; !important outranks meta dark override. */
     :root {
       color-scheme: light !important;
     }

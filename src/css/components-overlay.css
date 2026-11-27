@@ -1,17 +1,9 @@
-/* ============================================================================
-   CONTOUR — Components: Dialog, Tooltip
-   ----------------------------------------------------------------------------
-   Naming: .c-<block> for the block, .c-<block>__<element> for parts,
-   .c-<block>--<variant> for variants.
-   ========================================================================= */
+/* CONTOUR — Components: Dialog, Tooltip */
 
 @layer components {
-  /* =======================================================================
-     19. DIALOG
-     ======================================================================= */
+/* 19. DIALOG */
   .c-dialog {
-    /* The reset zeroes every margin, and that also removes the `margin: auto`
-       the platform uses to centre a modal dialog. Put it back. */
+/* Reset removes margin:auto used to center modal dialog; restore it. */
     margin: auto;
     max-block-size: calc(100dvh - calc(3rem * var(--density, 1)));
     inline-size: min(calc(34rem * var(--density, 1)), calc(100vw - calc(2rem * var(--density, 1))));
@@ -21,15 +13,9 @@
     background: var(--color-surface-1);
     color: var(--color-text);
     box-shadow: var(--shadow-xl);
-    /* Closed state: hidden and out of flow (FF-3). Without display:none the
-       dialog rendered as a full-width in-flow strip even when closed. */
+/* Closed dialog renders as full-width strip without display:none. */
     display: none;
-    /* Open/close transition (BY-50). Enhancement-only: native <dialog> owns
-       display via showModal()/close(), so the base declares the closed opacity
-       and a transition over opacity + display + overlay with allow-discrete;
-       the [open] rule carries opacity 1 and an @starting-style frame. An
-       engine without allow-discrete drops the whole transition and keeps
-       today's instant open. */
+/* Open/close transition: native <dialog> owns display; enhancement-only with allow-discrete fallback. */
     opacity: 0;
     transition: opacity var(--dur-base) var(--ease-standard),
       display var(--dur-base) var(--ease-standard) allow-discrete,
@@ -37,7 +23,6 @@
   }
 
   .c-dialog[open] {
-    /* Modal overlay: fixed position, centred, above the page (FF-3). */
     display: block;
     position: fixed;
     inset: 0;
@@ -108,19 +93,13 @@
     outline-offset: -2px;
   }
 
-  /* =======================================================================
-     19a. DIALOG shadow parts (::part) — R16-50
-     ======================================================================= */
-  /* Closed-state parity with the light twin: the inner dialog is display:none,
-     but the host itself stayed a full-width in-flow strip (R25-12). Hide the
-     host while closed so a closed shadow dialog occupies no layout. */
+/* 19a. DIALOG shadow parts (::part) — R16-50 */
+/* Shadow host closed: inner dialog is display:none but host stayed full-width; hide host. */
   contour-shadow-dialog:not([open]) {
     display: none;
   }
 
-  /* Expose shadow-dialog root for consumer styling via ::part().
-     Internal parts (head, body, foot, close) are already styled by the
-     adopted .c-dialog__* class rules inside the shadow root. */
+/* Expose shadow-dialog root via ::part(); internal parts styled by adopted .c-dialog__* rules. */
   contour-shadow-dialog::part(dialog) {
     padding: 0;
     border: 1px solid var(--color-border-strong);
@@ -129,8 +108,7 @@
     color: var(--color-text);
   }
 
-  /* Expose shadow-input root for consumer styling via ::part().
-     Mirrors .c-input so the shadow input is styleable at the same seam. */
+/* Expose shadow-input root via ::part(); mirrors .c-input for same styling seam. */
   contour-shadow-input::part(input) {
     box-sizing: border-box;
     inline-size: 100%;
@@ -146,9 +124,7 @@
     line-height: 1.4;
   }
 
-  /* =======================================================================
-     20. TOOLTIP (popover hint)
-     ======================================================================= */
+/* 20. TOOLTIP (popover hint) */
   .c-tooltip {
     position: fixed;
     margin: 0;
@@ -167,16 +143,13 @@
     background: transparent;
   }
 
-  /* Popover API fallback: when the API is unavailable, toggle visibility
-     via .is-open instead of relying on the UA popover stylesheet. */
+/* Popover API fallback: toggle visibility via .is-open when API unavailable. */
   @supports not (selector(:popover-open)) {
     .c-tooltip { display: none; }
     .c-tooltip.is-open { display: block; }
   }
 
-  /* Static-position fallback: when anchor positioning is unsupported, the
-     tooltip falls back to absolute positioning with inset (base rule above).
-     Anchor positioning is enhancement-only (Limited support). */
+/* Anchor positioning fallback: falls back to absolute positioning when unsupported (enhancement-only). */
   @supports (anchor-name: --x) {
     .c-tooltip {
       position-area: block-start;

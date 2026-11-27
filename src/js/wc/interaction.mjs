@@ -18,7 +18,7 @@ class ContourPressableFull extends ContourBase {
     enhance() {
       if (this._wiredPressable) return;
       this._wiredPressable = true;
-// R24-05: disabled pressable must not activate (capture phase fires first).
+// disabled pressable must not activate (capture phase fires first).
       const isDisabled = () => this.hasAttribute("disabled") || this.getAttribute("aria-disabled") === "true";
       this.addEventListener("click", (e) => {
         if (isDisabled()) { e.preventDefault(); e.stopImmediatePropagation(); }
@@ -44,7 +44,7 @@ class ContourResizeHandleFull extends ContourBase {
       this._wiredResizeHandle = true;
 // Keyboard resize: arrows nudge 5%, Home/End to min/max; dispatches contour:resize.
       this.addEventListener("keydown", (e) => {
-// R24-84: Home/End send finite delta (±Infinity serialises to null).
+// Home/End send finite delta (±Infinity serialises to null).
         const cur = Number(this.getAttribute("aria-valuenow")) || 0;
         let delta = 0;
         if (e.key === "ArrowLeft" || e.key === "ArrowDown") delta = -5;
@@ -95,7 +95,7 @@ class ContourShortcutRowFull extends ContourBase {
     static get properties() { return { desc: { attribute: "desc" }, key: { attribute: "key" } }; }
     render() {
       this.classList.add("c-shortcut-row");
-// R24-62: rows get role=listitem so list > listitem is valid.
+// rows get role=listitem so list > listitem is valid.
       if (!this.hasAttribute("role")) this.setAttribute("role", "listitem");
       const key = this.getAttribute("key");
       const desc = this.getAttribute("desc");
@@ -151,7 +151,7 @@ class ContourShortcutPanelFull extends ContourBase {
       else if (!this.hasAttribute("hidden")) this.setAttribute("hidden", "");
     }
     show() {
-// R24-65: capture opener, focus first focusable element.
+// capture opener, focus first focusable element.
       this._opener = document.activeElement;
       this.setAttribute("open", "");
       this.removeAttribute("hidden");
@@ -165,7 +165,7 @@ class ContourShortcutPanelFull extends ContourBase {
       this.setAttribute("hidden", "");
       modalContain(this, false);
       this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true }));
-      // R24-65: restore focus to the element that opened the overlay.
+      // restore focus to the element that opened the overlay.
       if (this._opener && typeof this._opener.focus === "function") this._opener.focus();
       this._opener = null;
     }
@@ -173,7 +173,7 @@ class ContourShortcutPanelFull extends ContourBase {
     enhance() {
       if (this._wiredShortcutOverlay) return;
       this._wiredShortcutOverlay = true;
-// `keybind` opts into global "?" toggle (R26-74): absent=off, bare=on, "false"=off. Escape closes while open regardless.
+// `keybind` opts into global "?" toggle: absent=off, bare=on, "false"=off. Escape closes while open regardless.
       const keyHandler = (e) => {
         if (e.key === "?" && flagOn(this, "keybind") && !e.metaKey && !e.ctrlKey && !e.altKey) {
           const tag = (e.target && e.target.tagName) || "";
@@ -212,7 +212,7 @@ class ContourRowActionFull extends ContourBase {
     enhance() {
       if (this._wiredRowAction) return;
       this._wiredRowAction = true;
-      // R24-05: disabled activation guard (same pattern as c-btn).
+      // disabled activation guard (same pattern as c-btn).
       const isDisabled = () => this.hasAttribute("disabled") || this.getAttribute("aria-disabled") === "true";
       this.addEventListener("click", (e) => {
         if (isDisabled()) { e.preventDefault(); e.stopImmediatePropagation(); }
@@ -312,7 +312,7 @@ class ContourDragHandle extends ContourBase {
       // Name the pane the handle resizes, when the author says which.
       const controls = this.getAttribute("controls");
       if (controls && !this.hasAttribute("aria-controls")) this.setAttribute("aria-controls", controls);
-// R27-04: grip glyph is the signifier; base rule gives size/cursor/ring.
+// grip glyph is the signifier; base rule gives size/cursor/ring.
       const grip = this.ensure(".c-drag-handle__grip", () => {
         const s = document.createElement("span");
         s.className = "c-drag-handle__grip";
@@ -438,12 +438,12 @@ class ContourResizable extends ContourBase {
     enhance() {
       if (this._wiredResizable) return;
       this._wiredResizable = true;
-// Pointer resize (BY-27): host-delegated listeners; first pane flex-basis = drag value. One split writer for pointer+keyboard (F-FC12).
+// Pointer resize (BY-27): host-delegated listeners; first pane flex-basis = drag value. One split writer for pointer+keyboard.
       const applySplit = (pct) => {
         const p1 = this.querySelector(".c-resizable__pane");
         if (p1) p1.style.flex = `0 0 ${pct}%`;
         this._splitValue = String(pct);
-// R24-21: sync ARIA on handle so readers announce split position.
+// sync ARIA on handle so readers announce split position.
         const handle = this.querySelector(".c-resize-handle");
         if (handle) {
           const vertical = this.classList.contains("c-resizable--vertical");
@@ -649,9 +649,7 @@ class ContourBtn extends ContourBase {
     static get properties() { return { variant: { attribute: "variant" }, size: { attribute: "size" }, color: { attribute: "color" }, label: { attribute: "label" }, disabled: { attribute: "disabled", type: Boolean } }; }
     render() {
       this.classList.add("c-btn");
-      // R24-68: do not strip authored variant classes (e.g. c-btn--ghost);
-      // only add the attribute-driven ones on top so authored modifiers survive
-      // re-render.
+          // keep authored variant classes; add attribute-driven ones on top.
       for (const attr of ["variant", "size", "color"]) {
         const val = this.getAttribute(attr);
         if (val) this.classList.add("c-btn--" + val);
@@ -681,14 +679,12 @@ class ContourBtn extends ContourBase {
     enhance() {
       if (this._wiredBtn) return;
       this._wiredBtn = true;
-      // R24-05: disabled activation guard. A disabled button must not
-      // activate on click or keydown. Capture-phase so the guard fires
-      // before any inner handler.
+          // disabled guard: no activation on click/keydown; capture-phase.
       const isDisabled = () => this.hasAttribute("disabled") || this.getAttribute("aria-disabled") === "true";
       this.addEventListener("click", (e) => {
         if (isDisabled()) { e.preventDefault(); e.stopImmediatePropagation(); }
       }, true);
-      // R24-68: optional href mode — sanitize via safeHref and navigate on
+      // optional href mode — sanitize via safeHref and navigate on
       // click/Enter (guard above keeps disabled buttons from navigating).
       this.addEventListener("click", (e) => {
         if (isDisabled()) return;

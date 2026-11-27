@@ -1,18 +1,8 @@
-/* ============================================================================
-   CONTOUR — Data & dashboard components
-   ----------------------------------------------------------------------------
-   For technical dashboards: KPI tiles, panels, filter bars, dense tables,
-   chart frames and legends. These components read data; they are tuned for
-   scanning and comparison rather than for narrative.
-   ========================================================================= */
+/* CONTOUR — Data & dashboard components: KPI tiles, panels, filter bars, dense tables, chart frames and legends; tuned for scanning and comparison. */
 
 @layer components {
 
-  /* =======================================================================
-     1. DASHBOARD GRID
-     A twelve-column grid, the standard for analytical layouts. Panels span
-     whole columns; on narrow screens everything stacks.
-     ======================================================================= */
+/* 1. DASHBOARD GRID — twelve-column grid; panels span whole columns, stack on narrow screens. */
   .c-chart-grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -59,11 +49,7 @@
     border-radius: var(--radius-lg);
     background: var(--color-surface-1);
     min-inline-size: 0;
-    /* `.c-kpi` is a size container, so its intrinsic size is 0 and inside a
-       flex row it collapses to padding: the four async-state tiles in §Actions
-       measured 42 px wide inside a 1061 px cluster, with their text escaping
-       the tile. A KPI in a cluster is a cell, not a shrink-to-fit — give it a
-       flex basis so it takes its share. */
+/* .c-kpi is a size container (intrinsic 0); give cluster children flex: 1 1 0 so they take their share instead of collapsing to padding. */
   }
   .c-cluster > .c-kpi {
     flex: 1 1 0;
@@ -243,10 +229,7 @@
     opacity: 0.55;
   }
 
-  /* =======================================================================
-     3. SPARKLINE
-     A trend without axes. Always paired with a number.
-     ======================================================================= */
+/* SPARKLINE — a trend without axes, always paired with a number. */
   .c-sparkline {
     display: block;
     inline-size: 100%;
@@ -286,20 +269,11 @@
     fill: var(--color-primary);
   }
 
-  /* =======================================================================
-     4. PANEL
-     The tile that holds a chart or a table. Header, body, and an optional
-     status — every panel reports its own state, so one broken widget never
-     blanks the screen.
-     ======================================================================= */
+/* PANEL — tile holding a chart or table; header, body, optional status, reports its own state. */
   .c-panel {
     content-visibility: auto;
     contain-intrinsic-size: auto 200px;
-    /* The grip is `position: absolute` with `inset-block: 0`, so it needs the
-       panel as its containing block. `container-type: inline-size` does not
-       provide one in Chromium — measured, the grip resolved against the
-       section instead and stretched to the section's full height, painting its
-       bar hundreds of pixels outside the panel. Say it explicitly. */
+/* The grip needs the panel as its containing block (container-type inline-size does not in Chromium); set position: relative explicitly. */
     position: relative;
     container-type: inline-size;
     display: flex;
@@ -413,10 +387,7 @@
   }
 
 
-  /* =======================================================================
-     3b. MEASURE OVERLAY
-     Distance/area measurement tool for maps.
-     ======================================================================= */
+/* 3b. MEASURE OVERLAY — distance/area measurement tool for maps. */
   .c-measure {
     position: absolute;
     inset: 0;

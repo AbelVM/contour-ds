@@ -1,15 +1,7 @@
-/* ============================================================================
-   CONTOUR — Components: Brand & Header
-   ----------------------------------------------------------------------------
-   Naming: .c-<block> for the block, .c-<block>__<element> for parts,
-   .c-<block>--<variant> for variants. Elements never rely on descendant
-   selectors so components can be safely nested.
-   ========================================================================= */
+/* CONTOUR — Components: Brand & Header — elements never rely on descendant selectors for safe nesting. */
 
 @layer components {
-  /* =======================================================================
-     1. BRAND MARK
-     ======================================================================= */
+/* 1. BRAND MARK */
   .c-mark {
     display: inline-grid;
     place-items: center;
@@ -57,17 +49,14 @@
     border-inline-start: 1px solid var(--color-border);
   }
 
-  /* On very narrow screens the version tag is the first thing to go — the
-     wordmark carries the identity, the tag does not. */
+/* On narrow screens, version tag hides first — wordmark carries identity. */
   @media (width < 30rem) {
     .c-brand__tag {
       display: none;
     }
   }
 
-  /* =======================================================================
-     2. SITE HEADER
-     ======================================================================= */
+/* 2. SITE HEADER */
   .c-header {
     position: sticky;
     inset-block-start: 0;
@@ -77,9 +66,7 @@
     border-block-end: 1px solid var(--color-border-subtle);
   }
 
-  /* Raised once the page has moved under it (BY-29): the scroll listener on
-     contour-header toggles this class past a small threshold. Shadows are
-     reserved for things that genuinely float — a scrolled header is one. */
+/* Scrolled header gets shadow (BY-29): scroll listener toggles class; shadows reserved for things that float. */
   .c-header--scrolled {
     box-shadow: var(--shadow-sm);
   }
@@ -155,11 +142,7 @@
     margin-inline-start: var(--space-2xs);
   }
 
-  /* Mobile toggle (BY-29). The component renders the button only when a nav
-     exists; under 60rem it is the only way to open the nav, and at desktop it
-     stays hidden because the nav is always visible there. Control size comes
-     from --target-control, the same token .c-btn uses, so the touch target
-     holds the 24 px WCAG floor without a bespoke number. */
+/* Mobile toggle (BY-29): renders only when nav exists; under 60rem sole way to open nav. Size from --target-control (WCAG 24px floor). */
   .c-header__toggle {
     display: none;
   }

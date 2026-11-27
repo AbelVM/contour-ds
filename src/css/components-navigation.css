@@ -1,20 +1,12 @@
-/* ============================================================================
-   CONTOUR — Components: Tabs, Disclosure, Accordion
-   ----------------------------------------------------------------------------
-   Naming: .c-<block> for the block, .c-<block>__<element> for parts,
-   .c-<block>--<variant> for variants.
-   ========================================================================= */
+/* CONTOUR — Components: Tabs, Disclosure, Accordion */
 
 @layer components {
-  /* =======================================================================
-     9. TABS
-     ======================================================================= */
+/* 9. TABS */
   .c-tabs {
     container-type: inline-size;
     display: flex;
     flex-direction: column;
     gap: calc(var(--space-lg) * var(--density, 1));
-    /* A tab strip scrolls rather than forcing its container wider. */
     min-inline-size: 0;
   }
 
@@ -43,8 +35,7 @@
   .c-tabs__tab {
     position: relative;
     scroll-snap-align: start;
-    /* A closable tab is a div (a button may not contain the close control);
-       inline-flex gives it the same one-line layout the button had. */
+/* Closable tab uses div (button can't contain close control); inline-flex matches button layout. */
     display: inline-flex;
     align-items: center;
     min-block-size: var(--target-control);
@@ -150,7 +141,7 @@
     min-inline-size: 0;
   }
 
-  /* Segmented control — a pill-shaped radio group */
+  /* Segmented control — pill-shaped radio group */
   .c-segmented {
     display: inline-flex;
     min-inline-size: 0;
@@ -161,11 +152,7 @@
     background: var(--color-surface-1);
   }
 
-  /* Direct children are the options. The class above is the authored path,
-     but the colour-vision toggle in §04 ships bare <button>s, and a bare
-     button keeps its min-content width the same way the class does — so the
-     shrink rule reaches them by element, not by class. Without it the group
-     runs to the widest word ("Achromatopsia") and out of its own section. */
+/* Shrink rule targets bare <button>/<label> (colour-vision toggle) so group doesn't overflow on wide labels. */
   .c-segmented > button,
   .c-segmented > label {
     min-width: 0;
@@ -203,9 +190,7 @@
     color: var(--color-on-primary);
   }
 
-  /* Segmented option wrapping a native radio. The input stays in the
-     accessibility tree and keeps native arrow-key navigation; the label
-     carries the visual state. */
+/* Native radio inside option keeps accessibility tree & arrow-key nav; label carries visual state. */
   .c-segmented__option:has(> input[type="radio"]) {
     cursor: pointer;
   }
@@ -238,9 +223,7 @@
     flex: none;
   }
 
-  /* =======================================================================
-     10. DISCLOSURE / ACCORDION
-     ======================================================================= */
+/* 10. DISCLOSURE / ACCORDION */
    .c-accordion {
      display: grid;
      gap: calc(var(--space-sm) * var(--density, 1));
@@ -333,9 +316,7 @@
     font-size: var(--type-sm);
     line-height: var(--leading-relaxed);
     max-inline-size: var(--measure-prose);
-    /* R22 WC4-25: allow smooth height transitions to/from auto where
-       supported. Progressive enhancement — browsers that don't support
-       interpolate-size simply snap open/closed. */
+/* interpolate-size: allow-keywords enables smooth height transitions to/from auto (progressive enhancement). */
     interpolate-size: allow-keywords;
     transition: block-size var(--dur-base) var(--ease-out-expo),
       opacity var(--dur-base) var(--ease-standard);
@@ -382,10 +363,7 @@
     outline-offset: 2px;
   }
 
-  /* The two glyphs are stacked and the active one is shown. The switch is
-     driven by the page's scheme (the meta element, via `color-scheme`), never
-     by a class the script writes — the toggle is a viewer, not a state
-     holder, so a reader who never runs JS still sees the right icon. */
+/* Stacked glyphs: active one shown via color-scheme meta, not JS class — toggle is viewer, not state holder. */
   .c-scheme-toggle__icons {
     display: inline-grid;
     place-items: center;

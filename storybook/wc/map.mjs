@@ -3,8 +3,6 @@ import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from '.
 import { compassNeedle, scaleBarTicks } from './svg.mjs';
 
 // Shared tooltip + roving + select wiring for the map components that render a
-// grid of items (hexbin cells, flow-map nodes, isochrone rings). Extracted from
-// three near-identical copies (D-13) so the behaviour cannot drift apart again.
 function wireMapItems(host, itemSelector, tooltipClass) {
   if (host._wiredMapItems) return;
   host._wiredMapItems = true;
@@ -163,10 +161,6 @@ class ContourCoordinate extends ContourBase {
         }
       } else if (format === "decimal") {
         // R24-77: honour DD precision. `precision` was only read in the DMS
-        // branch, so a decimal readout promising N decimals kept the source
-        // string's (formatValue returns the raw value for "decimal"). Parse
-        // "lat,lon" and render each component to `precision` places; with no
-        // valid precision the raw value is preserved.
         const parts = String(value).split(/[,\s]+/).map(Number);
         const prec = parseInt(this.getAttribute("precision") || "", 10);
         if (parts.length >= 2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1]) && Number.isFinite(prec) && prec >= 0) {
@@ -179,8 +173,6 @@ class ContourCoordinate extends ContourBase {
       }
       const span = this.ensure(".c-coordinate__value", () => { const el = document.createElement("span"); el.className = "c-coordinate__value"; return el; });
       // R24-77: the readout updates on every pointer move, so a live region
-      // would announce continuously. Announcements are opt-in via `live`;
-      // otherwise the value is plain text a reader reaches by navigation.
       if (this.hasAttribute("live")) {
         span.setAttribute("role", "status");
         span.setAttribute("aria-live", "polite");
@@ -225,8 +217,6 @@ class ContourLayerPanel extends ContourBase {
       this.setAttribute("role", "group");
       this.setAttribute("aria-label", "Layer panel");
       // Reset the id minter each render: ids are a function of the item set, not
-      // of render history, so a re-render re-mints the same slugs and a reorder
-      // does not accumulate suffixes (MAP-3).
       this._layerIdSeen = new Set();
       wireStates(this);
       loadRemote(this, "items");
@@ -274,12 +264,6 @@ class ContourLayerPanel extends ContourBase {
            const name = typeof it === "string" ? it : (it.name || it.label || "");
            const caption = (typeof it === "object" && it) ? (it.caption || it.subtitle || "") : "";
            // Mint a stable per-item id (MAP-3): the reorder detail and every
-           // layer event carry this, not the display name — two layers can share
-           // a name, and a name-keyed id collides the moment they do. An explicit
-           // `id` on the JSON item wins; otherwise slugify the name and, on
-           // collision, suffix a counter so the id stays unique and stable
-           // across re-renders (the slug is a function of the name, not of
-           // position, so a reorder does not change it).
            const baseId = (typeof it === "object" && it && it.id) ? String(it.id) : (name ? name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") : "");
            let layerId = baseId || "layer";
            if (this._layerIdSeen == null) this._layerIdSeen = new Set();
@@ -377,10 +361,6 @@ class ContourLayerPanel extends ContourBase {
       if (this._wiredLayerPanel) return;
       this._wiredLayerPanel = true;
       // The panel's two controls (visibility toggle, opacity range) are rebuilt
-      // on every render, so both keep the host-delegated pattern (rule 12).
-      // Every layer event carries the stable per-item id alongside the name
-      // (MAP-3): a consumer that keys on the name collides the moment two
-      // layers share one, and the id is the only stable handle.
       const idOf = (item) => (item && item.dataset && item.dataset.layerId) || "";
        this.addEventListener("change", (e) => {
          const item = e.target && e.target.closest ? e.target.closest(".c-layer-panel__item") : null;
@@ -431,10 +411,6 @@ class ContourLayerPanel extends ContourBase {
               let committed = false;
               const commit = () => {
                 // R24-09: a committed flag set BEFORE replaceWith. The blur
-                // re-entry fires *during* replaceWith while the input is still
-                // connected, so the isConnected guard alone does not stop it —
-                // the second pass reached replaceWith on a node already being
-                // moved and threw NotFoundError. The flag short-circuits it.
                 if (committed) return;
                 if (!input.isConnected) return;
                 committed = true;
@@ -483,9 +459,6 @@ class ContourLayerPanel extends ContourBase {
              (isDrag ? e.target : item).focus();
              setTimeout(() => item.classList.remove("c-layer-panel__item--dragging"), 200);
              // A stable per-layer id, not the display name: two layers can share
-            // a name, and the reorder detail then carried duplicate ids the
-            // consumer could not disambiguate (F-FC14). The index is stable for
-            // the duration of the interaction and is what the DOM order means.
             const layerIds = Array.from(this.querySelectorAll(".c-layer-panel__item")).map((el, i) => el.dataset.layerId || el.getAttribute("data-layer-id") || String(i));
              this.dispatchEvent(new CustomEvent("contour:layer-reorder", { bubbles: true, composed: true, detail: { layerIds } }));
            }
@@ -529,14 +502,10 @@ class ContourTimeSlider extends ContourBase {
       const ct = this.getAttribute("current-time");
       const timeFormat = this.getAttribute("time-format");
       // R24-77: honour `time-format` through the shared Intl formatter instead
-      // of showing the raw slider position. `current-time` (a pre-formatted
-      // label) still wins when present.
       if (ct) { time.textContent = ct; track.setAttribute("aria-valuetext", ct); }
       else if (timeFormat) { time.textContent = formatValue(String(track.value), timeFormat); track.removeAttribute("aria-valuetext"); }
       else { time.textContent = String(track.value); track.removeAttribute("aria-valuetext"); }
       // R24-77: a <datalist> gives the range real tick marks (the platform
-      // draws them under the track), replacing the missing scale. Ticks span
-      // min..max in five steps. The datalist is native and unstyled — no class.
       const ticks = this.ensure("datalist", () => document.createElement("datalist"));
       if (!ticks.id) ticks.id = contourId("time-slider-ticks");
       ticks.innerHTML = "";
@@ -584,17 +553,10 @@ class ContourTimeSlider extends ContourBase {
     }
     enhance() {
       // Playback reconciles with the is-playing attribute on EVERY render
-      // (R20 T-30): setting the attribute from outside starts the timer and
-      // removing it stops — it used to swap only the icon, contradicting the
-      // attribute-driven playback prose. The reconciler owns the play/pause
-      // events so every path (click, attribute, end-of-track) emits once.
       if (this._timeSliderReconcile) this._timeSliderReconcile();
       if (this._wiredTimeSlider) return;
       this._wiredTimeSlider = true;
       // Play advances the track one step per cadence and announces each move
-      // as contour:time-change, so a dashboard can animate a chart in lockstep.
-      // The loop stops at max, or on a second click, or when the host leaves
-      // the page (the disposer is registered once, like the loader's).
       let timer = undefined;
       const stop = () => { if (timer !== undefined) { clearInterval(timer); timer = undefined; } };
       const syncReadout = () => {
@@ -617,9 +579,6 @@ class ContourTimeSlider extends ContourBase {
         if (next > max) next = loop ? min : max;
         track.value = String(next);
         // The playhead writes back so a consumer reading `value` sees it —
-        // but not while the user is mid-gesture: the write re-renders, and a
-        // rebuilt node would break a track drag or close an open speed popup.
-        // The next tick after the gesture ends catches the attribute up.
         const speedSel = this.querySelector(".c-time-slider__speed");
         const interacting = this._timeSliderScrubbing || (speedSel && document.activeElement === speedSel);
         if (!interacting) this.setAttribute("value", String(next));
@@ -663,10 +622,6 @@ class ContourTimeSlider extends ContourBase {
         }
       });
       // Manual scrubbing is a first-class input (R20 T-30): it emits the same
-      // contour:time-change playback does and writes the playhead back. The
-      // track used to be silent under the user's hand.
-      // Track the drag so playhead writeback never rebuilds the node under
-      // the user's pointer; the commit (change) writes the value back.
       this.addEventListener("pointerdown", (e) => {
         if (e.target && e.target.closest && e.target.closest(".c-time-slider__track")) this._timeSliderScrubbing = true;
       }, { passive: true });
@@ -741,9 +696,6 @@ class ContourHexbin extends ContourBase {
       else this.style.removeProperty("inline-size");
       if (authoredCells.length) {
         // R28-33 (CONS-08): authored cells keep the styles the author painted
-        // (the value→color ramp). The old path removed them and rebuilt
-        // text/title-only cells, stripping every inline background. Preserve
-        // them; only lay out the grid and rove the tabindex.
         const cols = Math.ceil(Math.sqrt(authoredCells.length || 1));
         this.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
         authoredCells.forEach((el, i) => el.setAttribute("tabindex", i === 0 ? "0" : "-1"));
@@ -756,9 +708,6 @@ class ContourHexbin extends ContourBase {
             const cols = Math.ceil(Math.sqrt(parsed.length || 1));
             this.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
             // R28-33 (CONS-08): restore the value→color ramp. Normalise each
-            // value against the series min/max and mix primary into surface-2 —
-            // the same color-mix(in oklab, …) vocabulary the static specimen
-            // uses — so a hexbin encodes value, not a uniform surface.
             const nums = parsed.map((c) => Number(typeof c === "object" && c !== null ? c.value : c)).filter((n) => Number.isFinite(n));
             const min = nums.length ? Math.min(...nums) : 0;
             const max = nums.length ? Math.max(...nums) : 0;
@@ -852,11 +801,6 @@ class ContourFlowMap extends ContourBase {
         renderEmpty(this, "flow-map");
       }
       // UG-11 (D1): a `flows` (alias `edges`) JSON array renders a visible,
-      // captioned summary table — one row per edge, source → target with a
-      // signed magnitude when the edge carries a value. Geometry rendering
-      // stays consumer-owned (R24-46); the marks stay node chips. Read through
-      // the declared property accessors so the attribute contract lives in
-      // observed/properties above.
       const flowsRaw = (this.flows != null && this.flows !== "") ? this.flows
         : ((this.edges != null && this.edges !== "") ? this.edges
         : (this._remoteData && this._remoteData.flows != null ? JSON.stringify(this._remoteData.flows) : null));
@@ -965,8 +909,6 @@ class ContourIsochrone extends ContourBase {
            parsed.forEach((r, i) => {
              const ring = document.createElement("span");
              // A ring may be a string or an object. Concatenating the object put
-             // "[object Object]" in the class list and produced two bogus classes
-             // for a label containing a space; the modifier is one slug now.
              const raw = typeof r === "string" ? r : (r && (r.label || r.name || r.value || r.min));
              const ringLabel = raw === undefined || raw === null ? "" : String(raw);
              const slug = ringLabel.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
@@ -1080,10 +1022,6 @@ class ContourCompassFull extends ContourBase {
       if (renderStates(this, "compass")) return;
       const needle = remoteData(this, "needle") || (this._remoteData && (this._remoteData.needle || this._remoteData.value));
       // R24-78: an empty compass shows only its empty state. The four cardinal
-      // buttons used to be built unconditionally, so an empty compass rendered
-      // N/E/S/W around an "empty" node — controls that promise input but set
-      // nothing. Build the cardinals only when there is a needle or label to
-      // orient against.
       if (!needle && !label) {
         renderEmpty(this, "compass");
         return;
@@ -1137,8 +1075,6 @@ class ContourCompassFull extends ContourBase {
       if (this._wiredCompass) return;
       this._wiredCompass = true;
       // A cardinal is the compass's input: activate one to set the bearing and
-      // report it. The labels are rebuilt by render, so the handler is delegated
-      // on the host (rule 12) and resolves the degrees from the label itself.
       const DEGREES = { n: 0, e: 90, s: 180, w: 270 };
       const setBearing = (dir) => {
         const deg = DEGREES[dir];
@@ -1327,9 +1263,6 @@ class ContourMapArea extends ContourBase {
       if (this._wiredMapArea) return;
       this._wiredMapArea = true;
       // Map-engine seam (BY3-I3): Contour never imports a map library. A
-      // consumer attaches a live engine instance via attachMap(); the component
-      // stores the reference and reads viewport bounds through duck-typing so
-      // the boundary (no engine imports, no GeoJSON) holds. detachMap() clears it.
       this._map = null;
       this.attachMap = (map) => { this._map = map || null; this.dispatchEvent(new CustomEvent("contour:map-attach", { bubbles: true, composed: true })); };
       this.detachMap = () => { this._map = null; this.dispatchEvent(new CustomEvent("contour:map-detach", { bubbles: true, composed: true })); };
@@ -1366,9 +1299,6 @@ class ContourMapPanel extends ContourBase {
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
       const title = this.getAttribute("title");
       // The accessible name follows the title only while it is the one we
-      // generated. An author-supplied `aria-label` always wins, so a title
-      // change must not overwrite it — but a title change must also not leave
-      // a stale generated name behind.
       if (title) {
         const prev = this._mapPanelTitle;
         if (!this.hasAttribute("aria-label") || (prev && this.getAttribute("aria-label") === prev)) {
@@ -1414,10 +1344,6 @@ class ContourScaleBar extends ContourBase {
       if (renderStates(this, "scale-bar")) return;
       let value = remoteData(this, "value") || (this._remoteData && this._remoteData.value);
       // BY-23: derive the bar width from map resolution + latitude when the
-      // author gives a resolution (meters per pixel) instead of a raw pixel
-      // length. A scale bar is a ground distance, so its pixel length is
-      // distance / resolution; latitude is recorded for the Mercator-aware
-      // consumers that read it back.
       const resolution = parseFloat(this.getAttribute("resolution"));
       // R24-49: use mercatorResolution when latitude + zoom are provided.
       const lat = parseFloat(this.getAttribute("latitude"));
@@ -1477,11 +1403,6 @@ define("contour-scale-bar", ContourScaleBar);
 
 class ContourSplitMap extends ContourBase {
     // R24-77: split-map is a static two-pane layout primitive, not an interactive
-    // swipe comparison — that is ContourComparison (data.mjs), which owns the
-    // keyboard/aria divider. The `left`/`right` attributes were observed but
-    // never read, so they are dropped rather than left to re-render to nothing.
-    // Mount a map (or other content) inside each `.c-split-map__pane`; the panes
-    // are the layout, the consumer fills them.
     static get observed() { return []; }
     render() {
       this.classList.add("c-split-map");

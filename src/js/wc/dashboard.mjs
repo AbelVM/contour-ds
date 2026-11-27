@@ -128,7 +128,7 @@ class ContourDashKpiRow extends ContourBase {
       this.classList.add("c-dash-kpi-row");
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("title") || "KPI row");
-// Remove only generated kpis on re-render; authored ones stay (F-FC13).
+// Remove only generated kpis on re-render; authored ones stay.
       Array.from(this.querySelectorAll("contour-kpi[data-contour-generated]")).forEach((n) => n.remove());
       const items = this.getAttribute("items");
       let parsed = null;
@@ -142,7 +142,7 @@ class ContourDashKpiRow extends ContourBase {
             for (const key of passthrough) {
               const val = it[key];
               if (val !== undefined && val !== null) {
-// R24-141: JSON.stringify non-string values so thresholds survive as attributes.
+// JSON.stringify non-string values so thresholds survive as attributes.
                 k.setAttribute(key, typeof val === "string" ? val : JSON.stringify(val));
               }
             }
@@ -220,13 +220,13 @@ class ContourSavedView extends ContourBase {
       } else {
         this.classList.remove("c-saved-view--active");
       }
-// Thumb named, not aria-hidden: name already covers it (F-CSS22).
+// Thumb named, not aria-hidden: name already covers it.
       const thumb = this.ensure(".c-saved-view__thumb", () => {
         const el = document.createElement("div");
         el.className = "c-saved-view__thumb";
         return el;
       });
-// R24-145: role + aria-label on thumb every render; factory covers generated only.
+// role + aria-label on thumb every render; factory covers generated only.
       thumb.setAttribute("role", "img");
       thumb.setAttribute("aria-label", `${labelText(this, "preview", "Preview")} — ${this.getAttribute("name") || labelText(this, "unnamed", "Saved view")}`);
       if (thumb.parentNode !== this) this.appendChild(thumb);
@@ -278,7 +278,7 @@ class ContourProvenance extends ContourBase {
       this.classList.add("c-provenance");
       this.setAttribute("role", "group");
       this.setAttribute("aria-label", labelText(this, "provenance", "Data provenance"));
-// Provenance updates silently without a live region; polite one set unless authored (F-CSS23).
+// Provenance updates silently without a live region; polite one set unless authored.
       if (!this.hasAttribute("aria-live")) this.setAttribute("aria-live", "polite");
       const source = this.getAttribute("source");
       if (source) {
@@ -344,14 +344,14 @@ class ContourFeatureInspector extends ContourBase {
       this.classList.add("c-feature-inspector");
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
       if (this.getAttribute("title")) this.setAttribute("aria-label", this.getAttribute("title"));
-// R24-142: open="false" closes; presence alone is not open.
+// open="false" closes; presence alone is not open.
       const openAttr = this.getAttribute("open");
       const open = openAttr !== null && openAttr !== "false";
       if (open) this.setAttribute("open", "");
       else this.removeAttribute("open");
       const head = this.ensure(".c-feature-inspector__head", () => { const el = document.createElement("div"); el.className = "c-feature-inspector__head"; return el; });
       const title = this.ensure(".c-feature-inspector__title", () => { const el = document.createElement("span"); el.className = "c-feature-inspector__title"; return el; });
-      // R24-142: resolve the title through labels i18n like other chrome text.
+      // resolve the title through labels i18n like other chrome text.
       title.textContent = labelText(this, "title", this.getAttribute("title") || "Feature inspector");
       const body = this.ensure(".c-feature-inspector__body", () => { const el = document.createElement("div"); el.className = "c-feature-inspector__body"; return el; });
       const fields = this.querySelectorAll(".c-feature-inspector__field");
@@ -360,7 +360,7 @@ class ContourFeatureInspector extends ContourBase {
       if (data) {
         try {
           const parsed = JSON.parse(data);
-// R24-142: only plain objects become fields; arrays stay out.
+// only plain objects become fields; arrays stay out.
           if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
             for (const [k, v] of Object.entries(parsed)) {
               const field = document.createElement("div");
@@ -398,7 +398,7 @@ class ContourFeatureInspector extends ContourBase {
           }
         } catch (e) { warnBadJson(this, "attribute", e); }
       }
-// R24-142: hide strip when empty; authored buttons stay (generated nodes only).
+// hide strip when empty; authored buttons stay (generated nodes only).
       actions.style.display = actions.hasChildNodes() ? "" : "none";
     }
     enhance() {

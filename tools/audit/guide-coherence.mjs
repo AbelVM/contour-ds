@@ -100,12 +100,12 @@ for (const sec of sections) {
   subHeadsSeen += subs.length;
   for (const sub of subs) {
     const h3 = findAll(sub, (n) => n.name === "h3")[0];
-    const label = findAll(sub, (n) => classes(n).includes("label"))[0];
+    const label = findAll(sub, (n) => classes(n).includes("c-eyebrow"))[0];
     const tag = `${sec.attrs.id} sub-head "${h3 ? text(h3).trim().slice(0, 34) : "?"}"`;
     if (!h3) headProblems.push(`${tag}: no h3`);
     else if (!classes(h3).includes("c-section-head__title")) headProblems.push(`${tag}: h3 without .c-section-head__title`);
     if (!classes(sub).includes("c-section-head--sub")) headProblems.push(`${tag}: missing .c-section-head--sub (a sub-group must be distinguishable from the section head)`);
-    if (!label) headProblems.push(`${tag}: no span.label`);
+    if (!label) headProblems.push(`${tag}: no span.c-eyebrow`);
     else if (!/·\s*\d{2}[a-z]\s*$/.test(text(label).trim())) headProblems.push(`${tag}: label "${text(label).trim()}" is not "Subpart · NN<letter>"`);
     else {
       // A sub-group is numbered from its OWN parent. When the tail was reordered
@@ -132,12 +132,12 @@ for (const sec of sections) {
   if (!badge) headProblems.push(`${sec.attrs.id}: no icon badge`);
   if (!col) { headProblems.push(`${sec.attrs.id}: no text column`); continue; }
   const colKids = col.children.filter((c) => c.type === "element");
-  const stray = colKids.filter((k) => !classes(k).includes("label") && !classes(k).includes("c-section-head__title") && !classes(k).includes("c-section-head__desc"));
+  const stray = colKids.filter((k) => !classes(k).includes("c-eyebrow") && !classes(k).includes("c-section-head__title") && !classes(k).includes("c-section-head__desc"));
   if (stray.length) headProblems.push(`${sec.attrs.id}: ${stray.length} stray element(s) in the head's text column: ${stray.map((s) => `${s.name}.${classes(s).join(".")}`).join(", ")}`);
-  const label = colKids.find((k) => classes(k).includes("label"));
+  const label = colKids.find((k) => classes(k).includes("c-eyebrow"));
   const h2 = colKids.find((k) => k.name === "h2");
   const descs = colKids.filter((k) => classes(k).includes("c-section-head__desc"));
-  if (!label) headProblems.push(`${sec.attrs.id}: no span.label`);
+  if (!label) headProblems.push(`${sec.attrs.id}: no span.c-eyebrow`);
   if (!h2) headProblems.push(`${sec.attrs.id}: no h2`);
   else if (!classes(h2).includes("c-section-head__title")) headProblems.push(`${sec.attrs.id}: h2 without .c-section-head__title`);
   if (descs.length === 0) headProblems.push(`${sec.attrs.id}: no desc paragraph`);
@@ -147,8 +147,8 @@ for (const sec of sections) {
   const tablesInHead = findAll(head, (n) => classes(n).includes("c-table-wrap") || n.name === "table");
   if (tablesInHead.length) headProblems.push(`${sec.attrs.id}: ${tablesInHead.length} table(s) inside the head`);
   if (h2 && /[.]$/.test(text(h2).trim())) headProblems.push(`${sec.attrs.id}: h2 ends with a full stop ("${text(h2).trim()}")`);
-  const eyebrow = findAll(head, (n) => classes(n).some((c) => /eyebrow/.test(c)));
-  if (eyebrow.length) headProblems.push(`${sec.attrs.id}: ${eyebrow.length} eyebrow span(s) — the canonical head uses span.label`);
+  const eyebrow = findAll(head, (n) => classes(n).some((c) => /eyebrow/.test(c) && c !== "c-eyebrow"));
+  if (eyebrow.length) headProblems.push(`${sec.attrs.id}: ${eyebrow.length} eyebrow span(s) — the canonical head uses span.c-eyebrow`);
 }
 compared.heads = headsSeen;
 arm("A/population", headsSeen >= 20, `only ${headsSeen} section heads seen — the gate cannot see the guide`);
@@ -164,7 +164,7 @@ const labelNums = [];
 for (const sec of sections) {
   const head = ownHead.get(sec.attrs.id);
   if (!head) continue;
-  const label = findAll(head, (n) => classes(n).includes("label"))[0];
+  const label = findAll(head, (n) => classes(n).includes("c-eyebrow"))[0];
   if (!label) continue;
   const t = text(label).trim();
   const m = /·\s*(\d{1,2})\s*$/.exec(t);

@@ -49,15 +49,11 @@
     // stays unknown until a browser defines it.
     if (typeof customElements === "undefined" || !customElements || typeof customElements.define !== "function") return;
     if (customElements.get(name)) return;
-    // Opt-in lazy hydration (data-hydrate="lazy"): definitions defer until the
-    // section is near the viewport. Default off; REGISTERED only names elements
-    // the browser has actually been handed.
+    // Opt-in lazy hydration (data-hydrate="lazy"): definitions defer until near viewport; REGISTERED names only handed elements.
     if (typeof window !== "undefined" && typeof window.__contourDefineDefer === "function" && window.__contourDefineDefer(name, cls)) return;
     customElements.define(name, cls);
     REGISTERED.push(name);
-    // Publish on every registration (R25-06): raw-fragment imports never load
-    // shadow.mjs, so an end-of-module publish would freeze a stale array for
-    // subset consumers. Each slice is frozen and current.
+    // Publish on every registration: raw-fragment imports never load shadow.mjs, so each slice is frozen and current.
     if (typeof window !== "undefined") {
       window.ContourElements = Object.freeze(REGISTERED.slice());
     }
@@ -180,9 +176,7 @@
     "contour:view-leave": { payload: [], composed: true },
   });
 
-  // DOMParser allowlist (blocklist regexes let `javascript:` variants through).
-  // `style` is dropped outright — a UI-redress primitive; colour comes via
-  // `safeColor`.
+  // DOMParser allowlist (blocklist regexes let `javascript:` variants through); `style` dropped (UI-redress), colour via safeColor.
   const SANITIZE_DROP = new Set(["script", "iframe", "object", "embed", "style", "link", "meta", "base", "form", "input", "button"]);
   const SANITIZE_ANIMATE = new Set(["animate", "animatemotion", "animatetransform", "set", "discard"]);
   const SANITIZE_URL_ATTRS = new Set(["href", "src", "xlink:href", "from", "to", "values", "by", "attributename"]);
@@ -220,9 +214,7 @@
   /** Sanitize consumer-provided HTML using a DOM allowlist. */
   export function sanitizeHtml(input) {
     const str = String(input == null ? "" : input);
-    // Fail closed when no parser is available (SSR, constrained runtimes):
-    // never treat "no parser" as "trusted markup". Return the input as inert
-    // text so no tag is interpreted by an innerHTML assignment.
+    // Fail closed when no parser is available (SSR): return input as inert text, never treat "no parser" as trusted markup.
     if (typeof DOMParser === "undefined") {
       return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
@@ -276,13 +268,7 @@
     if (/url\s*\(/i.test(raw) || /expression\s*\(/i.test(raw)) return "";
     if (/^#[0-9a-f]{3,8}$/i.test(raw)) return raw;
     if (/^(rgb|rgba|hsl|hsla|hwb|lab|lch|oklab|oklch|color)\(/i.test(raw)) return raw;
-    // Token-driven colours are the system's own vocabulary: `var(--color-…)`,
-    // `light-dark(…)` and `color-mix(…)` are all legitimate component values
-    // and were silently dropped at three ui.mjs sites (INF-13). They are safe
-    // here because the character screen above has already rejected `;`, `{}`,
-    // quotes and backslash, so no declaration can be broken out of and no
-    // `url()` can hide inside; the balanced-paren check below rejects a
-    // truncated function, which is the only other way to smuggle one.
+    // Token-driven colours are the system's own vocabulary: `var(--color-…)`, `light-dark(…)` and `color-mix(…)` are all le...
     if (/^(var|light-dark|color-mix)\(/i.test(raw)) {
       let depth = 0;
       for (let i = 0; i < raw.length; i++) {
@@ -352,22 +338,7 @@
     const msg = (error && error.message) || String(error);
     console.warn(`[contour] ${name}: malformed ${label || "attribute"} — ${msg}`);
   }
-  // contract: an attribute that is not here cannot ask an element to re-render,
-  // and an attribute a component WRITES to itself must never be here, because
-  // that write would fire the callback that performs the render.
-  //
-  // Excluded because the render bodies below set them on the host:
-  //   role, open, aria-label, aria-valuenow, aria-valuemin, aria-valuemax, tabindex
-  //   speed — the time-slider writes its committed speed back (R20 T-30);
-  //   both readers (time-slider, animation-controls) observe it per-class.
-  //   x, y — the annotation writes its dragged position back (R20 T-11);
-  //   its only reader observes them per-class.
-  //   progress — animation-controls writes its playhead back (R20 T-10);
-  //   both readers (animation-controls, file-upload) observe it per-class.
-  //   colors — palette-editor writes the edited palette back (R20 T-15);
-  //   all readers (palette-editor, style-panel, bivariate, bivariate-legend)
-  //   observe it per-class.
-  // Adding one of those back to this list makes that component recurse.
+  // contract: an attribute that is not here cannot ask an element to re-render, and an attribute a component WRITES to it...
   /** Shared attribute vocabulary used by components that opt into defaults. */
   export const OBSERVED = [
     "accept", "action", "actions", "active", "after", "allow-duplicate", "allow-remove", "allow-rename", "allow-zoom", "alpha", "anchor", "answer", "area", "article", "attribution", "attribution-mark", "audit", "autoplay", "axis", "axis-x", "axis-y", "brownout", "brownout-level", "before", "body", "brand", "bounds", "breakpoint", "breaks", "brush", "brush-end", "brush-max", "brush-min", "brush-start", "cache-key", "canvas", "center", "clearable", "cols", "columns", "color", "command",
@@ -515,25 +486,7 @@
    *
    * All components use light DOM so that `ds.css` styles apply directly.
    */
-  // Base class: the lifecycle belongs here, the markup belongs to the subclass.
-  //
-  // A render body is written to run more than once, and it is idempotent because
-  // of this snapshot rather than because of its own guards. The first
-  // connectedCallback records the nodes and the class attribute the AUTHOR
-  // wrote; every later render drops everything, re-appends exactly those nodes,
-  // and runs again. So a body may keep the natural
-  // `if (!this.querySelector(".c-card__title"))` shape: after the reset the
-  // generated node is gone, the guard passes, and the changed attribute reaches
-  // the page. Without the reset the guard is permanent and reactivity is a lie.
-  //
-  // The snapshot holds node references, not a re-parsed string, so listeners a
-  // consumer put on authored children survive a re-render. The cost is honest:
-  // nodes a component generated are rebuilt, so state inside them (a typed
-  // value, a focus ring) is lost when a host attribute changes.
-  // SSR-safe base (R12-25): in a non-DOM runtime (Node, type-only tooling)
-  // HTMLElement is undefined. Fall back to Object so the module can be imported
-  // for metadata/type inspection without a DOM shim; components cannot be
-  // instantiated there, which is the correct boundary.
+  // Base class: the lifecycle belongs here, the markup belongs to the subclass. A render body is written to run more than...
   const _ContourBaseParent = (typeof HTMLElement !== "undefined") ? HTMLElement : Object;
   export class ContourBase extends _ContourBaseParent {
     static formAssociated = false;
@@ -543,9 +496,7 @@
         this._internals = this.attachInternals();
       }
     }
-    // Per-component observed attributes. Subclasses override `static get observed()`
-    // with only the attributes they read; the default is the full shared list so
-    // a component that does not opt in keeps working.
+    // Per-component observed attributes. Subclasses override `static get observed()` with only the attributes they read; th...
     static get observed() {
       return OBSERVED;
     }
@@ -564,27 +515,17 @@
     return list.includes("labels") ? list : [...list, "labels"];
   }
 
-    // Subclasses override to declare reflected properties:
-    //   static get properties() { return { value: { attribute: "value", type: String } }; }
-    // A property with no entry is not reflected. Types: String (default), Number, Boolean.
+    // Subclasses override to declare reflected properties: static get properties() { return { value: { attribute: "value", ...
     static get properties() {
       return {};
     }
 
-    // Update policy (R12-06): "scaffold" components may rebuild their generated
-    // DOM on attribute change (the default lifecycle). High-volume components
-    // (table, grid, tree, virtual-list, chart) should override to "keyed" and
-    // use ensure()/keyed patching, or expose an imperative update method.
-    // Documented here so consumers know which components guarantee identity
-    // stability across renders.
+    // Update policy : "scaffold" components may rebuild their generated DOM on attribute change (the default lifecycle). Hi...
     static get updateMode() {
       return "scaffold";
     }
 
-    // Brownout helpers (G-16): components read their degraded level from the
-    // `brownout` / `brownout-level` attribute and shed non-essential chrome
-    // above a threshold. Centralised here so a new component does not
-    // re-implement the attribute lookup.
+    // Brownout helpers : components read their degraded level from the `brownout` / `brownout-level` attribute and shed non...
     brownoutLevel() {
       const raw = this.getAttribute("brownout-level") || this.getAttribute("brownout") || "0";
       const n = parseInt(raw, 10);
@@ -593,10 +534,7 @@
     shed(kind, threshold) {
       return this.brownoutLevel() >= (threshold || 1);
     }
-    // Read-only and diagnostic: it exists so a page can show that `batch()` did
-    // what it claims instead of asking the reader to believe it, and so a test can
-    // assert a re-render happened without watching for a specific node. A consumer
-    // that never calls `batch()` never needs it, and nothing here reads it.
+    // Read-only and diagnostic: it exists so a page can show that `batch()` did what it claims instead of asking the reader...
     get renderCount() {
       return this._contourRenderCount || 0;
     }
@@ -614,13 +552,7 @@
       ctor._propsInstalled = true;
       const props = ctor.properties || {};
       const declared = new Set();
-      // R24-90: JSON-typed property support. When a framework sets
-      // `el.items = [{label:"Alpha"}]`, the setter must write a JSON string,
-      // not String(v) which produces "[object Object]". The getter parses
-      // JSON-looking values (arrays/objects) back to their structured form.
-      // This applies to both declared properties and the default reflection
-      // path, so a component with a JSON `items` attribute gets the right
-      // behaviour without declaring `type: JSON` explicitly.
+      // R24-90: JSON-typed property support. When a framework sets `el.items = [{label:"Alpha"}]`, the setter must write a JS...
       const serialize = (v) => (typeof v === "object" && v !== null) ? JSON.stringify(v) : String(v);
       const deserialize = (raw) => {
         if (raw === null) return null;
@@ -646,9 +578,7 @@
           set(v) {
             if (v === null || v === undefined || v === false) this.removeAttribute(attr);
             else if (type === Boolean) {
-              // R24-91: route string negatives ("false", "0", "no", "off", …)
-              // through the flagOn vocabulary so el.disabled = "false" turns
-              // the feature OFF instead of setting disabled="" (ON).
+              // R24-91: route string negatives ("false", "0", "no", "off", …) through the flagOn vocabulary so el.disabled = "false" ...
               if (!flagOnValue(v)) this.removeAttribute(attr);
               else this.setAttribute(attr, "");
             }
@@ -657,15 +587,7 @@
           configurable: true,
         });
       }
-      // Default reflection (R18-54): every observed attribute a component reads
-      // but does not declare in properties() still gets an accessor, so
-      // `el.allowDuplicate = true` writes `allow-duplicate=""` instead of being
-      // a silent no-op. The property name is the camelCase form of the
-      // attribute (kebab -> camel); a kebab attribute with no valid identifier
-      // form is skipped rather than guessed. Declared properties win.
-      //
-      // The list is `observedAttributes`, not `observed`, so the reflection
-      // surface and the platform's stay the same set — `labels` included.
+      // Default reflection : every observed attribute a component reads but does not declare in properties() still gets an ac...
       const observed = ctor.observedAttributes;
       for (const attr of observed) {
         if (declared.has(attr)) continue;
@@ -695,25 +617,14 @@
 
     connectedCallback() {
       if (this._contourAuthored) {
-        // R24-01 / R28-09: reconnected, not re-specified. Reset _wired* flags
-        // and re-run enhance() so disposables (document/window listeners,
-        // timers, observers) are re-added. The host listeners enhance() added
-        // last mount were removed by disconnectedCallback (see
-        // _contourHostListeners), so re-running enhance() here adds exactly one
-        // set again — a reconnect no longer stacks a second handler per action.
+        // R24-01 / R28-09: reconnected, not re-specified. Reset _wired* flags and re-run enhance() so disposables (document/win...
         this._wireFormData();
         for (const key of Object.keys(this)) {
           if (key.startsWith("_wired") && key !== "_wiredFormData") {
             this[key] = false;
           }
         }
-        // R24-01 residue (INF-5/6): re-render on reconnect, not just re-enhance.
-        // disconnectedCallback cleared _remoteStatus/_remoteSrc, so a readout
-        // detached mid-fetch re-fetches instead of painting "Loading…" forever;
-        // render() also reads the current attributes, so a change made while
-        // the host was detached is reconciled. attributeChangedCallback runs the
-        // full render wrapper (snapshot, rebuild, form-value restore) and ends
-        // with _runEnhance(), so the reset _wired* guards are re-armed once.
+        // R24-01 residue (INF-5/6): re-render on reconnect, not just re-enhance. disconnectedCallback cleared _remoteStatus/_re...
         this.attributeChangedCallback("__contour_reconnect__", null, "");
         return;
       }
@@ -722,10 +633,7 @@
          nodes: Array.from(this.childNodes),
          cls: this.getAttribute("class"),
        };
-       // R24-02: mark authored nodes so the refresh can find them inside
-       // generated wrappers. A component that moves authored children into a
-       // generated container (dropdown items into a menu div) would otherwise
-       // lose them on the next render's snapshot refresh.
+       // R24-02: mark authored nodes so the refresh can find them inside generated wrappers. A component that moves authored c...
        for (const n of this._contourAuthored.nodes) {
          if (n.nodeType === 1) n.setAttribute("data-contour-authored", "");
        }
@@ -750,17 +658,12 @@
       // Fires before connectedCallback during an upgrade: nothing to reset to
       // yet, and connectedCallback will render with the final attributes.
       if (!this.isConnected || !this._contourAuthored) return;
-      // Opt-in batching: when inside batch(), attribute changes are coalesced
-      // into a single render that fires when the batch ends. This lets a
-      // dashboard update value + delta + direction without three rebuilds,
-      // without changing the default synchronous contract the gate enforces.
+      // Opt-in batching: when inside batch(), attribute changes are coalesced into a single render that fires when the batch ...
       if (this._batchDepth > 0) {
         this._batchDirty = true;
         return;
       }
-      // Re-entrant change (an attribute set while a render is in flight): do
-      // not drop it, defer a single re-render to the next microtask so the
-      // in-flight render can finish first. Coalesces several such changes.
+      // Re-entrant change (an attribute set while a render is in flight): do not drop it, defer a single re-render to the nex...
       if (this._contourRendering) {
         if (!this._pendingRerender) {
           this._pendingRerender = true;
@@ -777,9 +680,7 @@
        if (name === "checked") this._checkedAttrChanged = true;
         this._contourRendering = true;
        try {
-         // Preserve form control values across a re-render: generated inputs are
-         // dropped and rebuilt, so without this a host attribute change wipes
-         // whatever the user typed.
+         // Preserve form control values across a re-render: generated inputs are dropped and rebuilt, so without this a host att...
          const savedControls = Array.from(this.querySelectorAll("input, textarea, select"));
          const savedValues = savedControls.map((el) => ({
            key: el.name || el.id || null,
@@ -787,23 +688,14 @@
            value: el.value,
            checked: el.checked,
            type: el.type,
-           // User-dirty tracking (R20 T-02): a control the user edited keeps
-           // its value until the host's `value` attribute changes. A
-           // multi-select saves its whole selection, not just select.value
-           // (which is only the first selected option).
+           // User-dirty tracking (R20 T-02): a control the user edited keeps its value until the host's `value` attribute changes....
            dirty: !!el._contourUserDirty,
            attrAtDirty: el._contourAttrAtDirty,
            selected: el.tagName === "SELECT" && el.multiple ? Array.from(el.selectedOptions).map((o) => o.value) : null,
          }));
-         // Preserve focus, scroll position and <details> open state across the
-         // rebuild, so a host attribute change does not yank focus to <body>
-         // or collapse an open disclosure.
+         // Preserve focus, scroll position and <details> open state across the rebuild, so a host attribute change does not yank...
           const hadFocus = this.contains(document.activeElement) ? document.activeElement : null;
-          // Capture a recovery key for unkeyed active elements: an id is the
-          // strongest key, then a `data-contour-preserve-key`, then a `name`,
-          // then the relative index among all focusable controls inside the host.
-          // Without these, an attribute update that rebuilds an unkeyed input
-          // drops focus to <body>.
+          // Capture a recovery key for unkeyed active elements: an id is the strongest key, then a `data-contour-preserve-key`, t...
           const _focusableSelector = "button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])";
           const _focusablesBefore = Array.from(this.querySelectorAll(_focusableSelector));
           const hadFocusIndex = hadFocus ? _focusablesBefore.indexOf(hadFocus) : -1;
@@ -812,9 +704,7 @@
           const hadFocusName = hadFocus ? (hadFocus.getAttribute("name") || null) : null;
          const savedScrolls = Array.from(this.querySelectorAll("*")).filter((el) => el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth).map((el) => ({ el, id: el.id || null, preserveKey: el.getAttribute("data-contour-preserve-key") || null, top: el.scrollTop, left: el.scrollLeft }));
          const savedDetails = Array.from(this.querySelectorAll("details")).map((d) => ({ id: d.id || null, preserveKey: d.getAttribute("data-contour-preserve-key") || null, open: d.open }));
-         // Unwrap authored content from generated wrappers before dropping them,
-         // so an attribute re-render cannot destroy authored light-DOM children
-         // that render() moved into a body/pre wrapper (B3-05).
+         // Unwrap authored content from generated wrappers before dropping them, so an attribute re-render cannot destroy author...
          for (const g of (this._contourGenerated || [])) {
            if (!g || g.parentNode !== this) continue;
            let wrapper = null;
@@ -824,22 +714,10 @@
              while (wrapper.firstChild) this.insertBefore(wrapper.firstChild, g);
            }
          }
-         // Drop generated nodes from the previous render.
-        // Drop generated nodes from the previous render — except the ones the
-        // component registered with keepNode(). A persistent node carries state
-        // its markup does not (a scroller's scrollTop, a canvas' drawn pixels, a
-        // media element's currentTime), so it must survive the rebuild; the
-        // component re-attaches it in render().
+         // Drop generated nodes from the previous render. Drop generated nodes from the previous render — except the ones the co...
         const persistent = this._contourPersistent;
         const isPersistent = (n) => !!(persistent && persistent.size && persistent.has(n));
-        // R24-02: before dropping a generated wrapper, extract any authored
-        // children it holds back to the host. A component that moves authored
-        // nodes into a generated container (dropdown items into a menu div,
-        // split panes into a layout div) would otherwise destroy them on the
-        // next render: the wrapper is dropped, and the authored nodes inside
-        // it go with it. The authored snapshot is the set of nodes the author
-        // wrote; a child of a generated wrapper that is in that set is moved
-        // back before the wrapper is removed.
+        // R24-02: before dropping a generated wrapper, extract any authored children it holds back to the host. A component tha...
         const authoredSet = new Set(this._contourAuthored.nodes || []);
         for (const g of (this._contourGenerated || [])) {
           if (isPersistent(g)) continue;
@@ -851,13 +729,7 @@
           }
           if (g.parentNode === this) this.removeChild(g);
         }
-        // Refresh the authored snapshot so content added after connect survives.
-        // Persistent nodes are generated, not authored: capturing them here
-        // would re-append them as authored content on every render.
-        // R24-02: also look inside generated wrappers for authored children
-        // (marked with data-contour-authored). A component that moves authored
-        // nodes into a generated container would otherwise lose them from the
-        // snapshot on this refresh.
+        // Refresh the authored snapshot so content added after connect survives. Persistent nodes are generated, not authored: ...
         const generated = new Set(this._contourGenerated || []);
         const authoredNow = Array.from(this.childNodes).filter((n) => !generated.has(n) && !isPersistent(n));
         // Find authored nodes inside generated wrappers.
@@ -869,11 +741,7 @@
           }
         }
         this._contourAuthored.nodes = authoredNow;
-        // Clear and restore authored nodes. Persistent nodes stay connected:
-        // they are lifted to the end of the child list and the authored nodes
-        // are restored ahead of them. Detaching a scroller — even to re-append
-        // it in the same task — makes the browser clamp its scrollTop to 0,
-        // which is exactly the state keepNode() exists to preserve.
+        // Clear and restore authored nodes. Persistent nodes stay connected: they are lifted to the end of the child list and t...
         const kept = Array.from(this.childNodes).filter(isPersistent);
         for (const node of kept) this.appendChild(node); // move to end, no detach
         while (this.firstChild && !isPersistent(this.firstChild)) this.removeChild(this.firstChild);
@@ -891,13 +759,7 @@
         this._contourGenerated = Array.from(this.childNodes).filter((n) => !before.includes(n));
         this._applyParts(this);
         this._applyDensity();
-        // Restore preserved form control values. A re-render that adds or
-        // removes a control must not wipe the rest: keyed controls (those with
-        // a `name` or `id`) are matched by key first, so a new field inserted
-        // between two existing ones leaves both neighbours' values intact.
-        // Unkeyed controls fall back to index matching up to the shorter of
-        // the two lists, so a field removed at the end does not shift values
-        // onto the wrong input.
+        // Restore preserved form control values. A re-render that adds or removes a control must not wipe the rest: keyed contr...
         const newControls = Array.from(this.querySelectorAll("input, textarea, select"));
         const keyed = savedValues.filter((sv) => sv.key || sv.preserveKey);
         const unkeyed = savedValues.filter((sv) => !sv.key && !sv.preserveKey);
@@ -913,11 +775,7 @@
              el.checked = match.checked;
            }
         }
-        // Restore unkeyed controls by type-aware index matching: group saved
-        // unkeyed controls by type, then match new unkeyed controls by type and
-        // index within that type group. This prevents misalignment when elements
-        // are inserted or removed between renders (F-R4). A textarea removed
-        // from the middle no longer shifts its value onto a following input.
+        // Restore unkeyed controls by type-aware index matching: group saved unkeyed controls by type, then match new unkeyed c...
         const savedByType = new Map();
         for (const sv of unkeyed) {
           const group = savedByType.get(sv.type) || [];
@@ -938,12 +796,7 @@
             el.checked = saved.checked;
           }
         }
-        // Restore <details> open state. A disclosure carries an `id` when it is
-        // stable across renders (a faq item, a doc section); match those by id
-        // so inserting a new disclosure above them does not collapse the ones
-        // below. Disclosures without an id fall back to index matching up to
-        // the shorter list, which is the behaviour the length guard existed
-        // to protect and still protects for the tail of either list.
+        // Restore <details> open state. A disclosure carries an `id` when it is stable across renders (a faq item, a doc sectio...
         const newDetails = Array.from(this.querySelectorAll("details"));
         const keyedDetails = savedDetails.filter((sd) => sd.id || sd.preserveKey);
         const usedIds = new Set();
@@ -965,10 +818,7 @@
           if (!sd) break;
           d.open = sd.open;
         }
-        // Restore scroll positions. A scroller that carries an `id` is matched by
-        // id so inserting another scroller above it does not hand its offset to
-        // the wrong container; the rest fall back to index matching up to the
-        // shorter list, which is what the old length guard protected.
+        // Restore scroll positions. A scroller that carries an `id` is matched by id so inserting another scroller above it doe...
         const newScrolls = Array.from(this.querySelectorAll("*")).filter((el) => el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth);
         const keyedScrolls = savedScrolls.filter((s) => s.id || s.preserveKey);
         const usedScrolls = new Set();
@@ -992,24 +842,16 @@
           el.scrollTop = s.top;
           el.scrollLeft = s.left;
         }
-        // A persistent node kept its identity but not necessarily its offset:
-        // the rebuild clears its subtree, and the browser clamps scrollTop to 0
-        // while the content is momentarily gone. Restore it from the snapshot
-        // taken before the clear, keyed by the node itself (DW-5).
+        // A persistent node kept its identity but not necessarily its offset: the rebuild clears its subtree, and the browser c...
         for (const s of savedScrolls) {
           if (!s.el || !s.el.isConnected) continue;
-          // _contourPersistent only exists once keepNode() has been called;
-          // a host with scrollable descendants but no persistent nodes must
-          // not throw here (matches the isPersistent guard above).
+          // _contourPersistent only exists once keepNode() has been called; a host with scrollable descendants but no persistent ...
           if (!persistent || !persistent.has(s.el)) continue;
           if (s.el.scrollTop === s.top && s.el.scrollLeft === s.left) continue;
           s.el.scrollTop = s.top;
           s.el.scrollLeft = s.left;
         }
-         // Restore focus if it was inside the host. Keyed elements (id) are
-         // matched first; unkeyed ones fall back to a `name` attribute, then to
-         // their relative index among focusable controls, so an attribute update
-         // that rebuilds an unkeyed input no longer drops focus to <body>.
+         // Restore focus if it was inside the host. Keyed elements (id) are matched first; unkeyed ones fall back to a `name` at...
          if (hadFocus) {
             let target = null;
             if (hadFocusKey) {
@@ -1054,19 +896,11 @@
       // Form listeners were removed by runDisposers below; clear the guard so
       // a reconnected host re-attaches them (connectedCallback re-wires).
       this._wiredFormData = false;
-      // R24-98: clear remote-load state so a reconnect re-fetches. A host
-      // detached mid-fetch has _remoteStatus="loading" and _remoteSrc set;
-      // loadRemote's guard (states.mjs:196) would return early on reconnect
-      // and the host would be stuck painting "Loading…" forever. Clearing
-      // both fields makes the reconnect re-ask.
+      // R24-98: clear remote-load state so a reconnect re-fetches. A host detached mid-fetch has _remoteStatus="loading" and ...
       this._remoteStatus = null;
       this._remoteSrc = null;
       runDisposers(this);
-      // R28-09 (CD-05): drop the host listeners enhance() added this mount.
-      // They live on the host element and would otherwise survive the detach,
-      // so the reconnect's re-enhance (which re-arms every _wired* guard) used
-      // to add a second copy — one more emission per action per reconnect.
-      // Removing them here means the reconnect adds exactly one set again.
+      // R28-09 : drop the host listeners enhance() added this mount. They live on the host element and would otherwise surviv...
       const hostListeners = this._contourHostListeners;
       if (hostListeners) {
         for (const { type, listener, options } of hostListeners) {
@@ -1086,23 +920,9 @@
     // Default no-op: subclasses with behaviour override this.
     enhance() {}
 
-    // R28-09 (CD-05): a host listener added by enhance() lives on the host
-    // element, which a disconnect does not destroy, so it survives the detach.
-    // The reconnect path resets every `_wired*` guard and re-runs enhance(),
-    // which used to add the same handler a second time — events per click grew
-    // 1→2→3 across reconnects. Record the listeners enhance() adds to the host
-    // and remove them on disconnect, so the reconnect's re-enhance adds exactly
-    // one set again. Only listeners added inside the enhance window are
-    // tracked: a consumer's own `el.addEventListener` runs outside it and is
-    // never removed. Every enhance() that wires the host guards that wiring
-    // with a `_wired*` flag (the reset loop re-arms it), so a removed listener
-    // is always re-added on reconnect — none is lost.
+    // R28-09 : a host listener added by enhance() lives on the host element, which a disconnect does not destroy, so it sur...
     addEventListener(type, listener, options) {
-      // Behaviour listeners (behaviours.mjs wcTrack) carry _contourBehaviour:
-      // their claim persists across a light reconnect, so they manage their own
-      // lifecycle and must NOT be removed here (the shadow layer clears them via
-      // wcReset). Only the component's own _wired*-guarded host listeners are
-      // tracked for removal-on-disconnect.
+      // Behaviour listeners (behaviours.mjs wcTrack) carry _contourBehaviour: their claim persists across a light reconnect, ...
       if (this._contourHostWiring && listener && !listener._contourBehaviour) {
         let list = this._contourHostListeners;
         if (!list) { list = []; this._contourHostListeners = list; }
@@ -1116,16 +936,7 @@
       finally { this._contourHostWiring = false; }
     }
 
-    // Form lifecycle (form-associated components only). The platform calls
-    // these on <form>.reset(), on disable by a fieldset/form, and on bfcache
-    // restore; before this, a reset left the generated control showing its old
-    // value and a disabled fieldset reached nothing. The implementations are
-    // generic over the host's inner control(s), so a subclass overrides only
-    // when its control is not a plain input/textarea/select.
-    //
-    // The inner-value contract mirrors what each form class's enhance() sync
-    // already writes: a boolean control submits its `checked` value (or null),
-    // a text-like control submits its raw value, and `required` sets validity.
+    // Form lifecycle (form-associated components only). The platform calls these on <form>.reset(), on disable by a fieldse...
     _syncFormValue() {
       if (!this._internals) return;
       // A boolean group (a contour-radio-list) submits the *checked* item's
@@ -1138,11 +949,7 @@
       this._syncValidity(this.hasAttribute("required") && !value);
     }
 
-    // The single validity writer (BY-32). Every form class used to repeat the
-    // required-check + setValidity pair; the copies in forms.mjs now call here,
-    // and the call ALSO mirrors the host's `data-invalid` custom state
-    // (ElementInternals.states → `:state(data-invalid)`), so validity and the
-    // state a consumer's CSS can select can never drift apart.
+    // The single validity writer . Every form class used to repeat the required-check + setValidity pair; the copies in for...
     _syncValidity(valueMissing) {
       if (!this._internals) return;
       if (valueMissing) this._internals.setValidity({ valueMissing: true }, "This field is required.");
@@ -1150,17 +957,7 @@
       this._setCustomState("data-invalid", !!valueMissing);
     }
 
-    // Custom-state mirror (BY-32). `ElementInternals.states` exposes a host's
-    // own boolean to CSS as `:state(name)` — a consumer writes
-    // `contour-switch:state(data-checked)` without the layer inventing a data-*
-    // attribute. Loader hosts are NOT formAssociated, so the states-only
-    // internals are attached lazily into `_stateInternals` — never `_internals`,
-    // which every form path uses as its "form-associated" guard (`_wireFormData`
-    // reads .form on it, which throws on a non-form host; probing lazy attach
-    // into `_internals` broke every src-mounting arm with exactly that error).
-    // Where CustomStateSet is absent the mirror is a silent no-op and the
-    // ARIA/attribute path remains the announcement. Not a write to OBSERVED,
-    // so it can never re-enter render.
+    // Custom-state mirror . `ElementInternals.states` exposes a host's own boolean to CSS as `:state(name)` — a consumer wr...
     _setCustomState(name, on) {
       let internals = this._internals;
       if (!internals) {
@@ -1175,12 +972,7 @@
       else if (states.has(name)) states.delete(name);
     }
 
-    // The form value events (BY-44). §23 promises interactive components emit
-    // bubbling contour:* events; the form family had 16 user-interaction
-    // listeners and emitted none, so a consumer could not observe a change
-    // without polling. This is the ONE value-shape both `contour:input` and
-    // `contour:change` carry, derived from the same control state _syncFormValue
-    // submits, so the event can never disagree with the entry list.
+    // The form value events . §23 promises interactive components emit bubbling contour:* events; the form family had 16 us...
     _emitForm(type) {
       if (!this._internals) return;
       const ctl = this.querySelector("input:checked, textarea, select") || this.querySelector("input, textarea, select");
@@ -1197,12 +989,7 @@
       }));
     }
     formResetCallback() {
-      // Reset synchronously: re-rendering would restore the base class's
-      // *preserved* typed value, not the authored default. The authored
-      // default is the host's own value/checked attributes, so restore the
-      // inner control from them, then re-sync internals. The user-dirty marks
-      // go with the reset: a later re-render must not resurrect the typed
-      // value the form just discarded.
+      // Reset synchronously: re-rendering would restore the base class's *preserved* typed value, not the authored default. T...
       for (const ctl of this.querySelectorAll("input, textarea, select")) {
         ctl._contourUserDirty = false;
         if (ctl.type === "checkbox" || ctl.type === "radio") {
@@ -1248,14 +1035,7 @@
       return this._internals ? this._internals.reportValidity() : true;
     }
 
-    // Keep internals in step with the group. Checking radio B fires `change` on
-    // B only — the deselected host A hears nothing, so its internals keep the
-    // stale "a" and the entry list collects both ("g=a","g=b"; measured by the
-    // form-lifecycle probe, 2026-10-28). Re-syncing in the `formdata` handler
-    // is too late: the entry list has already copied each host's internals
-    // before that event fires. `change` bubbles through the shared form, so a
-    // same-name host re-derives its value the moment B is checked — before any
-    // collection can read it.
+    // Keep internals in step with the group. Checking radio B fires `change` on B only — the deselected host A hears nothin...
     _wireFormData() {
       if (!this._internals || this._wiredFormData) return;
       const form = this._internals.form;
@@ -1275,17 +1055,7 @@
       });
     }
 
-    // User-dirty value tracking (R20 T-02). The restore path only fills
-    // controls a render left empty, so a host with an authored `value`
-    // attribute overwrote whatever the user typed on every unrelated
-    // attribute change. A control the user actually edited — an `input` or
-    // `change` event, which programmatic `.value` writes do not fire — is
-    // marked dirty together with the host's `value` attribute at that moment;
-    // `_restoreControlValue` keeps the typed value until the author changes
-    // that attribute. Scoped to form-associated hosts: their controls carry
-    // the submission contract, and a non-form widget that clears its own
-    // field on re-render keeps that behaviour. Delegated on the host (rule
-    // 12): the controls are rebuilt on every render.
+    // User-dirty value tracking (R20 T-02). The restore path only fills controls a render left empty, so a host with an aut...
     _wireValueTracking() {
       if (!this._internals || this._wiredValueTracking) return;
       this._wiredValueTracking = true;
@@ -1300,18 +1070,9 @@
       this.addEventListener("change", mark);
     }
 
-    // Restore one control's value from its snapshot (R20 T-02/T-06). A
-    // user-dirty control keeps its typed value — a multi-select its whole
-    // selection, not just the first selected option — until the host's
-    // `value` attribute changes. Otherwise the original rule stands: only a
-    // control the render left empty, with no value attribute of its own,
-    // takes the saved value. The dirty mark is re-applied to the rebuilt
-    // control so the NEXT re-render preserves it too.
+    // Restore one control's value from its snapshot (R20 T-02/T-06). A user-dirty control keeps its typed value — a multi-s...
     _restoreControlValue(el, saved) {
-      // R24-116: a file input's `.value` is read-only — assigning it throws an
-      // InvalidStateError (the value is a synthetic "C:\fakepath\name" the user
-      // cannot set). Its selection lives in `.files`, which the component keeps
-      // alive via keepNode(); never try to restore a value onto it.
+      // R24-116: a file input's `.value` is read-only — assigning it throws an InvalidStateError (the value is a synthetic "C...
       if (el.type === "file") return;
       if (saved.dirty && saved.attrAtDirty === this.getAttribute("value")) {
         if (saved.selected && el.tagName === "SELECT" && el.multiple) {
@@ -1327,13 +1088,7 @@
       if (el.value === "" && el.getAttribute("value") === null) el.value = saved.value;
     }
 
-    // The inner native control(s) are scaffolding; the host reports through
-    // ElementInternals. A same-name native control inside a <form> would submit
-    // a second entry with the same name — double submission, measured as
-    // ["g=a","g=a"] in a two-entry FormData (2026-10-27, form-lifecycle probe).
-    // form="" (no matching form element) detaches it from the form owner while
-    // keeping native radio-group semantics: same name, same tree, both
-    // form-ownerless → they still share one checked state.
+    // The inner native control(s) are scaffolding; the host reports through ElementInternals. A same-name native control in...
     _detachInnerFormControls() {
       if (!this._internals) return;
       for (const ctl of this.querySelectorAll("input, textarea, select")) {
@@ -1341,10 +1096,7 @@
       }
     }
 
-    // Opt-in batching: coalesce multiple attribute changes into a single
-    // render. Usage: el.batch(() => { el.value = 42; el.delta = "+3"; });
-    // The render fires once when the callback returns, reading all final
-    // attribute values. Nested calls are supported.
+    // Opt-in batching: coalesce multiple attribute changes into a single render. Usage: el.batch(() => { el.value = 42; el....
     /** Coalesce synchronous property changes into one render. */
     batch(fn) {
       if (typeof fn !== "function") return;
@@ -1364,19 +1116,7 @@
       }
     }
 
-    // Ask for a re-render without naming the attribute that changed, for work the
-    // host started itself — a `src` fetch that resolved, a timer, an observer. A
-    // render body must never reach for `attributeChangedCallback` directly: on the
-    // connect path `_contourRendering` is still false, so that call performs a
-    // synchronous nested re-render and the outer body then carries on painting the
-    // node the nested pass already painted. Measured in Chromium (tmp/wc9/probe.mjs,
-    // 2026-10-27): a host with `src` rendered "Loading…Loading…" — two nodes — while
-    // the identical host with an authored `loading` attribute rendered one.
-    //
-    // Deferring to a microtask lets the in-flight render finish before the next one
-    // starts, and the flag coalesces N asks in one pass into one render. It runs
-    // through the same reset/restore path as an attribute change, so a consumer's
-    // authored nodes and focus survive it exactly as they survive a real change.
+    // Request a re-render without naming the changed attribute (for host-driven work: a resolved fetch, a timer, an observer). A render body must never call attributeChangedCallback directly — on the connect path that nests a synchronous render. Deferring to a microtask coalesces N asks into one render through the same reset/restore path.
     requestRender() {
       if (this._contourRerenderQueued) return;
       this._contourRerenderQueued = true;
@@ -1387,9 +1127,7 @@
       });
     }
 
-    // Expose ::part() hooks on every generated node whose class follows the
-    // `c-<block>__<element>` convention, so a consumer can theme internals
-    // without shadow DOM. Runs after render() in both connect and re-render.
+    // Expose ::part() hooks on generated nodes whose class follows `c-<block>__<element>`, so consumers theme internals without shadow DOM.
     _applyParts(root) {
       const scope = root || this;
       const nodes = scope.querySelectorAll ? Array.from(scope.querySelectorAll("[class]")) : [];
@@ -1403,22 +1141,14 @@
       }
     }
 
-    // Density modifier (BY-48). The sheet hooks on `[data-density]` — the
-    // attribute the token layer ships with (`--density`, `--density-compact`
-    // in tokens.css) — so the wc layer exposes a `density` attribute and
-    // mirrors it to `data-density` on the host. `data-density` is not in
-    // OBSERVED, so the write cannot re-enter the render this runs from.
+    // Density modifier: mirror `density` attribute to `data-density` on the host (the sheet hooks on it); not in OBSERVED so the write can't re-enter render.
     _applyDensity() {
       const density = this.getAttribute("density");
       if (density !== null) this.setAttribute("data-density", density);
       else if (this.hasAttribute("data-density")) this.removeAttribute("data-density");
     }
 
-    // The closest host above `node` on the way up to `root`, or null when the
-    // path never crosses another host. `ensure()` may only reuse a node its own
-    // host owns: querySelector reaches straight through a nested host's
-    // boundary, so two blocks that both carry a `__title` would share one
-    // element and the outer render would write the inner one's text.
+    // Closest host above `node` up to `root`, or null. ensure() may only reuse a node its own host owns: querySelector reaches through a nested host's boundary, so two blocks with a `__title` would share one element.
     _ownerBetween(node, root) {
       for (let p = node.parentElement; p && p !== root; p = p.parentElement) {
         if (p instanceof ContourBase) return p;
@@ -1427,15 +1157,7 @@
     }
 
     // Helper for update-or-create reactivity: returns the first node matching
-    // `selector`, creating it via `factory()` and appending it if absent. Render
-    // bodies use this so an attribute change updates the existing node instead
-    // of being blocked by a `!querySelector` guard.
-    //
-    // A per-render cache avoids re-querying the subtree for every ensure() call
-    // in the same render pass (O(k*n) -> O(n+k)). The cache is keyed by the
-    // scope it was read from as well as the selector, because a `parent` that is
-    // not the host survives the next render's node reset while its cached match
-    // does not — a detached element handed back instead of a fresh one appended.
+    // `selector`, creating it via `factory()` and appending if absent, so an attribute change updates the existing node. A per-render cache (keyed by scope and selector) avoids re-querying the subtree for every ensure() call.
     /**
      * Register a generated node as persistent across re-renders.
      *
@@ -1474,9 +1196,7 @@
       }
       if (!node) {
         node = factory();
-        // Expose a ::part() hook for every generated element, so a consumer
-        // can theme internals without shadow DOM. The part name is the element
-        // name after the block's `__` separator (e.g. .c-card__title -> "title").
+        // Expose a ::part() hook for every generated element, so a consumer can theme internals without shadow DOM. The part na...
         if (node && node.setAttribute && !node.hasAttribute("part")) {
           const m = String(selector).match(/\.c-[a-z0-9-]+__([a-z0-9-]+)/);
           if (m) node.setAttribute("part", m[1]);
@@ -1488,10 +1208,7 @@
     }
   }
 
-  // Brownout mixin (G-16): opt-in base for components that shed non-essential
-  // chrome under degraded conditions. Merges `brownout` / `brownout-level`
-  // into the subclass observed list and exposes the helpers already on
-  // ContourBase. Usage: `class Foo extends withBrownout(ContourBase) { ... }`.
+  // Brownout mixin : opt-in base for components that shed non-essential chrome under degraded conditions. Merges `brownou...
   export function withBrownout(Base) {
     return class extends Base {
       static get observed() {
@@ -1531,21 +1248,13 @@
   };
 
   // ---- Class-only blocks ----
-  //
-  // A block in this list needs nothing but its own class: the element name is
-  // \`contour-<block>\` and the class is \`c-<block>\`, which is why the table holds
-  // the block and not two spellings of it. Blocks that need scaffolding are not
-  // here — they declare a class above, and their presence in this list would be
-  // a fallback that only runs when the real component is broken, so the
-  // registration loop skips a name an explicit component already claimed.
+  // A block here needs only its own class: element `contour-<block>`, class `c-<block>`. Blocks needing scaffolding declare a class above; the registration loop skips a name an explicit component already claimed.
   /** Blocks whose custom elements need no generated markup. */
   export const CLASS_ONLY = [
     "box", "cluster", "container", "row", "scrim", "stack"
   ];
 
-  // Feature detection for `hidden="until-found"` (BY-51). Browsers that do not
-  // support it treat the value as the boolean hidden attribute, which would
-  // hide the content permanently — so we only upgrade where supported.
+  // Feature detection for `hidden="until-found"`: unsupported browsers treat the value as boolean hidden (permanent hide), so only upgrade where supported.
   /** Detect support for the non-destructive `hidden="until-found"` value. */
   export function supportsUntilFound() {
     try {
@@ -1555,11 +1264,7 @@
     } catch (e) { return false; }
   }
 
-  // Value formatting (BY-31/BY-22): opt-in Intl formatting for kpi/stat/readout/coordinate.
-  // `format` is a preset ("number","currency","percent","compact","date","time",
-  // "unit","relative") or a JSON string of Intl.NumberFormat/DateTimeFormat/
-  // RelativeTimeFormat options. `locale` defaults to the runtime locale.
-  // Returns the raw value when formatting fails.
+  // Value formatting: opt-in Intl formatting for kpi/stat/readout/coordinate. `format` is a preset or JSON of Intl options; `locale` defaults to runtime locale; returns raw value on failure.
   /** Format a value with the component's supported Intl presets. */
   export function formatValue(value, format, locale, unit) {
     if (!format) return value;
@@ -1598,12 +1303,7 @@
     catch (e) { return value; }
   }
 
-  // Shared keyboard navigation for roving-tabindex patterns.
-  // `items`: array of focusable elements, `e`: KeyboardEvent.
-  // Options: `{ wrap (default true), enter (default true), homeEnd (false),
-  //           onKey(key, idx, item) }` — return truthy to preventDefault.
-  //           `onNavigate(newIdx)` — called after focus moves with new index.
-  //           `rtl` — if true, ArrowRight/Left swap direction; defaults to dir attribute.
+  // Shared keyboard navigation for roving-tabindex patterns. Options: { wrap=true, enter=true, homeEnd=false, onKey(key,idx,item)→truthy prevents default, onNavigate(newIdx), rtl (defaults to dir attr) }.
   /** Navigate a roving-tabindex group with arrow keys, Home/End, Enter/Space. */
   export function navKey(e, items, { wrap = true, enter = true, homeEnd = false, onKey, onNavigate, rtl } = {}) {
     const idx = items.indexOf(document.activeElement);
@@ -1668,10 +1368,7 @@
     return 156543.03392 * Math.cos(lat * Math.PI / 180) / Math.pow(2, zoom);
   }
 
-  // The event vocabulary is static, so it publishes once here rather than
-  // per-registration (R25-06): any import path that reaches core.mjs exposes
-  // it, frozen, with no dependency on the shadow layer. ContourElements is
-  // published in define() above for the same reason.
+  // Event vocabulary is static, so publish once here (frozen) rather than per-registration; any import path reaching core.mjs exposes it.
   if (typeof window !== "undefined") {
     window.ContourEvents = Object.freeze(CONTOUR_EVENTS);
   }

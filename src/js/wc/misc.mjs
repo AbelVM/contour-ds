@@ -58,7 +58,7 @@ class ContourActivity extends ContourBase {
     static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-activity");
-// R24-62: role=group so button children are valid (list > listitem only).
+// role=group so button children are valid (list > listitem only).
       this.setAttribute("role", "group");
       wireStates(this);
       loadRemote(this, "items");
@@ -139,7 +139,7 @@ class ContourActivityFeed extends ContourBase {
       if (!toolbar) { toolbar = document.createElement("div"); toolbar.className = "c-activity-feed__toolbar"; this.appendChild(toolbar); }
       const clear = toolbar.querySelector("[data-activity-clear]") || (() => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--ghost c-btn--sm"; b.setAttribute("data-activity-clear", ""); b.textContent = labelText(this, "clear", "Clear all"); toolbar.appendChild(b); return b; })();
       const unreadBtn = toolbar.querySelector("[data-activity-unread]") || (() => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--ghost c-btn--sm"; b.setAttribute("data-activity-unread", ""); b.textContent = labelText(this, "unread", "Unread only"); toolbar.appendChild(b); return b; })();
-      // R24-84: expose aria-pressed in both states so the unread toggle is not
+      // expose aria-pressed in both states so the unread toggle is not
       // "aria-pressed absent off" (the unread class only is not an accessibility state).
       unreadBtn.setAttribute("aria-pressed", unreadOnly ? "true" : "false");
       let list = this.querySelector(".c-activity-feed__list");
@@ -160,14 +160,9 @@ class ContourActivityFeed extends ContourBase {
             filtered.forEach((it, idx) => {
               const item = document.createElement("li");
               item.className = "c-activity-feed__item" + (it.read ? "" : " c-activity-feed__item--unread");
-              // R24-62: li must expose listitem (not button) so ol > li is
-              // valid; the li stays the activation/tabstop target (roving
-              // tabindex lives on .c-activity-feed__item), so no separate
-              // focusable button role is added.
+                  // li is listitem; roving tabindex lives on item.
               item.setAttribute("role", "listitem");
-              // The first item is the list's tab stop. With every item at -1 the
-              // keydown handler never saw focus inside the list, so arrows and
-              // Enter did nothing for a keyboard user.
+                  // first item is the list tab stop.
               item.setAttribute("tabindex", idx === 0 ? "0" : "-1");
               const dot = document.createElement("span");
               dot.className = "c-activity-feed__dot c-activity-feed__dot--" + (it.severity || "info");
@@ -196,9 +191,7 @@ class ContourActivityFeed extends ContourBase {
       if (this._wiredActivityFeed) return;
       this._wiredActivityFeed = true;
       this.addEventListener("click", (e) => {
-      // R24-20: handle item click before the button guard. Feed items are
-      // <li role="listitem">, not <button>, so closest("button") returns null
-      // and the item branch must be checked first.
+          // handle item click before button guard.
         const item = e.target.closest(".c-activity-feed__item");
         if (item && this.contains(item)) {
           const items = Array.from(this.querySelectorAll(".c-activity-feed__item"));

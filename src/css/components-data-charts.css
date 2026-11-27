@@ -1,6 +1,4 @@
-/* ============================================================================
-   CONTOUR — Data & dashboard components (charts, gauges, axes, marks)
-   ========================================================================= */
+/* CONTOUR — Data & dashboard components (charts, gauges, axes, marks) */
 
 @layer components {
 
@@ -350,9 +348,7 @@
   .c-chart__band--div-mid { fill: var(--chart-div-mid); }
   .c-chart__band--div-pos { fill: var(--chart-div-pos); }
 
-  /* The legend previews the pattern so key and chart agree. Series 1 is solid
-     (--chart-dash-1 is none); painted with background-color because the base
-     swatch is transparent to let a dashed key show the surface through. */
+  /* The legend previews the pattern so key and chart agree. Series 1 is solid */
   .c-legend__swatch--line[data-series="1"] {
     background-color: var(--c, var(--chart-1));
   }
@@ -583,9 +579,7 @@
     align-items: center;
     gap: calc(var(--space-3xs) * var(--density, 1));
   }
-  /* Value ticks positioned by --tick-pos (a percent of the numeric range), not
-     flex space-between, so a tick sits where its value is. Authored ticks keep
-     the flex rule above. */
+  /* Value ticks positioned by --tick-pos (a percent of the numeric range), not */
   .c-axis--value-ticks {
     display: block;
     inline-size: 100%;
@@ -663,9 +657,7 @@
     z-index: var(--z-raised);
   }
 
-  /* =======================================================================
-     STACKED BAR — segmented bar chart
-     ======================================================================= */
+  /* STACKED BAR — segmented bar chart */
   .c-stacked-bar {
     display: flex;
     inline-size: 100%;
@@ -679,9 +671,7 @@
     min-inline-size: 2px;
   }
 
-  /* =======================================================================
-     CATEGORY — listbox with bar tracks
-     ======================================================================= */
+  /* CATEGORY — listbox with bar tracks */
   .c-category {
     display: grid;
     gap: calc(var(--space-3xs) * var(--density, 1));
@@ -702,9 +692,7 @@
   .c-category__label { font-size: var(--type-sm); }
   .c-category__value { font-family: var(--font-mono); font-size: var(--type-xs); color: var(--color-text-muted); }
 
-  /* =======================================================================
-     DONUT — ring chart
-     ======================================================================= */
+  /* DONUT — ring chart */
   .c-donut {
     display: grid;
     gap: calc(var(--space-2xs) * var(--density, 1));
@@ -715,9 +703,7 @@
     block-size: calc(8rem * var(--density, 1));
     --donut-stroke-width: 6;
   }
-  /* Filled annular sectors. Each slice carries its own --c from the item's
-     colour (or the --chart-N ramp), so the ring is per-slice coloured rather
-     than one monochrome outline (DC-3). */
+  /* Filled annular sectors. Each slice carries its own --c from the item's */
   .c-donut__slice {
     fill: var(--c, var(--chart-1));
     /* The gap between slices matches the base surface. --color-surface-0 was
@@ -767,9 +753,7 @@
     border-radius: var(--radius-xs);
   }
 
-  /* =======================================================================
-     TIME SERIES — bar/point chart with axis
-     ======================================================================= */
+  /* TIME SERIES — bar/point chart with axis */
   .c-time-series {
     display: grid;
     gap: calc(var(--space-2xs) * var(--density, 1));
@@ -790,17 +774,13 @@
     min-inline-size: 2px;
   }
   .c-time-series__point {
-    /* SVG circle: `fill` paints it, `background` does not (R24-30). r is set
-       as an attribute in the component; these two rules used to size an HTML
-       box that never existed, leaving every point black. */
+    /* SVG circle: `fill` paints it, `background` does not (R24-30). r is set */
     fill: var(--color-primary);
     stroke: var(--color-surface-1);
     stroke-width: 1.5;
   }
 
-  /* =======================================================================
-     PIVOT — cross-tab
-     ======================================================================= */
+  /* PIVOT — cross-tab */
   .c-pivot {
     display: grid;
     overflow: auto;
@@ -835,9 +815,7 @@
     flex: 0 0 auto;
   }
 
-  /* =======================================================================
-     GLYPH-SCALE BLOCKS — fixed 24–32 px canvas for MapLibre symbol layers
-     ======================================================================= */
+  /* GLYPH-SCALE BLOCKS — fixed 24–32 px canvas for MapLibre symbol layers */
   .c-donut-glyph,
   .c-sparkline-glyph,
   .c-purity-ring {

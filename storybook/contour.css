@@ -1,53 +1,9 @@
 @layer tokens, base, components, utilities;
-/* ============================================================================
-   CONTOUR — single entry point
-   ----------------------------------------------------------------------------
-   Usage:
-     <link rel="stylesheet" href="src/css/ds.css">
-
-   For bundlers, prefer importing the layers directly so the CSS is inlined:
-      @import "contour/tokens.css" layer(tokens);
-      @import "contour/base.css" layer(base);
-      @import "contour/components-brand.css" layer(components);
-      @import "contour/components-buttons.css" layer(components);
-      @import "contour/components-cards.css" layer(components);
-      @import "contour/components-navigation.css" layer(components);
-      @import "contour/components-forms.css" layer(components);
-      @import "contour/components-display.css" layer(components);
-      @import "contour/components-overlay.css" layer(components);
-      @import "contour/components-misc.css" layer(components);
-      @import "contour/components-shell.css" layer(components);
-      @import "contour/components-data-dashboard.css" layer(components);
-      @import "contour/components-data-charts.css" layer(components);
-      @import "contour/components-data-tables.css" layer(components);
-      @import "contour/components-data-maps.css" layer(components);
-      @import "contour/components-data-widgets.css" layer(components);
-      @import "contour/components-docs.css" layer(components);
-      @import "contour/components-landing.css" layer(components);
-      @import "contour/patterns.css" layer(components);
-      @import "contour/utilities.css" layer(utilities);
-
-   Layer order matters: utilities always win over components.
-   The component layer is split by audience and concern, so a product that only
-   needs one surface can import one file and skip the rest.
-   ========================================================================= */
+/* CONTOUR — single entry point */
 
 @layer tokens, base, components, utilities;
 
-/* ============================================================================
-   CONTOUR — self-hosted fonts
-   ----------------------------------------------------------------------------
-   IBM Plex is self-hosted so a consumer does not depend on a third-party
-   font CDN (and the IP transfer that comes with it — see README.md
-   "Performance / Fonts" and LG München I, 3 O 17493/20).
-
-   The files live in src/fonts/ (and dist/fonts/ after a build). Paths are
-   relative to this stylesheet so they resolve identically from src/ and dist/.
-
-   Family names are unchanged from the upstream release: these are unmodified
-   binaries, so the OFL Reserved Font Name ("Plex") is retained. The licence
-   text ships beside them as src/fonts/OFL.txt.
-   ========================================================================= */
+/* CONTOUR — self-hosted fonts */
 
 @font-face {
   font-family: "Contour Plex Sans";
@@ -57,12 +13,7 @@
   font-display: swap;
 }
 
-/* Metric-aligned fallback (R18-66): a `swap` that changes the line box moves
-   text, and a page that reflows on font load is a page that flashes. This
-   fallback is the platform sans (Arial/Helvetica/Liberation Sans), scaled so
-   its em box matches IBM Plex Sans (upm 1000, win ascent 1025, descent 275):
-   size-adjust 1.1636, ascent-override 0.8809, descent-override 0.2363. The
-   browser uses it while the real face loads, then swaps with no reflow. */
+/* Metric-aligned fallback (R18-66): a `swap` that changes the line box moves */
 @font-face {
   font-family: "Contour Plex Sans Fallback";
   src: local("Arial"), local("Helvetica"), local("Liberation Sans");
@@ -321,14 +272,10 @@
     --z-toast: 700;
     --z-tooltip: 800;
 
-    /* ---------------------------------------------------------------------
-       13. BORDERS
-       --------------------------------------------------------------------- */
+    /* 13. BORDERS */
     --border-width: 1px;
     --border-width-thick: 2px;
-    /* Target sizes by kind (WCAG 2.5.8). A control is pressed (44 px),
-       a listbox option is selected (24 px), a chart control is 24 px,
-       and a data mark is not a target at all. */
+    /* Target sizes by kind (WCAG 2.5.8). A control is pressed (44 px), */
     --target-control: 2.75rem;
     --target-option: 1.5rem;
     --target-chart: 1.5rem;
@@ -458,9 +405,7 @@
     --color-syntax-comment: light-dark(oklch(55% 0.016 230), oklch(56% 0.016 230));
     --color-syntax-number: light-dark(var(--sol-700), var(--sol-300));
 
-    /* -- Heat scale (multi-hue, for density and continuous surfaces) --
-       NOT a sequential ramp: luminance is not monotonic across the
-       six steps. Use --chart-seq-* for any ordered band. */
+    /* Heat scale (multi-hue, for density and continuous surfaces) */
     --color-heat-1: light-dark(var(--lumen-500), var(--lumen-600));
     --color-heat-2: light-dark(var(--lumen-400), var(--lumen-500));
     --color-heat-3: light-dark(var(--tidal-400), var(--tidal-500));
@@ -504,31 +449,14 @@
     --chart-div-mid: light-dark(oklch(92% 0.01 230), var(--basalt-800));
     --chart-div-pos: light-dark(var(--tidal-600), var(--tidal-400));
 
-    /* The chart's tick count, and the reason the grid can align at all.
-       Gridlines are one repeating band, so a band is exactly
-       `100% / (ticks - 1)` wide and every line falls on a tick by
-       construction — see `.c-chart__plot`. An author sets this to the number
-       of labels their axis actually renders; `Contour.chart.ticks()` returns
-       that many values. Five is the CSS convention, not a ceiling. */
+    /* The chart's tick count, and the reason the grid can align at all. */
     --chart-ticks: 5;
 
-    /* Where a tooltip sits inside its plot. Declared here rather than invented
-       at the point of use: a `var()` reference to a token that exists nowhere is
-       the exact discrepancy `node tools/check-tokens.mjs` fails the build on, and
-       a consumer overriding an undeclared knob gets nothing. Both default to the
-       plot's own origin, so a tooltip with no anchors is still positioned. */
+    /* Where a tooltip sits inside its plot. Declared here rather than invented */
     --chart-tip-block-start: 0;
     --chart-tip-inline-start: 0;
 
-    /* The attribution band (C-15). A map's credit line is the one piece of
-       chrome a consumer does not own: the vendor's terms say it must be visible
-       over the map, and let us choose its colour and size but not its presence.
-       So the geometry lives here rather than in the rule, because a dashboard
-       that wants the bottom-right corner has to move the band, and moving a
-       token is a reviewable act while overriding a rule is not.
-       The logo box is the size the vendor ships — 65px by 20px, published in
-       their own CSS — and it is a MINIMUM: the band reserves room for the mark
-       and never resizes it. */
+    /* The attribution band (C-15). A map's credit line is the one piece of */
     --map-attribution-inset-block: 0.1875rem;
     --map-attribution-inset-inline: 0.1875rem;
     --map-attribution-logo-inline: 4.0625rem; /* 65px, the shipped mark */
@@ -537,12 +465,7 @@
     --map-attribution-gap: var(--space-2xs);
     --map-attribution-surface: var(--color-surface-1);
 
-    /* Dash patterns, one per series. Eight hues cannot all be separated by
-       lightness (series 2/4/8 collide in light mode, 1/4 in dark), so a chart
-       never leans on hue alone: the line also carries a pattern, and the legend
-       previews that pattern. Readability in greyscale, in print, and for a
-       reader who cannot separate the hues comes from the dash pattern, not
-       from lightness. */
+    /* Dash patterns, one per series. Eight hues cannot all be separated by */
     --chart-dash-1: none;
     --chart-dash-2: 7 4;
     --chart-dash-3: 2 4;
@@ -552,9 +475,7 @@
     --chart-dash-7: 3 3 9 3;
     --chart-dash-8: 1 3;
 
-    /* Fill patterns for polygon marks. A dash pattern is a stroke property
-       and cannot go on a filled polygon, so a separate vocabulary carries
-       the non-colour channel for choropleths, catchments and hex cells. */
+    /* Fill patterns for polygon marks. A dash pattern is a stroke property */
     --fill-hatch-1: repeating-linear-gradient(45deg, transparent 0 3px, var(--color-text-subtle) 3px 4px);
     --fill-hatch-2: repeating-linear-gradient(45deg, transparent 0 6px, var(--color-text-subtle) 6px 7px);
     --fill-hatch-3: repeating-linear-gradient(0deg, transparent 0 3px, var(--color-text-subtle) 3px 4px);
@@ -566,10 +487,7 @@
     /* Chart chrome and states. */
     --chart-grid: light-dark(oklch(91% 0.006 230), oklch(24% 0.016 230));
     --chart-axis: light-dark(oklch(78% 0.01 230), oklch(40% 0.018 230));
-    /* Axis labels are text, not furniture: --type-micro is below the large-text
-       exemption, so this must clear the same 4.5:1 body copy does. Measured, the
-       dark value sat at 4.23:1 on --color-surface-3 (basalt-800) — the one surface
-       in the set it failed — which is why the floor is 70% and not 66%. */
+    /* Axis labels are text, not furniture: --type-micro is below the large-text */
     --chart-label: light-dark(oklch(48% 0.018 230), oklch(70% 0.016 230));
     --chart-missing: light-dark(oklch(50% 0.02 230), oklch(65% 0.02 230));
     --chart-hover: light-dark(oklch(96% 0.006 230), oklch(27% 0.018 230));
@@ -617,40 +535,15 @@
        it so the height is a token a product can re-point, not an inline 400px. */
     --data-grid-max-height: 400px;
 
-    /* Virtualized row heights, derived from density so a compact page packs
-       more rows. The JS reads the computed value rather than hard-coding 36/32/28.
-       These sit on :root, not only in .c-theme-scope below: a virtualized table
-       on a plain page resolves them through the document root, and while they
-       lived only in the theme scope `getComputedStyle(document.documentElement)
-       .getPropertyValue("--data-grid-row-height")` returned "" — so the JS fell
-       back to its hard-coded guess and the scope's density derivation was
-       unreachable outside a theme scope (DW-5). */
+    /* Virtualized row heights, derived from density so a compact page packs */
     --data-grid-row-height: calc(32px * var(--density, 1));
     --combobox-row-height: calc(32px * var(--density, 1));
     --virtual-list-item-height: calc(28px * var(--density, 1));
   }
 
-  /* =======================================================================
-     15. OVERRIDE CONTRACT
-     These two values are the global retheming surface. A consumer only ever
-     needs to set them on :root to retint and reshape the whole system.
-     (Declared earlier in the token layer; repeated here for documentation.)
-     ======================================================================= */
+  /* 15. OVERRIDE CONTRACT */
 
-  /* =======================================================================
-     16. THEME SCOPE
-     -------------------------------------------------------------------------
-     A custom property that contains var() is resolved against the element it
-     is declared on, then inherits that finished value. So a descendant that
-     merely changes --brand-hue would have no effect: --brand-600 was already
-     substituted on :root.
-
-     A theme scope solves this by re-deriving the whole brand layer from
-     local knobs. Declared on any element, it re-tints that subtree without
-     touching the document root.
-
-         <div class="c-theme-scope" style="--brand-hue: 250">
-     ======================================================================= */
+  /* 16. THEME SCOPE */
   .c-theme-scope {
     --brand-200: oklch(92% 0.05 var(--brand-hue));
     --brand-300: oklch(85% 0.09 var(--brand-hue));
@@ -690,21 +583,7 @@
     --color-link: light-dark(var(--brand-700), var(--brand-300));
     --color-link-hover: light-dark(var(--brand-800), var(--brand-200));
   }
-  /* =======================================================================
-     17. THEME SET — the extension point, not a set of themes
-     light-dark() is a two-valued switch, so a third theme is expressed by
-     re-pointing the semantic tokens on a subtree. `[data-theme]` is that
-     mechanism, and it is declared nowhere in src/: a named set is a product
-     decision, not a system one. The two system themes (light, dark) are the
-     whole shipped set.
-
-     A product declares its own — airship/libreship does, in
-     packages/styles/src/tokens/index.css — and the guide carries a worked
-     example in assets/css/docs.css, because the guide is a consumer too.
-     What stays here is the contract: a set re-points the semantic tokens it
-     changes and sets `color-scheme` in the same block, or form controls,
-     scrollbars and the <select> picker keep the previous scheme.
-     ======================================================================= */
+  /* 17. THEME SET — the extension point, not a set of themes */
 
 
 
@@ -725,23 +604,7 @@
     initial-value: 1;
   }
 
-  /* -- Chart ramps, registered (R25-01) -----------------------------------
-     An UNREGISTERED custom property stores text: the computed value of
-     `--chart-1` was the literal string `light-dark(oklch(…), oklch(…))`,
-     which CSS resolves at var() substitution but canvas silently ignores —
-     the KPI sparkline assigned that text to ctx.strokeStyle and drew black
-     in both themes. Registering the ramp families as <color> makes the
-     COMPUTED value a resolved colour, so getPropertyValue() is usable from
-     JS/canvas consumers directly.
-
-     initial-value must be a computationally independent literal: neither
-     light-dark() nor var() is valid there, so each registration carries the
-     LIGHT-branch colour (the diverging pair's light branch is a palette
-     literal, spelled out here). The :root light-dark() declarations above
-     remain the theme switch — registration changes how the value is
-     computed, not which branch is used. The @supports fallback sheet
-     (light-dark-fallback.css) redeclares plain literals per scheme, which
-     are valid registered values on engines that lack light-dark(). */
+  /* Chart ramps, registered (R25-01) */
   @property --chart-1 { syntax: "<color>"; inherits: true; initial-value: oklch(55% 0.12 182); }
   @property --chart-2 { syntax: "<color>"; inherits: true; initial-value: oklch(52% 0.14 243); }
   @property --chart-3 { syntax: "<color>"; inherits: true; initial-value: oklch(50% 0.19 300); }
@@ -827,7 +690,7 @@
     overflow-x: hidden;
   }
 
-  /* Calm by default (C-30, R25-07): all elements still unless opted in. Components opt in via transition shorthands in components layer (outranks this). Outer-tree reset clamps foreign shadow host motion too. Opt-in: [data-motion="running"] stops reset matching. prefers-reduced-motion is !important, collapses everything. :where() keeps reset at zero specificity so opt-in rules outrank it. */
+  /* Calm by default: all elements still unless opted in via [data-motion="running"]; prefers-reduced-motion collapses everything (!important). :where() keeps reset at zero specificity. */
   *:not(:where([data-motion="running"], [data-motion="running"] *)),
   *:not(:where([data-motion="running"], [data-motion="running"] *))::before,
   *:not(:where([data-motion="running"], [data-motion="running"] *))::after {
@@ -1003,7 +866,7 @@
   }
 
   /* System "eyebrow": mono micro-label, used above section titles; only all-caps treatment. */
-  .label {
+  .c-eyebrow {
     display: inline-flex;
     align-items: center;
     gap: calc(var(--space-2xs) * var(--density, 1));
@@ -1015,7 +878,7 @@
     color: var(--color-primary-text);
   }
 
-  .label::before {
+  .c-eyebrow::before {
     content: "";
     inline-size: 1.25rem;
     block-size: 1px;
@@ -1023,7 +886,7 @@
     opacity: 0.55;
   }
 
-  .label--plain::before {
+  .c-eyebrow--plain::before {
     display: none;
   }
 
@@ -1084,7 +947,7 @@
     position: relative;
   }
 
-  /* Section bands on pseudo-element to bleed past content frame to viewport edges. Without bleed offsets, band fills section (correct for narrower column use). */
+  /* Section bands bleed to viewport edges via pseudo-element; without bleed offsets, band fills section. */
   .section--sunken,
   .section--raised {
     isolation: isolate;
@@ -1130,7 +993,7 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: calc(var(--space-cluster) * var(--density, 1));
     align-items: center;
-    /* Split is page-level layout (responds to viewport). Components adapting to own box use @container. */
+    /* Split is page-level layout (viewport-responsive); components adapting to own box use @container. */
     container: split / inline-size;
   }
 
@@ -1200,7 +1063,7 @@
 }
 
 @media print {
-    /* Paper is light (R28-25): force light scheme so light-dark() resolves to light branch. Dark page prints near-white ink on white paper. !important outranks meta-driven dark override. */
+    /* Paper is light: force light scheme so light-dark() resolves to light branch; !important outranks meta dark override. */
     :root {
       color-scheme: light !important;
     }
@@ -1264,18 +1127,10 @@
   }
 }
 
-/* ============================================================================
-   CONTOUR — Components: Brand & Header
-   ----------------------------------------------------------------------------
-   Naming: .c-<block> for the block, .c-<block>__<element> for parts,
-   .c-<block>--<variant> for variants. Elements never rely on descendant
-   selectors so components can be safely nested.
-   ========================================================================= */
+/* CONTOUR — Components: Brand & Header — elements never rely on descendant selectors for safe nesting. */
 
 @layer components {
-  /* =======================================================================
-     1. BRAND MARK
-     ======================================================================= */
+/* 1. BRAND MARK */
   .c-mark {
     display: inline-grid;
     place-items: center;
@@ -1323,17 +1178,14 @@
     border-inline-start: 1px solid var(--color-border);
   }
 
-  /* On very narrow screens the version tag is the first thing to go — the
-     wordmark carries the identity, the tag does not. */
+/* On narrow screens, version tag hides first — wordmark carries identity. */
   @media (width < 30rem) {
     .c-brand__tag {
       display: none;
     }
   }
 
-  /* =======================================================================
-     2. SITE HEADER
-     ======================================================================= */
+/* 2. SITE HEADER */
   .c-header {
     position: sticky;
     inset-block-start: 0;
@@ -1343,9 +1195,7 @@
     border-block-end: 1px solid var(--color-border-subtle);
   }
 
-  /* Raised once the page has moved under it (BY-29): the scroll listener on
-     contour-header toggles this class past a small threshold. Shadows are
-     reserved for things that genuinely float — a scrolled header is one. */
+/* Scrolled header gets shadow (BY-29): scroll listener toggles class; shadows reserved for things that float. */
   .c-header--scrolled {
     box-shadow: var(--shadow-sm);
   }
@@ -1421,11 +1271,7 @@
     margin-inline-start: var(--space-2xs);
   }
 
-  /* Mobile toggle (BY-29). The component renders the button only when a nav
-     exists; under 60rem it is the only way to open the nav, and at desktop it
-     stays hidden because the nav is always visible there. Control size comes
-     from --target-control, the same token .c-btn uses, so the touch target
-     holds the 24 px WCAG floor without a bespoke number. */
+/* Mobile toggle (BY-29): renders only when nav exists; under 60rem sole way to open nav. Size from --target-control (WCAG 24px floor). */
   .c-header__toggle {
     display: none;
   }
@@ -1480,17 +1326,10 @@
   }
 }
 
-/* ============================================================================
-   CONTOUR — Components: Buttons, Badges, Chips, Pills
-   ----------------------------------------------------------------------------
-   Naming: .c-<block> for the block, .c-<block>__<element> for parts,
-   .c-<block>--<variant> for variants.
-   ========================================================================= */
+/* CONTOUR — Components: Buttons, Badges, Chips, Pills */
 
 @layer components {
-  /* =======================================================================
-     3. BUTTONS
-     ======================================================================= */
+/* 3. BUTTONS */
   .c-btn {
     --btn-bg: transparent;
     --btn-fg: var(--color-text);
@@ -1735,9 +1574,7 @@
     transform: translateX(3px);
   }
 
-  /* =======================================================================
-     4. BADGES, CHIPS, PILLS
-     ======================================================================= */
+/* 4. BADGES, CHIPS, PILLS */
   .c-badge {
     contain: layout;
     display: inline-flex;
@@ -1950,17 +1787,10 @@
   }
 }
 
-/* ============================================================================
-   CONTOUR — Components: Cards, Section Header, Data Readout, Stat
-   ----------------------------------------------------------------------------
-   Naming: .c-<block> for the block, .c-<block>__<element> for parts,
-   .c-<block>--<variant> for variants.
-   ========================================================================= */
+/* CONTOUR — Components: Cards, Section Header, Data Readout, Stat */
 
 @layer components {
-  /* =======================================================================
-     5. CARD & PLATE
-     ======================================================================= */
+/* 5. CARD & PLATE */
   .c-elevation {
     box-shadow: var(--shadow-md);
   }
@@ -1982,8 +1812,7 @@
       background-color var(--dur-base) var(--ease-standard),
       transform var(--dur-base) var(--ease-standard);
 
-    /* A hairline "trace" that runs along the top edge and lights up on hover.
-       This replaces the reflex of adding a coloured left border. */
+/* Hairline trace along top edge lights up on hover; replaces coloured left border reflex. */
     &::before {
       content: "";
       position: absolute;
@@ -2132,9 +1961,7 @@
     color: var(--color-warning);
   }
 
-  /* =======================================================================
-     6. SECTION HEADER
-     ======================================================================= */
+/* 6. SECTION HEADER */
   .c-section-head {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -2166,9 +1993,7 @@
     }
   }
 
-  /* =======================================================================
-     7. DATA READOUT
-     ======================================================================= */
+/* 7. DATA READOUT */
   .c-readout {
     display: grid;
     gap: 0;
@@ -2215,18 +2040,7 @@
     color: var(--color-primary-text);
   }
 
-  /* Precision ladder (C-14). A coordinate stream repaints as the fix changes,
-     and a value column sized to its content reflows the whole panel one decimal
-     at a time. `data-precision` declares how many decimals the consumer prints;
-     the column reserves exactly that width, so the ladder is a layout contract
-     and not luck. The widest case is a signed three-digit longitude: sign,
-     three digits, the point, then the decimals — precision + 5 `ch`.
-     RFC 7946 §3.1.10 is why the digits themselves are not a quality claim:
-     "the number of digits of the values in coordinate positions MUST NOT be
-     interpreted as an indication to the level of uncertainty". So the badge
-     beside the value states the ORDER (§3.1.1 makes longitude first normative),
-     never how good the fix is. §11.2 puts six decimals at about ten centimetres,
-     which is what the guide's ladder table publishes. */
+/* Precision ladder (C-14): data-precision reserves exact column width per decimal count; RFC 7946 §3.1.10 — digits ≠ uncertainty; badge shows ORDER, not fix quality. */
   .c-readout[data-precision] .c-readout__value--coord {
     font-variant-numeric: tabular-nums;
   }
@@ -2246,9 +2060,7 @@
     color: var(--color-text-subtle);
   }
 
-  /* =======================================================================
-     8. STAT / METRIC
-     ======================================================================= */
+/* 8. STAT / METRIC */
   .c-stat {
     display: grid;
     gap: calc(0.2rem * var(--density, 1));
@@ -2302,23 +2114,15 @@
   }
 }
 
-/* ============================================================================
-   CONTOUR — Components: Tabs, Disclosure, Accordion
-   ----------------------------------------------------------------------------
-   Naming: .c-<block> for the block, .c-<block>__<element> for parts,
-   .c-<block>--<variant> for variants.
-   ========================================================================= */
+/* CONTOUR — Components: Tabs, Disclosure, Accordion */
 
 @layer components {
-  /* =======================================================================
-     9. TABS
-     ======================================================================= */
+/* 9. TABS */
   .c-tabs {
     container-type: inline-size;
     display: flex;
     flex-direction: column;
     gap: calc(var(--space-lg) * var(--density, 1));
-    /* A tab strip scrolls rather than forcing its container wider. */
     min-inline-size: 0;
   }
 
@@ -2347,8 +2151,7 @@
   .c-tabs__tab {
     position: relative;
     scroll-snap-align: start;
-    /* A closable tab is a div (a button may not contain the close control);
-       inline-flex gives it the same one-line layout the button had. */
+/* Closable tab uses div (button can't contain close control); inline-flex matches button layout. */
     display: inline-flex;
     align-items: center;
     min-block-size: var(--target-control);
@@ -2454,7 +2257,7 @@
     min-inline-size: 0;
   }
 
-  /* Segmented control — a pill-shaped radio group */
+  /* Segmented control — pill-shaped radio group */
   .c-segmented {
     display: inline-flex;
     min-inline-size: 0;
@@ -2465,11 +2268,7 @@
     background: var(--color-surface-1);
   }
 
-  /* Direct children are the options. The class above is the authored path,
-     but the colour-vision toggle in §04 ships bare <button>s, and a bare
-     button keeps its min-content width the same way the class does — so the
-     shrink rule reaches them by element, not by class. Without it the group
-     runs to the widest word ("Achromatopsia") and out of its own section. */
+/* Shrink rule targets bare <button>/<label> (colour-vision toggle) so group doesn't overflow on wide labels. */
   .c-segmented > button,
   .c-segmented > label {
     min-width: 0;
@@ -2507,9 +2306,7 @@
     color: var(--color-on-primary);
   }
 
-  /* Segmented option wrapping a native radio. The input stays in the
-     accessibility tree and keeps native arrow-key navigation; the label
-     carries the visual state. */
+/* Native radio inside option keeps accessibility tree & arrow-key nav; label carries visual state. */
   .c-segmented__option:has(> input[type="radio"]) {
     cursor: pointer;
   }
@@ -2542,9 +2339,7 @@
     flex: none;
   }
 
-  /* =======================================================================
-     10. DISCLOSURE / ACCORDION
-     ======================================================================= */
+/* 10. DISCLOSURE / ACCORDION */
    .c-accordion {
      display: grid;
      gap: calc(var(--space-sm) * var(--density, 1));
@@ -2637,9 +2432,7 @@
     font-size: var(--type-sm);
     line-height: var(--leading-relaxed);
     max-inline-size: var(--measure-prose);
-    /* R22 WC4-25: allow smooth height transitions to/from auto where
-       supported. Progressive enhancement — browsers that don't support
-       interpolate-size simply snap open/closed. */
+/* interpolate-size: allow-keywords enables smooth height transitions to/from auto (progressive enhancement). */
     interpolate-size: allow-keywords;
     transition: block-size var(--dur-base) var(--ease-out-expo),
       opacity var(--dur-base) var(--ease-standard);
@@ -2686,10 +2479,7 @@
     outline-offset: 2px;
   }
 
-  /* The two glyphs are stacked and the active one is shown. The switch is
-     driven by the page's scheme (the meta element, via `color-scheme`), never
-     by a class the script writes — the toggle is a viewer, not a state
-     holder, so a reader who never runs JS still sees the right icon. */
+/* Stacked glyphs: active one shown via color-scheme meta, not JS class — toggle is viewer, not state holder. */
   .c-scheme-toggle__icons {
     display: inline-grid;
     place-items: center;
@@ -2749,17 +2539,10 @@
   }
 }
 
-/* ============================================================================
-   CONTOUR — Components: Form Controls
-   ----------------------------------------------------------------------------
-   Naming: .c-<block> for the block, .c-<block>__<element> for parts,
-   .c-<block>--<variant> for variants.
-   ========================================================================= */
+/* CONTOUR — Components: Form Controls; .c-<block> / .c-<block>__<element> / .c-<block>--<variant>. */
 
 @layer components {
-  /* =======================================================================
-     11. FORM CONTROLS
-     ======================================================================= */
+/* 11. FORM CONTROLS */
   .c-field {
     display: grid;
     gap: calc(0.4rem * var(--density, 1));
@@ -2930,10 +2713,7 @@
     border-color: var(--color-danger);
   }
 
-  /* R22 WC4-22: :user-invalid only matches after the user has interacted
-     with the field (blur), avoiding red borders on page load before the
-     user types. Progressive enhancement — browsers that don't support it
-     simply never match, and the JS-driven aria-invalid path still works. */
+/* :user-invalid matches only after user interaction (blur), so no red borders on load; browsers without it never match and aria-invalid still works. */
   .c-input:user-invalid,
   .c-select:user-invalid,
   .c-textarea:user-invalid {
@@ -3080,10 +2860,7 @@
     font-size: var(--type-micro);
     color: var(--color-text-subtle);
     margin-block-start: calc(-0.25rem * var(--density, 1));
-    /* R24-66: the ticks are `position: absolute`, so the host must establish a
-       containing block or they position against BODY (top 0) instead of the
-       host. The class rule covers the upgraded host; the element selector
-       covers the pre-upgrade custom element. */
+/* Ticks are position: absolute, so the host needs a containing block or they position against BODY; class rule covers the upgraded host, element selector covers the pre-upgrade custom element. */
     position: relative;
   }
   contour-range-scale {
@@ -3207,13 +2984,7 @@
     outline-offset: 2px;
   }
 
-  /* -- Combobox ---------------------------------------------------------
-     An autocomplete input with a listbox that opens on focus. The list is
-     a real <ul> with real <li> options, so it needs the same treatment as
-     every other list in the system: a scroller, a hover state and a chosen
-     mark. The input is a plain .c-input, so it inherits the control base
-     and only the list and its options are defined here.
-     --------------------------------------------------------------------- */
+/* Combobox: autocomplete input whose listbox opens on focus; real <ul>/<li> options with a scroller, hover state and chosen mark. The input is plain .c-input inheriting the control base. */
   .c-combobox {
     display: grid;
     gap: calc(0.25rem * var(--density, 1));
@@ -3272,17 +3043,10 @@
   .c-density-toggle__btn { flex: 0 0 auto; }
 }
 
-/* ============================================================================
-   CONTOUR — Components: Code, Tables, Meter, Progress, Legend, Alerts, Toast
-   ----------------------------------------------------------------------------
-   Naming: .c-<block> for the block, .c-<block>__<element> for parts,
-   .c-<block>--<variant> for variants.
-   ========================================================================= */
+/* CONTOUR — Components: Code, Tables, Meter, Progress, Legend, Alerts, Toast */
 
 @layer components {
-  /* =======================================================================
-     12. CODE
-     ======================================================================= */
+  /* 12. CODE */
   .c-code {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
@@ -3333,11 +3097,7 @@
     font-family: inherit;
   }
 
-  /* Numbered variant (CDS-075). The gutter is a real element per line, not a CSS
-     counter: a counter cannot be left out of a selection, and a number that is
-     not in the DOM cannot be left out of the copied text. `user-select: none`
-     covers the drag, `wireCopy` covers the clipboard, and the number is
-     `aria-hidden` so a screen reader reads the code and not the ruler. */
+  /* Numbered variant (CDS-075). The gutter is a real element per line, not a CSS */
   .c-code--numbered pre {
     padding-inline-start: 0;
   }
@@ -3377,9 +3137,7 @@
     font-style: italic;
   }
 
-  /* =======================================================================
-     13. DATA TABLE
-     ======================================================================= */
+  /* 13. DATA TABLE */
   .c-table--virtual thead th {
     position: sticky;
     inset-block-start: 0;
@@ -3434,9 +3192,7 @@
     min-block-size: calc(1rem * var(--density, 1));
   }
 
-  /* Container query: the table drops its optional columns when the table
-     itself gets narrow — independent of the viewport. A wide table in a
-     narrow sidebar still loses them. */
+  /* Container query: the table drops its optional columns when the table */
   @container table (inline-size < 40rem) {
     .c-table [data-col="optional"] {
       display: none;
@@ -3464,9 +3220,7 @@
     inset-block-start: 0;
     background: var(--color-surface-2);
     font-family: var(--font-mono);
-    /* R24-185: the body cell scales with --density-type; the header cell was
-       fixed at --type-micro, so a density change moved the body but not the
-       head. Scale it the same way. */
+    /* R24-185: the body cell scales with --density-type; the header cell was */
     font-size: calc(var(--type-micro) * var(--density-type));
     font-weight: var(--weight-medium);
     letter-spacing: var(--tracking-label);
@@ -3500,13 +3254,8 @@
     font-size: var(--type-xs);
   }
 
-  /* Density modes. Comfortable by default; compact for scanning.
-     Merged from components-data.css (C-36) so density no longer depends on
-     both files loading. */
-  /* R24-185: --density-row is a derived token (`calc(... * var(--density))`)
-     declared on :root, so it resolves ONCE at :root (AGENTS rule 3) and does
-     not re-derive when a scope sets --density. Re-declare it here against the
-     concrete per-scope density so a scoped change actually moves the row. */
+  /* Density modes. Comfortable by default; compact for scanning. */
+  /* R24-185: --density-row is a derived token (`calc(... * var(--density))`) */
   [data-density="compact"] {
     --density: var(--density-compact);
     --density-type: var(--density-type-compact);
@@ -3540,18 +3289,14 @@
     padding: calc(0.45rem * var(--density, 1)) calc(0.8rem * var(--density, 1));
   }
 
-  /* =======================================================================
-     13b. ADVANCED DISCLOSURE — capability-gated block (C-34)
-     ======================================================================= */
+  /* 13b. ADVANCED DISCLOSURE — capability-gated block (C-34) */
   .c-advanced {
     display: block;
     font-size: var(--type-sm);
     color: var(--color-text);
   }
 
-  /* =======================================================================
-     14. CONTOUR METER — progress drawn as elevation rings
-     ======================================================================= */
+  /* 14. CONTOUR METER — progress drawn as elevation rings */
   .c-meter {
     container-type: inline-size;
     --meter-value: 0.72;
@@ -3582,13 +3327,7 @@
       var(--meter-color) calc(var(--meter-value) * 360deg),
       transparent 0
     );
-    /* The ring carries the progress; the core carries the number. The ring
-       itself is invisible when there is no ring: at --meter-value 0 the
-       conic paints nothing, so an opaque ::before would read as a leftover.
-       The multiplier is 1000 (not 100): opacity is clamped to [0,1] by the
-       property, so clamp(0, value*100, 1) is an invalid 5 at value 0.05 and
-       gets ignored, leaving the ring fully visible. min(1, value*1000) stays
-       in range everywhere — 0 at 0, 1 at any value >= 0.001. */
+    /* The ring carries the progress; the core carries the number. The ring */
     opacity: min(1, calc(var(--meter-value) * 1000));
     -webkit-mask: radial-gradient(
       circle,
@@ -3601,20 +3340,7 @@
   .c-meter::after {
     content: "";
     position: absolute;
-    /* The end cap: a half-disc whose diameter equals the ring's stroke,
-       centred on the ring's mid-line where the arc stops. The flat edge lands
-       on the radius and the round bulge sweeps forward, so the arc terminates
-       in a round cap instead of a hard cut.
-       The ring's outer radius is half the meter (border-radius: 50%) and its
-       inner radius is the mask's 62% of the corner extent, so the stroke is
-       (0.5 - 0.62/√2) ≈ 0.0614 × size and the mid-line ≈ 0.47 × size.
-       The cap terminates the arc, so it is invisible when there is no arc:
-       at --meter-value 0 the conic paints nothing and a lone cap would be a
-       leftover. The multiplier is 1000 (not 100): opacity is clamped to
-       [0,1] by the property, so clamp(0, value*100, 1) is an invalid 5 at
-       value 0.05 and gets ignored, leaving the cap fully visible. min(1,
-       value*1000) stays in range everywhere — 0 at 0, 1 at any value >=
-       0.001. */
+    /* The end cap: a half-disc whose diameter equals the ring's stroke, */
     inset-block-start: 50%;
     inset-inline-start: 50%;
     inline-size: calc(var(--meter-size) * 0.0614);
@@ -3630,9 +3356,7 @@
     pointer-events: none;
   }
 
-  /* No bullseye. Concentric hairlines across the dial read as noise, not
-     as contour: the ring itself carries the progress, and the core carries
-     the number. */
+  /* No bullseye. Concentric hairlines across the dial read as noise, not */
 
   .c-meter__core {
     position: relative;
@@ -3670,9 +3394,7 @@
     --meter-color: var(--color-data);
   }
 
-  /* =======================================================================
-     15. PROGRESS BAR
-     ======================================================================= */
+  /* 15. PROGRESS BAR */
   .c-progress {
     display: block;
     inline-size: 100%;
@@ -3713,9 +3435,7 @@
     background: var(--color-accent);
   }
 
-  /* =======================================================================
-     16. LEGEND
-     ======================================================================= */
+  /* 16. LEGEND */
   .c-legend {
     container-type: inline-size;
     display: grid;
@@ -3742,9 +3462,7 @@
     }
   }
 
-  /* The inline legend: a wrapping row of keys that sits on the surface it
-     belongs to — a panel foot, a chart caption. No box, no border, and never
-     a name broken across two lines. */
+  /* The inline legend: a wrapping row of keys that sits on the surface it */
   .c-legend--inline {
     display: flex;
     flex-wrap: wrap;
@@ -3767,23 +3485,7 @@
   .c-legend__ramp {
     block-size: 10px;
     border-radius: var(--radius-pill);
-    /* A legend ramp answers "how big is this quantity", so it is ordered.
-       --gradient-heat is a multi-hue heat ramp and its lightness is not
-       monotonic by design (71, 78, 78, 70.4, 77, 62.36 across its six
-       stops) — feeding it to a ramp that implies order made the guide's own
-       legend sort a scale that sorts nothing. --chart-seq-* is one hue whose
-       intensity rises with the index, which is what a ramp means.
-       --gradient-heat stays on the playground chip, where it correctly means
-       "hot, not ordered".
-
-       Direction: seq-1 is the lowest band and seq-7 the highest, so the ramp
-       runs 1→7 left to right — the same direction as every scale printed under
-       it ("0 — quiet … 100 — busiest", "Quiet … Busiest", "0 … 18 k", and the
-       wc legend's ends[0] … ends[last]). It was written 7→1, which painted the
-       busiest end with the quietest colour in both themes: lightness falls
-       with the index in the light theme (92%→35%) and rises in the dark one
-       (30%→90%), so the inversion was not a theme artefact but a reversed
-       scale. */
+    /* A legend ramp answers "how big is this quantity", so it is ordered. */
     background: linear-gradient(
       90deg,
       var(--chart-seq-1),
@@ -3883,10 +3585,7 @@
       color: var(--color-text-subtle);
     }
 
-  /* Graduated legend: discrete class breaks with graduated symbols.
-     Each break is a sized swatch plus a label range. Differs from continuous
-     (smooth ramp) in that the steps are discrete and each carries its own
-     size/color encoding. */
+  /* Graduated legend: discrete class breaks with graduated symbols. */
   .c-legend--graduated {
     & .c-legend__items {
       grid-template-columns: 1fr;
@@ -3911,9 +3610,7 @@
     }
   }
 
-  /* =======================================================================
-     17. ALERTS / CALLOUTS
-     ======================================================================= */
+  /* 17. ALERTS / CALLOUTS */
   .c-alert {
     content-visibility: auto;
     contain-intrinsic-size: auto 120px;
@@ -4035,9 +3732,7 @@
     background: var(--color-surface-3);
   }
 
-  /* =======================================================================
-     18. TOAST
-     ======================================================================= */
+  /* 18. TOAST */
   .c-toast {
     display: flex;
     flex-wrap: wrap;
@@ -4054,9 +3749,7 @@
     max-inline-size: min(calc(28rem * var(--density, 1)), calc(100vw - calc(2rem * var(--density, 1))));
   }
 
-  /* =======================================================================
-     19. DOT — small status indicator
-     ======================================================================= */
+  /* 19. DOT — small status indicator */
   .c-dot {
     display: inline-grid;
     place-items: center;
@@ -4084,9 +3777,7 @@
     50% { opacity: 0.5; }
   }
 
-  /* =======================================================================
-     20. PULL-TO-REFRESH — touch-to-refresh indicator
-     ======================================================================= */
+  /* 20. PULL-TO-REFRESH — touch-to-refresh indicator */
   .c-pull-to-refresh {
     display: block;
     overflow: hidden;
@@ -4094,10 +3785,7 @@
     position: relative;
     touch-action: pan-x;
   }
-  /* The indicator rides the pull offset (R20 T-25): --ptr-offset had no
-     consumer at all, so the gesture was visually inert. It hides above the
-     content, slides in with the pull, and stays while refreshing or errored.
-     focus-within keeps the keyboard refresh button reachable. */
+  /* The indicator rides the pull offset (R20 T-25): --ptr-offset had no */
   .c-pull-to-refresh__indicator {
     position: absolute;
     inset-inline-start: 0;
@@ -4130,9 +3818,7 @@
     /* inherits the indicator's type and colour */
   }
 
-  /* =======================================================================
-     21. LIVE BADGE — a status word with a live dot
-     ======================================================================= */
+  /* 21. LIVE BADGE — a status word with a live dot */
   .c-live-badge {
     display: inline-flex;
     align-items: center;
@@ -4165,20 +3851,12 @@
   }
 }
 
-/* ============================================================================
-   CONTOUR — Components: Dialog, Tooltip
-   ----------------------------------------------------------------------------
-   Naming: .c-<block> for the block, .c-<block>__<element> for parts,
-   .c-<block>--<variant> for variants.
-   ========================================================================= */
+/* CONTOUR — Components: Dialog, Tooltip */
 
 @layer components {
-  /* =======================================================================
-     19. DIALOG
-     ======================================================================= */
+/* 19. DIALOG */
   .c-dialog {
-    /* The reset zeroes every margin, and that also removes the `margin: auto`
-       the platform uses to centre a modal dialog. Put it back. */
+/* Reset removes margin:auto used to center modal dialog; restore it. */
     margin: auto;
     max-block-size: calc(100dvh - calc(3rem * var(--density, 1)));
     inline-size: min(calc(34rem * var(--density, 1)), calc(100vw - calc(2rem * var(--density, 1))));
@@ -4188,15 +3866,9 @@
     background: var(--color-surface-1);
     color: var(--color-text);
     box-shadow: var(--shadow-xl);
-    /* Closed state: hidden and out of flow (FF-3). Without display:none the
-       dialog rendered as a full-width in-flow strip even when closed. */
+/* Closed dialog renders as full-width strip without display:none. */
     display: none;
-    /* Open/close transition (BY-50). Enhancement-only: native <dialog> owns
-       display via showModal()/close(), so the base declares the closed opacity
-       and a transition over opacity + display + overlay with allow-discrete;
-       the [open] rule carries opacity 1 and an @starting-style frame. An
-       engine without allow-discrete drops the whole transition and keeps
-       today's instant open. */
+/* Open/close transition: native <dialog> owns display; enhancement-only with allow-discrete fallback. */
     opacity: 0;
     transition: opacity var(--dur-base) var(--ease-standard),
       display var(--dur-base) var(--ease-standard) allow-discrete,
@@ -4204,7 +3876,6 @@
   }
 
   .c-dialog[open] {
-    /* Modal overlay: fixed position, centred, above the page (FF-3). */
     display: block;
     position: fixed;
     inset: 0;
@@ -4275,19 +3946,13 @@
     outline-offset: -2px;
   }
 
-  /* =======================================================================
-     19a. DIALOG shadow parts (::part) — R16-50
-     ======================================================================= */
-  /* Closed-state parity with the light twin: the inner dialog is display:none,
-     but the host itself stayed a full-width in-flow strip (R25-12). Hide the
-     host while closed so a closed shadow dialog occupies no layout. */
+/* 19a. DIALOG shadow parts (::part) — R16-50 */
+/* Shadow host closed: inner dialog is display:none but host stayed full-width; hide host. */
   contour-shadow-dialog:not([open]) {
     display: none;
   }
 
-  /* Expose shadow-dialog root for consumer styling via ::part().
-     Internal parts (head, body, foot, close) are already styled by the
-     adopted .c-dialog__* class rules inside the shadow root. */
+/* Expose shadow-dialog root via ::part(); internal parts styled by adopted .c-dialog__* rules. */
   contour-shadow-dialog::part(dialog) {
     padding: 0;
     border: 1px solid var(--color-border-strong);
@@ -4296,8 +3961,7 @@
     color: var(--color-text);
   }
 
-  /* Expose shadow-input root for consumer styling via ::part().
-     Mirrors .c-input so the shadow input is styleable at the same seam. */
+/* Expose shadow-input root via ::part(); mirrors .c-input for same styling seam. */
   contour-shadow-input::part(input) {
     box-sizing: border-box;
     inline-size: 100%;
@@ -4313,9 +3977,7 @@
     line-height: 1.4;
   }
 
-  /* =======================================================================
-     20. TOOLTIP (popover hint)
-     ======================================================================= */
+/* 20. TOOLTIP (popover hint) */
   .c-tooltip {
     position: fixed;
     margin: 0;
@@ -4334,16 +3996,13 @@
     background: transparent;
   }
 
-  /* Popover API fallback: when the API is unavailable, toggle visibility
-     via .is-open instead of relying on the UA popover stylesheet. */
+/* Popover API fallback: toggle visibility via .is-open when API unavailable. */
   @supports not (selector(:popover-open)) {
     .c-tooltip { display: none; }
     .c-tooltip.is-open { display: block; }
   }
 
-  /* Static-position fallback: when anchor positioning is unsupported, the
-     tooltip falls back to absolute positioning with inset (base rule above).
-     Anchor positioning is enhancement-only (Limited support). */
+/* Anchor positioning fallback: falls back to absolute positioning when unsupported (enhancement-only). */
   @supports (anchor-name: --x) {
     .c-tooltip {
       position-area: block-start;
@@ -5363,10 +5022,7 @@
       position-try-order: most-block-size;
     }
   }
-  /* Popover hosts: the UA [popover] rule sets color:CanvasText, which ignores
-     the theme text colour, so an upgraded host reads black/white while the
-     static specimen reads the theme ink (R28-29 / CONS-01). Pin the theme text
-     colour on every popover host. */
+  /* Popover hosts: the UA [popover] rule sets color:CanvasText, which ignores */
   .c-popover, .c-hover-card, .c-context-menu, .c-map-popup {
     color: var(--color-text);
   }
@@ -5842,9 +5498,7 @@
   .c-tags-input { display: flex; flex-wrap: wrap; gap: calc(var(--space-2xs) * var(--density, 1)); align-items: center; border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: calc(var(--space-2xs) * var(--density, 1)); transition: border-color var(--dur-fast) var(--ease-standard); }
   .c-tags-input__input { border: none; outline: none; flex: 1;     min-inline-size: calc(6rem * var(--density, 1)); font-size: var(--type-sm); background: transparent; color: var(--color-text); }
   .c-tags-input__tag { display: inline-flex; align-items: center; gap: calc(var(--space-2xs) * var(--density, 1)); }
-  /* A pointer target: WCAG 2.2 AA asks for 24×24. Without a size this button
-     measured 18.9×20.1 in the guide's specimen, which component-inventory
-     caught. The glyph stays small; the hit area does not. */
+  /* A pointer target: WCAG 2.2 AA asks for 24×24. Without a size this button */
   .c-tags-input__remove {
     display: inline-flex;
     align-items: center;
@@ -5878,9 +5532,7 @@
   /* -- Calendar ---------------------------------------------------------- */
   .c-calendar { display: block; }
   .c-calendar__grid { display: grid;     grid-template-columns: repeat(7, minmax(calc(2.75rem * var(--density, 1)), 1fr)); gap: 2px; }
-  /* The ARIA rows must not become layout boxes: the seven-column flow is drawn
-     by the grid, so a row is display:contents (the date-picker's own pattern).
-     Without this each row was one grid item and the days stacked in columns. */
+  /* The ARIA rows must not become layout boxes: the seven-column flow is drawn */
   .c-calendar__row { display: contents; }
   .c-calendar__weekday { font-size: var(--type-xs); color: var(--color-text-muted); text-align: center; }
   .c-calendar__day { aspect-ratio: 1; min-inline-size: var(--target-option); min-block-size: var(--target-option); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface-1); color: var(--color-text); cursor: pointer; font-size: var(--type-xs); }
@@ -5912,13 +5564,7 @@
   .c-tree-grid { display: block; overflow: auto; content-visibility: auto; contain-intrinsic-size: auto 300px; }
   .c-tree-grid__table { inline-size: 100%; }
 
-  /* -- Tree -------------------------------------------------------------
-     A tree is a list of nodes; the block class is the only thing a consumer
-     writes, and the element classes below are what the component renders.
-     The toggle rotates on expand, the leaf is a node with no children, and
-     the select is an optional checkbox column — all styled here so a reader
-     who copies the markup gets a working tree without the script.
-     --------------------------------------------------------------------- */
+  /* -- Tree ------------------------------------------------------------- */
   .c-tree {
     display: block;
     font-size: var(--type-sm);
@@ -6010,9 +5656,7 @@
     transform: translateY(1px);
   }
 
-  /* =======================================================================
-     DRAGGABLE — drag source with native DnD + keyboard move
-     ======================================================================= */
+  /* DRAGGABLE — drag source with native DnD + keyboard move */
   .c-draggable {
     cursor: grab;
     user-select: none;
@@ -6026,9 +5670,7 @@
     border: 1px dashed var(--color-border);
   }
 
-  /* =======================================================================
-     DROP-INDICATOR — shows where a dragged item will land
-     ======================================================================= */
+  /* DROP-INDICATOR — shows where a dragged item will land */
   .c-drop-indicator {
     position: relative;
     contain: layout;
@@ -6043,9 +5685,7 @@
     white-space: nowrap;
   }
 
-  /* =======================================================================
-     DROP-ZONE — drop target with active/reject states
-     ======================================================================= */
+  /* DROP-ZONE — drop target with active/reject states */
   .c-drop-zone {
     border: 2px dashed var(--color-border-subtle);
     border-radius: var(--radius-md);
@@ -6069,9 +5709,7 @@
     color: var(--color-text);
   }
 
-  /* =======================================================================
-     RESIZABLE — split pane with draggable handle
-     ======================================================================= */
+  /* RESIZABLE — split pane with draggable handle */
   .c-resizable {
     display: flex;
     gap: calc(0.25rem * var(--density, 1));
@@ -6096,9 +5734,7 @@
     overflow: auto;
   }
 
-  /* =======================================================================
-     SCROLL-AREA — scrollable region with optional title
-     ======================================================================= */
+  /* SCROLL-AREA — scrollable region with optional title */
   .c-scroll-area {
     overflow: auto;
     contain: layout;
@@ -6111,11 +5747,7 @@
     border-block-end: 1px solid var(--color-border-subtle);
   }
 
-  /* =======================================================================
-     GENERATED CLASS CONTRACT (R18-13)
-     Classes the components build at runtime that had no rule. Each is a real
-     element the system emits; without a rule it renders as unstyled text.
-     ======================================================================= */
+  /* GENERATED CLASS CONTRACT (R18-13) */
 
   /* message family — the error/help line under a control */
   .c-input__message,
@@ -6362,9 +5994,7 @@
   }
 
 
-  /* =======================================================================
-     GENERATED CLASS CONTRACT (R18-13, batch 2)
-     ======================================================================= */
+  /* GENERATED CLASS CONTRACT (R18-13, batch 2) */
   .c-badge--dot { inline-size: 0.5rem; block-size: 0.5rem; padding: 0; border-radius: 50%; }
   /* Carousel indicators */
   .c-carousel__dots { display: flex; gap: calc(0.3rem * var(--density, 1)); justify-content: center; }
@@ -6380,10 +6010,7 @@
   .c-carousel__dot.is-active { background: var(--color-primary); border-color: var(--color-primary); }
   /* Notification dismiss / empty / label */
   .c-notification-center__item { display: flex; align-items: center; gap: calc(0.4rem * var(--density, 1)); }
-  /* "Read" is a weight change, not an opacity change. `opacity: 0.6` on the
-     whole row dropped the label under 4.5:1 — a WCAG 1.4.3 failure the a11y
-     addon caught — and it carried the state by dimming alone. Weight keeps the
-     text at full contrast and gives the state a shape. */
+  /* "Read" is a weight change, not an opacity change. `opacity: 0.6` on the */
   .c-notification-center__item.is-read .c-notification-center__item-label { font-weight: 400; }
   .c-notification-center__item:not(.is-read) .c-notification-center__item-label { font-weight: 600; }
   .c-notification-center__item-label { flex: 1; }
@@ -6499,9 +6126,7 @@
 
   .c-range__sparkline { inline-size: 100%; block-size: 2rem; display: block; }
 
-  /* R24-21: base resize handle. The handle had no CSS rule — only the
-     --dragging modifier — so it was a 0-width, unnamed, frozen element.
-     Give it a ≥24px hit band, a grip, and a resize cursor. */
+  /* R24-21: base resize handle. The handle had no CSS rule — only the */
   .c-resize-handle {
     display: grid;
     place-items: center;
@@ -6510,9 +6135,7 @@
     cursor: col-resize;
     background: var(--color-border-subtle);
     border-radius: var(--radius-sm);
-    /* The same grip the .c-panel edge handle wears (components-shell.css), so
-       the Resizable panels specimen and the dedicated Resize handle specimen
-       read as one affordance (R28). */
+    /* The same grip the .c-panel edge handle wears (components-shell.css), so */
     color: var(--color-control-edge);
     transition: background var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
   }
@@ -6593,9 +6216,7 @@
     flex: none;
     vertical-align: -0.125em;
   }
-  /* R24-22: toggle state for icon buttons. When the sprite is missing
-     (dist-only consumer without icons.svg), the icon is blank — but the
-     [aria-pressed] state must still be visible so the toggle is not silent. */
+  /* R24-22: toggle state for icon buttons. When the sprite is missing */
   .c-btn[aria-pressed="true"] {
     background: var(--color-primary-soft);
     color: var(--color-primary);
@@ -6613,19 +6234,14 @@
   .c-analysis-stack__header { margin: 0; }
   .c-analysis-stack__title { font-size: var(--type-sm); font-weight: var(--weight-semibold); color: var(--color-text); }
 
-  /* Query builder (R18-34): a list of field/operator/value rows. The controls
-     carry `c-input` (they are real inputs, not bare natives) — which sets
-     `inline-size: 100%` — so the flex items size by flex-basis, not by that
-     declaration. */
+  /* Query builder (R18-34): a list of field/operator/value rows. The controls */
   .c-query-builder { display: flex; flex-direction: column; gap: 0.5rem; }
   .c-query-builder__list { display: flex; flex-direction: column; gap: 0.5rem; }
   .c-query-builder__row { display: flex; gap: 0.5rem; align-items: center; }
   .c-query-builder__field, .c-query-builder__op { flex: 1 1 0; min-inline-size: 0; }
   .c-query-builder__value { flex: 2 1 0; min-inline-size: 0; }
   .c-query-builder__remove { flex: 0 0 auto; }
-  /* Reordering controls (WC5-75). They sit with the remove button at the end
-     of the row and never shrink, so a narrow row scrolls its controls rather
-     than crushing them. */
+  /* Reordering controls (WC5-75). They sit with the remove button at the end */
   .c-query-builder__move { flex: 0 0 auto; }
   .c-query-builder__connector { flex: 0 0 auto; align-self: center; font-size: var(--type-sm); color: var(--color-text-muted); }
   .c-query-builder__connector__op { inline-size: auto; }
@@ -6654,18 +6270,10 @@
   .c-skip-link:focus-visible { transform: translateY(0); }
 }
 
-/* ============================================================================
-   CONTOUR — Shell & shared components
-   ----------------------------------------------------------------------------
-   The command palette, menus, tags, and the affordance layer: the small
-   signifiers that tell a user what an element does before they touch it.
-   ========================================================================= */
+/* CONTOUR — Shell & shared components */
 
 @layer components {
-  /* =======================================================================
-     1. SEARCH TRIGGER
-     A pill that looks like an input, with the shortcut advertised on it.
-     ======================================================================= */
+  /* 1. SEARCH TRIGGER */
   .c-search-trigger {
     display: inline-flex;
     align-items: center;
@@ -6724,17 +6332,9 @@
     }
   }
 
-  /* =======================================================================
-     2. COMMAND PALETTE
-     The system's front door. A search field, grouped results, and full
-     keyboard control.
-     ======================================================================= */
+  /* 2. COMMAND PALETTE */
   .c-command {
-    /* A popover must never carry an author `display` rule: the UA's
-       `[popover]:not(:popover-open) { display: none }` is what keeps it
-       hidden, and any author display overrides it — which would leave the
-       palette rendered inline in the page flow. Display is therefore only
-       ever set when the palette is open. */
+    /* A popover must never carry an author `display` rule: the UA's */
     inline-size: min(calc(38rem * var(--density, 1)), calc(100vw - calc(2rem * var(--density, 1))));
     max-block-size: min(calc(30rem * var(--density, 1)), calc(100svh - calc(8rem * var(--density, 1))));
     /* Centring is stated explicitly rather than inherited from the user
@@ -6749,11 +6349,7 @@
     color: var(--color-text);
     box-shadow: var(--shadow-xl);
     overflow: hidden;
-    /* Open/close transition (BY-50). Enhancement-only: `transition-behavior:
-       allow-discrete` is newly available (2024-08-06), so an engine without it
-       drops the whole `transition` declaration and gets today's instant open —
-       the correct no-animation fallback. `display` is NOT set here, per the
-       popover rule; the open rule below is the only author display. */
+    /* Open/close transition (BY-50). Enhancement-only: `transition-behavior: */
     opacity: 0;
     translate: 0 6px;
     transition: opacity var(--dur-base) var(--ease-standard),
@@ -6965,11 +6561,7 @@
     --kbd-font-size: calc(0.625rem * var(--density, 1));
   }
 
-  /* =======================================================================
-     3. MENU
-     A dropdown of actions. Items show their shortcut, so the keyboard
-     route is discoverable.
-     ======================================================================= */
+  /* 3. MENU */
   .c-menu {
     min-inline-size: calc(12rem * var(--density, 1));
     padding: calc(0.3rem * var(--density, 1));
@@ -7083,10 +6675,7 @@
     color: var(--color-text-subtle);
   }
 
-  /* =======================================================================
-     4. TAG
-     A removable label. The remove control is a real button.
-     ======================================================================= */
+  /* 4. TAG */
   .c-tag {
     min-block-size: var(--target-control);
     contain: layout;
@@ -7113,15 +6702,7 @@
   .c-tag__remove {
     display: grid;
     place-items: center;
-    /* The hit area IS the target, so it is the box that has to reach 24 CSS px:
-       WCAG 2.5.8 and this system's own --target-option floor (a list option at
-       24), which is what a chip's remove control is. Measured at 0.9rem this
-       button was 14.4x14.4 — the only genuinely sub-floor discrete control in
-       the guide; the eight 21.4px text links are inline content 2.5.8 excuses.
-       What changes on screen: the box, and with it the circular hover wash
-       (border-radius 50% paints the whole box), grows from 14.4px to 24px and
-       lifts the chip's height with it. The glyph does not:
-       `.c-tag__remove svg` stays 0.65rem. */
+    /* The hit area IS the target, so it is the box that has to reach 24 CSS px: */
     inline-size: var(--target-option);
     block-size: var(--target-option);
     margin-inline-end: calc(-0.2rem * var(--density, 1));
@@ -7144,11 +6725,7 @@
     block-size: 0.65rem;
   }
 
-  /* =======================================================================
-     5. AFFORDANCE LAYER
-     The signifiers. Every interactive class announces itself before the
-     user commits to it.
-     ======================================================================= */
+  /* 5. AFFORDANCE LAYER */
 
   /* Copy feedback — the icon becomes a check, so the result is visible
      without reading a toast. */
@@ -7174,9 +6751,7 @@
     }
   }
 
-/* Drag handle — the base grip the web component renders (R27-04). Before
-     this it had no visual node at all: an invisible, focusable separator.
-     The --dots variant below is the layer panel's own dot grid. */
+/* Drag handle — the base grip the web component renders (R27-04). Before */
   .c-drag-handle {
     display: inline-grid;
     place-items: center;
@@ -7250,23 +6825,12 @@
     position: absolute;
     inset-inline-end: 0;
     inset-block: 0;
-    /* 24px, not 8px: this is an interactive control (`role="separator"`,
-       tabindex 0, `col-resize`), and the project enforces the WCAG 2.5.8 AA
-       24px floor as a hard gate — the inventory measured the old 0.5rem box at
-       8px and refused it. The visible mark stays the 2px bar below, centred by
-       `place-items`, so the panel looks the same and only the grab band grows.
-       Trade-off: a 24px band at the panel's inline-end now takes pointer
-       events over that strip, so do not put a link flush against the edge. */
+    /* 24px, not 8px: this is an interactive control (`role="separator"`, */
     inline-size: calc(1.5rem * var(--density, 1));
     cursor: col-resize;
     display: grid;
     place-items: center;
-    /* The grip has to read before anything hovers it: the edge itself is the
-       only affordance, and a mark that appears on demand is implied rather
-       than shown. `--color-control-edge` is the token the 3:1 contract
-       measures control edges against — measured here on every surface a panel
-       can sit on, in both themes; the fainter colour it replaced failed at
-       1.94:1 light and 2.10:1 dark. */
+    /* The grip has to read before anything hovers it: the edge itself is the */
     color: var(--color-control-edge);
     transition: color var(--dur-fast) var(--ease-standard);
   }
@@ -7349,21 +6913,11 @@
   }
 }
 
-/* ============================================================================
-   CONTOUR — Data & dashboard components
-   ----------------------------------------------------------------------------
-   For technical dashboards: KPI tiles, panels, filter bars, dense tables,
-   chart frames and legends. These components read data; they are tuned for
-   scanning and comparison rather than for narrative.
-   ========================================================================= */
+/* CONTOUR — Data & dashboard components: KPI tiles, panels, filter bars, dense tables, chart frames and legends; tuned for scanning and comparison. */
 
 @layer components {
 
-  /* =======================================================================
-     1. DASHBOARD GRID
-     A twelve-column grid, the standard for analytical layouts. Panels span
-     whole columns; on narrow screens everything stacks.
-     ======================================================================= */
+/* 1. DASHBOARD GRID — twelve-column grid; panels span whole columns, stack on narrow screens. */
   .c-chart-grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -7410,11 +6964,7 @@
     border-radius: var(--radius-lg);
     background: var(--color-surface-1);
     min-inline-size: 0;
-    /* `.c-kpi` is a size container, so its intrinsic size is 0 and inside a
-       flex row it collapses to padding: the four async-state tiles in §Actions
-       measured 42 px wide inside a 1061 px cluster, with their text escaping
-       the tile. A KPI in a cluster is a cell, not a shrink-to-fit — give it a
-       flex basis so it takes its share. */
+/* .c-kpi is a size container (intrinsic 0); give cluster children flex: 1 1 0 so they take their share instead of collapsing to padding. */
   }
   .c-cluster > .c-kpi {
     flex: 1 1 0;
@@ -7594,10 +7144,7 @@
     opacity: 0.55;
   }
 
-  /* =======================================================================
-     3. SPARKLINE
-     A trend without axes. Always paired with a number.
-     ======================================================================= */
+/* SPARKLINE — a trend without axes, always paired with a number. */
   .c-sparkline {
     display: block;
     inline-size: 100%;
@@ -7637,20 +7184,11 @@
     fill: var(--color-primary);
   }
 
-  /* =======================================================================
-     4. PANEL
-     The tile that holds a chart or a table. Header, body, and an optional
-     status — every panel reports its own state, so one broken widget never
-     blanks the screen.
-     ======================================================================= */
+/* PANEL — tile holding a chart or table; header, body, optional status, reports its own state. */
   .c-panel {
     content-visibility: auto;
     contain-intrinsic-size: auto 200px;
-    /* The grip is `position: absolute` with `inset-block: 0`, so it needs the
-       panel as its containing block. `container-type: inline-size` does not
-       provide one in Chromium — measured, the grip resolved against the
-       section instead and stretched to the section's full height, painting its
-       bar hundreds of pixels outside the panel. Say it explicitly. */
+/* The grip needs the panel as its containing block (container-type inline-size does not in Chromium); set position: relative explicitly. */
     position: relative;
     container-type: inline-size;
     display: flex;
@@ -7764,10 +7302,7 @@
   }
 
 
-  /* =======================================================================
-     3b. MEASURE OVERLAY
-     Distance/area measurement tool for maps.
-     ======================================================================= */
+/* 3b. MEASURE OVERLAY — distance/area measurement tool for maps. */
   .c-measure {
     position: absolute;
     inset: 0;
@@ -7844,9 +7379,7 @@
   }
 }
 
-/* ============================================================================
-   CONTOUR — Data & dashboard components (charts, gauges, axes, marks)
-   ========================================================================= */
+/* CONTOUR — Data & dashboard components (charts, gauges, axes, marks) */
 
 @layer components {
 
@@ -8196,9 +7729,7 @@
   .c-chart__band--div-mid { fill: var(--chart-div-mid); }
   .c-chart__band--div-pos { fill: var(--chart-div-pos); }
 
-  /* The legend previews the pattern so key and chart agree. Series 1 is solid
-     (--chart-dash-1 is none); painted with background-color because the base
-     swatch is transparent to let a dashed key show the surface through. */
+  /* The legend previews the pattern so key and chart agree. Series 1 is solid */
   .c-legend__swatch--line[data-series="1"] {
     background-color: var(--c, var(--chart-1));
   }
@@ -8429,9 +7960,7 @@
     align-items: center;
     gap: calc(var(--space-3xs) * var(--density, 1));
   }
-  /* Value ticks positioned by --tick-pos (a percent of the numeric range), not
-     flex space-between, so a tick sits where its value is. Authored ticks keep
-     the flex rule above. */
+  /* Value ticks positioned by --tick-pos (a percent of the numeric range), not */
   .c-axis--value-ticks {
     display: block;
     inline-size: 100%;
@@ -8509,9 +8038,7 @@
     z-index: var(--z-raised);
   }
 
-  /* =======================================================================
-     STACKED BAR — segmented bar chart
-     ======================================================================= */
+  /* STACKED BAR — segmented bar chart */
   .c-stacked-bar {
     display: flex;
     inline-size: 100%;
@@ -8525,9 +8052,7 @@
     min-inline-size: 2px;
   }
 
-  /* =======================================================================
-     CATEGORY — listbox with bar tracks
-     ======================================================================= */
+  /* CATEGORY — listbox with bar tracks */
   .c-category {
     display: grid;
     gap: calc(var(--space-3xs) * var(--density, 1));
@@ -8548,9 +8073,7 @@
   .c-category__label { font-size: var(--type-sm); }
   .c-category__value { font-family: var(--font-mono); font-size: var(--type-xs); color: var(--color-text-muted); }
 
-  /* =======================================================================
-     DONUT — ring chart
-     ======================================================================= */
+  /* DONUT — ring chart */
   .c-donut {
     display: grid;
     gap: calc(var(--space-2xs) * var(--density, 1));
@@ -8561,9 +8084,7 @@
     block-size: calc(8rem * var(--density, 1));
     --donut-stroke-width: 6;
   }
-  /* Filled annular sectors. Each slice carries its own --c from the item's
-     colour (or the --chart-N ramp), so the ring is per-slice coloured rather
-     than one monochrome outline (DC-3). */
+  /* Filled annular sectors. Each slice carries its own --c from the item's */
   .c-donut__slice {
     fill: var(--c, var(--chart-1));
     /* The gap between slices matches the base surface. --color-surface-0 was
@@ -8613,9 +8134,7 @@
     border-radius: var(--radius-xs);
   }
 
-  /* =======================================================================
-     TIME SERIES — bar/point chart with axis
-     ======================================================================= */
+  /* TIME SERIES — bar/point chart with axis */
   .c-time-series {
     display: grid;
     gap: calc(var(--space-2xs) * var(--density, 1));
@@ -8636,17 +8155,13 @@
     min-inline-size: 2px;
   }
   .c-time-series__point {
-    /* SVG circle: `fill` paints it, `background` does not (R24-30). r is set
-       as an attribute in the component; these two rules used to size an HTML
-       box that never existed, leaving every point black. */
+    /* SVG circle: `fill` paints it, `background` does not (R24-30). r is set */
     fill: var(--color-primary);
     stroke: var(--color-surface-1);
     stroke-width: 1.5;
   }
 
-  /* =======================================================================
-     PIVOT — cross-tab
-     ======================================================================= */
+  /* PIVOT — cross-tab */
   .c-pivot {
     display: grid;
     overflow: auto;
@@ -8681,9 +8196,7 @@
     flex: 0 0 auto;
   }
 
-  /* =======================================================================
-     GLYPH-SCALE BLOCKS — fixed 24–32 px canvas for MapLibre symbol layers
-     ======================================================================= */
+  /* GLYPH-SCALE BLOCKS — fixed 24–32 px canvas for MapLibre symbol layers */
   .c-donut-glyph,
   .c-sparkline-glyph,
   .c-purity-ring {
@@ -8719,19 +8232,11 @@
   }
 }
 
-/* ============================================================================
-   CONTOUR — Data & dashboard components
-   ----------------------------------------------------------------------------
-   For technical dashboards: KPI tiles, panels, filter bars, dense tables,
-   chart frames and legends. These components read data; they are tuned for
-   scanning and comparison rather than for narrative.
-   ========================================================================= */
+/* CONTOUR — Data & dashboard components: KPI tiles, panels, filter bars, dense tables, chart frames. */
 
 @layer components {
 
-  /* =======================================================================
-     6. FILTER BAR & PILLS
-     ======================================================================= */
+/* 6. FILTER BAR & PILLS */
   .c-filter-bar {
     display: flex;
     align-items: center;
@@ -8847,9 +8352,7 @@
     outline-offset: 2px;
   }
 
-  /* =======================================================================
-     7. TABLE — sortable, selectable, density-aware
-     ======================================================================= */
+/* 7. TABLE — sortable, selectable, density-aware */
 .c-table th[aria-sort] {
      cursor: pointer;
      user-select: none;
@@ -8931,9 +8434,7 @@
     }
   }
 
-  /* =======================================================================
-     8. TIME RANGE
-     ======================================================================= */
+/* 8. TIME RANGE */
   .c-time-range {
     display: inline-flex;
     flex-wrap: wrap;
@@ -8943,10 +8444,7 @@
     font-size: var(--type-micro);
     letter-spacing: 0.04em;
     color: var(--color-text-subtle);
-    /* R24-66: the ticks are `position: absolute`, so the host must establish a
-       containing block or they position against BODY (top 0) instead of the
-       host. The class rule covers the upgraded host; the element selector
-       covers the pre-upgrade custom element. */
+/* position:relative establishes containing block for absolute-positioned ticks (R24-66); covers both class and element. */
     position: relative;
   }
   contour-time-range {
@@ -8957,9 +8455,7 @@
     overflow-wrap: anywhere;
   }
 
-  /* =======================================================================
-     9. ACTIVITY FEED
-     ======================================================================= */
+/* 9. ACTIVITY FEED */
   .c-activity {
     display: grid;
     gap: calc(var(--space-sm) * var(--density, 1));
@@ -9014,10 +8510,7 @@
     max-inline-size: calc(8rem * var(--density, 1));
   }
 
-  /* =======================================================================
-     10. ACTIVITY FEED
-     A chronological event feed with severity levels, timestamps, and filtering.
-     ======================================================================= */
+/* 10. ACTIVITY FEED — chronological event feed with severity, timestamps, filtering. */
   .c-activity-feed {
     display: flex;
     flex-direction: column;
@@ -9171,7 +8664,7 @@
     border: 1px solid var(--color-border);
     display: grid;
     place-items: center;
-    /* R24-78: compass not draggable — grab cursor promised drag that does nothing. Cardinals are input; body is readout. */
+    /* R24-78: compass body not draggable — grab cursor implied drag; cardinals are inputs, body is readout. */
     cursor: default;
     user-select: none;
   }
@@ -9203,7 +8696,7 @@
     place-items: center;
     min-block-size: 1.5rem;
     min-inline-size: 1.5rem;
-    /* R24-78: cardinals are buttons (role=button), so they get honest pointer cursor. */
+    /* R24-78: cardinals are buttons (role=button) — honest pointer cursor. */
     cursor: pointer;
     border-radius: var(--radius-xs);
   }
@@ -9323,9 +8816,7 @@
     padding: calc(var(--space-2xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1));
     border-radius: var(--radius-sm);
     font-size: var(--type-sm);
-    /* R24-78: the item is not pointer-draggable — reorder is keyboard-only
-       (the drag handle's ArrowUp/ArrowDown). The grab cursor promised a mouse
-       drag that does nothing; the item's buttons keep their own pointer. */
+/* R24-78: item not pointer-draggable — reorder is keyboard-only (drag handle ArrowUp/Down); grab cursor promised mouse drag that does nothing. */
     cursor: default;
     min-inline-size: 0;
     overflow: hidden;
@@ -9408,8 +8899,7 @@
   .c-layer-panel__zoom,
   .c-layer-panel__remove {
     flex: 0 0 auto;
-    /* A pointer target: WCAG 2.2 AA asks for 24×24. The glyph and padding alone
-       measured 30×22, which component-inventory caught. */
+/* WCAG 2.2 AA 24×24: glyph+padding measured 30×22, component-inventory caught it. */
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -9440,9 +8930,7 @@
     padding: calc(var(--space-md) * var(--density, 1));
   }
 
-  /* =======================================================================
-     8f. TIME SLIDER — temporal data scrubber
-     ======================================================================= */
+  /* 8f. TIME SLIDER — temporal data scrubber */
   .c-time-slider {
     display: flex;
     flex-wrap: wrap;
@@ -9508,9 +8996,7 @@
     max-inline-size: calc(8rem * var(--density, 1));
   }
 
-  /* =======================================================================
-     8g. COMPARISON — before/after map comparison
-     ======================================================================= */
+  /* 8g. COMPARISON — before/after map comparison */
   .c-comparison {
     display: block;
     position: relative;
@@ -9607,9 +9093,7 @@
   .c-comparison__label--before { inset-inline-start: var(--space-xs); }
   .c-comparison__label--after { inset-inline-end: var(--space-xs); }
 
-  /* =======================================================================
-     8h. HEXBIN — hexagonal binning for point density
-     ======================================================================= */
+  /* 8h. HEXBIN — hexagonal binning for point density */
   .c-hexbin {
     display: grid;
     gap: 2px;
@@ -9672,9 +9156,7 @@
     min-inline-size: 2.5rem;
   }
 
-  /* =======================================================================
-     8i. FLOW MAP — origin-destination flows
-     ======================================================================= */
+  /* 8i. FLOW MAP — origin-destination flows */
   .c-flow-map {
     position: relative;
     inline-size: 100%;
@@ -9742,9 +9224,7 @@
      color: var(--color-text-muted);
    }
 
-  /* =======================================================================
-     8j. ISOCHRONE — travel-time polygons
-     ======================================================================= */
+  /* 8j. ISOCHRONE — travel-time polygons */
   .c-isochrone {
     position: relative;
     inline-size: 100%;
@@ -9801,9 +9281,7 @@
     stroke-width: 2;
   }
 
-  /* =======================================================================
-     8k. CATCHMENT — service area boundaries
-     ======================================================================= */
+  /* 8k. CATCHMENT — service area boundaries */
   .c-catchment {
     position: relative;
     inline-size: 100%;
@@ -9851,9 +9329,7 @@
     fill: var(--color-text-subtle);
   }
 
-  /* =======================================================================
-     9. MAP SLOT — the chrome around a map
-     ======================================================================= */
+  /* 9. MAP SLOT — the chrome around a map */
   .c-map-slot {
     display: block;
     position: relative;
@@ -9917,16 +9393,7 @@
     color: var(--color-text-muted);
   }
 
-  /* The attribution band (C-15). A credit line is not decoration: the vendor's
-     terms let us choose its colour and size and forbid hiding it, so this is a
-     layout zone with an owned corner, and every geometry on it comes from
-     `--map-attribution-*` above — a consumer that needs the bottom-right corner
-     moves the band by setting tokens, never by overriding a rule and praying
-     about specificity.
-     The text is the body pair (`--color-text` on `--color-surface-1`), not
-     `--color-text-subtle`: the same promise `map-chrome.css` makes to the
-     engine's own control, and the reason `contrast-and-aria.mjs` already
-     measures it — a credit that falls below 4.5:1 is a credit nobody reads. */
+/* C-15 attribution band: vendor terms forbid hiding; geometry from --map-attribution-* tokens so consumer moves corner via tokens, not specificity. Text uses body pair (--color-text on --color-surface-1) for 4.5:1 measured by contrast-and-aria.mjs. */
   .c-map-slot__attribution {
     position: absolute;
     inset-block-end: var(--map-attribution-inset-block);
@@ -9945,10 +9412,7 @@
     color: var(--color-text);
   }
 
-  /* The provider mark sits in a box this system reserves and never paints:
-     65×20 is the size the vendor ships, published in their own CSS as a minimum.
-     A mark that is recoloured or shrunk to suit the theme is the breach, so the
-     rule sizes the SLOT and stops there. */
+/* Provider mark slot: vendor ships 65×20 minimum; system reserves slot, never paints/recolours — shrinking is the breach. */
   .c-map-slot__attribution-mark {
     flex: 0 0 auto;
     min-inline-size: var(--map-attribution-logo-inline);
@@ -9963,9 +9427,7 @@
     text-underline-offset: 2px;
   }
 
-  /* =======================================================================
-     MAP AREA — the canvas container (Airship-inspired)
-     ======================================================================= */
+  /* MAP AREA — the canvas container (Airship-inspired) */
   .c-map-area {
     position: relative;
     display: flex;
@@ -9981,9 +9443,7 @@
     min-block-size: 0;
   }
 
-  /* =======================================================================
-     MAP PANEL — positioned over the map (Airship-inspired)
-     ======================================================================= */
+  /* MAP PANEL — positioned over the map (Airship-inspired) */
   .c-map-panel {
     position: absolute;
     display: flex;
@@ -10008,9 +9468,7 @@
   .c-map-panel--left { inset-inline-start: var(--space-sm); }
   .c-map-panel--right { inset-inline-end: var(--space-sm); }
 
-  /* =======================================================================
-     MAP FOOTER — bottom panel for charts/tables (Airship-inspired)
-     ======================================================================= */
+  /* MAP FOOTER — bottom panel for charts/tables (Airship-inspired) */
   .c-map-footer {
     display: flex;
     flex: 0 0 auto;
@@ -10031,9 +9489,7 @@
     padding: calc(var(--space-sm) * var(--density, 1));
   }
 
-  /* =======================================================================
-     BOX — padded container used inside panels (Airship-inspired)
-     ======================================================================= */
+  /* BOX — padded container used inside panels (Airship-inspired) */
   .c-box {
     padding: calc(var(--space-md) * var(--density, 1));
     border-radius: var(--radius-md);
@@ -10044,9 +9500,7 @@
     border: 1px solid var(--color-border);
   }
 
-  /* =======================================================================
-     CONTAINER — used inside sidebars (Airship-inspired)
-     ======================================================================= */
+  /* CONTAINER — used inside sidebars (Airship-inspired) */
   .c-container {
     flex: 0 0 auto;
     display: flex;
@@ -10071,9 +9525,7 @@
     border-radius: var(--radius-pill);
   }
 
-  /* =======================================================================
-     APP SHELL (Airship-inspired)
-     ======================================================================= */
+  /* APP SHELL (Airship-inspired) */
   .c-app {
     display: flex;
     flex-direction: column;
@@ -10147,9 +9599,7 @@
     min-block-size: var(--target-chart);
   }
 
-  /* =======================================================================
-     11. SCALE BAR — unit-aware
-     ======================================================================= */
+  /* 11. SCALE BAR — unit-aware */
   .c-scale-bar {
     display: inline-flex;
     align-items: center;
@@ -10205,9 +9655,7 @@
      color: var(--color-text-muted);
    }
 
-  /* =======================================================================
-     INSTRUMENT READOUT — the parameters a spatial surface is drawn at
-     ======================================================================= */
+  /* INSTRUMENT READOUT — the parameters a spatial surface is drawn at */
   .c-instrument {
     display: flex;
     flex-wrap: wrap;
@@ -10250,9 +9698,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* =======================================================================
-     DATA MARK — a painted mark is not a target
-     ======================================================================= */
+  /* DATA MARK — a painted mark is not a target */
   .c-datamark {
     display: inline-block;
     inline-size: var(--target-mark, 0);
@@ -10261,10 +9707,7 @@
     min-block-size: 0;
   }
 
-  /* =======================================================================
-     SPATIAL MARKS (T-50) — the system owns how a mark looks; the pipeline
-     owns the geometry. Four marks, tokenised, no data.
-     ======================================================================= */
+  /* SPATIAL MARKS (T-50) — the system owns how a mark looks; the pipeline */
   .c-datamark--isoline {
     fill: none;
     stroke-width: 1.5;
@@ -10296,9 +9739,7 @@
     fill: var(--color-danger-soft);
   }
 
-  /* =======================================================================
-     LAYER SWITCHER — the canonical map control
-     ======================================================================= */
+  /* LAYER SWITCHER — the canonical map control */
   .c-layer-switch {
     display: grid;
     gap: calc(var(--space-2xs) * var(--density, 1));
@@ -10407,9 +9848,7 @@
     border-inline-start: 1px solid var(--color-border);
   }
 
-  /* =======================================================================
-     SPLIT VIEW — dual pane for maps/content with keyboard-accessible divider
-     ======================================================================= */
+  /* SPLIT VIEW — dual pane for maps/content with keyboard-accessible divider */
   .c-split-view {
     display: flex;
     inline-size: 100%;
@@ -10420,11 +9859,7 @@
     background: var(--color-surface-1);
     contain: layout;
   }
-  /* SPLIT PANE — the unstyled wrapper a consumer drops around a map, a
-     resizable handle and a data surface. It ships no divider: that is the
-     job of `contour-resizable`, which emits the `contour:resize` event the
-     pane listens for. The pane itself is a flex row with a fixed minimum
-     so the two surfaces stay in range and the map keeps its aspect ratio. */
+/* Split pane: consumer wrapper for map + resizable handle + data surface; no divider (contour-resizable emits contour:resize). Flex row with fixed min so surfaces stay in range and map keeps aspect. */
   .c-split-pane {
     display: flex;
     align-items: stretch;
@@ -10450,9 +9885,7 @@
     border-inline-start: 1px solid var(--color-border);
   }
   .c-split-view__divider {
-    /* R24-63: 24px grab band (WCAG 2.5.8 AA floor), not 4px. The visible
-       mark stays a centred 2px bar so the divider looks the same; only the
-       hit target grows. Mirrors .c-panel .c-resize-handle (components-shell.css:593). */
+    /* R24-63: 24px grab band (WCAG 2.5.8 AA floor), not 4px. The visible */
     inline-size: calc(1.5rem * var(--density, 1));
     min-inline-size: calc(1.5rem * var(--density, 1));
     cursor: ew-resize;
@@ -10496,20 +9929,11 @@
   }
 }
 
-/* ============================================================================
-   CONTOUR — Data & dashboard components
-   ----------------------------------------------------------------------------
-   For technical dashboards: KPI tiles, panels, filter bars, dense tables,
-   chart frames and legends. These components read data; they are tuned for
-   scanning and comparison rather than for narrative.
-   ========================================================================= */
+/* CONTOUR — Data & dashboard components */
 
 @layer components {
 
-  /* =======================================================================
-     10. DRAWER
-     A sliding side panel for drill-down without losing context.
-     ======================================================================= */
+  /* 10. DRAWER */
   .c-drawer {
     position: fixed;
     inset-block: 0;
@@ -10521,12 +9945,7 @@
     background: var(--color-surface-1);
     box-shadow: var(--shadow-xl);
     z-index: var(--z-drawer);
-    /* Open/close transition (BY-50). Enhancement-only like the command's: an
-       engine without `transition-behavior: allow-discrete` drops the whole
-       declaration and keeps today's instant open. Fade, not translate: the
-       drawer is anchored inset-inline-end, so a physical slide would go the
-       wrong way in RTL; opacity is direction-neutral. No `overlay` — this is a
-       light host in normal flow, not a top-layer popover. */
+    /* Open/close transition (BY-50). Enhancement-only like the command's: an */
     opacity: 0;
     transition: opacity var(--dur-base) var(--ease-standard),
       display var(--dur-base) var(--ease-standard) allow-discrete;
@@ -10553,10 +9972,7 @@
     display: block;
   }
 
-  /* The inline variant, matching `.c-drawer--inline`: the base scrim is pinned
-     to the viewport because it dims the page behind an open layer, which makes
-     it impossible to show on its own. This one dims its nearest positioned
-     ancestor instead, so a stage can hold it. */
+  /* The inline variant, matching `.c-drawer--inline`: the base scrim is pinned */
   .c-scrim--inline {
     position: absolute;
   }
@@ -10616,9 +10032,7 @@
     background: var(--color-surface-2);
   }
 
-  /* The inline variant. The base drawer is pinned to the viewport; this one
-     sits in normal flow, so a drawer can be shown inside a page, a recipe or
-     a specification without covering what it is describing. */
+  /* The inline variant. The base drawer is pinned to the viewport; this one */
   .c-drawer--inline {
     position: relative;
     inset: auto;
@@ -10633,9 +10047,7 @@
     flex-direction: column;
   }
 
-  /* =======================================================================
-     10. SURVEY LINE — provenance of a number
-     ======================================================================= */
+  /* 10. SURVEY LINE — provenance of a number */
   .c-survey {
     display: flex;
     align-items: baseline;
@@ -10667,9 +10079,7 @@
     opacity: 0.4;
   }
 
-  /* =======================================================================
-     WIDGET STATE — unified loading/error/empty/retry wrapper
-     ======================================================================= */
+  /* WIDGET STATE — unified loading/error/empty/retry wrapper */
   .c-widget-state {
     display: grid;
     gap: calc(var(--space-2xs) * var(--density, 1));
@@ -10684,9 +10094,7 @@
     color: var(--color-text-muted);
   }
 
-  /* =======================================================================
-     BROWNOUT — degraded-mode wrapper
-     ======================================================================= */
+  /* BROWNOUT — degraded-mode wrapper */
   .c-brownout[data-level="3"] .c-brownout__decorative {
     display: none;
   }
@@ -10700,21 +10108,14 @@
     color: var(--color-text-muted);
   }
 
-  /* =======================================================================
-     BIVARIATE LEGEND — 2D matrix legend
-     ======================================================================= */
+  /* BIVARIATE LEGEND — 2D matrix legend */
   .c-bivariate-legend {
     display: grid;
     gap: calc(var(--space-3xs) * var(--density, 1));
   }
   .c-bivariate-legend__matrix {
     display: grid;
-    /* A bivariate legend is a SQUARE matrix, and the light-DOM form has to lay
-       itself out: with no tracks declared, nine authored cells auto-placed into
-       one column and the guide's legend measured 128×1168 px — a 1×9 strip
-       where the wc form (which sets repeat(size,1fr) at runtime) was 3×3 at
-       128×128. Same hooks as its sibling .c-bivariate in
-       components-data-maps.css; the element's inline tracks still win. */
+    /* A bivariate legend is a SQUARE matrix, and the light-DOM form has to lay */
     grid-template-columns: repeat(var(--bv-cols, 3), 1fr);
     grid-template-rows: repeat(var(--bv-rows, 3), 1fr);
     gap: 2px;
@@ -10725,11 +10126,7 @@
     border-radius: var(--radius-xs);
     min-inline-size: 0;
     background: var(--bv-cell, var(--color-surface-2));
-    /* The cell's default min-inline-size is min-content (45 px), which the
-       grid resolves against the 1fr tracks and pushes the matrix's intrinsic
-       size past its own max-inline-size: a 3×3 matrix measured 128 px wide
-       with a 138 px scrollWidth and `overflow: visible`, spilling 10 px. The
-       matrix cap is the bound; the cell must not exceed it. */
+    /* The cell's default min-inline-size is min-content (45 px), which the */
   }
   .c-bivariate-legend__axis--x {
     text-align: center;
@@ -10742,9 +10139,7 @@
     aspect-ratio: 1;
     border-radius: var(--radius-xs);
   }
-  /* The selected cell carried `data-selected` with no rule behind it, so the
-     highlight existed only in the markup (F-CSS20). The ring is drawn inside
-     the cell so it survives the 2 px grid gap without being clipped. */
+  /* The selected cell carried `data-selected` with no rule behind it, so the */
   .c-bivariate-legend__cell[data-selected] {
     outline: 2px solid var(--color-text-strong);
     outline-offset: -2px;
@@ -10753,10 +10148,7 @@
     outline: 2px solid var(--color-focus-ring);
     outline-offset: 1px;
   }
-  /* R24-33: the BASE `.c-bivariate` matrix had the same defect — click set
-     `data-selected` but no rule existed for it, so a selected cell was
-     visually identical to an unselected one. The highlight is drawn inside
-     the cell so it survives the 2 px grid gap without being clipped. */
+  /* R24-33: the BASE `.c-bivariate` matrix had the same defect — click set */
   .c-bivariate__cell[data-selected] {
     outline: 2px solid var(--color-text-strong);
     outline-offset: -2px;
@@ -10839,10 +10231,7 @@
     cursor: pointer;
     padding: 0;
   }
-  /* The select is borderless inside a bordered group, so the focus ring is
-     drawn on the group — a ring around the select's text alone read as a
-     second, unrelated control (F-CSS19). `:focus-within` is the pair for the
-     `outline: none` below. */
+  /* The select is borderless inside a bordered group, so the focus ring is */
   .c-spatial-filter__operator:focus-within {
     border-color: var(--color-primary);
     box-shadow: 0 0 0 2px var(--color-focus-ring),
@@ -10881,10 +10270,7 @@
     min-inline-size: 0;
     overflow-wrap: anywhere;
   }
-  /* The input carries `c-input`, so the control contract (focus ring, hover,
-     `:user-invalid`, `--target-control` height) is inherited rather than
-     re-implemented here. Only what is specific to the geocoder is left: it
-     fills the block (F-CSS18). */
+  /* The input carries `c-input`, so the control contract (focus ring, hover, */
   .c-geocoder__input {
     inline-size: 100%;
   }
@@ -10921,19 +10307,13 @@
     min-inline-size: 0;
     overflow-wrap: anywhere;
   }
-  /* The button is a `c-btn`; only what the block adds is left here. The old
-     rule re-implemented the control's padding, border, radius, background and
-     hover from scratch, which is how it lost the press language, the focus ring
-     and the disabled state (F-CSS21). */
+  /* The button is a `c-btn`; only what the block adds is left here. The old */
   .c-data-export__btn > * {
     min-inline-size: 0;
     overflow-wrap: anywhere;
   }
 
-  /* =======================================================================
-     11. SAVED VIEW
-     A bookmarked spatial view: name, thumbnail, last-updated, and actions.
-     ======================================================================= */
+  /* 11. SAVED VIEW */
   .c-saved-view {
     display: flex;
     flex-direction: column;
@@ -10975,10 +10355,7 @@
     box-shadow: var(--shadow-md);
   }
 
-  /* =======================================================================
-     12. PROVENANCE
-     Data lineage: source, confidence, resolution, coverage, warning, methodology.
-     ======================================================================= */
+  /* 12. PROVENANCE */
   .c-provenance {
     display: inline-flex;
     flex-wrap: wrap;
@@ -11037,10 +10414,7 @@
     font-weight: var(--weight-semibold);
   }
 
-  /* =======================================================================
-     13. FEATURE INSPECTOR
-     A drawer-like panel for inspecting map features and their properties.
-     ======================================================================= */
+  /* 13. FEATURE INSPECTOR */
   .c-feature-inspector {
     display: flex;
     flex-direction: column;
@@ -11054,9 +10428,7 @@
     block-size: min(40rem, 100vh);
     contain: layout;
   }
-  /* The component mirrors `open` onto the host but nothing read it, so the
-     panel was visible whether it was open or closed (F-FI2). A closed drawer
-     must also leave the tab order, which `display: none` gives for free. */
+  /* The component mirrors `open` onto the host but nothing read it, so the */
   .c-feature-inspector:not([open]) {
     display: none;
   }
@@ -11101,21 +10473,10 @@
   .c-feature-inspector__action { flex: 0 0 auto; }
 }
 
-/* ============================================================================
-   CONTOUR — Documentation components
-   ----------------------------------------------------------------------------
-   For documentation sites: navigation trees, on-page contents, callouts,
-   steps, code tabs and page pagers. Documentation differs from an app shell
-   in one way that matters: the URL is the state. Every element here is a
-   real link so it works without JavaScript and can be copied by right-click.
-   ========================================================================= */
+/* CONTOUR — Documentation components: links-only docs UI; works without JS, copyable by right-click. */
 
 @layer components {
-  /* =======================================================================
-     1. NAVIGATION TREE
-     A sidebar that mirrors a file tree: nested groups, an expanded state,
-     and one active item.
-     ======================================================================= */
+/* NAVIGATION TREE — sidebar file tree; nested groups, expanded state, one active item. */
   .c-docs-nav {
     display: grid;
     gap: calc(var(--space-lg) * var(--density, 1));
@@ -11183,7 +10544,6 @@
       color: var(--color-text-subtle);
     }
 
-    /* Nested level */
     .c-docs-nav__list--nested {
       margin-inline-start: 0.75rem;
       padding-inline-start: 0.5rem;
@@ -11439,10 +10799,7 @@
     }
   }
 
-  /* =======================================================================
-     4. STEPS
-     A numbered procedure. The number is a waypoint, not an ornament.
-     ======================================================================= */
+/* STEPS — numbered procedure; the number is a waypoint, not an ornament. */
   .c-steps {
     display: grid;
     gap: calc(var(--space-lg) * var(--density, 1));
@@ -11507,11 +10864,7 @@
     }
   }
 
-  /* =======================================================================
-     5. CODE TABS
-     One snippet, several package managers. The tabs remember their choice
-     per group, so a reader who prefers pnpm is not nagged.
-     ======================================================================= */
+/* CODE TABS — one snippet, several package managers; tabs remember choice per group. */
   .c-code-tabs {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
@@ -11584,11 +10937,7 @@
     }
   }
 
-  /* =======================================================================
-     6. INSTALL BLOCK
-     A single command with a copy button. The most-used component on any
-     documentation site.
-     ======================================================================= */
+/* INSTALL BLOCK — single command with copy button; most-used docs component. */
   .c-install {
     display: flex;
     align-items: center;
@@ -11623,10 +10972,7 @@
     }
   }
 
-  /* =======================================================================
-     7. DIFF
-     For changelogs and migration guides.
-     ======================================================================= */
+/* DIFF — for changelogs and migration guides. */
   .c-diff {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
@@ -11638,10 +10984,7 @@
     font-size: 0.8125rem;
     line-height: 1.7;
 
-    /* The diff's two line-number gutters. contour-diff generates .c-diff__num
-       (content.mjs) and no sheet defined it, so the numbers rendered as ordinary
-       text and wc-contract refused the unstyled scaffolding. Same treatment as
-       the numbered code block's ruler: not selectable, tabular, right-aligned. */
+    /* .c-diff__num line-number gutters generated by contour-diff; styled like code ruler (not selectable, tabular, right-aligned). */
     .c-diff__num {
       user-select: none;
       text-align: end;
@@ -11680,10 +11023,7 @@
     }
   }
 
-  /* =======================================================================
-     8. PAGE PAGER
-     Previous / next at the foot of an article.
-     ======================================================================= */
+/* PAGE PAGER — previous / next at the foot of an article. */
   .c-pager {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
@@ -11737,12 +11077,7 @@
     }
   }
 
-  /* =======================================================================
-     9. VERSION SELECTOR
-     The versions are a set of choices, so the picker is a native select:
-     the platform gives the reader the list, the keyboard gives them the
-     arrow keys, and the control is one thing rather than three.
-     ======================================================================= */
+/* VERSION SELECTOR — native select: platform list, keyboard arrows, one control. */
   .c-version {
     appearance: none;
     inline-size: auto;
@@ -11796,10 +11131,7 @@
     }
   }
 
-  /* =======================================================================
-     10. PROSE
-     Documentation body copy. Constrained measure, generous leading.
-     ======================================================================= */
+/* PROSE — documentation body copy; constrained measure, generous leading. */
   .c-prose {
     max-inline-size: 72ch;
     color: var(--color-text);
@@ -11886,13 +11218,7 @@
     opacity: 1;
   }
 
-/* =======================================================================
-     11. FILE TREE
-     A project tree in a code panel. This is a static display tree, so it
-     lives under its own block name and never borrows `.c-tree`, which the
-     interactive treeview in components.css owns. The two used to share a
-     name and the cascade decided which cursor and typography won.
-     ======================================================================= */
+/* FILE TREE — static display tree under its own block (not .c-tree, owned by interactive treeview) to avoid cascade conflicts. */
    .c-file-tree {
      font-family: var(--font-mono);
      font-size: 0.8125rem;
@@ -11942,7 +11268,6 @@
       0.95rem calc(50% + 1px),
       0.7rem calc(50% + 1px);
   }
-  /* Code blocks in the docs section must scroll, not stretch the page (BR3-1). */
   pre.hljs {
     overflow-x: auto;
     max-inline-size: 100%;
@@ -11955,11 +11280,7 @@
   }
 
 
-  /* =======================================================================
-     CHANGELOG VIEWER
-     A versioned history browser: each release is a collapsible entry with a
-     version badge, date and body. Works without JS (native <details>).
-     ======================================================================= */
+/* CHANGELOG VIEWER — versioned history browser; collapsible entries (native details), works without JS. */
   .c-changelog {
     display: grid;
     gap: calc(var(--space-md) * var(--density, 1));
@@ -12029,31 +11350,17 @@
   }
 }
 
-/* ============================================================================
-   CONTOUR — Landing page components
-   ----------------------------------------------------------------------------
-   For marketing pages: comparison tables, testimonials, pricing, calls to
-   action and logo walls. These read as persuasion, so the type is looser and
-   the surfaces are more generous than the dashboard set.
-   ========================================================================= */
+/* CONTOUR — Landing page components: comparison tables, testimonials, pricing, CTAs, logo walls. */
 
 @layer components {
-  /* =======================================================================
-     1. COMPARISON TABLE
-     Feature matrices. The "yes" column must be unambiguous.
-     ======================================================================= */
+/* 1. COMPARISON TABLE — feature matrices with unambiguous "yes" column. */
   .c-compare {
     display: grid;
     gap: calc(var(--space-sm) * var(--density, 1));
     font-size: var(--type-sm);
   }
 
-  /* The published form of this block is a real <table> — the guide's specimen
-     and templates/landing.html both author one. `display: grid` on a table
-     blockifies thead/tbody/tr, so the header row and the body rows became
-     independent grid items and their columns measured up to 83.3 px apart in
-     both themes. Only the table form is a table: `contour-compare` is a
-     cell-level widget that wears the same class and keeps the grid above. */
+/* table.c-compare restores table layout (grid blockifies thead/tbody/tr); contour-compare widget keeps grid. */
   table.c-compare {
     display: table;
     inline-size: 100%;
@@ -12097,7 +11404,6 @@
     color: var(--color-text-muted);
   }
 
-  /* A check is a shape, not just a colour. */
   .c-compare__yes {
     display: inline-grid;
     place-items: center;
@@ -12122,9 +11428,7 @@
     font-size: var(--type-xs);
   }
 
-  /* =======================================================================
-     2. TESTIMONIAL
-     ======================================================================= */
+/* 2. TESTIMONIAL */
   .c-testimonial {
     display: grid;
     gap: calc(var(--space-md) * var(--density, 1));
@@ -12165,10 +11469,7 @@
     color: var(--color-text-subtle);
   }
 
-  /* =======================================================================
-     3. CTA BAND
-     The full-width close. Deliberately the loudest surface on the page.
-     ======================================================================= */
+/* 3. CTA BAND — full-width close, loudest surface on page. */
   .c-cta {
     position: relative;
     isolation: isolate;
@@ -12223,9 +11524,7 @@
     min-inline-size: 0;
   }
 
-  /* =======================================================================
-     4. PRICING
-     ======================================================================= */
+/* 4. PRICING */
   .c-pricing {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
@@ -12280,9 +11579,7 @@
   .c-price__period {
     font-family: var(--font-mono);
     font-size: var(--type-xs);
-    /* Pin weight and line-height so the period reads the same whether nested
-       in .c-price__amount (which sets bold/1) or a sibling of it (R28-31 /
-       CONS-05). */
+/* Pin weight/line-height so period reads same whether nested in .c-price__amount (bold/1) or sibling. */
     font-weight: var(--weight-regular);
     line-height: var(--leading-normal);
     color: var(--color-text-subtle);
@@ -12321,11 +11618,7 @@
     color: var(--color-primary-text);
   }
 
-  /* =======================================================================
-     5. LOGO WALL
-     A quiet row of names. Monochrome by default; colour on hover, if the
-     mark allows it.
-     ======================================================================= */
+/* 5. LOGO WALL — quiet row of names, monochrome by default, colour on hover. */
   .c-logos {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr));
@@ -12348,10 +11641,7 @@
     color: var(--color-text-strong);
   }
 
-  /* =======================================================================
-     6. FEATURE SHOWCASE
-     An alternating image/text band. The text column is the anchor.
-     ======================================================================= */
+/* 6. FEATURE SHOWCASE — alternating image/text band, text column anchors. */
   .c-showcase {
     display: grid;
     content-visibility: auto;
@@ -12430,10 +11720,7 @@
     flex: none;
   }
 
-  /* =======================================================================
-     7. HEADLINE METRICS
-     A row of numbers that carry a claim, not decoration.
-     ======================================================================= */
+/* 7. HEADLINE METRICS — numbers that carry a claim, not decoration. */
   .c-metrics {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
@@ -12465,9 +11752,7 @@
     color: var(--color-text-subtle);
   }
 
-  /* =======================================================================
-     8. FAQ
-     ======================================================================= */
+/* 8. FAQ */
   .c-faq {
     display: grid;
     gap: calc(var(--space-2xs) * var(--density, 1));
@@ -12546,22 +11831,10 @@
   }
 }
 
-/* ============================================================================
-   CONTOUR — Patterns
-   ----------------------------------------------------------------------------
-   The three shells the system is built for. A pattern composes components
-   into a complete screen; a component is never designed for one pattern
-   alone.
-
-     1. Landing     — a marketing page that has to earn a click
-     2. Docs        — a reading surface where the URL is the state
-     3. Dashboard   — a scanning surface where density is the feature
-   ========================================================================= */
+/* CONTOUR — Patterns: landing, docs and dashboard shells compose components into complete screens. */
 
 @layer components {
-  /* =======================================================================
-     1. LANDING PAGE
-     ======================================================================= */
+/* 1. LANDING PAGE — marketing page that has to earn a click. */
   .c-landing-hero {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
@@ -12684,10 +11957,7 @@
     line-height: var(--leading-relaxed);
   }
 
-  /* =======================================================================
-     2. DOCUMENTATION SHELL
-     Left tree · reading column · on-this-page rail.
-     ======================================================================= */
+/* DOCUMENTATION SHELL — left tree, reading column, on-this-page rail. */
   .c-docs-shell {
     display: grid;
     grid-template-columns: 15rem minmax(0, 1fr) 13rem;
@@ -12713,9 +11983,7 @@
     cursor: pointer;
   }
 
-  /* Both drawers are the same surface when open; each sets its own edge and
-     width below. Only the open state paints: an author `display` on a closed
-     popover is how a drawer becomes visible while it is shut (AGENTS rule 2). */
+/* Both drawers share one open surface; only the open state paints (closed popover stays hidden). */
   .c-docs-shell__nav[popover]:popover-open,
   .c-workspace-shell__inspector[popover]:popover-open {
     display: block;
@@ -12748,9 +12016,7 @@
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto minmax(0, 1fr);
     }
-    /* The nav left the page and became a drawer (CDS-075). Its controller is a
-       native popover button, so Escape, light-dismiss and focus return are the
-       platform's; no script is involved. */
+/* Below 56rem the nav becomes a drawer (native popover: Escape, light-dismiss, focus return from the platform). */
     .c-docs-shell__nav {
       display: none;
     }
@@ -12829,13 +12095,7 @@
     max-inline-size: 62ch;
   }
 
-  /* =======================================================================
-     2b. WORKSPACE SHELL
-     Header · navigation · central stage · docked inspector. The inspector is a
-     native popover: on a wide screen it is an in-flow column; below 64rem it
-     becomes an overlay drawer opened by its toggle. Escape, light-dismiss and
-     focus return come from the platform, not from a script.
-     ======================================================================= */
+/* WORKSPACE SHELL — header, navigation, central stage, docked inspector. */
   .c-workspace-shell {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
@@ -12909,10 +12169,7 @@
     }
   }
 
-  /* =======================================================================
-     3. DASHBOARD SHELL
-     Sticky toolbar, filter bar, KPI row, chart grid, detail table.
-     ======================================================================= */
+/* DASHBOARD SHELL — sticky toolbar, filter bar, KPI row, chart grid, detail table. */
   .c-dash-shell {
     display: grid;
     gap: calc(var(--space-md) * var(--density, 1));
@@ -12967,11 +12224,7 @@
     color: var(--color-text-subtle);
   }
 
-  /* =======================================================================
-     4. RECIPE FRAME
-     A recipe presents a complete screen inside the guide, so the system can
-     be judged in context rather than as a list of parts.
-     ======================================================================= */
+/* RECIPE FRAME — complete screen rendered in a device frame for in-context judgment. */
   .c-recipe {
     display: grid;
     gap: calc(var(--space-md) * var(--density, 1));
@@ -13071,10 +12324,7 @@
     }
   }
 
-  /* =======================================================================
-     5. AFFORDANCE SPECIMEN
-     Every interactive class, with the signifier that announces it.
-     ======================================================================= */
+/* AFFORDANCE SPECIMEN — every interactive class with its signifier. */
   .c-affordances {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
@@ -13316,27 +12566,21 @@
   }
 
   /* -- Grid */
-  /* @deprecated (C-35) — no consumer anywhere in src/, the guide or any shipped
-     template; `.grid--2` is the same rule, same gap token, and is what the guide
-     and the landing template actually use. Kept by name per the deprecation
-     policy: removal is a major-release act, not a cleanup.
-     `tools/check-layout.mjs` fails if this marker and the ledger drift apart. */
+  /* @deprecated (C-35) — no consumer in src/, guide, or templates; .grid--2 is the used form. Kept per deprecation policy; tools/check-layout.mjs enforces ledger sync. */
   .u-cols-2 {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
     gap: calc(var(--space-cluster) * var(--density, 1));
   }
 
-  /* @deprecated (C-35) — see .u-cols-2; `.grid--3` (min 17rem) is the used form. */
+  /* @deprecated (C-35) — see .u-cols-2; .grid--3 (min 17rem) is the used form. */
   .u-cols-3 {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
     gap: calc(var(--space-cluster) * var(--density, 1));
   }
 
-  /* @deprecated (C-35) — auto-fill differs from auto-fit only where tracks are
-     empty, and nothing in the system depends on that; `.grid` with a
-     `--grid-min` override, or `.grid--4`, is the live path. */
+  /* @deprecated (C-35) — auto-fill differs from auto-fit only on empty tracks; .grid with --grid-min or .grid--4 is the live path. */
   .u-auto-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
@@ -13547,9 +12791,9 @@
       outline-offset: 2px;
     }
 
-    /* Mark-level fallbacks (R25-05/UG-05): container rules above; these keep MARKS visible. UA forces backgrounds to Canvas, fills to CanvasText — system colours are the sanctioned vocabulary. Measured by forced-colors-marks.mjs. */
+    /* Mark-level fallbacks (R25-05/UG-05): UA forces backgrounds to Canvas, fills to CanvasText — system colours are the sanctioned vocabulary. Measured by forced-colors-marks.mjs. */
 
-    /* Heatmap: CanvasText border per cell, per-band border signatures distinguish values without colour (7 bands, 7 style/width pairs). Title text is second channel; no-band cells dim to GrayText. */
+    /* Heatmap: CanvasText border per cell, per-band border signatures distinguish values without colour (7 bands). Title text is second channel; no-band cells dim to GrayText. */
     .c-heatmap__cell {
       border: 1px solid CanvasText;
     }
@@ -13569,8 +12813,7 @@
       stroke-width: 0.5;
     }
 
-    /* Swatches and div-bars are painted by background alone; the border is
-       what survives the collapse. */
+    /* Swatches and div-bars are painted by background alone; the border is what survives the collapse. */
     .c-legend__swatch,
     .c-chart__legend-swatch,
     .c-donut__swatch,
@@ -13655,7 +12898,7 @@
     background-image: var(--fill-hatch-1);
   }
 
-/* Colour-vision preview moved to components-data.css (C-34): owned by chart component; selectors are descendant rules as [data-cvd] is on scope. */
+  /* Colour-vision preview moved to components-data.css (C-34): owned by chart component; selectors are descendant rules as [data-cvd] is on scope. */
 
   /* -- Interface profiles (capability-based disclosure) */
   [data-profile="viewer"] .c-advanced {
@@ -13666,8 +12909,7 @@
     display: revert;
   }
 
-  /* -- Motion pause (WCAG 2.2.2) */
-  /* Level A requires a page control; prefers-reduced-motion is OS-level, not per-page. One attribute (paused/running/auto) beats media query. running also opts into calm-by-default reset (R25-07). Pause holds frame (no reflow). Selector descends into pseudo-elements where infinite motion lives. */
+  /* -- Motion pause (WCAG 2.2.2): Level A requires a page control; prefers-reduced-motion is OS-level. One attribute (paused/running/auto) beats media query. running opts into calm-by-default reset (R25-07). Pause holds frame (no reflow). Selector descends into pseudo-elements where infinite motion lives. */
   [data-motion="paused"],
   [data-motion="paused"] *,
   [data-motion="paused"] *::before,
@@ -13929,18 +13171,7 @@
 }
 
 
-/* Imported LAST, and with no layer() clause, because it declares its own: the
-   fallback writes into both the tokens and the utilities layer, so a single
-   layer() annotation could not express it. Being last is what makes it win
-   inside each layer.
-
-   `light-dark()` is Baseline newly-available May 2024 and widely available
-   2026-11-13. An engine without it does not fail gracefully: an unregistered
-   custom property accepts any token sequence, so `--x: light-dark(a, b)` stores
-   the TEXT, and the break surfaces one step later when var() substitutes it into
-   a real property — invalid at computed-value time, and the property drops to
-   its initial value. This sheet re-points the tokens to a value they can parse,
-   guarded on the value itself. */
+/* Imported LAST, and with no layer() clause, because it declares its own: the */
 /* GENERATED by tools/gen-light-dark.mjs — do not hand-edit.
    Regenerate:  node tools/gen-light-dark.mjs        Verify:  --check (CI lane)
 

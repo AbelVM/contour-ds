@@ -1261,9 +1261,7 @@ class ContourGeocoder extends ContourBase {
         this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { result } }));
       };
       if (inp) {
-        // R24-132: delegate input/keydown on host (rule 12). The input is
-        // rebuilt on every render, so listeners on the input itself are lost.
-        // Delegate on the host and look the input up inside the handler.
+        // Delegate input/keydown on host (rule 12): input is rebuilt every render, so listeners on it are lost.
         this.addEventListener("input", (e) => {
           if (e.target !== inp) return;
           clearActive();

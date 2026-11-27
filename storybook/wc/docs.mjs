@@ -154,9 +154,7 @@ class ContourDocsNav extends ContourBase {
         if (!links.some((l) => l.tabIndex === 0)) links.forEach((l, i) => l.tabIndex = i === 0 ? 0 : -1);
         navKey(e, links, { wrap: true, homeEnd: true, onNavigate: (i) => { links.forEach((l, j) => l.tabIndex = j === i ? 0 : -1); }, onKey: (k) => { if (k === "Enter") { const a = document.activeElement; if (a) { e.preventDefault(); a.click(); } } } });
       });
-      // A static docs site navigates by changing the URL, so the highlight has to
-      // follow the URL rather than the click. A host that passes `current` owns
-      // the state and this listener is a no-op next to it.
+      // Static docs navigate by URL, so highlight follows the URL not the click; a host passing `current` owns state and this is a no-op.
       if (typeof window !== "undefined" && window.addEventListener) {
         const sync = () => this.applyCurrent();
         window.addEventListener("hashchange", sync);

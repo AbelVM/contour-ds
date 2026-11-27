@@ -1,28 +1,14 @@
-/* ============================================================================
-   CONTOUR — Landing page components
-   ----------------------------------------------------------------------------
-   For marketing pages: comparison tables, testimonials, pricing, calls to
-   action and logo walls. These read as persuasion, so the type is looser and
-   the surfaces are more generous than the dashboard set.
-   ========================================================================= */
+/* CONTOUR — Landing page components: comparison tables, testimonials, pricing, CTAs, logo walls. */
 
 @layer components {
-  /* =======================================================================
-     1. COMPARISON TABLE
-     Feature matrices. The "yes" column must be unambiguous.
-     ======================================================================= */
+/* 1. COMPARISON TABLE — feature matrices with unambiguous "yes" column. */
   .c-compare {
     display: grid;
     gap: calc(var(--space-sm) * var(--density, 1));
     font-size: var(--type-sm);
   }
 
-  /* The published form of this block is a real <table> — the guide's specimen
-     and templates/landing.html both author one. `display: grid` on a table
-     blockifies thead/tbody/tr, so the header row and the body rows became
-     independent grid items and their columns measured up to 83.3 px apart in
-     both themes. Only the table form is a table: `contour-compare` is a
-     cell-level widget that wears the same class and keeps the grid above. */
+/* table.c-compare restores table layout (grid blockifies thead/tbody/tr); contour-compare widget keeps grid. */
   table.c-compare {
     display: table;
     inline-size: 100%;
@@ -66,7 +52,6 @@
     color: var(--color-text-muted);
   }
 
-  /* A check is a shape, not just a colour. */
   .c-compare__yes {
     display: inline-grid;
     place-items: center;
@@ -91,9 +76,7 @@
     font-size: var(--type-xs);
   }
 
-  /* =======================================================================
-     2. TESTIMONIAL
-     ======================================================================= */
+/* 2. TESTIMONIAL */
   .c-testimonial {
     display: grid;
     gap: calc(var(--space-md) * var(--density, 1));
@@ -134,10 +117,7 @@
     color: var(--color-text-subtle);
   }
 
-  /* =======================================================================
-     3. CTA BAND
-     The full-width close. Deliberately the loudest surface on the page.
-     ======================================================================= */
+/* 3. CTA BAND — full-width close, loudest surface on page. */
   .c-cta {
     position: relative;
     isolation: isolate;
@@ -192,9 +172,7 @@
     min-inline-size: 0;
   }
 
-  /* =======================================================================
-     4. PRICING
-     ======================================================================= */
+/* 4. PRICING */
   .c-pricing {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
@@ -249,9 +227,7 @@
   .c-price__period {
     font-family: var(--font-mono);
     font-size: var(--type-xs);
-    /* Pin weight and line-height so the period reads the same whether nested
-       in .c-price__amount (which sets bold/1) or a sibling of it (R28-31 /
-       CONS-05). */
+/* Pin weight/line-height so period reads same whether nested in .c-price__amount (bold/1) or sibling. */
     font-weight: var(--weight-regular);
     line-height: var(--leading-normal);
     color: var(--color-text-subtle);
@@ -290,11 +266,7 @@
     color: var(--color-primary-text);
   }
 
-  /* =======================================================================
-     5. LOGO WALL
-     A quiet row of names. Monochrome by default; colour on hover, if the
-     mark allows it.
-     ======================================================================= */
+/* 5. LOGO WALL — quiet row of names, monochrome by default, colour on hover. */
   .c-logos {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr));
@@ -317,10 +289,7 @@
     color: var(--color-text-strong);
   }
 
-  /* =======================================================================
-     6. FEATURE SHOWCASE
-     An alternating image/text band. The text column is the anchor.
-     ======================================================================= */
+/* 6. FEATURE SHOWCASE — alternating image/text band, text column anchors. */
   .c-showcase {
     display: grid;
     content-visibility: auto;
@@ -399,10 +368,7 @@
     flex: none;
   }
 
-  /* =======================================================================
-     7. HEADLINE METRICS
-     A row of numbers that carry a claim, not decoration.
-     ======================================================================= */
+/* 7. HEADLINE METRICS — numbers that carry a claim, not decoration. */
   .c-metrics {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
@@ -434,9 +400,7 @@
     color: var(--color-text-subtle);
   }
 
-  /* =======================================================================
-     8. FAQ
-     ======================================================================= */
+/* 8. FAQ */
   .c-faq {
     display: grid;
     gap: calc(var(--space-2xs) * var(--density, 1));

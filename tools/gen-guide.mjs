@@ -94,7 +94,7 @@ function emitChrome(c, id, band, num, markerName) {
     `              ${c.badgeSvg ?? `<svg aria-hidden="true"><use href="#${c.icon}" /></svg>`}`,
     `            </div>`,
     `            <div>`,
-    `              <span class="label">${esc(c.part)} · ${num}</span>`,
+    `              <span class="c-eyebrow">${esc(c.part)} · ${num}</span>`,
     `              <h2 class="c-section-head__title">${esc(c.title)}</h2>`,
   ];
   for (const d of c.descs) lines.push(`              <p class="c-section-head__desc">${d.trim()}</p>`);

@@ -1,17 +1,8 @@
-/* ============================================================================
-   CONTOUR — Data & dashboard components
-   ----------------------------------------------------------------------------
-   For technical dashboards: KPI tiles, panels, filter bars, dense tables,
-   chart frames and legends. These components read data; they are tuned for
-   scanning and comparison rather than for narrative.
-   ========================================================================= */
+/* CONTOUR — Data & dashboard components */
 
 @layer components {
 
-  /* =======================================================================
-     10. DRAWER
-     A sliding side panel for drill-down without losing context.
-     ======================================================================= */
+  /* 10. DRAWER */
   .c-drawer {
     position: fixed;
     inset-block: 0;
@@ -23,12 +14,7 @@
     background: var(--color-surface-1);
     box-shadow: var(--shadow-xl);
     z-index: var(--z-drawer);
-    /* Open/close transition (BY-50). Enhancement-only like the command's: an
-       engine without `transition-behavior: allow-discrete` drops the whole
-       declaration and keeps today's instant open. Fade, not translate: the
-       drawer is anchored inset-inline-end, so a physical slide would go the
-       wrong way in RTL; opacity is direction-neutral. No `overlay` — this is a
-       light host in normal flow, not a top-layer popover. */
+    /* Open/close transition (BY-50). Enhancement-only like the command's: an */
     opacity: 0;
     transition: opacity var(--dur-base) var(--ease-standard),
       display var(--dur-base) var(--ease-standard) allow-discrete;
@@ -55,10 +41,7 @@
     display: block;
   }
 
-  /* The inline variant, matching `.c-drawer--inline`: the base scrim is pinned
-     to the viewport because it dims the page behind an open layer, which makes
-     it impossible to show on its own. This one dims its nearest positioned
-     ancestor instead, so a stage can hold it. */
+  /* The inline variant, matching `.c-drawer--inline`: the base scrim is pinned */
   .c-scrim--inline {
     position: absolute;
   }
@@ -118,9 +101,7 @@
     background: var(--color-surface-2);
   }
 
-  /* The inline variant. The base drawer is pinned to the viewport; this one
-     sits in normal flow, so a drawer can be shown inside a page, a recipe or
-     a specification without covering what it is describing. */
+  /* The inline variant. The base drawer is pinned to the viewport; this one */
   .c-drawer--inline {
     position: relative;
     inset: auto;
@@ -135,9 +116,7 @@
     flex-direction: column;
   }
 
-  /* =======================================================================
-     10. SURVEY LINE — provenance of a number
-     ======================================================================= */
+  /* 10. SURVEY LINE — provenance of a number */
   .c-survey {
     display: flex;
     align-items: baseline;
@@ -169,9 +148,7 @@
     opacity: 0.4;
   }
 
-  /* =======================================================================
-     WIDGET STATE — unified loading/error/empty/retry wrapper
-     ======================================================================= */
+  /* WIDGET STATE — unified loading/error/empty/retry wrapper */
   .c-widget-state {
     display: grid;
     gap: calc(var(--space-2xs) * var(--density, 1));
@@ -186,9 +163,7 @@
     color: var(--color-text-muted);
   }
 
-  /* =======================================================================
-     BROWNOUT — degraded-mode wrapper
-     ======================================================================= */
+  /* BROWNOUT — degraded-mode wrapper */
   .c-brownout[data-level="3"] .c-brownout__decorative {
     display: none;
   }
@@ -202,21 +177,14 @@
     color: var(--color-text-muted);
   }
 
-  /* =======================================================================
-     BIVARIATE LEGEND — 2D matrix legend
-     ======================================================================= */
+  /* BIVARIATE LEGEND — 2D matrix legend */
   .c-bivariate-legend {
     display: grid;
     gap: calc(var(--space-3xs) * var(--density, 1));
   }
   .c-bivariate-legend__matrix {
     display: grid;
-    /* A bivariate legend is a SQUARE matrix, and the light-DOM form has to lay
-       itself out: with no tracks declared, nine authored cells auto-placed into
-       one column and the guide's legend measured 128×1168 px — a 1×9 strip
-       where the wc form (which sets repeat(size,1fr) at runtime) was 3×3 at
-       128×128. Same hooks as its sibling .c-bivariate in
-       components-data-maps.css; the element's inline tracks still win. */
+    /* A bivariate legend is a SQUARE matrix, and the light-DOM form has to lay */
     grid-template-columns: repeat(var(--bv-cols, 3), 1fr);
     grid-template-rows: repeat(var(--bv-rows, 3), 1fr);
     gap: 2px;
@@ -227,11 +195,7 @@
     border-radius: var(--radius-xs);
     min-inline-size: 0;
     background: var(--bv-cell, var(--color-surface-2));
-    /* The cell's default min-inline-size is min-content (45 px), which the
-       grid resolves against the 1fr tracks and pushes the matrix's intrinsic
-       size past its own max-inline-size: a 3×3 matrix measured 128 px wide
-       with a 138 px scrollWidth and `overflow: visible`, spilling 10 px. The
-       matrix cap is the bound; the cell must not exceed it. */
+    /* The cell's default min-inline-size is min-content (45 px), which the */
   }
   .c-bivariate-legend__axis--x {
     text-align: center;
@@ -244,9 +208,7 @@
     aspect-ratio: 1;
     border-radius: var(--radius-xs);
   }
-  /* The selected cell carried `data-selected` with no rule behind it, so the
-     highlight existed only in the markup (F-CSS20). The ring is drawn inside
-     the cell so it survives the 2 px grid gap without being clipped. */
+  /* The selected cell carried `data-selected` with no rule behind it, so the */
   .c-bivariate-legend__cell[data-selected] {
     outline: 2px solid var(--color-text-strong);
     outline-offset: -2px;
@@ -255,10 +217,7 @@
     outline: 2px solid var(--color-focus-ring);
     outline-offset: 1px;
   }
-  /* R24-33: the BASE `.c-bivariate` matrix had the same defect — click set
-     `data-selected` but no rule existed for it, so a selected cell was
-     visually identical to an unselected one. The highlight is drawn inside
-     the cell so it survives the 2 px grid gap without being clipped. */
+  /* R24-33: the BASE `.c-bivariate` matrix had the same defect — click set */
   .c-bivariate__cell[data-selected] {
     outline: 2px solid var(--color-text-strong);
     outline-offset: -2px;
@@ -341,10 +300,7 @@
     cursor: pointer;
     padding: 0;
   }
-  /* The select is borderless inside a bordered group, so the focus ring is
-     drawn on the group — a ring around the select's text alone read as a
-     second, unrelated control (F-CSS19). `:focus-within` is the pair for the
-     `outline: none` below. */
+  /* The select is borderless inside a bordered group, so the focus ring is */
   .c-spatial-filter__operator:focus-within {
     border-color: var(--color-primary);
     box-shadow: 0 0 0 2px var(--color-focus-ring),
@@ -383,10 +339,7 @@
     min-inline-size: 0;
     overflow-wrap: anywhere;
   }
-  /* The input carries `c-input`, so the control contract (focus ring, hover,
-     `:user-invalid`, `--target-control` height) is inherited rather than
-     re-implemented here. Only what is specific to the geocoder is left: it
-     fills the block (F-CSS18). */
+  /* The input carries `c-input`, so the control contract (focus ring, hover, */
   .c-geocoder__input {
     inline-size: 100%;
   }
@@ -423,19 +376,13 @@
     min-inline-size: 0;
     overflow-wrap: anywhere;
   }
-  /* The button is a `c-btn`; only what the block adds is left here. The old
-     rule re-implemented the control's padding, border, radius, background and
-     hover from scratch, which is how it lost the press language, the focus ring
-     and the disabled state (F-CSS21). */
+  /* The button is a `c-btn`; only what the block adds is left here. The old */
   .c-data-export__btn > * {
     min-inline-size: 0;
     overflow-wrap: anywhere;
   }
 
-  /* =======================================================================
-     11. SAVED VIEW
-     A bookmarked spatial view: name, thumbnail, last-updated, and actions.
-     ======================================================================= */
+  /* 11. SAVED VIEW */
   .c-saved-view {
     display: flex;
     flex-direction: column;
@@ -477,10 +424,7 @@
     box-shadow: var(--shadow-md);
   }
 
-  /* =======================================================================
-     12. PROVENANCE
-     Data lineage: source, confidence, resolution, coverage, warning, methodology.
-     ======================================================================= */
+  /* 12. PROVENANCE */
   .c-provenance {
     display: inline-flex;
     flex-wrap: wrap;
@@ -539,10 +483,7 @@
     font-weight: var(--weight-semibold);
   }
 
-  /* =======================================================================
-     13. FEATURE INSPECTOR
-     A drawer-like panel for inspecting map features and their properties.
-     ======================================================================= */
+  /* 13. FEATURE INSPECTOR */
   .c-feature-inspector {
     display: flex;
     flex-direction: column;
@@ -556,9 +497,7 @@
     block-size: min(40rem, 100vh);
     contain: layout;
   }
-  /* The component mirrors `open` onto the host but nothing read it, so the
-     panel was visible whether it was open or closed (F-FI2). A closed drawer
-     must also leave the tab order, which `display: none` gives for free. */
+  /* The component mirrors `open` onto the host but nothing read it, so the */
   .c-feature-inspector:not([open]) {
     display: none;
   }

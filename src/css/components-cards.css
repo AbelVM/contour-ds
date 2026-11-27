@@ -1,14 +1,7 @@
-/* ============================================================================
-   CONTOUR — Components: Cards, Section Header, Data Readout, Stat
-   ----------------------------------------------------------------------------
-   Naming: .c-<block> for the block, .c-<block>__<element> for parts,
-   .c-<block>--<variant> for variants.
-   ========================================================================= */
+/* CONTOUR — Components: Cards, Section Header, Data Readout, Stat */
 
 @layer components {
-  /* =======================================================================
-     5. CARD & PLATE
-     ======================================================================= */
+/* 5. CARD & PLATE */
   .c-elevation {
     box-shadow: var(--shadow-md);
   }
@@ -30,8 +23,7 @@
       background-color var(--dur-base) var(--ease-standard),
       transform var(--dur-base) var(--ease-standard);
 
-    /* A hairline "trace" that runs along the top edge and lights up on hover.
-       This replaces the reflex of adding a coloured left border. */
+/* Hairline trace along top edge lights up on hover; replaces coloured left border reflex. */
     &::before {
       content: "";
       position: absolute;
@@ -180,9 +172,7 @@
     color: var(--color-warning);
   }
 
-  /* =======================================================================
-     6. SECTION HEADER
-     ======================================================================= */
+/* 6. SECTION HEADER */
   .c-section-head {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -214,9 +204,7 @@
     }
   }
 
-  /* =======================================================================
-     7. DATA READOUT
-     ======================================================================= */
+/* 7. DATA READOUT */
   .c-readout {
     display: grid;
     gap: 0;
@@ -263,18 +251,7 @@
     color: var(--color-primary-text);
   }
 
-  /* Precision ladder (C-14). A coordinate stream repaints as the fix changes,
-     and a value column sized to its content reflows the whole panel one decimal
-     at a time. `data-precision` declares how many decimals the consumer prints;
-     the column reserves exactly that width, so the ladder is a layout contract
-     and not luck. The widest case is a signed three-digit longitude: sign,
-     three digits, the point, then the decimals — precision + 5 `ch`.
-     RFC 7946 §3.1.10 is why the digits themselves are not a quality claim:
-     "the number of digits of the values in coordinate positions MUST NOT be
-     interpreted as an indication to the level of uncertainty". So the badge
-     beside the value states the ORDER (§3.1.1 makes longitude first normative),
-     never how good the fix is. §11.2 puts six decimals at about ten centimetres,
-     which is what the guide's ladder table publishes. */
+/* Precision ladder (C-14): data-precision reserves exact column width per decimal count; RFC 7946 §3.1.10 — digits ≠ uncertainty; badge shows ORDER, not fix quality. */
   .c-readout[data-precision] .c-readout__value--coord {
     font-variant-numeric: tabular-nums;
   }
@@ -294,9 +271,7 @@
     color: var(--color-text-subtle);
   }
 
-  /* =======================================================================
-     8. STAT / METRIC
-     ======================================================================= */
+/* 8. STAT / METRIC */
   .c-stat {
     display: grid;
     gap: calc(0.2rem * var(--density, 1));

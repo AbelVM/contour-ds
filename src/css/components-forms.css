@@ -1,14 +1,7 @@
-/* ============================================================================
-   CONTOUR — Components: Form Controls
-   ----------------------------------------------------------------------------
-   Naming: .c-<block> for the block, .c-<block>__<element> for parts,
-   .c-<block>--<variant> for variants.
-   ========================================================================= */
+/* CONTOUR — Components: Form Controls; .c-<block> / .c-<block>__<element> / .c-<block>--<variant>. */
 
 @layer components {
-  /* =======================================================================
-     11. FORM CONTROLS
-     ======================================================================= */
+/* 11. FORM CONTROLS */
   .c-field {
     display: grid;
     gap: calc(0.4rem * var(--density, 1));
@@ -179,10 +172,7 @@
     border-color: var(--color-danger);
   }
 
-  /* R22 WC4-22: :user-invalid only matches after the user has interacted
-     with the field (blur), avoiding red borders on page load before the
-     user types. Progressive enhancement — browsers that don't support it
-     simply never match, and the JS-driven aria-invalid path still works. */
+/* :user-invalid matches only after user interaction (blur), so no red borders on load; browsers without it never match and aria-invalid still works. */
   .c-input:user-invalid,
   .c-select:user-invalid,
   .c-textarea:user-invalid {
@@ -329,10 +319,7 @@
     font-size: var(--type-micro);
     color: var(--color-text-subtle);
     margin-block-start: calc(-0.25rem * var(--density, 1));
-    /* R24-66: the ticks are `position: absolute`, so the host must establish a
-       containing block or they position against BODY (top 0) instead of the
-       host. The class rule covers the upgraded host; the element selector
-       covers the pre-upgrade custom element. */
+/* Ticks are position: absolute, so the host needs a containing block or they position against BODY; class rule covers the upgraded host, element selector covers the pre-upgrade custom element. */
     position: relative;
   }
   contour-range-scale {
@@ -456,13 +443,7 @@
     outline-offset: 2px;
   }
 
-  /* -- Combobox ---------------------------------------------------------
-     An autocomplete input with a listbox that opens on focus. The list is
-     a real <ul> with real <li> options, so it needs the same treatment as
-     every other list in the system: a scroller, a hover state and a chosen
-     mark. The input is a plain .c-input, so it inherits the control base
-     and only the list and its options are defined here.
-     --------------------------------------------------------------------- */
+/* Combobox: autocomplete input whose listbox opens on focus; real <ul>/<li> options with a scroller, hover state and chosen mark. The input is plain .c-input inheriting the control base. */
   .c-combobox {
     display: grid;
     gap: calc(0.25rem * var(--density, 1));

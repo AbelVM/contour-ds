@@ -1,17 +1,4 @@
-/* ============================================================================
-   CONTOUR — self-hosted fonts
-   ----------------------------------------------------------------------------
-   IBM Plex is self-hosted so a consumer does not depend on a third-party
-   font CDN (and the IP transfer that comes with it — see README.md
-   "Performance / Fonts" and LG München I, 3 O 17493/20).
-
-   The files live in src/fonts/ (and dist/fonts/ after a build). Paths are
-   relative to this stylesheet so they resolve identically from src/ and dist/.
-
-   Family names are unchanged from the upstream release: these are unmodified
-   binaries, so the OFL Reserved Font Name ("Plex") is retained. The licence
-   text ships beside them as src/fonts/OFL.txt.
-   ========================================================================= */
+/* CONTOUR — self-hosted fonts */
 
 @font-face {
   font-family: "Contour Plex Sans";
@@ -21,12 +8,7 @@
   font-display: swap;
 }
 
-/* Metric-aligned fallback (R18-66): a `swap` that changes the line box moves
-   text, and a page that reflows on font load is a page that flashes. This
-   fallback is the platform sans (Arial/Helvetica/Liberation Sans), scaled so
-   its em box matches IBM Plex Sans (upm 1000, win ascent 1025, descent 275):
-   size-adjust 1.1636, ascent-override 0.8809, descent-override 0.2363. The
-   browser uses it while the real face loads, then swaps with no reflow. */
+/* Metric-aligned fallback (R18-66): a `swap` that changes the line box moves */
 @font-face {
   font-family: "Contour Plex Sans Fallback";
   src: local("Arial"), local("Helvetica"), local("Liberation Sans");

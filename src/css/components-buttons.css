@@ -1,14 +1,7 @@
-/* ============================================================================
-   CONTOUR — Components: Buttons, Badges, Chips, Pills
-   ----------------------------------------------------------------------------
-   Naming: .c-<block> for the block, .c-<block>__<element> for parts,
-   .c-<block>--<variant> for variants.
-   ========================================================================= */
+/* CONTOUR — Components: Buttons, Badges, Chips, Pills */
 
 @layer components {
-  /* =======================================================================
-     3. BUTTONS
-     ======================================================================= */
+/* 3. BUTTONS */
   .c-btn {
     --btn-bg: transparent;
     --btn-fg: var(--color-text);
@@ -253,9 +246,7 @@
     transform: translateX(3px);
   }
 
-  /* =======================================================================
-     4. BADGES, CHIPS, PILLS
-     ======================================================================= */
+/* 4. BADGES, CHIPS, PILLS */
   .c-badge {
     contain: layout;
     display: inline-flex;

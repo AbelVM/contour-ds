@@ -84,7 +84,7 @@ ${col.links.map((l) => `            <a href="#${l.id}">${esc(l.name)}</a>`).join
  */
 export function normaliseSubheads(body, sectionNum) {
   let i = 0;
-  return body.replace(/(<div class="c-section-head c-section-head--sub">[\s\S]*?<span class="label">)([^<]*)(<\/span>)/g,
+  return body.replace(/(<div class="c-section-head c-section-head--sub">[\s\S]*?<span class="c-eyebrow">)([^<]*)(<\/span>)/g,
     (m, head, label, tail) => {
       const letter = String.fromCharCode(97 + i++);
       const word = label.split("·")[0].trim();

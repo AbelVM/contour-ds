@@ -39,7 +39,7 @@ The same controls as elements. Attributes are the canonical wire format; the ful
 
 ## Blocks documented here
 
-38 block(s). Their facts live in `../contour.components.json`;
+39 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -52,6 +52,7 @@ starts disagreeing with itself.
 - `.c-date-picker`
 - `.c-date-range`
 - `.c-density-toggle`
+- `.c-eyebrow`
 - `.c-field`
 - `.c-field-group`
 - `.c-fieldset`
@@ -84,4 +85,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e149a1d31caf479b` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `d340ef5337b78251` · last committed 2026-11-26T18:20:46+01:00 · no URL: the project is private until v1.0.

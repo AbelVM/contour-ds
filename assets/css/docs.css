@@ -563,12 +563,12 @@
      12 sections looking exactly like all 79 sub-groups. State colours (warning,
      danger, success) are deliberately NOT used for chrome: in this system they
      mean state, and spending them on hierarchy would break that reading. */
-  .c-section-head:not(.c-section-head--sub) .label {
+  .c-section-head:not(.c-section-head--sub) .c-eyebrow {
     color: var(--color-accent-text);
   }
 
   /* A sub-group is subordinate: smaller badge, neutral surface, muted eyebrow. */
-  .c-section-head--sub .label {
+  .c-section-head--sub .c-eyebrow {
     color: var(--color-text-subtle);
   }
 

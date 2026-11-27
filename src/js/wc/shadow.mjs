@@ -1,23 +1,6 @@
 import { define, MODS, contourId } from './core.mjs';
   import { wireTabs, wireSegmented, wireCombobox, wireTree, wireMenu, wirePagination, wireCopy, wireRemovable, wcReset } from './behaviours.mjs';
   // ---- Shadow DOM wrappers (opt-in) ------------------------------------
-  //
-  // Every block below already ships a light-DOM element; a shadow wrapper is not
-  // extra capability, it is the same block handed to a consumer who wants an
-  // isolated root and named parts to style through ::part(). So the two tables
-  // name the same blocks and must stay in step with each other, which is what
-  // the contract gate checks.
-  //
-  // A CSSStyleSheet is adoptable by any number of roots, so the document's
-  // same-origin sheets are serialised and parsed ONCE and shared. Rebuilding
-  // them per instance re-parsed the whole 190 kB sheet for every element a page
-  // mounted. The cache is keyed on the sheet list, so a stylesheet linked after
-  // load is still picked up by the next element.
-  //
-  // The key counts what each sheet holds, not just how many sheets there are and
-  // what they are called: an inline <style> replaced by another inline <style>
-  // leaves both unchanged, and a cache keyed on identity alone would hand the
-  // next instance a parse of the sheet that is no longer on the page.
   let ADOPTED = null;
   let ADOPTED_KEY = "";
   const _hashCss = (str) => {
@@ -44,10 +27,6 @@ import { define, MODS, contourId } from './core.mjs';
     ADOPTED_KEY = key;
     ADOPTED = [];
     // Collect every rule a sheet carries, descending into @imported sheets,
-    // because adoptedStyleSheets cannot hold @import rules (the platform
-    // rejects them) and the imported sheets are not separate top-level entries
-    // in document.styleSheets. Skipping them would hand the shadow root an
-    // empty sheet.
     const collect = (sheet, out) => {
       let rules;
       try { rules = sheet.cssRules; } catch (e) { return; }
@@ -76,9 +55,6 @@ import { define, MODS, contourId } from './core.mjs';
   };
 
   // One base for every wrapper: adopt the sheets, clone the subclass template,
-  // then keep the root's modifier classes in step with MODS on the host. The
-  // base classes are snapshotted at construction, so a re-render cannot
-  // accumulate a stale modifier the way an additive classList would.
   const _ShadowParent = (typeof HTMLElement !== "undefined") ? HTMLElement : Object;
   class ContourShadow extends _ShadowParent {
     static get observedAttributes() { return MODS; }
@@ -100,19 +76,10 @@ import { define, MODS, contourId } from './core.mjs';
       this._shadowBase = root.firstElementChild ? root.firstElementChild.className : "";
     }
     // Subclasses with behaviour beyond the template override this.
-    // Lifecycle note: listeners are attached to nodes inside the shadow root
-    // (root-owned), not to the host, so they are collected when the root is
-    // discarded on disconnect. No host-level disposers are required; the
-    // root-owner invariant is what keeps this leak-free (R11-08).
     enhance(root) {
       if (!root) root = this.shadowRoot;
       if (!root) return;
       // ARIA setup is idempotent (guards on hasAttribute), so it re-runs on
-      // slotchange to cover slotted content. Behaviour wiring is guarded by
-      // wcClaim inside each wire* function, so it stays one-shot.
-      // Native <button> already has an implicit role of "button"; do not
-      // inject a redundant role (WAI-ARIA Rule 1).
-      // ARIA: sync aria-expanded on disclosure/expandable details
       root.querySelectorAll("details").forEach((d) => {
         const summary = d.querySelector("summary");
         if (summary && !summary.hasAttribute("aria-expanded")) {
@@ -168,8 +135,6 @@ import { define, MODS, contourId } from './core.mjs';
         }
       });
       // ARIA: alert elements are live regions, and the variant sets the volume.
-      // A warning/danger interrupts; info/success/accent speaks politely. An
-      // information alert that asserts itself on load talks over the reader.
       root.querySelectorAll(".c-alert").forEach((el) => {
         const urgent = el.classList.contains("c-alert--warning") || el.classList.contains("c-alert--danger");
         const role = urgent ? "alert" : "status";
@@ -188,14 +153,6 @@ import { define, MODS, contourId } from './core.mjs';
         if (!el.hasAttribute("aria-required")) el.setAttribute("aria-required", "true");
       });
       // Interaction is delegated to the implementation the light-DOM wrappers
-      // call too. This file used to carry its own copy of every behaviour, and the
-      // copy queried the root for nodes the author slots into the light DOM, so it
-      // found none and wired nothing: measured against the shipped bundle, slotted
-      // tabs reported 2 such nodes outside the root and 0 inside it. The shared
-      // module looks in both trees and dispatches on the host, the only node an
-      // outside listener can reach across a shadow boundary.
-      // Behaviour wiring lives in connectedCallback (slotted content present)
-      // and is re-run on slotchange; see connectedCallback.
     }
 connectedCallback() {
        this.applyMods();
@@ -207,12 +164,6 @@ connectedCallback() {
          wireMenu(this); wirePagination(this); wireCopy(this); wireRemovable(this);
        } catch (e) { /* ignore */ }
        // Re-wire behaviour when slotted content changes. Reset the wired set so
-       // behaviours can claim again now that slotted nodes exist.
-       //
-       // Guarded: this callback runs again whenever the host is moved in the
-       // DOM, and attaching the listener unconditionally accumulated one per
-       // move until a panel shuffled inside a tab re-wired on every slotchange
-       // it had already handled.
        if (this.shadowRoot && !this._wiredSlotchange) {
          this._wiredSlotchange = true;
           this.shadowRoot.addEventListener("slotchange", () => {
@@ -237,8 +188,6 @@ connectedCallback() {
       }
       el.className = (this._shadowBase + " " + mods.join(" ")).trim();
       // An alert's live region follows its variant, and rewriting the class above
-      // is the only signal a variant change produces. `dataset.contourAutoRole`
-      // marks a role this code set, so an authored one is never overwritten.
       if (el.classList.contains("c-alert")) {
         const urgent = el.classList.contains("c-alert--warning") || el.classList.contains("c-alert--danger");
         const role = urgent ? "alert" : "status";
@@ -256,8 +205,6 @@ connectedCallback() {
   }
 
   // Registers a wrapper. The template markup is always recorded so Node/SSR
-  // tooling can emit Declarative Shadow DOM strings; in a browser the template
-  // is also parsed once into a <template> and cloned per instance.
   const SHADOW_PARTS_PUBLIC = {};
   const SHADOW_MARKUP = {};
   const recordParts = (name, markup) => {
@@ -277,8 +224,6 @@ connectedCallback() {
   };
 
   // A wrapper that is one default slot needs no markup of its own: the element,
-  // the class, the part and the name all follow from the block, so the table
-  // holds the block and the tag.
   const slotWrapper = (tag, block, part) =>
     "<" + tag + ' class="c-' + block + '" part="' + (part || block) + '"' + (tag === "button" ? ' type="button"' : "") + "><slot></slot></" + tag + ">";
   const SHADOW_SLOTS = {
@@ -321,21 +266,12 @@ connectedCallback() {
   };
 
   // Two wrappers name their part after the region it holds rather than after
-  // the block, and one names it after the banner. Pinned here because the part
-  // is the contract a consumer styles against. Declared before the loop that
-  // reads it: a const in a temporal dead zone throws at load and takes the
-  // whole file down with it.
   const SHADOW_PARTS = {
     "version-banner": "banner",
     "contour-plot": "plot",
   };
 
   // The slot wrappers are recorded wherever this module runs. `shadow()` already
-  // returns before touching `document` when there is none, so the markup is
-  // available to Node/SSR either way — which is the whole point of recording it.
-  // This loop used to sit inside the browser guard, so `renderShadowDSD` could
-  // only resolve the 50 hand-written wrappers in Node and returned null for the
-  // 121 slot wrappers, i.e. it failed in the one environment it exists for.
   for (const [tag, blocks] of Object.entries(SHADOW_SLOTS)) {
     for (const block of blocks) {
       const part = SHADOW_PARTS[block] || block;
@@ -371,9 +307,6 @@ connectedCallback() {
   shadow("contour-shadow-section-head", `<div class="c-section-head" part="head"><h2 class="c-section-head__title" part="title"><slot name="title"></slot></h2><p class="c-section-head__desc" part="desc"><slot name="desc"></slot></p></div>`);
   shadow("contour-shadow-loading", `<div class="c-loading" part="loading"><span class="c-spinner" part="spinner"></span><slot></slot></div>`);
    // Shadow tabs are a styling shell: panels are authored by the consumer
-   // (the light layer generates them from a `tabs` attribute). The default
-   // slot below is the panel container; consumers place `c-tabs__panel`
-   // elements (or any content) there. See §23 shadow-parity note.
    shadow("contour-shadow-tabs", `<div class="c-tabs" part="tabs"><div class="c-tabs__list" part="list" role="tablist"><slot name="tabs"></slot></div><div class="c-tabs__panels" role="presentation"><slot></slot></div></div>`);
   shadow("contour-shadow-breadcrumb", `<nav class="c-breadcrumb" part="breadcrumb" aria-label="Breadcrumb"><ol><slot></slot></ol></nav>`);
   shadow("contour-shadow-menu", `<div class="c-menu" part="menu" role="menu"><slot></slot></div>`);
@@ -417,9 +350,6 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
     enhance(root) {
       super.enhance(root);
       // The base constructor AND connectedCallback both call enhance; the base's
-      // own edits are idempotent by guard, so this override must guard as well
-      // or one native beforetoggle dispatches contour:open/close twice (measured
-      // open:2/close:2 for a single show()/close(), shadow-dialog-events probe).
       if (this._wiredShadowDialog) return;
       this._wiredShadowDialog = true;
       const dlg = root.querySelector("dialog");
@@ -428,11 +358,6 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
       if (dlg) {
         let lastFocus = null;
         // `<dialog>` fires no `show` or `close` events in this engine (measured
-        // bare-dialog probe, 2026-10-28): the only open/close signal is
-        // `beforetoggle` with a `newState`. The earlier `show`/`close` listeners
-        // were dead code, so the shadow twin's contour:open/contour:close never
-        // fired while the light twin's did — a parity break the dialog-family
-        // probe caught at opened:0, closed:0.
         dlg.addEventListener("beforetoggle", (e) => {
           if (e.newState === "open") {
             lastFocus = document.activeElement;
@@ -489,8 +414,6 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
     show() { const d = this.shadowRoot?.querySelector("dialog"); if (d && !d.open) d.showModal(); }
     close() { const d = this.shadowRoot?.querySelector("dialog"); if (d && d.open) d.close(); }
     // Native-dialog parity with the light family (R20 T-32): showModal() is
-    // the same modal open path under its native name, open routes through
-    // show()/close(), and returnValue delegates to the platform's own.
     showModal() { this.show(); }
     get open() { return !!this.shadowRoot?.querySelector("dialog")?.open; }
     set open(v) { if (v) this.show(); else this.close(); }
@@ -511,18 +434,11 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
   };
 
   // Published once, at the end, so the array holds what the browser was actually
-  // handed rather than what the source appears to say. Frozen: a page that
-  // reshapes it would make the next reader's count wrong, which is the failure
-  // this array exists to prevent.
   const FROZEN_SHADOW_MARKUP = Object.freeze({ ...SHADOW_MARKUP });
   if (typeof globalThis !== "undefined") {
     globalThis.ContourShadowTemplates = FROZEN_SHADOW_MARKUP;
   }
   // Only the SHADOW vocabulary publishes here (R25-06). ContourElements and
-  // ContourEvents moved to core.mjs — the registry republishes on every
-  // define() and the event vocabulary publishes at core's end — so a raw
-  // fragment import that never loads this file still exposes both. This file
-  // keeps what only it knows: the parts map and the DSD templates.
   if (typeof window !== "undefined") {
     window.ContourShadowParts = Object.freeze(Object.fromEntries(
       Object.entries(SHADOW_PARTS_PUBLIC).map(([name, parts]) => [name, Object.freeze([...new Set(parts)])]),

@@ -4,11 +4,11 @@
   "generatedBy": "tools/build.mjs, from tools/lib/inventory.mjs",
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
-    "blocks": 249,
+    "blocks": 250,
     "elements": 931,
-    "variants": 133,
-    "states": 377,
-    "tokens": 2735,
+    "variants": 134,
+    "states": 378,
+    "tokens": 2742,
     "vars": 16,
     "inputs": 27,
     "tokensIndexed": 199
@@ -4958,6 +4958,43 @@
       "renderedIn": {
         "guide": true,
         "templates": []
+      }
+    },
+    {
+      "name": "c-eyebrow",
+      "maturity": "complete-widget",
+      "sheets": [
+        "base.css"
+      ],
+      "rules": 3,
+      "elements": [],
+      "variants": [
+        "c-eyebrow--plain"
+      ],
+      "states": [
+        "::before"
+      ],
+      "attributes": [],
+      "booleanAttributes": [],
+      "slots": [],
+      "parts": [],
+      "tokens": [
+        "--color-primary-text",
+        "--density",
+        "--font-mono",
+        "--space-2xs",
+        "--tracking-micro",
+        "--type-micro",
+        "--weight-medium"
+      ],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": true,
+        "templates": [
+          "landing",
+          "map"
+        ]
       }
     },
     {
@@ -14227,6 +14264,7 @@
       "c-date-picker",
       "c-disclosure",
       "c-dot",
+      "c-eyebrow",
       "c-faq",
       "c-file-tree",
       "c-filter-bar",
@@ -14946,6 +14984,7 @@
       "c-empty",
       "c-error-boundary",
       "c-expandable",
+      "c-eyebrow",
       "c-fab",
       "c-faq",
       "c-feature",
@@ -15324,6 +15363,7 @@
       "c-diff",
       "c-do-dont",
       "c-docs-nav",
+      "c-eyebrow",
       "c-feature",
       "c-field",
       "c-field-group",
@@ -15744,6 +15784,7 @@
       "c-drawer",
       "c-dropdown",
       "c-empty",
+      "c-eyebrow",
       "c-faq",
       "c-file-upload",
       "c-filter-bar",
@@ -16138,6 +16179,7 @@
     ],
     "--tracking-micro": [
       "c-brand",
+      "c-eyebrow",
       "c-survey"
     ],
     "--tracking-wide": [
@@ -16224,6 +16266,7 @@
       "c-dash-freshness",
       "c-do-dont",
       "c-docs-nav",
+      "c-eyebrow",
       "c-feature",
       "c-field",
       "c-field-group",
@@ -16463,6 +16506,7 @@
       "c-command",
       "c-compare",
       "c-docs-nav",
+      "c-eyebrow",
       "c-field",
       "c-field-group",
       "c-filter-pill",

@@ -1,35 +1,4 @@
-/* ============================================================================
-   CONTOUR — single entry point
-   ----------------------------------------------------------------------------
-   Usage:
-     <link rel="stylesheet" href="src/css/ds.css">
-
-   For bundlers, prefer importing the layers directly so the CSS is inlined:
-      @import "contour/tokens.css" layer(tokens);
-      @import "contour/base.css" layer(base);
-      @import "contour/components-brand.css" layer(components);
-      @import "contour/components-buttons.css" layer(components);
-      @import "contour/components-cards.css" layer(components);
-      @import "contour/components-navigation.css" layer(components);
-      @import "contour/components-forms.css" layer(components);
-      @import "contour/components-display.css" layer(components);
-      @import "contour/components-overlay.css" layer(components);
-      @import "contour/components-misc.css" layer(components);
-      @import "contour/components-shell.css" layer(components);
-      @import "contour/components-data-dashboard.css" layer(components);
-      @import "contour/components-data-charts.css" layer(components);
-      @import "contour/components-data-tables.css" layer(components);
-      @import "contour/components-data-maps.css" layer(components);
-      @import "contour/components-data-widgets.css" layer(components);
-      @import "contour/components-docs.css" layer(components);
-      @import "contour/components-landing.css" layer(components);
-      @import "contour/patterns.css" layer(components);
-      @import "contour/utilities.css" layer(utilities);
-
-   Layer order matters: utilities always win over components.
-   The component layer is split by audience and concern, so a product that only
-   needs one surface can import one file and skip the rest.
-   ========================================================================= */
+/* CONTOUR — single entry point */
 
 @layer tokens, base, components, utilities;
 
@@ -56,16 +25,5 @@
 @import url("./patterns.css") layer(components);
 @import url("./utilities.css") layer(utilities);
 
-/* Imported LAST, and with no layer() clause, because it declares its own: the
-   fallback writes into both the tokens and the utilities layer, so a single
-   layer() annotation could not express it. Being last is what makes it win
-   inside each layer.
-
-   `light-dark()` is Baseline newly-available May 2024 and widely available
-   2026-11-13. An engine without it does not fail gracefully: an unregistered
-   custom property accepts any token sequence, so `--x: light-dark(a, b)` stores
-   the TEXT, and the break surfaces one step later when var() substitutes it into
-   a real property — invalid at computed-value time, and the property drops to
-   its initial value. This sheet re-points the tokens to a value they can parse,
-   guarded on the value itself. */
+/* Imported LAST, and with no layer() clause, because it declares its own: the */
 @import url("./light-dark-fallback.css");

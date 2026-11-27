@@ -904,9 +904,7 @@ class ContourBreadcrumb extends ContourBase {
           // one, and the overflow button points at this one through aria-controls.
           if (!n.id) n.id = contourId("contour-breadcrumb-list");
           n.innerHTML = "";
-          // NAV-21: the items are an ordered list, so a screen reader announces
-          // "list, N items" and the position of the current page. The authored
-          // path already reads nav > ol > li; the JSON path now matches it.
+          // Items are an ordered list so screen readers announce position.
           const ol = document.createElement("ol");
           ol.className = "c-breadcrumb__list";
           n.appendChild(ol);
@@ -924,9 +922,7 @@ class ContourBreadcrumb extends ContourBase {
             btn.setAttribute("aria-controls", n.id);
             btn.textContent = "…";
             btn.addEventListener("click", () => {
-              // A handler-owned property, not an attribute: flipping a
-              // self-observed attribute from a handler would re-enter render
-              // (the arm-7 trap), so the flag lives outside OBSERVED.
+               // Handler-owned flag outside OBSERVED to avoid re-entering render.
               this._overflowExpanded = true;
               this.requestRender();
               this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { expanded: true } }));
@@ -1128,19 +1124,7 @@ class ContourTocFull extends ContourBase {
       }
     }
     enhance() {
-      // Scroll-spy (BY-29, CDS-075). The toc links point at page sections by
-      // href; the section whose top has most recently crossed the reading line
-      // marks its link aria-current="true" and clears the rest. The shipped CSS
-      // already styles .c-toc__link[aria-current="true"], so the hook needs no
-      // new rule.
-      //
-      // This reads geometry on scroll rather than IntersectionObserver: an
-      // observer callback reports the entries that changed, not the current
-      // reading position, so `visible[0]` is whichever section happened to
-      // fire first — order is delivery, not document order. Geometry has one
-      // answer for one scroll position. rAF-throttled, passive listener.
-      // Enhancement-only: without it the links stay as rendered, with any
-      // author-provided aria-current left untouched.
+      // Scroll-spy marks the toc link whose section crossed the reading line; geometry-based, rAF-throttled.
       if (this._wiredTocSpy) return;
       const links = () => Array.from(this.querySelectorAll(".c-toc__link"));
       const pairs = () => links()
@@ -1167,10 +1151,7 @@ class ContourTocFull extends ContourBase {
         for (const p of all) {
           if (p.el.getBoundingClientRect().top <= line) current = p;
         }
-        // The last section never crosses the line on a short page; at the
-        // bottom of a scrollable document the last link is the honest answer.
-        // A document shorter than the viewport is not "at the bottom" — it is
-        // simply not scrollable, and the first section is where the reader is.
+        // Last section wins at bottom of scrollable page; short documents stay on first.
         const scrollable = document.documentElement.scrollHeight > window.innerHeight + 2;
         if (scrollable && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
           current = all[all.length - 1];
@@ -1320,10 +1301,7 @@ class ContourFilterBar extends ContourBase {
           pill.className = "c-filter-pill";
           const isObj = typeof it === "object" && it !== null;
           const txt = typeof it === "string" ? it : (it.label || it.value || "");
-          // R24-40: carry identity on the pill so the delegated contour:remove
-          // handler (behaviours.wireRemovable) reports the key/value instead of
-          // null/null — a consumer can tell which filter was removed. A bare
-          // string is its own value; an object carries its own key and value.
+          // Carry identity on pill so contour:remove reports key/value.
           const key = isObj ? it.key : null;
           const value = isObj ? it.value : it;
           if (key != null && key !== "") pill.setAttribute("key", String(key));
@@ -1361,9 +1339,7 @@ class ContourFilterBar extends ContourBase {
         this.addEventListener("click", (e) => {
           const btn = e.target && e.target.closest ? e.target.closest(".c-filter-bar__mode") : null;
           if (!btn || !this.contains(btn)) return;
-          // R24-40: separate mode/scope pressed pools. Mode buttons and scope
-          // buttons are independent toggle groups — clicking a mode button
-          // should not deselect scope buttons and vice versa.
+          // Mode and scope buttons are independent pressed pools.
           if (btn.classList.contains("c-filter-bar__scope-btn")) {
             const scope = btn.dataset.scope || null;
             Array.from(this.querySelectorAll(".c-filter-bar__scope-btn")).forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
@@ -1415,9 +1391,7 @@ class ContourFilterBar extends ContourBase {
       loadRemote(this, "items");
       if (renderStates(this, "command")) return;
       const placeholder = this.getAttribute("placeholder") || "Search…";
-      // R24-38: mirror the palette (ui.mjs) structure — div.c-command__input
-      // wrapping input.c-command__field — so the border/bg/focus-ring CSS
-      // (components-shell.css) applies instead of the UA input border.
+      // Mirror palette structure so CSS applies instead of UA input border.
       const inputWrap = this.ensure(".c-command__input", () => { const el = document.createElement("div"); el.className = "c-command__input"; return el; });
       const input = this.ensure(".c-command__field", () => { const el = document.createElement("input"); el.className = "c-command__field"; el.type = "text"; return el; });
       if (!inputWrap.contains(input)) inputWrap.appendChild(input);
@@ -1550,18 +1524,13 @@ class ContourFilterBar extends ContourBase {
       if (empty) {
         const e = this.ensure(".c-command__empty", () => { const el = document.createElement("div"); el.className = "c-command__empty"; return el; });
         e.textContent = empty;
-        // NAV-23: the empty message is shown only when a query yields nothing —
-        // hidden at render when the list already has items, toggled by the input
-        // handler as the filter narrows.
+        // Empty message shown only when query yields nothing.
         e.hidden = this.querySelectorAll(".c-command__item").length > 0;
       } else {
         const e = this.querySelector(".c-command__empty");
         if (e) e.remove();
       }
-      // Live filter results (BY-29). The region must exist EMPTY at mount —
-      // the contrast gate refuses a pre-populated live region — and is filled
-      // only when typing starts. The option ids the keydown handler writes are
-      // the "keyed rows" half; this is the aria-live half.
+      // Live filter region exists empty at mount; filled only when typing.
       const status = this.ensure(".c-command__status", () => { const el = document.createElement("div"); el.className = "c-command__status"; el.setAttribute("role", "status"); return el; });
       status.textContent = "";
       if (!items && !list) {
@@ -1626,9 +1595,7 @@ class ContourFilterBar extends ContourBase {
     enhance() {
       if (this._wiredCommand) return;
       this._wiredCommand = true;
-      // R24-38 / R24-93: popover open/close events — emit contour:open/contour:close
-      // (canonical) with contour:show/contour:hide as deprecated aliases, and sync
-      // aria-expanded on the trigger, like ContourPopover.
+      // Emit contour:open/close (canonical) plus deprecated aliases; sync aria-expanded.
       this.addEventListener("beforetoggle", (e) => {
         if (e.newState === "open") {
           this.classList.add("is-open");
@@ -1693,11 +1660,7 @@ class ContourFilterBar extends ContourBase {
           this.hide();
         }
       });
-      // Filter (BY-29): typing narrows the option set. The region was created
-      // empty at mount; only a real query fills it, so a mount announces
-      // nothing. Hidden items are taken out of the cursor walk, matching the
-      // tree/keydown roving: cursor is reset and aria-activedescendant cleared
-      // so the next mark() cannot point at a hidden option.
+      // Typing narrows option set; hidden items excluded from cursor walk.
       this.addEventListener("input", (e) => {
         const inp = input();
         if (!inp || e.target !== inp) return;
@@ -1713,9 +1676,7 @@ class ContourFilterBar extends ContourBase {
           const hasVisible = Array.from(g.querySelectorAll(".c-command__item")).some((it) => !it.hidden);
           g.hidden = !hasVisible;
         });
-        // NAV-23: highlight the first *visible* result (not index 0, which may
-        // be a hidden non-match) so the reader can act on it immediately, and
-        // reveal the empty message only when nothing matched.
+        // Highlight first visible result; reveal empty message only on no match.
         const firstVisible = all.findIndex((it) => !it.hidden);
         cursor = firstVisible >= 0 ? firstVisible : -1;
         mark();
@@ -1799,9 +1760,7 @@ class ContourFooter extends ContourBase {
   define("contour-footer", ContourFooter);
 class ContourSchemeToggle extends ContourBase {
     static get observed() { return []; }
-    // R25-06: one persistence contract with ds.js — the meta element is the
-    // source of truth, `contour-scheme` is the stored override ("light dark"
-    // means follow the OS and is stored as an absent key).
+    // One persistence contract with ds.js; meta element is source of truth.
     _stored() {
       try { return localStorage.getItem("contour-scheme") ?? "light dark"; } catch (e) { return "light dark"; }
     }
@@ -2035,9 +1994,7 @@ class ContourToolbar extends ContourBase {
           this.dispatchEvent(new CustomEvent("contour:activate", { bubbles: true, composed: true, detail: { label: actionBtn.textContent.trim() } }));
         }
       });
-      // Keyboard: roving tabindex over visible toolbar buttons (one tab stop,
-      // the active item only). Enter/Space activates; Arrow into the overflow
-      // button opens its menu. The overflow menu is itself roving (one tab stop).
+      // Roving tabindex over visible toolbar buttons; overflow menu is roving too.
       this.addEventListener("keydown", (e) => {
         // R24-41: Escape closes the overflow menu.
         if (e.key === "Escape") {
@@ -2117,11 +2074,7 @@ class ContourToolbar extends ContourBase {
  * `error`, `retry`, `skeleton`, `src`, `cache-key`.
  */
 class ContourSpatialFilter extends ContourBase {
-    // R24-43: the spatial filter is a pure UI component (no remote src), so the
-    // loader-only attributes it never reads — `lazy`, `refresh`, `timeout`,
-    // `no-cache` — are dropped from observed; `empty` is dropped because the
-    // component renders no empty state. `src`/`cache-key` stay: wireStates
-    // reads them when an error's retry button is clicked.
+    // Pure UI component; unused loader attrs dropped from observed.
     static get observed() { return ["modes", "mode", "active", "bounds", "operator", "loading", "error", "retry", "cache-key", "skeleton", "src"]; }
     static get properties() { return { modes: { attribute: "modes" }, mode: { attribute: "mode" }, active: { attribute: "active" }, bounds: { attribute: "bounds" }, operator: { attribute: "operator" } }; }
     render() {
@@ -2131,9 +2084,7 @@ class ContourSpatialFilter extends ContourBase {
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Spatial filter");
       wireStates(this);
-      // R24-43: no remote src — the spatial filter is a pure UI component, so
-      // the vacuous loader call is gone and the loader-only attrs are no longer
-      // observed (see above).
+      // No remote src; loader call and attrs removed.
       if (renderStates(this, "spatial-filter")) return;
       const modesAttr = this.getAttribute("modes");
       let modes = null;
@@ -2142,10 +2093,7 @@ class ContourSpatialFilter extends ContourBase {
       let bar = this.querySelector(".c-spatial-filter__modes");
       if (!bar) { bar = document.createElement("div"); bar.className = "c-spatial-filter__modes"; bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", "Spatial filter modes"); this.appendChild(bar); }
       bar.innerHTML = "";
-      // R24-43: the clicked mode persists across re-renders (e.g. a bounds
-      // update after a draw) without writing the observed `mode` attribute —
-      // writing it would re-enter render. The field wins until the author
-      // changes the attribute, detected by comparing against the last-seen value.
+      // Clicked mode persists across re-renders via private field.
       const attrMode = this.getAttribute("mode");
       if (attrMode !== this._spatialSeenMode) { this._spatialMode = null; this._spatialSeenMode = attrMode; }
       const current = this._spatialMode != null ? this._spatialMode : attrMode;
@@ -2229,11 +2177,7 @@ class ContourSpatialFilter extends ContourBase {
         }
         this.classList.add("c-spatial-filter--active");
         Array.from(this.querySelectorAll(".c-spatial-filter__mode")).forEach((b) => b.setAttribute("aria-pressed", String(b === modeBtn)));
-        // R24-43: persist the chosen mode and the active state in private
-        // fields so a re-render keeps them — the toolbar's pressed state and
-        // the `--active` class are rebuilt from these, not from the click.
-        // Writing the observed `mode`/`active` attributes here would re-enter
-        // render, so the fields carry the state and render() prefers them.
+         // Persist mode/active in private fields to survive re-render.
         this._spatialActive = true;
         this._spatialMode = mode;
         this.dispatchEvent(new CustomEvent("contour:draw-start", { bubbles: true, composed: true, detail: { mode } }));

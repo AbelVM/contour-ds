@@ -1,16 +1,1 @@
-/* ============================================================================
-   CONTOUR — Components (SPLIT)
-   ----------------------------------------------------------------------------
-   This file has been split into smaller, maintainable files:
-     components-brand.css   — Brand mark, Site header
-     components-buttons.css — Buttons, Badges, Chips, Pills
-     components-cards.css   — Card, Plate, Section header, Data readout, Stat
-     components-navigation.css — Tabs, Disclosure, Accordion
-     components-forms.css   — Form controls (field, input, select, switch, check)
-     components-display.css — Code, Data table, Meter, Progress, Legend, Alerts, Toast
-     components-overlay.css — Dialog, Tooltip
-     components-misc.css    — Skeleton, Misc atoms, Footer, Toolbar, Sheet, and more
-
-   All are imported by ds.css in layer(components) in the order listed above.
-   This file is intentionally empty — do not add rules here.
-   ========================================================================= */
+/* CONTOUR — Components (SPLIT) */

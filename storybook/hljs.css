@@ -1,23 +1,4 @@
-/* ============================================================================
-   CONTOUR — code presentation: the highlight.js theme
-   ----------------------------------------------------------------------------
-   Maps highlight.js token classes onto Contour tokens, so a consumer who
-   chooses to run highlight.js gets code that matches the system's palette in
-   both themes. Both variants travel through light-dark().
-
-   This file is deliberately NOT imported by ds.css: highlight.js is a
-   third-party library and Contour ships zero runtime dependencies. A page
-   that does not load highlight.js has no reason to load this sheet, and a
-   page that does loads it after the library's own stylesheet:
-
-     <link rel="stylesheet" href="src/css/ds.css" />
-     <script src="highlight.min.js"></script>
-     <link rel="stylesheet" href="src/css/hljs.css" />
-
-   It sets colour only — never layout, never font-family (the system's mono
-   stack already applies to <code>). The class names are the contract
-   published in README.md under "Code presentation".
-   ========================================================================= */
+/* CONTOUR — highlight.js theme: maps highlight.js token classes onto Contour tokens in both themes; colour only, loads after highlight.js sheet. */
 
 /* Base: inherit the container's background so rows never read as highlighted. */
 .hljs {
