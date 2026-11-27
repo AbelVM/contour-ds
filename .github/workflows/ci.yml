@@ -109,6 +109,20 @@ jobs:
       - name: Check the a11y layer resolves against the component contract
         run: node tools/check-a11y.mjs
 
+      # The map-wiring layer is generated from the contract, so it can go stale,
+      # hand-edited or invented. This re-derives it and holds every vendor's event,
+      # chrome block and token against CONTOUR_EVENTS / the contract / the census —
+      # wiring to an event nothing emits is the failure an agent would otherwise ship.
+      - name: Check the map-wiring layer resolves against the contract
+        run: node tools/check-map-wiring.mjs
+
+      # The examples layer is generated from the contract, so it can go stale or
+      # hand-edited. This re-derives it, refuses a class the shipped CSS does not
+      # style, and compares bytes — an example that teaches a phantom class is the
+      # failure an agent would paste and get nothing for.
+      - name: Check the examples teach only real classes
+        run: node tools/check-examples.mjs
+
       # Layout primitives are a ratchet: a fourth vocabulary cannot appear
       # silently, and a @deprecated note must match the gate's ledger.
       # Cross-sheet CSS selector collisions: a selector defined in more than one

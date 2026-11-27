@@ -591,6 +591,14 @@ execSync("node tools/gen-cookbook.mjs", { cwd: root, stdio: "inherit" });
 // validated against the component contract. Emitted here so it cannot drift from
 // the blocks it describes (check-a11y re-derives and compares).
 execSync("node tools/gen-a11y.mjs", { cwd: root, stdio: "inherit" });
+// The map-wiring layer: how Contour chrome attaches to MapLibre/Mapbox/Leaflet,
+// every event/block/token validated. Emitted here so it cannot drift from the
+// contract it wires (check-map-wiring re-derives and compares).
+execSync("node tools/gen-map-wiring.mjs", { cwd: root, stdio: "inherit" });
+// The examples layer: clean, class-validated markup per block. Emitted here so it
+// cannot drift from the contract it teaches (check-examples re-derives, compares,
+// and refuses a class the shipped CSS does not style).
+execSync("node tools/gen-examples.mjs", { cwd: root, stdio: "inherit" });
 console.log("  BUILD: editor metadata done, starting docs");
 
 // -- The docs package (C-45) -------------------------------------------------

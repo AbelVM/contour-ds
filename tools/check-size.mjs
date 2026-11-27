@@ -125,6 +125,12 @@ const BUDGETS = {
   // loads it; the budget catches a jump nobody intended, not the cost of the
   // guidance an agent needs to generate correct markup.
   "contour.a11y.json": 24 * 1024,
+  // The map-wiring layer: how chrome attaches to MapLibre/Mapbox/Leaflet. No
+  // browser loads it; the budget catches a jump nobody intended.
+  "agent-map-wiring.json": 16 * 1024,
+  // The examples layer: clean markup per block. No browser loads it; the budget
+  // catches a jump nobody intended.
+  "agent-examples.json": 16 * 1024,
   "contour.html-data.json": 299 * 1024,  // raised 2026-11-23: +R28 per-class observed attrs (table src, stacked-bar max, date-picker required, popover anchor, +139 attrs); measured 289.9 kB  // raised 2026-11-19: +R22 WC4-26 custom-error attribute on contour-field; measured 273.1 kB  // raised 2026-11-19: +R20 palette-editor/pull-to-refresh/style-panel attributes; measured 272.1 kB  // raised 2026-11-19: +R20 batch-4a widget attributes (date-range name/required/disabled, time-slider min/max); measured 270.3 kB  // raised 2026-11-12: +R18 pending-a11y attributes (live, controls, title, actions); measured 268.3 kB; previously 268 kB for R18-34  // raised 2026-11-22: +R25 chart/platform/selection contracts (review 25); measured 275.5 kB
   // raised 2026-11-21: +observed-attribute fixes (readout unit, pivot filter/aggregate, docs-nav current, tabs items, contour-plot empty, chart title, pressable label); measured 322.7 kB
   "contour.web-types.json": 352 * 1024,  // raised 2026-11-23: +R28 per-class observed attrs; measured 341.1 kB  // raised 2026-11-19: +R20 batch-4c widget attributes (side-sheet mode/size, tour open/persist); measured 320.3 kB  // raised 2026-11-19: +R20 T-30 time-slider min/max properties; measured 318.1 kB  // raised 2026-11-12: +R18 pending-a11y attributes; measured 316.2 kB; previously 316 kB for R18-34 (CDS-037)  // raised 2026-11-22: +R25 chart/platform/selection contracts (review 25); measured 324.5 kB
