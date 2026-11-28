@@ -1440,6 +1440,16 @@
   to { transform: scaleX(1); }
 }
 
+/* Paper has no scroll position: a fixed progress hairline would print as a
+   full-width rule across the top of page one. */
+@media print {
+  .ds-reading-progress,
+  .ds-rail,
+  .ds-header {
+    display: none !important;
+  }
+}
+
 /* ============================================================================
    Guide specimen spacing — frame-level rules (R26-76…R26-79).
    Consolidates the R25-16 inline-spacing strip, which moved guide spacing off
