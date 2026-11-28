@@ -514,26 +514,40 @@ svg.setAttribute("role", "group");
                  const maxX = xs.length ? Math.max.apply(null, xs) : 1;
                  const minY = ys.length ? Math.min.apply(null, ys) : 0;
                  const maxY = ys.length ? Math.max.apply(null, ys) : 1;
-                 const xRange = (maxX - minX) || 1;
-                 const yRange = (maxY - minY) || 1;
-                 pts.forEach((p, pi) => {
-                   const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-                   circle.setAttribute("class", "c-chart__point");
-                   circle.setAttribute("data-series", String(i + 1));
-                   circle.setAttribute("data-index", String(pi));
-                   circle.style.setProperty("--c", color);
-                   const cx = ((p.x - minX) / xRange) * 300;
-                   const cy = 120 - ((p.y - minY) / yRange) * 120;
-                   circle.setAttribute("cx", cx.toFixed(2));
-                   circle.setAttribute("cy", cy.toFixed(2));
-                   circle.setAttribute("r", "3");
-                   circle.setAttribute("tabindex", pi === 0 ? "0" : "-1");
-                   circle.setAttribute("role", "button");
-                   circle.setAttribute("data-title", p.x + ", " + p.y);
-                   circle.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + p.x + ", " + p.y);
-                   svg.appendChild(circle);
-                 });
-                 frag.appendChild(svg);
+                  const xRange = (maxX - minX) || 1;
+                  const yRange = (maxY - minY) || 1;
+                  // R31-56: a scatter of 10k points minted 10k focusable
+                  // circles (212 ms). Beyond the cap, decimate evenly and emit
+                  // contour:cap so a consumer knows the render is sampled.
+                  const SCATTER_CAP = 2000;
+                  let drawPts = pts;
+                  if (pts.length > SCATTER_CAP) {
+                    const stride = Math.ceil(pts.length / SCATTER_CAP);
+                    drawPts = pts.filter((_, idx) => idx % stride === 0);
+                    this.dispatchEvent(new CustomEvent("contour:cap", { bubbles: true, composed: true, detail: { series: i + 1, total: pts.length, shown: drawPts.length } }));
+                  }
+                  drawPts.forEach((p, pi) => {
+                    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    circle.setAttribute("class", "c-chart__point");
+                    circle.setAttribute("data-series", String(i + 1));
+                    circle.setAttribute("data-index", String(pi));
+                    circle.style.setProperty("--c", color);
+                    const cx = ((p.x - minX) / xRange) * 300;
+                    const cy = 120 - ((p.y - minY) / yRange) * 120;
+                    circle.setAttribute("cx", cx.toFixed(2));
+                    circle.setAttribute("cy", cy.toFixed(2));
+                    circle.setAttribute("r", "3");
+                    circle.setAttribute("tabindex", pi === 0 ? "0" : "-1");
+                    circle.setAttribute("role", "button");
+                    circle.setAttribute("data-title", p.x + ", " + p.y);
+                    circle.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + p.x + ", " + p.y);
+                    svg.appendChild(circle);
+                  });
+                  if (drawPts.length !== pts.length) {
+                    svg.setAttribute("data-decimated", String(pts.length));
+                    svg.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + " (" + drawPts.length + " " + labelText(this, "of", "of") + " " + pts.length + ")");
+                  }
+                  frag.appendChild(svg);
                } else {
                  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
                  svg.setAttribute("viewBox", "0 0 300 120");
