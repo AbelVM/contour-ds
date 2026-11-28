@@ -3892,7 +3892,7 @@
       "vars": [],
       "inputs": [],
       "renderedIn": {
-        "guide": false,
+        "guide": true,
         "templates": []
       }
     },
@@ -4287,7 +4287,7 @@
       "sheets": [
         "patterns.css"
       ],
-      "rules": 19,
+      "rules": 18,
       "elements": [
         "c-docs-shell__article",
         "c-docs-shell__header",
@@ -11221,7 +11221,7 @@
       "vars": [],
       "inputs": [],
       "renderedIn": {
-        "guide": false,
+        "guide": true,
         "templates": []
       }
     },

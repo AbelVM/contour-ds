@@ -7457,7 +7457,6 @@
     font-size: var(--type-xs);
     color: var(--color-text);
     pointer-events: none;
-    white-space: nowrap;
   }
 
   .c-measure__readout {
@@ -12216,9 +12215,6 @@
     gap: calc(var(--space-md) * var(--density, 1));
     flex-wrap: wrap;
     margin-block-end: var(--space-lg);
-  }
-  .c-docs-shell__header > * {
-    min-inline-size: 0;
   }
   .c-docs-shell__header > * {
     min-inline-size: 0;
