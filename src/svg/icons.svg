@@ -302,5 +302,17 @@
             <circle cx="5" cy="19" r="1" />
       </g>
     </symbol>
+    <symbol id="i-chevrons-left" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m11 17-5-5 5-5" />
+            <path d="m18 17-5-5 5-5" />
+      </g>
+    </symbol>
+    <symbol id="i-chevrons-right" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m6 17 5-5-5-5" />
+            <path d="m13 17 5-5-5-5" />
+      </g>
+    </symbol>
   </defs>
 </svg>

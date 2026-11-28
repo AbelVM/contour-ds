@@ -178,5 +178,13 @@
   {
     "id": "i-drag",
     "lucide": "grip"
+  },
+  {
+    "id": "i-chevrons-left",
+    "lucide": "chevrons-left"
+  },
+  {
+    "id": "i-chevrons-right",
+    "lucide": "chevrons-right"
   }
 ]
