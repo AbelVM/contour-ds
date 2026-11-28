@@ -1,4 +1,4 @@
-import { ContourBase, define, onDispose, sanitizeHtml, headingTag , warnBadJson, contourId, flagOn, labelText } from './core.mjs';
+import { ContourBase, define, onDispose, sanitizeHtml, headingTag , warnBadJson, contourId, flagOn, labelText, statusIcon } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 import { wireRemovable, modalContain } from './behaviours.mjs';
 // R31-12: an authored `open` at load displays the modal (CSS [open]) but never
@@ -139,7 +139,8 @@ class ContourAlert extends ContourBase {
       const variant = this.getAttribute("variant");
       Array.from(this.classList).forEach((c) => { if (c.startsWith("c-alert--")) this.classList.remove(c); });
       if (variant) this.classList.add("c-alert--" + variant);
-      const icon = this.getAttribute("icon");
+      const iconAttr = this.getAttribute("icon");
+      const icon = iconAttr === "none" ? "" : (iconAttr || statusIcon(variant));
       if (icon) {
         const ic = this.ensure(".c-alert__icon", () => { const el = document.createElement("span"); el.className = "c-alert__icon"; return el; });
         if (ic.parentNode === this && this.firstChild !== ic) this.prepend(ic);
@@ -320,7 +321,8 @@ class ContourCallout extends ContourBase {
       Array.from(this.classList).forEach((c) => { if (c.startsWith("c-callout--")) this.classList.remove(c); });
       const variant = this.getAttribute("variant");
       if (variant) this.classList.add("c-callout--" + variant);
-      const icon = this.getAttribute("icon");
+      const iconAttr = this.getAttribute("icon");
+      const icon = iconAttr === "none" ? "" : (iconAttr || statusIcon(variant));
       if (icon) {
         const ic = this.ensure(".c-callout__icon", () => { const el = document.createElement("span"); el.className = "c-callout__icon"; return el; });
         if (ic.parentNode === this && this.firstChild !== ic) this.prepend(ic);
@@ -809,6 +811,16 @@ class ContourToast extends ContourBase {
       const variant = this.getAttribute("variant");
       Array.from(this.classList).forEach((c) => { if (c.startsWith("c-toast--")) this.classList.remove(c); });
       if (variant) this.classList.add("c-toast--" + variant);
+      const iconAttr = this.getAttribute("icon");
+      const icon = iconAttr === "none" ? "" : (iconAttr || statusIcon(variant));
+      let ic = this.querySelector(".c-toast__icon");
+      if (icon) {
+        if (!ic) { ic = document.createElement("span"); ic.className = "c-toast__icon"; }
+        ic.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + String(icon).replace(/[^a-zA-Z0-9_-]/g, "") + '" /></svg>';
+        if (this.firstChild !== ic) this.prepend(ic);
+      } else if (ic) {
+        ic.remove();
+      }
       // Action button (e.g. "Undo"): scaffold from `action` attribute.
       const action = this.getAttribute("action");
       let btn = this.querySelector(".c-toast__action");

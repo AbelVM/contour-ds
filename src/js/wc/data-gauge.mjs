@@ -586,19 +586,47 @@ class ContourStackedBar extends ContourBase {
         if (sAttr) { segments = parseArrayAttr(this, "segments", warnBadJson); }
       }
       const values = segments.map((seg) => (typeof seg === "object" ? (seg.value || 0) : Number(seg) || 0));
-      const total = values.reduce((a, b) => a + b, 0) || 1;
-      const normalize = this.hasAttribute("normalize");
-      const denom = normalize ? total : (parseFloat(this.getAttribute("max") || String(total)) || total);
-      segments.forEach((seg, i) => {
+      const hasNegative = values.some((v) => v < 0);
+      const posSum = values.filter((v) => v > 0).reduce((a, b) => a + b, 0);
+      const negSum = Math.abs(values.filter((v) => v < 0).reduce((a, b) => a + b, 0));
+      const totalAbs = posSum + negSum;
+      const sideMax = Math.max(posSum, negSum, 1);
+      const scale = Math.max(1, parseFloat(this.getAttribute("max")) || (hasNegative ? sideMax : totalAbs));
+      this.querySelectorAll(".c-stacked-bar__track").forEach((n) => n.remove());
+      const makeSegment = (seg, i, widthPct) => {
         const v = values[i];
         const el = document.createElement("div");
-        el.className = "c-stacked-bar__segment";
-        el.style.inlineSize = ((v / denom) * 100) + "%";
+        el.className = "c-stacked-bar__segment" + (v === 0 ? " c-stacked-bar__segment--zero" : "");
+        el.style.inlineSize = widthPct + "%";
         el.style.background = safeColor((typeof seg === "object" && seg.color) ? seg.color : "var(--chart-" + ((i % 8) + 1) + ")");
         el.dataset.color = (typeof seg === "object" && seg.color) ? seg.color : el.style.background;
-        el.setAttribute("data-title", (typeof seg === "object" ? (seg.label || "") : "") + " " + v);
-        this.appendChild(el);
-      });
+        const label = typeof seg === "object" ? (seg.label || "") : "";
+        el.setAttribute("data-title", label + " " + v);
+        el.setAttribute("role", "img");
+        el.setAttribute("aria-label", (label ? label + ": " : "") + v);
+        return el;
+      };
+      if (hasNegative) {
+        this.classList.add("c-stacked-bar--diverging");
+        const negTrack = document.createElement("div");
+        negTrack.className = "c-stacked-bar__track c-stacked-bar__track--neg";
+        const posTrack = document.createElement("div");
+        posTrack.className = "c-stacked-bar__track";
+        segments.forEach((seg, i) => {
+          const v = values[i];
+          if (v === 0) return;
+          const width = (Math.abs(v) / scale) * 100;
+          (v < 0 ? negTrack : posTrack).appendChild(makeSegment(seg, i, width));
+        });
+        this.appendChild(negTrack);
+        this.appendChild(posTrack);
+      } else {
+        this.classList.remove("c-stacked-bar--diverging");
+        const track = document.createElement("div");
+        track.className = "c-stacked-bar__track";
+        segments.forEach((seg, i) => track.appendChild(makeSegment(seg, i, (values[i] / scale) * 100)));
+        this.appendChild(track);
+      }
       if (!segments.length) renderEmpty(this, "stacked-bar");
     }
     enhance() {}

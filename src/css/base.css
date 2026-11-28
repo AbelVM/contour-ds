@@ -140,6 +140,36 @@
     opacity: 1;
   }
 
+  /* R31-168: the UA's autofill yellow/blue is a light-theme surface; paint the
+     field on our own surface without waiting for the UA to repaint it. */
+  input:autofill,
+  input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px var(--color-surface-2) inset;
+    -webkit-text-fill-color: var(--color-text);
+    caret-color: var(--color-primary);
+  }
+
+  input[type="file"]::file-selector-button {
+    margin-inline-end: 0.5rem;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--color-control-edge);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-2);
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  input,
+  textarea {
+    caret-color: var(--color-primary);
+  }
+
+  ::target-text {
+    background: color-mix(in oklab, var(--color-primary) 26%, transparent);
+    color: var(--color-text-strong);
+  }
+
   /* Scrollbars, tuned to the chart palette */
   * {
     scrollbar-width: thin;
@@ -257,11 +287,11 @@
 
   .mono {
     font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums slashed-zero;
   }
 
   .numeric {
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums slashed-zero;
   }
 
   .muted {

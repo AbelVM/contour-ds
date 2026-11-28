@@ -56,7 +56,7 @@
       --color-border-strong: oklch(72% 0.014 230);
       --color-control-edge: oklch(61% 0.016 230);
       --color-primary: var(--brand-600);
-      --color-primary-hover: var(--brand-700);
+      --color-primary-hover: var(--brand-800);
       --color-primary-active: var(--brand-800);
       --color-primary-text: var(--brand-700);
       --color-on-primary: oklch(99% 0.01 var(--brand-hue));
@@ -146,7 +146,7 @@
 
     .c-theme-scope {
       --color-primary: var(--brand-600);
-      --color-primary-hover: var(--brand-700);
+      --color-primary-hover: var(--brand-800);
       --color-primary-active: var(--brand-800);
       --color-primary-text: var(--brand-700);
       --color-on-primary: oklch(99% 0.01 var(--brand-hue));
@@ -442,7 +442,7 @@
       --color-border-strong: oklch(72% 0.014 230);
       --color-control-edge: oklch(61% 0.016 230);
       --color-primary: var(--brand-600);
-      --color-primary-hover: var(--brand-700);
+      --color-primary-hover: var(--brand-800);
       --color-primary-active: var(--brand-800);
       --color-primary-text: var(--brand-700);
       --color-on-primary: oklch(99% 0.01 var(--brand-hue));
@@ -532,7 +532,7 @@
 
     :root:has(> head > meta[name="color-scheme"][content="light"]) .c-theme-scope {
       --color-primary: var(--brand-600);
-      --color-primary-hover: var(--brand-700);
+      --color-primary-hover: var(--brand-800);
       --color-primary-active: var(--brand-800);
       --color-primary-text: var(--brand-700);
       --color-on-primary: oklch(99% 0.01 var(--brand-hue));

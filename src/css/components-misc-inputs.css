@@ -136,16 +136,18 @@
   }
 
   .c-banner--info { border-inline-start-color: var(--color-info); }
-/* Variant CSS for all supported variants. State needs shape/word not hue alone — each variant gets an icon via ::before. */
+/* R31-148: shape plus hue. The icon is a sprite node, not a ::before font glyph. */
+  .c-banner__icon { display: inline-flex; flex: none; }
+  .c-banner__icon svg { inline-size: 1rem; block-size: 1rem; }
   .c-banner--success { border-inline-start-color: var(--color-success); }
-  .c-banner--success::before { content: "✓"; color: var(--color-success); font-weight: bold; margin-inline-end: 0.5rem; }
+  .c-banner--success .c-banner__icon { color: var(--color-success-text); }
   .c-banner--warning { border-inline-start-color: var(--color-warning); }
-  .c-banner--warning::before { content: "⚠"; color: var(--color-warning); font-weight: bold; margin-inline-end: 0.5rem; }
+  .c-banner--warning .c-banner__icon { color: var(--color-warning-text); }
   .c-banner--danger { border-inline-start-color: var(--color-danger); }
-  .c-banner--danger::before { content: "✕"; color: var(--color-danger); font-weight: bold; margin-inline-end: 0.5rem; }
+  .c-banner--danger .c-banner__icon { color: var(--color-danger-text); }
   .c-banner--error { border-inline-start-color: var(--color-danger); }
-  .c-banner--error::before { content: "✕"; color: var(--color-danger); font-weight: bold; margin-inline-end: 0.5rem; }
-  .c-banner--info::before { content: "ℹ"; color: var(--color-info); font-weight: bold; margin-inline-end: 0.5rem; }
+  .c-banner--error .c-banner__icon { color: var(--color-danger-text); }
+  .c-banner--info .c-banner__icon { color: var(--color-info-text); }
 
   /* -- Animation controls ------------------------------------------------- */
   .c-animation-controls {

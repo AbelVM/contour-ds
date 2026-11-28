@@ -46,7 +46,7 @@
 
     &[disabled],
     &[aria-disabled="true"] {
-      opacity: 0.45;
+      opacity: var(--opacity-disabled);
       cursor: not-allowed;
       transform: none;
     }
@@ -165,6 +165,8 @@
   .c-btn--icon.c-btn--sm {
     inline-size: calc(2rem * var(--density, 1));
     min-inline-size: calc(2rem * var(--density, 1));
+    block-size: calc(2rem * var(--density, 1));
+    min-block-size: calc(2rem * var(--density, 1));
   }
 
   .c-btn--block {
@@ -315,7 +317,7 @@
     background: var(--color-surface-1);
     font-family: var(--font-mono);
     font-size: var(--type-xs);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums slashed-zero;
     color: var(--color-text);
   }
 

@@ -359,7 +359,7 @@
         font-family: var(--font-mono);
         font-size: var(--type-xs);
         font-weight: var(--weight-semibold);
-        font-variant-numeric: tabular-nums;
+        font-variant-numeric: tabular-nums slashed-zero;
       }
 
       /* The connector line between steps. */
@@ -514,7 +514,7 @@
       user-select: none;
       text-align: end;
       color: var(--color-text-subtle);
-      font-variant-numeric: tabular-nums;
+      font-variant-numeric: tabular-nums slashed-zero;
       padding-inline-end: calc(0.6rem * var(--density, 1));
     }
 

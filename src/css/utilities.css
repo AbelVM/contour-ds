@@ -78,7 +78,7 @@
   }
 
   .u-tabular {
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums slashed-zero;
   }
 
   .u-upper {
@@ -688,7 +688,7 @@
   /* -- State contract (T-31): three async states + disabled via modifiers for free inheritance. */
   .is-disabled,
   [aria-disabled="true"] {
-    opacity: 0.5;
+    opacity: var(--opacity-disabled);
     cursor: not-allowed;
   }
 
@@ -720,7 +720,7 @@
   .c-input:disabled,
   .c-select:disabled,
   .c-textarea:disabled {
-    background: var(--color-surface-2);
+    background-color: var(--color-surface-2);
     color: var(--color-text-subtle);
     border-color: var(--color-border-subtle);
     cursor: not-allowed;

@@ -97,7 +97,7 @@
     letter-spacing: -0.03em;
     line-height: 1.05;
     color: var(--color-text-strong);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums slashed-zero;
   }
   .c-kpi__value > * {
     min-inline-size: 0;
@@ -131,7 +131,7 @@
     gap: calc(var(--space-3xs) * var(--density, 1));
     font-family: var(--font-mono);
     font-size: var(--type-xs);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums slashed-zero;
     color: var(--color-text-muted);
   }
 

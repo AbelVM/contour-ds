@@ -167,7 +167,7 @@
   }
 
    .c-coordinate__value {
-     font-variant-numeric: tabular-nums;
+     font-variant-numeric: tabular-nums slashed-zero;
    }
 
    .c-coordinate__empty,
@@ -1109,7 +1109,7 @@
 
   .c-instrument__value {
     color: var(--color-text);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums slashed-zero;
   }
 
   /* DATA MARK — a painted mark is not a target */
@@ -1210,7 +1210,7 @@
     font-family: var(--font-mono);
     font-size: var(--type-micro);
     color: var(--color-text-subtle);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums slashed-zero;
   }
 
   .c-layer-switch__toggle {

@@ -184,10 +184,19 @@ class ContourCheckboxGroup extends ContourBase {
     // R31-62: apply `value` to authored checkbox children too, not only the JSON
     // `options` branch. A consumer who authors <input type="checkbox" value="a">
     // with value="a,c" must see both boxes checked and submit both entries.
+    // Authored <contour-check> children upgrade after this render and only then
+    // create their inner input, so re-apply on the next microtask and frame.
     if (selected.length) {
-      for (const input of this.querySelectorAll("input[type=checkbox]")) {
-        if (selected.includes(input.value)) input.checked = true;
-      }
+      const apply = () => {
+        if (!this.isConnected) return;
+        for (const input of this.querySelectorAll("input[type=checkbox]")) {
+          if (selected.includes(input.value)) input.checked = true;
+        }
+        if (this._internals) this._syncFormValue();
+      };
+      apply();
+      if (typeof queueMicrotask === "function") queueMicrotask(apply);
+      if (typeof requestAnimationFrame === "function") requestAnimationFrame(apply);
     }
   }
   enhance() {

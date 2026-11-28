@@ -160,6 +160,9 @@
     --shadow-color-primary: oklch(20% 0.04 var(--brand-hue) / 0.22);
     --shadow-color-accent: oklch(20% 0.06 356 / 0.24);
     --shadow-color-range: oklch(20% 0.04 var(--brand-hue) / 0.3);
+
+    /* One opacity for disabled controls; decorative dimming keeps its own. */
+    --opacity-disabled: 0.5;
 /* 11. MOTION */
     --dur-fast: 180ms;
     --dur-base: 260ms;
@@ -251,7 +254,7 @@
 
     /* -- Primary (Tidal) --------------------------------------------- */
     --color-primary: light-dark(var(--brand-600), var(--brand-400));
-    --color-primary-hover: light-dark(var(--brand-700), var(--brand-300));
+    --color-primary-hover: light-dark(var(--brand-800), var(--brand-300));
     --color-primary-active: light-dark(var(--brand-800), var(--brand-500));
     --color-primary-text: light-dark(var(--brand-700), var(--brand-300));
     --color-on-primary: light-dark(oklch(99% 0.01 var(--brand-hue)), var(--basalt-1000));
@@ -484,7 +487,7 @@
     --radius-2xl: calc(36px * var(--radius-scale));
 
     --color-primary: light-dark(var(--brand-600), var(--brand-400));
-    --color-primary-hover: light-dark(var(--brand-700), var(--brand-300));
+    --color-primary-hover: light-dark(var(--brand-800), var(--brand-300));
     --color-primary-active: light-dark(var(--brand-800), var(--brand-500));
     --color-primary-text: light-dark(var(--brand-700), var(--brand-300));
     --color-on-primary: light-dark(oklch(99% 0.01 var(--brand-hue)), var(--basalt-1000));

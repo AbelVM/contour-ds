@@ -12,6 +12,10 @@
     overflow: hidden;
   }
 
+  /* R31-45: rows exist for the accessibility tree; they must not be grid
+     items, or every row stacks in column one and the matrix transposes. */
+  .c-heatmap [role="row"] { display: contents; }
+
   .c-heatmap__cell {
     aspect-ratio: 1;
     /* --c is the encoded value band; the surface is the "no data" floor. */
@@ -55,11 +59,17 @@
     inline-size: calc(6rem * var(--density, 1));
     block-size: calc(0.5rem * var(--density, 1));
     border-radius: var(--radius-pill);
-    /* Match the cells' primary-tint ramp, not the separate --gradient-heat hue. */
+    /* R31-45: the bar is the same 7-step --chart-seq ramp the cells use, so a
+       reader can map a cell colour back to the legend by eye. */
     background: linear-gradient(
       90deg,
-      color-mix(in oklab, var(--color-primary) 15%, var(--color-surface-1)),
-      color-mix(in oklab, var(--color-primary) 86%, var(--color-surface-1))
+      var(--chart-seq-1),
+      var(--chart-seq-2),
+      var(--chart-seq-3),
+      var(--chart-seq-4),
+      var(--chart-seq-5),
+      var(--chart-seq-6),
+      var(--chart-seq-7)
     );
   }
 
@@ -197,7 +207,7 @@
   }
 
   .c-chart__tick {
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums slashed-zero;
   }
 
   .c-chart__legend {
@@ -552,7 +562,7 @@
     font-family: var(--font-display);
     font-size: var(--type-lg);
     font-weight: var(--weight-bold);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums slashed-zero;
     color: var(--color-text-strong);
   }
   .c-gauge__band {
@@ -667,6 +677,7 @@
 
   /* STACKED BAR — segmented bar chart */
   .c-stacked-bar {
+    position: relative;
     display: flex;
     inline-size: 100%;
     block-size: calc(1.5rem * var(--density, 1));
@@ -674,10 +685,36 @@
     overflow: hidden;
     background: var(--color-track);
   }
+  .c-stacked-bar__track {
+    display: flex;
+    min-inline-size: 0;
+    block-size: 100%;
+  }
+  /* R31-48: a signed stack grows from a zero line at the centre — negatives
+     to the left, positives to the right — instead of emitting an invalid
+     negative width and clipping the positive side. */
+  .c-stacked-bar--diverging {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .c-stacked-bar--diverging::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 50%;
+    inline-size: 1px;
+    background: var(--color-text-subtle);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .c-stacked-bar__track--neg { flex-direction: row-reverse; }
   .c-stacked-bar__segment {
+    flex: none;
     block-size: 100%;
     min-inline-size: 2px;
+    box-sizing: border-box;
   }
+  .c-stacked-bar__segment--zero { min-inline-size: 0; }
 
   /* CATEGORY — listbox with bar tracks */
   .c-category {
@@ -733,14 +770,14 @@
     font-family: var(--font-display);
     font-size: var(--type-lg);
     font-weight: var(--weight-bold);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums slashed-zero;
   }
 
   .c-donut__value {
     font-family: var(--font-display);
     font-size: var(--type-h3);
     font-weight: var(--weight-bold);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums slashed-zero;
   }
   .c-donut__list {
     display: grid;

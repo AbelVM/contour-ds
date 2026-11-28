@@ -1427,9 +1427,10 @@ class ContourMapArea extends ContourBase {
           if (e.key === "ArrowUp") parent.insertBefore(item, sib);
           else parent.insertBefore(sib, item);
           try { handle.focus(); } catch (err) { /* ignore */ }
-          const name = item.querySelector(".c-layer-panel__name")?.textContent || "";
-          const index = Array.from(parent.querySelectorAll(":scope > .c-layer-panel__item")).indexOf(item);
-          this.dispatchEvent(new CustomEvent("contour:layer-reorder", { bubbles: true, composed: true, detail: { layerId: idOf(item), name, index } }));
+          // R31-88: one detail shape for both pointer and keyboard reorder — the
+          // full ordered id list, same as the drag path.
+          const layerIds = Array.from(parent.querySelectorAll(":scope > .c-layer-panel__item")).map((el, i) => el.dataset.layerId || el.getAttribute("data-layer-id") || String(i));
+          this.dispatchEvent(new CustomEvent("contour:layer-reorder", { bubbles: true, composed: true, detail: { layerIds } }));
         });
          this.addEventListener("click", (e) => {
             const btn = e.target && e.target.closest ? e.target.closest(".c-map-slot__control") : null;

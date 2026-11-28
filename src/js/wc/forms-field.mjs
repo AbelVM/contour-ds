@@ -41,8 +41,21 @@ class ContourCombobox extends ContourBase {
           const val = this.getAttribute("value");
           if (val !== null) {
 // Attribute holds submitted value; field shows option label, so they can differ.
-            const match = parsed.find((o) => String(typeof o === "string" ? o : o.value) === String(val));
-            input.value = match ? String(typeof match === "string" ? match : match.label) : val;
+            const values = String(val).split(",").map((s) => s.trim()).filter(Boolean);
+            const labels = values.map((v) => {
+              const match = parsed.find((o) => String(typeof o === "string" ? o : o.value) === v);
+              return match ? String(typeof match === "string" ? match : match.label) : v;
+            });
+            if (this.hasAttribute("multiple")) {
+              // R31-05: a multi-select must not put "Alpha,Charlie" in the
+              // search field — that string filters out every option. Keep the
+              // query empty and show the chosen labels as the placeholder.
+              input.value = "";
+              input.placeholder = labels.join(", ") || (this.getAttribute("placeholder") || "Search…");
+            } else {
+              const match = parsed.find((o) => String(typeof o === "string" ? o : o.value) === String(val));
+              input.value = match ? String(typeof match === "string" ? match : match.label) : val;
+            }
           }
           const list = this.ensure(".c-combobox__list", () => { const el = document.createElement("ul"); el.className = "c-combobox__list"; el.setAttribute("hidden", ""); return el; });
           list.innerHTML = "";

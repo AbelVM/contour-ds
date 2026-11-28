@@ -1,6 +1,6 @@
 import { ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, parseArrayAttr, stateLabel } from './states.mjs';
-import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths } from './svg.mjs';
+import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths, niceTicks } from './svg.mjs';
 import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.mjs';
 
 const STREAM_BUFFER_MAX = 600;
@@ -176,12 +176,18 @@ class ContourChart extends ContourBase {
       try {
         const parsed = JSON.parse(series);
         let min = Infinity, max = -Infinity;
+        let zeroBaseline = false;
         (Array.isArray(parsed) ? parsed : []).forEach((s) => {
+          if (s && (s.type === "bar" || s.type === "histogram" || s.type === "stacked")) zeroBaseline = true;
           if (s && Array.isArray(s.values)) s.values.forEach((v) => {
             const n = Number(v);
             if (Number.isFinite(n)) { if (n < min) min = n; if (n > max) max = n; }
           });
         });
+        if (zeroBaseline && Number.isFinite(min) && Number.isFinite(max)) {
+          min = Math.min(0, min);
+          max = Math.max(0, max);
+        }
         return Number.isFinite(min) && Number.isFinite(max) ? [min, max] : null;
       } catch (e) { return null; }
     }
@@ -192,8 +198,7 @@ class ContourChart extends ContourBase {
       const y = cfg && cfg.y;
       const domain = (y && y.domain) || this._valueDomain();
       if (!domain) { ax.textContent = this._axisLabel(); return; }
-      const chart = (typeof window !== "undefined" && window.Contour && window.Contour.chart) || null;
-      const ticks = (y && y.ticks) || (chart && chart.ticks ? chart.ticks(domain[0], domain[1], 5) : [domain[0], domain[1]]);
+      const ticks = (y && y.ticks) || niceTicks(domain[0], domain[1], 5);
       const format = (y && y.format) || ((v) => String(v));
       ax.textContent = "";
 // Per-axis titles: y.label titles value axis; category label (top-level or x.label) rides same row as trailing span with data-axis-title.

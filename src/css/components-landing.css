@@ -389,7 +389,7 @@
     letter-spacing: -0.03em;
     line-height: 1;
     color: var(--color-text-strong);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums slashed-zero;
   }
 
   .c-metrics__label {

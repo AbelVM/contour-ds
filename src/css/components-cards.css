@@ -239,7 +239,7 @@
 
   .c-readout__value {
     color: var(--color-text-strong);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums slashed-zero;
     text-align: end;
   }
 
@@ -253,7 +253,7 @@
 
 /* Precision ladder (C-14): data-precision reserves exact column width per decimal count; RFC 7946 §3.1.10 — digits ≠ uncertainty; badge shows ORDER, not fix quality. */
   .c-readout[data-precision] .c-readout__value--coord {
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums slashed-zero;
   }
 
   .c-readout[data-precision="2"] .c-readout__value--coord { min-inline-size: 7ch; }
@@ -300,7 +300,7 @@
     letter-spacing: -0.03em;
     line-height: 1.05;
     color: var(--color-text-strong);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums slashed-zero;
     max-inline-size: 12ch;
     overflow-wrap: anywhere;
   }

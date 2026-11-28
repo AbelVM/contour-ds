@@ -111,6 +111,29 @@ export function barRects(values, opts) {
 }
 
 /**
+ * Nice value-axis ticks for a chart, independent of `ds.js`. The wc layer used
+ * to read `window.Contour.chart.ticks`, which only exists when the optional
+ * guide script is loaded; a wc-only consumer got two ticks.
+ */
+export function niceTicks(min, max, count) {
+  count = count || 5;
+  const span = max - min || 1;
+  let step = Math.pow(10, Math.floor(Math.log10(span / count)));
+  if (!Number.isFinite(step) || step <= 0) return [min, max];
+  const err = (count * step) / span;
+  if (err <= 0.15) step *= 10;
+  else if (err <= 0.35) step *= 5;
+  else if (err <= 0.75) step *= 2;
+  const lo = Math.floor(min / step) * step;
+  const hi = Math.ceil(max / step) * step;
+  const ticks = [];
+  for (let v = lo; v <= hi + step / 2; v += step) {
+    ticks.push(Math.round(v * 1e9) / 1e9);
+  }
+  return ticks;
+}
+
+/**
  * Build an SVG polyline `points` attribute from a list of numbers.
  *
  * @param {number[]} values

@@ -68,7 +68,7 @@
     user-select: none;
     text-align: end;
     color: var(--color-text-subtle);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums slashed-zero;
     padding-inline: calc(0.9rem * var(--density, 1)) calc(0.6rem * var(--density, 1));
   }
 
@@ -201,7 +201,7 @@
   .c-table td[data-numeric],
   .c-table th[data-numeric] {
     text-align: end;
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums slashed-zero;
   }
 
   .c-table td[data-mono] {
@@ -328,7 +328,7 @@
     font-weight: var(--weight-bold);
     letter-spacing: -0.03em;
     color: var(--color-text-strong);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums slashed-zero;
     max-inline-size: 8ch;
     overflow-wrap: anywhere;
   }
@@ -711,6 +711,21 @@
   /* A dismissed toast hides rather than removing itself, so `display: flex`
      above must yield to the hidden attribute. */
   .c-toast[hidden] { display: none; }
+
+  /* R31-148: the status shape is a sprite node, and the variant is a real
+     surface, not only a class name. */
+  .c-toast__icon { display: inline-flex; flex: none; }
+  .c-toast__icon svg { inline-size: 1rem; block-size: 1rem; }
+  .c-toast--info { border-color: var(--color-info); background: var(--color-info-soft); }
+  .c-toast--info .c-toast__icon { color: var(--color-info-text); }
+  .c-toast--success { border-color: var(--color-success); background: var(--color-success-soft); }
+  .c-toast--success .c-toast__icon { color: var(--color-success-text); }
+  .c-toast--warning { border-color: var(--color-warning); background: var(--color-warning-soft); }
+  .c-toast--warning .c-toast__icon { color: var(--color-warning-text); }
+  .c-toast--danger,
+  .c-toast--error { border-color: var(--color-danger); background: var(--color-danger-soft); }
+  .c-toast--danger .c-toast__icon,
+  .c-toast--error .c-toast__icon { color: var(--color-danger-text); }
 
   /* 19. DOT — small status indicator */
   .c-dot {
