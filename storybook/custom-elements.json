@@ -5889,6 +5889,56 @@
         },
         {
           "kind": "class",
+          "name": "ContourColumnPickerElement",
+          "tagName": "contour-column-picker",
+          "customElement": true,
+          "description": "Contour component c-column-picker (complete-widget).",
+          "attributes": [
+            {
+              "name": "columns",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-column-picker."
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-column-picker."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "columns",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "columns"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "label"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:column-toggle",
+              "type": {
+                "text": "CustomEvent<{ column, visible }>"
+              },
+              "description": "Dispatched by contour-column-picker."
+            }
+          ]
+        },
+        {
+          "kind": "class",
           "name": "ContourComboboxElement",
           "tagName": "contour-combobox",
           "customElement": true,
@@ -32294,6 +32344,14 @@
         },
         {
           "kind": "custom-element-definition",
+          "name": "contour-column-picker",
+          "declaration": {
+            "name": "ContourColumnPickerElement",
+            "module": "dist/contour-wc.esm.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
           "name": "contour-combobox",
           "declaration": {
             "name": "ContourComboboxElement",
@@ -35877,6 +35935,13 @@
       "keys": [
         "column",
         "direction"
+      ]
+    },
+    {
+      "name": "contour:column-toggle",
+      "keys": [
+        "column",
+        "visible"
       ]
     },
     {

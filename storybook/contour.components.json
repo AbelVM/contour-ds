@@ -4,11 +4,11 @@
   "generatedBy": "tools/build.mjs, from tools/lib/inventory.mjs",
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
-    "blocks": 252,
-    "elements": 948,
+    "blocks": 253,
+    "elements": 950,
     "variants": 141,
     "states": 413,
-    "tokens": 2801,
+    "tokens": 2808,
     "vars": 16,
     "inputs": 27,
     "tokensIndexed": 200
@@ -2660,6 +2660,42 @@
       "inputs": [],
       "renderedIn": {
         "guide": true,
+        "templates": []
+      }
+    },
+    {
+      "name": "c-column-picker",
+      "maturity": "complete-widget",
+      "sheets": [
+        "components-data-tables.css"
+      ],
+      "rules": 3,
+      "elements": [
+        "c-column-picker__item",
+        "c-column-picker__panel"
+      ],
+      "variants": [],
+      "states": [],
+      "attributes": [
+        "columns",
+        "label"
+      ],
+      "booleanAttributes": [],
+      "slots": [],
+      "parts": [],
+      "tokens": [
+        "--color-border",
+        "--color-surface-1",
+        "--density",
+        "--radius-sm",
+        "--space-2xs",
+        "--space-xs",
+        "--type-sm"
+      ],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
         "templates": []
       }
     },
@@ -14008,6 +14044,7 @@
       "c-code",
       "c-code-tabs",
       "c-color-picker",
+      "c-column-picker",
       "c-command-palette",
       "c-compare",
       "c-comparison",
@@ -14589,6 +14626,7 @@
       "c-check",
       "c-chip",
       "c-color-picker",
+      "c-column-picker",
       "c-combobox",
       "c-command",
       "c-command-palette",
@@ -15202,6 +15240,7 @@
       "c-code-tabs",
       "c-code-tabs-panel",
       "c-color-picker",
+      "c-column-picker",
       "c-combobox",
       "c-combobox-option",
       "c-command",
@@ -15861,6 +15900,7 @@
       "c-calendar",
       "c-category",
       "c-code-tabs",
+      "c-column-picker",
       "c-combobox",
       "c-command",
       "c-comparison",
@@ -16032,6 +16072,7 @@
       "c-chart",
       "c-chip",
       "c-color-picker",
+      "c-column-picker",
       "c-command",
       "c-command-palette",
       "c-container",
@@ -16323,6 +16364,7 @@
       "c-category",
       "c-changelog",
       "c-chart",
+      "c-column-picker",
       "c-combobox",
       "c-command-palette",
       "c-comparison",
@@ -16595,6 +16637,7 @@
       "c-changelog",
       "c-chart",
       "c-check",
+      "c-column-picker",
       "c-combobox",
       "c-command",
       "c-command-palette",

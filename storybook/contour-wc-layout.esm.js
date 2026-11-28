@@ -171,6 +171,7 @@ export var CONTOUR_VERSION = "1.8.1";
     "contour:step-change": { payload: ["direction", "index", "title"], composed: true },
     "contour:show": { payload: [], composed: true, deprecated: "use contour:open instead" },
     "contour:sort": { payload: ["column", "direction"], composed: true },
+    "contour:column-toggle": { payload: ["column", "visible"], composed: true },
     "contour:submit": { payload: ["submitting"], composed: true },
     "contour:stream-state": { payload: ["running"], composed: true },
     "contour:tab-change": { payload: ["index", "label"], composed: true },

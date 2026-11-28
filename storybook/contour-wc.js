@@ -173,6 +173,7 @@ const CONTOUR_EVENTS = Object.freeze({
     "contour:step-change": { payload: ["direction", "index", "title"], composed: true },
     "contour:show": { payload: [], composed: true, deprecated: "use contour:open instead" },
     "contour:sort": { payload: ["column", "direction"], composed: true },
+    "contour:column-toggle": { payload: ["column", "visible"], composed: true },
     "contour:submit": { payload: ["submitting"], composed: true },
     "contour:stream-state": { payload: ["running"], composed: true },
     "contour:tab-change": { payload: ["index", "label"], composed: true },
@@ -6549,6 +6550,46 @@ class ContourDataTable extends ContourTable {
     }
   }
   define("contour-data-table", ContourDataTable);
+// R31-130: column picker over the table `columns` contract. A list of
+// checkboxes (one per column); toggling one emits contour:column-toggle
+// {column,visible} so the table can show/hide that column. No table fork.
+class ContourColumnPicker extends ContourBase {
+    static get observed() { return ["columns", "label"]; }
+    static get properties() { return { columns: { attribute: "columns" }, label: { attribute: "label" } }; }
+    render() {
+      this.classList.add("c-column-picker");
+      const btn = this.ensure(".c-column-picker__trigger", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--sm c-column-picker__trigger"; return b; });
+      btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-sliders" /></svg>';
+      btn.appendChild(document.createTextNode(" " + (this.getAttribute("label") || labelText(this, "columns", "Columns"))));
+      const panel = this.ensure(".c-column-picker__panel", () => { const p = document.createElement("div"); p.className = "c-column-picker__panel"; return p; });
+      let cols = [];
+      try { const p = JSON.parse(this.getAttribute("columns") || "[]"); if (Array.isArray(p)) cols = p; } catch (e) { /* empty */ }
+      panel.innerHTML = "";
+      cols.forEach((c) => {
+        const name = typeof c === "string" ? c : (c.label || c.name || c);
+        const val = typeof c === "string" ? c : (c.value || c.name || c);
+        const item = document.createElement("label");
+        item.className = "c-column-picker__item";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = true;
+        cb.dataset.column = val;
+        item.appendChild(cb);
+        item.appendChild(document.createTextNode(" " + name));
+        panel.appendChild(item);
+      });
+    }
+    enhance() {
+      if (this._wiredColPicker) return;
+      this._wiredColPicker = true;
+      this.addEventListener("change", (e) => {
+        const cb = e.target && e.target.closest ? e.target.closest(".c-column-picker__item input") : null;
+        if (!cb || !this.contains(cb)) return;
+        this.dispatchEvent(new CustomEvent("contour:column-toggle", { bubbles: true, composed: true, detail: { column: cb.dataset.column, visible: cb.checked } }));
+      });
+    }
+  }
+  define("contour-column-picker", ContourColumnPicker);
 
 
 

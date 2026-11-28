@@ -494,6 +494,17 @@
     "description": "Contour c-color-picker (complete-widget)",
     "scope": "html,vue,jsx,tsx"
   },
+  "Contour: contour-column-picker": {
+    "prefix": [
+      "contour-column-picker",
+      "c-column-picker"
+    ],
+    "body": [
+      "<contour-column-picker columns=\"${1:columns}\" label=\"${2:label}\">$0</contour-column-picker>"
+    ],
+    "description": "Contour c-column-picker (complete-widget)",
+    "scope": "html,vue,jsx,tsx"
+  },
   "Contour: contour-combobox": {
     "prefix": [
       "contour-combobox",

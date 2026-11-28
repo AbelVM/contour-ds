@@ -104,6 +104,7 @@ export const Cluster = { ...makeStory("contour-cluster"), parameters: { contour:
 export const Code = { ...makeStory("contour-code"), parameters: { contour: { maturity: "complete-widget" } } };
 export const CodeTabs = { ...makeStory("contour-code-tabs"), parameters: { contour: { maturity: "complete-widget" } } };
 export const ColorPicker = { ...makeStory("contour-color-picker"), parameters: { contour: { maturity: "complete-widget" } } };
+export const ColumnPicker = { ...makeStory("contour-column-picker"), parameters: { contour: { maturity: "complete-widget" } } };
 export const Combobox = { ...makeStory("contour-combobox"), parameters: { contour: { maturity: "complete-widget" } } };
 export const Command = { ...makeStory("contour-command"), parameters: { contour: { maturity: "complete-widget" } } };
 export const CommandPalette = { ...makeStory("contour-command-palette"), parameters: { contour: { maturity: "complete-widget" } } };

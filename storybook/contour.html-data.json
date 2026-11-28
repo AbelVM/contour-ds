@@ -1913,6 +1913,29 @@
       ]
     },
     {
+      "name": "contour-column-picker",
+      "description": {
+        "kind": "markdown",
+        "value": "Contour component `c-column-picker` (complete-widget). Elements: c-column-picker__item, c-column-picker__panel."
+      },
+      "attributes": [
+        {
+          "name": "columns",
+          "description": "Attribute for c-column-picker."
+        },
+        {
+          "name": "label",
+          "description": "Attribute for c-column-picker."
+        }
+      ],
+      "references": [
+        {
+          "name": "Contour docs",
+          "url": "dist/docs/"
+        }
+      ]
+    },
+    {
       "name": "contour-combobox",
       "description": {
         "kind": "markdown",

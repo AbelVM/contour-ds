@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-11-28T22:01:52.457Z",
-  "sourceRevision": "c995e3544936d4fc617e1fcf6165f01af3f6daf0",
+  "builtAt": "2026-11-28T22:05:57.951Z",
+  "sourceRevision": "cbd83290583e8dbdb61d8f07ad2a819d757b9cc2",
   "sources": {
     "src/css/base.css": {
       "bytes": 12850,
@@ -38,9 +38,9 @@
       "sha256": "0cf43c9a4cc04210"
     },
     "src/css/components-data-tables.css": {
-      "bytes": 10425,
-      "mtimeMs": 1795889853699.0317,
-      "sha256": "ecd5ac7604125759"
+      "bytes": 11147,
+      "mtimeMs": 1795903380859.31,
+      "sha256": "509bfc2728bc983b"
     },
     "src/css/components-data-widgets.css": {
       "bytes": 15799,
@@ -218,9 +218,9 @@
       "sha256": "cf358475cb9ff386"
     },
     "src/js/wc/core.mjs": {
-      "bytes": 81381,
-      "mtimeMs": 1795902807212.4902,
-      "sha256": "2886e6e63b29cb28"
+      "bytes": 81462,
+      "mtimeMs": 1795903326846.4082,
+      "sha256": "3477cee455fa34e2"
     },
     "src/js/wc/dashboard.mjs": {
       "bytes": 23117,
@@ -268,9 +268,9 @@
       "sha256": "713b0a9b948b4c81"
     },
     "src/js/wc/data-table.mjs": {
-      "bytes": 43261,
-      "mtimeMs": 1795892777889.4966,
-      "sha256": "9dc0fe200da74459"
+      "bytes": 45625,
+      "mtimeMs": 1795903367705.0908,
+      "sha256": "11a5df92027c466c"
     },
     "src/js/wc/data.mjs": {
       "bytes": 642,
@@ -423,9 +423,9 @@
       "sha256": "e3c004dac0dd251e"
     },
     "index.html": {
-      "bytes": 1702215,
-      "mtimeMs": 1795902867178.55,
-      "sha256": "e50e22c0e9666941"
+      "bytes": 1702340,
+      "mtimeMs": 1795903391597.489,
+      "sha256": "2bd6809126a94b4f"
     }
   },
   "outputs": {}

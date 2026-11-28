@@ -1831,6 +1831,27 @@
           }
         },
         {
+          "name": "contour-column-picker",
+          "description": "Contour component `c-column-picker` (complete-widget). Elements: c-column-picker__item, c-column-picker__panel.",
+          "attributes": [
+            {
+              "name": "columns",
+              "description": "Attribute for c-column-picker."
+            },
+            {
+              "name": "label",
+              "description": "Attribute for c-column-picker."
+            }
+          ],
+          "js": {
+            "properties": [],
+            "events": []
+          },
+          "source": {
+            "module": "contour-ds"
+          }
+        },
+        {
           "name": "contour-combobox",
           "description": "Contour component `c-combobox` (complete-widget). Elements: c-combobox__clear, c-combobox__empty, c-combobox__input, c-combobox__list, c-combobox__list--virtual, c-combobox__match, c-combobox__option, c-combobox__option--active, c-combobox__option--selected. Parts: combobox, input, list. Slots: (default).",
           "attributes": [
