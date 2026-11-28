@@ -49,7 +49,10 @@
     text-rendering: optimizeLegibility;
     font-kerning: normal;
     font-variant-ligatures: contextual;
-    overflow-x: hidden;
+    /* R31-97: no `overflow-x: hidden` mask. A mask satisfies "no horizontal
+       scroll" while making the overflowing columns unreadable — worse than the
+       scroll it forbids. Reflow is fixed at the source; check-reflow reports
+       overflow-x rather than treating a zero as reflow. */
   }
 
   /* Calm by default: all elements still unless opted in via [data-motion="running"]; prefers-reduced-motion collapses everything (!important). :where() keeps reset at zero specificity. */

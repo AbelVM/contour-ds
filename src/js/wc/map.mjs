@@ -1214,6 +1214,10 @@ class ContourMapArea extends ContourBase {
     static get properties() { return { attribution: { attribute: "attribution" }, "attribution-mark": { attribute: "attribution-mark" }, scale: { attribute: "scale" }, controls: { attribute: "controls" } }; }
     render() {
       this.classList.add("c-map-area");
+      // R31-92: the engine container is styled through `.c-map-slot` (the seam
+      // `.c-map-slot > [data-map]` fills). The map-area carries both classes so a
+      // consumer's engine div gets the slot's sizing and chrome tokens.
+      this.classList.add("c-map-slot");
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "map-area", "Map area"));
       const attribution = this.getAttribute("attribution");
@@ -1289,18 +1293,58 @@ class ContourMapArea extends ContourBase {
       this._emitViewport = () => {
         this.dispatchEvent(new CustomEvent("contour:map-viewport", { bubbles: true, composed: true, detail: this.getViewport() }));
       };
+      // R31-78: detach the previous engine's listeners and observer before a new
+      // engine overwrites `this._map`, so a swapped engine does not leave the old
+      // one's moveend/idle handlers firing against a stale map.
+      this._detachEngine = () => {
+        const m = this._map;
+        if (m && typeof m.off === "function") {
+          try { m.off("moveend", this._emitViewport); } catch (e) { /* engine without events */ }
+          try { m.off("idle", this._onMapIdle); } catch (e) { /* engine without events */ }
+          try { m.off("load", this._onMapIdle); } catch (e) { /* engine without events */ }
+        }
+        if (this._mapRO) { try { this._mapRO.disconnect(); } catch (e) { /* ignore */ } this._mapRO = null; }
+      };
+      // R31-77: readiness is announced once, after the first idle/load — not at
+      // attach, when the engine may still be loading its style/tiles.
+      this._onMapIdle = () => {
+        if (this._mapReadySent) return;
+        this._mapReadySent = true;
+        this.dispatchEvent(new CustomEvent("contour:map-ready", { bubbles: true, composed: true }));
+      };
       this.attachMap = (map) => {
+        this._detachEngine();
         this._map = map || null;
+        this._mapReadySent = false;
         if (this._map && typeof this._map.on === "function") {
           try { this._map.on("moveend", this._emitViewport); } catch (e) { /* engine without events */ }
+          try { this._map.on("idle", this._onMapIdle); } catch (e) { /* engine without events */ }
+          try { this._map.on("load", this._onMapIdle); } catch (e) { /* engine without events */ }
+        }
+        // R31-80: drive the engine's own resize/invalidateSize when the host box
+        // changes, so the canvas matches its container after a layout change.
+        if (typeof ResizeObserver !== "undefined" && this._map) {
+          try {
+            this._mapRO = new ResizeObserver(() => {
+              const mm = this._map;
+              if (!mm) return;
+              try {
+                if (typeof mm.resize === "function") mm.resize();
+                else if (typeof mm.invalidateSize === "function") mm.invalidateSize();
+              } catch (e) { /* engine without resize */ }
+            });
+            this._mapRO.observe(this);
+          } catch (e) { this._mapRO = null; }
         }
         this.dispatchEvent(new CustomEvent("contour:map-attach", { bubbles: true, composed: true }));
         this._emitViewport();
+        // An engine that is already loaded fires no idle/load; send ready now.
+        if (this._map && typeof this._map.loaded === "function") {
+          try { if (this._map.loaded()) this._onMapIdle(); } catch (e) { /* engine without loaded() */ }
+        }
       };
       this.detachMap = () => {
-        if (this._map && typeof this._map.off === "function") {
-          try { this._map.off("moveend", this._emitViewport); } catch (e) { /* engine without events */ }
-        }
+        this._detachEngine();
         this._map = null;
         this.dispatchEvent(new CustomEvent("contour:map-detach", { bubbles: true, composed: true }));
       };
@@ -1338,9 +1382,13 @@ class ContourMapArea extends ContourBase {
           this.addEventListener("click", (e) => {
             const btn = e.target && e.target.closest ? e.target.closest(".c-map-slot__control") : null;
             if (!btn || !this.contains(btn)) return;
+            // R31-79: read the live engine, not the one captured at attach time,
+            // so a swapped engine (attachMap) is driven by the chrome.
+            const mm = this._map;
+            if (!mm) return;
             const label = (btn.getAttribute("aria-label") || btn.textContent || "").toLowerCase();
             const out = /out|minus|−|-/.test(label) && !/in\b/.test(label);
-            try { out ? m.zoomOut() : m.zoomIn(); } catch (err) { /* engine without zoom */ }
+            try { out ? mm.zoomOut() : mm.zoomIn(); } catch (err) { /* engine without zoom */ }
           });
         }
         const readout = this.querySelector(".c-readout");
@@ -1348,9 +1396,11 @@ class ContourMapArea extends ContourBase {
           const coord = readout.querySelector(".c-readout__value--coord");
           const zoom = readout.querySelector(".c-readout__row:nth-child(2) .c-readout__value");
           const write = () => {
-            const c = m.getCenter();
+            const mm = this._map || m; // R31-79: live engine.
+            if (typeof mm.getCenter !== "function") return;
+            const c = mm.getCenter();
             if (coord && c) coord.textContent = `${c.lng.toFixed(6)}, ${c.lat.toFixed(6)}`;
-            if (zoom && typeof m.getZoom === "function") zoom.textContent = m.getZoom().toFixed(1);
+            if (zoom && typeof mm.getZoom === "function") zoom.textContent = mm.getZoom().toFixed(1);
           };
           try { m.on("move", write); } catch (e) { /* engine without events */ }
           write();
@@ -1359,12 +1409,24 @@ class ContourMapArea extends ContourBase {
         if (needle && typeof m.getBearing === "function") {
           const n = needle.querySelector(".c-compass__needle--n");
           const s = needle.querySelector(".c-compass__needle--s");
+          const compass = needle.closest("contour-compass");
           const pt = (deg) => { const r = (deg * Math.PI) / 180; return [20 + 16 * Math.sin(r), 20 - 16 * Math.cos(r)]; };
           const draw = () => {
-            const deg = -m.getBearing();
+            const mm = this._map || m; // R31-79: live engine.
+            if (typeof mm.getBearing !== "function") return;
+            const deg = -mm.getBearing();
             const [nx, ny] = pt(deg), [sx, sy] = pt(deg + 180);
             if (n) n.setAttribute("d", `M ${nx} ${ny} L 20 20 Z`);
             if (s) s.setAttribute("d", `M ${sx} ${sy} L 20 20 Z`);
+            // R31-81: the needle is decorative (aria-hidden); the compass's own
+            // accessible name carries the bearing so a rotation is announced.
+            if (compass) {
+              const cur = compass.getAttribute("aria-label") || "";
+              if (!cur || /^compass\b/i.test(cur)) {
+                const bearing = Math.round(((deg % 360) + 360) % 360);
+                compass.setAttribute("aria-label", `Compass, bearing ${bearing} degrees`);
+              }
+            }
           };
           try { m.on("rotate", draw); } catch (e) { /* engine without events */ }
           draw();

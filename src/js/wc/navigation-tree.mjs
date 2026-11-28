@@ -773,9 +773,13 @@ class ContourFilterBar extends ContourBase {
       });
       const input = () => this.querySelector(".c-command__field");
       const items = () => Array.from(this.querySelectorAll(".c-command__item"));
+      // R31-100: the cursor walks only items the reader can see. A hidden option
+      // (filtered out by typing) is not a stop; arrowing onto it moved the active
+      // descendant to an invisible row.
+      const visibleItems = () => items().filter((el) => !el.hidden && !el.closest("[hidden]"));
       let cursor = -1;
       const mark = () => {
-        items().forEach((it, i) => {
+        visibleItems().forEach((it, i) => {
           it.classList.toggle("c-command__item--active", i === cursor);
           it.setAttribute("aria-selected", String(i === cursor));
           if (i === cursor) {
@@ -792,7 +796,7 @@ class ContourFilterBar extends ContourBase {
       this.addEventListener("keydown", (e) => {
         const inp = input();
         if (!inp || e.target !== inp) return;
-        const its = items();
+        const its = visibleItems();
         if (!its.length) return;
         if (e.key === "ArrowDown") { e.preventDefault(); cursor = Math.min(cursor + 1, its.length - 1); mark(); }
         else if (e.key === "ArrowUp") { e.preventDefault(); cursor = Math.max(cursor - 1, 0); mark(); }

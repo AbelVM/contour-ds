@@ -62,6 +62,25 @@ class ContourCombobox extends ContourBase {
         } catch (e) { warnBadJson(this, "attribute", e); }
       } else if (!authored.length && !options) {
         renderEmpty(this, "combobox");
+      } else if (authored.length) {
+        // R31-18: authored <li> options. Build the input + list shell and adopt
+        // the authored <li> as options (role=option), so a consumer can write
+        // the list in markup instead of a JSON `options` attribute.
+        const input = this.ensure(".c-combobox__input", () => { const el = document.createElement("input"); el.className = "c-input c-combobox__input"; el.type = "text"; return el; });
+        input.type = "text";
+        input.placeholder = this.getAttribute("placeholder") || "Search…";
+        input.setAttribute("aria-label", this.getAttribute("label") || "Search");
+        if (this.hasAttribute("required")) { input.setAttribute("required", ""); input.setAttribute("aria-required", "true"); }
+        else { input.removeAttribute("required"); input.removeAttribute("aria-required"); }
+        if (this.hasAttribute("name")) input.setAttribute("name", this.getAttribute("name"));
+        const list = this.ensure(".c-combobox__list", () => { const el = document.createElement("ul"); el.className = "c-combobox__list"; el.setAttribute("hidden", ""); return el; });
+        for (const li of authored) {
+          if (li.tagName === "LI") { list.appendChild(li); li.setAttribute("role", "option"); }
+        }
+        this._comboboxOptions = Array.from(list.querySelectorAll("li")).map((li) => ({
+          label: li.textContent.trim(),
+          value: li.dataset.value != null ? li.dataset.value : li.textContent.trim(),
+        }));
       }
 
       if (this.getAttribute("value")) {

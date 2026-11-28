@@ -487,21 +487,24 @@ class ContourDatePicker extends ContourBase {
         btn.addEventListener("click", () => {
           if (!input) return;
           const range = this.hasAttribute("range");
+          // R31-63: write the HOST value attribute, not only the inner input, so
+          // `valueAttr` reflects the pick and a re-render restores it. The base
+          // re-renders on the attribute write; _syncFormValue below reads the
+          // rebuilt control, and the change event is emitted from the host.
           if (range) {
             const endInput = this.querySelector(".c-date-picker__end");
             const setStart = this._rangeStartNext !== false;
-            if (setStart) { input.value = iso; this._rangeStartNext = false; }
-            else if (endInput) { endInput.value = iso; this._rangeStartNext = true; }
-            input.dispatchEvent(new Event("change", { bubbles: true }));
-            if (endInput) endInput.dispatchEvent(new Event("change", { bubbles: true }));
+            if (setStart) { this.setAttribute("range-start", iso); this._rangeStartNext = false; }
+            else if (endInput) { this.setAttribute("range-end", iso); this._rangeStartNext = true; }
           } else {
-            input.value = iso;
-            input.dispatchEvent(new Event("change", { bubbles: true }));
+            this.setAttribute("value", iso);
           }
           cal.setAttribute("hidden", "");
           const tgl = this.querySelector(".c-date-picker__calendar-toggle");
           if (tgl) tgl.setAttribute("aria-expanded", "false");
           this._validateRange();
+          if (this._internals) this._syncFormValue();
+          this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { value: this.getAttribute("value") } }));
         });
         push(btn);
       }

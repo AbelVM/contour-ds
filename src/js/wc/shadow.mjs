@@ -156,6 +156,64 @@ import { define, MODS, contourId, labelText } from './core.mjs';
         if (!el.hasAttribute("aria-required")) el.setAttribute("aria-required", "true");
       });
       // Interaction is delegated to the implementation the light-DOM wrappers
+      this._wireLabels(root);
+      this._wireClose(root);
+    }
+    // R31-22: the shadow callout/alert/tag/filter-pill close/remove buttons were
+    // inert — a control the reader could focus and never use. Wire them to
+    // dismiss the host (hide + emit contour:close/dismiss), once per host.
+    _wireClose(root) {
+      if (!root || this._wiredShadowClose) return;
+      const btns = root.querySelectorAll(".c-callout__close, .c-alert__close, .c-tag__remove, .c-filter-pill__remove");
+      if (!btns.length) return;
+      this._wiredShadowClose = true;
+      for (const b of btns) {
+        b.addEventListener("click", () => {
+          this.hidden = true;
+          this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true }));
+        });
+      }
+    }
+    // R31-03: a shadow <label> wrapping a <slot> does not label a slotted input.
+    // The input is in the light tree, the label in the shadow tree, and HTML's
+    // label/for association does not cross the boundary. Give the slotted
+    // control an id and point the shadow label's `for` at it, and mirror the
+    // field hint/error into aria-describedby. Idempotent.
+    _wireLabels(root) {
+      if (!root) return;
+      root.querySelectorAll("label").forEach((label) => {
+        const slot = label.querySelector("slot");
+        const field = label.closest(".c-field") || label.parentElement;
+        const host = this;
+        const controls = [];
+        if (slot) {
+          for (const n of slot.assignedElements({ flatten: true })) {
+            if (n.matches("input, textarea, select")) controls.push(n);
+          }
+        }
+        // A field's input lives in a named "input" slot, not inside the label.
+        if (!controls.length && field) {
+          const inputSlot = field.querySelector('slot[name="input"]');
+          if (inputSlot) {
+            for (const n of inputSlot.assignedElements({ flatten: true })) {
+              if (n.matches("input, textarea, select")) controls.push(n);
+            }
+          }
+        }
+        for (const input of controls) {
+          if (!input.id) input.id = contourId("shadow-input");
+          if (!label.hasAttribute("for")) label.setAttribute("for", input.id);
+          // Mirror the field hint/error into aria-describedby (once).
+          if (field && !input.hasAttribute("aria-describedby")) {
+            const hint = field.querySelector(".c-field__hint");
+            const err = field.querySelector(".c-field__error");
+            const ids = [];
+            if (hint) { if (!hint.id) hint.id = contourId("hint"); ids.push(hint.id); }
+            if (err) { if (!err.id) err.id = contourId("err"); ids.push(err.id); }
+            if (ids.length) input.setAttribute("aria-describedby", ids.join(" "));
+          }
+        }
+      });
     }
     connectedCallback() {
        this.applyMods();
@@ -277,7 +335,7 @@ import { define, MODS, contourId, labelText } from './core.mjs';
       "toolbar", "tooltip", "tree", "version", "version-banner"
     ],
     button: [
-      "btn", "pressable", "scheme-toggle"
+      "btn", "pressable"
     ],
     span: [
       "avatar", "badge", "chip", "dot", "flag", "live-badge", "mark", "pill"
@@ -290,9 +348,6 @@ import { define, MODS, contourId, labelText } from './core.mjs';
     ],
     label: [
       "check", "radio", "switch"
-    ],
-    select: [
-      "select"
     ],
     nav: [
       "docs-nav"
@@ -345,7 +400,6 @@ import { define, MODS, contourId, labelText } from './core.mjs';
   shadow("contour-shadow-breadcrumb", `<nav class="c-breadcrumb" part="breadcrumb" aria-label="Breadcrumb"><ol><slot></slot></ol></nav>`);
   shadow("contour-shadow-menu", `<div class="c-menu" part="menu" role="menu"><slot></slot></div>`);
   shadow("contour-shadow-combobox", `<div class="c-combobox" part="combobox"><input class="c-combobox__input" part="input" type="text" /><ul class="c-combobox__list" part="list" hidden><slot></slot></ul></div>`);
-  shadow("contour-shadow-table", `<div class="c-table-wrap" part="wrap"><table class="c-table" part="table"><thead><slot name="head"></slot></thead><tbody><slot></slot></tbody></table></div>`);
   shadow("contour-shadow-chart", `<div class="c-chart" part="chart"><div class="c-chart__plot" part="plot"><slot></slot></div></div>`);
   shadow("contour-shadow-bivariate", `<div class="c-bivariate" part="bivariate"><div class="c-bivariate__matrix" part="matrix"><slot></slot></div></div>`);
   shadow("contour-shadow-bivariate-legend", `<div class="c-bivariate-legend" part="legend"><div class="c-bivariate-legend__matrix" part="matrix"><slot></slot></div></div>`);
@@ -356,9 +410,13 @@ import { define, MODS, contourId, labelText } from './core.mjs';
   shadow("contour-shadow-header", `<header class="c-header" part="header"><div class="container c-header__inner" part="inner"><a class="c-brand" part="brand"><slot name="brand"></slot></a><nav class="c-header__nav" part="nav"><slot name="nav"></slot></nav><div class="c-header__actions" part="actions"><slot name="actions"></slot></div></div></header>`);
   shadow("contour-shadow-footer", `<footer class="c-footer" part="footer"><div class="container c-footer__grid" part="grid"><div class="c-footer__brand" part="brand"><slot name="brand"></slot></div><div class="c-footer__links" part="links"><slot name="links"></slot></div></div></footer>`);
   shadow("contour-shadow-container", `<div class="container" part="container"><slot></slot></div>`);
-  shadow("contour-shadow-input", `<input class="c-input" part="input" />`);
+  // R31-03: contour-shadow-input / -textarea / -select / -table / -scheme-toggle
+  // were removed. Each was a control shell that could not hold the state its
+  // light twin holds (no value, no options, no rows, no toggle), so it was a
+  // trap rather than a styling seam. Use the light <contour-input>,
+  // <contour-select>, <contour-table> and <contour-scheme-toggle>, or style a
+  // native control with the `.c-input` / `.c-table` classes directly.
   shadow("contour-shadow-spinner", `<span class="c-spinner" part="spinner" aria-label="Loading"></span>`);
-  shadow("contour-shadow-textarea", `<textarea class="c-textarea" part="textarea"></textarea>`);
   shadow("contour-shadow-code", `<pre class="c-code" part="code"><code><slot></slot></code><button class="c-code__copy" part="copy" type="button">Copy</button></pre>`);
   // (folded in from the hand-written component that used to carry its own copy of the sheet logic)
   shadow("contour-shadow-card", `<div class="c-card" part="card"> <div class="c-card__title" part="head"><slot name="title">Untitled</slot></div> <div class="c-card__body" part="body"><slot></slot></div> <div class="c-card__foot" part="foot"><slot name="foot"></slot></div> </div>`);
@@ -415,17 +473,33 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
             }
           }
         });
-        // Focus trap: keep Tab within the dialog
+        // Focus trap: keep Tab within the dialog. R31-04: the focusables are not
+        // only in the shadow tree — slotted light-DOM controls (the dialog body
+        // is a <slot>) are real tab stops too, and `document.activeElement` is
+        // the shadow host, not the control. Collect both, and read the
+        // shadow-aware active element.
+        const collectFocusable = () => {
+          const sel = "button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])";
+          const out = Array.from(dlg.querySelectorAll(sel));
+          for (const slot of dlg.querySelectorAll("slot")) {
+            for (const n of slot.assignedElements({ flatten: true })) {
+              if (n.matches(sel)) out.push(n);
+              for (const sub of n.querySelectorAll(sel)) out.push(sub);
+            }
+          }
+          return out;
+        };
+        const activeEl = () => (this.shadowRoot && this.shadowRoot.activeElement) || document.activeElement;
         dlg.addEventListener("keydown", (e) => {
           if (e.key !== "Tab") return;
-          const focusables = Array.from(dlg.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])"));
+          const focusables = collectFocusable();
           if (!focusables.length) return;
           const first = focusables[0];
           const last = focusables[focusables.length - 1];
-          if (e.shiftKey && document.activeElement === first) {
+          if (e.shiftKey && activeEl() === first) {
             e.preventDefault();
             last.focus();
-          } else if (!e.shiftKey && document.activeElement === last) {
+          } else if (!e.shiftKey && activeEl() === last) {
             e.preventDefault();
             first.focus();
           }
@@ -445,7 +519,20 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
         }
       }
     }
-    show() { const d = this.shadowRoot?.querySelector("dialog"); if (d && !d.open) d.showModal(); }
+    connectedCallback() {
+      super.connectedCallback();
+      // R31-33: an `open` attribute set before the element was connected (or a
+      // show() called while disconnected) must engage the dialog once it lands
+      // in the document; showModal() on a disconnected dialog throws.
+      if (this.hasAttribute("open")) this.show();
+    }
+    show() {
+      // R31-33: showModal() throws on a disconnected element. If not yet
+      // connected, leave the `open` attribute set; connectedCallback applies it.
+      if (!this.isConnected) { if (!this.hasAttribute("open")) this.setAttribute("open", ""); return; }
+      const d = this.shadowRoot?.querySelector("dialog");
+      if (d && !d.open) d.showModal();
+    }
     close() { const d = this.shadowRoot?.querySelector("dialog"); if (d && d.open) d.close(); }
     // Native-dialog parity with the light family (R20 T-32): showModal() is
     showModal() { this.show(); }

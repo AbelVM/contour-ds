@@ -504,7 +504,11 @@ for (const [family, files] of Object.entries(WC_FAMILIES)) {
 console.log("  BUILD: WC family dependency check done");
 for (const [family, files] of Object.entries(WC_FAMILIES)) {
   const depFiles = (WC_DEPENDENCIES[family] || []).flatMap((d) => WC_FAMILIES[d] || []);
-  const familyBody = [...WC_CORE, ...depFiles, ...files].map((f) => stampVersion(stripWc(readFileSync(join(root, "src/js/wc", f), "utf-8")))).join("\n");
+  // R31-01: every family body carries the version stamp, exactly like the
+  // monolith (wcEsmVersionStamp). Without it `familyPublish` reads an undeclared
+  // `CONTOUR_VERSION` and the whole bundle throws at import, so the twelve
+  // documented family entry points published no version and fired no ready.
+  const familyBody = `${wcEsmVersionStamp}${[...WC_CORE, ...depFiles, ...files].map((f) => stampVersion(stripWc(readFileSync(join(root, "src/js/wc", f), "utf-8")))).join("\n")}`;
   const familyEsm = `${familyBody}\n${familyPublish}`;
   writeFileSync(join(dist, `contour-wc-${family}.esm.js`), familyEsm, "utf-8");
   const familyMin = `${await minifyJs(familyEsm)}\n`;

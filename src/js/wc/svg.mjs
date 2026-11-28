@@ -89,14 +89,24 @@ export function barRects(values, opts) {
   const width = opts.width != null ? opts.width : 300;
   const height = opts.height != null ? opts.height : 120;
   const gap = opts.gap != null ? opts.gap : 2;
-  const max = opts.max != null ? opts.max : (Math.max.apply(null, values.map((v) => Number(v) || 0)) || 1);
-  if (!Number.isFinite(max) || max <= 0) return values.map(() => ({ x: 0, y: height, width: 0, height: 0 }));
+  const nums = values.map((v) => Number(v) || 0);
+  // R31-44: the domain includes 0, so a negative value hangs below a zero
+  // baseline instead of being clamped to a zero-height bar at the foot. Each
+  // rect carries `zeroY` (the baseline) so the axis and the bars agree.
+  let lo = Math.min(0, Math.min.apply(null, nums.length ? nums : [0]));
+  let hi = Math.max(0, Math.max.apply(null, nums.length ? nums : [0]));
+  if (opts.min != null) lo = Math.min(lo, Number(opts.min) || 0);
+  if (opts.max != null) hi = Math.max(hi, Number(opts.max) || 0);
+  if (!Number.isFinite(lo) || !Number.isFinite(hi)) { lo = 0; hi = 1; }
+  if (hi === lo) hi = lo + 1;
+  const span = hi - lo;
   const n = values.length || 1;
   const slot = width / n;
   const barW = Math.max(1, slot - gap);
-  return values.map((v, i) => {
-    const h = ((Number(v) || 0) / max) * height;
-    return { x: i * slot + gap / 2, y: height - h, width: barW, height: h };
+  const zeroY = height - ((0 - lo) / span) * height;
+  return nums.map((v, i) => {
+    const yv = height - ((v - lo) / span) * height;
+    return { x: i * slot + gap / 2, y: Math.min(yv, zeroY), width: barW, height: Math.abs(zeroY - yv), zeroY };
   });
 }
 
@@ -256,12 +266,18 @@ export function marchingSquares(grid, level) {
       const left = { x, y: y + lerp(tl, bl, tl, bl) };
 
       let connect;
+      // R31-47: the asymptotic decider (as tools/contour-gen.py uses), not the
+      // plain corner average. The bilinear interpolant's saddle value is
+      // (tl*br - tr*bl) / (tl - tr - bl + br); the average misclassifies
+      // asymmetric cells and produces the wrong pairing (crossed shelves).
+      const saddle = (() => {
+        const denom = tl - tr - bl + br;
+        return Math.abs(denom) < 1e-12 ? (tl + tr + bl + br) / 4 : (tl * br - tr * bl) / denom;
+      })();
       if (code === 5) {
-        const center = (tl + tr + bl + br) / 4;
-        connect = center >= level ? "top-bottom" : "left-right";
+        connect = saddle >= level ? "top-bottom" : "left-right";
       } else if (code === 10) {
-        const center = (tl + tr + bl + br) / 4;
-        connect = center >= level ? "left-right" : "top-bottom";
+        connect = saddle >= level ? "left-right" : "top-bottom";
       }
 
       switch (code) {

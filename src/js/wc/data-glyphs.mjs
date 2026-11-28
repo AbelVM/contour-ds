@@ -3,6 +3,19 @@ import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteIn
 import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths } from './svg.mjs';
 import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.mjs';
 
+// R31-58: canvas fillStyle cannot resolve var(), so resolve the token to a
+// concrete colour here. An explicit `color` attribute wins; otherwise read the
+// design token off the host; otherwise the neutral fallback.
+function tokenColor(host, attr, token, fallback) {
+  const explicit = safeColor(host.getAttribute(attr));
+  if (explicit) return explicit;
+  try {
+    const v = getComputedStyle(host).getPropertyValue(token).trim();
+    if (v) return v;
+  } catch (e) { /* not connected / no computed style */ }
+  return fallback;
+}
+
 /**
  * Donut Glyph: canvas-based glyph-scale donut for MapLibre symbol layers.
  * Fixed 24–32 px sprite, no DOM overhead, no labels, solid fill only.
@@ -30,7 +43,7 @@ class ContourDonutGlyph extends ContourBase {
       paintDonutGlyph(ctx, {
         size,
         value: Number(this.getAttribute("value")) || 0,
-        color: safeColor(this.getAttribute("color")) || "#1f77b4",
+        color: tokenColor(this, "color", "--color-data", "#1f77b4"),
         strokeWidth: this.getAttribute("stroke-width") ? Number(this.getAttribute("stroke-width")) : undefined,
         bgColor: this.getAttribute("bg-color") || "transparent",
       });
@@ -73,7 +86,7 @@ class ContourSparklineGlyph extends ContourBase {
       paintSparklineGlyph(ctx, {
         size,
         values,
-        color: safeColor(this.getAttribute("color")) || "#1f77b4",
+        color: tokenColor(this, "color", "--color-data", "#1f77b4"),
         strokeWidth: this.getAttribute("stroke-width") ? Number(this.getAttribute("stroke-width")) : undefined,
         bgColor: this.getAttribute("bg-color") || "transparent",
       });
@@ -109,7 +122,7 @@ class ContourPurityRing extends ContourBase {
         size,
         hue: Number(this.getAttribute("hue")) || 0,
         concentration: Number(this.getAttribute("concentration")) || 0,
-        color: safeColor(this.getAttribute("color")) || undefined,
+        color: tokenColor(this, "color", "--color-data", undefined),
         uncertainty: Number(this.getAttribute("uncertainty")) || 0,
         timeStep: this.getAttribute("time-step") ? Number(this.getAttribute("time-step")) : undefined,
         timeSteps: this.getAttribute("time-steps") ? Number(this.getAttribute("time-steps")) : 4,

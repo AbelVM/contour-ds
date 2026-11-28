@@ -22,7 +22,7 @@ Each interactive family documents a compact API table with these columns:
 | Events | `contour:*` events emitted (must be in CONTOUR_EVENTS) |
 | Keyboard | Key bindings and focus model |
 | States | loading / error / empty / skeleton / disabled / invalid |
-| CSS parts | `::part()` names (generated from `c-<block>__<element>`) |
+| CSS parts | Shadow layer only: `::part()` names generated inside the shadow root. Light components have no `::part()` (it is inert on light DOM); theme them via `contour-<block> .c-<block>__<element>` |
 | Custom properties | Host-set inputs (`inputs` in contour.components.json) |
 | Controlled vs uncontrolled | Which state is author-controlled vs internal |
 

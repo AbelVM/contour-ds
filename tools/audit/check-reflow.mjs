@@ -59,7 +59,7 @@ const VIEWS = [
   { label: "1280px", width: 1280, contract: true },
   { label: "640px@200%", width: 640, contract: true },
   { label: "390px", width: 390, contract: true },
-  { label: "320px-WCAG-floor", width: 320, contract: false },
+  { label: "320px-WCAG-floor", width: 320, contract: true },
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

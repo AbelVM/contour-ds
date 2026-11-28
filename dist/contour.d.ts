@@ -155,7 +155,7 @@ export interface ContourPullquoteElement extends ContourElement{quote?:S;name?:S
 export interface ContourPurityRingElement extends ContourElement{size?:S;hue?:S;concentration?:S;color?:S;uncertainty?:S;timeStep?:S;timeSteps?:S;}
 export interface ContourQueryBuilderElement extends ContourElement{query?:S;fields?:S;}
 export interface ContourRadioElement extends ContourFormElementBase{label?:S;name?:S;value?:S;required?:boolean;checked?:boolean;disabled?:boolean;error?:S;help?:S;}
-export interface ContourRadioListElement extends ContourElement{items?:S;name?:S;src?:S;}
+export interface ContourRadioListElement extends ContourElement{items?:S;name?:S;value?:S;required?:boolean;src?:S;}
 export interface ContourRangeElement extends ContourFormElementBase{min?:S;max?:S;value?:S;label?:S;disabled?:boolean;error?:S;help?:S;name?:S;step?:S;}
 export interface ContourRatingElement extends ContourFormElementBase{value?:number;max?:number;color?:S;readonly?:boolean;disabled?:boolean;name?:S;}
 export interface ContourReadoutElement extends ContourDataElement{rows?:S;format?:S;locale?:S;precision?:S;src?:S;}
@@ -545,7 +545,6 @@ declare global { interface HTMLElementTagNameMap {
   "contour-shadow-heatmap":ContourElement;
   "contour-shadow-hexbin":ContourElement;
   "contour-shadow-icon-badge":ContourElement;
-  "contour-shadow-input":ContourElement;
   "contour-shadow-input-group":ContourElement;
   "contour-shadow-install":ContourElement;
   "contour-shadow-instrument":ContourElement;
@@ -595,13 +594,11 @@ declare global { interface HTMLElementTagNameMap {
   "contour-shadow-row":ContourElement;
   "contour-shadow-row-action":ContourElement;
   "contour-shadow-scale-bar":ContourElement;
-  "contour-shadow-scheme-toggle":ContourElement;
   "contour-shadow-scrim":ContourElement;
   "contour-shadow-scroll-area":ContourElement;
   "contour-shadow-search-trigger":ContourElement;
   "contour-shadow-section-head":ContourElement;
   "contour-shadow-segmented":ContourElement;
-  "contour-shadow-select":ContourElement;
   "contour-shadow-sheet":ContourElement;
   "contour-shadow-shortcut-list":ContourElement;
   "contour-shadow-shortcut-overlay":ContourElement;
@@ -619,12 +616,10 @@ declare global { interface HTMLElementTagNameMap {
   "contour-shadow-streaming-chart":ContourElement;
   "contour-shadow-survey":ContourElement;
   "contour-shadow-switch":ContourElement;
-  "contour-shadow-table":ContourElement;
   "contour-shadow-table-wrap":ContourElement;
   "contour-shadow-tabs":ContourElement;
   "contour-shadow-tag":ContourElement;
   "contour-shadow-testimonial":ContourElement;
-  "contour-shadow-textarea":ContourElement;
   "contour-shadow-theme-scope":ContourElement;
   "contour-shadow-threshold":ContourElement;
   "contour-shadow-time-range":ContourElement;

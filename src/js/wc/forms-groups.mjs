@@ -9,17 +9,25 @@ import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from '.
  * the authored `items` payload. Form associated; emits `contour:change`.
  */
 class ContourRadioList extends ContourBase {
-    static get observed() { return ["items", "name", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "dir", "no-cache"]; }
-    static get properties() { return { items: { attribute: "items" }, name: { attribute: "name" }, src: { attribute: "src" } }; }
+    static get observed() { return ["items", "name", "value", "required", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "dir", "no-cache"]; }
+    static get properties() { return { items: { attribute: "items" }, name: { attribute: "name" }, value: { attribute: "value" }, required: { attribute: "required", type: Boolean }, src: { attribute: "src" } }; }
     static get formAssociated() { return true; }
     render() {
       this.classList.add("c-radio-list");
       this.setAttribute("role", "radiogroup");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("name") || "Options");
+      // R31-74: required is a group constraint; mirror it to the radiogroup.
+      if (this.hasAttribute("required")) this.setAttribute("aria-required", "true"); else this.removeAttribute("aria-required");
       wireStates(this);
       loadRemote(this, "items");
       if (renderStates(this, "radio-list")) return;
        const items = remoteData(this, "items");
+       // R31-74: keep the current selection across a re-render. The radios are
+       // rebuilt from `items` every render, so without this a host attribute
+       // change (or a form reset) drops the checked item. The authored `value`
+       // attribute seeds it; otherwise the previously checked item is kept.
+       const prevChecked = this.querySelector("input.c-radio__input:checked");
+       const desired = this.hasAttribute("value") ? this.getAttribute("value") : (prevChecked ? prevChecked.value : null);
        Array.from(this.querySelectorAll("label.c-radio")).forEach((l) => l.remove());
        if (items) {
          try {
@@ -33,8 +41,8 @@ class ContourRadioList extends ContourBase {
              input.className = "c-radio__input";
              input.name = groupName;
             input.tabIndex = -1;
-            if (typeof it === "string") { input.value = it; lbl.appendChild(input); lbl.appendChild(document.createTextNode(" " + it)); }
-            else { input.value = it.value || it.label; if (it.checked) input.checked = true; lbl.appendChild(input); const span = document.createElement("span"); span.textContent = it.label || it.value; lbl.appendChild(span); }
+            if (typeof it === "string") { input.value = it; if (it === desired) input.checked = true; lbl.appendChild(input); lbl.appendChild(document.createTextNode(" " + it)); }
+            else { input.value = it.value || it.label; if (it.checked || (desired != null && String(it.value || it.label) === String(desired))) input.checked = true; lbl.appendChild(input); const span = document.createElement("span"); span.textContent = it.label || it.value; lbl.appendChild(span); }
             this.appendChild(lbl);
           });
           // Roving tabindex: only the checked item (or the first) is in the tab
@@ -49,9 +57,13 @@ class ContourRadioList extends ContourBase {
     }
     enhance() {
       const sync = () => {
-        if (!this._internals) return;
         const checked = this.querySelector("input.c-radio__input:checked");
-        this._internals.setFormValue(checked ? checked.value : null);
+        const val = checked ? checked.value : null;
+        if (this._internals) this._internals.setFormValue(val);
+        // R31-74: reflect the selection into `value` so el.value reads it and a
+        // re-render restores it; required reports group validity.
+        if (val != null && this.getAttribute("value") !== val) this.setAttribute("value", val);
+        this._syncValidity(this.hasAttribute("required") && val == null);
       };
       sync();
       if (this._wiredRadioList) return;
@@ -168,6 +180,14 @@ class ContourCheckboxGroup extends ContourBase {
           fs.appendChild(wrap);
         });
       } catch (e) { warnBadJson(this, "attribute", e); }
+    }
+    // R31-62: apply `value` to authored checkbox children too, not only the JSON
+    // `options` branch. A consumer who authors <input type="checkbox" value="a">
+    // with value="a,c" must see both boxes checked and submit both entries.
+    if (selected.length) {
+      for (const input of this.querySelectorAll("input[type=checkbox]")) {
+        if (selected.includes(input.value)) input.checked = true;
+      }
     }
   }
   enhance() {

@@ -990,7 +990,7 @@ try {
             host.pageSize = 25;
             const reflected = host.getAttribute("page-size") === "25";
             const readBack = Number(host.pageSize) === 25;
-            const dbg = `attr=${host.getAttribute("page-size")} read=${host.pageSize} ctor=${host.constructor.name} desc=${!!Object.getOwnPropertyDescriptor(host.constructor.prototype, "pageSize")} installed=${host.constructor._propsInstalled}`;
+            const dbg = `attr=${host.getAttribute("page-size")} read=${host.pageSize} ctor=${host.constructor.name} desc=${!!Object.getOwnPropertyDescriptor(host.constructor.prototype, "pageSize")}`;
             host.removeAttribute("page-size");
             if (!reflected || !readBack)
               renderAllBad.push(`${n}: default reflection broken (${dbg})`);

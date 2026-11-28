@@ -339,10 +339,14 @@ export function wireCombobox(host) {
   let cursor = -1;
   const mark = (visible) => {
     const field = liveInput();
+    // R31-05: in a multi-select the cursor is tracked by aria-activedescendant
+    // and the --active class; aria-selected is the SELECTION and must survive
+    // arrowing and Escape. Only a single-select listbox conflates the two.
+    const multiple = host.hasAttribute("multiple");
     visible.forEach((o, i) => {
       const on = i === cursor;
       o.classList.toggle("c-combobox__option--active", on);
-      o.setAttribute("aria-selected", String(on));
+      if (!multiple) o.setAttribute("aria-selected", String(on));
     });
     if (field) {
       const active = cursor >= 0 ? visible[cursor] : null;
@@ -386,10 +390,12 @@ export function wireCombobox(host) {
       field.removeAttribute("aria-activedescendant");
     }
     cursor = -1;
-    // Cleared across every option, not the visible subset: an option that was
+    // R31-05: clear the cursor highlight, but keep the multi-select selection —
+    // Escape/close must not wipe the aria-selected the consumer picked.
+    const multiple = host.hasAttribute("multiple");
     optionList().forEach((o) => {
       o.classList.remove("c-combobox__option--active");
-      o.setAttribute("aria-selected", "false");
+      if (!multiple) o.setAttribute("aria-selected", "false");
     });
   };
   if (host._comboboxVirtual && list && !list._contourVirtualScroll) {

@@ -16,10 +16,12 @@ shipped bytes equal a fresh derivation.
 
 ## Parts (::part)
 
-Generated at runtime by `ContourBase._applyParts`: every node whose class
-matches `c-<block>__<element>` gets `part="<element>"`. Consumers theme
-internals via `::part(...)`. No separate registry; the part name is the
-element name after `__`.
+The light layer does **not** expose `::part()` hooks: `::part()` matches only
+shadow parts, so a `part=` attribute on a light-DOM node is inert. Theme a light
+component's internals with the BEM descendant selector
+`contour-<block> .c-<block>__<element>`, which already works. The shadow layer
+(`src/js/wc/shadow.mjs`) keeps real `::part()` hooks on the nodes it generates
+inside its shadow root.
 
 ## Slots (shadow layer)
 

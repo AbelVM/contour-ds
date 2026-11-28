@@ -1,6 +1,18 @@
 import { ContourBase, define, onDispose, sanitizeHtml, headingTag , warnBadJson, contourId, flagOn, labelText } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 import { wireRemovable, modalContain } from './behaviours.mjs';
+// R31-12: an authored `open` at load displays the modal (CSS [open]) but never
+// ran show(), so it was not actually modal — no aria-modal, no inert siblings,
+// no focus inside. Engage the modal for an initial open without re-entering
+// show() (which returns early while `open` is already set). Idempotent per host.
+function engageInitialModal(host) {
+  if (!host.hasAttribute("open") || host._modalEngaged) return;
+  host._modalEngaged = true;
+  host.setAttribute("aria-modal", "true");
+  modalContain(host, true);
+  const focusable = host.querySelector("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
+  if (focusable) { try { focusable.focus(); } catch (e) {} }
+}
 class ContourDialog extends ContourBase {
     static get observed() { return ["title", "size", "heading"]; }
     static get properties() { return { title: { attribute: "title" }, size: { attribute: "size" } }; }
@@ -97,6 +109,7 @@ class ContourDialog extends ContourBase {
       this.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && this.hasAttribute("open")) this.close();
       });
+      engageInitialModal(this);
     }
   }
   define("contour-dialog", ContourDialog);
@@ -664,6 +677,7 @@ class ContourDrawer extends ContourBase {
         const dy = t.clientY - touchStartY;
         if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) this.close();
       }, { passive: true });
+      engageInitialModal(this);
     }
   }
   define("contour-drawer", ContourDrawer);
@@ -776,6 +790,7 @@ class ContourSheet extends ContourBase {
         const dx = t.clientX - touchStartX;
         if (dy > 60 && Math.abs(dy) > Math.abs(dx) * 1.5) this.close();
       }, { passive: true });
+      engageInitialModal(this);
     }
   }
   define("contour-sheet", ContourSheet);

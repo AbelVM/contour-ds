@@ -240,11 +240,16 @@
     border: 1px solid transparent;
     border-radius: var(--radius-sm);
     background: transparent;
+    /* R31-98: explicit text colour so a day is not left at an inherited muted
+       value that fails 4.5:1 against the calendar surface. */
+    color: var(--color-text);
     cursor: pointer;
   }
   .c-date-picker__calendar-day.is-selected {
     background: var(--color-primary-solid);
-    color: var(--color-primary-text);
+    /* R31-98: the label on a solid primary fill is the on-solid pair, not
+       primary-text (brand-on-brand, which measured below 4.5:1). */
+    color: var(--color-on-primary-solid);
   }
   .c-date-picker__calendar-day--empty {
     visibility: hidden;

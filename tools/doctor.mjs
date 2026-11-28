@@ -64,6 +64,7 @@ const gates = [
   ["check-wc", "node", ["tools/check-wc.mjs"]],
   ["family-gate", "node", ["tools/audit/family-gate.mjs"]],
   ["wc-contract", "node", ["tools/audit/wc-contract.mjs"]],
+  ["check-bundles", "node", ["tools/audit/check-bundles.mjs"]],
   ["check-absent-components", "node", ["tools/check-absent-components.mjs"]],
   ["component-inventory", "node", ["tools/audit/component-inventory.mjs"]],
   ["check-rtl", "node", ["tools/audit/check-rtl.mjs"]],
@@ -109,6 +110,7 @@ const SERIAL = new Set(["check-consumer-install"]);
 // the `contract` job, which installs a driver on purpose.
 const BROWSER_GATES = new Set([
   "calm-motion",
+  "check-bundles",
   "component-inventory",
   "check-rtl",
   "check-visual",

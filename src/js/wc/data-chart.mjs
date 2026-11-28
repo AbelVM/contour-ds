@@ -1112,15 +1112,21 @@ class ContourStreamingChart extends ContourBase {
         }
       }
       if (!line) {
-        const svg = this.querySelector("svg");
+        // R31-43: remove only the chart's own plot SVG, never the pause button's
+        // icon (`this.querySelector("svg")` matched the button's 24×24 glyph).
+        const svg = this.querySelector(":scope > .c-streaming-chart__plot");
         if (svg) svg.remove();
         renderEmpty(this, "streaming-chart");
         return;
       }
       if (line) {
-        let svg = this.querySelector("svg");
+        // R31-43: the plot is its own direct-child SVG. The pause button carries
+        // its own icon SVG; painting the line into that (the old `querySelector
+        // ("svg")`) drew the series inside the 24×24 control.
+        let svg = this.querySelector(":scope > .c-streaming-chart__plot");
         if (!svg) {
           svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          svg.setAttribute("class", "c-streaming-chart__plot");
           svg.setAttribute("viewBox", "0 0 300 192");
           svg.setAttribute("aria-hidden", "true");
           this.appendChild(svg);
