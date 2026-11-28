@@ -1,0 +1,178 @@
+[
+  {
+    "id": "i-mark",
+    "custom": true
+  },
+  {
+    "id": "i-arrow-right",
+    "lucide": "arrow-right"
+  },
+  {
+    "id": "i-chevron-down",
+    "lucide": "chevron-down"
+  },
+  {
+    "id": "i-check",
+    "lucide": "check"
+  },
+  {
+    "id": "i-x",
+    "lucide": "x"
+  },
+  {
+    "id": "i-plus",
+    "lucide": "plus"
+  },
+  {
+    "id": "i-search",
+    "lucide": "search"
+  },
+  {
+    "id": "i-sun",
+    "lucide": "sun"
+  },
+  {
+    "id": "i-moon",
+    "lucide": "moon"
+  },
+  {
+    "id": "i-monitor",
+    "lucide": "monitor"
+  },
+  {
+    "id": "i-copy",
+    "lucide": "copy"
+  },
+  {
+    "id": "i-external",
+    "lucide": "external-link"
+  },
+  {
+    "id": "i-info",
+    "lucide": "info"
+  },
+  {
+    "id": "i-alert",
+    "lucide": "triangle-exclamation-point"
+  },
+  {
+    "id": "i-check-circle",
+    "lucide": "circle-check"
+  },
+  {
+    "id": "i-layers",
+    "lucide": "layers"
+  },
+  {
+    "id": "i-gauge",
+    "lucide": "gauge"
+  },
+  {
+    "id": "i-route",
+    "lucide": "route"
+  },
+  {
+    "id": "i-pin",
+    "lucide": "map-pin"
+  },
+  {
+    "id": "i-download",
+    "lucide": "download"
+  },
+  {
+    "id": "i-sliders",
+    "lucide": "sliders-horizontal"
+  },
+  {
+    "id": "i-grid",
+    "lucide": "grid-3x3"
+  },
+  {
+    "id": "i-crosshair",
+    "lucide": "crosshair"
+  },
+  {
+    "id": "i-terminal",
+    "lucide": "terminal"
+  },
+  {
+    "id": "i-pen",
+    "lucide": "pen-line"
+  },
+  {
+    "id": "i-zoom",
+    "lucide": "zoom-in"
+  },
+  {
+    "id": "i-zap",
+    "lucide": "zap"
+  },
+  {
+    "id": "i-file",
+    "lucide": "file"
+  },
+  {
+    "id": "i-hash",
+    "lucide": "hash"
+  },
+  {
+    "id": "i-arrow-up",
+    "lucide": "arrow-up"
+  },
+  {
+    "id": "i-arrow-down",
+    "lucide": "arrow-down"
+  },
+  {
+    "id": "i-minus",
+    "lucide": "minus"
+  },
+  {
+    "id": "i-refresh",
+    "lucide": "rotate-cw"
+  },
+  {
+    "id": "i-filter",
+    "lucide": "funnel"
+  },
+  {
+    "id": "i-chevron-right",
+    "lucide": "chevron-right"
+  },
+  {
+    "id": "i-play",
+    "lucide": "play"
+  },
+  {
+    "id": "i-pause",
+    "lucide": "pause"
+  },
+  {
+    "id": "i-folder",
+    "lucide": "folder"
+  },
+  {
+    "id": "i-database",
+    "lucide": "database"
+  },
+  {
+    "id": "i-activity",
+    "lucide": "activity"
+  },
+  {
+    "id": "i-clock",
+    "lucide": "clock"
+  },
+  {
+    "id": "i-trending-up",
+    "lucide": "trending-up"
+  },
+  {
+    "id": "i-battery",
+    "lucide": "battery"
+  },
+  {
+    "id": "i-drag",
+    "lucide": "grip"
+  }
+]

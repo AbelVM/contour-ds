@@ -240,6 +240,9 @@ jobs:
       - name: Check the light-dark() fallback is current against src/css
         run: node tools/gen-light-dark.mjs --check
 
+      - name: Check the icon sprite is what the manifest produces
+        run: node tools/gen-icons.mjs --check
+
       - name: Check published numbers match the source
         run: node tools/stamp.mjs --check
 
