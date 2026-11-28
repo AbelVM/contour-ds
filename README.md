@@ -302,6 +302,15 @@ Naming: `.c-<block>`, `.c-<block>__<element>`, `.c-<block>--<variant>`. Groups: 
 forms, status, surfaces, navigation, feedback, overlays, data, documentation, landing,
 layout. Full reference: [style guide](index.html).
 
+### Icons
+
+Contour uses **Lucide** (v1.83.0, ISC, with Feather-derived glyphs under MIT) as its
+single icon set, plus the custom contour brand mark. The sprite (`src/svg/icons.svg`) is
+generated from `tools/icons/manifest.json` — it is inlined and self-hosted, with no icon
+font, CDN, or runtime dependency. Use the sprite glyphs (`<use href="#i-…">`) consistently
+across your UI, and add a Lucide name to the manifest (then run `node tools/gen-icons.mjs`)
+rather than inlining a one-off SVG, so the whole system stays on one set.
+
 ## Web components
 
 ```html

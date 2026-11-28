@@ -351,6 +351,26 @@ class's own observed list against its own reads. Add the attribute to
 - Native elements first: `<dialog>`, `<details>`, popover, `<input type=range>`.
   Add JavaScript only to add behaviour the platform cannot.
 
+### Icons
+
+- **Lucide is the icon set.** Every glyph in `src/svg/icons.svg` is a vendored
+  Lucide `1.83.0` icon (ISC) with Feather-derived glyphs (MIT), plus the custom
+  contour brand mark (`i-mark`). Do not introduce a second icon set, an icon
+  font, or a CDN — a consumer takes `src/` and nothing else, so the sprite is
+  inlined and self-hosted.
+- **The sprite is generated, never hand-edited.** `tools/icons/manifest.json`
+  is the source of truth; `node tools/gen-icons.mjs` regenerates both copies
+  (`src/svg/icons.svg` and the guide prefix) from it. `gen-icons --check` (in
+  `doctor` and CI) fails on drift. To add an icon, add a Lucide name to the
+  manifest and re-run the generator — do not paste a `<symbol>` by hand.
+- **Be consistent.** Use the sprite glyphs (`<use href="#i-…">`) for all
+  controls, and prefer an icon + a text label for a primary action. When a
+  consumer needs an icon the subset lacks, add it to the manifest rather than
+  inlining a one-off SVG, so the whole system stays on one set.
+- The two unused symbols (`i-database`, `i-trending-up`) are ledgered in
+  `tools/check-icons.mjs` pending the next curated pass; `check-icons` fails if
+  a *new* symbol is defined but unreferenced.
+
 ---
 
 ## The accessibility contract
