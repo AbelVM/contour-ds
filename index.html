@@ -9034,7 +9034,9 @@ means obvious.
               A consumer wrapper for a map and a data surface side by side. The wrapper owns the
               flex row and the gap; the panes own their own surfaces. The resizable divider is a
               separate concern (<code class="u-mono">contour-resizable</code> emits
-              <code class="u-mono">contour:resize</code>).
+              <code class="u-mono">contour:resize</code>). This is not
+              <code class="u-mono">.c-split-view</code>, which is the component with the divider;
+              <code class="u-mono">.c-split-pane</code> is the wrapper without one.
             </p>
             <div class="ds-example" data-generated="wrap"><div class="c-split-pane" data-snippet>
               <div class="c-panel"><div class="c-panel__body">Map surface</div></div>
@@ -22499,6 +22501,11 @@ Node.js v24.18.0
     <span class="ds-spec__name">Tour</span>
     <span class="ds-spec__token">contour-tour</span>
   </div>
+  <p class="ds-spec__desc">
+    A tour with <code class="u-mono">steps</code> opens automatically on first render unless
+    <code class="u-mono">persist</code> is set and the tour was already completed. After that,
+    <code class="u-mono">open</code> is the source of truth.
+  </p>
   <div class="ds-example" data-generated="wrap"><contour-tour steps="[&quot;Step one&quot;,&quot;Step two&quot;,&quot;Step three&quot;]" current="0" data-snippet></contour-tour><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
