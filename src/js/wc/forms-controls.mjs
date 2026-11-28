@@ -420,14 +420,14 @@ class ContourRadio extends ContourBase {
  * required, disabled, error and help. Form associated; emits `contour:change`.
  */
 class ContourSelect extends ContourBase {
-    static get observed() { return ["options", "required", "label", "placeholder", "disabled", "error", "help", "value", "name", "multiple", "autocomplete"]; }
-    static get properties() { return { options: { attribute: "options" }, required: { attribute: "required", type: Boolean }, label: { attribute: "label" }, placeholder: { attribute: "placeholder" }, disabled: { attribute: "disabled", type: Boolean }, error: { attribute: "error" }, help: { attribute: "help" }, value: { attribute: "value" }, name: { attribute: "name" }, multiple: { attribute: "multiple", type: Boolean }, autocomplete: { attribute: "autocomplete" } }; }
+    static get observed() { return ["options", "items", "required", "label", "placeholder", "disabled", "error", "help", "value", "name", "multiple", "autocomplete"]; }
+    static get properties() { return { options: { attribute: "options" }, items: { attribute: "items" }, required: { attribute: "required", type: Boolean }, label: { attribute: "label" }, placeholder: { attribute: "placeholder" }, disabled: { attribute: "disabled", type: Boolean }, error: { attribute: "error" }, help: { attribute: "help" }, value: { attribute: "value" }, name: { attribute: "name" }, multiple: { attribute: "multiple", type: Boolean }, autocomplete: { attribute: "autocomplete" } }; }
     static get formAssociated() { return true; }
     render() {
       this.classList.add("c-select");
       // Authored default captured before commit reflects into value.
       if (this._selectDefault === undefined) this._selectDefault = this.getAttribute("value");
-      const options = this.getAttribute("options");
+      const options = this.getAttribute("options") || this.getAttribute("items");
       // Slot composition: authored <select> wins over JSON attribute.
       const generated = new Set(this._contourGenerated || []);
       const authored = Array.from(this.children).filter((n) => !generated.has(n));

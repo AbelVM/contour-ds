@@ -7,14 +7,14 @@ import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from '.
  * with `selected` support per option. Form associated; emits `contour:change`.
  */
 class ContourVersionControl extends ContourBase {
-    static get observed() { return ["options", "value", "name"]; }
+    static get observed() { return ["options", "items", "value", "name"]; }
     static get formAssociated() { return true; }
-    static get properties() { return { options: { attribute: "options" }, value: { attribute: "value" }, name: { attribute: "name" } }; }
+    static get properties() { return { options: { attribute: "options" }, items: { attribute: "items" }, value: { attribute: "value" }, name: { attribute: "name" } }; }
     render() {
       this.classList.add("c-version");
       // Authored default captured before any commit reflects into `value`.
       if (this._versionDefault === undefined) this._versionDefault = this.getAttribute("value");
-      const options = this.getAttribute("options");
+      const options = this.getAttribute("options") || this.getAttribute("items");
       const generated = new Set(this._contourGenerated || []);
       const authored = Array.from(this.children).filter((n) => !generated.has(n));
       if (options && !authored.length) {
