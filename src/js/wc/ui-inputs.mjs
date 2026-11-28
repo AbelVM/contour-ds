@@ -319,7 +319,7 @@ class ContourDatePicker extends ContourBase {
         const l = this.ensure(".c-date-picker__label", () => { const el = document.createElement("label"); el.className = "c-date-picker__label"; return el; });
         l.textContent = label;
       }
-      const input = this.ensure(".c-date-picker__input", () => { const el = document.createElement("input"); el.className = "c-input c-date-picker__input"; return el; });
+      const input = this.keepNode(this.ensure(".c-date-picker__input", () => { const el = document.createElement("input"); el.className = "c-input c-date-picker__input"; return el; }));
       const range = this.hasAttribute("range");
       const type = this.hasAttribute("time") ? "datetime-local" : "date";
       const configure = (control, value, name) => {
@@ -336,7 +336,7 @@ class ContourDatePicker extends ContourBase {
       configure(input, range ? this.getAttribute("range-start") : this.getAttribute("value"), range ? "Start date" : (label || "Date"));
       let end = this.querySelector(".c-date-picker__end");
       if (range) {
-        end = end || document.createElement("input");
+        end = this.keepNode(end || document.createElement("input"));
         end.className = "c-input c-date-picker__input c-date-picker__end";
         configure(end, this.getAttribute("range-end"), "End date");
         if (end.parentNode !== this) this.appendChild(end);
@@ -377,7 +377,7 @@ class ContourDatePicker extends ContourBase {
       const endEl = this.querySelector(".c-date-picker__end");
       if (endEl) applyMsg(endEl);
       // Calendar affordance: toggle + month grid alongside native input.
-      const toggle = this.ensure(".c-date-picker__calendar-toggle", () => {
+      const toggle = this.keepNode(this.ensure(".c-date-picker__calendar-toggle", () => {
         const el = document.createElement("button");
         el.className = "c-btn c-btn--sm c-date-picker__calendar-toggle";
         el.type = "button";
@@ -392,9 +392,10 @@ class ContourDatePicker extends ContourBase {
         svg.appendChild(use);
         el.appendChild(svg);
         return el;
-      });
+      }));
       let cal = this.querySelector(".c-date-picker__calendar");
       if (!cal) { cal = document.createElement("div"); cal.className = "c-date-picker__calendar"; cal.setAttribute("hidden", ""); cal.setAttribute("role", "dialog"); cal.setAttribute("aria-label", labelText(this, "calendar", "Calendar")); this.appendChild(cal); }
+      this.keepNode(cal);
       // `required` observed; post-upgrade change re-renders. Re-sync validity so empty required picker reports invalid.
       if (this._internals) this._syncFormValue();
     }

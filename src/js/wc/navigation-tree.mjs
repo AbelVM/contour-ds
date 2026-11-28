@@ -840,7 +840,8 @@ class ContourFilterBar extends ContourBase {
         });
         // Highlight first visible result; reveal empty message only on no match.
         const firstVisible = all.findIndex((it) => !it.hidden);
-        cursor = firstVisible >= 0 ? firstVisible : -1;
+        // mark() numbers the visible set, not the full item list.
+        cursor = firstVisible >= 0 ? 0 : -1;
         mark();
         const emptyEl = this.querySelector(".c-command__empty");
         if (emptyEl) emptyEl.hidden = visible !== 0;
