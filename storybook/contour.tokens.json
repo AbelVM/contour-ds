@@ -783,11 +783,23 @@
         ]
       }
     },
+    "control-edge-hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.5,
+          0.018,
+          230
+        ]
+      },
+      "$description": "R31-101: hover must not weaken the control edge below 3:1; this pair is darker in light and lighter in dark than the resting edge."
+    },
     "primary": {
       "$value": "{brand.600}"
     },
     "primary-hover": {
-      "$value": "{brand.700}"
+      "$value": "{brand.800}"
     },
     "primary-active": {
       "$value": "{brand.800}"
@@ -1575,6 +1587,13 @@
           "declared": "oklch(20% 0.04 var(--brand-hue) / 0.3)"
         }
       }
+    },
+    "$description": "Ring geometry (one pitch for every circle in the system)"
+  },
+  "opacity": {
+    "disabled": {
+      "$type": "number",
+      "$value": 0.5
     },
     "$description": "Ring geometry (one pitch for every circle in the system)"
   },

@@ -95,7 +95,11 @@ class ContourDataExport extends ContourBase {
       if (this._wiredDataExport) return;
       this._wiredDataExport = true;
       const csvCell = (v) => {
-        const s = v == null ? "" : String(v);
+        let s = v == null ? "" : String(v);
+        // R31-49: neutralize spreadsheet formula injection (CSV injection). A
+        // cell beginning with = + - @ (or a leading tab/CR) is executed as a
+        // formula by Excel/Sheets; prefix a single quote so it stays text.
+        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
         return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
       };
       this.addEventListener("click", (e) => {
@@ -118,7 +122,11 @@ class ContourDataExport extends ContourBase {
             }
           } catch (err) { warnBadJson(this, "data", err); }
         }
-        const blob = new Blob([text], { type: fmt === "csv" ? "text/csv" : "application/json" });
+        // R31-49: prepend a UTF-8 BOM to CSV so Excel/Sheets read non-ASCII
+        // correctly; revoke the object URL asynchronously so the download has
+        // actually started before the blob is released (a sync revoke can cancel
+        // it in some engines).
+        const blob = new Blob([fmt === "csv" ? "\uFEFF" + text : text], { type: fmt === "csv" ? "text/csv" : "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
@@ -126,7 +134,7 @@ class ContourDataExport extends ContourBase {
         document.body.appendChild(a);
         a.click();
         a.remove();
-        URL.revokeObjectURL(url);
+        setTimeout(() => URL.revokeObjectURL(url), 0);
         this.dispatchEvent(new CustomEvent("contour:export", { bubbles: true, composed: true, detail: { format: fmt } }));
       });
     }

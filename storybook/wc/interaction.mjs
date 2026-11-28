@@ -151,6 +151,8 @@ class ContourShortcutPanelFull extends ContourBase {
       else if (!this.hasAttribute("hidden")) this.setAttribute("hidden", "");
     }
     show() {
+// R31-73: re-entry (a keydown plus a click) must not stack the modal lock.
+      if (this.hasAttribute("open")) return;
 // capture opener, focus first focusable element.
       this._opener = document.activeElement;
       this.setAttribute("open", "");
@@ -161,6 +163,7 @@ class ContourShortcutPanelFull extends ContourBase {
       if (first) first.focus();
     }
     hide() {
+      if (!this.hasAttribute("open")) return;
       this.removeAttribute("open");
       this.setAttribute("hidden", "");
       modalContain(this, false);
@@ -532,7 +535,7 @@ class ContourSplitView extends ContourBase {
         divider.setAttribute("aria-valuenow", this.getAttribute("value") || "50");
         divider.setAttribute("aria-valuemin", "10");
         divider.setAttribute("aria-valuemax", "90");
-        divider.setAttribute("aria-orientation", vertical ? "vertical" : "horizontal");
+        divider.setAttribute("aria-orientation", vertical ? "horizontal" : "vertical");
         divider.setAttribute("aria-label", labelText(this, "split-divider", "Split divider"));
         const p2 = document.createElement("div");
         p2.className = "c-split-view__pane c-split-view__pane--right";
@@ -551,7 +554,7 @@ class ContourSplitView extends ContourBase {
         divider.setAttribute("aria-valuenow", this.getAttribute("value") || "50");
         divider.setAttribute("aria-valuemin", "10");
         divider.setAttribute("aria-valuemax", "90");
-        divider.setAttribute("aria-orientation", vertical ? "vertical" : "horizontal");
+        divider.setAttribute("aria-orientation", vertical ? "horizontal" : "vertical");
         divider.setAttribute("aria-label", labelText(this, "split-divider", "Split divider"));
         this.appendChild(divider);
       }
@@ -563,7 +566,7 @@ class ContourSplitView extends ContourBase {
         divider.setAttribute("aria-valuenow", v);
         divider.setAttribute("aria-valuemin", "10");
         divider.setAttribute("aria-valuemax", "90");
-        divider.setAttribute("aria-orientation", vertical ? "vertical" : "horizontal");
+        divider.setAttribute("aria-orientation", vertical ? "horizontal" : "vertical");
       }
     }
     enhance() {

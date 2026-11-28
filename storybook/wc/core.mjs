@@ -136,6 +136,7 @@
     "contour:load": { payload: ["src", "count"], composed: true },
     "contour:map-control": { payload: ["control"], composed: true },
     "contour:map-attach": { payload: [], composed: true },
+    "contour:map-ready": { payload: [], composed: true },
     "contour:map-detach": { payload: [], composed: true },
     "contour:map-popup-reposition": { payload: ["anchor", "flippedX", "flippedY", "left", "top"], composed: true },
     "contour:map-viewport": { payload: ["west", "south", "east", "north", "zoom", "center"], composed: true },
@@ -405,6 +406,22 @@
     return Boolean(v);
   }
 
+  /** R31-148: the default shape for a status variant, so a state never rides
+   * on hue alone. `icon="none"` is the explicit opt-out at each call site. */
+  export function statusIcon(variant) {
+    switch (String(variant || "").toLowerCase()) {
+      case "success": return "i-check-circle";
+      case "warning": return "i-alert";
+      case "danger":
+      case "error": return "i-x";
+      case "info":
+      case "note":
+      case "tip":
+      case "accent": return "i-info";
+      default: return "";
+    }
+  }
+
   /**
    * R24-93: Emit an overlay visibility event. `contour:open`/`contour:close`
    * are the canonical pair; `contour:show`/`contour:hide` are deprecated
@@ -489,6 +506,8 @@
    */
   // Base class: the lifecycle belongs here, the markup belongs to the subclass. A render body is written to run more than...
   const _ContourBaseParent = (typeof HTMLElement !== "undefined") ? HTMLElement : Object;
+  // R31-39: constructors whose property accessors are already installed.
+  const INSTALLED_PROPS = new WeakSet();
   export class ContourBase extends _ContourBaseParent {
     static formAssociated = false;
     constructor() {
@@ -546,11 +565,15 @@
 
     // Install accessors once per class, so `el.value = 42` writes the attribute
     // and triggers the normal re-render path instead of being a silent no-op.
-    static _propsInstalled = false;
+    // R31-39: track installed constructors in a module-level WeakSet, not a
+    // static flag read through the prototype chain. A subclass that installs
+    // after its parent saw the inherited `true` and skipped its own property
+    // declarations, so a child-only property was missing on pages that
+    // instantiated the parent first.
     _installProperties() {
       const ctor = this.constructor;
-      if (ctor._propsInstalled) return;
-      ctor._propsInstalled = true;
+      if (INSTALLED_PROPS.has(ctor)) return;
+      INSTALLED_PROPS.add(ctor);
       const props = ctor.properties || {};
       const declared = new Set();
       // R24-90: JSON-typed property support. When a framework sets `el.items = [{label:"Alpha"}]`, the setter must write a JS...
@@ -570,7 +593,12 @@
         Object.defineProperty(ctor.prototype, name, {
           get() {
             const raw = this.getAttribute(attr);
-            if (type === Boolean) return raw !== null;
+            // R31-37: a boolean property must agree with what render() draws.
+            // The render path reads flags through flagOn()/flagOnValue(), which
+            // treat "false"/"0"/"off" as OFF; returning `raw !== null` here made
+            // `el.closable` true for `closable="false"` while the close button
+            // was absent. Presence with a false-y string is off.
+            if (type === Boolean) return flagOnValue(raw);
             if (raw === null) return spec && spec.default !== undefined ? spec.default : null;
             if (type === Number) { const n = Number(raw); return Number.isNaN(n) ? null : n; }
             if (type === JSON_TYPE) return deserialize(raw);
@@ -599,7 +627,9 @@
         Object.defineProperty(ctor.prototype, prop, {
           get() {
             const raw = this.getAttribute(attr);
-            if (isBool) return raw !== null;
+            // R31-37: same as the declared-property getter — a reflected boolean
+            // agrees with the rendered state, not with raw presence.
+            if (isBool) return flagOnValue(raw);
             return deserialize(raw);
           },
           set(v) {
@@ -634,6 +664,11 @@
          nodes: Array.from(this.childNodes),
          cls: this.getAttribute("class"),
        };
+       // R31-02: the base owns only the classes IT generates, never the whole
+       // `class` attribute. A framework's state class, `hidden`, a Tailwind
+       // utility or any app-owned modifier added after mount must survive a
+       // re-render; the old code restored a frozen snapshot and deleted them.
+       this._contourOwnedClasses = new Set();
        // R24-02: mark authored nodes so the refresh can find them inside generated wrappers. A component that moves authored c...
        for (const n of this._contourAuthored.nodes) {
          if (n.nodeType === 1) n.setAttribute("data-contour-authored", "");
@@ -643,10 +678,13 @@
           this._ensureCache = new Map();
           this._ensureCacheGen = this._contourRenderGen;
           this._countRender();
+          const _preRenderClasses = new Set(Array.from(this.classList));
           try { this.render(); }
           catch (e) { console.error("Contour render error:", e); this.textContent = labelText(this, "render-error", "Component failed to render."); }
          this._contourGenerated = Array.from(this.childNodes).filter((n) => !before.includes(n));
-         this._applyParts(this);
+         // R31-02: the classes render() just added are the ones this component
+         // owns; remember them so the next render removes only those.
+         this._contourOwnedClasses = new Set(Array.from(this.classList).filter((c) => !_preRenderClasses.has(c)));
          this._applyDensity();
          this._runEnhance();
          this._detachInnerFormControls();
@@ -748,8 +786,11 @@
         while (this.firstChild && !isPersistent(this.firstChild)) this.removeChild(this.firstChild);
         for (const node of this._contourAuthored.nodes) this.insertBefore(node, this.firstChild && isPersistent(this.firstChild) ? this.firstChild : null);
         for (const node of kept) this.appendChild(node); // re-assert order after authored inserts
-         if (this._contourAuthored.cls === null) this.removeAttribute("class");
-         else this.setAttribute("class", this._contourAuthored.cls);
+         // R31-02: remove only the classes the previous render generated, then
+         // let render() re-add them. Authored and app-added classes are left
+         // untouched, so a consumer's own classList edits survive every render.
+         for (const c of this._contourOwnedClasses) this.classList.remove(c);
+         const _preRenderClasses = new Set(Array.from(this.classList));
          const before = Array.from(this.childNodes);
          this._contourRenderGen = (this._contourRenderGen || 0) + 1;
          this._ensureCache = new Map();
@@ -758,7 +799,9 @@
          try { this.render(); }
          catch (e) { console.error("Contour render error:", e); this.textContent = labelText(this, "render-error", "Component failed to render."); }
         this._contourGenerated = Array.from(this.childNodes).filter((n) => !before.includes(n));
-        this._applyParts(this);
+        // R31-02: remember the classes this render added, so the next pass
+        // removes only those and never a consumer's own class.
+        this._contourOwnedClasses = new Set(Array.from(this.classList).filter((c) => !_preRenderClasses.has(c)));
         this._applyDensity();
         // Restore preserved form control values. A re-render that adds or removes a control must not wipe the rest: keyed contr...
         const newControls = Array.from(this.querySelectorAll("input, textarea, select"));
@@ -915,7 +958,7 @@
     adoptedCallback() {
       // Re-apply parts and the density mirror when the node is moved to a new
       // document.
-      if (this._contourAuthored) { this._applyParts(this); this._applyDensity(); }
+      if (this._contourAuthored) { this._applyDensity(); }
     }
 
     // Default no-op: subclasses with behaviour override this.
@@ -951,11 +994,29 @@
     }
 
     // The single validity writer . Every form class used to repeat the required-check + setValidity pair; the copies in for...
+    // R31-61: mirror the inner control's NATIVE validity onto the host, not only
+    // `required`. A `contour-input type="email" value="not-an-email"` must make
+    // the host and its form invalid (typeMismatch), and number/pattern/min/max
+    // must do the same. `valueMissing` is the authored-required fallback for
+    // groups that have no single inner control to read.
     _syncValidity(valueMissing) {
       if (!this._internals) return;
-      if (valueMissing) this._internals.setValidity({ valueMissing: true }, "This field is required.");
-      else this._internals.setValidity({});
-      this._setCustomState("data-invalid", !!valueMissing);
+      const flags = valueMissing ? { valueMissing: true } : {};
+      let msg = valueMissing ? "This field is required." : "";
+      const ctl = this.querySelector("input, textarea, select");
+      const v = ctl && ctl.validity;
+      if (v) {
+        if (v.valueMissing) { flags.valueMissing = true; msg = msg || "This field is required."; }
+        if (v.typeMismatch) { flags.typeMismatch = true; msg = msg || "Please enter a valid value."; }
+        if (v.patternMismatch) { flags.patternMismatch = true; msg = msg || "Please match the requested format."; }
+        if (v.rangeUnderflow) { flags.rangeUnderflow = true; msg = msg || "Value is too low."; }
+        if (v.rangeOverflow) { flags.rangeOverflow = true; msg = msg || "Value is too high."; }
+        if (v.tooLong) { flags.tooLong = true; msg = msg || "Value is too long."; }
+        if (v.tooShort) { flags.tooShort = true; msg = msg || "Value is too short."; }
+        if (v.badInput) { flags.badInput = true; msg = msg || "Invalid input."; }
+      }
+      this._internals.setValidity(flags, msg);
+      this._setCustomState("data-invalid", Object.keys(flags).length > 0);
     }
 
     // Custom-state mirror . `ElementInternals.states` exposes a host's own boolean to CSS as `:state(name)` — a consumer wr...
@@ -1128,19 +1189,12 @@
       });
     }
 
-    // Expose ::part() hooks on generated nodes whose class follows `c-<block>__<element>`, so consumers theme internals without shadow DOM.
-    _applyParts(root) {
-      const scope = root || this;
-      const nodes = scope.querySelectorAll ? Array.from(scope.querySelectorAll("[class]")) : [];
-      for (const node of nodes) {
-        if (node.hasAttribute("part")) continue;
-        if (typeof node.className !== "string") continue;
-        for (const c of node.className.split(/\s+/)) {
-          const m = c.match(/^c-[a-z0-9-]+__([a-z0-9-]+)$/);
-          if (m) { node.setAttribute("part", m[1]); break; }
-        }
-      }
-    }
+    // R31-15: the light layer no longer writes `part=` on generated nodes.
+    // `::part()` matches only shadow parts, so the attribute was inert on every
+    // light component while `_applyParts` scanned every `[class]` on every
+    // render (~12% of steady-state re-render on a 500-row table). The light
+    // theming seam is `contour-<block> .c-<block>__<element>`; the shadow layer
+    // keeps its real `::part()` hooks (shadow.mjs).
 
     // Density modifier: mirror `density` attribute to `data-density` on the host (the sheet hooks on it); not in OBSERVED so the write can't re-enter render.
     _applyDensity() {
@@ -1197,11 +1251,8 @@
       }
       if (!node) {
         node = factory();
-        // Expose a ::part() hook for every generated element, so a consumer can theme internals without shadow DOM. The part na...
-        if (node && node.setAttribute && !node.hasAttribute("part")) {
-          const m = String(selector).match(/\.c-[a-z0-9-]+__([a-z0-9-]+)/);
-          if (m) node.setAttribute("part", m[1]);
-        }
+        // R31-15: no `part=` write here — it is inert on light DOM (see the
+        // removed _applyParts). Shadow wrappers set their own real parts.
         root.appendChild(node);
         cache.set(key, node);
       }

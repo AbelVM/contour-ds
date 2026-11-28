@@ -4976,6 +4976,13 @@
               "description": "Attribute for c-check."
             },
             {
+              "name": "indeterminate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-check."
+            },
+            {
               "name": "label",
               "type": {
                 "text": "string"
@@ -5043,6 +5050,14 @@
                 "text": "string | null"
               },
               "attribute": "help"
+            },
+            {
+              "kind": "field",
+              "name": "indeterminate",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "indeterminate"
             },
             {
               "kind": "field",
@@ -6635,7 +6650,21 @@
               "description": "Attribute for c-comparison."
             },
             {
+              "name": "after-src",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-comparison."
+            },
+            {
               "name": "before",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-comparison."
+            },
+            {
+              "name": "before-src",
               "type": {
                 "text": "string"
               },
@@ -6667,11 +6696,27 @@
             },
             {
               "kind": "field",
+              "name": "afterSrc",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "after-src"
+            },
+            {
+              "kind": "field",
               "name": "before",
               "type": {
                 "text": "string | null"
               },
               "attribute": "before"
+            },
+            {
+              "kind": "field",
+              "name": "beforeSrc",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "before-src"
             },
             {
               "kind": "field",
@@ -8835,6 +8880,13 @@
               "description": "Attribute for c-dialog."
             },
             {
+              "name": "open",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-dialog."
+            },
+            {
               "name": "size",
               "type": {
                 "text": "string"
@@ -8857,6 +8909,14 @@
                 "text": "string | null"
               },
               "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "open"
             },
             {
               "kind": "field",
@@ -10137,6 +10197,13 @@
               "description": "Attribute for c-drawer."
             },
             {
+              "name": "open",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-drawer."
+            },
+            {
               "name": "size",
               "type": {
                 "text": "string"
@@ -10159,6 +10226,14 @@
                 "text": "string | null"
               },
               "attribute": "body"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "open"
             },
             {
               "kind": "field",
@@ -14052,11 +14127,6 @@
               },
               "attribute": "value"
             }
-          ],
-          "cssParts": [
-            {
-              "name": "input"
-            }
           ]
         },
         {
@@ -16842,6 +16912,13 @@
           ],
           "events": [
             {
+              "name": "contour:layer-reorder",
+              "type": {
+                "text": "CustomEvent<{ layerIds }>"
+              },
+              "description": "Dispatched by contour-map-area."
+            },
+            {
               "name": "contour:map-attach",
               "type": {
                 "text": "CustomEvent<Record<string, unknown>>"
@@ -16857,6 +16934,13 @@
             },
             {
               "name": "contour:map-detach",
+              "type": {
+                "text": "CustomEvent<Record<string, unknown>>"
+              },
+              "description": "Dispatched by contour-map-area."
+            },
+            {
+              "name": "contour:map-ready",
               "type": {
                 "text": "CustomEvent<Record<string, unknown>>"
               },
@@ -20526,11 +20610,25 @@
               "description": "Attribute for c-radio-list."
             },
             {
+              "name": "options",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-radio-list."
+            },
+            {
               "name": "refresh",
               "type": {
                 "text": "string"
               },
               "description": "Attribute for c-radio-list."
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-radio-list."
             },
             {
               "name": "retry",
@@ -20555,6 +20653,13 @@
             },
             {
               "name": "timeout",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-radio-list."
+            },
+            {
+              "name": "value",
               "type": {
                 "text": "string"
               },
@@ -20636,11 +20741,27 @@
             },
             {
               "kind": "field",
+              "name": "options",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "options"
+            },
+            {
+              "kind": "field",
               "name": "refresh",
               "type": {
                 "text": "string | null"
               },
               "attribute": "refresh"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "required"
             },
             {
               "kind": "field",
@@ -20673,6 +20794,14 @@
                 "text": "string | null"
               },
               "attribute": "timeout"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "value"
             }
           ],
           "slots": [
@@ -22129,17 +22258,6 @@
           "tagName": "contour-scheme-toggle",
           "customElement": true,
           "description": "Contour component c-scheme-toggle (complete-widget).",
-          "slots": [
-            {
-              "name": "",
-              "description": "Default slot"
-            }
-          ],
-          "cssParts": [
-            {
-              "name": "scheme-toggle"
-            }
-          ],
           "events": [
             {
               "name": "contour:theme-change",
@@ -22691,17 +22809,6 @@
               },
               "attribute": "value"
             }
-          ],
-          "slots": [
-            {
-              "name": "",
-              "description": "Default slot"
-            }
-          ],
-          "cssParts": [
-            {
-              "name": "select"
-            }
           ]
         },
         {
@@ -23246,13 +23353,6 @@
         {
           "kind": "class",
           "name": "ContourElement",
-          "tagName": "contour-shadow-input",
-          "customElement": true,
-          "description": "Contour custom element contour-shadow-input."
-        },
-        {
-          "kind": "class",
-          "name": "ContourElement",
           "tagName": "contour-shadow-input-group",
           "customElement": true,
           "description": "Contour custom element contour-shadow-input-group."
@@ -23596,13 +23696,6 @@
         {
           "kind": "class",
           "name": "ContourElement",
-          "tagName": "contour-shadow-scheme-toggle",
-          "customElement": true,
-          "description": "Contour custom element contour-shadow-scheme-toggle."
-        },
-        {
-          "kind": "class",
-          "name": "ContourElement",
           "tagName": "contour-shadow-scrim",
           "customElement": true,
           "description": "Contour custom element contour-shadow-scrim."
@@ -23634,13 +23727,6 @@
           "tagName": "contour-shadow-segmented",
           "customElement": true,
           "description": "Contour custom element contour-shadow-segmented."
-        },
-        {
-          "kind": "class",
-          "name": "ContourElement",
-          "tagName": "contour-shadow-select",
-          "customElement": true,
-          "description": "Contour custom element contour-shadow-select."
         },
         {
           "kind": "class",
@@ -23764,13 +23850,6 @@
         {
           "kind": "class",
           "name": "ContourElement",
-          "tagName": "contour-shadow-table",
-          "customElement": true,
-          "description": "Contour custom element contour-shadow-table."
-        },
-        {
-          "kind": "class",
-          "name": "ContourElement",
           "tagName": "contour-shadow-table-wrap",
           "customElement": true,
           "description": "Contour custom element contour-shadow-table-wrap."
@@ -23795,13 +23874,6 @@
           "tagName": "contour-shadow-testimonial",
           "customElement": true,
           "description": "Contour custom element contour-shadow-testimonial."
-        },
-        {
-          "kind": "class",
-          "name": "ContourElement",
-          "tagName": "contour-shadow-textarea",
-          "customElement": true,
-          "description": "Contour custom element contour-shadow-textarea."
         },
         {
           "kind": "class",
@@ -23916,6 +23988,13 @@
               "description": "Attribute for c-sheet."
             },
             {
+              "name": "open",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-sheet."
+            },
+            {
               "name": "size",
               "type": {
                 "text": "string"
@@ -23938,6 +24017,14 @@
                 "text": "string | null"
               },
               "attribute": "body"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "open"
             },
             {
               "kind": "field",
@@ -27927,23 +28014,6 @@
               "attribute": "virtual"
             }
           ],
-          "slots": [
-            {
-              "name": "head"
-            },
-            {
-              "name": "",
-              "description": "Default slot"
-            }
-          ],
-          "cssParts": [
-            {
-              "name": "wrap"
-            },
-            {
-              "name": "table"
-            }
-          ],
           "events": [
             {
               "name": "contour:activate",
@@ -28764,11 +28834,6 @@
                 "text": "string | null"
               },
               "attribute": "value"
-            }
-          ],
-          "cssParts": [
-            {
-              "name": "textarea"
             }
           ]
         },
@@ -33605,14 +33670,6 @@
         },
         {
           "kind": "custom-element-definition",
-          "name": "contour-shadow-input",
-          "declaration": {
-            "name": "ContourElement",
-            "module": "dist/contour-wc.esm.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
           "name": "contour-shadow-input-group",
           "declaration": {
             "name": "ContourElement",
@@ -34005,14 +34062,6 @@
         },
         {
           "kind": "custom-element-definition",
-          "name": "contour-shadow-scheme-toggle",
-          "declaration": {
-            "name": "ContourElement",
-            "module": "dist/contour-wc.esm.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
           "name": "contour-shadow-scrim",
           "declaration": {
             "name": "ContourElement",
@@ -34046,14 +34095,6 @@
         {
           "kind": "custom-element-definition",
           "name": "contour-shadow-segmented",
-          "declaration": {
-            "name": "ContourElement",
-            "module": "dist/contour-wc.esm.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "contour-shadow-select",
           "declaration": {
             "name": "ContourElement",
             "module": "dist/contour-wc.esm.js"
@@ -34197,14 +34238,6 @@
         },
         {
           "kind": "custom-element-definition",
-          "name": "contour-shadow-table",
-          "declaration": {
-            "name": "ContourElement",
-            "module": "dist/contour-wc.esm.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
           "name": "contour-shadow-table-wrap",
           "declaration": {
             "name": "ContourElement",
@@ -34230,14 +34263,6 @@
         {
           "kind": "custom-element-definition",
           "name": "contour-shadow-testimonial",
-          "declaration": {
-            "name": "ContourElement",
-            "module": "dist/contour-wc.esm.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "contour-shadow-textarea",
           "declaration": {
             "name": "ContourElement",
             "module": "dist/contour-wc.esm.js"
@@ -35242,6 +35267,10 @@
     },
     {
       "name": "contour:map-attach",
+      "keys": []
+    },
+    {
+      "name": "contour:map-ready",
       "keys": []
     },
     {

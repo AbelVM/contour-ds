@@ -233,6 +233,8 @@ class ContourTable extends ContourBase {
                   const sortable = (typeof c === "object" && c !== null && c.sort);
                   const isSelect = (typeof c === "object" && c !== null && c.select);
                   const isFilter = (typeof c === "object" && c !== null && c.filter);
+                  const numeric = (typeof c === "object" && c !== null && (c.type === "number" || c.type === "numeric"));
+                  if (numeric) th.classList.add("c-table__number");
 if (isFilter) {
                       th.className = th.className.trim();
                       const inp = document.createElement("input");
@@ -345,7 +347,9 @@ if (isFilter) {
               tr.setAttribute("tabindex", "-1");
               cols.forEach((c, ci) => {
                 const isSelect = (typeof c === "object" && c !== null && c.select);
+                const numeric = (typeof c === "object" && c !== null && (c.type === "number" || c.type === "numeric"));
                 const td = document.createElement("td");
+                if (numeric) td.classList.add("c-table__number");
 if (isSelect) {
                     const cb = document.createElement("input");
                     cb.type = "checkbox";
@@ -452,6 +456,15 @@ if (isSelect) {
           : !!(this._selectedRows && this._selectedRows.has(idx));
         if (cb.checked !== checked) cb.checked = checked;
       });
+      // R31-32: the select-all box is tri-state when only part of the rendered
+      // window is selected; without this it read as "nothing selected".
+      const all = this.querySelector(".c-table__select-all");
+      if (all) {
+        const boxes = Array.from(this.querySelectorAll(".c-table__row-select"));
+        const n = boxes.filter((cb) => cb.checked).length;
+        all.checked = boxes.length > 0 && n === boxes.length;
+        all.indeterminate = n > 0 && n < boxes.length;
+      }
     }
     enhance() {
       this._applySelectionToDom();
@@ -559,6 +572,7 @@ if (isSelect) {
           } else {
             if (cb.checked) this._selectedRows.add(idx); else this._selectedRows.delete(idx);
           }
+          this._applySelectionToDom();
           const rows = Array.from(this._selectedRows);
           const keys = this._selectionKeys();
           this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { rows, key, index: idx } }));
@@ -580,6 +594,7 @@ if (isSelect) {
           } else {
             this._selectedRows = new Set(all.checked ? cbs.map((c) => Number(c.dataset.rowIndex)) : []);
           }
+          all.indeterminate = false;
           const rows = Array.from(this._selectedRows);
           const keys = this._selectionKeys();
           this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { rows } }));

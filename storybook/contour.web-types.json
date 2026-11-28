@@ -707,7 +707,7 @@
         },
         {
           "name": "contour-banner",
-          "description": "Contour component `c-banner` (complete-widget). Variants: c-banner--danger, c-banner--error, c-banner--info, c-banner--success, c-banner--warning. Elements: c-banner__message.",
+          "description": "Contour component `c-banner` (complete-widget). Variants: c-banner--danger, c-banner--error, c-banner--info, c-banner--success, c-banner--warning. Elements: c-banner__icon, c-banner__message.",
           "attributes": [
             {
               "name": "message",
@@ -1343,7 +1343,7 @@
         },
         {
           "name": "contour-chart",
-          "description": "Contour component `c-chart` (complete-widget). Variants: c-chart--donut, c-chart--histogram. Elements: c-chart__axis, c-chart__axis--centered, c-chart__band, c-chart__band--div-mid, c-chart__band--div-neg, c-chart__band--div-pos, c-chart__band--seq-1, c-chart__band--seq-2, c-chart__band--seq-3, c-chart__band--seq-4, c-chart__band--seq-5, c-chart__band--seq-6, c-chart__band--seq-7, c-chart__bar, c-chart__control, c-chart__data-table, c-chart__empty, c-chart__error, c-chart__legend, c-chart__legend-item, c-chart__legend-swatch, c-chart__line, c-chart__loading, c-chart__missing, c-chart__note, c-chart__plot, c-chart__point, c-chart__tick, c-chart__tooltip, c-chart__zero. Parts: chart, plot. Slots: (default).",
+          "description": "Contour component `c-chart` (complete-widget). Variants: c-chart--donut, c-chart--histogram, c-chart--value-axis. Elements: c-chart__axis, c-chart__axis--centered, c-chart__axis--y, c-chart__axis-x, c-chart__band, c-chart__band--div-mid, c-chart__band--div-neg, c-chart__band--div-pos, c-chart__band--seq-1, c-chart__band--seq-2, c-chart__band--seq-3, c-chart__band--seq-4, c-chart__band--seq-5, c-chart__band--seq-6, c-chart__band--seq-7, c-chart__bar, c-chart__control, c-chart__data-table, c-chart__empty, c-chart__error, c-chart__legend, c-chart__legend-item, c-chart__legend-swatch, c-chart__line, c-chart__loading, c-chart__missing, c-chart__note, c-chart__plot, c-chart__point, c-chart__tick, c-chart__tooltip, c-chart__zero. Parts: chart, plot. Slots: (default).",
           "attributes": [
             {
               "name": "axis",
@@ -1542,6 +1542,10 @@
             {
               "name": "help",
               "description": "Attribute for c-check."
+            },
+            {
+              "name": "indeterminate",
+              "description": "Boolean attribute for c-check."
             },
             {
               "name": "label",
@@ -2043,14 +2047,22 @@
         },
         {
           "name": "contour-comparison",
-          "description": "Contour component `c-comparison` (complete-widget). Elements: c-comparison__divider, c-comparison__label, c-comparison__label--after, c-comparison__label--before, c-comparison__pane, c-comparison__pane--before. Parts: comparison. Slots: (default).",
+          "description": "Contour component `c-comparison` (complete-widget). Elements: c-comparison__divider, c-comparison__label, c-comparison__label--after, c-comparison__label--before, c-comparison__media, c-comparison__pane, c-comparison__pane--before. Parts: comparison. Slots: (default).",
           "attributes": [
             {
               "name": "after",
               "description": "Attribute for c-comparison."
             },
             {
+              "name": "after-src",
+              "description": "Attribute for c-comparison."
+            },
+            {
               "name": "before",
+              "description": "Attribute for c-comparison."
+            },
+            {
+              "name": "before-src",
               "description": "Attribute for c-comparison."
             },
             {
@@ -2777,6 +2789,10 @@
               "description": "Attribute for c-dialog."
             },
             {
+              "name": "open",
+              "description": "Attribute for c-dialog."
+            },
+            {
               "name": "size",
               "description": "Attribute for c-dialog."
             },
@@ -3180,6 +3196,10 @@
           "attributes": [
             {
               "name": "body",
+              "description": "Attribute for c-drawer."
+            },
+            {
+              "name": "open",
               "description": "Attribute for c-drawer."
             },
             {
@@ -4362,7 +4382,7 @@
         },
         {
           "name": "contour-input",
-          "description": "Contour component `c-input` (complete-widget). Elements: c-input__message, c-input__message--error. Parts: input.",
+          "description": "Contour component `c-input` (complete-widget). Elements: c-input__message, c-input__message--error.",
           "attributes": [
             {
               "name": "disabled",
@@ -6429,8 +6449,16 @@
               "description": "Attribute for c-radio-list."
             },
             {
+              "name": "options",
+              "description": "Attribute for c-radio-list."
+            },
+            {
               "name": "refresh",
               "description": "Attribute for c-radio-list."
+            },
+            {
+              "name": "required",
+              "description": "Boolean attribute for c-radio-list."
             },
             {
               "name": "retry",
@@ -6446,6 +6474,10 @@
             },
             {
               "name": "timeout",
+              "description": "Attribute for c-radio-list."
+            },
+            {
+              "name": "value",
               "description": "Attribute for c-radio-list."
             }
           ],
@@ -6935,7 +6967,7 @@
         },
         {
           "name": "contour-scheme-toggle",
-          "description": "Contour component `c-scheme-toggle` (complete-widget). Elements: c-scheme-toggle__glyph, c-scheme-toggle__icons, c-scheme-toggle__moon, c-scheme-toggle__sun. Parts: scheme-toggle. Slots: (default).",
+          "description": "Contour component `c-scheme-toggle` (complete-widget). Elements: c-scheme-toggle__glyph, c-scheme-toggle__icons, c-scheme-toggle__moon, c-scheme-toggle__sun.",
           "attributes": [],
           "js": {
             "properties": [],
@@ -7088,7 +7120,7 @@
         },
         {
           "name": "contour-select",
-          "description": "Contour component `c-select` (complete-widget). Elements: c-select__label, c-select__message, c-select__message--error. Parts: select. Slots: (default).",
+          "description": "Contour component `c-select` (complete-widget). Elements: c-select__label, c-select__message, c-select__message--error.",
           "attributes": [
             {
               "name": "autocomplete",
@@ -8068,18 +8100,6 @@
           }
         },
         {
-          "name": "contour-shadow-input",
-          "description": "Contour custom element `contour-shadow-input`.",
-          "attributes": [],
-          "js": {
-            "properties": [],
-            "events": []
-          },
-          "source": {
-            "module": "contour-ds"
-          }
-        },
-        {
           "name": "contour-shadow-input-group",
           "description": "Contour custom element `contour-shadow-input-group`.",
           "attributes": [],
@@ -8668,18 +8688,6 @@
           }
         },
         {
-          "name": "contour-shadow-scheme-toggle",
-          "description": "Contour custom element `contour-shadow-scheme-toggle`.",
-          "attributes": [],
-          "js": {
-            "properties": [],
-            "events": []
-          },
-          "source": {
-            "module": "contour-ds"
-          }
-        },
-        {
           "name": "contour-shadow-scrim",
           "description": "Contour custom element `contour-shadow-scrim`.",
           "attributes": [],
@@ -8730,18 +8738,6 @@
         {
           "name": "contour-shadow-segmented",
           "description": "Contour custom element `contour-shadow-segmented`.",
-          "attributes": [],
-          "js": {
-            "properties": [],
-            "events": []
-          },
-          "source": {
-            "module": "contour-ds"
-          }
-        },
-        {
-          "name": "contour-shadow-select",
-          "description": "Contour custom element `contour-shadow-select`.",
           "attributes": [],
           "js": {
             "properties": [],
@@ -8956,18 +8952,6 @@
           }
         },
         {
-          "name": "contour-shadow-table",
-          "description": "Contour custom element `contour-shadow-table`.",
-          "attributes": [],
-          "js": {
-            "properties": [],
-            "events": []
-          },
-          "source": {
-            "module": "contour-ds"
-          }
-        },
-        {
           "name": "contour-shadow-table-wrap",
           "description": "Contour custom element `contour-shadow-table-wrap`.",
           "attributes": [],
@@ -9006,18 +8990,6 @@
         {
           "name": "contour-shadow-testimonial",
           "description": "Contour custom element `contour-shadow-testimonial`.",
-          "attributes": [],
-          "js": {
-            "properties": [],
-            "events": []
-          },
-          "source": {
-            "module": "contour-ds"
-          }
-        },
-        {
-          "name": "contour-shadow-textarea",
-          "description": "Contour custom element `contour-shadow-textarea`.",
           "attributes": [],
           "js": {
             "properties": [],
@@ -9201,6 +9173,10 @@
           "attributes": [
             {
               "name": "body",
+              "description": "Attribute for c-sheet."
+            },
+            {
+              "name": "open",
               "description": "Attribute for c-sheet."
             },
             {
@@ -9828,7 +9804,7 @@
         },
         {
           "name": "contour-stacked-bar",
-          "description": "Contour component `c-stacked-bar` (complete-widget). Elements: c-stacked-bar__segment. Parts: bar. Slots: (default).",
+          "description": "Contour component `c-stacked-bar` (complete-widget). Variants: c-stacked-bar--diverging. Elements: c-stacked-bar__segment, c-stacked-bar__segment--zero, c-stacked-bar__track, c-stacked-bar__track--neg. Parts: bar. Slots: (default).",
           "attributes": [
             {
               "name": "cache-key",
@@ -10387,7 +10363,7 @@
         },
         {
           "name": "contour-table",
-          "description": "Contour component `c-table` (complete-widget). Variants: c-table--compact, c-table--dense, c-table--virtual. Elements: c-table__actions, c-table__filter-input, c-table__pagination, c-table__pinned, c-table__row-select, c-table__select, c-table__select-all, c-table__sort. Parts: wrap, table. Slots: head, (default).",
+          "description": "Contour component `c-table` (complete-widget). Variants: c-table--compact, c-table--dense, c-table--virtual. Elements: c-table__actions, c-table__filter-input, c-table__number, c-table__pagination, c-table__pinned, c-table__row-select, c-table__select, c-table__select-all, c-table__sort.",
           "attributes": [
             {
               "name": "cache-key",
@@ -10680,7 +10656,7 @@
         },
         {
           "name": "contour-textarea",
-          "description": "Contour component `c-textarea` (complete-widget). Elements: c-textarea__message, c-textarea__message--error. Parts: textarea.",
+          "description": "Contour component `c-textarea` (complete-widget). Elements: c-textarea__message, c-textarea__message--error.",
           "attributes": [
             {
               "name": "disabled",
@@ -11108,7 +11084,7 @@
         },
         {
           "name": "contour-toast",
-          "description": "Contour component `c-toast` (complete-widget). Elements: c-toast__action, c-toast__text. Parts: toast. Slots: (default).",
+          "description": "Contour component `c-toast` (complete-widget). Variants: c-toast--danger, c-toast--error, c-toast--info, c-toast--success, c-toast--warning. Elements: c-toast__action, c-toast__close, c-toast__icon, c-toast__text. Parts: toast. Slots: (default).",
           "attributes": [
             {
               "name": "action",

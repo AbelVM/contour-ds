@@ -1,3 +1,4 @@
+export var CONTOUR_VERSION = "1.8.1";
 /* CONTOUR Web Components — two light-DOM layers over ds.css blocks; publishes the frozen `window.ContourElements` registry. */
 "use strict";
 
@@ -136,6 +137,7 @@
     "contour:load": { payload: ["src", "count"], composed: true },
     "contour:map-control": { payload: ["control"], composed: true },
     "contour:map-attach": { payload: [], composed: true },
+    "contour:map-ready": { payload: [], composed: true },
     "contour:map-detach": { payload: [], composed: true },
     "contour:map-popup-reposition": { payload: ["anchor", "flippedX", "flippedY", "left", "top"], composed: true },
     "contour:map-viewport": { payload: ["west", "south", "east", "north", "zoom", "center"], composed: true },
@@ -405,6 +407,22 @@
     return Boolean(v);
   }
 
+  /** R31-148: the default shape for a status variant, so a state never rides
+   * on hue alone. `icon="none"` is the explicit opt-out at each call site. */
+  export function statusIcon(variant) {
+    switch (String(variant || "").toLowerCase()) {
+      case "success": return "i-check-circle";
+      case "warning": return "i-alert";
+      case "danger":
+      case "error": return "i-x";
+      case "info":
+      case "note":
+      case "tip":
+      case "accent": return "i-info";
+      default: return "";
+    }
+  }
+
   /**
    * R24-93: Emit an overlay visibility event. `contour:open`/`contour:close`
    * are the canonical pair; `contour:show`/`contour:hide` are deprecated
@@ -489,6 +507,8 @@
    */
   // Base class: the lifecycle belongs here, the markup belongs to the subclass. A render body is written to run more than...
   const _ContourBaseParent = (typeof HTMLElement !== "undefined") ? HTMLElement : Object;
+  // R31-39: constructors whose property accessors are already installed.
+  const INSTALLED_PROPS = new WeakSet();
   export class ContourBase extends _ContourBaseParent {
     static formAssociated = false;
     constructor() {
@@ -546,11 +566,15 @@
 
     // Install accessors once per class, so `el.value = 42` writes the attribute
     // and triggers the normal re-render path instead of being a silent no-op.
-    static _propsInstalled = false;
+    // R31-39: track installed constructors in a module-level WeakSet, not a
+    // static flag read through the prototype chain. A subclass that installs
+    // after its parent saw the inherited `true` and skipped its own property
+    // declarations, so a child-only property was missing on pages that
+    // instantiated the parent first.
     _installProperties() {
       const ctor = this.constructor;
-      if (ctor._propsInstalled) return;
-      ctor._propsInstalled = true;
+      if (INSTALLED_PROPS.has(ctor)) return;
+      INSTALLED_PROPS.add(ctor);
       const props = ctor.properties || {};
       const declared = new Set();
       // R24-90: JSON-typed property support. When a framework sets `el.items = [{label:"Alpha"}]`, the setter must write a JS...
@@ -570,7 +594,12 @@
         Object.defineProperty(ctor.prototype, name, {
           get() {
             const raw = this.getAttribute(attr);
-            if (type === Boolean) return raw !== null;
+            // R31-37: a boolean property must agree with what render() draws.
+            // The render path reads flags through flagOn()/flagOnValue(), which
+            // treat "false"/"0"/"off" as OFF; returning `raw !== null` here made
+            // `el.closable` true for `closable="false"` while the close button
+            // was absent. Presence with a false-y string is off.
+            if (type === Boolean) return flagOnValue(raw);
             if (raw === null) return spec && spec.default !== undefined ? spec.default : null;
             if (type === Number) { const n = Number(raw); return Number.isNaN(n) ? null : n; }
             if (type === JSON_TYPE) return deserialize(raw);
@@ -599,7 +628,9 @@
         Object.defineProperty(ctor.prototype, prop, {
           get() {
             const raw = this.getAttribute(attr);
-            if (isBool) return raw !== null;
+            // R31-37: same as the declared-property getter — a reflected boolean
+            // agrees with the rendered state, not with raw presence.
+            if (isBool) return flagOnValue(raw);
             return deserialize(raw);
           },
           set(v) {
@@ -634,6 +665,11 @@
          nodes: Array.from(this.childNodes),
          cls: this.getAttribute("class"),
        };
+       // R31-02: the base owns only the classes IT generates, never the whole
+       // `class` attribute. A framework's state class, `hidden`, a Tailwind
+       // utility or any app-owned modifier added after mount must survive a
+       // re-render; the old code restored a frozen snapshot and deleted them.
+       this._contourOwnedClasses = new Set();
        // R24-02: mark authored nodes so the refresh can find them inside generated wrappers. A component that moves authored c...
        for (const n of this._contourAuthored.nodes) {
          if (n.nodeType === 1) n.setAttribute("data-contour-authored", "");
@@ -643,10 +679,13 @@
           this._ensureCache = new Map();
           this._ensureCacheGen = this._contourRenderGen;
           this._countRender();
+          const _preRenderClasses = new Set(Array.from(this.classList));
           try { this.render(); }
           catch (e) { console.error("Contour render error:", e); this.textContent = labelText(this, "render-error", "Component failed to render."); }
          this._contourGenerated = Array.from(this.childNodes).filter((n) => !before.includes(n));
-         this._applyParts(this);
+         // R31-02: the classes render() just added are the ones this component
+         // owns; remember them so the next render removes only those.
+         this._contourOwnedClasses = new Set(Array.from(this.classList).filter((c) => !_preRenderClasses.has(c)));
          this._applyDensity();
          this._runEnhance();
          this._detachInnerFormControls();
@@ -748,8 +787,11 @@
         while (this.firstChild && !isPersistent(this.firstChild)) this.removeChild(this.firstChild);
         for (const node of this._contourAuthored.nodes) this.insertBefore(node, this.firstChild && isPersistent(this.firstChild) ? this.firstChild : null);
         for (const node of kept) this.appendChild(node); // re-assert order after authored inserts
-         if (this._contourAuthored.cls === null) this.removeAttribute("class");
-         else this.setAttribute("class", this._contourAuthored.cls);
+         // R31-02: remove only the classes the previous render generated, then
+         // let render() re-add them. Authored and app-added classes are left
+         // untouched, so a consumer's own classList edits survive every render.
+         for (const c of this._contourOwnedClasses) this.classList.remove(c);
+         const _preRenderClasses = new Set(Array.from(this.classList));
          const before = Array.from(this.childNodes);
          this._contourRenderGen = (this._contourRenderGen || 0) + 1;
          this._ensureCache = new Map();
@@ -758,7 +800,9 @@
          try { this.render(); }
          catch (e) { console.error("Contour render error:", e); this.textContent = labelText(this, "render-error", "Component failed to render."); }
         this._contourGenerated = Array.from(this.childNodes).filter((n) => !before.includes(n));
-        this._applyParts(this);
+        // R31-02: remember the classes this render added, so the next pass
+        // removes only those and never a consumer's own class.
+        this._contourOwnedClasses = new Set(Array.from(this.classList).filter((c) => !_preRenderClasses.has(c)));
         this._applyDensity();
         // Restore preserved form control values. A re-render that adds or removes a control must not wipe the rest: keyed contr...
         const newControls = Array.from(this.querySelectorAll("input, textarea, select"));
@@ -915,7 +959,7 @@
     adoptedCallback() {
       // Re-apply parts and the density mirror when the node is moved to a new
       // document.
-      if (this._contourAuthored) { this._applyParts(this); this._applyDensity(); }
+      if (this._contourAuthored) { this._applyDensity(); }
     }
 
     // Default no-op: subclasses with behaviour override this.
@@ -951,11 +995,29 @@
     }
 
     // The single validity writer . Every form class used to repeat the required-check + setValidity pair; the copies in for...
+    // R31-61: mirror the inner control's NATIVE validity onto the host, not only
+    // `required`. A `contour-input type="email" value="not-an-email"` must make
+    // the host and its form invalid (typeMismatch), and number/pattern/min/max
+    // must do the same. `valueMissing` is the authored-required fallback for
+    // groups that have no single inner control to read.
     _syncValidity(valueMissing) {
       if (!this._internals) return;
-      if (valueMissing) this._internals.setValidity({ valueMissing: true }, "This field is required.");
-      else this._internals.setValidity({});
-      this._setCustomState("data-invalid", !!valueMissing);
+      const flags = valueMissing ? { valueMissing: true } : {};
+      let msg = valueMissing ? "This field is required." : "";
+      const ctl = this.querySelector("input, textarea, select");
+      const v = ctl && ctl.validity;
+      if (v) {
+        if (v.valueMissing) { flags.valueMissing = true; msg = msg || "This field is required."; }
+        if (v.typeMismatch) { flags.typeMismatch = true; msg = msg || "Please enter a valid value."; }
+        if (v.patternMismatch) { flags.patternMismatch = true; msg = msg || "Please match the requested format."; }
+        if (v.rangeUnderflow) { flags.rangeUnderflow = true; msg = msg || "Value is too low."; }
+        if (v.rangeOverflow) { flags.rangeOverflow = true; msg = msg || "Value is too high."; }
+        if (v.tooLong) { flags.tooLong = true; msg = msg || "Value is too long."; }
+        if (v.tooShort) { flags.tooShort = true; msg = msg || "Value is too short."; }
+        if (v.badInput) { flags.badInput = true; msg = msg || "Invalid input."; }
+      }
+      this._internals.setValidity(flags, msg);
+      this._setCustomState("data-invalid", Object.keys(flags).length > 0);
     }
 
     // Custom-state mirror . `ElementInternals.states` exposes a host's own boolean to CSS as `:state(name)` — a consumer wr...
@@ -1128,19 +1190,12 @@
       });
     }
 
-    // Expose ::part() hooks on generated nodes whose class follows `c-<block>__<element>`, so consumers theme internals without shadow DOM.
-    _applyParts(root) {
-      const scope = root || this;
-      const nodes = scope.querySelectorAll ? Array.from(scope.querySelectorAll("[class]")) : [];
-      for (const node of nodes) {
-        if (node.hasAttribute("part")) continue;
-        if (typeof node.className !== "string") continue;
-        for (const c of node.className.split(/\s+/)) {
-          const m = c.match(/^c-[a-z0-9-]+__([a-z0-9-]+)$/);
-          if (m) { node.setAttribute("part", m[1]); break; }
-        }
-      }
-    }
+    // R31-15: the light layer no longer writes `part=` on generated nodes.
+    // `::part()` matches only shadow parts, so the attribute was inert on every
+    // light component while `_applyParts` scanned every `[class]` on every
+    // render (~12% of steady-state re-render on a 500-row table). The light
+    // theming seam is `contour-<block> .c-<block>__<element>`; the shadow layer
+    // keeps its real `::part()` hooks (shadow.mjs).
 
     // Density modifier: mirror `density` attribute to `data-density` on the host (the sheet hooks on it); not in OBSERVED so the write can't re-enter render.
     _applyDensity() {
@@ -1197,11 +1252,8 @@
       }
       if (!node) {
         node = factory();
-        // Expose a ::part() hook for every generated element, so a consumer can theme internals without shadow DOM. The part na...
-        if (node && node.setAttribute && !node.hasAttribute("part")) {
-          const m = String(selector).match(/\.c-[a-z0-9-]+__([a-z0-9-]+)/);
-          if (m) node.setAttribute("part", m[1]);
-        }
+        // R31-15: no `part=` write here — it is inert on light DOM (see the
+        // removed _applyParts). Shadow wrappers set their own real parts.
         root.appendChild(node);
         cache.set(key, node);
       }
@@ -1465,15 +1517,48 @@ export function barRects(values, opts) {
   const width = opts.width != null ? opts.width : 300;
   const height = opts.height != null ? opts.height : 120;
   const gap = opts.gap != null ? opts.gap : 2;
-  const max = opts.max != null ? opts.max : (Math.max.apply(null, values.map((v) => Number(v) || 0)) || 1);
-  if (!Number.isFinite(max) || max <= 0) return values.map(() => ({ x: 0, y: height, width: 0, height: 0 }));
+  const nums = values.map((v) => Number(v) || 0);
+  // R31-44: the domain includes 0, so a negative value hangs below a zero
+  // baseline instead of being clamped to a zero-height bar at the foot. Each
+  // rect carries `zeroY` (the baseline) so the axis and the bars agree.
+  let lo = Math.min(0, Math.min.apply(null, nums.length ? nums : [0]));
+  let hi = Math.max(0, Math.max.apply(null, nums.length ? nums : [0]));
+  if (opts.min != null) lo = Math.min(lo, Number(opts.min) || 0);
+  if (opts.max != null) hi = Math.max(hi, Number(opts.max) || 0);
+  if (!Number.isFinite(lo) || !Number.isFinite(hi)) { lo = 0; hi = 1; }
+  if (hi === lo) hi = lo + 1;
+  const span = hi - lo;
   const n = values.length || 1;
   const slot = width / n;
   const barW = Math.max(1, slot - gap);
-  return values.map((v, i) => {
-    const h = ((Number(v) || 0) / max) * height;
-    return { x: i * slot + gap / 2, y: height - h, width: barW, height: h };
+  const zeroY = height - ((0 - lo) / span) * height;
+  return nums.map((v, i) => {
+    const yv = height - ((v - lo) / span) * height;
+    return { x: i * slot + gap / 2, y: Math.min(yv, zeroY), width: barW, height: Math.abs(zeroY - yv), zeroY };
   });
+}
+
+/**
+ * Nice value-axis ticks for a chart, independent of `ds.js`. The wc layer used
+ * to read `window.Contour.chart.ticks`, which only exists when the optional
+ * guide script is loaded; a wc-only consumer got two ticks.
+ */
+export function niceTicks(min, max, count) {
+  count = count || 5;
+  const span = max - min || 1;
+  let step = Math.pow(10, Math.floor(Math.log10(span / count)));
+  if (!Number.isFinite(step) || step <= 0) return [min, max];
+  const err = (count * step) / span;
+  if (err <= 0.15) step *= 10;
+  else if (err <= 0.35) step *= 5;
+  else if (err <= 0.75) step *= 2;
+  const lo = Math.floor(min / step) * step;
+  const hi = Math.ceil(max / step) * step;
+  const ticks = [];
+  for (let v = lo; v <= hi + step / 2; v += step) {
+    ticks.push(Math.round(v * 1e9) / 1e9);
+  }
+  return ticks;
 }
 
 /**
@@ -1632,12 +1717,18 @@ export function marchingSquares(grid, level) {
       const left = { x, y: y + lerp(tl, bl, tl, bl) };
 
       let connect;
+      // R31-47: the asymptotic decider (as tools/contour-gen.py uses), not the
+      // plain corner average. The bilinear interpolant's saddle value is
+      // (tl*br - tr*bl) / (tl - tr - bl + br); the average misclassifies
+      // asymmetric cells and produces the wrong pairing (crossed shelves).
+      const saddle = (() => {
+        const denom = tl - tr - bl + br;
+        return Math.abs(denom) < 1e-12 ? (tl + tr + bl + br) / 4 : (tl * br - tr * bl) / denom;
+      })();
       if (code === 5) {
-        const center = (tl + tr + bl + br) / 4;
-        connect = center >= level ? "top-bottom" : "left-right";
+        connect = saddle >= level ? "top-bottom" : "left-right";
       } else if (code === 10) {
-        const center = (tl + tr + bl + br) / 4;
-        connect = center >= level ? "left-right" : "top-bottom";
+        connect = saddle >= level ? "left-right" : "top-bottom";
       }
 
       switch (code) {
@@ -2032,10 +2123,14 @@ export function wireCombobox(host) {
   let cursor = -1;
   const mark = (visible) => {
     const field = liveInput();
+    // R31-05: in a multi-select the cursor is tracked by aria-activedescendant
+    // and the --active class; aria-selected is the SELECTION and must survive
+    // arrowing and Escape. Only a single-select listbox conflates the two.
+    const multiple = host.hasAttribute("multiple");
     visible.forEach((o, i) => {
       const on = i === cursor;
       o.classList.toggle("c-combobox__option--active", on);
-      o.setAttribute("aria-selected", String(on));
+      if (!multiple) o.setAttribute("aria-selected", String(on));
     });
     if (field) {
       const active = cursor >= 0 ? visible[cursor] : null;
@@ -2079,10 +2174,12 @@ export function wireCombobox(host) {
       field.removeAttribute("aria-activedescendant");
     }
     cursor = -1;
-    // Cleared across every option, not the visible subset: an option that was
+    // R31-05: clear the cursor highlight, but keep the multi-select selection —
+    // Escape/close must not wipe the aria-selected the consumer picked.
+    const multiple = host.hasAttribute("multiple");
     optionList().forEach((o) => {
       o.classList.remove("c-combobox__option--active");
-      o.setAttribute("aria-selected", "false");
+      if (!multiple) o.setAttribute("aria-selected", "false");
     });
   };
   if (host._comboboxVirtual && list && !list._contourVirtualScroll) {
@@ -2547,7 +2644,7 @@ export function wireMenu(host) {
       }
     }
 
-    navKey(e, its, { wrap: true, homeEnd: true, onKey: () => { if (e.key === "Enter" || e.key === " ") { const idx = its.indexOf(document.activeElement); if (idx >= 0 && !(target && target.getAttribute("aria-haspopup") === "menu")) { const role = its[idx].getAttribute("role"); if (role === "menuitemcheckbox" || role === "menuitemradio") { const checked = its[idx].getAttribute("aria-checked") === "true"; its[idx].setAttribute("aria-checked", String(!checked)); wcEmit(host, "contour:select", { index: idx, label: its[idx].textContent.trim(), checked: !checked }); } else { wcEmit(host, "contour:select", { index: idx, label: its[idx].textContent.trim() }); } closeAllSubmenus(); } } } });
+    navKey(e, its, { wrap: true, homeEnd: true, onKey: () => { if (e.key === "Enter" || e.key === " ") { const idx = its.indexOf(document.activeElement); if (idx >= 0 && !(target && target.getAttribute("aria-haspopup") === "menu")) { const role = its[idx].getAttribute("role"); if (role === "menuitemcheckbox" || role === "menuitemradio") { const checked = its[idx].getAttribute("aria-checked") === "true"; if (role === "menuitemradio") its.forEach((x) => { if (x !== its[idx] && x.getAttribute("role") === "menuitemradio") x.setAttribute("aria-checked", "false"); }); its[idx].setAttribute("aria-checked", String(!checked)); wcEmit(host, "contour:select", { index: idx, label: its[idx].textContent.trim(), checked: !checked }); } else { wcEmit(host, "contour:select", { index: idx, label: its[idx].textContent.trim() }); } closeAllSubmenus(); } } } });
     // Typeahead (F-21): printable char jumps to the first item whose label
     // starts with the typed character.
     if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -2564,6 +2661,9 @@ export function wireMenu(host) {
     const role = item.getAttribute("role");
     if (role === "menuitemcheckbox" || role === "menuitemradio") {
       const checked = item.getAttribute("aria-checked") === "true";
+      if (role === "menuitemradio") {
+        all().forEach((x) => { if (x !== item && x.getAttribute("role") === "menuitemradio") x.setAttribute("aria-checked", "false"); });
+      }
       item.setAttribute("aria-checked", String(!checked));
       wcEmit(host, "contour:select", { index: all().indexOf(item), label: item.textContent.trim(), checked: !checked });
       return;
@@ -3538,6 +3638,64 @@ export function wireStates(host) {
         if (!el.hasAttribute("aria-required")) el.setAttribute("aria-required", "true");
       });
       // Interaction is delegated to the implementation the light-DOM wrappers
+      this._wireLabels(root);
+      this._wireClose(root);
+    }
+    // R31-22: the shadow callout/alert/tag/filter-pill close/remove buttons were
+    // inert — a control the reader could focus and never use. Wire them to
+    // dismiss the host (hide + emit contour:close/dismiss), once per host.
+    _wireClose(root) {
+      if (!root || this._wiredShadowClose) return;
+      const btns = root.querySelectorAll(".c-callout__close, .c-alert__close, .c-tag__remove, .c-filter-pill__remove");
+      if (!btns.length) return;
+      this._wiredShadowClose = true;
+      for (const b of btns) {
+        b.addEventListener("click", () => {
+          this.hidden = true;
+          this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true }));
+        });
+      }
+    }
+    // R31-03: a shadow <label> wrapping a <slot> does not label a slotted input.
+    // The input is in the light tree, the label in the shadow tree, and HTML's
+    // label/for association does not cross the boundary. Give the slotted
+    // control an id and point the shadow label's `for` at it, and mirror the
+    // field hint/error into aria-describedby. Idempotent.
+    _wireLabels(root) {
+      if (!root) return;
+      root.querySelectorAll("label").forEach((label) => {
+        const slot = label.querySelector("slot");
+        const field = label.closest(".c-field") || label.parentElement;
+        const host = this;
+        const controls = [];
+        if (slot) {
+          for (const n of slot.assignedElements({ flatten: true })) {
+            if (n.matches("input, textarea, select")) controls.push(n);
+          }
+        }
+        // A field's input lives in a named "input" slot, not inside the label.
+        if (!controls.length && field) {
+          const inputSlot = field.querySelector('slot[name="input"]');
+          if (inputSlot) {
+            for (const n of inputSlot.assignedElements({ flatten: true })) {
+              if (n.matches("input, textarea, select")) controls.push(n);
+            }
+          }
+        }
+        for (const input of controls) {
+          if (!input.id) input.id = contourId("shadow-input");
+          if (!label.hasAttribute("for")) label.setAttribute("for", input.id);
+          // Mirror the field hint/error into aria-describedby (once).
+          if (field && !input.hasAttribute("aria-describedby")) {
+            const hint = field.querySelector(".c-field__hint");
+            const err = field.querySelector(".c-field__error");
+            const ids = [];
+            if (hint) { if (!hint.id) hint.id = contourId("hint"); ids.push(hint.id); }
+            if (err) { if (!err.id) err.id = contourId("err"); ids.push(err.id); }
+            if (ids.length) input.setAttribute("aria-describedby", ids.join(" "));
+          }
+        }
+      });
     }
     connectedCallback() {
        this.applyMods();
@@ -3659,7 +3817,7 @@ export function wireStates(host) {
       "toolbar", "tooltip", "tree", "version", "version-banner"
     ],
     button: [
-      "btn", "pressable", "scheme-toggle"
+      "btn", "pressable"
     ],
     span: [
       "avatar", "badge", "chip", "dot", "flag", "live-badge", "mark", "pill"
@@ -3672,9 +3830,6 @@ export function wireStates(host) {
     ],
     label: [
       "check", "radio", "switch"
-    ],
-    select: [
-      "select"
     ],
     nav: [
       "docs-nav"
@@ -3727,7 +3882,6 @@ export function wireStates(host) {
   shadow("contour-shadow-breadcrumb", `<nav class="c-breadcrumb" part="breadcrumb" aria-label="Breadcrumb"><ol><slot></slot></ol></nav>`);
   shadow("contour-shadow-menu", `<div class="c-menu" part="menu" role="menu"><slot></slot></div>`);
   shadow("contour-shadow-combobox", `<div class="c-combobox" part="combobox"><input class="c-combobox__input" part="input" type="text" /><ul class="c-combobox__list" part="list" hidden><slot></slot></ul></div>`);
-  shadow("contour-shadow-table", `<div class="c-table-wrap" part="wrap"><table class="c-table" part="table"><thead><slot name="head"></slot></thead><tbody><slot></slot></tbody></table></div>`);
   shadow("contour-shadow-chart", `<div class="c-chart" part="chart"><div class="c-chart__plot" part="plot"><slot></slot></div></div>`);
   shadow("contour-shadow-bivariate", `<div class="c-bivariate" part="bivariate"><div class="c-bivariate__matrix" part="matrix"><slot></slot></div></div>`);
   shadow("contour-shadow-bivariate-legend", `<div class="c-bivariate-legend" part="legend"><div class="c-bivariate-legend__matrix" part="matrix"><slot></slot></div></div>`);
@@ -3738,9 +3892,13 @@ export function wireStates(host) {
   shadow("contour-shadow-header", `<header class="c-header" part="header"><div class="container c-header__inner" part="inner"><a class="c-brand" part="brand"><slot name="brand"></slot></a><nav class="c-header__nav" part="nav"><slot name="nav"></slot></nav><div class="c-header__actions" part="actions"><slot name="actions"></slot></div></div></header>`);
   shadow("contour-shadow-footer", `<footer class="c-footer" part="footer"><div class="container c-footer__grid" part="grid"><div class="c-footer__brand" part="brand"><slot name="brand"></slot></div><div class="c-footer__links" part="links"><slot name="links"></slot></div></div></footer>`);
   shadow("contour-shadow-container", `<div class="container" part="container"><slot></slot></div>`);
-  shadow("contour-shadow-input", `<input class="c-input" part="input" />`);
+  // R31-03: contour-shadow-input / -textarea / -select / -table / -scheme-toggle
+  // were removed. Each was a control shell that could not hold the state its
+  // light twin holds (no value, no options, no rows, no toggle), so it was a
+  // trap rather than a styling seam. Use the light <contour-input>,
+  // <contour-select>, <contour-table> and <contour-scheme-toggle>, or style a
+  // native control with the `.c-input` / `.c-table` classes directly.
   shadow("contour-shadow-spinner", `<span class="c-spinner" part="spinner" aria-label="Loading"></span>`);
-  shadow("contour-shadow-textarea", `<textarea class="c-textarea" part="textarea"></textarea>`);
   shadow("contour-shadow-code", `<pre class="c-code" part="code"><code><slot></slot></code><button class="c-code__copy" part="copy" type="button">Copy</button></pre>`);
   // (folded in from the hand-written component that used to carry its own copy of the sheet logic)
   shadow("contour-shadow-card", `<div class="c-card" part="card"> <div class="c-card__title" part="head"><slot name="title">Untitled</slot></div> <div class="c-card__body" part="body"><slot></slot></div> <div class="c-card__foot" part="foot"><slot name="foot"></slot></div> </div>`);
@@ -3797,17 +3955,33 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
             }
           }
         });
-        // Focus trap: keep Tab within the dialog
+        // Focus trap: keep Tab within the dialog. R31-04: the focusables are not
+        // only in the shadow tree — slotted light-DOM controls (the dialog body
+        // is a <slot>) are real tab stops too, and `document.activeElement` is
+        // the shadow host, not the control. Collect both, and read the
+        // shadow-aware active element.
+        const collectFocusable = () => {
+          const sel = "button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])";
+          const out = Array.from(dlg.querySelectorAll(sel));
+          for (const slot of dlg.querySelectorAll("slot")) {
+            for (const n of slot.assignedElements({ flatten: true })) {
+              if (n.matches(sel)) out.push(n);
+              for (const sub of n.querySelectorAll(sel)) out.push(sub);
+            }
+          }
+          return out;
+        };
+        const activeEl = () => (this.shadowRoot && this.shadowRoot.activeElement) || document.activeElement;
         dlg.addEventListener("keydown", (e) => {
           if (e.key !== "Tab") return;
-          const focusables = Array.from(dlg.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])"));
+          const focusables = collectFocusable();
           if (!focusables.length) return;
           const first = focusables[0];
           const last = focusables[focusables.length - 1];
-          if (e.shiftKey && document.activeElement === first) {
+          if (e.shiftKey && activeEl() === first) {
             e.preventDefault();
             last.focus();
-          } else if (!e.shiftKey && document.activeElement === last) {
+          } else if (!e.shiftKey && activeEl() === last) {
             e.preventDefault();
             first.focus();
           }
@@ -3827,7 +4001,20 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
         }
       }
     }
-    show() { const d = this.shadowRoot?.querySelector("dialog"); if (d && !d.open) d.showModal(); }
+    connectedCallback() {
+      super.connectedCallback();
+      // R31-33: an `open` attribute set before the element was connected (or a
+      // show() called while disconnected) must engage the dialog once it lands
+      // in the document; showModal() on a disconnected dialog throws.
+      if (this.hasAttribute("open")) this.show();
+    }
+    show() {
+      // R31-33: showModal() throws on a disconnected element. If not yet
+      // connected, leave the `open` attribute set; connectedCallback applies it.
+      if (!this.isConnected) { if (!this.hasAttribute("open")) this.setAttribute("open", ""); return; }
+      const d = this.shadowRoot?.querySelector("dialog");
+      if (d && !d.open) d.showModal();
+    }
     close() { const d = this.shadowRoot?.querySelector("dialog"); if (d && d.open) d.close(); }
     // Native-dialog parity with the light family (R20 T-32): showModal() is
     showModal() { this.show(); }
@@ -4331,6 +4518,8 @@ class ContourTable extends ContourBase {
                   const sortable = (typeof c === "object" && c !== null && c.sort);
                   const isSelect = (typeof c === "object" && c !== null && c.select);
                   const isFilter = (typeof c === "object" && c !== null && c.filter);
+                  const numeric = (typeof c === "object" && c !== null && (c.type === "number" || c.type === "numeric"));
+                  if (numeric) th.classList.add("c-table__number");
 if (isFilter) {
                       th.className = th.className.trim();
                       const inp = document.createElement("input");
@@ -4443,7 +4632,9 @@ if (isFilter) {
               tr.setAttribute("tabindex", "-1");
               cols.forEach((c, ci) => {
                 const isSelect = (typeof c === "object" && c !== null && c.select);
+                const numeric = (typeof c === "object" && c !== null && (c.type === "number" || c.type === "numeric"));
                 const td = document.createElement("td");
+                if (numeric) td.classList.add("c-table__number");
 if (isSelect) {
                     const cb = document.createElement("input");
                     cb.type = "checkbox";
@@ -4550,6 +4741,15 @@ if (isSelect) {
           : !!(this._selectedRows && this._selectedRows.has(idx));
         if (cb.checked !== checked) cb.checked = checked;
       });
+      // R31-32: the select-all box is tri-state when only part of the rendered
+      // window is selected; without this it read as "nothing selected".
+      const all = this.querySelector(".c-table__select-all");
+      if (all) {
+        const boxes = Array.from(this.querySelectorAll(".c-table__row-select"));
+        const n = boxes.filter((cb) => cb.checked).length;
+        all.checked = boxes.length > 0 && n === boxes.length;
+        all.indeterminate = n > 0 && n < boxes.length;
+      }
     }
     enhance() {
       this._applySelectionToDom();
@@ -4657,6 +4857,7 @@ if (isSelect) {
           } else {
             if (cb.checked) this._selectedRows.add(idx); else this._selectedRows.delete(idx);
           }
+          this._applySelectionToDom();
           const rows = Array.from(this._selectedRows);
           const keys = this._selectionKeys();
           this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { rows, key, index: idx } }));
@@ -4678,6 +4879,7 @@ if (isSelect) {
           } else {
             this._selectedRows = new Set(all.checked ? cbs.map((c) => Number(c.dataset.rowIndex)) : []);
           }
+          all.indeterminate = false;
           const rows = Array.from(this._selectedRows);
           const keys = this._selectionKeys();
           this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { rows } }));
@@ -4947,12 +5149,18 @@ class ContourChart extends ContourBase {
       try {
         const parsed = JSON.parse(series);
         let min = Infinity, max = -Infinity;
+        let zeroBaseline = false;
         (Array.isArray(parsed) ? parsed : []).forEach((s) => {
+          if (s && (s.type === "bar" || s.type === "histogram" || s.type === "stacked")) zeroBaseline = true;
           if (s && Array.isArray(s.values)) s.values.forEach((v) => {
             const n = Number(v);
             if (Number.isFinite(n)) { if (n < min) min = n; if (n > max) max = n; }
           });
         });
+        if (zeroBaseline && Number.isFinite(min) && Number.isFinite(max)) {
+          min = Math.min(0, min);
+          max = Math.max(0, max);
+        }
         return Number.isFinite(min) && Number.isFinite(max) ? [min, max] : null;
       } catch (e) { return null; }
     }
@@ -4962,12 +5170,21 @@ class ContourChart extends ContourBase {
       const cfg = this._axisConfig();
       const y = cfg && cfg.y;
       const domain = (y && y.domain) || this._valueDomain();
-      if (!domain) { ax.textContent = this._axisLabel(); return; }
-      const chart = (typeof window !== "undefined" && window.Contour && window.Contour.chart) || null;
-      const ticks = (y && y.ticks) || (chart && chart.ticks ? chart.ticks(domain[0], domain[1], 5) : [domain[0], domain[1]]);
+      const oldX = this.querySelector(".c-chart__axis-x");
+      if (!domain) {
+        this.classList.remove("c-chart--value-axis");
+        ax.className = "c-chart__axis";
+        ax.textContent = this._axisLabel();
+        if (oldX) oldX.remove();
+        return;
+      }
+      this.classList.add("c-chart--value-axis");
+      ax.className = "c-chart__axis c-chart__axis--y";
+      const ticks = (y && y.ticks) || niceTicks(domain[0], domain[1], 5);
       const format = (y && y.format) || ((v) => String(v));
       ax.textContent = "";
-// Per-axis titles: y.label titles value axis; category label (top-level or x.label) rides same row as trailing span with data-axis-title.
+      // Per-axis titles: y.label titles value axis; category label (top-level
+      // or x.label) rides its own row under the plot.
       const title = (text, which) => {
         const span = document.createElement("span");
         span.className = "c-chart__tick";
@@ -4975,15 +5192,22 @@ class ContourChart extends ContourBase {
         span.textContent = text;
         return span;
       };
-      if (y && typeof y === "object" && (y.label || y.title || y.name)) ax.appendChild(title(y.label || y.title || y.name, "y"));
+      // Ascending ticks + column-reverse: 0 sits on the baseline, max at the top.
       ticks.forEach((t) => {
         const span = document.createElement("span");
         span.className = "c-chart__tick";
         span.textContent = typeof format === "function" ? format(t) : String(t);
         ax.appendChild(span);
       });
+      if (y && typeof y === "object" && (y.label || y.title || y.name)) ax.appendChild(title(y.label || y.title || y.name, "y"));
       const catLabel = this._axisLabel();
-      if (catLabel) ax.appendChild(title(catLabel, "x"));
+      let xax = oldX;
+      if (catLabel) {
+        if (!xax) { xax = document.createElement("div"); xax.className = "c-chart__axis-x"; this.appendChild(xax); }
+        xax.textContent = catLabel;
+      } else if (xax) {
+        xax.remove();
+      }
       this.style.setProperty("--chart-ticks", String(ticks.length));
     }
     _renderLegend() {
@@ -5689,8 +5913,8 @@ svg.setAttribute("role", "group");
  * Attributes: `divider`, `value`, `before`, `after`.
  */
 class ContourComparison extends ContourBase {
-    static get observed() { return ["divider", "value", "before", "after"]; }
-    static get properties() { return { divider: { attribute: "divider" }, value: { attribute: "value" }, before: { attribute: "before" }, after: { attribute: "after" } }; }
+    static get observed() { return ["divider", "value", "before", "after", "before-src", "after-src"]; }
+    static get properties() { return { divider: { attribute: "divider" }, value: { attribute: "value" }, before: { attribute: "before" }, after: { attribute: "after" }, beforeSrc: { attribute: "before-src" }, afterSrc: { attribute: "after-src" } }; }
     render() {
       this.classList.add("c-comparison");
       this.setAttribute("role", "group");
@@ -5711,21 +5935,27 @@ class ContourComparison extends ContourBase {
       if (!this.querySelector(".c-comparison__pane--before")) {
         const p = document.createElement("div");
         p.className = "c-comparison__pane c-comparison__pane--before";
-        p.textContent = beforeLabel;
         this.appendChild(p);
-      } else {
-        const p = this.querySelector(".c-comparison__pane--before");
-        if (p) p.textContent = beforeLabel;
       }
       if (!this.querySelector(".c-comparison__pane:not(.c-comparison__pane--before)")) {
         const p = document.createElement("div");
         p.className = "c-comparison__pane";
-        p.textContent = afterLabel;
         this.appendChild(p);
-      } else {
-        const p = this.querySelector(".c-comparison__pane:not(.c-comparison__pane--before)");
-        if (p) p.textContent = afterLabel;
       }
+      // R31-09: labels are overlays, never the pane's text content. An authored
+      // image or map surface must survive every render.
+      const media = (pane, src, side) => {
+        if (!pane) return;
+        let img = pane.querySelector(".c-comparison__media--" + side);
+        if (src) {
+          if (!img) { img = document.createElement("img"); img.className = "c-comparison__media c-comparison__media--" + side; img.alt = ""; pane.prepend(img); }
+          if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+        } else if (img) {
+          img.remove();
+        }
+      };
+      media(this.querySelector(".c-comparison__pane--before"), this.getAttribute("before-src"), "before");
+      media(this.querySelector(".c-comparison__pane:not(.c-comparison__pane--before)"), this.getAttribute("after-src"), "after");
       // Labels (CARTO-inspired): overlay the before/after text on each pane.
       const beforePane = this.querySelector(".c-comparison__pane--before");
       if (beforePane) {
@@ -5883,15 +6113,21 @@ class ContourStreamingChart extends ContourBase {
         }
       }
       if (!line) {
-        const svg = this.querySelector("svg");
+        // R31-43: remove only the chart's own plot SVG, never the pause button's
+        // icon (`this.querySelector("svg")` matched the button's 24×24 glyph).
+        const svg = this.querySelector(":scope > .c-streaming-chart__plot");
         if (svg) svg.remove();
         renderEmpty(this, "streaming-chart");
         return;
       }
       if (line) {
-        let svg = this.querySelector("svg");
+        // R31-43: the plot is its own direct-child SVG. The pause button carries
+        // its own icon SVG; painting the line into that (the old `querySelector
+        // ("svg")`) drew the series inside the 24×24 control.
+        let svg = this.querySelector(":scope > .c-streaming-chart__plot");
         if (!svg) {
           svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          svg.setAttribute("class", "c-streaming-chart__plot");
           svg.setAttribute("viewBox", "0 0 300 192");
           svg.setAttribute("aria-hidden", "true");
           this.appendChild(svg);
@@ -6589,19 +6825,47 @@ class ContourStackedBar extends ContourBase {
         if (sAttr) { segments = parseArrayAttr(this, "segments", warnBadJson); }
       }
       const values = segments.map((seg) => (typeof seg === "object" ? (seg.value || 0) : Number(seg) || 0));
-      const total = values.reduce((a, b) => a + b, 0) || 1;
-      const normalize = this.hasAttribute("normalize");
-      const denom = normalize ? total : (parseFloat(this.getAttribute("max") || String(total)) || total);
-      segments.forEach((seg, i) => {
+      const hasNegative = values.some((v) => v < 0);
+      const posSum = values.filter((v) => v > 0).reduce((a, b) => a + b, 0);
+      const negSum = Math.abs(values.filter((v) => v < 0).reduce((a, b) => a + b, 0));
+      const totalAbs = posSum + negSum;
+      const sideMax = Math.max(posSum, negSum, 1);
+      const scale = Math.max(1, parseFloat(this.getAttribute("max")) || (hasNegative ? sideMax : totalAbs));
+      this.querySelectorAll(".c-stacked-bar__track").forEach((n) => n.remove());
+      const makeSegment = (seg, i, widthPct) => {
         const v = values[i];
         const el = document.createElement("div");
-        el.className = "c-stacked-bar__segment";
-        el.style.inlineSize = ((v / denom) * 100) + "%";
+        el.className = "c-stacked-bar__segment" + (v === 0 ? " c-stacked-bar__segment--zero" : "");
+        el.style.inlineSize = widthPct + "%";
         el.style.background = safeColor((typeof seg === "object" && seg.color) ? seg.color : "var(--chart-" + ((i % 8) + 1) + ")");
         el.dataset.color = (typeof seg === "object" && seg.color) ? seg.color : el.style.background;
-        el.setAttribute("data-title", (typeof seg === "object" ? (seg.label || "") : "") + " " + v);
-        this.appendChild(el);
-      });
+        const label = typeof seg === "object" ? (seg.label || "") : "";
+        el.setAttribute("data-title", label + " " + v);
+        el.setAttribute("role", "img");
+        el.setAttribute("aria-label", (label ? label + ": " : "") + v);
+        return el;
+      };
+      if (hasNegative) {
+        this.classList.add("c-stacked-bar--diverging");
+        const negTrack = document.createElement("div");
+        negTrack.className = "c-stacked-bar__track c-stacked-bar__track--neg";
+        const posTrack = document.createElement("div");
+        posTrack.className = "c-stacked-bar__track";
+        segments.forEach((seg, i) => {
+          const v = values[i];
+          if (v === 0) return;
+          const width = (Math.abs(v) / scale) * 100;
+          (v < 0 ? negTrack : posTrack).appendChild(makeSegment(seg, i, width));
+        });
+        this.appendChild(negTrack);
+        this.appendChild(posTrack);
+      } else {
+        this.classList.remove("c-stacked-bar--diverging");
+        const track = document.createElement("div");
+        track.className = "c-stacked-bar__track";
+        segments.forEach((seg, i) => track.appendChild(makeSegment(seg, i, (values[i] / scale) * 100)));
+        this.appendChild(track);
+      }
       if (!segments.length) renderEmpty(this, "stacked-bar");
     }
     enhance() {}
@@ -8886,7 +9150,11 @@ class ContourDataExport extends ContourBase {
       if (this._wiredDataExport) return;
       this._wiredDataExport = true;
       const csvCell = (v) => {
-        const s = v == null ? "" : String(v);
+        let s = v == null ? "" : String(v);
+        // R31-49: neutralize spreadsheet formula injection (CSV injection). A
+        // cell beginning with = + - @ (or a leading tab/CR) is executed as a
+        // formula by Excel/Sheets; prefix a single quote so it stays text.
+        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
         return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
       };
       this.addEventListener("click", (e) => {
@@ -8909,7 +9177,11 @@ class ContourDataExport extends ContourBase {
             }
           } catch (err) { warnBadJson(this, "data", err); }
         }
-        const blob = new Blob([text], { type: fmt === "csv" ? "text/csv" : "application/json" });
+        // R31-49: prepend a UTF-8 BOM to CSV so Excel/Sheets read non-ASCII
+        // correctly; revoke the object URL asynchronously so the download has
+        // actually started before the blob is released (a sync revoke can cancel
+        // it in some engines).
+        const blob = new Blob([fmt === "csv" ? "\uFEFF" + text : text], { type: fmt === "csv" ? "text/csv" : "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
@@ -8917,7 +9189,7 @@ class ContourDataExport extends ContourBase {
         document.body.appendChild(a);
         a.click();
         a.remove();
-        URL.revokeObjectURL(url);
+        setTimeout(() => URL.revokeObjectURL(url), 0);
         this.dispatchEvent(new CustomEvent("contour:export", { bubbles: true, composed: true, detail: { format: fmt } }));
       });
     }
@@ -9172,6 +9444,19 @@ define("contour-query-builder", ContourQueryBuilder);
 
 
 
+// R31-58: canvas fillStyle cannot resolve var(), so resolve the token to a
+// concrete colour here. An explicit `color` attribute wins; otherwise read the
+// design token off the host; otherwise the neutral fallback.
+function tokenColor(host, attr, token, fallback) {
+  const explicit = safeColor(host.getAttribute(attr));
+  if (explicit) return explicit;
+  try {
+    const v = getComputedStyle(host).getPropertyValue(token).trim();
+    if (v) return v;
+  } catch (e) { /* not connected / no computed style */ }
+  return fallback;
+}
+
 /**
  * Donut Glyph: canvas-based glyph-scale donut for MapLibre symbol layers.
  * Fixed 24–32 px sprite, no DOM overhead, no labels, solid fill only.
@@ -9199,7 +9484,7 @@ class ContourDonutGlyph extends ContourBase {
       paintDonutGlyph(ctx, {
         size,
         value: Number(this.getAttribute("value")) || 0,
-        color: safeColor(this.getAttribute("color")) || "#1f77b4",
+        color: tokenColor(this, "color", "--color-data", "#1f77b4"),
         strokeWidth: this.getAttribute("stroke-width") ? Number(this.getAttribute("stroke-width")) : undefined,
         bgColor: this.getAttribute("bg-color") || "transparent",
       });
@@ -9242,7 +9527,7 @@ class ContourSparklineGlyph extends ContourBase {
       paintSparklineGlyph(ctx, {
         size,
         values,
-        color: safeColor(this.getAttribute("color")) || "#1f77b4",
+        color: tokenColor(this, "color", "--color-data", "#1f77b4"),
         strokeWidth: this.getAttribute("stroke-width") ? Number(this.getAttribute("stroke-width")) : undefined,
         bgColor: this.getAttribute("bg-color") || "transparent",
       });
@@ -9278,7 +9563,7 @@ class ContourPurityRing extends ContourBase {
         size,
         hue: Number(this.getAttribute("hue")) || 0,
         concentration: Number(this.getAttribute("concentration")) || 0,
-        color: safeColor(this.getAttribute("color")) || undefined,
+        color: tokenColor(this, "color", "--color-data", undefined),
         uncertainty: Number(this.getAttribute("uncertainty")) || 0,
         timeStep: this.getAttribute("time-step") ? Number(this.getAttribute("time-step")) : undefined,
         timeSteps: this.getAttribute("time-steps") ? Number(this.getAttribute("time-steps")) : 4,

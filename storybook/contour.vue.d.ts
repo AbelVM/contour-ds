@@ -321,7 +321,6 @@ declare module 'vue' {
     "contour-shadow-heatmap": ContourElement;
     "contour-shadow-hexbin": ContourElement;
     "contour-shadow-icon-badge": ContourElement;
-    "contour-shadow-input": ContourElement;
     "contour-shadow-input-group": ContourElement;
     "contour-shadow-install": ContourElement;
     "contour-shadow-instrument": ContourElement;
@@ -371,13 +370,11 @@ declare module 'vue' {
     "contour-shadow-row": ContourElement;
     "contour-shadow-row-action": ContourElement;
     "contour-shadow-scale-bar": ContourElement;
-    "contour-shadow-scheme-toggle": ContourElement;
     "contour-shadow-scrim": ContourElement;
     "contour-shadow-scroll-area": ContourElement;
     "contour-shadow-search-trigger": ContourElement;
     "contour-shadow-section-head": ContourElement;
     "contour-shadow-segmented": ContourElement;
-    "contour-shadow-select": ContourElement;
     "contour-shadow-sheet": ContourElement;
     "contour-shadow-shortcut-list": ContourElement;
     "contour-shadow-shortcut-overlay": ContourElement;
@@ -395,12 +392,10 @@ declare module 'vue' {
     "contour-shadow-streaming-chart": ContourElement;
     "contour-shadow-survey": ContourElement;
     "contour-shadow-switch": ContourElement;
-    "contour-shadow-table": ContourElement;
     "contour-shadow-table-wrap": ContourElement;
     "contour-shadow-tabs": ContourElement;
     "contour-shadow-tag": ContourElement;
     "contour-shadow-testimonial": ContourElement;
-    "contour-shadow-textarea": ContourElement;
     "contour-shadow-theme-scope": ContourElement;
     "contour-shadow-threshold": ContourElement;
     "contour-shadow-time-range": ContourElement;

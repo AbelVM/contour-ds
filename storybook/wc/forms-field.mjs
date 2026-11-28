@@ -41,8 +41,21 @@ class ContourCombobox extends ContourBase {
           const val = this.getAttribute("value");
           if (val !== null) {
 // Attribute holds submitted value; field shows option label, so they can differ.
-            const match = parsed.find((o) => String(typeof o === "string" ? o : o.value) === String(val));
-            input.value = match ? String(typeof match === "string" ? match : match.label) : val;
+            const values = String(val).split(",").map((s) => s.trim()).filter(Boolean);
+            const labels = values.map((v) => {
+              const match = parsed.find((o) => String(typeof o === "string" ? o : o.value) === v);
+              return match ? String(typeof match === "string" ? match : match.label) : v;
+            });
+            if (this.hasAttribute("multiple")) {
+              // R31-05: a multi-select must not put "Alpha,Charlie" in the
+              // search field — that string filters out every option. Keep the
+              // query empty and show the chosen labels as the placeholder.
+              input.value = "";
+              input.placeholder = labels.join(", ") || (this.getAttribute("placeholder") || "Search…");
+            } else {
+              const match = parsed.find((o) => String(typeof o === "string" ? o : o.value) === String(val));
+              input.value = match ? String(typeof match === "string" ? match : match.label) : val;
+            }
           }
           const list = this.ensure(".c-combobox__list", () => { const el = document.createElement("ul"); el.className = "c-combobox__list"; el.setAttribute("hidden", ""); return el; });
           list.innerHTML = "";
@@ -62,6 +75,25 @@ class ContourCombobox extends ContourBase {
         } catch (e) { warnBadJson(this, "attribute", e); }
       } else if (!authored.length && !options) {
         renderEmpty(this, "combobox");
+      } else if (authored.length) {
+        // R31-18: authored <li> options. Build the input + list shell and adopt
+        // the authored <li> as options (role=option), so a consumer can write
+        // the list in markup instead of a JSON `options` attribute.
+        const input = this.ensure(".c-combobox__input", () => { const el = document.createElement("input"); el.className = "c-input c-combobox__input"; el.type = "text"; return el; });
+        input.type = "text";
+        input.placeholder = this.getAttribute("placeholder") || "Search…";
+        input.setAttribute("aria-label", this.getAttribute("label") || "Search");
+        if (this.hasAttribute("required")) { input.setAttribute("required", ""); input.setAttribute("aria-required", "true"); }
+        else { input.removeAttribute("required"); input.removeAttribute("aria-required"); }
+        if (this.hasAttribute("name")) input.setAttribute("name", this.getAttribute("name"));
+        const list = this.ensure(".c-combobox__list", () => { const el = document.createElement("ul"); el.className = "c-combobox__list"; el.setAttribute("hidden", ""); return el; });
+        for (const li of authored) {
+          if (li.tagName === "LI") { list.appendChild(li); li.setAttribute("role", "option"); }
+        }
+        this._comboboxOptions = Array.from(list.querySelectorAll("li")).map((li) => ({
+          label: li.textContent.trim(),
+          value: li.dataset.value != null ? li.dataset.value : li.textContent.trim(),
+        }));
       }
 
       if (this.getAttribute("value")) {

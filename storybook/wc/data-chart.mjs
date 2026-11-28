@@ -1,6 +1,6 @@
 import { ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, parseArrayAttr, stateLabel } from './states.mjs';
-import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths } from './svg.mjs';
+import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths, niceTicks } from './svg.mjs';
 import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.mjs';
 
 const STREAM_BUFFER_MAX = 600;
@@ -176,12 +176,18 @@ class ContourChart extends ContourBase {
       try {
         const parsed = JSON.parse(series);
         let min = Infinity, max = -Infinity;
+        let zeroBaseline = false;
         (Array.isArray(parsed) ? parsed : []).forEach((s) => {
+          if (s && (s.type === "bar" || s.type === "histogram" || s.type === "stacked")) zeroBaseline = true;
           if (s && Array.isArray(s.values)) s.values.forEach((v) => {
             const n = Number(v);
             if (Number.isFinite(n)) { if (n < min) min = n; if (n > max) max = n; }
           });
         });
+        if (zeroBaseline && Number.isFinite(min) && Number.isFinite(max)) {
+          min = Math.min(0, min);
+          max = Math.max(0, max);
+        }
         return Number.isFinite(min) && Number.isFinite(max) ? [min, max] : null;
       } catch (e) { return null; }
     }
@@ -191,12 +197,21 @@ class ContourChart extends ContourBase {
       const cfg = this._axisConfig();
       const y = cfg && cfg.y;
       const domain = (y && y.domain) || this._valueDomain();
-      if (!domain) { ax.textContent = this._axisLabel(); return; }
-      const chart = (typeof window !== "undefined" && window.Contour && window.Contour.chart) || null;
-      const ticks = (y && y.ticks) || (chart && chart.ticks ? chart.ticks(domain[0], domain[1], 5) : [domain[0], domain[1]]);
+      const oldX = this.querySelector(".c-chart__axis-x");
+      if (!domain) {
+        this.classList.remove("c-chart--value-axis");
+        ax.className = "c-chart__axis";
+        ax.textContent = this._axisLabel();
+        if (oldX) oldX.remove();
+        return;
+      }
+      this.classList.add("c-chart--value-axis");
+      ax.className = "c-chart__axis c-chart__axis--y";
+      const ticks = (y && y.ticks) || niceTicks(domain[0], domain[1], 5);
       const format = (y && y.format) || ((v) => String(v));
       ax.textContent = "";
-// Per-axis titles: y.label titles value axis; category label (top-level or x.label) rides same row as trailing span with data-axis-title.
+      // Per-axis titles: y.label titles value axis; category label (top-level
+      // or x.label) rides its own row under the plot.
       const title = (text, which) => {
         const span = document.createElement("span");
         span.className = "c-chart__tick";
@@ -204,15 +219,22 @@ class ContourChart extends ContourBase {
         span.textContent = text;
         return span;
       };
-      if (y && typeof y === "object" && (y.label || y.title || y.name)) ax.appendChild(title(y.label || y.title || y.name, "y"));
+      // Ascending ticks + column-reverse: 0 sits on the baseline, max at the top.
       ticks.forEach((t) => {
         const span = document.createElement("span");
         span.className = "c-chart__tick";
         span.textContent = typeof format === "function" ? format(t) : String(t);
         ax.appendChild(span);
       });
+      if (y && typeof y === "object" && (y.label || y.title || y.name)) ax.appendChild(title(y.label || y.title || y.name, "y"));
       const catLabel = this._axisLabel();
-      if (catLabel) ax.appendChild(title(catLabel, "x"));
+      let xax = oldX;
+      if (catLabel) {
+        if (!xax) { xax = document.createElement("div"); xax.className = "c-chart__axis-x"; this.appendChild(xax); }
+        xax.textContent = catLabel;
+      } else if (xax) {
+        xax.remove();
+      }
       this.style.setProperty("--chart-ticks", String(ticks.length));
     }
     _renderLegend() {
@@ -918,8 +940,8 @@ svg.setAttribute("role", "group");
  * Attributes: `divider`, `value`, `before`, `after`.
  */
 class ContourComparison extends ContourBase {
-    static get observed() { return ["divider", "value", "before", "after"]; }
-    static get properties() { return { divider: { attribute: "divider" }, value: { attribute: "value" }, before: { attribute: "before" }, after: { attribute: "after" } }; }
+    static get observed() { return ["divider", "value", "before", "after", "before-src", "after-src"]; }
+    static get properties() { return { divider: { attribute: "divider" }, value: { attribute: "value" }, before: { attribute: "before" }, after: { attribute: "after" }, beforeSrc: { attribute: "before-src" }, afterSrc: { attribute: "after-src" } }; }
     render() {
       this.classList.add("c-comparison");
       this.setAttribute("role", "group");
@@ -940,21 +962,27 @@ class ContourComparison extends ContourBase {
       if (!this.querySelector(".c-comparison__pane--before")) {
         const p = document.createElement("div");
         p.className = "c-comparison__pane c-comparison__pane--before";
-        p.textContent = beforeLabel;
         this.appendChild(p);
-      } else {
-        const p = this.querySelector(".c-comparison__pane--before");
-        if (p) p.textContent = beforeLabel;
       }
       if (!this.querySelector(".c-comparison__pane:not(.c-comparison__pane--before)")) {
         const p = document.createElement("div");
         p.className = "c-comparison__pane";
-        p.textContent = afterLabel;
         this.appendChild(p);
-      } else {
-        const p = this.querySelector(".c-comparison__pane:not(.c-comparison__pane--before)");
-        if (p) p.textContent = afterLabel;
       }
+      // R31-09: labels are overlays, never the pane's text content. An authored
+      // image or map surface must survive every render.
+      const media = (pane, src, side) => {
+        if (!pane) return;
+        let img = pane.querySelector(".c-comparison__media--" + side);
+        if (src) {
+          if (!img) { img = document.createElement("img"); img.className = "c-comparison__media c-comparison__media--" + side; img.alt = ""; pane.prepend(img); }
+          if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+        } else if (img) {
+          img.remove();
+        }
+      };
+      media(this.querySelector(".c-comparison__pane--before"), this.getAttribute("before-src"), "before");
+      media(this.querySelector(".c-comparison__pane:not(.c-comparison__pane--before)"), this.getAttribute("after-src"), "after");
       // Labels (CARTO-inspired): overlay the before/after text on each pane.
       const beforePane = this.querySelector(".c-comparison__pane--before");
       if (beforePane) {
@@ -1112,15 +1140,21 @@ class ContourStreamingChart extends ContourBase {
         }
       }
       if (!line) {
-        const svg = this.querySelector("svg");
+        // R31-43: remove only the chart's own plot SVG, never the pause button's
+        // icon (`this.querySelector("svg")` matched the button's 24×24 glyph).
+        const svg = this.querySelector(":scope > .c-streaming-chart__plot");
         if (svg) svg.remove();
         renderEmpty(this, "streaming-chart");
         return;
       }
       if (line) {
-        let svg = this.querySelector("svg");
+        // R31-43: the plot is its own direct-child SVG. The pause button carries
+        // its own icon SVG; painting the line into that (the old `querySelector
+        // ("svg")`) drew the series inside the 24×24 control.
+        let svg = this.querySelector(":scope > .c-streaming-chart__plot");
         if (!svg) {
           svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          svg.setAttribute("class", "c-streaming-chart__plot");
           svg.setAttribute("viewBox", "0 0 300 192");
           svg.setAttribute("aria-hidden", "true");
           this.appendChild(svg);

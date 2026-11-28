@@ -1,9 +1,40 @@
-import { ContourBase, define, onDispose, sanitizeHtml, headingTag , warnBadJson, contourId, flagOn, labelText } from './core.mjs';
+import { ContourBase, define, onDispose, sanitizeHtml, headingTag , warnBadJson, contourId, flagOn, labelText, statusIcon } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 import { wireRemovable, modalContain } from './behaviours.mjs';
+// R31-12: an authored `open` at load displays the modal (CSS [open]) but never
+// ran show(), so it was not actually modal — no aria-modal, no inert siblings,
+// no focus inside. Engage the modal for an initial open without re-entering
+// show() (which returns early while `open` is already set). Idempotent per host.
+function engageInitialModal(host) {
+  if (!host.hasAttribute("open") || host._modalEngaged) return;
+  host._modalEngaged = true;
+  host.setAttribute("aria-modal", "true");
+  modalContain(host, true);
+  const focusable = host.querySelector("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
+  if (focusable) { try { focusable.focus(); } catch (e) {} }
+}
+/** R31-34: a later `open` attribute write is the same contract as the property. */
+function syncDeclarativeOpen(host, name, newValue, wired) {
+  if (name !== "open" || !wired || host._declarativeOpen) return;
+  host._declarativeOpen = true;
+  try {
+    if (newValue !== null && !host.hasAttribute("aria-modal")) {
+      host.removeAttribute("open");
+      host.show();
+    } else if (newValue === null && host.hasAttribute("aria-modal")) {
+      host.close();
+    }
+  } finally {
+    host._declarativeOpen = false;
+  }
+}
 class ContourDialog extends ContourBase {
-    static get observed() { return ["title", "size", "heading"]; }
+    static get observed() { return ["title", "size", "heading", "open"]; }
     static get properties() { return { title: { attribute: "title" }, size: { attribute: "size" } }; }
+    attributeChangedCallback(name, oldValue, newValue) {
+      if (name === "open") { syncDeclarativeOpen(this, name, newValue, this._wiredDialog); return; }
+      super.attributeChangedCallback(name, oldValue, newValue);
+    }
 // Native-dialog parity (R20 T-32): showModal() aliases show(); open routes through show()/close(); returnValue persists.
     showModal() { this.show(); }
     get open() { return this.hasAttribute("open"); }
@@ -97,6 +128,7 @@ class ContourDialog extends ContourBase {
       this.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && this.hasAttribute("open")) this.close();
       });
+      engageInitialModal(this);
     }
   }
   define("contour-dialog", ContourDialog);
@@ -126,7 +158,8 @@ class ContourAlert extends ContourBase {
       const variant = this.getAttribute("variant");
       Array.from(this.classList).forEach((c) => { if (c.startsWith("c-alert--")) this.classList.remove(c); });
       if (variant) this.classList.add("c-alert--" + variant);
-      const icon = this.getAttribute("icon");
+      const iconAttr = this.getAttribute("icon");
+      const icon = iconAttr === "none" ? "" : (iconAttr || statusIcon(variant));
       if (icon) {
         const ic = this.ensure(".c-alert__icon", () => { const el = document.createElement("span"); el.className = "c-alert__icon"; return el; });
         if (ic.parentNode === this && this.firstChild !== ic) this.prepend(ic);
@@ -307,7 +340,8 @@ class ContourCallout extends ContourBase {
       Array.from(this.classList).forEach((c) => { if (c.startsWith("c-callout--")) this.classList.remove(c); });
       const variant = this.getAttribute("variant");
       if (variant) this.classList.add("c-callout--" + variant);
-      const icon = this.getAttribute("icon");
+      const iconAttr = this.getAttribute("icon");
+      const icon = iconAttr === "none" ? "" : (iconAttr || statusIcon(variant));
       if (icon) {
         const ic = this.ensure(".c-callout__icon", () => { const el = document.createElement("span"); el.className = "c-callout__icon"; return el; });
         if (ic.parentNode === this && this.firstChild !== ic) this.prepend(ic);
@@ -556,8 +590,12 @@ class ContourAccordion extends ContourBase {
   }
 define("contour-accordion", ContourAccordion);
 class ContourDrawer extends ContourBase {
-    static get observed() { return ["title", "body", "size"]; }
+    static get observed() { return ["title", "body", "size", "open"]; }
     static get properties() { return { title: { attribute: "title" }, body: { attribute: "body" }, size: { attribute: "size" } }; }
+    attributeChangedCallback(name, oldValue, newValue) {
+      if (name === "open") { syncDeclarativeOpen(this, name, newValue, this._wiredDrawer); return; }
+      super.attributeChangedCallback(name, oldValue, newValue);
+    }
     // Native-dialog parity (R20 T-32), same contract as contour-dialog.
     showModal() { this.show(); }
     get open() { return this.hasAttribute("open"); }
@@ -664,12 +702,17 @@ class ContourDrawer extends ContourBase {
         const dy = t.clientY - touchStartY;
         if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) this.close();
       }, { passive: true });
+      engageInitialModal(this);
     }
   }
   define("contour-drawer", ContourDrawer);
 class ContourSheet extends ContourBase {
-    static get observed() { return ["title", "body", "size"]; }
+    static get observed() { return ["title", "body", "size", "open"]; }
     static get properties() { return { title: { attribute: "title" }, body: { attribute: "body" }, size: { attribute: "size" } }; }
+    attributeChangedCallback(name, oldValue, newValue) {
+      if (name === "open") { syncDeclarativeOpen(this, name, newValue, this._wiredSheet); return; }
+      super.attributeChangedCallback(name, oldValue, newValue);
+    }
     // Native-dialog parity (R20 T-32), same contract as contour-dialog.
     showModal() { this.show(); }
     get open() { return this.hasAttribute("open"); }
@@ -776,6 +819,7 @@ class ContourSheet extends ContourBase {
         const dx = t.clientX - touchStartX;
         if (dy > 60 && Math.abs(dy) > Math.abs(dx) * 1.5) this.close();
       }, { passive: true });
+      engageInitialModal(this);
     }
   }
   define("contour-sheet", ContourSheet);
@@ -794,6 +838,16 @@ class ContourToast extends ContourBase {
       const variant = this.getAttribute("variant");
       Array.from(this.classList).forEach((c) => { if (c.startsWith("c-toast--")) this.classList.remove(c); });
       if (variant) this.classList.add("c-toast--" + variant);
+      const iconAttr = this.getAttribute("icon");
+      const icon = iconAttr === "none" ? "" : (iconAttr || statusIcon(variant));
+      let ic = this.querySelector(".c-toast__icon");
+      if (icon) {
+        if (!ic) { ic = document.createElement("span"); ic.className = "c-toast__icon"; }
+        ic.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + String(icon).replace(/[^a-zA-Z0-9_-]/g, "") + '" /></svg>';
+        if (this.firstChild !== ic) this.prepend(ic);
+      } else if (ic) {
+        ic.remove();
+      }
       // Action button (e.g. "Undo"): scaffold from `action` attribute.
       const action = this.getAttribute("action");
       let btn = this.querySelector(".c-toast__action");
@@ -803,16 +857,43 @@ class ContourToast extends ContourBase {
       } else if (btn) {
         btn.remove();
       }
+      // R31-65: a toast the reader cannot dismiss is a notification, not a
+      // message. The close action is part of the component at every duration.
+      let close = this.querySelector(".c-toast__close");
+      if (!close) {
+        close = document.createElement("button");
+        close.className = "c-toast__close";
+        close.type = "button";
+        close.setAttribute("aria-label", labelText(this, "close", "Close"));
+        close.textContent = "×";
+        this.appendChild(close);
+      }
     }
     enhance() {
       if (this._wiredToast) return;
       this._wiredToast = true;
-      this._toastTimer = setTimeout(() => this._dismiss(), this._durationMs());
+      this.addEventListener("click", (e) => {
+        const close = e.target && e.target.closest ? e.target.closest(".c-toast__close") : null;
+        if (close) { e.preventDefault(); this._dismiss(); }
+      });
+      const pause = () => { clearTimeout(this._toastTimer); this._toastTimer = null; };
+      this.addEventListener("mouseenter", pause);
+      this.addEventListener("focusin", pause);
+      this.addEventListener("mouseleave", () => this._arm());
+      this.addEventListener("focusout", () => this._arm());
+      this._arm();
       onDispose(this, () => clearTimeout(this._toastTimer));
     }
     _durationMs() {
-      const ms = (this._toastDuration && this._toastDuration > 0) ? this._toastDuration : (this.duration && this.duration > 0) ? this.duration : 1500;
-      return ms;
+      const raw = (this._toastDuration != null) ? Number(this._toastDuration) : Number(this.duration);
+      if (raw === 0) return 0;
+      return raw > 0 ? raw : 4000;
+    }
+    _arm() {
+      clearTimeout(this._toastTimer);
+      this._toastTimer = null;
+      const ms = this._durationMs();
+      if (ms > 0) this._toastTimer = setTimeout(() => this._dismiss(), ms);
     }
     _dismiss() {
       clearTimeout(this._toastTimer);
@@ -836,10 +917,9 @@ class ContourToast extends ContourBase {
         if (!btn) { btn = document.createElement("button"); btn.className = "c-toast__action"; btn.type = "button"; this.appendChild(btn); }
         btn.textContent = action;
       } else if (btn) btn.remove();
-      if (opts && opts.duration) this._toastDuration = Number(opts.duration);
+      if (opts && opts.duration != null) this._toastDuration = Number(opts.duration);
       this.removeAttribute("hidden");
-      clearTimeout(this._toastTimer);
-      this._toastTimer = setTimeout(() => this._dismiss(), this._durationMs());
+      this._arm();
     }
   }
   define("contour-toast", ContourToast);
@@ -927,6 +1007,13 @@ class ContourToastHost extends ContourBase {
         toast.setAttribute("aria-live", "polite");
         toast.setAttribute("aria-atomic", "true");
         if (opts.variant) toast.classList.add("c-toast--" + opts.variant);
+        const icon = statusIcon(opts.variant);
+        if (icon) {
+          const ic = document.createElement("span");
+          ic.className = "c-toast__icon";
+          ic.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + icon + '" /></svg>';
+          toast.appendChild(ic);
+        }
         toast.dataset.message = message == null ? "" : String(message);
         const text = document.createElement("span");
         text.className = "c-toast__text";
@@ -947,6 +1034,23 @@ class ContourToastHost extends ContourBase {
           });
           toast.appendChild(btn);
         }
+        const close = document.createElement("button");
+        close.type = "button";
+        close.className = "c-toast__close";
+        close.setAttribute("aria-label", labelText(this, "close", "Close"));
+        close.textContent = "×";
+        toast.appendChild(close);
+        close.addEventListener("click", (e) => { e.stopPropagation(); dismiss(toast); });
+        toast._arm = () => {
+          clearTimeout(toast._timer);
+          const d = opts.duration;
+          const ms = d === 0 ? 0 : (d > 0 ? d : 4000);
+          if (ms > 0) toast._timer = setTimeout(() => dismiss(toast), ms);
+        };
+        toast.addEventListener("mouseenter", () => clearTimeout(toast._timer));
+        toast.addEventListener("focusin", () => clearTimeout(toast._timer));
+        toast.addEventListener("mouseleave", toast._arm);
+        toast.addEventListener("focusout", toast._arm);
         return toast;
       };
       const dismiss = (toast) => {
@@ -958,19 +1062,16 @@ class ContourToastHost extends ContourBase {
         pump();
       };
       const pump = () => {
-        if (this._toastActive && this._toastActive.parentNode) return;
-        // dedup: skip queued items whose message matches the one just shown
+        // R31-65: stack independent messages; each toast owns its timer and
+        // close button. A host-level queue still dedups identical messages.
         while (this._toastQueue.length) {
           const next = this._toastQueue.shift();
           if (next._deduped) continue;
           const toast = buildToast(next.message, next.opts);
           this._toastActive = toast;
           this.appendChild(toast);
-          const ms = (next.opts && next.opts.duration && next.opts.duration > 0) ? next.opts.duration : 3000;
-          toast._timer = setTimeout(() => dismiss(toast), ms);
-          return;
+          toast._arm();
         }
-        this._toastActive = null;
       };
       this.show = (message, opts) => {
         opts = opts || {};
@@ -979,7 +1080,7 @@ class ContourToastHost extends ContourBase {
         const active = this._toastActive;
         if (active && active.dataset && active.dataset.message === key && key !== "") {
           if (active._timer) { clearTimeout(active._timer); }
-          const ms = (opts.duration && opts.duration > 0) ? opts.duration : 3000;
+          const ms = (opts.duration && opts.duration > 0) ? opts.duration : 4000;
           active._timer = setTimeout(() => dismiss(active), ms);
           return active;
         }

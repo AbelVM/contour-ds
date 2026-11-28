@@ -1776,7 +1776,7 @@
       "c-radio-list"
     ],
     "body": [
-      "<contour-radio-list items=\"${1:items}\" name=\"${2:name}\" src=\"${3:src}\">$0</contour-radio-list>"
+      "<contour-radio-list items=\"${1:items}\" options=\"${2:options}\" name=\"${3:name}\">$0</contour-radio-list>"
     ],
     "description": "Contour c-radio-list (complete-widget)",
     "scope": "html,vue,jsx,tsx"
@@ -2870,17 +2870,6 @@
     "description": "Contour element contour-shadow-icon-badge",
     "scope": "html,vue,jsx,tsx"
   },
-  "Contour: contour-shadow-input": {
-    "prefix": [
-      "contour-shadow-input",
-      "contour-shadow-input"
-    ],
-    "body": [
-      "<contour-shadow-input>$0</contour-shadow-input>"
-    ],
-    "description": "Contour element contour-shadow-input",
-    "scope": "html,vue,jsx,tsx"
-  },
   "Contour: contour-shadow-input-group": {
     "prefix": [
       "contour-shadow-input-group",
@@ -3420,17 +3409,6 @@
     "description": "Contour element contour-shadow-scale-bar",
     "scope": "html,vue,jsx,tsx"
   },
-  "Contour: contour-shadow-scheme-toggle": {
-    "prefix": [
-      "contour-shadow-scheme-toggle",
-      "contour-shadow-scheme-toggle"
-    ],
-    "body": [
-      "<contour-shadow-scheme-toggle>$0</contour-shadow-scheme-toggle>"
-    ],
-    "description": "Contour element contour-shadow-scheme-toggle",
-    "scope": "html,vue,jsx,tsx"
-  },
   "Contour: contour-shadow-scrim": {
     "prefix": [
       "contour-shadow-scrim",
@@ -3484,17 +3462,6 @@
       "<contour-shadow-segmented>$0</contour-shadow-segmented>"
     ],
     "description": "Contour element contour-shadow-segmented",
-    "scope": "html,vue,jsx,tsx"
-  },
-  "Contour: contour-shadow-select": {
-    "prefix": [
-      "contour-shadow-select",
-      "contour-shadow-select"
-    ],
-    "body": [
-      "<contour-shadow-select>$0</contour-shadow-select>"
-    ],
-    "description": "Contour element contour-shadow-select",
     "scope": "html,vue,jsx,tsx"
   },
   "Contour: contour-shadow-sheet": {
@@ -3684,17 +3651,6 @@
     "description": "Contour element contour-shadow-switch",
     "scope": "html,vue,jsx,tsx"
   },
-  "Contour: contour-shadow-table": {
-    "prefix": [
-      "contour-shadow-table",
-      "contour-shadow-table"
-    ],
-    "body": [
-      "<contour-shadow-table>$0</contour-shadow-table>"
-    ],
-    "description": "Contour element contour-shadow-table",
-    "scope": "html,vue,jsx,tsx"
-  },
   "Contour: contour-shadow-table-wrap": {
     "prefix": [
       "contour-shadow-table-wrap",
@@ -3737,17 +3693,6 @@
       "<contour-shadow-testimonial>$0</contour-shadow-testimonial>"
     ],
     "description": "Contour element contour-shadow-testimonial",
-    "scope": "html,vue,jsx,tsx"
-  },
-  "Contour: contour-shadow-textarea": {
-    "prefix": [
-      "contour-shadow-textarea",
-      "contour-shadow-textarea"
-    ],
-    "body": [
-      "<contour-shadow-textarea>$0</contour-shadow-textarea>"
-    ],
-    "description": "Contour element contour-shadow-textarea",
     "scope": "html,vue,jsx,tsx"
   },
   "Contour: contour-shadow-theme-scope": {

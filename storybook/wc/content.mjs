@@ -1007,7 +1007,7 @@ class ContourCta extends ContourBase {
             if (isPrimary) hasPrimary = true;
             const btn = document.createElement(href ? "a" : "button");
             btn.className = isPrimary ? "c-btn c-btn--primary" : "c-btn c-btn--ghost";
-            if (href) { btn.href = href; btn.setAttribute("role", "button"); }
+            if (href) { btn.href = safeHref(href); btn.setAttribute("role", "button"); }
             else btn.type = "button";
             btn.textContent = label;
             wrap.appendChild(btn);

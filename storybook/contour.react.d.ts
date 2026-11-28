@@ -322,7 +322,6 @@ declare global {
       "contour-shadow-heatmap": Partial<ContourElement> & Record<string, any>;
       "contour-shadow-hexbin": Partial<ContourElement> & Record<string, any>;
       "contour-shadow-icon-badge": Partial<ContourElement> & Record<string, any>;
-      "contour-shadow-input": Partial<ContourElement> & Record<string, any>;
       "contour-shadow-input-group": Partial<ContourElement> & Record<string, any>;
       "contour-shadow-install": Partial<ContourElement> & Record<string, any>;
       "contour-shadow-instrument": Partial<ContourElement> & Record<string, any>;
@@ -372,13 +371,11 @@ declare global {
       "contour-shadow-row": Partial<ContourElement> & Record<string, any>;
       "contour-shadow-row-action": Partial<ContourElement> & Record<string, any>;
       "contour-shadow-scale-bar": Partial<ContourElement> & Record<string, any>;
-      "contour-shadow-scheme-toggle": Partial<ContourElement> & Record<string, any>;
       "contour-shadow-scrim": Partial<ContourElement> & Record<string, any>;
       "contour-shadow-scroll-area": Partial<ContourElement> & Record<string, any>;
       "contour-shadow-search-trigger": Partial<ContourElement> & Record<string, any>;
       "contour-shadow-section-head": Partial<ContourElement> & Record<string, any>;
       "contour-shadow-segmented": Partial<ContourElement> & Record<string, any>;
-      "contour-shadow-select": Partial<ContourElement> & Record<string, any>;
       "contour-shadow-sheet": Partial<ContourElement> & Record<string, any>;
       "contour-shadow-shortcut-list": Partial<ContourElement> & Record<string, any>;
       "contour-shadow-shortcut-overlay": Partial<ContourElement> & Record<string, any>;
@@ -396,12 +393,10 @@ declare global {
       "contour-shadow-streaming-chart": Partial<ContourElement> & Record<string, any>;
       "contour-shadow-survey": Partial<ContourElement> & Record<string, any>;
       "contour-shadow-switch": Partial<ContourElement> & Record<string, any>;
-      "contour-shadow-table": Partial<ContourElement> & Record<string, any>;
       "contour-shadow-table-wrap": Partial<ContourElement> & Record<string, any>;
       "contour-shadow-tabs": Partial<ContourElement> & Record<string, any>;
       "contour-shadow-tag": Partial<ContourElement> & Record<string, any>;
       "contour-shadow-testimonial": Partial<ContourElement> & Record<string, any>;
-      "contour-shadow-textarea": Partial<ContourElement> & Record<string, any>;
       "contour-shadow-theme-scope": Partial<ContourElement> & Record<string, any>;
       "contour-shadow-threshold": Partial<ContourElement> & Record<string, any>;
       "contour-shadow-time-range": Partial<ContourElement> & Record<string, any>;

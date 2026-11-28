@@ -235,15 +235,20 @@ class ContourLayerPanel extends ContourBase {
       const authoredLayerItems = Array.from(this.querySelectorAll(":scope > .c-layer-panel__item"));
       // Preserve user-toggled visibility across re-renders (B3-09): a src
       // reload must not re-check a layer the user un-checked.
-       const savedVisibility = new Map();
-       this.querySelectorAll(".c-layer-panel__item").forEach((el) => {
-         const nm = el.querySelector(".c-layer-panel__name");
-         const tg = el.querySelector(".c-layer-panel__toggle");
-         if (nm && tg) {
-           const v = tg.hasAttribute("aria-pressed") ? tg.getAttribute("aria-pressed") === "true" : !!tg.checked;
-           savedVisibility.set(nm.textContent, v);
-         }
-       });
+        const savedVisibility = new Map();
+        // R31-87: preserve the opacity the user dragged across a re-render, keyed
+        // by layer name, the same way visibility is preserved.
+        const savedOpacity = new Map();
+        this.querySelectorAll(".c-layer-panel__item").forEach((el) => {
+          const nm = el.querySelector(".c-layer-panel__name");
+          const tg = el.querySelector(".c-layer-panel__toggle");
+          if (nm && tg) {
+            const v = tg.hasAttribute("aria-pressed") ? tg.getAttribute("aria-pressed") === "true" : !!tg.checked;
+            savedVisibility.set(nm.textContent, v);
+          }
+          const op = el.querySelector(".c-layer-panel__opacity");
+          if (nm && op) savedOpacity.set(nm.textContent, op.value);
+        });
       let parsed = null;
       if (authoredLayerItems.length) {
          parsed = authoredLayerItems.map((el) => {
@@ -309,7 +314,9 @@ class ContourLayerPanel extends ContourBase {
              opacity.min = "0";
              opacity.max = "100";
               opacity.setAttribute("aria-label", labelText(this, "opacity-of", "Opacity of") + " " + (name || "layer"));
-             opacity.value = (typeof it === "object" && it.opacity != null) ? it.opacity : "100";
+              // R31-87: a re-render restores the value the user dragged, not the
+              // authored default.
+              opacity.value = savedOpacity.has(name) ? savedOpacity.get(name) : ((typeof it === "object" && it.opacity != null) ? it.opacity : "100");
             item.appendChild(opacity);
             // rename input (hidden by default, toggled via button)
             if (this.getAttribute("allow-rename") !== "false") {
@@ -378,8 +385,18 @@ class ContourLayerPanel extends ContourBase {
          } else if (e.target.classList.contains("c-layer-panel__projection")) {
            this.dispatchEvent(new CustomEvent("contour:layer-projection", { bubbles: true, composed: true, detail: { layerId, name, projection: e.target.value } }));
          }
-       });
-        this.addEventListener("click", (e) => {
+        });
+        // R31-87: opacity is live — `input` fires as the slider drags, so the
+        // engine follows the thumb, not only the released value (`change`).
+        this.addEventListener("input", (e) => {
+          const op = e.target;
+          if (!op || !op.classList || !op.classList.contains("c-layer-panel__opacity")) return;
+          const item = op.closest(".c-layer-panel__item");
+          if (!item || !this.contains(item)) return;
+          const name = item.querySelector(".c-layer-panel__name")?.textContent || "";
+          this.dispatchEvent(new CustomEvent("contour:layer-opacity", { bubbles: true, composed: true, detail: { layerId: idOf(item), name, opacity: Number(op.value) } }));
+        });
+         this.addEventListener("click", (e) => {
           const btn = e.target && e.target.closest ? e.target.closest("button") : null;
           if (!btn || !this.contains(btn)) return;
           const item = btn.closest(".c-layer-panel__item");
@@ -1214,6 +1231,10 @@ class ContourMapArea extends ContourBase {
     static get properties() { return { attribution: { attribute: "attribution" }, "attribution-mark": { attribute: "attribution-mark" }, scale: { attribute: "scale" }, controls: { attribute: "controls" } }; }
     render() {
       this.classList.add("c-map-area");
+      // R31-92: the engine container is styled through `.c-map-slot` (the seam
+      // `.c-map-slot > [data-map]` fills). The map-area carries both classes so a
+      // consumer's engine div gets the slot's sizing and chrome tokens.
+      this.classList.add("c-map-slot");
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "map-area", "Map area"));
       const attribution = this.getAttribute("attribution");
@@ -1253,7 +1274,14 @@ class ContourMapArea extends ContourBase {
             const btn = document.createElement("button");
             btn.className = "c-map-slot__control";
             btn.type = "button";
-            btn.textContent = typeof c === "string" ? c : (c.label || c);
+            // R31-83: a control is a string or `{label, action}`. `action` names
+            // the engine method (zoomIn/zoomOut/…), so the click handler never
+            // guesses from the visible text; `label` is the accessible name.
+            const isObj = typeof c === "object" && c;
+            const label = isObj ? (c.label || c.action || "") : String(c);
+            btn.textContent = label;
+            if (isObj && c.action) btn.dataset.mapAction = String(c.action);
+            if (isObj && c.label) btn.setAttribute("aria-label", String(c.label));
             wrap.appendChild(btn);
           });
         } catch (e) { warnBadJson(this, "attribute", e); }
@@ -1289,18 +1317,66 @@ class ContourMapArea extends ContourBase {
       this._emitViewport = () => {
         this.dispatchEvent(new CustomEvent("contour:map-viewport", { bubbles: true, composed: true, detail: this.getViewport() }));
       };
+      // R31-78: detach the previous engine's listeners and observer before a new
+      // engine overwrites `this._map`, so a swapped engine does not leave the old
+      // one's moveend/idle handlers firing against a stale map.
+      this._detachEngine = () => {
+        const m = this._map;
+        if (m && typeof m.off === "function") {
+          try { m.off("moveend", this._emitViewport); } catch (e) { /* engine without events */ }
+          try { m.off("idle", this._onMapIdle); } catch (e) { /* engine without events */ }
+          try { m.off("load", this._onMapIdle); } catch (e) { /* engine without events */ }
+        }
+        if (this._mapRO) { try { this._mapRO.disconnect(); } catch (e) { /* ignore */ } this._mapRO = null; }
+      };
+      // R31-77: readiness is announced once, after the first idle/load — not at
+      // attach, when the engine may still be loading its style/tiles.
+      this._onMapIdle = () => {
+        if (this._mapReadySent) return;
+        this._mapReadySent = true;
+        this.dispatchEvent(new CustomEvent("contour:map-ready", { bubbles: true, composed: true }));
+      };
       this.attachMap = (map) => {
+        this._detachEngine();
         this._map = map || null;
+        this._mapReadySent = false;
         if (this._map && typeof this._map.on === "function") {
           try { this._map.on("moveend", this._emitViewport); } catch (e) { /* engine without events */ }
+          try { this._map.on("idle", this._onMapIdle); } catch (e) { /* engine without events */ }
+          try { this._map.on("load", this._onMapIdle); } catch (e) { /* engine without events */ }
+        }
+        // R31-80: drive the engine's own resize/invalidateSize when the host box
+        // changes, so the canvas matches its container after a layout change.
+        if (typeof ResizeObserver !== "undefined" && this._map) {
+          try {
+            // R31-82: coalesce to one resize per frame — a split/sidebar toggle
+            // fires several observations in a row and each engine.resize() is a
+            // full relayout.
+            let resizeRaf = 0;
+            this._mapRO = new ResizeObserver(() => {
+              if (resizeRaf) return;
+              resizeRaf = requestAnimationFrame(() => {
+                resizeRaf = 0;
+                const mm = this._map;
+                if (!mm) return;
+                try {
+                  if (typeof mm.resize === "function") mm.resize();
+                  else if (typeof mm.invalidateSize === "function") mm.invalidateSize();
+                } catch (e) { /* engine without resize */ }
+              });
+            });
+            this._mapRO.observe(this);
+          } catch (e) { this._mapRO = null; }
         }
         this.dispatchEvent(new CustomEvent("contour:map-attach", { bubbles: true, composed: true }));
         this._emitViewport();
+        // An engine that is already loaded fires no idle/load; send ready now.
+        if (this._map && typeof this._map.loaded === "function") {
+          try { if (this._map.loaded()) this._onMapIdle(); } catch (e) { /* engine without loaded() */ }
+        }
       };
       this.detachMap = () => {
-        if (this._map && typeof this._map.off === "function") {
-          try { this._map.off("moveend", this._emitViewport); } catch (e) { /* engine without events */ }
-        }
+        this._detachEngine();
         this._map = null;
         this.dispatchEvent(new CustomEvent("contour:map-detach", { bubbles: true, composed: true }));
       };
@@ -1335,12 +1411,40 @@ class ContourMapArea extends ContourBase {
         // the buttons (the `controls` attribute) cannot leave them unwired.
         if (!this._chromeDelegated) {
           this._chromeDelegated = true;
-          this.addEventListener("click", (e) => {
+        // R31-88: the grip is a real control. A `cursor: grab` that cannot grab
+        // is a lie; ArrowUp/ArrowDown on the focused grip reorders the layer and
+        // emits contour:layer-reorder with the new position.
+        this.addEventListener("keydown", (e) => {
+          const handle = e.target && e.target.closest ? e.target.closest(".c-drag-handle--dots, .c-layer-panel__grip") : null;
+          if (!handle || !this.contains(handle)) return;
+          if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+          const item = handle.closest(".c-layer-panel__item");
+          if (!item) return;
+          const parent = item.parentNode;
+          const sib = e.key === "ArrowUp" ? item.previousElementSibling : item.nextElementSibling;
+          if (!sib || !sib.classList || !sib.classList.contains("c-layer-panel__item")) return;
+          e.preventDefault();
+          if (e.key === "ArrowUp") parent.insertBefore(item, sib);
+          else parent.insertBefore(sib, item);
+          try { handle.focus(); } catch (err) { /* ignore */ }
+          // R31-88: one detail shape for both pointer and keyboard reorder — the
+          // full ordered id list, same as the drag path.
+          const layerIds = Array.from(parent.querySelectorAll(":scope > .c-layer-panel__item")).map((el, i) => el.dataset.layerId || el.getAttribute("data-layer-id") || String(i));
+          this.dispatchEvent(new CustomEvent("contour:layer-reorder", { bubbles: true, composed: true, detail: { layerIds } }));
+        });
+         this.addEventListener("click", (e) => {
             const btn = e.target && e.target.closest ? e.target.closest(".c-map-slot__control") : null;
             if (!btn || !this.contains(btn)) return;
+            // R31-79: read the live engine, not the one captured at attach time,
+            // so a swapped engine (attachMap) is driven by the chrome.
+            const mm = this._map;
+            if (!mm) return;
+            // R31-83: an explicit `data-map-action` wins; fall back to the text
+            // heuristic only for a plain string control.
+            const action = btn.dataset.mapAction;
             const label = (btn.getAttribute("aria-label") || btn.textContent || "").toLowerCase();
-            const out = /out|minus|−|-/.test(label) && !/in\b/.test(label);
-            try { out ? m.zoomOut() : m.zoomIn(); } catch (err) { /* engine without zoom */ }
+            const out = action ? /out|minus|zoomout/i.test(action) : (/out|minus|−|-/.test(label) && !/in\b/.test(label));
+            try { out ? mm.zoomOut() : mm.zoomIn(); } catch (err) { /* engine without zoom */ }
           });
         }
         const readout = this.querySelector(".c-readout");
@@ -1348,9 +1452,11 @@ class ContourMapArea extends ContourBase {
           const coord = readout.querySelector(".c-readout__value--coord");
           const zoom = readout.querySelector(".c-readout__row:nth-child(2) .c-readout__value");
           const write = () => {
-            const c = m.getCenter();
+            const mm = this._map || m; // R31-79: live engine.
+            if (typeof mm.getCenter !== "function") return;
+            const c = mm.getCenter();
             if (coord && c) coord.textContent = `${c.lng.toFixed(6)}, ${c.lat.toFixed(6)}`;
-            if (zoom && typeof m.getZoom === "function") zoom.textContent = m.getZoom().toFixed(1);
+            if (zoom && typeof mm.getZoom === "function") zoom.textContent = mm.getZoom().toFixed(1);
           };
           try { m.on("move", write); } catch (e) { /* engine without events */ }
           write();
@@ -1359,12 +1465,24 @@ class ContourMapArea extends ContourBase {
         if (needle && typeof m.getBearing === "function") {
           const n = needle.querySelector(".c-compass__needle--n");
           const s = needle.querySelector(".c-compass__needle--s");
+          const compass = needle.closest("contour-compass");
           const pt = (deg) => { const r = (deg * Math.PI) / 180; return [20 + 16 * Math.sin(r), 20 - 16 * Math.cos(r)]; };
           const draw = () => {
-            const deg = -m.getBearing();
+            const mm = this._map || m; // R31-79: live engine.
+            if (typeof mm.getBearing !== "function") return;
+            const deg = -mm.getBearing();
             const [nx, ny] = pt(deg), [sx, sy] = pt(deg + 180);
             if (n) n.setAttribute("d", `M ${nx} ${ny} L 20 20 Z`);
             if (s) s.setAttribute("d", `M ${sx} ${sy} L 20 20 Z`);
+            // R31-81: the needle is decorative (aria-hidden); the compass's own
+            // accessible name carries the bearing so a rotation is announced.
+            if (compass) {
+              const cur = compass.getAttribute("aria-label") || "";
+              if (!cur || /^compass\b/i.test(cur)) {
+                const bearing = Math.round(((deg % 360) + 360) % 360);
+                compass.setAttribute("aria-label", `Compass, bearing ${bearing} degrees`);
+              }
+            }
           };
           try { m.on("rotate", draw); } catch (e) { /* engine without events */ }
           draw();
