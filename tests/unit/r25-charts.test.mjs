@@ -114,7 +114,9 @@ describe("R25-13 label and axis titles", () => {
     expect(host.getAttribute("aria-label")).toBe("Month");
     const ax = host.querySelector(".c-chart__axis");
     expect(ax.querySelector("[data-axis-title='y']").textContent).toBe("USD");
-    expect(ax.querySelector("[data-axis-title='x']").textContent).toBe("Month");
+    // The category title rides its own row under the plot once the value axis
+    // owns the column, so it is no longer a child of `.c-chart__axis`.
+    expect(host.querySelector(".c-chart__axis-x").textContent).toBe("Month");
   });
   it("an axis JSON with no name writes no empty aria-label", () => {
     const host = mount("contour-chart", { axis: JSON.stringify({ y: { domain: [0, 10] } }) });
