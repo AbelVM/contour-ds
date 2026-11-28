@@ -10023,7 +10023,7 @@
         },
         {
           "name": "contour-stepper",
-          "description": "Contour component `c-stepper` (complete-widget). Elements: c-stepper__list, c-stepper__nav, c-stepper__step.",
+          "description": "Contour component `c-stepper` (complete-widget). Elements: c-stepper__label, c-stepper__list, c-stepper__marker, c-stepper__nav, c-stepper__step.",
           "attributes": [
             {
               "name": "current",

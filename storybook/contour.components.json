@@ -5,10 +5,10 @@
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
     "blocks": 250,
-    "elements": 943,
+    "elements": 945,
     "variants": 141,
     "states": 409,
-    "tokens": 2785,
+    "tokens": 2789,
     "vars": 16,
     "inputs": 27,
     "tokensIndexed": 200
@@ -11547,9 +11547,11 @@
         "components-misc-widgets.css",
         "utilities.css"
       ],
-      "rules": 10,
+      "rules": 17,
       "elements": [
+        "c-stepper__label",
         "c-stepper__list",
+        "c-stepper__marker",
         "c-stepper__nav",
         "c-stepper__step"
       ],
@@ -11566,13 +11568,17 @@
       "slots": [],
       "parts": [],
       "tokens": [
+        "--color-border",
+        "--color-on-primary",
         "--color-primary",
         "--color-success",
         "--color-text-muted",
         "--density",
+        "--space-2xs",
         "--space-sm",
         "--space-xs",
-        "--type-sm"
+        "--type-sm",
+        "--type-xs"
       ],
       "vars": [],
       "inputs": [],
@@ -13994,6 +14000,7 @@
       "c-split-button",
       "c-split-map",
       "c-split-view",
+      "c-stepper",
       "c-steps",
       "c-streaming-chart",
       "c-style-panel",
@@ -14262,6 +14269,7 @@
       "c-pagination",
       "c-segmented",
       "c-skip-link",
+      "c-stepper",
       "c-time-slider",
       "c-toolbar"
     ],
@@ -15989,6 +15997,7 @@
       "c-spatial-filter",
       "c-split-button",
       "c-status-light",
+      "c-stepper",
       "c-steps",
       "c-streaming-chart",
       "c-style-panel",
@@ -16632,6 +16641,7 @@
       "c-spatial-filter",
       "c-stat",
       "c-status-light",
+      "c-stepper",
       "c-steps",
       "c-switch",
       "c-table",

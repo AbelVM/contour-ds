@@ -37,6 +37,23 @@
   }
   .c-stepper__step.is-current { color: var(--color-primary); font-weight: 600; }
   .c-stepper__step.is-done { color: var(--color-success); }
+  /* R31-149: number/check marker + label. The marker is a small circle so a
+     done step reads as a check, not just a colour change. */
+  .c-stepper__marker {
+    display: inline-grid;
+    place-items: center;
+    inline-size: calc(1.25rem * var(--density, 1));
+    block-size: calc(1.25rem * var(--density, 1));
+    margin-inline-end: calc(var(--space-2xs) * var(--density, 1));
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    font-size: var(--type-xs);
+    font-variant-numeric: tabular-nums;
+  }
+  .c-stepper__step.is-current .c-stepper__marker { border-color: var(--color-primary); }
+  .c-stepper__step.is-done .c-stepper__marker { background: var(--color-success); border-color: var(--color-success); color: var(--color-on-primary); }
+  .c-stepper__marker svg { inline-size: 0.8rem; block-size: 0.8rem; }
+  .c-stepper__label { min-inline-size: 0; }
   .c-stepper__nav { display: flex; flex-wrap: wrap; gap: calc(var(--space-xs) * var(--density, 1)); }
   .c-stepper__nav > * {
     min-inline-size: 0;

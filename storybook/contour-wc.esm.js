@@ -24516,7 +24516,18 @@ class ContourStepper extends ContourBase {
         if (i === current) li.setAttribute("aria-current", "step");
         // R24-114: steps are focusable.
         li.setAttribute("tabindex", i === current ? "0" : "-1");
-        li.textContent = typeof s === "string" ? s : (s.title || s.label || "");
+        // R31-149: a done step shows a check, the rest show their number; the
+        // marker is decorative (aria-hidden) and the label carries the name.
+        const marker = document.createElement("span");
+        marker.className = "c-stepper__marker";
+        marker.setAttribute("aria-hidden", "true");
+        if (i < current) marker.innerHTML = '<svg viewBox="0 0 24 24"><use href="#i-check" /></svg>';
+        else marker.textContent = String(i + 1);
+        li.appendChild(marker);
+        const label = document.createElement("span");
+        label.className = "c-stepper__label";
+        label.textContent = typeof s === "string" ? s : (s.title || s.label || "");
+        li.appendChild(label);
         list.appendChild(li);
       });
       const nav = this.ensure(".c-stepper__nav", () => { const el = document.createElement("div"); el.className = "c-stepper__nav c-btn-group"; return el; });
