@@ -11,9 +11,9 @@ import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from '.
  * filter. ArrowUp/Down/Home/End rove the cursor; Enter commits; Escape closes.
  */
 class ContourCombobox extends ContourBase {
-  static get observed() { return ["options", "placeholder", "label", "value", "multiple", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "empty", "skeleton", "virtual", "disabled", "required", "name", "cache-key", "no-cache"]; }
+  static get observed() { return ["options", "items", "placeholder", "label", "value", "multiple", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "empty", "skeleton", "virtual", "disabled", "required", "name", "cache-key", "no-cache"]; }
     static get formAssociated() { return true; }
-    static get properties() { return { options: { attribute: "options" }, placeholder: { attribute: "placeholder" }, label: { attribute: "label" }, value: { attribute: "value" }, multiple: { attribute: "multiple", type: Boolean }, virtual: { attribute: "virtual", type: Boolean }, src: { attribute: "src" }, disabled: { attribute: "disabled", type: Boolean }, required: { attribute: "required", type: Boolean }, name: { attribute: "name" } }; }
+    static get properties() { return { options: { attribute: "options" }, items: { attribute: "items" }, placeholder: { attribute: "placeholder" }, label: { attribute: "label" }, value: { attribute: "value" }, multiple: { attribute: "multiple", type: Boolean }, virtual: { attribute: "virtual", type: Boolean }, src: { attribute: "src" }, disabled: { attribute: "disabled", type: Boolean }, required: { attribute: "required", type: Boolean }, name: { attribute: "name" } }; }
     render() {
       this.classList.add("c-combobox");
 // Authored default captured before commit; form reset restores this.
@@ -21,7 +21,7 @@ class ContourCombobox extends ContourBase {
       wireStates(this);
       loadRemote(this, "options");
       if (renderStates(this, "combobox")) return;
-      const options = remoteData(this, "options");
+      const options = remoteData(this, "options") || this.getAttribute("options") || this.getAttribute("items");
       // Slot composition: authored <li> wins over JSON attribute.
       const authored = Array.from(this.children).filter((n) => !n.classList || (!n.classList.contains("c-combobox__input") && !n.classList.contains("c-combobox__list")));
       if ((options) && !authored.length) {
@@ -143,8 +143,12 @@ class ContourCombobox extends ContourBase {
       if (!filtered.length) {
         const empty = document.createElement("li");
         empty.className = "c-combobox__empty";
-        empty.setAttribute("role", "status");
-        empty.textContent = this.getAttribute("empty") || "No matches";
+        // Disabled option, not a live region: a listbox may only contain
+        // `option`, and `role="status"` inside one is an axe violation.
+        empty.setAttribute("role", "option");
+        empty.setAttribute("aria-disabled", "true");
+        empty.setAttribute("aria-selected", "false");
+        empty.textContent = this.getAttribute("empty") || labelText(this, "no-matches", "No matches");
         list.appendChild(empty);
       }
       if (this.hasAttribute("multiple")) list.setAttribute("aria-multiselectable", "true");

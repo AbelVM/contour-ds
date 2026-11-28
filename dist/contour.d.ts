@@ -49,7 +49,7 @@ export interface ContourChipFullElement extends ContourElement{variant?:S;key?:S
 export interface ContourCodeElement extends ContourElement{title?:S;copyable?:boolean;numbered?:boolean;}
 export interface ContourCodeTabsElement extends ContourElement{tabs?:S;src?:S;}
 export interface ContourColorPickerElement extends ContourFormElementBase{value?:S;label?:S;disabled?:boolean;required?:boolean;error?:S;help?:S;alpha?:boolean;presets?:S;}
-export interface ContourComboboxElement extends ContourFormElementBase{options?:S;placeholder?:S;label?:S;value?:S;multiple?:boolean;virtual?:boolean;src?:S;disabled?:boolean;required?:boolean;name?:S;}
+export interface ContourComboboxElement extends ContourFormElementBase{options?:S;items?:S;placeholder?:S;label?:S;value?:S;multiple?:boolean;virtual?:boolean;src?:S;disabled?:boolean;required?:boolean;name?:S;}
 export interface ContourCommandPaletteElement extends ContourElement{open?:boolean;items?:S;}
 export interface ContourCompareElement extends ContourElement{no?:S;text?:S;yes?:S;src?:S;}
 export interface ContourComparisonElement extends ContourElement{divider?:S;value?:S;before?:S;after?:S;beforeSrc?:S;afterSrc?:S;}

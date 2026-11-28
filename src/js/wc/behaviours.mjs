@@ -31,7 +31,7 @@
    ========================================================================= */
 
 // `contourId` is the shared counter: a generated node that needs an id (a
-import { contourId, supportsUntilFound, onDispose, navKey, isRtl } from './core.mjs';
+import { contourId, supportsUntilFound, onDispose, navKey, isRtl, labelText } from './core.mjs';
 
 // A host is wired once per behaviour. Re-entering is normal — the base class
 const WIRED_HOSTS = new WeakMap();
@@ -363,6 +363,30 @@ export function wireCombobox(host) {
     }
     optionList().forEach((o) => { o.hidden = !!(q && !o.textContent.toLowerCase().includes(q)); });
     cursor = -1;
+    // R31-24: an authored list that matches nothing used to render as an empty
+    // box — indistinguishable from a list that has not loaded. The virtual
+    // renderer already says "No matches"; this is the same row for the
+    // authored path.
+    const list = liveList();
+    if (!list) return;
+    const total = optionList().length;
+    const visible = optionList().filter((o) => !o.hidden).length;
+    const empty = list.querySelector(".c-combobox__empty");
+    if (total > 0 && visible === 0) {
+      if (!empty) {
+        const row = document.createElement(list.tagName === "UL" || list.tagName === "OL" ? "li" : "div");
+        row.className = "c-combobox__empty";
+        // A listbox may only contain `option`, so the row is a disabled option
+        // rather than a live region: `role="status"` here is an axe violation
+        // (aria-required-children) and an option that cannot be chosen says the
+        // same thing to a screen reader walking the list.
+        row.setAttribute("role", "option");
+        row.setAttribute("aria-disabled", "true");
+        row.setAttribute("aria-selected", "false");
+        row.textContent = labelText(host, "no-matches", "No matches");
+        list.appendChild(row);
+      }
+    } else if (empty) empty.remove();
   };
   const open = () => {
     const l = liveList();
