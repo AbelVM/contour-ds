@@ -327,7 +327,10 @@
     const lib = window.maplibregl;
     if (!lib || typeof lib.Map !== "function") return;
 
-    const STYLE = "https://demotiles.maplibre.org/style.json";
+    // OpenFreeMap's Liberty style serves vector tiles to z20+ (the MapLibre
+    // demo style caps at z6, so a z12 specimen rendered an empty canvas). No
+    // key, no attribution requirement beyond the engine's own credit control.
+    const STYLE = "https://tiles.openfreemap.org/styles/liberty";
     const CENTER = [-3.70379, 40.416775]; // Madrid — the readout specimens' centre
     const mounted = new WeakSet();
 
