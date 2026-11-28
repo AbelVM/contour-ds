@@ -8,10 +8,10 @@
     "elements": 942,
     "variants": 141,
     "states": 406,
-    "tokens": 2784,
+    "tokens": 2785,
     "vars": 16,
     "inputs": 27,
-    "tokensIndexed": 199
+    "tokensIndexed": 200
   },
   "blocks": [
     {
@@ -2838,6 +2838,7 @@
         "--radius-sm",
         "--radius-xl",
         "--radius-xs",
+        "--reveal-distance",
         "--shadow-xl",
         "--space-2xs",
         "--space-md",
@@ -15833,6 +15834,9 @@
       "c-tag",
       "c-time-series",
       "c-toast"
+    ],
+    "--reveal-distance": [
+      "c-command"
     ],
     "--ring-2": [
       "c-spinner"

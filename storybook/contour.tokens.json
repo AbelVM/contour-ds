@@ -1654,13 +1654,6 @@
         "unit": "s"
       }
     },
-    "reveal": {
-      "$type": "duration",
-      "$value": {
-        "value": 320,
-        "unit": "ms"
-      }
-    },
     "focus": {
       "$type": "duration",
       "$value": {
@@ -1677,15 +1670,6 @@
         0.22,
         1,
         0.36,
-        1
-      ]
-    },
-    "reveal": {
-      "$type": "cubicBezier",
-      "$value": [
-        0.16,
-        1,
-        0.3,
         1
       ]
     },
