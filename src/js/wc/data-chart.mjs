@@ -1,6 +1,6 @@
 import { ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, parseArrayAttr, stateLabel } from './states.mjs';
-import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths, niceTicks } from './svg.mjs';
+import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths, niceTicks, isMissing } from './svg.mjs';
 import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.mjs';
 
 const STREAM_BUFFER_MAX = 600;
@@ -410,6 +410,8 @@ svg.setAttribute("role", "group");
                   svg.setAttribute("preserveAspectRatio", "none");
                   svg.style.cssText = "position: absolute; inset: 0; width: 100%; height: 100%";
                   barRects(vals).forEach((r, ri) => {
+                    // R31-50: a missing value is not a zero bar — skip it.
+                    if (r.missing) return;
                     const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
                     rect.setAttribute("class", "c-chart__bar");
                     rect.setAttribute("data-series", String(i + 1));
@@ -482,6 +484,7 @@ svg.setAttribute("role", "group");
                     });
                   }
                   barRects(plotVals, backgroundVals.length ? { max: sharedMax } : undefined).forEach((r, ri) => {
+                    if (r.missing) return; // R31-50: missing is not a zero bar
                     const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
                     rect.setAttribute("class", "c-chart__bar");
                     rect.setAttribute("data-series", String(i + 1));
@@ -504,10 +507,12 @@ svg.setAttribute("role", "group");
                  svg.setAttribute("viewBox", "0 0 300 120");
                  svg.setAttribute("preserveAspectRatio", "none");
                  svg.style.cssText = "position: absolute; inset: 0; width: 100%; height: 100%";
-                 const pts = (Array.isArray(s.values) ? s.values : []).map((v) => {
-                   if (Array.isArray(v)) return { x: Number(v[0]) || 0, y: Number(v[1]) || 0 };
-                   return { x: Number(v && v.x) || 0, y: Number(v && v.y) || 0 };
-                 });
+                  // R31-50: a missing point (null/undefined entry) is skipped,
+                  // not plotted at the origin.
+                  const pts = (Array.isArray(s.values) ? s.values : []).filter((v) => !isMissing(v)).map((v) => {
+                    if (Array.isArray(v)) return { x: Number(v[0]) || 0, y: Number(v[1]) || 0 };
+                    return { x: Number(v && v.x) || 0, y: Number(v && v.y) || 0 };
+                  });
                  const xs = pts.map((p) => p.x);
                  const ys = pts.map((p) => p.y);
                  const minX = xs.length ? Math.min.apply(null, xs) : 0;
@@ -559,24 +564,37 @@ svg.setAttribute("role", "group");
                  path.style.setProperty("--c", color);
                  path.setAttribute("d", smoothPath(s.values));
                  svg.appendChild(path);
-                 // Point markers for keyboard/click access.
-                 const pts = polylinePoints(s.values).split(" ").map((p) => p.split(",").map(Number));
-                 pts.forEach((pt, pi) => {
-                   const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-                   circle.setAttribute("class", "c-chart__point");
-                   circle.setAttribute("data-series", String(i + 1));
-                   circle.setAttribute("data-index", String(pi));
-                   circle.style.setProperty("--c", color);
-                   circle.setAttribute("cx", String(pt[0]));
-                   circle.setAttribute("cy", String(pt[1]));
-                   circle.setAttribute("r", "3");
-                   circle.setAttribute("tabindex", pi === 0 ? "0" : "-1");
-                   circle.setAttribute("role", "button");
-                    circle.setAttribute("data-title", String(s.values[pi]));
-                    circle.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + String(s.values[pi]));
-                   svg.appendChild(circle);
-                 });
-                 frag.appendChild(svg);
+                  // Point markers for keyboard/click access. R31-50: skip
+                  // missing values and use the same finite domain as the path,
+                  // so a marker never sits at an implied zero.
+                  const finiteVals = s.values.filter((v) => !isMissing(v)).map(Number).filter((v) => Number.isFinite(v));
+                  const mx = finiteVals.reduce((a, b) => (b > a ? b : a), finiteVals.length ? finiteVals[0] : 1);
+                  const mn = finiteVals.reduce((a, b) => (b < a ? b : a), finiteVals.length ? finiteVals[0] : 0);
+                  const rng = (mx - mn) || 1;
+                  const vlen = s.values.length || 1;
+                  let firstMark = true;
+                  s.values.forEach((v, pi) => {
+                    if (isMissing(v)) return;
+                    const num = Number(v);
+                    if (!Number.isFinite(num)) return;
+                    const cx = (pi / Math.max(1, vlen - 1)) * 300;
+                    const cy = 120 - ((num - mn) / rng) * 120;
+                    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    circle.setAttribute("class", "c-chart__point");
+                    circle.setAttribute("data-series", String(i + 1));
+                    circle.setAttribute("data-index", String(pi));
+                    circle.style.setProperty("--c", color);
+                    circle.setAttribute("cx", String(cx));
+                    circle.setAttribute("cy", String(cy));
+                    circle.setAttribute("r", "3");
+                    circle.setAttribute("tabindex", firstMark ? "0" : "-1");
+                    firstMark = false;
+                    circle.setAttribute("role", "button");
+                    circle.setAttribute("data-title", String(v));
+                    circle.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + String(v));
+                    svg.appendChild(circle);
+                  });
+                  frag.appendChild(svg);
                }
              });
            } else {
@@ -650,7 +668,8 @@ svg.setAttribute("role", "group");
               tr.appendChild(td0);
               for (let i = 0; i < maxLen; i++) {
                 const td = document.createElement("td");
-                td.textContent = vals[i] != null ? String(vals[i]) : "";
+                // R31-50: a missing value is an empty cell, not "0"/"NaN".
+                td.textContent = isMissing(vals[i]) ? "" : String(vals[i]);
                 tr.appendChild(td);
               }
               tbody.appendChild(tr);
