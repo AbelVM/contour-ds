@@ -186,6 +186,7 @@ class ContourTabs extends ContourBase {
         if (authoredList) authoredList.setAttribute("aria-orientation", orientation);
         if (orientation === "vertical") this.classList.add("c-tabs--vertical"); else this.classList.remove("c-tabs--vertical");
 
+        const authoredIndex = authoredTabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
         authoredTabs.forEach((tab, i) => {
           if (!tab.classList.contains("c-tabs__tab")) tab.classList.add("c-tabs__tab");
           if (!tab.getAttribute("role")) tab.setAttribute("role", "tab");
@@ -209,7 +210,7 @@ class ContourTabs extends ContourBase {
               this.appendChild(panel);
             }
           }
-          const selected = i === 0 || tab.getAttribute("aria-selected") === "true";
+          const selected = authoredIndex >= 0 ? i === authoredIndex : i === 0;
           tab.setAttribute("aria-selected", String(selected));
           tab.tabIndex = selected ? 0 : -1;
           const ctrl = tab.getAttribute("aria-controls");

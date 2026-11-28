@@ -678,6 +678,7 @@
           this._ensureCache = new Map();
           this._ensureCacheGen = this._contourRenderGen;
           this._countRender();
+          const _preRenderClasses = new Set(Array.from(this.classList));
           try { this.render(); }
           catch (e) { console.error("Contour render error:", e); this.textContent = labelText(this, "render-error", "Component failed to render."); }
          this._contourGenerated = Array.from(this.childNodes).filter((n) => !before.includes(n));
@@ -798,6 +799,9 @@
          try { this.render(); }
          catch (e) { console.error("Contour render error:", e); this.textContent = labelText(this, "render-error", "Component failed to render."); }
         this._contourGenerated = Array.from(this.childNodes).filter((n) => !before.includes(n));
+        // R31-02: remember the classes this render added, so the next pass
+        // removes only those and never a consumer's own class.
+        this._contourOwnedClasses = new Set(Array.from(this.classList).filter((c) => !_preRenderClasses.has(c)));
         this._applyDensity();
         // Restore preserved form control values. A re-render that adds or removes a control must not wipe the rest: keyed contr...
         const newControls = Array.from(this.querySelectorAll("input, textarea, select"));

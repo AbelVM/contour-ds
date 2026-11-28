@@ -830,16 +830,43 @@ class ContourToast extends ContourBase {
       } else if (btn) {
         btn.remove();
       }
+      // R31-65: a toast the reader cannot dismiss is a notification, not a
+      // message. The close action is part of the component at every duration.
+      let close = this.querySelector(".c-toast__close");
+      if (!close) {
+        close = document.createElement("button");
+        close.className = "c-toast__close";
+        close.type = "button";
+        close.setAttribute("aria-label", labelText(this, "close", "Close"));
+        close.textContent = "×";
+        this.appendChild(close);
+      }
     }
     enhance() {
       if (this._wiredToast) return;
       this._wiredToast = true;
-      this._toastTimer = setTimeout(() => this._dismiss(), this._durationMs());
+      this.addEventListener("click", (e) => {
+        const close = e.target && e.target.closest ? e.target.closest(".c-toast__close") : null;
+        if (close) { e.preventDefault(); this._dismiss(); }
+      });
+      const pause = () => { clearTimeout(this._toastTimer); this._toastTimer = null; };
+      this.addEventListener("mouseenter", pause);
+      this.addEventListener("focusin", pause);
+      this.addEventListener("mouseleave", () => this._arm());
+      this.addEventListener("focusout", () => this._arm());
+      this._arm();
       onDispose(this, () => clearTimeout(this._toastTimer));
     }
     _durationMs() {
-      const ms = (this._toastDuration && this._toastDuration > 0) ? this._toastDuration : (this.duration && this.duration > 0) ? this.duration : 1500;
-      return ms;
+      const raw = (this._toastDuration != null) ? Number(this._toastDuration) : Number(this.duration);
+      if (raw === 0) return 0;
+      return raw > 0 ? raw : 4000;
+    }
+    _arm() {
+      clearTimeout(this._toastTimer);
+      this._toastTimer = null;
+      const ms = this._durationMs();
+      if (ms > 0) this._toastTimer = setTimeout(() => this._dismiss(), ms);
     }
     _dismiss() {
       clearTimeout(this._toastTimer);
@@ -863,10 +890,9 @@ class ContourToast extends ContourBase {
         if (!btn) { btn = document.createElement("button"); btn.className = "c-toast__action"; btn.type = "button"; this.appendChild(btn); }
         btn.textContent = action;
       } else if (btn) btn.remove();
-      if (opts && opts.duration) this._toastDuration = Number(opts.duration);
+      if (opts && opts.duration != null) this._toastDuration = Number(opts.duration);
       this.removeAttribute("hidden");
-      clearTimeout(this._toastTimer);
-      this._toastTimer = setTimeout(() => this._dismiss(), this._durationMs());
+      this._arm();
     }
   }
   define("contour-toast", ContourToast);
@@ -954,6 +980,13 @@ class ContourToastHost extends ContourBase {
         toast.setAttribute("aria-live", "polite");
         toast.setAttribute("aria-atomic", "true");
         if (opts.variant) toast.classList.add("c-toast--" + opts.variant);
+        const icon = statusIcon(opts.variant);
+        if (icon) {
+          const ic = document.createElement("span");
+          ic.className = "c-toast__icon";
+          ic.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + icon + '" /></svg>';
+          toast.appendChild(ic);
+        }
         toast.dataset.message = message == null ? "" : String(message);
         const text = document.createElement("span");
         text.className = "c-toast__text";
@@ -974,6 +1007,23 @@ class ContourToastHost extends ContourBase {
           });
           toast.appendChild(btn);
         }
+        const close = document.createElement("button");
+        close.type = "button";
+        close.className = "c-toast__close";
+        close.setAttribute("aria-label", labelText(this, "close", "Close"));
+        close.textContent = "×";
+        toast.appendChild(close);
+        close.addEventListener("click", (e) => { e.stopPropagation(); dismiss(toast); });
+        toast._arm = () => {
+          clearTimeout(toast._timer);
+          const d = opts.duration;
+          const ms = d === 0 ? 0 : (d > 0 ? d : 4000);
+          if (ms > 0) toast._timer = setTimeout(() => dismiss(toast), ms);
+        };
+        toast.addEventListener("mouseenter", () => clearTimeout(toast._timer));
+        toast.addEventListener("focusin", () => clearTimeout(toast._timer));
+        toast.addEventListener("mouseleave", toast._arm);
+        toast.addEventListener("focusout", toast._arm);
         return toast;
       };
       const dismiss = (toast) => {
@@ -985,19 +1035,16 @@ class ContourToastHost extends ContourBase {
         pump();
       };
       const pump = () => {
-        if (this._toastActive && this._toastActive.parentNode) return;
-        // dedup: skip queued items whose message matches the one just shown
+        // R31-65: stack independent messages; each toast owns its timer and
+        // close button. A host-level queue still dedups identical messages.
         while (this._toastQueue.length) {
           const next = this._toastQueue.shift();
           if (next._deduped) continue;
           const toast = buildToast(next.message, next.opts);
           this._toastActive = toast;
           this.appendChild(toast);
-          const ms = (next.opts && next.opts.duration && next.opts.duration > 0) ? next.opts.duration : 3000;
-          toast._timer = setTimeout(() => dismiss(toast), ms);
-          return;
+          toast._arm();
         }
-        this._toastActive = null;
       };
       this.show = (message, opts) => {
         opts = opts || {};
@@ -1006,7 +1053,7 @@ class ContourToastHost extends ContourBase {
         const active = this._toastActive;
         if (active && active.dataset && active.dataset.message === key && key !== "") {
           if (active._timer) { clearTimeout(active._timer); }
-          const ms = (opts.duration && opts.duration > 0) ? opts.duration : 3000;
+          const ms = (opts.duration && opts.duration > 0) ? opts.duration : 4000;
           active._timer = setTimeout(() => dismiss(active), ms);
           return active;
         }

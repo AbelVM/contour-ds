@@ -446,6 +446,26 @@
   }
   .c-toast__text { font-size: var(--type-sm); }
 
+  .c-toast__close {
+    margin-inline-start: auto;
+    display: inline-grid;
+    place-items: center;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-xs);
+    background: none;
+    color: var(--color-text-subtle);
+    cursor: pointer;
+    font-size: var(--type-md);
+    line-height: 1;
+  }
+  .c-toast__close:hover {
+    background: var(--color-surface-3);
+    color: var(--color-text-strong);
+  }
+
   .c-tree-grid__label { font-size: var(--type-sm); }
   .c-tree-grid__toggle { line-height: 1; min-block-size: 1.5rem; min-inline-size: 1.5rem; }
   .c-tree-grid__table td[role="gridcell"] { padding-inline-start: calc(var(--tree-depth, 0) * 1.25rem); }
