@@ -130,6 +130,7 @@ export interface ContourLiveBadgeElement extends ContourElement{label?:S;state?:
 export interface ContourLoadingElement extends ContourElement{label?:S;}
 export interface ContourMapAreaElement extends ContourElement{attribution?:S;"attribution-mark"?:S;scale?:S;controls?:S;style?:S;"style-name"?:S;}
 export interface ContourMapFooterElement extends ContourElement{brand?:S;}
+export interface ContourMapLegendElement extends ContourElement{items?:S;label?:S;collapsed?:boolean;}
 export interface ContourMapPanelElement extends ContourElement{title?:S;}
 export interface ContourMapPopupElement extends ContourElement{title?:S;content?:S;"cluster-count"?:number;"cluster-expanded"?:boolean;"cluster-items"?:S;}
 export interface ContourMapSlotElement extends ContourElement{attribution?:S;scale?:S;chrome?:S;}
@@ -362,6 +363,7 @@ declare global { interface HTMLElementTagNameMap {
   "contour-logos":ContourElement;
   "contour-map-area":ContourMapAreaElement;
   "contour-map-footer":ContourMapFooterElement;
+  "contour-map-legend":ContourMapLegendElement;
   "contour-map-panel":ContourMapPanelElement;
   "contour-map-popup":ContourMapPopupElement;
   "contour-map-slot":ContourMapSlotElement;

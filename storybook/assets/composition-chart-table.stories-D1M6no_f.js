@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./data--z-AGzOh.js";import{t as n}from"./map-Q5h_IoB_.js";var r,i,a,o,s,c;function l(){return(l=e((()=>{t(),n(),{expect:r}=__STORYBOOK_MODULE_TEST__,i={title:`Contour/Compositions/ChartTable`,tags:[`autodocs`],parameters:{a11y:{test:`error`},contour:{maturity:`composition`}}},a={render:()=>{let e=document.createElement(`div`);return e.style.display=`grid`,e.style.gridTemplateColumns=`1fr 1fr`,e.style.gap=`1rem`,e.innerHTML=`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./data--z-AGzOh.js";import{t as n}from"./map-Dj9CwBKV.js";var r,i,a,o,s,c;function l(){return(l=e((()=>{t(),n(),{expect:r}=__STORYBOOK_MODULE_TEST__,i={title:`Contour/Compositions/ChartTable`,tags:[`autodocs`],parameters:{a11y:{test:`error`},contour:{maturity:`composition`}}},a={render:()=>{let e=document.createElement(`div`);return e.style.display=`grid`,e.style.gridTemplateColumns=`1fr 1fr`,e.style.gap=`1rem`,e.innerHTML=`
       <div>
         <h3>Volume by Region</h3>
         <contour-chart

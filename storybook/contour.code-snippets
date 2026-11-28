@@ -1462,6 +1462,17 @@
     "description": "Contour c-map-footer (complete-widget)",
     "scope": "html,vue,jsx,tsx"
   },
+  "Contour: contour-map-legend": {
+    "prefix": [
+      "contour-map-legend",
+      "c-map-legend"
+    ],
+    "body": [
+      "<contour-map-legend items=\"${1:items}\" label=\"${2:label}\">$0</contour-map-legend>"
+    ],
+    "description": "Contour c-map-legend (complete-widget)",
+    "scope": "html,vue,jsx,tsx"
+  },
   "Contour: contour-map-panel": {
     "prefix": [
       "contour-map-panel",

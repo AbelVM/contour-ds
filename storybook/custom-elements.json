@@ -17280,6 +17280,62 @@
         },
         {
           "kind": "class",
+          "name": "ContourMapLegendElement",
+          "tagName": "contour-map-legend",
+          "customElement": true,
+          "description": "Contour component c-map-legend (complete-widget).",
+          "attributes": [
+            {
+              "name": "collapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-map-legend."
+            },
+            {
+              "name": "items",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-map-legend."
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-map-legend."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "collapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "collapsed"
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "items"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "label"
+            }
+          ]
+        },
+        {
+          "kind": "class",
           "name": "ContourMapPanelElement",
           "tagName": "contour-map-panel",
           "customElement": true,
@@ -33043,6 +33099,14 @@
           "name": "contour-map-footer",
           "declaration": {
             "name": "ContourMapFooterElement",
+            "module": "dist/contour-wc.esm.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "contour-map-legend",
+          "declaration": {
+            "name": "ContourMapLegendElement",
             "module": "dist/contour-wc.esm.js"
           }
         },

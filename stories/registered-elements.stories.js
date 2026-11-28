@@ -192,6 +192,7 @@ export const Loading = { ...makeStory("contour-loading"), parameters: { contour:
 export const Logos = { ...makeStory("contour-logos"), parameters: { contour: { maturity: "complete-widget" } } };
 export const MapArea = { ...makeStory("contour-map-area"), parameters: { contour: { maturity: "complete-widget" } } };
 export const MapFooter = { ...makeStory("contour-map-footer"), parameters: { contour: { maturity: "complete-widget" } } };
+export const MapLegend = { ...makeStory("contour-map-legend"), parameters: { contour: { maturity: "complete-widget" } } };
 export const MapPanel = { ...makeStory("contour-map-panel"), parameters: { contour: { maturity: "complete-widget" } } };
 export const MapPopup = { ...makeStory("contour-map-popup"), parameters: { contour: { maturity: "complete-widget" } } };
 export const MapSlot = { ...makeStory("contour-map-slot"), parameters: { contour: { maturity: "complete-widget" } } };

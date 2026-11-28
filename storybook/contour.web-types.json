@@ -5356,6 +5356,31 @@
           }
         },
         {
+          "name": "contour-map-legend",
+          "description": "Contour component `c-map-legend` (complete-widget). Elements: c-map-legend__item, c-map-legend__list, c-map-legend__swatch.",
+          "attributes": [
+            {
+              "name": "collapsed",
+              "description": "Boolean attribute for c-map-legend."
+            },
+            {
+              "name": "items",
+              "description": "Attribute for c-map-legend."
+            },
+            {
+              "name": "label",
+              "description": "Attribute for c-map-legend."
+            }
+          ],
+          "js": {
+            "properties": [],
+            "events": []
+          },
+          "source": {
+            "module": "contour-ds"
+          }
+        },
+        {
           "name": "contour-map-panel",
           "description": "Contour component `c-map-panel` (complete-widget). Variants: c-map-panel--bottom, c-map-panel--left, c-map-panel--right, c-map-panel--top. Parts: map-panel. Slots: (default).",
           "attributes": [

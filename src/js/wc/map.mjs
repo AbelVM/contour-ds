@@ -1744,3 +1744,43 @@ class ContourSplitMap extends ContourBase {
     }
   }
   define("contour-split-map", ContourSplitMap);
+// R31-131: a collapsible map overlay legend. Composes a legend list + a
+// toggle head; the engine owns the layers, the legend only shows their names.
+class ContourMapLegend extends ContourBase {
+    static get observed() { return ["items", "label", "collapsed"]; }
+    static get properties() { return { items: { attribute: "items" }, label: { attribute: "label" }, collapsed: { attribute: "collapsed", type: Boolean } }; }
+    render() {
+      this.classList.add("c-map-legend");
+      const label = this.getAttribute("label") || labelText(this, "legend", "Legend");
+      const head = this.ensure(".c-map-legend__head", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--sm c-map-legend__head"; return b; });
+      head.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-layers" /></svg>';
+      head.appendChild(document.createTextNode(" " + label));
+      const collapsed = this.hasAttribute("collapsed");
+      head.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      let items = [];
+      try { const p = JSON.parse(this.getAttribute("items") || "[]"); if (Array.isArray(p)) items = p; } catch (e) { /* empty */ }
+      const list = this.ensure(".c-map-legend__list", () => { const l = document.createElement("ul"); l.className = "c-map-legend__list"; return l; });
+      list.innerHTML = "";
+      if (!collapsed) {
+        items.forEach((it) => {
+          const name = typeof it === "string" ? it : (it.label || it.name || "");
+          const color = (typeof it === "object" && it) ? it.color : null;
+          const li = document.createElement("li");
+          li.className = "c-map-legend__item";
+          if (color) { const sw = document.createElement("span"); sw.className = "c-map-legend__swatch"; sw.style.setProperty("--c", color); li.appendChild(sw); }
+          li.appendChild(document.createTextNode(" " + name));
+          list.appendChild(li);
+        });
+      }
+    }
+    enhance() {
+      if (this._wiredMapLegend) return;
+      this._wiredMapLegend = true;
+      this.addEventListener("click", (e) => {
+        const h = e.target && e.target.closest ? e.target.closest(".c-map-legend__head") : null;
+        if (!h || !this.contains(h)) return;
+        this.toggleAttribute("collapsed");
+      });
+    }
+  }
+  define("contour-map-legend", ContourMapLegend);

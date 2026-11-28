@@ -4,13 +4,13 @@
   "generatedBy": "tools/build.mjs, from tools/lib/inventory.mjs",
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
-    "blocks": 253,
-    "elements": 950,
+    "blocks": 254,
+    "elements": 953,
     "variants": 141,
     "states": 413,
-    "tokens": 2808,
+    "tokens": 2815,
     "vars": 16,
-    "inputs": 27,
+    "inputs": 28,
     "tokensIndexed": 200
   },
   "blocks": [
@@ -7640,6 +7640,48 @@
       }
     },
     {
+      "name": "c-map-legend",
+      "maturity": "complete-widget",
+      "sheets": [
+        "components-data-maps.css"
+      ],
+      "rules": 4,
+      "elements": [
+        "c-map-legend__item",
+        "c-map-legend__list",
+        "c-map-legend__swatch"
+      ],
+      "variants": [],
+      "states": [],
+      "attributes": [
+        "items",
+        "label",
+        "collapsed"
+      ],
+      "booleanAttributes": [
+        "collapsed"
+      ],
+      "slots": [],
+      "parts": [],
+      "tokens": [
+        "--color-border",
+        "--color-surface-1",
+        "--density",
+        "--radius-sm",
+        "--space-2xs",
+        "--space-xs",
+        "--type-sm"
+      ],
+      "vars": [],
+      "inputs": [
+        "--c"
+      ],
+      "renderedIn": {
+        "guide": false,
+        "templates": []
+      }
+    },
+    {
       "name": "c-map-panel",
       "maturity": "complete-widget",
       "sheets": [
@@ -14088,6 +14130,7 @@
       "c-layer-switch",
       "c-legend",
       "c-map-footer",
+      "c-map-legend",
       "c-map-panel",
       "c-map-popup",
       "c-map-slot",
@@ -14667,6 +14710,7 @@
       "c-legend",
       "c-live-badge",
       "c-map-footer",
+      "c-map-legend",
       "c-map-panel",
       "c-map-popup",
       "c-map-slot",
@@ -15316,6 +15360,7 @@
       "c-loading",
       "c-logos",
       "c-map-footer",
+      "c-map-legend",
       "c-map-panel",
       "c-map-popup",
       "c-map-slot",
@@ -15917,6 +15962,7 @@
       "c-layer-panel",
       "c-layer-switch",
       "c-legend",
+      "c-map-legend",
       "c-map-slot",
       "c-measure",
       "c-menu",
@@ -16104,6 +16150,7 @@
       "c-layer-panel",
       "c-layer-switch",
       "c-legend",
+      "c-map-legend",
       "c-map-panel",
       "c-map-popup",
       "c-measure",
@@ -16391,6 +16438,7 @@
       "c-layer-switch",
       "c-legend",
       "c-loading",
+      "c-map-legend",
       "c-measure",
       "c-notification-center",
       "c-panel",
@@ -16663,6 +16711,7 @@
       "c-landing-features",
       "c-layer-panel",
       "c-layer-switch",
+      "c-map-legend",
       "c-map-popup",
       "c-measure",
       "c-notification-center",

@@ -10235,6 +10235,37 @@
     font-weight: 600;
   }
 
+  /* R31-131: collapsible map overlay legend. */
+  .c-map-legend {
+    display: inline-flex;
+    flex-direction: column;
+    gap: calc(var(--space-2xs) * var(--density, 1));
+    padding: calc(var(--space-xs) * var(--density, 1));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-1);
+  }
+  .c-map-legend__list {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--space-2xs) * var(--density, 1));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .c-map-legend__item {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--space-2xs) * var(--density, 1));
+    font-size: var(--type-sm);
+  }
+  .c-map-legend__swatch {
+    inline-size: 0.7rem;
+    block-size: 0.7rem;
+    border-radius: 2px;
+    background: var(--c, var(--color-border));
+  }
+
   .c-layer-switch__empty,
   .c-layer-switch__loading,
   .c-layer-switch__error {

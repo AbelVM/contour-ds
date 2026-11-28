@@ -5607,6 +5607,33 @@
       ]
     },
     {
+      "name": "contour-map-legend",
+      "description": {
+        "kind": "markdown",
+        "value": "Contour component `c-map-legend` (complete-widget). Elements: c-map-legend__item, c-map-legend__list, c-map-legend__swatch."
+      },
+      "attributes": [
+        {
+          "name": "collapsed",
+          "description": "Boolean attribute for c-map-legend."
+        },
+        {
+          "name": "items",
+          "description": "Attribute for c-map-legend."
+        },
+        {
+          "name": "label",
+          "description": "Attribute for c-map-legend."
+        }
+      ],
+      "references": [
+        {
+          "name": "Contour docs",
+          "url": "dist/docs/"
+        }
+      ]
+    },
+    {
       "name": "contour-map-panel",
       "description": {
         "kind": "markdown",

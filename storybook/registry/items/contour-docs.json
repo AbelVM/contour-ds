@@ -3,7 +3,7 @@
   "name": "contour-docs",
   "type": "registry:style",
   "title": "Contour docs",
-  "description": "Contour docs surface: 215.1 kB of layered CSS, self-contained (the core layer is already inside it), 253 blocks and 309 custom properties declared under src/.",
+  "description": "Contour docs surface: 215.1 kB of layered CSS, self-contained (the core layer is already inside it), 254 blocks and 309 custom properties declared under src/.",
   "registryDependencies": [],
   "files": [
     {

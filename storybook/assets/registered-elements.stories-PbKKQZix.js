@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import"./iframe-CWvXwUsQ.js";import{t as ee}from"./interaction-B7AfcO4E.js";import{t as te}from"./feedback-Bp_kqNdj.js";import{n as ne,r as re}from"./metadata-BuFRGzzI.js";import{a as ie,i as ae,n as oe,o as se,r as ce,t as le}from"./ui-data-D4pT4wRl.js";import{t as ue}from"./data--z-AGzOh.js";import{t as de}from"./content-C-qVKaF9.js";import{t as fe}from"./dashboard-R2d52V8W.js";import{t as pe}from"./docs-Ctwpppo_.js";import{t as me}from"./forms-BLwZ-MZz.js";import{t as he}from"./layout-MS66QY6T.js";import{t as ge}from"./map-Q5h_IoB_.js";import{t as _e}from"./misc-CDMevkUm.js";import{t as ve}from"./navigation-CAgSCm4K.js";import{t as ye}from"./registration-_sHK6NLz.js";import{t as be}from"./shadow-5XbP5Ev2.js";import{n as xe,r as Se,t as Ce}from"./fixtures-eBgUsXs8.js";function t(e){return{args:xe(e),argTypes:ne(e),render:ee=>{let te=Ce(document.createElement(e),e);for(let[e,ne]of Object.entries(ee))ne!==void 0&&te.setAttribute(e,String(ne));return te},play:async({canvasElement:ee})=>{let te=ee.querySelector(e);await we(te).toBeTruthy(),Object.keys(xe(e)).length&&await we(te.textContent).not.toMatch(/no data/i)}}}var we,Te,n,r,i,a,o,s,c,l,u,d,f,p,m,h,g,_,v,y,b,x,S,C,w,T,E,D,O,k,A,j,M,N,P,F,I,L,R,z,B,V,H,U,W,G,K,q,J,Y,X,Z,Ee,De,Oe,ke,Ae,je,Me,Ne,Pe,Fe,Ie,Le,Re,ze,Be,Ve,He,Ue,We,Ge,Ke,qe,Je,Ye,Xe,Ze,Qe,$e,et,tt,nt,rt,it,at,ot,st,ct,lt,ut,dt,ft,pt,mt,ht,gt,_t,vt,yt,bt,xt,St,Ct,wt,Tt,Et,Dt,Ot,kt,At,jt,Mt,Nt,Pt,Ft,It,Lt,Rt,zt,Bt,Vt,Ht,Ut,Wt,Gt,Q,Kt,qt,Jt,Yt,Xt,Zt,Qt,$t,en,tn,nn,rn,an,on,sn,cn,ln,un,dn,fn,pn,mn,hn,gn,_n,vn,yn,bn,xn,Sn,Cn,wn,Tn,En,Dn,On,kn,An,jn,Mn,Nn,Pn,Fn,In,Ln,Rn,zn,Bn,Vn,Hn,Un,Wn,Gn,Kn,qn,Jn,Yn,Xn,Zn,Qn,$n,er,tr,nr,rr,ir,ar,or,sr,cr,lr,ur,dr,fr,pr,mr,hr,gr,_r,vr,yr,br,xr,Sr,Cr,wr,Tr,Er,Dr,Or,kr,Ar,jr,Mr,Nr,Pr,Fr,Ir,Lr,Rr,zr,Br,Vr,Hr,Ur,Wr,Gr,Kr,qr,Jr,Yr,Xr,Zr,Qr,$r,ei,ti,ni,ri,ii,$,ai;function oi(){return(oi=e((()=>{de(),fe(),ue(),pe(),te(),me(),ee(),he(),ge(),_e(),ve(),ye(),be(),se(),ie(),ae(),ce(),oe(),le(),Se(),re(),{expect:we}=__STORYBOOK_MODULE_TEST__,Te={title:`Contour/Elements`,tags:[`autodocs`],parameters:{a11y:{test:`todo`},issue:`SB-04a`,a11yTodo:{owner:`Contour maintainers`,rootCause:`generated catalogue spans incomplete contexts`,mitigation:`promote mature elements to focused stories`,review:`2026-12-01`}}},n={...t(`contour-accordion`),parameters:{contour:{maturity:`complete-widget`}}},r={...t(`contour-activity`),parameters:{contour:{maturity:`complete-widget`}}},i={...t(`contour-activity-feed`),parameters:{contour:{maturity:`complete-widget`}}},a={...t(`contour-advanced`),parameters:{contour:{maturity:`complete-widget`}}},o={...t(`contour-affordance`),parameters:{contour:{maturity:`complete-widget`}}},s={...t(`contour-affordances`),parameters:{contour:{maturity:`complete-widget`}}},c={...t(`contour-alert`),parameters:{contour:{maturity:`complete-widget`}}},l={...t(`contour-analysis-stack`),parameters:{contour:{maturity:`complete-widget`}}},u={...t(`contour-anchor`),parameters:{contour:{maturity:`complete-widget`}}},d={...t(`contour-animation-controls`),parameters:{contour:{maturity:`complete-widget`}}},f={...t(`contour-annotation`),parameters:{contour:{maturity:`complete-widget`}}},p={...t(`contour-app`),parameters:{contour:{maturity:`composition`}}},m={...t(`contour-app-body`),parameters:{contour:{maturity:`composition`}}},h={...t(`contour-avatar`),parameters:{contour:{maturity:`complete-widget`}}},g={...t(`contour-avatar-group`),parameters:{contour:{maturity:`complete-widget`}}},_={...t(`contour-axis`),parameters:{contour:{maturity:`complete-widget`}}},v={...t(`contour-badge`),parameters:{contour:{maturity:`complete-widget`}}},y={...t(`contour-badge-overflow`),parameters:{contour:{maturity:`complete-widget`}}},b={...t(`contour-banner`),parameters:{contour:{maturity:`complete-widget`}}},x={...t(`contour-basemap-switcher`),parameters:{contour:{maturity:`complete-widget`}}},S={...t(`contour-bivariate`),parameters:{contour:{maturity:`complete-widget`}}},C={...t(`contour-bivariate-legend`),parameters:{contour:{maturity:`complete-widget`}}},w={...t(`contour-box`),parameters:{contour:{maturity:`primitive`}}},T={...t(`contour-brand`),parameters:{contour:{maturity:`complete-widget`}}},E={...t(`contour-breadcrumb`),parameters:{contour:{maturity:`complete-widget`}}},D={...t(`contour-brownout`),parameters:{contour:{maturity:`scaffold`}}},O={...t(`contour-brush`),parameters:{contour:{maturity:`complete-widget`}}},k={...t(`contour-btn`),parameters:{contour:{maturity:`complete-widget`}}},A={...t(`contour-btn-group`),parameters:{contour:{maturity:`complete-widget`}}},j={...t(`contour-calendar`),parameters:{contour:{maturity:`complete-widget`}}},M={...t(`contour-callout`),parameters:{contour:{maturity:`complete-widget`}}},N={...t(`contour-card`),parameters:{contour:{maturity:`complete-widget`}}},P={...t(`contour-carousel`),parameters:{contour:{maturity:`complete-widget`}}},F={...t(`contour-catchment`),parameters:{contour:{maturity:`complete-widget`}}},I={...t(`contour-category`),parameters:{contour:{maturity:`complete-widget`}}},L={...t(`contour-changelog`),parameters:{contour:{maturity:`complete-widget`}}},R={...t(`contour-chart`),parameters:{contour:{maturity:`complete-widget`}}},z={...t(`contour-chart-grid`),parameters:{contour:{maturity:`complete-widget`}}},B={...t(`contour-check`),parameters:{contour:{maturity:`complete-widget`}}},V={...t(`contour-checkbox-group`),parameters:{contour:{maturity:`complete-widget`}}},H={...t(`contour-chip`),parameters:{contour:{maturity:`complete-widget`}}},U={...t(`contour-cluster`),parameters:{contour:{maturity:`primitive`}}},W={...t(`contour-code`),parameters:{contour:{maturity:`complete-widget`}}},G={...t(`contour-code-tabs`),parameters:{contour:{maturity:`complete-widget`}}},K={...t(`contour-color-picker`),parameters:{contour:{maturity:`complete-widget`}}},q={...t(`contour-column-picker`),parameters:{contour:{maturity:`complete-widget`}}},J={...t(`contour-combobox`),parameters:{contour:{maturity:`complete-widget`}}},Y={...t(`contour-command`),parameters:{contour:{maturity:`complete-widget`}}},X={...t(`contour-command-palette`),parameters:{contour:{maturity:`complete-widget`}}},Z={...t(`contour-compare`),parameters:{contour:{maturity:`complete-widget`}}},Ee={...t(`contour-comparison`),parameters:{contour:{maturity:`complete-widget`}}},De={...t(`contour-compass`),parameters:{contour:{maturity:`complete-widget`}}},Oe={...t(`contour-container`),parameters:{contour:{maturity:`primitive`}}},ke={...t(`contour-context-menu`),parameters:{contour:{maturity:`complete-widget`}}},Ae={...t(`contour-contour-plot`),parameters:{contour:{maturity:`complete-widget`}}},je={...t(`contour-coordinate`),parameters:{contour:{maturity:`complete-widget`}}},Me={...t(`contour-cta`),parameters:{contour:{maturity:`complete-widget`}}},Ne={...t(`contour-dash-freshness`),parameters:{contour:{maturity:`complete-widget`}}},Pe={...t(`contour-dash-kpi-row`),parameters:{contour:{maturity:`composition`}}},Fe={...t(`contour-dash-shell`),parameters:{contour:{maturity:`composition`}}},Ie={...t(`contour-dash-toolbar`),parameters:{contour:{maturity:`composition`}}},Le={...t(`contour-dashboard-grid`),parameters:{contour:{maturity:`complete-widget`}}},Re={...t(`contour-data-export`),parameters:{contour:{maturity:`complete-widget`}}},ze={...t(`contour-data-grid`),parameters:{contour:{maturity:`complete-widget`}}},Be={...t(`contour-data-table`),parameters:{contour:{maturity:`complete-widget`}}},Ve={...t(`contour-datamark`),parameters:{contour:{maturity:`complete-widget`}}},He={...t(`contour-date-picker`),parameters:{contour:{maturity:`complete-widget`}}},Ue={...t(`contour-date-range`),parameters:{contour:{maturity:`complete-widget`}}},We={...t(`contour-delta`),parameters:{contour:{maturity:`complete-widget`}}},Ge={...t(`contour-density-toggle`),parameters:{contour:{maturity:`complete-widget`}}},Ke={...t(`contour-destructive-hint`),parameters:{contour:{maturity:`complete-widget`}}},qe={...t(`contour-dialog`),parameters:{contour:{maturity:`complete-widget`}}},Je={...t(`contour-diff`),parameters:{contour:{maturity:`complete-widget`}}},Ye={...t(`contour-disclosure`),parameters:{contour:{maturity:`complete-widget`}}},Xe={...t(`contour-divider`),parameters:{contour:{maturity:`primitive`}}},Ze={...t(`contour-do-dont`),parameters:{contour:{maturity:`complete-widget`}}},Qe={...t(`contour-docs-nav`),parameters:{contour:{maturity:`composition`}}},$e={...t(`contour-docs-shell`),parameters:{contour:{maturity:`composition`}}},et={...t(`contour-donut`),parameters:{contour:{maturity:`complete-widget`}}},tt={...t(`contour-donut-glyph`),parameters:{contour:{maturity:`complete-widget`}}},nt={...t(`contour-dot`),parameters:{contour:{maturity:`complete-widget`}}},rt={...t(`contour-drag-handle`),parameters:{contour:{maturity:`complete-widget`}}},it={...t(`contour-draggable`),parameters:{contour:{maturity:`complete-widget`}}},at={...t(`contour-drawer`),parameters:{contour:{maturity:`complete-widget`}}},ot={...t(`contour-drop-indicator`),parameters:{contour:{maturity:`complete-widget`}}},st={...t(`contour-drop-zone`),parameters:{contour:{maturity:`complete-widget`}}},ct={...t(`contour-dropdown`),parameters:{contour:{maturity:`complete-widget`}}},lt={...t(`contour-elevation`),parameters:{contour:{maturity:`complete-widget`}}},ut={...t(`contour-empty`),parameters:{contour:{maturity:`scaffold`}}},dt={...t(`contour-error-boundary`),parameters:{contour:{maturity:`scaffold`}}},ft={...t(`contour-expandable`),parameters:{contour:{maturity:`complete-widget`}}},pt={...t(`contour-fab`),parameters:{contour:{maturity:`complete-widget`}}},mt={...t(`contour-faq`),parameters:{contour:{maturity:`complete-widget`}}},ht={...t(`contour-feature`),parameters:{contour:{maturity:`complete-widget`}}},gt={...t(`contour-feature-inspector`),parameters:{contour:{maturity:`complete-widget`}}},_t={...t(`contour-field`),parameters:{contour:{maturity:`complete-widget`}}},vt={...t(`contour-field-group`),parameters:{contour:{maturity:`complete-widget`}}},yt={...t(`contour-fieldset`),parameters:{contour:{maturity:`complete-widget`}}},bt={...t(`contour-file-tree`),parameters:{contour:{maturity:`complete-widget`}}},xt={...t(`contour-file-upload`),parameters:{contour:{maturity:`complete-widget`}}},St={...t(`contour-filter-bar`),parameters:{contour:{maturity:`complete-widget`}}},Ct={...t(`contour-filter-pill`),parameters:{contour:{maturity:`complete-widget`}}},wt={...t(`contour-flag`),parameters:{contour:{maturity:`complete-widget`}}},Tt={...t(`contour-flow-map`),parameters:{contour:{maturity:`complete-widget`}}},Et={...t(`contour-footer`),parameters:{contour:{maturity:`composition`}}},Dt={...t(`contour-form`),parameters:{contour:{maturity:`complete-widget`}}},Ot={...t(`contour-gauge`),parameters:{contour:{maturity:`complete-widget`}}},kt={...t(`contour-geocoder`),parameters:{contour:{maturity:`complete-widget`}}},At={...t(`contour-header`),parameters:{contour:{maturity:`composition`}}},jt={...t(`contour-heatmap`),parameters:{contour:{maturity:`complete-widget`}}},Mt={...t(`contour-hexbin`),parameters:{contour:{maturity:`complete-widget`}}},Nt={...t(`contour-hover-card`),parameters:{contour:{maturity:`complete-widget`}}},Pt={...t(`contour-icon`),parameters:{contour:{maturity:`complete-widget`}}},Ft={...t(`contour-icon-badge`),parameters:{contour:{maturity:`complete-widget`}}},It={...t(`contour-input`),parameters:{contour:{maturity:`complete-widget`}}},Lt={...t(`contour-input-group`),parameters:{contour:{maturity:`complete-widget`}}},Rt={...t(`contour-install`),parameters:{contour:{maturity:`complete-widget`}}},zt={...t(`contour-instrument`),parameters:{contour:{maturity:`complete-widget`}}},Bt={...t(`contour-isochrone`),parameters:{contour:{maturity:`complete-widget`}}},Vt={...t(`contour-kbd`),parameters:{contour:{maturity:`complete-widget`}}},Ht={...t(`contour-kpi`),parameters:{contour:{maturity:`complete-widget`}}},Ut={...t(`contour-landing-features`),parameters:{contour:{maturity:`complete-widget`}}},Wt={...t(`contour-landing-hero`),parameters:{contour:{maturity:`complete-widget`}}},Gt={...t(`contour-layer-panel`),parameters:{contour:{maturity:`complete-widget`}}},Q={...t(`contour-layer-switch`),parameters:{contour:{maturity:`complete-widget`}}},Kt={...t(`contour-legend`),parameters:{contour:{maturity:`complete-widget`}}},qt={...t(`contour-link`),parameters:{contour:{maturity:`complete-widget`}}},Jt={...t(`contour-linkish`),parameters:{contour:{maturity:`complete-widget`}}},Yt={...t(`contour-live-badge`),parameters:{contour:{maturity:`complete-widget`}}},Xt={...t(`contour-loading`),parameters:{contour:{maturity:`scaffold`}}},Zt={...t(`contour-logos`),parameters:{contour:{maturity:`complete-widget`}}},Qt={...t(`contour-map-area`),parameters:{contour:{maturity:`complete-widget`}}},$t={...t(`contour-map-footer`),parameters:{contour:{maturity:`complete-widget`}}},en={...t(`contour-map-panel`),parameters:{contour:{maturity:`complete-widget`}}},tn={...t(`contour-map-popup`),parameters:{contour:{maturity:`complete-widget`}}},nn={...t(`contour-map-slot`),parameters:{contour:{maturity:`complete-widget`}}},rn={...t(`contour-mark`),parameters:{contour:{maturity:`complete-widget`}}},an={...t(`contour-measure`),parameters:{contour:{maturity:`complete-widget`}}},on={...t(`contour-menu`),parameters:{contour:{maturity:`complete-widget`}}},sn={...t(`contour-meter`),parameters:{contour:{maturity:`complete-widget`}}},cn={...t(`contour-metrics`),parameters:{contour:{maturity:`complete-widget`}}},ln={...t(`contour-minimap`),parameters:{contour:{maturity:`complete-widget`}}},un={...t(`contour-notification-center`),parameters:{contour:{maturity:`complete-widget`}}},dn={...t(`contour-number-field`),parameters:{contour:{maturity:`complete-widget`}}},fn={...t(`contour-pager`),parameters:{contour:{maturity:`complete-widget`}}},pn={...t(`contour-pagination`),parameters:{contour:{maturity:`complete-widget`}}},mn={...t(`contour-palette-editor`),parameters:{contour:{maturity:`complete-widget`}}},hn={...t(`contour-panel`),parameters:{contour:{maturity:`complete-widget`}}},gn={...t(`contour-pill`),parameters:{contour:{maturity:`complete-widget`}}},_n={...t(`contour-pivot`),parameters:{contour:{maturity:`complete-widget`}}},vn={...t(`contour-plate`),parameters:{contour:{maturity:`complete-widget`}}},yn={...t(`contour-popover`),parameters:{contour:{maturity:`complete-widget`}}},bn={...t(`contour-pressable`),parameters:{contour:{maturity:`complete-widget`}}},xn={...t(`contour-price`),parameters:{contour:{maturity:`complete-widget`}}},Sn={...t(`contour-pricing`),parameters:{contour:{maturity:`complete-widget`}}},Cn={...t(`contour-progress`),parameters:{contour:{maturity:`complete-widget`}}},wn={...t(`contour-prose`),parameters:{contour:{maturity:`complete-widget`}}},Tn={...t(`contour-provenance`),parameters:{contour:{maturity:`complete-widget`}}},En={...t(`contour-pull-to-refresh`),parameters:{contour:{maturity:`complete-widget`}}},Dn={...t(`contour-pullquote`),parameters:{contour:{maturity:`complete-widget`}}},On={...t(`contour-purity-ring`),parameters:{contour:{maturity:`complete-widget`}}},kn={...t(`contour-query-builder`),parameters:{contour:{maturity:`complete-widget`}}},An={...t(`contour-radio`),parameters:{contour:{maturity:`complete-widget`}}},jn={...t(`contour-radio-list`),parameters:{contour:{maturity:`complete-widget`}}},Mn={...t(`contour-range`),parameters:{contour:{maturity:`complete-widget`}}},Nn={...t(`contour-range-scale`),parameters:{contour:{maturity:`complete-widget`}}},Pn={...t(`contour-rating`),parameters:{contour:{maturity:`complete-widget`}}},Fn={...t(`contour-readout`),parameters:{contour:{maturity:`complete-widget`}}},In={...t(`contour-recipe`),parameters:{contour:{maturity:`complete-widget`}}},Ln={...t(`contour-reference-rule`),parameters:{contour:{maturity:`complete-widget`}}},Rn={...t(`contour-reserved`),parameters:{contour:{maturity:`scaffold`}}},zn={...t(`contour-resizable`),parameters:{contour:{maturity:`complete-widget`}}},Bn={...t(`contour-resize-handle`),parameters:{contour:{maturity:`complete-widget`}}},Vn={...t(`contour-resize-observer`),parameters:{contour:{maturity:`complete-widget`}}},Hn={...t(`contour-responsive-content`),parameters:{contour:{maturity:`complete-widget`}}},Un={...t(`contour-row`),parameters:{contour:{maturity:`primitive`}}},Wn={...t(`contour-row-action`),parameters:{contour:{maturity:`complete-widget`}}},Gn={...t(`contour-saved-view`),parameters:{contour:{maturity:`complete-widget`}}},Kn={...t(`contour-scale-bar`),parameters:{contour:{maturity:`complete-widget`}}},qn={...t(`contour-scheme-toggle`),parameters:{contour:{maturity:`complete-widget`}}},Jn={...t(`contour-scrim`),parameters:{contour:{maturity:`primitive`}}},Yn={...t(`contour-scroll-area`),parameters:{contour:{maturity:`complete-widget`}}},Xn={...t(`contour-search-field`),parameters:{contour:{maturity:`complete-widget`}}},Zn={...t(`contour-search-trigger`),parameters:{contour:{maturity:`complete-widget`}}},Qn={...t(`contour-section-head`),parameters:{contour:{maturity:`complete-widget`}}},$n={...t(`contour-segmented`),parameters:{contour:{maturity:`complete-widget`}}},er={...t(`contour-select`),parameters:{contour:{maturity:`complete-widget`}}},tr={...t(`contour-shadow-dialog`),parameters:{contour:{maturity:`composition`}}},nr={...t(`contour-sheet`),parameters:{contour:{maturity:`complete-widget`}}},rr={...t(`contour-shortcut`),parameters:{contour:{maturity:`complete-widget`}}},ir={...t(`contour-shortcut-list`),parameters:{contour:{maturity:`complete-widget`}}},ar={...t(`contour-shortcut-overlay`),parameters:{contour:{maturity:`complete-widget`}}},or={...t(`contour-shortcut-panel`),parameters:{contour:{maturity:`complete-widget`}}},sr={...t(`contour-shortcut-row`),parameters:{contour:{maturity:`complete-widget`}}},cr={...t(`contour-showcase`),parameters:{contour:{maturity:`complete-widget`}}},lr={...t(`contour-side-sheet`),parameters:{contour:{maturity:`composition`}}},ur={...t(`contour-sidebar`),parameters:{contour:{maturity:`composition`}}},dr={...t(`contour-skeleton`),parameters:{contour:{maturity:`scaffold`}}},fr={...t(`contour-skeleton-group`),parameters:{contour:{maturity:`scaffold`}}},pr={...t(`contour-skip-link`),parameters:{contour:{maturity:`complete-widget`}}},mr={...t(`contour-sortable-list`),parameters:{contour:{maturity:`complete-widget`}}},hr={...t(`contour-sparkline`),parameters:{contour:{maturity:`complete-widget`}}},gr={...t(`contour-sparkline-glyph`),parameters:{contour:{maturity:`complete-widget`}}},_r={...t(`contour-spatial-filter`),parameters:{contour:{maturity:`complete-widget`}}},vr={...t(`contour-spinner`),parameters:{contour:{maturity:`complete-widget`}}},yr={...t(`contour-split-button`),parameters:{contour:{maturity:`complete-widget`}}},br={...t(`contour-split-map`),parameters:{contour:{maturity:`complete-widget`}}},xr={...t(`contour-split-view`),parameters:{contour:{maturity:`complete-widget`}}},Sr={...t(`contour-stack`),parameters:{contour:{maturity:`primitive`}}},Cr={...t(`contour-stacked-bar`),parameters:{contour:{maturity:`complete-widget`}}},wr={...t(`contour-stat`),parameters:{contour:{maturity:`complete-widget`}}},Tr={...t(`contour-status-light`),parameters:{contour:{maturity:`complete-widget`}}},Er={...t(`contour-stepper`),parameters:{contour:{maturity:`complete-widget`}}},Dr={...t(`contour-steps`),parameters:{contour:{maturity:`complete-widget`}}},Or={...t(`contour-streaming-chart`),parameters:{contour:{maturity:`complete-widget`}}},kr={...t(`contour-style-panel`),parameters:{contour:{maturity:`complete-widget`}}},Ar={...t(`contour-style-switcher`),parameters:{contour:{maturity:`complete-widget`}}},jr={...t(`contour-survey`),parameters:{contour:{maturity:`complete-widget`}}},Mr={...t(`contour-swatch`),parameters:{contour:{maturity:`complete-widget`}}},Nr={...t(`contour-switch`),parameters:{contour:{maturity:`complete-widget`}}},Pr={...t(`contour-table`),parameters:{contour:{maturity:`complete-widget`}}},Fr={...t(`contour-table-wrap`),parameters:{contour:{maturity:`complete-widget`}}},Ir={...t(`contour-tabs`),parameters:{contour:{maturity:`complete-widget`}}},Lr={...t(`contour-tag`),parameters:{contour:{maturity:`complete-widget`}}},Rr={...t(`contour-tags-input`),parameters:{contour:{maturity:`complete-widget`}}},zr={...t(`contour-testimonial`),parameters:{contour:{maturity:`complete-widget`}}},Br={...t(`contour-textarea`),parameters:{contour:{maturity:`complete-widget`}}},Vr={...t(`contour-theme-scope`),parameters:{contour:{maturity:`composition`}}},Hr={...t(`contour-threshold`),parameters:{contour:{maturity:`complete-widget`}}},Ur={...t(`contour-time-picker`),parameters:{contour:{maturity:`complete-widget`}}},Wr={...t(`contour-time-range`),parameters:{contour:{maturity:`complete-widget`}}},Gr={...t(`contour-time-series`),parameters:{contour:{maturity:`complete-widget`}}},Kr={...t(`contour-time-slider`),parameters:{contour:{maturity:`complete-widget`}}},qr={...t(`contour-timeline`),parameters:{contour:{maturity:`complete-widget`}}},Jr={...t(`contour-toast`),parameters:{contour:{maturity:`complete-widget`}}},Yr={...t(`contour-toast-host`),parameters:{contour:{maturity:`complete-widget`}}},Xr={...t(`contour-toc`),parameters:{contour:{maturity:`complete-widget`}}},Zr={...t(`contour-toolbar`),parameters:{contour:{maturity:`complete-widget`}}},Qr={...t(`contour-tooltip`),parameters:{contour:{maturity:`complete-widget`}}},$r={...t(`contour-tour`),parameters:{contour:{maturity:`complete-widget`}}},ei={...t(`contour-tree`),parameters:{contour:{maturity:`complete-widget`}}},ti={...t(`contour-tree-grid`),parameters:{contour:{maturity:`complete-widget`}}},ni={...t(`contour-version`),parameters:{contour:{maturity:`complete-widget`}}},ri={...t(`contour-version-banner`),parameters:{contour:{maturity:`complete-widget`}}},ii={...t(`contour-virtual-list`),parameters:{contour:{maturity:`complete-widget`}}},$={...t(`contour-widget-state`),parameters:{contour:{maturity:`scaffold`}}},ai=`Accordion.Activity.ActivityFeed.Advanced.Affordance.Affordances.Alert.AnalysisStack.Anchor.AnimationControls.Annotation.App.AppBody.Avatar.AvatarGroup.Axis.Badge.BadgeOverflow.Banner.BasemapSwitcher.Bivariate.BivariateLegend.Box.Brand.Breadcrumb.Brownout.Brush.Btn.BtnGroup.Calendar.Callout.Card.Carousel.Catchment.Category.Changelog.Chart.ChartGrid.Check.CheckboxGroup.Chip.Cluster.Code.CodeTabs.ColorPicker.ColumnPicker.Combobox.Command.CommandPalette.Compare.Comparison.Compass.Container.ContextMenu.ContourPlot.Coordinate.Cta.DashFreshness.DashKpiRow.DashShell.DashToolbar.DashboardGrid.DataExport.DataGrid.DataTable.Datamark.DatePicker.DateRange.Delta.DensityToggle.DestructiveHint.Dialog.Diff.Disclosure.Divider.DoDont.DocsNav.DocsShell.Donut.DonutGlyph.Dot.DragHandle.Draggable.Drawer.DropIndicator.DropZone.Dropdown.Elevation.Empty.ErrorBoundary.Expandable.Fab.Faq.Feature.FeatureInspector.Field.FieldGroup.Fieldset.FileTree.FileUpload.FilterBar.FilterPill.Flag.FlowMap.Footer.Form.Gauge.Geocoder.Header.Heatmap.Hexbin.HoverCard.Icon.IconBadge.Input.InputGroup.Install.Instrument.Isochrone.Kbd.Kpi.LandingFeatures.LandingHero.LayerPanel.LayerSwitch.Legend.Link.Linkish.LiveBadge.Loading.Logos.MapArea.MapFooter.MapPanel.MapPopup.MapSlot.Mark.Measure.Menu.Meter.Metrics.Minimap.NotificationCenter.NumberField.Pager.Pagination.PaletteEditor.Panel.Pill.Pivot.Plate.Popover.Pressable.Price.Pricing.Progress.Prose.Provenance.PullToRefresh.Pullquote.PurityRing.QueryBuilder.Radio.RadioList.Range.RangeScale.Rating.Readout.Recipe.ReferenceRule.Reserved.Resizable.ResizeHandle.ResizeObserver.ResponsiveContent.Row.RowAction.SavedView.ScaleBar.SchemeToggle.Scrim.ScrollArea.SearchField.SearchTrigger.SectionHead.Segmented.Select.ShadowDialog.Sheet.Shortcut.ShortcutList.ShortcutOverlay.ShortcutPanel.ShortcutRow.Showcase.SideSheet.Sidebar.Skeleton.SkeletonGroup.SkipLink.SortableList.Sparkline.SparklineGlyph.SpatialFilter.Spinner.SplitButton.SplitMap.SplitView.Stack.StackedBar.Stat.StatusLight.Stepper.Steps.StreamingChart.StylePanel.StyleSwitcher.Survey.Swatch.Switch.Table.TableWrap.Tabs.Tag.TagsInput.Testimonial.Textarea.ThemeScope.Threshold.TimePicker.TimeRange.TimeSeries.TimeSlider.Timeline.Toast.ToastHost.Toc.Toolbar.Tooltip.Tour.Tree.TreeGrid.Version.VersionBanner.VirtualList.WidgetState`.split(`.`),n.parameters={...n.parameters,docs:{...n.parameters?.docs,source:{originalSource:`{
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import"./iframe-0gqHYP6n.js";import{t as ee}from"./interaction-B7AfcO4E.js";import{t as te}from"./feedback-Bp_kqNdj.js";import{n as ne,r as re}from"./metadata-D1B_6R3o.js";import{a as ie,i as ae,n as oe,o as se,r as ce,t as le}from"./ui-data-D4pT4wRl.js";import{t as ue}from"./data--z-AGzOh.js";import{t as de}from"./content-C-qVKaF9.js";import{t as fe}from"./dashboard-R2d52V8W.js";import{t as pe}from"./docs-Ctwpppo_.js";import{t as me}from"./forms-BLwZ-MZz.js";import{t as he}from"./layout-MS66QY6T.js";import{t as ge}from"./map-Dj9CwBKV.js";import{t as _e}from"./misc-CDMevkUm.js";import{t as ve}from"./navigation-CAgSCm4K.js";import{t as ye}from"./registration-_sHK6NLz.js";import{t as be}from"./shadow-5XbP5Ev2.js";import{n as xe,r as Se,t as Ce}from"./fixtures-eBgUsXs8.js";function t(e){return{args:xe(e),argTypes:ne(e),render:ee=>{let te=Ce(document.createElement(e),e);for(let[e,ne]of Object.entries(ee))ne!==void 0&&te.setAttribute(e,String(ne));return te},play:async({canvasElement:ee})=>{let te=ee.querySelector(e);await we(te).toBeTruthy(),Object.keys(xe(e)).length&&await we(te.textContent).not.toMatch(/no data/i)}}}var we,Te,n,r,i,a,o,s,c,l,u,d,f,p,m,h,g,_,v,y,b,x,S,C,w,T,E,D,O,k,A,j,M,N,P,F,I,L,R,z,B,V,H,U,W,G,K,q,J,Y,X,Z,Ee,De,Oe,ke,Ae,je,Me,Ne,Pe,Fe,Ie,Le,Re,ze,Be,Ve,He,Ue,We,Ge,Ke,qe,Je,Ye,Xe,Ze,Qe,$e,et,tt,nt,rt,it,at,ot,st,ct,lt,ut,dt,ft,pt,mt,ht,gt,_t,vt,yt,bt,xt,St,Ct,wt,Tt,Et,Dt,Ot,kt,At,jt,Mt,Nt,Pt,Ft,It,Lt,Rt,zt,Bt,Vt,Ht,Ut,Wt,Gt,Q,Kt,qt,Jt,Yt,Xt,Zt,Qt,$t,en,tn,nn,rn,an,on,sn,cn,ln,un,dn,fn,pn,mn,hn,gn,_n,vn,yn,bn,xn,Sn,Cn,wn,Tn,En,Dn,On,kn,An,jn,Mn,Nn,Pn,Fn,In,Ln,Rn,zn,Bn,Vn,Hn,Un,Wn,Gn,Kn,qn,Jn,Yn,Xn,Zn,Qn,$n,er,tr,nr,rr,ir,ar,or,sr,cr,lr,ur,dr,fr,pr,mr,hr,gr,_r,vr,yr,br,xr,Sr,Cr,wr,Tr,Er,Dr,Or,kr,Ar,jr,Mr,Nr,Pr,Fr,Ir,Lr,Rr,zr,Br,Vr,Hr,Ur,Wr,Gr,Kr,qr,Jr,Yr,Xr,Zr,Qr,$r,ei,ti,ni,ri,ii,ai,$,oi;function si(){return(si=e((()=>{de(),fe(),ue(),pe(),te(),me(),ee(),he(),ge(),_e(),ve(),ye(),be(),se(),ie(),ae(),ce(),oe(),le(),Se(),re(),{expect:we}=__STORYBOOK_MODULE_TEST__,Te={title:`Contour/Elements`,tags:[`autodocs`],parameters:{a11y:{test:`todo`},issue:`SB-04a`,a11yTodo:{owner:`Contour maintainers`,rootCause:`generated catalogue spans incomplete contexts`,mitigation:`promote mature elements to focused stories`,review:`2026-12-01`}}},n={...t(`contour-accordion`),parameters:{contour:{maturity:`complete-widget`}}},r={...t(`contour-activity`),parameters:{contour:{maturity:`complete-widget`}}},i={...t(`contour-activity-feed`),parameters:{contour:{maturity:`complete-widget`}}},a={...t(`contour-advanced`),parameters:{contour:{maturity:`complete-widget`}}},o={...t(`contour-affordance`),parameters:{contour:{maturity:`complete-widget`}}},s={...t(`contour-affordances`),parameters:{contour:{maturity:`complete-widget`}}},c={...t(`contour-alert`),parameters:{contour:{maturity:`complete-widget`}}},l={...t(`contour-analysis-stack`),parameters:{contour:{maturity:`complete-widget`}}},u={...t(`contour-anchor`),parameters:{contour:{maturity:`complete-widget`}}},d={...t(`contour-animation-controls`),parameters:{contour:{maturity:`complete-widget`}}},f={...t(`contour-annotation`),parameters:{contour:{maturity:`complete-widget`}}},p={...t(`contour-app`),parameters:{contour:{maturity:`composition`}}},m={...t(`contour-app-body`),parameters:{contour:{maturity:`composition`}}},h={...t(`contour-avatar`),parameters:{contour:{maturity:`complete-widget`}}},g={...t(`contour-avatar-group`),parameters:{contour:{maturity:`complete-widget`}}},_={...t(`contour-axis`),parameters:{contour:{maturity:`complete-widget`}}},v={...t(`contour-badge`),parameters:{contour:{maturity:`complete-widget`}}},y={...t(`contour-badge-overflow`),parameters:{contour:{maturity:`complete-widget`}}},b={...t(`contour-banner`),parameters:{contour:{maturity:`complete-widget`}}},x={...t(`contour-basemap-switcher`),parameters:{contour:{maturity:`complete-widget`}}},S={...t(`contour-bivariate`),parameters:{contour:{maturity:`complete-widget`}}},C={...t(`contour-bivariate-legend`),parameters:{contour:{maturity:`complete-widget`}}},w={...t(`contour-box`),parameters:{contour:{maturity:`primitive`}}},T={...t(`contour-brand`),parameters:{contour:{maturity:`complete-widget`}}},E={...t(`contour-breadcrumb`),parameters:{contour:{maturity:`complete-widget`}}},D={...t(`contour-brownout`),parameters:{contour:{maturity:`scaffold`}}},O={...t(`contour-brush`),parameters:{contour:{maturity:`complete-widget`}}},k={...t(`contour-btn`),parameters:{contour:{maturity:`complete-widget`}}},A={...t(`contour-btn-group`),parameters:{contour:{maturity:`complete-widget`}}},j={...t(`contour-calendar`),parameters:{contour:{maturity:`complete-widget`}}},M={...t(`contour-callout`),parameters:{contour:{maturity:`complete-widget`}}},N={...t(`contour-card`),parameters:{contour:{maturity:`complete-widget`}}},P={...t(`contour-carousel`),parameters:{contour:{maturity:`complete-widget`}}},F={...t(`contour-catchment`),parameters:{contour:{maturity:`complete-widget`}}},I={...t(`contour-category`),parameters:{contour:{maturity:`complete-widget`}}},L={...t(`contour-changelog`),parameters:{contour:{maturity:`complete-widget`}}},R={...t(`contour-chart`),parameters:{contour:{maturity:`complete-widget`}}},z={...t(`contour-chart-grid`),parameters:{contour:{maturity:`complete-widget`}}},B={...t(`contour-check`),parameters:{contour:{maturity:`complete-widget`}}},V={...t(`contour-checkbox-group`),parameters:{contour:{maturity:`complete-widget`}}},H={...t(`contour-chip`),parameters:{contour:{maturity:`complete-widget`}}},U={...t(`contour-cluster`),parameters:{contour:{maturity:`primitive`}}},W={...t(`contour-code`),parameters:{contour:{maturity:`complete-widget`}}},G={...t(`contour-code-tabs`),parameters:{contour:{maturity:`complete-widget`}}},K={...t(`contour-color-picker`),parameters:{contour:{maturity:`complete-widget`}}},q={...t(`contour-column-picker`),parameters:{contour:{maturity:`complete-widget`}}},J={...t(`contour-combobox`),parameters:{contour:{maturity:`complete-widget`}}},Y={...t(`contour-command`),parameters:{contour:{maturity:`complete-widget`}}},X={...t(`contour-command-palette`),parameters:{contour:{maturity:`complete-widget`}}},Z={...t(`contour-compare`),parameters:{contour:{maturity:`complete-widget`}}},Ee={...t(`contour-comparison`),parameters:{contour:{maturity:`complete-widget`}}},De={...t(`contour-compass`),parameters:{contour:{maturity:`complete-widget`}}},Oe={...t(`contour-container`),parameters:{contour:{maturity:`primitive`}}},ke={...t(`contour-context-menu`),parameters:{contour:{maturity:`complete-widget`}}},Ae={...t(`contour-contour-plot`),parameters:{contour:{maturity:`complete-widget`}}},je={...t(`contour-coordinate`),parameters:{contour:{maturity:`complete-widget`}}},Me={...t(`contour-cta`),parameters:{contour:{maturity:`complete-widget`}}},Ne={...t(`contour-dash-freshness`),parameters:{contour:{maturity:`complete-widget`}}},Pe={...t(`contour-dash-kpi-row`),parameters:{contour:{maturity:`composition`}}},Fe={...t(`contour-dash-shell`),parameters:{contour:{maturity:`composition`}}},Ie={...t(`contour-dash-toolbar`),parameters:{contour:{maturity:`composition`}}},Le={...t(`contour-dashboard-grid`),parameters:{contour:{maturity:`complete-widget`}}},Re={...t(`contour-data-export`),parameters:{contour:{maturity:`complete-widget`}}},ze={...t(`contour-data-grid`),parameters:{contour:{maturity:`complete-widget`}}},Be={...t(`contour-data-table`),parameters:{contour:{maturity:`complete-widget`}}},Ve={...t(`contour-datamark`),parameters:{contour:{maturity:`complete-widget`}}},He={...t(`contour-date-picker`),parameters:{contour:{maturity:`complete-widget`}}},Ue={...t(`contour-date-range`),parameters:{contour:{maturity:`complete-widget`}}},We={...t(`contour-delta`),parameters:{contour:{maturity:`complete-widget`}}},Ge={...t(`contour-density-toggle`),parameters:{contour:{maturity:`complete-widget`}}},Ke={...t(`contour-destructive-hint`),parameters:{contour:{maturity:`complete-widget`}}},qe={...t(`contour-dialog`),parameters:{contour:{maturity:`complete-widget`}}},Je={...t(`contour-diff`),parameters:{contour:{maturity:`complete-widget`}}},Ye={...t(`contour-disclosure`),parameters:{contour:{maturity:`complete-widget`}}},Xe={...t(`contour-divider`),parameters:{contour:{maturity:`primitive`}}},Ze={...t(`contour-do-dont`),parameters:{contour:{maturity:`complete-widget`}}},Qe={...t(`contour-docs-nav`),parameters:{contour:{maturity:`composition`}}},$e={...t(`contour-docs-shell`),parameters:{contour:{maturity:`composition`}}},et={...t(`contour-donut`),parameters:{contour:{maturity:`complete-widget`}}},tt={...t(`contour-donut-glyph`),parameters:{contour:{maturity:`complete-widget`}}},nt={...t(`contour-dot`),parameters:{contour:{maturity:`complete-widget`}}},rt={...t(`contour-drag-handle`),parameters:{contour:{maturity:`complete-widget`}}},it={...t(`contour-draggable`),parameters:{contour:{maturity:`complete-widget`}}},at={...t(`contour-drawer`),parameters:{contour:{maturity:`complete-widget`}}},ot={...t(`contour-drop-indicator`),parameters:{contour:{maturity:`complete-widget`}}},st={...t(`contour-drop-zone`),parameters:{contour:{maturity:`complete-widget`}}},ct={...t(`contour-dropdown`),parameters:{contour:{maturity:`complete-widget`}}},lt={...t(`contour-elevation`),parameters:{contour:{maturity:`complete-widget`}}},ut={...t(`contour-empty`),parameters:{contour:{maturity:`scaffold`}}},dt={...t(`contour-error-boundary`),parameters:{contour:{maturity:`scaffold`}}},ft={...t(`contour-expandable`),parameters:{contour:{maturity:`complete-widget`}}},pt={...t(`contour-fab`),parameters:{contour:{maturity:`complete-widget`}}},mt={...t(`contour-faq`),parameters:{contour:{maturity:`complete-widget`}}},ht={...t(`contour-feature`),parameters:{contour:{maturity:`complete-widget`}}},gt={...t(`contour-feature-inspector`),parameters:{contour:{maturity:`complete-widget`}}},_t={...t(`contour-field`),parameters:{contour:{maturity:`complete-widget`}}},vt={...t(`contour-field-group`),parameters:{contour:{maturity:`complete-widget`}}},yt={...t(`contour-fieldset`),parameters:{contour:{maturity:`complete-widget`}}},bt={...t(`contour-file-tree`),parameters:{contour:{maturity:`complete-widget`}}},xt={...t(`contour-file-upload`),parameters:{contour:{maturity:`complete-widget`}}},St={...t(`contour-filter-bar`),parameters:{contour:{maturity:`complete-widget`}}},Ct={...t(`contour-filter-pill`),parameters:{contour:{maturity:`complete-widget`}}},wt={...t(`contour-flag`),parameters:{contour:{maturity:`complete-widget`}}},Tt={...t(`contour-flow-map`),parameters:{contour:{maturity:`complete-widget`}}},Et={...t(`contour-footer`),parameters:{contour:{maturity:`composition`}}},Dt={...t(`contour-form`),parameters:{contour:{maturity:`complete-widget`}}},Ot={...t(`contour-gauge`),parameters:{contour:{maturity:`complete-widget`}}},kt={...t(`contour-geocoder`),parameters:{contour:{maturity:`complete-widget`}}},At={...t(`contour-header`),parameters:{contour:{maturity:`composition`}}},jt={...t(`contour-heatmap`),parameters:{contour:{maturity:`complete-widget`}}},Mt={...t(`contour-hexbin`),parameters:{contour:{maturity:`complete-widget`}}},Nt={...t(`contour-hover-card`),parameters:{contour:{maturity:`complete-widget`}}},Pt={...t(`contour-icon`),parameters:{contour:{maturity:`complete-widget`}}},Ft={...t(`contour-icon-badge`),parameters:{contour:{maturity:`complete-widget`}}},It={...t(`contour-input`),parameters:{contour:{maturity:`complete-widget`}}},Lt={...t(`contour-input-group`),parameters:{contour:{maturity:`complete-widget`}}},Rt={...t(`contour-install`),parameters:{contour:{maturity:`complete-widget`}}},zt={...t(`contour-instrument`),parameters:{contour:{maturity:`complete-widget`}}},Bt={...t(`contour-isochrone`),parameters:{contour:{maturity:`complete-widget`}}},Vt={...t(`contour-kbd`),parameters:{contour:{maturity:`complete-widget`}}},Ht={...t(`contour-kpi`),parameters:{contour:{maturity:`complete-widget`}}},Ut={...t(`contour-landing-features`),parameters:{contour:{maturity:`complete-widget`}}},Wt={...t(`contour-landing-hero`),parameters:{contour:{maturity:`complete-widget`}}},Gt={...t(`contour-layer-panel`),parameters:{contour:{maturity:`complete-widget`}}},Q={...t(`contour-layer-switch`),parameters:{contour:{maturity:`complete-widget`}}},Kt={...t(`contour-legend`),parameters:{contour:{maturity:`complete-widget`}}},qt={...t(`contour-link`),parameters:{contour:{maturity:`complete-widget`}}},Jt={...t(`contour-linkish`),parameters:{contour:{maturity:`complete-widget`}}},Yt={...t(`contour-live-badge`),parameters:{contour:{maturity:`complete-widget`}}},Xt={...t(`contour-loading`),parameters:{contour:{maturity:`scaffold`}}},Zt={...t(`contour-logos`),parameters:{contour:{maturity:`complete-widget`}}},Qt={...t(`contour-map-area`),parameters:{contour:{maturity:`complete-widget`}}},$t={...t(`contour-map-footer`),parameters:{contour:{maturity:`complete-widget`}}},en={...t(`contour-map-legend`),parameters:{contour:{maturity:`complete-widget`}}},tn={...t(`contour-map-panel`),parameters:{contour:{maturity:`complete-widget`}}},nn={...t(`contour-map-popup`),parameters:{contour:{maturity:`complete-widget`}}},rn={...t(`contour-map-slot`),parameters:{contour:{maturity:`complete-widget`}}},an={...t(`contour-mark`),parameters:{contour:{maturity:`complete-widget`}}},on={...t(`contour-measure`),parameters:{contour:{maturity:`complete-widget`}}},sn={...t(`contour-menu`),parameters:{contour:{maturity:`complete-widget`}}},cn={...t(`contour-meter`),parameters:{contour:{maturity:`complete-widget`}}},ln={...t(`contour-metrics`),parameters:{contour:{maturity:`complete-widget`}}},un={...t(`contour-minimap`),parameters:{contour:{maturity:`complete-widget`}}},dn={...t(`contour-notification-center`),parameters:{contour:{maturity:`complete-widget`}}},fn={...t(`contour-number-field`),parameters:{contour:{maturity:`complete-widget`}}},pn={...t(`contour-pager`),parameters:{contour:{maturity:`complete-widget`}}},mn={...t(`contour-pagination`),parameters:{contour:{maturity:`complete-widget`}}},hn={...t(`contour-palette-editor`),parameters:{contour:{maturity:`complete-widget`}}},gn={...t(`contour-panel`),parameters:{contour:{maturity:`complete-widget`}}},_n={...t(`contour-pill`),parameters:{contour:{maturity:`complete-widget`}}},vn={...t(`contour-pivot`),parameters:{contour:{maturity:`complete-widget`}}},yn={...t(`contour-plate`),parameters:{contour:{maturity:`complete-widget`}}},bn={...t(`contour-popover`),parameters:{contour:{maturity:`complete-widget`}}},xn={...t(`contour-pressable`),parameters:{contour:{maturity:`complete-widget`}}},Sn={...t(`contour-price`),parameters:{contour:{maturity:`complete-widget`}}},Cn={...t(`contour-pricing`),parameters:{contour:{maturity:`complete-widget`}}},wn={...t(`contour-progress`),parameters:{contour:{maturity:`complete-widget`}}},Tn={...t(`contour-prose`),parameters:{contour:{maturity:`complete-widget`}}},En={...t(`contour-provenance`),parameters:{contour:{maturity:`complete-widget`}}},Dn={...t(`contour-pull-to-refresh`),parameters:{contour:{maturity:`complete-widget`}}},On={...t(`contour-pullquote`),parameters:{contour:{maturity:`complete-widget`}}},kn={...t(`contour-purity-ring`),parameters:{contour:{maturity:`complete-widget`}}},An={...t(`contour-query-builder`),parameters:{contour:{maturity:`complete-widget`}}},jn={...t(`contour-radio`),parameters:{contour:{maturity:`complete-widget`}}},Mn={...t(`contour-radio-list`),parameters:{contour:{maturity:`complete-widget`}}},Nn={...t(`contour-range`),parameters:{contour:{maturity:`complete-widget`}}},Pn={...t(`contour-range-scale`),parameters:{contour:{maturity:`complete-widget`}}},Fn={...t(`contour-rating`),parameters:{contour:{maturity:`complete-widget`}}},In={...t(`contour-readout`),parameters:{contour:{maturity:`complete-widget`}}},Ln={...t(`contour-recipe`),parameters:{contour:{maturity:`complete-widget`}}},Rn={...t(`contour-reference-rule`),parameters:{contour:{maturity:`complete-widget`}}},zn={...t(`contour-reserved`),parameters:{contour:{maturity:`scaffold`}}},Bn={...t(`contour-resizable`),parameters:{contour:{maturity:`complete-widget`}}},Vn={...t(`contour-resize-handle`),parameters:{contour:{maturity:`complete-widget`}}},Hn={...t(`contour-resize-observer`),parameters:{contour:{maturity:`complete-widget`}}},Un={...t(`contour-responsive-content`),parameters:{contour:{maturity:`complete-widget`}}},Wn={...t(`contour-row`),parameters:{contour:{maturity:`primitive`}}},Gn={...t(`contour-row-action`),parameters:{contour:{maturity:`complete-widget`}}},Kn={...t(`contour-saved-view`),parameters:{contour:{maturity:`complete-widget`}}},qn={...t(`contour-scale-bar`),parameters:{contour:{maturity:`complete-widget`}}},Jn={...t(`contour-scheme-toggle`),parameters:{contour:{maturity:`complete-widget`}}},Yn={...t(`contour-scrim`),parameters:{contour:{maturity:`primitive`}}},Xn={...t(`contour-scroll-area`),parameters:{contour:{maturity:`complete-widget`}}},Zn={...t(`contour-search-field`),parameters:{contour:{maturity:`complete-widget`}}},Qn={...t(`contour-search-trigger`),parameters:{contour:{maturity:`complete-widget`}}},$n={...t(`contour-section-head`),parameters:{contour:{maturity:`complete-widget`}}},er={...t(`contour-segmented`),parameters:{contour:{maturity:`complete-widget`}}},tr={...t(`contour-select`),parameters:{contour:{maturity:`complete-widget`}}},nr={...t(`contour-shadow-dialog`),parameters:{contour:{maturity:`composition`}}},rr={...t(`contour-sheet`),parameters:{contour:{maturity:`complete-widget`}}},ir={...t(`contour-shortcut`),parameters:{contour:{maturity:`complete-widget`}}},ar={...t(`contour-shortcut-list`),parameters:{contour:{maturity:`complete-widget`}}},or={...t(`contour-shortcut-overlay`),parameters:{contour:{maturity:`complete-widget`}}},sr={...t(`contour-shortcut-panel`),parameters:{contour:{maturity:`complete-widget`}}},cr={...t(`contour-shortcut-row`),parameters:{contour:{maturity:`complete-widget`}}},lr={...t(`contour-showcase`),parameters:{contour:{maturity:`complete-widget`}}},ur={...t(`contour-side-sheet`),parameters:{contour:{maturity:`composition`}}},dr={...t(`contour-sidebar`),parameters:{contour:{maturity:`composition`}}},fr={...t(`contour-skeleton`),parameters:{contour:{maturity:`scaffold`}}},pr={...t(`contour-skeleton-group`),parameters:{contour:{maturity:`scaffold`}}},mr={...t(`contour-skip-link`),parameters:{contour:{maturity:`complete-widget`}}},hr={...t(`contour-sortable-list`),parameters:{contour:{maturity:`complete-widget`}}},gr={...t(`contour-sparkline`),parameters:{contour:{maturity:`complete-widget`}}},_r={...t(`contour-sparkline-glyph`),parameters:{contour:{maturity:`complete-widget`}}},vr={...t(`contour-spatial-filter`),parameters:{contour:{maturity:`complete-widget`}}},yr={...t(`contour-spinner`),parameters:{contour:{maturity:`complete-widget`}}},br={...t(`contour-split-button`),parameters:{contour:{maturity:`complete-widget`}}},xr={...t(`contour-split-map`),parameters:{contour:{maturity:`complete-widget`}}},Sr={...t(`contour-split-view`),parameters:{contour:{maturity:`complete-widget`}}},Cr={...t(`contour-stack`),parameters:{contour:{maturity:`primitive`}}},wr={...t(`contour-stacked-bar`),parameters:{contour:{maturity:`complete-widget`}}},Tr={...t(`contour-stat`),parameters:{contour:{maturity:`complete-widget`}}},Er={...t(`contour-status-light`),parameters:{contour:{maturity:`complete-widget`}}},Dr={...t(`contour-stepper`),parameters:{contour:{maturity:`complete-widget`}}},Or={...t(`contour-steps`),parameters:{contour:{maturity:`complete-widget`}}},kr={...t(`contour-streaming-chart`),parameters:{contour:{maturity:`complete-widget`}}},Ar={...t(`contour-style-panel`),parameters:{contour:{maturity:`complete-widget`}}},jr={...t(`contour-style-switcher`),parameters:{contour:{maturity:`complete-widget`}}},Mr={...t(`contour-survey`),parameters:{contour:{maturity:`complete-widget`}}},Nr={...t(`contour-swatch`),parameters:{contour:{maturity:`complete-widget`}}},Pr={...t(`contour-switch`),parameters:{contour:{maturity:`complete-widget`}}},Fr={...t(`contour-table`),parameters:{contour:{maturity:`complete-widget`}}},Ir={...t(`contour-table-wrap`),parameters:{contour:{maturity:`complete-widget`}}},Lr={...t(`contour-tabs`),parameters:{contour:{maturity:`complete-widget`}}},Rr={...t(`contour-tag`),parameters:{contour:{maturity:`complete-widget`}}},zr={...t(`contour-tags-input`),parameters:{contour:{maturity:`complete-widget`}}},Br={...t(`contour-testimonial`),parameters:{contour:{maturity:`complete-widget`}}},Vr={...t(`contour-textarea`),parameters:{contour:{maturity:`complete-widget`}}},Hr={...t(`contour-theme-scope`),parameters:{contour:{maturity:`composition`}}},Ur={...t(`contour-threshold`),parameters:{contour:{maturity:`complete-widget`}}},Wr={...t(`contour-time-picker`),parameters:{contour:{maturity:`complete-widget`}}},Gr={...t(`contour-time-range`),parameters:{contour:{maturity:`complete-widget`}}},Kr={...t(`contour-time-series`),parameters:{contour:{maturity:`complete-widget`}}},qr={...t(`contour-time-slider`),parameters:{contour:{maturity:`complete-widget`}}},Jr={...t(`contour-timeline`),parameters:{contour:{maturity:`complete-widget`}}},Yr={...t(`contour-toast`),parameters:{contour:{maturity:`complete-widget`}}},Xr={...t(`contour-toast-host`),parameters:{contour:{maturity:`complete-widget`}}},Zr={...t(`contour-toc`),parameters:{contour:{maturity:`complete-widget`}}},Qr={...t(`contour-toolbar`),parameters:{contour:{maturity:`complete-widget`}}},$r={...t(`contour-tooltip`),parameters:{contour:{maturity:`complete-widget`}}},ei={...t(`contour-tour`),parameters:{contour:{maturity:`complete-widget`}}},ti={...t(`contour-tree`),parameters:{contour:{maturity:`complete-widget`}}},ni={...t(`contour-tree-grid`),parameters:{contour:{maturity:`complete-widget`}}},ri={...t(`contour-version`),parameters:{contour:{maturity:`complete-widget`}}},ii={...t(`contour-version-banner`),parameters:{contour:{maturity:`complete-widget`}}},ai={...t(`contour-virtual-list`),parameters:{contour:{maturity:`complete-widget`}}},$={...t(`contour-widget-state`),parameters:{contour:{maturity:`scaffold`}}},oi=`Accordion.Activity.ActivityFeed.Advanced.Affordance.Affordances.Alert.AnalysisStack.Anchor.AnimationControls.Annotation.App.AppBody.Avatar.AvatarGroup.Axis.Badge.BadgeOverflow.Banner.BasemapSwitcher.Bivariate.BivariateLegend.Box.Brand.Breadcrumb.Brownout.Brush.Btn.BtnGroup.Calendar.Callout.Card.Carousel.Catchment.Category.Changelog.Chart.ChartGrid.Check.CheckboxGroup.Chip.Cluster.Code.CodeTabs.ColorPicker.ColumnPicker.Combobox.Command.CommandPalette.Compare.Comparison.Compass.Container.ContextMenu.ContourPlot.Coordinate.Cta.DashFreshness.DashKpiRow.DashShell.DashToolbar.DashboardGrid.DataExport.DataGrid.DataTable.Datamark.DatePicker.DateRange.Delta.DensityToggle.DestructiveHint.Dialog.Diff.Disclosure.Divider.DoDont.DocsNav.DocsShell.Donut.DonutGlyph.Dot.DragHandle.Draggable.Drawer.DropIndicator.DropZone.Dropdown.Elevation.Empty.ErrorBoundary.Expandable.Fab.Faq.Feature.FeatureInspector.Field.FieldGroup.Fieldset.FileTree.FileUpload.FilterBar.FilterPill.Flag.FlowMap.Footer.Form.Gauge.Geocoder.Header.Heatmap.Hexbin.HoverCard.Icon.IconBadge.Input.InputGroup.Install.Instrument.Isochrone.Kbd.Kpi.LandingFeatures.LandingHero.LayerPanel.LayerSwitch.Legend.Link.Linkish.LiveBadge.Loading.Logos.MapArea.MapFooter.MapLegend.MapPanel.MapPopup.MapSlot.Mark.Measure.Menu.Meter.Metrics.Minimap.NotificationCenter.NumberField.Pager.Pagination.PaletteEditor.Panel.Pill.Pivot.Plate.Popover.Pressable.Price.Pricing.Progress.Prose.Provenance.PullToRefresh.Pullquote.PurityRing.QueryBuilder.Radio.RadioList.Range.RangeScale.Rating.Readout.Recipe.ReferenceRule.Reserved.Resizable.ResizeHandle.ResizeObserver.ResponsiveContent.Row.RowAction.SavedView.ScaleBar.SchemeToggle.Scrim.ScrollArea.SearchField.SearchTrigger.SectionHead.Segmented.Select.ShadowDialog.Sheet.Shortcut.ShortcutList.ShortcutOverlay.ShortcutPanel.ShortcutRow.Showcase.SideSheet.Sidebar.Skeleton.SkeletonGroup.SkipLink.SortableList.Sparkline.SparklineGlyph.SpatialFilter.Spinner.SplitButton.SplitMap.SplitView.Stack.StackedBar.Stat.StatusLight.Stepper.Steps.StreamingChart.StylePanel.StyleSwitcher.Survey.Swatch.Switch.Table.TableWrap.Tabs.Tag.TagsInput.Testimonial.Textarea.ThemeScope.Threshold.TimePicker.TimeRange.TimeSeries.TimeSlider.Timeline.Toast.ToastHost.Toc.Toolbar.Tooltip.Tour.Tree.TreeGrid.Version.VersionBanner.VirtualList.WidgetState`.split(`.`),n.parameters={...n.parameters,docs:{...n.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-accordion"),
   parameters: {
     contour: {
@@ -930,794 +930,801 @@ import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import"./iframe-CWvXwUsQ.js";
     }
   }
 }`,...$t.parameters?.docs?.source}}},en.parameters={...en.parameters,docs:{...en.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-map-panel"),
+  ...makeStory("contour-map-legend"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...en.parameters?.docs?.source}}},tn.parameters={...tn.parameters,docs:{...tn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-map-popup"),
+  ...makeStory("contour-map-panel"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...tn.parameters?.docs?.source}}},nn.parameters={...nn.parameters,docs:{...nn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-map-slot"),
+  ...makeStory("contour-map-popup"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...nn.parameters?.docs?.source}}},rn.parameters={...rn.parameters,docs:{...rn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-mark"),
+  ...makeStory("contour-map-slot"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...rn.parameters?.docs?.source}}},an.parameters={...an.parameters,docs:{...an.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-measure"),
+  ...makeStory("contour-mark"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...an.parameters?.docs?.source}}},on.parameters={...on.parameters,docs:{...on.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-menu"),
+  ...makeStory("contour-measure"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...on.parameters?.docs?.source}}},sn.parameters={...sn.parameters,docs:{...sn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-meter"),
+  ...makeStory("contour-menu"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...sn.parameters?.docs?.source}}},cn.parameters={...cn.parameters,docs:{...cn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-metrics"),
+  ...makeStory("contour-meter"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...cn.parameters?.docs?.source}}},ln.parameters={...ln.parameters,docs:{...ln.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-minimap"),
+  ...makeStory("contour-metrics"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...ln.parameters?.docs?.source}}},un.parameters={...un.parameters,docs:{...un.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-notification-center"),
+  ...makeStory("contour-minimap"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...un.parameters?.docs?.source}}},dn.parameters={...dn.parameters,docs:{...dn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-number-field"),
+  ...makeStory("contour-notification-center"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...dn.parameters?.docs?.source}}},fn.parameters={...fn.parameters,docs:{...fn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-pager"),
+  ...makeStory("contour-number-field"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...fn.parameters?.docs?.source}}},pn.parameters={...pn.parameters,docs:{...pn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-pagination"),
+  ...makeStory("contour-pager"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...pn.parameters?.docs?.source}}},mn.parameters={...mn.parameters,docs:{...mn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-palette-editor"),
+  ...makeStory("contour-pagination"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...mn.parameters?.docs?.source}}},hn.parameters={...hn.parameters,docs:{...hn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-panel"),
+  ...makeStory("contour-palette-editor"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...hn.parameters?.docs?.source}}},gn.parameters={...gn.parameters,docs:{...gn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-pill"),
+  ...makeStory("contour-panel"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...gn.parameters?.docs?.source}}},_n.parameters={..._n.parameters,docs:{..._n.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-pivot"),
+  ...makeStory("contour-pill"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,..._n.parameters?.docs?.source}}},vn.parameters={...vn.parameters,docs:{...vn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-plate"),
+  ...makeStory("contour-pivot"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...vn.parameters?.docs?.source}}},yn.parameters={...yn.parameters,docs:{...yn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-popover"),
+  ...makeStory("contour-plate"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...yn.parameters?.docs?.source}}},bn.parameters={...bn.parameters,docs:{...bn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-pressable"),
+  ...makeStory("contour-popover"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...bn.parameters?.docs?.source}}},xn.parameters={...xn.parameters,docs:{...xn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-price"),
+  ...makeStory("contour-pressable"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...xn.parameters?.docs?.source}}},Sn.parameters={...Sn.parameters,docs:{...Sn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-pricing"),
+  ...makeStory("contour-price"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...Sn.parameters?.docs?.source}}},Cn.parameters={...Cn.parameters,docs:{...Cn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-progress"),
+  ...makeStory("contour-pricing"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...Cn.parameters?.docs?.source}}},wn.parameters={...wn.parameters,docs:{...wn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-prose"),
+  ...makeStory("contour-progress"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...wn.parameters?.docs?.source}}},Tn.parameters={...Tn.parameters,docs:{...Tn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-provenance"),
+  ...makeStory("contour-prose"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...Tn.parameters?.docs?.source}}},En.parameters={...En.parameters,docs:{...En.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-pull-to-refresh"),
+  ...makeStory("contour-provenance"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...En.parameters?.docs?.source}}},Dn.parameters={...Dn.parameters,docs:{...Dn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-pullquote"),
+  ...makeStory("contour-pull-to-refresh"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...Dn.parameters?.docs?.source}}},On.parameters={...On.parameters,docs:{...On.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-purity-ring"),
+  ...makeStory("contour-pullquote"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...On.parameters?.docs?.source}}},kn.parameters={...kn.parameters,docs:{...kn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-query-builder"),
+  ...makeStory("contour-purity-ring"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...kn.parameters?.docs?.source}}},An.parameters={...An.parameters,docs:{...An.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-radio"),
+  ...makeStory("contour-query-builder"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...An.parameters?.docs?.source}}},jn.parameters={...jn.parameters,docs:{...jn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-radio-list"),
+  ...makeStory("contour-radio"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...jn.parameters?.docs?.source}}},Mn.parameters={...Mn.parameters,docs:{...Mn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-range"),
+  ...makeStory("contour-radio-list"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...Mn.parameters?.docs?.source}}},Nn.parameters={...Nn.parameters,docs:{...Nn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-range-scale"),
+  ...makeStory("contour-range"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...Nn.parameters?.docs?.source}}},Pn.parameters={...Pn.parameters,docs:{...Pn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-rating"),
+  ...makeStory("contour-range-scale"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...Pn.parameters?.docs?.source}}},Fn.parameters={...Fn.parameters,docs:{...Fn.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-readout"),
+  ...makeStory("contour-rating"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...Fn.parameters?.docs?.source}}},In.parameters={...In.parameters,docs:{...In.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-recipe"),
+  ...makeStory("contour-readout"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...In.parameters?.docs?.source}}},Ln.parameters={...Ln.parameters,docs:{...Ln.parameters?.docs,source:{originalSource:`{
-  ...makeStory("contour-reference-rule"),
+  ...makeStory("contour-recipe"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
 }`,...Ln.parameters?.docs?.source}}},Rn.parameters={...Rn.parameters,docs:{...Rn.parameters?.docs,source:{originalSource:`{
+  ...makeStory("contour-reference-rule"),
+  parameters: {
+    contour: {
+      maturity: "complete-widget"
+    }
+  }
+}`,...Rn.parameters?.docs?.source}}},zn.parameters={...zn.parameters,docs:{...zn.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-reserved"),
   parameters: {
     contour: {
       maturity: "scaffold"
     }
   }
-}`,...Rn.parameters?.docs?.source}}},zn.parameters={...zn.parameters,docs:{...zn.parameters?.docs,source:{originalSource:`{
+}`,...zn.parameters?.docs?.source}}},Bn.parameters={...Bn.parameters,docs:{...Bn.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-resizable"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...zn.parameters?.docs?.source}}},Bn.parameters={...Bn.parameters,docs:{...Bn.parameters?.docs,source:{originalSource:`{
+}`,...Bn.parameters?.docs?.source}}},Vn.parameters={...Vn.parameters,docs:{...Vn.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-resize-handle"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Bn.parameters?.docs?.source}}},Vn.parameters={...Vn.parameters,docs:{...Vn.parameters?.docs,source:{originalSource:`{
+}`,...Vn.parameters?.docs?.source}}},Hn.parameters={...Hn.parameters,docs:{...Hn.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-resize-observer"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Vn.parameters?.docs?.source}}},Hn.parameters={...Hn.parameters,docs:{...Hn.parameters?.docs,source:{originalSource:`{
+}`,...Hn.parameters?.docs?.source}}},Un.parameters={...Un.parameters,docs:{...Un.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-responsive-content"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Hn.parameters?.docs?.source}}},Un.parameters={...Un.parameters,docs:{...Un.parameters?.docs,source:{originalSource:`{
+}`,...Un.parameters?.docs?.source}}},Wn.parameters={...Wn.parameters,docs:{...Wn.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-row"),
   parameters: {
     contour: {
       maturity: "primitive"
     }
   }
-}`,...Un.parameters?.docs?.source}}},Wn.parameters={...Wn.parameters,docs:{...Wn.parameters?.docs,source:{originalSource:`{
+}`,...Wn.parameters?.docs?.source}}},Gn.parameters={...Gn.parameters,docs:{...Gn.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-row-action"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Wn.parameters?.docs?.source}}},Gn.parameters={...Gn.parameters,docs:{...Gn.parameters?.docs,source:{originalSource:`{
+}`,...Gn.parameters?.docs?.source}}},Kn.parameters={...Kn.parameters,docs:{...Kn.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-saved-view"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Gn.parameters?.docs?.source}}},Kn.parameters={...Kn.parameters,docs:{...Kn.parameters?.docs,source:{originalSource:`{
+}`,...Kn.parameters?.docs?.source}}},qn.parameters={...qn.parameters,docs:{...qn.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-scale-bar"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Kn.parameters?.docs?.source}}},qn.parameters={...qn.parameters,docs:{...qn.parameters?.docs,source:{originalSource:`{
+}`,...qn.parameters?.docs?.source}}},Jn.parameters={...Jn.parameters,docs:{...Jn.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-scheme-toggle"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...qn.parameters?.docs?.source}}},Jn.parameters={...Jn.parameters,docs:{...Jn.parameters?.docs,source:{originalSource:`{
+}`,...Jn.parameters?.docs?.source}}},Yn.parameters={...Yn.parameters,docs:{...Yn.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-scrim"),
   parameters: {
     contour: {
       maturity: "primitive"
     }
   }
-}`,...Jn.parameters?.docs?.source}}},Yn.parameters={...Yn.parameters,docs:{...Yn.parameters?.docs,source:{originalSource:`{
+}`,...Yn.parameters?.docs?.source}}},Xn.parameters={...Xn.parameters,docs:{...Xn.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-scroll-area"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Yn.parameters?.docs?.source}}},Xn.parameters={...Xn.parameters,docs:{...Xn.parameters?.docs,source:{originalSource:`{
+}`,...Xn.parameters?.docs?.source}}},Zn.parameters={...Zn.parameters,docs:{...Zn.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-search-field"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Xn.parameters?.docs?.source}}},Zn.parameters={...Zn.parameters,docs:{...Zn.parameters?.docs,source:{originalSource:`{
+}`,...Zn.parameters?.docs?.source}}},Qn.parameters={...Qn.parameters,docs:{...Qn.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-search-trigger"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Zn.parameters?.docs?.source}}},Qn.parameters={...Qn.parameters,docs:{...Qn.parameters?.docs,source:{originalSource:`{
+}`,...Qn.parameters?.docs?.source}}},$n.parameters={...$n.parameters,docs:{...$n.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-section-head"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Qn.parameters?.docs?.source}}},$n.parameters={...$n.parameters,docs:{...$n.parameters?.docs,source:{originalSource:`{
+}`,...$n.parameters?.docs?.source}}},er.parameters={...er.parameters,docs:{...er.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-segmented"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...$n.parameters?.docs?.source}}},er.parameters={...er.parameters,docs:{...er.parameters?.docs,source:{originalSource:`{
+}`,...er.parameters?.docs?.source}}},tr.parameters={...tr.parameters,docs:{...tr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-select"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...er.parameters?.docs?.source}}},tr.parameters={...tr.parameters,docs:{...tr.parameters?.docs,source:{originalSource:`{
+}`,...tr.parameters?.docs?.source}}},nr.parameters={...nr.parameters,docs:{...nr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-shadow-dialog"),
   parameters: {
     contour: {
       maturity: "composition"
     }
   }
-}`,...tr.parameters?.docs?.source}}},nr.parameters={...nr.parameters,docs:{...nr.parameters?.docs,source:{originalSource:`{
+}`,...nr.parameters?.docs?.source}}},rr.parameters={...rr.parameters,docs:{...rr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-sheet"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...nr.parameters?.docs?.source}}},rr.parameters={...rr.parameters,docs:{...rr.parameters?.docs,source:{originalSource:`{
+}`,...rr.parameters?.docs?.source}}},ir.parameters={...ir.parameters,docs:{...ir.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-shortcut"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...rr.parameters?.docs?.source}}},ir.parameters={...ir.parameters,docs:{...ir.parameters?.docs,source:{originalSource:`{
+}`,...ir.parameters?.docs?.source}}},ar.parameters={...ar.parameters,docs:{...ar.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-shortcut-list"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...ir.parameters?.docs?.source}}},ar.parameters={...ar.parameters,docs:{...ar.parameters?.docs,source:{originalSource:`{
+}`,...ar.parameters?.docs?.source}}},or.parameters={...or.parameters,docs:{...or.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-shortcut-overlay"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...ar.parameters?.docs?.source}}},or.parameters={...or.parameters,docs:{...or.parameters?.docs,source:{originalSource:`{
+}`,...or.parameters?.docs?.source}}},sr.parameters={...sr.parameters,docs:{...sr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-shortcut-panel"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...or.parameters?.docs?.source}}},sr.parameters={...sr.parameters,docs:{...sr.parameters?.docs,source:{originalSource:`{
+}`,...sr.parameters?.docs?.source}}},cr.parameters={...cr.parameters,docs:{...cr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-shortcut-row"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...sr.parameters?.docs?.source}}},cr.parameters={...cr.parameters,docs:{...cr.parameters?.docs,source:{originalSource:`{
+}`,...cr.parameters?.docs?.source}}},lr.parameters={...lr.parameters,docs:{...lr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-showcase"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...cr.parameters?.docs?.source}}},lr.parameters={...lr.parameters,docs:{...lr.parameters?.docs,source:{originalSource:`{
+}`,...lr.parameters?.docs?.source}}},ur.parameters={...ur.parameters,docs:{...ur.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-side-sheet"),
   parameters: {
     contour: {
       maturity: "composition"
     }
   }
-}`,...lr.parameters?.docs?.source}}},ur.parameters={...ur.parameters,docs:{...ur.parameters?.docs,source:{originalSource:`{
+}`,...ur.parameters?.docs?.source}}},dr.parameters={...dr.parameters,docs:{...dr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-sidebar"),
   parameters: {
     contour: {
       maturity: "composition"
     }
   }
-}`,...ur.parameters?.docs?.source}}},dr.parameters={...dr.parameters,docs:{...dr.parameters?.docs,source:{originalSource:`{
+}`,...dr.parameters?.docs?.source}}},fr.parameters={...fr.parameters,docs:{...fr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-skeleton"),
   parameters: {
     contour: {
       maturity: "scaffold"
     }
   }
-}`,...dr.parameters?.docs?.source}}},fr.parameters={...fr.parameters,docs:{...fr.parameters?.docs,source:{originalSource:`{
+}`,...fr.parameters?.docs?.source}}},pr.parameters={...pr.parameters,docs:{...pr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-skeleton-group"),
   parameters: {
     contour: {
       maturity: "scaffold"
     }
   }
-}`,...fr.parameters?.docs?.source}}},pr.parameters={...pr.parameters,docs:{...pr.parameters?.docs,source:{originalSource:`{
+}`,...pr.parameters?.docs?.source}}},mr.parameters={...mr.parameters,docs:{...mr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-skip-link"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...pr.parameters?.docs?.source}}},mr.parameters={...mr.parameters,docs:{...mr.parameters?.docs,source:{originalSource:`{
+}`,...mr.parameters?.docs?.source}}},hr.parameters={...hr.parameters,docs:{...hr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-sortable-list"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...mr.parameters?.docs?.source}}},hr.parameters={...hr.parameters,docs:{...hr.parameters?.docs,source:{originalSource:`{
+}`,...hr.parameters?.docs?.source}}},gr.parameters={...gr.parameters,docs:{...gr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-sparkline"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...hr.parameters?.docs?.source}}},gr.parameters={...gr.parameters,docs:{...gr.parameters?.docs,source:{originalSource:`{
+}`,...gr.parameters?.docs?.source}}},_r.parameters={..._r.parameters,docs:{..._r.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-sparkline-glyph"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...gr.parameters?.docs?.source}}},_r.parameters={..._r.parameters,docs:{..._r.parameters?.docs,source:{originalSource:`{
+}`,..._r.parameters?.docs?.source}}},vr.parameters={...vr.parameters,docs:{...vr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-spatial-filter"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,..._r.parameters?.docs?.source}}},vr.parameters={...vr.parameters,docs:{...vr.parameters?.docs,source:{originalSource:`{
+}`,...vr.parameters?.docs?.source}}},yr.parameters={...yr.parameters,docs:{...yr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-spinner"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...vr.parameters?.docs?.source}}},yr.parameters={...yr.parameters,docs:{...yr.parameters?.docs,source:{originalSource:`{
+}`,...yr.parameters?.docs?.source}}},br.parameters={...br.parameters,docs:{...br.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-split-button"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...yr.parameters?.docs?.source}}},br.parameters={...br.parameters,docs:{...br.parameters?.docs,source:{originalSource:`{
+}`,...br.parameters?.docs?.source}}},xr.parameters={...xr.parameters,docs:{...xr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-split-map"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...br.parameters?.docs?.source}}},xr.parameters={...xr.parameters,docs:{...xr.parameters?.docs,source:{originalSource:`{
+}`,...xr.parameters?.docs?.source}}},Sr.parameters={...Sr.parameters,docs:{...Sr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-split-view"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...xr.parameters?.docs?.source}}},Sr.parameters={...Sr.parameters,docs:{...Sr.parameters?.docs,source:{originalSource:`{
+}`,...Sr.parameters?.docs?.source}}},Cr.parameters={...Cr.parameters,docs:{...Cr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-stack"),
   parameters: {
     contour: {
       maturity: "primitive"
     }
   }
-}`,...Sr.parameters?.docs?.source}}},Cr.parameters={...Cr.parameters,docs:{...Cr.parameters?.docs,source:{originalSource:`{
+}`,...Cr.parameters?.docs?.source}}},wr.parameters={...wr.parameters,docs:{...wr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-stacked-bar"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Cr.parameters?.docs?.source}}},wr.parameters={...wr.parameters,docs:{...wr.parameters?.docs,source:{originalSource:`{
+}`,...wr.parameters?.docs?.source}}},Tr.parameters={...Tr.parameters,docs:{...Tr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-stat"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...wr.parameters?.docs?.source}}},Tr.parameters={...Tr.parameters,docs:{...Tr.parameters?.docs,source:{originalSource:`{
+}`,...Tr.parameters?.docs?.source}}},Er.parameters={...Er.parameters,docs:{...Er.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-status-light"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Tr.parameters?.docs?.source}}},Er.parameters={...Er.parameters,docs:{...Er.parameters?.docs,source:{originalSource:`{
+}`,...Er.parameters?.docs?.source}}},Dr.parameters={...Dr.parameters,docs:{...Dr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-stepper"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Er.parameters?.docs?.source}}},Dr.parameters={...Dr.parameters,docs:{...Dr.parameters?.docs,source:{originalSource:`{
+}`,...Dr.parameters?.docs?.source}}},Or.parameters={...Or.parameters,docs:{...Or.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-steps"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Dr.parameters?.docs?.source}}},Or.parameters={...Or.parameters,docs:{...Or.parameters?.docs,source:{originalSource:`{
+}`,...Or.parameters?.docs?.source}}},kr.parameters={...kr.parameters,docs:{...kr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-streaming-chart"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Or.parameters?.docs?.source}}},kr.parameters={...kr.parameters,docs:{...kr.parameters?.docs,source:{originalSource:`{
+}`,...kr.parameters?.docs?.source}}},Ar.parameters={...Ar.parameters,docs:{...Ar.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-style-panel"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...kr.parameters?.docs?.source}}},Ar.parameters={...Ar.parameters,docs:{...Ar.parameters?.docs,source:{originalSource:`{
+}`,...Ar.parameters?.docs?.source}}},jr.parameters={...jr.parameters,docs:{...jr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-style-switcher"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Ar.parameters?.docs?.source}}},jr.parameters={...jr.parameters,docs:{...jr.parameters?.docs,source:{originalSource:`{
+}`,...jr.parameters?.docs?.source}}},Mr.parameters={...Mr.parameters,docs:{...Mr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-survey"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...jr.parameters?.docs?.source}}},Mr.parameters={...Mr.parameters,docs:{...Mr.parameters?.docs,source:{originalSource:`{
+}`,...Mr.parameters?.docs?.source}}},Nr.parameters={...Nr.parameters,docs:{...Nr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-swatch"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Mr.parameters?.docs?.source}}},Nr.parameters={...Nr.parameters,docs:{...Nr.parameters?.docs,source:{originalSource:`{
+}`,...Nr.parameters?.docs?.source}}},Pr.parameters={...Pr.parameters,docs:{...Pr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-switch"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Nr.parameters?.docs?.source}}},Pr.parameters={...Pr.parameters,docs:{...Pr.parameters?.docs,source:{originalSource:`{
+}`,...Pr.parameters?.docs?.source}}},Fr.parameters={...Fr.parameters,docs:{...Fr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-table"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Pr.parameters?.docs?.source}}},Fr.parameters={...Fr.parameters,docs:{...Fr.parameters?.docs,source:{originalSource:`{
+}`,...Fr.parameters?.docs?.source}}},Ir.parameters={...Ir.parameters,docs:{...Ir.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-table-wrap"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Fr.parameters?.docs?.source}}},Ir.parameters={...Ir.parameters,docs:{...Ir.parameters?.docs,source:{originalSource:`{
+}`,...Ir.parameters?.docs?.source}}},Lr.parameters={...Lr.parameters,docs:{...Lr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-tabs"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Ir.parameters?.docs?.source}}},Lr.parameters={...Lr.parameters,docs:{...Lr.parameters?.docs,source:{originalSource:`{
+}`,...Lr.parameters?.docs?.source}}},Rr.parameters={...Rr.parameters,docs:{...Rr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-tag"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Lr.parameters?.docs?.source}}},Rr.parameters={...Rr.parameters,docs:{...Rr.parameters?.docs,source:{originalSource:`{
+}`,...Rr.parameters?.docs?.source}}},zr.parameters={...zr.parameters,docs:{...zr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-tags-input"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Rr.parameters?.docs?.source}}},zr.parameters={...zr.parameters,docs:{...zr.parameters?.docs,source:{originalSource:`{
+}`,...zr.parameters?.docs?.source}}},Br.parameters={...Br.parameters,docs:{...Br.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-testimonial"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...zr.parameters?.docs?.source}}},Br.parameters={...Br.parameters,docs:{...Br.parameters?.docs,source:{originalSource:`{
+}`,...Br.parameters?.docs?.source}}},Vr.parameters={...Vr.parameters,docs:{...Vr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-textarea"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Br.parameters?.docs?.source}}},Vr.parameters={...Vr.parameters,docs:{...Vr.parameters?.docs,source:{originalSource:`{
+}`,...Vr.parameters?.docs?.source}}},Hr.parameters={...Hr.parameters,docs:{...Hr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-theme-scope"),
   parameters: {
     contour: {
       maturity: "composition"
     }
   }
-}`,...Vr.parameters?.docs?.source}}},Hr.parameters={...Hr.parameters,docs:{...Hr.parameters?.docs,source:{originalSource:`{
+}`,...Hr.parameters?.docs?.source}}},Ur.parameters={...Ur.parameters,docs:{...Ur.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-threshold"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Hr.parameters?.docs?.source}}},Ur.parameters={...Ur.parameters,docs:{...Ur.parameters?.docs,source:{originalSource:`{
+}`,...Ur.parameters?.docs?.source}}},Wr.parameters={...Wr.parameters,docs:{...Wr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-time-picker"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Ur.parameters?.docs?.source}}},Wr.parameters={...Wr.parameters,docs:{...Wr.parameters?.docs,source:{originalSource:`{
+}`,...Wr.parameters?.docs?.source}}},Gr.parameters={...Gr.parameters,docs:{...Gr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-time-range"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Wr.parameters?.docs?.source}}},Gr.parameters={...Gr.parameters,docs:{...Gr.parameters?.docs,source:{originalSource:`{
+}`,...Gr.parameters?.docs?.source}}},Kr.parameters={...Kr.parameters,docs:{...Kr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-time-series"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Gr.parameters?.docs?.source}}},Kr.parameters={...Kr.parameters,docs:{...Kr.parameters?.docs,source:{originalSource:`{
+}`,...Kr.parameters?.docs?.source}}},qr.parameters={...qr.parameters,docs:{...qr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-time-slider"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Kr.parameters?.docs?.source}}},qr.parameters={...qr.parameters,docs:{...qr.parameters?.docs,source:{originalSource:`{
+}`,...qr.parameters?.docs?.source}}},Jr.parameters={...Jr.parameters,docs:{...Jr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-timeline"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...qr.parameters?.docs?.source}}},Jr.parameters={...Jr.parameters,docs:{...Jr.parameters?.docs,source:{originalSource:`{
+}`,...Jr.parameters?.docs?.source}}},Yr.parameters={...Yr.parameters,docs:{...Yr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-toast"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Jr.parameters?.docs?.source}}},Yr.parameters={...Yr.parameters,docs:{...Yr.parameters?.docs,source:{originalSource:`{
+}`,...Yr.parameters?.docs?.source}}},Xr.parameters={...Xr.parameters,docs:{...Xr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-toast-host"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Yr.parameters?.docs?.source}}},Xr.parameters={...Xr.parameters,docs:{...Xr.parameters?.docs,source:{originalSource:`{
+}`,...Xr.parameters?.docs?.source}}},Zr.parameters={...Zr.parameters,docs:{...Zr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-toc"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Xr.parameters?.docs?.source}}},Zr.parameters={...Zr.parameters,docs:{...Zr.parameters?.docs,source:{originalSource:`{
+}`,...Zr.parameters?.docs?.source}}},Qr.parameters={...Qr.parameters,docs:{...Qr.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-toolbar"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Zr.parameters?.docs?.source}}},Qr.parameters={...Qr.parameters,docs:{...Qr.parameters?.docs,source:{originalSource:`{
+}`,...Qr.parameters?.docs?.source}}},$r.parameters={...$r.parameters,docs:{...$r.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-tooltip"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...Qr.parameters?.docs?.source}}},$r.parameters={...$r.parameters,docs:{...$r.parameters?.docs,source:{originalSource:`{
+}`,...$r.parameters?.docs?.source}}},ei.parameters={...ei.parameters,docs:{...ei.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-tour"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...$r.parameters?.docs?.source}}},ei.parameters={...ei.parameters,docs:{...ei.parameters?.docs,source:{originalSource:`{
+}`,...ei.parameters?.docs?.source}}},ti.parameters={...ti.parameters,docs:{...ti.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-tree"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...ei.parameters?.docs?.source}}},ti.parameters={...ti.parameters,docs:{...ti.parameters?.docs,source:{originalSource:`{
+}`,...ti.parameters?.docs?.source}}},ni.parameters={...ni.parameters,docs:{...ni.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-tree-grid"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...ti.parameters?.docs?.source}}},ni.parameters={...ni.parameters,docs:{...ni.parameters?.docs,source:{originalSource:`{
+}`,...ni.parameters?.docs?.source}}},ri.parameters={...ri.parameters,docs:{...ri.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-version"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...ni.parameters?.docs?.source}}},ri.parameters={...ri.parameters,docs:{...ri.parameters?.docs,source:{originalSource:`{
+}`,...ri.parameters?.docs?.source}}},ii.parameters={...ii.parameters,docs:{...ii.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-version-banner"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...ri.parameters?.docs?.source}}},ii.parameters={...ii.parameters,docs:{...ii.parameters?.docs,source:{originalSource:`{
+}`,...ii.parameters?.docs?.source}}},ai.parameters={...ai.parameters,docs:{...ai.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-virtual-list"),
   parameters: {
     contour: {
       maturity: "complete-widget"
     }
   }
-}`,...ii.parameters?.docs?.source}}},$.parameters={...$.parameters,docs:{...$.parameters?.docs,source:{originalSource:`{
+}`,...ai.parameters?.docs?.source}}},$.parameters={...$.parameters,docs:{...$.parameters?.docs,source:{originalSource:`{
   ...makeStory("contour-widget-state"),
   parameters: {
     contour: {
       maturity: "scaffold"
     }
   }
-}`,...$.parameters?.docs?.source}}}})))()}oi();export{n as Accordion,r as Activity,i as ActivityFeed,a as Advanced,o as Affordance,s as Affordances,c as Alert,l as AnalysisStack,u as Anchor,d as AnimationControls,f as Annotation,p as App,m as AppBody,h as Avatar,g as AvatarGroup,_ as Axis,v as Badge,y as BadgeOverflow,b as Banner,x as BasemapSwitcher,S as Bivariate,C as BivariateLegend,w as Box,T as Brand,E as Breadcrumb,D as Brownout,O as Brush,k as Btn,A as BtnGroup,j as Calendar,M as Callout,N as Card,P as Carousel,F as Catchment,I as Category,L as Changelog,R as Chart,z as ChartGrid,B as Check,V as CheckboxGroup,H as Chip,U as Cluster,W as Code,G as CodeTabs,K as ColorPicker,q as ColumnPicker,J as Combobox,Y as Command,X as CommandPalette,Z as Compare,Ee as Comparison,De as Compass,Oe as Container,ke as ContextMenu,Ae as ContourPlot,je as Coordinate,Me as Cta,Ne as DashFreshness,Pe as DashKpiRow,Fe as DashShell,Ie as DashToolbar,Le as DashboardGrid,Re as DataExport,ze as DataGrid,Be as DataTable,Ve as Datamark,He as DatePicker,Ue as DateRange,We as Delta,Ge as DensityToggle,Ke as DestructiveHint,qe as Dialog,Je as Diff,Ye as Disclosure,Xe as Divider,Ze as DoDont,Qe as DocsNav,$e as DocsShell,et as Donut,tt as DonutGlyph,nt as Dot,rt as DragHandle,it as Draggable,at as Drawer,ot as DropIndicator,st as DropZone,ct as Dropdown,lt as Elevation,ut as Empty,dt as ErrorBoundary,ft as Expandable,pt as Fab,mt as Faq,ht as Feature,gt as FeatureInspector,_t as Field,vt as FieldGroup,yt as Fieldset,bt as FileTree,xt as FileUpload,St as FilterBar,Ct as FilterPill,wt as Flag,Tt as FlowMap,Et as Footer,Dt as Form,Ot as Gauge,kt as Geocoder,At as Header,jt as Heatmap,Mt as Hexbin,Nt as HoverCard,Pt as Icon,Ft as IconBadge,It as Input,Lt as InputGroup,Rt as Install,zt as Instrument,Bt as Isochrone,Vt as Kbd,Ht as Kpi,Ut as LandingFeatures,Wt as LandingHero,Gt as LayerPanel,Q as LayerSwitch,Kt as Legend,qt as Link,Jt as Linkish,Yt as LiveBadge,Xt as Loading,Zt as Logos,Qt as MapArea,$t as MapFooter,en as MapPanel,tn as MapPopup,nn as MapSlot,rn as Mark,an as Measure,on as Menu,sn as Meter,cn as Metrics,ln as Minimap,un as NotificationCenter,dn as NumberField,fn as Pager,pn as Pagination,mn as PaletteEditor,hn as Panel,gn as Pill,_n as Pivot,vn as Plate,yn as Popover,bn as Pressable,xn as Price,Sn as Pricing,Cn as Progress,wn as Prose,Tn as Provenance,En as PullToRefresh,Dn as Pullquote,On as PurityRing,kn as QueryBuilder,An as Radio,jn as RadioList,Mn as Range,Nn as RangeScale,Pn as Rating,Fn as Readout,In as Recipe,Ln as ReferenceRule,Rn as Reserved,zn as Resizable,Bn as ResizeHandle,Vn as ResizeObserver,Hn as ResponsiveContent,Un as Row,Wn as RowAction,Gn as SavedView,Kn as ScaleBar,qn as SchemeToggle,Jn as Scrim,Yn as ScrollArea,Xn as SearchField,Zn as SearchTrigger,Qn as SectionHead,$n as Segmented,er as Select,tr as ShadowDialog,nr as Sheet,rr as Shortcut,ir as ShortcutList,ar as ShortcutOverlay,or as ShortcutPanel,sr as ShortcutRow,cr as Showcase,lr as SideSheet,ur as Sidebar,dr as Skeleton,fr as SkeletonGroup,pr as SkipLink,mr as SortableList,hr as Sparkline,gr as SparklineGlyph,_r as SpatialFilter,vr as Spinner,yr as SplitButton,br as SplitMap,xr as SplitView,Sr as Stack,Cr as StackedBar,wr as Stat,Tr as StatusLight,Er as Stepper,Dr as Steps,Or as StreamingChart,kr as StylePanel,Ar as StyleSwitcher,jr as Survey,Mr as Swatch,Nr as Switch,Pr as Table,Fr as TableWrap,Ir as Tabs,Lr as Tag,Rr as TagsInput,zr as Testimonial,Br as Textarea,Vr as ThemeScope,Hr as Threshold,Ur as TimePicker,Wr as TimeRange,Gr as TimeSeries,Kr as TimeSlider,qr as Timeline,Jr as Toast,Yr as ToastHost,Xr as Toc,Zr as Toolbar,Qr as Tooltip,$r as Tour,ei as Tree,ti as TreeGrid,ni as Version,ri as VersionBanner,ii as VirtualList,$ as WidgetState,ai as __namedExportsOrder,Te as default};
+}`,...$.parameters?.docs?.source}}}})))()}si();export{n as Accordion,r as Activity,i as ActivityFeed,a as Advanced,o as Affordance,s as Affordances,c as Alert,l as AnalysisStack,u as Anchor,d as AnimationControls,f as Annotation,p as App,m as AppBody,h as Avatar,g as AvatarGroup,_ as Axis,v as Badge,y as BadgeOverflow,b as Banner,x as BasemapSwitcher,S as Bivariate,C as BivariateLegend,w as Box,T as Brand,E as Breadcrumb,D as Brownout,O as Brush,k as Btn,A as BtnGroup,j as Calendar,M as Callout,N as Card,P as Carousel,F as Catchment,I as Category,L as Changelog,R as Chart,z as ChartGrid,B as Check,V as CheckboxGroup,H as Chip,U as Cluster,W as Code,G as CodeTabs,K as ColorPicker,q as ColumnPicker,J as Combobox,Y as Command,X as CommandPalette,Z as Compare,Ee as Comparison,De as Compass,Oe as Container,ke as ContextMenu,Ae as ContourPlot,je as Coordinate,Me as Cta,Ne as DashFreshness,Pe as DashKpiRow,Fe as DashShell,Ie as DashToolbar,Le as DashboardGrid,Re as DataExport,ze as DataGrid,Be as DataTable,Ve as Datamark,He as DatePicker,Ue as DateRange,We as Delta,Ge as DensityToggle,Ke as DestructiveHint,qe as Dialog,Je as Diff,Ye as Disclosure,Xe as Divider,Ze as DoDont,Qe as DocsNav,$e as DocsShell,et as Donut,tt as DonutGlyph,nt as Dot,rt as DragHandle,it as Draggable,at as Drawer,ot as DropIndicator,st as DropZone,ct as Dropdown,lt as Elevation,ut as Empty,dt as ErrorBoundary,ft as Expandable,pt as Fab,mt as Faq,ht as Feature,gt as FeatureInspector,_t as Field,vt as FieldGroup,yt as Fieldset,bt as FileTree,xt as FileUpload,St as FilterBar,Ct as FilterPill,wt as Flag,Tt as FlowMap,Et as Footer,Dt as Form,Ot as Gauge,kt as Geocoder,At as Header,jt as Heatmap,Mt as Hexbin,Nt as HoverCard,Pt as Icon,Ft as IconBadge,It as Input,Lt as InputGroup,Rt as Install,zt as Instrument,Bt as Isochrone,Vt as Kbd,Ht as Kpi,Ut as LandingFeatures,Wt as LandingHero,Gt as LayerPanel,Q as LayerSwitch,Kt as Legend,qt as Link,Jt as Linkish,Yt as LiveBadge,Xt as Loading,Zt as Logos,Qt as MapArea,$t as MapFooter,en as MapLegend,tn as MapPanel,nn as MapPopup,rn as MapSlot,an as Mark,on as Measure,sn as Menu,cn as Meter,ln as Metrics,un as Minimap,dn as NotificationCenter,fn as NumberField,pn as Pager,mn as Pagination,hn as PaletteEditor,gn as Panel,_n as Pill,vn as Pivot,yn as Plate,bn as Popover,xn as Pressable,Sn as Price,Cn as Pricing,wn as Progress,Tn as Prose,En as Provenance,Dn as PullToRefresh,On as Pullquote,kn as PurityRing,An as QueryBuilder,jn as Radio,Mn as RadioList,Nn as Range,Pn as RangeScale,Fn as Rating,In as Readout,Ln as Recipe,Rn as ReferenceRule,zn as Reserved,Bn as Resizable,Vn as ResizeHandle,Hn as ResizeObserver,Un as ResponsiveContent,Wn as Row,Gn as RowAction,Kn as SavedView,qn as ScaleBar,Jn as SchemeToggle,Yn as Scrim,Xn as ScrollArea,Zn as SearchField,Qn as SearchTrigger,$n as SectionHead,er as Segmented,tr as Select,nr as ShadowDialog,rr as Sheet,ir as Shortcut,ar as ShortcutList,or as ShortcutOverlay,sr as ShortcutPanel,cr as ShortcutRow,lr as Showcase,ur as SideSheet,dr as Sidebar,fr as Skeleton,pr as SkeletonGroup,mr as SkipLink,hr as SortableList,gr as Sparkline,_r as SparklineGlyph,vr as SpatialFilter,yr as Spinner,br as SplitButton,xr as SplitMap,Sr as SplitView,Cr as Stack,wr as StackedBar,Tr as Stat,Er as StatusLight,Dr as Stepper,Or as Steps,kr as StreamingChart,Ar as StylePanel,jr as StyleSwitcher,Mr as Survey,Nr as Swatch,Pr as Switch,Fr as Table,Ir as TableWrap,Lr as Tabs,Rr as Tag,zr as TagsInput,Br as Testimonial,Vr as Textarea,Hr as ThemeScope,Ur as Threshold,Wr as TimePicker,Gr as TimeRange,Kr as TimeSeries,qr as TimeSlider,Jr as Timeline,Yr as Toast,Xr as ToastHost,Zr as Toc,Qr as Toolbar,$r as Tooltip,ei as Tour,ti as Tree,ni as TreeGrid,ri as Version,ii as VersionBanner,ai as VirtualList,$ as WidgetState,oi as __namedExportsOrder,Te as default};
