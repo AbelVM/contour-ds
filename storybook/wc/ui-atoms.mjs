@@ -81,7 +81,7 @@ class ContourBadgeFull extends ContourBase {
           const btn = document.createElement("button");
           btn.className = "c-badge__remove";
           btn.type = "button";
-          btn.setAttribute("aria-label", "Remove");
+          btn.setAttribute("aria-label", labelText(this, "remove", "Remove"));
           btn.textContent = "×";
           return btn;
         });
@@ -158,7 +158,7 @@ class ContourTag extends ContourBase {
           const btn = document.createElement("button");
           btn.className = "c-tag__remove";
           btn.type = "button";
-          btn.setAttribute("aria-label", "Remove");
+          btn.setAttribute("aria-label", labelText(this, "remove", "Remove"));
           btn.textContent = "×";
           return btn;
         });
@@ -240,7 +240,7 @@ class ContourSpinner extends ContourBase {
       const size = this.getAttribute("size");
       if (size) this.classList.add("c-spinner--" + size);
       if (!this.hasAttribute("role")) this.setAttribute("role", "status");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Loading");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "loading", "Loading"));
     }
   }
   define("contour-spinner", ContourSpinner);
@@ -352,7 +352,7 @@ class ContourFilterPill extends ContourBase {
           const btn = document.createElement("button");
           btn.className = "c-filter-pill__remove";
           btn.type = "button";
-          btn.setAttribute("aria-label", "Remove filter");
+          btn.setAttribute("aria-label", labelText(this, "remove-filter", "Remove filter"));
           btn.textContent = "×";
           return btn;
         });

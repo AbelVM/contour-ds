@@ -3889,7 +3889,7 @@ class ContourDiff extends ContourBase {
     render() {
       this.classList.add("c-diff");
       this.setAttribute("role", "group");
-      this.setAttribute("aria-label", "Diff");
+      this.setAttribute("aria-label", labelText(this, "diff", "Diff"));
       // The block is a list of lines, not two panes: each `.c-diff__line` carries
       // a sign, number and text, with `--add`/`--del` as its only states.
       Array.from(this.querySelectorAll(".c-diff__line")).forEach((n) => n.remove());
@@ -3954,7 +3954,7 @@ class ContourDoDont extends ContourBase {
     render() {
       this.classList.add("c-do-dont");
       this.setAttribute("role", "group");
-      this.setAttribute("aria-label", "Do and don't");
+      this.setAttribute("aria-label", labelText(this, "do-and-dont", "Do and don't"));
       // An item is one element with a state modifier (`__item--do`/`--dont`) and
       // a `__label`; there is no `__do`/`__dont` element.
       Array.from(this.querySelectorAll(".c-do-dont__item")).forEach((n) => n.remove());
@@ -5764,7 +5764,7 @@ class ContourTable extends ContourBase {
               // so keyboard users can scroll it and screen readers announce it.
               el.setAttribute("tabindex", "0");
               el.setAttribute("role", "region");
-              el.setAttribute("aria-label", "Table data");
+              el.setAttribute("aria-label", labelText(this, "table-data", "Table data"));
               return el;
             })
           );
@@ -5796,7 +5796,7 @@ if (isFilter) {
                       inp.className = "c-table__filter-input";
                       inp.placeholder = colLabel;
                       // A placeholder is not a label: a reader who tabs into the filter hears "edit text" with no column name. Name it.
-                      inp.setAttribute("aria-label", "Filter " + colLabel);
+                      inp.setAttribute("aria-label", labelText(this, "filter", "Filter") + " " + colLabel);
                       inp.dataset.filterIndex = String(i);
                       if (this._filters && this._filters[i]) inp.value = this._filters[i];
                       th.appendChild(inp);
@@ -5805,7 +5805,7 @@ if (isFilter) {
                       const cb = document.createElement("input");
                       cb.type = "checkbox";
                       cb.className = "c-table__select-all";
-                      cb.setAttribute("aria-label", "Select all rows");
+                      cb.setAttribute("aria-label", labelText(this, "select-all-rows", "Select all rows"));
                       // Stable identity for the base class's control-state restoration, so it never index-matches onto a row box.
                       cb.dataset.contourPreserveKey = "select-all";
                       th.appendChild(cb);
@@ -6223,7 +6223,7 @@ class ContourDataTable extends ContourTable {
     render() {
       super.render();
       this.classList.add("c-data-table");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Data table");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "data-table", "Data table"));
     }
   }
   define("contour-data-table", ContourDataTable);
@@ -6597,7 +6597,7 @@ svg.setAttribute("role", "group");
                      path.style.setProperty("--c", safeColor("var(--chart-" + ((si % 8) + 1) + ")") || "var(--chart-1)");
                      path.setAttribute("d", sl.path);
                      path.setAttribute("data-title", String(s.values[si]));
-                     path.setAttribute("aria-label", "Series " + (i + 1) + ": " + String(s.values[si]));
+                     path.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + String(s.values[si]));
                      // R28-36: a clickable, focusable mark is a button, and the ring is ONE tab stop — the same contract the bar and point marks carry (and contour-donut after R28-35).
                      path.setAttribute("role", "button");
                      path.setAttribute("tabindex", si === 0 ? "0" : "-1");
@@ -6621,7 +6621,7 @@ svg.setAttribute("role", "group");
                     rect.setAttribute("width", r.width);
                     rect.setAttribute("height", r.height);
                     rect.setAttribute("data-title", String(vals[ri]));
-                    rect.setAttribute("aria-label", "Series " + (i + 1) + ": " + String(vals[ri]));
+                    rect.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + String(vals[ri]));
                     rect.setAttribute("tabindex", "0");
                     rect.setAttribute("role", "button");
                     rect.dataset.index = String(ri);
@@ -6694,7 +6694,7 @@ svg.setAttribute("role", "group");
                     rect.setAttribute("height", r.height);
                     const markValue = bins ? bins[ri].count : (Array.isArray(s.values) ? s.values[ri] : ri);
                     rect.setAttribute("data-title", String(markValue));
-                    rect.setAttribute("aria-label", "Series " + (i + 1) + ": " + String(markValue));
+                    rect.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + String(markValue));
                     rect.setAttribute("tabindex", "0");
                     rect.setAttribute("role", "button");
                     rect.dataset.index = String(ri);
@@ -6732,7 +6732,7 @@ svg.setAttribute("role", "group");
                    circle.setAttribute("tabindex", pi === 0 ? "0" : "-1");
                    circle.setAttribute("role", "button");
                    circle.setAttribute("data-title", p.x + ", " + p.y);
-                   circle.setAttribute("aria-label", "Series " + (i + 1) + ": " + p.x + ", " + p.y);
+                   circle.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + p.x + ", " + p.y);
                    svg.appendChild(circle);
                  });
                  frag.appendChild(svg);
@@ -6761,7 +6761,7 @@ svg.setAttribute("role", "group");
                    circle.setAttribute("tabindex", pi === 0 ? "0" : "-1");
                    circle.setAttribute("role", "button");
                     circle.setAttribute("data-title", String(s.values[pi]));
-                    circle.setAttribute("aria-label", "Series " + (i + 1) + ": " + String(s.values[pi]));
+                    circle.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + String(s.values[pi]));
                    svg.appendChild(circle);
                  });
                  frag.appendChild(svg);
@@ -7199,7 +7199,7 @@ class ContourComparison extends ContourBase {
       }
       const divider = this.getAttribute("divider");
       if (divider !== null) {
-        const d = this.ensure(".c-comparison__divider", () => { const el = document.createElement("div"); el.className = "c-comparison__divider"; el.setAttribute("role", "slider"); el.setAttribute("aria-orientation", "vertical"); el.setAttribute("aria-valuemin", "0"); el.setAttribute("aria-valuemax", "100"); el.setAttribute("aria-valuenow", String(Math.round(parseFloat(v0 ?? "50")))); el.setAttribute("aria-label", "Comparison divider"); el.setAttribute("tabindex", "0"); return el; });
+        const d = this.ensure(".c-comparison__divider", () => { const el = document.createElement("div"); el.className = "c-comparison__divider"; el.setAttribute("role", "slider"); el.setAttribute("aria-orientation", "vertical"); el.setAttribute("aria-valuemin", "0"); el.setAttribute("aria-valuemax", "100"); el.setAttribute("aria-valuenow", String(Math.round(parseFloat(v0 ?? "50")))); el.setAttribute("aria-label", labelText(this, "comparison-divider", "Comparison divider")); el.setAttribute("tabindex", "0"); return el; });
         if (divider) d.textContent = divider;
       } else {
         const d = this.querySelector(".c-comparison__divider");
@@ -7296,7 +7296,7 @@ class ContourStreamingChart extends ContourBase {
       // R24-31: role=group (not img) since the chart has an interactive
       // pause/play button.
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Streaming chart");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "streaming-chart", "Streaming chart"));
       if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
 // R24-31: visible pause/play button with aria-pressed. The button is a generated node rebuilt every render, so re-apply the paused state from the host on every render instead of baking it into creation.
       let btn = this.querySelector(".c-streaming-chart__pause");
@@ -7787,7 +7787,7 @@ class ContourAxis extends ContourBase {
     render() {
       this.classList.add("c-axis");
       if (!this.hasAttribute("role")) this.setAttribute("role", "img");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Axis");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "axis", "Axis"));
       const orientation = this.getAttribute("orientation") || "horizontal";
       this.classList.toggle("c-axis--horizontal", orientation === "horizontal");
       this.classList.toggle("c-axis--vertical", orientation === "vertical");
@@ -7864,7 +7864,7 @@ class ContourBrush extends ContourBase {
     render() {
       this.classList.add("c-brush");
       this.setAttribute("role", "group");
-      this.setAttribute("aria-label", "Brush selection");
+      this.setAttribute("aria-label", labelText(this, "brush-selection", "Brush selection"));
       wireStates(this);
       loadRemote(this, []);
       if (renderStates(this, "brush")) return;
@@ -8026,7 +8026,7 @@ class ContourStackedBar extends ContourBase {
       // The bar carries a listbox of selectable segments; role=img would make
       // every one of them presentational. A named group exposes them.
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Stacked bar");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "stacked-bar", "Stacked bar"));
       wireStates(this);
       loadRemote(this, ["segments", "values"]);
       if (renderStates(this, "stacked-bar")) return;
@@ -8078,7 +8078,7 @@ class ContourCategory extends ContourBase {
     render() {
       this.classList.add("c-category");
       this.setAttribute("role", "listbox");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Category");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "category", "Category"));
       wireStates(this);
       loadRemote(this, ["items"]);
       if (renderStates(this, "category")) return;
@@ -8221,7 +8221,7 @@ class ContourDonut extends ContourBase {
       // The donut renders a list of segments beside the ring; an image role
       // would flatten that list out of the accessibility tree.
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Donut chart");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "donut-chart", "Donut chart"));
       wireStates(this);
       loadRemote(this, ["items", "values"]);
       if (renderStates(this, "donut")) return;
@@ -8562,12 +8562,12 @@ class ContourPivot extends ContourBase {
       const filterInput = document.createElement("input");
       filterInput.type = "search";
       filterInput.className = "c-input c-pivot__filter";
-      filterInput.placeholder = "Filter…";
+      filterInput.placeholder = labelText(this, "filter", "Filter…");
       filterInput.value = this.getAttribute("filter") || "";
-      filterInput.setAttribute("aria-label", "Filter pivot");
+      filterInput.setAttribute("aria-label", labelText(this, "filter-pivot", "Filter pivot"));
       const aggSelect = document.createElement("select");
       aggSelect.className = "c-select c-pivot__aggregate";
-      aggSelect.setAttribute("aria-label", "Aggregation");
+      aggSelect.setAttribute("aria-label", labelText(this, "aggregation", "Aggregation"));
       ["sum","avg","count","min","max"].forEach((a) => {
         const opt = document.createElement("option");
         opt.value = a; opt.textContent = a;
@@ -8608,7 +8608,7 @@ class ContourPivot extends ContourBase {
       const corner = document.createElement("th");
       corner.textContent = "";
       corner.setAttribute("role", "columnheader");
-      corner.setAttribute("aria-label", "Row");
+      corner.setAttribute("aria-label", labelText(this, "row", "Row"));
       hr.appendChild(corner);
       let firstCellSeeded = false;
       visibleCols.forEach((c) => {
@@ -8647,7 +8647,7 @@ class ContourPivot extends ContourBase {
           } else {
             td.textContent = "";
           }
-          if (!td.textContent.trim()) td.setAttribute("aria-label", "Empty");
+          if (!td.textContent.trim()) td.setAttribute("aria-label", labelText(this, "empty", "Empty"));
           tr.appendChild(td);
         });
         tbody.appendChild(tr);
@@ -8762,7 +8762,7 @@ class ContourBrownout extends ContourBase {
       // Label (text description of the level).
       let lbl = this.querySelector(".c-brownout__label");
       if (!lbl) { lbl = document.createElement("span"); lbl.className = "c-brownout__label"; this.appendChild(lbl); }
-      lbl.textContent = "Level " + level;
+      lbl.textContent = labelText(this, "level", "Level") + " " + level;
       // Child shed surface. The prior inline display is remembered per node
       // so restoring never clobbers an author's own inline display value.
       const lvl = parseInt(level, 10) || 0;
@@ -9605,7 +9605,7 @@ class ContourMeasure extends ContourBase {
     render() {
       this.classList.add("c-measure");
       this.setAttribute("role", "group");
-      this.setAttribute("aria-label", "Measure");
+      this.setAttribute("aria-label", labelText(this, "measure", "Measure"));
       wireStates(this);
       loadRemote(this, ["label", "value", "point", "line"]);
       if (renderStates(this, "measure")) return;
@@ -9755,7 +9755,7 @@ class ContourHeatmap extends ContourBase {
     render() {
       this.classList.add("c-heatmap");
       if (!this.hasAttribute("role")) this.setAttribute("role", "grid");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Heatmap");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "heatmap", "Heatmap"));
       wireStates(this);
       loadRemote(this, "cells");
       if (renderStates(this, "heatmap")) return;
@@ -9981,7 +9981,7 @@ class ContourSparkline extends ContourBase {
     render() {
       this.classList.add("c-sparkline");
       if (!this.hasAttribute("role")) this.setAttribute("role", "img");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Sparkline");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "sparkline", "Sparkline"));
       wireStates(this);
       loadRemote(this, "points");
       if (renderStates(this, "sparkline")) return;
@@ -10191,7 +10191,7 @@ class ContourContourPlot extends ContourBase {
             path.setAttribute("class", "c-contour-plot__contour" + (li > 0 ? " c-contour-plot__contour--level-" + (li + 1) : ""));
             path.setAttribute("tabindex", drawn === 0 ? "0" : "-1");
             path.setAttribute("role", "button");
-            path.setAttribute("aria-label", "Level " + (li + 1) + ": " + line.level);
+            path.setAttribute("aria-label", labelText(this, "level", "Level") + " " + (li + 1) + ": " + line.level);
             path.dataset.level = String(li + 1);
             path.dataset.value = String(line.level);
             drawn += 1;
@@ -10327,7 +10327,7 @@ class ContourDataExport extends ContourBase {
     render() {
       this.classList.add("c-data-export");
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Data export");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "data-export", "Data export"));
       const rawFmt = (this.getAttribute("format") || "json").toLowerCase();
       const fmt = (rawFmt === "csv" || rawFmt === "json") ? rawFmt : "json";
       const btn = this.ensure(".c-data-export__btn", () => {
@@ -10451,7 +10451,7 @@ class ContourQueryBuilder extends ContourBase {
         conn.className = "c-query-builder__connector";
         const sel = document.createElement("select");
         sel.className = "c-input c-query-builder__connector__op";
-        sel.setAttribute("aria-label", "Connector " + i);
+        sel.setAttribute("aria-label", labelText(this, "connector", "Connector") + " " + i);
         ["AND", "OR"].forEach((c) => {
           const opt = document.createElement("option");
           opt.value = c; opt.textContent = c;
@@ -10476,7 +10476,7 @@ class ContourQueryBuilder extends ContourBase {
           const rm = document.createElement("button");
           rm.type = "button";
           rm.className = "c-btn c-btn--sm c-btn--ghost c-query-builder__group-remove";
-          rm.setAttribute("aria-label", "Remove group " + groupName);
+          rm.setAttribute("aria-label", labelText(this, "remove-group", "Remove group") + " " + groupName);
           rm.setAttribute("data-group", groupName);
           rm.textContent = "\u00d7";
           head.appendChild(lbl);
@@ -10494,7 +10494,7 @@ class ContourQueryBuilder extends ContourBase {
       row.className = "c-query-builder__row";
       const field = document.createElement("select");
       field.className = "c-input c-query-builder__field";
-      field.setAttribute("aria-label", "Field " + (i + 1));
+      field.setAttribute("aria-label", labelText(this, "field", "Field") + " " + (i + 1));
       fieldList.forEach((f) => {
         const opt = document.createElement("option");
         opt.value = typeof f === "string" ? f : (f.value || f.label || "");
@@ -10504,7 +10504,7 @@ class ContourQueryBuilder extends ContourBase {
       });
       const op = document.createElement("select");
       op.className = "c-input c-query-builder__op";
-      op.setAttribute("aria-label", "Operator " + (i + 1));
+      op.setAttribute("aria-label", labelText(this, "operator", "Operator") + " " + (i + 1));
       ["=", "!=", ">", "<", "contains"].forEach((o) => {
         const opt = document.createElement("option");
         opt.value = o; opt.textContent = o;
@@ -10517,24 +10517,24 @@ class ContourQueryBuilder extends ContourBase {
 // Value attr is identity for base class restore; without it, control matched by index which shifts after structural edits (DW-4).
       val.setAttribute("value", rule.value || "");
       val.value = rule.value || "";
-      val.setAttribute("aria-label", "Value " + (i + 1));
+      val.setAttribute("aria-label", labelText(this, "value", "Value") + " " + (i + 1));
 // Reordering (WC5-75): buttons not drag handles (pointer-only), so keyboard can reach same operation.
       const up = document.createElement("button");
       up.type = "button";
       up.className = "c-btn c-btn--sm c-btn--ghost c-query-builder__move c-query-builder__move--up";
-      up.setAttribute("aria-label", "Move rule " + (i + 1) + " up");
+      up.setAttribute("aria-label", labelText(this, "move-rule", "Move rule") + " " + (i + 1) + " " + labelText(this, "up", "up"));
       up.textContent = "\u2191";
       if (i === 0) up.disabled = true;
       const down = document.createElement("button");
       down.type = "button";
       down.className = "c-btn c-btn--sm c-btn--ghost c-query-builder__move c-query-builder__move--down";
-      down.setAttribute("aria-label", "Move rule " + (i + 1) + " down");
+      down.setAttribute("aria-label", labelText(this, "move-rule", "Move rule") + " " + (i + 1) + " " + labelText(this, "down", "down"));
       down.textContent = "\u2193";
       if (i === rules.length - 1) down.disabled = true;
       const remove = document.createElement("button");
       remove.type = "button";
       remove.className = "c-btn c-btn--sm c-btn--ghost c-query-builder__remove";
-      remove.setAttribute("aria-label", "Remove rule " + (i + 1));
+      remove.setAttribute("aria-label", labelText(this, "remove-rule", "Remove rule") + " " + (i + 1));
       remove.textContent = "\u00d7";
       row.appendChild(field); row.appendChild(op); row.appendChild(val);
       row.appendChild(up); row.appendChild(down); row.appendChild(remove);
@@ -10641,7 +10641,7 @@ class ContourDonutGlyph extends ContourBase {
     render() {
       this.classList.add("c-donut-glyph");
       if (!this.hasAttribute("role")) this.setAttribute("role", "img");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Donut glyph");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "donut-glyph", "Donut glyph"));
       wireStates(this);
       if (renderStates(this, "donut-glyph")) return;
       const old = this.querySelector("canvas");
@@ -10676,7 +10676,7 @@ class ContourSparklineGlyph extends ContourBase {
     render() {
       this.classList.add("c-sparkline-glyph");
       if (!this.hasAttribute("role")) this.setAttribute("role", "img");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Sparkline glyph");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "sparkline-glyph", "Sparkline glyph"));
       wireStates(this);
       if (renderStates(this, "sparkline-glyph")) return;
       const old = this.querySelector("canvas");
@@ -10719,7 +10719,7 @@ class ContourPurityRing extends ContourBase {
     render() {
       this.classList.add("c-purity-ring");
       if (!this.hasAttribute("role")) this.setAttribute("role", "img");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Purity ring");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "purity-ring", "Purity ring"));
       wireStates(this);
       if (renderStates(this, "purity-ring")) return;
       const old = this.querySelector("canvas");
@@ -10795,7 +10795,7 @@ class ContourDocsNav extends ContourBase {
       this.setAttribute("role", "navigation");
       const title = this.getAttribute("title");
       if (title) this.setAttribute("aria-label", title);
-      else this.setAttribute("aria-label", "Documentation navigation");
+      else this.setAttribute("aria-label", labelText(this, "documentation-navigation", "Documentation navigation"));
       wireStates(this);
       loadRemote(this, "items");
       if (renderStates(this, "docs-nav")) return;
@@ -11141,7 +11141,7 @@ class ContourDialog extends ContourBase {
           const closeBtn = document.createElement("button");
           closeBtn.className = "c-btn c-btn--icon c-btn--ghost c-dialog__close";
           closeBtn.setAttribute("type", "button");
-          closeBtn.setAttribute("aria-label", "Close");
+          closeBtn.setAttribute("aria-label", labelText(this, "close", "Close"));
           closeBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x" /></svg>';
           head.appendChild(closeBtn);
         }
@@ -11300,7 +11300,7 @@ class ContourAlert extends ContourBase {
           const btn = document.createElement("button");
           btn.className = "c-alert__close";
           btn.type = "button";
-          btn.setAttribute("aria-label", "Close");
+          btn.setAttribute("aria-label", labelText(this, "close", "Close"));
           btn.textContent = "×";
           return btn;
         });
@@ -11445,7 +11445,7 @@ class ContourCallout extends ContourBase {
           const btn = document.createElement("button");
           btn.className = "c-callout__close";
           btn.type = "button";
-          btn.setAttribute("aria-label", "Close");
+          btn.setAttribute("aria-label", labelText(this, "close", "Close"));
           btn.textContent = "×";
           return btn;
         });
@@ -11589,7 +11589,7 @@ class ContourAccordion extends ContourBase {
     render() {
 // Host is plain container; children carry .c-disclosure styling (no .c-accordion rule).
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Accordion");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "accordion", "Accordion"));
       const authored = Array.from(this.children).filter((n) => n.tagName === "DETAILS");
       wireStates(this);
       loadRemote(this, "items");
@@ -11695,7 +11695,7 @@ class ContourDrawer extends ContourBase {
           const closeBtn = document.createElement("button");
           closeBtn.className = "c-btn c-btn--icon c-btn--ghost c-drawer__close";
           closeBtn.setAttribute("type", "button");
-          closeBtn.setAttribute("aria-label", "Close");
+          closeBtn.setAttribute("aria-label", labelText(this, "close", "Close"));
           closeBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x" /></svg>';
           head.appendChild(closeBtn);
         }
@@ -11807,7 +11807,7 @@ class ContourSheet extends ContourBase {
           const closeBtn = document.createElement("button");
           closeBtn.className = "c-btn c-btn--icon c-btn--ghost c-sheet__close";
           closeBtn.setAttribute("type", "button");
-          closeBtn.setAttribute("aria-label", "Close");
+          closeBtn.setAttribute("aria-label", labelText(this, "close", "Close"));
           closeBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x" /></svg>';
           head.appendChild(closeBtn);
         }
@@ -12025,7 +12025,7 @@ class ContourToastHost extends ContourBase {
     render() {
       this.classList.add("c-toast-host");
       if (!this.hasAttribute("role")) this.setAttribute("role", "status");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Toast host");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "toast-host", "Toast host"));
       if (!this.hasAttribute("aria-live")) this.setAttribute("aria-live", "polite");
       if (!this.hasAttribute("aria-atomic")) this.setAttribute("aria-atomic", "true");
     }
@@ -12202,7 +12202,7 @@ class ContourCombobox extends ContourBase {
           const btn = document.createElement("button");
           btn.className = "c-combobox__clear";
           btn.type = "button";
-          btn.setAttribute("aria-label", "Clear");
+          btn.setAttribute("aria-label", labelText(this, "clear", "Clear"));
           btn.textContent = "×";
           return btn;
         });
@@ -12368,7 +12368,7 @@ class ContourField extends ContourBase {
 
       const lbl = this.querySelector(".c-field__label");
       if (lbl) { if (!input.id) input.id = contourId("contour-field"); lbl.setAttribute("for", input.id); input.setAttribute("aria-label", lbl.textContent); }
-      else if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", "Field");
+      else if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", labelText(this, "field", "Field"));
       if (hint) {
         const h = this.ensure(".c-field__hint", () => { const el = document.createElement("span"); el.className = "c-field__hint"; return el; });
         h.textContent = hint;
@@ -12715,7 +12715,7 @@ class ContourRange extends ContourBase {
          }
          const label = this.getAttribute("label");
          if (label) input.setAttribute("aria-label", label);
-         else if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", "Range");
+          else if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", labelText(this, "range", "Range"));
          const updateFill = () => {
            const mn = Number(input.min) || 0;
            const mx = Number(input.max) || 100;
@@ -12863,7 +12863,7 @@ class ContourSwitch extends ContourBase {
         const txt = this.querySelector(":scope > span:not([class])") || (() => { const el = document.createElement("span"); this.appendChild(el); return el; })();
         txt.textContent = label;
       }
-      if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", "Switch");
+      if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", labelText(this, "switch", "Switch"));
     }
     enhance() {
       const input = this.querySelector("input");
@@ -12931,7 +12931,7 @@ class ContourCheck extends ContourBase {
         const txt = this.querySelector(":scope > span:not([class])") || (() => { const el = document.createElement("span"); this.appendChild(el); return el; })();
         txt.textContent = label;
       }
-      if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", "Checkbox");
+      if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", labelText(this, "checkbox", "Checkbox"));
       if (this.hasAttribute("name")) input.name = this.getAttribute("name");
       if (this.hasAttribute("value")) input.value = this.getAttribute("value");
       if (this.hasAttribute("disabled")) { input.setAttribute("disabled", ""); this.classList.add("is-disabled"); }
@@ -13019,7 +13019,7 @@ class ContourRadio extends ContourBase {
         const txt = this.querySelector(":scope > span:not([class])") || (() => { const el = document.createElement("span"); this.appendChild(el); return el; })();
         txt.textContent = label;
       }
-      if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", "Radio");
+      if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", labelText(this, "radio", "Radio"));
     }
     enhance() {
       const input = this.querySelector("input");
@@ -13147,7 +13147,7 @@ class ContourSelect extends ContourBase {
       }
       if (!this.querySelector("select")?.hasAttribute("aria-label")) {
         const sel = this.querySelector("select");
-        if (sel) sel.setAttribute("aria-label", "Select");
+        if (sel) sel.setAttribute("aria-label", labelText(this, "select", "Select"));
       }
       const err = this.getAttribute("error");
       const help = this.getAttribute("help");
@@ -13258,7 +13258,7 @@ class ContourVersionControl extends ContourBase {
           const parsed = JSON.parse(options);
            const select = this.ensure("select.c-version", () => { const el = document.createElement("select"); el.className = "c-version"; return el; });
            select.innerHTML = "";
-           if (!select.hasAttribute("aria-label")) select.setAttribute("aria-label", "Version");
+           if (!select.hasAttribute("aria-label")) select.setAttribute("aria-label", labelText(this, "version", "Version"));
           parsed.forEach((opt) => {
             const option = document.createElement("option");
             if (typeof opt === "string") { option.value = opt; option.textContent = opt; }
@@ -13329,7 +13329,7 @@ class ContourTextarea extends ContourBase {
       if (this.hasAttribute("value")) ta.value = this.getAttribute("value");
       if (this.hasAttribute("aria-label") && !ta.hasAttribute("aria-label")) ta.setAttribute("aria-label", this.getAttribute("aria-label"));
       if (this.hasAttribute("label") && !ta.hasAttribute("aria-label")) ta.setAttribute("aria-label", this.getAttribute("label"));
-      if (!ta.hasAttribute("aria-label")) ta.setAttribute("aria-label", "Textarea");
+      if (!ta.hasAttribute("aria-label")) ta.setAttribute("aria-label", labelText(this, "textarea", "Textarea"));
       if (this.hasAttribute("placeholder")) ta.placeholder = this.getAttribute("placeholder");
       else ta.removeAttribute("placeholder");
       if (this.hasAttribute("required")) ta.setAttribute("required", "");
@@ -13395,7 +13395,7 @@ class ContourInputFull extends ContourBase {
          if (field) label = field.getAttribute("label");
        }
        if (label) input.setAttribute("aria-label", label);
-       else if (!input.getAttribute("aria-label")) input.setAttribute("aria-label", "Input");
+       else if (!input.getAttribute("aria-label")) input.setAttribute("aria-label", labelText(this, "input", "Input"));
       if (this.hasAttribute("value")) input.value = this.getAttribute("value");
       if (this.hasAttribute("required")) input.setAttribute("required", "");
       else input.removeAttribute("required");
@@ -13472,7 +13472,7 @@ class ContourInputGroup extends ContourBase {
         const btn = document.createElement("button");
         btn.className = "c-input-group__clear";
         btn.type = "button";
-        btn.setAttribute("aria-label", "Clear");
+        btn.setAttribute("aria-label", labelText(this, "clear", "Clear"));
         btn.textContent = "×";
         this.appendChild(btn);
       }
@@ -13483,7 +13483,7 @@ class ContourInputGroup extends ContourBase {
         const btn = document.createElement("button");
         btn.className = "c-input-group__submit";
         btn.type = "submit";
-        btn.setAttribute("aria-label", "Submit");
+        btn.setAttribute("aria-label", labelText(this, "submit", "Submit"));
         btn.textContent = "→";
         this.appendChild(btn);
       }
@@ -13772,7 +13772,7 @@ class ContourSearchField extends ContourBase {
     else { input.removeAttribute("disabled"); this.classList.remove("is-disabled"); }
     const label = this.getAttribute("label");
     if (label) input.setAttribute("aria-label", label);
-    else if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", "Search");
+    else if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", labelText(this, "search", "Search"));
   }
   enhance() {
     const input = this.querySelector("input");
@@ -13869,7 +13869,7 @@ class ContourResizeHandleFull extends ContourBase {
       this.classList.add("c-resize-handle");
       if (!this.hasAttribute("role")) this.setAttribute("role", "separator");
       if (!this.hasAttribute("aria-valuenow")) this.setAttribute("aria-valuenow", "0");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Resize handle");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "resize-handle", "Resize handle"));
       if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
       if (!this.hasAttribute("aria-orientation")) this.setAttribute("aria-orientation", "horizontal");
     }
@@ -14286,7 +14286,7 @@ class ContourResizable extends ContourBase {
           handle.setAttribute("aria-valuemin", "10");
           handle.setAttribute("aria-valuemax", "90");
           handle.setAttribute("aria-orientation", vertical ? "horizontal" : "vertical");
-          handle.setAttribute("aria-label", "Resize panels");
+          handle.setAttribute("aria-label", labelText(this, "resize-panels", "Resize panels"));
           handle.setAttribute("tabindex", "0");
         }
       };
@@ -14367,7 +14367,7 @@ class ContourSplitView extends ContourBase {
         divider.setAttribute("aria-valuemin", "10");
         divider.setAttribute("aria-valuemax", "90");
         divider.setAttribute("aria-orientation", vertical ? "vertical" : "horizontal");
-        divider.setAttribute("aria-label", "Split divider");
+        divider.setAttribute("aria-label", labelText(this, "split-divider", "Split divider"));
         const p2 = document.createElement("div");
         p2.className = "c-split-view__pane c-split-view__pane--right";
         p2.setAttribute("role", "region");
@@ -14386,7 +14386,7 @@ class ContourSplitView extends ContourBase {
         divider.setAttribute("aria-valuemin", "10");
         divider.setAttribute("aria-valuemax", "90");
         divider.setAttribute("aria-orientation", vertical ? "vertical" : "horizontal");
-        divider.setAttribute("aria-label", "Split divider");
+        divider.setAttribute("aria-label", labelText(this, "split-divider", "Split divider"));
         this.appendChild(divider);
       }
       const v = this.getAttribute("value") || "50";
@@ -14988,7 +14988,7 @@ class ContourLayerPanel extends ContourBase {
     render() {
       this.classList.add("c-layer-panel");
       this.setAttribute("role", "group");
-      this.setAttribute("aria-label", "Layer panel");
+      this.setAttribute("aria-label", labelText(this, "layer-panel", "Layer panel"));
       // Reset the id minter each render: ids are a function of the item set, not
       this._layerIdSeen = new Set();
       wireStates(this);
@@ -15053,14 +15053,14 @@ class ContourLayerPanel extends ContourBase {
             const drag = document.createElement("button");
             drag.type = "button";
             drag.className = "c-drag-handle--dots";
-            drag.setAttribute("aria-label", "Reorder " + (name || "layer"));
+            drag.setAttribute("aria-label", labelText(this, "reorder", "Reorder") + " " + (name || labelText(this, "layer", "layer")));
             drag.setAttribute("tabindex", "0");
             item.appendChild(drag);
              const toggle = document.createElement("button");
             toggle.type = "button";
             toggle.className = "c-layer-panel__toggle";
             toggle.setAttribute("part", "visibility-toggle");
-            toggle.setAttribute("aria-label", "Toggle " + (name || "layer"));
+            toggle.setAttribute("aria-label", labelText(this, "toggle", "Toggle") + " " + (name || labelText(this, "layer", "layer")));
             const isVisible = savedVisibility.has(name) ? savedVisibility.get(name) : (typeof it === "object" && it.visible !== false);
             toggle.setAttribute("aria-pressed", String(!!isVisible));
             toggle.checked = !!isVisible;
@@ -15119,7 +15119,7 @@ class ContourLayerPanel extends ContourBase {
             }
             const projSel = document.createElement("select");
             projSel.className = "c-select c-layer-panel__projection";
-            projSel.setAttribute("aria-label", "Projection of " + (name || "layer"));
+            projSel.setAttribute("aria-label", labelText(this, "projection-of", "Projection of") + " " + (name || labelText(this, "layer", "layer")));
             ["EPSG:4326","EPSG:3857"].forEach((p) => { const o = document.createElement("option"); o.value = p; o.textContent = p; projSel.appendChild(o); });
             item.appendChild(projSel);
             this.appendChild(item);
@@ -15177,7 +15177,7 @@ class ContourLayerPanel extends ContourBase {
               input.type = "text";
               input.className = "c-input c-layer-panel__rename-input";
               input.value = name;
-              input.setAttribute("aria-label", "Rename layer");
+              input.setAttribute("aria-label", labelText(this, "rename-layer", "Rename layer"));
               nm.replaceWith(input);
               input.focus();
               input.select();
@@ -15915,7 +15915,7 @@ class ContourLayerSwitch extends ContourBase {
              const toggle = document.createElement("button");
              toggle.className = "c-layer-switch__toggle";
              toggle.type = "button";
-              toggle.setAttribute("aria-label", "Toggle " + (typeof it === "string" ? it : (it.name || it.label || "layer")));
+              toggle.setAttribute("aria-label", labelText(this, "toggle", "Toggle") + " " + (typeof it === "string" ? it : (it.name || it.label || labelText(this, "layer", "layer"))));
               // R24-45: honor items[].visible (default true).
               const visible = typeof it === "object" && it.visible === false ? false : true;
               toggle.setAttribute("aria-pressed", String(visible));
@@ -15988,7 +15988,7 @@ class ContourMapArea extends ContourBase {
     render() {
       this.classList.add("c-map-area");
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Map area");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "map-area", "Map area"));
       const attribution = this.getAttribute("attribution");
       // `attribution="engine"` means the engine draws its own credit (an
       // AttributionControl): the seam renders nothing, so the two never double.
@@ -16198,7 +16198,7 @@ class ContourScaleBar extends ContourBase {
       this.classList.add("c-scale-bar");
       // R24-49: role=img + aria-label so screen readers announce the scale.
       if (!this.hasAttribute("role")) this.setAttribute("role", "img");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Map scale");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "map-scale", "Map scale"));
       wireStates(this);
       loadRemote(this, ["label", "value"]);
       if (renderStates(this, "scale-bar")) return;
@@ -16879,7 +16879,7 @@ class ContourTabs extends ContourBase {
                 const closeBtn = document.createElement("button");
                 closeBtn.type = "button";
                 closeBtn.className = "c-tabs__close";
-                closeBtn.setAttribute("aria-label", "Close " + label);
+                closeBtn.setAttribute("aria-label", labelText(this, "close", "Close") + " " + label);
                 closeBtn.textContent = "×";
                 closeBtn.addEventListener("click", (e) => {
                   e.stopPropagation();
@@ -16997,8 +16997,8 @@ class ContourCodeTabs extends ContourBase {
                const copyBtn = document.createElement("button");
                copyBtn.className = "c-btn c-btn--ghost c-btn--sm c-code-tabs__copy";
                copyBtn.type = "button";
-               copyBtn.textContent = "Copy";
-               copyBtn.setAttribute("aria-label", "Copy code");
+                copyBtn.textContent = labelText(this, "copy", "Copy");
+                copyBtn.setAttribute("aria-label", labelText(this, "copy-code", "Copy code"));
                copyBtn.dataset.copy = String(t.content);
                panel.appendChild(copyBtn);
              }
@@ -17024,7 +17024,7 @@ class ContourCodeTabs extends ContourBase {
           if (!btn || !this.contains(btn)) return;
           const text = btn.dataset.copy || "";
           if (text) {
-            try { navigator.clipboard.writeText(text); btn.textContent = "Copied!"; setTimeout(() => { btn.textContent = "Copy"; }, 2000); } catch (err) {}
+            try { navigator.clipboard.writeText(text); btn.textContent = labelText(this, "copied", "Copied!"); setTimeout(() => { btn.textContent = labelText(this, "copy", "Copy"); }, 2000); } catch (err) {}
           }
         });
       }
@@ -17037,7 +17037,7 @@ class ContourBreadcrumb extends ContourBase {
     render() {
       this.classList.add("c-breadcrumb");
       if (!this.hasAttribute("role")) this.setAttribute("role", "navigation");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Breadcrumb");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "breadcrumb", "Breadcrumb"));
       wireStates(this);
       loadRemote(this, "items");
       if (renderStates(this, "breadcrumb")) return;
@@ -17049,8 +17049,8 @@ class ContourBreadcrumb extends ContourBase {
       if (items && !authored.length) {
         try {
           const parsed = JSON.parse(items);
-          const n = this.ensure("nav", () => { const el = document.createElement("nav"); el.setAttribute("aria-label", "Breadcrumb"); return el; });
-          n.setAttribute("aria-label", "Breadcrumb");
+          const n = this.ensure("nav", () => { const el = document.createElement("nav"); el.setAttribute("aria-label", labelText(this, "breadcrumb", "Breadcrumb")); return el; });
+          n.setAttribute("aria-label", labelText(this, "breadcrumb", "Breadcrumb"));
           // A unique id per instance: two breadcrumbs on a page must not share
           // one, and the overflow button points at this one through aria-controls.
           if (!n.id) n.id = contourId("contour-breadcrumb-list");
@@ -17118,7 +17118,7 @@ class ContourPagination extends ContourBase {
       this.classList.add("c-pagination");
       // Pagination is a navigation landmark: APG names it; screen reader's landmark list is where readers look for "page N of M".
       if (!this.hasAttribute("role")) this.setAttribute("role", "navigation");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Pagination");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "pagination", "Pagination"));
       wireStates(this);
       loadRemote(this, "pages");
       if (renderStates(this, "pagination")) return;
@@ -17199,7 +17199,7 @@ class ContourPagerFull extends ContourBase {
       this.classList.add("c-pager");
       // Pager is a navigation landmark like pagination: screen reader's landmark list is where readers look for prev/next.
       if (!this.hasAttribute("role")) this.setAttribute("role", "navigation");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Pagination");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "pagination", "Pagination"));
       // Drop previously generated links so a re-render cannot stack a second set.
       Array.from(this.querySelectorAll(".c-pager__link")).forEach((n) => n.remove());
       const prev = this.getAttribute("prev");
@@ -17400,7 +17400,7 @@ class ContourHeader extends ContourBase {
           if (!nav) {
             nav = document.createElement("nav");
             nav.className = "c-header__nav";
-            nav.setAttribute("aria-label", "Main");
+            nav.setAttribute("aria-label", labelText(this, "main", "Main"));
             nav.setAttribute("data-contour-generated", "");
             inner.appendChild(nav);
           }
@@ -17433,7 +17433,7 @@ class ContourHeader extends ContourBase {
           const toggle = document.createElement("button");
           toggle.type = "button";
           toggle.className = "c-header__toggle";
-          toggle.setAttribute("aria-label", "Toggle navigation");
+          toggle.setAttribute("aria-label", labelText(this, "toggle-navigation", "Toggle navigation"));
           toggle.setAttribute("aria-expanded", "false");
           toggle.setAttribute("aria-controls", navEl.id);
           toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-grid" /></svg>';
@@ -17735,7 +17735,7 @@ class ContourToolbar extends ContourBase {
             btn.setAttribute("aria-haspopup", "menu");
             btn.setAttribute("aria-expanded", "false");
             btn.textContent = "…";
-            btn.setAttribute("aria-label", "More options");
+            btn.setAttribute("aria-label", labelText(this, "more-options", "More options"));
             wrap.appendChild(btn);
             const menu = document.createElement("div");
             menu.className = "c-toolbar__overflow-menu";
@@ -17954,7 +17954,7 @@ class ContourTree extends ContourBase {
         toggle.className = "c-tree__toggle";
         toggle.setAttribute("type", "button");
         toggle.setAttribute("aria-expanded", String(f.expanded));
-        toggle.setAttribute("aria-label", "Toggle");
+        toggle.setAttribute("aria-label", labelText(this, "toggle", "Toggle"));
         toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>';
         row.appendChild(toggle);
         const span = document.createElement("span");
@@ -17969,7 +17969,7 @@ class ContourTree extends ContourBase {
           const cb = document.createElement("input");
           cb.type = "checkbox";
           cb.className = "c-tree__select";
-          cb.setAttribute("aria-label", "Select " + (node.label || node));
+                     cb.setAttribute("aria-label", labelText(this, "select", "Select") + " " + (node.label || node));
           // Key selection by path, not label, so duplicate labels (e.g. two "Dups") don't collide.
           if (this._selectedTree && this._selectedTree.has(f.path)) cb.checked = true;
           leaf.insertBefore(cb, leaf.firstChild);
@@ -18076,7 +18076,7 @@ render() {
                    toggle.className = "c-tree__toggle";
                    toggle.setAttribute("type", "button");
                    toggle.setAttribute("aria-expanded", "false");
-                  toggle.setAttribute("aria-label", "Toggle");
+                  toggle.setAttribute("aria-label", labelText(this, "toggle", "Toggle"));
 toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>';
                   row.appendChild(toggle);
                   const span = document.createElement("span");
@@ -18097,7 +18097,7 @@ toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ch
                      const cb = document.createElement("input");
                      cb.type = "checkbox";
                      cb.className = "c-tree__select";
-                     cb.setAttribute("aria-label", "Select " + (node.label || node));
+          cb.setAttribute("aria-label", labelText(this, "select", "Select") + " " + (node.label || node));
                      if (this._selectedTree && this._selectedTree.has(p)) cb.checked = true;
                      leaf.insertBefore(cb, leaf.firstChild);
                    }
@@ -18280,7 +18280,7 @@ class ContourFilterBar extends ContourBase {
           const bar = document.createElement("div");
           bar.className = "c-filter-bar__modes c-filter-bar__scope";
           bar.setAttribute("role", "toolbar");
-          bar.setAttribute("aria-label", "Data scope");
+          bar.setAttribute("aria-label", labelText(this, "data-scope", "Data scope"));
           ["viewport", "global"].forEach((s) => {
             const btn = document.createElement("button");
             btn.type = "button";
@@ -18323,7 +18323,7 @@ class ContourFilterBar extends ContourBase {
             const btn = document.createElement("button");
             btn.className = "c-filter-pill__remove";
             btn.type = "button";
-            btn.setAttribute("aria-label", "Remove " + txt);
+            btn.setAttribute("aria-label", labelText(this, "remove", "Remove") + " " + txt);
             btn.textContent = "×";
             pill.appendChild(btn);
           }
@@ -18395,7 +18395,7 @@ class ContourFilterBar extends ContourBase {
     render() {
       this.classList.add("c-command");
       if (!this.hasAttribute("role")) this.setAttribute("role", "dialog");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Command palette");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "command-palette", "Command palette"));
       if (!this.hasAttribute("popover")) this.setAttribute("popover", "auto");
       wireStates(this);
       loadRemote(this, "items");
@@ -18407,7 +18407,7 @@ class ContourFilterBar extends ContourBase {
       if (!inputWrap.contains(input)) inputWrap.appendChild(input);
       input.type = "text";
       input.placeholder = placeholder;
-      input.setAttribute("aria-label", "Command");
+      input.setAttribute("aria-label", labelText(this, "command", "Command"));
       input.setAttribute("role", "combobox");
       input.setAttribute("aria-autocomplete", "list");
       input.setAttribute("aria-expanded", "true");
@@ -18716,7 +18716,7 @@ class ContourSpatialFilter extends ContourBase {
       // The host is a labelled group; the mode bar is a labelled toolbar, so a
       // screen reader announces both the filter and its control set (NAV-19).
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Spatial filter");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "spatial-filter", "Spatial filter"));
       wireStates(this);
       // No remote src; loader call and attrs removed.
       if (renderStates(this, "spatial-filter")) return;
@@ -18725,7 +18725,7 @@ class ContourSpatialFilter extends ContourBase {
       if (modesAttr) { try { modes = JSON.parse(modesAttr); } catch (e) { modes = modesAttr.split(",").map((s) => s.trim()); } }
       const list = Array.isArray(modes) ? modes : ["rect", "circle", "polygon", "clear"];
       let bar = this.querySelector(".c-spatial-filter__modes");
-      if (!bar) { bar = document.createElement("div"); bar.className = "c-spatial-filter__modes"; bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", "Spatial filter modes"); this.appendChild(bar); }
+      if (!bar) { bar = document.createElement("div"); bar.className = "c-spatial-filter__modes"; bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", labelText(this, "spatial-filter-modes", "Spatial filter modes")); this.appendChild(bar); }
       bar.innerHTML = "";
       // Clicked mode persists across re-renders via private field.
       const attrMode = this.getAttribute("mode");
@@ -18914,7 +18914,7 @@ class ContourBadgeFull extends ContourBase {
           const btn = document.createElement("button");
           btn.className = "c-badge__remove";
           btn.type = "button";
-          btn.setAttribute("aria-label", "Remove");
+          btn.setAttribute("aria-label", labelText(this, "remove", "Remove"));
           btn.textContent = "×";
           return btn;
         });
@@ -18991,7 +18991,7 @@ class ContourTag extends ContourBase {
           const btn = document.createElement("button");
           btn.className = "c-tag__remove";
           btn.type = "button";
-          btn.setAttribute("aria-label", "Remove");
+          btn.setAttribute("aria-label", labelText(this, "remove", "Remove"));
           btn.textContent = "×";
           return btn;
         });
@@ -19073,7 +19073,7 @@ class ContourSpinner extends ContourBase {
       const size = this.getAttribute("size");
       if (size) this.classList.add("c-spinner--" + size);
       if (!this.hasAttribute("role")) this.setAttribute("role", "status");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Loading");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "loading", "Loading"));
     }
   }
   define("contour-spinner", ContourSpinner);
@@ -19185,7 +19185,7 @@ class ContourFilterPill extends ContourBase {
           const btn = document.createElement("button");
           btn.className = "c-filter-pill__remove";
           btn.type = "button";
-          btn.setAttribute("aria-label", "Remove filter");
+          btn.setAttribute("aria-label", labelText(this, "remove-filter", "Remove filter"));
           btn.textContent = "×";
           return btn;
         });
@@ -19452,7 +19452,7 @@ class ContourTooltip extends ContourBase {
     static get properties() { return { text: { attribute: "text" }, anchor: { attribute: "anchor" }, delay: { attribute: "delay", type: Number }, trigger: { attribute: "trigger" } }; }
     render() {
       this.classList.add("c-tooltip");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Tooltip");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "tooltip", "Tooltip"));
       if (!this.hasAttribute("popover")) this.setAttribute("popover", "auto");
       if (!this.hasAttribute("role")) this.setAttribute("role", "tooltip");
       if (!this.id) this.id = contourId("tip");
@@ -19711,7 +19711,7 @@ class ContourVersionBannerFull extends ContourBase {
         const btn = document.createElement("button");
         btn.className = "c-version-banner__dismiss";
         btn.type = "button";
-        btn.setAttribute("aria-label", "Dismiss");
+        btn.setAttribute("aria-label", labelText(this, "dismiss", "Dismiss"));
         btn.textContent = "×";
         this.appendChild(btn);
       }
@@ -19916,7 +19916,7 @@ class ContourDropdown extends ContourBase {
     static get properties() { return { label: { attribute: "label" }, items: { attribute: "items" } }; }
     render() {
       this.classList.add("c-dropdown");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Dropdown");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "dropdown", "Dropdown"));
       const btn = this.ensure(".c-dropdown__trigger", () => { const el = document.createElement("button"); el.className = "c-dropdown__trigger c-btn c-btn--sm"; el.type = "button"; return el; });
       btn.textContent = this.getAttribute("label") || "Menu";
       // Trigger advertises menu before open: reader hears "has popup menu, collapsed", not "button".
@@ -20033,8 +20033,8 @@ class ContourSplitButton extends ContourBase {
     render() {
       this.classList.add("c-split-button");
       const main = this.ensure(".c-split-button__main", () => { const el = document.createElement("button"); el.className = "c-btn c-split-button__main"; el.type = "button"; return el; });
-      main.textContent = this.getAttribute("label") || "Action";
-      const toggle = this.ensure(".c-split-button__toggle", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--icon c-split-button__toggle"; el.type = "button"; el.setAttribute("aria-label", "More options"); el.textContent = "▾"; return el; });
+      main.textContent = this.getAttribute("label") || labelText(this, "action", "Action");
+      const toggle = this.ensure(".c-split-button__toggle", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--icon c-split-button__toggle"; el.type = "button"; el.setAttribute("aria-label", labelText(this, "more-options", "More options")); el.textContent = "▾"; return el; });
       const menu = this.ensure(".c-split-button__menu", () => { const el = document.createElement("div"); el.className = "c-menu c-split-button__menu"; el.setAttribute("role", "menu"); el.hidden = true; if (menuPopoverCapable(el)) el.setAttribute("popover", "manual"); return el; });
       // The toggle opens a menu: it says so, it owns the state, and it names the
       // node it opens. Without all three a reader hears an unlabelled "▾".
@@ -20307,16 +20307,16 @@ class ContourAnimationControls extends ContourBase {
     render() {
       this.classList.add("c-animation-controls");
       this.setAttribute("role", "toolbar");
-      this.setAttribute("aria-label", "Animation controls");
+      this.setAttribute("aria-label", labelText(this, "animation-controls", "Animation controls"));
       const playBtn = this.ensure(".c-animation-controls__play", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-animation-controls__play"; el.type = "button"; return el; });
-      playBtn.textContent = this.hasAttribute("playing") ? "Pause" : "Play";
-      playBtn.setAttribute("aria-label", this.hasAttribute("playing") ? "Pause" : "Play");
+      playBtn.textContent = this.hasAttribute("playing") ? labelText(this, "pause", "Pause") : labelText(this, "play", "Play");
+      playBtn.setAttribute("aria-label", this.hasAttribute("playing") ? labelText(this, "pause", "Pause") : labelText(this, "play", "Play"));
       const speed = this.getAttribute("speed") || "1x";
       const speedBtn = this.ensure(".c-animation-controls__speed", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-animation-controls__speed"; el.type = "button"; return el; });
       speedBtn.textContent = speed;
-      speedBtn.setAttribute("aria-label", "Playback speed " + speed);
+      speedBtn.setAttribute("aria-label", labelText(this, "playback-speed", "Playback speed") + " " + speed);
       // Loop is a control, not just an aria-label suffix.
-      const loopBtn = this.ensure(".c-animation-controls__loop", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-animation-controls__loop"; el.type = "button"; el.textContent = "Loop"; return el; });
+      const loopBtn = this.ensure(".c-animation-controls__loop", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-animation-controls__loop"; el.type = "button"; el.textContent = labelText(this, "loop", "Loop"); return el; });
       loopBtn.setAttribute("aria-pressed", String(this.hasAttribute("loop")));
       // Toolbar: one tab stop, arrows rove (scrubber keeps native keys).
       playBtn.tabIndex = 0;
@@ -20350,7 +20350,7 @@ class ContourAnimationControls extends ContourBase {
       scrubber.setAttribute("aria-valuemax", String(max));
       const caption = this.getAttribute("caption");
       if (caption) scrubber.setAttribute("aria-label", caption);
-      else if (!scrubber.getAttribute("aria-label")) scrubber.setAttribute("aria-label", "Playhead");
+      else if (!scrubber.getAttribute("aria-label")) scrubber.setAttribute("aria-label", labelText(this, "playhead", "Playhead"));
       // Markers: attribute observed but never read; native range draws datalist ticks.
       const markersRaw = this.getAttribute("markers");
       let markers = [];
@@ -20383,7 +20383,7 @@ class ContourAnimationControls extends ContourBase {
       }
       // Loop indicator
       if (this.hasAttribute("loop")) {
-        this.setAttribute("aria-label", "Animation controls, loop");
+        this.setAttribute("aria-label", labelText(this, "animation-controls-loop", "Animation controls, loop"));
       }
       // showThumb: hide thumb via attribute? keep default
     }
@@ -20580,7 +20580,7 @@ class ContourStyleSwitcher extends ContourBase {
     render() {
       this.classList.add("c-style-switcher");
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Style switcher");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "style-switcher", "Style switcher"));
       const items = this.getAttribute("items");
       const value = this.getAttribute("value");
       // Authored options win over JSON attribute (dropdown contract); they used to be destroyed on every render.
@@ -20650,7 +20650,7 @@ class ContourStylePanel extends ContourBase {
         for (const a of ["property", "classification", "palette", "breaks", "opacity", "n", "colors"]) this._stylePanelDefault[a] = this.getAttribute(a);
       }
       this.setAttribute("role", "group");
-      this.setAttribute("aria-label", "Style panel");
+      this.setAttribute("aria-label", labelText(this, "style-panel", "Style panel"));
       const title = this.getAttribute("title");
       if (title) {
         const t = this.ensure(".c-style-panel__title", () => { const el = document.createElement("div"); el.className = "c-style-panel__title"; return el; });
@@ -20760,7 +20760,7 @@ class ContourStylePanel extends ContourBase {
             const input = document.createElement("input");
             input.type = "color";
             input.className = "c-style-panel__color";
-            input.setAttribute("aria-label", "Colour for " + (typeof l === "string" ? l : (l.name || l.label || "layer")));
+            input.setAttribute("aria-label", labelText(this, "colour-for", "Colour for") + " " + (typeof l === "string" ? l : (l.name || l.label || labelText(this, "layer", "layer"))));
             if (typeof l === "object" && l.color) input.value = l.color;
             row.appendChild(input);
             // classification method selector
@@ -20774,7 +20774,7 @@ class ContourStylePanel extends ContourBase {
             const pal = document.createElement("input");
             pal.type = "text";
             pal.className = "c-style-panel__palette";
-            pal.setAttribute("aria-label", "Palette");
+            pal.setAttribute("aria-label", labelText(this, "palette", "Palette"));
             pal.placeholder = "palette";
             if (typeof l === "object" && l.palette) pal.value = l.palette;
             row.appendChild(pal);
@@ -20783,7 +20783,7 @@ class ContourStylePanel extends ContourBase {
             breaks.type = "text";
             breaks.className = "c-style-panel__breaks";
             breaks.placeholder = "breaks";
-            breaks.setAttribute("aria-label", "Class breaks");
+            breaks.setAttribute("aria-label", labelText(this, "class-breaks", "Class breaks"));
             if (typeof l === "object" && l.breaks) breaks.value = (Array.isArray(l.breaks) ? l.breaks.join(",") : l.breaks);
             row.appendChild(breaks);
             // opacity control
@@ -20888,7 +20888,7 @@ class ContourPopover extends ContourBase {
     render() {
       this.classList.add("c-popover");
       if (!this.hasAttribute("role")) this.setAttribute("role", "dialog");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Popover");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "popover", "Popover"));
       if (!this.hasAttribute("popover")) this.setAttribute("popover", "auto");
       if (!this.id) this.id = contourId("popover");
       const title = this.getAttribute("title");
@@ -21008,7 +21008,7 @@ class ContourHoverCard extends ContourBase {
     static get properties() { return { title: { attribute: "title" }, content: { attribute: "content" }, anchor: { attribute: "anchor" } }; }
     render() {
       this.classList.add("c-hover-card");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Hover card");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "hover-card", "Hover card"));
       if (!this.hasAttribute("popover")) this.setAttribute("popover", "auto");
       if (!this.id) this.id = contourId("hover-card");
       const title = this.getAttribute("title");
@@ -21128,7 +21128,7 @@ class ContourContextMenu extends ContourBase {
     render() {
       this.classList.add("c-context-menu");
       if (!this.hasAttribute("role")) this.setAttribute("role", "menu");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Context menu");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "context-menu", "Context menu"));
       if (!this.hasAttribute("popover")) this.setAttribute("popover", "auto");
       if (!this.id) this.id = contourId("context-menu");
       const items = this.getAttribute("items");
@@ -21299,7 +21299,7 @@ class ContourCommandPalette extends ContourBase {
       // R24-38: use div.c-command__input > input.c-command__field structure
       // so the CSS border/bg/focus-ring applies.
       const inputWrap = this.ensure(".c-command__input", () => { const el = document.createElement("div"); el.className = "c-command__input"; return el; });
-      const search = this.ensure(".c-command__field", () => { const el = document.createElement("input"); el.className = "c-command__field"; el.type = "search"; el.placeholder = "Search…"; el.setAttribute("aria-label", "Search commands"); el.setAttribute("role", "combobox"); el.setAttribute("aria-autocomplete", "list"); el.setAttribute("aria-expanded", "false"); return el; });
+      const search = this.ensure(".c-command__field", () => { const el = document.createElement("input"); el.className = "c-command__field"; el.type = "search"; el.placeholder = labelText(this, "search", "Search…"); el.setAttribute("aria-label", labelText(this, "search-commands", "Search commands")); el.setAttribute("role", "combobox"); el.setAttribute("aria-autocomplete", "list"); el.setAttribute("aria-expanded", "false"); return el; });
       const isOpen = this.hasAttribute("open") || this.classList.contains("is-open") || (typeof this.matches === "function" && this.matches(":popover-open"));
       search.setAttribute("aria-expanded", String(isOpen));
       if (!inputWrap.contains(search)) inputWrap.appendChild(search);
@@ -21793,7 +21793,7 @@ class ContourPaletteEditor extends ContourBase {
     render() {
       this.classList.add("c-palette-editor");
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Palette editor");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "palette-editor", "Palette editor"));
       const entries = this._palette();
       Array.from(this.querySelectorAll(".c-palette-editor__swatch, .c-palette-editor__edit, .c-palette-editor__remove, .c-palette-editor__add, .c-palette-editor__contrast")).forEach((n) => n.remove());
       entries.forEach((entry, i) => {
@@ -21812,13 +21812,13 @@ class ContourPaletteEditor extends ContourBase {
         edit.className = "c-palette-editor__edit";
         edit.value = /^#[0-9a-f]{6}$/i.test(entry.color) ? entry.color : "#000000";
         edit.dataset.index = String(i);
-        edit.setAttribute("aria-label", "Edit " + entry.name);
+        edit.setAttribute("aria-label", labelText(this, "edit", "Edit") + " " + entry.name);
         this.appendChild(edit);
         const rm = document.createElement("button");
         rm.type = "button";
         rm.className = "c-palette-editor__remove";
         rm.dataset.index = String(i);
-        rm.setAttribute("aria-label", "Remove " + entry.name);
+        rm.setAttribute("aria-label", labelText(this, "remove", "Remove") + " " + entry.name);
         rm.textContent = "×";
         this.appendChild(rm);
       });
@@ -22070,7 +22070,7 @@ class ContourDatePicker extends ContourBase {
     render() {
       this.classList.add("c-date-picker");
       this.setAttribute("role", "group");
-      this.setAttribute("aria-label", "Date picker");
+      this.setAttribute("aria-label", labelText(this, "date-picker", "Date picker"));
       const label = this.getAttribute("label");
       if (label) {
         const l = this.ensure(".c-date-picker__label", () => { const el = document.createElement("label"); el.className = "c-date-picker__label"; return el; });
@@ -22138,7 +22138,7 @@ class ContourDatePicker extends ContourBase {
         const el = document.createElement("button");
         el.className = "c-btn c-btn--sm c-date-picker__calendar-toggle";
         el.type = "button";
-        el.setAttribute("aria-label", "Open calendar");
+        el.setAttribute("aria-label", labelText(this, "open-calendar", "Open calendar"));
         el.setAttribute("aria-expanded", "false");
         // SVG glyph, not an emoji: the platform draws emoji in its own font,
         // off the DS type ramp.
@@ -22151,7 +22151,7 @@ class ContourDatePicker extends ContourBase {
         return el;
       });
       let cal = this.querySelector(".c-date-picker__calendar");
-      if (!cal) { cal = document.createElement("div"); cal.className = "c-date-picker__calendar"; cal.setAttribute("hidden", ""); cal.setAttribute("role", "dialog"); cal.setAttribute("aria-label", "Calendar"); this.appendChild(cal); }
+      if (!cal) { cal = document.createElement("div"); cal.className = "c-date-picker__calendar"; cal.setAttribute("hidden", ""); cal.setAttribute("role", "dialog"); cal.setAttribute("aria-label", labelText(this, "calendar", "Calendar")); this.appendChild(cal); }
       // `required` observed; post-upgrade change re-renders. Re-sync validity so empty required picker reports invalid.
       if (this._internals) this._syncFormValue();
     }
@@ -22172,9 +22172,9 @@ class ContourDatePicker extends ContourBase {
       cal.innerHTML = "";
       const header = document.createElement("div");
       header.className = "c-date-picker__calendar-header";
-      const prev = document.createElement("button"); prev.type = "button"; prev.className = "c-btn c-btn--sm"; prev.textContent = "‹"; prev.setAttribute("aria-label", "Previous month");
+      const prev = document.createElement("button"); prev.type = "button"; prev.className = "c-btn c-btn--sm"; prev.textContent = "‹"; prev.setAttribute("aria-label", labelText(this, "previous-month", "Previous month"));
       const title = document.createElement("span"); title.className = "c-date-picker__calendar-title"; title.textContent = month.toLocaleString(this.getAttribute("locale") || undefined, { month: "long", year: "numeric" });
-      const next = document.createElement("button"); next.type = "button"; next.className = "c-btn c-btn--sm"; next.textContent = "›"; next.setAttribute("aria-label", "Next month");
+      const next = document.createElement("button"); next.type = "button"; next.className = "c-btn c-btn--sm"; next.textContent = "›"; next.setAttribute("aria-label", labelText(this, "next-month", "Next month"));
       header.appendChild(prev); header.appendChild(title); header.appendChild(next);
       cal.appendChild(header);
       const grid = document.createElement("div");
@@ -22379,7 +22379,7 @@ class ContourRating extends ContourBase {
       this.classList.add("c-rating");
       if (!this.hasAttribute("role")) this.setAttribute("role", "radiogroup");
       // The group's name is the author's choice; "Rating" is only the fallback.
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Rating");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "rating", "Rating"));
       const max = parseInt(this.getAttribute("max") || "5", 10) || 5;
       const value = parseInt(this.getAttribute("value") || "0", 10) || 0;
       const color = this.getAttribute("color");
@@ -22475,7 +22475,7 @@ class ContourTimePicker extends ContourBase {
     render() {
       this.classList.add("c-time-picker");
       this.setAttribute("role", "group");
-      this.setAttribute("aria-label", "Time picker");
+      this.setAttribute("aria-label", labelText(this, "time-picker", "Time picker"));
       const label = this.getAttribute("label");
       if (label) {
         const l = this.ensure(".c-time-picker__label", () => { const el = document.createElement("label"); el.className = "c-time-picker__label"; return el; });
@@ -22526,7 +22526,7 @@ class ContourColorPicker extends ContourBase {
     render() {
       this.classList.add("c-color-picker");
       this.setAttribute("role", "group");
-      this.setAttribute("aria-label", "Color picker");
+      this.setAttribute("aria-label", labelText(this, "color-picker", "Color picker"));
       const label = this.getAttribute("label");
       if (label) {
         const l = this.ensure(".c-color-picker__label", () => { const el = document.createElement("label"); el.className = "c-color-picker__label"; return el; });
@@ -22543,7 +22543,7 @@ class ContourColorPicker extends ContourBase {
         const v = this.getAttribute("value") || "#000000";
         const a = v.length === 9 ? parseInt(v.slice(7, 9), 16) / 255 : 1;
         alpha.value = String(a);
-        alpha.setAttribute("aria-label", "Alpha");
+        alpha.setAttribute("aria-label", labelText(this, "alpha", "Alpha"));
       } else {
         const a = this.querySelector(".c-color-picker__alpha");
         if (a) a.remove();
@@ -22885,8 +22885,8 @@ class ContourTagsInput extends ContourBase {
     render() {
       this.classList.add("c-tags-input");
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Tags input");
-      const input = this.ensure(".c-tags-input__input", () => { const el = document.createElement("input"); el.className = "c-input c-tags-input__input"; el.type = "text"; el.setAttribute("aria-label", "Add tag"); return el; });
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "tags-input", "Tags input"));
+      const input = this.ensure(".c-tags-input__input", () => { const el = document.createElement("input"); el.className = "c-input c-tags-input__input"; el.type = "text"; el.setAttribute("aria-label", labelText(this, "add-tag", "Add tag")); return el; });
       input.placeholder = this.getAttribute("placeholder") || "Add tag…";
       if (this.hasAttribute("disabled")) { input.setAttribute("disabled", ""); this.classList.add("is-disabled"); }
       else { input.removeAttribute("disabled"); this.classList.remove("is-disabled"); }
@@ -22923,7 +22923,7 @@ class ContourTagsInput extends ContourBase {
         rm.className = "c-tags-input__remove";
         rm.type = "button";
         rm.textContent = "×";
-        rm.setAttribute("aria-label", "Remove " + t);
+        rm.setAttribute("aria-label", labelText(this, "remove", "Remove") + " " + t);
         rm.dataset.value = t;
         chip.appendChild(rm);
         this.insertBefore(chip, input);
@@ -23285,11 +23285,11 @@ class ContourNotificationCenter extends ContourBase {
     render() {
       this.classList.add("c-notification-center");
       this.setAttribute("role", "group");
-      const btn = this.ensure(".c-notification-center__trigger", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-notification-center__trigger"; el.type = "button"; el.innerHTML = '<span class="c-notification-center__bullet" aria-hidden="true"></span>'; el.setAttribute("aria-haspopup", "dialog"); el.setAttribute("aria-expanded", "false"); el.setAttribute("aria-label", "Notifications"); return el; });
+      const btn = this.ensure(".c-notification-center__trigger", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-notification-center__trigger"; el.type = "button"; el.innerHTML = '<span class="c-notification-center__bullet" aria-hidden="true"></span>'; el.setAttribute("aria-haspopup", "dialog"); el.setAttribute("aria-expanded", "false"); el.setAttribute("aria-label", labelText(this, "notifications", "Notifications")); return el; });
       const color = this.getAttribute("color");
       const bullet = btn.querySelector(".c-notification-center__bullet");
       if (bullet && color) { bullet.style.background = safeColor(color); bullet.dataset.color = color; }
-      const panel = this.ensure(".c-notification-center__panel", () => { const el = document.createElement("div"); el.className = "c-notification-center__panel"; el.hidden = true; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Notifications"); return el; });
+      const panel = this.ensure(".c-notification-center__panel", () => { const el = document.createElement("div"); el.className = "c-notification-center__panel"; el.hidden = true; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", labelText(this, "notifications", "Notifications")); return el; });
       // The panel is a generated node: a re-render (show more, items change)
       // rebuilds it, so the open state lives on the host, not on the node.
       panel.hidden = !this._notifOpen;
@@ -23303,7 +23303,7 @@ class ContourNotificationCenter extends ContourBase {
         const lb = document.createElement("div");
         // R24-113: list not listbox.
         lb.setAttribute("role", "list");
-        lb.setAttribute("aria-label", "Notifications");
+          lb.setAttribute("aria-label", labelText(this, "notifications", "Notifications"));
         // R24-113: preserve authored items — move them into the list but
         // keep a reference so they can be restored on re-render.
         if (!this._notifAuthored) this._notifAuthored = [];
@@ -23324,7 +23324,7 @@ class ContourNotificationCenter extends ContourBase {
           const lb = document.createElement("div");
           // R24-113: list not listbox.
           lb.setAttribute("role", "list");
-          lb.setAttribute("aria-label", "Notifications");
+        lb.setAttribute("aria-label", labelText(this, "notifications", "Notifications"));
           // Incremental rendering keeps a long list's DOM bounded: the first
           // window renders, and a control asks for the next (R20 T-17).
           const shown = this._notifShown || 50;
@@ -23495,7 +23495,7 @@ class ContourStepper extends ContourBase {
     render() {
       this.classList.add("c-stepper");
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Stepper");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "stepper", "Stepper"));
       const steps = this.getAttribute("steps");
       const current = Number(this.getAttribute("current") || 0);
       const list = this.ensure(".c-stepper__list", () => { const el = document.createElement("ol"); el.className = "c-stepper__list"; return el; });
@@ -23599,7 +23599,7 @@ class ContourVirtualList extends ContourBase {
     render() {
       this.classList.add("c-virtual-list");
       this.setAttribute("role", "list");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Virtual list");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "virtual-list", "Virtual list"));
       const scroller = this.ensure(".c-virtual-list__scroller", () => { const el = document.createElement("div"); el.className = "c-virtual-list__scroller"; return el; });
       scroller.setAttribute("role", "presentation");
       const horizontal = this.getAttribute("orientation") === "horizontal";
@@ -23976,8 +23976,8 @@ class ContourCarousel extends ContourBase {
         slide.dataset.index = String(i);
         track.appendChild(slide);
       });
-      const prev = this.ensure(".c-carousel__prev", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-carousel__prev"; el.type = "button"; el.textContent = "‹"; el.setAttribute("aria-label", "Previous slide"); return el; });
-      const next = this.ensure(".c-carousel__next", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-carousel__next"; el.type = "button"; el.textContent = "›"; el.setAttribute("aria-label", "Next slide"); return el; });
+       const prev = this.ensure(".c-carousel__prev", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-carousel__prev"; el.type = "button"; el.textContent = "‹"; el.setAttribute("aria-label", labelText(this, "previous-slide", "Previous slide")); return el; });
+       const next = this.ensure(".c-carousel__next", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-carousel__next"; el.type = "button"; el.textContent = "›"; el.setAttribute("aria-label", labelText(this, "next-slide", "Next slide")); return el; });
       const status = this.ensure(".c-carousel__status", () => { const el = document.createElement("span"); el.className = "c-carousel__status"; return el; });
       const autoplayAttr = Number(this.getAttribute("autoplay"));
       const isAutoplaying = Number.isFinite(autoplayAttr) && autoplayAttr > 0 && !this.hasAttribute("paused") && !this._reducedMotion();
@@ -23985,15 +23985,15 @@ class ContourCarousel extends ContourBase {
       status.textContent = items.length ? ((idx + 1) + " of " + items.length) : "0 of 0";
       // Indicators: one dot per slide, using button + aria-current (not role=tab
       // without tabpanel/aria-controls, which violates axe aria-required-attr).
-      const dots = this.ensure(".c-carousel__dots", () => { const el = document.createElement("div"); el.className = "c-carousel__dots"; el.setAttribute("role", "group"); el.setAttribute("aria-label", "Slide controls"); return el; });
-      dots.setAttribute("role", "group");
-      dots.setAttribute("aria-label", "Slide controls");
+       const dots = this.ensure(".c-carousel__dots", () => { const el = document.createElement("div"); el.className = "c-carousel__dots"; el.setAttribute("role", "group"); el.setAttribute("aria-label", labelText(this, "slide-controls", "Slide controls")); return el; });
+       dots.setAttribute("role", "group");
+       dots.setAttribute("aria-label", labelText(this, "slide-controls", "Slide controls"));
       dots.innerHTML = "";
       items.forEach((it, i) => {
         const dot = document.createElement("button");
         dot.type = "button";
         dot.className = "c-carousel__dot" + (i === idx ? " is-active" : "");
-        dot.setAttribute("aria-label", "Go to slide " + (i + 1));
+        dot.setAttribute("aria-label", labelText(this, "go-to-slide", "Go to slide") + " " + (i + 1));
         dot.setAttribute("aria-current", i === idx ? "true" : "false");
         dot.tabIndex = i === idx ? 0 : -1;
         dot.dataset.index = String(i);
@@ -24257,7 +24257,7 @@ class ContourDataGrid extends ContourBase {
             td.setAttribute("tabindex", "-1");
             const val = Array.isArray(r) ? r[ci] : (r ? r[key] : undefined);
             td.textContent = val != null ? val : "";
-            if (!String(td.textContent).trim()) td.setAttribute("aria-label", "Empty");
+            if (!String(td.textContent).trim()) td.setAttribute("aria-label", labelText(this, "empty", "Empty"));
             tr.appendChild(td);
           });
           tbody.appendChild(tr);
@@ -24318,7 +24318,7 @@ class ContourDataGrid extends ContourBase {
           td.setAttribute("tabindex", "-1");
           const val = Array.isArray(r) ? r[ci] : (r ? r[key] : undefined);
           td.textContent = val != null ? val : "";
-          if (!String(td.textContent).trim()) td.setAttribute("aria-label", "Empty");
+          if (!String(td.textContent).trim()) td.setAttribute("aria-label", labelText(this, "empty", "Empty"));
           tr.appendChild(td);
         });
         tbody.appendChild(tr);
@@ -24502,7 +24502,7 @@ class ContourTreeGrid extends ContourBase {
     render() {
       this.classList.add("c-tree-grid");
       const table = this.ensure(".c-tree-grid__table", () => { const el = document.createElement("table"); el.className = "c-table c-tree-grid__table"; el.setAttribute("role", "treegrid"); return el; });
-      table.setAttribute("aria-label", "Tree grid");
+      table.setAttribute("aria-label", labelText(this, "tree-grid", "Tree grid"));
       const tbody = this.ensure("tbody", () => { const el = document.createElement("tbody"); return el; });
       if (tbody.parentNode !== table) table.appendChild(tbody);
       tbody.innerHTML = "";

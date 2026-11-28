@@ -22,7 +22,7 @@ class ContourVersionControl extends ContourBase {
           const parsed = JSON.parse(options);
            const select = this.ensure("select.c-version", () => { const el = document.createElement("select"); el.className = "c-version"; return el; });
            select.innerHTML = "";
-           if (!select.hasAttribute("aria-label")) select.setAttribute("aria-label", "Version");
+           if (!select.hasAttribute("aria-label")) select.setAttribute("aria-label", labelText(this, "version", "Version"));
           parsed.forEach((opt) => {
             const option = document.createElement("option");
             if (typeof opt === "string") { option.value = opt; option.textContent = opt; }
@@ -93,7 +93,7 @@ class ContourTextarea extends ContourBase {
       if (this.hasAttribute("value")) ta.value = this.getAttribute("value");
       if (this.hasAttribute("aria-label") && !ta.hasAttribute("aria-label")) ta.setAttribute("aria-label", this.getAttribute("aria-label"));
       if (this.hasAttribute("label") && !ta.hasAttribute("aria-label")) ta.setAttribute("aria-label", this.getAttribute("label"));
-      if (!ta.hasAttribute("aria-label")) ta.setAttribute("aria-label", "Textarea");
+      if (!ta.hasAttribute("aria-label")) ta.setAttribute("aria-label", labelText(this, "textarea", "Textarea"));
       if (this.hasAttribute("placeholder")) ta.placeholder = this.getAttribute("placeholder");
       else ta.removeAttribute("placeholder");
       if (this.hasAttribute("required")) ta.setAttribute("required", "");
@@ -159,7 +159,7 @@ class ContourInputFull extends ContourBase {
          if (field) label = field.getAttribute("label");
        }
        if (label) input.setAttribute("aria-label", label);
-       else if (!input.getAttribute("aria-label")) input.setAttribute("aria-label", "Input");
+       else if (!input.getAttribute("aria-label")) input.setAttribute("aria-label", labelText(this, "input", "Input"));
       if (this.hasAttribute("value")) input.value = this.getAttribute("value");
       if (this.hasAttribute("required")) input.setAttribute("required", "");
       else input.removeAttribute("required");
@@ -236,7 +236,7 @@ class ContourInputGroup extends ContourBase {
         const btn = document.createElement("button");
         btn.className = "c-input-group__clear";
         btn.type = "button";
-        btn.setAttribute("aria-label", "Clear");
+        btn.setAttribute("aria-label", labelText(this, "clear", "Clear"));
         btn.textContent = "×";
         this.appendChild(btn);
       }
@@ -247,7 +247,7 @@ class ContourInputGroup extends ContourBase {
         const btn = document.createElement("button");
         btn.className = "c-input-group__submit";
         btn.type = "submit";
-        btn.setAttribute("aria-label", "Submit");
+        btn.setAttribute("aria-label", labelText(this, "submit", "Submit"));
         btn.textContent = "→";
         this.appendChild(btn);
       }

@@ -254,7 +254,7 @@ class ContourTabs extends ContourBase {
                 const closeBtn = document.createElement("button");
                 closeBtn.type = "button";
                 closeBtn.className = "c-tabs__close";
-                closeBtn.setAttribute("aria-label", "Close " + label);
+                closeBtn.setAttribute("aria-label", labelText(this, "close", "Close") + " " + label);
                 closeBtn.textContent = "×";
                 closeBtn.addEventListener("click", (e) => {
                   e.stopPropagation();
@@ -372,8 +372,8 @@ class ContourCodeTabs extends ContourBase {
                const copyBtn = document.createElement("button");
                copyBtn.className = "c-btn c-btn--ghost c-btn--sm c-code-tabs__copy";
                copyBtn.type = "button";
-               copyBtn.textContent = "Copy";
-               copyBtn.setAttribute("aria-label", "Copy code");
+                copyBtn.textContent = labelText(this, "copy", "Copy");
+                copyBtn.setAttribute("aria-label", labelText(this, "copy-code", "Copy code"));
                copyBtn.dataset.copy = String(t.content);
                panel.appendChild(copyBtn);
              }
@@ -399,7 +399,7 @@ class ContourCodeTabs extends ContourBase {
           if (!btn || !this.contains(btn)) return;
           const text = btn.dataset.copy || "";
           if (text) {
-            try { navigator.clipboard.writeText(text); btn.textContent = "Copied!"; setTimeout(() => { btn.textContent = "Copy"; }, 2000); } catch (err) {}
+            try { navigator.clipboard.writeText(text); btn.textContent = labelText(this, "copied", "Copied!"); setTimeout(() => { btn.textContent = labelText(this, "copy", "Copy"); }, 2000); } catch (err) {}
           }
         });
       }
@@ -412,7 +412,7 @@ class ContourBreadcrumb extends ContourBase {
     render() {
       this.classList.add("c-breadcrumb");
       if (!this.hasAttribute("role")) this.setAttribute("role", "navigation");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Breadcrumb");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "breadcrumb", "Breadcrumb"));
       wireStates(this);
       loadRemote(this, "items");
       if (renderStates(this, "breadcrumb")) return;
@@ -424,8 +424,8 @@ class ContourBreadcrumb extends ContourBase {
       if (items && !authored.length) {
         try {
           const parsed = JSON.parse(items);
-          const n = this.ensure("nav", () => { const el = document.createElement("nav"); el.setAttribute("aria-label", "Breadcrumb"); return el; });
-          n.setAttribute("aria-label", "Breadcrumb");
+          const n = this.ensure("nav", () => { const el = document.createElement("nav"); el.setAttribute("aria-label", labelText(this, "breadcrumb", "Breadcrumb")); return el; });
+          n.setAttribute("aria-label", labelText(this, "breadcrumb", "Breadcrumb"));
           // A unique id per instance: two breadcrumbs on a page must not share
           // one, and the overflow button points at this one through aria-controls.
           if (!n.id) n.id = contourId("contour-breadcrumb-list");
@@ -493,7 +493,7 @@ class ContourPagination extends ContourBase {
       this.classList.add("c-pagination");
       // Pagination is a navigation landmark: APG names it; screen reader's landmark list is where readers look for "page N of M".
       if (!this.hasAttribute("role")) this.setAttribute("role", "navigation");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Pagination");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "pagination", "Pagination"));
       wireStates(this);
       loadRemote(this, "pages");
       if (renderStates(this, "pagination")) return;
@@ -574,7 +574,7 @@ class ContourPagerFull extends ContourBase {
       this.classList.add("c-pager");
       // Pager is a navigation landmark like pagination: screen reader's landmark list is where readers look for prev/next.
       if (!this.hasAttribute("role")) this.setAttribute("role", "navigation");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Pagination");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "pagination", "Pagination"));
       // Drop previously generated links so a re-render cannot stack a second set.
       Array.from(this.querySelectorAll(".c-pager__link")).forEach((n) => n.remove());
       const prev = this.getAttribute("prev");

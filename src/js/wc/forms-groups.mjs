@@ -244,7 +244,7 @@ class ContourSearchField extends ContourBase {
     else { input.removeAttribute("disabled"); this.classList.remove("is-disabled"); }
     const label = this.getAttribute("label");
     if (label) input.setAttribute("aria-label", label);
-    else if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", "Search");
+    else if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", labelText(this, "search", "Search"));
   }
   enhance() {
     const input = this.querySelector("input");

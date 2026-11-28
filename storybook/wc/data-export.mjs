@@ -78,7 +78,7 @@ class ContourDataExport extends ContourBase {
     render() {
       this.classList.add("c-data-export");
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Data export");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "data-export", "Data export"));
       const rawFmt = (this.getAttribute("format") || "json").toLowerCase();
       const fmt = (rawFmt === "csv" || rawFmt === "json") ? rawFmt : "json";
       const btn = this.ensure(".c-data-export__btn", () => {
@@ -202,7 +202,7 @@ class ContourQueryBuilder extends ContourBase {
         conn.className = "c-query-builder__connector";
         const sel = document.createElement("select");
         sel.className = "c-input c-query-builder__connector__op";
-        sel.setAttribute("aria-label", "Connector " + i);
+        sel.setAttribute("aria-label", labelText(this, "connector", "Connector") + " " + i);
         ["AND", "OR"].forEach((c) => {
           const opt = document.createElement("option");
           opt.value = c; opt.textContent = c;
@@ -227,7 +227,7 @@ class ContourQueryBuilder extends ContourBase {
           const rm = document.createElement("button");
           rm.type = "button";
           rm.className = "c-btn c-btn--sm c-btn--ghost c-query-builder__group-remove";
-          rm.setAttribute("aria-label", "Remove group " + groupName);
+          rm.setAttribute("aria-label", labelText(this, "remove-group", "Remove group") + " " + groupName);
           rm.setAttribute("data-group", groupName);
           rm.textContent = "\u00d7";
           head.appendChild(lbl);
@@ -245,7 +245,7 @@ class ContourQueryBuilder extends ContourBase {
       row.className = "c-query-builder__row";
       const field = document.createElement("select");
       field.className = "c-input c-query-builder__field";
-      field.setAttribute("aria-label", "Field " + (i + 1));
+      field.setAttribute("aria-label", labelText(this, "field", "Field") + " " + (i + 1));
       fieldList.forEach((f) => {
         const opt = document.createElement("option");
         opt.value = typeof f === "string" ? f : (f.value || f.label || "");
@@ -255,7 +255,7 @@ class ContourQueryBuilder extends ContourBase {
       });
       const op = document.createElement("select");
       op.className = "c-input c-query-builder__op";
-      op.setAttribute("aria-label", "Operator " + (i + 1));
+      op.setAttribute("aria-label", labelText(this, "operator", "Operator") + " " + (i + 1));
       ["=", "!=", ">", "<", "contains"].forEach((o) => {
         const opt = document.createElement("option");
         opt.value = o; opt.textContent = o;
@@ -268,24 +268,24 @@ class ContourQueryBuilder extends ContourBase {
 // Value attr is identity for base class restore; without it, control matched by index which shifts after structural edits (DW-4).
       val.setAttribute("value", rule.value || "");
       val.value = rule.value || "";
-      val.setAttribute("aria-label", "Value " + (i + 1));
+      val.setAttribute("aria-label", labelText(this, "value", "Value") + " " + (i + 1));
 // Reordering (WC5-75): buttons not drag handles (pointer-only), so keyboard can reach same operation.
       const up = document.createElement("button");
       up.type = "button";
       up.className = "c-btn c-btn--sm c-btn--ghost c-query-builder__move c-query-builder__move--up";
-      up.setAttribute("aria-label", "Move rule " + (i + 1) + " up");
+      up.setAttribute("aria-label", labelText(this, "move-rule", "Move rule") + " " + (i + 1) + " " + labelText(this, "up", "up"));
       up.textContent = "\u2191";
       if (i === 0) up.disabled = true;
       const down = document.createElement("button");
       down.type = "button";
       down.className = "c-btn c-btn--sm c-btn--ghost c-query-builder__move c-query-builder__move--down";
-      down.setAttribute("aria-label", "Move rule " + (i + 1) + " down");
+      down.setAttribute("aria-label", labelText(this, "move-rule", "Move rule") + " " + (i + 1) + " " + labelText(this, "down", "down"));
       down.textContent = "\u2193";
       if (i === rules.length - 1) down.disabled = true;
       const remove = document.createElement("button");
       remove.type = "button";
       remove.className = "c-btn c-btn--sm c-btn--ghost c-query-builder__remove";
-      remove.setAttribute("aria-label", "Remove rule " + (i + 1));
+      remove.setAttribute("aria-label", labelText(this, "remove-rule", "Remove rule") + " " + (i + 1));
       remove.textContent = "\u00d7";
       row.appendChild(field); row.appendChild(op); row.appendChild(val);
       row.appendChild(up); row.appendChild(down); row.appendChild(remove);

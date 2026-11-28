@@ -41,7 +41,7 @@ class ContourHeader extends ContourBase {
           if (!nav) {
             nav = document.createElement("nav");
             nav.className = "c-header__nav";
-            nav.setAttribute("aria-label", "Main");
+            nav.setAttribute("aria-label", labelText(this, "main", "Main"));
             nav.setAttribute("data-contour-generated", "");
             inner.appendChild(nav);
           }
@@ -74,7 +74,7 @@ class ContourHeader extends ContourBase {
           const toggle = document.createElement("button");
           toggle.type = "button";
           toggle.className = "c-header__toggle";
-          toggle.setAttribute("aria-label", "Toggle navigation");
+          toggle.setAttribute("aria-label", labelText(this, "toggle-navigation", "Toggle navigation"));
           toggle.setAttribute("aria-expanded", "false");
           toggle.setAttribute("aria-controls", navEl.id);
           toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-grid" /></svg>';
@@ -376,7 +376,7 @@ class ContourToolbar extends ContourBase {
             btn.setAttribute("aria-haspopup", "menu");
             btn.setAttribute("aria-expanded", "false");
             btn.textContent = "…";
-            btn.setAttribute("aria-label", "More options");
+            btn.setAttribute("aria-label", labelText(this, "more-options", "More options"));
             wrap.appendChild(btn);
             const menu = document.createElement("div");
             menu.className = "c-toolbar__overflow-menu";

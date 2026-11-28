@@ -368,7 +368,7 @@ svg.setAttribute("role", "group");
                      path.style.setProperty("--c", safeColor("var(--chart-" + ((si % 8) + 1) + ")") || "var(--chart-1)");
                      path.setAttribute("d", sl.path);
                      path.setAttribute("data-title", String(s.values[si]));
-                     path.setAttribute("aria-label", "Series " + (i + 1) + ": " + String(s.values[si]));
+                     path.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + String(s.values[si]));
                      // R28-36: a clickable, focusable mark is a button, and the ring is ONE tab stop — the same contract the bar and point marks carry (and contour-donut after R28-35).
                      path.setAttribute("role", "button");
                      path.setAttribute("tabindex", si === 0 ? "0" : "-1");
@@ -392,7 +392,7 @@ svg.setAttribute("role", "group");
                     rect.setAttribute("width", r.width);
                     rect.setAttribute("height", r.height);
                     rect.setAttribute("data-title", String(vals[ri]));
-                    rect.setAttribute("aria-label", "Series " + (i + 1) + ": " + String(vals[ri]));
+                    rect.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + String(vals[ri]));
                     rect.setAttribute("tabindex", "0");
                     rect.setAttribute("role", "button");
                     rect.dataset.index = String(ri);
@@ -465,7 +465,7 @@ svg.setAttribute("role", "group");
                     rect.setAttribute("height", r.height);
                     const markValue = bins ? bins[ri].count : (Array.isArray(s.values) ? s.values[ri] : ri);
                     rect.setAttribute("data-title", String(markValue));
-                    rect.setAttribute("aria-label", "Series " + (i + 1) + ": " + String(markValue));
+                    rect.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + String(markValue));
                     rect.setAttribute("tabindex", "0");
                     rect.setAttribute("role", "button");
                     rect.dataset.index = String(ri);
@@ -503,7 +503,7 @@ svg.setAttribute("role", "group");
                    circle.setAttribute("tabindex", pi === 0 ? "0" : "-1");
                    circle.setAttribute("role", "button");
                    circle.setAttribute("data-title", p.x + ", " + p.y);
-                   circle.setAttribute("aria-label", "Series " + (i + 1) + ": " + p.x + ", " + p.y);
+                   circle.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + p.x + ", " + p.y);
                    svg.appendChild(circle);
                  });
                  frag.appendChild(svg);
@@ -532,7 +532,7 @@ svg.setAttribute("role", "group");
                    circle.setAttribute("tabindex", pi === 0 ? "0" : "-1");
                    circle.setAttribute("role", "button");
                     circle.setAttribute("data-title", String(s.values[pi]));
-                    circle.setAttribute("aria-label", "Series " + (i + 1) + ": " + String(s.values[pi]));
+                    circle.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + String(s.values[pi]));
                    svg.appendChild(circle);
                  });
                  frag.appendChild(svg);
@@ -970,7 +970,7 @@ class ContourComparison extends ContourBase {
       }
       const divider = this.getAttribute("divider");
       if (divider !== null) {
-        const d = this.ensure(".c-comparison__divider", () => { const el = document.createElement("div"); el.className = "c-comparison__divider"; el.setAttribute("role", "slider"); el.setAttribute("aria-orientation", "vertical"); el.setAttribute("aria-valuemin", "0"); el.setAttribute("aria-valuemax", "100"); el.setAttribute("aria-valuenow", String(Math.round(parseFloat(v0 ?? "50")))); el.setAttribute("aria-label", "Comparison divider"); el.setAttribute("tabindex", "0"); return el; });
+        const d = this.ensure(".c-comparison__divider", () => { const el = document.createElement("div"); el.className = "c-comparison__divider"; el.setAttribute("role", "slider"); el.setAttribute("aria-orientation", "vertical"); el.setAttribute("aria-valuemin", "0"); el.setAttribute("aria-valuemax", "100"); el.setAttribute("aria-valuenow", String(Math.round(parseFloat(v0 ?? "50")))); el.setAttribute("aria-label", labelText(this, "comparison-divider", "Comparison divider")); el.setAttribute("tabindex", "0"); return el; });
         if (divider) d.textContent = divider;
       } else {
         const d = this.querySelector(".c-comparison__divider");
@@ -1067,7 +1067,7 @@ class ContourStreamingChart extends ContourBase {
       // R24-31: role=group (not img) since the chart has an interactive
       // pause/play button.
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Streaming chart");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "streaming-chart", "Streaming chart"));
       if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
 // R24-31: visible pause/play button with aria-pressed. The button is a generated node rebuilt every render, so re-apply the paused state from the host on every render instead of baking it into creation.
       let btn = this.querySelector(".c-streaming-chart__pause");

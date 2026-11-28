@@ -13,7 +13,7 @@ class ContourMeasure extends ContourBase {
     render() {
       this.classList.add("c-measure");
       this.setAttribute("role", "group");
-      this.setAttribute("aria-label", "Measure");
+      this.setAttribute("aria-label", labelText(this, "measure", "Measure"));
       wireStates(this);
       loadRemote(this, ["label", "value", "point", "line"]);
       if (renderStates(this, "measure")) return;
@@ -163,7 +163,7 @@ class ContourHeatmap extends ContourBase {
     render() {
       this.classList.add("c-heatmap");
       if (!this.hasAttribute("role")) this.setAttribute("role", "grid");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Heatmap");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "heatmap", "Heatmap"));
       wireStates(this);
       loadRemote(this, "cells");
       if (renderStates(this, "heatmap")) return;
@@ -389,7 +389,7 @@ class ContourSparkline extends ContourBase {
     render() {
       this.classList.add("c-sparkline");
       if (!this.hasAttribute("role")) this.setAttribute("role", "img");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Sparkline");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "sparkline", "Sparkline"));
       wireStates(this);
       loadRemote(this, "points");
       if (renderStates(this, "sparkline")) return;
@@ -599,7 +599,7 @@ class ContourContourPlot extends ContourBase {
             path.setAttribute("class", "c-contour-plot__contour" + (li > 0 ? " c-contour-plot__contour--level-" + (li + 1) : ""));
             path.setAttribute("tabindex", drawn === 0 ? "0" : "-1");
             path.setAttribute("role", "button");
-            path.setAttribute("aria-label", "Level " + (li + 1) + ": " + line.level);
+            path.setAttribute("aria-label", labelText(this, "level", "Level") + " " + (li + 1) + ": " + line.level);
             path.dataset.level = String(li + 1);
             path.dataset.value = String(line.level);
             drawn += 1;

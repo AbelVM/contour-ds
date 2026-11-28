@@ -1,4 +1,4 @@
-import { ContourBase, define, onDispose , flagOn, warnBadJson, safeHref } from './core.mjs';
+import { ContourBase, define, onDispose , flagOn, warnBadJson, safeHref, labelText } from './core.mjs';
 import { wireSegmented, modalContain } from './behaviours.mjs';
 class ContourPressableFull extends ContourBase {
     static get observed() { return ["disabled", "label"]; }
@@ -35,7 +35,7 @@ class ContourResizeHandleFull extends ContourBase {
       this.classList.add("c-resize-handle");
       if (!this.hasAttribute("role")) this.setAttribute("role", "separator");
       if (!this.hasAttribute("aria-valuenow")) this.setAttribute("aria-valuenow", "0");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Resize handle");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "resize-handle", "Resize handle"));
       if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
       if (!this.hasAttribute("aria-orientation")) this.setAttribute("aria-orientation", "horizontal");
     }
@@ -452,7 +452,7 @@ class ContourResizable extends ContourBase {
           handle.setAttribute("aria-valuemin", "10");
           handle.setAttribute("aria-valuemax", "90");
           handle.setAttribute("aria-orientation", vertical ? "horizontal" : "vertical");
-          handle.setAttribute("aria-label", "Resize panels");
+          handle.setAttribute("aria-label", labelText(this, "resize-panels", "Resize panels"));
           handle.setAttribute("tabindex", "0");
         }
       };
@@ -533,7 +533,7 @@ class ContourSplitView extends ContourBase {
         divider.setAttribute("aria-valuemin", "10");
         divider.setAttribute("aria-valuemax", "90");
         divider.setAttribute("aria-orientation", vertical ? "vertical" : "horizontal");
-        divider.setAttribute("aria-label", "Split divider");
+        divider.setAttribute("aria-label", labelText(this, "split-divider", "Split divider"));
         const p2 = document.createElement("div");
         p2.className = "c-split-view__pane c-split-view__pane--right";
         p2.setAttribute("role", "region");
@@ -552,7 +552,7 @@ class ContourSplitView extends ContourBase {
         divider.setAttribute("aria-valuemin", "10");
         divider.setAttribute("aria-valuemax", "90");
         divider.setAttribute("aria-orientation", vertical ? "vertical" : "horizontal");
-        divider.setAttribute("aria-label", "Split divider");
+        divider.setAttribute("aria-label", labelText(this, "split-divider", "Split divider"));
         this.appendChild(divider);
       }
       const v = this.getAttribute("value") || "50";

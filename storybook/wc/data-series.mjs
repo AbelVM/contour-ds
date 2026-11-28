@@ -15,7 +15,7 @@ class ContourDonut extends ContourBase {
       // The donut renders a list of segments beside the ring; an image role
       // would flatten that list out of the accessibility tree.
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Donut chart");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "donut-chart", "Donut chart"));
       wireStates(this);
       loadRemote(this, ["items", "values"]);
       if (renderStates(this, "donut")) return;
@@ -356,12 +356,12 @@ class ContourPivot extends ContourBase {
       const filterInput = document.createElement("input");
       filterInput.type = "search";
       filterInput.className = "c-input c-pivot__filter";
-      filterInput.placeholder = "Filter…";
+      filterInput.placeholder = labelText(this, "filter", "Filter…");
       filterInput.value = this.getAttribute("filter") || "";
-      filterInput.setAttribute("aria-label", "Filter pivot");
+      filterInput.setAttribute("aria-label", labelText(this, "filter-pivot", "Filter pivot"));
       const aggSelect = document.createElement("select");
       aggSelect.className = "c-select c-pivot__aggregate";
-      aggSelect.setAttribute("aria-label", "Aggregation");
+      aggSelect.setAttribute("aria-label", labelText(this, "aggregation", "Aggregation"));
       ["sum","avg","count","min","max"].forEach((a) => {
         const opt = document.createElement("option");
         opt.value = a; opt.textContent = a;
@@ -402,7 +402,7 @@ class ContourPivot extends ContourBase {
       const corner = document.createElement("th");
       corner.textContent = "";
       corner.setAttribute("role", "columnheader");
-      corner.setAttribute("aria-label", "Row");
+      corner.setAttribute("aria-label", labelText(this, "row", "Row"));
       hr.appendChild(corner);
       let firstCellSeeded = false;
       visibleCols.forEach((c) => {
@@ -441,7 +441,7 @@ class ContourPivot extends ContourBase {
           } else {
             td.textContent = "";
           }
-          if (!td.textContent.trim()) td.setAttribute("aria-label", "Empty");
+          if (!td.textContent.trim()) td.setAttribute("aria-label", labelText(this, "empty", "Empty"));
           tr.appendChild(td);
         });
         tbody.appendChild(tr);
@@ -556,7 +556,7 @@ class ContourBrownout extends ContourBase {
       // Label (text description of the level).
       let lbl = this.querySelector(".c-brownout__label");
       if (!lbl) { lbl = document.createElement("span"); lbl.className = "c-brownout__label"; this.appendChild(lbl); }
-      lbl.textContent = "Level " + level;
+      lbl.textContent = labelText(this, "level", "Level") + " " + level;
       // Child shed surface. The prior inline display is remembered per node
       // so restoring never clobbers an author's own inline display value.
       const lvl = parseInt(level, 10) || 0;

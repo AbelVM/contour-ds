@@ -326,7 +326,7 @@ class ContourAxis extends ContourBase {
     render() {
       this.classList.add("c-axis");
       if (!this.hasAttribute("role")) this.setAttribute("role", "img");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Axis");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "axis", "Axis"));
       const orientation = this.getAttribute("orientation") || "horizontal";
       this.classList.toggle("c-axis--horizontal", orientation === "horizontal");
       this.classList.toggle("c-axis--vertical", orientation === "vertical");
@@ -403,7 +403,7 @@ class ContourBrush extends ContourBase {
     render() {
       this.classList.add("c-brush");
       this.setAttribute("role", "group");
-      this.setAttribute("aria-label", "Brush selection");
+      this.setAttribute("aria-label", labelText(this, "brush-selection", "Brush selection"));
       wireStates(this);
       loadRemote(this, []);
       if (renderStates(this, "brush")) return;
@@ -565,7 +565,7 @@ class ContourStackedBar extends ContourBase {
       // The bar carries a listbox of selectable segments; role=img would make
       // every one of them presentational. A named group exposes them.
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Stacked bar");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "stacked-bar", "Stacked bar"));
       wireStates(this);
       loadRemote(this, ["segments", "values"]);
       if (renderStates(this, "stacked-bar")) return;
@@ -617,7 +617,7 @@ class ContourCategory extends ContourBase {
     render() {
       this.classList.add("c-category");
       this.setAttribute("role", "listbox");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Category");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "category", "Category"));
       wireStates(this);
       loadRemote(this, ["items"]);
       if (renderStates(this, "category")) return;

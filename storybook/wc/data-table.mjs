@@ -208,7 +208,7 @@ class ContourTable extends ContourBase {
               // so keyboard users can scroll it and screen readers announce it.
               el.setAttribute("tabindex", "0");
               el.setAttribute("role", "region");
-              el.setAttribute("aria-label", "Table data");
+              el.setAttribute("aria-label", labelText(this, "table-data", "Table data"));
               return el;
             })
           );
@@ -240,7 +240,7 @@ if (isFilter) {
                       inp.className = "c-table__filter-input";
                       inp.placeholder = colLabel;
                       // A placeholder is not a label: a reader who tabs into the filter hears "edit text" with no column name. Name it.
-                      inp.setAttribute("aria-label", "Filter " + colLabel);
+                      inp.setAttribute("aria-label", labelText(this, "filter", "Filter") + " " + colLabel);
                       inp.dataset.filterIndex = String(i);
                       if (this._filters && this._filters[i]) inp.value = this._filters[i];
                       th.appendChild(inp);
@@ -249,7 +249,7 @@ if (isFilter) {
                       const cb = document.createElement("input");
                       cb.type = "checkbox";
                       cb.className = "c-table__select-all";
-                      cb.setAttribute("aria-label", "Select all rows");
+                      cb.setAttribute("aria-label", labelText(this, "select-all-rows", "Select all rows"));
                       // Stable identity for the base class's control-state restoration, so it never index-matches onto a row box.
                       cb.dataset.contourPreserveKey = "select-all";
                       th.appendChild(cb);
@@ -667,7 +667,7 @@ class ContourDataTable extends ContourTable {
     render() {
       super.render();
       this.classList.add("c-data-table");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Data table");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "data-table", "Data table"));
     }
   }
   define("contour-data-table", ContourDataTable);

@@ -36,7 +36,7 @@ class ContourPaletteEditor extends ContourBase {
     render() {
       this.classList.add("c-palette-editor");
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Palette editor");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "palette-editor", "Palette editor"));
       const entries = this._palette();
       Array.from(this.querySelectorAll(".c-palette-editor__swatch, .c-palette-editor__edit, .c-palette-editor__remove, .c-palette-editor__add, .c-palette-editor__contrast")).forEach((n) => n.remove());
       entries.forEach((entry, i) => {
@@ -55,13 +55,13 @@ class ContourPaletteEditor extends ContourBase {
         edit.className = "c-palette-editor__edit";
         edit.value = /^#[0-9a-f]{6}$/i.test(entry.color) ? entry.color : "#000000";
         edit.dataset.index = String(i);
-        edit.setAttribute("aria-label", "Edit " + entry.name);
+        edit.setAttribute("aria-label", labelText(this, "edit", "Edit") + " " + entry.name);
         this.appendChild(edit);
         const rm = document.createElement("button");
         rm.type = "button";
         rm.className = "c-palette-editor__remove";
         rm.dataset.index = String(i);
-        rm.setAttribute("aria-label", "Remove " + entry.name);
+        rm.setAttribute("aria-label", labelText(this, "remove", "Remove") + " " + entry.name);
         rm.textContent = "×";
         this.appendChild(rm);
       });
@@ -313,7 +313,7 @@ class ContourDatePicker extends ContourBase {
     render() {
       this.classList.add("c-date-picker");
       this.setAttribute("role", "group");
-      this.setAttribute("aria-label", "Date picker");
+      this.setAttribute("aria-label", labelText(this, "date-picker", "Date picker"));
       const label = this.getAttribute("label");
       if (label) {
         const l = this.ensure(".c-date-picker__label", () => { const el = document.createElement("label"); el.className = "c-date-picker__label"; return el; });
@@ -381,7 +381,7 @@ class ContourDatePicker extends ContourBase {
         const el = document.createElement("button");
         el.className = "c-btn c-btn--sm c-date-picker__calendar-toggle";
         el.type = "button";
-        el.setAttribute("aria-label", "Open calendar");
+        el.setAttribute("aria-label", labelText(this, "open-calendar", "Open calendar"));
         el.setAttribute("aria-expanded", "false");
         // SVG glyph, not an emoji: the platform draws emoji in its own font,
         // off the DS type ramp.
@@ -394,7 +394,7 @@ class ContourDatePicker extends ContourBase {
         return el;
       });
       let cal = this.querySelector(".c-date-picker__calendar");
-      if (!cal) { cal = document.createElement("div"); cal.className = "c-date-picker__calendar"; cal.setAttribute("hidden", ""); cal.setAttribute("role", "dialog"); cal.setAttribute("aria-label", "Calendar"); this.appendChild(cal); }
+      if (!cal) { cal = document.createElement("div"); cal.className = "c-date-picker__calendar"; cal.setAttribute("hidden", ""); cal.setAttribute("role", "dialog"); cal.setAttribute("aria-label", labelText(this, "calendar", "Calendar")); this.appendChild(cal); }
       // `required` observed; post-upgrade change re-renders. Re-sync validity so empty required picker reports invalid.
       if (this._internals) this._syncFormValue();
     }
@@ -415,9 +415,9 @@ class ContourDatePicker extends ContourBase {
       cal.innerHTML = "";
       const header = document.createElement("div");
       header.className = "c-date-picker__calendar-header";
-      const prev = document.createElement("button"); prev.type = "button"; prev.className = "c-btn c-btn--sm"; prev.textContent = "‹"; prev.setAttribute("aria-label", "Previous month");
+      const prev = document.createElement("button"); prev.type = "button"; prev.className = "c-btn c-btn--sm"; prev.textContent = "‹"; prev.setAttribute("aria-label", labelText(this, "previous-month", "Previous month"));
       const title = document.createElement("span"); title.className = "c-date-picker__calendar-title"; title.textContent = month.toLocaleString(this.getAttribute("locale") || undefined, { month: "long", year: "numeric" });
-      const next = document.createElement("button"); next.type = "button"; next.className = "c-btn c-btn--sm"; next.textContent = "›"; next.setAttribute("aria-label", "Next month");
+      const next = document.createElement("button"); next.type = "button"; next.className = "c-btn c-btn--sm"; next.textContent = "›"; next.setAttribute("aria-label", labelText(this, "next-month", "Next month"));
       header.appendChild(prev); header.appendChild(title); header.appendChild(next);
       cal.appendChild(header);
       const grid = document.createElement("div");
@@ -622,7 +622,7 @@ class ContourRating extends ContourBase {
       this.classList.add("c-rating");
       if (!this.hasAttribute("role")) this.setAttribute("role", "radiogroup");
       // The group's name is the author's choice; "Rating" is only the fallback.
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Rating");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "rating", "Rating"));
       const max = parseInt(this.getAttribute("max") || "5", 10) || 5;
       const value = parseInt(this.getAttribute("value") || "0", 10) || 0;
       const color = this.getAttribute("color");
@@ -718,7 +718,7 @@ class ContourTimePicker extends ContourBase {
     render() {
       this.classList.add("c-time-picker");
       this.setAttribute("role", "group");
-      this.setAttribute("aria-label", "Time picker");
+      this.setAttribute("aria-label", labelText(this, "time-picker", "Time picker"));
       const label = this.getAttribute("label");
       if (label) {
         const l = this.ensure(".c-time-picker__label", () => { const el = document.createElement("label"); el.className = "c-time-picker__label"; return el; });
@@ -769,7 +769,7 @@ class ContourColorPicker extends ContourBase {
     render() {
       this.classList.add("c-color-picker");
       this.setAttribute("role", "group");
-      this.setAttribute("aria-label", "Color picker");
+      this.setAttribute("aria-label", labelText(this, "color-picker", "Color picker"));
       const label = this.getAttribute("label");
       if (label) {
         const l = this.ensure(".c-color-picker__label", () => { const el = document.createElement("label"); el.className = "c-color-picker__label"; return el; });
@@ -786,7 +786,7 @@ class ContourColorPicker extends ContourBase {
         const v = this.getAttribute("value") || "#000000";
         const a = v.length === 9 ? parseInt(v.slice(7, 9), 16) / 255 : 1;
         alpha.value = String(a);
-        alpha.setAttribute("aria-label", "Alpha");
+        alpha.setAttribute("aria-label", labelText(this, "alpha", "Alpha"));
       } else {
         const a = this.querySelector(".c-color-picker__alpha");
         if (a) a.remove();
@@ -1128,8 +1128,8 @@ class ContourTagsInput extends ContourBase {
     render() {
       this.classList.add("c-tags-input");
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Tags input");
-      const input = this.ensure(".c-tags-input__input", () => { const el = document.createElement("input"); el.className = "c-input c-tags-input__input"; el.type = "text"; el.setAttribute("aria-label", "Add tag"); return el; });
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "tags-input", "Tags input"));
+      const input = this.ensure(".c-tags-input__input", () => { const el = document.createElement("input"); el.className = "c-input c-tags-input__input"; el.type = "text"; el.setAttribute("aria-label", labelText(this, "add-tag", "Add tag")); return el; });
       input.placeholder = this.getAttribute("placeholder") || "Add tag…";
       if (this.hasAttribute("disabled")) { input.setAttribute("disabled", ""); this.classList.add("is-disabled"); }
       else { input.removeAttribute("disabled"); this.classList.remove("is-disabled"); }
@@ -1166,7 +1166,7 @@ class ContourTagsInput extends ContourBase {
         rm.className = "c-tags-input__remove";
         rm.type = "button";
         rm.textContent = "×";
-        rm.setAttribute("aria-label", "Remove " + t);
+        rm.setAttribute("aria-label", labelText(this, "remove", "Remove") + " " + t);
         rm.dataset.value = t;
         chip.appendChild(rm);
         this.insertBefore(chip, input);

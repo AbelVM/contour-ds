@@ -11,7 +11,7 @@ class ContourTooltip extends ContourBase {
     static get properties() { return { text: { attribute: "text" }, anchor: { attribute: "anchor" }, delay: { attribute: "delay", type: Number }, trigger: { attribute: "trigger" } }; }
     render() {
       this.classList.add("c-tooltip");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Tooltip");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "tooltip", "Tooltip"));
       if (!this.hasAttribute("popover")) this.setAttribute("popover", "auto");
       if (!this.hasAttribute("role")) this.setAttribute("role", "tooltip");
       if (!this.id) this.id = contourId("tip");
@@ -270,7 +270,7 @@ class ContourVersionBannerFull extends ContourBase {
         const btn = document.createElement("button");
         btn.className = "c-version-banner__dismiss";
         btn.type = "button";
-        btn.setAttribute("aria-label", "Dismiss");
+        btn.setAttribute("aria-label", labelText(this, "dismiss", "Dismiss"));
         btn.textContent = "×";
         this.appendChild(btn);
       }

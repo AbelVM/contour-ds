@@ -68,7 +68,7 @@ class ContourDropdown extends ContourBase {
     static get properties() { return { label: { attribute: "label" }, items: { attribute: "items" } }; }
     render() {
       this.classList.add("c-dropdown");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Dropdown");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "dropdown", "Dropdown"));
       const btn = this.ensure(".c-dropdown__trigger", () => { const el = document.createElement("button"); el.className = "c-dropdown__trigger c-btn c-btn--sm"; el.type = "button"; return el; });
       btn.textContent = this.getAttribute("label") || "Menu";
       // Trigger advertises menu before open: reader hears "has popup menu, collapsed", not "button".
@@ -185,8 +185,8 @@ class ContourSplitButton extends ContourBase {
     render() {
       this.classList.add("c-split-button");
       const main = this.ensure(".c-split-button__main", () => { const el = document.createElement("button"); el.className = "c-btn c-split-button__main"; el.type = "button"; return el; });
-      main.textContent = this.getAttribute("label") || "Action";
-      const toggle = this.ensure(".c-split-button__toggle", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--icon c-split-button__toggle"; el.type = "button"; el.setAttribute("aria-label", "More options"); el.textContent = "▾"; return el; });
+      main.textContent = this.getAttribute("label") || labelText(this, "action", "Action");
+      const toggle = this.ensure(".c-split-button__toggle", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--icon c-split-button__toggle"; el.type = "button"; el.setAttribute("aria-label", labelText(this, "more-options", "More options")); el.textContent = "▾"; return el; });
       const menu = this.ensure(".c-split-button__menu", () => { const el = document.createElement("div"); el.className = "c-menu c-split-button__menu"; el.setAttribute("role", "menu"); el.hidden = true; if (menuPopoverCapable(el)) el.setAttribute("popover", "manual"); return el; });
       // The toggle opens a menu: it says so, it owns the state, and it names the
       // node it opens. Without all three a reader hears an unlabelled "▾".

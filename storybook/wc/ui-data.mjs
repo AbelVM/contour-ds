@@ -12,11 +12,11 @@ class ContourNotificationCenter extends ContourBase {
     render() {
       this.classList.add("c-notification-center");
       this.setAttribute("role", "group");
-      const btn = this.ensure(".c-notification-center__trigger", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-notification-center__trigger"; el.type = "button"; el.innerHTML = '<span class="c-notification-center__bullet" aria-hidden="true"></span>'; el.setAttribute("aria-haspopup", "dialog"); el.setAttribute("aria-expanded", "false"); el.setAttribute("aria-label", "Notifications"); return el; });
+      const btn = this.ensure(".c-notification-center__trigger", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-notification-center__trigger"; el.type = "button"; el.innerHTML = '<span class="c-notification-center__bullet" aria-hidden="true"></span>'; el.setAttribute("aria-haspopup", "dialog"); el.setAttribute("aria-expanded", "false"); el.setAttribute("aria-label", labelText(this, "notifications", "Notifications")); return el; });
       const color = this.getAttribute("color");
       const bullet = btn.querySelector(".c-notification-center__bullet");
       if (bullet && color) { bullet.style.background = safeColor(color); bullet.dataset.color = color; }
-      const panel = this.ensure(".c-notification-center__panel", () => { const el = document.createElement("div"); el.className = "c-notification-center__panel"; el.hidden = true; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Notifications"); return el; });
+      const panel = this.ensure(".c-notification-center__panel", () => { const el = document.createElement("div"); el.className = "c-notification-center__panel"; el.hidden = true; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", labelText(this, "notifications", "Notifications")); return el; });
       // The panel is a generated node: a re-render (show more, items change)
       // rebuilds it, so the open state lives on the host, not on the node.
       panel.hidden = !this._notifOpen;
@@ -30,7 +30,7 @@ class ContourNotificationCenter extends ContourBase {
         const lb = document.createElement("div");
         // R24-113: list not listbox.
         lb.setAttribute("role", "list");
-        lb.setAttribute("aria-label", "Notifications");
+          lb.setAttribute("aria-label", labelText(this, "notifications", "Notifications"));
         // R24-113: preserve authored items — move them into the list but
         // keep a reference so they can be restored on re-render.
         if (!this._notifAuthored) this._notifAuthored = [];
@@ -51,7 +51,7 @@ class ContourNotificationCenter extends ContourBase {
           const lb = document.createElement("div");
           // R24-113: list not listbox.
           lb.setAttribute("role", "list");
-          lb.setAttribute("aria-label", "Notifications");
+        lb.setAttribute("aria-label", labelText(this, "notifications", "Notifications"));
           // Incremental rendering keeps a long list's DOM bounded: the first
           // window renders, and a control asks for the next (R20 T-17).
           const shown = this._notifShown || 50;
@@ -222,7 +222,7 @@ class ContourStepper extends ContourBase {
     render() {
       this.classList.add("c-stepper");
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Stepper");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "stepper", "Stepper"));
       const steps = this.getAttribute("steps");
       const current = Number(this.getAttribute("current") || 0);
       const list = this.ensure(".c-stepper__list", () => { const el = document.createElement("ol"); el.className = "c-stepper__list"; return el; });
@@ -326,7 +326,7 @@ class ContourVirtualList extends ContourBase {
     render() {
       this.classList.add("c-virtual-list");
       this.setAttribute("role", "list");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Virtual list");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "virtual-list", "Virtual list"));
       const scroller = this.ensure(".c-virtual-list__scroller", () => { const el = document.createElement("div"); el.className = "c-virtual-list__scroller"; return el; });
       scroller.setAttribute("role", "presentation");
       const horizontal = this.getAttribute("orientation") === "horizontal";
@@ -703,8 +703,8 @@ class ContourCarousel extends ContourBase {
         slide.dataset.index = String(i);
         track.appendChild(slide);
       });
-      const prev = this.ensure(".c-carousel__prev", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-carousel__prev"; el.type = "button"; el.textContent = "‹"; el.setAttribute("aria-label", "Previous slide"); return el; });
-      const next = this.ensure(".c-carousel__next", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-carousel__next"; el.type = "button"; el.textContent = "›"; el.setAttribute("aria-label", "Next slide"); return el; });
+       const prev = this.ensure(".c-carousel__prev", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-carousel__prev"; el.type = "button"; el.textContent = "‹"; el.setAttribute("aria-label", labelText(this, "previous-slide", "Previous slide")); return el; });
+       const next = this.ensure(".c-carousel__next", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-carousel__next"; el.type = "button"; el.textContent = "›"; el.setAttribute("aria-label", labelText(this, "next-slide", "Next slide")); return el; });
       const status = this.ensure(".c-carousel__status", () => { const el = document.createElement("span"); el.className = "c-carousel__status"; return el; });
       const autoplayAttr = Number(this.getAttribute("autoplay"));
       const isAutoplaying = Number.isFinite(autoplayAttr) && autoplayAttr > 0 && !this.hasAttribute("paused") && !this._reducedMotion();
@@ -712,15 +712,15 @@ class ContourCarousel extends ContourBase {
       status.textContent = items.length ? ((idx + 1) + " of " + items.length) : "0 of 0";
       // Indicators: one dot per slide, using button + aria-current (not role=tab
       // without tabpanel/aria-controls, which violates axe aria-required-attr).
-      const dots = this.ensure(".c-carousel__dots", () => { const el = document.createElement("div"); el.className = "c-carousel__dots"; el.setAttribute("role", "group"); el.setAttribute("aria-label", "Slide controls"); return el; });
-      dots.setAttribute("role", "group");
-      dots.setAttribute("aria-label", "Slide controls");
+       const dots = this.ensure(".c-carousel__dots", () => { const el = document.createElement("div"); el.className = "c-carousel__dots"; el.setAttribute("role", "group"); el.setAttribute("aria-label", labelText(this, "slide-controls", "Slide controls")); return el; });
+       dots.setAttribute("role", "group");
+       dots.setAttribute("aria-label", labelText(this, "slide-controls", "Slide controls"));
       dots.innerHTML = "";
       items.forEach((it, i) => {
         const dot = document.createElement("button");
         dot.type = "button";
         dot.className = "c-carousel__dot" + (i === idx ? " is-active" : "");
-        dot.setAttribute("aria-label", "Go to slide " + (i + 1));
+        dot.setAttribute("aria-label", labelText(this, "go-to-slide", "Go to slide") + " " + (i + 1));
         dot.setAttribute("aria-current", i === idx ? "true" : "false");
         dot.tabIndex = i === idx ? 0 : -1;
         dot.dataset.index = String(i);
@@ -984,7 +984,7 @@ class ContourDataGrid extends ContourBase {
             td.setAttribute("tabindex", "-1");
             const val = Array.isArray(r) ? r[ci] : (r ? r[key] : undefined);
             td.textContent = val != null ? val : "";
-            if (!String(td.textContent).trim()) td.setAttribute("aria-label", "Empty");
+            if (!String(td.textContent).trim()) td.setAttribute("aria-label", labelText(this, "empty", "Empty"));
             tr.appendChild(td);
           });
           tbody.appendChild(tr);
@@ -1045,7 +1045,7 @@ class ContourDataGrid extends ContourBase {
           td.setAttribute("tabindex", "-1");
           const val = Array.isArray(r) ? r[ci] : (r ? r[key] : undefined);
           td.textContent = val != null ? val : "";
-          if (!String(td.textContent).trim()) td.setAttribute("aria-label", "Empty");
+          if (!String(td.textContent).trim()) td.setAttribute("aria-label", labelText(this, "empty", "Empty"));
           tr.appendChild(td);
         });
         tbody.appendChild(tr);
@@ -1229,7 +1229,7 @@ class ContourTreeGrid extends ContourBase {
     render() {
       this.classList.add("c-tree-grid");
       const table = this.ensure(".c-tree-grid__table", () => { const el = document.createElement("table"); el.className = "c-table c-tree-grid__table"; el.setAttribute("role", "treegrid"); return el; });
-      table.setAttribute("aria-label", "Tree grid");
+      table.setAttribute("aria-label", labelText(this, "tree-grid", "Tree grid"));
       const tbody = this.ensure("tbody", () => { const el = document.createElement("tbody"); return el; });
       if (tbody.parentNode !== table) table.appendChild(tbody);
       tbody.innerHTML = "";

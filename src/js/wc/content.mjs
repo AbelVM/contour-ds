@@ -312,7 +312,7 @@ class ContourDiff extends ContourBase {
     render() {
       this.classList.add("c-diff");
       this.setAttribute("role", "group");
-      this.setAttribute("aria-label", "Diff");
+      this.setAttribute("aria-label", labelText(this, "diff", "Diff"));
       // The block is a list of lines, not two panes: each `.c-diff__line` carries
       // a sign, number and text, with `--add`/`--del` as its only states.
       Array.from(this.querySelectorAll(".c-diff__line")).forEach((n) => n.remove());
@@ -377,7 +377,7 @@ class ContourDoDont extends ContourBase {
     render() {
       this.classList.add("c-do-dont");
       this.setAttribute("role", "group");
-      this.setAttribute("aria-label", "Do and don't");
+      this.setAttribute("aria-label", labelText(this, "do-and-dont", "Do and don't"));
       // An item is one element with a state modifier (`__item--do`/`--dont`) and
       // a `__label`; there is no `__do`/`__dont` element.
       Array.from(this.querySelectorAll(".c-do-dont__item")).forEach((n) => n.remove());

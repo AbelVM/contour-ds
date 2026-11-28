@@ -4047,7 +4047,7 @@ class ContourLayerPanel extends ContourBase {
     render() {
       this.classList.add("c-layer-panel");
       this.setAttribute("role", "group");
-      this.setAttribute("aria-label", "Layer panel");
+      this.setAttribute("aria-label", labelText(this, "layer-panel", "Layer panel"));
       // Reset the id minter each render: ids are a function of the item set, not
       this._layerIdSeen = new Set();
       wireStates(this);
@@ -4112,14 +4112,14 @@ class ContourLayerPanel extends ContourBase {
             const drag = document.createElement("button");
             drag.type = "button";
             drag.className = "c-drag-handle--dots";
-            drag.setAttribute("aria-label", "Reorder " + (name || "layer"));
+            drag.setAttribute("aria-label", labelText(this, "reorder", "Reorder") + " " + (name || labelText(this, "layer", "layer")));
             drag.setAttribute("tabindex", "0");
             item.appendChild(drag);
              const toggle = document.createElement("button");
             toggle.type = "button";
             toggle.className = "c-layer-panel__toggle";
             toggle.setAttribute("part", "visibility-toggle");
-            toggle.setAttribute("aria-label", "Toggle " + (name || "layer"));
+            toggle.setAttribute("aria-label", labelText(this, "toggle", "Toggle") + " " + (name || labelText(this, "layer", "layer")));
             const isVisible = savedVisibility.has(name) ? savedVisibility.get(name) : (typeof it === "object" && it.visible !== false);
             toggle.setAttribute("aria-pressed", String(!!isVisible));
             toggle.checked = !!isVisible;
@@ -4178,7 +4178,7 @@ class ContourLayerPanel extends ContourBase {
             }
             const projSel = document.createElement("select");
             projSel.className = "c-select c-layer-panel__projection";
-            projSel.setAttribute("aria-label", "Projection of " + (name || "layer"));
+            projSel.setAttribute("aria-label", labelText(this, "projection-of", "Projection of") + " " + (name || labelText(this, "layer", "layer")));
             ["EPSG:4326","EPSG:3857"].forEach((p) => { const o = document.createElement("option"); o.value = p; o.textContent = p; projSel.appendChild(o); });
             item.appendChild(projSel);
             this.appendChild(item);
@@ -4236,7 +4236,7 @@ class ContourLayerPanel extends ContourBase {
               input.type = "text";
               input.className = "c-input c-layer-panel__rename-input";
               input.value = name;
-              input.setAttribute("aria-label", "Rename layer");
+              input.setAttribute("aria-label", labelText(this, "rename-layer", "Rename layer"));
               nm.replaceWith(input);
               input.focus();
               input.select();
@@ -4974,7 +4974,7 @@ class ContourLayerSwitch extends ContourBase {
              const toggle = document.createElement("button");
              toggle.className = "c-layer-switch__toggle";
              toggle.type = "button";
-              toggle.setAttribute("aria-label", "Toggle " + (typeof it === "string" ? it : (it.name || it.label || "layer")));
+              toggle.setAttribute("aria-label", labelText(this, "toggle", "Toggle") + " " + (typeof it === "string" ? it : (it.name || it.label || labelText(this, "layer", "layer"))));
               // R24-45: honor items[].visible (default true).
               const visible = typeof it === "object" && it.visible === false ? false : true;
               toggle.setAttribute("aria-pressed", String(visible));
@@ -5047,7 +5047,7 @@ class ContourMapArea extends ContourBase {
     render() {
       this.classList.add("c-map-area");
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Map area");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "map-area", "Map area"));
       const attribution = this.getAttribute("attribution");
       // `attribution="engine"` means the engine draws its own credit (an
       // AttributionControl): the seam renders nothing, so the two never double.
@@ -5257,7 +5257,7 @@ class ContourScaleBar extends ContourBase {
       this.classList.add("c-scale-bar");
       // R24-49: role=img + aria-label so screen readers announce the scale.
       if (!this.hasAttribute("role")) this.setAttribute("role", "img");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Map scale");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "map-scale", "Map scale"));
       wireStates(this);
       loadRemote(this, ["label", "value"]);
       if (renderStates(this, "scale-bar")) return;

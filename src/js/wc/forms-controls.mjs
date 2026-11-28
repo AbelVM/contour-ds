@@ -72,7 +72,7 @@ class ContourRange extends ContourBase {
          }
          const label = this.getAttribute("label");
          if (label) input.setAttribute("aria-label", label);
-         else if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", "Range");
+          else if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", labelText(this, "range", "Range"));
          const updateFill = () => {
            const mn = Number(input.min) || 0;
            const mx = Number(input.max) || 100;
@@ -220,7 +220,7 @@ class ContourSwitch extends ContourBase {
         const txt = this.querySelector(":scope > span:not([class])") || (() => { const el = document.createElement("span"); this.appendChild(el); return el; })();
         txt.textContent = label;
       }
-      if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", "Switch");
+      if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", labelText(this, "switch", "Switch"));
     }
     enhance() {
       const input = this.querySelector("input");
@@ -288,7 +288,7 @@ class ContourCheck extends ContourBase {
         const txt = this.querySelector(":scope > span:not([class])") || (() => { const el = document.createElement("span"); this.appendChild(el); return el; })();
         txt.textContent = label;
       }
-      if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", "Checkbox");
+      if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", labelText(this, "checkbox", "Checkbox"));
       if (this.hasAttribute("name")) input.name = this.getAttribute("name");
       if (this.hasAttribute("value")) input.value = this.getAttribute("value");
       if (this.hasAttribute("disabled")) { input.setAttribute("disabled", ""); this.classList.add("is-disabled"); }
@@ -376,7 +376,7 @@ class ContourRadio extends ContourBase {
         const txt = this.querySelector(":scope > span:not([class])") || (() => { const el = document.createElement("span"); this.appendChild(el); return el; })();
         txt.textContent = label;
       }
-      if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", "Radio");
+      if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", labelText(this, "radio", "Radio"));
     }
     enhance() {
       const input = this.querySelector("input");
@@ -504,7 +504,7 @@ class ContourSelect extends ContourBase {
       }
       if (!this.querySelector("select")?.hasAttribute("aria-label")) {
         const sel = this.querySelector("select");
-        if (sel) sel.setAttribute("aria-label", "Select");
+        if (sel) sel.setAttribute("aria-label", labelText(this, "select", "Select"));
       }
       const err = this.getAttribute("error");
       const help = this.getAttribute("help");

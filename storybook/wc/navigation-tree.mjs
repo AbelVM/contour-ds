@@ -102,7 +102,7 @@ class ContourTree extends ContourBase {
         toggle.className = "c-tree__toggle";
         toggle.setAttribute("type", "button");
         toggle.setAttribute("aria-expanded", String(f.expanded));
-        toggle.setAttribute("aria-label", "Toggle");
+        toggle.setAttribute("aria-label", labelText(this, "toggle", "Toggle"));
         toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>';
         row.appendChild(toggle);
         const span = document.createElement("span");
@@ -117,7 +117,7 @@ class ContourTree extends ContourBase {
           const cb = document.createElement("input");
           cb.type = "checkbox";
           cb.className = "c-tree__select";
-          cb.setAttribute("aria-label", "Select " + (node.label || node));
+                     cb.setAttribute("aria-label", labelText(this, "select", "Select") + " " + (node.label || node));
           // Key selection by path, not label, so duplicate labels (e.g. two "Dups") don't collide.
           if (this._selectedTree && this._selectedTree.has(f.path)) cb.checked = true;
           leaf.insertBefore(cb, leaf.firstChild);
@@ -224,7 +224,7 @@ render() {
                    toggle.className = "c-tree__toggle";
                    toggle.setAttribute("type", "button");
                    toggle.setAttribute("aria-expanded", "false");
-                  toggle.setAttribute("aria-label", "Toggle");
+                  toggle.setAttribute("aria-label", labelText(this, "toggle", "Toggle"));
 toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>';
                   row.appendChild(toggle);
                   const span = document.createElement("span");
@@ -245,7 +245,7 @@ toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ch
                      const cb = document.createElement("input");
                      cb.type = "checkbox";
                      cb.className = "c-tree__select";
-                     cb.setAttribute("aria-label", "Select " + (node.label || node));
+          cb.setAttribute("aria-label", labelText(this, "select", "Select") + " " + (node.label || node));
                      if (this._selectedTree && this._selectedTree.has(p)) cb.checked = true;
                      leaf.insertBefore(cb, leaf.firstChild);
                    }
@@ -428,7 +428,7 @@ class ContourFilterBar extends ContourBase {
           const bar = document.createElement("div");
           bar.className = "c-filter-bar__modes c-filter-bar__scope";
           bar.setAttribute("role", "toolbar");
-          bar.setAttribute("aria-label", "Data scope");
+          bar.setAttribute("aria-label", labelText(this, "data-scope", "Data scope"));
           ["viewport", "global"].forEach((s) => {
             const btn = document.createElement("button");
             btn.type = "button";
@@ -471,7 +471,7 @@ class ContourFilterBar extends ContourBase {
             const btn = document.createElement("button");
             btn.className = "c-filter-pill__remove";
             btn.type = "button";
-            btn.setAttribute("aria-label", "Remove " + txt);
+            btn.setAttribute("aria-label", labelText(this, "remove", "Remove") + " " + txt);
             btn.textContent = "×";
             pill.appendChild(btn);
           }
@@ -543,7 +543,7 @@ class ContourFilterBar extends ContourBase {
     render() {
       this.classList.add("c-command");
       if (!this.hasAttribute("role")) this.setAttribute("role", "dialog");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Command palette");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "command-palette", "Command palette"));
       if (!this.hasAttribute("popover")) this.setAttribute("popover", "auto");
       wireStates(this);
       loadRemote(this, "items");
@@ -555,7 +555,7 @@ class ContourFilterBar extends ContourBase {
       if (!inputWrap.contains(input)) inputWrap.appendChild(input);
       input.type = "text";
       input.placeholder = placeholder;
-      input.setAttribute("aria-label", "Command");
+      input.setAttribute("aria-label", labelText(this, "command", "Command"));
       input.setAttribute("role", "combobox");
       input.setAttribute("aria-autocomplete", "list");
       input.setAttribute("aria-expanded", "true");
@@ -864,7 +864,7 @@ class ContourSpatialFilter extends ContourBase {
       // The host is a labelled group; the mode bar is a labelled toolbar, so a
       // screen reader announces both the filter and its control set (NAV-19).
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Spatial filter");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "spatial-filter", "Spatial filter"));
       wireStates(this);
       // No remote src; loader call and attrs removed.
       if (renderStates(this, "spatial-filter")) return;
@@ -873,7 +873,7 @@ class ContourSpatialFilter extends ContourBase {
       if (modesAttr) { try { modes = JSON.parse(modesAttr); } catch (e) { modes = modesAttr.split(",").map((s) => s.trim()); } }
       const list = Array.isArray(modes) ? modes : ["rect", "circle", "polygon", "clear"];
       let bar = this.querySelector(".c-spatial-filter__modes");
-      if (!bar) { bar = document.createElement("div"); bar.className = "c-spatial-filter__modes"; bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", "Spatial filter modes"); this.appendChild(bar); }
+      if (!bar) { bar = document.createElement("div"); bar.className = "c-spatial-filter__modes"; bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", labelText(this, "spatial-filter-modes", "Spatial filter modes")); this.appendChild(bar); }
       bar.innerHTML = "";
       // Clicked mode persists across re-renders via private field.
       const attrMode = this.getAttribute("mode");

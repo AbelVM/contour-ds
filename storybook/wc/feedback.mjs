@@ -1,4 +1,4 @@
-import { ContourBase, define, onDispose, sanitizeHtml, headingTag , warnBadJson, contourId, flagOn } from './core.mjs';
+import { ContourBase, define, onDispose, sanitizeHtml, headingTag , warnBadJson, contourId, flagOn, labelText } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 import { wireRemovable, modalContain } from './behaviours.mjs';
 class ContourDialog extends ContourBase {
@@ -26,7 +26,7 @@ class ContourDialog extends ContourBase {
           const closeBtn = document.createElement("button");
           closeBtn.className = "c-btn c-btn--icon c-btn--ghost c-dialog__close";
           closeBtn.setAttribute("type", "button");
-          closeBtn.setAttribute("aria-label", "Close");
+          closeBtn.setAttribute("aria-label", labelText(this, "close", "Close"));
           closeBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x" /></svg>';
           head.appendChild(closeBtn);
         }
@@ -185,7 +185,7 @@ class ContourAlert extends ContourBase {
           const btn = document.createElement("button");
           btn.className = "c-alert__close";
           btn.type = "button";
-          btn.setAttribute("aria-label", "Close");
+          btn.setAttribute("aria-label", labelText(this, "close", "Close"));
           btn.textContent = "×";
           return btn;
         });
@@ -330,7 +330,7 @@ class ContourCallout extends ContourBase {
           const btn = document.createElement("button");
           btn.className = "c-callout__close";
           btn.type = "button";
-          btn.setAttribute("aria-label", "Close");
+          btn.setAttribute("aria-label", labelText(this, "close", "Close"));
           btn.textContent = "×";
           return btn;
         });
@@ -474,7 +474,7 @@ class ContourAccordion extends ContourBase {
     render() {
 // Host is plain container; children carry .c-disclosure styling (no .c-accordion rule).
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Accordion");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "accordion", "Accordion"));
       const authored = Array.from(this.children).filter((n) => n.tagName === "DETAILS");
       wireStates(this);
       loadRemote(this, "items");
@@ -580,7 +580,7 @@ class ContourDrawer extends ContourBase {
           const closeBtn = document.createElement("button");
           closeBtn.className = "c-btn c-btn--icon c-btn--ghost c-drawer__close";
           closeBtn.setAttribute("type", "button");
-          closeBtn.setAttribute("aria-label", "Close");
+          closeBtn.setAttribute("aria-label", labelText(this, "close", "Close"));
           closeBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x" /></svg>';
           head.appendChild(closeBtn);
         }
@@ -692,7 +692,7 @@ class ContourSheet extends ContourBase {
           const closeBtn = document.createElement("button");
           closeBtn.className = "c-btn c-btn--icon c-btn--ghost c-sheet__close";
           closeBtn.setAttribute("type", "button");
-          closeBtn.setAttribute("aria-label", "Close");
+          closeBtn.setAttribute("aria-label", labelText(this, "close", "Close"));
           closeBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x" /></svg>';
           head.appendChild(closeBtn);
         }
@@ -910,7 +910,7 @@ class ContourToastHost extends ContourBase {
     render() {
       this.classList.add("c-toast-host");
       if (!this.hasAttribute("role")) this.setAttribute("role", "status");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Toast host");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "toast-host", "Toast host"));
       if (!this.hasAttribute("aria-live")) this.setAttribute("aria-live", "polite");
       if (!this.hasAttribute("aria-atomic")) this.setAttribute("aria-atomic", "true");
     }

@@ -48,7 +48,7 @@ class ContourDocsNav extends ContourBase {
       this.setAttribute("role", "navigation");
       const title = this.getAttribute("title");
       if (title) this.setAttribute("aria-label", title);
-      else this.setAttribute("aria-label", "Documentation navigation");
+      else this.setAttribute("aria-label", labelText(this, "documentation-navigation", "Documentation navigation"));
       wireStates(this);
       loadRemote(this, "items");
       if (renderStates(this, "docs-nav")) return;

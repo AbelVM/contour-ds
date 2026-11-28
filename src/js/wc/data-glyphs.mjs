@@ -14,7 +14,7 @@ class ContourDonutGlyph extends ContourBase {
     render() {
       this.classList.add("c-donut-glyph");
       if (!this.hasAttribute("role")) this.setAttribute("role", "img");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Donut glyph");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "donut-glyph", "Donut glyph"));
       wireStates(this);
       if (renderStates(this, "donut-glyph")) return;
       const old = this.querySelector("canvas");
@@ -49,7 +49,7 @@ class ContourSparklineGlyph extends ContourBase {
     render() {
       this.classList.add("c-sparkline-glyph");
       if (!this.hasAttribute("role")) this.setAttribute("role", "img");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Sparkline glyph");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "sparkline-glyph", "Sparkline glyph"));
       wireStates(this);
       if (renderStates(this, "sparkline-glyph")) return;
       const old = this.querySelector("canvas");
@@ -92,7 +92,7 @@ class ContourPurityRing extends ContourBase {
     render() {
       this.classList.add("c-purity-ring");
       if (!this.hasAttribute("role")) this.setAttribute("role", "img");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "Purity ring");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "purity-ring", "Purity ring"));
       wireStates(this);
       if (renderStates(this, "purity-ring")) return;
       const old = this.querySelector("canvas");

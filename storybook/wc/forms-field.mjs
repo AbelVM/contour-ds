@@ -69,7 +69,7 @@ class ContourCombobox extends ContourBase {
           const btn = document.createElement("button");
           btn.className = "c-combobox__clear";
           btn.type = "button";
-          btn.setAttribute("aria-label", "Clear");
+          btn.setAttribute("aria-label", labelText(this, "clear", "Clear"));
           btn.textContent = "×";
           return btn;
         });
@@ -235,7 +235,7 @@ class ContourField extends ContourBase {
 
       const lbl = this.querySelector(".c-field__label");
       if (lbl) { if (!input.id) input.id = contourId("contour-field"); lbl.setAttribute("for", input.id); input.setAttribute("aria-label", lbl.textContent); }
-      else if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", "Field");
+      else if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", labelText(this, "field", "Field"));
       if (hint) {
         const h = this.ensure(".c-field__hint", () => { const el = document.createElement("span"); el.className = "c-field__hint"; return el; });
         h.textContent = hint;
