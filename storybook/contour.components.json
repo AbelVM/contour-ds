@@ -3165,10 +3165,11 @@
       "name": "c-context-menu",
       "maturity": "complete-widget",
       "sheets": [
+        "base.css",
         "components-misc-overlays.css",
         "utilities.css"
       ],
-      "rules": 8,
+      "rules": 9,
       "elements": [],
       "variants": [],
       "states": [
@@ -3954,10 +3955,11 @@
       "name": "c-dialog",
       "maturity": "complete-widget",
       "sheets": [
+        "base.css",
         "components-overlay.css",
         "utilities.css"
       ],
-      "rules": 19,
+      "rules": 20,
       "elements": [
         "c-dialog__body",
         "c-dialog__close",
@@ -4629,10 +4631,11 @@
       "name": "c-drawer",
       "maturity": "complete-widget",
       "sheets": [
+        "base.css",
         "components-data-widgets.css",
         "utilities.css"
       ],
-      "rules": 19,
+      "rules": 20,
       "elements": [
         "c-drawer__body",
         "c-drawer__close",
@@ -6279,10 +6282,11 @@
       "name": "c-hover-card",
       "maturity": "complete-widget",
       "sheets": [
+        "base.css",
         "components-misc-overlays.css",
         "utilities.css"
       ],
-      "rules": 15,
+      "rules": 16,
       "elements": [
         "c-hover-card__body",
         "c-hover-card__content",
@@ -8650,10 +8654,11 @@
       "name": "c-popover",
       "maturity": "complete-widget",
       "sheets": [
+        "base.css",
         "components-misc-overlays.css",
         "utilities.css"
       ],
-      "rules": 11,
+      "rules": 12,
       "elements": [
         "c-popover__body",
         "c-popover__content",
@@ -10368,10 +10373,11 @@
       "name": "c-sheet",
       "maturity": "complete-widget",
       "sheets": [
+        "base.css",
         "components-misc-shell.css",
         "utilities.css"
       ],
-      "rules": 14,
+      "rules": 15,
       "elements": [
         "c-sheet__body",
         "c-sheet__close",
@@ -11980,7 +11986,7 @@
         "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 56,
+      "rules": 58,
       "elements": [
         "c-table__actions",
         "c-table__filter-input",
@@ -13155,11 +13161,12 @@
       "name": "c-tooltip",
       "maturity": "complete-widget",
       "sheets": [
+        "base.css",
         "components-misc-contract.css",
         "components-overlay.css",
         "utilities.css"
       ],
-      "rules": 11,
+      "rules": 12,
       "elements": [],
       "variants": [
         "c-tooltip--flip-x",

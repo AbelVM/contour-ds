@@ -1120,14 +1120,30 @@
       font-size: 10pt;
     }
 
-    /* Strip navigation, headers, footers, and interactive chrome. */
+    /* Strip navigation, headers, footers, interactive chrome and every overlay:
+       a printed page shows the document, not the layer that was open over it. */
     .c-header,
     .c-footer,
     .c-sidebar,
     .c-command,
     .c-toast-host,
-    .c-scrim {
+    .c-scrim,
+    .c-dialog,
+    .c-drawer,
+    .c-sheet,
+    .c-popover,
+    .c-tooltip,
+    .c-hover-card,
+    .c-context-menu {
       display: none !important;
+    }
+
+    /* Paper does not scroll: a sticky header would repeat or clip a row. The
+       `!important` is load-bearing — the sticky rule lives in the `components`
+       layer, which outranks this one whatever the specificity. */
+    .c-table thead th,
+    .c-table thead td {
+      position: static !important;
     }
 
     /* Flatten surfaces with a single hairline. */
