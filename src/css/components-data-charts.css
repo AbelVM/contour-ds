@@ -312,12 +312,15 @@
   }
 
   /* Hover is a STATE on the marks themselves, so it works with no script; one
-     rule serves both paint routes (div background, SVG fill). */
+     rule serves both paint routes (div background, SVG fill). Highlight, not
+     replace: a ring + slight brighten keeps the mark visible (the old
+     --chart-hover surface token made the mark vanish into the plot). */
   .c-chart__bar:hover,
   .c-chart__point:hover,
   .c-chart__band:hover {
-    fill: var(--chart-hover);
-    background: var(--chart-hover);
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 1px;
+    filter: brightness(1.08);
   }
 
   /* The tooltip is positioned by its plot via --chart-tip-* anchors, not a

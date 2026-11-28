@@ -4,7 +4,7 @@
   "description": "Contour's theme axis is `color-scheme` plus `light-dark()` in CSS, which the Format Module cannot carry: a token there has one value. So every token whose declaration is a top-level light-dark() pair publishes its light branch in contour.tokens.json — that document IS the light theme — and this set carries the dark branch. Applying `dark` over the base document gives the dark theme; the base document alone is complete. Generated, never hand-edited: src/css/tokens.css remains the source of truth.",
   "sets": {
     "dark": {
-      "description": "The dark branch of every light-dark() pair in the token layer (103 tokens).",
+      "description": "The dark branch of every light-dark() pair in the token layer (102 tokens).",
       "sources": [
         {
           "tokens": {
@@ -762,17 +762,6 @@
                   "components": [
                     0.65,
                     0.02,
-                    230
-                  ]
-                }
-              },
-              "hover": {
-                "$type": "color",
-                "$value": {
-                  "colorSpace": "oklch",
-                  "components": [
-                    0.27,
-                    0.018,
                     230
                   ]
                 }

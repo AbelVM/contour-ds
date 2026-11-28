@@ -4628,7 +4628,7 @@ means obvious.
                 </summary>
                 <div class="c-disclosure__body">
                   Any OpenMapTiles-compatible vector tile source. Browser fetches need CORS, or a
-                  proxy — OpenFreeMap and MapTiler both allow it out of the box.
+                  proxy — MapLibre demo and MapTiler both allow it out of the box.
                 </div>
               </details>
               <details class="c-disclosure">
@@ -4665,7 +4665,7 @@ means obvious.
       &lt;/span&gt;
     &lt;/summary&gt;
     &lt;div class="c-disclosure__body"&gt;
-      Any OpenMapTiles-compatible vector tile source. Browser fetches need CORS, or a proxy — OpenFreeMap and MapTiler both allow it out of the box.
+      Any OpenMapTiles-compatible vector tile source. Browser fetches need CORS, or a proxy — MapLibre demo and MapTiler both allow it out of the box.
     &lt;/div&gt;
   &lt;/details&gt;
   &lt;details class="c-disclosure"&gt;
@@ -6623,14 +6623,6 @@ means obvious.
              </div>
            </div>
 
-           <div class="c-segmented" data-cvd-toggle role="group" aria-label="Colour-vision preview">
-             <button type="button" data-cvd-value>Normal</button>
-             <button type="button" data-cvd-value="deuteranopia">Deuteranopia</button>
-             <button type="button" data-cvd-value="protanopia">Protanopia</button>
-             <button type="button" data-cvd-value="tritanopia">Tritanopia</button>
-             <button type="button" data-cvd-value="achromatopsia">Achromatopsia</button>
-           </div>
-
            <div class="ds-spec">
             <div class="ds-spec__head">
               <span class="ds-spec__name">Readout</span>
@@ -7140,6 +7132,34 @@ means obvious.
                     </details></div>
           </div>
 
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Virtual table (paginated + sortable)</span>
+              <span class="ds-spec__token">contour-table · virtual · page · sort</span>
+            </div>
+            <div class="ds-example" data-generated="wrap"><contour-table
+              columns='[{"key":"route","label":"Route"},{"key":"trips","label":"Trips"}]'
+              rows='[{"route":"North","trips":42},{"route":"South","trips":17},{"route":"East","trips":88},{"route":"West","trips":23},{"route":"Central","trips":61},{"route":"Harbor","trips":35},{"route":"Hill","trips":49},{"route":"Park","trips":72}]'
+              page-size="4" virtual data-snippet></contour-table><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-901" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-901">&lt;contour-table
+  columns='[{"key":"route","label":"Route"},{"key":"trips","label":"Trips"}]'
+  rows='[{"route":"North","trips":42},{"route":"South","trips":17},{"route":"East","trips":88},{"route":"West","trips":23},{"route":"Central","trips":61},{"route":"Harbor","trips":35},{"route":"Hill","trips":49},{"route":"Park","trips":72}]'
+  page-size="4" virtual&gt;&lt;/contour-table&gt;</code></pre>
+                      </div>
+                    </details></div>
+          </div>
+
 <div class="ds-spec">
             <div class="ds-spec__head">
               <span class="ds-spec__name">Data grid (CSS)</span>
@@ -7217,13 +7237,13 @@ means obvious.
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-129" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-901" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-129">&lt;div class="c-tree-grid"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-902">&lt;div class="c-tree-grid"&gt;
   &lt;div class="c-table-wrap c-tree-grid__wrap"&gt;
     &lt;table class="c-table c-tree-grid__table" role="treegrid" aria-label="Tree grid"&gt;
       &lt;tbody&gt;
@@ -8109,6 +8129,14 @@ means obvious.
             </div>
           </div>
 
+          <div class="c-segmented" data-cvd-toggle role="group" aria-label="Colour-vision preview">
+            <button type="button" data-cvd-value>Normal</button>
+            <button type="button" data-cvd-value="deuteranopia">Deuteranopia</button>
+            <button type="button" data-cvd-value="protanopia">Protanopia</button>
+            <button type="button" data-cvd-value="tritanopia">Tritanopia</button>
+            <button type="button" data-cvd-value="achromatopsia">Achromatopsia</button>
+          </div>
+
           <div class="ds-spec">
             <div class="ds-spec__head">
               <span class="ds-spec__name">Legend</span>
@@ -8973,9 +9001,9 @@ means obvious.
               viewport accessor — is documented once, in <a href="#mapengine">§23 Map engine</a>.
             </p>
         <div class="ds-example" data-generated="wrap"><div class="c-map-area" data-snippet style="min-block-size: 12rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)">
-                <div data-map role="region" aria-label="Map canvas — a live MapLibre map on OpenFreeMap tiles (map area)">
+                <div data-map role="region" aria-label="Map canvas — a live MapLibre map on MapLibre demo tiles (map area)">
                   <p class="muted">
-                    A live MapLibre map on OpenFreeMap tiles. The consumer owns this canvas; the system themes the chrome around it.
+                    A live MapLibre map on MapLibre demo tiles. The consumer owns this canvas; the system themes the chrome around it.
                   </p>
                 </div>
                 <span data-map-coords class="u-mono u-subtle" style="padding: 0.25rem 0.5rem; font-size: var(--type-micro)">Cursor: —</span>
@@ -8992,9 +9020,9 @@ means obvious.
                       </summary>
                       <div class="ds-code__body">
                         <pre class="ds-code__pre"><code id="ds-code-162">&lt;div class="c-map-area" style="min-block-size: 12rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;
-  &lt;div data-map role="region" aria-label="Map canvas — a live MapLibre map on OpenFreeMap tiles (map area)"&gt;
+  &lt;div data-map role="region" aria-label="Map canvas — a live MapLibre map on MapLibre demo tiles (map area)"&gt;
     &lt;p class="muted"&gt;
-      A live MapLibre map on OpenFreeMap tiles. The consumer owns this canvas; the system themes the chrome around it.
+      A live MapLibre map on MapLibre demo tiles. The consumer owns this canvas; the system themes the chrome around it.
     &lt;/p&gt;
   &lt;/div&gt;
   &lt;span data-map-coords class="u-mono u-subtle" style="padding: 0.25rem 0.5rem; font-size: var(--type-micro)"&gt;Cursor: —&lt;/span&gt;
@@ -9022,7 +9050,7 @@ means obvious.
             <div class="ds-example" data-generated="wrap"><div class="ds-panel">
               <div class="c-map-area" data-spatial-workspace style="min-block-size: 32rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)">
                 <div class="c-map-slot">
-                      <div data-map role="region" aria-label="Map canvas — a live MapLibre map on OpenFreeMap tiles (field workspace); the consumer owns this element"></div>
+                      <div data-map role="region" aria-label="Map canvas — a live MapLibre map on MapLibre demo tiles (field workspace); the consumer owns this element"></div>
                       <div class="c-map-slot__chrome">
                         <div class="c-map-slot__controls">
                           <button class="c-map-slot__control" type="button" aria-label="Zoom in">+</button>
@@ -9110,7 +9138,7 @@ means obvious.
                       <div class="ds-code__body">
                         <pre class="ds-code__pre"><code id="ds-code-163">&lt;div class="c-map-area" data-spatial-workspace style="min-block-size: 32rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;
   &lt;div class="c-map-slot"&gt;
-    &lt;div data-map role="region" aria-label="Map canvas — a live MapLibre map on OpenFreeMap tiles (field workspace); the consumer owns this element"&gt;&lt;/div&gt;
+    &lt;div data-map role="region" aria-label="Map canvas — a live MapLibre map on MapLibre demo tiles (field workspace); the consumer owns this element"&gt;&lt;/div&gt;
     &lt;div class="c-map-slot__chrome"&gt;
       &lt;div class="c-map-slot__controls"&gt;
         &lt;button class="c-map-slot__control" type="button" aria-label="Zoom in"&gt;+&lt;/button&gt;
@@ -11992,7 +12020,7 @@ means obvious.
                 </summary>
                 <div class="c-faq__answer">
                   Anything that follows the OpenMapTiles schema and carries a routable profile.
-                  OpenFreeMap and Protomaps work out of the box.
+                  MapLibre demo and Protomaps work out of the box.
                 </div>
               </details>
               <details class="c-faq__item">
@@ -12042,7 +12070,7 @@ means obvious.
       &lt;/span&gt;
     &lt;/summary&gt;
     &lt;div class="c-faq__answer"&gt;
-      Anything that follows the OpenMapTiles schema and carries a routable profile. OpenFreeMap and Protomaps work out of the box.
+      Anything that follows the OpenMapTiles schema and carries a routable profile. MapLibre demo and Protomaps work out of the box.
     &lt;/div&gt;
   &lt;/details&gt;
   &lt;details class="c-faq__item"&gt;
@@ -12471,7 +12499,7 @@ means obvious.
           <div class="ds-example" data-generated="wrap"><div class="ds-panel" data-snippet>
             <div class="c-cluster" style="--cluster-gap: var(--space-sm);">
               <div class="c-map-area" style="inline-size: 60%; block-size: 12rem;">
-                <div class="c-map-slot" data-region="main"><div data-map role="region" aria-label="Map canvas — a live MapLibre map on OpenFreeMap tiles (map and table selection)"></div></div>
+                <div class="c-map-slot" data-region="main"><div data-map role="region" aria-label="Map canvas — a live MapLibre map on MapLibre demo tiles (map and table selection)"></div></div>
               </div>
               <div class="c-table-wrap" style="inline-size: 38%;">
                 <table class="c-table">
@@ -12498,7 +12526,7 @@ means obvious.
                         <pre class="ds-code__pre"><code id="ds-code-215">&lt;div class="c-cluster" style="--cluster-gap: var(--space-sm);"&gt;
   &lt;div class="c-map-area" style="inline-size: 60%; block-size: 12rem;"&gt;
     &lt;div class="c-map-slot" data-region="main"&gt;
-      &lt;div data-map role="region" aria-label="Map canvas — a live MapLibre map on OpenFreeMap tiles (map and table selection)"&gt;&lt;/div&gt;
+      &lt;div data-map role="region" aria-label="Map canvas — a live MapLibre map on MapLibre demo tiles (map and table selection)"&gt;&lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
   &lt;div class="c-table-wrap" style="inline-size: 38%;"&gt;
@@ -12583,7 +12611,7 @@ means obvious.
             <div class="c-cluster" style="--cluster-gap: var(--space-sm); flex-wrap: nowrap; align-items: stretch;">
               <contour-layer-panel title="Layers" items="[{&quot;name&quot;:&quot;North loop&quot;,&quot;visible&quot;:true},{&quot;name&quot;:&quot;Harbor path&quot;,&quot;visible&quot;:false}]" style="flex: 0 0 12rem;"></contour-layer-panel>
               <div class="c-map-area" style="flex: 1; min-inline-size: 0; block-size: 12rem;">
-                <div class="c-map-slot" style="flex: 1;"><div data-map role="region" aria-label="Map canvas — a live MapLibre map on OpenFreeMap tiles (layer panel and map slot)"></div></div>
+                <div class="c-map-slot" style="flex: 1;"><div data-map role="region" aria-label="Map canvas — a live MapLibre map on MapLibre demo tiles (layer panel and map slot)"></div></div>
               </div>
             </div>
           </div><details class="ds-code" data-generated="code">
@@ -12602,7 +12630,7 @@ means obvious.
   &lt;contour-layer-panel title="Layers" items="[{&amp;quot;name&amp;quot;:&amp;quot;North loop&amp;quot;,&amp;quot;visible&amp;quot;:true},{&amp;quot;name&amp;quot;:&amp;quot;Harbor path&amp;quot;,&amp;quot;visible&amp;quot;:false}]" style="flex: 0 0 12rem;"&gt;&lt;/contour-layer-panel&gt;
   &lt;div class="c-map-area" style="flex: 1; min-inline-size: 0; block-size: 12rem;"&gt;
     &lt;div class="c-map-slot" style="flex: 1;"&gt;
-      &lt;div data-map role="region" aria-label="Map canvas — a live MapLibre map on OpenFreeMap tiles (layer panel and map slot)"&gt;&lt;/div&gt;
+      &lt;div data-map role="region" aria-label="Map canvas — a live MapLibre map on MapLibre demo tiles (layer panel and map slot)"&gt;&lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
@@ -13837,7 +13865,7 @@ means obvious.
               <p class="u-mono u-subtle ds-primitive-label">.c-map-slot — map chrome container</p>
 
           <div class="ds-example" data-generated="wrap"><div class="c-map-slot" data-snippet style="min-block-size: 10rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)">
-            <div data-map role="region" aria-label="Map canvas — a live MapLibre map on OpenFreeMap tiles (map chrome container)"></div>
+            <div data-map role="region" aria-label="Map canvas — a live MapLibre map on MapLibre demo tiles (map chrome container)"></div>
             <div class="c-map-slot__chrome">
               <div class="c-map-slot__controls">
                 <button class="c-map-slot__control" type="button" aria-label="Zoom in">+</button>
@@ -13859,7 +13887,7 @@ means obvious.
                       </summary>
                       <div class="ds-code__body">
                         <pre class="ds-code__pre"><code id="ds-code-251">&lt;div class="c-map-slot" style="min-block-size: 10rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;
-  &lt;div data-map role="region" aria-label="Map canvas — a live MapLibre map on OpenFreeMap tiles (map chrome container)"&gt;&lt;/div&gt;
+  &lt;div data-map role="region" aria-label="Map canvas — a live MapLibre map on MapLibre demo tiles (map chrome container)"&gt;&lt;/div&gt;
   &lt;div class="c-map-slot__chrome"&gt;
     &lt;div class="c-map-slot__controls"&gt;
       &lt;button class="c-map-slot__control" type="button" aria-label="Zoom in"&gt;+&lt;/button&gt;
@@ -20436,7 +20464,7 @@ el.batch(() =&gt; {
  <span class="ds-spec__token">contour-map-slot</span>
             </div>
             <div class="ds-example" data-generated="wrap"><div style="block-size: 20rem; display: grid" data-snippet>
-   <contour-map-slot attribution="Map"><div data-map role="region" aria-label="Map canvas — a live MapLibre map on OpenFreeMap tiles (map slot element)"></div></contour-map-slot>
+   <contour-map-slot attribution="Map"><div data-map role="region" aria-label="Map canvas — a live MapLibre map on MapLibre demo tiles (map slot element)"></div></contour-map-slot>
  </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
@@ -20451,7 +20479,7 @@ el.batch(() =&gt; {
                       <div class="ds-code__body">
                         <pre class="ds-code__pre"><code id="ds-code-427">&lt;div style="block-size: 20rem; display: grid"&gt;
   &lt;contour-map-slot attribution="Map"&gt;
-    &lt;div data-map role="region" aria-label="Map canvas — a live MapLibre map on OpenFreeMap tiles (map slot element)"&gt;&lt;/div&gt;
+    &lt;div data-map role="region" aria-label="Map canvas — a live MapLibre map on MapLibre demo tiles (map slot element)"&gt;&lt;/div&gt;
   &lt;/contour-map-slot&gt;
 &lt;/div&gt;</code></pre>
                       </div>

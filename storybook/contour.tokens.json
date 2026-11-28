@@ -2331,17 +2331,6 @@
         ]
       }
     },
-    "hover": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.96,
-          0.006,
-          230
-        ]
-      }
-    },
     "selection": {
       "$type": "color",
       "$value": {

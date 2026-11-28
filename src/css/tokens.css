@@ -414,7 +414,6 @@
     /* Axis labels are text, not furniture: --type-micro is below the large-text */
     --chart-label: light-dark(oklch(48% 0.018 230), oklch(70% 0.016 230));
     --chart-missing: light-dark(oklch(50% 0.02 230), oklch(65% 0.02 230));
-    --chart-hover: light-dark(oklch(96% 0.006 230), oklch(27% 0.018 230));
     --chart-selection: light-dark(
       oklch(92% 0.04 var(--brand-hue)),
       oklch(30% 0.05 var(--brand-hue))

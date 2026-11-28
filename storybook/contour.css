@@ -490,7 +490,6 @@
     /* Axis labels are text, not furniture: --type-micro is below the large-text */
     --chart-label: light-dark(oklch(48% 0.018 230), oklch(70% 0.016 230));
     --chart-missing: light-dark(oklch(50% 0.02 230), oklch(65% 0.02 230));
-    --chart-hover: light-dark(oklch(96% 0.006 230), oklch(27% 0.018 230));
     --chart-selection: light-dark(
       oklch(92% 0.04 var(--brand-hue)),
       oklch(30% 0.05 var(--brand-hue))
@@ -7802,12 +7801,15 @@
   }
 
   /* Hover is a STATE on the marks themselves, so it works with no script; one
-     rule serves both paint routes (div background, SVG fill). */
+     rule serves both paint routes (div background, SVG fill). Highlight, not
+     replace: a ring + slight brighten keeps the mark visible (the old
+     --chart-hover surface token made the mark vanish into the plot). */
   .c-chart__bar:hover,
   .c-chart__point:hover,
   .c-chart__band:hover {
-    fill: var(--chart-hover);
-    background: var(--chart-hover);
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 1px;
+    filter: brightness(1.08);
   }
 
   /* The tooltip is positioned by its plot via --chart-tip-* anchors, not a
@@ -13324,7 +13326,7 @@
    is deferred to `var(--x)` substitution, which makes the real declaration
    invalid at computed-value time and drops it to its initial value.
 
-   119 two-theme token(s) and 5 composition(s) rewritten, from tokens.css, utilities.css.
+   118 two-theme token(s) and 5 composition(s) rewritten, from tokens.css, utilities.css.
 
    A composition is substituted, not split: `0 1px 2px light-dark(A, B)` is not
    a colour a tool can publish as two themes, but replacing the call with one
@@ -13447,7 +13449,6 @@
       --chart-axis: oklch(78% 0.01 230);
       --chart-label: oklch(48% 0.018 230);
       --chart-missing: oklch(50% 0.02 230);
-      --chart-hover: oklch(96% 0.006 230);
       --chart-selection: oklch(92% 0.04 var(--brand-hue));
       --chart-tooltip-bg: oklch(26% 0.02 230);
       --chart-tooltip-fg: oklch(97% 0.004 230);
@@ -13576,7 +13577,6 @@
         --chart-axis: oklch(40% 0.018 230);
         --chart-label: oklch(70% 0.016 230);
         --chart-missing: oklch(65% 0.02 230);
-        --chart-hover: oklch(27% 0.018 230);
         --chart-selection: oklch(30% 0.05 var(--brand-hue));
         --chart-tooltip-bg: oklch(88% 0.014 230);
         --chart-tooltip-fg: oklch(20% 0.018 230);
@@ -13709,7 +13709,6 @@
       --chart-axis: oklch(40% 0.018 230);
       --chart-label: oklch(70% 0.016 230);
       --chart-missing: oklch(65% 0.02 230);
-      --chart-hover: oklch(27% 0.018 230);
       --chart-selection: oklch(30% 0.05 var(--brand-hue));
       --chart-tooltip-bg: oklch(88% 0.014 230);
       --chart-tooltip-fg: oklch(20% 0.018 230);
@@ -13836,7 +13835,6 @@
       --chart-axis: oklch(78% 0.01 230);
       --chart-label: oklch(48% 0.018 230);
       --chart-missing: oklch(50% 0.02 230);
-      --chart-hover: oklch(96% 0.006 230);
       --chart-selection: oklch(92% 0.04 var(--brand-hue));
       --chart-tooltip-bg: oklch(26% 0.02 230);
       --chart-tooltip-fg: oklch(97% 0.004 230);

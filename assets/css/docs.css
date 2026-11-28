@@ -768,6 +768,9 @@
     grid-template-columns: minmax(0, 1fr);
     align-self: stretch;
     min-inline-size: 0;
+    /* Reserve 2px at the top so a button's hover translateY(-1px) and focus
+       outline are not clipped by the example's top edge. */
+    padding-block-start: 2px;
   }
 
   .ds-example > .ds-code {

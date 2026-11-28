@@ -10,14 +10,6 @@
              </div>
            </div>
 
-           <div class="c-segmented" data-cvd-toggle role="group" aria-label="Colour-vision preview">
-             <button type="button" data-cvd-value>Normal</button>
-             <button type="button" data-cvd-value="deuteranopia">Deuteranopia</button>
-             <button type="button" data-cvd-value="protanopia">Protanopia</button>
-             <button type="button" data-cvd-value="tritanopia">Tritanopia</button>
-             <button type="button" data-cvd-value="achromatopsia">Achromatopsia</button>
-           </div>
-
            <div class="ds-spec">
             <div class="ds-spec__head">
               <span class="ds-spec__name">Readout</span>
@@ -527,6 +519,34 @@
                     </details></div>
           </div>
 
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Virtual table (paginated + sortable)</span>
+              <span class="ds-spec__token">contour-table · virtual · page · sort</span>
+            </div>
+            <div class="ds-example" data-generated="wrap"><contour-table
+              columns='[{"key":"route","label":"Route"},{"key":"trips","label":"Trips"}]'
+              rows='[{"route":"North","trips":42},{"route":"South","trips":17},{"route":"East","trips":88},{"route":"West","trips":23},{"route":"Central","trips":61},{"route":"Harbor","trips":35},{"route":"Hill","trips":49},{"route":"Park","trips":72}]'
+              page-size="4" virtual data-snippet></contour-table><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-901" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-901">&lt;contour-table
+  columns='[{"key":"route","label":"Route"},{"key":"trips","label":"Trips"}]'
+  rows='[{"route":"North","trips":42},{"route":"South","trips":17},{"route":"East","trips":88},{"route":"West","trips":23},{"route":"Central","trips":61},{"route":"Harbor","trips":35},{"route":"Hill","trips":49},{"route":"Park","trips":72}]'
+  page-size="4" virtual&gt;&lt;/contour-table&gt;</code></pre>
+                      </div>
+                    </details></div>
+          </div>
+
 <div class="ds-spec">
             <div class="ds-spec__head">
               <span class="ds-spec__name">Data grid (CSS)</span>
@@ -604,13 +624,13 @@
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-129" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-901" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-129">&lt;div class="c-tree-grid"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-902">&lt;div class="c-tree-grid"&gt;
   &lt;div class="c-table-wrap c-tree-grid__wrap"&gt;
     &lt;table class="c-table c-tree-grid__table" role="treegrid" aria-label="Tree grid"&gt;
       &lt;tbody&gt;
@@ -1494,6 +1514,14 @@
               <span class="c-eyebrow">Chart anatomy · 13c</span>
               <h3 class="c-section-head__title">Chart anatomy</h3>
             </div>
+          </div>
+
+          <div class="c-segmented" data-cvd-toggle role="group" aria-label="Colour-vision preview">
+            <button type="button" data-cvd-value>Normal</button>
+            <button type="button" data-cvd-value="deuteranopia">Deuteranopia</button>
+            <button type="button" data-cvd-value="protanopia">Protanopia</button>
+            <button type="button" data-cvd-value="tritanopia">Tritanopia</button>
+            <button type="button" data-cvd-value="achromatopsia">Achromatopsia</button>
           </div>
 
           <div class="ds-spec">

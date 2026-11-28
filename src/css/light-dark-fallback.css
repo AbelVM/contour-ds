@@ -16,7 +16,7 @@
    is deferred to `var(--x)` substitution, which makes the real declaration
    invalid at computed-value time and drops it to its initial value.
 
-   119 two-theme token(s) and 5 composition(s) rewritten, from tokens.css, utilities.css.
+   118 two-theme token(s) and 5 composition(s) rewritten, from tokens.css, utilities.css.
 
    A composition is substituted, not split: `0 1px 2px light-dark(A, B)` is not
    a colour a tool can publish as two themes, but replacing the call with one
@@ -139,7 +139,6 @@
       --chart-axis: oklch(78% 0.01 230);
       --chart-label: oklch(48% 0.018 230);
       --chart-missing: oklch(50% 0.02 230);
-      --chart-hover: oklch(96% 0.006 230);
       --chart-selection: oklch(92% 0.04 var(--brand-hue));
       --chart-tooltip-bg: oklch(26% 0.02 230);
       --chart-tooltip-fg: oklch(97% 0.004 230);
@@ -268,7 +267,6 @@
         --chart-axis: oklch(40% 0.018 230);
         --chart-label: oklch(70% 0.016 230);
         --chart-missing: oklch(65% 0.02 230);
-        --chart-hover: oklch(27% 0.018 230);
         --chart-selection: oklch(30% 0.05 var(--brand-hue));
         --chart-tooltip-bg: oklch(88% 0.014 230);
         --chart-tooltip-fg: oklch(20% 0.018 230);
@@ -401,7 +399,6 @@
       --chart-axis: oklch(40% 0.018 230);
       --chart-label: oklch(70% 0.016 230);
       --chart-missing: oklch(65% 0.02 230);
-      --chart-hover: oklch(27% 0.018 230);
       --chart-selection: oklch(30% 0.05 var(--brand-hue));
       --chart-tooltip-bg: oklch(88% 0.014 230);
       --chart-tooltip-fg: oklch(20% 0.018 230);
@@ -528,7 +525,6 @@
       --chart-axis: oklch(78% 0.01 230);
       --chart-label: oklch(48% 0.018 230);
       --chart-missing: oklch(50% 0.02 230);
-      --chart-hover: oklch(96% 0.006 230);
       --chart-selection: oklch(92% 0.04 var(--brand-hue));
       --chart-tooltip-bg: oklch(26% 0.02 230);
       --chart-tooltip-fg: oklch(97% 0.004 230);

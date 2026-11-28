@@ -11,7 +11,7 @@
     "tokens": 2747,
     "vars": 16,
     "inputs": 27,
-    "tokensIndexed": 198
+    "tokensIndexed": 197
   },
   "blocks": [
     {
@@ -2075,7 +2075,6 @@
         "--chart-div-neg",
         "--chart-div-pos",
         "--chart-grid",
-        "--chart-hover",
         "--chart-label",
         "--chart-missing",
         "--chart-seq-1",
@@ -2091,6 +2090,7 @@
         "--chart-tooltip-bg",
         "--chart-tooltip-fg",
         "--color-danger-text",
+        "--color-focus-ring",
         "--color-surface-1",
         "--color-text-subtle",
         "--density",
@@ -13698,9 +13698,6 @@
     "--chart-grid": [
       "c-chart"
     ],
-    "--chart-hover": [
-      "c-chart"
-    ],
     "--chart-label": [
       "c-axis",
       "c-chart"
@@ -14103,6 +14100,7 @@
       "c-bivariate",
       "c-bivariate-legend",
       "c-brush",
+      "c-chart",
       "c-check",
       "c-command",
       "c-drag-handle",
