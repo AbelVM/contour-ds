@@ -9,8 +9,8 @@ import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from '.
  * the authored `items` payload. Form associated; emits `contour:change`.
  */
 class ContourRadioList extends ContourBase {
-    static get observed() { return ["items", "name", "value", "required", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "dir", "no-cache"]; }
-    static get properties() { return { items: { attribute: "items" }, name: { attribute: "name" }, value: { attribute: "value" }, required: { attribute: "required", type: Boolean }, src: { attribute: "src" } }; }
+    static get observed() { return ["items", "options", "name", "value", "required", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "dir", "no-cache"]; }
+    static get properties() { return { items: { attribute: "items" }, options: { attribute: "options" }, name: { attribute: "name" }, value: { attribute: "value" }, required: { attribute: "required", type: Boolean }, src: { attribute: "src" } }; }
     static get formAssociated() { return true; }
     render() {
       this.classList.add("c-radio-list");
@@ -21,7 +21,7 @@ class ContourRadioList extends ContourBase {
       wireStates(this);
       loadRemote(this, "items");
       if (renderStates(this, "radio-list")) return;
-       const items = remoteData(this, "items");
+       const items = remoteData(this, "items") || this.getAttribute("options") || this.getAttribute("items");
        // R31-74: keep the current selection across a re-render. The radios are
        // rebuilt from `items` every render, so without this a host attribute
        // change (or a form reset) drops the checked item. The authored `value`

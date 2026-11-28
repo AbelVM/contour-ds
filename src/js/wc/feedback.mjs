@@ -13,9 +13,28 @@ function engageInitialModal(host) {
   const focusable = host.querySelector("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
   if (focusable) { try { focusable.focus(); } catch (e) {} }
 }
+/** R31-34: a later `open` attribute write is the same contract as the property. */
+function syncDeclarativeOpen(host, name, newValue, wired) {
+  if (name !== "open" || !wired || host._declarativeOpen) return;
+  host._declarativeOpen = true;
+  try {
+    if (newValue !== null && !host.hasAttribute("aria-modal")) {
+      host.removeAttribute("open");
+      host.show();
+    } else if (newValue === null && host.hasAttribute("aria-modal")) {
+      host.close();
+    }
+  } finally {
+    host._declarativeOpen = false;
+  }
+}
 class ContourDialog extends ContourBase {
-    static get observed() { return ["title", "size", "heading"]; }
+    static get observed() { return ["title", "size", "heading", "open"]; }
     static get properties() { return { title: { attribute: "title" }, size: { attribute: "size" } }; }
+    attributeChangedCallback(name, oldValue, newValue) {
+      syncDeclarativeOpen(this, name, newValue, this._wiredDialog);
+      super.attributeChangedCallback(name, oldValue, newValue);
+    }
 // Native-dialog parity (R20 T-32): showModal() aliases show(); open routes through show()/close(); returnValue persists.
     showModal() { this.show(); }
     get open() { return this.hasAttribute("open"); }
@@ -571,8 +590,12 @@ class ContourAccordion extends ContourBase {
   }
 define("contour-accordion", ContourAccordion);
 class ContourDrawer extends ContourBase {
-    static get observed() { return ["title", "body", "size"]; }
+    static get observed() { return ["title", "body", "size", "open"]; }
     static get properties() { return { title: { attribute: "title" }, body: { attribute: "body" }, size: { attribute: "size" } }; }
+    attributeChangedCallback(name, oldValue, newValue) {
+      syncDeclarativeOpen(this, name, newValue, this._wiredDrawer);
+      super.attributeChangedCallback(name, oldValue, newValue);
+    }
     // Native-dialog parity (R20 T-32), same contract as contour-dialog.
     showModal() { this.show(); }
     get open() { return this.hasAttribute("open"); }
@@ -684,8 +707,12 @@ class ContourDrawer extends ContourBase {
   }
   define("contour-drawer", ContourDrawer);
 class ContourSheet extends ContourBase {
-    static get observed() { return ["title", "body", "size"]; }
+    static get observed() { return ["title", "body", "size", "open"]; }
     static get properties() { return { title: { attribute: "title" }, body: { attribute: "body" }, size: { attribute: "size" } }; }
+    attributeChangedCallback(name, oldValue, newValue) {
+      syncDeclarativeOpen(this, name, newValue, this._wiredSheet);
+      super.attributeChangedCallback(name, oldValue, newValue);
+    }
     // Native-dialog parity (R20 T-32), same contract as contour-dialog.
     showModal() { this.show(); }
     get open() { return this.hasAttribute("open"); }

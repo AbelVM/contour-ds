@@ -519,11 +519,26 @@ class ContourDatePicker extends ContourBase {
       const end = this.querySelector(".c-date-picker__end");
       // A range picker submits both ends; a single picker submits its value.
       if (this.hasAttribute("range") && end) {
-        this._internals.setFormValue((start ? start.value : "") + "," + end.value);
+        const s = start ? start.value : "";
+        const e = end.value || "";
+        this._internals.setFormValue(s || e ? s + "," + e : null);
       } else {
         this._internals.setFormValue(start && start.value ? start.value : null);
       }
       this._syncValidity(this.hasAttribute("required") && !(start && start.value));
+    }
+    formResetCallback() {
+      const apply = () => {
+        const start = this.querySelector(".c-date-picker__input");
+        const end = this.querySelector(".c-date-picker__end");
+        if (start) start.value = this.getAttribute("range-start") || this.getAttribute("value") || "";
+        if (end) end.value = this.getAttribute("range-end") || "";
+        this._syncFormValue();
+      };
+      apply();
+      // The platform reset clears the inner inputs after this callback; re-apply
+      // on the next microtask so the authored range survives.
+      if (typeof queueMicrotask === "function") queueMicrotask(apply);
     }
     // R24-81: first day of week respected from locale (Sunday vs Monday).
     _datePickerFirstDayOfWeek(locale) {
