@@ -591,14 +591,6 @@
     cursor: not-allowed;
   }
 
-  /* R31-67: the range sparkline canvas needs a box to draw into; without a
-     size the 2D context silently paints nothing. */
-  .c-range__sparkline {
-    display: block;
-    inline-size: 100%;
-    block-size: 1.5rem;
-  }
-
   .c-row {
     display: flex;
     align-items: center;

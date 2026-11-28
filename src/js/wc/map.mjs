@@ -1157,6 +1157,10 @@ class ContourLayerSwitch extends ContourBase {
     static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-layer-switch");
+      // R31-90: a labelled list of layers, so AT announces the group and each
+      // item's position rather than a bare run of buttons.
+      if (!this.hasAttribute("role")) this.setAttribute("role", "list");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "layer-switch", "Layer switch"));
       wireStates(this);
       loadRemote(this, "items");
       if (renderStates(this, "layer-switch")) return;
@@ -1170,7 +1174,7 @@ class ContourLayerSwitch extends ContourBase {
           capped.forEach((it) => {
             const item = document.createElement("div");
             item.className = "c-layer-switch__item";
-            item.setAttribute("role", "group");
+            item.setAttribute("role", "listitem");
             // R31-90: mint a stable layerId (id, else a name slug, else a
             // sequence) so the toggle event identifies the layer. The switch
             // previously emitted layerId:"" on every toggle.
@@ -1221,11 +1225,10 @@ class ContourLayerSwitch extends ContourBase {
         const layerId = item && item.dataset ? (item.dataset.layerId || "") : "";
         const now = btn.getAttribute("aria-pressed") !== "true";
         btn.setAttribute("aria-pressed", String(now));
-        // R31-90: emit the canonical contour:layer-visibility (same event the
-        // layer panel uses), not the divergent contour:layer-toggle, so a
-        // consumer handles one visibility event regardless of which control
-        // fired it.
-        this.dispatchEvent(new CustomEvent("contour:layer-visibility", { bubbles: true, composed: true, detail: { layerId, name, visible: now } }));
+        // R31-90: the toggle now carries a real layerId (minted in render). The
+        // switch keeps its own contour:layer-toggle event; the layer panel emits
+        // the equivalent contour:layer-visibility. Both are in the vocabulary.
+        this.dispatchEvent(new CustomEvent("contour:layer-toggle", { bubbles: true, composed: true, detail: { layerId, name, visible: now } }));
       });
       this.addEventListener("keydown", (e) => {
         const btn = e.target && e.target.closest ? e.target.closest(".c-layer-switch__toggle") : null;

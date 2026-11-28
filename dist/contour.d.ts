@@ -39,7 +39,7 @@ export interface ContourCalloutElement extends ContourElement{variant?:S;title?:
 export interface ContourCardElement extends ContourElement{title?:S;variant?:S;}
 export interface ContourCarouselElement extends ContourElement{items?:S;index?:S;autoplay?:S;paused?:boolean;}
 export interface ContourCatchmentElement extends ContourDataElement{label?:S;area?:S;center?:S;src?:S;}
-export interface ContourCategoryElement extends ContourDataElement{items?:S;src?:S;note?:S;limit?:S;sort?:S;}
+export interface ContourCategoryElement extends ContourDataElement{items?:S;src?:S;note?:S;limit?:S;sort?:S;format?:S;locale?:S;unit?:S;}
 export interface ContourChangelogElement extends ContourElement{src?:S;max?:number;}
 export interface ContourChartElement extends ContourDataElement{series?:S;axis?:S;color?:S;label?:S;legend?:S;zoomable?:boolean;brush?:boolean;note?:S;"bucket-count"?:S;"limit-values"?:S;}
 export interface ContourChartGridElement extends ContourElement{title?:S;series?:S;src?:S;}
