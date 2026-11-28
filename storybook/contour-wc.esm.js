@@ -23347,12 +23347,14 @@ class ContourNotificationCenter extends ContourBase {
             archive.className = "c-notification-center__archive";
             archive.setAttribute("aria-label", labelText(this, "archive", "Archive notification"));
             archive.textContent = "⤓";
+            archive.tabIndex = -1;
             row.appendChild(archive);
             const dismiss = document.createElement("button");
             dismiss.type = "button";
             dismiss.className = "c-notification-center__dismiss";
             dismiss.setAttribute("aria-label", labelText(this, "dismiss", "Dismiss notification"));
             dismiss.textContent = "×";
+            dismiss.tabIndex = -1;
             row.appendChild(dismiss);
             lb.appendChild(row);
           });
@@ -23459,7 +23461,9 @@ class ContourNotificationCenter extends ContourBase {
         const items = Array.from(panel.querySelectorAll(".c-notification-center__item"));
         if (!items.length) return;
         // Enter/Space activate the focused row (a div synthesizes no click);
-        // Delete dismisses it. navKey roves the tab stop with the focus.
+        // Delete dismisses it. navKey roves the tab stop with the focus. The
+        // row's buttons are pointer shortcuts (tabindex -1) so the row is the
+        // single tab stop and the listitem is not a nested tab stop.
         if ((e.key === "Enter" || e.key === " ") && items.includes(e.target)) {
           e.preventDefault();
           activate(e.target);
