@@ -940,8 +940,8 @@ svg.setAttribute("role", "group");
  * Attributes: `divider`, `value`, `before`, `after`.
  */
 class ContourComparison extends ContourBase {
-    static get observed() { return ["divider", "value", "before", "after"]; }
-    static get properties() { return { divider: { attribute: "divider" }, value: { attribute: "value" }, before: { attribute: "before" }, after: { attribute: "after" } }; }
+    static get observed() { return ["divider", "value", "before", "after", "before-src", "after-src"]; }
+    static get properties() { return { divider: { attribute: "divider" }, value: { attribute: "value" }, before: { attribute: "before" }, after: { attribute: "after" }, beforeSrc: { attribute: "before-src" }, afterSrc: { attribute: "after-src" } }; }
     render() {
       this.classList.add("c-comparison");
       this.setAttribute("role", "group");
@@ -962,21 +962,27 @@ class ContourComparison extends ContourBase {
       if (!this.querySelector(".c-comparison__pane--before")) {
         const p = document.createElement("div");
         p.className = "c-comparison__pane c-comparison__pane--before";
-        p.textContent = beforeLabel;
         this.appendChild(p);
-      } else {
-        const p = this.querySelector(".c-comparison__pane--before");
-        if (p) p.textContent = beforeLabel;
       }
       if (!this.querySelector(".c-comparison__pane:not(.c-comparison__pane--before)")) {
         const p = document.createElement("div");
         p.className = "c-comparison__pane";
-        p.textContent = afterLabel;
         this.appendChild(p);
-      } else {
-        const p = this.querySelector(".c-comparison__pane:not(.c-comparison__pane--before)");
-        if (p) p.textContent = afterLabel;
       }
+      // R31-09: labels are overlays, never the pane's text content. An authored
+      // image or map surface must survive every render.
+      const media = (pane, src, side) => {
+        if (!pane) return;
+        let img = pane.querySelector(".c-comparison__media--" + side);
+        if (src) {
+          if (!img) { img = document.createElement("img"); img.className = "c-comparison__media c-comparison__media--" + side; img.alt = ""; pane.prepend(img); }
+          if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+        } else if (img) {
+          img.remove();
+        }
+      };
+      media(this.querySelector(".c-comparison__pane--before"), this.getAttribute("before-src"), "before");
+      media(this.querySelector(".c-comparison__pane:not(.c-comparison__pane--before)"), this.getAttribute("after-src"), "after");
       // Labels (CARTO-inspired): overlay the before/after text on each pane.
       const beforePane = this.querySelector(".c-comparison__pane--before");
       if (beforePane) {

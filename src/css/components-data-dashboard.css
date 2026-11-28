@@ -402,6 +402,13 @@
     pointer-events: none;
     z-index: var(--z-raised, 10);
   }
+  /* R31-08: an SVG given the overlay class is a replaced element; without an
+     explicit size it derives 3.3x its container height from the viewBox. */
+  svg.c-measure {
+    inline-size: 100%;
+    block-size: 100%;
+    display: block;
+  }
 
   .c-measure__empty,
   .c-measure__loading,

@@ -451,7 +451,7 @@
   /* -- Print: flatten chrome, preserve content ---------- */
   @media (pointer: coarse) {
   /* Touch targets: enlarge interactive controls on coarse pointers. */
-  button, [role="button"], input, select, textarea, a {
+  button, [role="button"], input:not([type="checkbox"]):not([type="radio"]), select, textarea, a {
     min-block-size: 2.75rem;
     min-inline-size: 2.75rem;
   }

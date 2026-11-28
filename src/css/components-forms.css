@@ -351,6 +351,15 @@
        border-color var(--dur-base) var(--ease-standard);
    }
 
+  /* R31-105: the painted box can stay smaller than 24px when the hit area
+     around it does not; this pseudo extends the target without moving layout. */
+  .c-switch__input::before,
+  .c-check__input::before {
+    content: "";
+    position: absolute;
+    inset: -0.25rem;
+  }
+
   .c-switch__input::after {
     content: "";
     position: absolute;
@@ -503,4 +512,9 @@
   /* Density toggle (R18-34): a two-state control. */
   .c-density-toggle { display: inline-flex; }
   .c-density-toggle__btn { flex: 0 0 auto; }
+
+  /* R31-104: the painted box keeps its size; the label supplies the 44px hit area. */
+  @media (pointer: coarse) {
+    [class~="c-check"], [class~="c-radio"], [class~="c-switch"] { min-block-size: 2.75rem; }
+  }
 }
