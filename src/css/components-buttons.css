@@ -263,9 +263,11 @@
     font-size: var(--type-micro);
     font-weight: var(--weight-medium);
     letter-spacing: 0.04em;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    /* A badge shrink-wraps its label, so it needs no clipping: `overflow: hidden`
+       plus `text-overflow` on an inline-flex did nothing for the text and cut a
+       long label mid-word. Wrapping keeps the content and the reading order. */
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .c-badge--primary {

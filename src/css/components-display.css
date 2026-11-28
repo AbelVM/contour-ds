@@ -44,7 +44,7 @@
     scroll-padding-inline: calc(0.5rem * var(--density, 1));
     font-family: var(--font-mono);
     font-size: calc(0.8125rem * var(--density, 1));
-    line-height: 1.75;
+    line-height: var(--leading-relaxed);
     color: var(--color-text);
     tab-size: 2;
   }
@@ -480,9 +480,10 @@
     align-items: center;
     gap: calc(0.55rem * var(--density, 1));
     color: var(--color-text-muted);
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
+    /* No `white-space: nowrap` + `text-overflow: ellipsis` here: those were
+       inert on a flex row, so a long label was clipped with no mark that it
+       had been cut. A label wraps inside its own box instead. */
+    overflow-wrap: anywhere;
     max-inline-size: calc(12rem * var(--density, 1));
     min-block-size: var(--target-option);
     min-inline-size: var(--target-option);

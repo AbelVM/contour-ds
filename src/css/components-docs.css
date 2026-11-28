@@ -693,6 +693,9 @@
     a {
       text-decoration: underline;
       text-decoration-color: color-mix(in oklab, var(--color-link) 40%, transparent);
+      /* A 1 px hairline disappears at 200 % zoom on a hi-dpi screen; the
+         thickness follows the type instead, with 1 px as the floor. */
+      text-decoration-thickness: max(1px, 0.08em);
       text-underline-offset: 0.2em;
       overflow-wrap: break-word;
 

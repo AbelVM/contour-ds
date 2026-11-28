@@ -884,6 +884,15 @@
   .c-map-panel--left { inset-inline-start: var(--space-sm); }
   .c-map-panel--right { inset-inline-end: var(--space-sm); }
 
+  /* A panel shrink-wraps its content, which at 390 left a legend ramp 59 px
+     wide. A data-bearing panel gets a readable floor; a plain text or control
+     panel keeps its natural width, so this is scoped with :has() rather than
+     applied to every panel. min() against `100% - inset` keeps the floor
+     inside the map at any width. */
+  .c-map-panel:has(> .c-legend, > .c-chart, > .c-table, > .c-instrument, > .c-kpi) {
+    min-inline-size: min(calc(14rem * var(--density, 1)), calc(100% - var(--space-lg)));
+  }
+
   /* MAP FOOTER — bottom panel for charts/tables (Airship-inspired) */
   .c-map-footer {
     display: flex;
@@ -1348,5 +1357,32 @@
   .c-split-view--vertical .c-split-view__pane--right {
     border-inline-start: none;
     border-block-start: 1px solid var(--color-border);
+  }
+
+  /* Narrow split: stack the panes instead of handing each about 180 px at a
+     390 px viewport. A media query, not a container query, because a container
+     cannot restyle itself — `@container` reaches descendants only, and the
+     split's own `flex-direction` is what has to change. `width`, not
+     `inline-size`: media queries have no logical-axis features, and a
+     `@media (max-inline-size: …)` block parses, minifies and never matches.
+     The divider follows the axis it now separates; a flat row would read
+     "drag me sideways" on a vertical gap. */
+  @media (max-width: 40rem) {
+    .c-split-view:not(.c-split-view--vertical) {
+      flex-direction: column;
+    }
+    .c-split-view:not(.c-split-view--vertical) > .c-split-view__divider {
+      inline-size: auto;
+      block-size: calc(1.5rem * var(--density, 1));
+      min-block-size: calc(1.5rem * var(--density, 1));
+      cursor: ns-resize;
+    }
+    .c-split-view:not(.c-split-view--vertical) > .c-split-view__pane--left {
+      border-inline-end: none;
+      border-block-end: 1px solid var(--color-border);
+    }
+    .c-split-view:not(.c-split-view--vertical) > .c-split-view__pane--right {
+      border-inline-start: none;
+    }
   }
 }

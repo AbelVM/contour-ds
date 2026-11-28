@@ -4639,9 +4639,24 @@ class ContourSplitView extends ContourBase {
     enhance() {
       if (this._wiredSplitView) return;
       this._wiredSplitView = true;
+// R31-114: the stylesheet stacks a horizontal split below 40rem. A media query
+// cannot restyle its own container, so the class still says what the author
+// asked for while the rendered axis says what the reader got — the drag maths
+// and the separator's announced orientation follow the second.
+      const isColumn = () => getComputedStyle(this).flexDirection === "column";
+      const syncAxis = () => {
+        const d = this.querySelector(".c-split-view__divider");
+        if (d) d.setAttribute("aria-orientation", isColumn() ? "horizontal" : "vertical");
+      };
+      syncAxis();
+      if (typeof ResizeObserver === "function") {
+        const ro = new ResizeObserver(syncAxis);
+        ro.observe(this);
+        onDispose(this, () => ro.disconnect());
+      }
       const setSplit = (clientX, clientY) => {
         const rect = this.getBoundingClientRect();
-        const vertical = this.classList.contains("c-split-view--vertical");
+        const vertical = isColumn();
         const span = vertical ? rect.height : rect.width;
         const pos = vertical ? clientY - rect.top : clientX - rect.left;
         const frac = span > 0 ? Math.min(0.9, Math.max(0.1, pos / span)) : 0.5;
