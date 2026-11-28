@@ -197,11 +197,21 @@ class ContourChart extends ContourBase {
       const cfg = this._axisConfig();
       const y = cfg && cfg.y;
       const domain = (y && y.domain) || this._valueDomain();
-      if (!domain) { ax.textContent = this._axisLabel(); return; }
+      const oldX = this.querySelector(".c-chart__axis-x");
+      if (!domain) {
+        this.classList.remove("c-chart--value-axis");
+        ax.className = "c-chart__axis";
+        ax.textContent = this._axisLabel();
+        if (oldX) oldX.remove();
+        return;
+      }
+      this.classList.add("c-chart--value-axis");
+      ax.className = "c-chart__axis c-chart__axis--y";
       const ticks = (y && y.ticks) || niceTicks(domain[0], domain[1], 5);
       const format = (y && y.format) || ((v) => String(v));
       ax.textContent = "";
-// Per-axis titles: y.label titles value axis; category label (top-level or x.label) rides same row as trailing span with data-axis-title.
+      // Per-axis titles: y.label titles value axis; category label (top-level
+      // or x.label) rides its own row under the plot.
       const title = (text, which) => {
         const span = document.createElement("span");
         span.className = "c-chart__tick";
@@ -209,15 +219,22 @@ class ContourChart extends ContourBase {
         span.textContent = text;
         return span;
       };
-      if (y && typeof y === "object" && (y.label || y.title || y.name)) ax.appendChild(title(y.label || y.title || y.name, "y"));
+      // Ascending ticks + column-reverse: 0 sits on the baseline, max at the top.
       ticks.forEach((t) => {
         const span = document.createElement("span");
         span.className = "c-chart__tick";
         span.textContent = typeof format === "function" ? format(t) : String(t);
         ax.appendChild(span);
       });
+      if (y && typeof y === "object" && (y.label || y.title || y.name)) ax.appendChild(title(y.label || y.title || y.name, "y"));
       const catLabel = this._axisLabel();
-      if (catLabel) ax.appendChild(title(catLabel, "x"));
+      let xax = oldX;
+      if (catLabel) {
+        if (!xax) { xax = document.createElement("div"); xax.className = "c-chart__axis-x"; this.appendChild(xax); }
+        xax.textContent = catLabel;
+      } else if (xax) {
+        xax.remove();
+      }
       this.style.setProperty("--chart-ticks", String(ticks.length));
     }
     _renderLegend() {

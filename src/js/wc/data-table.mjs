@@ -233,6 +233,8 @@ class ContourTable extends ContourBase {
                   const sortable = (typeof c === "object" && c !== null && c.sort);
                   const isSelect = (typeof c === "object" && c !== null && c.select);
                   const isFilter = (typeof c === "object" && c !== null && c.filter);
+                  const numeric = (typeof c === "object" && c !== null && (c.type === "number" || c.type === "numeric"));
+                  if (numeric) th.classList.add("c-table__number");
 if (isFilter) {
                       th.className = th.className.trim();
                       const inp = document.createElement("input");
@@ -345,7 +347,9 @@ if (isFilter) {
               tr.setAttribute("tabindex", "-1");
               cols.forEach((c, ci) => {
                 const isSelect = (typeof c === "object" && c !== null && c.select);
+                const numeric = (typeof c === "object" && c !== null && (c.type === "number" || c.type === "numeric"));
                 const td = document.createElement("td");
+                if (numeric) td.classList.add("c-table__number");
 if (isSelect) {
                     const cb = document.createElement("input");
                     cb.type = "checkbox";

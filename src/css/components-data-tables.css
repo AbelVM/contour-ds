@@ -152,6 +152,13 @@
     color: var(--color-primary-text);
   }
 
+  /* R31-169: numeric columns read on the decimal edge, with slashed zero so
+     0/O and 1/l do not collide in a dense readout. */
+  .c-table .c-table__number {
+    text-align: end;
+    font-variant-numeric: tabular-nums slashed-zero;
+  }
+
   .c-table__pinned {
     position: sticky;
     inset-inline-start: 0;

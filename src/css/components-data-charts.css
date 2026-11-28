@@ -199,6 +199,45 @@
     color: var(--chart-label);
   }
 
+  /* R31-46: a value axis is a column beside the plot, not a second row of
+     ticks. The category title gets its own row beneath the plot. */
+  .c-chart--value-axis {
+    grid-template-columns: minmax(2.75rem, auto) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto;
+  }
+  .c-chart--value-axis .c-chart__plot {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .c-chart--value-axis .c-chart__axis--y {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-inline-end: calc(var(--space-2xs) * var(--density, 1));
+    text-align: end;
+  }
+  .c-chart--value-axis .c-chart__axis--y .c-chart__tick {
+    line-height: 1;
+  }
+  .c-chart--value-axis .c-chart__axis--y [data-axis-title="y"] {
+    color: var(--color-text-subtle);
+  }
+  .c-chart--value-axis .c-chart__axis-x {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: var(--type-micro);
+    color: var(--chart-label);
+  }
+  .c-chart--value-axis .c-chart__legend {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
   .c-chart__axis--centered {
     justify-content: initial;
     display: grid;
