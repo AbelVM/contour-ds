@@ -463,9 +463,8 @@
     overflow: auto;
     max-block-size: calc(16rem * var(--density, 1));
     contain: layout;
-    position: absolute;
-    inset-inline: 0;
-    inset-block-start: 100%;
+    /* Positioned by JS (fixed, from the input rect) so the list escapes any
+       ancestor overflow:hidden that would clip an absolute list. */
     z-index: 10;
   }
   .c-combobox__option {

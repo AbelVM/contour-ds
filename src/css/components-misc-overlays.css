@@ -181,7 +181,9 @@
     color: var(--color-text-muted);
   }
   .c-date-picker__input {
-    /* inherits c-input */
+    /* inherits c-input; flex so the toggle sits on the same row, not a new one */
+    flex: 1 1 auto;
+    min-inline-size: 0;
   }
   /* The component ships its own calendar grid, so the native date indicator
      is hidden — otherwise two pickers show for one field. */
@@ -203,6 +205,8 @@
     background: var(--color-surface-1);
     box-shadow: var(--shadow-md);
     max-inline-size: calc(20rem * var(--density, 1));
+    /* The calendar drops to its own row below the input+toggle. */
+    flex-basis: 100%;
   }
   .c-date-picker__calendar[hidden] { display: none; }
   .c-date-picker__calendar-header {

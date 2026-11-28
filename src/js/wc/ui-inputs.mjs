@@ -377,7 +377,22 @@ class ContourDatePicker extends ContourBase {
       const endEl = this.querySelector(".c-date-picker__end");
       if (endEl) applyMsg(endEl);
       // Calendar affordance: toggle + month grid alongside native input.
-      const toggle = this.ensure(".c-date-picker__calendar-toggle", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-date-picker__calendar-toggle"; el.type = "button"; el.textContent = "📅"; el.setAttribute("aria-label", "Open calendar"); el.setAttribute("aria-expanded", "false"); return el; });
+      const toggle = this.ensure(".c-date-picker__calendar-toggle", () => {
+        const el = document.createElement("button");
+        el.className = "c-btn c-btn--sm c-date-picker__calendar-toggle";
+        el.type = "button";
+        el.setAttribute("aria-label", "Open calendar");
+        el.setAttribute("aria-expanded", "false");
+        // SVG glyph, not an emoji: the platform draws emoji in its own font,
+        // off the DS type ramp.
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("aria-hidden", "true");
+        const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+        use.setAttribute("href", "#i-chevron-down");
+        svg.appendChild(use);
+        el.appendChild(svg);
+        return el;
+      });
       let cal = this.querySelector(".c-date-picker__calendar");
       if (!cal) { cal = document.createElement("div"); cal.className = "c-date-picker__calendar"; cal.setAttribute("hidden", ""); cal.setAttribute("role", "dialog"); cal.setAttribute("aria-label", "Calendar"); this.appendChild(cal); }
       // `required` observed; post-upgrade change re-renders. Re-sync validity so empty required picker reports invalid.

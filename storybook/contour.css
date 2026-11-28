@@ -3004,9 +3004,8 @@
     overflow: auto;
     max-block-size: calc(16rem * var(--density, 1));
     contain: layout;
-    position: absolute;
-    inset-inline: 0;
-    inset-block-start: 100%;
+    /* Positioned by JS (fixed, from the input rect) so the list escapes any
+       ancestor overflow:hidden that would clip an absolute list. */
     z-index: 10;
   }
   .c-combobox__option {
@@ -4707,6 +4706,13 @@
     inset-inline-start: 0;
     z-index: var(--z-tooltip);
     margin-block-start: var(--space-2xs);
+    /* A menu needs a surface: without it the items float as bare text. */
+    padding: calc(0.25rem * var(--density, 1));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-1);
+    box-shadow: var(--shadow-md);
+    min-inline-size: calc(10rem * var(--density, 1));
   }
   /* The menu is hidden until the trigger opens it; display:flex/grid on the
      menu would otherwise override the hidden attribute. */
@@ -4998,7 +5004,9 @@
     color: var(--color-text-muted);
   }
   .c-date-picker__input {
-    /* inherits c-input */
+    /* inherits c-input; flex so the toggle sits on the same row, not a new one */
+    flex: 1 1 auto;
+    min-inline-size: 0;
   }
   /* The component ships its own calendar grid, so the native date indicator
      is hidden — otherwise two pickers show for one field. */
@@ -5020,6 +5028,8 @@
     background: var(--color-surface-1);
     box-shadow: var(--shadow-md);
     max-inline-size: calc(20rem * var(--density, 1));
+    /* The calendar drops to its own row below the input+toggle. */
+    flex-basis: 100%;
   }
   .c-date-picker__calendar[hidden] { display: none; }
   .c-date-picker__calendar-header {
@@ -5619,7 +5629,20 @@
      on the rest, so a non-active slide is removed from view rather than
      stacking beside the active one. */
   .c-carousel__slide:not(.is-active) { display: none; }
-  .c-carousel__prev, .c-carousel__next { position: absolute; inset-block-start: 50%; transform: translateY(-50%); }
+  .c-carousel__prev, .c-carousel__next {
+    position: absolute;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    /* Larger than c-btn--sm: the chevron has to read at a glance. */
+    inline-size: calc(2.25rem * var(--density, 1));
+    block-size: calc(2.25rem * var(--density, 1));
+    font-size: var(--type-lg);
+    line-height: 1;
+  }
+  /* The base .c-btn:hover sets translateY(-1px), which would override the
+     translateY(-50%) centring and make the button jump on hover. */
+  .c-carousel__prev:hover, .c-carousel__next:hover { transform: translateY(-50%); }
+  .c-carousel__prev:active, .c-carousel__next:active { transform: translateY(-50%); }
   .c-carousel__prev { inset-inline-start: var(--space-xs); }
   .c-carousel__next { inset-inline-end: var(--space-xs); }
   /* -- Data grid --------------------------------------------------------- */
@@ -7274,7 +7297,10 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     background: var(--color-surface-1);
-    overflow: hidden;
+    /* visible, not hidden: a button's hover translateY(-1px) and focus outline
+       at the panel edge were clipped by overflow:hidden. The panel's own
+       background carries the border-radius; children are transparent. */
+    overflow: visible;
   }
 
   .c-panel__head {

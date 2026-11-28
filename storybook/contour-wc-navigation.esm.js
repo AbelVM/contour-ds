@@ -2056,8 +2056,18 @@ export function wireCombobox(host) {
   const open = () => {
     const l = liveList();
     if (!l) return;
-    l.removeAttribute("hidden");
     const field = liveInput();
+    // Fixed positioning from the input rect: the list escapes any ancestor
+    // overflow:hidden that would clip an absolutely-positioned list.
+    if (field) {
+      const r = field.getBoundingClientRect();
+      l.style.position = "fixed";
+      l.style.insetBlockStart = `${Math.round(r.bottom + 4)}px`;
+      l.style.insetInlineStart = `${Math.round(r.left)}px`;
+      l.style.insetInlineEnd = "auto";
+      l.style.inlineSize = `${Math.round(r.width)}px`;
+    }
+    l.removeAttribute("hidden");
     if (field) field.setAttribute("aria-expanded", "true");
   };
   const close = () => {

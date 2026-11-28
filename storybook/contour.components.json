@@ -7,8 +7,8 @@
     "blocks": 250,
     "elements": 932,
     "variants": 134,
-    "states": 389,
-    "tokens": 2742,
+    "states": 391,
+    "tokens": 2747,
     "vars": 16,
     "inputs": 27,
     "tokensIndexed": 198
@@ -1729,7 +1729,7 @@
         "components-misc-widgets.css",
         "utilities.css"
       ],
-      "rules": 13,
+      "rules": 17,
       "elements": [
         "c-carousel__dot",
         "c-carousel__dots",
@@ -1742,6 +1742,8 @@
       "variants": [],
       "states": [
         ".is-active",
+        ":active",
+        ":hover",
         ":not(.is-active)"
       ],
       "attributes": [
@@ -1762,6 +1764,7 @@
         "--density",
         "--space-sm",
         "--space-xs",
+        "--type-lg",
         "--type-micro"
       ],
       "vars": [],
@@ -3686,7 +3689,7 @@
         "components-misc-overlays.css",
         "utilities.css"
       ],
-      "rules": 22,
+      "rules": 23,
       "elements": [
         "c-date-picker__calendar",
         "c-date-picker__calendar-day",
@@ -4770,7 +4773,11 @@
       "parts": [],
       "tokens": [
         "--border-width-thick",
+        "--color-border",
         "--color-surface-1",
+        "--density",
+        "--radius-md",
+        "--shadow-md",
         "--space-2xs",
         "--z-tooltip"
       ],
@@ -13837,6 +13844,7 @@
       "c-docs-shell",
       "c-draggable",
       "c-drawer",
+      "c-dropdown",
       "c-empty",
       "c-error-boundary",
       "c-faq",
@@ -15010,6 +15018,7 @@
       "c-drag-handle",
       "c-drawer",
       "c-drop-zone",
+      "c-dropdown",
       "c-empty",
       "c-error-boundary",
       "c-expandable",
@@ -15550,6 +15559,7 @@
       "c-diff",
       "c-do-dont",
       "c-drop-zone",
+      "c-dropdown",
       "c-empty",
       "c-error-boundary",
       "c-faq",
@@ -15745,6 +15755,7 @@
       "c-command-palette",
       "c-context-menu",
       "c-date-picker",
+      "c-dropdown",
       "c-elevation",
       "c-hover-card",
       "c-map-popup",
@@ -16270,6 +16281,7 @@
       "c-landing-hero"
     ],
     "--type-lg": [
+      "c-carousel",
       "c-donut",
       "c-fab",
       "c-form",

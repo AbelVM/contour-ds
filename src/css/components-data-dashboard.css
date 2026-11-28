@@ -281,7 +281,10 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     background: var(--color-surface-1);
-    overflow: hidden;
+    /* visible, not hidden: a button's hover translateY(-1px) and focus outline
+       at the panel edge were clipped by overflow:hidden. The panel's own
+       background carries the border-radius; children are transparent. */
+    overflow: visible;
   }
 
   .c-panel__head {
