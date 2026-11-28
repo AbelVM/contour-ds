@@ -162,6 +162,14 @@
   .c-carousel__track { display: flex; overflow: hidden; gap: calc(var(--space-sm) * var(--density, 1)); min-block-size: 4rem; }
   .c-carousel__status { font-size: var(--type-micro); color: var(--color-text-muted); }
   .c-carousel__slide { flex: 0 0 100%; }
+  /* R31-75: a media slide's image/video fills the slide width without
+     overflowing, so a portrait image cannot stretch the track. */
+  .c-carousel__slide--media img,
+  .c-carousel__slide--media video {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
   /* Only the active slide is shown; the component sets is-active + aria-hidden
      on the rest, so a non-active slide is removed from view rather than
      stacking beside the active one. */
