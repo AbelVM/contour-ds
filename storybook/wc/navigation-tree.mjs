@@ -895,7 +895,11 @@ class ContourSpatialFilter extends ContourBase {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "c-spatial-filter__mode c-btn c-btn--ghost c-btn--sm";
-        btn.textContent = name;
+        // R31-155: each mode carries a shape glyph (icon+text); the name stays.
+        const MODE_GLYPH = { rect: "i-square", circle: "i-circle", polygon: "i-triangle", lasso: "i-lasso", clear: "i-x" };
+        const glyph = MODE_GLYPH[val];
+        if (glyph) btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + glyph + '" /></svg>';
+        btn.appendChild(document.createTextNode((glyph ? " " : "") + name));
         btn.dataset.mode = val;
         if (current && current === val) btn.setAttribute("aria-pressed", "true");
         bar.appendChild(btn);

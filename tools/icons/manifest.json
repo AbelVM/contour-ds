@@ -198,5 +198,21 @@
   {
     "id": "i-menu",
     "lucide": "menu"
+  },
+  {
+    "id": "i-square",
+    "lucide": "square"
+  },
+  {
+    "id": "i-circle",
+    "lucide": "circle"
+  },
+  {
+    "id": "i-triangle",
+    "lucide": "triangle"
+  },
+  {
+    "id": "i-lasso",
+    "lucide": "lasso"
   }
 ]

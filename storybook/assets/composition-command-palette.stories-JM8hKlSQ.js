@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./feedback-DLeAaD5A.js";import{t as n}from"./misc-BGa9hVdB.js";import{t as r}from"./navigation-B8bSee5O.js";var i,a,o,s,c,l,u;function d(){return(d=e((()=>{n(),r(),t(),{expect:i}=__STORYBOOK_MODULE_TEST__,a={title:`Contour/Compositions/CommandPalette`,tags:[`autodocs`],parameters:{a11y:{test:`error`},contour:{maturity:`composition`},docs:{description:{component:`A command palette driven from the keyboard.
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./feedback-DLeAaD5A.js";import{t as n}from"./misc-BGa9hVdB.js";import{t as r}from"./navigation-BnEUrWP5.js";var i,a,o,s,c,l,u;function d(){return(d=e((()=>{n(),r(),t(),{expect:i}=__STORYBOOK_MODULE_TEST__,a={title:`Contour/Compositions/CommandPalette`,tags:[`autodocs`],parameters:{a11y:{test:`error`},contour:{maturity:`composition`},docs:{description:{component:`A command palette driven from the keyboard.
 
 The palette is the one component whose whole value is the keyboard: a reader
 who never touches the mouse must be able to open it, filter it, move through

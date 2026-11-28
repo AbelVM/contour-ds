@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./feedback-DLeAaD5A.js";import{t as n}from"./data-Cb9Dg1GV.js";import{t as r}from"./navigation-B8bSee5O.js";var i,a,o,s,c,l;function u(){return(u=e((()=>{t(),n(),r(),{expect:i}=__STORYBOOK_MODULE_TEST__,a={title:`Contour/Compositions/AlertWorkflow`,tags:[`autodocs`],parameters:{a11y:{test:`error`},contour:{maturity:`composition`},docs:{description:{component:`Incident triage: the path an operator walks when something goes wrong.
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./feedback-DLeAaD5A.js";import{t as n}from"./data-Cb9Dg1GV.js";import{t as r}from"./navigation-BnEUrWP5.js";var i,a,o,s,c,l;function u(){return(u=e((()=>{t(),n(),r(),{expect:i}=__STORYBOOK_MODULE_TEST__,a={title:`Contour/Compositions/AlertWorkflow`,tags:[`autodocs`],parameters:{a11y:{test:`error`},contour:{maturity:`composition`},docs:{description:{component:`Incident triage: the path an operator walks when something goes wrong.
 
 Four components that are each documented alone — an alert, a toast host, a
 notification centre and an activity timeline — wired into one sequence:
