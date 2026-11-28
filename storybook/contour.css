@@ -3170,6 +3170,15 @@
     font-family: inherit;
   }
 
+  /* A scrollable code region has to be reachable by keyboard, and its ring is
+     drawn outside its own box — where `.c-code`'s `overflow: hidden` cuts it on
+     all four sides (measured: ring 2 px outside on every edge, clip box flush
+     with the border). Draw it inside instead; the 1.25 rem padding keeps it off
+     the glyphs, and `.c-legend__item` and `.c-tabs__tab` already do the same. */
+  .c-code pre:focus-visible {
+    outline-offset: -3px;
+  }
+
   /* Numbered variant (CDS-075). The gutter is a real element per line, not a CSS */
   .c-code--numbered pre {
     padding-inline-start: 0;

@@ -7,7 +7,7 @@
     "blocks": 250,
     "elements": 942,
     "variants": 141,
-    "states": 405,
+    "states": 406,
     "tokens": 2784,
     "vars": 16,
     "inputs": 27,
@@ -2402,7 +2402,7 @@
       "sheets": [
         "components-display.css"
       ],
-      "rules": 12,
+      "rules": 13,
       "elements": [
         "c-code__copy",
         "c-code__head",
@@ -2413,7 +2413,9 @@
       "variants": [
         "c-code--numbered"
       ],
-      "states": [],
+      "states": [
+        ":focus-visible"
+      ],
       "attributes": [
         "title",
         "copyable",
