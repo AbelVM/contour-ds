@@ -165,9 +165,9 @@
     {
       "id": "R24-b",
       "doc": "index.html",
-      "sentence": "themes, 250 components, 309 design tokens",
+      "sentence": "design tokens, zero runtime dependencies",
       "owner": "node tools/stamp.mjs",
-      "threshold": "the counts are inv.components.count and inv.tokens.unique; stamp rewrites this substring on every run"
+      "threshold": "the counts inside this sentence are inv.components.count and inv.tokens.unique, and stamp rewrites them on every run — so the registered fragment omits the digits on purpose: quoting them made the register fail the moment the census moved, which is the drift stamp exists to remove"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Contour
 
-> A token-driven design system for spatial interfaces — routing engines, pedestrian simulators, map tooling and geospatial dashboards. Dark and light themes, 250 components, 309 design tokens (298 read, 11 unread), zero runtime dependencies, no build step.
+> A token-driven design system for spatial interfaces — routing engines, pedestrian simulators, map tooling and geospatial dashboards. Dark and light themes, 250 components, 311 design tokens (300 read, 11 unread), zero runtime dependencies, no build step.
 
 Contour makes no network requests and ships no telemetry: routing, isolines and map geometry are computed entirely client-side, and no data leaves the device. The only optional external load is the self-hosted font set, which is bundled.
 
@@ -136,7 +136,7 @@ An agent cannot see the rendered page, so check the markup before shipping it:
 
 ## Tokens
 
-- 309 custom properties in the token layer, in four layers: primitives, semantic, component, utility.
+- 311 custom properties in the token layer, in four layers: primitives, semantic, component, utility.
 - Primitives never change between themes; only the semantic layer does, so a theme swap is a one-line change.
 - Two values retheme and reshape everything: `--brand-hue` and `--radius-scale`.
 - `.c-theme-scope` re-derives the whole brand layer for a subtree, because a custom property containing `var()` is resolved eagerly.

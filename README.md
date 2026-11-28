@@ -6,7 +6,7 @@
 A token-driven design system for **spatial interfaces** — routing engines, pedestrian
 simulators, map tooling and geospatial dashboards.
 
-<!-- ds:components-line -->250 components, 309 design tokens<!-- /ds:components-line -->, dark and light themes, zero runtime dependencies, no build step.
+<!-- ds:components-line -->250 components, 311 design tokens<!-- /ds:components-line -->, dark and light themes, zero runtime dependencies, no build step.
 
 The [style guide](index.html) is the specification and the test suite.
 
@@ -15,7 +15,7 @@ The [style guide](index.html) is the specification and the test suite.
 - **Zero runtime dependencies** — pure CSS + optional JS enhancement
 - **Dark/light themes** via `light-dark()` and `color-scheme`
 - **250 components** across 14 stylesheets (landing, docs, dashboard, data)
-- **309 design tokens** — colours, typography, space, shape, motion, density
+- **311 design tokens** — colours, typography, space, shape, motion, density
 - **Web components** — 243 custom elements (`<contour-*>`, `<contour-shadow-*>`) with attribute reactivity
 - **DTCG 2025.10** token export (Format + Resolver documents) and a **shadcn registry**
 - **WCAG 2.2 AA** — contrast, focus, reflow, reduced motion, forced colours
