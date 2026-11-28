@@ -52,7 +52,7 @@ export interface ContourColorPickerElement extends ContourFormElementBase{value?
 export interface ContourComboboxElement extends ContourFormElementBase{options?:S;placeholder?:S;label?:S;value?:S;multiple?:boolean;virtual?:boolean;src?:S;disabled?:boolean;required?:boolean;name?:S;}
 export interface ContourCommandPaletteElement extends ContourElement{open?:boolean;items?:S;}
 export interface ContourCompareElement extends ContourElement{no?:S;text?:S;yes?:S;src?:S;}
-export interface ContourComparisonElement extends ContourElement{divider?:S;value?:S;before?:S;after?:S;}
+export interface ContourComparisonElement extends ContourElement{divider?:S;value?:S;before?:S;after?:S;beforeSrc?:S;afterSrc?:S;}
 export interface ContourCompassFullElement extends ContourElement{label?:S;needle?:S;src?:S;}
 export interface ContourContextMenuElement extends ContourElement{items?:S;trigger?:S;}
 export interface ContourContourPlotElement extends ContourElement{values?:S;levels?:S;label?:S;}
