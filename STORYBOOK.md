@@ -84,10 +84,10 @@ API stabilizes. `agent-rules.json` and `llms*.txt` remain authoritative.
 
 ## Measured evidence (SB-29)
 
-- Story files: 83; stories: 529; stories with play functions: 529.
-- A11y status (files): error 79, todo 3, off 0, unset 0.
-- Maturity counts (from `tmp/audit/storybook-coverage.json`): complete-widget 436, composition 64, primitive 18, scaffold 9.
-- Defined custom elements: 243; inventory blocks: 249.
+- Story files: 84; stories: 531; stories with play functions: 531.
+- A11y status (files): error 80, todo 4, off 0, unset 0.
+- Maturity counts (from `tmp/audit/storybook-coverage.json`): complete-widget 436, composition 64, primitive 20, unspecified 2, scaffold 9.
+- Defined custom elements: 289; inventory blocks: 250.
 - Composition titles covered: `Contour/Compositions/ChartLegend`, `Contour/Compositions/ChartTable`, `Contour/Compositions/ComboboxField`, `Contour/Compositions/RealWorldDemos`, `Contour/Compositions/DialogForm`, `Contour/Compositions/DocsBehaviors`, `Contour/Compositions/LayerPanelMap`, `Contour/Compositions/SplitPaneOverlays`, `Contour/Compositions/TableFilters`, `Contour/Compositions/WorkspaceShell`.
 - Additional interaction/composition coverage added in existing families: toast-host async action (`Contour/Feedback/Toast`), sidebar + responsive shell (`Contour/Layout/Primitives`), dialog+form validation flow, and table+pagination state interaction.
 - New composition stories in this pass: `stories/composition-workspace-shell.stories.js` (header + sidebar nav + central stage + resize handle + docked collapsible inspector) and `stories/composition-docs-behaviors.stories.js` (docs-nav selection event, TOC current-heading marker, code copy control presence, docs-nav route matching via `current`, and `contour-code` `numbered` gutter) with `play` assertions.

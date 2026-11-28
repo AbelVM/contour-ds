@@ -15828,7 +15828,13 @@ means obvious.
         <code class="c-kbd">contour:*</code>
         events in the table above with
         <code class="c-kbd">composed: true</code>
-        , so a parent — including one inside a shadow root — handles them without coupling to internals. Form controls use
+        , so a parent — including one inside a shadow root — handles them without coupling to internals. A render is synchronous, but its <em>effects</em> are not observable from outside, so every render settles into two promises worth knowing: the element's
+        <code class="c-kbd">updateComplete</code>
+        resolves one microtask after the last render, and the same moment emits
+        <code class="c-kbd">contour:rendered</code>
+        with
+        <code class="c-kbd">{ renderCount }</code>
+        . Await one of those instead of polling with a timer. Form controls use
         <code class="c-kbd">ElementInternals</code>
         and emit
         <code class="c-kbd">contour:input</code>
@@ -16508,6 +16514,7 @@ el.batch(() =&gt; {
          <tr><td><code>contour:resize</code></td><td><code>column</code>, <code>delta</code>, <code>height</code>, <code>value</code>, <code>width</code></td><td>true</td></tr>
          <tr><td><code>contour:ready</code></td><td><code>version</code>, <code>count</code></td><td>true</td></tr>
          <tr><td><code>contour:read</code></td><td><code>label</code></td><td>true</td></tr>
+         <tr><td><code>contour:rendered</code></td><td><code>renderCount</code></td><td>true</td></tr>
          <tr><td><code>contour:remove</code></td><td><code>key</code>, <code>label</code>, <code>name</code>, <code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:reorder</code></td><td><code>from</code>, <code>to</code></td><td>true</td></tr>
          <tr><td><code>contour:retry</code></td><td><code>src</code></td><td>true</td></tr>
