@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-11-28T21:43:29.252Z",
-  "sourceRevision": "1f8c0f98756676c6aae128b60ca7be1f76e5490b",
+  "builtAt": "2026-11-28T21:45:51.316Z",
+  "sourceRevision": "a413128aa89fd14327b3e0ef3c6509b5496a875b",
   "sources": {
     "src/css/base.css": {
       "bytes": 12850,
@@ -318,9 +318,9 @@
       "sha256": "f9e3bc29b6086996"
     },
     "src/js/wc/interaction.mjs": {
-      "bytes": 39894,
-      "mtimeMs": 1795895993789.7678,
-      "sha256": "ee2f37401fd400d2"
+      "bytes": 40091,
+      "mtimeMs": 1795902296573.823,
+      "sha256": "2a617d3753023931"
     },
     "src/js/wc/layout.mjs": {
       "bytes": 11767,
@@ -343,9 +343,9 @@
       "sha256": "6dcf5c2ad77506f9"
     },
     "src/js/wc/navigation-shell.mjs": {
-      "bytes": 24531,
-      "mtimeMs": 1795874170428.7725,
-      "sha256": "9a72cffb86805d7e"
+      "bytes": 24540,
+      "mtimeMs": 1795902277982.4395,
+      "sha256": "7a81c0859b13bf9a"
     },
     "src/js/wc/navigation-tree.mjs": {
       "bytes": 52330,
@@ -383,9 +383,9 @@
       "sha256": "293ace1e2d46ed6c"
     },
     "src/js/wc/ui-data.mjs": {
-      "bytes": 79590,
-      "mtimeMs": 1795901361451.6907,
-      "sha256": "ab0987d357ba1a1d"
+      "bytes": 79674,
+      "mtimeMs": 1795902284151.5671,
+      "sha256": "c63698e318ce1858"
     },
     "src/js/wc/ui-feedback.mjs": {
       "bytes": 20632,

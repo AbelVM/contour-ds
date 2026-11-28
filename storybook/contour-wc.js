@@ -14939,7 +14939,9 @@ class ContourDropZone extends ContourBase {
       const label = this.getAttribute("label");
       if (label) {
         const t = this.ensure(".c-drop-zone__label", () => { const el = document.createElement("p"); el.className = "c-drop-zone__label"; return el; });
-        t.textContent = label;
+        // R31-150: an upload glyph makes the drop zone scannable.
+        t.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-upload" /></svg>';
+        t.appendChild(document.createTextNode(" " + label));
       }
     }
     enhance() {
@@ -18367,7 +18369,7 @@ class ContourHeader extends ContourBase {
         actions.className = "c-header__actions";
         inner.appendChild(actions);
       }
-      // Mobile toggle: below 60rem the sheet hides .c-header__nav; toggle is the way. Created only when nav exists, controls it by id, starts closed to match CSS. `i-grid` stands in for hamburger (no i-menu in sprite).
+      // Mobile toggle: below 60rem the sheet hides .c-header__nav; toggle is the way. Created only when nav exists, controls it by id, starts closed to match CSS. R31-150: i-menu (hamburger) now that the glyph is in the sprite.
       const navEl = inner.querySelector(".c-header__nav");
       if (navEl) {
         // A page may carry two headers; fixed id makes both toggles point at first nav in document order. Each generated nav gets its own id.
@@ -18380,7 +18382,7 @@ class ContourHeader extends ContourBase {
           toggle.setAttribute("aria-label", labelText(this, "toggle-navigation", "Toggle navigation"));
           toggle.setAttribute("aria-expanded", "false");
           toggle.setAttribute("aria-controls", navEl.id);
-          toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-grid" /></svg>';
+          toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu" /></svg>';
           actions.appendChild(toggle);
         }
       }
@@ -24302,7 +24304,7 @@ class ContourNotificationCenter extends ContourBase {
     render() {
       this.classList.add("c-notification-center");
       this.setAttribute("role", "group");
-      const btn = this.ensure(".c-notification-center__trigger", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-notification-center__trigger"; el.type = "button"; el.innerHTML = '<span class="c-notification-center__bullet" aria-hidden="true"></span>'; el.setAttribute("aria-haspopup", "dialog"); el.setAttribute("aria-expanded", "false"); el.setAttribute("aria-label", labelText(this, "notifications", "Notifications")); return el; });
+      const btn = this.ensure(".c-notification-center__trigger", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-btn--icon c-notification-center__trigger"; el.type = "button"; el.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-bell" /></svg><span class="c-notification-center__bullet" aria-hidden="true"></span>'; el.setAttribute("aria-haspopup", "dialog"); el.setAttribute("aria-expanded", "false"); el.setAttribute("aria-label", labelText(this, "notifications", "Notifications")); return el; });
       const color = this.getAttribute("color");
       const bullet = btn.querySelector(".c-notification-center__bullet");
       if (bullet && color) { bullet.style.background = safeColor(color); bullet.dataset.color = color; }

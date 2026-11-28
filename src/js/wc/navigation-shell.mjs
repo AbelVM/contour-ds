@@ -64,7 +64,7 @@ class ContourHeader extends ContourBase {
         actions.className = "c-header__actions";
         inner.appendChild(actions);
       }
-      // Mobile toggle: below 60rem the sheet hides .c-header__nav; toggle is the way. Created only when nav exists, controls it by id, starts closed to match CSS. `i-grid` stands in for hamburger (no i-menu in sprite).
+      // Mobile toggle: below 60rem the sheet hides .c-header__nav; toggle is the way. Created only when nav exists, controls it by id, starts closed to match CSS. R31-150: i-menu (hamburger) now that the glyph is in the sprite.
       const navEl = inner.querySelector(".c-header__nav");
       if (navEl) {
         // A page may carry two headers; fixed id makes both toggles point at first nav in document order. Each generated nav gets its own id.
@@ -77,7 +77,7 @@ class ContourHeader extends ContourBase {
           toggle.setAttribute("aria-label", labelText(this, "toggle-navigation", "Toggle navigation"));
           toggle.setAttribute("aria-expanded", "false");
           toggle.setAttribute("aria-controls", navEl.id);
-          toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-grid" /></svg>';
+          toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu" /></svg>';
           actions.appendChild(toggle);
         }
       }

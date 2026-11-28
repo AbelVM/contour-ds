@@ -378,7 +378,9 @@ class ContourDropZone extends ContourBase {
       const label = this.getAttribute("label");
       if (label) {
         const t = this.ensure(".c-drop-zone__label", () => { const el = document.createElement("p"); el.className = "c-drop-zone__label"; return el; });
-        t.textContent = label;
+        // R31-150: an upload glyph makes the drop zone scannable.
+        t.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-upload" /></svg>';
+        t.appendChild(document.createTextNode(" " + label));
       }
     }
     enhance() {

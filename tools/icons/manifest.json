@@ -186,5 +186,17 @@
   {
     "id": "i-chevrons-right",
     "lucide": "chevrons-right"
+  },
+  {
+    "id": "i-upload",
+    "lucide": "upload"
+  },
+  {
+    "id": "i-bell",
+    "lucide": "bell"
+  },
+  {
+    "id": "i-menu",
+    "lucide": "menu"
   }
 ]
