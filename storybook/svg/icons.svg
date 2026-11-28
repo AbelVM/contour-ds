@@ -1,4 +1,6 @@
-<!-- src/svg/icons.svg — ships defs a host must inline. -->
+<!-- src/svg/icons.svg — ships defs a host must inline.
+     Vendored icon subset: Lucide (ISC) with Feather-derived glyphs (MIT).
+     See tools/icons/ for the manifest and the generator (R31-135/136). -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
   <defs>
     <symbol id="i-mark" viewbox="0 0 32 32">

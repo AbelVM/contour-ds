@@ -6321,9 +6321,12 @@ define("contour-command", ContourCommand);
 
 /**
  * Spatial filter (CARTO-inspired): draw-on-map affordance. Engine-agnostic:
- * Contour renders the mode toolbar and emits `contour:draw-start`/`contour:draw-end`
- * (with a geometry payload) and `contour:clear`; the consumer runs the spatial
- * query against its map engine.
+ * Contour renders the mode toolbar and emits `contour:draw-start` (with the
+ * `mode`) and `contour:spatial-filter` to signal intent; it does NOT own the
+ * drawn geometry. The engine that owns the canvas emits its own draw-end with
+ * the geometry payload (R31-94: engine ownership is explicit, so a consumer
+ * never waits for a `contour:draw-end` the seam does not send). The consumer
+ * runs the spatial query against its map engine.
  * Attributes: `modes`, `mode`, `active`, `bounds`, `operator`, `loading`,
  * `error`, `retry`, `skeleton`, `src`, `cache-key`.
  */
