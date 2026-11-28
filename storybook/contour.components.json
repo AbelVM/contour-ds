@@ -7,11 +7,11 @@
     "blocks": 254,
     "elements": 953,
     "variants": 141,
-    "states": 413,
-    "tokens": 2815,
+    "states": 425,
+    "tokens": 2827,
     "vars": 16,
     "inputs": 28,
-    "tokensIndexed": 200
+    "tokensIndexed": 208
   },
   "blocks": [
     {
@@ -2014,7 +2014,7 @@
         "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 78,
+      "rules": 82,
       "elements": [
         "c-chart__axis",
         "c-chart__axis--centered",
@@ -2063,6 +2063,9 @@
         "[data-cvd=\"protanopia\"]",
         "[data-cvd=\"tritanopia\"]",
         "[data-series=\"1\"]",
+        "[data-series=\"10\"]",
+        "[data-series=\"11\"]",
+        "[data-series=\"12\"]",
         "[data-series=\"2\"]",
         "[data-series=\"3\"]",
         "[data-series=\"4\"]",
@@ -2070,6 +2073,7 @@
         "[data-series=\"6\"]",
         "[data-series=\"7\"]",
         "[data-series=\"8\"]",
+        "[data-series=\"9\"]",
         "[data-style=\"line\"]"
       ],
       "attributes": [
@@ -2116,6 +2120,9 @@
         "--chart-1",
         "--chart-axis",
         "--chart-dash-1",
+        "--chart-dash-10",
+        "--chart-dash-11",
+        "--chart-dash-12",
         "--chart-dash-2",
         "--chart-dash-3",
         "--chart-dash-4",
@@ -2123,6 +2130,7 @@
         "--chart-dash-6",
         "--chart-dash-7",
         "--chart-dash-8",
+        "--chart-dash-9",
         "--chart-div-mid",
         "--chart-div-neg",
         "--chart-div-pos",
@@ -7216,7 +7224,7 @@
         "components-misc-overlays.css",
         "utilities.css"
       ],
-      "rules": 72,
+      "rules": 76,
       "elements": [
         "c-legend__audit",
         "c-legend__break-input",
@@ -7259,13 +7267,17 @@
         ":hover",
         "[aria-pressed=\"false\"]",
         "[data-series=\"1\"]",
+        "[data-series=\"10\"]",
+        "[data-series=\"11\"]",
+        "[data-series=\"12\"]",
         "[data-series=\"2\"]",
         "[data-series=\"3\"]",
         "[data-series=\"4\"]",
         "[data-series=\"5\"]",
         "[data-series=\"6\"]",
         "[data-series=\"7\"]",
-        "[data-series=\"8\"]"
+        "[data-series=\"8\"]",
+        "[data-series=\"9\"]"
       ],
       "attributes": [
         "title",
@@ -7315,6 +7327,9 @@
       "tokens": [
         "--border-width-thick",
         "--chart-1",
+        "--chart-10",
+        "--chart-11",
+        "--chart-12",
         "--chart-2",
         "--chart-3",
         "--chart-4",
@@ -7322,6 +7337,7 @@
         "--chart-6",
         "--chart-7",
         "--chart-8",
+        "--chart-9",
         "--chart-seq-1",
         "--chart-seq-2",
         "--chart-seq-3",
@@ -12883,7 +12899,7 @@
         "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 17,
+      "rules": 21,
       "elements": [
         "c-time-series__bar",
         "c-time-series__line",
@@ -12895,13 +12911,17 @@
       "variants": [],
       "states": [
         "[data-series=\"1\"]",
+        "[data-series=\"10\"]",
+        "[data-series=\"11\"]",
+        "[data-series=\"12\"]",
         "[data-series=\"2\"]",
         "[data-series=\"3\"]",
         "[data-series=\"4\"]",
         "[data-series=\"5\"]",
         "[data-series=\"6\"]",
         "[data-series=\"7\"]",
-        "[data-series=\"8\"]"
+        "[data-series=\"8\"]",
+        "[data-series=\"9\"]"
       ],
       "attributes": [
         "values",
@@ -12929,6 +12949,9 @@
       "parts": [],
       "tokens": [
         "--chart-dash-1",
+        "--chart-dash-10",
+        "--chart-dash-11",
+        "--chart-dash-12",
         "--chart-dash-2",
         "--chart-dash-3",
         "--chart-dash-4",
@@ -12936,6 +12959,7 @@
         "--chart-dash-6",
         "--chart-dash-7",
         "--chart-dash-8",
+        "--chart-dash-9",
         "--chart-tip-block-start",
         "--chart-tip-inline-start",
         "--chart-tooltip-bg",
@@ -13878,6 +13902,15 @@
       "c-donut",
       "c-legend"
     ],
+    "--chart-10": [
+      "c-legend"
+    ],
+    "--chart-11": [
+      "c-legend"
+    ],
+    "--chart-12": [
+      "c-legend"
+    ],
     "--chart-2": [
       "c-contour-plot",
       "c-flow-map",
@@ -13905,11 +13938,26 @@
     "--chart-8": [
       "c-legend"
     ],
+    "--chart-9": [
+      "c-legend"
+    ],
     "--chart-axis": [
       "c-axis",
       "c-chart"
     ],
     "--chart-dash-1": [
+      "c-chart",
+      "c-time-series"
+    ],
+    "--chart-dash-10": [
+      "c-chart",
+      "c-time-series"
+    ],
+    "--chart-dash-11": [
+      "c-chart",
+      "c-time-series"
+    ],
+    "--chart-dash-12": [
       "c-chart",
       "c-time-series"
     ],
@@ -13938,6 +13986,10 @@
       "c-time-series"
     ],
     "--chart-dash-8": [
+      "c-chart",
+      "c-time-series"
+    ],
+    "--chart-dash-9": [
       "c-chart",
       "c-time-series"
     ],

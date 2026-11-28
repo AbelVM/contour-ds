@@ -5361,7 +5361,7 @@ class ContourChart extends ContourBase {
       if (own) return own;
       const wide = safeColor(this.getAttribute("color"));
       if (wide) return wide;
-      return "var(--chart-" + ((i % 8) + 1) + ")";
+      return "var(--chart-" + ((i % 12) + 1) + ")";
     }
     // R25-14: legend opt-out. Presence-with-value flags follow the sparkline
     // convention (F-FC11): "off"/"false"/"none"/"0" all mean off.
@@ -5478,7 +5478,7 @@ class ContourChart extends ContourBase {
           // R31-53: carry the series index and style so the swatch draws the
           // same dash the line carries (a solid square beside a dashed line is
           // a mismatch). CSS renders a dashed sample for data-style="line".
-          swatch.dataset.series = String((i % 8) + 1);
+          swatch.dataset.series = String((i % 12) + 1);
           swatch.dataset.style = s.style || "line";
           item.appendChild(swatch);
           item.appendChild(document.createTextNode(s.label));
@@ -5612,7 +5612,7 @@ svg.setAttribute("role", "group");
                      path.setAttribute("class", "c-donut__slice");
                      path.setAttribute("data-series", String(i + 1));
                      path.dataset.index = String(si);
-                     path.style.setProperty("--c", safeColor("var(--chart-" + ((si % 8) + 1) + ")") || "var(--chart-1)");
+                     path.style.setProperty("--c", safeColor("var(--chart-" + ((si % 12) + 1) + ")") || "var(--chart-1)");
                      path.setAttribute("d", sl.path);
                      path.setAttribute("data-title", String(s.values[si]));
                      path.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + String(s.values[si]));

@@ -355,6 +355,15 @@
   .c-time-series__line[data-series="8"] {
     stroke-dasharray: var(--chart-dash-8);
   }
+  /* R31-163: series 9–12 carry their own dash, so the ramp reads to 12. */
+  .c-chart__line[data-series="9"],
+  .c-time-series__line[data-series="9"] { stroke-dasharray: var(--chart-dash-9); }
+  .c-chart__line[data-series="10"],
+  .c-time-series__line[data-series="10"] { stroke-dasharray: var(--chart-dash-10); }
+  .c-chart__line[data-series="11"],
+  .c-time-series__line[data-series="11"] { stroke-dasharray: var(--chart-dash-11); }
+  .c-chart__line[data-series="12"],
+  .c-time-series__line[data-series="12"] { stroke-dasharray: var(--chart-dash-12); }
 
   /* -- Chart geometry contract: the band derives from --chart-ticks so a
      gridline lands on a value tick; the value ticks are the consumer's. */
@@ -475,6 +484,19 @@
       var(--c, var(--chart-8)) 0 1px,
       transparent 1px 4px
     );
+  }
+  /* R31-163: legend swatches for series 9–12 (dash is the primary cue). */
+  .c-legend__swatch--line[data-series="9"] {
+    background-image: repeating-linear-gradient(90deg, var(--c, var(--chart-9)) 0 10px, transparent 10px 13px);
+  }
+  .c-legend__swatch--line[data-series="10"] {
+    background-image: repeating-linear-gradient(90deg, var(--c, var(--chart-10)) 0 4px, transparent 4px 6px);
+  }
+  .c-legend__swatch--line[data-series="11"] {
+    background-image: repeating-linear-gradient(90deg, var(--c, var(--chart-11)) 0 12px, transparent 12px 16px);
+  }
+  .c-legend__swatch--line[data-series="12"] {
+    background-image: repeating-linear-gradient(90deg, var(--c, var(--chart-12)) 0 2px, transparent 2px 4px);
   }
 
   .c-chart__point {

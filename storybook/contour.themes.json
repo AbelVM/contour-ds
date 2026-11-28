@@ -4,7 +4,7 @@
   "description": "Contour's theme axis is `color-scheme` plus `light-dark()` in CSS, which the Format Module cannot carry: a token there has one value. So every token whose declaration is a top-level light-dark() pair publishes its light branch in contour.tokens.json — that document IS the light theme — and this set carries the dark branch. Applying `dark` over the base document gives the dark theme; the base document alone is complete. Generated, never hand-edited: src/css/tokens.css remains the source of truth.",
   "sets": {
     "dark": {
-      "description": "The dark branch of every light-dark() pair in the token layer (103 tokens).",
+      "description": "The dark branch of every light-dark() pair in the token layer (107 tokens).",
       "sources": [
         {
           "tokens": {
@@ -555,6 +555,50 @@
                     0.62,
                     0.05,
                     250
+                  ]
+                }
+              },
+              "9": {
+                "$type": "color",
+                "$value": {
+                  "colorSpace": "oklch",
+                  "components": [
+                    0.76,
+                    0.15,
+                    20
+                  ]
+                }
+              },
+              "10": {
+                "$type": "color",
+                "$value": {
+                  "colorSpace": "oklch",
+                  "components": [
+                    0.78,
+                    0.13,
+                    200
+                  ]
+                }
+              },
+              "11": {
+                "$type": "color",
+                "$value": {
+                  "colorSpace": "oklch",
+                  "components": [
+                    0.72,
+                    0.14,
+                    120
+                  ]
+                }
+              },
+              "12": {
+                "$type": "color",
+                "$value": {
+                  "colorSpace": "oklch",
+                  "components": [
+                    0.74,
+                    0.16,
+                    320
                   ]
                 }
               },

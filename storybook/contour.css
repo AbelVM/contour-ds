@@ -428,6 +428,13 @@
     --chart-6: light-dark(oklch(62% 0.13 90), oklch(80% 0.13 90));
     --chart-7: light-dark(oklch(54% 0.13 148), oklch(74% 0.13 148));
     --chart-8: light-dark(oklch(52% 0.05 250), oklch(62% 0.05 250));
+    /* R31-163: series 9–12 extend the categorical ramp. Hue is the secondary
+       cue; the dash pattern (below) is the primary one, so the set stays
+       readable under colour-vision deficiency. */
+    --chart-9: light-dark(oklch(58% 0.15 20), oklch(76% 0.15 20));
+    --chart-10: light-dark(oklch(60% 0.13 200), oklch(78% 0.13 200));
+    --chart-11: light-dark(oklch(50% 0.14 120), oklch(72% 0.14 120));
+    --chart-12: light-dark(oklch(55% 0.16 320), oklch(74% 0.16 320));
 
     /* Sequential — one hue, rising lightness. */
     --chart-seq-1: light-dark(oklch(92% 0.04 182), oklch(30% 0.06 182));
@@ -478,6 +485,10 @@
     --chart-dash-6: 6 3 1 3;
     --chart-dash-7: 3 3 9 3;
     --chart-dash-8: 1 3;
+    --chart-dash-9: 10 3 2 3;
+    --chart-dash-10: 4 2;
+    --chart-dash-11: 12 4 3 4;
+    --chart-dash-12: 2 2 6 2;
 
     /* Fill patterns for polygon marks. A dash pattern is a stroke property */
     --fill-hatch-1: repeating-linear-gradient(45deg, transparent 0 3px, var(--color-text-subtle) 3px 4px);
@@ -616,6 +627,10 @@
   @property --chart-6 { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.13 90); }
   @property --chart-7 { syntax: "<color>"; inherits: true; initial-value: oklch(54% 0.13 148); }
   @property --chart-8 { syntax: "<color>"; inherits: true; initial-value: oklch(52% 0.05 250); }
+  @property --chart-9 { syntax: "<color>"; inherits: true; initial-value: oklch(58% 0.15 20); }
+  @property --chart-10 { syntax: "<color>"; inherits: true; initial-value: oklch(60% 0.13 200); }
+  @property --chart-11 { syntax: "<color>"; inherits: true; initial-value: oklch(50% 0.14 120); }
+  @property --chart-12 { syntax: "<color>"; inherits: true; initial-value: oklch(55% 0.16 320); }
   @property --chart-seq-1 { syntax: "<color>"; inherits: true; initial-value: oklch(92% 0.04 182); }
   @property --chart-seq-2 { syntax: "<color>"; inherits: true; initial-value: oklch(84% 0.08 182); }
   @property --chart-seq-3 { syntax: "<color>"; inherits: true; initial-value: oklch(75% 0.11 182); }
@@ -8019,6 +8034,15 @@
   .c-time-series__line[data-series="8"] {
     stroke-dasharray: var(--chart-dash-8);
   }
+  /* R31-163: series 9–12 carry their own dash, so the ramp reads to 12. */
+  .c-chart__line[data-series="9"],
+  .c-time-series__line[data-series="9"] { stroke-dasharray: var(--chart-dash-9); }
+  .c-chart__line[data-series="10"],
+  .c-time-series__line[data-series="10"] { stroke-dasharray: var(--chart-dash-10); }
+  .c-chart__line[data-series="11"],
+  .c-time-series__line[data-series="11"] { stroke-dasharray: var(--chart-dash-11); }
+  .c-chart__line[data-series="12"],
+  .c-time-series__line[data-series="12"] { stroke-dasharray: var(--chart-dash-12); }
 
   /* -- Chart geometry contract: the band derives from --chart-ticks so a
      gridline lands on a value tick; the value ticks are the consumer's. */
@@ -8139,6 +8163,19 @@
       var(--c, var(--chart-8)) 0 1px,
       transparent 1px 4px
     );
+  }
+  /* R31-163: legend swatches for series 9–12 (dash is the primary cue). */
+  .c-legend__swatch--line[data-series="9"] {
+    background-image: repeating-linear-gradient(90deg, var(--c, var(--chart-9)) 0 10px, transparent 10px 13px);
+  }
+  .c-legend__swatch--line[data-series="10"] {
+    background-image: repeating-linear-gradient(90deg, var(--c, var(--chart-10)) 0 4px, transparent 4px 6px);
+  }
+  .c-legend__swatch--line[data-series="11"] {
+    background-image: repeating-linear-gradient(90deg, var(--c, var(--chart-11)) 0 12px, transparent 12px 16px);
+  }
+  .c-legend__swatch--line[data-series="12"] {
+    background-image: repeating-linear-gradient(90deg, var(--c, var(--chart-12)) 0 2px, transparent 2px 4px);
   }
 
   .c-chart__point {
