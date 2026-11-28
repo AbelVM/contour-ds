@@ -235,15 +235,20 @@ class ContourLayerPanel extends ContourBase {
       const authoredLayerItems = Array.from(this.querySelectorAll(":scope > .c-layer-panel__item"));
       // Preserve user-toggled visibility across re-renders (B3-09): a src
       // reload must not re-check a layer the user un-checked.
-       const savedVisibility = new Map();
-       this.querySelectorAll(".c-layer-panel__item").forEach((el) => {
-         const nm = el.querySelector(".c-layer-panel__name");
-         const tg = el.querySelector(".c-layer-panel__toggle");
-         if (nm && tg) {
-           const v = tg.hasAttribute("aria-pressed") ? tg.getAttribute("aria-pressed") === "true" : !!tg.checked;
-           savedVisibility.set(nm.textContent, v);
-         }
-       });
+        const savedVisibility = new Map();
+        // R31-87: preserve the opacity the user dragged across a re-render, keyed
+        // by layer name, the same way visibility is preserved.
+        const savedOpacity = new Map();
+        this.querySelectorAll(".c-layer-panel__item").forEach((el) => {
+          const nm = el.querySelector(".c-layer-panel__name");
+          const tg = el.querySelector(".c-layer-panel__toggle");
+          if (nm && tg) {
+            const v = tg.hasAttribute("aria-pressed") ? tg.getAttribute("aria-pressed") === "true" : !!tg.checked;
+            savedVisibility.set(nm.textContent, v);
+          }
+          const op = el.querySelector(".c-layer-panel__opacity");
+          if (nm && op) savedOpacity.set(nm.textContent, op.value);
+        });
       let parsed = null;
       if (authoredLayerItems.length) {
          parsed = authoredLayerItems.map((el) => {
@@ -309,7 +314,9 @@ class ContourLayerPanel extends ContourBase {
              opacity.min = "0";
              opacity.max = "100";
               opacity.setAttribute("aria-label", labelText(this, "opacity-of", "Opacity of") + " " + (name || "layer"));
-             opacity.value = (typeof it === "object" && it.opacity != null) ? it.opacity : "100";
+              // R31-87: a re-render restores the value the user dragged, not the
+              // authored default.
+              opacity.value = savedOpacity.has(name) ? savedOpacity.get(name) : ((typeof it === "object" && it.opacity != null) ? it.opacity : "100");
             item.appendChild(opacity);
             // rename input (hidden by default, toggled via button)
             if (this.getAttribute("allow-rename") !== "false") {
@@ -378,8 +385,18 @@ class ContourLayerPanel extends ContourBase {
          } else if (e.target.classList.contains("c-layer-panel__projection")) {
            this.dispatchEvent(new CustomEvent("contour:layer-projection", { bubbles: true, composed: true, detail: { layerId, name, projection: e.target.value } }));
          }
-       });
-        this.addEventListener("click", (e) => {
+        });
+        // R31-87: opacity is live — `input` fires as the slider drags, so the
+        // engine follows the thumb, not only the released value (`change`).
+        this.addEventListener("input", (e) => {
+          const op = e.target;
+          if (!op || !op.classList || !op.classList.contains("c-layer-panel__opacity")) return;
+          const item = op.closest(".c-layer-panel__item");
+          if (!item || !this.contains(item)) return;
+          const name = item.querySelector(".c-layer-panel__name")?.textContent || "";
+          this.dispatchEvent(new CustomEvent("contour:layer-opacity", { bubbles: true, composed: true, detail: { layerId: idOf(item), name, opacity: Number(op.value) } }));
+        });
+         this.addEventListener("click", (e) => {
           const btn = e.target && e.target.closest ? e.target.closest("button") : null;
           if (!btn || !this.contains(btn)) return;
           const item = btn.closest(".c-layer-panel__item");
@@ -1257,7 +1274,14 @@ class ContourMapArea extends ContourBase {
             const btn = document.createElement("button");
             btn.className = "c-map-slot__control";
             btn.type = "button";
-            btn.textContent = typeof c === "string" ? c : (c.label || c);
+            // R31-83: a control is a string or `{label, action}`. `action` names
+            // the engine method (zoomIn/zoomOut/…), so the click handler never
+            // guesses from the visible text; `label` is the accessible name.
+            const isObj = typeof c === "object" && c;
+            const label = isObj ? (c.label || c.action || "") : String(c);
+            btn.textContent = label;
+            if (isObj && c.action) btn.dataset.mapAction = String(c.action);
+            if (isObj && c.label) btn.setAttribute("aria-label", String(c.label));
             wrap.appendChild(btn);
           });
         } catch (e) { warnBadJson(this, "attribute", e); }
@@ -1325,13 +1349,21 @@ class ContourMapArea extends ContourBase {
         // changes, so the canvas matches its container after a layout change.
         if (typeof ResizeObserver !== "undefined" && this._map) {
           try {
+            // R31-82: coalesce to one resize per frame — a split/sidebar toggle
+            // fires several observations in a row and each engine.resize() is a
+            // full relayout.
+            let resizeRaf = 0;
             this._mapRO = new ResizeObserver(() => {
-              const mm = this._map;
-              if (!mm) return;
-              try {
-                if (typeof mm.resize === "function") mm.resize();
-                else if (typeof mm.invalidateSize === "function") mm.invalidateSize();
-              } catch (e) { /* engine without resize */ }
+              if (resizeRaf) return;
+              resizeRaf = requestAnimationFrame(() => {
+                resizeRaf = 0;
+                const mm = this._map;
+                if (!mm) return;
+                try {
+                  if (typeof mm.resize === "function") mm.resize();
+                  else if (typeof mm.invalidateSize === "function") mm.invalidateSize();
+                } catch (e) { /* engine without resize */ }
+              });
             });
             this._mapRO.observe(this);
           } catch (e) { this._mapRO = null; }
@@ -1379,15 +1411,38 @@ class ContourMapArea extends ContourBase {
         // the buttons (the `controls` attribute) cannot leave them unwired.
         if (!this._chromeDelegated) {
           this._chromeDelegated = true;
-          this.addEventListener("click", (e) => {
+        // R31-88: the grip is a real control. A `cursor: grab` that cannot grab
+        // is a lie; ArrowUp/ArrowDown on the focused grip reorders the layer and
+        // emits contour:layer-reorder with the new position.
+        this.addEventListener("keydown", (e) => {
+          const handle = e.target && e.target.closest ? e.target.closest(".c-drag-handle--dots, .c-layer-panel__grip") : null;
+          if (!handle || !this.contains(handle)) return;
+          if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+          const item = handle.closest(".c-layer-panel__item");
+          if (!item) return;
+          const parent = item.parentNode;
+          const sib = e.key === "ArrowUp" ? item.previousElementSibling : item.nextElementSibling;
+          if (!sib || !sib.classList || !sib.classList.contains("c-layer-panel__item")) return;
+          e.preventDefault();
+          if (e.key === "ArrowUp") parent.insertBefore(item, sib);
+          else parent.insertBefore(sib, item);
+          try { handle.focus(); } catch (err) { /* ignore */ }
+          const name = item.querySelector(".c-layer-panel__name")?.textContent || "";
+          const index = Array.from(parent.querySelectorAll(":scope > .c-layer-panel__item")).indexOf(item);
+          this.dispatchEvent(new CustomEvent("contour:layer-reorder", { bubbles: true, composed: true, detail: { layerId: idOf(item), name, index } }));
+        });
+         this.addEventListener("click", (e) => {
             const btn = e.target && e.target.closest ? e.target.closest(".c-map-slot__control") : null;
             if (!btn || !this.contains(btn)) return;
             // R31-79: read the live engine, not the one captured at attach time,
             // so a swapped engine (attachMap) is driven by the chrome.
             const mm = this._map;
             if (!mm) return;
+            // R31-83: an explicit `data-map-action` wins; fall back to the text
+            // heuristic only for a plain string control.
+            const action = btn.dataset.mapAction;
             const label = (btn.getAttribute("aria-label") || btn.textContent || "").toLowerCase();
-            const out = /out|minus|−|-/.test(label) && !/in\b/.test(label);
+            const out = action ? /out|minus|zoomout/i.test(action) : (/out|minus|−|-/.test(label) && !/in\b/.test(label));
             try { out ? mm.zoomOut() : mm.zoomIn(); } catch (err) { /* engine without zoom */ }
           });
         }
