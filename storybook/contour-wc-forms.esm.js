@@ -3302,11 +3302,29 @@ function startFetch(host, src, entry) {
   }
   // The deadline belongs to the request, so the last host out already aborts it;
   // the timer is cleared on any settle so a cached answer costs nothing later.
-  onDispose(host, () => { if (timer) clearTimeout(timer); });
+  // One disposer per host, not per request: `refresh` re-issues a request, and
+  // the old shape appended a closure to the host's teardown list on every one,
+  // retaining a timer id that had already fired until the next disconnect.
+  if (timer) {
+    host._remoteDeadline = timer;
+    if (!host._remoteDeadlineWired) {
+      host._remoteDeadlineWired = true;
+      onDispose(host, () => {
+        host._remoteDeadlineWired = false;
+        clearTimeout(host._remoteDeadline);
+        host._remoteDeadline = null;
+      });
+    }
+  }
+  const clearDeadline = () => {
+    if (!timer) return;
+    clearTimeout(timer);
+    if (host._remoteDeadline === timer) host._remoteDeadline = null;
+  };
 
   return fetch(src, { signal })
     .then((res) => {
-      if (timer) clearTimeout(timer);
+      clearDeadline();
       // The status line is the boundary. `fetch` resolves on 404 and on 500, so
       if (!res.ok) {
         const e = new Error(`Could not load (${res.status})`);
