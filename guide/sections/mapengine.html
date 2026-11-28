@@ -44,7 +44,7 @@ const area = document.querySelector("contour-map-area");
 area.attachMap(map);                 // store the engine reference
 area.attachChrome(map);              // wire the authored zoom / readout / compass
 area.addEventListener("contour:map-viewport", (e) =&amp;gt; {
-  console.log("viewport", e.detail); // { west, south, east, north } on every moveend
+  console.log("viewport", e.detail); // { west, south, east, north, crossesAntimeridian } on every moveend
 });
 area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.flyTo({ center, zoom }))
 // React — use a ref and attach on mount

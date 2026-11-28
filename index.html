@@ -24688,7 +24688,7 @@ const area = document.querySelector("contour-map-area");
 area.attachMap(map);                 // store the engine reference
 area.attachChrome(map);              // wire the authored zoom / readout / compass
 area.addEventListener("contour:map-viewport", (e) =&amp;gt; {
-  console.log("viewport", e.detail); // { west, south, east, north } on every moveend
+  console.log("viewport", e.detail); // { west, south, east, north, crossesAntimeridian } on every moveend
 });
 area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.flyTo({ center, zoom }))
 // React — use a ref and attach on mount
@@ -25727,8 +25727,8 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-banner--danger</code>, <code>c-banner--error</code>, <code>c-banner--info</code>, <code>c-banner--success</code>, <code>c-banner--warning</code></dd>
                 <dt>Events</dt><dd>—</dd>
-                <dt>Elements</dt><dd>1</dd>
-                <dt>Tokens</dt><dd>12</dd>
+                <dt>Elements</dt><dd>2</dd>
+                <dt>Tokens</dt><dd>16</dd>
               </dl>
             </div>
           </details>
@@ -25832,7 +25832,7 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                 <dt>Variants</dt><dd><code>c-btn--accent</code>, <code>c-btn--block</code>, <code>c-btn--danger</code>, <code>c-btn--ghost</code>, <code>c-btn--icon</code>, <code>c-btn--lg</code>, <code>c-btn--outline</code>, <code>c-btn--primary</code>, <code>c-btn--quiet-danger</code>, <code>c-btn--secondary</code>, <code>c-btn--sm</code></dd>
                 <dt>Events</dt><dd><code>contour:activate</code></dd>
                 <dt>Elements</dt><dd>0</dd>
-                <dt>Tokens</dt><dd>44</dd>
+                <dt>Tokens</dt><dd>45</dd>
               </dl>
             </div>
           </details>
@@ -25946,10 +25946,10 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
               <dl class="c-stack">
                 <dt>Inputs</dt><dd><code>--c</code>, <code>--h</code>, <code>--w</code>, <code>--x</code></dd>
                 <dt>Vars</dt><dd>—</dd>
-                <dt>Variants</dt><dd><code>c-chart--donut</code>, <code>c-chart--histogram</code></dd>
+                <dt>Variants</dt><dd><code>c-chart--donut</code>, <code>c-chart--histogram</code>, <code>c-chart--value-axis</code></dd>
                 <dt>Events</dt><dd><code>contour:filter-change</code>, <code>contour:select</code></dd>
-                <dt>Elements</dt><dd>30</dd>
-                <dt>Tokens</dt><dd>44</dd>
+                <dt>Elements</dt><dd>32</dd>
+                <dt>Tokens</dt><dd>45</dd>
               </dl>
             </div>
           </details>
@@ -26027,7 +26027,7 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                 <dt>Variants</dt><dd><code>c-code--numbered</code></dd>
                 <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>5</dd>
-                <dt>Tokens</dt><dd>12</dd>
+                <dt>Tokens</dt><dd>13</dd>
               </dl>
             </div>
           </details>
@@ -26079,7 +26079,7 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                 <dt>Variants</dt><dd>—</dd>
                 <dt>Events</dt><dd><code>contour:change</code></dd>
                 <dt>Elements</dt><dd>9</dd>
-                <dt>Tokens</dt><dd>16</dd>
+                <dt>Tokens</dt><dd>17</dd>
               </dl>
             </div>
           </details>
@@ -26169,7 +26169,7 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
                 <dt>Events</dt><dd><code>contour:drag</code></dd>
-                <dt>Elements</dt><dd>6</dd>
+                <dt>Elements</dt><dd>7</dd>
                 <dt>Tokens</dt><dd>12</dd>
               </dl>
             </div>
@@ -26950,7 +26950,7 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                 <dt>Variants</dt><dd>—</dd>
                 <dt>Events</dt><dd><code>contour:select</code></dd>
                 <dt>Elements</dt><dd>4</dd>
-                <dt>Tokens</dt><dd>19</dd>
+                <dt>Tokens</dt><dd>25</dd>
               </dl>
             </div>
           </details>
@@ -27054,7 +27054,7 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                 <dt>Variants</dt><dd>—</dd>
                 <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>5</dd>
-                <dt>Tokens</dt><dd>9</dd>
+                <dt>Tokens</dt><dd>10</dd>
               </dl>
             </div>
           </details>
@@ -27093,7 +27093,7 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                 <dt>Variants</dt><dd>—</dd>
                 <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>11</dd>
-                <dt>Tokens</dt><dd>20</dd>
+                <dt>Tokens</dt><dd>21</dd>
               </dl>
             </div>
           </details>
@@ -27158,7 +27158,7 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                 <dt>Variants</dt><dd><code>c-legend--graduated</code>, <code>c-legend--inline</code>, <code>c-legend--interactive</code></dd>
                 <dt>Events</dt><dd><code>contour:break-change</code>, <code>contour:clear</code>, <code>contour:filter-change</code>, <code>contour:legend-toggle</code>, <code>contour:select</code>, <code>contour:style-resolved</code></dd>
                 <dt>Elements</dt><dd>28</dd>
-                <dt>Tokens</dt><dd>41</dd>
+                <dt>Tokens</dt><dd>42</dd>
               </dl>
             </div>
           </details>
@@ -28234,10 +28234,10 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
               <dl class="c-stack">
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
-                <dt>Variants</dt><dd>—</dd>
+                <dt>Variants</dt><dd><code>c-stacked-bar--diverging</code></dd>
                 <dt>Events</dt><dd>—</dd>
-                <dt>Elements</dt><dd>1</dd>
-                <dt>Tokens</dt><dd>3</dd>
+                <dt>Elements</dt><dd>4</dd>
+                <dt>Tokens</dt><dd>4</dd>
               </dl>
             </div>
           </details>
@@ -28379,8 +28379,8 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-table--compact</code>, <code>c-table--dense</code>, <code>c-table--virtual</code></dd>
                 <dt>Events</dt><dd><code>contour:activate</code>, <code>contour:filter-change</code>, <code>contour:hover</code>, <code>contour:leave</code>, <code>contour:page</code>, <code>contour:retry</code>, <code>contour:select</code>, <code>contour:sort</code>, <code>contour:zoom</code></dd>
-                <dt>Elements</dt><dd>8</dd>
-                <dt>Tokens</dt><dd>32</dd>
+                <dt>Elements</dt><dd>9</dd>
+                <dt>Tokens</dt><dd>33</dd>
               </dl>
             </div>
           </details>
@@ -28572,10 +28572,10 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
               <dl class="c-stack">
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
-                <dt>Variants</dt><dd>—</dd>
+                <dt>Variants</dt><dd><code>c-toast--danger</code>, <code>c-toast--error</code>, <code>c-toast--info</code>, <code>c-toast--success</code>, <code>c-toast--warning</code></dd>
                 <dt>Events</dt><dd><code>contour:close</code></dd>
-                <dt>Elements</dt><dd>2</dd>
-                <dt>Tokens</dt><dd>11</dd>
+                <dt>Elements</dt><dd>4</dd>
+                <dt>Tokens</dt><dd>28</dd>
               </dl>
             </div>
           </details>
