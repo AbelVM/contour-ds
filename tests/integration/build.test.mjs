@@ -5,8 +5,10 @@ import { existsSync, readFileSync } from "node:fs";
 describe("build pipeline", () => {
   it("build.mjs runs successfully", () => {
     execFileSync("node", ["tools/build.mjs"], { stdio: "pipe" });
+    execFileSync("node", ["tools/build-manifest.mjs"], { stdio: "pipe" });
     expect(existsSync("dist/contour.css")).toBe(true);
     expect(existsSync("dist/contour.components.json")).toBe(true);
+    expect(existsSync("dist/build-manifest.json")).toBe(true);
   });
   it("check-export passes", () => {
     execFileSync("node", ["tools/check-export.mjs"], { stdio: "pipe" });
