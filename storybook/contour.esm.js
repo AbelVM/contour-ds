@@ -1989,6 +1989,8 @@
     toast: showToast,
     /** Apply a color scheme ("light" or "dark"). */
     setScheme: applyScheme,
+    /** Alias for setScheme, for consumers that think in themes. */
+    setTheme: applyScheme,
     /** Scroll to an element by id or element reference. */
     scrollTo: (id) => {
       const el = typeof id === "string" ? document.getElementById(id) : id;
