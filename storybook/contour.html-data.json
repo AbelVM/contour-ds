@@ -7118,6 +7118,37 @@
       ]
     },
     {
+      "name": "contour-reference-rule",
+      "description": {
+        "kind": "markdown",
+        "value": "Contour component `c-reference-rule` (complete-widget). Elements: c-reference-rule__label, c-reference-rule__line."
+      },
+      "attributes": [
+        {
+          "name": "band",
+          "description": "Attribute for c-reference-rule."
+        },
+        {
+          "name": "direction",
+          "description": "Attribute for c-reference-rule."
+        },
+        {
+          "name": "label",
+          "description": "Attribute for c-reference-rule."
+        },
+        {
+          "name": "value",
+          "description": "Attribute for c-reference-rule."
+        }
+      ],
+      "references": [
+        {
+          "name": "Contour docs",
+          "url": "dist/docs/"
+        }
+      ]
+    },
+    {
       "name": "contour-reserved",
       "description": {
         "kind": "markdown",

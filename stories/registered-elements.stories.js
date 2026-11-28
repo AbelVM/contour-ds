@@ -227,6 +227,7 @@ export const RangeScale = { ...makeStory("contour-range-scale"), parameters: { c
 export const Rating = { ...makeStory("contour-rating"), parameters: { contour: { maturity: "complete-widget" } } };
 export const Readout = { ...makeStory("contour-readout"), parameters: { contour: { maturity: "complete-widget" } } };
 export const Recipe = { ...makeStory("contour-recipe"), parameters: { contour: { maturity: "complete-widget" } } };
+export const ReferenceRule = { ...makeStory("contour-reference-rule"), parameters: { contour: { maturity: "complete-widget" } } };
 export const Reserved = { ...makeStory("contour-reserved"), parameters: { contour: { maturity: "scaffold" } } };
 export const Resizable = { ...makeStory("contour-resizable"), parameters: { contour: { maturity: "complete-widget" } } };
 export const ResizeHandle = { ...makeStory("contour-resize-handle"), parameters: { contour: { maturity: "complete-widget" } } };

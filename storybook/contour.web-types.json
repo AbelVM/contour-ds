@@ -6800,6 +6800,35 @@
           }
         },
         {
+          "name": "contour-reference-rule",
+          "description": "Contour component `c-reference-rule` (complete-widget). Elements: c-reference-rule__label, c-reference-rule__line.",
+          "attributes": [
+            {
+              "name": "band",
+              "description": "Attribute for c-reference-rule."
+            },
+            {
+              "name": "direction",
+              "description": "Attribute for c-reference-rule."
+            },
+            {
+              "name": "label",
+              "description": "Attribute for c-reference-rule."
+            },
+            {
+              "name": "value",
+              "description": "Attribute for c-reference-rule."
+            }
+          ],
+          "js": {
+            "properties": [],
+            "events": []
+          },
+          "source": {
+            "module": "contour-ds"
+          }
+        },
+        {
           "name": "contour-reserved",
           "description": "Contour component `c-reserved` (scaffold). Elements: c-reserved__title. Parts: reserved. Slots: (default).",
           "attributes": [

@@ -231,7 +231,7 @@
     }
   ],
   "coverage": {
-    "contractBlocks": 251,
+    "contractBlocks": 252,
     "namedBySections": 237,
     "notNamedByAnySection": [
       "c-basemap-switcher",
@@ -242,6 +242,7 @@
       "c-donut-glyph",
       "c-icon",
       "c-purity-ring",
+      "c-reference-rule",
       "c-shortcut-list",
       "c-shortcut-overlay",
       "c-shortcut-panel",

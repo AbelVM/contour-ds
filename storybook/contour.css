@@ -8609,6 +8609,28 @@
   .c-purity-ring {
     /* Author sets width/height to 24–32 px; the component paints to match. */
   }
+
+  /* R31-129: reference rule — a static line/band with a label, overlaid on a
+     chart. The consumer positions it absolutely; the rule draws the mark. */
+  .c-reference-rule {
+    position: absolute;
+    pointer-events: none;
+  }
+  .c-reference-rule[data-direction="horizontal"] .c-reference-rule__line {
+    inline-size: 100%;
+    border-block-start: 1px dashed var(--color-border);
+  }
+  .c-reference-rule[data-direction="vertical"] .c-reference-rule__line {
+    block-size: 100%;
+    border-inline-start: 1px dashed var(--color-border);
+  }
+  .c-reference-rule[data-band] .c-reference-rule__line {
+    background: var(--color-surface-2);
+  }
+  .c-reference-rule__label {
+    font-size: var(--type-xs);
+    color: var(--color-text-muted);
+  }
 }
 
 /* CONTOUR — Data & dashboard components: KPI tiles, panels, filter bars, dense tables, chart frames. */

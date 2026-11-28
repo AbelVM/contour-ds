@@ -21846,6 +21846,77 @@
         },
         {
           "kind": "class",
+          "name": "ContourReferenceRuleElement",
+          "tagName": "contour-reference-rule",
+          "customElement": true,
+          "description": "Contour component c-reference-rule (complete-widget).",
+          "attributes": [
+            {
+              "name": "band",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-reference-rule."
+            },
+            {
+              "name": "direction",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-reference-rule."
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-reference-rule."
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-reference-rule."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "band",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "band"
+            },
+            {
+              "kind": "field",
+              "name": "direction",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "direction"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "value"
+            }
+          ]
+        },
+        {
+          "kind": "class",
           "name": "ContourReservedFullElement",
           "tagName": "contour-reserved",
           "customElement": true,
@@ -33202,6 +33273,14 @@
           "name": "contour-recipe",
           "declaration": {
             "name": "ContourRecipeFullElement",
+            "module": "dist/contour-wc.esm.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "contour-reference-rule",
+          "declaration": {
+            "name": "ContourReferenceRuleElement",
             "module": "dist/contour-wc.esm.js"
           }
         },

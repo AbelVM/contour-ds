@@ -161,6 +161,7 @@ export interface ContourRangeElement extends ContourFormElementBase{min?:S;max?:
 export interface ContourRatingElement extends ContourFormElementBase{value?:number;max?:number;color?:S;readonly?:boolean;disabled?:boolean;name?:S;}
 export interface ContourReadoutElement extends ContourDataElement{rows?:S;format?:S;locale?:S;precision?:S;src?:S;}
 export interface ContourRecipeFullElement extends ContourElement{title?:S;body?:S;canvas?:S;url?:S;tags?:S;head?:S;index?:S;}
+export interface ContourReferenceRuleElement extends ContourElement{value?:S;direction?:S;label?:S;band?:S;}
 export interface ContourReservedFullElement extends ContourElement{title?:S;}
 export interface ContourResizableElement extends ContourElement{direction?:S;value?:S;}
 export interface ContourResizeObserverElement extends ContourElement{debounce?:S;}
@@ -395,6 +396,7 @@ declare global { interface HTMLElementTagNameMap {
   "contour-rating":ContourRatingElement;
   "contour-readout":ContourReadoutElement;
   "contour-recipe":ContourRecipeFullElement;
+  "contour-reference-rule":ContourReferenceRuleElement;
   "contour-reserved":ContourReservedFullElement;
   "contour-resizable":ContourResizableElement;
   "contour-resize-handle":ContourElement;

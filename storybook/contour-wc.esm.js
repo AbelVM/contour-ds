@@ -7857,6 +7857,29 @@ class ContourStreamingChart extends ContourBase {
     }
   }
 define("contour-streaming-chart", ContourStreamingChart);
+// R31-129: a static reference rule (line or band) with a label, overlaid on a
+// chart. The consumer positions it (absolute) and sets value/direction/label;
+// the rule draws the mark and the label, never the data.
+class ContourReferenceRule extends ContourBase {
+    static get observed() { return ["value", "direction", "label", "band"]; }
+    static get properties() { return { value: { attribute: "value" }, direction: { attribute: "direction" }, label: { attribute: "label" }, band: { attribute: "band" } }; }
+    render() {
+      this.classList.add("c-reference-rule");
+      const dir = this.getAttribute("direction") || "horizontal";
+      this.setAttribute("data-direction", dir);
+      let line = this.querySelector(".c-reference-rule__line");
+      if (!line) { line = document.createElement("div"); line.className = "c-reference-rule__line"; this.appendChild(line); }
+      const band = this.getAttribute("band");
+      if (band) this.setAttribute("data-band", band); else this.removeAttribute("data-band");
+      const label = this.getAttribute("label");
+      let lab = this.querySelector(".c-reference-rule__label");
+      if (label) {
+        if (!lab) { lab = document.createElement("span"); lab.className = "c-reference-rule__label"; this.appendChild(lab); }
+        lab.textContent = label;
+      } else if (lab) lab.remove();
+    }
+  }
+  define("contour-reference-rule", ContourReferenceRule);
 
 
 

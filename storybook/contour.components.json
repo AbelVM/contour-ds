@@ -4,11 +4,11 @@
   "generatedBy": "tools/build.mjs, from tools/lib/inventory.mjs",
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
-    "blocks": 251,
-    "elements": 946,
+    "blocks": 252,
+    "elements": 948,
     "variants": 141,
-    "states": 410,
-    "tokens": 2797,
+    "states": 413,
+    "tokens": 2801,
     "vars": 16,
     "inputs": 27,
     "tokensIndexed": 200
@@ -9655,6 +9655,45 @@
       }
     },
     {
+      "name": "c-reference-rule",
+      "maturity": "complete-widget",
+      "sheets": [
+        "components-data-charts.css"
+      ],
+      "rules": 8,
+      "elements": [
+        "c-reference-rule__label",
+        "c-reference-rule__line"
+      ],
+      "variants": [],
+      "states": [
+        "[data-band]",
+        "[data-direction=\"horizontal\"]",
+        "[data-direction=\"vertical\"]"
+      ],
+      "attributes": [
+        "value",
+        "direction",
+        "label",
+        "band"
+      ],
+      "booleanAttributes": [],
+      "slots": [],
+      "parts": [],
+      "tokens": [
+        "--color-border",
+        "--color-surface-2",
+        "--color-text-muted",
+        "--type-xs"
+      ],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": []
+      }
+    },
+    {
       "name": "c-reserved",
       "maturity": "scaffold",
       "sheets": [
@@ -14029,6 +14068,7 @@
       "c-price",
       "c-query-builder",
       "c-recipe",
+      "c-reference-rule",
       "c-resizable",
       "c-saved-view",
       "c-scale-bar",
@@ -14671,6 +14711,7 @@
       "c-pivot",
       "c-provenance",
       "c-recipe",
+      "c-reference-rule",
       "c-resizable",
       "c-saved-view",
       "c-scheme-toggle",
@@ -14872,6 +14913,7 @@
       "c-radio-list",
       "c-readout",
       "c-recipe",
+      "c-reference-rule",
       "c-resize-handle",
       "c-saved-view",
       "c-scale-bar",
@@ -16680,6 +16722,7 @@
       "c-range-scale",
       "c-readout",
       "c-recipe",
+      "c-reference-rule",
       "c-saved-view",
       "c-scroll-area",
       "c-search-trigger",

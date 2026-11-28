@@ -1847,6 +1847,17 @@
     "description": "Contour c-recipe (complete-widget)",
     "scope": "html,vue,jsx,tsx"
   },
+  "Contour: contour-reference-rule": {
+    "prefix": [
+      "contour-reference-rule",
+      "c-reference-rule"
+    ],
+    "body": [
+      "<contour-reference-rule value=\"${1:value}\" label=\"${2:label}\">$0</contour-reference-rule>"
+    ],
+    "description": "Contour c-reference-rule (complete-widget)",
+    "scope": "html,vue,jsx,tsx"
+  },
   "Contour: contour-reserved": {
     "prefix": [
       "contour-reserved",
