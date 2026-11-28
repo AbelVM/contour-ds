@@ -95,7 +95,9 @@
     translate: 0 0;
     @starting-style {
       opacity: 0;
-      translate: 0 6px;
+      /* 0.25 x --reveal-distance is the 6px this used to hard-code, so the
+         motion vocabulary has a consumer instead of a stranded token. */
+      translate: 0 calc(var(--reveal-distance) * 0.25);
     }
   }
 

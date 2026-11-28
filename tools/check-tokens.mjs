@@ -49,9 +49,6 @@ const CSS = join(ROOT, "src/css");
 // anywhere — including `assets/`, which was checked before deleting so nothing
 // in the guide's own chrome would break. This list is what is genuinely left.
 const LEDGER = {
-  "--dur-reveal": { action: "wire", task: "R11-23", verified: false, note: "motion foundation reveal duration; consumer pending" },
-  "--ease-reveal": { action: "wire", task: "R11-23", verified: false, note: "motion foundation reveal easing; consumer pending" },
-  "--reveal-distance": { action: "wire", task: "R11-23", verified: false, note: "motion foundation reveal distance; consumer pending" },
   "--color-tidal-500": { action: "wire", task: "R16-33", verified: true, note: "Tailwind v4 bridge color alias; read by integrations/tailwind/contour-theme.css" },
   "--color-plasma-500": { action: "wire", task: "R16-33", verified: true, note: "Tailwind v4 bridge color alias; read by integrations/tailwind/contour-theme.css" },
   "--color-lumen-500": { action: "wire", task: "R16-33", verified: true, note: "Tailwind v4 bridge color alias; read by integrations/tailwind/contour-theme.css" },
