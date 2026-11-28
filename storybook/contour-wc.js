@@ -23716,6 +23716,9 @@ class ContourColorPicker extends ContourBase {
       if (hasColor) { input.value = rawValue.slice(0, 7); this.removeAttribute("data-empty"); }
       else { input.value = ""; this.setAttribute("data-empty", ""); }
       if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", label || "Color");
+      // R31-68: a required picker propagates `required` to the native input, so
+      // an empty (data-empty) value blocks form submission.
+      if (this.hasAttribute("required")) input.setAttribute("required", ""); else input.removeAttribute("required");
       if (this.hasAttribute("disabled")) { input.setAttribute("disabled", ""); this.classList.add("is-disabled"); }
       else { input.removeAttribute("disabled"); this.classList.remove("is-disabled"); }
       // Alpha channel (optional).
