@@ -419,6 +419,18 @@
     border-radius: 50%;
   }
 
+  /* R31-32: a tri-state box reads as a dash, not as unchecked or checked. */
+  .c-check__input[type="checkbox"]:indeterminate {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+  .c-check__input[type="checkbox"]:indeterminate::after {
+    inline-size: calc(0.55rem * var(--density, 1));
+    block-size: 2px;
+    border-radius: 1px;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
   .c-check__input::after {
     content: "";
     position: absolute;

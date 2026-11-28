@@ -521,7 +521,15 @@ class ContourDatePicker extends ContourBase {
       if (this.hasAttribute("range") && end) {
         const s = start ? start.value : "";
         const e = end.value || "";
-        this._internals.setFormValue(s || e ? s + "," + e : null);
+        const name = this.getAttribute("name");
+        if (name && (s || e)) {
+          const fd = new FormData();
+          if (s) fd.append(name, s);
+          if (e) fd.append(name, e);
+          this._internals.setFormValue(fd);
+        } else {
+          this._internals.setFormValue(null);
+        }
       } else {
         this._internals.setFormValue(start && start.value ? start.value : null);
       }

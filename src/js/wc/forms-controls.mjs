@@ -245,6 +245,8 @@ class ContourSwitch extends ContourBase {
         if (!inp || e.target !== inp || !this._internals) return;
         inp.setAttribute("aria-checked", String(inp.checked));
         this._setCustomState("data-checked", inp.checked);
+        this._setCustomState("data-indeterminate", false);
+        this.removeAttribute("indeterminate");
         this.toggleAttribute("checked", inp.checked);
         this._internals.setFormValue(inp.checked ? (inp.value || "on") : null);
         this._emitForm("contour:change");
@@ -272,8 +274,8 @@ class ContourSwitch extends ContourBase {
  * emits `contour:change` on toggle.
  */
 class ContourCheck extends ContourBase {
-    static get observed() { return ["label", "name", "value", "required", "type", "checked", "disabled", "error", "help"]; }
-    static get properties() { return { label: { attribute: "label" }, name: { attribute: "name" }, value: { attribute: "value" }, required: { attribute: "required", type: Boolean }, type: { attribute: "type" }, checked: { attribute: "checked", type: Boolean }, disabled: { attribute: "disabled", type: Boolean }, error: { attribute: "error" }, help: { attribute: "help" } }; }
+    static get observed() { return ["label", "name", "value", "required", "type", "checked", "indeterminate", "disabled", "error", "help"]; }
+    static get properties() { return { label: { attribute: "label" }, name: { attribute: "name" }, value: { attribute: "value" }, required: { attribute: "required", type: Boolean }, type: { attribute: "type" }, checked: { attribute: "checked", type: Boolean }, indeterminate: { attribute: "indeterminate", type: Boolean }, disabled: { attribute: "disabled", type: Boolean }, error: { attribute: "error" }, help: { attribute: "help" } }; }
     static get formAssociated() { return true; }
     render() {
       this.classList.add("c-check");
@@ -282,6 +284,7 @@ class ContourCheck extends ContourBase {
       const label = this.getAttribute("label");
        const input = this.ensure("input.c-check__input", () => { const el = document.createElement("input"); el.className = "c-check__input"; el.type = this.getAttribute("type") === "radio" ? "radio" : "checkbox"; return el; });
        input.checked = this.hasAttribute("checked");
+       input.indeterminate = this.hasAttribute("indeterminate") && !input.checked;
       // Input's ::after draws box; separate box span would be unstyled (R18-41).
       if (label) {
         input.setAttribute("aria-label", label);
@@ -307,6 +310,7 @@ class ContourCheck extends ContourBase {
       const input = this.querySelector("input");
       if (input && this._internals) {
         this._setCustomState("data-checked", input.checked);
+        this._setCustomState("data-indeterminate", input.indeterminate);
         this._internals.setFormValue(input.checked ? (input.value || "on") : null);
         this._syncValidity(this.hasAttribute("required") && !input.checked);
       }
@@ -324,6 +328,8 @@ class ContourCheck extends ContourBase {
         const inp = this.querySelector("input");
         if (!inp || e.target !== inp || !this._internals) return;
         this._setCustomState("data-checked", inp.checked);
+        this._setCustomState("data-indeterminate", false);
+        this.removeAttribute("indeterminate");
         this.toggleAttribute("checked", inp.checked);
         this._internals.setFormValue(inp.checked ? (inp.value || "on") : null);
         this._emitForm("contour:change");
@@ -382,6 +388,7 @@ class ContourRadio extends ContourBase {
       const input = this.querySelector("input");
       if (input && this._internals) {
         this._setCustomState("data-checked", input.checked);
+        this._setCustomState("data-indeterminate", input.indeterminate);
         this._internals.setFormValue(input.checked ? (input.value || "on") : null);
         this._syncValidity(this.hasAttribute("required") && !input.checked);
       }
