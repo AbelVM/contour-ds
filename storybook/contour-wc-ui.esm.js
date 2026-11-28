@@ -5712,15 +5712,18 @@ class ContourAnimationControls extends ContourBase {
       this.classList.add("c-animation-controls");
       this.setAttribute("role", "toolbar");
       this.setAttribute("aria-label", labelText(this, "animation-controls", "Animation controls"));
-      const playBtn = this.ensure(".c-animation-controls__play", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-animation-controls__play"; el.type = "button"; return el; });
-      playBtn.textContent = this.hasAttribute("playing") ? labelText(this, "pause", "Pause") : labelText(this, "play", "Play");
+      const playBtn = this.ensure(".c-animation-controls__play", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-btn--icon c-animation-controls__play"; el.type = "button"; return el; });
+      // R31-137: transport CTAs are icon-only; the accessible name carries the
+      // action, so the glyph can change without the label drifting.
+      playBtn.innerHTML = this.hasAttribute("playing") ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause" /></svg>' : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play" /></svg>';
       playBtn.setAttribute("aria-label", this.hasAttribute("playing") ? labelText(this, "pause", "Pause") : labelText(this, "play", "Play"));
       const speed = this.getAttribute("speed") || "1x";
       const speedBtn = this.ensure(".c-animation-controls__speed", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-animation-controls__speed"; el.type = "button"; return el; });
       speedBtn.textContent = speed;
       speedBtn.setAttribute("aria-label", labelText(this, "playback-speed", "Playback speed") + " " + speed);
-      // Loop is a control, not just an aria-label suffix.
-      const loopBtn = this.ensure(".c-animation-controls__loop", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-animation-controls__loop"; el.type = "button"; el.textContent = labelText(this, "loop", "Loop"); return el; });
+      // Loop is a control, not just an aria-label suffix. R31-137: icon-only.
+      const loopBtn = this.ensure(".c-animation-controls__loop", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-btn--icon c-animation-controls__loop"; el.type = "button"; el.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-refresh" /></svg>'; return el; });
+      loopBtn.setAttribute("aria-label", labelText(this, "loop", "Loop"));
       loopBtn.setAttribute("aria-pressed", String(this.hasAttribute("loop")));
       // Toolbar: one tab stop, arrows rove (scrubber keeps native keys).
       playBtn.tabIndex = 0;
@@ -9470,9 +9473,11 @@ class ContourCarousel extends ContourBase {
       const autoplay = autoplayAttr;
       if (Number.isFinite(autoplay) && autoplay > 0) {
         const paused = this.hasAttribute("paused") || this._reducedMotion();
-        const pp = this.ensure(".c-carousel__pause", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-carousel__pause"; el.type = "button"; return el; });
-        pp.textContent = paused ? "▶" : "⏸";
-        pp.setAttribute("aria-label", paused ? "Play slides automatically" : "Pause automatic slides");
+        const pp = this.ensure(".c-carousel__pause", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-btn--icon c-carousel__pause"; el.type = "button"; return el; });
+        // R31-139/R31-142: sprite glyph (not a Unicode triangle) and a
+        // labelText'd name, so the control is icon-only and translatable.
+        pp.innerHTML = paused ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play" /></svg>' : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause" /></svg>';
+        pp.setAttribute("aria-label", paused ? labelText(this, "play-slides", "Play slides automatically") : labelText(this, "pause-slides", "Pause automatic slides"));
         pp.setAttribute("aria-pressed", String(paused));
         pp.disabled = this._reducedMotion();
       } else {

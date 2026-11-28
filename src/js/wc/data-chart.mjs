@@ -1151,7 +1151,7 @@ class ContourStreamingChart extends ContourBase {
       }
       const paused = !!this._streamPausedByUser;
       btn.setAttribute("aria-pressed", String(paused));
-      btn.setAttribute("aria-label", paused ? "Play stream" : "Pause stream");
+      btn.setAttribute("aria-label", paused ? labelText(this, "play-stream", "Play stream") : labelText(this, "pause-stream", "Pause stream"));
       btn.innerHTML = paused
         ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play" /></svg>'
         : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause" /></svg>';

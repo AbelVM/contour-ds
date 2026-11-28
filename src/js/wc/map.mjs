@@ -586,7 +586,8 @@ class ContourTimeSlider extends ContourBase {
       if (showLoop) {
         const loopBtn = this.ensure(".c-time-slider__loop", () => { const el = document.createElement("button"); el.className = "c-time-slider__loop"; el.type = "button"; el.setAttribute("aria-label", this.getAttribute("loop-label") || "Loop"); return el; });
         loopBtn.setAttribute("aria-pressed", this.hasAttribute("loop") ? "true" : "false");
-        loopBtn.textContent = this.getAttribute("loop-label") || "Loop";
+        // R31-137: icon-only loop toggle; the name stays on aria-label.
+        loopBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-refresh" /></svg>';
       } else {
         const lb = this.querySelector(".c-time-slider__loop");
         if (lb) lb.remove();
