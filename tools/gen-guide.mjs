@@ -54,7 +54,7 @@ function liftChrome(raw, id) {
   const badge = kids.find((k) => classes(k).some((c) => c.startsWith("c-icon-badge")));
   const col = kids.find((k) => k.name === "div" && !classes(k).some((c) => c.startsWith("c-icon-badge")));
   const ck = col ? col.children.filter((c) => c.type === "element") : [];
-  const label = ck.find((k) => classes(k).includes("label"));
+  const label = ck.find((k) => classes(k).some((c) => c.startsWith("c-eyebrow")));
   const h2 = ck.find((k) => k.name === "h2");
   const descs = ck.filter((k) => classes(k).includes("c-section-head__desc"));
   const use = badge ? findAll(badge, (n) => n.name === "use")[0] : null;

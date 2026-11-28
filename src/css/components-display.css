@@ -427,6 +427,8 @@
     border: 0;
     border-radius: 0;
     background: none;
+    min-inline-size: 0;
+    flex: 1 1 auto;
   }
 
   .c-legend__title {
@@ -481,6 +483,9 @@
     max-inline-size: calc(12rem * var(--density, 1));
     min-block-size: var(--target-option);
     min-inline-size: var(--target-option);
+  }
+  .c-legend__item:focus-visible {
+    outline-offset: -2px;
   }
   .c-legend__item > * {
     min-inline-size: 0;

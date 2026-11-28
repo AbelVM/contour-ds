@@ -5,6 +5,7 @@
  */
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { SHIPPED_JSON, SHIPPED_CSS_PROFILES, COPIED_CSS_SOURCE } from "./lib/shipped-files.mjs";
 const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 const errors = [];
 const js = readFileSync(join(ROOT, "dist/contour.min.js"), "utf8");
@@ -22,15 +23,6 @@ const css = readFileSync(join(ROOT, "dist/contour.min.css"), "utf8");
 // every one of them, and `tools/check-docs.mjs` fails when a file on disk is
 // named by no row or a row names a file that is not on disk. Naming the index
 // here is what makes the package as a whole reachable from a document.
-const SHIPPED_JSON = ["map-chrome-contract.json", "contour.tokens.json", "contour.themes.json", "contour.components.json", "docs/index.json", "registry/registry.json", "agent-rules.json", "agent-cookbook.json", "contour.a11y.json", "agent-map-wiring.json", "agent-examples.json", "contour.d.ts", "contour.html-data.json", "contour.web-types.json", "contour.react.d.ts", "contour.vue.d.ts", "custom-elements.json", "contour.code-snippets"];
-const SHIPPED_CSS_PROFILES = ["map-chrome.maplibre.css", "map-chrome.mapbox.css"];
-// The highlight.js companion (C-68) is copied from its own source, so it is listed
-// here and NOT in SHIPPED_CSS_PROFILES: that list feeds a loop which compares every
-// entry against src/css/map-chrome.css, and adding hljs.css to it made check-dist
-// report the theme against the wrong file. Existence and byte-equality against its
-// real source are both asserted below, which is the C-16 contract extended to a
-// third copied sheet.
-const COPIED_CSS_SOURCE = { "hljs.css": "src/css/hljs.css" };
 for (const f of [...SHIPPED_JSON, ...SHIPPED_CSS_PROFILES]) {
   if (!existsSync(join(ROOT, "dist", f))) errors.push("missing shipped artifact: " + f);
 }

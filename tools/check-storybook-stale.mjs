@@ -22,10 +22,11 @@
  *
  * Run: node tools/check-storybook-stale.mjs
  */
-import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { compareSources } from "./lib/manifest-sources.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const MANIFEST = join(ROOT, "storybook", "build-manifest.json");
@@ -55,18 +56,7 @@ if (!names.length) {
   fail(["check-storybook-stale: the manifest names no sources, so it proves nothing."]);
 }
 
-// sha256, truncated the way build.mjs records it.
-const digest = (buf) => createHash("sha256").update(buf).digest("hex").slice(0, 16);
-
-const stale = [];
-const missing = [];
-for (const rel of names) {
-  const abs = join(ROOT, rel);
-  if (!existsSync(abs)) { missing.push(rel); continue; }
-  const recorded = sources[rel].sha256;
-  const actual = digest(readFileSync(abs));
-  if (recorded && recorded !== actual) stale.push(rel);
-}
+const { stale, missing } = compareSources(manifest, ROOT);
 
 // A source the manifest does not name but the build would consume is invisible
 // to the comparison above, so the two directories the manifest covers are

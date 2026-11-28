@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { inventory } from "./lib/inventory.mjs";
 import { buildComponentsDocument } from "./lib/components.mjs";
+import { listWcFragments, readWcFragment } from "./lib/source-files.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 // The same derivation tools/build.mjs and tools/check-components.mjs call, so a
@@ -26,9 +27,8 @@ function classBody(src, cls) {
   return src.slice(start, i - 1);
 }
 const eventsByTag = {};
-for (const f of readdirSync(join(ROOT, "src", "js", "wc"))) {
-  if (!f.endsWith(".mjs")) continue;
-  const src = readFileSync(join(ROOT, "src", "js", "wc", f), "utf8");
+for (const f of listWcFragments()) {
+  const src = readWcFragment(f);
   for (const m of src.matchAll(/define\("(contour-[a-z0-9-]+)",\s*([A-Za-z0-9_$]+)\)/g)) {
     const body = classBody(src, m[2]);
     if (!body) continue;

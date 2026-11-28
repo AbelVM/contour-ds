@@ -7,7 +7,7 @@
     "blocks": 250,
     "elements": 932,
     "variants": 134,
-    "states": 391,
+    "states": 394,
     "tokens": 2747,
     "vars": 16,
     "inputs": 27,
@@ -3997,7 +3997,7 @@
       "sheets": [
         "components-docs.css"
       ],
-      "rules": 22,
+      "rules": 24,
       "elements": [
         "c-diff__line",
         "c-diff__line--add",
@@ -4007,6 +4007,8 @@
       ],
       "variants": [],
       "states": [
+        ":has(> :nth-child(2)",
+        ":last-child",
         "[dir=\"rtl\"]"
       ],
       "attributes": [
@@ -7090,7 +7092,7 @@
         "components-misc-overlays.css",
         "utilities.css"
       ],
-      "rules": 70,
+      "rules": 71,
       "elements": [
         "c-legend__audit",
         "c-legend__break-input",
@@ -7128,6 +7130,7 @@
       ],
       "states": [
         ":disabled",
+        ":focus-visible",
         ":hover",
         "[aria-pressed=\"false\"]",
         "[data-series=\"1\"]",

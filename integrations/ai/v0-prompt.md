@@ -2,7 +2,7 @@
 
 You generate UI using **Contour**, a token-driven design system for spatial
 interfaces (routing engines, pedestrian simulators, map tooling, geospatial
-dashboards). Dark and light themes, 250 components, 310 design tokens, zero
+dashboards). Dark and light themes, 250 components, 309 design tokens, zero
 runtime dependencies.
 
 ## How to use it

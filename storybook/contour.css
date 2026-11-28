@@ -3474,6 +3474,8 @@
     border: 0;
     border-radius: 0;
     background: none;
+    min-inline-size: 0;
+    flex: 1 1 auto;
   }
 
   .c-legend__title {
@@ -3528,6 +3530,9 @@
     max-inline-size: calc(12rem * var(--density, 1));
     min-block-size: var(--target-option);
     min-inline-size: var(--target-option);
+  }
+  .c-legend__item:focus-visible {
+    outline-offset: -2px;
   }
   .c-legend__item > * {
     min-inline-size: 0;
@@ -11131,9 +11136,13 @@
 
     .c-diff__line {
       display: grid;
-      grid-template-columns: 2.5rem 2.5rem minmax(0, 1fr);
+      grid-template-columns: 2.5rem 2.5rem minmax(max-content, 1fr);
       white-space: pre;
-      overflow: hidden;
+
+      /* Shadow diff lines have only sign + content (2 children), no line-number gutter. */
+      &:has(> :nth-child(2):last-child) {
+        grid-template-columns: 2.5rem minmax(max-content, 1fr);
+      }
 
       &.c-diff__line--add {
         background: color-mix(in oklab, var(--color-success) 4%, transparent);

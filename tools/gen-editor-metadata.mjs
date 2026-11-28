@@ -14,6 +14,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { parseRegisteredTags } from "./lib/parse.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 const DIST = join(ROOT, "dist");
@@ -22,16 +23,8 @@ function readJson(name) {
   return JSON.parse(readFileSync(join(DIST, name), "utf8"));
 }
 
-function parseRegisteredTags(dts) {
-  // Extract "tag-name": InterfaceName; pairs from HTMLElementTagNameMap
-  const mapMatch = dts.match(/interface HTMLElementTagNameMap\s*\{([\s\S]*?)\n\s*\}/);
-  if (!mapMatch) throw new Error("HTMLElementTagNameMap not found in contour.d.ts");
-  const tags = new Map();
-  for (const m of mapMatch[1].matchAll(/"([^"]+)":\s*([^;]+);/g)) {
-    tags.set(m[1], m[2].trim());
-  }
-  return tags;
-}
+const dts = readFileSync(join(DIST, "contour.d.ts"), "utf8");
+const tags = parseRegisteredTags(dts);
 
 function blockToTag(name) {
   const base = name.replace(/^c-/, "");

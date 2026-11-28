@@ -31,13 +31,13 @@
  *   dist/svg/contour-mark.svg the brand mark
  */
 
-import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, existsSync, readdirSync, statSync } from "node:fs";
-import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { execSync } from "node:child_process";
 import { dirname, join } from "node:path";
 
 import { minifyCss, minifyJs } from "./lib/minify.mjs";
+import { listWcFragments, listFontFiles } from "./lib/source-files.mjs";
 import { buildDocuments } from "./lib/dtcg.mjs";
 import { buildComponentsDocument } from "./lib/components.mjs";
 import { buildDocs, guideProvenance, readGuide, stampTables } from "./lib/docs.mjs";
@@ -202,8 +202,7 @@ const wcFragNames = [
 // entry, and hydrate.mjs is the guide's lazy-hydration hook (R26-92). core.mjs
 // is concatenated into every bundle, so machinery that only a long document
 // needs lives in its own module and costs consumers nothing.
-const WC_NON_FRAGMENTS = new Set(["index.mjs", "hydrate.mjs"]);
-const _wcDir = readdirSync(join(root, "src/js/wc")).filter((f) => f.endsWith(".mjs") && !WC_NON_FRAGMENTS.has(f)).sort();
+const _wcDir = listWcFragments();
 const _wcListed = [...wcFragNames].sort();
 if (JSON.stringify(_wcDir) !== JSON.stringify(_wcListed)) {
   console.error("build: wcFragNames out of sync with src/js/wc/:");
@@ -341,23 +340,20 @@ writeFileSync(join(dist, "contour.esm.min.js"), `${await minifyJs(jsEsm)}\n`, "u
 // wcFragNames and its assertion live above the rmSync, so a refused tree keeps
 // the previous dist/.
 const wcFrags = wcFragNames;
-function stripWc(code) {
+function stripWc(code, { stripExports = false } = {}) {
   code = code.replace(/^\s*import\s+[^;]*;?\s*$/gm, "");
-  code = code.replace(/^\s*export\s+/gm, "");
-  code = code.replace(/^\s*export\s*\{[^}]*\}\s*;?\s*$/gm, "");
+  if (stripExports) {
+    code = code.replace(/^\s*export\s+/gm, "");
+    code = code.replace(/^\s*export\s*\{[^}]*\}\s*;?\s*$/gm, "");
+  }
   return code;
 }
-const wcBody = wcFrags.map((f) => stampVersion(stripWc(readFileSync(join(root, "src/js/wc", f), "utf-8")))).join("\n");
-// The all-in bundle carries the version string so a consumer can read it from
-// the shipped bytes (R24-181): index.mjs is excluded from the bundle (it is
-// stamped separately), so without this the monolith had no version at all.
-const wcVersionStamp = `var CONTOUR_VERSION = ${JSON.stringify(PKG_VERSION)};\n`;
-// R24-96: publish the version, namespace and ready signal from the bundle
-// itself, not only from the excluded index.mjs entry. A consumer loading
-// contour-wc.min.js (the IIFE the guide and templates use) gets the same
-// window.ContourVersion / window.Contour / contour:ready contract that
-// dist/wc/index.mjs publishes for ESM consumers.
-const wcPublish = `
+
+// R24-96: publish the version, namespace and ready signal from a bundle.
+// `kind` is "var" for classic/IIFE bundles, "export var" for ESM bundles.
+// Mirrors what dist/wc/index.mjs publishes for ESM consumers.
+function publishBlock(kind) {
+  return `
 if (typeof window !== "undefined") {
   window.ContourVersion = CONTOUR_VERSION;
   if (!window.Contour) window.Contour = {
@@ -367,6 +363,18 @@ if (typeof window !== "undefined") {
   queueMicrotask(() => { try { window.dispatchEvent(new CustomEvent("contour:ready", { detail: { version: CONTOUR_VERSION, count: REGISTERED.length } })); } catch (e) {} });
 }
 `;
+}
+const wcBody = wcFrags.map((f) => stampVersion(stripWc(readFileSync(join(root, "src/js/wc", f), "utf-8"), { stripExports: true }))).join("\n");
+// The all-in bundle carries the version string so a consumer can read it from
+// the shipped bytes (R24-181): index.mjs is excluded from the bundle (it is
+// stamped separately), so without this the monolith had no version at all.
+const wcVersionStamp = `var CONTOUR_VERSION = ${JSON.stringify(PKG_VERSION)};\n`;
+// R24-96: publish the version, namespace and ready signal from the bundle
+// itself, not only from the excluded index.mjs entry. A consumer loading
+// contour-wc.min.js (the IIFE the guide and templates use) gets the same
+// window.ContourVersion / window.Contour / contour:ready contract that
+// dist/wc/index.mjs publishes for ESM consumers.
+const wcPublish = publishBlock("var");
 const wc = `(function () {\n  "use strict";\n${wcVersionStamp}${wcBody}\n${wcPublish}})();\n`;
 writeFileSync(join(dist, "contour-wc.js"), wc, "utf-8");
 writeFileSync(join(dist, "contour-wc.min.js"), `${await minifyJs(wc)}\n`, "utf-8");
@@ -401,11 +409,7 @@ console.log("  BUILD: WC version stamp verified");
 // Same fragments, but kept as an ES module: imports are dropped (everything
 // is inlined) while `export` declarations survive, so a bundler can drop
 // unused exports. Registration side effects still run on import.
-function stripWcEsm(code) {
-  code = code.replace(/^\s*import\s+[^;]*;?\s*$/gm, "");
-  return code;
-}
-const wcEsmBody = wcFrags.map((f) => stampVersion(stripWcEsm(readFileSync(join(root, "src/js/wc", f), "utf-8")))).join("\n");
+const wcEsmBody = wcFrags.map((f) => stampVersion(stripWc(readFileSync(join(root, "src/js/wc", f), "utf-8")))).join("\n");
 console.log("  BUILD: WC ESM monolith body done");
 // Same version stamp as the IIFE bundle: the ESM monolith excludes index.mjs,
 // so it carries the version explicitly (R24-181).
@@ -413,16 +417,7 @@ const wcEsmVersionStamp = `export var CONTOUR_VERSION = ${JSON.stringify(PKG_VER
 // R24-96: same publish block as the IIFE (see above), so an ESM consumer who
 // imports the monolith gets window.ContourVersion / window.Contour /
 // contour:ready without also importing the excluded index.mjs.
-const wcEsmPublish = `
-if (typeof window !== "undefined") {
-  window.ContourVersion = CONTOUR_VERSION;
-  if (!window.Contour) window.Contour = {
-    format: { value: formatValue, number: (value, format, locale) => formatValue(value, format, locale), time: (value, locale) => { try { return new Intl.DateTimeFormat(locale || undefined).format(new Date(value)); } catch (e) { return String(value); } }, locale: (locale) => locale || (typeof navigator !== "undefined" ? navigator.language : "en") },
-    markers: { shapes: MARKER_SHAPES, styles: markerStyles, assign: assignMarkers },
-  };
-  queueMicrotask(() => { try { window.dispatchEvent(new CustomEvent("contour:ready", { detail: { version: CONTOUR_VERSION, count: REGISTERED.length } })); } catch (e) {} });
-}
-`;
+const wcEsmPublish = publishBlock("export var");
 const wcEsm = `${wcEsmVersionStamp}${wcEsmBody}\n${wcEsmPublish}`;
 writeFileSync(join(dist, "contour-wc.esm.js"), wcEsm, "utf-8");
 writeFileSync(join(dist, "contour-wc.esm.min.js"), `${await minifyJs(wcEsm)}\n`, "utf-8");
@@ -440,16 +435,7 @@ const WC_CORE = ["core.mjs", "svg.mjs", "behaviours.mjs", "states.mjs", "registr
 // contour-wc-<family>.esm.js gets window.ContourVersion / window.Contour /
 // contour:ready without also importing the excluded index.mjs entry. Mirrors
 // wcEsmPublish (build.mjs:412) but uses export var for the ESM family context.
-const familyPublish = `
-if (typeof window !== "undefined") {
-  window.ContourVersion = CONTOUR_VERSION;
-  if (!window.Contour) window.Contour = {
-    format: { value: formatValue, number: (value, format, locale) => formatValue(value, format, locale), time: (value, locale) => { try { return new Intl.DateTimeFormat(locale || undefined).format(new Date(value)); } catch (e) { return String(value); } }, locale: (locale) => locale || (typeof navigator !== "undefined" ? navigator.language : "en") },
-    markers: { shapes: MARKER_SHAPES, styles: markerStyles, assign: assignMarkers },
-  };
-  queueMicrotask(() => { try { window.dispatchEvent(new CustomEvent("contour:ready", { detail: { version: CONTOUR_VERSION, count: REGISTERED.length } })); } catch (e) {} });
-}
-`;
+const familyPublish = publishBlock("export var");
 
 const WC_FAMILIES = {
   navigation: ["navigation.mjs", "navigation-menu.mjs", "navigation-shell.mjs", "navigation-tree.mjs"],
@@ -518,7 +504,7 @@ for (const [family, files] of Object.entries(WC_FAMILIES)) {
 console.log("  BUILD: WC family dependency check done");
 for (const [family, files] of Object.entries(WC_FAMILIES)) {
   const depFiles = (WC_DEPENDENCIES[family] || []).flatMap((d) => WC_FAMILIES[d] || []);
-  const familyBody = [...WC_CORE, ...depFiles, ...files].map((f) => stampVersion(stripWcEsm(readFileSync(join(root, "src/js/wc", f), "utf-8")))).join("\n");
+  const familyBody = [...WC_CORE, ...depFiles, ...files].map((f) => stampVersion(stripWc(readFileSync(join(root, "src/js/wc", f), "utf-8")))).join("\n");
   const familyEsm = `${familyBody}\n${familyPublish}`;
   writeFileSync(join(dist, `contour-wc-${family}.esm.js`), familyEsm, "utf-8");
   const familyMin = `${await minifyJs(familyEsm)}\n`;
@@ -700,66 +686,13 @@ copyFileSync(
 // The @font-face rules live in src/css/fonts.css and use relative
 // `fonts/...` paths, which resolve identically from src/css/ and dist/.
 mkdirSync(join(dist, "fonts"), { recursive: true });
-for (const f of readdirSync(join(root, "src/css/fonts"))) {
-  if (f === "OFL.txt") continue;
+for (const f of listFontFiles()) {
   copyFileSync(join(root, "src/css/fonts", f), join(dist, "fonts", f));
 }
 copyFileSync(join(root, "src/css/fonts/OFL.txt"), join(dist, "fonts/OFL.txt"));
-console.log("  BUILD: assets done, starting manifest");
+console.log("  BUILD: assets done");
 
 const size = (path) => (existsSync(path) ? `${(readFileSync(path).length / 1024).toFixed(1)} kB` : "—");
-
-// -- The manifest ------------------------------------------------------------
-// A failed build leaves the previous `dist/` in place, and every lane that
-// runs after it then certifies code that was never built. The manifest is what
-// lets `tools/check-size.mjs` tell a large bundle apart from a stale one: it
-// records what the sources were at the moment this output was produced.
-const manifestSources = [
-  ...readdirSync(join(root, "src/css")).filter((f) => f.endsWith(".css")).map((f) => join(root, "src/css", f)),
-  // Self-hosted fonts (C-52) are build inputs too: the @font-face rules in
-  // src/css/fonts.css point at them, and dist/fonts/ is a copy. A font swap
-  // that nobody rebuilds must not certify as current.
-  ...readdirSync(join(root, "src/css/fonts")).map((f) => join(root, "src/css/fonts", f)),
-  join(root, "src/js/ds.js"),
-  // Web-component fragments are build inputs too (BY2-I6): a wc-only change
-  // must trip the stale-dist guard, not certify as current.
-  ...readdirSync(join(root, "src/js/wc")).filter((f) => f.endsWith(".mjs")).map((f) => join(root, "src/js/wc", f)),
-  join(root, "src/svg/contour-mark.svg"),
-  // `index.html` is a build input now that `dist/docs/` is derived from it. This
-  // list named only `src/`, so the guide could be edited and `check-size` would
-  // still certify `dist/` as current: the staleness guard had a hole exactly as
-  // wide as the newest output. `check-docs` re-derives the bytes independently,
-  // which catches an edit to a doc; this line catches the source it was generated
-  // from moving under a bundle nobody rebuilt.
-  join(root, "index.html"),
-];
-
-// Source revision for provenance (R12-36): record the git commit the build was
-// produced from, so a shipped artifact can be traced back to its source.
-let sourceRevision = null;
-try {
-  sourceRevision = execSync("git rev-parse HEAD", { cwd: root, stdio: ["ignore", "pipe", "ignore"] }).toString().trim() || null;
-} catch (e) { sourceRevision = null; }
-
-const manifest = {
-  builtAt: new Date().toISOString(),
-  sourceRevision,
-  sources: Object.fromEntries(
-    manifestSources.map((p) => {
-      const buf = readFileSync(p);
-      return [p.slice(root.length + 1), { bytes: buf.length, mtimeMs: statSync(p).mtimeMs, sha256: createHash("sha256").update(buf).digest("hex").slice(0, 16) }];
-    }),
-  ),
-  outputs: {
-    ...Object.fromEntries(
-      ["contour.css", "contour.min.css", "contour.js", "contour.min.js", "contour.tokens.json", "contour.themes.json", "contour.components.json", "docs/index.json", "registry/registry.json", "svg/contour-mark.svg"].map((f) => [f, statSync(join(dist, f)).size]),
-    ),
-    ...surfaceSizes,
-    ...familySizes,
-  },
-};
-writeFileSync(join(dist, "build-manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`, "utf-8");
-console.log("  BUILD: manifest done, starting llms");
 
 console.log("dist:");
 console.log(`  contour.css         ${size(join(dist, "contour.css"))}`);
@@ -776,21 +709,8 @@ console.log(`  contour-wc.esm.min.js ${size(join(dist, "contour-wc.esm.min.js"))
 for (const family of Object.keys(WC_FAMILIES)) {
   console.log(`  contour-wc-${family}.esm.min.js ${size(join(dist, `contour-wc-${family}.esm.min.js`))}`);
 }
-// The export accounting, printed from the build rather than from a note: every
+// -- The export accounting, printed from the build rather than from a note: every
 // declared token must land on one side of this sum or the export is partial.
 // Regenerate llms-full.txt and .well-known/llms.txt from dist/docs/ (C-49).
 // Wired into the build so the copies cannot drift from the docs package.
-{
-  const llmsIndex = JSON.parse(readFileSync(join(dist, "docs", "index.json"), "utf8"));
-  let full = "# Contour — full documentation\n\n";
-  full += "Generated from dist/docs/. See llms.txt for the index.\n\n";
-  for (const sec of llmsIndex.sections) {
-    const content = readFileSync(join(dist, "docs", sec.file.replace("docs/", "")), "utf8");
-    full += `\n---\n\n# ${sec.title || sec.id}\n\n${content}\n`;
-  }
-  writeFileSync(join(root, "llms-full.txt"), full);
-  const wellKnown = join(root, ".well-known");
-  if (!existsSync(wellKnown)) mkdirSync(wellKnown, { recursive: true });
-  writeFileSync(join(wellKnown, "llms.txt"), readFileSync(join(root, "llms.txt"), "utf8"));
-  console.log("  gen-llms: wrote llms-full.txt and .well-known/llms.txt");
-}
+execSync("node tools/gen-llms.mjs", { cwd: root, stdio: "inherit" });

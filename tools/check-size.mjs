@@ -29,9 +29,11 @@
  */
 
 import { readFileSync, existsSync, statSync, readdirSync } from "node:fs";
-import { createHash } from "node:crypto";
 import { gzipSync, brotliCompressSync } from "node:zlib";
 import { join } from "node:path";
+
+import { compareSources } from "./lib/manifest-sources.mjs";
+import { SHIPPED_JSON, SHIPPED_CSS_PROFILES, COPIED_CSS_SOURCE } from "./lib/shipped-files.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 const DIST = join(ROOT, "dist");
@@ -191,35 +193,15 @@ if (!existsSync(manifestPath)) {
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
 
 // -- 1. Is this bundle the one the current sources produce? ------------------
-const stale = [];
-for (const [rel, recorded] of Object.entries(manifest.sources ?? {})) {
-  const path = join(ROOT, rel);
-  if (!existsSync(path)) {
-    stale.push(`${rel}: deleted since the build`);
-    continue;
-  }
-  const bytes = readFileSync(path);
-  const hash = createHash("sha256").update(bytes).digest("hex").slice(0, 16);
-  if (hash !== recorded.sha256) stale.push(`${rel}: changed since the build`);
-}
+// The manifest records each source's content hash at build time; re-hashing
+// here is the independent verification that dist/ matches the current src/.
+const { stale, missing } = compareSources(manifest, ROOT);
 
-// There used to be a second staleness test here: any source whose mtime was newer than
-// `builtAt` was called stale, on the theory that it caught "a source the manifest never
-// covered". It could not — the loop iterated `manifest.sources`, every entry of which
-// the hash pass above already reads. So its only unique behaviour was to fire when the
-// CONTENT was identical and only the timestamp had moved, which is a false red.
-//
-// That stayed latent until C-46 made `index.html` a build input, because
-// `tools/snippets.mjs` rewrites `index.html` unconditionally (line 220 writes without
-// comparing). Running the documented order — snippets, build, check-size — then became
-// impossible: the repo's own tooling reported the bundle stale against bytes it had not
-// changed. The hash pass is strictly stronger in both directions: it fires on every
-// content change, including one restored by `cp` with an OLDER mtime that this branch
-// waved through, and it stays quiet on a touch-only rewrite. So the branch is gone
-// rather than narrowed, and `builtAt` with it.
+const staleWithDetail = stale.map((rel) => `${rel}: changed since the build`);
+const missingWithDetail = missing.map((rel) => `${rel}: deleted since the build`);
 
-if (stale.length) {
-  fail(["check-size: dist/ is STALE — the bytes below are not what the current src/ produces.", ...stale.map((s) => "  " + s), "\nRun: node tools/build.mjs"]);
+if (staleWithDetail.length || missingWithDetail.length) {
+  fail(["check-size: dist/ is STALE — the bytes below are not what the current src/ produces.", ...staleWithDetail.map((s) => "  " + s), ...missingWithDetail.map((s) => "  " + s), "\nRun: node tools/build.mjs"]);
 }
 
 // -- 2. Does each bundle fit? -------------------------------------------------
@@ -327,6 +309,8 @@ const NAMED_UNBUDGETED = {
   "map-chrome-contract.json": "the vendor-control contract; read by check-dist",
   "map-chrome.mapbox.css": "a copy of src/css/map-chrome.css; byte-equality is check-dist's job",
   "map-chrome.maplibre.css": "a copy of src/css/map-chrome.css; byte-equality is check-dist's job",
+  "registry/": "the registry directory; budgeted as a directory above",
+  "registry/registry.json": "inside registry/ directory budget; check-dist asserts its shape",
   fonts: "self-hosted woff2 plus OFL text; presence is check-dist's job",
   svg: "the sprite sheets; url(#) resolution is check-defs' job",
   surfaces: "budgeted per bundle above, not as a directory",
@@ -346,6 +330,21 @@ const NAMED_UNBUDGETED = {
     fail([
       "check-size: dist/ ships files no gate accounts for:",
       ...unaccounted.map((f) => "  " + f + " — add it to BUDGETS, or name why it is unbudgeted"),
+    ]);
+  }
+
+  // Cross-reference: every file the shared shipped-files module declares must be
+  // accounted for here too — budgeted or named unbudgeted. This keeps the two
+  // gates' inventories in sync when a new artifact is added.
+  const unbudgetedShipped = [
+    ...SHIPPED_JSON,
+    ...SHIPPED_CSS_PROFILES,
+    ...Object.keys(COPIED_CSS_SOURCE),
+  ].filter((f) => !accounted.has(f));
+  if (unbudgetedShipped.length) {
+    fail([
+      "check-size: shared shipped-files list names entries this gate does not account for:",
+      ...unbudgetedShipped.map((f) => "  " + f + " — add to BUDGETS or NAMED_UNBUDGETED"),
     ]);
   }
 }
