@@ -219,7 +219,9 @@ class ContourFileTree extends ContourBase {
             row.className = "c-file-tree__row" + (node.dir ? " c-file-tree__row--dir" : "") + (node.active ? " c-file-tree__row--active" : "");
             row.style.setProperty("--depth", String(depth));
             const label = document.createElement("span");
-            label.textContent = node.label || node.name || "";
+            // R31-156: a folder/file glyph makes the tree scannable.
+            label.innerHTML = node.dir ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-folder" /></svg>' : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-file" /></svg>';
+            label.appendChild(document.createTextNode(" " + (node.label || node.name || "")));
             row.appendChild(label);
             this.appendChild(row);
             if (Array.isArray(node.children)) {
