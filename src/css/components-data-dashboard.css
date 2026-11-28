@@ -437,7 +437,6 @@
     font-size: var(--type-xs);
     color: var(--color-text);
     pointer-events: none;
-    white-space: nowrap;
   }
 
   .c-measure__readout {
