@@ -34881,6 +34881,12 @@
       ]
     },
     {
+      "name": "contour:rendered",
+      "keys": [
+        "renderCount"
+      ]
+    },
+    {
       "name": "contour:action",
       "keys": [
         "label"

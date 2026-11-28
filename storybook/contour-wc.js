@@ -85,6 +85,7 @@ const CONTOUR_EVENTS = Object.freeze({
     "contour:activity-clear": { payload: [], composed: true },
     "contour:activity-filter": { payload: ["unread"], composed: true },
     "contour:activity-select": { payload: ["index", "text"], composed: true },
+    "contour:rendered": { payload: ["renderCount"], composed: true },
     "contour:action": { payload: ["label"], composed: true },
     "contour:break-change": { payload: ["layer", "value"], composed: true },
     "contour:style-resolved": { payload: ["applied", "classification", "colors", "items", "layer", "n", "palette", "property", "value"], composed: true },
@@ -563,6 +564,40 @@ class ContourBase extends _ContourBaseParent {
       return this._contourRenderCount || 0;
     }
 
+    /**
+     * Resolves one microtask after the last render has settled (render →
+     * enhance → restore for a re-render, render → enhance for a first paint).
+     * Read it when a caller needs the measured result of an attribute change —
+     * a box that has been laid out, a control that exists — instead of waiting
+     * on a timer. Also announced as `contour:rendered`; a caller may listen for
+     * the event when it holds the element before it is connected.
+     */
+    get updateComplete() {
+      return this._renderTicket || Promise.resolve(this);
+    }
+
+    // R31-93: a re-render is synchronous, but its *effects* are not observable
+    // from outside, so consumers reached for `setTimeout(50)`. One microtask
+    // after the render settles, the promise resolves and the event fires with
+    // the render count that produced it.
+    _announceRendered() {
+      // The count is read now: two renders in one task each announce, and the
+      // later one would otherwise relabel the earlier event with its own count.
+      const renderCount = this.renderCount;
+      this._renderTicket = new Promise((resolve) => {
+        queueMicrotask(() => {
+          this._renderTicket = null;
+          resolve(this);
+          if (!this.isConnected) return;
+          this.dispatchEvent(new CustomEvent("contour:rendered", {
+            bubbles: true,
+            composed: true,
+            detail: { renderCount },
+          }));
+        });
+      });
+    }
+
     _countRender() {
       this._contourRenderCount = (this._contourRenderCount || 0) + 1;
     }
@@ -694,6 +729,7 @@ class ContourBase extends _ContourBaseParent {
          this._detachInnerFormControls();
          this._wireFormData();
          this._wireValueTracking();
+         this._announceRendered();
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
@@ -934,6 +970,7 @@ class ContourBase extends _ContourBaseParent {
        } finally {
         this._contourRendering = false;
       }
+      this._announceRendered();
     }
 
     disconnectedCallback() {
