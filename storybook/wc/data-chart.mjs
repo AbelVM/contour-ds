@@ -1,6 +1,6 @@
 import { ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, parseArrayAttr, stateLabel } from './states.mjs';
-import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths, niceTicks } from './svg.mjs';
+import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths, niceTicks, isMissing } from './svg.mjs';
 import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.mjs';
 
 const STREAM_BUFFER_MAX = 600;
@@ -255,6 +255,11 @@ class ContourChart extends ContourBase {
           const swatch = document.createElement("span");
           swatch.className = "c-chart__legend-swatch";
           swatch.style.setProperty("--c", this._seriesColor(s, i));
+          // R31-53: carry the series index and style so the swatch draws the
+          // same dash the line carries (a solid square beside a dashed line is
+          // a mismatch). CSS renders a dashed sample for data-style="line".
+          swatch.dataset.series = String((i % 8) + 1);
+          swatch.dataset.style = s.style || "line";
           item.appendChild(swatch);
           item.appendChild(document.createTextNode(s.label));
           legend.appendChild(item);
@@ -405,6 +410,8 @@ svg.setAttribute("role", "group");
                   svg.setAttribute("preserveAspectRatio", "none");
                   svg.style.cssText = "position: absolute; inset: 0; width: 100%; height: 100%";
                   barRects(vals).forEach((r, ri) => {
+                    // R31-50: a missing value is not a zero bar — skip it.
+                    if (r.missing) return;
                     const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
                     rect.setAttribute("class", "c-chart__bar");
                     rect.setAttribute("data-series", String(i + 1));
@@ -477,6 +484,7 @@ svg.setAttribute("role", "group");
                     });
                   }
                   barRects(plotVals, backgroundVals.length ? { max: sharedMax } : undefined).forEach((r, ri) => {
+                    if (r.missing) return; // R31-50: missing is not a zero bar
                     const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
                     rect.setAttribute("class", "c-chart__bar");
                     rect.setAttribute("data-series", String(i + 1));
@@ -499,36 +507,52 @@ svg.setAttribute("role", "group");
                  svg.setAttribute("viewBox", "0 0 300 120");
                  svg.setAttribute("preserveAspectRatio", "none");
                  svg.style.cssText = "position: absolute; inset: 0; width: 100%; height: 100%";
-                 const pts = (Array.isArray(s.values) ? s.values : []).map((v) => {
-                   if (Array.isArray(v)) return { x: Number(v[0]) || 0, y: Number(v[1]) || 0 };
-                   return { x: Number(v && v.x) || 0, y: Number(v && v.y) || 0 };
-                 });
+                  // R31-50: a missing point (null/undefined entry) is skipped,
+                  // not plotted at the origin.
+                  const pts = (Array.isArray(s.values) ? s.values : []).filter((v) => !isMissing(v)).map((v) => {
+                    if (Array.isArray(v)) return { x: Number(v[0]) || 0, y: Number(v[1]) || 0 };
+                    return { x: Number(v && v.x) || 0, y: Number(v && v.y) || 0 };
+                  });
                  const xs = pts.map((p) => p.x);
                  const ys = pts.map((p) => p.y);
                  const minX = xs.length ? Math.min.apply(null, xs) : 0;
                  const maxX = xs.length ? Math.max.apply(null, xs) : 1;
                  const minY = ys.length ? Math.min.apply(null, ys) : 0;
                  const maxY = ys.length ? Math.max.apply(null, ys) : 1;
-                 const xRange = (maxX - minX) || 1;
-                 const yRange = (maxY - minY) || 1;
-                 pts.forEach((p, pi) => {
-                   const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-                   circle.setAttribute("class", "c-chart__point");
-                   circle.setAttribute("data-series", String(i + 1));
-                   circle.setAttribute("data-index", String(pi));
-                   circle.style.setProperty("--c", color);
-                   const cx = ((p.x - minX) / xRange) * 300;
-                   const cy = 120 - ((p.y - minY) / yRange) * 120;
-                   circle.setAttribute("cx", cx.toFixed(2));
-                   circle.setAttribute("cy", cy.toFixed(2));
-                   circle.setAttribute("r", "3");
-                   circle.setAttribute("tabindex", pi === 0 ? "0" : "-1");
-                   circle.setAttribute("role", "button");
-                   circle.setAttribute("data-title", p.x + ", " + p.y);
-                   circle.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + p.x + ", " + p.y);
-                   svg.appendChild(circle);
-                 });
-                 frag.appendChild(svg);
+                  const xRange = (maxX - minX) || 1;
+                  const yRange = (maxY - minY) || 1;
+                  // R31-56: a scatter of 10k points minted 10k focusable
+                  // circles (212 ms). Beyond the cap, decimate evenly and emit
+                  // contour:cap so a consumer knows the render is sampled.
+                  const SCATTER_CAP = 2000;
+                  let drawPts = pts;
+                  if (pts.length > SCATTER_CAP) {
+                    const stride = Math.ceil(pts.length / SCATTER_CAP);
+                    drawPts = pts.filter((_, idx) => idx % stride === 0);
+                    this.dispatchEvent(new CustomEvent("contour:cap", { bubbles: true, composed: true, detail: { series: i + 1, total: pts.length, shown: drawPts.length } }));
+                  }
+                  drawPts.forEach((p, pi) => {
+                    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    circle.setAttribute("class", "c-chart__point");
+                    circle.setAttribute("data-series", String(i + 1));
+                    circle.setAttribute("data-index", String(pi));
+                    circle.style.setProperty("--c", color);
+                    const cx = ((p.x - minX) / xRange) * 300;
+                    const cy = 120 - ((p.y - minY) / yRange) * 120;
+                    circle.setAttribute("cx", cx.toFixed(2));
+                    circle.setAttribute("cy", cy.toFixed(2));
+                    circle.setAttribute("r", "3");
+                    circle.setAttribute("tabindex", pi === 0 ? "0" : "-1");
+                    circle.setAttribute("role", "button");
+                    circle.setAttribute("data-title", p.x + ", " + p.y);
+                    circle.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + p.x + ", " + p.y);
+                    svg.appendChild(circle);
+                  });
+                  if (drawPts.length !== pts.length) {
+                    svg.setAttribute("data-decimated", String(pts.length));
+                    svg.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + " (" + drawPts.length + " " + labelText(this, "of", "of") + " " + pts.length + ")");
+                  }
+                  frag.appendChild(svg);
                } else {
                  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
                  svg.setAttribute("viewBox", "0 0 300 120");
@@ -540,24 +564,37 @@ svg.setAttribute("role", "group");
                  path.style.setProperty("--c", color);
                  path.setAttribute("d", smoothPath(s.values));
                  svg.appendChild(path);
-                 // Point markers for keyboard/click access.
-                 const pts = polylinePoints(s.values).split(" ").map((p) => p.split(",").map(Number));
-                 pts.forEach((pt, pi) => {
-                   const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-                   circle.setAttribute("class", "c-chart__point");
-                   circle.setAttribute("data-series", String(i + 1));
-                   circle.setAttribute("data-index", String(pi));
-                   circle.style.setProperty("--c", color);
-                   circle.setAttribute("cx", String(pt[0]));
-                   circle.setAttribute("cy", String(pt[1]));
-                   circle.setAttribute("r", "3");
-                   circle.setAttribute("tabindex", pi === 0 ? "0" : "-1");
-                   circle.setAttribute("role", "button");
-                    circle.setAttribute("data-title", String(s.values[pi]));
-                    circle.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + String(s.values[pi]));
-                   svg.appendChild(circle);
-                 });
-                 frag.appendChild(svg);
+                  // Point markers for keyboard/click access. R31-50: skip
+                  // missing values and use the same finite domain as the path,
+                  // so a marker never sits at an implied zero.
+                  const finiteVals = s.values.filter((v) => !isMissing(v)).map(Number).filter((v) => Number.isFinite(v));
+                  const mx = finiteVals.reduce((a, b) => (b > a ? b : a), finiteVals.length ? finiteVals[0] : 1);
+                  const mn = finiteVals.reduce((a, b) => (b < a ? b : a), finiteVals.length ? finiteVals[0] : 0);
+                  const rng = (mx - mn) || 1;
+                  const vlen = s.values.length || 1;
+                  let firstMark = true;
+                  s.values.forEach((v, pi) => {
+                    if (isMissing(v)) return;
+                    const num = Number(v);
+                    if (!Number.isFinite(num)) return;
+                    const cx = (pi / Math.max(1, vlen - 1)) * 300;
+                    const cy = 120 - ((num - mn) / rng) * 120;
+                    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    circle.setAttribute("class", "c-chart__point");
+                    circle.setAttribute("data-series", String(i + 1));
+                    circle.setAttribute("data-index", String(pi));
+                    circle.style.setProperty("--c", color);
+                    circle.setAttribute("cx", String(cx));
+                    circle.setAttribute("cy", String(cy));
+                    circle.setAttribute("r", "3");
+                    circle.setAttribute("tabindex", firstMark ? "0" : "-1");
+                    firstMark = false;
+                    circle.setAttribute("role", "button");
+                    circle.setAttribute("data-title", String(v));
+                    circle.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + String(v));
+                    svg.appendChild(circle);
+                  });
+                  frag.appendChild(svg);
                }
              });
            } else {
@@ -586,8 +623,14 @@ svg.setAttribute("role", "group");
             const tip = this.ensure(".c-chart__tooltip", () => { const el = document.createElement("div"); el.className = "c-chart__tooltip"; el.setAttribute("role", "tooltip"); el.setAttribute("hidden", ""); el.id = contourId("chart-tip"); return el; });
             tip.setAttribute("hidden", "");
           }
-// Accessible data-table fallback (R12-18): opt-in via `data-table` attribute. Renders a visually-hidden table of the series values so screen readers and no-JS consumers can read the data behind the graphic. The graphic remains the primary presentation.
-          if (this.hasAttribute("data-table")) {
+// Accessible data-table fallback (R12-18, R31-167): rendered BY DEFAULT when
+// the series carries values, so the no-JS/AT path exists without the author
+// opting in. `data-table="none"` (also off/false/0) is the explicit opt-out.
+// The graphic remains the primary presentation; the table is visually hidden.
+          const dataTableRaw = (this.getAttribute("data-table") || "").trim().toLowerCase();
+          const dataTableOff = dataTableRaw === "none" || dataTableRaw === "off" || dataTableRaw === "false" || dataTableRaw === "0";
+          const hasTabularValues = parsed.some((s) => Array.isArray(s && s.values) && s.values.length);
+          if (!dataTableOff && hasTabularValues) {
             let table = this.querySelector(".c-chart__data-table");
             if (!table) {
               table = document.createElement("table");
@@ -625,7 +668,8 @@ svg.setAttribute("role", "group");
               tr.appendChild(td0);
               for (let i = 0; i < maxLen; i++) {
                 const td = document.createElement("td");
-                td.textContent = vals[i] != null ? String(vals[i]) : "";
+                // R31-50: a missing value is an empty cell, not "0"/"NaN".
+                td.textContent = isMissing(vals[i]) ? "" : String(vals[i]);
                 tr.appendChild(td);
               }
               tbody.appendChild(tr);

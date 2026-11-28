@@ -5022,6 +5022,16 @@
     cursor: pointer;
     padding: 0;
   }
+  /* R31-68: an unset picker shows a "No colour" swatch instead of the native
+     input's implicit black, so the absence of a value is visible. */
+  .c-color-picker[data-empty] .c-color-picker__input {
+    opacity: 0.35;
+  }
+  .c-color-picker[data-empty]::before {
+    content: "No colour";
+    font-size: var(--type-xs);
+    color: var(--color-text-muted);
+  }
   .c-color-picker__alpha {
     inline-size: calc(6rem * var(--density, 1));
   }
@@ -5735,6 +5745,14 @@
   .c-carousel__track { display: flex; overflow: hidden; gap: calc(var(--space-sm) * var(--density, 1)); min-block-size: 4rem; }
   .c-carousel__status { font-size: var(--type-micro); color: var(--color-text-muted); }
   .c-carousel__slide { flex: 0 0 100%; }
+  /* R31-75: a media slide's image/video fills the slide width without
+     overflowing, so a portrait image cannot stretch the track. */
+  .c-carousel__slide--media img,
+  .c-carousel__slide--media video {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
   /* Only the active slide is shown; the component sets is-active + aria-hidden
      on the rest, so a non-active slide is removed from view rather than
      stacking beside the active one. */
@@ -7897,6 +7915,16 @@
     block-size: 0.7rem;
     border-radius: 2px;
     background: var(--c, var(--chart-1));
+  }
+
+  /* R31-53: a line series' swatch is a dashed line sample, not a solid square,
+     so the legend matches the dash the reader sees on the plot. */
+  .c-chart__legend-swatch[data-style="line"] {
+    inline-size: 1.1rem;
+    block-size: 0;
+    border-radius: 0;
+    background: transparent;
+    border-block-start: 2px dashed var(--c, var(--chart-1));
   }
 
   @media (width < 40rem) {

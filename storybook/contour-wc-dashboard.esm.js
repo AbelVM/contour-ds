@@ -84,6 +84,7 @@ export var CONTOUR_VERSION = "1.8.1";
     "contour:activity-filter": { payload: ["unread"], composed: true },
     "contour:activity-select": { payload: ["index", "text"], composed: true },
     "contour:rendered": { payload: ["renderCount"], composed: true },
+    "contour:cap": { payload: ["series", "total", "shown"], composed: true },
     "contour:action": { payload: ["label"], composed: true },
     "contour:break-change": { payload: ["layer", "value"], composed: true },
     "contour:style-resolved": { payload: ["applied", "classification", "colors", "items", "layer", "n", "palette", "property", "value"], composed: true },
@@ -1511,6 +1512,26 @@ export var CONTOUR_VERSION = "1.8.1";
 "use strict";
 
 /**
+ * R31-50: the one null/NaN policy. A value is "missing" when it is null or
+ * undefined, a non-finite number (NaN/Infinity), the `__missing` sentinel, or
+ * an empty string. Missing values are NOT zero: a line breaks at them, a bar
+ * is not drawn, and the data table leaves the cell empty. Every geometry
+ * helper and the chart renderer share this predicate so the three agree.
+ *
+ * @param {*} v
+ * @returns {boolean}
+ */
+export function isMissing(v) {
+  if (v == null) return true;
+  if (typeof v === "number") return !Number.isFinite(v);
+  if (typeof v === "string") {
+    const t = v.trim();
+    return t === "" || t === "__missing";
+  }
+  return false;
+}
+
+/**
  * Build an SVG arc path for a single donut slice.
  *
  * @param {number} cx centre x
@@ -1565,7 +1586,11 @@ export function donutSlices(values, opts) {
   const r = opts.r != null ? opts.r : 90;
   const inner = opts.inner != null ? opts.inner : 55;
   const gap = opts.gap != null ? opts.gap : 0.02;
-  const total = values.reduce((a, b) => a + (Number(b) || 0), 0) || 1;
+  // R31-51: the total is the sum of the POSITIVE slices only. A negative value
+  // is not a slice (it is skipped below), so including it in the total made the
+  // drawn sweeps overflow 360° (e.g. [10,-5,20] swept 432°). Excluding it keeps
+  // the ring a full circle and the centre total honest.
+  const total = values.reduce((a, b) => a + (Number(b) > 0 ? Number(b) : 0), 0) || 1;
   let angle = -Math.PI / 2;
   const out = [];
    values.forEach((v, i) => {
@@ -1598,7 +1623,10 @@ export function barRects(values, opts) {
   const width = opts.width != null ? opts.width : 300;
   const height = opts.height != null ? opts.height : 120;
   const gap = opts.gap != null ? opts.gap : 2;
-  const nums = values.map((v) => Number(v) || 0);
+  // R31-50: a missing value is not a zero-height bar. It is flagged so the
+  // renderer can skip it, and it does not contribute to the domain.
+  const missing = values.map(isMissing);
+  const nums = values.map((v, i) => (missing[i] ? 0 : Number(v) || 0));
   // R31-44: the domain includes 0, so a negative value hangs below a zero
   // baseline instead of being clamped to a zero-height bar at the foot. Each
   // rect carries `zeroY` (the baseline) so the axis and the bars agree.
@@ -1615,7 +1643,7 @@ export function barRects(values, opts) {
   const zeroY = height - ((0 - lo) / span) * height;
   return nums.map((v, i) => {
     const yv = height - ((v - lo) / span) * height;
-    return { x: i * slot + gap / 2, y: Math.min(yv, zeroY), width: barW, height: Math.abs(zeroY - yv), zeroY };
+    return { x: i * slot + gap / 2, y: Math.min(yv, zeroY), width: barW, height: missing[i] ? 0 : Math.abs(zeroY - yv), zeroY, missing: missing[i] };
   });
 }
 
@@ -1680,16 +1708,40 @@ export function polylinePoints(values, opts) {
  */
 /** Compute a smoothed SVG path. */
 export function smoothPath(values, opts) {
-  const pts = polylinePoints(values, opts).split(" ").map((p) => p.split(",").map(Number));
-  if (!pts.length) return "";
-  let d = `M ${pts[0][0]} ${pts[0][1]}`;
-  for (let i = 1; i < pts.length; i++) {
-    const prev = pts[i - 1];
-    const cur = pts[i];
-    const cpx = (prev[0] + cur[0]) / 2;
-    d += ` C ${cpx} ${prev[1]}, ${cpx} ${cur[1]}, ${cur[0]} ${cur[1]}`;
-  }
-  return d;
+  // R31-50: a missing value breaks the path into a new subpath (a gap), it is
+  // not drawn as zero. The domain ignores missing values.
+  opts = opts || {};
+  const width = opts.width != null ? opts.width : 300;
+  const height = opts.height != null ? opts.height : 120;
+  const finite = values.filter((v) => !isMissing(v)).map(Number).filter((v) => Number.isFinite(v));
+  const max = opts.max != null ? opts.max : (finite.length ? Math.max.apply(null, finite) : 1);
+  const min = opts.min != null ? opts.min : (finite.length ? Math.min.apply(null, finite) : 0);
+  const range = (Number.isFinite(max - min) && (max - min) !== 0) ? (max - min) : 1;
+  const n = values.length || 1;
+  const pts = values.map((v, i) => {
+    if (isMissing(v)) return null;
+    const num = Number(v);
+    if (!Number.isFinite(num)) return null;
+    const x = (i / Math.max(1, n - 1)) * width;
+    const y = height - ((num - min) / range) * height;
+    return [x, y];
+  });
+  let d = "";
+  let seg = [];
+  const flush = () => {
+    if (!seg.length) return;
+    d += ` M ${seg[0][0]} ${seg[0][1]}`;
+    for (let k = 1; k < seg.length; k++) {
+      const prev = seg[k - 1];
+      const cur = seg[k];
+      const cpx = (prev[0] + cur[0]) / 2;
+      d += ` C ${cpx} ${prev[1]}, ${cpx} ${cur[1]}, ${cur[0]} ${cur[1]}`;
+    }
+    seg = [];
+  };
+  pts.forEach((p) => { if (p) seg.push(p); else flush(); });
+  flush();
+  return d.trim();
 }
 
 /**
@@ -4296,7 +4348,18 @@ class ContourKpi extends ContourBase {
            tone = (dir === "up") ? "bad" : (dir === "down" ? "good" : "neutral");
          }
          d.className = "c-delta c-delta--" + dir + " c-delta--" + tone;
-         d.textContent = delta;
+         // R31-57 (D13): the KPI delta was bare text, so polarity rode on
+         // colour alone. Render the same arrow contour-delta uses, then the
+         // signed value — shape carries the direction, colour is redundant.
+         d.textContent = "";
+         const icon = { up: "#i-arrow-up", down: "#i-arrow-down", flat: "#i-minus" }[dir] || "#i-arrow-up";
+         const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+         svg.setAttribute("aria-hidden", "true");
+         const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+         use.setAttribute("href", icon);
+         svg.appendChild(use);
+         d.appendChild(svg);
+         d.appendChild(document.createTextNode(" " + delta));
        } else {
         const d = this.querySelector(".c-kpi__foot .c-delta");
         if (d) d.remove();
@@ -5356,6 +5419,11 @@ class ContourChart extends ContourBase {
           const swatch = document.createElement("span");
           swatch.className = "c-chart__legend-swatch";
           swatch.style.setProperty("--c", this._seriesColor(s, i));
+          // R31-53: carry the series index and style so the swatch draws the
+          // same dash the line carries (a solid square beside a dashed line is
+          // a mismatch). CSS renders a dashed sample for data-style="line".
+          swatch.dataset.series = String((i % 8) + 1);
+          swatch.dataset.style = s.style || "line";
           item.appendChild(swatch);
           item.appendChild(document.createTextNode(s.label));
           legend.appendChild(item);
@@ -5506,6 +5574,8 @@ svg.setAttribute("role", "group");
                   svg.setAttribute("preserveAspectRatio", "none");
                   svg.style.cssText = "position: absolute; inset: 0; width: 100%; height: 100%";
                   barRects(vals).forEach((r, ri) => {
+                    // R31-50: a missing value is not a zero bar — skip it.
+                    if (r.missing) return;
                     const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
                     rect.setAttribute("class", "c-chart__bar");
                     rect.setAttribute("data-series", String(i + 1));
@@ -5578,6 +5648,7 @@ svg.setAttribute("role", "group");
                     });
                   }
                   barRects(plotVals, backgroundVals.length ? { max: sharedMax } : undefined).forEach((r, ri) => {
+                    if (r.missing) return; // R31-50: missing is not a zero bar
                     const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
                     rect.setAttribute("class", "c-chart__bar");
                     rect.setAttribute("data-series", String(i + 1));
@@ -5600,36 +5671,52 @@ svg.setAttribute("role", "group");
                  svg.setAttribute("viewBox", "0 0 300 120");
                  svg.setAttribute("preserveAspectRatio", "none");
                  svg.style.cssText = "position: absolute; inset: 0; width: 100%; height: 100%";
-                 const pts = (Array.isArray(s.values) ? s.values : []).map((v) => {
-                   if (Array.isArray(v)) return { x: Number(v[0]) || 0, y: Number(v[1]) || 0 };
-                   return { x: Number(v && v.x) || 0, y: Number(v && v.y) || 0 };
-                 });
+                  // R31-50: a missing point (null/undefined entry) is skipped,
+                  // not plotted at the origin.
+                  const pts = (Array.isArray(s.values) ? s.values : []).filter((v) => !isMissing(v)).map((v) => {
+                    if (Array.isArray(v)) return { x: Number(v[0]) || 0, y: Number(v[1]) || 0 };
+                    return { x: Number(v && v.x) || 0, y: Number(v && v.y) || 0 };
+                  });
                  const xs = pts.map((p) => p.x);
                  const ys = pts.map((p) => p.y);
                  const minX = xs.length ? Math.min.apply(null, xs) : 0;
                  const maxX = xs.length ? Math.max.apply(null, xs) : 1;
                  const minY = ys.length ? Math.min.apply(null, ys) : 0;
                  const maxY = ys.length ? Math.max.apply(null, ys) : 1;
-                 const xRange = (maxX - minX) || 1;
-                 const yRange = (maxY - minY) || 1;
-                 pts.forEach((p, pi) => {
-                   const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-                   circle.setAttribute("class", "c-chart__point");
-                   circle.setAttribute("data-series", String(i + 1));
-                   circle.setAttribute("data-index", String(pi));
-                   circle.style.setProperty("--c", color);
-                   const cx = ((p.x - minX) / xRange) * 300;
-                   const cy = 120 - ((p.y - minY) / yRange) * 120;
-                   circle.setAttribute("cx", cx.toFixed(2));
-                   circle.setAttribute("cy", cy.toFixed(2));
-                   circle.setAttribute("r", "3");
-                   circle.setAttribute("tabindex", pi === 0 ? "0" : "-1");
-                   circle.setAttribute("role", "button");
-                   circle.setAttribute("data-title", p.x + ", " + p.y);
-                   circle.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + p.x + ", " + p.y);
-                   svg.appendChild(circle);
-                 });
-                 frag.appendChild(svg);
+                  const xRange = (maxX - minX) || 1;
+                  const yRange = (maxY - minY) || 1;
+                  // R31-56: a scatter of 10k points minted 10k focusable
+                  // circles (212 ms). Beyond the cap, decimate evenly and emit
+                  // contour:cap so a consumer knows the render is sampled.
+                  const SCATTER_CAP = 2000;
+                  let drawPts = pts;
+                  if (pts.length > SCATTER_CAP) {
+                    const stride = Math.ceil(pts.length / SCATTER_CAP);
+                    drawPts = pts.filter((_, idx) => idx % stride === 0);
+                    this.dispatchEvent(new CustomEvent("contour:cap", { bubbles: true, composed: true, detail: { series: i + 1, total: pts.length, shown: drawPts.length } }));
+                  }
+                  drawPts.forEach((p, pi) => {
+                    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    circle.setAttribute("class", "c-chart__point");
+                    circle.setAttribute("data-series", String(i + 1));
+                    circle.setAttribute("data-index", String(pi));
+                    circle.style.setProperty("--c", color);
+                    const cx = ((p.x - minX) / xRange) * 300;
+                    const cy = 120 - ((p.y - minY) / yRange) * 120;
+                    circle.setAttribute("cx", cx.toFixed(2));
+                    circle.setAttribute("cy", cy.toFixed(2));
+                    circle.setAttribute("r", "3");
+                    circle.setAttribute("tabindex", pi === 0 ? "0" : "-1");
+                    circle.setAttribute("role", "button");
+                    circle.setAttribute("data-title", p.x + ", " + p.y);
+                    circle.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + p.x + ", " + p.y);
+                    svg.appendChild(circle);
+                  });
+                  if (drawPts.length !== pts.length) {
+                    svg.setAttribute("data-decimated", String(pts.length));
+                    svg.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + " (" + drawPts.length + " " + labelText(this, "of", "of") + " " + pts.length + ")");
+                  }
+                  frag.appendChild(svg);
                } else {
                  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
                  svg.setAttribute("viewBox", "0 0 300 120");
@@ -5641,24 +5728,37 @@ svg.setAttribute("role", "group");
                  path.style.setProperty("--c", color);
                  path.setAttribute("d", smoothPath(s.values));
                  svg.appendChild(path);
-                 // Point markers for keyboard/click access.
-                 const pts = polylinePoints(s.values).split(" ").map((p) => p.split(",").map(Number));
-                 pts.forEach((pt, pi) => {
-                   const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-                   circle.setAttribute("class", "c-chart__point");
-                   circle.setAttribute("data-series", String(i + 1));
-                   circle.setAttribute("data-index", String(pi));
-                   circle.style.setProperty("--c", color);
-                   circle.setAttribute("cx", String(pt[0]));
-                   circle.setAttribute("cy", String(pt[1]));
-                   circle.setAttribute("r", "3");
-                   circle.setAttribute("tabindex", pi === 0 ? "0" : "-1");
-                   circle.setAttribute("role", "button");
-                    circle.setAttribute("data-title", String(s.values[pi]));
-                    circle.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + String(s.values[pi]));
-                   svg.appendChild(circle);
-                 });
-                 frag.appendChild(svg);
+                  // Point markers for keyboard/click access. R31-50: skip
+                  // missing values and use the same finite domain as the path,
+                  // so a marker never sits at an implied zero.
+                  const finiteVals = s.values.filter((v) => !isMissing(v)).map(Number).filter((v) => Number.isFinite(v));
+                  const mx = finiteVals.reduce((a, b) => (b > a ? b : a), finiteVals.length ? finiteVals[0] : 1);
+                  const mn = finiteVals.reduce((a, b) => (b < a ? b : a), finiteVals.length ? finiteVals[0] : 0);
+                  const rng = (mx - mn) || 1;
+                  const vlen = s.values.length || 1;
+                  let firstMark = true;
+                  s.values.forEach((v, pi) => {
+                    if (isMissing(v)) return;
+                    const num = Number(v);
+                    if (!Number.isFinite(num)) return;
+                    const cx = (pi / Math.max(1, vlen - 1)) * 300;
+                    const cy = 120 - ((num - mn) / rng) * 120;
+                    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    circle.setAttribute("class", "c-chart__point");
+                    circle.setAttribute("data-series", String(i + 1));
+                    circle.setAttribute("data-index", String(pi));
+                    circle.style.setProperty("--c", color);
+                    circle.setAttribute("cx", String(cx));
+                    circle.setAttribute("cy", String(cy));
+                    circle.setAttribute("r", "3");
+                    circle.setAttribute("tabindex", firstMark ? "0" : "-1");
+                    firstMark = false;
+                    circle.setAttribute("role", "button");
+                    circle.setAttribute("data-title", String(v));
+                    circle.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + String(v));
+                    svg.appendChild(circle);
+                  });
+                  frag.appendChild(svg);
                }
              });
            } else {
@@ -5687,8 +5787,14 @@ svg.setAttribute("role", "group");
             const tip = this.ensure(".c-chart__tooltip", () => { const el = document.createElement("div"); el.className = "c-chart__tooltip"; el.setAttribute("role", "tooltip"); el.setAttribute("hidden", ""); el.id = contourId("chart-tip"); return el; });
             tip.setAttribute("hidden", "");
           }
-// Accessible data-table fallback (R12-18): opt-in via `data-table` attribute. Renders a visually-hidden table of the series values so screen readers and no-JS consumers can read the data behind the graphic. The graphic remains the primary presentation.
-          if (this.hasAttribute("data-table")) {
+// Accessible data-table fallback (R12-18, R31-167): rendered BY DEFAULT when
+// the series carries values, so the no-JS/AT path exists without the author
+// opting in. `data-table="none"` (also off/false/0) is the explicit opt-out.
+// The graphic remains the primary presentation; the table is visually hidden.
+          const dataTableRaw = (this.getAttribute("data-table") || "").trim().toLowerCase();
+          const dataTableOff = dataTableRaw === "none" || dataTableRaw === "off" || dataTableRaw === "false" || dataTableRaw === "0";
+          const hasTabularValues = parsed.some((s) => Array.isArray(s && s.values) && s.values.length);
+          if (!dataTableOff && hasTabularValues) {
             let table = this.querySelector(".c-chart__data-table");
             if (!table) {
               table = document.createElement("table");
@@ -5726,7 +5832,8 @@ svg.setAttribute("role", "group");
               tr.appendChild(td0);
               for (let i = 0; i < maxLen; i++) {
                 const td = document.createElement("td");
-                td.textContent = vals[i] != null ? String(vals[i]) : "";
+                // R31-50: a missing value is an empty cell, not "0"/"NaN".
+                td.textContent = isMissing(vals[i]) ? "" : String(vals[i]);
                 tr.appendChild(td);
               }
               tbody.appendChild(tr);
@@ -6426,12 +6533,15 @@ class ContourMeter extends ContourBase {
         this.setAttribute("aria-valuenow", ariaValue);
         this._meterAriaValue = ariaValue;
       }
-      const min = this.getAttribute("min");
-      const max = this.getAttribute("max");
-      if (min !== null) this.setAttribute("aria-valuemin", min);
-      else if (!this.hasAttribute("aria-valuemin")) this.setAttribute("aria-valuemin", "0");
-      if (max !== null) this.setAttribute("aria-valuemax", max);
-      else if (!this.hasAttribute("aria-valuemax")) this.setAttribute("aria-valuemax", "1");
+       const min = this.getAttribute("min");
+       const max = this.getAttribute("max");
+       // R31-57: aria-valuemax/min must match the value the bar is normalised
+       // against. The old default was "1", so a value of 35 announced
+       // "aria-valuemax=1" while the bar showed 35 %. Use the resolved bounds.
+       if (min !== null) this.setAttribute("aria-valuemin", min);
+       else this.setAttribute("aria-valuemin", String(min2));
+       if (max !== null) this.setAttribute("aria-valuemax", max);
+       else this.setAttribute("aria-valuemax", String(max2));
       for (const a of ["low", "high", "optimum"]) {
         const v = this.getAttribute(a);
         if (v !== null) this.setAttribute("data-" + a, v);
@@ -7007,8 +7117,8 @@ define("contour-stacked-bar", ContourStackedBar);
  * it is not a reflected property.
  */
 class ContourCategory extends ContourBase {
-    static get observed() { return ["items", "search", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "note", "limit", "sort", "cache-key", "no-cache"]; }
-    static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" }, note: { attribute: "note" }, limit: { attribute: "limit" }, sort: { attribute: "sort" } }; }
+    static get observed() { return ["items", "search", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "note", "limit", "sort", "format", "locale", "unit", "cache-key", "no-cache"]; }
+    static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" }, note: { attribute: "note" }, limit: { attribute: "limit" }, sort: { attribute: "sort" }, format: { attribute: "format" }, locale: { attribute: "locale" }, unit: { attribute: "unit" } }; }
     render() {
       this.classList.add("c-category");
       this.setAttribute("role", "listbox");
@@ -7045,7 +7155,10 @@ class ContourCategory extends ContourBase {
       });
       const limit = parseInt(this.getAttribute("limit") || "0", 10);
       if (limit > 0) items = items.slice(0, limit);
-      const max = items.reduce((m, it) => Math.max(m, (typeof it === "object" ? (it.value || 0) : Number(it) || 0)), 0) || 1;
+      // R31-60: scale bars against the largest MAGNITUDE, so a negative value
+      // produces a positive-width bar (a negative inline-size is invalid CSS
+      // and rendered nothing) and the sign is carried by the formatted value.
+      const max = items.reduce((m, it) => Math.max(m, Math.abs(typeof it === "object" ? (it.value || 0) : Number(it) || 0)), 0) || 1;
       items.forEach((it, idx) => {
         const value = (typeof it === "object") ? (it.value || 0) : (Number(it) || 0);
         const label = (typeof it === "object") ? (it.label || it.name || "") : String(it);
@@ -7061,11 +7174,11 @@ class ContourCategory extends ContourBase {
         barWrap.style.flex = "1";
         const bar = document.createElement("div");
         bar.className = "c-category__bar";
-        bar.style.inlineSize = ((value / max) * 100) + "%";
+        bar.style.inlineSize = ((Math.abs(value) / max) * 100) + "%";
         barWrap.appendChild(bar);
         const val = document.createElement("span");
         val.className = "c-category__value";
-        val.textContent = String(value);
+        val.textContent = formatValue(value, this.getAttribute("format"), this.getAttribute("locale"), this.getAttribute("unit"));
         item.appendChild(lbl);
         item.appendChild(barWrap);
         item.appendChild(val);
@@ -7178,7 +7291,9 @@ class ContourDonut extends ContourBase {
         if (iAttr) { items = parseArrayAttr(this, "items", warnBadJson); }
       }
       const values = items.map((it) => (typeof it === "object" ? (it.value || 0) : Number(it) || 0));
-      const total = values.reduce((a, b) => a + b, 0) || 1;
+      // R31-51: the centre total is the sum of the positive slices, matching
+      // donutSlices(); a negative value is not a slice and must not shrink it.
+      const total = values.reduce((a, b) => a + (b > 0 ? b : 0), 0) || 1;
       const brownoutLevel = this.brownoutLevel();
       const layerColor = this.getAttribute("color");
       const shedRing = this.shed("ring", 3);
@@ -7321,6 +7436,11 @@ class ContourTimeSeries extends ContourBase {
       const plot = document.createElement("div");
       plot.className = "c-time-series__plot";
       plot.setAttribute("part", "plot");
+      // R31-55: grouped bars are interleaved by index, not concatenated per
+      // series. The old loop appended every series-1 bar, then every series-2
+      // bar (order 1:0,1:1,1:2,2:0…), so a reader saw one series' full run
+      // before the next. Bars are queued per index and appended index-major.
+      const barQueue = [];
       series.forEach((s, si) => {
         const values = Array.isArray(s.values) ? s.values : [];
         const style = s.style || "bar";
@@ -7378,10 +7498,13 @@ class ContourTimeSeries extends ContourBase {
             bar.setAttribute("role", "button");
             bar.setAttribute("aria-label", label + ": " + String(v));
             bar.setAttribute("tabindex", i === 0 && si === 0 ? "0" : "-1");
-            plot.appendChild(bar);
+            (barQueue[i] || (barQueue[i] = [])).push(bar);
           });
         }
       });
+      // R31-55: append bars index-major (i outer, series inner) so grouped
+      // series read 1:0,2:0,1:1,2:1… instead of 1:0,1:1,2:0,2:1.
+      barQueue.forEach((group) => { if (group) group.forEach((bar) => plot.appendChild(bar)); });
       this.appendChild(plot);
       if (!series.length || !series.some((s) => Array.isArray(s.values) && s.values.length)) renderEmpty(this, "time-series");
 // R25-03: the note is chrome (shed ≥2); an authored axis row is chrome too and sheds at marks-only (≥3). The bars/points are the marks and survive every level.
@@ -7530,6 +7653,15 @@ class ContourPivot extends ContourBase {
         this.appendChild(empty);
         return;
       }
+      // R31-59: a column-header click actually sorts the rows by that column's
+      // aggregate (toggling desc/asc). The element only emitted contour:sort
+      // before, so the header looked interactive and did nothing.
+      if (this._pivotSort && this._pivotSort.col) {
+        const sortCol = this._pivotSort.col;
+        const sortDir = this._pivotSort.dir === "asc" ? 1 : -1;
+        const cellAgg = (row) => aggFn(data.filter((d) => d.row === row && d.col === sortCol).map((d) => Number(d.value)).filter((n) => Number.isFinite(n)));
+        visibleRows = visibleRows.slice().sort((ra, rb) => (cellAgg(ra) - cellAgg(rb)) * sortDir);
+      }
       const wrap = document.createElement("div");
       wrap.className = "c-table-wrap c-pivot__wrap";
       const table = document.createElement("table");
@@ -7601,7 +7733,14 @@ class ContourPivot extends ContourBase {
         if (filterInput) return;
         if (aggSelect) return;
         if (th && this.contains(th) && th.parentElement && th.parentElement.parentElement && th.parentElement.parentElement.tagName === "THEAD") {
-          this.dispatchEvent(new CustomEvent("contour:sort", { bubbles: true, composed: true, detail: { column: th.textContent.trim() } }));
+          const col = th.textContent.trim();
+          if (col) {
+            // R31-59: sort rows by this column, toggling direction on repeat.
+            const cur = this._pivotSort;
+            this._pivotSort = { col, dir: cur && cur.col === col && cur.dir === "desc" ? "asc" : "desc" };
+            this.requestRender();
+          }
+          this.dispatchEvent(new CustomEvent("contour:sort", { bubbles: true, composed: true, detail: { column: col } }));
           return;
         }
         if (td && this.contains(td)) {
@@ -8008,9 +8147,13 @@ class ContourThreshold extends ContourBase {
         return;
       }
 // R24-34: publish meter value range. fill=value, target=goal (both numbers) → announces real percentage, not bare string.
+// R31-57: clamp aria-valuenow into [0,100] (a value of 150 with max 100 is
+// invalid ARIA and the fill was invisible), and fold the target into the
+// announced value text so "150 of goal 100" is spoken, not just "150".
       const numValue = Number(rValue);
       if (Number.isFinite(numValue)) {
-        this.setAttribute("aria-valuenow", String(numValue));
+        const clamped = Math.min(100, Math.max(0, numValue));
+        this.setAttribute("aria-valuenow", String(clamped));
         this.setAttribute("aria-valuemin", "0");
         this.setAttribute("aria-valuemax", "100");
       } else {
@@ -8018,7 +8161,8 @@ class ContourThreshold extends ContourBase {
         this.removeAttribute("aria-valuemin");
         this.removeAttribute("aria-valuemax");
       }
-      if (label) this.setAttribute("aria-valuetext", label);
+      const spoken = [label, Number.isFinite(numValue) ? String(numValue) : null, target ? (labelText(this, "target", "target") + " " + target) : null].filter(Boolean).join(", ");
+      if (spoken) this.setAttribute("aria-valuetext", spoken);
       else this.removeAttribute("aria-valuetext");
       if (rValue) {
         const v = this.ensure(".c-threshold__fill", () => { const el = document.createElement("span"); el.className = "c-threshold__fill"; return el; });
@@ -8939,10 +9083,14 @@ class ContourSparkline extends ContourBase {
           svg.setAttribute("title", this.getAttribute("aria-label") || "Sparkline");
           // R24-26: domain auto-scaling. Find min/max of the data and scale
           // to 0-30 so values outside 0-1 don't go off-canvas.
-          const dMin = Math.min(...vals);
-          const dMax = Math.max(...vals);
-          const dRange = dMax - dMin || 1;
-          const scale = (v) => 30 - ((v - dMin) / dRange) * 30;
+           const dMin = Math.min(...vals);
+           const dMax = Math.max(...vals);
+           const dRange = dMax - dMin || 1;
+           const scale = (v) => 30 - ((v - dMin) / dRange) * 30;
+           // R31-52: the hover dot must use the SAME min/max mapping as the
+           // line. It used `30 - val*30` (raw value), so a mid hover on
+           // [100,200,300,400] placed the dot at cy -8970, far off-canvas.
+           this._sparkScale = { min: dMin, range: dRange };
           const n = vals.length;
           const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
           path.setAttribute("d", vals.map((p, i) => (i === 0 ? "M" : "L") + " " + (n === 1 ? 50 : i * 100 / (n - 1)) + " " + scale(p)).join(" "));
@@ -8984,7 +9132,9 @@ class ContourSparkline extends ContourBase {
         const idx = Math.round(pct * (pts.length - 1));
         const val = pts[idx];
         const cx = pts.length === 1 ? 50 : (idx * 100 / (pts.length - 1));
-        const cy = 30 - val * 30;
+        // R31-52: map through the line's own domain, not the raw value.
+        const sc = this._sparkScale || { min: Math.min(...pts), range: (Math.max(...pts) - Math.min(...pts)) || 1 };
+        const cy = 30 - ((val - sc.min) / sc.range) * 30;
         if (dot) {
           dot.setAttribute("cx", String(cx));
           dot.setAttribute("cy", String(cy));
@@ -9057,7 +9207,40 @@ class ContourChartGrid extends ContourBase {
         t.textContent = title;
       }
       const series = remoteData(this, "series");
-      if (!series && !title) renderEmpty(this, "chart-grid");
+      // R31-54: the element read `series` and drew only a title — a grid with
+      // no cells. Render one mini-sparkline cell per series so the data is
+      // actually shown. Accepts [{label,values}] or [[…],[…]].
+      let parsedSeries = [];
+      if (series) { try { const p = JSON.parse(series); if (Array.isArray(p)) parsedSeries = p; } catch (e) { /* keep empty */ } }
+      Array.from(this.querySelectorAll(".c-chart-grid__cell")).forEach((n) => n.remove());
+      parsedSeries.forEach((s, i) => {
+        const values = Array.isArray(s) ? s : (s && Array.isArray(s.values) ? s.values : []);
+        const label = (!Array.isArray(s) && s && s.label) ? s.label : labelText(this, "series", "Series") + " " + (i + 1);
+        const nums = values.map(Number).filter(Number.isFinite);
+        const cell = document.createElement("div");
+        cell.className = "c-chart-grid__cell";
+        const lbl = document.createElement("span");
+        lbl.className = "c-chart-grid__label";
+        lbl.textContent = label;
+        cell.appendChild(lbl);
+        if (nums.length > 1) {
+          const lo = Math.min(...nums), hi = Math.max(...nums), range = (hi - lo) || 1;
+          const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          svg.setAttribute("class", "c-chart-grid__spark");
+          svg.setAttribute("viewBox", "0 0 100 30");
+          svg.setAttribute("preserveAspectRatio", "none");
+          svg.setAttribute("aria-hidden", "true");
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", nums.map((v, idx) => (idx === 0 ? "M" : "L") + " " + (idx * 100 / (nums.length - 1)) + " " + (30 - ((v - lo) / range) * 30)).join(" "));
+          path.style.stroke = "var(--chart-" + ((i % 8) + 1) + ")";
+          path.style.fill = "none";
+          path.style.strokeWidth = "2";
+          svg.appendChild(path);
+          cell.appendChild(svg);
+        }
+        this.appendChild(cell);
+      });
+      if (!parsedSeries.length && !title) renderEmpty(this, "chart-grid");
     }
   }
   define("contour-chart-grid", ContourChartGrid);

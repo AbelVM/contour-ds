@@ -1196,7 +1196,7 @@
       "name": "contour-carousel",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-carousel` (complete-widget). Elements: c-carousel__dot, c-carousel__dots, c-carousel__next, c-carousel__prev, c-carousel__slide, c-carousel__status, c-carousel__track."
+        "value": "Contour component `c-carousel` (complete-widget). Elements: c-carousel__dot, c-carousel__dots, c-carousel__next, c-carousel__prev, c-carousel__slide, c-carousel__slide--media, c-carousel__status, c-carousel__track."
       },
       "attributes": [
         {
@@ -1314,6 +1314,10 @@
           "description": "Attribute for c-category."
         },
         {
+          "name": "format",
+          "description": "Attribute for c-category."
+        },
+        {
           "name": "items",
           "description": "Attribute for c-category."
         },
@@ -1327,6 +1331,10 @@
         },
         {
           "name": "loading",
+          "description": "Attribute for c-category."
+        },
+        {
+          "name": "locale",
           "description": "Attribute for c-category."
         },
         {
@@ -1363,6 +1371,10 @@
         },
         {
           "name": "timeout",
+          "description": "Attribute for c-category."
+        },
+        {
+          "name": "unit",
           "description": "Attribute for c-category."
         }
       ],
@@ -5098,11 +5110,23 @@
           "description": "Attribute for c-layer-panel."
         },
         {
+          "name": "allow-opacity",
+          "description": "Attribute for c-layer-panel."
+        },
+        {
+          "name": "allow-projection",
+          "description": "Attribute for c-layer-panel."
+        },
+        {
           "name": "allow-remove",
           "description": "Attribute for c-layer-panel."
         },
         {
           "name": "allow-rename",
+          "description": "Attribute for c-layer-panel."
+        },
+        {
+          "name": "allow-reorder",
           "description": "Attribute for c-layer-panel."
         },
         {

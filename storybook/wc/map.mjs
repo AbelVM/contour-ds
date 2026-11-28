@@ -183,7 +183,7 @@ class ContourCoordinate extends ContourBase {
       span.textContent = text;
       // copy button
       let btn = this.querySelector(".c-coordinate__copy");
-      if (!btn) { btn = document.createElement("button"); btn.type = "button"; btn.className = "c-btn c-btn--sm c-btn--icon c-coordinate__copy"; btn.textContent = labelText(this, "copy", "Copy"); btn.setAttribute("aria-label", labelText(this, "copy-coordinate", "Copy coordinate")); btn.setAttribute("data-contour-label", "true"); this.appendChild(btn); }
+      if (!btn) { btn = document.createElement("button"); btn.type = "button"; btn.className = "c-btn c-btn--sm c-btn--icon c-coordinate__copy"; btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy" /></svg>'; btn.setAttribute("aria-label", labelText(this, "copy-coordinate", "Copy coordinate")); btn.setAttribute("data-contour-label", "true"); this.appendChild(btn); }
       btn.onclick = () => {
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -210,7 +210,7 @@ class ContourCoordinate extends ContourBase {
   }
 define("contour-coordinate", ContourCoordinate);
 class ContourLayerPanel extends ContourBase {
-    static get observed() { return ["label", "items", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "allow-rename", "allow-remove", "allow-duplicate", "allow-zoom", "cache-key", "no-cache"]; }
+    static get observed() { return ["label", "items", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "allow-rename", "allow-remove", "allow-duplicate", "allow-zoom", "allow-opacity", "allow-reorder", "allow-projection", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, items: { attribute: "items" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-layer-panel");
@@ -269,25 +269,43 @@ class ContourLayerPanel extends ContourBase {
            const name = typeof it === "string" ? it : (it.name || it.label || "");
            const caption = (typeof it === "object" && it) ? (it.caption || it.subtitle || "") : "";
            // Mint a stable per-item id (MAP-3): the reorder detail and every
-           const baseId = (typeof it === "object" && it && it.id) ? String(it.id) : (name ? name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") : "");
-           let layerId = baseId || "layer";
-           if (this._layerIdSeen == null) this._layerIdSeen = new Set();
-           if (this._layerIdSeen.has(layerId)) {
-             let n = 2;
-             while (this._layerIdSeen.has(layerId + "-" + n)) n++;
-             layerId = layerId + "-" + n;
-           }
-           this._layerIdSeen.add(layerId);
+            // R31-86: prefer an explicit id; otherwise reuse a previously minted
+            // id for this name (so a rename + re-render does not change the
+            // layer's identity), else slug the name. The map persists across
+            // renders; the per-render Set only de-duplicates within one render.
+            if (this._layerIdByName == null) this._layerIdByName = new Map();
+            const explicitId = (typeof it === "object" && it && it.id) ? String(it.id) : "";
+            let layerId;
+            if (explicitId) {
+              layerId = explicitId;
+            } else if (this._layerIdByName.has(name)) {
+              layerId = this._layerIdByName.get(name);
+            } else {
+              const slug = name ? name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") : "";
+              layerId = slug || "layer";
+              this._layerIdByName.set(name, layerId);
+            }
+            if (this._layerIdSeen == null) this._layerIdSeen = new Set();
+            if (this._layerIdSeen.has(layerId)) {
+              let n = 2;
+              while (this._layerIdSeen.has(layerId + "-" + n)) n++;
+              layerId = layerId + "-" + n;
+            }
+            this._layerIdSeen.add(layerId);
            const item = document.createElement("div");
            item.className = "c-layer-panel__item" + (it.dragging ? " c-layer-panel__item--dragging" : "");
            item.dataset.layerId = layerId;
-            // Drag handle: focusable grip for keyboard reorder (CDS-049).
-            const drag = document.createElement("button");
-            drag.type = "button";
-            drag.className = "c-drag-handle--dots";
-            drag.setAttribute("aria-label", labelText(this, "reorder", "Reorder") + " " + (name || labelText(this, "layer", "layer")));
-            drag.setAttribute("tabindex", "0");
-            item.appendChild(drag);
+             // Drag handle: focusable grip for keyboard reorder (CDS-049).
+             // R31-89: gated by allow-reorder (default on), like the other
+             // per-layer controls, so a consumer can drop it.
+             if (this.getAttribute("allow-reorder") !== "false") {
+               const drag = document.createElement("button");
+               drag.type = "button";
+               drag.className = "c-drag-handle--dots";
+               drag.setAttribute("aria-label", labelText(this, "reorder", "Reorder") + " " + (name || labelText(this, "layer", "layer")));
+               drag.setAttribute("tabindex", "0");
+               item.appendChild(drag);
+             }
              const toggle = document.createElement("button");
             toggle.type = "button";
             toggle.className = "c-layer-panel__toggle";
@@ -308,16 +326,19 @@ class ContourLayerPanel extends ContourBase {
               cap.textContent = caption;
               item.appendChild(cap);
             }
-            const opacity = document.createElement("input");
-             opacity.type = "range";
-             opacity.className = "c-layer-panel__opacity";
-             opacity.min = "0";
-             opacity.max = "100";
-              opacity.setAttribute("aria-label", labelText(this, "opacity-of", "Opacity of") + " " + (name || "layer"));
-              // R31-87: a re-render restores the value the user dragged, not the
-              // authored default.
-              opacity.value = savedOpacity.has(name) ? savedOpacity.get(name) : ((typeof it === "object" && it.opacity != null) ? it.opacity : "100");
-            item.appendChild(opacity);
+             // R31-89: opacity is gated by allow-opacity (default on).
+             if (this.getAttribute("allow-opacity") !== "false") {
+               const opacity = document.createElement("input");
+               opacity.type = "range";
+               opacity.className = "c-layer-panel__opacity";
+               opacity.min = "0";
+               opacity.max = "100";
+               opacity.setAttribute("aria-label", labelText(this, "opacity-of", "Opacity of") + " " + (name || "layer"));
+               // R31-87: a re-render restores the value the user dragged, not the
+               // authored default.
+               opacity.value = savedOpacity.has(name) ? savedOpacity.get(name) : ((typeof it === "object" && it.opacity != null) ? it.opacity : "100");
+               item.appendChild(opacity);
+             }
             // rename input (hidden by default, toggled via button)
             if (this.getAttribute("allow-rename") !== "false") {
             const renameBtn = document.createElement("button");
@@ -351,11 +372,16 @@ class ContourLayerPanel extends ContourBase {
             removeBtn.setAttribute("aria-label", labelText(this, "remove", "Remove") + " " + (name || "layer"));
             item.appendChild(removeBtn);
             }
-            const projSel = document.createElement("select");
-            projSel.className = "c-select c-layer-panel__projection";
-            projSel.setAttribute("aria-label", labelText(this, "projection-of", "Projection of") + " " + (name || labelText(this, "layer", "layer")));
-            ["EPSG:4326","EPSG:3857"].forEach((p) => { const o = document.createElement("option"); o.value = p; o.textContent = p; projSel.appendChild(o); });
-            item.appendChild(projSel);
+             // R31-89: the projection selector is opt-in (allow-projection),
+             // because most maps do not reproject a single layer. Render it only
+             // when the author asks for it.
+             if (this.hasAttribute("allow-projection") && this.getAttribute("allow-projection") !== "false") {
+               const projSel = document.createElement("select");
+               projSel.className = "c-select c-layer-panel__projection";
+               projSel.setAttribute("aria-label", labelText(this, "projection-of", "Projection of") + " " + (name || labelText(this, "layer", "layer")));
+               ["EPSG:4326","EPSG:3857"].forEach((p) => { const o = document.createElement("option"); o.value = p; o.textContent = p; projSel.appendChild(o); });
+               item.appendChild(projSel);
+             }
             this.appendChild(item);
           });
       }
@@ -437,6 +463,10 @@ class ContourLayerPanel extends ContourBase {
                span.textContent = trimmed || name;
                input.replaceWith(span);
                 if (trimmed && trimmed !== name) {
+                  // R31-86: keep the layer's id across the rename so a re-render
+                  // does not mint a new one from the new name.
+                  if (this._layerIdByName == null) this._layerIdByName = new Map();
+                  this._layerIdByName.set(trimmed, layerId);
                   this.dispatchEvent(new CustomEvent("contour:layer-rename", { bubbles: true, composed: true, detail: { layerId, name, newName: trimmed } }));
                 }
               };
@@ -1127,6 +1157,10 @@ class ContourLayerSwitch extends ContourBase {
     static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-layer-switch");
+      // R31-90: a labelled list of layers, so AT announces the group and each
+      // item's position rather than a bare run of buttons.
+      if (!this.hasAttribute("role")) this.setAttribute("role", "list");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "layer-switch", "Layer switch"));
       wireStates(this);
       loadRemote(this, "items");
       if (renderStates(this, "layer-switch")) return;
@@ -1140,7 +1174,14 @@ class ContourLayerSwitch extends ContourBase {
           capped.forEach((it) => {
             const item = document.createElement("div");
             item.className = "c-layer-switch__item";
-            item.setAttribute("role", "group");
+            item.setAttribute("role", "listitem");
+            // R31-90: mint a stable layerId (id, else a name slug, else a
+            // sequence) so the toggle event identifies the layer. The switch
+            // previously emitted layerId:"" on every toggle.
+            const itemName = typeof it === "string" ? it : (it.name || it.label || "");
+            const baseId = (typeof it === "object" && it && it.id) ? String(it.id) : (itemName ? itemName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") : "");
+            this._layerSwitchSeq = (this._layerSwitchSeq || 0) + 1;
+            item.dataset.layerId = baseId || ("layer-" + this._layerSwitchSeq);
             const sw = document.createElement("span");
             sw.className = "c-layer-switch__swatch";
             if (it.color) { const safe = safeColor(it.color); if (safe) sw.style.background = safe; }
@@ -1184,6 +1225,9 @@ class ContourLayerSwitch extends ContourBase {
         const layerId = item && item.dataset ? (item.dataset.layerId || "") : "";
         const now = btn.getAttribute("aria-pressed") !== "true";
         btn.setAttribute("aria-pressed", String(now));
+        // R31-90: the toggle now carries a real layerId (minted in render). The
+        // switch keeps its own contour:layer-toggle event; the layer panel emits
+        // the equivalent contour:layer-visibility. Both are in the vocabulary.
         this.dispatchEvent(new CustomEvent("contour:layer-toggle", { bubbles: true, composed: true, detail: { layerId, name, visible: now } }));
       });
       this.addEventListener("keydown", (e) => {
@@ -1342,6 +1386,20 @@ class ContourMapArea extends ContourBase {
         this._detachEngine();
         this._map = map || null;
         this._mapReadySent = false;
+        // R31-84: the `data-map` hook is the engine container the seam fills
+        // (`.c-map-slot > [data-map]`). If it has zero size at attach time the
+        // engine cannot render — usually a hidden tab or a display:none
+        // ancestor — so say so once instead of failing silently.
+        if (this._map) {
+          const zeroSizeCheck = () => {
+            if (!this.isConnected || this._map !== map) return;
+            if (!this.clientWidth || !this.clientHeight) {
+              this.dispatchEvent(new CustomEvent("contour:error", { bubbles: true, composed: true, detail: { src: this.getAttribute("src") || "", message: "Map container has zero size; the engine cannot render.", name: "map-zero-size", status: 0 } }));
+            }
+          };
+          if (typeof requestAnimationFrame === "function") requestAnimationFrame(zeroSizeCheck);
+          else zeroSizeCheck();
+        }
         if (this._map && typeof this._map.on === "function") {
           try { this._map.on("moveend", this._emitViewport); } catch (e) { /* engine without events */ }
           try { this._map.on("idle", this._onMapIdle); } catch (e) { /* engine without events */ }

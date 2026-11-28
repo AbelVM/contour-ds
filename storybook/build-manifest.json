@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-11-28T21:05:26.321Z",
-  "sourceRevision": "6431593308d3b713e408346058763b01e046ebfc",
+  "builtAt": "2026-11-28T21:09:11.496Z",
+  "sourceRevision": "687a484ca0b68a9508569926476e70b2eecb9342",
   "sources": {
     "src/css/base.css": {
       "bytes": 12850,
@@ -348,9 +348,9 @@
       "sha256": "9a72cffb86805d7e"
     },
     "src/js/wc/navigation-tree.mjs": {
-      "bytes": 51822,
-      "mtimeMs": 1795892157310.3704,
-      "sha256": "153a6427ef5f2b54"
+      "bytes": 52062,
+      "mtimeMs": 1795900003455.4934,
+      "sha256": "857242b445be8af4"
     },
     "src/js/wc/navigation.mjs": {
       "bytes": 519,
@@ -423,37 +423,10 @@
       "sha256": "e3c004dac0dd251e"
     },
     "index.html": {
-      "bytes": 1695686,
-      "mtimeMs": 1795899348486.3079,
-      "sha256": "66f07bdfe57bb97f"
+      "bytes": 1696541,
+      "mtimeMs": 1795900136397.2178,
+      "sha256": "2bc68233e4572bf2"
     }
   },
-  "outputs": {
-    "contour.css": 428732,
-    "contour.min.css": 301435,
-    "contour.js": 80307,
-    "contour.min.js": 35451,
-    "contour.tokens.json": 48540,
-    "contour.themes.json": 23032,
-    "contour.components.json": 346987,
-    "docs/index.json": 6989,
-    "registry/registry.json": 8952,
-    "svg/contour-mark.svg": 1727,
-    "surfaces/contour-core.min.css": 201461,
-    "surfaces/contour-data.min.css": 274310,
-    "surfaces/contour-docs.min.css": 219503,
-    "surfaces/contour-landing.min.css": 210504,
-    "contour-wc-content.esm.min.js": 140971,
-    "contour-wc-dashboard.esm.min.js": 290612,
-    "contour-wc-data.esm.min.js": 277009,
-    "contour-wc-docs.esm.min.js": 110911,
-    "contour-wc-feedback.esm.min.js": 136744,
-    "contour-wc-forms.esm.min.js": 160451,
-    "contour-wc-interaction.esm.min.js": 127627,
-    "contour-wc-layout.esm.min.js": 108641,
-    "contour-wc-map.esm.min.js": 158702,
-    "contour-wc-misc.esm.min.js": 112926,
-    "contour-wc-navigation.esm.min.js": 167650,
-    "contour-wc-ui.esm.min.js": 292320
-  }
+  "outputs": {}
 }

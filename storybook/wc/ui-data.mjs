@@ -699,7 +699,25 @@ class ContourCarousel extends ContourBase {
         slide.setAttribute("aria-roledescription", "slide");
         slide.setAttribute("aria-label", (i + 1) + " of " + items.length);
         slide.setAttribute("aria-hidden", i === idx ? "false" : "true");
-        slide.textContent = typeof it === "string" ? it : (it.label || it.text || "");
+        // R31-75: a slide may carry media (it.src / it.image / it.video) instead
+        // of text. An <img> gets alt text; a <video> is controlled. A plain
+        // string or {label|text} still renders as text.
+        const mediaSrc = (typeof it === "object" && it) ? (it.src || it.image || it.video) : null;
+        if (mediaSrc) {
+          const isVideo = (typeof it === "object" && it) ? (it.type === "video" || !!it.video) : false;
+          slide.classList.add("c-carousel__slide--media");
+          const media = document.createElement(isVideo ? "video" : "img");
+          media.src = mediaSrc;
+          if (isVideo) {
+            media.controls = true;
+            if (it.poster) media.poster = it.poster;
+          } else {
+            media.alt = (typeof it === "object" && (it.alt || it.label)) || "";
+          }
+          slide.appendChild(media);
+        } else {
+          slide.textContent = typeof it === "string" ? it : (it.label || it.text || "");
+        }
         slide.dataset.index = String(i);
         track.appendChild(slide);
       });

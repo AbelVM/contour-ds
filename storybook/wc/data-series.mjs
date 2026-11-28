@@ -38,7 +38,9 @@ class ContourDonut extends ContourBase {
         if (iAttr) { items = parseArrayAttr(this, "items", warnBadJson); }
       }
       const values = items.map((it) => (typeof it === "object" ? (it.value || 0) : Number(it) || 0));
-      const total = values.reduce((a, b) => a + b, 0) || 1;
+      // R31-51: the centre total is the sum of the positive slices, matching
+      // donutSlices(); a negative value is not a slice and must not shrink it.
+      const total = values.reduce((a, b) => a + (b > 0 ? b : 0), 0) || 1;
       const brownoutLevel = this.brownoutLevel();
       const layerColor = this.getAttribute("color");
       const shedRing = this.shed("ring", 3);
@@ -181,6 +183,11 @@ class ContourTimeSeries extends ContourBase {
       const plot = document.createElement("div");
       plot.className = "c-time-series__plot";
       plot.setAttribute("part", "plot");
+      // R31-55: grouped bars are interleaved by index, not concatenated per
+      // series. The old loop appended every series-1 bar, then every series-2
+      // bar (order 1:0,1:1,1:2,2:0…), so a reader saw one series' full run
+      // before the next. Bars are queued per index and appended index-major.
+      const barQueue = [];
       series.forEach((s, si) => {
         const values = Array.isArray(s.values) ? s.values : [];
         const style = s.style || "bar";
@@ -238,10 +245,13 @@ class ContourTimeSeries extends ContourBase {
             bar.setAttribute("role", "button");
             bar.setAttribute("aria-label", label + ": " + String(v));
             bar.setAttribute("tabindex", i === 0 && si === 0 ? "0" : "-1");
-            plot.appendChild(bar);
+            (barQueue[i] || (barQueue[i] = [])).push(bar);
           });
         }
       });
+      // R31-55: append bars index-major (i outer, series inner) so grouped
+      // series read 1:0,2:0,1:1,2:1… instead of 1:0,1:1,2:0,2:1.
+      barQueue.forEach((group) => { if (group) group.forEach((bar) => plot.appendChild(bar)); });
       this.appendChild(plot);
       if (!series.length || !series.some((s) => Array.isArray(s.values) && s.values.length)) renderEmpty(this, "time-series");
 // R25-03: the note is chrome (shed ≥2); an authored axis row is chrome too and sheds at marks-only (≥3). The bars/points are the marks and survive every level.
@@ -390,6 +400,15 @@ class ContourPivot extends ContourBase {
         this.appendChild(empty);
         return;
       }
+      // R31-59: a column-header click actually sorts the rows by that column's
+      // aggregate (toggling desc/asc). The element only emitted contour:sort
+      // before, so the header looked interactive and did nothing.
+      if (this._pivotSort && this._pivotSort.col) {
+        const sortCol = this._pivotSort.col;
+        const sortDir = this._pivotSort.dir === "asc" ? 1 : -1;
+        const cellAgg = (row) => aggFn(data.filter((d) => d.row === row && d.col === sortCol).map((d) => Number(d.value)).filter((n) => Number.isFinite(n)));
+        visibleRows = visibleRows.slice().sort((ra, rb) => (cellAgg(ra) - cellAgg(rb)) * sortDir);
+      }
       const wrap = document.createElement("div");
       wrap.className = "c-table-wrap c-pivot__wrap";
       const table = document.createElement("table");
@@ -461,7 +480,14 @@ class ContourPivot extends ContourBase {
         if (filterInput) return;
         if (aggSelect) return;
         if (th && this.contains(th) && th.parentElement && th.parentElement.parentElement && th.parentElement.parentElement.tagName === "THEAD") {
-          this.dispatchEvent(new CustomEvent("contour:sort", { bubbles: true, composed: true, detail: { column: th.textContent.trim() } }));
+          const col = th.textContent.trim();
+          if (col) {
+            // R31-59: sort rows by this column, toggling direction on repeat.
+            const cur = this._pivotSort;
+            this._pivotSort = { col, dir: cur && cur.col === col && cur.dir === "desc" ? "asc" : "desc" };
+            this.requestRender();
+          }
+          this.dispatchEvent(new CustomEvent("contour:sort", { bubbles: true, composed: true, detail: { column: col } }));
           return;
         }
         if (td && this.contains(td)) {
@@ -868,9 +894,13 @@ class ContourThreshold extends ContourBase {
         return;
       }
 // R24-34: publish meter value range. fill=value, target=goal (both numbers) → announces real percentage, not bare string.
+// R31-57: clamp aria-valuenow into [0,100] (a value of 150 with max 100 is
+// invalid ARIA and the fill was invisible), and fold the target into the
+// announced value text so "150 of goal 100" is spoken, not just "150".
       const numValue = Number(rValue);
       if (Number.isFinite(numValue)) {
-        this.setAttribute("aria-valuenow", String(numValue));
+        const clamped = Math.min(100, Math.max(0, numValue));
+        this.setAttribute("aria-valuenow", String(clamped));
         this.setAttribute("aria-valuemin", "0");
         this.setAttribute("aria-valuemax", "100");
       } else {
@@ -878,7 +908,8 @@ class ContourThreshold extends ContourBase {
         this.removeAttribute("aria-valuemin");
         this.removeAttribute("aria-valuemax");
       }
-      if (label) this.setAttribute("aria-valuetext", label);
+      const spoken = [label, Number.isFinite(numValue) ? String(numValue) : null, target ? (labelText(this, "target", "target") + " " + target) : null].filter(Boolean).join(", ");
+      if (spoken) this.setAttribute("aria-valuetext", spoken);
       else this.removeAttribute("aria-valuetext");
       if (rValue) {
         const v = this.ensure(".c-threshold__fill", () => { const el = document.createElement("span"); el.className = "c-threshold__fill"; return el; });

@@ -84,6 +84,7 @@ export var CONTOUR_VERSION = "1.8.1";
     "contour:activity-filter": { payload: ["unread"], composed: true },
     "contour:activity-select": { payload: ["index", "text"], composed: true },
     "contour:rendered": { payload: ["renderCount"], composed: true },
+    "contour:cap": { payload: ["series", "total", "shown"], composed: true },
     "contour:action": { payload: ["label"], composed: true },
     "contour:break-change": { payload: ["layer", "value"], composed: true },
     "contour:style-resolved": { payload: ["applied", "classification", "colors", "items", "layer", "n", "palette", "property", "value"], composed: true },
@@ -1511,6 +1512,26 @@ export var CONTOUR_VERSION = "1.8.1";
 "use strict";
 
 /**
+ * R31-50: the one null/NaN policy. A value is "missing" when it is null or
+ * undefined, a non-finite number (NaN/Infinity), the `__missing` sentinel, or
+ * an empty string. Missing values are NOT zero: a line breaks at them, a bar
+ * is not drawn, and the data table leaves the cell empty. Every geometry
+ * helper and the chart renderer share this predicate so the three agree.
+ *
+ * @param {*} v
+ * @returns {boolean}
+ */
+export function isMissing(v) {
+  if (v == null) return true;
+  if (typeof v === "number") return !Number.isFinite(v);
+  if (typeof v === "string") {
+    const t = v.trim();
+    return t === "" || t === "__missing";
+  }
+  return false;
+}
+
+/**
  * Build an SVG arc path for a single donut slice.
  *
  * @param {number} cx centre x
@@ -1565,7 +1586,11 @@ export function donutSlices(values, opts) {
   const r = opts.r != null ? opts.r : 90;
   const inner = opts.inner != null ? opts.inner : 55;
   const gap = opts.gap != null ? opts.gap : 0.02;
-  const total = values.reduce((a, b) => a + (Number(b) || 0), 0) || 1;
+  // R31-51: the total is the sum of the POSITIVE slices only. A negative value
+  // is not a slice (it is skipped below), so including it in the total made the
+  // drawn sweeps overflow 360° (e.g. [10,-5,20] swept 432°). Excluding it keeps
+  // the ring a full circle and the centre total honest.
+  const total = values.reduce((a, b) => a + (Number(b) > 0 ? Number(b) : 0), 0) || 1;
   let angle = -Math.PI / 2;
   const out = [];
    values.forEach((v, i) => {
@@ -1598,7 +1623,10 @@ export function barRects(values, opts) {
   const width = opts.width != null ? opts.width : 300;
   const height = opts.height != null ? opts.height : 120;
   const gap = opts.gap != null ? opts.gap : 2;
-  const nums = values.map((v) => Number(v) || 0);
+  // R31-50: a missing value is not a zero-height bar. It is flagged so the
+  // renderer can skip it, and it does not contribute to the domain.
+  const missing = values.map(isMissing);
+  const nums = values.map((v, i) => (missing[i] ? 0 : Number(v) || 0));
   // R31-44: the domain includes 0, so a negative value hangs below a zero
   // baseline instead of being clamped to a zero-height bar at the foot. Each
   // rect carries `zeroY` (the baseline) so the axis and the bars agree.
@@ -1615,7 +1643,7 @@ export function barRects(values, opts) {
   const zeroY = height - ((0 - lo) / span) * height;
   return nums.map((v, i) => {
     const yv = height - ((v - lo) / span) * height;
-    return { x: i * slot + gap / 2, y: Math.min(yv, zeroY), width: barW, height: Math.abs(zeroY - yv), zeroY };
+    return { x: i * slot + gap / 2, y: Math.min(yv, zeroY), width: barW, height: missing[i] ? 0 : Math.abs(zeroY - yv), zeroY, missing: missing[i] };
   });
 }
 
@@ -1680,16 +1708,40 @@ export function polylinePoints(values, opts) {
  */
 /** Compute a smoothed SVG path. */
 export function smoothPath(values, opts) {
-  const pts = polylinePoints(values, opts).split(" ").map((p) => p.split(",").map(Number));
-  if (!pts.length) return "";
-  let d = `M ${pts[0][0]} ${pts[0][1]}`;
-  for (let i = 1; i < pts.length; i++) {
-    const prev = pts[i - 1];
-    const cur = pts[i];
-    const cpx = (prev[0] + cur[0]) / 2;
-    d += ` C ${cpx} ${prev[1]}, ${cpx} ${cur[1]}, ${cur[0]} ${cur[1]}`;
-  }
-  return d;
+  // R31-50: a missing value breaks the path into a new subpath (a gap), it is
+  // not drawn as zero. The domain ignores missing values.
+  opts = opts || {};
+  const width = opts.width != null ? opts.width : 300;
+  const height = opts.height != null ? opts.height : 120;
+  const finite = values.filter((v) => !isMissing(v)).map(Number).filter((v) => Number.isFinite(v));
+  const max = opts.max != null ? opts.max : (finite.length ? Math.max.apply(null, finite) : 1);
+  const min = opts.min != null ? opts.min : (finite.length ? Math.min.apply(null, finite) : 0);
+  const range = (Number.isFinite(max - min) && (max - min) !== 0) ? (max - min) : 1;
+  const n = values.length || 1;
+  const pts = values.map((v, i) => {
+    if (isMissing(v)) return null;
+    const num = Number(v);
+    if (!Number.isFinite(num)) return null;
+    const x = (i / Math.max(1, n - 1)) * width;
+    const y = height - ((num - min) / range) * height;
+    return [x, y];
+  });
+  let d = "";
+  let seg = [];
+  const flush = () => {
+    if (!seg.length) return;
+    d += ` M ${seg[0][0]} ${seg[0][1]}`;
+    for (let k = 1; k < seg.length; k++) {
+      const prev = seg[k - 1];
+      const cur = seg[k];
+      const cpx = (prev[0] + cur[0]) / 2;
+      d += ` C ${cpx} ${prev[1]}, ${cpx} ${cur[1]}, ${cur[0]} ${cur[1]}`;
+    }
+    seg = [];
+  };
+  pts.forEach((p) => { if (p) seg.push(p); else flush(); });
+  flush();
+  return d.trim();
 }
 
 /**
@@ -4753,14 +4805,16 @@ class ContourRange extends ContourBase {
        const max = this.getAttribute("max") || "100";
        const rangeMode = this.hasAttribute("range") || this.hasAttribute("low") || this.hasAttribute("high");
        // sparkline canvas
-       const spark = this.getAttribute("sparkline");
-       if (spark) {
-         let canvas = this.querySelector(".c-range__sparkline");
-         if (!canvas) { canvas = document.createElement("canvas"); canvas.className = "c-range__sparkline"; canvas.setAttribute("part", "sparkline-canvas"); this.insertBefore(canvas, this.firstChild); }
-       } else {
-         const c = this.querySelector(".c-range__sparkline");
-         if (c) c.remove();
-       }
+        const spark = this.getAttribute("sparkline");
+        if (spark) {
+          let canvas = this.querySelector(".c-range__sparkline");
+          if (!canvas) { canvas = document.createElement("canvas"); canvas.className = "c-range__sparkline"; canvas.setAttribute("part", "sparkline-canvas"); canvas.setAttribute("aria-hidden", "true"); this.insertBefore(canvas, this.firstChild); }
+          // R31-67: the canvas was created but never painted. Draw the series.
+          this._drawRangeSpark(canvas, spark);
+        } else {
+          const c = this.querySelector(".c-range__sparkline");
+          if (c) c.remove();
+        }
        if (rangeMode) {
          // remove single input if present
          const single = this.querySelector("input.c-range:not(.c-range__low):not(.c-range__high)");
@@ -4816,11 +4870,44 @@ class ContourRange extends ContourBase {
          updateFill();
          if (!input._fillWired) {
            input._fillWired = true;
-           input.addEventListener("input", updateFill);
-         }
-       }
-     }
-  }
+            input.addEventListener("input", updateFill);
+          }
+        }
+      }
+      // R31-67: paint the sparkline series onto the canvas. The canvas has no
+      // box until it is laid out, so the first draw waits a frame; a 0-width
+      // canvas silently draws nothing.
+      _drawRangeSpark(canvas, raw) {
+        let nums = [];
+        try { const p = JSON.parse(raw); if (Array.isArray(p)) nums = p.map(Number).filter(Number.isFinite); } catch (e) { /* not JSON */ }
+        if (nums.length < 2) return;
+        const draw = () => {
+          if (!canvas.isConnected) return;
+          const w = canvas.clientWidth, h = canvas.clientHeight;
+          if (!w || !h) return;
+          const dpr = (typeof window !== "undefined" && window.devicePixelRatio) || 1;
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          const ctx = canvas.getContext && canvas.getContext("2d");
+          if (!ctx) return;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+          const lo = Math.min.apply(null, nums), hi = Math.max.apply(null, nums), range = (hi - lo) || 1;
+          const pad = 2;
+          const x = (i) => (i / (nums.length - 1)) * (w - pad * 2) + pad;
+          const y = (v) => h - pad - ((v - lo) / range) * (h - pad * 2);
+          let stroke = "";
+          try { stroke = getComputedStyle(this).getPropertyValue("--chart-1").trim(); } catch (e) { /* no computed style */ }
+          if (!stroke || /^(var|light-dark)\(/.test(stroke)) stroke = "#1f77b4";
+          ctx.beginPath();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = stroke;
+          nums.forEach((v, i) => { const px = x(i), py = y(v); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
+          ctx.stroke();
+        };
+        if (typeof requestAnimationFrame === "function") requestAnimationFrame(draw); else draw();
+      }
+   }
   // patch enhance onto ContourRange
   const _origRangeRender = ContourRange.prototype.render;
    ContourRange.prototype.attributeChangedCallback = function(name, oldValue, newValue) {

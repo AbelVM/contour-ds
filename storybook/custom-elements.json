@@ -3972,6 +3972,13 @@
               "description": "Attribute for c-category."
             },
             {
+              "name": "format",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-category."
+            },
+            {
               "name": "items",
               "type": {
                 "text": "string"
@@ -3994,6 +4001,13 @@
             },
             {
               "name": "loading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-category."
+            },
+            {
+              "name": "locale",
               "type": {
                 "text": "string"
               },
@@ -4061,6 +4075,13 @@
                 "text": "string"
               },
               "description": "Attribute for c-category."
+            },
+            {
+              "name": "unit",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-category."
             }
           ],
           "members": [
@@ -4087,6 +4108,14 @@
                 "text": "string | null"
               },
               "attribute": "error"
+            },
+            {
+              "kind": "field",
+              "name": "format",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "format"
             },
             {
               "kind": "field",
@@ -4119,6 +4148,14 @@
                 "text": "string | null"
               },
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "locale"
             },
             {
               "kind": "field",
@@ -4191,6 +4228,14 @@
                 "text": "string | null"
               },
               "attribute": "timeout"
+            },
+            {
+              "kind": "field",
+              "name": "unit",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "unit"
             }
           ],
           "slots": [
@@ -4707,6 +4752,13 @@
             }
           ],
           "events": [
+            {
+              "name": "contour:cap",
+              "type": {
+                "text": "CustomEvent<{ series, total, shown }>"
+              },
+              "description": "Dispatched by contour-chart."
+            },
             {
               "name": "contour:filter-change",
               "type": {
@@ -15572,6 +15624,20 @@
               "description": "Attribute for c-layer-panel."
             },
             {
+              "name": "allow-opacity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-layer-panel."
+            },
+            {
+              "name": "allow-projection",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-layer-panel."
+            },
+            {
               "name": "allow-remove",
               "type": {
                 "text": "string"
@@ -15580,6 +15646,13 @@
             },
             {
               "name": "allow-rename",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-layer-panel."
+            },
+            {
+              "name": "allow-reorder",
               "type": {
                 "text": "string"
               },
@@ -15695,6 +15768,22 @@
             },
             {
               "kind": "field",
+              "name": "allowOpacity",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "allow-opacity"
+            },
+            {
+              "kind": "field",
+              "name": "allowProjection",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "allow-projection"
+            },
+            {
+              "kind": "field",
               "name": "allowRemove",
               "type": {
                 "text": "string | null"
@@ -15708,6 +15797,14 @@
                 "text": "string | null"
               },
               "attribute": "allow-rename"
+            },
+            {
+              "kind": "field",
+              "name": "allowReorder",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "allow-reorder"
             },
             {
               "kind": "field",
@@ -16941,6 +17038,13 @@
             }
           ],
           "events": [
+            {
+              "name": "contour:error",
+              "type": {
+                "text": "CustomEvent<{ src, message, name, status }>"
+              },
+              "description": "Dispatched by contour-map-area."
+            },
             {
               "name": "contour:layer-reorder",
               "type": {
@@ -34959,6 +35063,14 @@
       "name": "contour:rendered",
       "keys": [
         "renderCount"
+      ]
+    },
+    {
+      "name": "contour:cap",
+      "keys": [
+        "series",
+        "total",
+        "shown"
       ]
     },
     {

@@ -809,15 +809,23 @@ class ContourColorPicker extends ContourBase {
         l.textContent = label;
       }
       const input = this.ensure(".c-color-picker__input", () => { const el = document.createElement("input"); el.className = "c-color-picker__input"; el.type = "color"; return el; });
-      input.value = (this.getAttribute("value") || "#000000").slice(0, 7);
+      // R31-68: do not default an unset picker to #000000. A native color input
+      // always paints some colour, so an unset value is marked `data-empty`
+      // (CSS shows a "No colour" swatch) and the input is left at the platform
+      // default rather than the component asserting black.
+      const rawValue = this.getAttribute("value") || "";
+      const hasColor = /^#?[0-9a-f]{6}([0-9a-f]{2})?$/i.test(rawValue);
+      if (hasColor) { input.value = rawValue.slice(0, 7); this.removeAttribute("data-empty"); }
+      else { input.value = ""; this.setAttribute("data-empty", ""); }
       if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", label || "Color");
       if (this.hasAttribute("disabled")) { input.setAttribute("disabled", ""); this.classList.add("is-disabled"); }
       else { input.removeAttribute("disabled"); this.classList.remove("is-disabled"); }
       // Alpha channel (optional).
       if (this.hasAttribute("alpha")) {
         const alpha = this.ensure(".c-color-picker__alpha", () => { const el = document.createElement("input"); el.className = "c-color-picker__alpha"; el.type = "range"; el.min = "0"; el.max = "1"; el.step = "0.01"; return el; });
-        const v = this.getAttribute("value") || "#000000";
-        const a = v.length === 9 ? parseInt(v.slice(7, 9), 16) / 255 : 1;
+        // R31-68: parse alpha only from a real #rrggbbaa value; an unset picker
+        // must not report alpha 1 over an implicit black.
+        const a = hasColor && rawValue.length === 9 ? parseInt(rawValue.slice(7, 9), 16) / 255 : 1;
         alpha.value = String(a);
         alpha.setAttribute("aria-label", labelText(this, "alpha", "Alpha"));
       } else {
@@ -880,9 +888,13 @@ class ContourColorPicker extends ContourBase {
         const t = e.target;
         if (t && t.classList.contains("c-color-picker__input")) {
           // R24-50: write the value back to the attribute so the selection
-          // survives a re-render.
-          this.setAttribute("value", t.value);
-          this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { value: t.value } }));
+          // survives a re-render. R31-68: keep any existing alpha suffix so a
+          // base-colour change does not silently drop the alpha channel.
+          const prev = this.getAttribute("value") || "";
+          const alphaSuffix = prev.length === 9 ? prev.slice(7, 9) : "";
+          const next = t.value.slice(0, 7) + alphaSuffix;
+          this.setAttribute("value", next);
+          this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { value: next } }));
         }
         if (t && t.classList.contains("c-color-picker__alpha")) {
           const base = (this.getAttribute("value") || "#000000").slice(0, 7);

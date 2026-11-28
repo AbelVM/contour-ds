@@ -5,9 +5,9 @@
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
     "blocks": 250,
-    "elements": 942,
+    "elements": 943,
     "variants": 141,
-    "states": 406,
+    "states": 409,
     "tokens": 2785,
     "vars": 16,
     "inputs": 27,
@@ -1733,13 +1733,14 @@
         "components-misc-widgets.css",
         "utilities.css"
       ],
-      "rules": 17,
+      "rules": 19,
       "elements": [
         "c-carousel__dot",
         "c-carousel__dots",
         "c-carousel__next",
         "c-carousel__prev",
         "c-carousel__slide",
+        "c-carousel__slide--media",
         "c-carousel__status",
         "c-carousel__track"
       ],
@@ -1872,6 +1873,9 @@
         "note",
         "limit",
         "sort",
+        "format",
+        "locale",
+        "unit",
         "cache-key",
         "no-cache"
       ],
@@ -1971,7 +1975,7 @@
         "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 77,
+      "rules": 78,
       "elements": [
         "c-chart__axis",
         "c-chart__axis--centered",
@@ -2026,7 +2030,8 @@
         "[data-series=\"5\"]",
         "[data-series=\"6\"]",
         "[data-series=\"7\"]",
-        "[data-series=\"8\"]"
+        "[data-series=\"8\"]",
+        "[data-style=\"line\"]"
       ],
       "attributes": [
         "series",
@@ -2565,7 +2570,7 @@
         "components-misc-overlays.css",
         "utilities.css"
       ],
-      "rules": 14,
+      "rules": 17,
       "elements": [
         "c-color-picker__alpha",
         "c-color-picker__eyedropper",
@@ -2579,8 +2584,10 @@
       "variants": [],
       "states": [
         ".is-selected",
+        "::before",
         ":focus-visible",
-        "[aria-pressed=\"true\"]"
+        "[aria-pressed=\"true\"]",
+        "[data-empty]"
       ],
       "attributes": [
         "value",
@@ -7007,6 +7014,9 @@
         "allow-remove",
         "allow-duplicate",
         "allow-zoom",
+        "allow-opacity",
+        "allow-reorder",
+        "allow-projection",
         "cache-key",
         "no-cache"
       ],
