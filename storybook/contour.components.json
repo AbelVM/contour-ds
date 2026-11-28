@@ -2280,6 +2280,7 @@
         "legend",
         "name",
         "options",
+        "items",
         "value",
         "required",
         "disabled"
@@ -10245,6 +10246,7 @@
       ],
       "attributes": [
         "options",
+        "items",
         "selected",
         "label",
         "value"
@@ -10312,6 +10314,7 @@
       ],
       "attributes": [
         "options",
+        "items",
         "required",
         "label",
         "placeholder",
@@ -13381,6 +13384,7 @@
       ],
       "attributes": [
         "options",
+        "items",
         "value",
         "name"
       ],

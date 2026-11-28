@@ -13479,14 +13479,14 @@ class ContourRadio extends ContourBase {
  * required, disabled, error and help. Form associated; emits `contour:change`.
  */
 class ContourSelect extends ContourBase {
-    static get observed() { return ["options", "required", "label", "placeholder", "disabled", "error", "help", "value", "name", "multiple", "autocomplete"]; }
-    static get properties() { return { options: { attribute: "options" }, required: { attribute: "required", type: Boolean }, label: { attribute: "label" }, placeholder: { attribute: "placeholder" }, disabled: { attribute: "disabled", type: Boolean }, error: { attribute: "error" }, help: { attribute: "help" }, value: { attribute: "value" }, name: { attribute: "name" }, multiple: { attribute: "multiple", type: Boolean }, autocomplete: { attribute: "autocomplete" } }; }
+    static get observed() { return ["options", "items", "required", "label", "placeholder", "disabled", "error", "help", "value", "name", "multiple", "autocomplete"]; }
+    static get properties() { return { options: { attribute: "options" }, items: { attribute: "items" }, required: { attribute: "required", type: Boolean }, label: { attribute: "label" }, placeholder: { attribute: "placeholder" }, disabled: { attribute: "disabled", type: Boolean }, error: { attribute: "error" }, help: { attribute: "help" }, value: { attribute: "value" }, name: { attribute: "name" }, multiple: { attribute: "multiple", type: Boolean }, autocomplete: { attribute: "autocomplete" } }; }
     static get formAssociated() { return true; }
     render() {
       this.classList.add("c-select");
       // Authored default captured before commit reflects into value.
       if (this._selectDefault === undefined) this._selectDefault = this.getAttribute("value");
-      const options = this.getAttribute("options");
+      const options = this.getAttribute("options") || this.getAttribute("items");
       // Slot composition: authored <select> wins over JSON attribute.
       const generated = new Set(this._contourGenerated || []);
       const authored = Array.from(this.children).filter((n) => !generated.has(n));
@@ -13666,14 +13666,14 @@ class ContourSelect extends ContourBase {
  * with `selected` support per option. Form associated; emits `contour:change`.
  */
 class ContourVersionControl extends ContourBase {
-    static get observed() { return ["options", "value", "name"]; }
+    static get observed() { return ["options", "items", "value", "name"]; }
     static get formAssociated() { return true; }
-    static get properties() { return { options: { attribute: "options" }, value: { attribute: "value" }, name: { attribute: "name" } }; }
+    static get properties() { return { options: { attribute: "options" }, items: { attribute: "items" }, value: { attribute: "value" }, name: { attribute: "name" } }; }
     render() {
       this.classList.add("c-version");
       // Authored default captured before any commit reflects into `value`.
       if (this._versionDefault === undefined) this._versionDefault = this.getAttribute("value");
-      const options = this.getAttribute("options");
+      const options = this.getAttribute("options") || this.getAttribute("items");
       const generated = new Set(this._contourGenerated || []);
       const authored = Array.from(this.children).filter((n) => !generated.has(n));
       if (options && !authored.length) {
@@ -14087,9 +14087,10 @@ class ContourFieldset extends ContourBase {
 define("contour-fieldset", ContourFieldset);
 
 // Checkbox group: a fieldset of checkboxes with a shared name. Form associated: host owns group value, value reflects comma-joined selection, required reports group validity, emits contour:change { value, values }.
+// R31-36: the option payload answers to both spellings this system uses — `options` (a select's word) and `items` (a list's word) — so one vocabulary does not stop at the component boundary.
 class ContourCheckboxGroup extends ContourBase {
-  static get observed() { return ["legend", "name", "options", "value", "required", "disabled"]; }
-  static get properties() { return { legend: { attribute: "legend" }, name: { attribute: "name" }, options: { attribute: "options" }, value: { attribute: "value" }, required: { attribute: "required", type: Boolean }, disabled: { attribute: "disabled", type: Boolean } }; }
+  static get observed() { return ["legend", "name", "options", "items", "value", "required", "disabled"]; }
+  static get properties() { return { legend: { attribute: "legend" }, name: { attribute: "name" }, options: { attribute: "options" }, items: { attribute: "items" }, value: { attribute: "value" }, required: { attribute: "required", type: Boolean }, disabled: { attribute: "disabled", type: Boolean } }; }
   static get formAssociated() { return true; }
   render() {
     this.classList.add("c-checkbox-group");
@@ -14105,7 +14106,7 @@ class ContourCheckboxGroup extends ContourBase {
       lg.textContent = legend;
     } else if (lg) lg.remove();
     const name = this.getAttribute("name") || "group";
-    const options = this.getAttribute("options");
+    const options = this.getAttribute("options") || this.getAttribute("items");
     const selected = (this.getAttribute("value") || "").split(",").map((s) => s.trim()).filter(Boolean);
     if (options) {
       try {
@@ -14514,11 +14515,11 @@ class ContourRowActionFull extends ContourBase {
   }
   define("contour-row-action", ContourRowActionFull);
 class ContourSegmented extends ContourBase {
-    static get observed() { return ["options", "selected", "label", "value"]; }
-    static get properties() { return { options: { attribute: "options" }, selected: { attribute: "selected" }, label: { attribute: "label" }, value: { attribute: "value" } }; }
+    static get observed() { return ["options", "items", "selected", "label", "value"]; }
+    static get properties() { return { options: { attribute: "options" }, items: { attribute: "items" }, selected: { attribute: "selected" }, label: { attribute: "label" }, value: { attribute: "value" } }; }
     render() {
       this.classList.add("c-segmented");
-      const options = this.getAttribute("options");
+      const options = this.getAttribute("options") || this.getAttribute("items");
       if (options) {
         let parsed = null;
         try { parsed = JSON.parse(options); } catch (e) { parsed = null; }

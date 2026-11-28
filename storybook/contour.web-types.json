@@ -1585,6 +1585,10 @@
               "description": "Boolean attribute for c-checkbox-group."
             },
             {
+              "name": "items",
+              "description": "Attribute for c-checkbox-group."
+            },
+            {
               "name": "legend",
               "description": "Attribute for c-checkbox-group."
             },
@@ -7094,6 +7098,10 @@
           "description": "Contour component `c-segmented` (complete-widget). Elements: c-segmented__option. Parts: segmented. Slots: (default).",
           "attributes": [
             {
+              "name": "items",
+              "description": "Attribute for c-segmented."
+            },
+            {
               "name": "label",
               "description": "Attribute for c-segmented."
             },
@@ -7136,6 +7144,10 @@
             },
             {
               "name": "help",
+              "description": "Attribute for c-select."
+            },
+            {
+              "name": "items",
               "description": "Attribute for c-select."
             },
             {
@@ -11397,6 +11409,10 @@
           "name": "contour-version",
           "description": "Contour component `c-version` (complete-widget). Parts: version. Slots: (default).",
           "attributes": [
+            {
+              "name": "items",
+              "description": "Attribute for c-version."
+            },
             {
               "name": "name",
               "description": "Attribute for c-version."

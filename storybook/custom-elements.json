@@ -5127,6 +5127,13 @@
               "description": "Boolean attribute for c-checkbox-group."
             },
             {
+              "name": "items",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-checkbox-group."
+            },
+            {
               "name": "legend",
               "type": {
                 "text": "string"
@@ -5170,6 +5177,14 @@
                 "text": "boolean"
               },
               "attribute": "disabled"
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "items"
             },
             {
               "kind": "field",
@@ -22561,6 +22576,13 @@
           "description": "Contour component c-segmented (complete-widget).",
           "attributes": [
             {
+              "name": "items",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-segmented."
+            },
+            {
               "name": "label",
               "type": {
                 "text": "string"
@@ -22590,6 +22612,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "items"
+            },
             {
               "kind": "field",
               "name": "label",
@@ -22665,6 +22695,13 @@
             },
             {
               "name": "help",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-select."
+            },
+            {
+              "name": "items",
               "type": {
                 "text": "string"
               },
@@ -22752,6 +22789,14 @@
                 "text": "string | null"
               },
               "attribute": "help"
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "items"
             },
             {
               "kind": "field",
@@ -31161,6 +31206,13 @@
           "description": "Contour component c-version (complete-widget).",
           "attributes": [
             {
+              "name": "items",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-version."
+            },
+            {
               "name": "name",
               "type": {
                 "text": "string"
@@ -31183,6 +31235,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "items"
+            },
             {
               "kind": "field",
               "name": "name",

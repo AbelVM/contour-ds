@@ -228,11 +228,11 @@ class ContourRowActionFull extends ContourBase {
   }
   define("contour-row-action", ContourRowActionFull);
 class ContourSegmented extends ContourBase {
-    static get observed() { return ["options", "selected", "label", "value"]; }
-    static get properties() { return { options: { attribute: "options" }, selected: { attribute: "selected" }, label: { attribute: "label" }, value: { attribute: "value" } }; }
+    static get observed() { return ["options", "items", "selected", "label", "value"]; }
+    static get properties() { return { options: { attribute: "options" }, items: { attribute: "items" }, selected: { attribute: "selected" }, label: { attribute: "label" }, value: { attribute: "value" } }; }
     render() {
       this.classList.add("c-segmented");
-      const options = this.getAttribute("options");
+      const options = this.getAttribute("options") || this.getAttribute("items");
       if (options) {
         let parsed = null;
         try { parsed = JSON.parse(options); } catch (e) { parsed = null; }

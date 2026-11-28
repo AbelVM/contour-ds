@@ -136,9 +136,10 @@ class ContourFieldset extends ContourBase {
 define("contour-fieldset", ContourFieldset);
 
 // Checkbox group: a fieldset of checkboxes with a shared name. Form associated: host owns group value, value reflects comma-joined selection, required reports group validity, emits contour:change { value, values }.
+// R31-36: the option payload answers to both spellings this system uses — `options` (a select's word) and `items` (a list's word) — so one vocabulary does not stop at the component boundary.
 class ContourCheckboxGroup extends ContourBase {
-  static get observed() { return ["legend", "name", "options", "value", "required", "disabled"]; }
-  static get properties() { return { legend: { attribute: "legend" }, name: { attribute: "name" }, options: { attribute: "options" }, value: { attribute: "value" }, required: { attribute: "required", type: Boolean }, disabled: { attribute: "disabled", type: Boolean } }; }
+  static get observed() { return ["legend", "name", "options", "items", "value", "required", "disabled"]; }
+  static get properties() { return { legend: { attribute: "legend" }, name: { attribute: "name" }, options: { attribute: "options" }, items: { attribute: "items" }, value: { attribute: "value" }, required: { attribute: "required", type: Boolean }, disabled: { attribute: "disabled", type: Boolean } }; }
   static get formAssociated() { return true; }
   render() {
     this.classList.add("c-checkbox-group");
@@ -154,7 +155,7 @@ class ContourCheckboxGroup extends ContourBase {
       lg.textContent = legend;
     } else if (lg) lg.remove();
     const name = this.getAttribute("name") || "group";
-    const options = this.getAttribute("options");
+    const options = this.getAttribute("options") || this.getAttribute("items");
     const selected = (this.getAttribute("value") || "").split(",").map((s) => s.trim()).filter(Boolean);
     if (options) {
       try {

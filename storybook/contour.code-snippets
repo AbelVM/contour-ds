@@ -423,7 +423,7 @@
       "c-checkbox-group"
     ],
     "body": [
-      "<contour-checkbox-group name=\"${1:name}\" options=\"${2:options}\" value=\"${3:value}\">$0</contour-checkbox-group>"
+      "<contour-checkbox-group name=\"${1:name}\" options=\"${2:options}\" items=\"${3:items}\">$0</contour-checkbox-group>"
     ],
     "description": "Contour c-checkbox-group (complete-widget)",
     "scope": "html,vue,jsx,tsx"
@@ -2007,7 +2007,7 @@
       "c-segmented"
     ],
     "body": [
-      "<contour-segmented options=\"${1:options}\" label=\"${2:label}\" value=\"${3:value}\">$0</contour-segmented>"
+      "<contour-segmented options=\"${1:options}\" items=\"${2:items}\" label=\"${3:label}\">$0</contour-segmented>"
     ],
     "description": "Contour c-segmented (complete-widget)",
     "scope": "html,vue,jsx,tsx"
@@ -2018,7 +2018,7 @@
       "c-select"
     ],
     "body": [
-      "<contour-select options=\"${1:options}\" label=\"${2:label}\" placeholder=\"${3:placeholder}\">$0</contour-select>"
+      "<contour-select options=\"${1:options}\" items=\"${2:items}\" label=\"${3:label}\">$0</contour-select>"
     ],
     "description": "Contour c-select (complete-widget)",
     "scope": "html,vue,jsx,tsx"
@@ -4449,7 +4449,7 @@
       "c-version"
     ],
     "body": [
-      "<contour-version options=\"${1:options}\" value=\"${2:value}\" name=\"${3:name}\">$0</contour-version>"
+      "<contour-version options=\"${1:options}\" items=\"${2:items}\" value=\"${3:value}\">$0</contour-version>"
     ],
     "description": "Contour c-version (complete-widget)",
     "scope": "html,vue,jsx,tsx"
