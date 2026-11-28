@@ -155,7 +155,7 @@ export interface ContourPullquoteElement extends ContourElement{quote?:S;name?:S
 export interface ContourPurityRingElement extends ContourElement{size?:S;hue?:S;concentration?:S;color?:S;uncertainty?:S;timeStep?:S;timeSteps?:S;}
 export interface ContourQueryBuilderElement extends ContourElement{query?:S;fields?:S;}
 export interface ContourRadioElement extends ContourFormElementBase{label?:S;name?:S;value?:S;required?:boolean;checked?:boolean;disabled?:boolean;error?:S;help?:S;}
-export interface ContourRadioListElement extends ContourElement{items?:S;name?:S;value?:S;required?:boolean;src?:S;}
+export interface ContourRadioListElement extends ContourElement{items?:S;options?:S;name?:S;value?:S;required?:boolean;src?:S;}
 export interface ContourRangeElement extends ContourFormElementBase{min?:S;max?:S;value?:S;label?:S;disabled?:boolean;error?:S;help?:S;name?:S;step?:S;}
 export interface ContourRatingElement extends ContourFormElementBase{value?:number;max?:number;color?:S;readonly?:boolean;disabled?:boolean;name?:S;}
 export interface ContourReadoutElement extends ContourDataElement{rows?:S;format?:S;locale?:S;precision?:S;src?:S;}

@@ -783,6 +783,7 @@ el.batch(() =&gt; {
          <tr><td><code>contour:load</code></td><td><code>src</code>, <code>count</code></td><td>true</td></tr>
          <tr><td><code>contour:loop-change</code></td><td><code>loop</code></td><td>true</td></tr>
          <tr><td><code>contour:map-attach</code></td><td>—</td><td>true</td></tr>
+         <tr><td><code>contour:map-ready</code></td><td>—</td><td>true</td></tr>
          <tr><td><code>contour:map-control</code></td><td><code>control</code></td><td>true</td></tr>
          <tr><td><code>contour:map-detach</code></td><td>—</td><td>true</td></tr>
           <tr><td><code>contour:map-popup-reposition</code></td><td><code>anchor</code>, <code>flippedX</code>, <code>flippedY</code>, <code>left</code>, <code>top</code></td><td>true</td></tr>
@@ -7043,6 +7044,34 @@ Node.js v24.18.0
               </div>
             </div>
             <div class="c-panel__body">
+              
+          <div class="c-panel">
+            <div class="c-panel__head">
+              <div>
+                <h3 class="c-panel__title">Attribute &amp; property reference</h3>
+                <p class="ds-panel__prose">
+                  Every attribute, boolean attribute, slot and part declared by each block,
+                  counted from <code class="c-kbd">dist/contour.components.json</code>.
+                  Boolean attributes are set by presence; all others take a string value.
+                  Blocks with no declared attributes are omitted.
+                </p>
+              </div>
+            </div>
+            <div class="c-panel__body">
+              
+          <div class="c-panel">
+            <div class="c-panel__head">
+              <div>
+                <h3 class="c-panel__title">Attribute &amp; property reference</h3>
+                <p class="ds-panel__prose">
+                  Every attribute, boolean attribute, slot and part declared by each block,
+                  counted from <code class="c-kbd">dist/contour.components.json</code>.
+                  Boolean attributes are set by presence; all others take a string value.
+                  Blocks with no declared attributes are omitted.
+                </p>
+              </div>
+            </div>
+            <div class="c-panel__body">
               <div class="c-table-wrap">
                 <table class="c-table">
                   <caption>Component attribute reference (222 blocks)</caption>
@@ -7579,7 +7608,7 @@ Node.js v24.18.0
 
     <tr>
       <td><code>c-dialog</code></td>
-      <td><code>title</code>, <code>size</code>, <code>heading</code></td>
+      <td><code>title</code>, <code>size</code>, <code>heading</code>, <code>open</code></td>
       <td>—</td>
       <td>—</td>
       <td>—</td>
@@ -7659,7 +7688,7 @@ Node.js v24.18.0
 
     <tr>
       <td><code>c-drawer</code></td>
-      <td><code>title</code>, <code>body</code>, <code>size</code></td>
+      <td><code>title</code>, <code>body</code>, <code>size</code>, <code>open</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>drawer</code></td>
@@ -7902,7 +7931,7 @@ Node.js v24.18.0
       <td><code>type</code>, <code>placeholder</code>, <code>required</code>, <code>value</code>, <code>disabled</code>, <code>error</code>, <code>help</code>, <code>label</code>, <code>name</code></td>
       <td><code>disabled</code>, <code>required</code></td>
       <td>—</td>
-      <td><code>input</code></td>
+      <td>—</td>
     </tr>
 
     <tr>
@@ -8251,8 +8280,8 @@ Node.js v24.18.0
 
     <tr>
       <td><code>c-radio-list</code></td>
-      <td><code>items</code>, <code>name</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>dir</code>, <code>no-cache</code></td>
-      <td>—</td>
+      <td><code>items</code>, <code>options</code>, <code>name</code>, <code>value</code>, <code>required</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>dir</code>, <code>no-cache</code></td>
+      <td><code>required</code></td>
       <td><code>(default)</code></td>
       <td><code>radio-list</code></td>
     </tr>
@@ -8397,13 +8426,13 @@ Node.js v24.18.0
       <td><code>c-select</code></td>
       <td><code>options</code>, <code>required</code>, <code>label</code>, <code>placeholder</code>, <code>disabled</code>, <code>error</code>, <code>help</code>, <code>value</code>, <code>name</code>, <code>multiple</code>, <code>autocomplete</code></td>
       <td><code>disabled</code>, <code>multiple</code>, <code>required</code></td>
-      <td><code>(default)</code></td>
-      <td><code>select</code></td>
+      <td>—</td>
+      <td>—</td>
     </tr>
 
     <tr>
       <td><code>c-sheet</code></td>
-      <td><code>title</code>, <code>body</code>, <code>size</code></td>
+      <td><code>title</code>, <code>body</code>, <code>size</code>, <code>open</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>sheet</code></td>
@@ -8645,8 +8674,8 @@ Node.js v24.18.0
       <td><code>c-table</code></td>
       <td><code>columns</code>, <code>rows</code>, <code>page</code>, <code>page-size</code>, <code>sort</code>, <code>sort-dir</code>, <code>virtual</code>, <code>title</code>, <code>selected</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>skeleton</code>, <code>persist</code>, <code>density</code>, <code>cache-key</code>, <code>lazy</code>, <code>no-cache</code>, <code>refresh</code>, <code>src</code>, <code>timeout</code></td>
       <td>—</td>
-      <td><code>head</code>, <code>(default)</code></td>
-      <td><code>wrap</code>, <code>table</code></td>
+      <td>—</td>
+      <td>—</td>
     </tr>
 
     <tr>
@@ -8686,7 +8715,7 @@ Node.js v24.18.0
       <td><code>placeholder</code>, <code>required</code>, <code>disabled</code>, <code>error</code>, <code>help</code>, <code>value</code>, <code>name</code>, <code>label</code></td>
       <td><code>disabled</code>, <code>required</code></td>
       <td>—</td>
-      <td><code>textarea</code></td>
+      <td>—</td>
     </tr>
 
     <tr>
@@ -8836,6 +8865,10 @@ Node.js v24.18.0
                   </tbody>
                 </table>
               </div>
+            </div>
+          </div>
+            </div>
+          </div>
             </div>
           </div>
             </div>
