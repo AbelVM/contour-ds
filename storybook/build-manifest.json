@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-11-28T20:28:20.964Z",
-  "sourceRevision": "18ac866ddd19d5df54e5c4a799f13df693b74c49",
+  "builtAt": "2026-11-28T20:29:35.109Z",
+  "sourceRevision": "12ed0ac985f10d762911e7fc08003f6ef21d7c7b",
   "sources": {
     "src/css/base.css": {
       "bytes": 12850,
@@ -424,7 +424,7 @@
     },
     "index.html": {
       "bytes": 1695550,
-      "mtimeMs": 1795897521561.7185,
+      "mtimeMs": 1795897742472.2905,
       "sha256": "1138f908734a259f"
     }
   },
