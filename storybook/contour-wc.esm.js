@@ -24714,7 +24714,10 @@ class ContourTreeGrid extends ContourBase {
   // One base for every wrapper: adopt the sheets, clone the subclass template,
   const _ShadowParent = (typeof HTMLElement !== "undefined") ? HTMLElement : Object;
   class ContourShadow extends _ShadowParent {
-    static get observedAttributes() { return MODS; }
+    // R30-33: observe `labels` alongside the modifier attributes so a labels
+    // change re-runs _applyLabels(). applyMods() ignores it (it only maps MODS),
+    // so adding it here does not create a bogus modifier class.
+    static get observedAttributes() { return MODS.concat("labels"); }
     constructor() {
       super();
       // Reuse a Declarative Shadow Root when the platform already attached one
@@ -24811,9 +24814,10 @@ class ContourTreeGrid extends ContourBase {
       });
       // Interaction is delegated to the implementation the light-DOM wrappers
     }
-connectedCallback() {
+    connectedCallback() {
        this.applyMods();
        try { this.enhance(this.shadowRoot); } catch (e) { /* ignore */ }
+       this._applyLabels();
        // Wire behaviours now that slotted content is present.
        try {
          wcReset(this);
@@ -24825,13 +24829,43 @@ connectedCallback() {
          this._wiredSlotchange = true;
           this.shadowRoot.addEventListener("slotchange", () => {
             try { this.enhance(this.shadowRoot);
+              this._applyLabels();
               wireTabs(this); wireSegmented(this); wireCombobox(this); wireTree(this);
               wireMenu(this); wirePagination(this); wireCopy(this); wireRemovable(this);
             } catch (e) { /* ignore */ }
           });
        }
      }
-    attributeChangedCallback() { this.applyMods(); }
+    attributeChangedCallback() { this.applyMods(); this._applyLabels(); }
+    // R30-33: localise the static aria-labels/copy baked into shadow templates.
+    // The light-DOM sweep (R30-13) routes literals through labelText(); the
+    // shadow layer has no such path because its markup is a static template
+    // string. This post-processes the rendered shadowRoot, replacing the
+    // English defaults with the host's `labels` overrides where present. It is
+    // idempotent and only touches nodes that still carry the default text, so
+    // an author's own shadow content (slotted) is never overwritten.
+    _applyLabels() {
+      const root = this.shadowRoot;
+      if (!root) return;
+      const set = (selector, key, fallback) => {
+        const node = root.querySelector(selector);
+        if (node) node.setAttribute("aria-label", labelText(this, key, fallback));
+      };
+      set(".c-callout__close", "close", "Close");
+      set(".c-alert__close", "close", "Close");
+      set(".c-tag__remove", "remove", "Remove");
+      set(".c-filter-pill__remove", "remove-filter", "Remove filter");
+      set(".c-breadcrumb", "breadcrumb", "Breadcrumb");
+      set(".c-spinner", "loading", "Loading");
+      set(".c-install__copy", "copy-command", "Copy command");
+      // The install/code copy buttons carry visible "Copy" text as well as an
+      // aria-label; localise both, but only while they still read "Copy" so a
+      // consumer who set their own label keeps it.
+      const copyBtn = root.querySelector(".c-install__copy, .c-code__copy");
+      if (copyBtn && copyBtn.textContent.trim() === "Copy") {
+        copyBtn.textContent = labelText(this, "copy", "Copy");
+      }
+    }
     applyMods() {
       const el = this.shadowRoot.firstElementChild;
       if (!el || !this._shadowBase) return;
