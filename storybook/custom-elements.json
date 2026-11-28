@@ -16949,7 +16949,7 @@
             {
               "name": "contour:map-viewport",
               "type": {
-                "text": "CustomEvent<{ west, south, east, north, zoom, center }>"
+                "text": "CustomEvent<{ crossesAntimeridian, west, south, east, north, zoom, center }>"
               },
               "description": "Dispatched by contour-map-area."
             }
@@ -35302,6 +35302,7 @@
     {
       "name": "contour:map-viewport",
       "keys": [
+        "crossesAntimeridian",
         "west",
         "south",
         "east",
