@@ -16990,6 +16990,20 @@
                 "text": "string"
               },
               "description": "Attribute for c-map-area."
+            },
+            {
+              "name": "style",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-map-area."
+            },
+            {
+              "name": "style-name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-map-area."
             }
           ],
           "members": [
@@ -17024,6 +17038,22 @@
                 "text": "string | null"
               },
               "attribute": "scale"
+            },
+            {
+              "kind": "field",
+              "name": "style",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "style"
+            },
+            {
+              "kind": "field",
+              "name": "styleName",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "style-name"
             }
           ],
           "slots": [
@@ -17077,6 +17107,13 @@
               "name": "contour:map-ready",
               "type": {
                 "text": "CustomEvent<Record<string, unknown>>"
+              },
+              "description": "Dispatched by contour-map-area."
+            },
+            {
+              "name": "contour:map-style",
+              "type": {
+                "text": "CustomEvent<{ style, name }>"
               },
               "description": "Dispatched by contour-map-area."
             },
@@ -35462,6 +35499,13 @@
       "name": "contour:map-control",
       "keys": [
         "control"
+      ]
+    },
+    {
+      "name": "contour:map-style",
+      "keys": [
+        "style",
+        "name"
       ]
     },
     {

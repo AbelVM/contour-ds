@@ -5274,6 +5274,14 @@
             {
               "name": "scale",
               "description": "Attribute for c-map-area."
+            },
+            {
+              "name": "style",
+              "description": "Attribute for c-map-area."
+            },
+            {
+              "name": "style-name",
+              "description": "Attribute for c-map-area."
             }
           ],
           "js": {

@@ -7501,7 +7501,9 @@
         "attribution",
         "attribution-mark",
         "scale",
-        "controls"
+        "controls",
+        "style",
+        "style-name"
       ],
       "booleanAttributes": [],
       "slots": [

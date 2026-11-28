@@ -139,6 +139,7 @@ export var CONTOUR_VERSION = "1.8.1";
     "contour:leave": { payload: [], composed: true },
     "contour:load": { payload: ["src", "count"], composed: true },
     "contour:map-control": { payload: ["control"], composed: true },
+    "contour:map-style": { payload: ["style", "name"], composed: true },
     "contour:map-attach": { payload: [], composed: true },
     "contour:map-ready": { payload: [], composed: true },
     "contour:map-detach": { payload: [], composed: true },
@@ -16818,14 +16819,25 @@ class ContourMapSlot extends ContourBase {
   }
   define("contour-map-slot", ContourMapSlot);
 class ContourMapArea extends ContourBase {
-    static get observed() { return ["attribution", "attribution-mark", "scale", "controls"]; }
-    static get properties() { return { attribution: { attribute: "attribution" }, "attribution-mark": { attribute: "attribution-mark" }, scale: { attribute: "scale" }, controls: { attribute: "controls" } }; }
+    static get observed() { return ["attribution", "attribution-mark", "scale", "controls", "style", "style-name"]; }
+    static get properties() { return { attribution: { attribute: "attribution" }, "attribution-mark": { attribute: "attribution-mark" }, scale: { attribute: "scale" }, controls: { attribute: "controls" }, style: { attribute: "style" }, "style-name": { attribute: "style-name" } }; }
     render() {
       this.classList.add("c-map-area");
       // R31-92: the engine container is styled through `.c-map-slot` (the seam
       // `.c-map-slot > [data-map]` fills). The map-area carries both classes so a
       // consumer's engine div gets the slot's sizing and chrome tokens.
       this.classList.add("c-map-slot");
+      // R31-85: the style-switch contract. When a `style` is set (by a basemap
+      // switcher or the author) and it changed, emit contour:map-style so the
+      // engine swaps styles, then re-emit contour:map-ready once the new style
+      // is applied. Without this path a switcher had no event to drive.
+      const style = this.getAttribute("style");
+      if (style && style !== this._lastMapStyle) {
+        this._lastMapStyle = style;
+        const name = this.getAttribute("style-name") || style;
+        this.dispatchEvent(new CustomEvent("contour:map-style", { bubbles: true, composed: true, detail: { style, name } }));
+        if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => this.dispatchEvent(new CustomEvent("contour:map-ready", { bubbles: true, composed: true })));
+      }
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "map-area", "Map area"));
       const attribution = this.getAttribute("attribution");

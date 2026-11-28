@@ -139,6 +139,7 @@ export var CONTOUR_VERSION = "1.8.1";
     "contour:leave": { payload: [], composed: true },
     "contour:load": { payload: ["src", "count"], composed: true },
     "contour:map-control": { payload: ["control"], composed: true },
+    "contour:map-style": { payload: ["style", "name"], composed: true },
     "contour:map-attach": { payload: [], composed: true },
     "contour:map-ready": { payload: [], composed: true },
     "contour:map-detach": { payload: [], composed: true },
