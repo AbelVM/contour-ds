@@ -5,10 +5,10 @@
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
     "blocks": 254,
-    "elements": 953,
+    "elements": 954,
     "variants": 141,
     "states": 425,
-    "tokens": 2827,
+    "tokens": 2828,
     "vars": 16,
     "inputs": 28,
     "tokensIndexed": 208
@@ -12899,8 +12899,9 @@
         "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 21,
+      "rules": 22,
       "elements": [
+        "c-time-series__axis",
         "c-time-series__bar",
         "c-time-series__line",
         "c-time-series__note",
@@ -12966,6 +12967,7 @@
         "--chart-tooltip-fg",
         "--color-primary",
         "--color-surface-1",
+        "--color-text-muted",
         "--color-text-subtle",
         "--density",
         "--font-mono",
@@ -15072,6 +15074,7 @@
       "c-tags-input",
       "c-threshold",
       "c-time-picker",
+      "c-time-series",
       "c-timeline",
       "c-toc",
       "c-toolbar",

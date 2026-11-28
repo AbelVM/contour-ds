@@ -11005,7 +11005,7 @@
         },
         {
           "name": "contour-time-series",
-          "description": "Contour component `c-time-series` (complete-widget). Elements: c-time-series__bar, c-time-series__line, c-time-series__note, c-time-series__plot, c-time-series__point, c-time-series__tooltip.",
+          "description": "Contour component `c-time-series` (complete-widget). Elements: c-time-series__axis, c-time-series__bar, c-time-series__line, c-time-series__note, c-time-series__plot, c-time-series__point, c-time-series__tooltip.",
           "attributes": [
             {
               "name": "brownout",

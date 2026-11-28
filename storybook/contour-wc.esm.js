@@ -8955,6 +8955,24 @@ class ContourTimeSeries extends ContourBase {
       // series read 1:0,2:0,1:1,2:1… instead of 1:0,1:1,2:0,2:1.
       barQueue.forEach((group) => { if (group) group.forEach((bar) => plot.appendChild(bar)); });
       this.appendChild(plot);
+      // R31-55: an index/time x-axis so a reader can map a bar to its x. Uses
+      // the first series' x values when present, else the index.
+      const firstSeries = series.find((s) => Array.isArray(s.values) && s.values.length);
+      const axisLen = firstSeries ? firstSeries.values.length : 0;
+      if (axisLen > 1) {
+        const axis = document.createElement("div");
+        axis.className = "c-time-series__axis";
+        const xs = firstSeries.x;
+        [0, Math.floor((axisLen - 1) / 2), axisLen - 1]
+          .filter((v, i, a) => v >= 0 && a.indexOf(v) === i)
+          .forEach((idx) => {
+            const tick = document.createElement("span");
+            tick.className = "c-time-series__tick";
+            tick.textContent = (Array.isArray(xs) && xs[idx] != null) ? String(xs[idx]) : String(idx);
+            axis.appendChild(tick);
+          });
+        this.appendChild(axis);
+      }
       if (!series.length || !series.some((s) => Array.isArray(s.values) && s.values.length)) renderEmpty(this, "time-series");
 // R25-03: the note is chrome (shed ≥2); an authored axis row is chrome too and sheds at marks-only (≥3). The bars/points are the marks and survive every level.
       const note = this.getAttribute("note");
