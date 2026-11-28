@@ -475,6 +475,18 @@
   }
 
   /**
+   * R31-147: the one way to write a sprite icon. Every icon-only control used
+   * to inline the same `<svg><use href="#i-…">` string; a helper keeps the
+   * shape (and the aria-hidden) in one place, so a new glyph cannot forget it.
+   *
+   * @param {string} id symbol id, e.g. "i-check"
+   * @returns {string} svg markup
+   */
+  export function iconMarkup(id) {
+    return '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + id + '" /></svg>';
+  }
+
+  /**
    * Write localised copy onto a node without stealing an author's words (R18-63).
    *
    * `labelText()` resolves the string; this decides whether the node may take it.

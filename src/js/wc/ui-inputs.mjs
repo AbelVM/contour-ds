@@ -1416,18 +1416,18 @@ class ContourCalendar extends ContourBase {
         b.type = "button"; b.className = "c-btn c-btn--sm " + cls; b.textContent = glyph; b.setAttribute("aria-label", label);
         return b;
       };
-      const prevYear = navBtn("c-calendar__prev-year", "«", "Previous year");
+      const prevYear = navBtn("c-calendar__prev-year", "", "Previous year");
       // R31-142: year jump uses the double-chevron sprite, not a text glyph.
       prevYear.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevrons-left" /></svg>';
-      const prev = navBtn("c-calendar__prev", "‹", "Previous month");
+      const prev = navBtn("c-calendar__prev", "", "Previous month");
       // R31-143: month prev/next use the chevron sprite, not a text glyph.
       prev.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-left" /></svg>';
       const title = document.createElement("span");
       title.className = "c-calendar__title";
       title.textContent = new Date(year, month, 1).toLocaleString(undefined, { month: "long", year: "numeric" });
-      const next = navBtn("c-calendar__next", "›", "Next month");
+      const next = navBtn("c-calendar__next", "", "Next month");
       next.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>';
-      const nextYear = navBtn("c-calendar__next-year", "»", "Next year");
+      const nextYear = navBtn("c-calendar__next-year", "", "Next year");
       nextYear.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevrons-right" /></svg>';
       header.append(prevYear, prev, title, next, nextYear);
       const grid = this.ensure(".c-calendar__grid", () => { const el = document.createElement("div"); el.className = "c-calendar__grid"; el.setAttribute("role", "grid"); return el; });

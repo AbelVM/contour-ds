@@ -90,6 +90,20 @@ const header = (consumer.match(/<!--[\s\S]*?-->/) || [""])[0];
 if (!/ISC/i.test(header)) errors.push("src/svg/icons.svg: vendored Lucide glyphs are ISC — the header must say so");
 if (!/(Feather|MIT)/i.test(header)) errors.push("src/svg/icons.svg: Feather-derived glyphs are MIT — the header must say so");
 
+// ---- 4. single-glyph gate (R31-147) ------------------------------------
+// A control must not carry a Unicode glyph (‹ › « » ▶ ⏸ …) as its icon: those
+// render differently per platform and cannot be recoloured. They belong in the
+// sprite. This is a precise check for the glyphs the system used to ship, not a
+// blanket ban on every non-ASCII character (prose legitimately has them).
+const GLYPHS = "‹›«»▶⏸";
+const glyphRe = new RegExp(`(?:textContent\\s*=\\s*|navBtn\\([^,]+,\\s*)["'\`]([${GLYPHS}])["'\`]`, "g");
+for (const p of js) {
+  const text = readFileSync(p, "utf8");
+  for (const m of text.matchAll(glyphRe)) {
+    errors.push(`${p.replace(ROOT + "/", "")}: uses the Unicode glyph "${m[1]}" as an icon — use iconMarkup("i-…") / a sprite <use> instead (R31-147)`);
+  }
+}
+
 if (errors.length) {
   console.error("check-icons: FAIL");
   errors.forEach((e) => console.error("  " + e));
