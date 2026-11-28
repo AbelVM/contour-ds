@@ -3786,7 +3786,9 @@ export function renderStates(host, block, opts) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "c-btn c-btn--ghost c-btn--sm";
-      btn.textContent = host.getAttribute("retry") || "Retry";
+      // R31-145: retry is a primary recovery action — icon+text, never icon-only.
+      btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-refresh" /></svg>';
+      btn.appendChild(document.createTextNode(" " + (host.getAttribute("retry") || "Retry")));
       btn.dataset.action = "retry";
       node.appendChild(btn);
     }
@@ -10824,7 +10826,9 @@ class ContourDataExport extends ContourBase {
         b.type = "button";
         return b;
       });
-      btn.textContent = this.getAttribute("label") || (labelText(this, "export", "Export") + " " + fmt.toUpperCase());
+      // R31-145: a primary action keeps its text and gains an icon (icon+text).
+      btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-download" /></svg>';
+      btn.appendChild(document.createTextNode(" " + (this.getAttribute("label") || (labelText(this, "export", "Export") + " " + fmt.toUpperCase()))));
       if (btn.parentNode !== this) this.appendChild(btn);
     }
     enhance() {
@@ -11036,10 +11040,13 @@ class ContourQueryBuilder extends ContourBase {
       if (currentGroup) currentGroup.appendChild(row); else list.appendChild(row);
     });
     const add = this.ensure(".c-query-builder__add", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--sm c-query-builder__add"; return b; });
-    add.textContent = labelText(this, "add-rule", "Add rule");
+    // R31-145: primary add actions are icon+text.
+    add.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus" /></svg>';
+    add.appendChild(document.createTextNode(" " + labelText(this, "add-rule", "Add rule")));
     if (add.parentNode !== this) this.appendChild(add);
     const addGroup = this.ensure(".c-query-builder__add-group", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--sm c-btn--ghost c-query-builder__add-group"; return b; });
-    addGroup.textContent = labelText(this, "add-group", "Add group");
+    addGroup.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus" /></svg>';
+    addGroup.appendChild(document.createTextNode(" " + labelText(this, "add-group", "Add group")));
     if (addGroup.parentNode !== this) this.appendChild(addGroup);
   }
   enhance() {
@@ -17349,7 +17356,7 @@ class ContourActivityFeed extends ContourBase {
       title.textContent = labelText(this, "title", "Activity feed");
       let toolbar = this.querySelector(".c-activity-feed__toolbar");
       if (!toolbar) { toolbar = document.createElement("div"); toolbar.className = "c-activity-feed__toolbar"; this.appendChild(toolbar); }
-      const clear = toolbar.querySelector("[data-activity-clear]") || (() => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--ghost c-btn--sm"; b.setAttribute("data-activity-clear", ""); b.textContent = labelText(this, "clear", "Clear all"); toolbar.appendChild(b); return b; })();
+      const clear = toolbar.querySelector("[data-activity-clear]") || (() => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--ghost c-btn--sm"; b.setAttribute("data-activity-clear", ""); b.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x" /></svg>'; b.appendChild(document.createTextNode(" " + labelText(this, "clear", "Clear all"))); toolbar.appendChild(b); return b; })();
       const unreadBtn = toolbar.querySelector("[data-activity-unread]") || (() => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--ghost c-btn--sm"; b.setAttribute("data-activity-unread", ""); b.textContent = labelText(this, "unread", "Unread only"); toolbar.appendChild(b); return b; })();
       // expose aria-pressed in both states so the unread toggle is not
       // "aria-pressed absent off" (the unread class only is not an accessibility state).
@@ -19266,7 +19273,9 @@ class ContourFilterBar extends ContourBase {
         btn.type = "button";
         btn.className = "c-btn c-btn--ghost c-btn--sm c-filter-bar__clear-all";
         const count = this.getAttribute("count");
-        btn.textContent = count ? ("Clear all (" + count + ")") : "Clear all";
+        // R31-145: clear-all is icon+text (never icon-only destructive).
+        btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x" /></svg>';
+        btn.appendChild(document.createTextNode(" " + (count ? (labelText(this, "clear-all", "Clear all") + " (" + count + ")") : labelText(this, "clear-all", "Clear all"))));
         this.appendChild(btn);
       }
       if (!parsed && !label) renderEmpty(this, "filter-bar");

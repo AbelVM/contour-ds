@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-11-28T21:37:07.831Z",
-  "sourceRevision": "5a6ed1bf6fc883bdf0032d2b8b9d0c2b021cf89d",
+  "builtAt": "2026-11-28T21:38:58.872Z",
+  "sourceRevision": "c9ba63494082e868dc0525ff5ea161b2f851b706",
   "sources": {
     "src/css/base.css": {
       "bytes": 12850,
@@ -233,9 +233,9 @@
       "sha256": "6fe31c6282f7df25"
     },
     "src/js/wc/data-export.mjs": {
-      "bytes": 20513,
-      "mtimeMs": 1795886735571.339,
-      "sha256": "10d4fde8ced323ed"
+      "bytes": 21036,
+      "mtimeMs": 1795901876928.4016,
+      "sha256": "ed71c1d1ef368a34"
     },
     "src/js/wc/data-gauge.mjs": {
       "bytes": 45012,
@@ -333,9 +333,9 @@
       "sha256": "244bb16bf7ee50bc"
     },
     "src/js/wc/misc.mjs": {
-      "bytes": 18320,
-      "mtimeMs": 1795763379790.568,
-      "sha256": "3c9b6db426cc0d4a"
+      "bytes": 18437,
+      "mtimeMs": 1795901882172.481,
+      "sha256": "e4e1998fe404d84a"
     },
     "src/js/wc/navigation-menu.mjs": {
       "bytes": 39455,
@@ -348,9 +348,9 @@
       "sha256": "9a72cffb86805d7e"
     },
     "src/js/wc/navigation-tree.mjs": {
-      "bytes": 52062,
-      "mtimeMs": 1795900003455.4934,
-      "sha256": "857242b445be8af4"
+      "bytes": 52330,
+      "mtimeMs": 1795901891825.627,
+      "sha256": "ecd1456daa77274c"
     },
     "src/js/wc/navigation.mjs": {
       "bytes": 519,
@@ -368,9 +368,9 @@
       "sha256": "a1ebfd96908cd1d2"
     },
     "src/js/wc/states.mjs": {
-      "bytes": 22133,
-      "mtimeMs": 1795897206299.8137,
-      "sha256": "ac1223b2ea7d2bc1"
+      "bytes": 22351,
+      "mtimeMs": 1795901861045.1611,
+      "sha256": "4dfaf824a0d109c0"
     },
     "src/js/wc/svg.mjs": {
       "bytes": 15920,

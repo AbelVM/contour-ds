@@ -3581,7 +3581,9 @@ export function renderStates(host, block, opts) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "c-btn c-btn--ghost c-btn--sm";
-      btn.textContent = host.getAttribute("retry") || "Retry";
+      // R31-145: retry is a primary recovery action — icon+text, never icon-only.
+      btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-refresh" /></svg>';
+      btn.appendChild(document.createTextNode(" " + (host.getAttribute("retry") || "Retry")));
       btn.dataset.action = "retry";
       node.appendChild(btn);
     }
@@ -5952,7 +5954,9 @@ class ContourFilterBar extends ContourBase {
         btn.type = "button";
         btn.className = "c-btn c-btn--ghost c-btn--sm c-filter-bar__clear-all";
         const count = this.getAttribute("count");
-        btn.textContent = count ? ("Clear all (" + count + ")") : "Clear all";
+        // R31-145: clear-all is icon+text (never icon-only destructive).
+        btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x" /></svg>';
+        btn.appendChild(document.createTextNode(" " + (count ? (labelText(this, "clear-all", "Clear all") + " (" + count + ")") : labelText(this, "clear-all", "Clear all"))));
         this.appendChild(btn);
       }
       if (!parsed && !label) renderEmpty(this, "filter-bar");
