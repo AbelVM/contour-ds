@@ -5806,6 +5806,13 @@
               "description": "Attribute for c-combobox."
             },
             {
+              "name": "items",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-combobox."
+            },
+            {
               "name": "label",
               "type": {
                 "text": "string"
@@ -5950,6 +5957,14 @@
                 "text": "string | null"
               },
               "attribute": "error"
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "items"
             },
             {
               "kind": "field",

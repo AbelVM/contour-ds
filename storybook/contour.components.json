@@ -2645,6 +2645,7 @@
       ],
       "attributes": [
         "options",
+        "items",
         "placeholder",
         "label",
         "value",
@@ -2760,7 +2761,7 @@
         "components-shell.css",
         "utilities.css"
       ],
-      "rules": 43,
+      "rules": 42,
       "elements": [
         "c-command__empty",
         "c-command__field",
@@ -3479,7 +3480,7 @@
         "patterns.css",
         "utilities.css"
       ],
-      "rules": 7,
+      "rules": 6,
       "elements": [
         "c-dash-toolbar__actions",
         "c-dash-toolbar__title"
@@ -3959,7 +3960,7 @@
         "components-overlay.css",
         "utilities.css"
       ],
-      "rules": 20,
+      "rules": 19,
       "elements": [
         "c-dialog__body",
         "c-dialog__close",
@@ -6050,7 +6051,7 @@
         "components-brand.css",
         "utilities.css"
       ],
-      "rules": 26,
+      "rules": 25,
       "elements": [
         "c-header__actions",
         "c-header__inner",
@@ -10516,10 +10517,9 @@
       "name": "c-shortcut-overlay",
       "maturity": "complete-widget",
       "sheets": [
-        "components-buttons.css",
-        "utilities.css"
+        "components-buttons.css"
       ],
-      "rules": 4,
+      "rules": 3,
       "elements": [
         "c-shortcut-overlay__title"
       ],
@@ -13107,7 +13107,7 @@
         "components-misc-shell.css",
         "utilities.css"
       ],
-      "rules": 17,
+      "rules": 16,
       "elements": [
         "c-toolbar__btn",
         "c-toolbar__btn--text",

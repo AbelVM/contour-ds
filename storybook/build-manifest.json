@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-11-28T20:08:39.122Z",
-  "sourceRevision": "c69ca7f7240d10bc3e892bcfa28a84c8989b9da3",
+  "builtAt": "2026-11-28T20:17:09.274Z",
+  "sourceRevision": "769a08e8374b687b42e921a557b631e5cf091973",
   "sources": {
     "src/css/base.css": {
       "bytes": 12850,
@@ -163,9 +163,9 @@
       "sha256": "e7ae78993956e4c5"
     },
     "src/css/utilities.css": {
-      "bytes": 19880,
-      "mtimeMs": 1795889113033.2678,
-      "sha256": "0ced289dbb065f58"
+      "bytes": 20134,
+      "mtimeMs": 1795896583073.9468,
+      "sha256": "6d4dcf4bf1dce848"
     },
     "src/css/fonts/ibm-plex-mono-var-italic.woff2": {
       "bytes": 32868,
@@ -208,9 +208,9 @@
       "sha256": "0609d2f093d06ab1"
     },
     "src/js/wc/behaviours.mjs": {
-      "bytes": 53311,
-      "mtimeMs": 1795890069430.0642,
-      "sha256": "28f69206acfa9aee"
+      "bytes": 54595,
+      "mtimeMs": 1795896960943.7712,
+      "sha256": "5d600f6e0d96929e"
     },
     "src/js/wc/content.mjs": {
       "bytes": 64475,
@@ -293,9 +293,9 @@
       "sha256": "7e02e7c5ea8ad71e"
     },
     "src/js/wc/forms-field.mjs": {
-      "bytes": 29325,
-      "mtimeMs": 1795888792243.1309,
-      "sha256": "045dc4210f6c405e"
+      "bytes": 29712,
+      "mtimeMs": 1795896966608.86,
+      "sha256": "c9b2fd698aec469b"
     },
     "src/js/wc/forms-groups.mjs": {
       "bytes": 18754,
@@ -423,37 +423,37 @@
       "sha256": "e3c004dac0dd251e"
     },
     "index.html": {
-      "bytes": 1694823,
-      "mtimeMs": 1795896031083.228,
-      "sha256": "f0858a1f33e3e114"
+      "bytes": 1695550,
+      "mtimeMs": 1795896729337.17,
+      "sha256": "41f03598fda6bc4b"
     }
   },
   "outputs": {
-    "contour.css": 427372,
-    "contour.min.css": 301084,
+    "contour.css": 427626,
+    "contour.min.css": 301007,
     "contour.js": 80307,
     "contour.min.js": 35451,
     "contour.tokens.json": 48786,
     "contour.themes.json": 23032,
-    "contour.components.json": 346671,
+    "contour.components.json": 346663,
     "docs/index.json": 6988,
     "registry/registry.json": 8952,
     "svg/contour-mark.svg": 1727,
-    "surfaces/contour-core.min.css": 201278,
-    "surfaces/contour-data.min.css": 273959,
-    "surfaces/contour-docs.min.css": 219320,
-    "surfaces/contour-landing.min.css": 210321,
-    "contour-wc-content.esm.min.js": 139595,
-    "contour-wc-dashboard.esm.min.js": 285875,
-    "contour-wc-data.esm.min.js": 272272,
-    "contour-wc-docs.esm.min.js": 109535,
-    "contour-wc-feedback.esm.min.js": 135368,
-    "contour-wc-forms.esm.min.js": 157908,
-    "contour-wc-interaction.esm.min.js": 126251,
-    "contour-wc-layout.esm.min.js": 107265,
-    "contour-wc-map.esm.min.js": 155956,
-    "contour-wc-misc.esm.min.js": 111550,
-    "contour-wc-navigation.esm.min.js": 166274,
-    "contour-wc-ui.esm.min.js": 290427
+    "surfaces/contour-core.min.css": 201201,
+    "surfaces/contour-data.min.css": 273882,
+    "surfaces/contour-docs.min.css": 219243,
+    "surfaces/contour-landing.min.css": 210244,
+    "contour-wc-content.esm.min.js": 140046,
+    "contour-wc-dashboard.esm.min.js": 286326,
+    "contour-wc-data.esm.min.js": 272723,
+    "contour-wc-docs.esm.min.js": 109986,
+    "contour-wc-feedback.esm.min.js": 135819,
+    "contour-wc-forms.esm.min.js": 158559,
+    "contour-wc-interaction.esm.min.js": 126702,
+    "contour-wc-layout.esm.min.js": 107716,
+    "contour-wc-map.esm.min.js": 156407,
+    "contour-wc-misc.esm.min.js": 112001,
+    "contour-wc-navigation.esm.min.js": 166725,
+    "contour-wc-ui.esm.min.js": 290878
   }
 }

@@ -1897,6 +1897,10 @@
           "description": "Attribute for c-combobox."
         },
         {
+          "name": "items",
+          "description": "Attribute for c-combobox."
+        },
+        {
           "name": "label",
           "description": "Attribute for c-combobox."
         },

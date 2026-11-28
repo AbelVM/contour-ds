@@ -489,7 +489,7 @@
       "c-combobox"
     ],
     "body": [
-      "<contour-combobox options=\"${1:options}\" placeholder=\"${2:placeholder}\" label=\"${3:label}\">$0</contour-combobox>"
+      "<contour-combobox options=\"${1:options}\" items=\"${2:items}\" placeholder=\"${3:placeholder}\">$0</contour-combobox>"
     ],
     "description": "Contour c-combobox (complete-widget)",
     "scope": "html,vue,jsx,tsx"

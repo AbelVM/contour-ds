@@ -13458,13 +13458,15 @@
 
   /* -- prefers-reduced-transparency */
   @media (prefers-reduced-transparency: reduce) {
-    .u-backdrop,
-    .c-header,
-    .c-shortcut-overlay,
-    .c-dialog::backdrop,
-    .c-toolbar,
-    .c-command::backdrop,
-    .c-dash-toolbar {
+    /* Everything, not a selector list: the list below drifted behind the six
+       surfaces that gained a blur (brand pill, toolbar, legend…), and a reader
+       who asked the OS for less transparency got whichever ones were named.
+       `::backdrop` is separate because it belongs to the element's top layer,
+       not to the element. */
+    *,
+    *::before,
+    *::after,
+    *::backdrop {
       backdrop-filter: none;
     }
   }
