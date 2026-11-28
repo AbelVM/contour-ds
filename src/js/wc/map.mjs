@@ -1326,7 +1326,12 @@ class ContourMapArea extends ContourBase {
             // guesses from the visible text; `label` is the accessible name.
             const isObj = typeof c === "object" && c;
             const label = isObj ? (c.label || c.action || "") : String(c);
-            btn.textContent = label;
+            // R31-146: a known action carries a glyph (icon+text); an unknown
+            // action stays text-only so the control is never blank.
+            const GLYPH = { zoomIn: "i-plus", zoomOut: "i-minus", zoomReset: "i-crosshair", zoom: "i-zoom", reset: "i-refresh", locate: "i-crosshair", recenter: "i-crosshair" };
+            const glyph = isObj && c.action ? GLYPH[String(c.action)] : null;
+            if (glyph) btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + glyph + '" /></svg>';
+            btn.appendChild(document.createTextNode((glyph ? " " : "") + label));
             if (isObj && c.action) btn.dataset.mapAction = String(c.action);
             if (isObj && c.label) btn.setAttribute("aria-label", String(c.label));
             wrap.appendChild(btn);
