@@ -16786,6 +16786,45 @@ class ContourLayerSwitch extends ContourBase {
     }
   }
 define("contour-layer-switch", ContourLayerSwitch);
+// R31-128: basemap switcher. A row of style buttons; clicking one sets `value`
+// and emits contour:map-style {style,name} (the contract the map-area drives).
+class ContourBasemapSwitcher extends ContourBase {
+    static get observed() { return ["items", "value", "label"]; }
+    static get properties() { return { items: { attribute: "items" }, value: { attribute: "value" }, label: { attribute: "label" } }; }
+    render() {
+      this.classList.add("c-basemap-switcher");
+      if (!this.hasAttribute("role")) this.setAttribute("role", "group");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("label") || labelText(this, "basemap", "Basemap"));
+      let items = [];
+      try { const p = JSON.parse(this.getAttribute("items") || "[]"); if (Array.isArray(p)) items = p; } catch (e) { /* empty */ }
+      const value = this.getAttribute("value");
+      Array.from(this.querySelectorAll(".c-basemap-switcher__item")).forEach((n) => n.remove());
+      items.forEach((it) => {
+        const name = typeof it === "string" ? it : (it.label || it.value || it);
+        const val = typeof it === "string" ? it : (it.value || it.label || it);
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "c-basemap-switcher__item c-btn c-btn--sm" + (value === val ? " is-active" : "");
+        b.textContent = name;
+        b.dataset.value = val;
+        if (value === val) b.setAttribute("aria-pressed", "true");
+        this.appendChild(b);
+      });
+    }
+    enhance() {
+      if (this._wiredBasemap) return;
+      this._wiredBasemap = true;
+      this.addEventListener("click", (e) => {
+        const b = e.target && e.target.closest ? e.target.closest(".c-basemap-switcher__item") : null;
+        if (!b || !this.contains(b)) return;
+        const val = b.dataset.value;
+        const name = (b.textContent || "").trim();
+        this.setAttribute("value", val);
+        this.dispatchEvent(new CustomEvent("contour:map-style", { bubbles: true, composed: true, detail: { style: val, name } }));
+      });
+    }
+  }
+  define("contour-basemap-switcher", ContourBasemapSwitcher);
 class ContourMapSlot extends ContourBase {
     static get observed() { return ["attribution", "scale", "chrome"]; }
     static get properties() { return { attribution: { attribute: "attribution" }, scale: { attribute: "scale" }, chrome: { attribute: "chrome" } }; }

@@ -27,6 +27,7 @@ export interface ContourAxisElement extends ContourDataElement{orientation?:S;va
 export interface ContourBadgeFullElement extends ContourElement{variant?:S;label?:S;size?:S;removable?:boolean;}
 export interface ContourBadgeOverflowElement extends ContourElement{count?:S;max?:S;}
 export interface ContourBannerElement extends ContourElement{message?:S;variant?:S;}
+export interface ContourBasemapSwitcherElement extends ContourElement{items?:S;value?:S;label?:S;}
 export interface ContourBivariateElement extends ContourDataElement{size?:S;axisX?:S;axisY?:S;colors?:S;selected?:S;}
 export interface ContourBrandElement extends ContourElement{name?:S;tag?:S;}
 export interface ContourBreadcrumbElement extends ContourElement{items?:S;separator?:S;max?:number;src?:S;}
@@ -245,6 +246,7 @@ declare global { interface HTMLElementTagNameMap {
   "contour-badge":ContourBadgeFullElement;
   "contour-badge-overflow":ContourBadgeOverflowElement;
   "contour-banner":ContourBannerElement;
+  "contour-basemap-switcher":ContourBasemapSwitcherElement;
   "contour-bivariate":ContourBivariateElement;
   "contour-bivariate-legend":ContourElement;
   "contour-box":ContourElement;

@@ -4,11 +4,11 @@
   "generatedBy": "tools/build.mjs, from tools/lib/inventory.mjs",
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
-    "blocks": 250,
-    "elements": 945,
+    "blocks": 251,
+    "elements": 946,
     "variants": 141,
-    "states": 409,
-    "tokens": 2789,
+    "states": 410,
+    "tokens": 2797,
     "vars": 16,
     "inputs": 27,
     "tokensIndexed": 200
@@ -990,6 +990,45 @@
       "inputs": [],
       "renderedIn": {
         "guide": true,
+        "templates": []
+      }
+    },
+    {
+      "name": "c-basemap-switcher",
+      "maturity": "complete-widget",
+      "sheets": [
+        "components-data-maps.css"
+      ],
+      "rules": 3,
+      "elements": [
+        "c-basemap-switcher__item"
+      ],
+      "variants": [],
+      "states": [
+        ".is-active"
+      ],
+      "attributes": [
+        "items",
+        "value",
+        "label"
+      ],
+      "booleanAttributes": [],
+      "slots": [],
+      "parts": [],
+      "tokens": [
+        "--color-border",
+        "--color-primary",
+        "--color-primary-text",
+        "--color-surface-1",
+        "--color-text",
+        "--density",
+        "--radius-sm",
+        "--space-2xs"
+      ],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
         "templates": []
       }
     },
@@ -13915,6 +13954,7 @@
       "c-affordance",
       "c-alert",
       "c-annotation",
+      "c-basemap-switcher",
       "c-bivariate",
       "c-box",
       "c-brand",
@@ -14287,6 +14327,7 @@
       "c-activity-feed",
       "c-animation-controls",
       "c-banner",
+      "c-basemap-switcher",
       "c-brush",
       "c-btn",
       "c-calendar",
@@ -14406,6 +14447,7 @@
     "--color-primary-text": [
       "c-avatar",
       "c-badge",
+      "c-basemap-switcher",
       "c-btn",
       "c-calendar",
       "c-chip",
@@ -14496,6 +14538,7 @@
       "c-annotation",
       "c-avatar",
       "c-avatar-group",
+      "c-basemap-switcher",
       "c-box",
       "c-calendar",
       "c-callout",
@@ -14679,6 +14722,7 @@
       "c-annotation",
       "c-app",
       "c-banner",
+      "c-basemap-switcher",
       "c-btn",
       "c-calendar",
       "c-catchment",
@@ -15091,6 +15135,7 @@
       "c-axis",
       "c-badge",
       "c-banner",
+      "c-basemap-switcher",
       "c-bivariate",
       "c-bivariate-legend",
       "c-box",
@@ -15768,6 +15813,7 @@
       "c-affordance",
       "c-annotation",
       "c-banner",
+      "c-basemap-switcher",
       "c-bivariate",
       "c-brush",
       "c-calendar",
@@ -15933,6 +15979,7 @@
       "c-annotation",
       "c-app",
       "c-app-body",
+      "c-basemap-switcher",
       "c-bivariate",
       "c-brush",
       "c-btn",

@@ -727,6 +727,31 @@
           }
         },
         {
+          "name": "contour-basemap-switcher",
+          "description": "Contour component `c-basemap-switcher` (complete-widget). Elements: c-basemap-switcher__item.",
+          "attributes": [
+            {
+              "name": "items",
+              "description": "Attribute for c-basemap-switcher."
+            },
+            {
+              "name": "label",
+              "description": "Attribute for c-basemap-switcher."
+            },
+            {
+              "name": "value",
+              "description": "Attribute for c-basemap-switcher."
+            }
+          ],
+          "js": {
+            "properties": [],
+            "events": []
+          },
+          "source": {
+            "module": "contour-ds"
+          }
+        },
+        {
           "name": "contour-bivariate",
           "description": "Contour component `c-bivariate` (complete-widget). Elements: c-bivariate__axis, c-bivariate__axis--x, c-bivariate__axis--y, c-bivariate__cell, c-bivariate__live, c-bivariate__matrix. Parts: bivariate, matrix. Slots: (default).",
           "attributes": [

@@ -1180,6 +1180,27 @@
     background: var(--color-surface-1);
   }
 
+  /* R31-128: basemap switcher — a row of style buttons that emit
+     contour:map-style. The active style is marked by shape (aria-pressed +
+     is-active), never colour alone. */
+  .c-basemap-switcher {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: calc(var(--space-2xs) * var(--density, 1));
+  }
+  .c-basemap-switcher__item {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-1);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .c-basemap-switcher__item.is-active {
+    border-color: var(--color-primary);
+    color: var(--color-primary-text);
+    font-weight: 600;
+  }
+
   .c-layer-switch__empty,
   .c-layer-switch__loading,
   .c-layer-switch__error {

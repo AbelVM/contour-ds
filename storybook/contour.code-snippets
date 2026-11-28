@@ -208,6 +208,17 @@
     "description": "Contour c-banner (complete-widget)",
     "scope": "html,vue,jsx,tsx"
   },
+  "Contour: contour-basemap-switcher": {
+    "prefix": [
+      "contour-basemap-switcher",
+      "c-basemap-switcher"
+    ],
+    "body": [
+      "<contour-basemap-switcher items=\"${1:items}\" value=\"${2:value}\" label=\"${3:label}\">$0</contour-basemap-switcher>"
+    ],
+    "description": "Contour c-basemap-switcher (complete-widget)",
+    "scope": "html,vue,jsx,tsx"
+  },
   "Contour: contour-bivariate": {
     "prefix": [
       "contour-bivariate",

@@ -2265,6 +2265,71 @@
         },
         {
           "kind": "class",
+          "name": "ContourBasemapSwitcherElement",
+          "tagName": "contour-basemap-switcher",
+          "customElement": true,
+          "description": "Contour component c-basemap-switcher (complete-widget).",
+          "attributes": [
+            {
+              "name": "items",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-basemap-switcher."
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-basemap-switcher."
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-basemap-switcher."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "items"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "value"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:map-style",
+              "type": {
+                "text": "CustomEvent<{ style, name }>"
+              },
+              "description": "Dispatched by contour-basemap-switcher."
+            }
+          ]
+        },
+        {
+          "kind": "class",
           "name": "ContourBivariateElement",
           "tagName": "contour-bivariate",
           "customElement": true,
@@ -31945,6 +32010,14 @@
           "name": "contour-banner",
           "declaration": {
             "name": "ContourBannerElement",
+            "module": "dist/contour-wc.esm.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "contour-basemap-switcher",
+          "declaration": {
+            "name": "ContourBasemapSwitcherElement",
             "module": "dist/contour-wc.esm.js"
           }
         },

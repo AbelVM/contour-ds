@@ -78,6 +78,7 @@ export const Axis = { ...makeStory("contour-axis"), parameters: { contour: { mat
 export const Badge = { ...makeStory("contour-badge"), parameters: { contour: { maturity: "complete-widget" } } };
 export const BadgeOverflow = { ...makeStory("contour-badge-overflow"), parameters: { contour: { maturity: "complete-widget" } } };
 export const Banner = { ...makeStory("contour-banner"), parameters: { contour: { maturity: "complete-widget" } } };
+export const BasemapSwitcher = { ...makeStory("contour-basemap-switcher"), parameters: { contour: { maturity: "complete-widget" } } };
 export const Bivariate = { ...makeStory("contour-bivariate"), parameters: { contour: { maturity: "complete-widget" } } };
 export const BivariateLegend = { ...makeStory("contour-bivariate-legend"), parameters: { contour: { maturity: "complete-widget" } } };
 export const Box = { ...makeStory("contour-box"), parameters: { contour: { maturity: "primitive" } } };
