@@ -13,13 +13,14 @@
           <div class="ds-panel">
             <h3 class="ds-panel__title">Mounting a live engine</h3>
             <p class="ds-panel__prose">The consumer owns this canvas; the system themes the chrome around it. <code>attachChrome()</code> wires the authored zoom, readout and compass to the engine; <code>fitBounds()</code>/<code>flyTo()</code> are camera passthroughs; and <code>attribution="engine"</code> / <code>scale="engine"</code> defer the credit and scale to the engine's own controls so the two never double.</p>
+            <p class="ds-panel__prose">A viewport that crosses the antimeridian arrives from the engine as <code>west &gt; east</code>, which makes <code>east - west</code> negative. <code>getViewport()</code> and <code>contour:map-viewport</code> return the unwrapped box instead — <code>east</code> continues past 180, the span stays positive, and <code>crossesAntimeridian</code> says which case it is. The same maths ships as pure exports for consumers: <code>normaliseLng</code>, <code>unwrapBounds</code>, <code>clampLat</code> and <code>MERCATOR_MAX_LAT</code>, next to <code>haversine</code>, <code>bearing</code> and <code>mercatorResolution</code>.</p>
             <div class="ds-example" data-generated="wrap"><pre class="hljs" data-snippet><code class="language-javascript">// Plain JS — mount Contour chrome on a live MapLibre instance
 const map = new maplibregl.Map({ container: "map", style, center, zoom });
 const area = document.querySelector("contour-map-area");
 area.attachMap(map);                 // store the engine reference
 area.attachChrome(map);              // wire the authored zoom / readout / compass
 area.addEventListener("contour:map-viewport", (e) =&gt; {
-  console.log("viewport", e.detail); // { west, south, east, north } on every moveend
+  console.log("viewport", e.detail); // { west, south, east, north, crossesAntimeridian } on every moveend
 });
 area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.flyTo({ center, zoom }))
 // React — use a ref and attach on mount

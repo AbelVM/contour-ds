@@ -1,4 +1,4 @@
-import { ContourBase, define, onDispose, formatValue, navKey, isRtl , safeColor, warnBadJson, labelText, mercatorResolution, contourId } from './core.mjs';
+import { ContourBase, define, onDispose, formatValue, navKey, isRtl , safeColor, warnBadJson, labelText, mercatorResolution, unwrapBounds, contourId } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 import { compassNeedle, scaleBarTicks } from './svg.mjs';
 
@@ -1304,7 +1304,9 @@ class ContourMapArea extends ContourBase {
         try {
           if (typeof m.getBounds === "function") {
             const b = m.getBounds();
-            return { west: b.getWest(), south: b.getSouth(), east: b.getEast(), north: b.getNorth() };
+            // A box that crosses the antimeridian arrives as west > east; the
+            // unwrapped form keeps the span positive and names the case.
+            return unwrapBounds({ west: b.getWest(), south: b.getSouth(), east: b.getEast(), north: b.getNorth() });
           }
           if (m.transform && typeof m.transform === "object") {
             return { zoom: m.transform.zoom, center: m.transform.center };

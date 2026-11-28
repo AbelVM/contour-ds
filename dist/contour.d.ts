@@ -706,7 +706,7 @@ export interface ContourEventMap {
   "contour:map-ready": Record<string, unknown>;
   "contour:map-detach": Record<string, unknown>;
   "contour:map-popup-reposition": { anchor: unknown; flippedX: unknown; flippedY: unknown; left: unknown; top: unknown };
-  "contour:map-viewport": { west: unknown; south: unknown; east: unknown; north: unknown; zoom: unknown; center: unknown };
+  "contour:map-viewport": { crossesAntimeridian: unknown; west: unknown; south: unknown; east: unknown; north: unknown; zoom: unknown; center: unknown };
   "contour:mode-change": { mode: unknown };
   "contour:scope-change": { scope: unknown };
   "contour:move": { direction: unknown; from: unknown; to: unknown; dx: unknown; dy: unknown };
