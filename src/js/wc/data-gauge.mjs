@@ -59,12 +59,15 @@ class ContourMeter extends ContourBase {
         this.setAttribute("aria-valuenow", ariaValue);
         this._meterAriaValue = ariaValue;
       }
-      const min = this.getAttribute("min");
-      const max = this.getAttribute("max");
-      if (min !== null) this.setAttribute("aria-valuemin", min);
-      else if (!this.hasAttribute("aria-valuemin")) this.setAttribute("aria-valuemin", "0");
-      if (max !== null) this.setAttribute("aria-valuemax", max);
-      else if (!this.hasAttribute("aria-valuemax")) this.setAttribute("aria-valuemax", "1");
+       const min = this.getAttribute("min");
+       const max = this.getAttribute("max");
+       // R31-57: aria-valuemax/min must match the value the bar is normalised
+       // against. The old default was "1", so a value of 35 announced
+       // "aria-valuemax=1" while the bar showed 35 %. Use the resolved bounds.
+       if (min !== null) this.setAttribute("aria-valuemin", min);
+       else this.setAttribute("aria-valuemin", String(min2));
+       if (max !== null) this.setAttribute("aria-valuemax", max);
+       else this.setAttribute("aria-valuemax", String(max2));
       for (const a of ["low", "high", "optimum"]) {
         const v = this.getAttribute(a);
         if (v !== null) this.setAttribute("data-" + a, v);
@@ -640,8 +643,8 @@ define("contour-stacked-bar", ContourStackedBar);
  * it is not a reflected property.
  */
 class ContourCategory extends ContourBase {
-    static get observed() { return ["items", "search", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "note", "limit", "sort", "cache-key", "no-cache"]; }
-    static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" }, note: { attribute: "note" }, limit: { attribute: "limit" }, sort: { attribute: "sort" } }; }
+    static get observed() { return ["items", "search", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "note", "limit", "sort", "format", "locale", "unit", "cache-key", "no-cache"]; }
+    static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" }, note: { attribute: "note" }, limit: { attribute: "limit" }, sort: { attribute: "sort" }, format: { attribute: "format" }, locale: { attribute: "locale" }, unit: { attribute: "unit" } }; }
     render() {
       this.classList.add("c-category");
       this.setAttribute("role", "listbox");
@@ -678,7 +681,10 @@ class ContourCategory extends ContourBase {
       });
       const limit = parseInt(this.getAttribute("limit") || "0", 10);
       if (limit > 0) items = items.slice(0, limit);
-      const max = items.reduce((m, it) => Math.max(m, (typeof it === "object" ? (it.value || 0) : Number(it) || 0)), 0) || 1;
+      // R31-60: scale bars against the largest MAGNITUDE, so a negative value
+      // produces a positive-width bar (a negative inline-size is invalid CSS
+      // and rendered nothing) and the sign is carried by the formatted value.
+      const max = items.reduce((m, it) => Math.max(m, Math.abs(typeof it === "object" ? (it.value || 0) : Number(it) || 0)), 0) || 1;
       items.forEach((it, idx) => {
         const value = (typeof it === "object") ? (it.value || 0) : (Number(it) || 0);
         const label = (typeof it === "object") ? (it.label || it.name || "") : String(it);
@@ -694,11 +700,11 @@ class ContourCategory extends ContourBase {
         barWrap.style.flex = "1";
         const bar = document.createElement("div");
         bar.className = "c-category__bar";
-        bar.style.inlineSize = ((value / max) * 100) + "%";
+        bar.style.inlineSize = ((Math.abs(value) / max) * 100) + "%";
         barWrap.appendChild(bar);
         const val = document.createElement("span");
         val.className = "c-category__value";
-        val.textContent = String(value);
+        val.textContent = formatValue(value, this.getAttribute("format"), this.getAttribute("locale"), this.getAttribute("unit"));
         item.appendChild(lbl);
         item.appendChild(barWrap);
         item.appendChild(val);

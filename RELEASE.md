@@ -1,8 +1,12 @@
-# Contour 1.5 release acceptance criteria
+# Contour release acceptance criteria
 
-A component or family enters 1.5 as "complete" only when every item below is
-evidenced for its declared scope. Registration count, CSS parity, and static
-specimens are not evidence of completeness.
+A component or family enters a release as "complete" only when every item
+below is evidenced for its declared scope. Registration count, CSS parity, and
+static specimens are not evidence of completeness.
+
+This is a rolling checklist, not a per-version snapshot: the version it gates
+is whatever `package.json` currently declares, so the heading carries no minor
+number that would go stale between releases.
 
 ## Per-component (all families)
 

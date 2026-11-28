@@ -104,7 +104,18 @@ class ContourKpi extends ContourBase {
            tone = (dir === "up") ? "bad" : (dir === "down" ? "good" : "neutral");
          }
          d.className = "c-delta c-delta--" + dir + " c-delta--" + tone;
-         d.textContent = delta;
+         // R31-57 (D13): the KPI delta was bare text, so polarity rode on
+         // colour alone. Render the same arrow contour-delta uses, then the
+         // signed value — shape carries the direction, colour is redundant.
+         d.textContent = "";
+         const icon = { up: "#i-arrow-up", down: "#i-arrow-down", flat: "#i-minus" }[dir] || "#i-arrow-up";
+         const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+         svg.setAttribute("aria-hidden", "true");
+         const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+         use.setAttribute("href", icon);
+         svg.appendChild(use);
+         d.appendChild(svg);
+         d.appendChild(document.createTextNode(" " + delta));
        } else {
         const d = this.querySelector(".c-kpi__foot .c-delta");
         if (d) d.remove();

@@ -56,7 +56,11 @@ export function donutSlices(values, opts) {
   const r = opts.r != null ? opts.r : 90;
   const inner = opts.inner != null ? opts.inner : 55;
   const gap = opts.gap != null ? opts.gap : 0.02;
-  const total = values.reduce((a, b) => a + (Number(b) || 0), 0) || 1;
+  // R31-51: the total is the sum of the POSITIVE slices only. A negative value
+  // is not a slice (it is skipped below), so including it in the total made the
+  // drawn sweeps overflow 360° (e.g. [10,-5,20] swept 432°). Excluding it keeps
+  // the ring a full circle and the centre total honest.
+  const total = values.reduce((a, b) => a + (Number(b) > 0 ? Number(b) : 0), 0) || 1;
   let angle = -Math.PI / 2;
   const out = [];
    values.forEach((v, i) => {

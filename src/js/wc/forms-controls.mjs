@@ -20,14 +20,16 @@ class ContourRange extends ContourBase {
        const max = this.getAttribute("max") || "100";
        const rangeMode = this.hasAttribute("range") || this.hasAttribute("low") || this.hasAttribute("high");
        // sparkline canvas
-       const spark = this.getAttribute("sparkline");
-       if (spark) {
-         let canvas = this.querySelector(".c-range__sparkline");
-         if (!canvas) { canvas = document.createElement("canvas"); canvas.className = "c-range__sparkline"; canvas.setAttribute("part", "sparkline-canvas"); this.insertBefore(canvas, this.firstChild); }
-       } else {
-         const c = this.querySelector(".c-range__sparkline");
-         if (c) c.remove();
-       }
+        const spark = this.getAttribute("sparkline");
+        if (spark) {
+          let canvas = this.querySelector(".c-range__sparkline");
+          if (!canvas) { canvas = document.createElement("canvas"); canvas.className = "c-range__sparkline"; canvas.setAttribute("part", "sparkline-canvas"); canvas.setAttribute("aria-hidden", "true"); this.insertBefore(canvas, this.firstChild); }
+          // R31-67: the canvas was created but never painted. Draw the series.
+          this._drawRangeSpark(canvas, spark);
+        } else {
+          const c = this.querySelector(".c-range__sparkline");
+          if (c) c.remove();
+        }
        if (rangeMode) {
          // remove single input if present
          const single = this.querySelector("input.c-range:not(.c-range__low):not(.c-range__high)");
@@ -83,11 +85,44 @@ class ContourRange extends ContourBase {
          updateFill();
          if (!input._fillWired) {
            input._fillWired = true;
-           input.addEventListener("input", updateFill);
-         }
-       }
-     }
-  }
+            input.addEventListener("input", updateFill);
+          }
+        }
+      }
+      // R31-67: paint the sparkline series onto the canvas. The canvas has no
+      // box until it is laid out, so the first draw waits a frame; a 0-width
+      // canvas silently draws nothing.
+      _drawRangeSpark(canvas, raw) {
+        let nums = [];
+        try { const p = JSON.parse(raw); if (Array.isArray(p)) nums = p.map(Number).filter(Number.isFinite); } catch (e) { /* not JSON */ }
+        if (nums.length < 2) return;
+        const draw = () => {
+          if (!canvas.isConnected) return;
+          const w = canvas.clientWidth, h = canvas.clientHeight;
+          if (!w || !h) return;
+          const dpr = (typeof window !== "undefined" && window.devicePixelRatio) || 1;
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          const ctx = canvas.getContext && canvas.getContext("2d");
+          if (!ctx) return;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+          const lo = Math.min.apply(null, nums), hi = Math.max.apply(null, nums), range = (hi - lo) || 1;
+          const pad = 2;
+          const x = (i) => (i / (nums.length - 1)) * (w - pad * 2) + pad;
+          const y = (v) => h - pad - ((v - lo) / range) * (h - pad * 2);
+          let stroke = "";
+          try { stroke = getComputedStyle(this).getPropertyValue("--chart-1").trim(); } catch (e) { /* no computed style */ }
+          if (!stroke || /^(var|light-dark)\(/.test(stroke)) stroke = "#1f77b4";
+          ctx.beginPath();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = stroke;
+          nums.forEach((v, i) => { const px = x(i), py = y(v); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
+          ctx.stroke();
+        };
+        if (typeof requestAnimationFrame === "function") requestAnimationFrame(draw); else draw();
+      }
+   }
   // patch enhance onto ContourRange
   const _origRangeRender = ContourRange.prototype.render;
    ContourRange.prototype.attributeChangedCallback = function(name, oldValue, newValue) {

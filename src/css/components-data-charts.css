@@ -270,6 +270,16 @@
     background: var(--c, var(--chart-1));
   }
 
+  /* R31-53: a line series' swatch is a dashed line sample, not a solid square,
+     so the legend matches the dash the reader sees on the plot. */
+  .c-chart__legend-swatch[data-style="line"] {
+    inline-size: 1.1rem;
+    block-size: 0;
+    border-radius: 0;
+    background: transparent;
+    border-block-start: 2px dashed var(--c, var(--chart-1));
+  }
+
   @media (width < 40rem) {
     .c-chart__axis--centered {
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 4rem), 1fr));

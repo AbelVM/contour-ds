@@ -255,6 +255,11 @@ class ContourChart extends ContourBase {
           const swatch = document.createElement("span");
           swatch.className = "c-chart__legend-swatch";
           swatch.style.setProperty("--c", this._seriesColor(s, i));
+          // R31-53: carry the series index and style so the swatch draws the
+          // same dash the line carries (a solid square beside a dashed line is
+          // a mismatch). CSS renders a dashed sample for data-style="line".
+          swatch.dataset.series = String((i % 8) + 1);
+          swatch.dataset.style = s.style || "line";
           item.appendChild(swatch);
           item.appendChild(document.createTextNode(s.label));
           legend.appendChild(item);
@@ -586,8 +591,14 @@ svg.setAttribute("role", "group");
             const tip = this.ensure(".c-chart__tooltip", () => { const el = document.createElement("div"); el.className = "c-chart__tooltip"; el.setAttribute("role", "tooltip"); el.setAttribute("hidden", ""); el.id = contourId("chart-tip"); return el; });
             tip.setAttribute("hidden", "");
           }
-// Accessible data-table fallback (R12-18): opt-in via `data-table` attribute. Renders a visually-hidden table of the series values so screen readers and no-JS consumers can read the data behind the graphic. The graphic remains the primary presentation.
-          if (this.hasAttribute("data-table")) {
+// Accessible data-table fallback (R12-18, R31-167): rendered BY DEFAULT when
+// the series carries values, so the no-JS/AT path exists without the author
+// opting in. `data-table="none"` (also off/false/0) is the explicit opt-out.
+// The graphic remains the primary presentation; the table is visually hidden.
+          const dataTableRaw = (this.getAttribute("data-table") || "").trim().toLowerCase();
+          const dataTableOff = dataTableRaw === "none" || dataTableRaw === "off" || dataTableRaw === "false" || dataTableRaw === "0";
+          const hasTabularValues = parsed.some((s) => Array.isArray(s && s.values) && s.values.length);
+          if (!dataTableOff && hasTabularValues) {
             let table = this.querySelector(".c-chart__data-table");
             if (!table) {
               table = document.createElement("table");

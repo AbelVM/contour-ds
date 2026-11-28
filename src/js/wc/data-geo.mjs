@@ -413,10 +413,14 @@ class ContourSparkline extends ContourBase {
           svg.setAttribute("title", this.getAttribute("aria-label") || "Sparkline");
           // R24-26: domain auto-scaling. Find min/max of the data and scale
           // to 0-30 so values outside 0-1 don't go off-canvas.
-          const dMin = Math.min(...vals);
-          const dMax = Math.max(...vals);
-          const dRange = dMax - dMin || 1;
-          const scale = (v) => 30 - ((v - dMin) / dRange) * 30;
+           const dMin = Math.min(...vals);
+           const dMax = Math.max(...vals);
+           const dRange = dMax - dMin || 1;
+           const scale = (v) => 30 - ((v - dMin) / dRange) * 30;
+           // R31-52: the hover dot must use the SAME min/max mapping as the
+           // line. It used `30 - val*30` (raw value), so a mid hover on
+           // [100,200,300,400] placed the dot at cy -8970, far off-canvas.
+           this._sparkScale = { min: dMin, range: dRange };
           const n = vals.length;
           const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
           path.setAttribute("d", vals.map((p, i) => (i === 0 ? "M" : "L") + " " + (n === 1 ? 50 : i * 100 / (n - 1)) + " " + scale(p)).join(" "));
@@ -458,7 +462,9 @@ class ContourSparkline extends ContourBase {
         const idx = Math.round(pct * (pts.length - 1));
         const val = pts[idx];
         const cx = pts.length === 1 ? 50 : (idx * 100 / (pts.length - 1));
-        const cy = 30 - val * 30;
+        // R31-52: map through the line's own domain, not the raw value.
+        const sc = this._sparkScale || { min: Math.min(...pts), range: (Math.max(...pts) - Math.min(...pts)) || 1 };
+        const cy = 30 - ((val - sc.min) / sc.range) * 30;
         if (dot) {
           dot.setAttribute("cx", String(cx));
           dot.setAttribute("cy", String(cy));
@@ -531,7 +537,40 @@ class ContourChartGrid extends ContourBase {
         t.textContent = title;
       }
       const series = remoteData(this, "series");
-      if (!series && !title) renderEmpty(this, "chart-grid");
+      // R31-54: the element read `series` and drew only a title — a grid with
+      // no cells. Render one mini-sparkline cell per series so the data is
+      // actually shown. Accepts [{label,values}] or [[…],[…]].
+      let parsedSeries = [];
+      if (series) { try { const p = JSON.parse(series); if (Array.isArray(p)) parsedSeries = p; } catch (e) { /* keep empty */ } }
+      Array.from(this.querySelectorAll(".c-chart-grid__cell")).forEach((n) => n.remove());
+      parsedSeries.forEach((s, i) => {
+        const values = Array.isArray(s) ? s : (s && Array.isArray(s.values) ? s.values : []);
+        const label = (!Array.isArray(s) && s && s.label) ? s.label : labelText(this, "series", "Series") + " " + (i + 1);
+        const nums = values.map(Number).filter(Number.isFinite);
+        const cell = document.createElement("div");
+        cell.className = "c-chart-grid__cell";
+        const lbl = document.createElement("span");
+        lbl.className = "c-chart-grid__label";
+        lbl.textContent = label;
+        cell.appendChild(lbl);
+        if (nums.length > 1) {
+          const lo = Math.min(...nums), hi = Math.max(...nums), range = (hi - lo) || 1;
+          const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          svg.setAttribute("class", "c-chart-grid__spark");
+          svg.setAttribute("viewBox", "0 0 100 30");
+          svg.setAttribute("preserveAspectRatio", "none");
+          svg.setAttribute("aria-hidden", "true");
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", nums.map((v, idx) => (idx === 0 ? "M" : "L") + " " + (idx * 100 / (nums.length - 1)) + " " + (30 - ((v - lo) / range) * 30)).join(" "));
+          path.style.stroke = "var(--chart-" + ((i % 8) + 1) + ")";
+          path.style.fill = "none";
+          path.style.strokeWidth = "2";
+          svg.appendChild(path);
+          cell.appendChild(svg);
+        }
+        this.appendChild(cell);
+      });
+      if (!parsedSeries.length && !title) renderEmpty(this, "chart-grid");
     }
   }
   define("contour-chart-grid", ContourChartGrid);
