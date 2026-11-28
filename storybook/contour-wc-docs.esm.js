@@ -4317,7 +4317,8 @@ class ContourDocsNav extends ContourBase {
               if (typeof l === "object" && l !== null && l.chevron) {
                 const ch = document.createElement("span");
                 ch.className = "c-docs-nav__chevron";
-                ch.textContent = l.chevron;
+                // R31-152: the submenu caret is the sprite chevron, not a text glyph.
+                ch.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>';
                 a.appendChild(ch);
               }
               if (typeof l === "object" && l !== null && Array.isArray(l.items)) {

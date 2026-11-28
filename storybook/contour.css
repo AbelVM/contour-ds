@@ -11038,6 +11038,7 @@
       display: inline-flex;
       transition: transform var(--dur-base) var(--ease-out-expo);
     }
+    .c-docs-nav__chevron svg { inline-size: 0.8rem; block-size: 0.8rem; }
   }
 
   /* =======================================================================
