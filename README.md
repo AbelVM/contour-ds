@@ -336,6 +336,35 @@ to look right. `renderShadowDSD` (exported from the web-component entry) returns
 or `null` for a tag it does not know; `SHADOW_MARKUP` is the full tag → markup record. The
 light-DOM elements need no server help — they upgrade on the client.
 
+**Your own shadow roots.** A shadow root does not inherit the document's stylesheet, so a
+component class inside one renders as an unstyled box unless you adopt the sheet. Adopt one
+parsed sheet per document and share it — `new CSSStyleSheet()` once, `adoptedStyleSheets`
+on every root:
+
+```js
+const css = await (await fetch(new URL("contour-ds/contour.css", import.meta.url))).text();
+const sheet = new CSSStyleSheet();
+sheet.replaceSync(css);
+
+const root = host.attachShadow({ mode: "open" });
+root.adoptedStyleSheets = [sheet];
+```
+
+Nothing else is needed, and the reasons are worth knowing:
+
+- **Tokens cross the boundary by inheritance.** Custom properties inherit into a shadow
+  tree, so `--color-primary` defined on `:root` is readable inside it. The sheet's own
+  `:root` rule matches nothing inside a shadow tree (there is no `:root` there), which is
+  why the values must already be on the host — they are, on any page that links the sheet.
+- **`light-dark()` resolves from `color-scheme`,** an inherited property, so a shadow tree
+  follows the document's scheme without extra rules. Do not re-declare the tokens on
+  `:host` to change the theme: a `var()` inside a custom property was already substituted
+  at `:root`, so override the *scope* with `.c-theme-scope`, which re-derives the brand
+  layer, rather than one value.
+- Measured on the shipped sheet: a `.c-btn--primary` inside an adopting shadow root
+  computes the same background, colour, font size, radius and `color-scheme` as the one in
+  the light DOM.
+
 Interactive stories and workflow demonstrations live in the optional
 [Storybook workshop](https://abelvm.github.io/contour-ds/storybook/) (`npm run storybook`).
 
