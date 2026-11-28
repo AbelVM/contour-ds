@@ -83,6 +83,7 @@ export var CONTOUR_VERSION = "1.8.1";
     "contour:activity-clear": { payload: [], composed: true },
     "contour:activity-filter": { payload: ["unread"], composed: true },
     "contour:activity-select": { payload: ["index", "text"], composed: true },
+    "contour:action": { payload: ["label"], composed: true },
     "contour:break-change": { payload: ["layer", "value"], composed: true },
     "contour:style-resolved": { payload: ["applied", "classification", "colors", "items", "layer", "n", "palette", "property", "value"], composed: true },
     "contour:advanced-toggle": { payload: ["title"], composed: true },
@@ -4749,6 +4750,11 @@ if (isSelect) {
         const n = boxes.filter((cb) => cb.checked).length;
         all.checked = boxes.length > 0 && n === boxes.length;
         all.indeterminate = n > 0 && n < boxes.length;
+        // A windowed table selects the rendered page, not the dataset, so its
+        // control must say so — "Select all rows" would overstate the scope.
+        all.setAttribute("aria-label", flagOn(this, "virtual")
+          ? labelText(this, "select-visible-rows", "Select visible rows")
+          : labelText(this, "select-all-rows", "Select all rows"));
       }
     }
     enhance() {

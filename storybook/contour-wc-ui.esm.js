@@ -83,6 +83,7 @@ export var CONTOUR_VERSION = "1.8.1";
     "contour:activity-clear": { payload: [], composed: true },
     "contour:activity-filter": { payload: ["unread"], composed: true },
     "contour:activity-select": { payload: ["index", "text"], composed: true },
+    "contour:action": { payload: ["label"], composed: true },
     "contour:break-change": { payload: ["layer", "value"], composed: true },
     "contour:style-resolved": { payload: ["applied", "classification", "colors", "items", "layer", "n", "palette", "property", "value"], composed: true },
     "contour:advanced-toggle": { payload: ["title"], composed: true },
@@ -7389,7 +7390,13 @@ class ContourDatePicker extends ContourBase {
       const cal = this.querySelector(".c-date-picker__calendar");
       if (!cal) return;
       const input = this.querySelector(".c-date-picker__input");
-      const base = (input && input.value) ? new Date(input.value) : new Date();
+      // R31-72: a date-only string parsed by `new Date()` is UTC midnight, which
+      // renders the previous day west of Greenwich. Build the local calendar day.
+      const localDate = (s) => {
+        const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || "");
+        return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date();
+      };
+      const base = (input && input.value) ? localDate(input.value) : new Date();
       const month = this._calMonth || new Date(base.getFullYear(), base.getMonth(), 1);
       this._calMonth = month;
       const y = month.getFullYear();

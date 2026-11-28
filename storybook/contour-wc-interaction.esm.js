@@ -83,6 +83,7 @@ export var CONTOUR_VERSION = "1.8.1";
     "contour:activity-clear": { payload: [], composed: true },
     "contour:activity-filter": { payload: ["unread"], composed: true },
     "contour:activity-select": { payload: ["index", "text"], composed: true },
+    "contour:action": { payload: ["label"], composed: true },
     "contour:break-change": { payload: ["layer", "value"], composed: true },
     "contour:style-resolved": { payload: ["applied", "classification", "colors", "items", "layer", "n", "palette", "property", "value"], composed: true },
     "contour:advanced-toggle": { payload: ["title"], composed: true },
@@ -4487,6 +4488,18 @@ class ContourResizable extends ContourBase {
         this.appendChild(p2);
       }
       const v = this._splitValue || this.getAttribute("value");
+      const handle = this.querySelector(".c-resize-handle");
+      if (handle) {
+        // R31-66: the first paint must already be a named separator, not an
+        // unnamed 0-valued handle that only becomes valid after a drag.
+        handle.setAttribute("role", "separator");
+        handle.setAttribute("tabindex", "0");
+        handle.setAttribute("aria-valuenow", String(Math.round(parseFloat(v) || 50)));
+        handle.setAttribute("aria-valuemin", "10");
+        handle.setAttribute("aria-valuemax", "90");
+        handle.setAttribute("aria-orientation", vertical ? "horizontal" : "vertical");
+        handle.setAttribute("aria-label", labelText(this, "resize-panels", "Resize panels"));
+      }
       if (v) {
         const p1 = this.querySelector(".c-resizable__pane");
         if (p1) p1.style.flex = `0 0 ${v}%`;

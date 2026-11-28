@@ -83,6 +83,7 @@ export var CONTOUR_VERSION = "1.8.1";
     "contour:activity-clear": { payload: [], composed: true },
     "contour:activity-filter": { payload: ["unread"], composed: true },
     "contour:activity-select": { payload: ["index", "text"], composed: true },
+    "contour:action": { payload: ["label"], composed: true },
     "contour:break-change": { payload: ["layer", "value"], composed: true },
     "contour:style-resolved": { payload: ["applied", "classification", "colors", "items", "layer", "n", "palette", "property", "value"], composed: true },
     "contour:advanced-toggle": { payload: ["title"], composed: true },
@@ -6119,6 +6120,11 @@ if (isSelect) {
         const n = boxes.filter((cb) => cb.checked).length;
         all.checked = boxes.length > 0 && n === boxes.length;
         all.indeterminate = n > 0 && n < boxes.length;
+        // A windowed table selects the rendered page, not the dataset, so its
+        // control must say so — "Select all rows" would overstate the scope.
+        all.setAttribute("aria-label", flagOn(this, "virtual")
+          ? labelText(this, "select-visible-rows", "Select visible rows")
+          : labelText(this, "select-all-rows", "Select all rows"));
       }
     }
     enhance() {
@@ -11550,7 +11556,7 @@ class ContourAlert extends ContourBase {
       const actionBtn = e.target && e.target.closest ? e.target.closest(".c-alert__action") : null;
       if (actionBtn && this.contains(actionBtn)) {
         e.preventDefault();
-        this.dispatchEvent(new CustomEvent("contour:empty-action", { bubbles: true, composed: true, detail: { state: actionBtn.textContent.trim() } }));
+        this.dispatchEvent(new CustomEvent("contour:action", { bubbles: true, composed: true, detail: { label: actionBtn.textContent.trim() } }));
         return;
       }
       const btn = e.target && e.target.closest ? e.target.closest(".c-alert__close") : null;
@@ -14633,6 +14639,18 @@ class ContourResizable extends ContourBase {
         this.appendChild(p2);
       }
       const v = this._splitValue || this.getAttribute("value");
+      const handle = this.querySelector(".c-resize-handle");
+      if (handle) {
+        // R31-66: the first paint must already be a named separator, not an
+        // unnamed 0-valued handle that only becomes valid after a drag.
+        handle.setAttribute("role", "separator");
+        handle.setAttribute("tabindex", "0");
+        handle.setAttribute("aria-valuenow", String(Math.round(parseFloat(v) || 50)));
+        handle.setAttribute("aria-valuemin", "10");
+        handle.setAttribute("aria-valuemax", "90");
+        handle.setAttribute("aria-orientation", vertical ? "horizontal" : "vertical");
+        handle.setAttribute("aria-label", labelText(this, "resize-panels", "Resize panels"));
+      }
       if (v) {
         const p1 = this.querySelector(".c-resizable__pane");
         if (p1) p1.style.flex = `0 0 ${v}%`;
@@ -22662,7 +22680,13 @@ class ContourDatePicker extends ContourBase {
       const cal = this.querySelector(".c-date-picker__calendar");
       if (!cal) return;
       const input = this.querySelector(".c-date-picker__input");
-      const base = (input && input.value) ? new Date(input.value) : new Date();
+      // R31-72: a date-only string parsed by `new Date()` is UTC midnight, which
+      // renders the previous day west of Greenwich. Build the local calendar day.
+      const localDate = (s) => {
+        const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || "");
+        return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date();
+      };
+      const base = (input && input.value) ? localDate(input.value) : new Date();
       const month = this._calMonth || new Date(base.getFullYear(), base.getMonth(), 1);
       this._calMonth = month;
       const y = month.getFullYear();

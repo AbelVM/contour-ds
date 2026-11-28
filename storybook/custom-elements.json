@@ -1202,16 +1202,16 @@
           ],
           "events": [
             {
-              "name": "contour:close",
+              "name": "contour:action",
               "type": {
-                "text": "CustomEvent<{ count, index, label, message, open, value }>"
+                "text": "CustomEvent<{ label }>"
               },
               "description": "Dispatched by contour-alert."
             },
             {
-              "name": "contour:empty-action",
+              "name": "contour:close",
               "type": {
-                "text": "CustomEvent<{ state }>"
+                "text": "CustomEvent<{ count, index, label, message, open, value }>"
               },
               "description": "Dispatched by contour-alert."
             }
@@ -34878,6 +34878,12 @@
       "keys": [
         "index",
         "text"
+      ]
+    },
+    {
+      "name": "contour:action",
+      "keys": [
+        "label"
       ]
     },
     {

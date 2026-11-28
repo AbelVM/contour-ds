@@ -1,4 +1,4 @@
-import { ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText } from './core.mjs';
+import { ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText, flagOn } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, parseArrayAttr, stateLabel } from './states.mjs';
 import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths } from './svg.mjs';
 import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.mjs';
@@ -464,6 +464,11 @@ if (isSelect) {
         const n = boxes.filter((cb) => cb.checked).length;
         all.checked = boxes.length > 0 && n === boxes.length;
         all.indeterminate = n > 0 && n < boxes.length;
+        // A windowed table selects the rendered page, not the dataset, so its
+        // control must say so — "Select all rows" would overstate the scope.
+        all.setAttribute("aria-label", flagOn(this, "virtual")
+          ? labelText(this, "select-visible-rows", "Select visible rows")
+          : labelText(this, "select-all-rows", "Select all rows"));
       }
     }
     enhance() {

@@ -83,6 +83,7 @@ export var CONTOUR_VERSION = "1.8.1";
     "contour:activity-clear": { payload: [], composed: true },
     "contour:activity-filter": { payload: ["unread"], composed: true },
     "contour:activity-select": { payload: ["index", "text"], composed: true },
+    "contour:action": { payload: ["label"], composed: true },
     "contour:break-change": { payload: ["layer", "value"], composed: true },
     "contour:style-resolved": { payload: ["applied", "classification", "colors", "items", "layer", "n", "palette", "property", "value"], composed: true },
     "contour:advanced-toggle": { payload: ["title"], composed: true },
@@ -4292,7 +4293,7 @@ class ContourAlert extends ContourBase {
       const actionBtn = e.target && e.target.closest ? e.target.closest(".c-alert__action") : null;
       if (actionBtn && this.contains(actionBtn)) {
         e.preventDefault();
-        this.dispatchEvent(new CustomEvent("contour:empty-action", { bubbles: true, composed: true, detail: { state: actionBtn.textContent.trim() } }));
+        this.dispatchEvent(new CustomEvent("contour:action", { bubbles: true, composed: true, detail: { label: actionBtn.textContent.trim() } }));
         return;
       }
       const btn = e.target && e.target.closest ? e.target.closest(".c-alert__close") : null;

@@ -54,11 +54,10 @@ export const AcknowledgeAndToast = {
       timeline.setAttribute("items", JSON.stringify(current));
     };
 
-    // ContourAlert emits `contour:empty-action` with `detail.state` set to the
-    // button's text — not `contour:action`. A listener on the wrong name passes
-    // a presence check while certifying an event nothing dispatches.
-    alert.addEventListener("contour:empty-action", (e) => {
-      const action = e.detail && e.detail.state;
+    // Activating the alert's action emits `contour:action` with the button's
+    // text in `detail.label`, so a listener can tell which action fired.
+    alert.addEventListener("contour:action", (e) => {
+      const action = e.detail && e.detail.label;
       if (!/ack/i.test(String(action || ""))) return;
       ack.textContent = "acknowledged";
       record("Acknowledged by operator");

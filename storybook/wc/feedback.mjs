@@ -238,7 +238,7 @@ class ContourAlert extends ContourBase {
       const actionBtn = e.target && e.target.closest ? e.target.closest(".c-alert__action") : null;
       if (actionBtn && this.contains(actionBtn)) {
         e.preventDefault();
-        this.dispatchEvent(new CustomEvent("contour:empty-action", { bubbles: true, composed: true, detail: { state: actionBtn.textContent.trim() } }));
+        this.dispatchEvent(new CustomEvent("contour:action", { bubbles: true, composed: true, detail: { label: actionBtn.textContent.trim() } }));
         return;
       }
       const btn = e.target && e.target.closest ? e.target.closest(".c-alert__close") : null;
