@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-11-28T21:26:41.574Z",
-  "sourceRevision": "3490013053150cc2f149e8be60f767ff0995e931",
+  "builtAt": "2026-11-28T21:28:52.976Z",
+  "sourceRevision": "afdfa1509fc73fed93aca4f35ec23ff1f61ad91d",
   "sources": {
     "src/css/base.css": {
       "bytes": 12850,
@@ -328,9 +328,9 @@
       "sha256": "6490be3599f414e5"
     },
     "src/js/wc/map.mjs": {
-      "bytes": 98307,
-      "mtimeMs": 1795901128312.301,
-      "sha256": "741bff25e5c2cc68"
+      "bytes": 98573,
+      "mtimeMs": 1795901227679.7346,
+      "sha256": "244bb16bf7ee50bc"
     },
     "src/js/wc/misc.mjs": {
       "bytes": 18320,
@@ -338,9 +338,9 @@
       "sha256": "3c9b6db426cc0d4a"
     },
     "src/js/wc/navigation-menu.mjs": {
-      "bytes": 39304,
-      "mtimeMs": 1795889959789.498,
-      "sha256": "4f4bde1db34109f0"
+      "bytes": 39455,
+      "mtimeMs": 1795901272015.38,
+      "sha256": "6dcf5c2ad77506f9"
     },
     "src/js/wc/navigation-shell.mjs": {
       "bytes": 24531,
@@ -383,9 +383,9 @@
       "sha256": "293ace1e2d46ed6c"
     },
     "src/js/wc/ui-data.mjs": {
-      "bytes": 78786,
-      "mtimeMs": 1795901143340.5166,
-      "sha256": "c19e15d0b064eb55"
+      "bytes": 78961,
+      "mtimeMs": 1795901246076.002,
+      "sha256": "a7e83a3f4b9a1efd"
     },
     "src/js/wc/ui-feedback.mjs": {
       "bytes": 20632,
@@ -393,9 +393,9 @@
       "sha256": "2f724a3673e598eb"
     },
     "src/js/wc/ui-inputs.mjs": {
-      "bytes": 86722,
-      "mtimeMs": 1795898198418.4348,
-      "sha256": "37430198dc2a5fa6"
+      "bytes": 87188,
+      "mtimeMs": 1795901290127.6445,
+      "sha256": "627530649669ea14"
     },
     "src/js/wc/ui-menus.mjs": {
       "bytes": 16549,

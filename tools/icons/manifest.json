@@ -12,6 +12,10 @@
     "lucide": "chevron-down"
   },
   {
+    "id": "i-chevron-left",
+    "lucide": "chevron-left"
+  },
+  {
     "id": "i-check",
     "lucide": "check"
   },

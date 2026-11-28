@@ -15865,16 +15865,18 @@ class ContourLayerPanel extends ContourBase {
             if (this.getAttribute("allow-rename") !== "false") {
             const renameBtn = document.createElement("button");
             renameBtn.type = "button";
-            renameBtn.className = "c-layer-panel__rename";
-            renameBtn.textContent = labelText(this, "rename", "Rename");
+            renameBtn.className = "c-btn c-btn--icon c-btn--ghost c-btn--sm c-layer-panel__rename";
+            // R31-144: icon-only rename; the name stays on aria-label.
+            renameBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pen" /></svg>';
             renameBtn.setAttribute("aria-label", labelText(this, "rename", "Rename") + " " + (name || "layer"));
             item.appendChild(renameBtn);
             }
             if (this.getAttribute("allow-duplicate") !== "false") {
             const dupBtn = document.createElement("button");
             dupBtn.type = "button";
-            dupBtn.className = "c-layer-panel__duplicate";
-            dupBtn.textContent = labelText(this, "duplicate", "Duplicate");
+            dupBtn.className = "c-btn c-btn--icon c-btn--ghost c-btn--sm c-layer-panel__duplicate";
+            // R31-144: icon-only duplicate.
+            dupBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy" /></svg>';
             dupBtn.setAttribute("aria-label", labelText(this, "duplicate", "Duplicate") + " " + (name || "layer"));
             item.appendChild(dupBtn);
             }
@@ -18073,7 +18075,7 @@ class ContourPagination extends ContourBase {
         prev.type = "button";
         prev.className = "c-pagination__link c-pagination__prev";
         prev.setAttribute("data-action", "prev");
-        prev.textContent = "‹";
+        prev.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-left" /></svg>';
         prev.setAttribute("aria-label", labelText(this, "prev", "Previous page"));
         // Disable prev at page 1.
         if (current <= 1) prev.setAttribute("disabled", "");
@@ -18107,7 +18109,7 @@ class ContourPagination extends ContourBase {
         next.type = "button";
         next.className = "c-pagination__link c-pagination__next";
         next.setAttribute("data-action", "next");
-        next.textContent = "›";
+        next.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>';
         next.setAttribute("aria-label", labelText(this, "next", "Next page"));
         // Disable next on last page.
         if (current >= count) next.setAttribute("disabled", "");
@@ -23128,9 +23130,9 @@ class ContourDatePicker extends ContourBase {
       cal.innerHTML = "";
       const header = document.createElement("div");
       header.className = "c-date-picker__calendar-header";
-      const prev = document.createElement("button"); prev.type = "button"; prev.className = "c-btn c-btn--sm"; prev.textContent = "‹"; prev.setAttribute("aria-label", labelText(this, "previous-month", "Previous month"));
+      const prev = document.createElement("button"); prev.type = "button"; prev.className = "c-btn c-btn--sm c-btn--icon"; prev.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-left" /></svg>'; prev.setAttribute("aria-label", labelText(this, "previous-month", "Previous month"));
       const title = document.createElement("span"); title.className = "c-date-picker__calendar-title"; title.textContent = month.toLocaleString(this.getAttribute("locale") || undefined, { month: "long", year: "numeric" });
-      const next = document.createElement("button"); next.type = "button"; next.className = "c-btn c-btn--sm"; next.textContent = "›"; next.setAttribute("aria-label", labelText(this, "next-month", "Next month"));
+      const next = document.createElement("button"); next.type = "button"; next.className = "c-btn c-btn--sm c-btn--icon"; next.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>'; next.setAttribute("aria-label", labelText(this, "next-month", "Next month"));
       header.appendChild(prev); header.appendChild(title); header.appendChild(next);
       cal.appendChild(header);
       const grid = document.createElement("div");
@@ -24124,10 +24126,13 @@ class ContourCalendar extends ContourBase {
       };
       const prevYear = navBtn("c-calendar__prev-year", "«", "Previous year");
       const prev = navBtn("c-calendar__prev", "‹", "Previous month");
+      // R31-143: month prev/next use the chevron sprite, not a text glyph.
+      prev.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-left" /></svg>';
       const title = document.createElement("span");
       title.className = "c-calendar__title";
       title.textContent = new Date(year, month, 1).toLocaleString(undefined, { month: "long", year: "numeric" });
       const next = navBtn("c-calendar__next", "›", "Next month");
+      next.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>';
       const nextYear = navBtn("c-calendar__next-year", "»", "Next year");
       header.append(prevYear, prev, title, next, nextYear);
       const grid = this.ensure(".c-calendar__grid", () => { const el = document.createElement("div"); el.className = "c-calendar__grid"; el.setAttribute("role", "grid"); return el; });
@@ -24988,8 +24993,8 @@ class ContourCarousel extends ContourBase {
         slide.dataset.index = String(i);
         track.appendChild(slide);
       });
-       const prev = this.ensure(".c-carousel__prev", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-carousel__prev"; el.type = "button"; el.textContent = "‹"; el.setAttribute("aria-label", labelText(this, "previous-slide", "Previous slide")); return el; });
-       const next = this.ensure(".c-carousel__next", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-carousel__next"; el.type = "button"; el.textContent = "›"; el.setAttribute("aria-label", labelText(this, "next-slide", "Next slide")); return el; });
+       const prev = this.ensure(".c-carousel__prev", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-btn--icon c-carousel__prev"; el.type = "button"; el.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-left" /></svg>'; el.setAttribute("aria-label", labelText(this, "previous-slide", "Previous slide")); return el; });
+       const next = this.ensure(".c-carousel__next", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-btn--icon c-carousel__next"; el.type = "button"; el.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>'; el.setAttribute("aria-label", labelText(this, "next-slide", "Next slide")); return el; });
       const status = this.ensure(".c-carousel__status", () => { const el = document.createElement("span"); el.className = "c-carousel__status"; return el; });
       const autoplayAttr = Number(this.getAttribute("autoplay"));
       const isAutoplaying = Number.isFinite(autoplayAttr) && autoplayAttr > 0 && !this.hasAttribute("paused") && !this._reducedMotion();

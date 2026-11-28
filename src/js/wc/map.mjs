@@ -343,16 +343,18 @@ class ContourLayerPanel extends ContourBase {
             if (this.getAttribute("allow-rename") !== "false") {
             const renameBtn = document.createElement("button");
             renameBtn.type = "button";
-            renameBtn.className = "c-layer-panel__rename";
-            renameBtn.textContent = labelText(this, "rename", "Rename");
+            renameBtn.className = "c-btn c-btn--icon c-btn--ghost c-btn--sm c-layer-panel__rename";
+            // R31-144: icon-only rename; the name stays on aria-label.
+            renameBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pen" /></svg>';
             renameBtn.setAttribute("aria-label", labelText(this, "rename", "Rename") + " " + (name || "layer"));
             item.appendChild(renameBtn);
             }
             if (this.getAttribute("allow-duplicate") !== "false") {
             const dupBtn = document.createElement("button");
             dupBtn.type = "button";
-            dupBtn.className = "c-layer-panel__duplicate";
-            dupBtn.textContent = labelText(this, "duplicate", "Duplicate");
+            dupBtn.className = "c-btn c-btn--icon c-btn--ghost c-btn--sm c-layer-panel__duplicate";
+            // R31-144: icon-only duplicate.
+            dupBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy" /></svg>';
             dupBtn.setAttribute("aria-label", labelText(this, "duplicate", "Duplicate") + " " + (name || "layer"));
             item.appendChild(dupBtn);
             }

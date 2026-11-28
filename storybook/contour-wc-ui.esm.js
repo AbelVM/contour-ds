@@ -7586,9 +7586,9 @@ class ContourDatePicker extends ContourBase {
       cal.innerHTML = "";
       const header = document.createElement("div");
       header.className = "c-date-picker__calendar-header";
-      const prev = document.createElement("button"); prev.type = "button"; prev.className = "c-btn c-btn--sm"; prev.textContent = "‹"; prev.setAttribute("aria-label", labelText(this, "previous-month", "Previous month"));
+      const prev = document.createElement("button"); prev.type = "button"; prev.className = "c-btn c-btn--sm c-btn--icon"; prev.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-left" /></svg>'; prev.setAttribute("aria-label", labelText(this, "previous-month", "Previous month"));
       const title = document.createElement("span"); title.className = "c-date-picker__calendar-title"; title.textContent = month.toLocaleString(this.getAttribute("locale") || undefined, { month: "long", year: "numeric" });
-      const next = document.createElement("button"); next.type = "button"; next.className = "c-btn c-btn--sm"; next.textContent = "›"; next.setAttribute("aria-label", labelText(this, "next-month", "Next month"));
+      const next = document.createElement("button"); next.type = "button"; next.className = "c-btn c-btn--sm c-btn--icon"; next.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>'; next.setAttribute("aria-label", labelText(this, "next-month", "Next month"));
       header.appendChild(prev); header.appendChild(title); header.appendChild(next);
       cal.appendChild(header);
       const grid = document.createElement("div");
@@ -8582,10 +8582,13 @@ class ContourCalendar extends ContourBase {
       };
       const prevYear = navBtn("c-calendar__prev-year", "«", "Previous year");
       const prev = navBtn("c-calendar__prev", "‹", "Previous month");
+      // R31-143: month prev/next use the chevron sprite, not a text glyph.
+      prev.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-left" /></svg>';
       const title = document.createElement("span");
       title.className = "c-calendar__title";
       title.textContent = new Date(year, month, 1).toLocaleString(undefined, { month: "long", year: "numeric" });
       const next = navBtn("c-calendar__next", "›", "Next month");
+      next.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>';
       const nextYear = navBtn("c-calendar__next-year", "»", "Next year");
       header.append(prevYear, prev, title, next, nextYear);
       const grid = this.ensure(".c-calendar__grid", () => { const el = document.createElement("div"); el.className = "c-calendar__grid"; el.setAttribute("role", "grid"); return el; });
@@ -9446,8 +9449,8 @@ class ContourCarousel extends ContourBase {
         slide.dataset.index = String(i);
         track.appendChild(slide);
       });
-       const prev = this.ensure(".c-carousel__prev", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-carousel__prev"; el.type = "button"; el.textContent = "‹"; el.setAttribute("aria-label", labelText(this, "previous-slide", "Previous slide")); return el; });
-       const next = this.ensure(".c-carousel__next", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-carousel__next"; el.type = "button"; el.textContent = "›"; el.setAttribute("aria-label", labelText(this, "next-slide", "Next slide")); return el; });
+       const prev = this.ensure(".c-carousel__prev", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-btn--icon c-carousel__prev"; el.type = "button"; el.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-left" /></svg>'; el.setAttribute("aria-label", labelText(this, "previous-slide", "Previous slide")); return el; });
+       const next = this.ensure(".c-carousel__next", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-btn--icon c-carousel__next"; el.type = "button"; el.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>'; el.setAttribute("aria-label", labelText(this, "next-slide", "Next slide")); return el; });
       const status = this.ensure(".c-carousel__status", () => { const el = document.createElement("span"); el.className = "c-carousel__status"; return el; });
       const autoplayAttr = Number(this.getAttribute("autoplay"));
       const isAutoplaying = Number.isFinite(autoplayAttr) && autoplayAttr > 0 && !this.hasAttribute("paused") && !this._reducedMotion();

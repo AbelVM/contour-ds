@@ -4759,7 +4759,7 @@ class ContourPagination extends ContourBase {
         prev.type = "button";
         prev.className = "c-pagination__link c-pagination__prev";
         prev.setAttribute("data-action", "prev");
-        prev.textContent = "‹";
+        prev.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-left" /></svg>';
         prev.setAttribute("aria-label", labelText(this, "prev", "Previous page"));
         // Disable prev at page 1.
         if (current <= 1) prev.setAttribute("disabled", "");
@@ -4793,7 +4793,7 @@ class ContourPagination extends ContourBase {
         next.type = "button";
         next.className = "c-pagination__link c-pagination__next";
         next.setAttribute("data-action", "next");
-        next.textContent = "›";
+        next.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>';
         next.setAttribute("aria-label", labelText(this, "next", "Next page"));
         // Disable next on last page.
         if (current >= count) next.setAttribute("disabled", "");
