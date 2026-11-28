@@ -86,6 +86,7 @@
   .c-drawer__body {
     flex: 1;
     overflow-y: auto;
+    scrollbar-gutter: stable;
     padding: calc(var(--space-md) * var(--density, 1));
     display: grid;
     gap: calc(var(--space-md) * var(--density, 1));

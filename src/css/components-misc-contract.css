@@ -458,7 +458,7 @@
     background: none;
     color: var(--color-text-subtle);
     cursor: pointer;
-    font-size: var(--type-md);
+    font-size: var(--type-lg);
     line-height: 1;
   }
   .c-toast__close:hover {

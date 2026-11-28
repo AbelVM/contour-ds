@@ -73,6 +73,8 @@
 /* RTL: mirror chevron as unit — 45deg layer stays left stroke. Offsets in image-list order swap strokes and break chevron. */
   [dir="rtl"] .c-select,
   .c-select:dir(rtl) {
+    padding-inline-end: 0;
+    padding-inline-start: calc(2.25rem * var(--density, 1));
     background-position:
       calc(calc(0.8rem * var(--density, 1)) - 6px) calc(50% + 1px),
       calc(calc(1.15rem * var(--density, 1)) - 6px) calc(50% + 1px);

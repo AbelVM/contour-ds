@@ -16,7 +16,7 @@
    is deferred to `var(--x)` substitution, which makes the real declaration
    invalid at computed-value time and drops it to its initial value.
 
-   118 two-theme token(s) and 5 composition(s) rewritten, from tokens.css, utilities.css.
+   119 two-theme token(s) and 5 composition(s) rewritten, from tokens.css, utilities.css.
 
    A composition is substituted, not split: `0 1px 2px light-dark(A, B)` is not
    a colour a tool can publish as two themes, but replacing the call with one
@@ -55,6 +55,7 @@
       --color-border: oklch(85% 0.01 230);
       --color-border-strong: oklch(72% 0.014 230);
       --color-control-edge: oklch(61% 0.016 230);
+      --color-control-edge-hover: oklch(50% 0.018 230);
       --color-primary: var(--brand-600);
       --color-primary-hover: var(--brand-800);
       --color-primary-active: var(--brand-800);
@@ -183,6 +184,7 @@
         --color-border: oklch(33% 0.02 230);
         --color-border-strong: oklch(46% 0.022 230);
         --color-control-edge: oklch(58% 0.022 230);
+        --color-control-edge-hover: oklch(68% 0.024 230);
         --color-primary: var(--brand-400);
         --color-primary-hover: var(--brand-300);
         --color-primary-active: var(--brand-500);
@@ -315,6 +317,7 @@
       --color-border: oklch(33% 0.02 230);
       --color-border-strong: oklch(46% 0.022 230);
       --color-control-edge: oklch(58% 0.022 230);
+      --color-control-edge-hover: oklch(68% 0.024 230);
       --color-primary: var(--brand-400);
       --color-primary-hover: var(--brand-300);
       --color-primary-active: var(--brand-500);
@@ -441,6 +444,7 @@
       --color-border: oklch(85% 0.01 230);
       --color-border-strong: oklch(72% 0.014 230);
       --color-control-edge: oklch(61% 0.016 230);
+      --color-control-edge-hover: oklch(50% 0.018 230);
       --color-primary: var(--brand-600);
       --color-primary-hover: var(--brand-800);
       --color-primary-active: var(--brand-800);

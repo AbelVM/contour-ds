@@ -64,6 +64,7 @@
     transform-origin: left;
     transition: transform var(--dur-base) var(--ease-out-expo);
   }
+  :dir(rtl) .c-tabs__tab::after { transform-origin: right; }
 
   .c-tabs__tab:focus-visible {
     outline: 2px solid var(--color-focus-ring);

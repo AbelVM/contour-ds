@@ -155,7 +155,7 @@
   .c-input:hover,
   .c-select:hover,
   .c-textarea:hover {
-    border-color: var(--color-border-strong);
+    border-color: var(--color-control-edge-hover);
   }
 
   .c-input:focus-visible,

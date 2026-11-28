@@ -243,6 +243,9 @@
     --color-border-strong: light-dark(oklch(72% 0.014 230), oklch(46% 0.022 230));
 /* Control edge: border of input/select/textarea/secondary button. Must clear 3:1 against all surfaces (WCAG 1.4.11). Binding surface is --color-surface-3; 61%/58% measures 3.14/3.09 — smallest change clearing 3:1 with margin. */
     --color-control-edge: light-dark(oklch(61% 0.016 230), oklch(58% 0.022 230));
+    /* R31-101: hover must not weaken the control edge below 3:1; this pair is
+       darker in light and lighter in dark than the resting edge. */
+    --color-control-edge-hover: light-dark(oklch(50% 0.018 230), oklch(68% 0.024 230));
 
 /* Density: single multiplier compressing row padding/gaps for 34" monitor to embedded widget. 1 = comfortable, 0.72 = compact. */
     --density: 1;
