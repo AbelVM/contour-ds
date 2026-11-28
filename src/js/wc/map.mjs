@@ -1386,6 +1386,20 @@ class ContourMapArea extends ContourBase {
         this._detachEngine();
         this._map = map || null;
         this._mapReadySent = false;
+        // R31-84: the `data-map` hook is the engine container the seam fills
+        // (`.c-map-slot > [data-map]`). If it has zero size at attach time the
+        // engine cannot render — usually a hidden tab or a display:none
+        // ancestor — so say so once instead of failing silently.
+        if (this._map) {
+          const zeroSizeCheck = () => {
+            if (!this.isConnected || this._map !== map) return;
+            if (!this.clientWidth || !this.clientHeight) {
+              this.dispatchEvent(new CustomEvent("contour:error", { bubbles: true, composed: true, detail: { src: this.getAttribute("src") || "", message: "Map container has zero size; the engine cannot render.", name: "map-zero-size", status: 0 } }));
+            }
+          };
+          if (typeof requestAnimationFrame === "function") requestAnimationFrame(zeroSizeCheck);
+          else zeroSizeCheck();
+        }
         if (this._map && typeof this._map.on === "function") {
           try { this._map.on("moveend", this._emitViewport); } catch (e) { /* engine without events */ }
           try { this._map.on("idle", this._onMapIdle); } catch (e) { /* engine without events */ }
