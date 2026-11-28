@@ -55,7 +55,12 @@
     inline-size: calc(6rem * var(--density, 1));
     block-size: calc(0.5rem * var(--density, 1));
     border-radius: var(--radius-pill);
-    background: var(--gradient-heat);
+    /* Match the cells' primary-tint ramp, not the separate --gradient-heat hue. */
+    background: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--color-primary) 15%, var(--color-surface-1)),
+      color-mix(in oklab, var(--color-primary) 86%, var(--color-surface-1))
+    );
   }
 
   /* 4b. CONTOUR PLOT */
@@ -678,7 +683,9 @@
   }
   .c-category__item {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    /* Fixed label column so every bar starts at the same x, whatever the
+       label text width ("Car" vs "Transit"). */
+    grid-template-columns: minmax(4.5rem, auto) 1fr auto;
     align-items: center;
     gap: calc(var(--space-2xs) * var(--density, 1));
     padding: calc(var(--space-3xs) * var(--density, 1)) calc(0.5rem * var(--density, 1));

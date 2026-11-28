@@ -335,11 +335,15 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
               <span class="ds-spec__token">contour-resizable · contour:resize</span>
             </div>
             <div class="ds-panel">
-              <div class="ds-example" data-generated="wrap"><div class="c-split-pane" data-snippet style="display: flex; gap: var(--space-sm); min-block-size: 12rem;">
-                <contour-map-area style="flex: 1; border: 1px solid var(--color-border); border-radius: var(--radius-md)"></contour-map-area>
-                <contour-resizable style="width: 1rem; cursor: ew-resize"></contour-resizable>
-                <contour-table style="flex: 1; border: 1px solid var(--color-border); border-radius: var(--radius-md)"></contour-table>
-              </div><details class="ds-code" data-generated="code">
+              <div class="ds-example" data-generated="wrap"><contour-resizable data-snippet style="min-block-size: 12rem;">
+                <div class="c-resizable__pane">
+                  <contour-map-area style="block-size: 100%; border: 1px solid var(--color-border); border-radius: var(--radius-md)"></contour-map-area>
+                </div>
+                <div class="c-resize-handle" role="separator" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-orientation="vertical" tabindex="0"></div>
+                <div class="c-resizable__pane">
+                  <contour-table style="block-size: 100%; border: 1px solid var(--color-border); border-radius: var(--radius-md)"></contour-table>
+                </div>
+              </contour-resizable><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -351,11 +355,15 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-517">&lt;div class="c-split-pane" style="display: flex; gap: var(--space-sm); min-block-size: 12rem;"&gt;
-  &lt;contour-map-area style="flex: 1; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;&lt;/contour-map-area&gt;
-  &lt;contour-resizable style="width: 1rem; cursor: ew-resize"&gt;&lt;/contour-resizable&gt;
-  &lt;contour-table style="flex: 1; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;&lt;/contour-table&gt;
-&lt;/div&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-517">&lt;contour-resizable style="min-block-size: 12rem;"&gt;
+  &lt;div class="c-resizable__pane"&gt;
+    &lt;contour-map-area style="block-size: 100%; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;&lt;/contour-map-area&gt;
+  &lt;/div&gt;
+  &lt;div class="c-resize-handle" role="separator" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-orientation="vertical" tabindex="0"&gt;&lt;/div&gt;
+  &lt;div class="c-resizable__pane"&gt;
+    &lt;contour-table style="block-size: 100%; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;&lt;/contour-table&gt;
+  &lt;/div&gt;
+&lt;/contour-resizable&gt;</code></pre>
                       </div>
                     </details></div>
               <p class="muted" style="font-size: var(--type-xs)">

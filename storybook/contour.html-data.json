@@ -2669,7 +2669,7 @@
       "name": "contour-date-picker",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-date-picker` (complete-widget). Elements: c-date-picker__calendar, c-date-picker__calendar-day, c-date-picker__calendar-day--empty, c-date-picker__calendar-grid, c-date-picker__calendar-header, c-date-picker__calendar-row, c-date-picker__calendar-title, c-date-picker__calendar-weekday, c-date-picker__end, c-date-picker__label, c-date-picker__message, c-date-picker__message--error."
+        "value": "Contour component `c-date-picker` (complete-widget). Elements: c-date-picker__calendar, c-date-picker__calendar-day, c-date-picker__calendar-day--empty, c-date-picker__calendar-grid, c-date-picker__calendar-header, c-date-picker__calendar-row, c-date-picker__calendar-title, c-date-picker__calendar-weekday, c-date-picker__end, c-date-picker__input, c-date-picker__label, c-date-picker__message, c-date-picker__message--error."
       },
       "attributes": [
         {

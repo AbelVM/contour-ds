@@ -463,6 +463,10 @@
     overflow: auto;
     max-block-size: calc(16rem * var(--density, 1));
     contain: layout;
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 100%;
+    z-index: 10;
   }
   .c-combobox__option {
     padding: calc(0.5rem * var(--density, 1)) calc(0.75rem * var(--density, 1));

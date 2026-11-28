@@ -47,12 +47,12 @@ starts disagreeing with itself.
 - `.c-eyebrow`
 - `.c-icon-badge`
 - `.c-map-popup`
+- `.c-resize-handle`
 - `.c-section-head`
 - `.c-split-map`
-- `.c-split-pane`
 - `.c-table`
 - `.c-table-wrap`
 
 ---
 
-Source `index.html` @ `9a4387604d2695d5` · last committed 2026-11-27T17:33:48+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `4e1623b208d1277b` · last committed 2026-11-27T17:33:48+01:00 · no URL: the project is private until v1.0.

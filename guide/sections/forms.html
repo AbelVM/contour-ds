@@ -555,18 +555,20 @@
 
           </div>
 
-          <div class="ds-spec">
-            <div class="ds-spec__head">
-              <span class="ds-spec__name">File upload</span>
-              <span class="ds-spec__token">.c-file-upload</span>
-            </div>
+<div class="ds-spec">
+             <div class="ds-spec__head">
+               <span class="ds-spec__name">File upload</span>
+               <span class="ds-spec__token">.c-file-upload</span>
+             </div>
 
-        <div class="ds-example" data-generated="wrap"><div class="c-file-upload" data-snippet>
-          <label class="c-file-upload__dropzone">
-            Drop a GeoJSON trace here, or click to choose
-            <input class="c-file-upload__input" type="file" accept=".geojson,.json,application/geo+json" aria-label="Trace file" />
-          </label>
-        </div><details class="ds-code" data-generated="code">
+         <div class="ds-example" data-generated="wrap"><div class="ds-panel">
+           <div class="c-file-upload" data-snippet>
+             <label class="c-file-upload__dropzone">
+               Drop a GeoJSON trace here, or click to choose
+               <input class="c-file-upload__input" type="file" accept=".geojson,.json,application/geo+json" aria-label="Trace file" />
+             </label>
+           </div>
+         </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -767,20 +769,22 @@
 
           </div>
 
-          <div class="ds-spec">
-            <div class="ds-spec__head">
-              <span class="ds-spec__name">Split button</span>
-              <span class="ds-spec__token">.c-split-button</span>
-            </div>
+<div class="ds-spec">
+             <div class="ds-spec__head">
+               <span class="ds-spec__name">Split button</span>
+               <span class="ds-spec__token">.c-split-button</span>
+             </div>
 
-        <div class="ds-example" data-generated="wrap"><div class="c-split-button" data-snippet>
-          <button class="c-btn c-split-button__main" type="button">Run</button>
-          <button class="c-btn c-btn--icon c-split-button__toggle" type="button" aria-haspopup="menu" aria-label="More options">▾</button>
-          <div class="c-menu c-split-button__menu" role="menu" hidden>
-            <button class="c-menu__item" type="button" role="menuitem">Save as</button>
-            <button class="c-menu__item" type="button" role="menuitem">Export</button>
-          </div>
-        </div><details class="ds-code" data-generated="code">
+         <div class="ds-example" data-generated="wrap"><div class="ds-panel">
+           <div class="c-split-button" data-snippet>
+             <button class="c-btn c-split-button__main" type="button">Run</button>
+             <button class="c-btn c-btn--icon c-split-button__toggle" type="button" aria-haspopup="menu" aria-label="More options">▾</button>
+             <div class="c-menu c-split-button__menu" role="menu" hidden>
+               <button class="c-menu__item" type="button" role="menuitem">Save as</button>
+               <button class="c-menu__item" type="button" role="menuitem">Export</button>
+             </div>
+           </div>
+         </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -806,22 +810,22 @@
 
           </div>
 
-          <div class="ds-panel">
-            <h3 class="ds-panel__title">Fieldset and checkbox group</h3>
-            <p class="ds-panel__prose">
-              A <code class="c-kbd">fieldset</code> groups related controls under one legend; a
-              checkbox group is the same idea for a set of independent booleans. Both are native
-              elements — the classes only carry the spacing and the type, so the platform keeps
-              the semantics.
-            </p>
-            <div class="ds-example" data-generated="wrap"><fieldset class="c-fieldset" data-snippet>
-              <legend class="c-fieldset__legend">Route surface</legend>
-              <div class="c-checkbox-group">
-                <span class="c-checkbox-group__legend">Paved</span>
-                <label class="c-check"><input type="checkbox" checked /> Asphalt</label>
-                <label class="c-check"><input type="checkbox" /> Gravel</label>
-              </div>
-            </fieldset><details class="ds-code" data-generated="code">
+<div class="ds-panel">
+             <h3 class="ds-panel__title">Fieldset and checkbox group</h3>
+             <p class="ds-panel__prose">
+               A <code class="c-kbd">fieldset</code> groups related controls under one legend; a
+               checkbox group is the same idea for a set of independent booleans. Both are native
+               elements — the classes only carry the spacing and the type, so the platform keeps
+               the semantics.
+             </p>
+             <div class="ds-example" data-generated="wrap"><fieldset class="c-fieldset" data-snippet>
+               <legend class="c-fieldset__legend">Route surface</legend>
+               <div class="c-checkbox-group">
+                 <span class="c-checkbox-group__legend">Paved</span>
+                 <label class="c-check"><input class="c-check__input" type="checkbox" checked /> Asphalt</label>
+                 <label class="c-check"><input class="c-check__input" type="checkbox" /> Gravel</label>
+               </div>
+             </fieldset><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -878,10 +882,10 @@
 &lt;/div&gt;</code></pre>
                       </div>
                     </details></div>
-            <div class="ds-example" data-generated="wrap"><div class="c-density-toggle" data-snippet>
-              <button class="c-btn c-btn--sm c-density-toggle__btn" type="button" aria-pressed="true">Comfortable</button>
-              <button class="c-btn c-btn--sm c-density-toggle__btn" type="button" aria-pressed="false">Compact</button>
-            </div><details class="ds-code" data-generated="code">
+<div class="ds-example" data-generated="wrap"><div data-density-toggle="html" data-snippet>
+               <button class="c-btn c-btn--sm c-density-toggle__btn" type="button" data-value="comfortable" aria-pressed="true">Comfortable</button>
+               <button class="c-btn c-btn--sm c-density-toggle__btn" type="button" data-value="compact" aria-pressed="false">Compact</button>
+             </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -892,13 +896,13 @@
                           Copy
                         </button>
                       </summary>
-                      <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-48">&lt;div class="c-density-toggle"&gt;
-  &lt;button class="c-btn c-btn--sm c-density-toggle__btn" type="button" aria-pressed="true"&gt;Comfortable&lt;/button&gt;
-  &lt;button class="c-btn c-btn--sm c-density-toggle__btn" type="button" aria-pressed="false"&gt;Compact&lt;/button&gt;
-&lt;/div&gt;</code></pre>
-                      </div>
-                    </details></div>
+<div class="ds-code__body">
+                         <pre class="ds-code__pre"><code id="ds-code-48"><div data-density-toggle="html">
+  <button class="c-btn c-btn--sm c-density-toggle__btn" type="button" data-value="comfortable" aria-pressed="true">Comfortable</button>
+  <button class="c-btn c-btn--sm c-density-toggle__btn" type="button" data-value="compact" aria-pressed="false">Compact</button>
+</div></code></pre>
+                       </div>
+                     </details></div>
           </div>
 
 <div class="ds-panel">

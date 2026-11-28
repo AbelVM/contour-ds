@@ -175,6 +175,16 @@ class ContourAnimationControls extends ContourBase {
       scrubber.max = this.getAttribute("max") || "100";
       scrubber.step = this.getAttribute("step") || "1";
       scrubber.value = this.getAttribute("progress") || "0";
+      // Paint the filled portion: the scrubber is created after ds.js's
+      // one-shot range pass, so it never receives --fill otherwise and the
+      // track reads as an empty (inverted) bar.
+      {
+        const sMin = Number(scrubber.min) || 0;
+        const sMax = Number(scrubber.max) || 100;
+        const sVal = Number(scrubber.value) || 0;
+        const pct = sMax === sMin ? 0 : ((sVal - sMin) / (sMax - sMin)) * 100;
+        scrubber.style.setProperty("--fill", pct + "%");
+      }
       // Accessible time values: expose position as aria-valuenow, human-readable as aria-valuetext.
       const min = Number(scrubber.min) || 0;
       const max = Number(scrubber.max) || 100;
@@ -263,6 +273,12 @@ class ContourAnimationControls extends ContourBase {
         const scrubber = e.target && e.target.closest ? e.target.closest(".c-animation-controls__scrubber") : null;
         if (scrubber && this.contains(scrubber)) {
           const v = Number(scrubber.value);
+          // Paint the fill live: the attribute write is suppressed mid-drag,
+          // so the re-render that normally repaints --fill does not run.
+          const sMin = Number(scrubber.min) || 0;
+          const sMax = Number(scrubber.max) || 100;
+          const pct = sMax === sMin ? 0 : ((v - sMin) / (sMax - sMin)) * 100;
+          scrubber.style.setProperty("--fill", pct + "%");
           writeProgress(v);
           this.dispatchEvent(new CustomEvent("contour:seek", { bubbles: true, composed: true, detail: { progress: v, value: v } }));
         }

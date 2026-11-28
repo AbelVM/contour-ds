@@ -304,6 +304,11 @@
     letter-spacing: -0.012em;
     color: var(--color-text-strong);
   }
+  /* A title generated from the `title` attribute is a direct child of the
+     panel (not inside .c-panel__head), so it carries the head's padding. */
+  .c-panel > .c-panel__title {
+    padding: calc(var(--space-sm) * var(--density, 1)) calc(var(--space-md) * var(--density, 1));
+  }
 
   .c-panel__subtitle {
     font-family: var(--font-mono);

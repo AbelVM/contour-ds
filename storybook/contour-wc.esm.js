@@ -11912,13 +11912,39 @@ class ContourToast extends ContourBase {
     enhance() {
       if (this._wiredToast) return;
       this._wiredToast = true;
-      const ms = (this.duration && this.duration > 0) ? this.duration : 1500;
-      const timer = setTimeout(() => {
-        if (!this.isConnected) return;
-        this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true }));
-        this.remove();
-      }, ms);
-      onDispose(this, () => clearTimeout(timer));
+      this._toastTimer = setTimeout(() => this._dismiss(), this._durationMs());
+      onDispose(this, () => clearTimeout(this._toastTimer));
+    }
+    _durationMs() {
+      const ms = (this._toastDuration && this._toastDuration > 0) ? this._toastDuration : (this.duration && this.duration > 0) ? this.duration : 1500;
+      return ms;
+    }
+    _dismiss() {
+      clearTimeout(this._toastTimer);
+      this._toastTimer = null;
+      this.setAttribute("hidden", "");
+      this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true }));
+    }
+    // Re-show a toast (e.g. from a trigger button): paint content directly
+    // (no observed-attribute writes, which would re-enter render), un-hide and
+    // restart the auto-dismiss timer. A bare toast hides rather than removing
+    // itself so a specimen — or a host that re-uses the node — can show it again.
+    show(message, opts) {
+      const msg = message != null ? String(message) : this.getAttribute("message");
+      const variant = (opts && opts.variant) || this.getAttribute("variant");
+      const action = (opts && opts.action) || this.getAttribute("action");
+      if (msg && !this.hasChildNodes()) this.textContent = msg;
+      Array.from(this.classList).forEach((c) => { if (c.startsWith("c-toast--")) this.classList.remove(c); });
+      if (variant) this.classList.add("c-toast--" + variant);
+      let btn = this.querySelector(".c-toast__action");
+      if (action) {
+        if (!btn) { btn = document.createElement("button"); btn.className = "c-toast__action"; btn.type = "button"; this.appendChild(btn); }
+        btn.textContent = action;
+      } else if (btn) btn.remove();
+      if (opts && opts.duration) this._toastDuration = Number(opts.duration);
+      this.removeAttribute("hidden");
+      clearTimeout(this._toastTimer);
+      this._toastTimer = setTimeout(() => this._dismiss(), this._durationMs());
     }
   }
   define("contour-toast", ContourToast);
@@ -20294,6 +20320,16 @@ class ContourAnimationControls extends ContourBase {
       scrubber.max = this.getAttribute("max") || "100";
       scrubber.step = this.getAttribute("step") || "1";
       scrubber.value = this.getAttribute("progress") || "0";
+      // Paint the filled portion: the scrubber is created after ds.js's
+      // one-shot range pass, so it never receives --fill otherwise and the
+      // track reads as an empty (inverted) bar.
+      {
+        const sMin = Number(scrubber.min) || 0;
+        const sMax = Number(scrubber.max) || 100;
+        const sVal = Number(scrubber.value) || 0;
+        const pct = sMax === sMin ? 0 : ((sVal - sMin) / (sMax - sMin)) * 100;
+        scrubber.style.setProperty("--fill", pct + "%");
+      }
       // Accessible time values: expose position as aria-valuenow, human-readable as aria-valuetext.
       const min = Number(scrubber.min) || 0;
       const max = Number(scrubber.max) || 100;
@@ -20382,6 +20418,12 @@ class ContourAnimationControls extends ContourBase {
         const scrubber = e.target && e.target.closest ? e.target.closest(".c-animation-controls__scrubber") : null;
         if (scrubber && this.contains(scrubber)) {
           const v = Number(scrubber.value);
+          // Paint the fill live: the attribute write is suppressed mid-drag,
+          // so the re-render that normally repaints --fill does not run.
+          const sMin = Number(scrubber.min) || 0;
+          const sMax = Number(scrubber.max) || 100;
+          const pct = sMax === sMin ? 0 : ((v - sMin) / (sMax - sMin)) * 100;
+          scrubber.style.setProperty("--fill", pct + "%");
           writeProgress(v);
           this.dispatchEvent(new CustomEvent("contour:seek", { bubbles: true, composed: true, detail: { progress: v, value: v } }));
         }
@@ -23885,6 +23927,11 @@ class ContourCarousel extends ContourBase {
       this.classList.add("c-carousel");
       this.setAttribute("role", "region");
       this.setAttribute("aria-roledescription", "carousel");
+      // Authored slides (direct children) are replaced by generated ones from
+      // the `items` attribute; clear them so they don't show alongside the track.
+      Array.from(this.children).forEach((child) => {
+        if (child.classList && child.classList.contains("c-carousel__slide") && child.parentElement === this) child.remove();
+      });
       const track = this.ensure(".c-carousel__track", () => { const el = document.createElement("div"); el.className = "c-carousel__track"; el.setAttribute("role", "group"); el.setAttribute("aria-roledescription", "slide container"); return el; });
       const items = this._items();
       track.innerHTML = "";

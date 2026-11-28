@@ -77,17 +77,17 @@
   }
 
   .c-compass__needle--n {
-    fill: var(--color-danger);
+    fill: var(--color-primary);
   }
   .c-compass__needle--s {
-    fill: var(--color-primary);
+    fill: var(--color-text-subtle);
   }
 
   .c-compass__label {
     position: absolute;
     font-family: var(--font-mono);
-    /* R24-47: ≥24px cardinal targets (WCAG 2.5.8). */
-    font-size: max(1.5rem, calc(0.5rem * var(--density, 1)));
+    /* Small glyph; the 24px WCAG target is the min-block/inline-size below. */
+    font-size: calc(0.5rem * var(--density, 1));
     color: var(--color-text-subtle);
     font-weight: var(--weight-bold);
     display: grid;
@@ -392,6 +392,11 @@
     text-overflow: ellipsis;
     overflow: hidden;
     max-inline-size: calc(8rem * var(--density, 1));
+  }
+  /* Two-state loop toggle: pressed reads as active. */
+  .c-time-slider__loop[aria-pressed="true"] {
+    background: var(--color-primary-soft);
+    color: var(--color-primary-text);
   }
 
   /* 8g. COMPARISON — before/after map comparison */
@@ -739,6 +744,11 @@
     --map-ctrl-gap: var(--space-3xs);
     --map-ctrl-size: calc(2rem * var(--density, 1));
   }
+  /* The canvas fills the slot; without a height the engine reads 0. */
+  .c-map-slot > [data-map] {
+    block-size: 100%;
+    min-block-size: 0;
+  }
 
   .c-map-slot__chrome {
     position: absolute;
@@ -885,6 +895,12 @@
     flex: 1 1 0;
     min-inline-size: 0;
     padding: calc(var(--space-sm) * var(--density, 1));
+  }
+  /* The legend carries a ramp and scale — give it more basis and a floor so
+     it does not collapse to an unreadable sliver beside the survey/instrument. */
+  .c-map-footer > .c-legend {
+    flex: 2 1 0;
+    min-inline-size: calc(12rem * var(--density, 1));
   }
 
   /* BOX — padded container used inside panels (Airship-inspired) */

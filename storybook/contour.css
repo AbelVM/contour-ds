@@ -3004,6 +3004,10 @@
     overflow: auto;
     max-block-size: calc(16rem * var(--density, 1));
     contain: layout;
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 100%;
+    z-index: 10;
   }
   .c-combobox__option {
     padding: calc(0.5rem * var(--density, 1)) calc(0.75rem * var(--density, 1));
@@ -3748,6 +3752,9 @@
     inline-size: max-content;
     max-inline-size: min(calc(28rem * var(--density, 1)), calc(100vw - calc(2rem * var(--density, 1))));
   }
+  /* A dismissed toast hides rather than removing itself, so `display: flex`
+     above must yield to the hidden attribute. */
+  .c-toast[hidden] { display: none; }
 
   /* 19. DOT — small status indicator */
   .c-dot {
@@ -3922,6 +3929,9 @@
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: calc(var(--space-2xs) * var(--density, 1));
+    /* The head and body carry padding; without it the foot buttons touch the
+       dialog border. */
+    padding: calc(0.75rem * var(--density, 1)) calc(1.35rem * var(--density, 1)) calc(1.25rem * var(--density, 1));
   }
   .c-dialog__foot > * {
     min-inline-size: 0;
@@ -3934,7 +3944,18 @@
     cursor: pointer;
     padding: calc(var(--space-3xs) * var(--density, 1));
     border-radius: var(--radius-xs);
+    /* Fixed small hit area: without a size the button grows to the SVG's
+       default 300×150 and the close X renders huge. */
+    inline-size: calc(1.75rem * var(--density, 1));
+    block-size: calc(1.75rem * var(--density, 1));
+    display: inline-grid;
+    place-items: center;
+    flex: none;
     transition: color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
+  }
+  .c-dialog__close svg {
+    inline-size: 1rem;
+    block-size: 1rem;
   }
 
   .c-dialog__close:hover {
@@ -4687,6 +4708,9 @@
     z-index: var(--z-tooltip);
     margin-block-start: var(--space-2xs);
   }
+  /* The menu is hidden until the trigger opens it; display:flex/grid on the
+     menu would otherwise override the hidden attribute. */
+  .c-dropdown__menu[hidden] { display: none; }
 
   .c-banner {
     display: flex;
@@ -4848,6 +4872,13 @@
   .c-hover-card__content {
     font-size: var(--type-sm);
     color: var(--color-text);
+    /* The card reveals its content on hover or keyboard focus; without this
+       the preview is always shown and the card does nothing. */
+    display: none;
+  }
+  .c-hover-card:hover .c-hover-card__content,
+  .c-hover-card:focus-within .c-hover-card__content {
+    display: block;
   }
   .c-number-field {
     display: inline-flex;
@@ -4969,6 +5000,14 @@
   .c-date-picker__input {
     /* inherits c-input */
   }
+  /* The component ships its own calendar grid, so the native date indicator
+     is hidden — otherwise two pickers show for one field. */
+  .c-date-picker__input::-webkit-calendar-picker-indicator {
+    display: none;
+  }
+  .c-date-picker__input::-webkit-datetime-edit {
+    padding: 0;
+  }
   .c-date-picker__calendar-toggle {
     /* inherits c-btn */
   }
@@ -5031,9 +5070,11 @@
     box-shadow: var(--shadow-md);
     max-inline-size: calc(20rem * var(--density, 1));
   }
-  /* CDS-046: CSS anchor positioning — enhancement-only. */
+  /* CDS-046: CSS anchor positioning — enhancement-only. The popover attribute
+     sits on the content, so the open selector must target it (not the host). */
   @supports (anchor-name: --x) {
-    .c-popover:popover-open {
+    .c-popover__content:popover-open,
+    .c-popover[popover]:popover-open {
       position-area: block-start;
       position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
       position-try-order: most-block-size;
@@ -5574,6 +5615,10 @@
   .c-carousel__track { display: flex; overflow: hidden; gap: calc(var(--space-sm) * var(--density, 1)); min-block-size: 4rem; }
   .c-carousel__status { font-size: var(--type-micro); color: var(--color-text-muted); }
   .c-carousel__slide { flex: 0 0 100%; }
+  /* Only the active slide is shown; the component sets is-active + aria-hidden
+     on the rest, so a non-active slide is removed from view rather than
+     stacking beside the active one. */
+  .c-carousel__slide:not(.is-active) { display: none; }
   .c-carousel__prev, .c-carousel__next { position: absolute; inset-block-start: 50%; transform: translateY(-50%); }
   .c-carousel__prev { inset-inline-start: var(--space-xs); }
   .c-carousel__next { inset-inline-end: var(--space-xs); }
@@ -6061,6 +6106,9 @@
      removes the platform marker so the component's own counter shows. */
   .c-steps__list,
   .c-timeline__list { list-style: none; margin: 0; padding: 0; }
+  /* The <ol> is the flex/grid parent of the items, so it carries the gap —
+     the host's gap only separates the list from the host's other children. */
+  .c-steps__list { display: grid; gap: calc(var(--space-lg) * var(--density, 1)); }
   .c-showcase__caption { font-size: var(--type-xs); color: var(--color-text-subtle); }
   .c-badge__remove {
     margin-inline-start: calc(0.25rem * var(--density, 1));
@@ -6161,7 +6209,9 @@
     inline-size: 1.5rem;
     block-size: 100%;
     cursor: col-resize;
-    background: var(--color-border-subtle);
+    /* Transparent by default: the 1.5rem is the WCAG hit area, not a visible
+       slab. Only the ::after grip line shows until hover fills the track. */
+    background: transparent;
     border-radius: var(--radius-sm);
     /* The same grip the .c-panel edge handle wears (components-shell.css), so */
     color: var(--color-control-edge);
@@ -7247,6 +7297,11 @@
     letter-spacing: -0.012em;
     color: var(--color-text-strong);
   }
+  /* A title generated from the `title` attribute is a direct child of the
+     panel (not inside .c-panel__head), so it carries the head's padding. */
+  .c-panel > .c-panel__title {
+    padding: calc(var(--space-sm) * var(--density, 1)) calc(var(--space-md) * var(--density, 1));
+  }
 
   .c-panel__subtitle {
     font-family: var(--font-mono);
@@ -7464,7 +7519,12 @@
     inline-size: calc(6rem * var(--density, 1));
     block-size: calc(0.5rem * var(--density, 1));
     border-radius: var(--radius-pill);
-    background: var(--gradient-heat);
+    /* Match the cells' primary-tint ramp, not the separate --gradient-heat hue. */
+    background: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--color-primary) 15%, var(--color-surface-1)),
+      color-mix(in oklab, var(--color-primary) 86%, var(--color-surface-1))
+    );
   }
 
   /* 4b. CONTOUR PLOT */
@@ -8087,7 +8147,9 @@
   }
   .c-category__item {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    /* Fixed label column so every bar starts at the same x, whatever the
+       label text width ("Car" vs "Transit"). */
+    grid-template-columns: minmax(4.5rem, auto) 1fr auto;
     align-items: center;
     gap: calc(var(--space-2xs) * var(--density, 1));
     padding: calc(var(--space-3xs) * var(--density, 1)) calc(0.5rem * var(--density, 1));
@@ -8707,17 +8769,17 @@
   }
 
   .c-compass__needle--n {
-    fill: var(--color-danger);
+    fill: var(--color-primary);
   }
   .c-compass__needle--s {
-    fill: var(--color-primary);
+    fill: var(--color-text-subtle);
   }
 
   .c-compass__label {
     position: absolute;
     font-family: var(--font-mono);
-    /* R24-47: ≥24px cardinal targets (WCAG 2.5.8). */
-    font-size: max(1.5rem, calc(0.5rem * var(--density, 1)));
+    /* Small glyph; the 24px WCAG target is the min-block/inline-size below. */
+    font-size: calc(0.5rem * var(--density, 1));
     color: var(--color-text-subtle);
     font-weight: var(--weight-bold);
     display: grid;
@@ -9022,6 +9084,11 @@
     text-overflow: ellipsis;
     overflow: hidden;
     max-inline-size: calc(8rem * var(--density, 1));
+  }
+  /* Two-state loop toggle: pressed reads as active. */
+  .c-time-slider__loop[aria-pressed="true"] {
+    background: var(--color-primary-soft);
+    color: var(--color-primary-text);
   }
 
   /* 8g. COMPARISON — before/after map comparison */
@@ -9369,6 +9436,11 @@
     --map-ctrl-gap: var(--space-3xs);
     --map-ctrl-size: calc(2rem * var(--density, 1));
   }
+  /* The canvas fills the slot; without a height the engine reads 0. */
+  .c-map-slot > [data-map] {
+    block-size: 100%;
+    min-block-size: 0;
+  }
 
   .c-map-slot__chrome {
     position: absolute;
@@ -9515,6 +9587,12 @@
     flex: 1 1 0;
     min-inline-size: 0;
     padding: calc(var(--space-sm) * var(--density, 1));
+  }
+  /* The legend carries a ramp and scale — give it more basis and a floor so
+     it does not collapse to an unreadable sliver beside the survey/instrument. */
+  .c-map-footer > .c-legend {
+    flex: 2 1 0;
+    min-inline-size: calc(12rem * var(--density, 1));
   }
 
   /* BOX — padded container used inside panels (Airship-inspired) */
@@ -10074,6 +10152,8 @@
     display: flex;
     flex-direction: column;
   }
+  /* The inline drawer is display:flex, so the hidden attribute must yield. */
+  .c-drawer--inline[hidden] { display: none; }
 
   /* 10. SURVEY LINE — provenance of a number */
   .c-survey {

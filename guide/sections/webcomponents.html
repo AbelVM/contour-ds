@@ -3439,7 +3439,10 @@ el.batch(() =&gt; {
  <span class="ds-spec__name">Toast</span>
  <span class="ds-spec__token">contour-toast</span>
             </div>
-            <div class="ds-example" data-generated="wrap"><contour-toast message="Changes deleted" variant="info" action="Undo" duration="5000" data-snippet></contour-toast><details class="ds-code" data-generated="code">
+            <div class="ds-example" data-generated="wrap"><div class="c-cluster" data-snippet>
+  <button class="c-btn" type="button" onclick="this.nextElementSibling.show('Changes deleted', {variant:'info', action:'Undo', duration:5000})">Show toast</button>
+  <contour-toast message="Changes deleted" variant="info" action="Undo" duration="5000"></contour-toast>
+</div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -3451,7 +3454,10 @@ el.batch(() =&gt; {
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-374">&lt;contour-toast message="Changes deleted" variant="info" action="Undo" duration="5000"&gt;&lt;/contour-toast&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-374">&lt;div class="c-cluster"&gt;
+  &lt;button class="c-btn" type="button" onclick="this.nextElementSibling.show('Changes deleted', {variant:'info', action:'Undo', duration:5000})"&gt;Show toast&lt;/button&gt;
+  &lt;contour-toast message="Changes deleted" variant="info" action="Undo" duration="5000"&gt;&lt;/contour-toast&gt;
+&lt;/div&gt;</code></pre>
                       </div>
                     </details></div>
           </div>

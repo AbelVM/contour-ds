@@ -5,13 +5,13 @@
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
     "blocks": 250,
-    "elements": 931,
+    "elements": 932,
     "variants": 134,
-    "states": 378,
+    "states": 389,
     "tokens": 2742,
     "vars": 16,
     "inputs": 27,
-    "tokensIndexed": 199
+    "tokensIndexed": 198
   },
   "blocks": [
     {
@@ -1729,7 +1729,7 @@
         "components-misc-widgets.css",
         "utilities.css"
       ],
-      "rules": 12,
+      "rules": 13,
       "elements": [
         "c-carousel__dot",
         "c-carousel__dots",
@@ -1741,7 +1741,8 @@
       ],
       "variants": [],
       "states": [
-        ".is-active"
+        ".is-active",
+        ":not(.is-active)"
       ],
       "attributes": [
         "items",
@@ -3082,7 +3083,6 @@
       ],
       "tokens": [
         "--color-border",
-        "--color-danger",
         "--color-primary",
         "--color-surface-1",
         "--color-text-muted",
@@ -3686,7 +3686,7 @@
         "components-misc-overlays.css",
         "utilities.css"
       ],
-      "rules": 20,
+      "rules": 22,
       "elements": [
         "c-date-picker__calendar",
         "c-date-picker__calendar-day",
@@ -3697,6 +3697,7 @@
         "c-date-picker__calendar-title",
         "c-date-picker__calendar-weekday",
         "c-date-picker__end",
+        "c-date-picker__input",
         "c-date-picker__label",
         "c-date-picker__message",
         "c-date-picker__message--error"
@@ -3704,6 +3705,8 @@
       "variants": [],
       "states": [
         ".is-selected",
+        "::-webkit-calendar-picker-indicator",
+        "::-webkit-datetime-edit",
         "[hidden]"
       ],
       "attributes": [
@@ -3886,7 +3889,7 @@
       "vars": [],
       "inputs": [],
       "renderedIn": {
-        "guide": true,
+        "guide": false,
         "templates": []
       }
     },
@@ -3928,7 +3931,7 @@
         "components-overlay.css",
         "utilities.css"
       ],
-      "rules": 18,
+      "rules": 19,
       "elements": [
         "c-dialog__body",
         "c-dialog__close",
@@ -4600,7 +4603,7 @@
         "components-data-widgets.css",
         "utilities.css"
       ],
-      "rules": 18,
+      "rules": 19,
       "elements": [
         "c-drawer__body",
         "c-drawer__close",
@@ -4615,7 +4618,8 @@
         ".is-open",
         ":focus-visible",
         ":hover",
-        ":popover-open"
+        ":popover-open",
+        "[hidden]"
       ],
       "attributes": [
         "title",
@@ -4748,12 +4752,14 @@
         "components-misc-inputs.css",
         "utilities.css"
       ],
-      "rules": 6,
+      "rules": 7,
       "elements": [
         "c-dropdown__menu"
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        "[hidden]"
+      ],
       "attributes": [
         "label",
         "items",
@@ -6132,6 +6138,7 @@
         "--chart-tip-block-start",
         "--chart-tip-inline-start",
         "--color-border",
+        "--color-primary",
         "--color-surface-1",
         "--color-surface-3",
         "--color-text",
@@ -6139,7 +6146,6 @@
         "--density",
         "--dur-fast",
         "--ease-standard",
-        "--gradient-heat",
         "--radius-md",
         "--radius-pill",
         "--radius-xs",
@@ -6235,7 +6241,7 @@
         "components-misc-overlays.css",
         "utilities.css"
       ],
-      "rules": 11,
+      "rules": 15,
       "elements": [
         "c-hover-card__body",
         "c-hover-card__content",
@@ -6244,6 +6250,8 @@
       "variants": [],
       "states": [
         ".is-open",
+        ":focus-within",
+        ":hover",
         ":popover-open",
         "[popover]"
       ],
@@ -7069,12 +7077,13 @@
       "maturity": "complete-widget",
       "sheets": [
         "components-data-charts.css",
+        "components-data-maps.css",
         "components-display.css",
         "components-misc-contract.css",
         "components-misc-overlays.css",
         "utilities.css"
       ],
-      "rules": 69,
+      "rules": 70,
       "elements": [
         "c-legend__audit",
         "c-legend__break-input",
@@ -7459,7 +7468,7 @@
         "components-data-maps.css",
         "components-misc-contract.css"
       ],
-      "rules": 3,
+      "rules": 4,
       "elements": [
         "c-map-footer__brand"
       ],
@@ -7603,7 +7612,7 @@
       "sheets": [
         "components-data-maps.css"
       ],
-      "rules": 12,
+      "rules": 13,
       "elements": [
         "c-map-slot__attribution",
         "c-map-slot__attribution-mark",
@@ -7614,7 +7623,8 @@
       ],
       "variants": [],
       "states": [
-        ":focus-visible"
+        ":focus-visible",
+        "[data-map]"
       ],
       "attributes": [
         "attribution",
@@ -8348,7 +8358,7 @@
         "components-shell.css",
         "utilities.css"
       ],
-      "rules": 33,
+      "rules": 35,
       "elements": [
         "c-panel__actions",
         "c-panel__body",
@@ -8596,7 +8606,7 @@
         "components-misc-overlays.css",
         "utilities.css"
       ],
-      "rules": 10,
+      "rules": 11,
       "elements": [
         "c-popover__body",
         "c-popover__content",
@@ -8604,7 +8614,8 @@
       ],
       "variants": [],
       "states": [
-        ":popover-open"
+        ":popover-open",
+        "[popover]"
       ],
       "attributes": [
         "title",
@@ -9640,7 +9651,6 @@
       ],
       "tokens": [
         "--color-border-strong",
-        "--color-border-subtle",
         "--color-control-edge",
         "--color-primary",
         "--color-text-muted",
@@ -11201,7 +11211,7 @@
       "vars": [],
       "inputs": [],
       "renderedIn": {
-        "guide": true,
+        "guide": false,
         "templates": []
       }
     },
@@ -11505,7 +11515,7 @@
         "components-docs.css",
         "components-misc-contract.css"
       ],
-      "rules": 16,
+      "rules": 17,
       "elements": [
         "c-steps__body",
         "c-steps__empty",
@@ -12721,7 +12731,7 @@
       "sheets": [
         "components-data-maps.css"
       ],
-      "rules": 8,
+      "rules": 9,
       "elements": [
         "c-time-slider__loop",
         "c-time-slider__play",
@@ -12731,7 +12741,8 @@
       ],
       "variants": [],
       "states": [
-        ":hover"
+        ":hover",
+        "[aria-pressed=\"true\"]"
       ],
       "attributes": [
         "label",
@@ -12767,6 +12778,8 @@
         "--color-on-primary",
         "--color-primary",
         "--color-primary-hover",
+        "--color-primary-soft",
+        "--color-primary-text",
         "--color-surface-1",
         "--color-text-subtle",
         "--density",
@@ -12855,13 +12868,15 @@
         "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 7,
+      "rules": 8,
       "elements": [
         "c-toast__action",
         "c-toast__text"
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        "[hidden]"
+      ],
       "attributes": [
         "message",
         "variant",
@@ -13936,7 +13951,6 @@
       "c-panel",
       "c-readout",
       "c-recipe",
-      "c-resize-handle",
       "c-scroll-area",
       "c-select",
       "c-sheet",
@@ -13991,7 +14005,6 @@
       "c-banner",
       "c-btn",
       "c-callout",
-      "c-compass",
       "c-diff",
       "c-do-dont",
       "c-dot",
@@ -14176,6 +14189,7 @@
       "c-flag",
       "c-flow-map",
       "c-header",
+      "c-heatmap",
       "c-icon-badge",
       "c-input",
       "c-isochrone",
@@ -14253,7 +14267,8 @@
       "c-recipe",
       "c-steps",
       "c-style-switcher",
-      "c-tag"
+      "c-tag",
+      "c-time-slider"
     ],
     "--color-primary-solid": [
       "c-btn",
@@ -14291,6 +14306,7 @@
       "c-style-switcher",
       "c-table",
       "c-tag",
+      "c-time-slider",
       "c-toast",
       "c-version-banner"
     ],
@@ -15424,9 +15440,6 @@
     ],
     "--font-sans": [
       "c-btn"
-    ],
-    "--gradient-heat": [
-      "c-heatmap"
     ],
     "--gradient-plate": [
       "c-plate"

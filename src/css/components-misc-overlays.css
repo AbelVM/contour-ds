@@ -55,6 +55,13 @@
   .c-hover-card__content {
     font-size: var(--type-sm);
     color: var(--color-text);
+    /* The card reveals its content on hover or keyboard focus; without this
+       the preview is always shown and the card does nothing. */
+    display: none;
+  }
+  .c-hover-card:hover .c-hover-card__content,
+  .c-hover-card:focus-within .c-hover-card__content {
+    display: block;
   }
   .c-number-field {
     display: inline-flex;
@@ -176,6 +183,14 @@
   .c-date-picker__input {
     /* inherits c-input */
   }
+  /* The component ships its own calendar grid, so the native date indicator
+     is hidden — otherwise two pickers show for one field. */
+  .c-date-picker__input::-webkit-calendar-picker-indicator {
+    display: none;
+  }
+  .c-date-picker__input::-webkit-datetime-edit {
+    padding: 0;
+  }
   .c-date-picker__calendar-toggle {
     /* inherits c-btn */
   }
@@ -238,9 +253,11 @@
     box-shadow: var(--shadow-md);
     max-inline-size: calc(20rem * var(--density, 1));
   }
-  /* CDS-046: CSS anchor positioning — enhancement-only. */
+  /* CDS-046: CSS anchor positioning — enhancement-only. The popover attribute
+     sits on the content, so the open selector must target it (not the host). */
   @supports (anchor-name: --x) {
-    .c-popover:popover-open {
+    .c-popover__content:popover-open,
+    .c-popover[popover]:popover-open {
       position-area: block-start;
       position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
       position-try-order: most-block-size;

@@ -703,6 +703,9 @@
     inline-size: max-content;
     max-inline-size: min(calc(28rem * var(--density, 1)), calc(100vw - calc(2rem * var(--density, 1))));
   }
+  /* A dismissed toast hides rather than removing itself, so `display: flex`
+     above must yield to the hidden attribute. */
+  .c-toast[hidden] { display: none; }
 
   /* 19. DOT — small status indicator */
   .c-dot {

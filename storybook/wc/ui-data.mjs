@@ -679,6 +679,11 @@ class ContourCarousel extends ContourBase {
       this.classList.add("c-carousel");
       this.setAttribute("role", "region");
       this.setAttribute("aria-roledescription", "carousel");
+      // Authored slides (direct children) are replaced by generated ones from
+      // the `items` attribute; clear them so they don't show alongside the track.
+      Array.from(this.children).forEach((child) => {
+        if (child.classList && child.classList.contains("c-carousel__slide") && child.parentElement === this) child.remove();
+      });
       const track = this.ensure(".c-carousel__track", () => { const el = document.createElement("div"); el.className = "c-carousel__track"; el.setAttribute("role", "group"); el.setAttribute("aria-roledescription", "slide container"); return el; });
       const items = this._items();
       track.innerHTML = "";

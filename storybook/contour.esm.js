@@ -249,6 +249,76 @@
       if (use) use.setAttribute('href', playing ? '#i-pause' : '#i-play');
     });
   });
+  $$('.c-time-slider__loop').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const pressed = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!pressed));
+    });
+  });
+
+  /* ---------------------------------------------------------------------
+    4c. Comparison — draggable before/after divider
+     --------------------------------------------------------------------- */
+  $$('.c-comparison__divider').forEach((divider) => {
+    const container = divider.closest('.c-comparison');
+    if (!container) return;
+    const setPos = (clientX) => {
+      const rect = container.getBoundingClientRect();
+      if (!rect.width) return;
+      const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+      container.style.setProperty('--comparison-pos', pct + '%');
+    };
+    divider.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      divider.setPointerCapture(e.pointerId);
+      setPos(e.clientX);
+    });
+    divider.addEventListener('pointermove', (e) => {
+      if (divider.hasPointerCapture(e.pointerId)) setPos(e.clientX);
+    });
+    const release = (e) => {
+      if (divider.hasPointerCapture(e.pointerId)) divider.releasePointerCapture(e.pointerId);
+    };
+    divider.addEventListener('pointerup', release);
+    divider.addEventListener('pointercancel', release);
+  });
+
+  /* ---------------------------------------------------------------------
+    4d. Brush — draggable range selection
+     --------------------------------------------------------------------- */
+  $$('.c-brush').forEach((brush) => {
+    const handles = brush.querySelectorAll('.c-brush__handle');
+    const selection = brush.querySelector('.c-brush__selection');
+    if (handles.length < 2 || !selection) return;
+    const range = brush.parentElement.querySelector('.c-brush__range');
+    const setPos = (handle, pct) => {
+      pct = Math.max(0, Math.min(100, pct));
+      handle.style.insetInlineStart = pct + '%';
+      const a = parseFloat(handles[0].style.insetInlineStart) || 0;
+      const b = parseFloat(handles[1].style.insetInlineStart) || 100;
+      const lo = Math.min(a, b), hi = Math.max(a, b);
+      selection.style.insetInlineStart = lo + '%';
+      selection.style.inlineSize = (hi - lo) + '%';
+      if (range) range.textContent = `${Math.round(lo)} – ${Math.round(hi)} · ${Math.round(hi - lo)}% of the range`;
+    };
+    handles.forEach((handle) => {
+      handle.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        handle.setPointerCapture(e.pointerId);
+      });
+      handle.addEventListener('pointermove', (e) => {
+        if (!handle.hasPointerCapture(e.pointerId)) return;
+        const rect = brush.getBoundingClientRect();
+        if (!rect.width) return;
+        setPos(handle, ((e.clientX - rect.left) / rect.width) * 100);
+      });
+      const release = (e) => {
+        if (handle.hasPointerCapture(e.pointerId)) handle.releasePointerCapture(e.pointerId);
+      };
+      handle.addEventListener('pointerup', release);
+      handle.addEventListener('pointercancel', release);
+    });
+  });
 
   /* ---------------------------------------------------------------------
     5. Section spy — highlights the current section in the spec rail

@@ -162,6 +162,10 @@
   .c-carousel__track { display: flex; overflow: hidden; gap: calc(var(--space-sm) * var(--density, 1)); min-block-size: 4rem; }
   .c-carousel__status { font-size: var(--type-micro); color: var(--color-text-muted); }
   .c-carousel__slide { flex: 0 0 100%; }
+  /* Only the active slide is shown; the component sets is-active + aria-hidden
+     on the rest, so a non-active slide is removed from view rather than
+     stacking beside the active one. */
+  .c-carousel__slide:not(.is-active) { display: none; }
   .c-carousel__prev, .c-carousel__next { position: absolute; inset-block-start: 50%; transform: translateY(-50%); }
   .c-carousel__prev { inset-inline-start: var(--space-xs); }
   .c-carousel__next { inset-inline-end: var(--space-xs); }

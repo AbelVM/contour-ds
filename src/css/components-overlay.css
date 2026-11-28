@@ -69,6 +69,9 @@
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: calc(var(--space-2xs) * var(--density, 1));
+    /* The head and body carry padding; without it the foot buttons touch the
+       dialog border. */
+    padding: calc(0.75rem * var(--density, 1)) calc(1.35rem * var(--density, 1)) calc(1.25rem * var(--density, 1));
   }
   .c-dialog__foot > * {
     min-inline-size: 0;
@@ -81,7 +84,18 @@
     cursor: pointer;
     padding: calc(var(--space-3xs) * var(--density, 1));
     border-radius: var(--radius-xs);
+    /* Fixed small hit area: without a size the button grows to the SVG's
+       default 300×150 and the close X renders huge. */
+    inline-size: calc(1.75rem * var(--density, 1));
+    block-size: calc(1.75rem * var(--density, 1));
+    display: inline-grid;
+    place-items: center;
+    flex: none;
     transition: color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
+  }
+  .c-dialog__close svg {
+    inline-size: 1rem;
+    block-size: 1rem;
   }
 
   .c-dialog__close:hover {

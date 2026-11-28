@@ -1477,15 +1477,7 @@ means obvious.
             </div>
           </div>
 
-          <div class="c-segmented" data-cvd-toggle role="group" aria-label="Colour-vision preview">
-            <button type="button" data-cvd-value>Normal</button>
-            <button type="button" data-cvd-value="deuteranopia">Deuteranopia</button>
-            <button type="button" data-cvd-value="protanopia">Protanopia</button>
-            <button type="button" data-cvd-value="tritanopia">Tritanopia</button>
-            <button type="button" data-cvd-value="achromatopsia">Achromatopsia</button>
-          </div>
-
-          <div class="grid grid--2">
+<div class="grid grid--2">
             <div class="ds-example" data-generated="wrap"><div class="ds-panel" data-illustration>
               <h3 class="ds-panel__title">Space scale</h3>
               <div class="ds-space-list">
@@ -2829,18 +2821,20 @@ means obvious.
 
           </div>
 
-          <div class="ds-spec">
-            <div class="ds-spec__head">
-              <span class="ds-spec__name">File upload</span>
-              <span class="ds-spec__token">.c-file-upload</span>
-            </div>
+<div class="ds-spec">
+             <div class="ds-spec__head">
+               <span class="ds-spec__name">File upload</span>
+               <span class="ds-spec__token">.c-file-upload</span>
+             </div>
 
-        <div class="ds-example" data-generated="wrap"><div class="c-file-upload" data-snippet>
-          <label class="c-file-upload__dropzone">
-            Drop a GeoJSON trace here, or click to choose
-            <input class="c-file-upload__input" type="file" accept=".geojson,.json,application/geo+json" aria-label="Trace file" />
-          </label>
-        </div><details class="ds-code" data-generated="code">
+         <div class="ds-example" data-generated="wrap"><div class="ds-panel">
+           <div class="c-file-upload" data-snippet>
+             <label class="c-file-upload__dropzone">
+               Drop a GeoJSON trace here, or click to choose
+               <input class="c-file-upload__input" type="file" accept=".geojson,.json,application/geo+json" aria-label="Trace file" />
+             </label>
+           </div>
+         </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -3041,20 +3035,22 @@ means obvious.
 
           </div>
 
-          <div class="ds-spec">
-            <div class="ds-spec__head">
-              <span class="ds-spec__name">Split button</span>
-              <span class="ds-spec__token">.c-split-button</span>
-            </div>
+<div class="ds-spec">
+             <div class="ds-spec__head">
+               <span class="ds-spec__name">Split button</span>
+               <span class="ds-spec__token">.c-split-button</span>
+             </div>
 
-        <div class="ds-example" data-generated="wrap"><div class="c-split-button" data-snippet>
-          <button class="c-btn c-split-button__main" type="button">Run</button>
-          <button class="c-btn c-btn--icon c-split-button__toggle" type="button" aria-haspopup="menu" aria-label="More options">▾</button>
-          <div class="c-menu c-split-button__menu" role="menu" hidden>
-            <button class="c-menu__item" type="button" role="menuitem">Save as</button>
-            <button class="c-menu__item" type="button" role="menuitem">Export</button>
-          </div>
-        </div><details class="ds-code" data-generated="code">
+         <div class="ds-example" data-generated="wrap"><div class="ds-panel">
+           <div class="c-split-button" data-snippet>
+             <button class="c-btn c-split-button__main" type="button">Run</button>
+             <button class="c-btn c-btn--icon c-split-button__toggle" type="button" aria-haspopup="menu" aria-label="More options">▾</button>
+             <div class="c-menu c-split-button__menu" role="menu" hidden>
+               <button class="c-menu__item" type="button" role="menuitem">Save as</button>
+               <button class="c-menu__item" type="button" role="menuitem">Export</button>
+             </div>
+           </div>
+         </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -3080,22 +3076,22 @@ means obvious.
 
           </div>
 
-          <div class="ds-panel">
-            <h3 class="ds-panel__title">Fieldset and checkbox group</h3>
-            <p class="ds-panel__prose">
-              A <code class="c-kbd">fieldset</code> groups related controls under one legend; a
-              checkbox group is the same idea for a set of independent booleans. Both are native
-              elements — the classes only carry the spacing and the type, so the platform keeps
-              the semantics.
-            </p>
-            <div class="ds-example" data-generated="wrap"><fieldset class="c-fieldset" data-snippet>
-              <legend class="c-fieldset__legend">Route surface</legend>
-              <div class="c-checkbox-group">
-                <span class="c-checkbox-group__legend">Paved</span>
-                <label class="c-check"><input type="checkbox" checked /> Asphalt</label>
-                <label class="c-check"><input type="checkbox" /> Gravel</label>
-              </div>
-            </fieldset><details class="ds-code" data-generated="code">
+<div class="ds-panel">
+             <h3 class="ds-panel__title">Fieldset and checkbox group</h3>
+             <p class="ds-panel__prose">
+               A <code class="c-kbd">fieldset</code> groups related controls under one legend; a
+               checkbox group is the same idea for a set of independent booleans. Both are native
+               elements — the classes only carry the spacing and the type, so the platform keeps
+               the semantics.
+             </p>
+             <div class="ds-example" data-generated="wrap"><fieldset class="c-fieldset" data-snippet>
+               <legend class="c-fieldset__legend">Route surface</legend>
+               <div class="c-checkbox-group">
+                 <span class="c-checkbox-group__legend">Paved</span>
+                 <label class="c-check"><input class="c-check__input" type="checkbox" checked /> Asphalt</label>
+                 <label class="c-check"><input class="c-check__input" type="checkbox" /> Gravel</label>
+               </div>
+             </fieldset><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -3152,10 +3148,10 @@ means obvious.
 &lt;/div&gt;</code></pre>
                       </div>
                     </details></div>
-            <div class="ds-example" data-generated="wrap"><div class="c-density-toggle" data-snippet>
-              <button class="c-btn c-btn--sm c-density-toggle__btn" type="button" aria-pressed="true">Comfortable</button>
-              <button class="c-btn c-btn--sm c-density-toggle__btn" type="button" aria-pressed="false">Compact</button>
-            </div><details class="ds-code" data-generated="code">
+<div class="ds-example" data-generated="wrap"><div data-density-toggle="html" data-snippet>
+               <button class="c-btn c-btn--sm c-density-toggle__btn" type="button" data-value="comfortable" aria-pressed="true">Comfortable</button>
+               <button class="c-btn c-btn--sm c-density-toggle__btn" type="button" data-value="compact" aria-pressed="false">Compact</button>
+             </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -3166,13 +3162,13 @@ means obvious.
                           Copy
                         </button>
                       </summary>
-                      <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-48">&lt;div class="c-density-toggle"&gt;
-  &lt;button class="c-btn c-btn--sm c-density-toggle__btn" type="button" aria-pressed="true"&gt;Comfortable&lt;/button&gt;
-  &lt;button class="c-btn c-btn--sm c-density-toggle__btn" type="button" aria-pressed="false"&gt;Compact&lt;/button&gt;
-&lt;/div&gt;</code></pre>
-                      </div>
-                    </details></div>
+<div class="ds-code__body">
+                         <pre class="ds-code__pre"><code id="ds-code-48"><div data-density-toggle="html">
+  <button class="c-btn c-btn--sm c-density-toggle__btn" type="button" data-value="comfortable" aria-pressed="true">Comfortable</button>
+  <button class="c-btn c-btn--sm c-density-toggle__btn" type="button" data-value="compact" aria-pressed="false">Compact</button>
+</div></code></pre>
+                       </div>
+                     </details></div>
           </div>
 
 <div class="ds-panel">
@@ -5949,11 +5945,13 @@ means obvious.
               <span class="ds-spec__token">.c-drawer / .c-drawer--inline</span>
             </div>
             <p class="ds-spec__desc">A drill-down that slides over the content without losing it. Pinned to the viewport in an app; inline here, so it can be read next to the thing it describes.</p>
-            <div class="ds-example" data-generated="wrap"><div class="ds-stage" data-snippet><div class="c-drawer c-drawer--inline">
+            <div class="ds-example" data-generated="wrap"><div class="ds-stage" data-snippet>
+              <button class="c-btn c-btn--secondary c-btn--sm" type="button" onclick="this.nextElementSibling.hidden = false">Open drawer</button>
+              <div class="c-drawer c-drawer--inline" id="drawer-spec-demo">
                 <div class="c-drawer__head">
                   <svg aria-hidden="true" style="width: 1rem; height: 1rem; color: var(--color-text-subtle)"><use href="#i-route" /></svg>
                   <h4 class="c-drawer__title">Route detail</h4>
-                  <button class="c-btn c-btn--ghost c-btn--icon c-btn--sm" type="button" aria-label="Close drawer">
+                  <button class="c-btn c-btn--ghost c-btn--icon c-btn--sm" type="button" aria-label="Close drawer" onclick="this.closest('.c-drawer').hidden = true">
                     <svg aria-hidden="true"><use href="#i-x" /></svg>
                   </button>
                 </div>
@@ -6003,13 +6001,14 @@ means obvious.
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-107">&lt;div class="c-drawer c-drawer--inline"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-107">&lt;button class="c-btn c-btn--secondary c-btn--sm" type="button" onclick="this.nextElementSibling.hidden = false"&gt;Open drawer&lt;/button&gt;
+&lt;div class="c-drawer c-drawer--inline" id="drawer-spec-demo"&gt;
   &lt;div class="c-drawer__head"&gt;
     &lt;svg aria-hidden="true" style="width: 1rem; height: 1rem; color: var(--color-text-subtle)"&gt;
       &lt;use href="#i-route" /&gt;
     &lt;/svg&gt;
     &lt;h4 class="c-drawer__title"&gt;Route detail&lt;/h4&gt;
-    &lt;button class="c-btn c-btn--ghost c-btn--icon c-btn--sm" type="button" aria-label="Close drawer"&gt;
+    &lt;button class="c-btn c-btn--ghost c-btn--icon c-btn--sm" type="button" aria-label="Close drawer" onclick="this.closest('.c-drawer').hidden = true"&gt;
       &lt;svg aria-hidden="true"&gt;
         &lt;use href="#i-x" /&gt;
       &lt;/svg&gt;
@@ -6121,8 +6120,8 @@ means obvious.
               <span class="ds-spec__token">.c-popover</span>
             </div>
             <div class="ds-example" data-generated="wrap"><div class="c-popover" data-snippet>
-              <button class="c-btn c-btn--secondary" popovertarget="demo-popover" type="button">Open</button>
-              <div class="c-popover__content" id="demo-popover" popover>Popover content</div>
+              <button class="c-btn c-btn--secondary" popovertarget="demo-popover" type="button" style="anchor-name: --demo-popover-anchor">Open</button>
+              <div class="c-popover__content" id="demo-popover" popover style="position-anchor: --demo-popover-anchor">Popover content</div>
             </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
@@ -6136,8 +6135,8 @@ means obvious.
                       </summary>
                       <div class="ds-code__body">
                         <pre class="ds-code__pre"><code id="ds-code-109">&lt;div class="c-popover"&gt;
-  &lt;button class="c-btn c-btn--secondary" popovertarget="demo-popover" type="button"&gt;Open&lt;/button&gt;
-  &lt;div class="c-popover__content" id="demo-popover" popover&gt;Popover content&lt;/div&gt;
+  &lt;button class="c-btn c-btn--secondary" popovertarget="demo-popover" type="button" style="anchor-name: --demo-popover-anchor"&gt;Open&lt;/button&gt;
+  &lt;div class="c-popover__content" id="demo-popover" popover style="position-anchor: --demo-popover-anchor"&gt;Popover content&lt;/div&gt;
 &lt;/div&gt;</code></pre>
                       </div>
                     </details></div>
@@ -6216,8 +6215,8 @@ means obvious.
               <span class="ds-spec__token">.c-dropdown</span>
             </div>
             <div class="ds-example" data-generated="wrap"><div class="c-dropdown" data-snippet>
-              <button class="c-btn c-btn--secondary c-dropdown__trigger" type="button">Options</button>
-              <div class="c-dropdown__menu">
+              <button class="c-btn c-btn--secondary c-dropdown__trigger" type="button" aria-expanded="false" onclick="var m=this.nextElementSibling; m.hidden=!m.hidden; this.setAttribute('aria-expanded', String(!m.hidden));">Options</button>
+              <div class="c-dropdown__menu" hidden>
                 <button class="c-btn c-btn--ghost" type="button">Edit</button>
               </div>
             </div><details class="ds-code" data-generated="code">
@@ -6233,8 +6232,8 @@ means obvious.
                       </summary>
                       <div class="ds-code__body">
                         <pre class="ds-code__pre"><code id="ds-code-112">&lt;div class="c-dropdown"&gt;
-  &lt;button class="c-btn c-btn--secondary c-dropdown__trigger" type="button"&gt;Options&lt;/button&gt;
-  &lt;div class="c-dropdown__menu"&gt;
+  &lt;button class="c-btn c-btn--secondary c-dropdown__trigger" type="button" aria-expanded="false" onclick="var m=this.nextElementSibling; m.hidden=!m.hidden; this.setAttribute('aria-expanded', String(!m.hidden));"&gt;Options&lt;/button&gt;
+  &lt;div class="c-dropdown__menu" hidden&gt;
     &lt;button class="c-btn c-btn--ghost" type="button"&gt;Edit&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
@@ -6614,17 +6613,25 @@ means obvious.
             </div>
           </div>
 
-          <div class="c-section-head c-section-head--sub">
-            <div class="c-icon-badge c-icon-badge--data">
-              <svg aria-hidden="true"><use href="#i-activity" /></svg>
-            </div>
-            <div>
-              <span class="c-eyebrow">Readouts · 13a</span>
-              <h3 class="c-section-head__title">Readouts &amp; KPIs</h3>
-            </div>
-          </div>
+<div class="c-section-head c-section-head--sub">
+             <div class="c-icon-badge c-icon-badge--data">
+               <svg aria-hidden="true"><use href="#i-activity" /></svg>
+             </div>
+             <div>
+               <span class="c-eyebrow">Readouts · 13a</span>
+               <h3 class="c-section-head__title">Readouts & KPIs</h3>
+             </div>
+           </div>
 
-          <div class="ds-spec">
+           <div class="c-segmented" data-cvd-toggle role="group" aria-label="Colour-vision preview">
+             <button type="button" data-cvd-value>Normal</button>
+             <button type="button" data-cvd-value="deuteranopia">Deuteranopia</button>
+             <button type="button" data-cvd-value="protanopia">Protanopia</button>
+             <button type="button" data-cvd-value="tritanopia">Tritanopia</button>
+             <button type="button" data-cvd-value="achromatopsia">Achromatopsia</button>
+           </div>
+
+           <div class="ds-spec">
             <div class="ds-spec__head">
               <span class="ds-spec__name">Readout</span>
               <span class="ds-spec__token">.c-readout</span>
@@ -7785,7 +7792,7 @@ means obvious.
                 <path class="c-donut__slice" style="--c: var(--chart-2)" d="M 23.028330558188124 29.25151197278405 A 15 15 0 0 1 1.148152562515115 18.10300444452066 L 7.088891537509069 17.261802666712395 A 9 9 0 0 0 20.216998334912873 23.95090718367043 Z"><title>Walk — 31</title></path>
                 <path class="c-donut__slice" style="--c: var(--chart-3)" d="M 1.0917547223857014 17.656569570676382 A 15 15 0 0 1 15.77500843740508 1.0016874683596129 L 15.865005062443048 7.001012481015767 A 9 9 0 0 0 7.05505283343142 16.993941742405827 Z"><title>Transit — 27</title></path>
               </svg>
-              <div class="c-donut__value">42%</div>
+              <div class="c-donut__value">100%</div>
               <div class="c-donut__list" role="list">
                 <div class="c-donut__item" role="listitem">
                   <span class="c-donut__swatch" style="background: var(--chart-1)"></span>
@@ -8971,6 +8978,7 @@ means obvious.
                     A live MapLibre map on OpenFreeMap tiles. The consumer owns this canvas; the system themes the chrome around it.
                   </p>
                 </div>
+                <span data-map-coords class="u-mono u-subtle" style="padding: 0.25rem 0.5rem; font-size: var(--type-micro)">Cursor: —</span>
               </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
@@ -8989,6 +8997,7 @@ means obvious.
       A live MapLibre map on OpenFreeMap tiles. The consumer owns this canvas; the system themes the chrome around it.
     &lt;/p&gt;
   &lt;/div&gt;
+  &lt;span data-map-coords class="u-mono u-subtle" style="padding: 0.25rem 0.5rem; font-size: var(--type-micro)"&gt;Cursor: —&lt;/span&gt;
 &lt;/div&gt;</code></pre>
                       </div>
                     </details></div>
@@ -9694,7 +9703,7 @@ means obvious.
               <span class="ds-spec__token">.c-datamark--hex</span>
             </div>
         <div class="ds-example" data-generated="wrap"><svg viewBox="0 0 120 60" width="120" height="60" aria-hidden="true" data-snippet>
-              <polygon class="c-datamark--hex" points="60,5 110,30 60,55 10,30" />
+              <polygon class="c-datamark--hex" points="35,5 85,5 110,30 85,55 35,55 10,30" />
             </svg><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
@@ -9708,7 +9717,7 @@ means obvious.
                       </summary>
                       <div class="ds-code__body">
                         <pre class="ds-code__pre"><code id="ds-code-177">&lt;svg viewBox="0 0 120 60" width="120" height="60" aria-hidden="true"&gt;
-  &lt;polygon class="c-datamark--hex" points="60,5 110,30 60,55 10,30" /&gt;
+  &lt;polygon class="c-datamark--hex" points="35,5 85,5 110,30 85,55 35,55 10,30" /&gt;
 &lt;/svg&gt;</code></pre>
                       </div>
                     </details></div>
@@ -9799,9 +9808,8 @@ means obvious.
                      <span></span><span></span><span></span><span></span><span></span><span></span>
                    </button>
                    <input class="c-layer-panel__toggle" type="checkbox" checked aria-label="Toggle layer" />
-                   <span class="c-layer-panel__name">Roads</span>
-                   <span class="c-layer-panel__caption">12,480 line features</span>
-                   <input class="c-layer-panel__opacity" type="range" min="0" max="100" value="80" aria-label="Layer opacity" />
+                    <span class="c-layer-panel__name">Roads</span>
+                    <input class="c-layer-panel__opacity" type="range" min="0" max="100" value="80" aria-label="Layer opacity" />
                    <button class="c-layer-panel__rename" type="button" aria-label="Rename Roads">Rename</button>
                    <button class="c-layer-panel__duplicate" type="button" aria-label="Duplicate Roads">Duplicate</button>
                    <button class="c-layer-panel__zoom" type="button" aria-label="Zoom to Roads">Zoom</button>
@@ -9874,7 +9882,6 @@ means obvious.
     &lt;/button&gt;
     &lt;input class="c-layer-panel__toggle" type="checkbox" checked aria-label="Toggle layer" /&gt;
     &lt;span class="c-layer-panel__name"&gt;Roads&lt;/span&gt;
-    &lt;span class="c-layer-panel__caption"&gt;12,480 line features&lt;/span&gt;
     &lt;input class="c-layer-panel__opacity" type="range" min="0" max="100" value="80" aria-label="Layer opacity" /&gt;
     &lt;button class="c-layer-panel__rename" type="button" aria-label="Rename Roads"&gt;Rename&lt;/button&gt;
     &lt;button class="c-layer-panel__duplicate" type="button" aria-label="Duplicate Roads"&gt;Duplicate&lt;/button&gt;
@@ -12573,10 +12580,10 @@ means obvious.
             </div>
           </div>
           <div class="ds-example" data-generated="wrap"><div class="ds-panel" data-snippet>
-            <div class="c-cluster" style="--cluster-gap: var(--space-sm);">
-              <contour-layer-panel title="Layers" items="[{&quot;name&quot;:&quot;North loop&quot;,&quot;visible&quot;:true},{&quot;name&quot;:&quot;Harbor path&quot;,&quot;visible&quot;:false}]"></contour-layer-panel>
-              <div class="c-map-area" style="inline-size: 60%; block-size: 12rem;">
-                <div class="c-map-slot"><div data-map role="region" aria-label="Map canvas — a live MapLibre map on OpenFreeMap tiles (layer panel and map slot)"></div></div>
+            <div class="c-cluster" style="--cluster-gap: var(--space-sm); flex-wrap: nowrap; align-items: stretch;">
+              <contour-layer-panel title="Layers" items="[{&quot;name&quot;:&quot;North loop&quot;,&quot;visible&quot;:true},{&quot;name&quot;:&quot;Harbor path&quot;,&quot;visible&quot;:false}]" style="flex: 0 0 12rem;"></contour-layer-panel>
+              <div class="c-map-area" style="flex: 1; min-inline-size: 0; block-size: 12rem;">
+                <div class="c-map-slot" style="flex: 1;"><div data-map role="region" aria-label="Map canvas — a live MapLibre map on OpenFreeMap tiles (layer panel and map slot)"></div></div>
               </div>
             </div>
           </div><details class="ds-code" data-generated="code">
@@ -12591,10 +12598,10 @@ means obvious.
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-217">&lt;div class="c-cluster" style="--cluster-gap: var(--space-sm);"&gt;
-  &lt;contour-layer-panel title="Layers" items="[{&amp;quot;name&amp;quot;:&amp;quot;North loop&amp;quot;,&amp;quot;visible&amp;quot;:true},{&amp;quot;name&amp;quot;:&amp;quot;Harbor path&amp;quot;,&amp;quot;visible&amp;quot;:false}]"&gt;&lt;/contour-layer-panel&gt;
-  &lt;div class="c-map-area" style="inline-size: 60%; block-size: 12rem;"&gt;
-    &lt;div class="c-map-slot"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-217">&lt;div class="c-cluster" style="--cluster-gap: var(--space-sm); flex-wrap: nowrap; align-items: stretch;"&gt;
+  &lt;contour-layer-panel title="Layers" items="[{&amp;quot;name&amp;quot;:&amp;quot;North loop&amp;quot;,&amp;quot;visible&amp;quot;:true},{&amp;quot;name&amp;quot;:&amp;quot;Harbor path&amp;quot;,&amp;quot;visible&amp;quot;:false}]" style="flex: 0 0 12rem;"&gt;&lt;/contour-layer-panel&gt;
+  &lt;div class="c-map-area" style="flex: 1; min-inline-size: 0; block-size: 12rem;"&gt;
+    &lt;div class="c-map-slot" style="flex: 1;"&gt;
       &lt;div data-map role="region" aria-label="Map canvas — a live MapLibre map on OpenFreeMap tiles (layer panel and map slot)"&gt;&lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
@@ -13429,8 +13436,10 @@ means obvious.
 
           <div class="ds-panel">
             <h3 class="ds-panel__title">Tour</h3>
-            <div class="ds-example" data-generated="wrap"><div class="c-tour" data-snippet>
-              <div class="c-tour__step">Step 1 of 3</div>
+            <div class="ds-example" data-generated="wrap"><div class="ds-stage" style="min-block-size: 6rem">
+              <div class="c-tour" data-snippet>
+                <div class="c-tour__step">Step 1 of 3</div>
+              </div>
             </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
@@ -15196,7 +15205,7 @@ means obvious.
 
 
 
-          <div class="ds-panel">
+          <div class="ds-panel ds-panel--spaced">
             <h3 class="ds-panel__title">Dashboard grammar</h3>
             <p class="muted ds-panel__prose">
               The dashboard composition grammar — anatomy, docked shell, cross-view contract —
@@ -19076,7 +19085,10 @@ el.batch(() =&gt; {
  <span class="ds-spec__name">Toast</span>
  <span class="ds-spec__token">contour-toast</span>
             </div>
-            <div class="ds-example" data-generated="wrap"><contour-toast message="Changes deleted" variant="info" action="Undo" duration="5000" data-snippet></contour-toast><details class="ds-code" data-generated="code">
+            <div class="ds-example" data-generated="wrap"><div class="c-cluster" data-snippet>
+  <button class="c-btn" type="button" onclick="this.nextElementSibling.show('Changes deleted', {variant:'info', action:'Undo', duration:5000})">Show toast</button>
+  <contour-toast message="Changes deleted" variant="info" action="Undo" duration="5000"></contour-toast>
+</div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -19088,7 +19100,10 @@ el.batch(() =&gt; {
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-374">&lt;contour-toast message="Changes deleted" variant="info" action="Undo" duration="5000"&gt;&lt;/contour-toast&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-374">&lt;div class="c-cluster"&gt;
+  &lt;button class="c-btn" type="button" onclick="this.nextElementSibling.show('Changes deleted', {variant:'info', action:'Undo', duration:5000})"&gt;Show toast&lt;/button&gt;
+  &lt;contour-toast message="Changes deleted" variant="info" action="Undo" duration="5000"&gt;&lt;/contour-toast&gt;
+&lt;/div&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -24824,11 +24839,15 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
               <span class="ds-spec__token">contour-resizable · contour:resize</span>
             </div>
             <div class="ds-panel">
-              <div class="ds-example" data-generated="wrap"><div class="c-split-pane" data-snippet style="display: flex; gap: var(--space-sm); min-block-size: 12rem;">
-                <contour-map-area style="flex: 1; border: 1px solid var(--color-border); border-radius: var(--radius-md)"></contour-map-area>
-                <contour-resizable style="width: 1rem; cursor: ew-resize"></contour-resizable>
-                <contour-table style="flex: 1; border: 1px solid var(--color-border); border-radius: var(--radius-md)"></contour-table>
-              </div><details class="ds-code" data-generated="code">
+              <div class="ds-example" data-generated="wrap"><contour-resizable data-snippet style="min-block-size: 12rem;">
+                <div class="c-resizable__pane">
+                  <contour-map-area style="block-size: 100%; border: 1px solid var(--color-border); border-radius: var(--radius-md)"></contour-map-area>
+                </div>
+                <div class="c-resize-handle" role="separator" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-orientation="vertical" tabindex="0"></div>
+                <div class="c-resizable__pane">
+                  <contour-table style="block-size: 100%; border: 1px solid var(--color-border); border-radius: var(--radius-md)"></contour-table>
+                </div>
+              </contour-resizable><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
@@ -24840,11 +24859,15 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-517">&lt;div class="c-split-pane" style="display: flex; gap: var(--space-sm); min-block-size: 12rem;"&gt;
-  &lt;contour-map-area style="flex: 1; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;&lt;/contour-map-area&gt;
-  &lt;contour-resizable style="width: 1rem; cursor: ew-resize"&gt;&lt;/contour-resizable&gt;
-  &lt;contour-table style="flex: 1; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;&lt;/contour-table&gt;
-&lt;/div&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-517">&lt;contour-resizable style="min-block-size: 12rem;"&gt;
+  &lt;div class="c-resizable__pane"&gt;
+    &lt;contour-map-area style="block-size: 100%; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;&lt;/contour-map-area&gt;
+  &lt;/div&gt;
+  &lt;div class="c-resize-handle" role="separator" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-orientation="vertical" tabindex="0"&gt;&lt;/div&gt;
+  &lt;div class="c-resizable__pane"&gt;
+    &lt;contour-table style="block-size: 100%; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;&lt;/contour-table&gt;
+  &lt;/div&gt;
+&lt;/contour-resizable&gt;</code></pre>
                       </div>
                     </details></div>
               <p class="muted" style="font-size: var(--type-xs)">

@@ -115,6 +115,8 @@
     display: flex;
     flex-direction: column;
   }
+  /* The inline drawer is display:flex, so the hidden attribute must yield. */
+  .c-drawer--inline[hidden] { display: none; }
 
   /* 10. SURVEY LINE — provenance of a number */
   .c-survey {

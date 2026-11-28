@@ -423,20 +423,15 @@
       });
     };
 
-    // A hover popup, built from DOM nodes (never an HTML string): the content is
-    // coordinates, and setDOMContent keeps it textContent-safe.
-    const wirePopup = (map) => {
-      const popup = new lib.Popup({ closeButton: false, closeOnClick: false, offset: 12 });
+    // A fixed coordinate readout, not a cursor-following popup: the popup
+    // flickered as it chased the pointer. The readout writes to a stable
+    // element in the specimen (`.c-map-coords`), so it never moves.
+    const wirePopup = (map, scope) => {
+      const out = scope.querySelector("[data-map-coords]");
+      if (!out) return;
       map.on("mousemove", (e) => {
-        const body = document.createElement("div");
-        const strong = document.createElement("strong");
-        strong.textContent = "Cursor";
-        body.appendChild(strong);
-        body.appendChild(document.createElement("br"));
-        body.appendChild(document.createTextNode(`${e.lngLat.lng.toFixed(4)}, ${e.lngLat.lat.toFixed(4)}`));
-        popup.setLngLat(e.lngLat).setDOMContent(body).addTo(map);
+        out.textContent = `${e.lngLat.lng.toFixed(4)}, ${e.lngLat.lat.toFixed(4)}`;
       });
-      map.on("mouseout", () => popup.remove());
     };
 
     const mount = (el, host) => {
@@ -480,7 +475,7 @@
         wireCompass(area, map);
       }
       wireLayers(area, map);
-      wirePopup(map);
+      wirePopup(map, area);
       map.on("load", () => { try { addDemoLayers(map); } catch (e) {} });
     };
 

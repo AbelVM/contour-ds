@@ -284,6 +284,9 @@
      removes the platform marker so the component's own counter shows. */
   .c-steps__list,
   .c-timeline__list { list-style: none; margin: 0; padding: 0; }
+  /* The <ol> is the flex/grid parent of the items, so it carries the gap —
+     the host's gap only separates the list from the host's other children. */
+  .c-steps__list { display: grid; gap: calc(var(--space-lg) * var(--density, 1)); }
   .c-showcase__caption { font-size: var(--type-xs); color: var(--color-text-subtle); }
   .c-badge__remove {
     margin-inline-start: calc(0.25rem * var(--density, 1));
@@ -384,7 +387,9 @@
     inline-size: 1.5rem;
     block-size: 100%;
     cursor: col-resize;
-    background: var(--color-border-subtle);
+    /* Transparent by default: the 1.5rem is the WCAG hit area, not a visible
+       slab. Only the ::after grip line shows until hover fills the track. */
+    background: transparent;
     border-radius: var(--radius-sm);
     /* The same grip the .c-panel edge handle wears (components-shell.css), so */
     color: var(--color-control-edge);

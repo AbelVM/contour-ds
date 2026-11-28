@@ -748,6 +748,9 @@
     border-radius: var(--radius-lg);
     background: var(--color-canvas-sunken);
   }
+  /* A fixed-position component (the tour) would escape the stage and overlap
+     the snippet; inside a stage it is absolute, contained by the stage. */
+  .ds-stage .c-tour { position: absolute; }
 
   /* An example and the disclosure that shows its markup travel together,
      so the disclosure always sits under the example — even when the pair
