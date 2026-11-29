@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-11-29T07:21:22.114Z",
-  "sourceRevision": "4e4253b81cda42f5a87d12b814dcd5e5c479d097",
+  "builtAt": "2026-11-29T07:24:37.983Z",
+  "sourceRevision": "1bf398cacf13f178063aa7d23084492a583dfed1",
   "sources": {
     "src/css/base.css": {
       "bytes": 12850,
@@ -413,9 +413,9 @@
       "sha256": "145e52ba12b33f31"
     },
     "src/js/wc/hydrate.mjs": {
-      "bytes": 4316,
-      "mtimeMs": 1795429315395.9402,
-      "sha256": "e958cea997b79a62"
+      "bytes": 4726,
+      "mtimeMs": 1795937039769.085,
+      "sha256": "c8cbb4294d16710d"
     },
     "src/svg/contour-mark.svg": {
       "bytes": 1727,

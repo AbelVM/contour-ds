@@ -20,6 +20,10 @@ let listener = null;
 const visited = new Set();
 
 const defineNow = (name, cls) => {
+  // R31-42: this is deliberately NOT core's define() — core's define consults
+  // window.__contourDefineDefer, which would re-defer the very element we are
+  // defining (an infinite loop). It is the one place that must bypass the hook,
+  // so it registers directly. Keep it in lockstep with core's define().
   if (customElements.get(name)) { PENDING.delete(name); return; }
   customElements.define(name, cls);
   PENDING.delete(name);
@@ -35,7 +39,7 @@ const hydrateRoot = (root) => {
 const hydrateAll = () => {
   HYDRATE_ALL = true;
   for (const [name, cls] of [...PENDING]) defineNow(name, cls);
-  if (listener && typeof window !== "undefined") { window.removeEventListener("scroll", listener); window.removeEventListener("resize", listener); listener = null; }
+  if (listener && typeof window !== "undefined") { window.removeEventListener("scroll", listener); window.removeEventListener("resize", listener); window.removeEventListener("hashchange", jump); listener = null; }
 };
 
 const sections = () => {
@@ -61,7 +65,7 @@ const tick = () => {
     const inst = typeof document === "undefined" ? null : document.querySelector(name);
     if (inst && !inst.closest("section[id]")) defineNow(name, cls);
   }
-  if (!PENDING.size && listener && typeof window !== "undefined") { window.removeEventListener("scroll", listener); window.removeEventListener("resize", listener); listener = null; }
+  if (!PENDING.size && listener && typeof window !== "undefined") { window.removeEventListener("scroll", listener); window.removeEventListener("resize", listener); window.removeEventListener("hashchange", jump); listener = null; }
 };
 
 let queued = false;
