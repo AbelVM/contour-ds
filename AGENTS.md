@@ -350,6 +350,15 @@ class's own observed list against its own reads. Add the attribute to
 - Progressive enhancement only. The page is fully usable without it.
 - Native elements first: `<dialog>`, `<details>`, popover, `<input type=range>`.
   Add JavaScript only to add behaviour the platform cannot.
+- **Web-component shared core (R31-020, decision §6.2 option a).** The shared
+  infrastructure (core + svg + behaviours + states) ships once as
+  `contour-wc-core.esm.js`. Each `contour-wc-<family>.esm.js` **imports** it, so
+  a page that loads two families shares one `ContourBase`, one `REGISTERED` and
+  one `ContourElements` registry. `registration.mjs` and `shadow.mjs` are
+  inlined per family as optional augmentations. The monolith
+  (`contour-wc.esm.min.js`) stays self-contained (inlines everything, imports
+  nothing). A new shared export must be added to `SHARED_EXPORTS` in
+  `tools/build.mjs` or a family that uses it fails to resolve.
 
 ### Icons
 

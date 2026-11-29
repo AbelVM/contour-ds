@@ -64,6 +64,13 @@ for (const e of ENTRIES) {
 
 const server = createServer((req, res) => {
   const url = req.url.split("?")[0];
+  // R31-020 option (a): family bundles import ./contour-wc-core.esm.js, so the
+  // probe server must serve the shared core too (a relative import the browser
+  // resolves against the family's URL).
+  if (url === "/contour-wc-core.esm.js") {
+    res.writeHead(200, { "content-type": "text/javascript" }).end(readFileSync(join(ROOT, "dist/contour-wc-core.esm.js"), "utf-8"));
+    return;
+  }
   const entry = ENTRIES.find((e) => `/${e.file.split("/").pop()}` === url);
   if (entry) {
     res.writeHead(200, { "content-type": "text/javascript" }).end(readFileSync(join(ROOT, entry.file), "utf-8"));

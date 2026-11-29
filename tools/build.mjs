@@ -424,12 +424,44 @@ writeFileSync(join(dist, "contour-wc.esm.min.js"), `${await minifyJs(wcEsm)}\n`,
 console.log("  BUILD: WC ESM monolith minified");
 
 // -- Web components (per-family ESM bundles, tree-shakeable) --------------
-// Each family bundle = core infrastructure + that family's components,
-// so a consumer who doesn't use a bundler can load just one family instead
-// of the whole 600 kB monolith. Core is duplicated in each family bundle
-// so each is self-contained; the monolithic contour-wc.esm.min.js above
-// remains the full bundle for consumers who want everything.
-const WC_CORE = ["core.mjs", "svg.mjs", "behaviours.mjs", "states.mjs", "registration.mjs", "shadow.mjs"];
+// R31-020 option (a): the shared core (core + svg + behaviours + states) ships
+// once as contour-wc-core.esm.js. Each family bundle IMPORTS it instead of
+// inlining a private copy, so a page that loads two families shares one
+// ContourBase, one REGISTERED and one ContourElements registry. registration.mjs
+// and shadow.mjs are optional augmentations a family inlines (they register the
+// simple/shadow wrappers). The monolith stays self-contained (it inlines
+// everything and does not import the core).
+const WC_SHARED = ["core.mjs", "svg.mjs", "behaviours.mjs", "states.mjs"];
+const WC_AUGMENT = ["registration.mjs", "shadow.mjs"];
+const WC_CORE = [...WC_SHARED, ...WC_AUGMENT];
+
+// The names a family bundle imports from the shared core: the union of every
+// name the shared modules export, so a family's inlined fragments (whose own
+// imports were stripped) resolve against the core's exports.
+const SHARED_EXPORTS = [
+  "CLASS_ONLY", "CONTOUR_EVENTS", "ContourBase", "MERCATOR_MAX_LAT", "MODS", "OBSERVED", "REGISTERED",
+  "applyLabel", "bearing", "clampLat", "contourId", "cssLength", "define", "flagOn", "flagOnValue",
+  "formatValue", "haversine", "headingTag", "iconMarkup", "isRtl", "labelText", "levelFromAttributes",
+  "mercatorResolution", "navKey", "normaliseLng", "onDispose", "safeColor", "safeHref", "sanitizeHtml",
+  "setHTML", "simple", "statusIcon", "supportsUntilFound", "unwrapBounds", "warnBadJson", "wcEmitOverlay",
+  "withBrownout",
+  "MARKER_SHAPES", "arcPath", "assignMarkers", "barRects", "compassNeedle", "contourPaths", "donutSlices",
+  "isMissing", "marchingSquares", "markerStyles", "niceTicks", "polylinePoints", "scaleBarTicks", "smoothPath",
+  "modalContain", "wcReset", "wireCombobox", "wireCopy", "wireMenu", "wirePagination", "wireRemovable",
+  "wireSegmented", "wireTabs", "wireTree",
+  "STATE_FALLBACK", "loadRemote", "parseArrayAttr", "remoteData", "remoteInvalidate", "remoteRefresh",
+  "remoteVisible", "renderEmpty", "renderStates", "stateLabel", "watchViewport", "wireStates",
+];
+
+// R31-020 option (a): the shared core bundle. Core + svg + behaviours + states,
+// with exports preserved, plus the version stamp and publish block. Family
+// bundles import this instead of inlining a private copy, so one ContourBase /
+// REGISTERED / ContourElements is shared across families on a page.
+const wcCoreBody = WC_SHARED.map((f) => stampVersion(stripWc(readFileSync(join(root, "src/js/wc", f), "utf-8")))).join("\n");
+const wcCoreEsm = `${wcEsmVersionStamp}${wcCoreBody}\n${wcEsmPublish}`;
+writeFileSync(join(dist, "contour-wc-core.esm.js"), wcCoreEsm, "utf-8");
+writeFileSync(join(dist, "contour-wc-core.esm.min.js"), `${await minifyJs(wcCoreEsm)}\n`, "utf-8");
+console.log("  BUILD: WC shared core bundle done");
 
 // R24-96: publish block appended to every family bundle so a consumer loading
 // contour-wc-<family>.esm.js gets window.ContourVersion / window.Contour /
@@ -504,12 +536,13 @@ for (const [family, files] of Object.entries(WC_FAMILIES)) {
 console.log("  BUILD: WC family dependency check done");
 for (const [family, files] of Object.entries(WC_FAMILIES)) {
   const depFiles = (WC_DEPENDENCIES[family] || []).flatMap((d) => WC_FAMILIES[d] || []);
-  // R31-01: every family body carries the version stamp, exactly like the
-  // monolith (wcEsmVersionStamp). Without it `familyPublish` reads an undeclared
-  // `CONTOUR_VERSION` and the whole bundle throws at import, so the twelve
-  // documented family entry points published no version and fired no ready.
-  const familyBody = `${wcEsmVersionStamp}${[...WC_CORE, ...depFiles, ...files].map((f) => stampVersion(stripWc(readFileSync(join(root, "src/js/wc", f), "utf-8")))).join("\n")}`;
-  const familyEsm = `${familyBody}\n${familyPublish}`;
+  // R31-020 option (a): the family imports the shared core (one ContourBase /
+  // REGISTERED) and inlines only its augmentations (registration + shadow) and
+  // its own fragments. The core's publish block fires contour:ready; the family
+  // must NOT re-publish (that would fire ready twice and reset the version).
+  const coreImport = `import { ${SHARED_EXPORTS.join(", ")} } from "./contour-wc-core.esm.js";\n`;
+  const familyBody = `${coreImport}${[...WC_AUGMENT, ...depFiles, ...files].map((f) => stampVersion(stripWc(readFileSync(join(root, "src/js/wc", f), "utf-8")))).join("\n")}`;
+  const familyEsm = `${familyBody}`;
   writeFileSync(join(dist, `contour-wc-${family}.esm.js`), familyEsm, "utf-8");
   const familyMin = `${await minifyJs(familyEsm)}\n`;
   writeFileSync(join(dist, `contour-wc-${family}.esm.min.js`), familyMin, "utf-8");
