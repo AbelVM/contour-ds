@@ -1299,6 +1299,14 @@
     contain: none;
   }
 
+  /* A specimen that is `inline-flex` shrinks to its content; as a grid child of
+     .ds-example it would be stretched to the column instead, showing a legend
+     or a column picker as a full-width bar. The stretch is the guide's grid, not
+     the component, so it is corrected here and never in the copied markup. */
+  .ds-example > :is(.c-basemap-switcher, .c-map-legend, .c-column-picker) {
+    justify-self: start;
+  }
+
 }
 
 /* ============================================================================

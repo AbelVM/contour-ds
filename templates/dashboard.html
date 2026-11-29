@@ -71,7 +71,7 @@
         <h1 class="c-dash-toolbar__title">Routing analytics</h1>
         <div class="c-instrument" style="margin-inline-start: auto">
           <span class="c-instrument__item">EPSG:4326<span class="c-instrument__value">WGS84</span></span>
-          <span class="c-instrument__item">zoom<span class="c-instrument__value">12.4</span></span>
+          <span class="c-instrument__item">zoom<span class="c-instrument__value">0.0</span></span>
           <span class="c-instrument__item">tiles<span class="c-instrument__value">1,284</span></span>
         </div>
         <div class="c-segmented" role="group" aria-label="Time range" style="margin-inline-start: auto">
@@ -221,14 +221,14 @@
                   <div class="c-map-panel c-map-panel--top c-map-panel--left">
                     <div class="c-layer-switch">
                       <div class="c-layer-switch__item">
-                        <span class="c-layer-switch__swatch" style="background: var(--color-primary)"></span>
+                        <span class="c-layer-switch__swatch c-swatch--line" style="color: var(--color-primary)"></span>
                         <span class="c-layer-switch__name">Routing graph</span>
                         <button class="c-layer-switch__toggle" type="button" aria-pressed="true" aria-label="Toggle routing graph">
                           <svg aria-hidden="true"><use href="#i-check" /></svg>
                         </button>
                       </div>
                       <div class="c-layer-switch__item">
-                        <span class="c-layer-switch__swatch" style="background: var(--color-accent)"></span>
+                        <span class="c-layer-switch__swatch c-swatch--polygon" style="color: var(--color-accent)"></span>
                         <span class="c-layer-switch__name">Catchment</span>
                         <button class="c-layer-switch__toggle" type="button" aria-pressed="false" aria-label="Toggle catchment">
                           <svg aria-hidden="true"><use href="#i-check" /></svg>
@@ -497,9 +497,9 @@
         try {
           map = new lib.Map({
             container: el,
-            style: "https://tiles.openfreemap.org/styles/liberty",
+            style: "https://demotiles.maplibre.org/style.json",
             center: [-3.70379, 40.416775],
-            zoom: 12,
+            zoom: 0,
             attributionControl: !authored(".c-map-slot__attribution"),
           });
         } catch (e) {

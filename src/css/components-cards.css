@@ -254,14 +254,18 @@
 /* Precision ladder (C-14): data-precision reserves exact column width per decimal count; RFC 7946 §3.1.10 — digits ≠ uncertainty; badge shows ORDER, not fix quality. */
   .c-readout[data-precision] .c-readout__value--coord {
     font-variant-numeric: tabular-nums slashed-zero;
+    white-space: nowrap;
   }
 
-  .c-readout[data-precision="2"] .c-readout__value--coord { min-inline-size: 7ch; }
-  .c-readout[data-precision="3"] .c-readout__value--coord { min-inline-size: 8ch; }
-  .c-readout[data-precision="4"] .c-readout__value--coord { min-inline-size: 9ch; }
-  .c-readout[data-precision="5"] .c-readout__value--coord { min-inline-size: 10ch; }
-  .c-readout[data-precision="6"] .c-readout__value--coord { min-inline-size: 11ch; }
-  .c-readout[data-precision="7"] .c-readout__value--coord { min-inline-size: 12ch; }
+  /* The coord value prints a PAIR ("lon, lat"), so each rung reserves two
+     numbers plus the ", " between them. A single-number floor let a panned
+     value that gained a digit resize the panel around it. */
+  .c-readout[data-precision="2"] .c-readout__value--coord { min-inline-size: 16ch; }
+  .c-readout[data-precision="3"] .c-readout__value--coord { min-inline-size: 18ch; }
+  .c-readout[data-precision="4"] .c-readout__value--coord { min-inline-size: 20ch; }
+  .c-readout[data-precision="5"] .c-readout__value--coord { min-inline-size: 22ch; }
+  .c-readout[data-precision="6"] .c-readout__value--coord { min-inline-size: 24ch; }
+  .c-readout[data-precision="7"] .c-readout__value--coord { min-inline-size: 26ch; }
 
   .c-readout__order {
     font-family: var(--font-mono);

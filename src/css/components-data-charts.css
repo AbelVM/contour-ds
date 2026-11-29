@@ -1009,5 +1009,8 @@
   .c-reference-rule__label {
     font-size: var(--type-xs);
     color: var(--color-text-muted);
+    /* The label rides the line; a small inset keeps it off the plot edge
+       without the consumer adding spacing to the markup. */
+    padding-inline-start: var(--space-xs);
   }
 }

@@ -757,14 +757,16 @@
     isolation: isolate;
     --map-ctrl-surface: var(--color-surface-1);
     --map-ctrl-border: var(--color-border);
-    --map-ctrl-radius: var(--radius-md);
+    /* A zoom button is an icon-only control: the system's target size and
+       corner, not a 32 px pill that reads as the engine's own chrome. */
+    --map-ctrl-radius: var(--radius-sm);
     --map-ctrl-icon: var(--color-text-muted);
     --map-ctrl-gap: var(--space-3xs);
-    --map-ctrl-size: calc(2rem * var(--density, 1));
+    --map-ctrl-size: calc(2.75rem * var(--density, 1));
   }
   /* The canvas fills the slot; without a height the engine reads 0. */
   .c-map-slot > [data-map] {
-    block-size: 100%;
+    flex: 1 1 auto;
     min-block-size: 0;
   }
 
@@ -808,6 +810,13 @@
   .c-map-slot__control:focus-visible {
     outline: var(--focus-width) solid var(--color-focus-ring);
     outline-offset: 2px;
+  }
+
+  /* The glyph is the system sprite, sized to the control rather than inherited
+     from the font. */
+  .c-map-slot__control svg {
+    inline-size: 1rem;
+    block-size: 1rem;
   }
 
   .c-map-slot__scale {
@@ -920,15 +929,31 @@
   }
 
   .c-map-footer > * {
-    flex: 1 1 0;
+    /* Natural width, never shrunk: equal columns made the survey wrap inside a
+       value ("2026-06-14" broke at the hyphen) because its cell was 258 px, and
+       a shrinkable cell collapsed to 51 px at 390. The footer is a scroller
+       (overflow-x: auto), so a narrow viewport scrolls the facts instead of
+       shredding them into one word per line. */
+    flex: 0 0 auto;
     min-inline-size: 0;
     padding: var(--space-sm);
   }
-  /* The legend carries a ramp and scale — give it more basis and a floor so
-     it does not collapse to an unreadable sliver beside the survey/instrument. */
+  /* The legend carries a ramp and scale — give it a floor so it does not
+     collapse to an unreadable sliver beside the survey/instrument, and let it
+     take the space the fixed-width cells leave. */
   .c-map-footer > .c-legend {
-    flex: 2 1 0;
+    flex: 1 1 auto;
     min-inline-size: calc(12rem * var(--density, 1));
+  }
+  /* A footer cell is a row of small facts, not a paragraph. Break between
+     items when the footer is tight; never inside a value, and do not stretch a
+     one-line item down a cell that a taller neighbour sets. */
+  .c-map-footer .c-survey,
+  .c-map-footer .c-instrument {
+    flex-wrap: wrap;
+    overflow-wrap: normal;
+    align-items: flex-start;
+    align-content: flex-start;
   }
 
   /* BOX — padded container used inside panels (Airship-inspired) */
@@ -1205,6 +1230,18 @@
     background: var(--color-surface-1);
     color: var(--color-text);
     cursor: pointer;
+    /* An item is a control, so it carries the control target height and the
+       press language the rest of the system uses (no bare text in a border). */
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target-control);
+    padding-inline: var(--space-sm);
+    transition: border-color var(--dur-fast) var(--ease-standard),
+                color var(--dur-fast) var(--ease-standard);
+  }
+  .c-basemap-switcher__item:focus-visible {
+    outline: var(--focus-width) solid var(--color-focus-ring);
+    outline-offset: 2px;
   }
   .c-basemap-switcher__item.is-active {
     border-color: var(--color-primary);

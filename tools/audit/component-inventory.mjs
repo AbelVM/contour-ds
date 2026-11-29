@@ -367,7 +367,10 @@ for (const r of spatial.readouts) {
     spatialFailures.push(`precision: data-precision="${r.declared}" prints ${JSON.stringify(r.decimals)} decimals — the claim and the value differ`);
   if (!r.order || !/^lon,?\s*lat$/.test(r.order))
     spatialFailures.push(`precision: coordinate readout has no lon-then-lat order badge (got ${JSON.stringify(r.order)}) — RFC 7946 §3.1.1 makes the order normative`);
-  const wantCh = r.declared + 5;
+  // The value prints a PAIR ("lon, lat"), so the reserved width is two numbers
+  // (sign + integer + point + decimals = declared + 5) plus the ", " between
+  // them. A single-number floor let a panned value resize the panel around it.
+  const wantCh = 2 * (r.declared + 5) + 2;
   if (r.ch && Math.abs(r.minWidth - wantCh * r.ch) > r.ch)
     spatialFailures.push(`precision: the value column reserves ${r.minWidth.toFixed(1)}px, the ladder says ${wantCh}ch (${(wantCh * r.ch).toFixed(1)}px)`);
 }

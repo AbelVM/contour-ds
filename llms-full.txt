@@ -28,7 +28,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -81,7 +81,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -137,7 +137,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -181,7 +181,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -229,7 +229,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -292,7 +292,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -342,7 +342,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -436,7 +436,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -487,7 +487,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -560,7 +560,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -650,7 +650,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -749,7 +749,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -845,7 +845,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -868,11 +868,15 @@ Direction is drawn as well as named — an arrow, a word, and a colour that agre
 
 What just happened, newest first. The dot carries the severity; the time stays in mono so a column of them still scans.
 
+Show and hide the columns a dense table can spare. Each row is a real checkbox in a label, so it works by keyboard and with JavaScript off.
+
 Eight hues separate by hue, not by lightness — so a line also carries a dash pattern, and the legend previews that pattern. No chart asks the reader to tell two colours apart, and every series clears 3:1 against every surface it can be drawn on (canvas, canvas-sunken, surface-1/2/3, surface-raised), in both themes.
 
 Bars for magnitude, one hue per series. The same plot, axis and tooltip vocabulary as the line chart — only the mark changes.
 
 2D density with isoline overlay — the signature motif as function. Marching squares over a real field, same algorithm as the generator. No other design system ships this.
+
+A threshold drawn over a plot: one line for an absolute value and one for a position. The consumer places it; the rule itself takes no pointer events.
 
 The friction cost of each surface, and where people end up walking anyway.
 
@@ -921,7 +925,7 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-39 block(s). Their facts live in `../contour.components.json`;
+41 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -936,6 +940,7 @@ starts disagreeing with itself.
 - `.c-category`
 - `.c-chart`
 - `.c-cluster`
+- `.c-column-picker`
 - `.c-contour-plot`
 - `.c-data-export`
 - `.c-data-grid`
@@ -952,6 +957,7 @@ starts disagreeing with itself.
 - `.c-panel`
 - `.c-pivot`
 - `.c-readout`
+- `.c-reference-rule`
 - `.c-scroll-area`
 - `.c-section-head`
 - `.c-segmented`
@@ -967,7 +973,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -988,6 +994,8 @@ The same blocks as contour-* elements live in §22.
 
 A live MapLibre map on MapLibre demo tiles. The consumer owns this canvas; the system themes the chrome around it.
 
+The compact key that floats over a canvas. Each row carries a shape and a word, so it reads in greyscale and under CVD without asking the reader to match two hues.
+
 The spatial marks moved here from Data display: flow, travel-time and service-area geometry, plus the four tokenised mark glyphs.
 
 The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
@@ -1006,10 +1014,11 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-36 block(s). Their facts live in `../contour.components.json`;
+38 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
+- `.c-basemap-switcher`
 - `.c-bivariate`
 - `.c-btn`
 - `.c-catchment`
@@ -1030,6 +1039,7 @@ starts disagreeing with itself.
 - `.c-legend`
 - `.c-map-area`
 - `.c-map-footer`
+- `.c-map-legend`
 - `.c-map-panel`
 - `.c-map-slot`
 - `.c-measure`
@@ -1049,7 +1059,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1166,7 +1176,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1245,7 +1255,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1331,7 +1341,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1462,7 +1472,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1682,7 +1692,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1736,7 +1746,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1799,7 +1809,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1947,7 +1957,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -2011,7 +2021,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -2054,7 +2064,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -2094,7 +2104,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -2126,5 +2136,5 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `4a0a77695e8d99df` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T13:34:26+01:00 · no URL: the project is private until v1.0.
 
