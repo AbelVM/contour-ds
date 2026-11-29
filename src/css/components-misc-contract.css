@@ -304,6 +304,12 @@
     color: inherit;
     cursor: pointer;
     line-height: 1;
+    transition:
+      color var(--dur-fast) var(--ease-standard),
+      opacity var(--dur-fast) var(--ease-standard);
+  }
+  .c-badge__remove:hover {
+    color: var(--color-text-strong);
   }
   .c-badge-overflow__more { font-size: var(--type-xs); color: var(--color-text-subtle); }
 
