@@ -249,6 +249,15 @@
     Use tokens only — no raw hex, no hard-coded durations. The census gate fails on an unread token; the family gate fails on a raw literal.
   &lt;/li&gt;
   &lt;li&gt;
+    Use the Lucide sprite for every icon (
+    &lt;code&gt;&lt;use href="#i-…"&gt;&lt;/code&gt;
+    ). Lucide is the system's one icon set; add a Lucide name to
+    &lt;code&gt;tools/icons/manifest.json&lt;/code&gt;
+    and run
+    &lt;code&gt;node tools/gen-icons.mjs&lt;/code&gt;
+    rather than inlining a one-off SVG or a second set.
+  &lt;/li&gt;
+  &lt;li&gt;
     Add a specimen in the guide section it belongs to, marked
     &lt;code&gt;data-snippet&lt;/code&gt;
     if it is not a

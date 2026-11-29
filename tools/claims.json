@@ -1,5 +1,5 @@
 {
-  "_comment": "The claim register (C-06). Each entry is a published sentence, the command that enforces it, and the document it lives in. tools/check-claims.mjs fails if a sentence disappears (the claim was rewritten or lost), if its owner is not a file in this repo, or if the owner runs in no CI lane. Counts are NOT stored here — stamp.mjs owns every number, and a register that carried one would be the hand-written count this file exists to prevent. CHANGELOG.md is deliberately not a claim-bearing document: it is a dated record of past states.",
+  "_comment": "The claim register (C-06). Each entry is a published sentence, the command that enforces it, and the document it lives in. tools/check-claims.mjs fails if a sentence disappears (the claim was rewritten or lost), if its owner is not a file in this repo, or if the owner runs in no CI lane. Counts are NOT stored here \u2014 stamp.mjs owns every number, and a register that carried one would be the hand-written count this file exists to prevent. CHANGELOG.md is deliberately not a claim-bearing document: it is a dated record of past states.",
   "claims": [
     {
       "id": "C-06-c",
@@ -20,7 +20,7 @@
       "doc": "index.html",
       "sentence": "and every series clears 3:1 against every surface it can be",
       "owner": "node tools/audit/contrast-and-aria.mjs",
-      "threshold": "the sentence beside the chart — the one a reader actually sees"
+      "threshold": "the sentence beside the chart \u2014 the one a reader actually sees"
     },
     {
       "id": "C-06-f",
@@ -53,7 +53,7 @@
     {
       "id": "C-24-a",
       "doc": "DESIGN.md",
-      "sentence": "and the gridline band is **derived** from `--chart-ticks` — one band per value",
+      "sentence": "and the gridline band is **derived** from `--chart-ticks` \u2014 one band per value",
       "owner": "node tools/audit/chart-geometry.mjs",
       "threshold": "re-pointing --chart-ticks must move the rendered band by 100/(ticks-1)"
     },
@@ -111,7 +111,7 @@
       "doc": "index.html",
       "sentence": "Digits are not quality",
       "owner": "node tools/audit/component-inventory.mjs",
-      "threshold": "each [data-ladder] row is recomputed from 111.32 km / 10^dp and must agree within 1%; data-precision must equal the decimals printed; a lon-then-lat order badge is required (RFC 7946 §3.1.1, §3.1.10)"
+      "threshold": "each [data-ladder] row is recomputed from 111.32 km / 10^dp and must agree within 1%; data-precision must equal the decimals printed; a lon-then-lat order badge is required (RFC 7946 \u00a73.1.1, \u00a73.1.10)"
     },
     {
       "id": "C-12-a",
@@ -125,7 +125,7 @@
       "doc": "AGENTS.md",
       "sentence": "the agent-rules artifact cites only gates that exist and run in CI",
       "owner": "node tools/build.mjs",
-      "threshold": "the emitter throws at build time, so no artifact with a dangling or unwired enforcement can be written at all — the guard is the backstop for a hand-edited file, not the first line. This clause exists because the row's own premise was false: it called three gates the proof, and reading their assertion loops found one owned no colour literal at all and the other ran in no CI lane while scanning whichever repo it was hard-coded to, not the one it stood in"
+      "threshold": "the emitter throws at build time, so no artifact with a dangling or unwired enforcement can be written at all \u2014 the guard is the backstop for a hand-edited file, not the first line. This clause exists because the row's own premise was false: it called three gates the proof, and reading their assertion loops found one owned no colour literal at all and the other ran in no CI lane while scanning whichever repo it was hard-coded to, not the one it stood in"
     },
     {
       "id": "R4-05-a",
@@ -158,7 +158,7 @@
     {
       "id": "R24-a",
       "doc": "README.md",
-      "sentence": "**Web components** — 243 custom elements (`<contour-*>`",
+      "sentence": "**Web components** \u2014 247 custom elements (`<contour-*>`",
       "owner": "node tools/stamp.mjs",
       "threshold": "the element count is inv.components.elements, counted from customElements.define calls; stamp rewrites this substring on every run"
     },
@@ -167,7 +167,7 @@
       "doc": "index.html",
       "sentence": "design tokens, zero runtime dependencies",
       "owner": "node tools/stamp.mjs",
-      "threshold": "the counts inside this sentence are inv.components.count and inv.tokens.unique, and stamp rewrites them on every run — so the registered fragment omits the digits on purpose: quoting them made the register fail the moment the census moved, which is the drift stamp exists to remove"
+      "threshold": "the counts inside this sentence are inv.components.count and inv.tokens.unique, and stamp rewrites them on every run \u2014 so the registered fragment omits the digits on purpose: quoting them made the register fail the moment the census moved, which is the drift stamp exists to remove"
     }
   ]
 }

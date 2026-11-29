@@ -52,6 +52,10 @@
     "lucide": "external-link"
   },
   {
+    "id": "i-link",
+    "lucide": "link-2"
+  },
+  {
     "id": "i-info",
     "lucide": "info"
   },

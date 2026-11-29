@@ -1477,7 +1477,6 @@
 
   .c-btn--secondary:hover {
     --btn-bg: var(--color-surface-3);
-    --btn-border: var(--color-control-edge);
   }
 
   .c-btn--outline {
@@ -11815,6 +11814,12 @@
     font-weight: var(--weight-regular);
     transition: opacity var(--dur-fast) var(--ease-standard);
 
+    & svg {
+      inline-size: 0.9em;
+      block-size: 0.9em;
+      vertical-align: -0.12em;
+    }
+
     &:focus-visible {
       opacity: 1;
     }
@@ -13708,11 +13713,6 @@
     cursor: not-allowed;
   }
 
-  .c-btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-
   .c-chip:disabled,
   .c-filter-pill:disabled {
     opacity: 0.5;
@@ -13721,11 +13721,6 @@
 
   .c-switch__input:disabled,
   .c-check__input:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-
-  .c-switch__input:disabled {
     opacity: 0.5;
     cursor: not-allowed;
   }
@@ -13796,7 +13791,7 @@
    is deferred to `var(--x)` substitution, which makes the real declaration
    invalid at computed-value time and drops it to its initial value.
 
-   119 two-theme token(s) and 5 composition(s) rewritten, from tokens.css, utilities.css.
+   123 two-theme token(s) and 5 composition(s) rewritten, from tokens.css, utilities.css.
 
    A composition is substituted, not split: `0 1px 2px light-dark(A, B)` is not
    a colour a tool can publish as two themes, but replacing the call with one
@@ -13898,6 +13893,10 @@
       --chart-6: oklch(62% 0.13 90);
       --chart-7: oklch(54% 0.13 148);
       --chart-8: oklch(52% 0.05 250);
+      --chart-9: oklch(58% 0.15 20);
+      --chart-10: oklch(60% 0.13 200);
+      --chart-11: oklch(50% 0.14 120);
+      --chart-12: oklch(55% 0.16 320);
       --chart-seq-1: oklch(92% 0.04 182);
       --chart-seq-2: oklch(84% 0.08 182);
       --chart-seq-3: oklch(75% 0.11 182);
@@ -14027,6 +14026,10 @@
         --chart-6: oklch(80% 0.13 90);
         --chart-7: oklch(74% 0.13 148);
         --chart-8: oklch(62% 0.05 250);
+        --chart-9: oklch(76% 0.15 20);
+        --chart-10: oklch(78% 0.13 200);
+        --chart-11: oklch(72% 0.14 120);
+        --chart-12: oklch(74% 0.16 320);
         --chart-seq-1: oklch(30% 0.06 182);
         --chart-seq-2: oklch(40% 0.08 182);
         --chart-seq-3: oklch(50% 0.1 182);
@@ -14160,6 +14163,10 @@
       --chart-6: oklch(80% 0.13 90);
       --chart-7: oklch(74% 0.13 148);
       --chart-8: oklch(62% 0.05 250);
+      --chart-9: oklch(76% 0.15 20);
+      --chart-10: oklch(78% 0.13 200);
+      --chart-11: oklch(72% 0.14 120);
+      --chart-12: oklch(74% 0.16 320);
       --chart-seq-1: oklch(30% 0.06 182);
       --chart-seq-2: oklch(40% 0.08 182);
       --chart-seq-3: oklch(50% 0.1 182);
@@ -14287,6 +14294,10 @@
       --chart-6: oklch(62% 0.13 90);
       --chart-7: oklch(54% 0.13 148);
       --chart-8: oklch(52% 0.05 250);
+      --chart-9: oklch(58% 0.15 20);
+      --chart-10: oklch(60% 0.13 200);
+      --chart-11: oklch(50% 0.14 120);
+      --chart-12: oklch(55% 0.16 320);
       --chart-seq-1: oklch(92% 0.04 182);
       --chart-seq-2: oklch(84% 0.08 182);
       --chart-seq-3: oklch(75% 0.11 182);

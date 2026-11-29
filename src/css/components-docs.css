@@ -741,6 +741,12 @@
     font-weight: var(--weight-regular);
     transition: opacity var(--dur-fast) var(--ease-standard);
 
+    & svg {
+      inline-size: 0.9em;
+      block-size: 0.9em;
+      vertical-align: -0.12em;
+    }
+
     &:focus-visible {
       opacity: 1;
     }

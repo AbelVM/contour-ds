@@ -82,7 +82,6 @@
 
   .c-btn--secondary:hover {
     --btn-bg: var(--color-surface-3);
-    --btn-border: var(--color-control-edge);
   }
 
   .c-btn--outline {

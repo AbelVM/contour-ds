@@ -1445,7 +1445,7 @@
 @media print {
   .ds-reading-progress,
   .ds-rail,
-  .ds-header {
+  .c-header {
     display: none !important;
   }
 }

@@ -728,11 +728,6 @@
     cursor: not-allowed;
   }
 
-  .c-btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-
   .c-chip:disabled,
   .c-filter-pill:disabled {
     opacity: 0.5;
@@ -741,11 +736,6 @@
 
   .c-switch__input:disabled,
   .c-check__input:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-
-  .c-switch__input:disabled {
     opacity: 0.5;
     cursor: not-allowed;
   }

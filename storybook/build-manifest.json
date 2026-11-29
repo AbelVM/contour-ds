@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-11-29T07:46:32.159Z",
-  "sourceRevision": "ec5838acbc1aaa761ed7a5f256e740e3b38acc78",
+  "builtAt": "2026-11-29T08:13:47.880Z",
+  "sourceRevision": "4299adfd437bc54468ff775ae0048c34ac7b672b",
   "sources": {
     "src/css/base.css": {
       "bytes": 12850,
@@ -13,9 +13,9 @@
       "sha256": "b663f219c481925e"
     },
     "src/css/components-buttons.css": {
-      "bytes": 12585,
-      "mtimeMs": 1795893440663.7183,
-      "sha256": "623be8949d8dbc1f"
+      "bytes": 12540,
+      "mtimeMs": 1795939947181.986,
+      "sha256": "fc96cc0169bfd798"
     },
     "src/css/components-cards.css": {
       "bytes": 8816,
@@ -58,9 +58,9 @@
       "sha256": "551d6eb7d62d8003"
     },
     "src/css/components-docs.css": {
-      "bytes": 24696,
-      "mtimeMs": 1795902063446.2314,
-      "sha256": "1325351d72e4d9e4"
+      "bytes": 24797,
+      "mtimeMs": 1795939404218.8335,
+      "sha256": "fb8822e958e8eb6c"
     },
     "src/css/components-forms.css": {
       "bytes": 15613,
@@ -143,9 +143,9 @@
       "sha256": "54df1a6a3efcd3b9"
     },
     "src/css/light-dark-fallback.css": {
-      "bytes": 26920,
-      "mtimeMs": 1795890454854.8528,
-      "sha256": "c22583baab1f2d01"
+      "bytes": 27544,
+      "mtimeMs": 1795939553909.0276,
+      "sha256": "eaac2bc7749b70d1"
     },
     "src/css/map-chrome.css": {
       "bytes": 50514,
@@ -163,9 +163,9 @@
       "sha256": "06b4653817d1b3f2"
     },
     "src/css/utilities.css": {
-      "bytes": 20134,
-      "mtimeMs": 1795896583073.9468,
-      "sha256": "6d4dcf4bf1dce848"
+      "bytes": 19988,
+      "mtimeMs": 1795939939589.8691,
+      "sha256": "cb13bf07b302c64a"
     },
     "src/css/fonts/ibm-plex-mono-var-italic.woff2": {
       "bytes": 32868,
@@ -423,9 +423,9 @@
       "sha256": "e3c004dac0dd251e"
     },
     "index.html": {
-      "bytes": 1703901,
-      "mtimeMs": 1795938218119.3064,
-      "sha256": "428ca93da810a348"
+      "bytes": 1708059,
+      "mtimeMs": 1795940023368.1619,
+      "sha256": "4797aff71538034c"
     }
   },
   "outputs": {}

@@ -178,6 +178,13 @@
             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
           </g>
         </symbol>
+        <symbol id="i-link" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 17H7A5 5 0 0 1 7 7h2" />
+            <path d="M15 7h2a5 5 0 1 1 0 10h-2" />
+            <line x1="8" x2="16" y1="12" y2="12" />
+          </g>
+        </symbol>
         <symbol id="i-info" viewBox="0 0 24 24">
           <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10" />
@@ -14599,7 +14606,7 @@ means obvious.
                     <div class="c-prose">
                       <h2 id="docs-install">
                         Install
-                        <a class="c-anchor" href="#docs-install" aria-label="Link to Install">#</a>
+                        <a class="c-anchor" href="#docs-install" aria-label="Link to Install"><svg aria-hidden="true"><use href="#i-link" /></svg></a>
                       </h2>
                       <p>
                         The package ships ESM and type definitions. No peer dependencies beyond
@@ -14631,7 +14638,7 @@ means obvious.
 
                       <h2 id="docs-first-route">
                         Your first route
-                        <a class="c-anchor" href="#docs-first-route" aria-label="Link to Your first route">#</a>
+                        <a class="c-anchor" href="#docs-first-route" aria-label="Link to Your first route"><svg aria-hidden="true"><use href="#i-link" /></svg></a>
                       </h2>
                       <p>
                         Call <code>route()</code> with a source, a destination and a tile URL. It
@@ -14669,7 +14676,7 @@ means obvious.
 
                       <h2 id="docs-options">
                         Options
-                        <a class="c-anchor" href="#docs-options" aria-label="Link to Options">#</a>
+                        <a class="c-anchor" href="#docs-options" aria-label="Link to Options"><svg aria-hidden="true"><use href="#i-link" /></svg></a>
                       </h2>
 
                       <div class="c-table-wrap">
@@ -23004,6 +23011,20 @@ Node.js v24.18.0
               </div>
             </div>
             <div class="c-panel__body">
+              
+          <div class="c-panel">
+            <div class="c-panel__head">
+              <div>
+                <h3 class="c-panel__title">Attribute &amp; property reference</h3>
+                <p class="ds-panel__prose">
+                  Every attribute, boolean attribute, slot and part declared by each block,
+                  counted from <code class="c-kbd">dist/contour.components.json</code>.
+                  Boolean attributes are set by presence; all others take a string value.
+                  Blocks with no declared attributes are omitted.
+                </p>
+              </div>
+            </div>
+            <div class="c-panel__body">
               <div class="c-table-wrap">
                 <table class="c-table">
                   <caption>Component attribute reference (226 blocks)</caption>
@@ -24636,7 +24657,7 @@ Node.js v24.18.0
 
     <tr>
       <td><code>c-table</code></td>
-      <td><code>columns</code>, <code>rows</code>, <code>page</code>, <code>page-size</code>, <code>sort</code>, <code>sort-dir</code>, <code>virtual</code>, <code>title</code>, <code>selected</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>skeleton</code>, <code>persist</code>, <code>density</code>, <code>cache-key</code>, <code>lazy</code>, <code>no-cache</code>, <code>refresh</code>, <code>src</code>, <code>timeout</code></td>
+      <td><code>columns</code>, <code>rows</code>, <code>page</code>, <code>page-size</code>, <code>sort</code>, <code>sort-dir</code>, <code>virtual</code>, <code>title</code>, <code>selected</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>skeleton</code>, <code>persist</code>, <code>density</code>, <code>visible-columns</code>, <code>cache-key</code>, <code>lazy</code>, <code>no-cache</code>, <code>refresh</code>, <code>src</code>, <code>timeout</code></td>
       <td>—</td>
       <td>—</td>
       <td>—</td>
@@ -24829,6 +24850,8 @@ Node.js v24.18.0
                   </tbody>
                 </table>
               </div>
+            </div>
+          </div>
             </div>
           </div>
             </div>
@@ -25673,6 +25696,15 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
     Use tokens only — no raw hex, no hard-coded durations. The census gate fails on an unread token; the family gate fails on a raw literal.
   &lt;/li&gt;
   &lt;li&gt;
+    Use the Lucide sprite for every icon (
+    &lt;code&gt;&lt;use href="#i-…"&gt;&lt;/code&gt;
+    ). Lucide is the system's one icon set; add a Lucide name to
+    &lt;code&gt;tools/icons/manifest.json&lt;/code&gt;
+    and run
+    &lt;code&gt;node tools/gen-icons.mjs&lt;/code&gt;
+    rather than inlining a one-off SVG or a second set.
+  &lt;/li&gt;
+  &lt;li&gt;
     Add a specimen in the guide section it belongs to, marked
     &lt;code&gt;data-snippet&lt;/code&gt;
     if it is not a
@@ -25739,7 +25771,7 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
                 <dt>Events</dt><dd><code>contour:activity-select</code></dd>
-                <dt>Elements</dt><dd>10</dd>
+                <dt>Elements</dt><dd>11</dd>
                 <dt>Tokens</dt><dd>11</dd>
               </dl>
             </div>
@@ -25965,6 +25997,19 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
               </dl>
             </div>
           </details>
+          <details class="c-disclosure" id="api-c-c-basemap-switcher" data-api-card="c-basemap-switcher">
+            <summary class="c-disclosure__summary"><code>contour-basemap-switcher</code></summary>
+            <div class="c-disclosure__body">
+              <dl class="c-stack">
+                <dt>Inputs</dt><dd>—</dd>
+                <dt>Vars</dt><dd>—</dd>
+                <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:map-style</code></dd>
+                <dt>Elements</dt><dd>1</dd>
+                <dt>Tokens</dt><dd>8</dd>
+              </dl>
+            </div>
+          </details>
           <details class="c-disclosure" id="api-c-c-bivariate" data-api-card="c-bivariate">
             <summary class="c-disclosure__summary"><code>contour-bivariate</code></summary>
             <div class="c-disclosure__body">
@@ -26129,7 +26174,7 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
                 <dt>Events</dt><dd><code>contour:change</code></dd>
-                <dt>Elements</dt><dd>7</dd>
+                <dt>Elements</dt><dd>8</dd>
                 <dt>Tokens</dt><dd>8</dd>
               </dl>
             </div>
@@ -26180,9 +26225,9 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                 <dt>Inputs</dt><dd><code>--c</code>, <code>--h</code>, <code>--w</code>, <code>--x</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-chart--donut</code>, <code>c-chart--histogram</code>, <code>c-chart--value-axis</code></dd>
-                <dt>Events</dt><dd><code>contour:filter-change</code>, <code>contour:select</code></dd>
+                <dt>Events</dt><dd><code>contour:cap</code>, <code>contour:filter-change</code>, <code>contour:select</code></dd>
                 <dt>Elements</dt><dd>32</dd>
-                <dt>Tokens</dt><dd>45</dd>
+                <dt>Tokens</dt><dd>49</dd>
               </dl>
             </div>
           </details>
@@ -26303,6 +26348,19 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
               </dl>
             </div>
           </details>
+          <details class="c-disclosure" id="api-c-c-column-picker" data-api-card="c-column-picker">
+            <summary class="c-disclosure__summary"><code>contour-column-picker</code></summary>
+            <div class="c-disclosure__body">
+              <dl class="c-stack">
+                <dt>Inputs</dt><dd>—</dd>
+                <dt>Vars</dt><dd>—</dd>
+                <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:column-toggle</code></dd>
+                <dt>Elements</dt><dd>2</dd>
+                <dt>Tokens</dt><dd>7</dd>
+              </dl>
+            </div>
+          </details>
           <details class="c-disclosure" id="api-c-c-combobox" data-api-card="c-combobox">
             <summary class="c-disclosure__summary"><code>contour-combobox</code></summary>
             <div class="c-disclosure__body">
@@ -26351,7 +26409,7 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                 <dt>Variants</dt><dd>—</dd>
                 <dt>Events</dt><dd><code>contour:select</code></dd>
                 <dt>Elements</dt><dd>16</dd>
-                <dt>Tokens</dt><dd>33</dd>
+                <dt>Tokens</dt><dd>34</dd>
               </dl>
             </div>
           </details>
@@ -27391,7 +27449,7 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                 <dt>Variants</dt><dd><code>c-legend--graduated</code>, <code>c-legend--inline</code>, <code>c-legend--interactive</code></dd>
                 <dt>Events</dt><dd><code>contour:break-change</code>, <code>contour:clear</code>, <code>contour:filter-change</code>, <code>contour:legend-toggle</code>, <code>contour:select</code>, <code>contour:style-resolved</code></dd>
                 <dt>Elements</dt><dd>28</dd>
-                <dt>Tokens</dt><dd>42</dd>
+                <dt>Tokens</dt><dd>46</dd>
               </dl>
             </div>
           </details>
@@ -27467,7 +27525,7 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
-                <dt>Events</dt><dd><code>contour:layer-reorder</code>, <code>contour:map-attach</code>, <code>contour:map-control</code>, <code>contour:map-detach</code>, <code>contour:map-ready</code>, <code>contour:map-viewport</code></dd>
+                <dt>Events</dt><dd><code>contour:error</code>, <code>contour:layer-reorder</code>, <code>contour:map-attach</code>, <code>contour:map-control</code>, <code>contour:map-detach</code>, <code>contour:map-ready</code>, <code>contour:map-style</code>, <code>contour:map-viewport</code></dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>1</dd>
               </dl>
@@ -27483,6 +27541,19 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                 <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>1</dd>
                 <dt>Tokens</dt><dd>6</dd>
+              </dl>
+            </div>
+          </details>
+          <details class="c-disclosure" id="api-c-c-map-legend" data-api-card="c-map-legend">
+            <summary class="c-disclosure__summary"><code>contour-map-legend</code></summary>
+            <div class="c-disclosure__body">
+              <dl class="c-stack">
+                <dt>Inputs</dt><dd><code>--c</code></dd>
+                <dt>Vars</dt><dd>—</dd>
+                <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
+                <dt>Elements</dt><dd>3</dd>
+                <dt>Tokens</dt><dd>7</dd>
               </dl>
             </div>
           </details>
@@ -27951,6 +28022,19 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                 <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>10</dd>
                 <dt>Tokens</dt><dd>27</dd>
+              </dl>
+            </div>
+          </details>
+          <details class="c-disclosure" id="api-c-c-reference-rule" data-api-card="c-reference-rule">
+            <summary class="c-disclosure__summary"><code>contour-reference-rule</code></summary>
+            <div class="c-disclosure__body">
+              <dl class="c-stack">
+                <dt>Inputs</dt><dd>—</dd>
+                <dt>Vars</dt><dd>—</dd>
+                <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
+                <dt>Elements</dt><dd>2</dd>
+                <dt>Tokens</dt><dd>4</dd>
               </dl>
             </div>
           </details>
@@ -28508,8 +28592,8 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
                 <dt>Events</dt><dd><code>contour:step-change</code></dd>
-                <dt>Elements</dt><dd>3</dd>
-                <dt>Tokens</dt><dd>7</dd>
+                <dt>Elements</dt><dd>5</dd>
+                <dt>Tokens</dt><dd>11</dd>
               </dl>
             </div>
           </details>
@@ -28768,8 +28852,8 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
                 <dt>Events</dt><dd><code>contour:select</code></dd>
-                <dt>Elements</dt><dd>6</dd>
-                <dt>Tokens</dt><dd>23</dd>
+                <dt>Elements</dt><dd>7</dd>
+                <dt>Tokens</dt><dd>28</dd>
               </dl>
             </div>
           </details>

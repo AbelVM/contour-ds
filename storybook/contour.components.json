@@ -7,7 +7,7 @@
     "blocks": 254,
     "elements": 955,
     "variants": 141,
-    "states": 425,
+    "states": 424,
     "tokens": 2828,
     "vars": 16,
     "inputs": 28,
@@ -477,7 +477,7 @@
       "sheets": [
         "components-docs.css"
       ],
-      "rules": 4,
+      "rules": 5,
       "elements": [],
       "variants": [],
       "states": [
@@ -1401,7 +1401,7 @@
         "components-shell.css",
         "utilities.css"
       ],
-      "rules": 43,
+      "rules": 42,
       "elements": [],
       "variants": [
         "c-btn--accent",
@@ -1419,7 +1419,6 @@
       "states": [
         "::after",
         ":active",
-        ":disabled",
         ":first-child",
         ":hover",
         ":last-child",
@@ -12105,7 +12104,7 @@
         "components-misc-overlays.css",
         "utilities.css"
       ],
-      "rules": 19,
+      "rules": 18,
       "elements": [
         "c-switch__input",
         "c-switch__message",
