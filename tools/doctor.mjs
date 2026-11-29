@@ -63,6 +63,7 @@ const gates = [
   ["check-cookbook", "node", ["tools/check-cookbook.mjs"]],
   ["check-a11y", "node", ["tools/check-a11y.mjs"]],
   ["check-map-wiring", "node", ["tools/check-map-wiring.mjs"]],
+  ["map-contract", "node", ["tools/audit/map-contract.mjs"]],
   ["check-examples", "node", ["tools/check-examples.mjs"]],
   ["check-wc", "node", ["tools/check-wc.mjs"]],
   ["family-gate", "node", ["tools/audit/family-gate.mjs"]],
