@@ -3302,7 +3302,6 @@
 
 
   .c-data-table {
-    container-type: inline-size;
     display: block;
     contain: layout;
   }

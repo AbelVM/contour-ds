@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-11-29T11:55:04.800Z",
-  "sourceRevision": "eae6f647e531155dae22ec671044a4efb81cb203",
+  "builtAt": "2026-11-29T12:33:04.205Z",
+  "sourceRevision": "7af1bc8da73d5c0f5566385c2f6ea4fa24919124",
   "sources": {
     "src/css/base.css": {
       "bytes": 12668,
@@ -53,9 +53,9 @@
       "sha256": "98121087e73e2c9e"
     },
     "src/css/components-display.css": {
-      "bytes": 23945,
-      "mtimeMs": 1795951563697.8262,
-      "sha256": "4c0a4d225f107617"
+      "bytes": 23912,
+      "mtimeMs": 1795955000255.4194,
+      "sha256": "39c39a29c3bacf28"
     },
     "src/css/components-docs.css": {
       "bytes": 24199,
@@ -423,38 +423,10 @@
       "sha256": "e3c004dac0dd251e"
     },
     "index.html": {
-      "bytes": 1836434,
-      "mtimeMs": 1795953214089.533,
-      "sha256": "511bb42d73f0a604"
+      "bytes": 1780660,
+      "mtimeMs": 1795955579574.96,
+      "sha256": "4a0a77695e8d99df"
     }
   },
-  "outputs": {
-    "contour.css": 428234,
-    "contour.min.css": 297506,
-    "contour.js": 80307,
-    "contour.min.js": 35451,
-    "contour.tokens.json": 62522,
-    "contour.themes.json": 24190,
-    "contour.components.json": 364018,
-    "docs/index.json": 7090,
-    "registry/registry.json": 8952,
-    "svg/contour-mark.svg": 1727,
-    "surfaces/contour-core.min.css": 197980,
-    "surfaces/contour-data.min.css": 271309,
-    "surfaces/contour-docs.min.css": 215594,
-    "surfaces/contour-landing.min.css": 206523,
-    "contour-wc-content.esm.min.js": 64971,
-    "contour-wc-core.esm.min.js": 78335,
-    "contour-wc-dashboard.esm.min.js": 218494,
-    "contour-wc-data.esm.min.js": 204871,
-    "contour-wc-docs.esm.min.js": 35200,
-    "contour-wc-feedback.esm.min.js": 60768,
-    "contour-wc-forms.esm.min.js": 84585,
-    "contour-wc-interaction.esm.min.js": 51763,
-    "contour-wc-layout.esm.min.js": 32650,
-    "contour-wc-map.esm.min.js": 87091,
-    "contour-wc-misc.esm.min.js": 37335,
-    "contour-wc-navigation.esm.min.js": 92239,
-    "contour-wc-ui.esm.min.js": 217954
-  }
+  "outputs": {}
 }
