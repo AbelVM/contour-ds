@@ -1,4 +1,4 @@
-import { ContourBase, define, contourId, onDispose, navKey, safeColor, safeHref, cssLength , warnBadJson, labelText, flagOn, formatValue, wcEmitOverlay } from './core.mjs';
+import { setHTML, ContourBase, define, contourId, onDispose, navKey, safeColor, safeHref, cssLength , warnBadJson, labelText, flagOn, formatValue, wcEmitOverlay } from './core.mjs';
 import { wireRemovable, modalContain } from './behaviours.mjs';
 import { parseArrayAttr, renderEmpty } from './states.mjs';
 
@@ -60,7 +60,7 @@ class ContourMapPopup extends ContourBase {
       if (expanded && Array.isArray(items) && items.length) {
         const ul = list || document.createElement("ul");
         ul.className = "c-map-popup__cluster-list";
-        ul.innerHTML = "";
+        setHTML(ul, "");
         items.forEach((it) => {
           const li = document.createElement("li");
           li.className = "c-map-popup__cluster-item";
@@ -156,14 +156,14 @@ class ContourAnimationControls extends ContourBase {
       const playBtn = this.ensure(".c-animation-controls__play", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-btn--icon c-animation-controls__play"; el.type = "button"; return el; });
       // R31-137: transport CTAs are icon-only; the accessible name carries the
       // action, so the glyph can change without the label drifting.
-      playBtn.innerHTML = this.hasAttribute("playing") ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause" /></svg>' : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play" /></svg>';
+      setHTML(playBtn, this.hasAttribute("playing") ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause" /></svg>' : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play" /></svg>');
       playBtn.setAttribute("aria-label", this.hasAttribute("playing") ? labelText(this, "pause", "Pause") : labelText(this, "play", "Play"));
       const speed = this.getAttribute("speed") || "1x";
       const speedBtn = this.ensure(".c-animation-controls__speed", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-animation-controls__speed"; el.type = "button"; return el; });
       speedBtn.textContent = speed;
       speedBtn.setAttribute("aria-label", labelText(this, "playback-speed", "Playback speed") + " " + speed);
       // Loop is a control, not just an aria-label suffix. R31-137: icon-only.
-      const loopBtn = this.ensure(".c-animation-controls__loop", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-btn--icon c-animation-controls__loop"; el.type = "button"; el.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-refresh" /></svg>'; return el; });
+      const loopBtn = this.ensure(".c-animation-controls__loop", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-btn--icon c-animation-controls__loop"; el.type = "button"; setHTML(el, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-refresh" /></svg>'); return el; });
       loopBtn.setAttribute("aria-label", labelText(this, "loop", "Loop"));
       loopBtn.setAttribute("aria-pressed", String(this.hasAttribute("loop")));
       // Toolbar: one tab stop, arrows rove (scrubber keeps native keys).
@@ -207,7 +207,7 @@ class ContourAnimationControls extends ContourBase {
       if (markers.length) {
         const dl = this.ensure("datalist.c-animation-controls__markers", () => { const el = document.createElement("datalist"); el.className = "c-animation-controls__markers"; return el; });
         if (!dl.id) dl.id = this._animMarkersId || (this._animMarkersId = contourId("anim-markers"));
-        dl.innerHTML = "";
+        setHTML(dl, "");
         markers.forEach((m) => {
           const opt = document.createElement("option");
           const val = typeof m === "object" && m !== null ? m.value : m;
@@ -507,7 +507,7 @@ class ContourStylePanel extends ContourBase {
        const singleMode = this.hasAttribute("single") || !!this.getAttribute("layer");
        if (singleMode) {
          const body = this.ensure(".c-style-panel__body", () => { const el = document.createElement("div"); el.className = "c-style-panel__body"; return el; });
-         body.innerHTML = "";
+         setHTML(body, "");
          // Unique ids: old code used global "property"/"policy"/"palette"/"n" — duplicate ids broke label[for].
          const uid = contourId("style-panel");
          const propId = uid + "-property";
@@ -597,7 +597,7 @@ class ContourStylePanel extends ContourBase {
         } catch (e) { warnBadJson(this, "layers", e); parsed = null; }
       }
       if (parsed) {
-        body.innerHTML = "";
+        setHTML(body, "");
         parsed.forEach((l) => {
             const row = document.createElement("div");
             row.className = "c-style-panel__row";
@@ -1162,7 +1162,7 @@ class ContourCommandPalette extends ContourBase {
       if (items) { try { parsed = JSON.parse(items); } catch (e) { warnBadJson(this, "items", e); } }
       if (!Array.isArray(parsed)) parsed = [];
       const labelOf = (it) => typeof it === "string" ? it : (it.label || it.title || "");
-      list.innerHTML = "";
+      setHTML(list, "");
       // Recents: the last committed labels, shown while the query is empty.
       const q = (this._cmdQuery || "").toLowerCase().trim();
       const recents = q ? [] : this._recents().filter((l) => parsed.some((it) => labelOf(it) === l));

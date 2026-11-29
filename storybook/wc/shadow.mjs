@@ -1,5 +1,13 @@
-import { define, MODS, contourId, labelText } from './core.mjs';
+import { setHTML, define, MODS, contourId, labelText } from './core.mjs';
   import { wireTabs, wireSegmented, wireCombobox, wireTree, wireMenu, wirePagination, wireCopy, wireRemovable, wcReset } from './behaviours.mjs';
+  // R31-19: the text a shadow <label> shows through its <slot>, read from the
+  // light-tree assigned nodes (the shadow label's own textContent is empty).
+  const assignedText = (label) => {
+    const slot = label.querySelector("slot");
+    const nodes = slot ? slot.assignedElements({ flatten: true }) : [];
+    const text = nodes.map((n) => (n.textContent || "").trim()).join(" ").trim();
+    return text || (label.textContent || "").trim();
+  };
   // ---- Shadow DOM wrappers (opt-in) ------------------------------------
   let ADOPTED = null;
   let ADOPTED_KEY = "";
@@ -203,6 +211,22 @@ import { define, MODS, contourId, labelText } from './core.mjs';
         for (const input of controls) {
           if (!input.id) input.id = contourId("shadow-input");
           if (!label.hasAttribute("for")) label.setAttribute("for", input.id);
+          // R31-19: `for` does not cross the shadow boundary — the label is in
+          // the shadow tree, the input in the light tree, so `label.control`
+          // is null and `input.labels` is empty. Give the input an explicit
+          // accessible name from the label's slotted text, and forward a label
+          // click to the control, so the visible label actually toggles it.
+          if (!input.hasAttribute("aria-label") && !input.hasAttribute("aria-labelledby")) {
+            const text = assignedText(label);
+            if (text) input.setAttribute("aria-label", text);
+          }
+          if (!input._contourLabelWired) {
+            input._contourLabelWired = true;
+            label.addEventListener("click", (e) => {
+              if (e.target.closest("a, button, input, textarea, select")) return;
+              try { input.click(); } catch (err) { /* control without click */ }
+            });
+          }
           // Mirror the field hint/error into aria-describedby (once).
           if (field && !input.hasAttribute("aria-describedby")) {
             const hint = field.querySelector(".c-field__hint");
@@ -309,7 +333,7 @@ import { define, MODS, contourId, labelText } from './core.mjs';
     recordParts(name, markup);
     if (typeof document === "undefined") return;
     const tpl = document.createElement("template");
-    tpl.innerHTML = markup;
+    setHTML(tpl, markup);
     const cls = class extends ContourShadow {};
     cls.contourTemplate = tpl;
     define(name, cls);
@@ -436,7 +460,7 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
   class ContourShadowDialog extends ContourShadow {
     static contourTemplate = (typeof document !== "undefined") ? (() => {
       const tpl = document.createElement("template");
-      tpl.innerHTML = DIALOG_MARKUP;
+      setHTML(tpl, DIALOG_MARKUP);
       return tpl;
     })() : null;
     enhance(root) {

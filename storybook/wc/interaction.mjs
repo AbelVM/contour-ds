@@ -1,4 +1,4 @@
-import { ContourBase, define, onDispose , flagOn, warnBadJson, safeHref, labelText } from './core.mjs';
+import { setHTML, ContourBase, define, onDispose , flagOn, warnBadJson, safeHref, labelText } from './core.mjs';
 import { wireSegmented, modalContain } from './behaviours.mjs';
 class ContourPressableFull extends ContourBase {
     static get observed() { return ["disabled", "label"]; }
@@ -320,7 +320,7 @@ class ContourDragHandle extends ContourBase {
         const s = document.createElement("span");
         s.className = "c-drag-handle__grip";
         s.setAttribute("aria-hidden", "true");
-        s.innerHTML = '<svg viewBox="0 0 24 24"><use href="#i-drag" /></svg>';
+        setHTML(s, '<svg viewBox="0 0 24 24"><use href="#i-drag" /></svg>');
         return s;
       });
       if (grip.parentNode !== this) this.appendChild(grip);
@@ -379,7 +379,7 @@ class ContourDropZone extends ContourBase {
       if (label) {
         const t = this.ensure(".c-drop-zone__label", () => { const el = document.createElement("p"); el.className = "c-drop-zone__label"; return el; });
         // R31-150: an upload glyph makes the drop zone scannable.
-        t.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-upload" /></svg>';
+        setHTML(t, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-upload" /></svg>');
         t.appendChild(document.createTextNode(" " + label));
       }
     }

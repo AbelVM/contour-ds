@@ -2446,7 +2446,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourBivariateLegendElement",
           "tagName": "contour-bivariate-legend",
           "customElement": true,
           "description": "Contour component c-bivariate-legend (complete-widget).",
@@ -8271,7 +8271,7 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourDataTableElement",
           "tagName": "contour-data-table",
           "customElement": true,
           "description": "Contour component c-data-table (complete-widget)."
@@ -32225,7 +32225,7 @@
           "kind": "custom-element-definition",
           "name": "contour-bivariate-legend",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourBivariateLegendElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -32569,7 +32569,7 @@
           "kind": "custom-element-definition",
           "name": "contour-data-table",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourDataTableElement",
             "module": "dist/contour-wc.esm.js"
           }
         },

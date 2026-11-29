@@ -1,4 +1,4 @@
-import { ContourBase, define, onDispose, supportsUntilFound, contourId, headingTag, navKey, safeHref, cssLength , warnBadJson, labelText, applyLabel, wcEmitOverlay } from './core.mjs';
+import { setHTML, ContourBase, define, onDispose, supportsUntilFound, contourId, headingTag, navKey, safeHref, cssLength , warnBadJson, labelText, applyLabel, wcEmitOverlay } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 import { wireMenu, wirePagination, wireTabs, wireTree, wireRemovable } from './behaviours.mjs';
 
@@ -103,7 +103,7 @@ class ContourTree extends ContourBase {
         toggle.setAttribute("type", "button");
         toggle.setAttribute("aria-expanded", String(f.expanded));
         toggle.setAttribute("aria-label", labelText(this, "toggle", "Toggle"));
-        toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>';
+        setHTML(toggle, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>');
         row.appendChild(toggle);
         const span = document.createElement("span");
         span.textContent = node.label;
@@ -142,7 +142,7 @@ class ContourTree extends ContourBase {
       const end = Math.min(total, start + visibleCount);
       const topSize = start * ih;
       const bottomSize = Math.max(0, (total - end) * ih);
-      rootUl.innerHTML = "";
+      setHTML(rootUl, "");
       const top = document.createElement("div");
       top.className = "c-tree__spacer c-tree__spacer--top";
       top.style.height = topSize + "px";
@@ -178,7 +178,7 @@ render() {
          try {
            const parsed = JSON.parse(items);
            const rootUl = this.ensure("div.c-tree", () => { const el = document.createElement("div"); el.className = "c-tree"; el.setAttribute("role", "tree"); return el; });
-           rootUl.innerHTML = "";
+           setHTML(rootUl, "");
            rootUl.className = "c-tree";
            rootUl.setAttribute("role", "tree");
            const virtual = this.hasAttribute("virtual");
@@ -225,7 +225,7 @@ render() {
                    toggle.setAttribute("type", "button");
                    toggle.setAttribute("aria-expanded", "false");
                   toggle.setAttribute("aria-label", labelText(this, "toggle", "Toggle"));
-toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>';
+setHTML(toggle, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>');
                   row.appendChild(toggle);
                   const span = document.createElement("span");
                   span.textContent = node.label;
@@ -403,7 +403,7 @@ class ContourFilterBar extends ContourBase {
        if (modes || this.hasAttribute("mode")) {
          let bar = this.querySelector(".c-filter-bar__modes");
          if (!bar) { bar = document.createElement("div"); bar.className = "c-filter-bar__modes"; bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", label || "Filter modes"); this.appendChild(bar); }
-         bar.innerHTML = "";
+         setHTML(bar, "");
          const current = this.getAttribute("mode");
          const list = Array.isArray(modes) ? modes : ["draw", "erase", "select"];
          list.forEach((m) => {
@@ -486,7 +486,7 @@ class ContourFilterBar extends ContourBase {
         btn.className = "c-btn c-btn--ghost c-btn--sm c-filter-bar__clear-all";
         const count = this.getAttribute("count");
         // R31-145: clear-all is icon+text (never icon-only destructive).
-        btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x" /></svg>';
+        setHTML(btn, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x" /></svg>');
         btn.appendChild(document.createTextNode(" " + (count ? (labelText(this, "clear-all", "Clear all") + " (" + count + ")") : labelText(this, "clear-all", "Clear all"))));
         this.appendChild(btn);
       }
@@ -575,7 +575,7 @@ class ContourFilterBar extends ContourBase {
           const parsed = JSON.parse(items);
            const l = this.ensure(".c-command__list", () => { const el = document.createElement("div"); el.className = "c-command__list"; el.setAttribute("role", "listbox"); el.id = contourId("c-command-list"); return el; });
           l.setAttribute("role", "listbox");
-          l.innerHTML = "";
+          setHTML(l, "");
           const recentRaw = this.getAttribute("recent");
           if (recentRaw) {
             try {
@@ -884,7 +884,7 @@ class ContourSpatialFilter extends ContourBase {
       const list = Array.isArray(modes) ? modes : ["rect", "circle", "polygon", "clear"];
       let bar = this.querySelector(".c-spatial-filter__modes");
       if (!bar) { bar = document.createElement("div"); bar.className = "c-spatial-filter__modes"; bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", labelText(this, "spatial-filter-modes", "Spatial filter modes")); this.appendChild(bar); }
-      bar.innerHTML = "";
+      setHTML(bar, "");
       // Clicked mode persists across re-renders via private field.
       const attrMode = this.getAttribute("mode");
       if (attrMode !== this._spatialSeenMode) { this._spatialMode = null; this._spatialSeenMode = attrMode; }
@@ -898,7 +898,7 @@ class ContourSpatialFilter extends ContourBase {
         // R31-155: each mode carries a shape glyph (icon+text); the name stays.
         const MODE_GLYPH = { rect: "i-square", circle: "i-circle", polygon: "i-triangle", lasso: "i-lasso", clear: "i-x" };
         const glyph = MODE_GLYPH[val];
-        if (glyph) btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + glyph + '" /></svg>';
+        if (glyph) setHTML(btn, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + glyph + '" /></svg>');
         btn.appendChild(document.createTextNode((glyph ? " " : "") + name));
         btn.dataset.mode = val;
         if (current && current === val) btn.setAttribute("aria-pressed", "true");
@@ -909,7 +909,7 @@ class ContourSpatialFilter extends ContourBase {
       if (!operator) { operator = document.createElement("div"); operator.className = "c-spatial-filter__operator"; this.appendChild(operator); }
       const ops = ["intersects", "contains", "within", "disjoint"];
       const currentOp = this.getAttribute("operator") || "intersects";
-      operator.innerHTML = "";
+      setHTML(operator, "");
       const opLabel = document.createElement("span");
       opLabel.textContent = labelText(this, "operator", "Operator") + ":";
       operator.appendChild(opLabel);

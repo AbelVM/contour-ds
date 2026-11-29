@@ -1,4 +1,4 @@
-import { ContourBase, define, onDispose, sanitizeHtml, headingTag, navKey, safeHref , warnBadJson, labelText } from './core.mjs';
+import { setHTML, ContourBase, define, onDispose, sanitizeHtml, headingTag, navKey, safeHref , warnBadJson, labelText } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 
 /* Route matching (CDS-075). The URL is the state for a documentation surface, so
@@ -88,7 +88,7 @@ class ContourDocsNav extends ContourBase {
                 const ch = document.createElement("span");
                 ch.className = "c-docs-nav__chevron";
                 // R31-152: the submenu caret is the sprite chevron, not a text glyph.
-                ch.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>';
+                setHTML(ch, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>');
                 a.appendChild(ch);
               }
               if (typeof l === "object" && l !== null && Array.isArray(l.items)) {
@@ -194,7 +194,7 @@ class ContourDocsShell extends ContourBase {
       const article = this.getAttribute("article");
       if (article) {
         const a = this.ensure(".c-docs-shell__article", () => { const el = document.createElement("article"); el.className = "c-docs-shell__article"; return el; });
-        a.innerHTML = sanitizeHtml(article);
+        setHTML(a, sanitizeHtml(article));
       } else {
         const a = this.querySelector(".c-docs-shell__article");
         if (a) a.remove();
@@ -220,7 +220,7 @@ class ContourFileTree extends ContourBase {
             row.style.setProperty("--depth", String(depth));
             const label = document.createElement("span");
             // R31-156: a folder/file glyph makes the tree scannable.
-            label.innerHTML = node.dir ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-folder" /></svg>' : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-file" /></svg>';
+            setHTML(label, node.dir ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-folder" /></svg>' : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-file" /></svg>');
             label.appendChild(document.createTextNode(" " + (node.label || node.name || "")));
             row.appendChild(label);
             this.appendChild(row);
@@ -291,7 +291,7 @@ class ContourChangelog extends ContourBase {
             det.appendChild(sum);
             const body = document.createElement("div");
             body.className = "c-changelog__body";
-            body.innerHTML = renderChangelogBody(e.body);
+            setHTML(body, renderChangelogBody(e.body));
             det.appendChild(body);
             this.appendChild(det);
           });

@@ -1,4 +1,4 @@
-import { ContourBase, define, contourId, onDispose, navKey, safeColor, safeHref, cssLength , warnBadJson, labelText, flagOn, formatValue, wcEmitOverlay, statusIcon } from './core.mjs';
+import { setHTML, ContourBase, define, contourId, onDispose, navKey, safeColor, safeHref, cssLength , warnBadJson, labelText, flagOn, formatValue, wcEmitOverlay, statusIcon } from './core.mjs';
 import { wireRemovable, modalContain } from './behaviours.mjs';
 import { parseArrayAttr, renderEmpty } from './states.mjs';
 
@@ -251,7 +251,7 @@ class ContourVersionBannerFull extends ContourBase {
         // createElement("svg") makes HTMLUnknownElement; SVG namespace needed for <use> to render.
         const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
         icon.setAttribute("aria-hidden", "true");
-        icon.innerHTML = '<use href="#i-info" />';
+        setHTML(icon, '<use href="#i-info" />');
         this.appendChild(icon);
         const span = document.createElement("span");
         span.textContent = message;
@@ -307,7 +307,7 @@ class ContourBanner extends ContourBase {
       let ic = this.querySelector(".c-banner__icon");
       if (icon) {
         if (!ic) { ic = document.createElement("span"); ic.className = "c-banner__icon"; }
-        ic.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + String(icon).replace(/[^a-zA-Z0-9_-]/g, "") + '" /></svg>';
+        setHTML(ic, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + String(icon).replace(/[^a-zA-Z0-9_-]/g, "") + '" /></svg>');
         if (this.firstChild !== ic) this.prepend(ic);
       } else if (ic) {
         ic.remove();

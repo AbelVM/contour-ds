@@ -1,4 +1,4 @@
-import { ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText, flagOn } from './core.mjs';
+import { setHTML, ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText, flagOn } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, parseArrayAttr, stateLabel } from './states.mjs';
 import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths } from './svg.mjs';
 import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.mjs';
@@ -278,7 +278,7 @@ if (isFilter) {
                     wrapEl.textContent = colLabel;
                     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
                     svg.setAttribute("aria-hidden", "true");
-                    svg.innerHTML = '<use href="#i-chevron-down" />';
+                    setHTML(svg, '<use href="#i-chevron-down" />');
                     wrapEl.appendChild(svg);
                     th.appendChild(wrapEl);
                   } else if (typeof c === "object" && c !== null && c.pinned) {
@@ -718,7 +718,7 @@ class ContourColumnPicker extends ContourBase {
     render() {
       this.classList.add("c-column-picker");
       const btn = this.ensure(".c-column-picker__trigger", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--sm c-column-picker__trigger"; return b; });
-      btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-sliders" /></svg>';
+      setHTML(btn, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-sliders" /></svg>');
       btn.appendChild(document.createTextNode(" " + (this.getAttribute("label") || labelText(this, "columns", "Columns"))));
       const panel = this.ensure(".c-column-picker__panel", () => { const p = document.createElement("div"); p.className = "c-column-picker__panel"; return p; });
       let cols = [];

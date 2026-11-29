@@ -1,4 +1,4 @@
-import { ContourBase, define, onDispose, sanitizeHtml, headingTag , warnBadJson, contourId, flagOn, labelText, statusIcon } from './core.mjs';
+import { setHTML, ContourBase, define, onDispose, sanitizeHtml, headingTag , warnBadJson, contourId, flagOn, labelText, statusIcon } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 import { wireRemovable, modalContain } from './behaviours.mjs';
 // R31-12: an authored `open` at load displays the modal (CSS [open]) but never
@@ -58,7 +58,7 @@ class ContourDialog extends ContourBase {
           closeBtn.className = "c-btn c-btn--icon c-btn--ghost c-dialog__close";
           closeBtn.setAttribute("type", "button");
           closeBtn.setAttribute("aria-label", labelText(this, "close", "Close"));
-          closeBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x" /></svg>';
+          setHTML(closeBtn, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x" /></svg>');
           head.appendChild(closeBtn);
         }
         const h = head.querySelector(".c-dialog__title");
@@ -163,7 +163,7 @@ class ContourAlert extends ContourBase {
       if (icon) {
         const ic = this.ensure(".c-alert__icon", () => { const el = document.createElement("span"); el.className = "c-alert__icon"; return el; });
         if (ic.parentNode === this && this.firstChild !== ic) this.prepend(ic);
-        ic.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + String(icon).replace(/[^a-zA-Z0-9_-]/g, "") + '" /></svg>';
+        setHTML(ic, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + String(icon).replace(/[^a-zA-Z0-9_-]/g, "") + '" /></svg>');
       } else {
         const ic = this.querySelector(".c-alert__icon");
         if (ic) ic.remove();
@@ -284,14 +284,14 @@ class ContourDisclosure extends ContourBase {
            if (icon) {
             const ic = document.createElement("span");
             ic.className = "c-disclosure__icon";
-            ic.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + String(icon).replace(/[^a-zA-Z0-9_-]/g, "") + '" /></svg>';
+            setHTML(ic, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + String(icon).replace(/[^a-zA-Z0-9_-]/g, "") + '" /></svg>');
             summ.appendChild(ic);
           }
           summ.appendChild(document.createTextNode(summary));
           d.appendChild(summ);
           const content = document.createElement("div");
           content.className = "c-disclosure__body";
-          content.innerHTML = captured;
+          setHTML(content, captured);
           d.appendChild(content);
           return d;
         });
@@ -301,7 +301,7 @@ class ContourDisclosure extends ContourBase {
           if (icon && !ic) {
             const newIc = document.createElement("span");
             newIc.className = "c-disclosure__icon";
-            newIc.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + String(icon).replace(/[^a-zA-Z0-9_-]/g, "") + '" /></svg>';
+            setHTML(newIc, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + String(icon).replace(/[^a-zA-Z0-9_-]/g, "") + '" /></svg>');
             summ.insertBefore(newIc, summ.firstChild);
           } else if (!icon && ic) {
             ic.remove();
@@ -311,8 +311,8 @@ class ContourDisclosure extends ContourBase {
           summ.appendChild(document.createTextNode(summary));
         }
         const body = details.querySelector(".c-disclosure__body");
-        if (body) body.innerHTML = captured;
-        if (details.parentNode !== this) { this.innerHTML = ""; this.appendChild(details); }
+        if (body) setHTML(body, captured);
+        if (details.parentNode !== this) { setHTML(this, ""); this.appendChild(details); }
       } else {
         const details = this.querySelector("details");
         if (details) details.remove();
@@ -345,7 +345,7 @@ class ContourCallout extends ContourBase {
       if (icon) {
         const ic = this.ensure(".c-callout__icon", () => { const el = document.createElement("span"); el.className = "c-callout__icon"; return el; });
         if (ic.parentNode === this && this.firstChild !== ic) this.prepend(ic);
-        ic.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + String(icon).replace(/[^a-zA-Z0-9_-]/g, "") + '" /></svg>';
+        setHTML(ic, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + String(icon).replace(/[^a-zA-Z0-9_-]/g, "") + '" /></svg>');
       } else {
         const ic = this.querySelector(".c-callout__icon");
         if (ic) ic.remove();
@@ -399,7 +399,7 @@ class ContourEmpty extends ContourBase {
       const icon = this.getAttribute("icon");
       if (icon) {
         const ic = this.ensure(".c-empty__icon", () => { const el = document.createElement("span"); el.className = "c-empty__icon"; return el; });
-        ic.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + String(icon).replace(/[^a-zA-Z0-9_-]/g, "") + '" /></svg>';
+        setHTML(ic, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + String(icon).replace(/[^a-zA-Z0-9_-]/g, "") + '" /></svg>');
       } else {
         const ic = this.querySelector(".c-empty__icon");
         if (ic) ic.remove();
@@ -407,7 +407,7 @@ class ContourEmpty extends ContourBase {
       const illustration = this.getAttribute("illustration");
       if (illustration) {
         const il = this.ensure(".c-empty__illustration", () => { const el = document.createElement("div"); el.className = "c-empty__illustration"; return el; });
-        il.innerHTML = sanitizeHtml(illustration);
+        setHTML(il, sanitizeHtml(illustration));
       } else {
         const il = this.querySelector(".c-empty__illustration");
         if (il) il.remove();
@@ -474,7 +474,7 @@ class ContourFaq extends ContourBase {
             const sign = document.createElement("span");
             sign.className = "c-faq__sign";
             sign.setAttribute("aria-hidden", "true");
-            sign.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus" /></svg>';
+            setHTML(sign, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus" /></svg>');
             q.appendChild(sign);
             item.appendChild(q);
             const a = document.createElement("div");
@@ -494,7 +494,7 @@ class ContourFaq extends ContourBase {
            q.textContent = question || "";
            const sign = this.ensure(".c-faq__sign", () => { const el = document.createElement("span"); el.className = "c-faq__sign"; return el; }, q);
            sign.setAttribute("aria-hidden", "true");
-           sign.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus" /></svg>';
+           setHTML(sign, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus" /></svg>');
            const a = this.ensure(".c-faq__answer", () => { const el = document.createElement("div"); el.className = "c-faq__answer"; return el; }, item);
            a.textContent = answer || "";
          }
@@ -619,7 +619,7 @@ class ContourDrawer extends ContourBase {
           closeBtn.className = "c-btn c-btn--icon c-btn--ghost c-drawer__close";
           closeBtn.setAttribute("type", "button");
           closeBtn.setAttribute("aria-label", labelText(this, "close", "Close"));
-          closeBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x" /></svg>';
+          setHTML(closeBtn, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x" /></svg>');
           head.appendChild(closeBtn);
         }
         const t = head.querySelector(".c-drawer__title");
@@ -646,7 +646,7 @@ class ContourDrawer extends ContourBase {
         for (const n of authored) el.appendChild(n);
       } else if (body) {
         const el = this.ensure(".c-drawer__body", () => { const e = document.createElement("div"); e.className = "c-drawer__body"; return e; });
-        el.innerHTML = sanitizeHtml(body);
+        setHTML(el, sanitizeHtml(body));
       } else {
         const b = this.querySelector(".c-drawer__body");
         if (b) b.remove();
@@ -736,7 +736,7 @@ class ContourSheet extends ContourBase {
           closeBtn.className = "c-btn c-btn--icon c-btn--ghost c-sheet__close";
           closeBtn.setAttribute("type", "button");
           closeBtn.setAttribute("aria-label", labelText(this, "close", "Close"));
-          closeBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x" /></svg>';
+          setHTML(closeBtn, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x" /></svg>');
           head.appendChild(closeBtn);
         }
         const t = head.querySelector(".c-sheet__title");
@@ -763,7 +763,7 @@ class ContourSheet extends ContourBase {
         for (const n of authored) el.appendChild(n);
       } else if (body) {
         const el = this.ensure(".c-sheet__body", () => { const e = document.createElement("div"); e.className = "c-sheet__body"; return e; });
-        el.innerHTML = sanitizeHtml(body);
+        setHTML(el, sanitizeHtml(body));
       } else {
         const b = this.querySelector(".c-sheet__body");
         if (b) b.remove();
@@ -843,7 +843,7 @@ class ContourToast extends ContourBase {
       let ic = this.querySelector(".c-toast__icon");
       if (icon) {
         if (!ic) { ic = document.createElement("span"); ic.className = "c-toast__icon"; }
-        ic.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + String(icon).replace(/[^a-zA-Z0-9_-]/g, "") + '" /></svg>';
+        setHTML(ic, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + String(icon).replace(/[^a-zA-Z0-9_-]/g, "") + '" /></svg>');
         if (this.firstChild !== ic) this.prepend(ic);
       } else if (ic) {
         ic.remove();
@@ -959,15 +959,15 @@ class ContourExpandable extends ContourBase {
           d.appendChild(summ);
           const content = document.createElement("div");
           content.className = "c-expandable__body";
-          content.innerHTML = captured;
+          setHTML(content, captured);
           d.appendChild(content);
           return d;
         });
         const summ = details.querySelector("summary");
         if (summ) summ.textContent = summary;
         const body = details.querySelector(".c-expandable__body");
-        if (body) body.innerHTML = captured;
-        if (details.parentNode !== this) { this.innerHTML = ""; this.appendChild(details); }
+        if (body) setHTML(body, captured);
+        if (details.parentNode !== this) { setHTML(this, ""); this.appendChild(details); }
       } else {
         const details = this.querySelector("details");
         if (details) details.remove();
@@ -1011,7 +1011,7 @@ class ContourToastHost extends ContourBase {
         if (icon) {
           const ic = document.createElement("span");
           ic.className = "c-toast__icon";
-          ic.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + icon + '" /></svg>';
+          setHTML(ic, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + icon + '" /></svg>');
           toast.appendChild(ic);
         }
         toast.dataset.message = message == null ? "" : String(message);

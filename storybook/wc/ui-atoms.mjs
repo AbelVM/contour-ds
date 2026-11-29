@@ -1,4 +1,4 @@
-import { ContourBase, define, contourId, onDispose, navKey, safeColor, safeHref, cssLength , warnBadJson, labelText, flagOn, formatValue, wcEmitOverlay } from './core.mjs';
+import { setHTML, ContourBase, define, contourId, onDispose, navKey, safeColor, safeHref, cssLength , warnBadJson, labelText, flagOn, formatValue, wcEmitOverlay } from './core.mjs';
 import { wireRemovable, modalContain } from './behaviours.mjs';
 import { parseArrayAttr, renderEmpty } from './states.mjs';
 
@@ -277,7 +277,7 @@ class ContourMark extends ContourBase {
         // SVG namespace required; createElement("svg") makes HTMLUnknownElement whose <use> never resolves.
         const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
         svg.setAttribute("aria-hidden", "true");
-        svg.innerHTML = '<use href="' + safeHref(src) + '" />';
+        setHTML(svg, '<use href="' + safeHref(src) + '" />');
         this.appendChild(svg);
       }
       const label = this.getAttribute("label");

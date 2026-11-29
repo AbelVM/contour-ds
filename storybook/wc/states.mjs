@@ -43,7 +43,7 @@
    abort belongs to the last host out, not the first — see `leaveRequest`.
    ========================================================================= */
 
-import { onDispose } from './core.mjs';
+import { setHTML, onDispose } from './core.mjs';
 
 // Copy. A component overrides any of these through its own attribute, because a
 /** Fallback state copy used when remote data is unavailable. */
@@ -486,7 +486,7 @@ export function renderStates(host, block, opts) {
       btn.type = "button";
       btn.className = "c-btn c-btn--ghost c-btn--sm";
       // R31-145: retry is a primary recovery action — icon+text, never icon-only.
-      btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-refresh" /></svg>';
+      setHTML(btn, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-refresh" /></svg>');
       btn.appendChild(document.createTextNode(" " + (host.getAttribute("retry") || "Retry")));
       btn.dataset.action = "retry";
       node.appendChild(btn);

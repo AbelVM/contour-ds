@@ -10449,7 +10449,7 @@
         },
         {
           "name": "contour-swatch",
-          "description": "Contour component `c-swatch` (complete-widget). Elements: c-swatch__btn.",
+          "description": "Contour component `c-swatch` (complete-widget). Variants: c-swatch--heatmap, c-swatch--line, c-swatch--point, c-swatch--polygon, c-swatch--raster, c-swatch--symbol. Elements: c-swatch__btn.",
           "attributes": [
             {
               "name": "color",
