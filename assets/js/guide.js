@@ -450,7 +450,11 @@
         || !!(slotHost && slotHost.hasAttribute("attribution"));
       const authoredControls = !!area.querySelector(".c-map-slot__controls");
       const authoredScale = !!area.querySelector(".c-map-slot__scale");
-      if (!host) el.textContent = ""; // drop the no-JS fallback; the canvas replaces it
+      // Capture the no-JS fallback (text) so it can be dropped only once the
+      // engine is actually up. Clearing it before `new Map()` left a blank box
+      // when WebGL was unavailable or the CDN unreachable — the recurring
+      // "blank map" — instead of the authored text fallback.
+      const fallback = host ? [] : Array.from(el.childNodes);
       let map;
       try {
         map = new lib.Map({
@@ -466,6 +470,8 @@
         mounted.delete(el); // no WebGL — leave the fallback, try nothing else
         return;
       }
+      // The engine is up: drop the no-JS fallback (the canvas replaces it).
+      fallback.forEach((n) => n.remove());
       if (host && typeof el.attachMap === "function") { try { el.attachMap(map); } catch (e) {} }
       if (!authoredControls) { try { map.addControl(new lib.NavigationControl({ showCompass: true }), "top-right"); } catch (e) {} }
       if (!authoredScale) { try { map.addControl(new lib.ScaleControl({ unit: "metric" }), "bottom-left"); } catch (e) {} }

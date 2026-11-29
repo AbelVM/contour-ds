@@ -1737,3 +1737,18 @@
   padding: var(--space-2xs) var(--space-xs);
   font-size: var(--type-micro);
 }
+
+/* R31 map specimens: a guide-only placeholder basemap so a map area is never a
+   blank white box while the live MapLibre/OpenFreeMap engine loads — or when
+   WebGL is unavailable and the authored text fallback is all there is. The live
+   canvas paints over this once the engine is up; this is the pre-load / no-WebGL
+   state. Guide-only (assets/), never shipped. */
+.ds-example .c-map-area,
+.ds-example .c-map-slot,
+.ds-example [data-map] {
+  background-color: var(--color-canvas);
+  background-image:
+    linear-gradient(var(--color-border-subtle) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border-subtle) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+}
