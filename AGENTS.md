@@ -370,6 +370,13 @@ class's own observed list against its own reads. Add the attribute to
 - The two unused symbols (`i-database`, `i-trending-up`) are ledgered in
   `tools/check-icons.mjs` pending the next curated pass; `check-icons` fails if
   a *new* symbol is defined but unreferenced.
+- **CTA policy (R31-138).** Three tiers, one rule each:
+  - **Tier A — icon-only:** a control whose action is unambiguous from the glyph
+    (close, copy, zoom, play/pause). Must carry an `aria-label`; 44 px target.
+  - **Tier B — icon+text:** a primary or destructive action (export, retry,
+    add-rule, clear-all). Never icon-only — the word carries the intent.
+  - **Tier C — text:** a low-emphasis link or a value (a readout, a caption).
+  When in doubt, use icon+text: a glyph alone is a guess, a word is not.
 
 ---
 
