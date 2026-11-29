@@ -479,6 +479,10 @@
           // The engine's own attribution/scale are only added when the specimen
           // does not already author them, so the credit line is never doubled.
           attributionControl: !authoredAttribution && (host ? !el.hasAttribute("attribution") : true),
+          // A preserved drawing buffer keeps the canvas painted across frames
+          // (some GPUs/compositors clear it otherwise, leaving a blank basemap
+          // even though the style and tiles loaded).
+          preserveDrawingBuffer: true,
         });
       } catch (e) {
         mounted.delete(el); // no WebGL — leave the fallback, try nothing else
@@ -502,27 +506,24 @@
       map.on("load", () => { try { addDemoLayers(map); } catch (e) {} });
     };
 
-    const targets = [];
-    $$("[data-map]").forEach((el) => targets.push({ el, host: false }));
-    $$("contour-map-area").forEach((el) => {
-      if (el.querySelector("[data-map]")) return; // the [data-map] path owns it
-      targets.push({ el, host: true });
-    });
-    if (!targets.length) return;
-
-    if (!("IntersectionObserver" in window)) {
-      targets.forEach((t) => mount(t.el, t.host));
-      return;
-    }
-    const io = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const t = targets.find((x) => x.el === entry.target);
-        if (t) mount(t.el, t.host);
-        io.unobserve(entry.target);
-      }
-    }, { rootMargin: "200px 0px" });
-    targets.forEach((t) => io.observe(t.el));
+    const collect = () => {
+      const t = [];
+      $$("[data-map]").forEach((el) => { if (!mounted.has(el)) t.push({ el, host: false }); });
+      $$("contour-map-area").forEach((el) => {
+        if (el.querySelector("[data-map]")) return; // the [data-map] path owns it
+        if (!mounted.has(el)) t.push({ el, host: true });
+      });
+      return t;
+    };
+    // Mount eagerly (a handful of maps is fine), then re-scan on scroll so a
+    // map a lazily-hydrated section adds after load is still mounted — the
+    // IntersectionObserver missed late-added [data-map] elements, leaving the
+    // field-section map blank.
+    const mountAll = () => collect().forEach((t) => mount(t.el, t.host));
+    mountAll();
+    let queued = false;
+    const rescan = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; mountAll(); }); };
+    window.addEventListener("scroll", rescan, { passive: true });
   };
 
   // guide.js is a classic script and runs while the document is still parsing;
