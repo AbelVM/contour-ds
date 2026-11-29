@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./forms-BLwZ-MZz.js";var n,r,i,a,o;function s(){return(s=e((()=>{t(),{expect:n,userEvent:r}=__STORYBOOK_MODULE_TEST__,i={title:`Contour/Compositions/ComboboxField`,tags:[`autodocs`],parameters:{a11y:{test:`error`},contour:{maturity:`composition`}}},a={render:()=>{let e=document.createElement(`div`);return e.className=`c-field`,e.innerHTML=`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./forms-DBP3puhE.js";var n,r,i,a,o;function s(){return(s=e((()=>{t(),{expect:n,userEvent:r}=__STORYBOOK_MODULE_TEST__,i={title:`Contour/Compositions/ComboboxField`,tags:[`autodocs`],parameters:{a11y:{test:`error`},contour:{maturity:`composition`}}},a={render:()=>{let e=document.createElement(`div`);return e.className=`c-field`,e.innerHTML=`
       <label class="c-label" for="comp-fruit">Fruit</label>
       <contour-combobox id="comp-fruit" label="Fruit" options='["Apple","Banana","Cherry"]' placeholder="Choose"></contour-combobox>
       <p class="c-field__error" id="comp-fruit-err">Select a fruit</p>

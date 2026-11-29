@@ -30,8 +30,8 @@ class ContourCombobox extends ContourBase {
           this._comboboxOptions = parsed;
           const input = this.ensure(".c-combobox__input", () => { const el = document.createElement("input"); el.className = "c-input c-combobox__input"; el.type = "text"; return el; });
           input.type = "text";
-          input.placeholder = this.getAttribute("placeholder") || "Search…";
-          input.setAttribute("aria-label", this.getAttribute("label") || "Search");
+          input.placeholder = this.getAttribute("placeholder") || labelText(this, "search", "Search…");
+          input.setAttribute("aria-label", this.getAttribute("label") || labelText(this, "search", "Search"));
 // Reflect native constraints so platform validates and FormData sees name.
           if (this.hasAttribute("disabled")) { input.setAttribute("disabled", ""); this.classList.add("is-disabled"); }
           else { input.removeAttribute("disabled"); this.classList.remove("is-disabled"); }
@@ -51,7 +51,7 @@ class ContourCombobox extends ContourBase {
               // search field — that string filters out every option. Keep the
               // query empty and show the chosen labels as the placeholder.
               input.value = "";
-              input.placeholder = labels.join(", ") || (this.getAttribute("placeholder") || "Search…");
+              input.placeholder = labels.join(", ") || (this.getAttribute("placeholder") || labelText(this, "search", "Search…"));
             } else {
               const match = parsed.find((o) => String(typeof o === "string" ? o : o.value) === String(val));
               input.value = match ? String(typeof match === "string" ? match : match.label) : val;
@@ -81,8 +81,8 @@ class ContourCombobox extends ContourBase {
         // the list in markup instead of a JSON `options` attribute.
         const input = this.ensure(".c-combobox__input", () => { const el = document.createElement("input"); el.className = "c-input c-combobox__input"; el.type = "text"; return el; });
         input.type = "text";
-        input.placeholder = this.getAttribute("placeholder") || "Search…";
-        input.setAttribute("aria-label", this.getAttribute("label") || "Search");
+        input.placeholder = this.getAttribute("placeholder") || labelText(this, "search", "Search…");
+        input.setAttribute("aria-label", this.getAttribute("label") || labelText(this, "search", "Search"));
         if (this.hasAttribute("required")) { input.setAttribute("required", ""); input.setAttribute("aria-required", "true"); }
         else { input.removeAttribute("required"); input.removeAttribute("aria-required"); }
         if (this.hasAttribute("name")) input.setAttribute("name", this.getAttribute("name"));

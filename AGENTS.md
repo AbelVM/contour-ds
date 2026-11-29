@@ -424,6 +424,12 @@ class's own observed list against its own reads. Add the attribute to
   restore → re-render → enhance) and behaviour composition (bubbling
   `contour:*` events, slotted content, shared adopted stylesheets). Keep that
   prose in lockstep with `src/js/wc/core.mjs` and `src/js/wc/shadow.mjs`.
+- **Shadow-DOM stylesheet order is a contract (R31-26).** A shadow root adopts
+  the component sheet first and the theme sheet second, so a late theme sheet
+  reaches every root and re-tints it; a consumer that adopts a theme sheet
+  *before* the component sheet gets the component's defaults winning on
+  specificity. Adopt in that order, and re-adopt (not re-append) on theme
+  change.
 - Every rendered example is followed by a `<details>` disclosure with the
   markup behind it. **The snippet is extracted from the example**, so after
   editing a specimen run `node tools/snippets.mjs` — never hand-edit a

@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-11-28T22:24:49.397Z",
-  "sourceRevision": "86aa251a66c79ff1a3c8dd2a6d00707fd3cd9706",
+  "builtAt": "2026-11-29T07:06:59.869Z",
+  "sourceRevision": "801b3235111681990a802369e673d9b60340d6e8",
   "sources": {
     "src/css/base.css": {
       "bytes": 12850,
@@ -293,9 +293,9 @@
       "sha256": "133ee25e70cb4b30"
     },
     "src/js/wc/forms-field.mjs": {
-      "bytes": 29712,
-      "mtimeMs": 1795896966608.86,
-      "sha256": "c9b2fd698aec469b"
+      "bytes": 29847,
+      "mtimeMs": 1795935949608.717,
+      "sha256": "639356bdc9679569"
     },
     "src/js/wc/forms-groups.mjs": {
       "bytes": 18754,

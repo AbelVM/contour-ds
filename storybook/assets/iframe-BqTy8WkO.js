@@ -1,1 +1,0 @@
-import{t as e}from"./iframe-DPyUCPR7.js";e();

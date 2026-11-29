@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./feedback-Bp_kqNdj.js";import{t as n}from"./forms-BLwZ-MZz.js";import{t as r}from"./navigation-CAgSCm4K.js";var i,a,o,s,c;function l(){return(l=e((()=>{n(),r(),t(),{expect:i}=__STORYBOOK_MODULE_TEST__,a={title:`Contour/Compositions/Onboarding`,tags:[`autodocs`],parameters:{a11y:{test:`error`},contour:{maturity:`composition`},docs:{description:{component:`First-run setup: a wizard whose steps are gated by the step before them.
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./feedback-Bp_kqNdj.js";import{t as n}from"./forms-DBP3puhE.js";import{t as r}from"./navigation-CAgSCm4K.js";var i,a,o,s,c;function l(){return(l=e((()=>{n(),r(),t(),{expect:i}=__STORYBOOK_MODULE_TEST__,a={title:`Contour/Compositions/Onboarding`,tags:[`autodocs`],parameters:{a11y:{test:`error`},contour:{maturity:`composition`},docs:{description:{component:`First-run setup: a wizard whose steps are gated by the step before them.
 
 A stepper on its own shows progress; it does not enforce it. The composition
 is the rule that a step cannot be left until its fields validate, and that
