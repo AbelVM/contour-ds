@@ -131,17 +131,24 @@
                           </div>
                           <div class="c-layer-switch">
                             <div class="c-layer-switch__item">
-                              <span class="c-layer-switch__swatch" style="background: var(--color-primary)"></span>
+                              <span class="c-layer-switch__swatch c-swatch--line" style="color: var(--color-primary)"></span>
                               <span class="c-layer-switch__name">Routing graph</span>
                               <button class="c-layer-switch__toggle" type="button" aria-pressed="true" aria-label="Toggle routing graph">
                                 <svg aria-hidden="true"><use href="#i-check" /></svg>
                               </button>
                             </div>
                             <div class="c-layer-switch__item">
-                              <span class="c-layer-switch__swatch" style="background: var(--color-accent)"></span>
+                              <span class="c-layer-switch__swatch c-swatch--polygon" style="color: var(--color-accent)"></span>
                               <span class="c-layer-switch__name">Contour lines</span>
                               <button class="c-layer-switch__toggle" type="button" aria-pressed="false" aria-label="Toggle contour lines">
                                 <svg aria-hidden="true"><use href="#i-minus" /></svg>
+                              </button>
+                            </div>
+                            <div class="c-layer-switch__item">
+                              <span class="c-layer-switch__swatch c-swatch--point" style="color: var(--color-primary)"></span>
+                              <span class="c-layer-switch__name">Stations</span>
+                              <button class="c-layer-switch__toggle" type="button" aria-pressed="true" aria-label="Toggle stations">
+                                <svg aria-hidden="true"><use href="#i-check" /></svg>
                               </button>
                             </div>
                           </div>
@@ -219,7 +226,7 @@
         &lt;/div&gt;
         &lt;div class="c-layer-switch"&gt;
           &lt;div class="c-layer-switch__item"&gt;
-            &lt;span class="c-layer-switch__swatch" style="background: var(--color-primary)"&gt;&lt;/span&gt;
+            &lt;span class="c-layer-switch__swatch c-swatch--line" style="color: var(--color-primary)"&gt;&lt;/span&gt;
             &lt;span class="c-layer-switch__name"&gt;Routing graph&lt;/span&gt;
             &lt;button class="c-layer-switch__toggle" type="button" aria-pressed="true" aria-label="Toggle routing graph"&gt;
               &lt;svg aria-hidden="true"&gt;
@@ -228,11 +235,20 @@
             &lt;/button&gt;
           &lt;/div&gt;
           &lt;div class="c-layer-switch__item"&gt;
-            &lt;span class="c-layer-switch__swatch" style="background: var(--color-accent)"&gt;&lt;/span&gt;
+            &lt;span class="c-layer-switch__swatch c-swatch--polygon" style="color: var(--color-accent)"&gt;&lt;/span&gt;
             &lt;span class="c-layer-switch__name"&gt;Contour lines&lt;/span&gt;
             &lt;button class="c-layer-switch__toggle" type="button" aria-pressed="false" aria-label="Toggle contour lines"&gt;
               &lt;svg aria-hidden="true"&gt;
                 &lt;use href="#i-minus" /&gt;
+              &lt;/svg&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+          &lt;div class="c-layer-switch__item"&gt;
+            &lt;span class="c-layer-switch__swatch c-swatch--point" style="color: var(--color-primary)"&gt;&lt;/span&gt;
+            &lt;span class="c-layer-switch__name"&gt;Stations&lt;/span&gt;
+            &lt;button class="c-layer-switch__toggle" type="button" aria-pressed="true" aria-label="Toggle stations"&gt;
+              &lt;svg aria-hidden="true"&gt;
+                &lt;use href="#i-check" /&gt;
               &lt;/svg&gt;
             &lt;/button&gt;
           &lt;/div&gt;

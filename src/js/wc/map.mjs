@@ -2,6 +2,10 @@ import { setHTML, ContourBase, define, onDispose, formatValue, navKey, isRtl , s
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 import { compassNeedle, scaleBarTicks } from './svg.mjs';
 
+// R31-154: the layer-type vocabulary. A map layer is a shape first, a colour
+// second; these are the shapes a swatch can draw (`.c-swatch--<shape>`).
+const SHAPES = new Set(["point", "line", "polygon", "raster", "heatmap", "symbol"]);
+
 // Shared tooltip + roving + select wiring for the map components that render a
 function wireMapItems(host, itemSelector, tooltipClass) {
   if (host._wiredMapItems) return;
@@ -1187,7 +1191,11 @@ class ContourLayerSwitch extends ContourBase {
             item.dataset.layerId = baseId || ("layer-" + this._layerSwitchSeq);
             const sw = document.createElement("span");
             sw.className = "c-layer-switch__swatch";
-            if (it.color) { const safe = safeColor(it.color); if (safe) sw.style.background = safe; }
+            // R31-154: shape is the primary channel, colour the secondary. A
+            // known shape draws with currentColor; the colour sets that color.
+            const shape = (typeof it === "object" && it && it.shape) ? String(it.shape) : "";
+            if (SHAPES.has(shape)) sw.classList.add("c-swatch--" + shape);
+            if (it.color) { const safe = safeColor(it.color); if (safe) { if (SHAPES.has(shape)) sw.style.color = safe; else sw.style.background = safe; } }
             sw.setAttribute("aria-hidden", "true");
             item.appendChild(sw);
             const name = document.createElement("span");
@@ -1767,7 +1775,14 @@ class ContourMapLegend extends ContourBase {
           const color = (typeof it === "object" && it) ? it.color : null;
           const li = document.createElement("li");
           li.className = "c-map-legend__item";
-          if (color) { const sw = document.createElement("span"); sw.className = "c-map-legend__swatch"; sw.style.setProperty("--c", color); li.appendChild(sw); }
+          const shape = (typeof it === "object" && it && it.shape) ? String(it.shape) : "";
+          if (color || SHAPES.has(shape)) {
+            const sw = document.createElement("span");
+            sw.className = "c-map-legend__swatch";
+            if (SHAPES.has(shape)) sw.classList.add("c-swatch--" + shape);
+            if (color) { if (SHAPES.has(shape)) sw.style.color = color; else sw.style.setProperty("--c", color); }
+            li.appendChild(sw);
+          }
           li.appendChild(document.createTextNode(" " + name));
           list.appendChild(li);
         });

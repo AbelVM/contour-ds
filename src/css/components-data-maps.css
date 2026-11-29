@@ -1232,6 +1232,55 @@
     background: var(--c, var(--color-border));
   }
 
+  /* R31-154: a map layer is a shape first, a colour second. A point/line/
+     polygon/raster/heatmap layer is not three coloured squares in a 12-layer
+     panel — the type is the primary channel, colour the secondary. The shape
+     draws with currentColor (set from the layer colour) and tokens, so it reads
+     in greyscale and under CVD. */
+  .c-swatch--point {
+    inline-size: 0.7rem;
+    block-size: 0.7rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .c-swatch--line {
+    inline-size: 1rem;
+    block-size: 0;
+    border-block-start: 2px solid currentColor;
+    border-radius: 0;
+    background: none;
+  }
+  .c-swatch--polygon {
+    inline-size: 0.8rem;
+    block-size: 0.7rem;
+    border: 1.5px solid currentColor;
+    border-radius: 2px;
+    background: color-mix(in oklab, currentColor 30%, transparent);
+  }
+  .c-swatch--raster {
+    inline-size: 0.8rem;
+    block-size: 0.7rem;
+    border-radius: 2px;
+    background:
+      repeating-linear-gradient(0deg, currentColor 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 3px);
+  }
+  .c-swatch--heatmap {
+    inline-size: 0.8rem;
+    block-size: 0.7rem;
+    border-radius: 2px;
+    background: linear-gradient(90deg,
+      color-mix(in oklab, currentColor 15%, var(--color-surface-2)),
+      color-mix(in oklab, currentColor 85%, var(--color-surface-2)));
+  }
+  .c-swatch--symbol {
+    inline-size: 0.7rem;
+    block-size: 0.7rem;
+    border-radius: 2px;
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+
   .c-layer-switch__empty,
   .c-layer-switch__loading,
   .c-layer-switch__error {

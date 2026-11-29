@@ -9205,17 +9205,24 @@ means obvious.
                           </div>
                           <div class="c-layer-switch">
                             <div class="c-layer-switch__item">
-                              <span class="c-layer-switch__swatch" style="background: var(--color-primary)"></span>
+                              <span class="c-layer-switch__swatch c-swatch--line" style="color: var(--color-primary)"></span>
                               <span class="c-layer-switch__name">Routing graph</span>
                               <button class="c-layer-switch__toggle" type="button" aria-pressed="true" aria-label="Toggle routing graph">
                                 <svg aria-hidden="true"><use href="#i-check" /></svg>
                               </button>
                             </div>
                             <div class="c-layer-switch__item">
-                              <span class="c-layer-switch__swatch" style="background: var(--color-accent)"></span>
+                              <span class="c-layer-switch__swatch c-swatch--polygon" style="color: var(--color-accent)"></span>
                               <span class="c-layer-switch__name">Contour lines</span>
                               <button class="c-layer-switch__toggle" type="button" aria-pressed="false" aria-label="Toggle contour lines">
                                 <svg aria-hidden="true"><use href="#i-minus" /></svg>
+                              </button>
+                            </div>
+                            <div class="c-layer-switch__item">
+                              <span class="c-layer-switch__swatch c-swatch--point" style="color: var(--color-primary)"></span>
+                              <span class="c-layer-switch__name">Stations</span>
+                              <button class="c-layer-switch__toggle" type="button" aria-pressed="true" aria-label="Toggle stations">
+                                <svg aria-hidden="true"><use href="#i-check" /></svg>
                               </button>
                             </div>
                           </div>
@@ -9293,7 +9300,7 @@ means obvious.
         &lt;/div&gt;
         &lt;div class="c-layer-switch"&gt;
           &lt;div class="c-layer-switch__item"&gt;
-            &lt;span class="c-layer-switch__swatch" style="background: var(--color-primary)"&gt;&lt;/span&gt;
+            &lt;span class="c-layer-switch__swatch c-swatch--line" style="color: var(--color-primary)"&gt;&lt;/span&gt;
             &lt;span class="c-layer-switch__name"&gt;Routing graph&lt;/span&gt;
             &lt;button class="c-layer-switch__toggle" type="button" aria-pressed="true" aria-label="Toggle routing graph"&gt;
               &lt;svg aria-hidden="true"&gt;
@@ -9302,11 +9309,20 @@ means obvious.
             &lt;/button&gt;
           &lt;/div&gt;
           &lt;div class="c-layer-switch__item"&gt;
-            &lt;span class="c-layer-switch__swatch" style="background: var(--color-accent)"&gt;&lt;/span&gt;
+            &lt;span class="c-layer-switch__swatch c-swatch--polygon" style="color: var(--color-accent)"&gt;&lt;/span&gt;
             &lt;span class="c-layer-switch__name"&gt;Contour lines&lt;/span&gt;
             &lt;button class="c-layer-switch__toggle" type="button" aria-pressed="false" aria-label="Toggle contour lines"&gt;
               &lt;svg aria-hidden="true"&gt;
                 &lt;use href="#i-minus" /&gt;
+              &lt;/svg&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+          &lt;div class="c-layer-switch__item"&gt;
+            &lt;span class="c-layer-switch__swatch c-swatch--point" style="color: var(--color-primary)"&gt;&lt;/span&gt;
+            &lt;span class="c-layer-switch__name"&gt;Stations&lt;/span&gt;
+            &lt;button class="c-layer-switch__toggle" type="button" aria-pressed="true" aria-label="Toggle stations"&gt;
+              &lt;svg aria-hidden="true"&gt;
+                &lt;use href="#i-check" /&gt;
               &lt;/svg&gt;
             &lt;/button&gt;
           &lt;/div&gt;
@@ -28668,10 +28684,10 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
               <dl class="c-stack">
                 <dt>Inputs</dt><dd><code>--swatch-color</code></dd>
                 <dt>Vars</dt><dd>—</dd>
-                <dt>Variants</dt><dd>—</dd>
+                <dt>Variants</dt><dd><code>c-swatch--heatmap</code>, <code>c-swatch--line</code>, <code>c-swatch--point</code>, <code>c-swatch--polygon</code>, <code>c-swatch--raster</code>, <code>c-swatch--symbol</code></dd>
                 <dt>Events</dt><dd><code>contour:select</code></dd>
                 <dt>Elements</dt><dd>1</dd>
-                <dt>Tokens</dt><dd>5</dd>
+                <dt>Tokens</dt><dd>6</dd>
               </dl>
             </div>
           </details>
