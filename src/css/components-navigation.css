@@ -6,7 +6,7 @@
     container-type: inline-size;
     display: flex;
     flex-direction: column;
-    gap: calc(var(--space-lg) * var(--density, 1));
+    gap: var(--space-lg);
     min-inline-size: 0;
   }
 
@@ -85,7 +85,7 @@
 
   .c-tabs--vertical {
     flex-direction: row;
-    gap: calc(var(--space-md) * var(--density, 1));
+    gap: var(--space-md);
   }
 
   .c-tabs--vertical .c-tabs__list {
@@ -130,7 +130,7 @@
   .c-tabs__loading,
   .c-tabs__error {
     color: var(--color-text-muted);
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
   }
 
   .c-tabs__panel {
@@ -227,14 +227,14 @@
 /* 10. DISCLOSURE / ACCORDION */
    .c-accordion {
      display: grid;
-     gap: calc(var(--space-sm) * var(--density, 1));
+     gap: var(--space-sm);
    }
 
    .c-accordion__empty,
    .c-accordion__loading,
    .c-accordion__error {
      color: var(--color-text-muted);
-     padding: calc(var(--space-md) * var(--density, 1));
+     padding: var(--space-md);
    }
 
   .c-disclosure {
@@ -244,7 +244,7 @@
   .c-disclosure__summary {
     display: flex;
     align-items: center;
-    gap: calc(var(--space-sm) * var(--density, 1));
+    gap: var(--space-sm);
     padding-block: calc(1rem * var(--density, 1));
     cursor: pointer;
     list-style: none;
@@ -262,7 +262,7 @@
   .c-expandable__summary {
     display: flex;
     align-items: center;
-    gap: calc(var(--space-sm) * var(--density, 1));
+    gap: var(--space-sm);
     padding-block: calc(1rem * var(--density, 1));
     cursor: pointer;
     list-style: none;

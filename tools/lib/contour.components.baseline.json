@@ -8,7 +8,7 @@
     "elements": 955,
     "variants": 147,
     "states": 424,
-    "tokens": 2829,
+    "tokens": 2765,
     "vars": 16,
     "inputs": 28,
     "tokensIndexed": 208
@@ -57,7 +57,6 @@
       "tokens": [
         "--border-width-thick",
         "--color-text-muted",
-        "--density",
         "--space-md",
         "--space-sm"
       ],
@@ -284,7 +283,6 @@
         "--color-text",
         "--color-text-muted",
         "--color-text-strong",
-        "--density",
         "--font-display",
         "--leading-normal",
         "--radius-md",
@@ -324,7 +322,6 @@
         "affordances"
       ],
       "tokens": [
-        "--density",
         "--space-md"
       ],
       "vars": [],
@@ -548,7 +545,6 @@
       "tokens": [
         "--color-primary",
         "--color-text-subtle",
-        "--density",
         "--space-2xs",
         "--type-xs"
       ],
@@ -585,7 +581,6 @@
         "--color-border",
         "--color-surface-1",
         "--color-text",
-        "--density",
         "--radius-sm",
         "--shadow-sm",
         "--space-2xs",
@@ -630,7 +625,6 @@
       "tokens": [
         "--color-canvas",
         "--color-text",
-        "--density",
         "--hairline",
         "--space-2xs",
         "--space-md",
@@ -668,7 +662,6 @@
         "app-body"
       ],
       "tokens": [
-        "--density",
         "--space-2xs",
         "--space-md"
       ],
@@ -981,7 +974,6 @@
         "--color-text",
         "--color-warning",
         "--color-warning-text",
-        "--density",
         "--radius-sm",
         "--space-md",
         "--space-sm",
@@ -1022,7 +1014,6 @@
         "--color-primary-text",
         "--color-surface-1",
         "--color-text",
-        "--density",
         "--radius-sm",
         "--space-2xs"
       ],
@@ -1175,7 +1166,6 @@
       "tokens": [
         "--color-border",
         "--color-surface-1",
-        "--density",
         "--radius-md",
         "--space-md"
       ],
@@ -1537,7 +1527,6 @@
         "btn-group"
       ],
       "tokens": [
-        "--density",
         "--radius-pill",
         "--space-2xs"
       ],
@@ -1740,7 +1729,6 @@
         "--color-surface-2",
         "--color-text-muted",
         "--color-text-strong",
-        "--density",
         "--dur-base",
         "--ease-standard",
         "--font-display",
@@ -1983,7 +1971,6 @@
         "--color-surface-1",
         "--color-text",
         "--color-text-muted",
-        "--density",
         "--font-mono",
         "--leading-relaxed",
         "--radius-md",
@@ -2014,7 +2001,7 @@
         "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 82,
+      "rules": 84,
       "elements": [
         "c-chart__axis",
         "c-chart__axis--centered",
@@ -2225,7 +2212,6 @@
       ],
       "tokens": [
         "--color-text-muted",
-        "--density",
         "--space-md",
         "--type-xs",
         "--weight-medium"
@@ -2439,7 +2425,6 @@
         "cluster"
       ],
       "tokens": [
-        "--density",
         "--space-sm"
       ],
       "vars": [],
@@ -2599,7 +2584,6 @@
       "slots": [],
       "parts": [],
       "tokens": [
-        "--density",
         "--space-sm"
       ],
       "vars": [],
@@ -2694,7 +2678,6 @@
       "tokens": [
         "--color-border",
         "--color-surface-1",
-        "--density",
         "--radius-sm",
         "--space-2xs",
         "--space-xs",
@@ -3075,7 +3058,6 @@
         "--color-text-muted",
         "--color-text-strong",
         "--color-text-subtle",
-        "--density",
         "--font-display",
         "--space-md",
         "--space-sm",
@@ -3241,7 +3223,6 @@
       ],
       "tokens": [
         "--color-control-edge",
-        "--density",
         "--radius-pill",
         "--space-2xs",
         "--space-xs"
@@ -3521,7 +3502,6 @@
         "dash-kpi-row"
       ],
       "tokens": [
-        "--density",
         "--space-md"
       ],
       "vars": [],
@@ -3554,7 +3534,6 @@
         "dash-shell"
       ],
       "tokens": [
-        "--density",
         "--space-md"
       ],
       "vars": [],
@@ -3595,7 +3574,6 @@
         "--color-canvas",
         "--color-surface-1",
         "--color-text-strong",
-        "--density",
         "--font-display",
         "--header-height",
         "--radius-lg",
@@ -3664,7 +3642,6 @@
       "slots": [],
       "parts": [],
       "tokens": [
-        "--density",
         "--space-xs"
       ],
       "vars": [],
@@ -3912,7 +3889,6 @@
       "tokens": [
         "--border-width-thick",
         "--color-text-muted",
-        "--density",
         "--space-2xs",
         "--type-xs"
       ],
@@ -3971,7 +3947,6 @@
         "--color-success-text",
         "--color-text-muted",
         "--color-text-subtle",
-        "--density",
         "--font-mono",
         "--space-3xs",
         "--type-xs"
@@ -5035,7 +5010,6 @@
         "--color-surface-1",
         "--color-surface-raised",
         "--color-text-muted",
-        "--density",
         "--radius-md",
         "--radius-sm",
         "--space-md",
@@ -5113,7 +5087,6 @@
       "parts": [],
       "tokens": [
         "--color-primary-text",
-        "--density",
         "--font-mono",
         "--space-2xs",
         "--tracking-micro",
@@ -5221,7 +5194,6 @@
         "--color-surface-1",
         "--color-text-muted",
         "--color-text-strong",
-        "--density",
         "--dur-base",
         "--dur-fast",
         "--ease-out-expo",
@@ -5282,7 +5254,6 @@
         "--color-text-muted",
         "--color-text-strong",
         "--color-text-subtle",
-        "--density",
         "--font-display",
         "--font-mono",
         "--leading-normal",
@@ -5342,7 +5313,6 @@
         "--color-text",
         "--color-text-muted",
         "--color-text-strong",
-        "--density",
         "--radius-lg",
         "--shadow-xl",
         "--space-md",
@@ -5855,7 +5825,6 @@
         "--color-text",
         "--color-text-muted",
         "--color-text-subtle",
-        "--density",
         "--dur-fast",
         "--ease-standard",
         "--radius-md",
@@ -5975,7 +5944,6 @@
         "--color-danger-soft",
         "--color-danger-text",
         "--color-text",
-        "--density",
         "--radius-md",
         "--space-md",
         "--space-sm",
@@ -6353,7 +6321,6 @@
         "--color-text",
         "--color-text-muted",
         "--color-text-subtle",
-        "--density",
         "--dur-fast",
         "--ease-standard",
         "--radius-xs",
@@ -6773,7 +6740,6 @@
         "--color-surface-3",
         "--color-text",
         "--color-text-subtle",
-        "--density",
         "--radius-md",
         "--radius-xs",
         "--space-2xs",
@@ -6969,7 +6935,6 @@
         "--color-primary-soft",
         "--color-text-muted",
         "--color-text-strong",
-        "--density",
         "--font-display",
         "--leading-relaxed",
         "--radius-md",
@@ -7029,7 +6994,6 @@
         "--color-surface-2",
         "--color-text-muted",
         "--color-text-strong",
-        "--density",
         "--font-display",
         "--leading-normal",
         "--leading-tight",
@@ -7058,7 +7022,7 @@
       "sheets": [
         "components-data-maps.css"
       ],
-      "rules": 22,
+      "rules": 23,
       "elements": [
         "c-layer-panel__caption",
         "c-layer-panel__duplicate",
@@ -7190,7 +7154,6 @@
         "--color-text",
         "--color-text-muted",
         "--color-text-subtle",
-        "--density",
         "--dur-fast",
         "--ease-standard",
         "--font-mono",
@@ -7524,7 +7487,6 @@
         "spinner"
       ],
       "tokens": [
-        "--density",
         "--space-xs"
       ],
       "vars": [],
@@ -7559,7 +7521,6 @@
       "tokens": [
         "--color-text-strong",
         "--color-text-subtle",
-        "--density",
         "--dur-base",
         "--ease-standard",
         "--font-display",
@@ -7682,7 +7643,6 @@
       "tokens": [
         "--color-border",
         "--color-surface-1",
-        "--density",
         "--radius-sm",
         "--space-2xs",
         "--space-xs",
@@ -8369,7 +8329,6 @@
         "--color-surface-1",
         "--color-text-muted",
         "--color-text-subtle",
-        "--density",
         "--space-2xs",
         "--type-xs"
       ],
@@ -8968,7 +8927,6 @@
         "pricing"
       ],
       "tokens": [
-        "--density",
         "--space-md"
       ],
       "vars": [],
@@ -9128,7 +9086,6 @@
         "--color-text-muted",
         "--color-warning-soft",
         "--color-warning-text",
-        "--density",
         "--radius-pill",
         "--space-2xs",
         "--space-xs",
@@ -9363,7 +9320,6 @@
         "--color-primary",
         "--color-surface-1",
         "--color-text-subtle",
-        "--density",
         "--dur-fast",
         "--ease-standard",
         "--focus-width",
@@ -9424,7 +9380,6 @@
       ],
       "tokens": [
         "--color-text-muted",
-        "--density",
         "--space-3xs",
         "--space-md"
       ],
@@ -9723,7 +9678,6 @@
         "--color-text-muted",
         "--color-text-strong",
         "--color-text-subtle",
-        "--density",
         "--font-display",
         "--font-mono",
         "--leading-relaxed",
@@ -9987,7 +9941,6 @@
         "row"
       ],
       "tokens": [
-        "--density",
         "--space-sm"
       ],
       "vars": [],
@@ -10067,7 +10020,6 @@
         "--color-surface-2",
         "--color-text-muted",
         "--color-text-strong",
-        "--density",
         "--radius-md",
         "--radius-sm",
         "--shadow-md",
@@ -10685,7 +10637,6 @@
       ],
       "tokens": [
         "--color-text",
-        "--density",
         "--space-sm",
         "--space-xs",
         "--type-sm",
@@ -10728,7 +10679,6 @@
       ],
       "tokens": [
         "--color-surface-1",
-        "--density",
         "--space-sm",
         "--z-toast"
       ],
@@ -10806,7 +10756,6 @@
       ],
       "tokens": [
         "--color-text",
-        "--density",
         "--space-2xs",
         "--space-md"
       ],
@@ -10934,7 +10883,6 @@
       "tokens": [
         "--border-width-thick",
         "--color-surface-1",
-        "--density",
         "--dur-base",
         "--ease-standard",
         "--shadow-lg",
@@ -11077,7 +11025,6 @@
       "slots": [],
       "parts": [],
       "tokens": [
-        "--density",
         "--space-2xs"
       ],
       "vars": [],
@@ -11150,7 +11097,6 @@
         "--color-border",
         "--color-text-muted",
         "--color-text-subtle",
-        "--density",
         "--space-2xs",
         "--space-xs",
         "--type-sm",
@@ -11306,7 +11252,6 @@
         "--color-surface-2",
         "--color-text",
         "--color-text-muted",
-        "--density",
         "--font-mono",
         "--radius-sm",
         "--space-2xs",
@@ -11527,7 +11472,6 @@
         "stack"
       ],
       "tokens": [
-        "--density",
         "--space-sm"
       ],
       "vars": [],
@@ -11814,7 +11758,6 @@
         "--color-primary-text",
         "--color-text-muted",
         "--color-text-strong",
-        "--density",
         "--font-display",
         "--font-mono",
         "--leading-relaxed",
@@ -11985,7 +11928,6 @@
       "tokens": [
         "--color-primary-soft",
         "--color-primary-text",
-        "--density",
         "--space-2xs"
       ],
       "vars": [],
@@ -12037,7 +11979,6 @@
         "--color-text-muted",
         "--color-text-strong",
         "--color-text-subtle",
-        "--density",
         "--font-mono",
         "--space-2xs",
         "--tracking-body",
@@ -12436,7 +12377,6 @@
       "slots": [],
       "parts": [],
       "tokens": [
-        "--density",
         "--space-sm"
       ],
       "vars": [],
@@ -12789,7 +12729,6 @@
         "--color-text-strong",
         "--color-track",
         "--color-warning",
-        "--density",
         "--radius-pill",
         "--space-md"
       ],
@@ -12839,7 +12778,6 @@
         "--color-danger-text",
         "--color-text-muted",
         "--color-text-subtle",
-        "--density",
         "--space-2xs",
         "--type-xs"
       ],
@@ -13226,7 +13164,6 @@
         "toast-host"
       ],
       "tokens": [
-        "--density",
         "--space-2xs",
         "--space-md",
         "--z-toast"
@@ -13758,7 +13695,6 @@
       ],
       "tokens": [
         "--color-text-muted",
-        "--density",
         "--space-2xs",
         "--space-md",
         "--type-sm"
@@ -15310,66 +15246,41 @@
       "c-tree-grid"
     ],
     "--density": [
-      "c-accordion",
       "c-activity",
       "c-activity-feed",
-      "c-affordance",
-      "c-affordances",
       "c-alert",
-      "c-animation-controls",
-      "c-annotation",
-      "c-app",
-      "c-app-body",
       "c-avatar",
       "c-avatar-group",
       "c-axis",
       "c-badge",
-      "c-banner",
-      "c-basemap-switcher",
       "c-bivariate",
       "c-bivariate-legend",
-      "c-box",
       "c-brand",
       "c-breadcrumb",
       "c-brush",
       "c-btn",
-      "c-btn-group",
       "c-calendar",
       "c-callout",
-      "c-card",
       "c-carousel",
       "c-catchment",
       "c-category",
-      "c-changelog",
       "c-chart",
-      "c-chart-grid",
       "c-check",
       "c-chip",
-      "c-cluster",
       "c-code",
       "c-code-tabs",
-      "c-code-tabs-panel",
       "c-color-picker",
-      "c-column-picker",
       "c-combobox",
       "c-combobox-option",
       "c-command",
       "c-command-palette",
-      "c-compare",
       "c-comparison",
       "c-compass",
-      "c-container",
       "c-context-menu",
       "c-coordinate",
       "c-cta",
-      "c-dash-kpi-row",
-      "c-dash-shell",
-      "c-dash-toolbar",
-      "c-data-export",
       "c-data-table",
       "c-date-picker",
-      "c-date-range",
-      "c-delta",
       "c-dialog",
       "c-diff",
       "c-disclosure",
@@ -15384,13 +15295,8 @@
       "c-drop-zone",
       "c-dropdown",
       "c-empty",
-      "c-error-boundary",
       "c-expandable",
-      "c-eyebrow",
       "c-fab",
-      "c-faq",
-      "c-feature",
-      "c-feature-inspector",
       "c-field",
       "c-field-group",
       "c-fieldset",
@@ -15399,34 +15305,24 @@
       "c-filter-bar",
       "c-filter-pill",
       "c-flag",
-      "c-flow-map",
       "c-footer",
-      "c-form",
       "c-gauge",
       "c-geocoder",
       "c-header",
       "c-heatmap",
-      "c-hexbin",
       "c-hover-card",
       "c-icon-badge",
       "c-input",
       "c-input-group",
       "c-install",
       "c-instrument",
-      "c-isochrone",
       "c-kbd",
       "c-kpi",
-      "c-landing-features",
-      "c-landing-hero",
       "c-layer-panel",
-      "c-layer-switch",
       "c-legend",
       "c-link",
       "c-live-badge",
-      "c-loading",
-      "c-logos",
       "c-map-footer",
-      "c-map-legend",
       "c-map-panel",
       "c-map-popup",
       "c-map-slot",
@@ -15437,7 +15333,6 @@
       "c-metrics",
       "c-minimap",
       "c-notification-center",
-      "c-number-field",
       "c-pager",
       "c-pagination",
       "c-palette-editor",
@@ -15447,23 +15342,16 @@
       "c-plate",
       "c-popover",
       "c-price",
-      "c-pricing",
-      "c-provenance",
       "c-pull-to-refresh",
       "c-pullquote",
-      "c-radio",
-      "c-radio-list",
       "c-range",
       "c-range-scale",
       "c-rating",
       "c-readout",
-      "c-recipe",
       "c-reserved",
       "c-resizable",
       "c-resize-handle",
       "c-resize-observer",
-      "c-row",
-      "c-saved-view",
       "c-scale-bar",
       "c-scheme-toggle",
       "c-search-trigger",
@@ -15472,50 +15360,35 @@
       "c-select",
       "c-sheet",
       "c-shortcut",
-      "c-shortcut-list",
-      "c-shortcut-overlay",
       "c-shortcut-panel",
-      "c-shortcut-row",
       "c-showcase",
-      "c-side-sheet",
       "c-sidebar",
       "c-skeleton",
-      "c-skeleton-group",
-      "c-sortable-list",
       "c-sparkline",
-      "c-spatial-filter",
       "c-spinner",
       "c-split-map",
       "c-split-pane",
       "c-split-view",
-      "c-stack",
       "c-stacked-bar",
       "c-stat",
       "c-status-light",
       "c-stepper",
-      "c-steps",
       "c-streaming-chart",
       "c-style-panel",
-      "c-style-switcher",
-      "c-survey",
       "c-swatch",
       "c-switch",
       "c-table",
       "c-table-wrap",
       "c-tabs",
-      "c-tabs-panel",
       "c-tag",
       "c-tags-input",
       "c-testimonial",
       "c-textarea",
-      "c-threshold",
-      "c-time-picker",
       "c-time-range",
       "c-time-series",
       "c-time-slider",
       "c-timeline",
       "c-toast",
-      "c-toast-host",
       "c-toc",
       "c-toolbar",
       "c-tooltip",
@@ -15524,7 +15397,6 @@
       "c-version",
       "c-version-banner",
       "c-virtual-list",
-      "c-widget-state",
       "c-workspace-shell"
     ],
     "--density-row": [

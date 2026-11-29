@@ -11,7 +11,7 @@
   .c-footer__grid {
     display: flex;
     flex-wrap: wrap;
-    gap: calc(var(--space-xl) * var(--density, 1));
+    gap: var(--space-xl);
     justify-content: space-between;
   }
 
@@ -28,7 +28,7 @@
 
   .c-footer__links {
     display: flex;
-    gap: calc(var(--space-lg) * var(--density, 1));
+    gap: var(--space-lg);
     flex-wrap: wrap;
   }
 
@@ -95,7 +95,7 @@
   }
 
   @container (inline-size < 16rem) {
-    .c-toolbar { gap: 0.2rem; padding: calc(var(--space-3xs) * var(--density, 1)); }
+    .c-toolbar { gap: 0.2rem; padding: var(--space-3xs); }
     .c-toolbar__btn { inline-size: 2rem; block-size: 2rem; }
     .c-toolbar__btn--text { inline-size: auto; block-size: auto; }
   }
@@ -143,7 +143,7 @@
   .c-sheet__head {
     display: flex;
     align-items: center;
-    gap: calc(var(--space-sm) * var(--density, 1));
+    gap: var(--space-sm);
     padding: calc(1rem * var(--density, 1)) calc(1.1rem * var(--density, 1));
     border-block-end: 1px solid var(--color-border-subtle);
   }
@@ -163,7 +163,7 @@
     margin-inline-start: auto;
     color: var(--color-text-subtle);
     cursor: pointer;
-    padding: calc(var(--space-3xs) * var(--density, 1));
+    padding: var(--space-3xs);
     border-radius: var(--radius-xs);
     transition: color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
   }
@@ -183,11 +183,11 @@
     scrollbar-gutter: stable;
     padding: calc(1.1rem * var(--density, 1));
     display: grid;
-    gap: calc(var(--space-md) * var(--density, 1));
+    gap: var(--space-md);
     align-content: start;
     scrollbar-gutter: stable;
     overscroll-behavior: contain;
-    scroll-padding: calc(var(--space-2xs) * var(--density, 1));
+    scroll-padding: var(--space-2xs);
   }
 
   .c-sheet__foot {

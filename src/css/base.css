@@ -264,7 +264,7 @@
   .c-eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     font-family: var(--font-mono);
     font-size: var(--type-micro);
     font-weight: var(--weight-medium);
@@ -319,22 +319,22 @@
   .stack {
     display: flex;
     flex-direction: column;
-    gap: calc(var(--space-stack) * var(--density, 1));
+    gap: var(--space-stack);
   }
 
   .stack--tight {
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
   }
 
   .stack--loose {
-    gap: calc(var(--space-cluster) * var(--density, 1));
+    gap: var(--space-cluster);
   }
 
   .cluster {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
   }
 
   .section {
@@ -368,7 +368,7 @@
 
   .grid {
     display: grid;
-    gap: calc(var(--space-cluster) * var(--density, 1));
+    gap: var(--space-cluster);
   }
 
   .grid--2 {
@@ -386,7 +386,7 @@
   .split {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: calc(var(--space-cluster) * var(--density, 1));
+    gap: var(--space-cluster);
     align-items: center;
     /* Split is page-level layout (viewport-responsive); components adapting to own box use @container. */
     container: split / inline-size;

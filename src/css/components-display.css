@@ -14,7 +14,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(var(--space-sm) * var(--density, 1));
+    gap: var(--space-sm);
     padding: calc(0.55rem * var(--density, 1)) calc(0.6rem * var(--density, 1)) calc(0.55rem * var(--density, 1)) calc(1rem * var(--density, 1));
     background: var(--color-code-header-bg);
     border-block-end: 1px solid var(--color-border-subtle);
@@ -139,14 +139,14 @@
     contain: layout;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
     background: var(--color-surface-raised);
   }
 
   .c-error-boundary__message {
     font-size: var(--type-sm);
     color: var(--color-text-muted);
-    margin-block-start: calc(var(--space-xs) * var(--density, 1));
+    margin-block-start: var(--space-xs);
   }
 
   .c-resize-observer {
@@ -175,7 +175,7 @@
 
   .c-table th,
   .c-table td {
-    padding: calc(var(--space-xs) * var(--density, 1)) calc(1rem * var(--density, 1));
+    padding: var(--space-xs) calc(1rem * var(--density, 1));
     text-align: start;
     border-block-end: 1px solid var(--color-border-subtle);
     white-space: normal;
@@ -227,13 +227,11 @@
   [data-density="compact"] {
     --density: var(--density-compact);
     --density-type: var(--density-type-compact);
-    --density-row: calc(var(--space-2xs) + var(--space-2xs) * var(--density-compact));
   }
 
   [data-density="roomy"] {
     --density: var(--density-roomy);
     --density-type: 1.08;
-    --density-row: calc(var(--space-2xs) + var(--space-2xs) * var(--density-roomy));
   }
 
   .c-table {
@@ -245,7 +243,7 @@
     padding-block: var(--density-row);
     /* R24-185: inline padding was fixed at --space-sm, so a scoped density
        changed the row height but not the cell width. Scale it too. */
-    padding-inline: calc(var(--space-sm) * var(--density, 1));
+    padding-inline: var(--space-sm);
   }
 
   .c-table--dense {
@@ -282,7 +280,7 @@
   .c-meter__loading,
   .c-meter__error {
     color: var(--color-text-muted);
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
   }
 
   .c-meter::before {
@@ -407,7 +405,7 @@
   .c-legend {
     container-type: inline-size;
     display: grid;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     padding: calc(1rem * var(--density, 1)) calc(1.1rem * var(--density, 1));
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
@@ -419,14 +417,14 @@
   .c-legend__loading,
   .c-legend__error {
     color: var(--color-text-muted);
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
   }
 
   /* Container query: reduce padding when the legend is narrow. */
   @container (inline-size < 16rem) {
     .c-legend {
-      padding: calc(var(--space-sm) * var(--density, 1));
-      gap: calc(var(--space-3xs) * var(--density, 1));
+      padding: var(--space-sm);
+      gap: var(--space-3xs);
     }
   }
 
@@ -522,7 +520,7 @@
    .c-legend__audit {
      font-size: var(--type-micro);
      color: var(--color-danger-text);
-     padding: calc(var(--space-xs) * var(--density, 1));
+     padding: var(--space-xs);
      border: 1px solid var(--color-danger-border, var(--color-border));
      border-radius: var(--radius-sm);
    }
@@ -542,7 +540,7 @@
      border-collapse: collapse;
    }
    .c-legend__table td {
-     padding: calc(var(--space-2xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1));
+     padding: var(--space-2xs) var(--space-xs);
      border-block-end: 1px solid var(--color-border);
    }
    .c-legend__ramp-segment {
@@ -590,7 +588,7 @@
     contain-intrinsic-size: auto 120px;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: calc(var(--space-xs) * var(--density, 1));
+    gap: var(--space-xs);
     align-items: start;
     padding: calc(0.9rem * var(--density, 1)) calc(1rem * var(--density, 1));
     border: 1px solid var(--color-border);
@@ -605,7 +603,7 @@
   .c-alert__loading,
   .c-alert__error {
     color: var(--color-text-muted);
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
   }
 
   .c-alert__icon {
@@ -638,7 +636,7 @@
     grid-column: 2;
     display: flex;
     flex-wrap: wrap;
-    gap: calc(var(--space-xs) * var(--density, 1));
+    gap: var(--space-xs);
     align-items: center;
   }
   .c-alert__actions > * {
@@ -712,7 +710,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: calc(0.7rem * var(--density, 1));
-    padding: calc(var(--space-xs) * var(--density, 1)) calc(0.9rem * var(--density, 1));
+    padding: var(--space-xs) calc(0.9rem * var(--density, 1));
     border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-md);
     background: var(--color-surface-2);
@@ -785,7 +783,7 @@
     display: inline-flex;
     align-items: center;
     gap: calc(0.3rem * var(--density, 1));
-    padding: calc(var(--space-xs) * var(--density, 1));
+    padding: var(--space-xs);
     font-size: var(--type-xs);
     color: var(--color-text-subtle);
     transform: translateY(calc(-100% + var(--ptr-offset, 0px)));

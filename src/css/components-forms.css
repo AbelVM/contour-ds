@@ -36,7 +36,7 @@
   .c-field-group {
     display: grid;
     gap: calc(0.6rem * var(--density, 1));
-    padding: calc(var(--space-xs) * var(--density, 1));
+    padding: var(--space-xs);
     border: 1px solid var(--color-control-edge);
     border-radius: var(--radius-md);
     background: var(--color-surface-1);
@@ -54,7 +54,7 @@
   .c-field-group__fields {
     display: flex;
     flex-wrap: wrap;
-    gap: calc(var(--space-xs) * var(--density, 1));
+    gap: var(--space-xs);
     align-items: center;
   }
 
@@ -81,11 +81,11 @@
 
   .c-form {
     display: grid;
-    gap: calc(var(--space-md) * var(--density, 1));
+    gap: var(--space-md);
   }
 
   .c-form__summary {
-    padding: calc(var(--space-sm) * var(--density, 1));
+    padding: var(--space-sm);
     border: 1px solid var(--color-danger);
     border-radius: var(--radius-md);
     background: var(--color-danger-soft);
@@ -100,7 +100,7 @@
   .c-form__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: calc(var(--space-sm) * var(--density, 1));
+    gap: var(--space-sm);
     align-items: center;
   }
   .c-form__actions > * {

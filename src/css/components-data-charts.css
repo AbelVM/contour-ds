@@ -32,7 +32,7 @@
      inset-block-start: var(--chart-tip-block-start);
      inset-inline-start: var(--chart-tip-inline-start);
      z-index: var(--z-tooltip);
-     padding: calc(var(--space-2xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1));
+     padding: var(--space-2xs) var(--space-xs);
      border-radius: var(--radius-xs);
      background: var(--color-surface-3);
      color: var(--color-text);
@@ -45,7 +45,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(var(--space-xs) * var(--density, 1));
+    gap: var(--space-xs);
     font-size: var(--type-xs);
     color: var(--color-text-subtle);
   }
@@ -148,7 +148,7 @@
   .c-chart--histogram .c-chart__plot {
     display: flex;
     align-items: flex-end;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
   }
   /* The histogram's bars are SVG rects; this flex rule is for a div bar only. */
   .c-chart--histogram div.c-chart__bar {
@@ -161,7 +161,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 1fr auto;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
   }
 
   /* R31-27: a chart adapts to its own box, not the viewport. A narrow plot
@@ -229,7 +229,7 @@
     flex-direction: column-reverse;
     justify-content: space-between;
     align-items: flex-end;
-    padding-inline-end: calc(var(--space-2xs) * var(--density, 1));
+    padding-inline-end: var(--space-2xs);
     text-align: end;
   }
   .c-chart--value-axis .c-chart__axis--y .c-chart__tick {
@@ -265,7 +265,7 @@
   .c-chart__legend {
     display: flex;
     flex-wrap: wrap;
-    gap: calc(var(--space-xs) * var(--density, 1));
+    gap: var(--space-xs);
     font-size: var(--type-micro);
     color: var(--chart-label);
   }
@@ -412,7 +412,7 @@
     inset-block-start: var(--chart-tip-block-start);
     inset-inline-start: var(--chart-tip-inline-start);
     z-index: var(--z-tooltip);
-    padding: calc(var(--space-2xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1));
+    padding: var(--space-2xs) var(--space-xs);
     border-radius: var(--radius-xs);
     background: var(--chart-tooltip-bg);
     color: var(--chart-tooltip-fg);
@@ -520,7 +520,7 @@
   .c-legend--interactive .c-legend__item {
     cursor: pointer;
     border-radius: var(--radius-xs);
-    padding: calc(var(--space-3xs) * var(--density, 1)) calc(0.4rem * var(--density, 1));
+    padding: var(--space-3xs) calc(0.4rem * var(--density, 1));
     min-block-size: calc(1.5rem * var(--density, 1));
     transition:
       opacity var(--dur-fast) var(--ease-standard),
@@ -575,8 +575,8 @@
 
   .c-streaming-chart__pause {
     position: absolute;
-    inset-block-start: calc(var(--space-2xs) * var(--density, 1));
-    inset-inline-end: calc(var(--space-2xs) * var(--density, 1));
+    inset-block-start: var(--space-2xs);
+    inset-inline-end: var(--space-2xs);
     z-index: 1;
   }
 
@@ -584,7 +584,7 @@
   .c-streaming-chart__loading,
   .c-streaming-chart__error {
     color: var(--color-text-muted);
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
   }
 
   .c-streaming-chart svg {
@@ -613,9 +613,9 @@
   /* GAUGE — threshold-zoned dial */
   .c-gauge {
     display: grid;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     justify-items: center;
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     background: var(--color-surface-1);
@@ -662,7 +662,7 @@
   }
   .c-gauge__empty, .c-gauge__loading, .c-gauge__error {
     color: var(--color-text-muted);
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
   }
 
   /* AXIS — chart axis with ticks */
@@ -679,7 +679,7 @@
   .c-axis__tick {
     display: flex;
     align-items: center;
-    gap: calc(var(--space-3xs) * var(--density, 1));
+    gap: var(--space-3xs);
   }
   /* Value ticks positioned by --tick-pos (a percent of the numeric range), not */
   .c-axis--value-ticks {
@@ -803,7 +803,7 @@
   /* CATEGORY — listbox with bar tracks */
   .c-category {
     display: grid;
-    gap: calc(var(--space-3xs) * var(--density, 1));
+    gap: var(--space-3xs);
   }
   .c-category__item {
     display: grid;
@@ -811,8 +811,8 @@
        label text width ("Car" vs "Transit"). */
     grid-template-columns: minmax(4.5rem, auto) 1fr auto;
     align-items: center;
-    gap: calc(var(--space-2xs) * var(--density, 1));
-    padding: calc(var(--space-3xs) * var(--density, 1)) calc(0.5rem * var(--density, 1));
+    gap: var(--space-2xs);
+    padding: var(--space-3xs) calc(0.5rem * var(--density, 1));
     border-radius: var(--radius-sm);
   }
   .c-category__bar {
@@ -826,7 +826,7 @@
   /* DONUT — ring chart */
   .c-donut {
     display: grid;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     justify-items: center;
   }
   .c-donut__ring {
@@ -865,13 +865,13 @@
   }
   .c-donut__list {
     display: grid;
-    gap: calc(var(--space-3xs) * var(--density, 1));
+    gap: var(--space-3xs);
     inline-size: 100%;
   }
   .c-donut__item {
     display: flex;
     align-items: center;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     font-size: var(--type-sm);
   }
   .c-donut__item > * {
@@ -887,7 +887,7 @@
   /* TIME SERIES — bar/point chart with axis */
   .c-time-series {
     display: grid;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     /* R24-87: the tooltip is position:absolute; the host must be the containing
        block or the tip positions against BODY. */
     position: relative;
@@ -929,7 +929,7 @@
     font-size: var(--type-sm);
   }
   .c-pivot th, .c-pivot td {
-    padding: calc(var(--space-3xs) * var(--density, 1)) calc(0.5rem * var(--density, 1));
+    padding: var(--space-3xs) calc(0.5rem * var(--density, 1));
     border: 1px solid var(--color-border);
   }
   .c-pivot th {
@@ -940,7 +940,7 @@
   .c-pivot__toolbar {
     display: flex;
     flex-wrap: wrap;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     margin-block-end: calc(0.5rem * var(--density, 1));
   }
   .c-pivot__toolbar > * {

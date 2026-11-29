@@ -4,7 +4,7 @@
 /* 1. COMPARISON TABLE — feature matrices with unambiguous "yes" column. */
   .c-compare {
     display: grid;
-    gap: calc(var(--space-sm) * var(--density, 1));
+    gap: var(--space-sm);
     font-size: var(--type-sm);
   }
 
@@ -19,12 +19,12 @@
   .c-compare__loading,
   .c-compare__error {
     color: var(--color-text-muted);
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
   }
 
   .c-compare th,
   .c-compare td {
-    padding: calc(var(--space-sm) * var(--density, 1)) calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-sm) var(--space-md);
     text-align: start;
     border-block-end: 1px solid var(--color-border-subtle);
     vertical-align: top;
@@ -79,8 +79,8 @@
 /* 2. TESTIMONIAL */
   .c-testimonial {
     display: grid;
-    gap: calc(var(--space-md) * var(--density, 1));
-    padding: calc(var(--space-xl) * var(--density, 1));
+    gap: var(--space-md);
+    padding: var(--space-xl);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-xl);
     background: var(--color-surface-1);
@@ -123,8 +123,8 @@
     isolation: isolate;
     display: grid;
     justify-items: center;
-    gap: calc(var(--space-md) * var(--density, 1));
-    padding: calc(var(--space-3xl) * var(--density, 1)) var(--gutter);
+    gap: var(--space-md);
+    padding: var(--space-3xl) var(--gutter);
     text-align: center;
     overflow: hidden;
   }
@@ -176,15 +176,15 @@
   .c-pricing {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-    gap: calc(var(--space-md) * var(--density, 1));
+    gap: var(--space-md);
     align-items: start;
   }
 
   .c-price {
     display: flex;
     flex-direction: column;
-    gap: calc(var(--space-md) * var(--density, 1));
-    padding: calc(var(--space-lg) * var(--density, 1));
+    gap: var(--space-md);
+    padding: var(--space-lg);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-xl);
     background: var(--color-surface-1);
@@ -255,7 +255,7 @@
   .c-price__features li {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     align-items: start;
   }
 
@@ -270,7 +270,7 @@
   .c-logos {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr));
-    gap: calc(var(--space-lg) * var(--density, 1));
+    gap: var(--space-lg);
     align-items: center;
     justify-items: center;
   }
@@ -295,7 +295,7 @@
     content-visibility: auto;
     contain-intrinsic-size: auto 300px;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-    gap: calc(var(--space-2xl) * var(--density, 1));
+    gap: var(--space-2xl);
     align-items: center;
   }
 
@@ -303,7 +303,7 @@
   .c-showcase__loading,
   .c-showcase__error {
     color: var(--color-text-muted);
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
   }
 
   .c-showcase--reverse .c-showcase__media {
@@ -372,7 +372,7 @@
   .c-metrics {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
-    gap: calc(var(--space-lg) * var(--density, 1));
+    gap: var(--space-lg);
     padding-block: var(--space-lg);
     border-block: 1px solid var(--color-border);
   }
@@ -403,7 +403,7 @@
 /* 8. FAQ */
   .c-faq {
     display: grid;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     max-inline-size: 68ch;
   }
 
@@ -418,8 +418,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(var(--space-sm) * var(--density, 1));
-    padding: calc(var(--space-md) * var(--density, 1));
+    gap: var(--space-sm);
+    padding: var(--space-md);
     cursor: pointer;
     list-style: none;
     font-family: var(--font-display);
@@ -475,6 +475,6 @@
   .c-faq__loading,
   .c-faq__error {
     color: var(--color-text-muted);
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
   }
 }

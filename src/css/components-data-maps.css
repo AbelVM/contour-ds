@@ -7,7 +7,7 @@
     display: grid;
     grid-template-columns: auto 1fr;
     grid-template-rows: 1fr auto;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     inline-size: fit-content;
   }
 
@@ -156,8 +156,8 @@
   .c-coordinate {
     display: inline-flex;
     align-items: center;
-    gap: calc(var(--space-2xs) * var(--density, 1));
-    padding: calc(var(--space-2xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1));
+    gap: var(--space-2xs);
+    padding: var(--space-2xs) var(--space-xs);
     background: var(--color-surface-1);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
@@ -202,7 +202,7 @@
     background: var(--color-surface-1);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    padding: calc(var(--space-xs) * var(--density, 1));
+    padding: var(--space-xs);
     max-block-size: calc(16rem * var(--density, 1));
     overflow-y: auto;
   }
@@ -220,8 +220,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(var(--space-xs) * var(--density, 1));
-    padding: calc(var(--space-2xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1));
+    gap: var(--space-xs);
+    padding: var(--space-2xs) var(--space-xs);
     border-radius: var(--radius-sm);
     font-size: var(--type-sm);
 /* R24-78: item not pointer-draggable — reorder is keyboard-only (drag handle ArrowUp/Down); grab cursor promised mouse drag that does nothing. */
@@ -314,7 +314,7 @@
     min-inline-size: calc(1.5rem * var(--density, 1));
     min-block-size: calc(1.5rem * var(--density, 1));
     font-size: var(--type-xs);
-    padding: calc(var(--space-3xs) * var(--density, 1)) calc(var(--space-2xs) * var(--density, 1));
+    padding: var(--space-3xs) var(--space-2xs);
     border: 1px solid var(--color-control-edge);
     border-radius: var(--radius-xs);
     background: var(--color-surface-2);
@@ -324,7 +324,7 @@
 
   .c-layer-panel__rename-input {
     font-size: var(--type-sm);
-    padding: calc(var(--space-3xs) * var(--density, 1)) calc(var(--space-2xs) * var(--density, 1));
+    padding: var(--space-3xs) var(--space-2xs);
     border: 1px solid var(--color-control-edge);
     border-radius: var(--radius-xs);
     background: var(--color-surface-1);
@@ -335,7 +335,7 @@
   .c-layer-panel__loading,
   .c-layer-panel__error {
     color: var(--color-text-muted);
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
   }
 
   /* 8f. TIME SLIDER — temporal data scrubber */
@@ -343,8 +343,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(var(--space-sm) * var(--density, 1));
-    padding: calc(var(--space-xs) * var(--density, 1));
+    gap: var(--space-sm);
+    padding: var(--space-xs);
     background: var(--color-surface-1);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
@@ -424,7 +424,7 @@
     overflow: hidden;
     display: flex;
     align-items: flex-start;
-    padding: calc(var(--space-sm) * var(--density, 1));
+    padding: var(--space-sm);
   }
   .c-comparison__pane > * {
     min-inline-size: 0;
@@ -495,7 +495,7 @@
   .c-comparison__label {
     position: absolute;
     inset-block-start: var(--space-sm);
-    padding: calc(var(--space-xs) * var(--density, 1)) calc(var(--space-sm) * var(--density, 1));
+    padding: var(--space-xs) var(--space-sm);
     background: var(--color-surface-1);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
@@ -536,7 +536,7 @@
      inset-block-start: var(--chart-tip-block-start);
      inset-inline-start: var(--chart-tip-inline-start);
      z-index: var(--z-tooltip);
-     padding: calc(var(--space-2xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1));
+     padding: var(--space-2xs) var(--space-xs);
      border-radius: var(--radius-xs);
      background: var(--color-surface-3);
      color: var(--color-text);
@@ -630,7 +630,7 @@
      inset-block-start: var(--chart-tip-block-start);
      inset-inline-start: var(--chart-tip-inline-start);
      z-index: var(--z-tooltip);
-     padding: calc(var(--space-2xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1));
+     padding: var(--space-2xs) var(--space-xs);
      border-radius: var(--radius-xs);
      background: var(--color-surface-3);
      color: var(--color-text);
@@ -687,7 +687,7 @@
     inset-block-start: var(--chart-tip-block-start);
     inset-inline-start: var(--chart-tip-inline-start);
     z-index: var(--z-tooltip);
-    padding: calc(var(--space-2xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1));
+    padding: var(--space-2xs) var(--space-xs);
     border-radius: var(--radius-xs);
     background: var(--color-surface-3);
     color: var(--color-text);
@@ -735,7 +735,7 @@
   .c-catchment__tooltip {
     position: absolute;
     z-index: var(--z-tooltip);
-    padding: calc(var(--space-2xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1));
+    padding: var(--space-2xs) var(--space-xs);
     border-radius: var(--radius-xs);
     background: var(--color-surface-3);
     color: var(--color-text);
@@ -874,8 +874,8 @@
     position: absolute;
     display: flex;
     flex-direction: column;
-    gap: calc(var(--space-2xs) * var(--density, 1));
-    padding: calc(var(--space-sm) * var(--density, 1));
+    gap: var(--space-2xs);
+    padding: var(--space-sm);
     max-inline-size: calc(100% - var(--space-lg));
     max-block-size: calc(100% - var(--space-lg));
     overflow: auto;
@@ -921,7 +921,7 @@
   .c-map-footer > * {
     flex: 1 1 0;
     min-inline-size: 0;
-    padding: calc(var(--space-sm) * var(--density, 1));
+    padding: var(--space-sm);
   }
   /* The legend carries a ramp and scale — give it more basis and a floor so
      it does not collapse to an unreadable sliver beside the survey/instrument. */
@@ -932,7 +932,7 @@
 
   /* BOX — padded container used inside panels (Airship-inspired) */
   .c-box {
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
     border-radius: var(--radius-md);
     background: var(--color-surface-1);
   }
@@ -946,7 +946,7 @@
     flex: 0 0 auto;
     display: flex;
     flex-direction: column;
-    gap: calc(var(--space-xs) * var(--density, 1));
+    gap: var(--space-xs);
   }
 
   .c-container--scrollable {
@@ -979,8 +979,8 @@
     flex: 0 0 auto;
     display: flex;
     align-items: center;
-    gap: calc(var(--space-sm) * var(--density, 1));
-    padding: calc(var(--space-md) * var(--density, 1));
+    gap: var(--space-sm);
+    padding: var(--space-md);
     border-block-end: var(--hairline);
   }
   .c-app__header > * {
@@ -989,12 +989,12 @@
   }
 
   .c-app__title {
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
     font-weight: var(--weight-semibold);
   }
 
   .c-app-body__title {
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
   }
 
   .c-app__main {
@@ -1044,7 +1044,7 @@
   .c-scale-bar {
     display: inline-flex;
     align-items: center;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     font-family: var(--font-mono);
     font-size: var(--type-micro);
     color: var(--color-text-muted);
@@ -1100,7 +1100,7 @@
   .c-instrument {
     display: flex;
     flex-wrap: wrap;
-    gap: calc(var(--space-xs) * var(--density, 1));
+    gap: var(--space-xs);
     font-family: var(--font-mono);
     font-size: var(--type-micro);
     letter-spacing: var(--tracking-wide);
@@ -1112,7 +1112,7 @@
   .c-instrument__loading,
   .c-instrument__error {
     color: var(--color-text-muted);
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
   }
 
   .c-instrument__item {
@@ -1183,8 +1183,8 @@
   /* LAYER SWITCHER — the canonical map control */
   .c-layer-switch {
     display: grid;
-    gap: calc(var(--space-2xs) * var(--density, 1));
-    padding: calc(var(--space-sm) * var(--density, 1));
+    gap: var(--space-2xs);
+    padding: var(--space-sm);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     background: var(--color-surface-1);
@@ -1196,7 +1196,7 @@
   .c-basemap-switcher {
     display: inline-flex;
     flex-wrap: wrap;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
   }
   .c-basemap-switcher__item {
     border: 1px solid var(--color-border);
@@ -1215,8 +1215,8 @@
   .c-map-legend {
     display: inline-flex;
     flex-direction: column;
-    gap: calc(var(--space-2xs) * var(--density, 1));
-    padding: calc(var(--space-xs) * var(--density, 1));
+    gap: var(--space-2xs);
+    padding: var(--space-xs);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
     background: var(--color-surface-1);
@@ -1224,7 +1224,7 @@
   .c-map-legend__list {
     display: flex;
     flex-direction: column;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -1232,7 +1232,7 @@
   .c-map-legend__item {
     display: flex;
     align-items: center;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     font-size: var(--type-sm);
   }
   .c-map-legend__swatch {
@@ -1295,15 +1295,15 @@
   .c-layer-switch__loading,
   .c-layer-switch__error {
     color: var(--color-text-muted);
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
   }
 
   .c-layer-switch__item {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(var(--space-sm) * var(--density, 1));
-    padding: calc(var(--space-2xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1));
+    gap: var(--space-sm);
+    padding: var(--space-2xs) var(--space-xs);
     border-radius: var(--radius-sm);
     cursor: pointer;
     font-size: var(--type-sm);
@@ -1378,7 +1378,7 @@
     flex: 1;
     min-inline-size: 0;
     overflow: auto;
-    padding: calc(var(--space-sm) * var(--density, 1));
+    padding: var(--space-sm);
     background: var(--color-surface-1);
   }
 
@@ -1405,7 +1405,7 @@
   .c-split-pane {
     display: flex;
     align-items: stretch;
-    gap: calc(var(--space-sm) * var(--density, 1));
+    gap: var(--space-sm);
     min-block-size: calc(12rem * var(--density, 1));
     contain: layout;
   }
@@ -1417,7 +1417,7 @@
     min-inline-size: 0;
     min-block-size: 0;
     overflow: auto;
-    padding: calc(var(--space-sm) * var(--density, 1));
+    padding: var(--space-sm);
     background: var(--color-surface-1);
   }
   .c-split-view__pane--left {

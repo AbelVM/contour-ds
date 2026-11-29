@@ -5,7 +5,7 @@
   .c-skeleton-group {
     display: flex;
     flex-direction: column;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
   }
 
   .c-skeleton {
@@ -57,7 +57,7 @@
   .c-loading {
     display: inline-flex;
     align-items: center;
-    gap: calc(var(--space-xs) * var(--density, 1));
+    gap: var(--space-xs);
   }
 
   .c-spinner {
@@ -85,8 +85,8 @@
     contain-intrinsic-size: auto 200px;
     display: grid;
     justify-items: center;
-    gap: calc(var(--space-2xs) * var(--density, 1));
-    padding: calc(var(--space-xl) * var(--density, 1)) calc(var(--space-lg) * var(--density, 1));
+    gap: var(--space-2xs);
+    padding: var(--space-xl) var(--space-lg);
     border: 1px dashed var(--color-border);
     border-radius: var(--radius-lg);
     text-align: center;

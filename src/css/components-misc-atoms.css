@@ -88,17 +88,17 @@
   .c-breadcrumb__loading,
   .c-breadcrumb__error {
     color: var(--color-text-muted);
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
   }
 
   .c-pagination {
     display: flex;
     align-items: center;
-    gap: calc(var(--space-3xs) * var(--density, 1));
+    gap: var(--space-3xs);
     flex-wrap: wrap;
   }
   .c-pagination__ellipsis {
-    padding-inline: calc(var(--space-3xs) * var(--density, 1));
+    padding-inline: var(--space-3xs);
     color: var(--color-text-muted);
     user-select: none;
   }
@@ -107,7 +107,7 @@
   .c-pagination__loading,
   .c-pagination__error {
     color: var(--color-text-muted);
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
   }
 
   .c-pagination__link {

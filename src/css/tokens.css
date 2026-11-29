@@ -127,6 +127,12 @@
     --space-2xl: 3.5rem;
     --space-3xl: 5rem;
 
+    /* R31-010: density is a property of the space scale, not a per-declaration
+       multiplier. A component opts in once by using `var(--space-*)`; the
+       [data-density] scopes below re-declare the scale so compact/roomy move
+       every gap together. `--density` remains for non-space geometry (row
+       heights, fixed dimensions) that is not a space token. */
+
     /* Semantic rhythm */
     --space-stack: 1.25rem; /* sibling blocks in a component */
     --space-cluster: 2rem; /* groups of components */
@@ -251,7 +257,7 @@
    --density-roomy: 1.28;
     --density-type: 1;
     --density-type-compact: 0.875;
-    --density-row: calc(var(--space-2xs) + var(--space-2xs) * var(--density));
+    --density-row: calc(var(--space-2xs) * 2);
 
     /* -- Primary (Tidal) --------------------------------------------- */
     --color-primary: light-dark(var(--brand-600), var(--brand-400));
@@ -520,6 +526,32 @@
     --color-selection: light-dark(oklch(92% 0.04 var(--brand-hue)), oklch(28% 0.05 var(--brand-hue)));
     --color-link: light-dark(var(--brand-700), var(--brand-300));
     --color-link-hover: light-dark(var(--brand-800), var(--brand-200));
+  }
+
+  /* R31-010: density scopes. The space scale is re-declared per density so a
+     component that uses `var(--space-*)` moves with density in one place. The
+     multipliers match --density-compact (0.72) / --density-roomy (1.28). */
+  [data-density="compact"] {
+    --space-3xs: 0.18rem;
+    --space-2xs: 0.36rem;
+    --space-xs: 0.54rem;
+    --space-sm: 0.72rem;
+    --space-md: 0.9rem;
+    --space-lg: 1.26rem;
+    --space-xl: 1.8rem;
+    --space-2xl: 2.52rem;
+    --space-3xl: 3.6rem;
+  }
+  [data-density="roomy"] {
+    --space-3xs: 0.32rem;
+    --space-2xs: 0.64rem;
+    --space-xs: 0.96rem;
+    --space-sm: 1.28rem;
+    --space-md: 1.6rem;
+    --space-lg: 2.24rem;
+    --space-xl: 3.2rem;
+    --space-2xl: 4.48rem;
+    --space-3xl: 6.4rem;
   }
   /* 17. THEME SET — the extension point, not a set of themes */
 

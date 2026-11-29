@@ -13,8 +13,8 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: calc(var(--space-2xs) * var(--density, 1));
-    padding: calc(var(--space-lg) * var(--density, 1));
+    gap: var(--space-2xs);
+    padding: var(--space-lg);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     background: var(--color-surface-1);
@@ -61,7 +61,7 @@
   /* Container query: reduce padding when the card is narrow. */
   @container (inline-size < 16rem) {
     .c-card {
-      padding: calc(var(--space-md) * var(--density, 1));
+      padding: var(--space-md);
     }
   }
 
@@ -86,7 +86,7 @@
   .c-plate {
     position: relative;
     overflow: clip;
-    padding: calc(var(--space-xl) * var(--density, 1));
+    padding: var(--space-xl);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-2xl);
     background: var(--gradient-plate);
@@ -114,7 +114,7 @@
   .c-feature {
     display: flex;
     flex-direction: column;
-    gap: calc(var(--space-xs) * var(--density, 1));
+    gap: var(--space-xs);
     padding-block-start: var(--space-lg);
     border-block-start: 1px solid var(--color-border);
   }
@@ -176,7 +176,7 @@
   .c-section-head {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    gap: calc(var(--space-md) * var(--density, 1));
+    gap: var(--space-md);
     align-items: start;
     margin-block-end: var(--space-xl);
     max-inline-size: calc(54rem * var(--density, 1));
@@ -216,13 +216,13 @@
   .c-readout__loading,
   .c-readout__error {
     color: var(--color-text-muted);
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
   }
 
   .c-readout__row {
     display: grid;
     grid-template-columns: minmax(calc(6rem * var(--density, 1)), auto) minmax(0, 1fr);
-    gap: calc(var(--space-sm) * var(--density, 1));
+    gap: var(--space-sm);
     align-items: baseline;
     padding-block: calc(0.55rem * var(--density, 1));
     border-block-end: 1px dashed var(--color-border-subtle);
@@ -282,7 +282,7 @@
   .c-stat__loading,
   .c-stat__error {
     color: var(--color-text-muted);
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
   }
 
   .c-stat__label {

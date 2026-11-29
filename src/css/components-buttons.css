@@ -12,8 +12,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: calc(var(--space-2xs) * var(--density, 1));
-    padding: calc(var(--space-sm) * var(--density, 1)) calc(var(--space-md) * var(--density, 1));
+    gap: var(--space-2xs);
+    padding: var(--space-sm) var(--space-md);
     min-block-size: var(--target-control);
     border: 1px solid var(--btn-border);
     border-radius: var(--radius-pill);
@@ -176,7 +176,7 @@
   .c-btn-group {
     display: inline-flex;
     align-items: stretch;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     flex-wrap: wrap;
   }
 
@@ -310,7 +310,7 @@
     display: inline-flex;
     min-block-size: var(--target-option);
     align-items: center;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     padding: calc(0.35rem * var(--density, 1)) calc(0.7rem * var(--density, 1));
     transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
     border-radius: var(--radius-pill);
@@ -393,7 +393,7 @@
 
   /* Keyboard shortcut help overlay. */
   .c-shortcut-overlay__title {
-    padding: calc(var(--space-sm) * var(--density, 1));
+    padding: var(--space-sm);
   }
 
   .c-shortcut-overlay {
@@ -415,7 +415,7 @@
     background: var(--color-surface-1);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
-    padding: calc(var(--space-lg) * var(--density, 1));
+    padding: var(--space-lg);
     max-inline-size: calc(32rem * var(--density, 1));
     inline-size: 90vw;
     max-block-size: 80vh;
@@ -431,7 +431,7 @@
 
   .c-shortcut-list {
     display: grid;
-    gap: calc(var(--space-xs) * var(--density, 1));
+    gap: var(--space-xs);
   }
 
   .c-shortcut-row {
@@ -439,8 +439,8 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: calc(var(--space-md) * var(--density, 1));
-    padding: calc(var(--space-2xs) * var(--density, 1)) 0;
+    gap: var(--space-md);
+    padding: var(--space-2xs) 0;
   }
   .c-shortcut-row > * {
     min-inline-size: 0;
@@ -454,7 +454,7 @@
   .c-shortcut-row__keys {
     display: flex;
     flex-wrap: wrap;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
   }
   .c-shortcut-row__keys > * {
     min-inline-size: 0;

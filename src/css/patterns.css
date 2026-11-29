@@ -5,7 +5,7 @@
   .c-landing-hero {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-    gap: calc(var(--space-2xl) * var(--density, 1));
+    gap: var(--space-2xl);
     align-items: center;
     padding-block: var(--space-3xl) var(--space-2xl);
   }
@@ -70,28 +70,28 @@
   }
 
   .c-landing-hero__preview-body {
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
     display: grid;
-    gap: calc(var(--space-sm) * var(--density, 1));
+    gap: var(--space-sm);
   }
 
   /* Feature grid — deliberately not a uniform card grid. */
   .c-landing-features {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-    gap: calc(var(--space-xl) * var(--density, 1)) calc(var(--space-lg) * var(--density, 1));
+    gap: var(--space-xl) var(--space-lg);
   }
 
   .c-landing-features__empty,
   .c-landing-features__loading,
   .c-landing-features__error {
     color: var(--color-text-muted);
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
   }
 
   .c-landing-features__item {
     display: grid;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     align-content: start;
   }
 
@@ -128,7 +128,7 @@
   .c-docs-shell {
     display: grid;
     grid-template-columns: 15rem minmax(0, 1fr) 13rem;
-    gap: calc(var(--space-2xl) * var(--density, 1));
+    gap: var(--space-2xl);
     align-items: start;
   }
 
@@ -235,7 +235,7 @@
   .c-docs-shell__header {
     display: flex;
     align-items: flex-start;
-    gap: calc(var(--space-md) * var(--density, 1));
+    gap: var(--space-md);
     flex-wrap: wrap;
     margin-block-end: var(--space-lg);
   }
@@ -336,7 +336,7 @@
 /* DASHBOARD SHELL — sticky toolbar, filter bar, KPI row, chart grid, detail table. */
   .c-dash-shell {
     display: grid;
-    gap: calc(var(--space-md) * var(--density, 1));
+    gap: var(--space-md);
   }
 
   .c-dash-toolbar {
@@ -345,7 +345,7 @@
     z-index: var(--z-sticky);
     display: flex;
     align-items: center;
-    gap: calc(var(--space-sm) * var(--density, 1));
+    gap: var(--space-sm);
     flex-wrap: wrap;
     padding: 0.7rem var(--space-md);
     border: 1px solid var(--color-border);
@@ -375,7 +375,7 @@
   .c-dash-kpi-row {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-    gap: calc(var(--space-md) * var(--density, 1));
+    gap: var(--space-md);
   }
 
   /* A live indicator that says when the data was last refreshed. */
@@ -391,14 +391,14 @@
 /* RECIPE FRAME — complete screen rendered in a device frame for in-context judgment. */
   .c-recipe {
     display: grid;
-    gap: calc(var(--space-md) * var(--density, 1));
+    gap: var(--space-md);
     margin-block-start: var(--space-2xl);
   }
 
   .c-recipe__head {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    gap: calc(var(--space-md) * var(--density, 1));
+    gap: var(--space-md);
     align-items: start;
   }
 
@@ -456,7 +456,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.4rem;
-    padding: calc(var(--space-2xs) * var(--density, 1)) 0.75rem;
+    padding: var(--space-2xs) 0.75rem;
     border-block-end: 1px solid var(--color-border-subtle);
     background: var(--color-surface-2);
   }
@@ -479,12 +479,12 @@
   }
 
   .c-recipe__canvas {
-    padding: calc(var(--space-lg) * var(--density, 1));
+    padding: var(--space-lg);
   }
 
   @container (inline-size < 46rem) {
     .c-recipe__canvas {
-      padding: calc(var(--space-md) * var(--density, 1));
+      padding: var(--space-md);
     }
   }
 
@@ -492,14 +492,14 @@
   .c-affordances {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: calc(var(--space-md) * var(--density, 1));
+    gap: var(--space-md);
   }
 
   .c-affordance {
     display: grid;
     gap: 0.6rem;
     align-content: start;
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     background: var(--color-surface-1);
@@ -509,9 +509,9 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     min-block-size: 2.75rem;
-    padding: calc(var(--space-2xs) * var(--density, 1));
+    padding: var(--space-2xs);
     border-radius: var(--radius-sm);
     background: var(--color-surface-2);
   }
