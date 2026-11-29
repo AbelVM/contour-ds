@@ -350,13 +350,6 @@ class's own observed list against its own reads. Add the attribute to
 - Progressive enhancement only. The page is fully usable without it.
 - Native elements first: `<dialog>`, `<details>`, popover, `<input type=range>`.
   Add JavaScript only to add behaviour the platform cannot.
-- **Web-component family bundles (R31-020, decision §6.2 option b).** Each
-  `contour-wc-<family>.esm.js` inlines its own copy of the shared core, so it is
-  self-contained but two families on one page create two `ContourBase` classes
-  and two `REGISTERED` arrays. Load **one** family bundle per page; for a page
-  that mixes families, load the monolith `contour-wc.esm.min.js`. A shared
-  `contour-wc-core.esm.js` (option a) is the long-term fix but changes bundle
-  identity and the import gate, so it is deferred.
 
 ### Icons
 
