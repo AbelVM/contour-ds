@@ -155,6 +155,11 @@ jobs:
       - name: Check semantic tokens carry a description
         run: node tools/check-token-descriptions.mjs
 
+      # Density is applied by hand ~976 times; this ratchet blocks a new hand
+      # multiplication and reports coverage (R31-010, decision §6.3).
+      - name: Check density coverage (ratchet)
+        run: node tools/check-density.mjs
+
       # The component contract is generated, so it can be stale, hand-edited or
       # invented. This gate reads the shipped file and holds every name in it
       # against src/css: blocks the inventory sees, elements/variants that fold

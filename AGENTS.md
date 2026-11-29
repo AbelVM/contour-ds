@@ -490,6 +490,7 @@ node tools/check-size.mjs      # refuses a stale dist/, not only a big one
 node tools/check-dist.mjs      # the shipped bundle loads cleanly and is free of minifier corruption
 node tools/check-export.mjs    # every declared token is exported or ledgered with a reason; dist equals a fresh derivation
 node tools/check-token-descriptions.mjs # semantic tokens carry a $description (ratchet; R31-162)
+node tools/check-density.mjs   # density hand-multiplication ratchet (R31-010; floor 976, lower as migration proceeds)
 node tools/check-components.mjs # the component contract resolves against src/css; no host-set input indexed as a token
 node tools/check-docs.mjs      # dist/docs/ is the guide's own prose re-derived byte for byte: no URL, no markup, census rows reconcile
 node tools/check-registry.mjs  # dist/registry/ points at files that exist, says nothing about a host it does not have, and equals a fresh derivation
