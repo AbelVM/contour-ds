@@ -716,7 +716,14 @@
         // R24-01 / R28-09: reconnected, not re-specified. Reset _wired* flags and re-run enhance() so disposables (document/win...
         this._wireFormData();
         for (const key of Object.keys(this)) {
-          if (key.startsWith("_wired") && key !== "_wiredFormData") {
+          // CI-11: _wiredFormData and _wiredValueTracking are NOT reset here.
+          // Their listeners live on the host and survive a disconnect (they are
+          // added outside _runEnhance, so _contourHostListeners does not track
+          // them and disconnectedCallback does not remove them). Resetting the
+          // flag would re-add a duplicate pair on every reconnect. _wireFormData
+          // re-wires against a new form owner via its own disposer; value
+          // tracking is host-bound and needs no re-wire.
+          if (key.startsWith("_wired") && key !== "_wiredFormData" && key !== "_wiredValueTracking") {
             this[key] = false;
           }
         }

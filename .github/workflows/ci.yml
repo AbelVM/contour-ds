@@ -181,10 +181,10 @@ jobs:
       - name: Check the Libreship integration guide against the shipped contracts
         run: node tools/check-libreship.mjs
 
-      # --node-only leaves out the sixteen gates that import tools/audit/lib/browser.mjs.
+      # --node-only leaves out the seventeen gates that import tools/audit/lib/browser.mjs.
       # That module exits 1 at import time when it cannot resolve a driver, and this
-      # job installs no browser, so the full sweep would report sixteen import failures
-      # rather than sixteen measurements. The browser gates run in the `contract` job,
+      # job installs no browser, so the full sweep would report seventeen import failures
+      # rather than seventeen measurements. The browser gates run in the `contract` job,
       # which installs a driver on purpose; doctor names the ones it skipped.
       - name: Run the node gate sweep
         run: node tools/doctor.mjs --node-only
@@ -386,6 +386,11 @@ jobs:
       # slotted control (R31-19, decision §6.1).
       - name: Shadow-wrapper content model (deleted shells, label association)
         run: node tools/audit/shadow-content-model.mjs
+      # A component frameworks move is disconnected/reconnected repeatedly; host
+      # listeners and adopted sheets must not accumulate. This gate runs 100
+      # mount/unmount cycles and requires the counts to stay flat (R31-161, P-2).
+      - name: Memory / listener leak gate (100 mount/unmount cycles)
+        run: node tools/audit/leak-gate.mjs
       # MapLibre is the supported engine, but the seam is engine-agnostic: this
       # gate drives contour-map-area against a stub engine (no tiles, no network)
       # and requires attach/ready/resize/viewport to hold and a re-attach to
