@@ -29,6 +29,7 @@ export interface ContourBadgeOverflowElement extends ContourElement{count?:S;max
 export interface ContourBannerElement extends ContourElement{message?:S;variant?:S;}
 export interface ContourBasemapSwitcherElement extends ContourElement{items?:S;value?:S;label?:S;}
 export interface ContourBivariateElement extends ContourDataElement{size?:S;axisX?:S;axisY?:S;colors?:S;selected?:S;}
+export interface ContourBivariateLegendElement extends ContourElement{size?:S;axisX?:S;axisY?:S;colors?:S;selected?:S;}
 export interface ContourBrandElement extends ContourElement{name?:S;tag?:S;}
 export interface ContourBreadcrumbElement extends ContourElement{items?:S;separator?:S;max?:number;src?:S;}
 export interface ContourBrownoutElement extends ContourElement{level?:S;}
@@ -67,6 +68,7 @@ export interface ContourDashToolbarElement extends ContourElement{title?:S;actio
 export interface ContourDashboardGridElement extends ContourElement{cols?:S;gap?:S;}
 export interface ContourDataExportElement extends ContourElement{data?:S;format?:S;filename?:S;label?:S;}
 export interface ContourDataGridElement extends ContourDataElement{columns?:S;rows?:S;page?:S;filter?:S;"page-size"?:S;resizable?:boolean;virtual?:boolean;"row-height"?:S;loading?:S;error?:S;empty?:S;}
+export interface ContourDataTableElement extends ContourDataElement{columns?:S;rows?:S;page?:number;pageSize?:number;}
 export interface ContourDatamarkElement extends ContourElement{value?:S;unit?:S;label?:S;format?:S;locale?:S;}
 export interface ContourDatePickerElement extends ContourFormElementBase{value?:S;range?:boolean;rangeStart?:S;rangeEnd?:S;label?:S;disabled?:boolean;error?:S;help?:S;time?:boolean;min?:S;max?:S;locale?:S;}
 export interface ContourDateRangeElement extends ContourFormElementBase{start?:S;end?:S;label?:S;time?:boolean;min?:S;max?:S;locale?:S;name?:S;required?:boolean;disabled?:boolean;}
@@ -251,7 +253,7 @@ declare global { interface HTMLElementTagNameMap {
   "contour-banner":ContourBannerElement;
   "contour-basemap-switcher":ContourBasemapSwitcherElement;
   "contour-bivariate":ContourBivariateElement;
-  "contour-bivariate-legend":ContourElement;
+  "contour-bivariate-legend":ContourBivariateLegendElement;
   "contour-box":ContourElement;
   "contour-brand":ContourBrandElement;
   "contour-breadcrumb":ContourBreadcrumbElement;
@@ -294,7 +296,7 @@ declare global { interface HTMLElementTagNameMap {
   "contour-dashboard-grid":ContourDashboardGridElement;
   "contour-data-export":ContourDataExportElement;
   "contour-data-grid":ContourDataGridElement;
-  "contour-data-table":ContourElement;
+  "contour-data-table":ContourDataTableElement;
   "contour-datamark":ContourDatamarkElement;
   "contour-date-picker":ContourDatePickerElement;
   "contour-date-range":ContourDateRangeElement;

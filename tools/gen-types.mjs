@@ -58,12 +58,15 @@ const parseComponentFile = (filePath) => {
     defineMap.set(m[2], m[1]);
   }
 
-  // Find all class ContourXxx extends ContourBase { ... } blocks
-  const classRegex = /class\s+(Contour\w+)\s+extends\s+ContourBase\s*\{([\s\S]*?)(?=\nclass\s+Contour|\n\/\/\s*==|$)/g;
+  // Find all class ContourXxx extends ContourBase { ... } blocks. A class may
+  // extend another Contour class (e.g. ContourDataTable extends ContourTable),
+  // so match `extends Contour\w+` and inherit the base's properties when the
+  // subclass declares none of its own (R31-118: data-table had no typed attrs).
+  const classRegex = /class\s+(Contour\w+)\s+extends\s+(Contour\w+)\s*\{([\s\S]*?)(?=\nclass\s+Contour|\n\/\/\s*==|$)/g;
   let match;
   while ((match = classRegex.exec(src)) !== null) {
     const className = match[1];
-    const body = match[2];
+    const body = match[3];
 
     // Extract the return value of a static getter by counting braces/brackets.
     // Finds `static get X() { return <value>; }` and returns the raw <value> text.
@@ -107,6 +110,7 @@ const parseComponentFile = (filePath) => {
 
     components.push({
       className,
+      baseClass: match[2],
       tag: defineMap.get(className) || classToTag(className),
       observed,
       properties,
@@ -128,6 +132,21 @@ for (const file of fragmentFiles) {
   const comps = parseComponentFile(join(wcDir, file));
   allComponents.push(...comps);
 }
+
+// R31-118: a subclass that declares no properties of its own inherits its
+// base's attributes, so `contour-data-table` (extends ContourTable) is typed
+// with the table's columns/rows/page/pageSize instead of a bare ContourElement.
+const byClass = new Map(allComponents.map((c) => [c.className, c]));
+const inheritProps = (comp, seen = new Set()) => {
+  if (seen.has(comp.className)) return comp.properties;
+  seen.add(comp.className);
+  if (Object.keys(comp.properties).length === 0 && comp.baseClass && byClass.has(comp.baseClass)) {
+    comp.properties = inheritProps(byClass.get(comp.baseClass), seen);
+    comp.observed = comp.observed.length ? comp.observed : byClass.get(comp.baseClass).observed;
+  }
+  return comp.properties;
+};
+for (const comp of allComponents) inheritProps(comp);
 
 // Parse actual registered light-DOM tags from all WC source files for
 // define("contour-...") calls, so the TagNameMap never promises elements
