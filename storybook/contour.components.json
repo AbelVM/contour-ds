@@ -5,7 +5,7 @@
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
     "blocks": 254,
-    "elements": 954,
+    "elements": 955,
     "variants": 141,
     "states": 425,
     "tokens": 2828,
@@ -74,7 +74,7 @@
       "sheets": [
         "components-data-tables.css"
       ],
-      "rules": 11,
+      "rules": 13,
       "elements": [
         "c-activity__dot",
         "c-activity__dot--accent",
@@ -82,6 +82,7 @@
         "c-activity__dot--primary",
         "c-activity__empty",
         "c-activity__error",
+        "c-activity__glyph",
         "c-activity__item",
         "c-activity__loading",
         "c-activity__text",

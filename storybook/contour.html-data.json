@@ -76,7 +76,7 @@
       "name": "contour-activity",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-activity` (complete-widget). Elements: c-activity__dot, c-activity__dot--accent, c-activity__dot--danger, c-activity__dot--primary, c-activity__empty, c-activity__error, c-activity__item, c-activity__loading, c-activity__text, c-activity__time. Parts: activity. Slots: (default)."
+        "value": "Contour component `c-activity` (complete-widget). Elements: c-activity__dot, c-activity__dot--accent, c-activity__dot--danger, c-activity__dot--primary, c-activity__empty, c-activity__error, c-activity__glyph, c-activity__item, c-activity__loading, c-activity__text, c-activity__time. Parts: activity. Slots: (default)."
       },
       "attributes": [
         {

@@ -17507,6 +17507,14 @@ class ContourActivity extends ContourBase {
             dot.className = "c-activity__dot c-activity__dot--" + (it.variant || "primary");
             dot.setAttribute("aria-hidden", "true");
             item.appendChild(dot);
+            // R31-158: an event glyph beside the dot (the dot stays the
+            // unread/status mark); the glyph names the event kind.
+            const GLYPH = { primary: "i-info", success: "i-check-circle", warning: "i-alert", danger: "i-x" };
+            const glyph = document.createElement("span");
+            glyph.className = "c-activity__glyph";
+            glyph.setAttribute("aria-hidden", "true");
+            glyph.innerHTML = '<svg viewBox="0 0 24 24"><use href="#' + (GLYPH[it.variant] || "i-info") + '" /></svg>';
+            item.appendChild(glyph);
             const text = document.createElement("span");
             text.className = "c-activity__text";
             text.textContent = typeof it === "string" ? it : (it.text || it.label || "");

@@ -258,6 +258,13 @@
     border-radius: 50%;
     background: var(--color-text-subtle);
   }
+  /* R31-158: the event glyph beside the dot. */
+  .c-activity__glyph {
+    display: inline-flex;
+    inline-size: calc(0.9rem * var(--density, 1));
+    block-size: calc(0.9rem * var(--density, 1));
+  }
+  .c-activity__glyph svg { inline-size: 100%; block-size: 100%; }
 
   .c-activity__dot--primary {
     background: var(--color-primary);
