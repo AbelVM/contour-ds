@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-11-29T13:55:10.578Z",
-  "sourceRevision": "1fe212b7823e36beb9d6614ce8e004844c3c1867",
+  "builtAt": "2026-11-29T16:31:16.154Z",
+  "sourceRevision": "b33d9f5775df5e0d152ef43d59feec904a71dc7c",
   "sources": {
     "src/css/base.css": {
       "bytes": 12668,
@@ -18,14 +18,14 @@
       "sha256": "19d5b83f8bc161e6"
     },
     "src/css/components-cards.css": {
-      "bytes": 8582,
-      "mtimeMs": 1795951449739.5984,
-      "sha256": "49beba6fd1678958"
+      "bytes": 8823,
+      "mtimeMs": 1795968393450.0674,
+      "sha256": "77a927f9aa683fe0"
     },
     "src/css/components-data-charts.css": {
-      "bytes": 29547,
-      "mtimeMs": 1795951449739.5984,
-      "sha256": "f4c9162975dfa547"
+      "bytes": 29725,
+      "mtimeMs": 1795969281843.1394,
+      "sha256": "f07f5b2544bfa90a"
     },
     "src/css/components-data-dashboard.css": {
       "bytes": 12176,
@@ -33,9 +33,9 @@
       "sha256": "59ab2074bba24c0b"
     },
     "src/css/components-data-maps.css": {
-      "bytes": 40833,
-      "mtimeMs": 1795960157687.4263,
-      "sha256": "ef4285b8ff9007ce"
+      "bytes": 42549,
+      "mtimeMs": 1795969113410.2993,
+      "sha256": "7cbce96f9c42992b"
     },
     "src/css/components-data-tables.css": {
       "bytes": 10948,
@@ -423,9 +423,9 @@
       "sha256": "e3c004dac0dd251e"
     },
     "index.html": {
-      "bytes": 1780660,
-      "mtimeMs": 1795960506103.3813,
-      "sha256": "4a0a77695e8d99df"
+      "bytes": 1790928,
+      "mtimeMs": 1795969330964.9653,
+      "sha256": "1f095e02e0043abc"
     }
   },
   "outputs": {}

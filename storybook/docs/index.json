@@ -1,15 +1,15 @@
 {
   "version": "1.0",
   "source": "index.html",
-  "sourceSha256": "4a0a77695e8d99df",
-  "lastUpdated": "2026-11-29T13:34:26+01:00",
+  "sourceSha256": "1f095e02e0043abc",
+  "lastUpdated": "2026-11-29T17:28:35+01:00",
   "generatedBy": "tools/build.mjs, from index.html",
   "statement": "Machine-readable copy of the style guide's prose, generated and never hand-edited. Sections are listed in guide order; titles, prose and counts are quoted or counted, not authored. Prose is verbatim: a paragraph here is the guide's own sentence, never a sentence this generator wrote. Contains no URL: the project is private until v1.0.",
   "counts": {
     "sections": 27,
     "inRail": 27,
     "titled": 26,
-    "blocksReferenced": 237,
+    "blocksReferenced": 241,
     "guideOnlyClasses": 0
   },
   "sections": [
@@ -122,7 +122,7 @@
       "title": "Data display",
       "marker": "13",
       "file": "docs/data.md",
-      "blocks": 39,
+      "blocks": 41,
       "inRail": true
     },
     {
@@ -130,7 +130,7 @@
       "title": "Field",
       "marker": "14",
       "file": "docs/field.md",
-      "blocks": 36,
+      "blocks": 38,
       "inRail": true
     },
     {
@@ -232,19 +232,15 @@
   ],
   "coverage": {
     "contractBlocks": 254,
-    "namedBySections": 237,
+    "namedBySections": 241,
     "notNamedByAnySection": [
-      "c-basemap-switcher",
       "c-code-tabs-panel",
-      "c-column-picker",
       "c-combobox-list",
       "c-combobox-option",
       "c-command-list",
       "c-donut-glyph",
       "c-icon",
-      "c-map-legend",
       "c-purity-ring",
-      "c-reference-rule",
       "c-shortcut-list",
       "c-shortcut-overlay",
       "c-shortcut-panel",
