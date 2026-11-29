@@ -459,7 +459,10 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                     </details></div>
             <p class="ds-panel__prose">
               Import only the family you need: each per-family bundle includes the shared core plus
-              that family's components.
+              that family's components. Load <strong>one</strong> family bundle per page — each
+              carries its own copy of the core, so two families on one page create two element
+              registries. For a page that mixes families, load the monolith
+              (<code>contour-wc.esm.min.js</code>) instead.
             </p>
           </div>
 
