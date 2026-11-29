@@ -12226,6 +12226,7 @@
         "skeleton",
         "persist",
         "density",
+        "visible-columns",
         "cache-key",
         "lazy",
         "no-cache",

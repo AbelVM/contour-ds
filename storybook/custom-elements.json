@@ -28277,6 +28277,13 @@
                 "text": "string"
               },
               "description": "Attribute for c-table."
+            },
+            {
+              "name": "visible-columns",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-table."
             }
           ],
           "members": [
@@ -28455,6 +28462,14 @@
                 "text": "string | null"
               },
               "attribute": "virtual"
+            },
+            {
+              "kind": "field",
+              "name": "visibleColumns",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "visible-columns"
             }
           ],
           "events": [

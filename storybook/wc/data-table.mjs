@@ -31,7 +31,7 @@ import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.m
  */
 class ContourTable extends ContourBase {
     static get updateMode() { return "keyed"; }
-    static get observed() { return ["columns", "rows", "page", "page-size", "sort", "sort-dir", "virtual", "title", "selected", "empty", "loading", "error", "retry", "skeleton", "persist", "density", "cache-key", "lazy", "no-cache", "refresh", "src", "timeout"]; }
+    static get observed() { return ["columns", "rows", "page", "page-size", "sort", "sort-dir", "virtual", "title", "selected", "empty", "loading", "error", "retry", "skeleton", "persist", "density", "visible-columns", "cache-key", "lazy", "no-cache", "refresh", "src", "timeout"]; }
     static get properties() { return { columns: { attribute: "columns" }, rows: { attribute: "rows" }, page: { attribute: "page", type: Number }, pageSize: { attribute: "page-size", type: Number } }; }
     // R25-04: the property door. A push re-renders; a read returns the keys
     // actually selected (identity), whichever mode the table is in.
@@ -86,6 +86,20 @@ class ContourTable extends ContourBase {
         return (parseFloat(av) || 0) - (parseFloat(bv) || 0);
       }
       return String(av).localeCompare(String(bv), undefined, { numeric: true });
+    }
+    // R31-29: hide columns not listed in `visible-columns` (JSON index array).
+    _applyVisibleColumns(table) {
+      const raw = this.getAttribute("visible-columns");
+      if (!raw) return;
+      let vis = null;
+      try { const p = JSON.parse(raw); if (Array.isArray(p)) vis = new Set(p.map(Number)); } catch (e) { /* ignore */ }
+      if (!vis || !vis.size) return;
+      const show = (i) => vis.has(i);
+      table.querySelectorAll("thead tr th").forEach((th, i) => { th.hidden = !show(i); });
+      table.querySelectorAll("tbody tr").forEach((tr) => {
+        if (tr.children.length === 1 && tr.children[0].hasAttribute("colspan")) return; // spacer row
+        Array.from(tr.children).forEach((td, i) => { td.hidden = !show(i); });
+      });
     }
     render() {
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
@@ -286,6 +300,10 @@ if (isFilter) {
                 return t;
               })();
           this._tableCols = colsKey;
+          // R31-29: visible-columns (JSON array of column indices) hides the
+          // others. Applied as a post-render hide so the sort indices and the
+          // data model stay on the full column set.
+          this._applyVisibleColumns(table);
           // Keep sort indicators in sync even when the table element is reused.
           cols.forEach((c, i) => {
             if (typeof c === "object" && c !== null && c.sort) {
