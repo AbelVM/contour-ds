@@ -436,31 +436,6 @@
     fill: var(--color-primary);
   }
 
-  .ds-instrument__sonar {
-    position: absolute;
-    inline-size: 18%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    border: 1px solid var(--color-primary);
-    animation: ds-sonar 5.5s var(--ease-out-expo) infinite;
-    pointer-events: none;
-    opacity: 0.55;
-  }
-
-  @keyframes ds-sonar {
-    0% {
-      transform: scale(0.85);
-      opacity: 0;
-    }
-    14% {
-      opacity: 0.5;
-    }
-    100% {
-      transform: scale(2.9);
-      opacity: 0;
-    }
-  }
-
   .ds-instrument__core {
     position: relative;
     z-index: 1;
@@ -470,8 +445,9 @@
     padding: 1rem 1.2rem;
     border-radius: var(--radius-lg);
     border: 1px solid var(--color-border);
-    background: color-mix(in oklab, var(--color-surface-1) 82%, transparent);
-    backdrop-filter: blur(10px);
+    /* A legibility scrim over the contour lines, not a glass panel: an
+       almost-opaque sheet in the surface colour, no backdrop blur. */
+    background: var(--color-surface-1);
   }
 
   .ds-instrument__value {
@@ -500,8 +476,8 @@
     justify-content: space-between;
     gap: 1rem;
     padding: 0.55rem 0.9rem;
-    background: color-mix(in oklab, var(--color-surface-1) 88%, transparent);
-    backdrop-filter: blur(6px);
+    background: var(--color-surface-1);
+    border-block-start: 1px solid var(--color-border-subtle);
     font-family: var(--font-mono);
     font-size: var(--type-micro);
     letter-spacing: 0.06em;
@@ -1744,5 +1720,116 @@
 [data-map-coords] {
   padding: var(--space-2xs) var(--space-xs);
   font-size: var(--type-micro);
+}
+
+/* ============================================================================
+   First-visit onboarding (guide-only)
+   ----------------------------------------------------------------------------
+   A dismissable welcome banner that appears once per browser, pointing new
+   visitors at the three-step path to value: install → first component →
+   playground. Tracks completion via localStorage so the banner can show
+   progress and never re-appears after dismissal.
+
+   Progressive: the banner is hidden by default (no JS = no banner, the guide
+   is fully usable without it). guide.js reveals it on first visit.
+   ========================================================================= */
+.ds-onboard {
+  display: none;
+  position: relative;
+  margin-block: 0;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-primary-soft);
+  border-block-end: 1px solid var(--color-border);
+  font-size: var(--type-sm);
+  color: var(--color-text);
+}
+
+.ds-onboard[data-visible="true"] {
+  display: block;
+}
+
+.ds-onboard__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md) var(--space-lg);
+  max-inline-size: var(--container-xl);
+  margin-inline: auto;
+}
+
+.ds-onboard__text {
+  flex: 1 1 20rem;
+  min-inline-size: 0;
+}
+
+.ds-onboard__text strong {
+  color: var(--color-text-strong);
+}
+
+.ds-onboard__steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ds-onboard__step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-border-subtle);
+  font-family: var(--font-mono);
+  font-size: var(--type-micro);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  text-decoration: none;
+  transition:
+    color var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard);
+}
+
+.ds-onboard__step:hover {
+  color: var(--color-text-strong);
+  border-color: var(--color-border-strong);
+}
+
+.ds-onboard__step[aria-current="step"] {
+  color: var(--color-primary-text);
+  background: var(--color-primary-soft);
+  border-color: color-mix(in oklab, var(--color-primary) 40%, transparent);
+}
+
+.ds-onboard__step[data-done="true"] {
+  color: var(--color-text-subtle);
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.ds-onboard__step[data-done="true"]::before {
+  content: "✓ ";
+  color: var(--color-success);
+  text-decoration: none;
+}
+
+.ds-onboard__dismiss {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+@media (width < 48rem) {
+  .ds-onboard__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ds-onboard__dismiss {
+    margin-inline-start: 0;
+  }
 }
 

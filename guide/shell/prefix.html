@@ -542,6 +542,27 @@
       </div>
     </header>
 
+    <!-- First-visit onboarding banner (guide-only, progressive enhancement).
+         Hidden by default; guide.js reveals it on first visit. Dismissable,
+         tracks three quickstart steps via localStorage. -->
+    <aside class="ds-onboard" data-onboard aria-label="Quick start">
+      <div class="ds-onboard__inner">
+        <p class="ds-onboard__text">
+          <strong>Welcome to Contour.</strong>
+          Three steps to your first themed page:
+        </p>
+        <ol class="ds-onboard__steps">
+          <li><a class="ds-onboard__step" data-onboard-step="install" href="#install">Install</a></li>
+          <li><a class="ds-onboard__step" data-onboard-step="explore" href="#actions">Explore</a></li>
+          <li><a class="ds-onboard__step" data-onboard-step="playground" href="#playground">Playground</a></li>
+        </ol>
+        <button class="c-btn c-btn--ghost c-btn--sm ds-onboard__dismiss" type="button" data-onboard-dismiss>
+          <svg aria-hidden="true"><use href="#i-x" /></svg>
+          Dismiss
+        </button>
+      </div>
+    </aside>
+
     <!-- In-page nav at 390px: a section list within the content, visible only
        on narrow viewports where the rail is hidden. Works without JS. -->
     <nav class="ds-inpage-nav" aria-label="In-page sections">

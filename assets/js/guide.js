@@ -16,6 +16,78 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
+  /* ---------------------------------------------------------------------
+     First-visit onboarding (guide-only)
+     ---------------------------------------------------------------------
+     A dismissable welcome banner that appears once per browser. Tracks
+     three quickstart steps via localStorage so the banner shows progress
+     and never re-appears after dismissal.
+
+     Steps:
+       1. Install  — visited #install
+       2. Explore  — visited any component section (#actions, #forms, etc.)
+       3. Playground — visited #playground
+
+     The banner is hidden by default (CSS `display: none`); this script
+     reveals it on first visit and hides it on dismiss. With JS off the
+     guide is fully usable — the banner simply never appears. */
+  const ONBOARD_KEY = "contour-onboard";
+  const onboard = $("[data-onboard]");
+  if (onboard) {
+    let state = null;
+    try { state = JSON.parse(localStorage.getItem(ONBOARD_KEY) || "null"); } catch (e) {}
+
+    if (state?.dismissed) {
+      // Already dismissed — leave hidden.
+    } else {
+      const steps = $$(".ds-onboard__step", onboard);
+      const done = new Set(state?.done || []);
+
+      const markStep = (id) => {
+        if (done.has(id)) return;
+        done.add(id);
+        try { localStorage.setItem(ONBOARD_KEY, JSON.stringify({ done: [...done], dismissed: false })); } catch (e) {}
+        updateSteps();
+      };
+
+      const updateSteps = () => {
+        steps.forEach((step) => {
+          const id = step.dataset.onboardStep;
+          if (done.has(id)) {
+            step.dataset.done = "true";
+            step.removeAttribute("aria-current");
+          } else {
+            step.removeAttribute("data-done");
+          }
+        });
+        // The first not-done step is the "current" one.
+        const next = steps.find((s) => !done.has(s.dataset.onboardStep));
+        steps.forEach((s) => s.removeAttribute("aria-current"));
+        if (next) next.setAttribute("aria-current", "step");
+      };
+
+      const dismiss = () => {
+        try { localStorage.setItem(ONBOARD_KEY, JSON.stringify({ done: [...done], dismissed: true })); } catch (e) {}
+        onboard.dataset.visible = "false";
+      };
+
+      $("[data-onboard-dismiss]", onboard)?.addEventListener("click", dismiss);
+
+      // Track section visits via the existing scroll-spy / hashchange.
+      const trackVisit = () => {
+        const hash = window.location.hash.slice(1);
+        if (hash === "install") markStep("install");
+        if (hash === "playground") markStep("playground");
+        if (/^(actions|forms|status|surfaces|navigation|feedback|overlays|data|field|docs|landing)$/.test(hash)) markStep("explore");
+      };
+      window.addEventListener("hashchange", trackVisit);
+      trackVisit(); // check on load (deep link)
+
+      updateSteps();
+      onboard.dataset.visible = "true";
+    }
+  }
+
   /* §23 reactivity demo. It sits before the disclosure guard below because the
      guard returns when a page has no snippets, and the demo is not a snippet.
 
