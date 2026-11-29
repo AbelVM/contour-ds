@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-11-29T19:24:42.210Z",
-  "sourceRevision": "944e2fa1822938c6b8d1610bf7dccead154f2fcf",
+  "builtAt": "2026-11-29T19:42:00.373Z",
+  "sourceRevision": "ca59410be4e8746f49fa7e5b8227a5e139464a29",
   "sources": {
     "src/css/base.css": {
       "bytes": 12668,
@@ -108,9 +108,9 @@
       "sha256": "96bb2bcd75ce0682"
     },
     "src/css/components-navigation.css": {
-      "bytes": 12703,
-      "mtimeMs": 1795975452926.3284,
-      "sha256": "fd7ac51192b6200a"
+      "bytes": 12856,
+      "mtimeMs": 1795980919309.6904,
+      "sha256": "b20e47730cf52cd9"
     },
     "src/css/components-overlay.css": {
       "bytes": 5240,
@@ -343,9 +343,9 @@
       "sha256": "2a11d33da8ffaed1"
     },
     "src/js/wc/navigation-shell.mjs": {
-      "bytes": 24543,
-      "mtimeMs": 1795942594877.5708,
-      "sha256": "f2df6c1fea789b60"
+      "bytes": 24707,
+      "mtimeMs": 1795980928025.8352,
+      "sha256": "a5c0fb59560a3da4"
     },
     "src/js/wc/navigation-tree.mjs": {
       "bytes": 52726,
@@ -429,7 +429,7 @@
     }
   },
   "outputs": {
-    "contour.css": 440930,
+    "contour.css": 441083,
     "contour.min.css": 305559,
     "contour.js": 80431,
     "contour.min.js": 35483,

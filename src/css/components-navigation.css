@@ -400,41 +400,20 @@
     font-size: var(--type-sm);
     line-height: 1;
   }
-  /* Light scheme — explicit, or the system when the page follows it. */
-  :root:has(> head > meta[name="color-scheme"][content="light"]) .c-scheme-toggle__sun,
+  /* Light scheme — explicit, or the system when the page follows it.
+     The glyph shown is the TARGET, not the current state: a moon in light mode
+     means "switch to dark", a sun in dark mode means "switch to light". */
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .c-scheme-toggle__moon,
   :root:has(> head > meta[name="color-scheme"][content="light"]) .c-scheme-toggle__glyph {
     color: var(--color-text);
     opacity: 1;
     transform: rotate(0deg);
   }
-  :root:has(> head > meta[name="color-scheme"][content="light"]) .c-scheme-toggle__moon {
-    opacity: 0;
-    transform: rotate(-90deg);
-  }
-  @media (prefers-color-scheme: light) {
-    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__sun,
-    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__glyph {
-      color: var(--color-text);
-      opacity: 1;
-      transform: rotate(0deg);
-    }
-    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__moon {
-      opacity: 0;
-      transform: rotate(-90deg);
-    }
-  }
-  /* Dark scheme — explicit, or the system when the page follows it. */
-  :root:has(> head > meta[name="color-scheme"][content="dark"]) .c-scheme-toggle__moon,
-  :root:has(> head > meta[name="color-scheme"][content="dark"]) .c-scheme-toggle__glyph {
-    color: var(--color-text);
-    opacity: 1;
-    transform: rotate(0deg);
-  }
-  :root:has(> head > meta[name="color-scheme"][content="dark"]) .c-scheme-toggle__sun {
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .c-scheme-toggle__sun {
     opacity: 0;
     transform: rotate(90deg);
   }
-  @media (prefers-color-scheme: dark) {
+  @media (prefers-color-scheme: light) {
     :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__moon,
     :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__glyph {
       color: var(--color-text);
@@ -444,6 +423,29 @@
     :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__sun {
       opacity: 0;
       transform: rotate(90deg);
+    }
+  }
+  /* Dark scheme — explicit, or the system when the page follows it. */
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .c-scheme-toggle__sun,
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .c-scheme-toggle__glyph {
+    color: var(--color-text);
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .c-scheme-toggle__moon {
+    opacity: 0;
+    transform: rotate(-90deg);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__sun,
+    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__glyph {
+      color: var(--color-text);
+      opacity: 1;
+      transform: rotate(0deg);
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__moon {
+      opacity: 0;
+      transform: rotate(-90deg);
     }
   }
   @media (prefers-reduced-motion: reduce) {
