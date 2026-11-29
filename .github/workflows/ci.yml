@@ -181,10 +181,10 @@ jobs:
       - name: Check the Libreship integration guide against the shipped contracts
         run: node tools/check-libreship.mjs
 
-      # --node-only leaves out the thirteen gates that import tools/audit/lib/browser.mjs.
+      # --node-only leaves out the fifteen gates that import tools/audit/lib/browser.mjs.
       # That module exits 1 at import time when it cannot resolve a driver, and this
-      # job installs no browser, so the full sweep would report thirteen import failures
-      # rather than thirteen measurements. The browser gates run in the `contract` job,
+      # job installs no browser, so the full sweep would report fifteen import failures
+      # rather than fifteen measurements. The browser gates run in the `contract` job,
       # which installs a driver on purpose; doctor names the ones it skipped.
       - name: Run the node gate sweep
         run: node tools/doctor.mjs --node-only
@@ -379,6 +379,12 @@ jobs:
       # them and installed a driver.
       - name: Web components contract (registry, scope leak, shadow styling)
         run: node tools/audit/wc-contract.mjs
+      # MapLibre is the supported engine, but the seam is engine-agnostic: this
+      # gate drives contour-map-area against a stub engine (no tiles, no network)
+      # and requires attach/ready/resize/viewport to hold and a re-attach to
+      # detach the previous engine's listeners (R31-134, decision §6.8).
+      - name: Stub-engine map contract (attach/ready/resize/viewport)
+        run: node tools/audit/map-contract.mjs
       # The single-file drop is built in the validate job, which has no browser
       # driver. It is smoke-tested here, where chromium is installed, and the
       # harness discovers the driver rather than assuming where it lives — so a

@@ -123,6 +123,7 @@ const BROWSER_GATES = new Set([
   "forced-colors-marks",
   "glass-budget",
   "guide-contract",
+  "map-contract",
   "perf-budget",
   "registry-publish",
   "wc-contract",
