@@ -37,6 +37,7 @@ const gates = [
   ["check-density", "node", ["tools/check-density.mjs"]],
   ["check-components", "node", ["tools/check-components.mjs"]],
   ["check-attr-tables", "node", ["tools/check-attr-tables.mjs"]],
+  ["check-attr-descriptions", "node", ["tools/check-attr-descriptions.mjs"]],
   ["guide-coherence", "node", ["tools/audit/guide-coherence.mjs"]],
   ["check-guide-fresh", "node", ["tools/check-guide-fresh.mjs"]],
   ["check-docs", "node", ["tools/check-docs.mjs"]],

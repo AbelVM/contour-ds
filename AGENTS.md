@@ -513,6 +513,7 @@ node tools/execute-docs.mjs    # every snippet the guide publishes is mounted an
 node tools/check-guide-fresh.mjs # index.html is exactly what guide/ produces
 node tools/audit/guide-coherence.mjs # one head, one frame vocabulary, one numbering, no duplicate, no rule-less class
 node tools/check-attr-tables.mjs # §22's attribute table matches a fresh derivation of src/css
+node tools/check-attr-descriptions.mjs # the most-used attributes carry a description (ratchet; R31-11)
 node tools/doctor.mjs          # one sweep of the node gates above; reports what it skipped
 ```
 

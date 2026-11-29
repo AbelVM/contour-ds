@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { inventory } from "./lib/inventory.mjs";
 import { buildComponentsDocument } from "./lib/components.mjs";
 import { listWcFragments, readWcFragment } from "./lib/source-files.mjs";
+import { ATTRIBUTE_DESCRIPTIONS } from "./lib/attribute-descriptions.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 // The same derivation tools/build.mjs and tools/check-components.mjs call, so a
@@ -55,8 +56,8 @@ const cards = blocks.map((b) => {
   const strAttrs = (b.attributes || []).filter((a) => a !== "");
   const boolAttrs = b.booleanAttributes || [];
   const attrSem = [
-    ...strAttrs.map((a) => `<code>${a}</code>: string`),
-    ...boolAttrs.map((a) => `<code>${a}</code>: boolean`),
+    ...strAttrs.map((a) => `<code>${a}</code>: string${ATTRIBUTE_DESCRIPTIONS[a] ? ` — ${ATTRIBUTE_DESCRIPTIONS[a]}` : ""}`),
+    ...boolAttrs.map((a) => `<code>${a}</code>: boolean${ATTRIBUTE_DESCRIPTIONS[a] ? ` — ${ATTRIBUTE_DESCRIPTIONS[a]}` : ""}`),
   ].join(", ") || "—";
   const elems = (b.elements || []).length;
   const toks = (b.tokens || []).length;

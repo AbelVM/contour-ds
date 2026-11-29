@@ -212,6 +212,11 @@ jobs:
       - name: Check the §22 attribute table is current against src/css
         run: node tools/check-attr-tables.mjs
 
+      # The API cards show each attribute's type + a one-line description; this
+      # ratchet fails if coverage of the most-used attributes falls (R31-11).
+      - name: Check the most-used attributes carry a description
+        run: node tools/check-attr-descriptions.mjs
+
       # The guide's structural contract: one section-head pattern, one frame
       # vocabulary, one numbering, no duplicate specimen, no class without a
       # rule, no stylesheet rule keyed to a section id or an inline-style
