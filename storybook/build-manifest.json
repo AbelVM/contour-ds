@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-11-29T07:13:51.180Z",
-  "sourceRevision": "7b51d39c3734a6559c002c7b8efe35d002d48ce4",
+  "builtAt": "2026-11-29T07:15:47.696Z",
+  "sourceRevision": "6e76bce66faebef7ed542f909441409ce469529d",
   "sources": {
     "src/css/base.css": {
       "bytes": 12850,
@@ -218,9 +218,9 @@
       "sha256": "cf358475cb9ff386"
     },
     "src/js/wc/core.mjs": {
-      "bytes": 81462,
-      "mtimeMs": 1795903326846.4082,
-      "sha256": "3477cee455fa34e2"
+      "bytes": 82066,
+      "mtimeMs": 1795936482017.8074,
+      "sha256": "c3747adefa1d8263"
     },
     "src/js/wc/dashboard.mjs": {
       "bytes": 23117,

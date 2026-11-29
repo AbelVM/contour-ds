@@ -7,6 +7,20 @@ var CONTOUR_VERSION = "1.8.1";
   /** Names registered by this module, in registration order. */
 const REGISTERED = [];
 
+  /**
+   * R31-38: a real scroller is an element whose computed overflow is
+   * auto/scroll AND that actually overflows. The re-render layout pass used to
+   * read scrollHeight/clientHeight on EVERY element (4,018 layout reads per
+   * 500-row density change); the overflow pre-check is a style query (no
+   * layout) and short-circuits, so the layout reads happen only on scrollers.
+   */
+  const isScroller = (el) => {
+    if (typeof getComputedStyle !== "function") return false;
+    const s = getComputedStyle(el);
+    if (s.overflowY !== "auto" && s.overflowY !== "scroll" && s.overflowX !== "auto" && s.overflowX !== "scroll") return false;
+    return el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth;
+  };
+
   // Anything a host starts against the document (fetch, timer, observer) registers
   // cleanup here; `disconnectedCallback` runs the list, one disposal per mount.
   const DISPOSERS = new WeakMap();
@@ -796,7 +810,7 @@ class ContourBase extends _ContourBaseParent {
           const hadFocusKey = hadFocus ? (hadFocus.id || null) : null;
           const hadFocusPreserveKey = hadFocus ? (hadFocus.getAttribute("data-contour-preserve-key") || null) : null;
           const hadFocusName = hadFocus ? (hadFocus.getAttribute("name") || null) : null;
-         const savedScrolls = Array.from(this.querySelectorAll("*")).filter((el) => el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth).map((el) => ({ el, id: el.id || null, preserveKey: el.getAttribute("data-contour-preserve-key") || null, top: el.scrollTop, left: el.scrollLeft }));
+         const savedScrolls = Array.from(this.querySelectorAll("*")).filter(isScroller).map((el) => ({ el, id: el.id || null, preserveKey: el.getAttribute("data-contour-preserve-key") || null, top: el.scrollTop, left: el.scrollLeft }));
          const savedDetails = Array.from(this.querySelectorAll("details")).map((d) => ({ id: d.id || null, preserveKey: d.getAttribute("data-contour-preserve-key") || null, open: d.open }));
          // Unwrap authored content from generated wrappers before dropping them, so an attribute re-render cannot destroy author...
          for (const g of (this._contourGenerated || [])) {
@@ -918,7 +932,7 @@ class ContourBase extends _ContourBaseParent {
           d.open = sd.open;
         }
         // Restore scroll positions. A scroller that carries an `id` is matched by id so inserting another scroller above it doe...
-        const newScrolls = Array.from(this.querySelectorAll("*")).filter((el) => el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth);
+        const newScrolls = Array.from(this.querySelectorAll("*")).filter(isScroller);
         const keyedScrolls = savedScrolls.filter((s) => s.id || s.preserveKey);
         const usedScrolls = new Set();
         for (const el of newScrolls) {
