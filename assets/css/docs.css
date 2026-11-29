@@ -1742,10 +1742,22 @@
   border-block-end: 1px solid var(--color-border);
   font-size: var(--type-sm);
   color: var(--color-text);
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  transition:
+    opacity var(--dur-base) var(--ease-out-expo),
+    transform var(--dur-base) var(--ease-out-expo);
 }
 
 .ds-onboard[data-visible="true"] {
   display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ds-onboard.is-leaving {
+  opacity: 0;
+  transform: translateY(-0.5rem);
 }
 
 .ds-onboard__inner {
@@ -1816,6 +1828,14 @@
   content: "✓ ";
   color: var(--color-success);
   text-decoration: none;
+  display: inline-block;
+  animation: ds-onboard-tick var(--dur-fast) var(--ease-out-expo);
+}
+
+@keyframes ds-onboard-tick {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
 }
 
 .ds-onboard__dismiss {

@@ -474,6 +474,7 @@
     host.append(toast);
 
     requestAnimationFrame(() => {
+      if (reducedMotion.matches) return;
       toast.animate(
         [
           { opacity: 0, transform: "translateY(0.75rem) scale(0.98)" },
@@ -484,6 +485,10 @@
     });
 
     setTimeout(() => {
+      if (reducedMotion.matches) {
+        toast.remove();
+        return;
+      }
       toast.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200 }).onfinish = () =>
         toast.remove();
     }, 3200);

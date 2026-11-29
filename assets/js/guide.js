@@ -68,7 +68,15 @@
 
       const dismiss = () => {
         try { localStorage.setItem(ONBOARD_KEY, JSON.stringify({ done: [...done], dismissed: true })); } catch (e) {}
-        onboard.dataset.visible = "false";
+        onboard.classList.add("is-leaving");
+        const onEnd = () => {
+          onboard.dataset.visible = "false";
+          onboard.classList.remove("is-leaving");
+          onboard.removeEventListener("transitionend", onEnd);
+        };
+        onboard.addEventListener("transitionend", onEnd);
+        // Fallback if transition doesn't fire (reduced motion, etc.)
+        setTimeout(onEnd, 400);
       };
 
       $("[data-onboard-dismiss]", onboard)?.addEventListener("click", dismiss);
