@@ -260,8 +260,12 @@
     border-radius: 50%;
     background: transparent;
     cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-standard),
+      border-color var(--dur-fast) var(--ease-standard),
+      transform var(--dur-fast) var(--ease-out-expo);
   }
-  .c-carousel__dot.is-active { background: var(--color-primary); border-color: var(--color-primary); }
+  .c-carousel__dot.is-active { background: var(--color-primary); border-color: var(--color-primary); transform: scale(1.25); }
   /* Notification dismiss / empty / label */
   /* "Read" is a weight change, not an opacity change. `opacity: 0.6` on the */
   .c-notification-center__item.is-read .c-notification-center__item-label { font-weight: 400; }

@@ -35,10 +35,18 @@
     display: none;
     background: var(--color-scrim);
     z-index: calc(var(--z-drawer) - 1);
+    opacity: 0;
+    transition:
+      opacity var(--dur-base) var(--ease-standard),
+      display var(--dur-base) allow-discrete;
   }
 
   .c-scrim.is-open {
     display: block;
+    opacity: 1;
+    @starting-style {
+      opacity: 0;
+    }
   }
 
   /* The inline variant, matching `.c-drawer--inline`: the base scrim is pinned */

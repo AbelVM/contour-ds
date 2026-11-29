@@ -3,7 +3,7 @@
 @layer components {
   /* -- File upload -------------------------------------------------------- */
   .c-file-upload { display: block; }
-  .c-file-upload__dropzone { border: 2px dashed var(--color-border-strong); border-radius: var(--radius-md); padding: var(--space-lg); text-align: center; cursor: pointer; color: var(--color-text-muted); }
+  .c-file-upload__dropzone { border: 2px dashed var(--color-border-strong); border-radius: var(--radius-md); padding: var(--space-lg); text-align: center; cursor: pointer; color: var(--color-text-muted); transition: border-color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard); }
   .c-file-upload__dropzone.is-dragover { border-color: var(--color-primary); background: var(--color-primary-soft); }
   .c-file-upload__input { display: none; }
   .c-file-upload__progress { inline-size: 100%; margin-block-start: var(--space-xs); }
@@ -15,7 +15,8 @@
   .c-file-upload__preview-name { font-size: var(--type-xs); color: var(--color-text-muted);     max-inline-size: calc(8rem * var(--density, 1)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   /* -- Notification center ----------------------------------------------- */
   .c-notification-center { position: relative; display: inline-block; }
-  .c-notification-center__panel { position: absolute; inset-block-start: 100%; inset-inline-end: 0; z-index: var(--z-tooltip); margin-block-start: var(--space-2xs); min-inline-size: 16rem; background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-xs); box-shadow: var(--shadow-md); }
+  .c-notification-center__panel { position: absolute; inset-block-start: 100%; inset-inline-end: 0; z-index: var(--z-tooltip); margin-block-start: var(--space-2xs); min-inline-size: 16rem; background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-xs); box-shadow: var(--shadow-md); opacity: 0; translate: 0 calc(var(--reveal-distance) * 0.2); transition: opacity var(--dur-fast) var(--ease-standard), translate var(--dur-fast) var(--ease-out-expo), display var(--dur-fast) allow-discrete; }
+  .c-notification-center__panel:not([hidden]) { opacity: 1; translate: 0 0; @starting-style { opacity: 0; translate: 0 calc(var(--reveal-distance) * 0.2); } }
   .c-notification-center__item { padding: var(--space-2xs) var(--space-xs); font-size: var(--type-sm); }
   .c-notification-center__badge { position: absolute;     inset-block-start: calc(-0.25rem * var(--density, 1));
     inset-inline-end: calc(-0.25rem * var(--density, 1));
@@ -153,8 +154,14 @@
     border-radius: var(--radius-sm);
     border: 1px solid var(--color-border);
     background: var(--swatch-color, var(--color-surface-1));
-    cursor: pointer; }
-  .c-swatch.is-selected { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+    cursor: pointer;
+    transition: box-shadow var(--dur-fast) var(--ease-standard); }
+  /* Selection ring is a box-shadow so it can transition; outline is the
+     forced-colors fallback where box-shadow is dropped. */
+  .c-swatch.is-selected { box-shadow: 0 0 0 2px var(--color-surface-1), 0 0 0 4px var(--color-primary); }
+  @media (forced-colors: active) {
+    .c-swatch.is-selected { outline: 2px solid Highlight; outline-offset: 2px; box-shadow: none; }
+  }
   .c-swatch__btn { inline-size: 100%; block-size: 100%; border: none; background: transparent; cursor: pointer; }
   /* -- Calendar ---------------------------------------------------------- */
   .c-calendar { display: block; }
@@ -162,7 +169,7 @@
   /* The ARIA rows must not become layout boxes: the seven-column flow is drawn */
   .c-calendar__row { display: contents; }
   .c-calendar__weekday { font-size: var(--type-xs); color: var(--color-text-muted); text-align: center; }
-  .c-calendar__day { aspect-ratio: 1; min-inline-size: var(--target-option); min-block-size: var(--target-option); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface-1); color: var(--color-text); cursor: pointer; font-size: var(--type-xs); }
+  .c-calendar__day { aspect-ratio: 1; min-inline-size: var(--target-option); min-block-size: var(--target-option); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface-1); color: var(--color-text); cursor: pointer; font-size: var(--type-xs); transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard); }
   .c-calendar__day.is-selected { background: var(--color-primary); color: var(--color-on-primary); }
   .c-calendar__day.is-in-range { background: var(--color-primary-soft); color: var(--color-primary-text); }
   .c-calendar__day--empty { border: none; background: transparent; }

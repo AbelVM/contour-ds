@@ -362,6 +362,9 @@
     border: none;
     cursor: pointer;
     flex: none;
+    transition:
+      background-color var(--dur-fast) var(--ease-standard),
+      transform var(--dur-fast) var(--ease-standard);
   }
 
   .c-time-slider__play svg {
@@ -371,6 +374,11 @@
 
   .c-time-slider__play:hover {
     background: var(--color-primary-hover, var(--color-primary));
+    transform: translateY(-1px);
+  }
+
+  .c-time-slider__play:active {
+    transform: translateY(1px);
   }
 
   .c-time-slider__track {
@@ -522,6 +530,10 @@
 
   .c-hexbin__cell {
     aspect-ratio: 1;
+    /* A grid item's default min-inline-size is min-content; with a numeric
+       label that floors the track and overflows the host on a narrow viewport.
+       The cell clips its own text (clip-path), so it is free to shrink. */
+    min-inline-size: 0;
     clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
     background: var(--color-surface-2);
     transition: background-color var(--dur-fast) var(--ease-standard);

@@ -234,6 +234,17 @@
     place-items: center;
     font-size: var(--type-lg);
     z-index: var(--z-toast);
+    transition:
+      transform var(--dur-fast) var(--ease-standard),
+      box-shadow var(--dur-fast) var(--ease-standard);
+  }
+  .c-fab:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-xl);
+  }
+  .c-fab:active {
+    transform: translateY(1px);
+    box-shadow: var(--shadow-md);
   }
   .c-fab svg { inline-size: 1.5rem; block-size: 1.5rem; }
 }

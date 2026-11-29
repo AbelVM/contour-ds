@@ -74,10 +74,22 @@
     /* The card reveals its content on hover or keyboard focus; without this
        the preview is always shown and the card does nothing. */
     display: none;
+    opacity: 0;
+    translate: 0 calc(var(--reveal-distance) * 0.15);
+    transition:
+      opacity var(--dur-fast) var(--ease-standard),
+      translate var(--dur-fast) var(--ease-out-expo),
+      display var(--dur-fast) allow-discrete;
   }
   .c-hover-card:hover .c-hover-card__content,
   .c-hover-card:focus-within .c-hover-card__content {
     display: block;
+    opacity: 1;
+    translate: 0 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 calc(var(--reveal-distance) * 0.15);
+    }
   }
   .c-number-field {
     display: inline-flex;
@@ -270,6 +282,10 @@
        value that fails 4.5:1 against the calendar surface. */
     color: var(--color-text);
     cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-standard),
+      color var(--dur-fast) var(--ease-standard),
+      border-color var(--dur-fast) var(--ease-standard);
   }
   .c-date-picker__calendar-day.is-selected {
     background: var(--color-primary-solid);
@@ -287,6 +303,27 @@
     border: 1px solid var(--color-border);
     box-shadow: var(--shadow-md);
     max-inline-size: min(calc(20rem * var(--density, 1)), 100%);
+  }
+  /* The popover attribute sits on the content, so the entry motion targets the
+     element that actually opens — never the host, which is always rendered. */
+  .c-popover__content[popover],
+  .c-popover[popover] {
+    opacity: 0;
+    translate: 0 calc(var(--reveal-distance) * 0.2);
+    transition:
+      opacity var(--dur-fast) var(--ease-standard),
+      translate var(--dur-fast) var(--ease-out-expo),
+      display var(--dur-fast) allow-discrete,
+      overlay var(--dur-fast) allow-discrete;
+  }
+  .c-popover__content:popover-open,
+  .c-popover[popover]:popover-open {
+    opacity: 1;
+    translate: 0 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 calc(var(--reveal-distance) * 0.2);
+    }
   }
   /* CDS-046: CSS anchor positioning — enhancement-only. The popover attribute
      sits on the content, so the open selector must target it (not the host). */

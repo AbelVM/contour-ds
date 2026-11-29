@@ -405,10 +405,21 @@
     justify-content: center;
     background: color-mix(in oklab, var(--color-surface-1) 60%, transparent);
     backdrop-filter: blur(4px);
+    opacity: 0;
+    transition:
+      opacity var(--dur-base) var(--ease-standard),
+      display var(--dur-base) allow-discrete;
   }
 
   .c-shortcut-overlay[hidden] {
     display: none;
+  }
+
+  .c-shortcut-overlay:not([hidden]) {
+    opacity: 1;
+    @starting-style {
+      opacity: 0;
+    }
   }
 
   .c-shortcut-panel {
@@ -421,6 +432,15 @@
     max-block-size: 80vh;
     overflow-y: auto;
     box-shadow: var(--shadow-lg);
+    transform: scale(0.98);
+    transition: transform var(--dur-base) var(--ease-out-expo);
+  }
+
+  .c-shortcut-overlay:not([hidden]) .c-shortcut-panel {
+    transform: scale(1);
+    @starting-style {
+      transform: scale(0.98);
+    }
   }
 
   .c-shortcut-panel__title {
