@@ -349,13 +349,27 @@
     ];
 
     const addDemoLayers = (map) => {
+      // MapLibre paint colors must be real colors, not CSS `var()` (and not
+      // oklch/light-dark, which older MapLibre rejects). Resolve the token by
+      // setting it as a probe element's `color` and reading the USED value —
+      // getPropertyValue on a custom property returns the raw light-dark()
+      // expression, but getComputedStyle(el).color resolves it to rgb.
+      const probe = document.createElement("div");
+      const resolve = (c) => {
+        probe.style.color = c;
+        document.body.appendChild(probe);
+        const v = getComputedStyle(probe).color;
+        probe.remove();
+        return v;
+      };
       DEMO_LAYERS.forEach((def) => {
         const src = def.id.replace("demo-", "");
         if (!map.getSource(def.id)) map.addSource(def.id, { type: "geojson", data: DEMO[src] });
         if (!map.getLayer(def.id)) {
+          const color = resolve(def.color);
           const paint = def.type === "fill"
-            ? { "fill-color": def.color, "fill-opacity": 0.25 }
-            : { "line-color": def.color, "line-width": def.width };
+            ? { "fill-color": color, "fill-opacity": 0.25 }
+            : { "line-color": color, "line-width": def.width };
           map.addLayer({ id: def.id, type: def.type, source: def.id, paint });
         }
       });
