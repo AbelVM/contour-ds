@@ -33,6 +33,7 @@ const json = process.argv.includes("--json");
 const gates = [
   ["check-tokens", "node", ["tools/check-tokens.mjs"]],
   ["check-export", "node", ["tools/check-export.mjs"]],
+  ["check-token-descriptions", "node", ["tools/check-token-descriptions.mjs"]],
   ["check-components", "node", ["tools/check-components.mjs"]],
   ["check-attr-tables", "node", ["tools/check-attr-tables.mjs"]],
   ["guide-coherence", "node", ["tools/audit/guide-coherence.mjs"]],

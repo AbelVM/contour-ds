@@ -25,6 +25,7 @@
  */
 
 import { lightDarkPair, topLevelSplit } from "./lightdark.mjs";
+import { TOKEN_DESCRIPTIONS } from "./token-descriptions.mjs";
 
 export const FORMAT_SCHEMA = "https://www.designtokens.org/TR/2025.10/format/";
 export const RESOLVER_VERSION = "2025.10";
@@ -539,7 +540,8 @@ export function buildDocuments(declared, tokensCss) {
     // fact, and the size budget is the gate that said so.
     if (branch !== "dark") {
       const c = comments.get(name);
-      const description = c ? c.trailing || c.block : null;
+      const bare = name.replace(/^--/, "");
+      const description = (c ? c.trailing || c.block : null) || TOKEN_DESCRIPTIONS[bare] || null;
       if (description) out.$description = description;
     }
     return out;

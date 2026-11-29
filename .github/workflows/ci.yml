@@ -149,6 +149,12 @@ jobs:
       - name: Check the token export covers the whole token layer
         run: node tools/check-export.mjs
 
+      # The DTCG Format document must explain what each semantic token is FOR.
+      # This ratchet fails if a $description is removed, and reports the count
+      # still needing one (R31-162).
+      - name: Check semantic tokens carry a description
+        run: node tools/check-token-descriptions.mjs
+
       # The component contract is generated, so it can be stale, hand-edited or
       # invented. This gate reads the shipped file and holds every name in it
       # against src/css: blocks the inventory sees, elements/variants that fold
