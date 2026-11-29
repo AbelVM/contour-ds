@@ -164,6 +164,19 @@
     gap: calc(var(--space-2xs) * var(--density, 1));
   }
 
+  /* R31-27: a chart adapts to its own box, not the viewport. A narrow plot
+     drops the legend below and tightens the axis labels so a chart in a
+     sidebar or a 4-up grid stays legible. */
+  @container (inline-size < 20rem) {
+    .c-chart__legend {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .c-chart__tick {
+      font-size: var(--type-micro);
+    }
+  }
+
   /* Colour-vision preview (C-34): keyed on the element's own [data-cvd]. */
   .u-cvd-target[data-cvd="deuteranopia"],
   .c-chart[data-cvd="deuteranopia"],

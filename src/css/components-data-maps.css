@@ -195,6 +195,7 @@
 
   /* -- 8e. LAYER PANEL: toggleable layer list */
   .c-layer-panel {
+    container-type: inline-size;
     display: block;
     min-inline-size: 0;
     box-sizing: border-box;
@@ -204,6 +205,15 @@
     padding: calc(var(--space-xs) * var(--density, 1));
     max-block-size: calc(16rem * var(--density, 1));
     overflow-y: auto;
+  }
+
+  /* R31-27: a narrow layer panel stacks the name over the controls instead of
+     squeezing them onto one line, so a 12-layer panel in a side sheet reads. */
+  @container (inline-size < 14rem) {
+    .c-layer-panel__item {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 
   .c-layer-panel__item {
