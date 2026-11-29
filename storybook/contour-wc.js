@@ -15194,6 +15194,10 @@ class ContourResizable extends ContourBase {
     }
   }
   define("contour-resizable", ContourResizable);
+// R31-96: the ONE split primitive. `contour-split-view` is a generic two-pane
+// resizer; `contour-split-map` (map before/after) and `contour-comparison`
+// (chart A/B) are specialized compositions of it, not separate primitives. A
+// new split need must extend this, not add a fourth.
 class ContourSplitView extends ContourBase {
     static get observed() { return ["direction", "value", "left-label", "right-label"]; }
     static get properties() { return { direction: { attribute: "direction" }, value: { attribute: "value" }, "left-label": { attribute: "left-label" }, "right-label": { attribute: "right-label" } }; }
