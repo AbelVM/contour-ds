@@ -784,4 +784,18 @@
   .u-ms-sm { margin-inline-start: var(--space-sm); }
   .u-mbs-sm { margin-block-start: var(--space-sm); }
   .u-mbe-2xs { margin-block-end: var(--space-2xs); }
+
+  /* -- Inline-style replacements (templates model token usage, not inline
+     values). A small, reusable helper set on the existing space/type scale —
+     not one-off components. */
+  .u-mbs-2xs { margin-block-start: var(--space-2xs); }
+  .u-mbs-xs { margin-block-start: var(--space-xs); }
+  .u-mbs-md { margin-block-start: var(--space-md); }
+  .u-mbs-lg { margin-block-start: var(--space-lg); }
+  .u-mbs-auto { margin-block-start: auto; }
+  .u-gap-md { gap: var(--space-md); }
+  .u-type-sm { font-size: var(--type-sm); }
+  .u-type-xs { font-size: var(--type-xs); }
+  /* A unit set beside a value (metrics, prices): half the value's size. */
+  .u-unit { font-size: 0.5em; }
 }

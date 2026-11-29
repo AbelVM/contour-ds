@@ -751,7 +751,11 @@ class ContourHexbin extends ContourBase {
       if (authoredCells.length) {
         // R28-33 (CONS-08): authored cells keep the styles the author painted
         const cols = Math.ceil(Math.sqrt(authoredCells.length || 1));
-        this.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
+        // minmax(0, 1fr), not 1fr: a bare 1fr is minmax(auto, 1fr), so a cell's
+        // text min-content floors the track and the grid overflows its host on
+        // a narrow viewport. Cells clip their own text (clip-path), so the track
+        // is free to shrink to the container.
+        this.style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 1fr))";
         authoredCells.forEach((el, i) => el.setAttribute("tabindex", i === 0 ? "0" : "-1"));
       } else {
         let parsed = null;
@@ -760,7 +764,7 @@ class ContourHexbin extends ContourBase {
          try {
             Array.from(this.querySelectorAll(".c-hexbin__cell")).forEach((n) => n.remove());
             const cols = Math.ceil(Math.sqrt(parsed.length || 1));
-            this.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
+            this.style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 1fr))";
             // R28-33 (CONS-08): restore the value→color ramp. Normalise each
             const nums = parsed.map((c) => Number(typeof c === "object" && c !== null ? c.value : c)).filter((n) => Number.isFinite(n));
             const min = nums.length ? Math.min(...nums) : 0;
@@ -1321,8 +1325,8 @@ class ContourMapSlot extends ContourBase {
   }
   define("contour-map-slot", ContourMapSlot);
 class ContourMapArea extends ContourBase {
-    static get observed() { return ["attribution", "attribution-mark", "scale", "controls", "style", "style-name"]; }
-    static get properties() { return { attribution: { attribute: "attribution" }, "attribution-mark": { attribute: "attribution-mark" }, scale: { attribute: "scale" }, controls: { attribute: "controls" }, style: { attribute: "style" }, "style-name": { attribute: "style-name" } }; }
+    static get observed() { return ["attribution", "attribution-mark", "scale", "controls", "style", "style-name", "src"]; }
+    static get properties() { return { attribution: { attribute: "attribution" }, "attribution-mark": { attribute: "attribution-mark" }, scale: { attribute: "scale" }, controls: { attribute: "controls" }, "style-name": { attribute: "style-name" } }; }
     render() {
       this.classList.add("c-map-area");
       // R31-92: the engine container is styled through `.c-map-slot` (the seam

@@ -31,11 +31,16 @@ const fail = (m) => {
 // The gate reads the shipped artifact, not src/: a rule that only exists in the
 // source is not a contract a consumer can rely on.
 const MAP_ESM = "dist/contour-wc-map.esm.js";
-let mapBytes;
+// R31-020: each family bundle imports the shared core, so the fixture must serve
+// it too — without it the module graph never resolves and no element upgrades
+// (which reads as "attachMap is not a function", not as a load failure).
+const CORE_ESM = "dist/contour-wc-core.esm.js";
+let mapBytes, coreBytes;
 try {
   mapBytes = readFileSync(`${ROOT}/${MAP_ESM}`, "utf8");
+  coreBytes = readFileSync(`${ROOT}/${CORE_ESM}`, "utf8");
 } catch {
-  console.error(`map-contract: ${MAP_ESM} is missing — run \`node tools/build.mjs\`; this gate reads the shipped bytes, not src/`);
+  console.error(`map-contract: ${MAP_ESM} or ${CORE_ESM} is missing — run \`node tools/build.mjs\`; this gate reads the shipped bytes, not src/`);
   process.exit(1);
 }
 const css = readFileSync(`${ROOT}/dist/contour.css`, "utf8");
@@ -44,6 +49,7 @@ const shell = (js) => `<!doctype html><html><head><link rel="stylesheet" href="/
 
 const server = createServer((req, res) => {
   if (req.url === "/map-esm.js") res.writeHead(200, { "content-type": "text/javascript" }).end(mapBytes);
+  else if (req.url === "/contour-wc-core.esm.js") res.writeHead(200, { "content-type": "text/javascript" }).end(coreBytes);
   else if (req.url === "/contour.css") res.writeHead(200, { "content-type": "text/css" }).end(css);
   else if (req.url === "/") res.writeHead(200, { "content-type": "text/html" }).end(shell("/map-esm.js"));
   else if (req.url === "/favicon.ico") { res.writeHead(204); res.end(); }

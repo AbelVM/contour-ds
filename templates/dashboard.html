@@ -69,18 +69,18 @@
       <!-- ===================== TOOLBAR ===================== -->
       <div class="c-dash-toolbar">
         <h1 class="c-dash-toolbar__title">Routing analytics</h1>
-        <div class="c-instrument" style="margin-inline-start: auto">
-          <span class="c-instrument__item">EPSG:4326<span class="c-instrument__value">WGS84</span></span>
-          <span class="c-instrument__item">zoom<span class="c-instrument__value">0.0</span></span>
-          <span class="c-instrument__item">tiles<span class="c-instrument__value">1,284</span></span>
-        </div>
-        <div class="c-segmented" role="group" aria-label="Time range" style="margin-inline-start: auto">
-          <button class="c-segmented__option" type="button" aria-pressed="false">24h</button>
-          <button class="c-segmented__option" type="button" aria-pressed="true">7d</button>
-          <button class="c-segmented__option" type="button" aria-pressed="false">30d</button>
-          <button class="c-segmented__option" type="button" aria-pressed="false">All</button>
-        </div>
         <div class="c-dash-toolbar__actions">
+          <div class="c-instrument">
+            <span class="c-instrument__item">EPSG:4326<span class="c-instrument__value">WGS84</span></span>
+            <span class="c-instrument__item">zoom<span class="c-instrument__value">0.0</span></span>
+            <span class="c-instrument__item">tiles<span class="c-instrument__value">1,284</span></span>
+          </div>
+          <div class="c-segmented" role="group" aria-label="Time range">
+            <button class="c-segmented__option" type="button" aria-pressed="false">24h</button>
+            <button class="c-segmented__option" type="button" aria-pressed="true">7d</button>
+            <button class="c-segmented__option" type="button" aria-pressed="false">30d</button>
+            <button class="c-segmented__option" type="button" aria-pressed="false">All</button>
+          </div>
           <span class="c-dash-freshness">
             <span class="c-dot c-dot--live c-dot--accent"></span>
             Updated 3s ago
@@ -122,7 +122,7 @@
         <button class="c-btn c-btn--ghost c-btn--sm" type="button">Clear all</button>
         <span class="c-filter-bar__divider" aria-hidden="true"></span>
         <button class="c-btn c-btn--secondary c-btn--sm" type="button">
-          <svg aria-hidden="true" style="width: 0.9rem; height: 0.9rem"><use href="#i-filter" /></svg>
+          <svg aria-hidden="true"><use href="#i-filter" /></svg>
           Add filter
         </button>
       </div>
@@ -142,7 +142,7 @@
             </span>
             <span class="c-kpi__note">vs last week</span>
           </div>
-          <div class="c-survey" style="margin-block-start: var(--space-2xs)">
+          <div class="c-survey u-mbs-2xs">
             <span class="c-survey__value">184,320</span>
             <span class="c-survey__sep">·</span>
             <span>WGS84</span>

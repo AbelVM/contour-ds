@@ -65,7 +65,7 @@
               <svg class="c-scheme-toggle__moon"><use href="#i-moon" /></svg>
             </span>
           </button>
-          <button class="c-btn c-btn--primary" type="button">Get started</button>
+          <button class="c-btn c-btn--outline" type="button">Get started</button>
         </div>
       </div>
     </header>
@@ -77,14 +77,14 @@
           <div class="split">
             <div>
               <span class="c-eyebrow">Routing, in the browser</span>
-              <h1 class="display-2" style="margin-block: 0.75rem 1rem">
+              <h1 class="display-2 u-mbs-xs">
                 Every route,<br />with the cost that <em>produced it</em>.
               </h1>
-              <p class="lead">
+              <p class="lead u-mbs-sm">
                 Contour computes the path and explains it: the edges crossed, the weights
                 applied, the engine that chose. Nothing about the result is a black box.
               </p>
-              <div class="c-row" style="margin-block-start: 1.75rem">
+              <div class="c-row u-mbs-lg">
                 <button class="c-btn c-btn--primary" type="button">Read the docs</button>
                 <button class="c-btn c-btn--secondary" type="button">See it running</button>
               </div>
@@ -105,7 +105,7 @@
                     <svg aria-hidden="true"><use href="#i-copy" /></svg>
                   </button>
                 </div>
-                <p class="muted" style="font-size: var(--type-xs); margin-block-start: 0.75rem">
+                <p class="muted u-type-xs u-mbs-xs">
                   ESM only, 42&nbsp;kB gzipped, no peer dependencies beyond MapLibre.
                 </p>
               </div>
@@ -123,15 +123,15 @@
               <span class="c-metrics__label">Routes a day</span>
             </div>
             <div class="c-metrics__item">
-              <span class="c-metrics__value">7<span style="font-size: 0.5em"> ms</span></span>
+              <span class="c-metrics__value">7<span class="u-unit"> ms</span></span>
               <span class="c-metrics__label">Median latency</span>
             </div>
             <div class="c-metrics__item">
-              <span class="c-metrics__value">99.98<span style="font-size: 0.5em">%</span></span>
+              <span class="c-metrics__value">99.98<span class="u-unit">%</span></span>
               <span class="c-metrics__label">Uptime</span>
             </div>
             <div class="c-metrics__item">
-              <span class="c-metrics__value">42<span style="font-size: 0.5em"> kB</span></span>
+              <span class="c-metrics__value">42<span class="u-unit"> kB</span></span>
               <span class="c-metrics__label">Bundle size</span>
             </div>
           </div>
@@ -206,13 +206,13 @@
               </p>
             </div>
           </div>
-          <div class="grid grid--4" style="gap: var(--space-md)">
-            <div class="c-card"><p class="c-card__title">MapLibre GL ≥6</p><p class="muted" style="font-size: var(--type-sm)">Map chrome re-keyed via map-chrome.css</p></div>
-            <div class="c-card"><p class="c-card__title">Mapbox GL JS</p><p class="muted" style="font-size: var(--type-sm)">Same re-key profile, both namespaces</p></div>
-            <div class="c-card"><p class="c-card__title">deck.gl</p><p class="muted" style="font-size: var(--type-sm)">Composes over the map canvas</p></div>
-            <div class="c-card"><p class="c-card__title">d3-contour</p><p class="muted" style="font-size: var(--type-sm)">Iso-lines from a real field</p></div>
-            <div class="c-card"><p class="c-card__title">PostGIS / GeoJSON</p><p class="muted" style="font-size: var(--type-sm)">Standard data, no adapter</p></div>
-            <div class="c-card"><p class="c-card__title">STAC / OGC</p><p class="muted" style="font-size: var(--type-sm)">Catalog and API conventions</p></div>
+          <div class="grid grid--4 u-gap-md">
+            <div class="c-card"><p class="c-card__title">MapLibre GL ≥6</p><p class="muted u-type-sm">Map chrome re-keyed via map-chrome.css</p></div>
+            <div class="c-card"><p class="c-card__title">Mapbox GL JS</p><p class="muted u-type-sm">Same re-key profile, both namespaces</p></div>
+            <div class="c-card"><p class="c-card__title">deck.gl</p><p class="muted u-type-sm">Composes over the map canvas</p></div>
+            <div class="c-card"><p class="c-card__title">d3-contour</p><p class="muted u-type-sm">Iso-lines from a real field</p></div>
+            <div class="c-card"><p class="c-card__title">PostGIS / GeoJSON</p><p class="muted u-type-sm">Standard data, no adapter</p></div>
+            <div class="c-card"><p class="c-card__title">STAC / OGC</p><p class="muted u-type-sm">Catalog and API conventions</p></div>
           </div>
         </div>
       </section>
@@ -220,7 +220,7 @@
       <!-- ===================== PRICING ===================== -->
       <section class="section">
         <div class="container">
-          <div class="c-showcase" style="margin-block-start: 1.25rem">
+          <div class="c-showcase u-mbs-md">
             <div class="c-showcase__media">
               <svg viewBox="0 0 300 200" aria-hidden="true">
                 <rect width="300" height="200" fill="var(--color-canvas-sunken)" />
@@ -264,7 +264,7 @@
                 <li><svg aria-hidden="true"><use href="#i-check" /></svg><span>10 000 routes a month</span></li>
                 <li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Contour and isoline output</span></li>
               </ul>
-              <button class="c-btn c-btn--secondary c-btn--block" type="button" style="margin-block-start: auto">
+              <button class="c-btn c-btn--secondary c-btn--block u-mbs-auto" type="button">
                 Start free
               </button>
             </div>
@@ -278,7 +278,7 @@
                 <li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Unlimited routes, fair-use priced</span></li>
                 <li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Batch routing and GeoJSON export</span></li>
               </ul>
-              <button class="c-btn c-btn--primary c-btn--block" type="button" style="margin-block-start: auto">
+              <button class="c-btn c-btn--primary c-btn--block u-mbs-auto" type="button">
                 Start 30-day trial
               </button>
             </div>
@@ -291,7 +291,7 @@
                 <li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Self-hosted tiles and graph</span></li>
                 <li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Named engineer on call</span></li>
               </ul>
-              <button class="c-btn c-btn--secondary c-btn--block" type="button" style="margin-block-start: auto">
+              <button class="c-btn c-btn--secondary c-btn--block u-mbs-auto" type="button">
                 Talk to us
               </button>
             </div>
@@ -411,7 +411,7 @@
       <!-- ===================== CTA ===================== -->
       <section class="section">
         <div class="container">
-          <div class="c-cta" style="border-radius: var(--radius-xl)">
+          <div class="c-cta u-rounded-xl">
             <h3 class="c-cta__title">Start routing this afternoon.</h3>
             <p class="c-cta__text">
               One package, one tile source, and the same engine you can read line by line.
