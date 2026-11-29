@@ -401,6 +401,25 @@
     background: var(--color-accent);
   }
 
+  /* Completion: a single settle pulse when the bar reaches full — the needle
+     coming to rest on the mark. box-shadow + opacity only, one iteration; the
+     global prefers-reduced-motion reset collapses it to a static full bar. */
+  .c-progress--complete .c-progress__bar {
+    animation: c-progress-settle var(--dur-slow) var(--ease-out-expo) 1;
+  }
+
+  @keyframes c-progress-settle {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-primary) 30%, transparent);
+    }
+    55% {
+      box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-primary) 18%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+
   /* 16. LEGEND */
   .c-legend {
     container-type: inline-size;
