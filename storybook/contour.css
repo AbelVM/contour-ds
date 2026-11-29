@@ -9993,6 +9993,7 @@
 
   .c-map-area > .c-map-slot,
   .c-map-area > [data-map] {
+    position: relative;
     flex: 1 1 auto;
     min-block-size: 0;
   }

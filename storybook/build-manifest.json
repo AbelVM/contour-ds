@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-11-29T12:33:04.205Z",
-  "sourceRevision": "7af1bc8da73d5c0f5566385c2f6ea4fa24919124",
+  "builtAt": "2026-11-29T13:55:10.578Z",
+  "sourceRevision": "1fe212b7823e36beb9d6614ce8e004844c3c1867",
   "sources": {
     "src/css/base.css": {
       "bytes": 12668,
@@ -33,9 +33,9 @@
       "sha256": "59ab2074bba24c0b"
     },
     "src/css/components-data-maps.css": {
-      "bytes": 40809,
-      "mtimeMs": 1795951449739.5984,
-      "sha256": "d08952150e90eaea"
+      "bytes": 40833,
+      "mtimeMs": 1795960157687.4263,
+      "sha256": "ef4285b8ff9007ce"
     },
     "src/css/components-data-tables.css": {
       "bytes": 10948,
@@ -424,7 +424,7 @@
     },
     "index.html": {
       "bytes": 1780660,
-      "mtimeMs": 1795955579574.96,
+      "mtimeMs": 1795960506103.3813,
       "sha256": "4a0a77695e8d99df"
     }
   },
