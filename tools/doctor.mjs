@@ -68,6 +68,7 @@ const gates = [
   ["check-wc", "node", ["tools/check-wc.mjs"]],
   ["family-gate", "node", ["tools/audit/family-gate.mjs"]],
   ["wc-contract", "node", ["tools/audit/wc-contract.mjs"]],
+  ["shadow-content-model", "node", ["tools/audit/shadow-content-model.mjs"]],
   ["check-bundles", "node", ["tools/audit/check-bundles.mjs"]],
   ["check-absent-components", "node", ["tools/check-absent-components.mjs"]],
   ["component-inventory", "node", ["tools/audit/component-inventory.mjs"]],
@@ -126,6 +127,7 @@ const BROWSER_GATES = new Set([
   "map-contract",
   "perf-budget",
   "registry-publish",
+  "shadow-content-model",
   "wc-contract",
   "workspace-shell",
 ]);
