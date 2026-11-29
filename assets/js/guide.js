@@ -334,6 +334,7 @@
     const STYLE = "https://demotiles.maplibre.org/style.json";
     const CENTER = [-3.70379, 40.416775]; // Madrid — the readout specimens' centre
     const mounted = new WeakSet();
+    const deferred = new WeakSet();
 
     // A tiny routing graph, contour line and catchment around the centre, so a
     // layer switch toggles real geometry rather than a label. Coordinates are
@@ -454,6 +455,23 @@
 
     const mount = (el, host) => {
       if (mounted.has(el)) return;
+      // Defer mounting until the container has a real size. Mounting into a
+      // zero-size box (an off-screen, content-visibility-collapsed section)
+      // leaves MapLibre with a 0x0 canvas that never recovers, so the basemap
+      // stays blank even after the section scrolls into view.
+      if (!el.clientWidth || !el.clientHeight) {
+        if (deferred.has(el)) return;
+        deferred.add(el);
+        const ro = new ResizeObserver(() => {
+          if (el.clientWidth && el.clientHeight) {
+            ro.disconnect();
+            deferred.delete(el);
+            mount(el, host);
+          }
+        });
+        try { ro.observe(el); } catch (e) { deferred.delete(el); }
+        return;
+      }
       mounted.add(el);
       const area = el.closest(".c-map-area, .c-map-slot") || el;
       // A contour-map-slot authored with `attribution` renders its own credit
@@ -512,10 +530,10 @@
 
     const collect = () => {
       const t = [];
-      $$("[data-map]").forEach((el) => { if (!mounted.has(el)) t.push({ el, host: false }); });
+      $$("[data-map]").forEach((el) => { if (!mounted.has(el) && !deferred.has(el)) t.push({ el, host: false }); });
       $$("contour-map-area").forEach((el) => {
         if (el.querySelector("[data-map]")) return; // the [data-map] path owns it
-        if (!mounted.has(el)) t.push({ el, host: true });
+        if (!mounted.has(el) && !deferred.has(el)) t.push({ el, host: true });
       });
       return t;
     };
