@@ -48,6 +48,7 @@ const gates = [
   ["check-motion", "node", ["tools/check-motion.mjs"]],
    ["check-defs", "node", ["tools/check-defs.mjs"]],
    ["check-icons", "node", ["tools/check-icons.mjs"]],
+   ["check-labels", "node", ["tools/check-labels.mjs"]],
   ["check-markup", "node", ["tools/check-markup.mjs"]],
   ["check-claims", "node", ["tools/check-claims.mjs"]],
   ["check-llms", "node", ["tools/check-llms.mjs"]],

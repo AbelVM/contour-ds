@@ -18387,7 +18387,7 @@ class ContourPagerFull extends ContourBase {
         a.href = safeHref(prev.split("|")[1] || "#");
         const dir = document.createElement("span");
         dir.className = "c-pager__dir";
-        dir.textContent = "← Previous";
+        dir.textContent = labelText(this, "previous", "← Previous");
         a.appendChild(dir);
         const title = document.createElement("span");
         title.className = "c-pager__title";

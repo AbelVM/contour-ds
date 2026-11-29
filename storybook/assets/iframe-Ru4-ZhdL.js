@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-qc8-YS_H.js";e();

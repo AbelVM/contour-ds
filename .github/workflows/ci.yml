@@ -143,6 +143,9 @@ jobs:
       - name: Check the icon sprite copies are in parity (unused ledgered, NOTICE)
         run: node tools/check-icons.mjs
 
+      - name: Check generated UI labels go through labelText (no hardcoded copy)
+        run: node tools/check-labels.mjs
+
       - name: Check the token export covers the whole token layer
         run: node tools/check-export.mjs
 
