@@ -503,6 +503,38 @@
   }
 
   /**
+   * R31-160: write markup through a Trusted Types policy, when the page has one.
+   *
+   * The system has ~86 `innerHTML` sinks. Under
+   * `Content-Security-Policy: require-trusted-types-for 'script'` a raw
+   * `el.innerHTML = "..."` throws even for a constant string, because the sink
+   * demands a TrustedHTML. This helper is the one place that crosses that
+   * boundary: it routes the string through a named policy (`contour-html`) whose
+   * `createHTML` is the identity for the strings this system already controls
+   * (constants, `sanitizeHtml()` output, `iconMarkup()`), so a page that sets
+   * the policy is satisfied and a page that does not is unaffected.
+   *
+   * The policy is created lazily and only when `window.trustedTypes` exists, so
+   * a browser without Trusted Types (or a page without the CSP) takes the plain
+   * path. It never installs a global default policy — a consumer that wants to
+   * audit every sink names its own policy and this helper uses it if present.
+   */
+  let _contourHtmlPolicy = null;
+  export function setHTML(el, html) {
+    if (!el) return;
+    const empty = html == null || html === "";
+    if (!empty && typeof window !== "undefined" && window.trustedTypes && typeof window.trustedTypes.createPolicy === "function") {
+      if (!_contourHtmlPolicy) {
+        try { _contourHtmlPolicy = window.trustedTypes.createPolicy("contour-html", { createHTML: (s) => s }); }
+        catch (e) { _contourHtmlPolicy = null; /* a consumer already named it */ }
+      }
+      el.innerHTML = _contourHtmlPolicy ? _contourHtmlPolicy.createHTML(html) : html;
+      return;
+    }
+    el.innerHTML = empty ? "" : html;
+  }
+
+  /**
    * Write localised copy onto a node without stealing an author's words (R18-63).
    *
    * `labelText()` resolves the string; this decides whether the node may take it.

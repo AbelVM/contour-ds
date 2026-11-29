@@ -1,4 +1,4 @@
-import { ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText } from './core.mjs';
+import { setHTML, ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, parseArrayAttr, stateLabel } from './states.mjs';
 import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths } from './svg.mjs';
 import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.mjs';
@@ -89,7 +89,7 @@ class ContourDataExport extends ContourBase {
         return b;
       });
       // R31-145: a primary action keeps its text and gains an icon (icon+text).
-      btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-download" /></svg>';
+      setHTML(btn, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-download" /></svg>');
       btn.appendChild(document.createTextNode(" " + (this.getAttribute("label") || (labelText(this, "export", "Export") + " " + fmt.toUpperCase()))));
       if (btn.parentNode !== this) this.appendChild(btn);
     }
@@ -303,11 +303,11 @@ class ContourQueryBuilder extends ContourBase {
     });
     const add = this.ensure(".c-query-builder__add", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--sm c-query-builder__add"; return b; });
     // R31-145: primary add actions are icon+text.
-    add.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus" /></svg>';
+    setHTML(add, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus" /></svg>');
     add.appendChild(document.createTextNode(" " + labelText(this, "add-rule", "Add rule")));
     if (add.parentNode !== this) this.appendChild(add);
     const addGroup = this.ensure(".c-query-builder__add-group", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--sm c-btn--ghost c-query-builder__add-group"; return b; });
-    addGroup.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus" /></svg>';
+    setHTML(addGroup, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus" /></svg>');
     addGroup.appendChild(document.createTextNode(" " + labelText(this, "add-group", "Add group")));
     if (addGroup.parentNode !== this) this.appendChild(addGroup);
   }

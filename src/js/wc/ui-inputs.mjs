@@ -1,4 +1,4 @@
-import { ContourBase, define, contourId, onDispose, navKey, safeColor, safeHref, cssLength , warnBadJson, labelText, flagOn, formatValue, wcEmitOverlay } from './core.mjs';
+import { setHTML, ContourBase, define, contourId, onDispose, navKey, safeColor, safeHref, cssLength , warnBadJson, labelText, flagOn, formatValue, wcEmitOverlay } from './core.mjs';
 import { wireRemovable, modalContain } from './behaviours.mjs';
 import { parseArrayAttr, renderEmpty } from './states.mjs';
 
@@ -419,12 +419,12 @@ class ContourDatePicker extends ContourBase {
       const first = new Date(y, m, 1);
       const startDay = (first.getDay() - firstDow + 7) % 7;
       const daysInMonth = new Date(y, m + 1, 0).getDate();
-      cal.innerHTML = "";
+      setHTML(cal, "");
       const header = document.createElement("div");
       header.className = "c-date-picker__calendar-header";
-      const prev = document.createElement("button"); prev.type = "button"; prev.className = "c-btn c-btn--sm c-btn--icon"; prev.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-left" /></svg>'; prev.setAttribute("aria-label", labelText(this, "previous-month", "Previous month"));
+      const prev = document.createElement("button"); prev.type = "button"; prev.className = "c-btn c-btn--sm c-btn--icon"; setHTML(prev, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-left" /></svg>'); prev.setAttribute("aria-label", labelText(this, "previous-month", "Previous month"));
       const title = document.createElement("span"); title.className = "c-date-picker__calendar-title"; title.textContent = month.toLocaleString(this.getAttribute("locale") || undefined, { month: "long", year: "numeric" });
-      const next = document.createElement("button"); next.type = "button"; next.className = "c-btn c-btn--sm c-btn--icon"; next.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>'; next.setAttribute("aria-label", labelText(this, "next-month", "Next month"));
+      const next = document.createElement("button"); next.type = "button"; next.className = "c-btn c-btn--sm c-btn--icon"; setHTML(next, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>'); next.setAttribute("aria-label", labelText(this, "next-month", "Next month"));
       header.appendChild(prev); header.appendChild(title); header.appendChild(next);
       cal.appendChild(header);
       const grid = document.createElement("div");
@@ -679,7 +679,7 @@ class ContourRating extends ContourBase {
           star.disabled = true;
           star.tabIndex = -1;
         }
-        star.innerHTML = '<span class="c-rating__swatch' + (i <= value ? ' c-rating__swatch--filled' : '') + '" aria-hidden="true"></span>';
+        setHTML(star, '<span class="c-rating__swatch' + (i <= value ? ' c-rating__swatch--filled' : '') + '" aria-hidden="true"></span>');
         if (color && i <= value) {
           const sw = star.firstChild;
           const safe = safeColor(color);
@@ -1081,7 +1081,7 @@ class ContourFileUpload extends ContourBase {
         // Revoke the previous object URLs before dropping the <img> nodes, or
         // every re-render leaks a blob.
         this._revokeObjectUrls();
-        preview.innerHTML = "";
+        setHTML(preview, "");
         Array.from(files || []).forEach((f) => {
           const item = document.createElement("div");
           item.className = "c-file-upload__preview-item";
@@ -1413,7 +1413,7 @@ class ContourCalendar extends ContourBase {
       const now = new Date();
       const { year, month } = this._ym();
       const header = this.ensure(".c-calendar__header", () => { const el = document.createElement("div"); el.className = "c-calendar__header"; return el; });
-      header.innerHTML = "";
+      setHTML(header, "");
       const navBtn = (cls, glyph, label) => {
         const b = document.createElement("button");
         b.type = "button"; b.className = "c-btn c-btn--sm " + cls; b.textContent = glyph; b.setAttribute("aria-label", label);
@@ -1421,21 +1421,21 @@ class ContourCalendar extends ContourBase {
       };
       const prevYear = navBtn("c-calendar__prev-year", "", "Previous year");
       // R31-142: year jump uses the double-chevron sprite, not a text glyph.
-      prevYear.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevrons-left" /></svg>';
+      setHTML(prevYear, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevrons-left" /></svg>');
       const prev = navBtn("c-calendar__prev", "", "Previous month");
       // R31-143: month prev/next use the chevron sprite, not a text glyph.
-      prev.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-left" /></svg>';
+      setHTML(prev, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-left" /></svg>');
       const title = document.createElement("span");
       title.className = "c-calendar__title";
       title.textContent = new Date(year, month, 1).toLocaleString(undefined, { month: "long", year: "numeric" });
       const next = navBtn("c-calendar__next", "", "Next month");
-      next.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>';
+      setHTML(next, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>');
       const nextYear = navBtn("c-calendar__next-year", "", "Next year");
-      nextYear.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevrons-right" /></svg>';
+      setHTML(nextYear, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevrons-right" /></svg>');
       header.append(prevYear, prev, title, next, nextYear);
       const grid = this.ensure(".c-calendar__grid", () => { const el = document.createElement("div"); el.className = "c-calendar__grid"; el.setAttribute("role", "grid"); return el; });
       grid.setAttribute("aria-label", title.textContent);
-      grid.innerHTML = "";
+      setHTML(grid, "");
       const first = new Date(year, month, 1);
       const startDay = first.getDay();
       const daysInMonth = new Date(year, month + 1, 0).getDate();

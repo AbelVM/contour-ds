@@ -1,4 +1,4 @@
-import { define, MODS, contourId, labelText } from './core.mjs';
+import { setHTML, define, MODS, contourId, labelText } from './core.mjs';
   import { wireTabs, wireSegmented, wireCombobox, wireTree, wireMenu, wirePagination, wireCopy, wireRemovable, wcReset } from './behaviours.mjs';
   // R31-19: the text a shadow <label> shows through its <slot>, read from the
   // light-tree assigned nodes (the shadow label's own textContent is empty).
@@ -333,7 +333,7 @@ import { define, MODS, contourId, labelText } from './core.mjs';
     recordParts(name, markup);
     if (typeof document === "undefined") return;
     const tpl = document.createElement("template");
-    tpl.innerHTML = markup;
+    setHTML(tpl, markup);
     const cls = class extends ContourShadow {};
     cls.contourTemplate = tpl;
     define(name, cls);
@@ -460,7 +460,7 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
   class ContourShadowDialog extends ContourShadow {
     static contourTemplate = (typeof document !== "undefined") ? (() => {
       const tpl = document.createElement("template");
-      tpl.innerHTML = DIALOG_MARKUP;
+      setHTML(tpl, DIALOG_MARKUP);
       return tpl;
     })() : null;
     enhance(root) {

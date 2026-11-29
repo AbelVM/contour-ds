@@ -25,7 +25,7 @@ class ContourResizeObserver extends ContourBase {
     }
   }
   define("contour-resize-observer", ContourResizeObserver);
-import { ContourBase, define, onDispose, navKey , warnBadJson, labelText } from './core.mjs';
+import { setHTML, ContourBase, define, onDispose, navKey , warnBadJson, labelText } from './core.mjs';
 import { loadRemote, remoteData, remoteRefresh, renderStates, renderEmpty, wireStates } from './states.mjs';
 class ContourReservedFull extends ContourBase {
     static get observed() { return ["title"]; }
@@ -85,7 +85,7 @@ class ContourActivity extends ContourBase {
             const glyph = document.createElement("span");
             glyph.className = "c-activity__glyph";
             glyph.setAttribute("aria-hidden", "true");
-            glyph.innerHTML = '<svg viewBox="0 0 24 24"><use href="#' + (GLYPH[it.variant] || "i-info") + '" /></svg>';
+            setHTML(glyph, '<svg viewBox="0 0 24 24"><use href="#' + (GLYPH[it.variant] || "i-info") + '" /></svg>');
             item.appendChild(glyph);
             const text = document.createElement("span");
             text.className = "c-activity__text";
@@ -145,7 +145,7 @@ class ContourActivityFeed extends ContourBase {
       title.textContent = labelText(this, "title", "Activity feed");
       let toolbar = this.querySelector(".c-activity-feed__toolbar");
       if (!toolbar) { toolbar = document.createElement("div"); toolbar.className = "c-activity-feed__toolbar"; this.appendChild(toolbar); }
-      const clear = toolbar.querySelector("[data-activity-clear]") || (() => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--ghost c-btn--sm"; b.setAttribute("data-activity-clear", ""); b.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x" /></svg>'; b.appendChild(document.createTextNode(" " + labelText(this, "clear", "Clear all"))); toolbar.appendChild(b); return b; })();
+      const clear = toolbar.querySelector("[data-activity-clear]") || (() => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--ghost c-btn--sm"; b.setAttribute("data-activity-clear", ""); setHTML(b, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x" /></svg>'); b.appendChild(document.createTextNode(" " + labelText(this, "clear", "Clear all"))); toolbar.appendChild(b); return b; })();
       const unreadBtn = toolbar.querySelector("[data-activity-unread]") || (() => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--ghost c-btn--sm"; b.setAttribute("data-activity-unread", ""); b.textContent = labelText(this, "unread", "Unread only"); toolbar.appendChild(b); return b; })();
       // expose aria-pressed in both states so the unread toggle is not
       // "aria-pressed absent off" (the unread class only is not an accessibility state).

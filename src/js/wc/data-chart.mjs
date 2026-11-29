@@ -1,4 +1,4 @@
-import { ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText } from './core.mjs';
+import { setHTML, ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, parseArrayAttr, stateLabel } from './states.mjs';
 import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths, niceTicks, isMissing } from './svg.mjs';
 import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.mjs';
@@ -1152,9 +1152,9 @@ class ContourStreamingChart extends ContourBase {
       const paused = !!this._streamPausedByUser;
       btn.setAttribute("aria-pressed", String(paused));
       btn.setAttribute("aria-label", paused ? labelText(this, "play-stream", "Play stream") : labelText(this, "pause-stream", "Pause stream"));
-      btn.innerHTML = paused
+      setHTML(btn, paused
         ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play" /></svg>'
-        : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause" /></svg>';
+        : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause" /></svg>');
       wireStates(this);
       loadRemote(this, ["line", "values"]);
       if (renderStates(this, "streaming-chart")) return;
@@ -1274,9 +1274,9 @@ class ContourStreamingChart extends ContourBase {
         this._streamPausedByUser = !this._streamPausedByUser;
         b.setAttribute("aria-pressed", String(this._streamPausedByUser));
         b.setAttribute("aria-label", this._streamPausedByUser ? "Play stream" : "Pause stream");
-        b.innerHTML = this._streamPausedByUser
+        setHTML(b, this._streamPausedByUser
           ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play" /></svg>'
-          : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause" /></svg>';
+          : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause" /></svg>');
         if (this._streamPausedByUser) {
           this.setAttribute("data-user-paused", "");
           this.setAttribute("data-motion", "paused");

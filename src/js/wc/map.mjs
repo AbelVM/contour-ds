@@ -1,4 +1,4 @@
-import { ContourBase, define, onDispose, formatValue, navKey, isRtl , safeColor, warnBadJson, labelText, mercatorResolution, unwrapBounds, contourId } from './core.mjs';
+import { setHTML, ContourBase, define, onDispose, formatValue, navKey, isRtl , safeColor, warnBadJson, labelText, mercatorResolution, unwrapBounds, contourId } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 import { compassNeedle, scaleBarTicks } from './svg.mjs';
 
@@ -183,7 +183,7 @@ class ContourCoordinate extends ContourBase {
       span.textContent = text;
       // copy button
       let btn = this.querySelector(".c-coordinate__copy");
-      if (!btn) { btn = document.createElement("button"); btn.type = "button"; btn.className = "c-btn c-btn--sm c-btn--icon c-coordinate__copy"; btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy" /></svg>'; btn.setAttribute("aria-label", labelText(this, "copy-coordinate", "Copy coordinate")); btn.setAttribute("data-contour-label", "true"); this.appendChild(btn); }
+      if (!btn) { btn = document.createElement("button"); btn.type = "button"; btn.className = "c-btn c-btn--sm c-btn--icon c-coordinate__copy"; setHTML(btn, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy" /></svg>'); btn.setAttribute("aria-label", labelText(this, "copy-coordinate", "Copy coordinate")); btn.setAttribute("data-contour-label", "true"); this.appendChild(btn); }
       btn.onclick = () => {
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -314,7 +314,7 @@ class ContourLayerPanel extends ContourBase {
             const isVisible = savedVisibility.has(name) ? savedVisibility.get(name) : (typeof it === "object" && it.visible !== false);
             toggle.setAttribute("aria-pressed", String(!!isVisible));
             toggle.checked = !!isVisible;
-            toggle.innerHTML = isVisible ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check" /></svg>' : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-minus" /></svg>';
+            setHTML(toggle, isVisible ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check" /></svg>' : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-minus" /></svg>');
             item.appendChild(toggle);
             const nm = document.createElement("span");
             nm.className = "c-layer-panel__name";
@@ -345,7 +345,7 @@ class ContourLayerPanel extends ContourBase {
             renameBtn.type = "button";
             renameBtn.className = "c-btn c-btn--icon c-btn--ghost c-btn--sm c-layer-panel__rename";
             // R31-144: icon-only rename; the name stays on aria-label.
-            renameBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pen" /></svg>';
+            setHTML(renameBtn, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pen" /></svg>');
             renameBtn.setAttribute("aria-label", labelText(this, "rename", "Rename") + " " + (name || "layer"));
             item.appendChild(renameBtn);
             }
@@ -354,7 +354,7 @@ class ContourLayerPanel extends ContourBase {
             dupBtn.type = "button";
             dupBtn.className = "c-btn c-btn--icon c-btn--ghost c-btn--sm c-layer-panel__duplicate";
             // R31-144: icon-only duplicate.
-            dupBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy" /></svg>';
+            setHTML(dupBtn, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy" /></svg>');
             dupBtn.setAttribute("aria-label", labelText(this, "duplicate", "Duplicate") + " " + (name || "layer"));
             item.appendChild(dupBtn);
             }
@@ -370,7 +370,7 @@ class ContourLayerPanel extends ContourBase {
             const removeBtn = document.createElement("button");
             removeBtn.type = "button";
             removeBtn.className = "c-layer-panel__remove";
-            removeBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-minus" /></svg>';
+            setHTML(removeBtn, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-minus" /></svg>');
             removeBtn.setAttribute("aria-label", labelText(this, "remove", "Remove") + " " + (name || "layer"));
             item.appendChild(removeBtn);
             }
@@ -406,7 +406,7 @@ class ContourLayerPanel extends ContourBase {
            const now = (typeof e.target.checked === "boolean") ? e.target.checked : (e.target.getAttribute("aria-pressed") !== "true");
            e.target.checked = now;
            e.target.setAttribute("aria-pressed", String(now));
-           e.target.innerHTML = now ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check" /></svg>' : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-minus" /></svg>';
+           setHTML(e.target, now ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check" /></svg>' : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-minus" /></svg>');
            this.dispatchEvent(new CustomEvent("contour:layer-visibility", { bubbles: true, composed: true, detail: { layerId, name, visible: now } }));
          } else if (e.target.classList.contains("c-layer-panel__opacity")) {
            this.dispatchEvent(new CustomEvent("contour:layer-opacity", { bubbles: true, composed: true, detail: { layerId, name, opacity: Number(e.target.value) } }));
@@ -435,7 +435,7 @@ class ContourLayerPanel extends ContourBase {
             const now = btn.getAttribute("aria-pressed") !== "true";
             btn.setAttribute("aria-pressed", String(now));
             btn.checked = now;
-            btn.innerHTML = now ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check" /></svg>' : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-minus" /></svg>';
+            setHTML(btn, now ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check" /></svg>' : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-minus" /></svg>');
             this.dispatchEvent(new CustomEvent("contour:layer-visibility", { bubbles: true, composed: true, detail: { layerId, name, visible: now } }));
             return;
           }
@@ -557,7 +557,7 @@ class ContourTimeSlider extends ContourBase {
       // R24-77: a <datalist> gives the range real tick marks (the platform
       const ticks = this.ensure("datalist", () => document.createElement("datalist"));
       if (!ticks.id) ticks.id = contourId("time-slider-ticks");
-      ticks.innerHTML = "";
+      setHTML(ticks, "");
       const tMin = Number(track.min) || 0;
       const tMax = Number(track.max) || 100;
       for (let i = 0; i < 5; i++) {
@@ -572,7 +572,7 @@ class ContourTimeSlider extends ContourBase {
       const speedsAttr = this.getAttribute("speeds");
       if (speedsAttr) { try { speeds = JSON.parse(speedsAttr); } catch (e) { speeds = null; } }
       const speedSel = this.ensure(".c-time-slider__speed", () => { const el = document.createElement("select"); el.className = "c-select c-time-slider__speed"; el.setAttribute("aria-label", this.getAttribute("speed-label") || "Speed"); return el; });
-      speedSel.innerHTML = "";
+      setHTML(speedSel, "");
       const speedList = Array.isArray(speeds) ? speeds : [0.5, 1, 2, 5, 10];
       speedList.forEach((sp) => {
         const opt = document.createElement("option");
@@ -589,7 +589,7 @@ class ContourTimeSlider extends ContourBase {
         const loopBtn = this.ensure(".c-time-slider__loop", () => { const el = document.createElement("button"); el.className = "c-time-slider__loop"; el.type = "button"; el.setAttribute("aria-label", this.getAttribute("loop-label") || "Loop"); return el; });
         loopBtn.setAttribute("aria-pressed", this.hasAttribute("loop") ? "true" : "false");
         // R31-137: icon-only loop toggle; the name stays on aria-label.
-        loopBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-refresh" /></svg>';
+        setHTML(loopBtn, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-refresh" /></svg>');
       } else {
         const lb = this.querySelector(".c-time-slider__loop");
         if (lb) lb.remove();
@@ -867,7 +867,7 @@ class ContourFlowMap extends ContourBase {
         const wrap = this.ensure(".c-flow-map__summary", () => { const el = document.createElement("div"); el.className = "c-flow-map__summary c-table-wrap"; return el; });
         let table = wrap.querySelector("table");
         if (!table) { table = document.createElement("table"); table.className = "c-table c-flow-map__table"; wrap.appendChild(table); }
-        table.innerHTML = "";
+        setHTML(table, "");
         // A caption names the table before the first cell, the same contract
         // the chart's data-table fallback follows.
         const cap = document.createElement("caption");
@@ -1207,7 +1207,7 @@ class ContourLayerSwitch extends ContourBase {
               // R24-45: honor items[].visible (default true).
               const visible = typeof it === "object" && it.visible === false ? false : true;
               toggle.setAttribute("aria-pressed", String(visible));
-             toggle.innerHTML = visible ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check" /></svg>' : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-minus" /></svg>';
+             setHTML(toggle, visible ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check" /></svg>' : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-minus" /></svg>');
             item.appendChild(toggle);
             this.appendChild(item);
           });
@@ -1366,7 +1366,7 @@ class ContourMapArea extends ContourBase {
         try {
           const parsed = JSON.parse(controls);
           const wrap = this.ensure(".c-map-slot__controls", () => { const el = document.createElement("div"); el.className = "c-map-slot__controls"; return el; });
-          wrap.innerHTML = "";
+          setHTML(wrap, "");
           parsed.forEach((c) => {
             const btn = document.createElement("button");
             btn.className = "c-map-slot__control";
@@ -1380,7 +1380,7 @@ class ContourMapArea extends ContourBase {
             // action stays text-only so the control is never blank.
             const GLYPH = { zoomIn: "i-plus", zoomOut: "i-minus", zoomReset: "i-crosshair", zoom: "i-zoom", reset: "i-refresh", locate: "i-crosshair", recenter: "i-crosshair" };
             const glyph = isObj && c.action ? GLYPH[String(c.action)] : null;
-            if (glyph) btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + glyph + '" /></svg>';
+            if (glyph) setHTML(btn, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + glyph + '" /></svg>');
             btn.appendChild(document.createTextNode((glyph ? " " : "") + label));
             if (isObj && c.action) btn.dataset.mapAction = String(c.action);
             if (isObj && c.label) btn.setAttribute("aria-label", String(c.label));
@@ -1753,14 +1753,14 @@ class ContourMapLegend extends ContourBase {
       this.classList.add("c-map-legend");
       const label = this.getAttribute("label") || labelText(this, "legend", "Legend");
       const head = this.ensure(".c-map-legend__head", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--sm c-map-legend__head"; return b; });
-      head.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-layers" /></svg>';
+      setHTML(head, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-layers" /></svg>');
       head.appendChild(document.createTextNode(" " + label));
       const collapsed = this.hasAttribute("collapsed");
       head.setAttribute("aria-expanded", collapsed ? "false" : "true");
       let items = [];
       try { const p = JSON.parse(this.getAttribute("items") || "[]"); if (Array.isArray(p)) items = p; } catch (e) { /* empty */ }
       const list = this.ensure(".c-map-legend__list", () => { const l = document.createElement("ul"); l.className = "c-map-legend__list"; return l; });
-      list.innerHTML = "";
+      setHTML(list, "");
       if (!collapsed) {
         items.forEach((it) => {
           const name = typeof it === "string" ? it : (it.label || it.name || "");

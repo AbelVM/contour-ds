@@ -1,4 +1,4 @@
-import { ContourBase, define, onDispose, supportsUntilFound, contourId, headingTag, navKey, safeHref, cssLength , warnBadJson, labelText, applyLabel, wcEmitOverlay } from './core.mjs';
+import { setHTML, ContourBase, define, onDispose, supportsUntilFound, contourId, headingTag, navKey, safeHref, cssLength , warnBadJson, labelText, applyLabel, wcEmitOverlay } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 import { wireMenu, wirePagination, wireTabs, wireTree, wireRemovable } from './behaviours.mjs';
 
@@ -21,7 +21,7 @@ class ContourHeader extends ContourBase {
           brandEl.className = "c-brand";
           brandEl.setAttribute("data-contour-generated", "");
           brandEl.href = safeHref(this.getAttribute("brand-href") || "#");
-          brandEl.innerHTML = `<span class="c-mark"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mark" /></svg></span>`;
+          setHTML(brandEl, `<span class="c-mark"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mark" /></svg></span>`);
           const brandName = document.createElement("span");
           brandName.className = "c-brand__name";
           brandEl.appendChild(brandName);
@@ -77,7 +77,7 @@ class ContourHeader extends ContourBase {
           toggle.setAttribute("aria-label", labelText(this, "toggle-navigation", "Toggle navigation"));
           toggle.setAttribute("aria-expanded", "false");
           toggle.setAttribute("aria-controls", navEl.id);
-          toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu" /></svg>';
+          setHTML(toggle, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu" /></svg>');
           actions.appendChild(toggle);
         }
       }
@@ -301,9 +301,9 @@ class ContourSidebar extends ContourBase {
       });
       t.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
       t.setAttribute("aria-pressed", String(collapsed));
-      t.innerHTML = collapsed
+      setHTML(t, collapsed
         ? '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>'
-        : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-down" /></svg>';
+        : '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-down" /></svg>');
       const items = this.getAttribute("items");
       if (items) {
         try {

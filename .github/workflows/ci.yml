@@ -181,10 +181,10 @@ jobs:
       - name: Check the Libreship integration guide against the shipped contracts
         run: node tools/check-libreship.mjs
 
-      # --node-only leaves out the seventeen gates that import tools/audit/lib/browser.mjs.
+      # --node-only leaves out the eighteen gates that import tools/audit/lib/browser.mjs.
       # That module exits 1 at import time when it cannot resolve a driver, and this
-      # job installs no browser, so the full sweep would report seventeen import failures
-      # rather than seventeen measurements. The browser gates run in the `contract` job,
+      # job installs no browser, so the full sweep would report eighteen import failures
+      # rather than eighteen measurements. The browser gates run in the `contract` job,
       # which installs a driver on purpose; doctor names the ones it skipped.
       - name: Run the node gate sweep
         run: node tools/doctor.mjs --node-only
@@ -391,6 +391,12 @@ jobs:
       # mount/unmount cycles and requires the counts to stay flat (R31-161, P-2).
       - name: Memory / listener leak gate (100 mount/unmount cycles)
         run: node tools/audit/leak-gate.mjs
+      # ~86 innerHTML sinks route through setHTML() and a named Trusted Types
+      # policy. This fixture serves the components with
+      # `require-trusted-types-for 'script'` and requires zero violations, so a
+      # future raw sink throws here (R31-160, P-1).
+      - name: Trusted Types CSP fixture (zero violations)
+        run: node tools/audit/csp-fixture.mjs
       # MapLibre is the supported engine, but the seam is engine-agnostic: this
       # gate drives contour-map-area against a stub engine (no tiles, no network)
       # and requires attach/ready/resize/viewport to hold and a re-attach to

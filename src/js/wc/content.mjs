@@ -1,4 +1,4 @@
-import { ContourBase, define, sanitizeHtml, headingTag, formatValue, navKey, isRtl, safeHref , warnBadJson, labelText, contourId } from './core.mjs';
+import { setHTML, ContourBase, define, sanitizeHtml, headingTag, formatValue, navKey, isRtl, safeHref , warnBadJson, labelText, contourId } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 import { wireCopy } from './behaviours.mjs';
 
@@ -541,7 +541,7 @@ class ContourShowcaseFull extends ContourBase {
           img.src = media.trim();
           img.alt = title || "";
         } else {
-          m.innerHTML = sanitizeHtml(media);
+          setHTML(m, sanitizeHtml(media));
         }
         if (title) {
           let cap = m.querySelector(".c-showcase__caption");
@@ -702,7 +702,7 @@ class ContourRecipeFull extends ContourBase {
           img.src = canvas.trim();
           img.alt = "";
         } else {
-          c.innerHTML = sanitizeHtml(canvas);
+          setHTML(c, sanitizeHtml(canvas));
         }
       } else {
         const c = this.querySelector(".c-recipe__canvas");
@@ -799,7 +799,7 @@ class ContourLandingHeroFull extends ContourBase {
             img.alt = "";
             body.appendChild(img);
           } else {
-            body.innerHTML = sanitizeHtml(preview);
+            setHTML(body, sanitizeHtml(preview));
           }
         }
       } else if (pv) {
@@ -833,10 +833,10 @@ class ContourLandingHeroFull extends ContourBase {
               el.appendChild(btn);
             });
           } else {
-            el.innerHTML = sanitizeHtml(actions);
+            setHTML(el, sanitizeHtml(actions));
           }
         } catch (_) {
-          el.innerHTML = sanitizeHtml(actions);
+          setHTML(el, sanitizeHtml(actions));
         }
       } else if (!actions && a && !authored.length) {
         a.remove();
@@ -918,17 +918,17 @@ class ContourPanel extends ContourBase {
           btn.className = "c-panel__collapse c-btn c-btn--ghost c-btn--sm";
           btn.setAttribute("aria-label", labelText(this, "collapse", "Toggle panel"));
           // R24-134: SVG glyph instead of text arrows.
-          btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><use href="#i-chevron-down" /></svg>';
+          setHTML(btn, '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><use href="#i-chevron-down" /></svg>');
           this.appendChild(btn);
         }
         if (this.hasAttribute("collapsed")) {
           this.classList.add("c-panel--collapsed");
           btn.setAttribute("aria-expanded", "false");
-          btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><use href="#i-chevron-right" /></svg>';
+          setHTML(btn, '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><use href="#i-chevron-right" /></svg>');
         } else {
           this.classList.remove("c-panel--collapsed");
           btn.setAttribute("aria-expanded", "true");
-          btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><use href="#i-chevron-down" /></svg>';
+          setHTML(btn, '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><use href="#i-chevron-down" /></svg>');
         }
       } else {
         const btn = this.querySelector(".c-panel__collapse");
@@ -1042,7 +1042,7 @@ class ContourCode extends ContourBase {
           const btn = document.createElement("button");
           btn.className = "c-btn c-btn--ghost c-btn--sm c-code__copy";
           btn.type = "button";
-          btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><use href="#i-copy" /></svg>';
+          setHTML(btn, '<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><use href="#i-copy" /></svg>');
           btn.setAttribute("aria-label", labelText(this, "copy", "Copy"));
           head.appendChild(btn);
           return btn;

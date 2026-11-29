@@ -1,4 +1,4 @@
-import { ContourBase, define, onDispose, supportsUntilFound, contourId, headingTag, navKey, safeHref, cssLength , warnBadJson, labelText, applyLabel, wcEmitOverlay } from './core.mjs';
+import { setHTML, ContourBase, define, onDispose, supportsUntilFound, contourId, headingTag, navKey, safeHref, cssLength , warnBadJson, labelText, applyLabel, wcEmitOverlay } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 import { wireMenu, wirePagination, wireTabs, wireTree, wireRemovable } from './behaviours.mjs';
 
@@ -520,7 +520,7 @@ class ContourPagination extends ContourBase {
         prev.type = "button";
         prev.className = "c-pagination__link c-pagination__prev";
         prev.setAttribute("data-action", "prev");
-        prev.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-left" /></svg>';
+        setHTML(prev, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-left" /></svg>');
         prev.setAttribute("aria-label", labelText(this, "prev", "Previous page"));
         // Disable prev at page 1.
         if (current <= 1) prev.setAttribute("disabled", "");
@@ -554,7 +554,7 @@ class ContourPagination extends ContourBase {
         next.type = "button";
         next.className = "c-pagination__link c-pagination__next";
         next.setAttribute("data-action", "next");
-        next.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>';
+        setHTML(next, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>');
         next.setAttribute("aria-label", labelText(this, "next", "Next page"));
         // Disable next on last page.
         if (current >= count) next.setAttribute("disabled", "");
