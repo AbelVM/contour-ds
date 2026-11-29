@@ -27,6 +27,15 @@
     gap: calc(0.35rem * var(--density, 1));
     font-size: var(--type-xs);
     color: var(--color-danger-text);
+    opacity: 1;
+    translate: 0 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 -2px;
+    }
+    transition:
+      opacity var(--dur-fast) var(--ease-standard),
+      translate var(--dur-fast) var(--ease-out-expo);
   }
   .c-field__error > * {
     min-inline-size: 0;

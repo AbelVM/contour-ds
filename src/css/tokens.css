@@ -573,6 +573,11 @@
     inherits: true;
     initial-value: 1;
   }
+  @property --meter-value {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+  }
 
   /* Chart ramps, registered (R25-01) */
   @property --chart-1 { syntax: "<color>"; inherits: true; initial-value: oklch(55% 0.12 182); }

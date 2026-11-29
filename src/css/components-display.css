@@ -273,6 +273,7 @@
     inline-size: var(--meter-size);
     block-size: var(--meter-size);
     flex: none;
+    transition: --meter-value var(--dur-slow) var(--ease-out-expo);
   }
 
   .c-meter__empty,

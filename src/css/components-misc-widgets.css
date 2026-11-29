@@ -254,9 +254,20 @@
   .c-tree__toggle[aria-expanded="true"] svg {
     transform: rotate(90deg);
   }
-  .c-tree__toggle svg { inline-size: 1rem; block-size: 1rem; }
+  .c-tree__toggle svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+    transition: transform var(--dur-fast) var(--ease-out-expo);
+  }
   .c-tree__children {
     padding-inline-start: calc(1.25rem * var(--density, 1));
+    interpolate-size: allow-keywords;
+    transition:
+      block-size var(--dur-base) var(--ease-out-expo),
+      opacity var(--dur-base) var(--ease-standard);
+  }
+  .c-tree__children[hidden] {
+    display: none;
   }
   .c-tree__leaf {
     display: flex;
