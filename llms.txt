@@ -141,7 +141,7 @@ An agent cannot see the rendered page, so check the markup before shipping it:
 - Two values retheme and reshape everything: `--brand-hue` and `--radius-scale`.
 - `.c-theme-scope` re-derives the whole brand layer for a subtree, because a custom property containing `var()` is resolved eagerly.
 - `data-theme` is an extension point, not a set of themes: the system ships `light` and `dark` only. A product declares its own sets by re-pointing the semantic layer, and must set `color-scheme` in the same block.
-- A separate chart token layer: `--chart-1…8` categorical (each series clears 3:1 against every surface it can be drawn on, in both themes), `--chart-seq-1…7` sequential (monotonic in lightness, dark-inverted), `--chart-div-*` diverging (real midpoint), `--chart-dash-1…8` one pattern per series, previewed by the legend key of the same series. Both contracts are enforced by `node tools/audit/contrast-and-aria.mjs`, which exits non-zero on either. The chart *frame* ships, and `window.Contour.chart` ships `scale`, `ticks` and `datum` helpers for consumers who want them.
+- A separate chart token layer: `--chart-1…12` categorical (each series clears 3:1 against every surface it can be drawn on, in both themes), `--chart-seq-1…7` sequential (monotonic in lightness, dark-inverted), `--chart-div-*` diverging (real midpoint), `--chart-dash-1…12` one pattern per series, previewed by the legend key of the same series. Both contracts are enforced by `node tools/audit/contrast-and-aria.mjs`, which exits non-zero on either. The chart *frame* ships, and `window.Contour.chart` ships `scale`, `ticks` and `datum` helpers for consumers who want them.
 
 ## Rules the system holds itself to
 

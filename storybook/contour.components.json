@@ -17052,5 +17052,844 @@
       "c-time-series",
       "c-tour"
     ]
-  }
+  },
+  "events": [
+    {
+      "name": "contour:activate",
+      "payload": [
+        "files",
+        "label",
+        "row",
+        "value"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:add",
+      "payload": [
+        "value"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:activity-clear",
+      "payload": [],
+      "composed": true
+    },
+    {
+      "name": "contour:activity-filter",
+      "payload": [
+        "unread"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:activity-select",
+      "payload": [
+        "index",
+        "text"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:rendered",
+      "payload": [
+        "renderCount"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:cap",
+      "payload": [
+        "series",
+        "total",
+        "shown"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:action",
+      "payload": [
+        "label"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:break-change",
+      "payload": [
+        "layer",
+        "value"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:style-resolved",
+      "payload": [
+        "applied",
+        "classification",
+        "colors",
+        "items",
+        "layer",
+        "n",
+        "palette",
+        "property",
+        "value"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:advanced-toggle",
+      "payload": [
+        "title"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:affordance-activate",
+      "payload": [
+        "name"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:aggregate",
+      "payload": [
+        "aggregate"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:bearing",
+      "payload": [
+        "direction",
+        "degrees"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:btn-group-change",
+      "payload": [
+        "index",
+        "label"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:brush-start",
+      "payload": [
+        "end",
+        "range",
+        "start",
+        "value"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:brush-end",
+      "payload": [
+        "end",
+        "range",
+        "start",
+        "value"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:brush",
+      "payload": [
+        "end",
+        "range",
+        "start",
+        "value"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:change",
+      "payload": [
+        "checked",
+        "color",
+        "direction",
+        "end",
+        "files",
+        "high",
+        "index",
+        "low",
+        "month",
+        "name",
+        "paused",
+        "query",
+        "speed",
+        "start",
+        "unit",
+        "value",
+        "values",
+        "year"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:collapse",
+      "payload": [
+        "collapsed"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:cluster-toggle",
+      "payload": [
+        "count",
+        "expanded"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:clear",
+      "payload": [],
+      "composed": true
+    },
+    {
+      "name": "contour:clear-all",
+      "payload": [],
+      "composed": true
+    },
+    {
+      "name": "contour:close",
+      "payload": [
+        "count",
+        "index",
+        "label",
+        "message",
+        "open",
+        "value"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:copy",
+      "payload": [
+        "text"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:apply",
+      "payload": [
+        "name"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:dash-action",
+      "payload": [
+        "label"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:diff-activate",
+      "payload": [
+        "kind",
+        "text"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:dismiss",
+      "payload": [
+        "label"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:draw-start",
+      "payload": [
+        "mode"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:drag",
+      "payload": [
+        "delta",
+        "key",
+        "value"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:do-dont-activate",
+      "payload": [
+        "kind",
+        "text"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:docs-nav-select",
+      "payload": [
+        "label",
+        "href"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:dragend",
+      "payload": [
+        "value"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:dragstart",
+      "payload": [
+        "value"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:drop",
+      "payload": [
+        "value",
+        "label"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:empty-action",
+      "payload": [
+        "state"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:filter",
+      "payload": [
+        "query"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:filter-change",
+      "payload": [
+        "source",
+        "filter"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:error",
+      "payload": [
+        "src",
+        "message",
+        "name",
+        "status"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:export",
+      "payload": [
+        "format"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:refresh",
+      "payload": [],
+      "composed": true
+    },
+    {
+      "name": "contour:hide",
+      "payload": [],
+      "composed": true
+    },
+    {
+      "name": "contour:hover",
+      "payload": [
+        "row"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:input",
+      "payload": [
+        "name",
+        "value",
+        "checked"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:invalid",
+      "payload": [
+        "field",
+        "input",
+        "message"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:inspect-action",
+      "payload": [
+        "label",
+        "value"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:layer-opacity",
+      "payload": [
+        "layerId",
+        "name",
+        "opacity"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:layer-rename",
+      "payload": [
+        "layerId",
+        "name",
+        "newName"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:layer-duplicate",
+      "payload": [
+        "layerId",
+        "name"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:layer-zoom",
+      "payload": [
+        "layerId",
+        "name"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:zoom",
+      "payload": [
+        "data",
+        "index",
+        "row"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:layer-projection",
+      "payload": [
+        "layerId",
+        "name",
+        "projection"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:layer-remove",
+      "payload": [
+        "layerId",
+        "name"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:layer-reorder",
+      "payload": [
+        "layerIds"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:layer-toggle",
+      "payload": [
+        "layerId",
+        "name",
+        "visible"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:layer-visibility",
+      "payload": [
+        "layerId",
+        "name",
+        "visible"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:legend-toggle",
+      "payload": [
+        "index",
+        "key",
+        "label",
+        "pressed"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:leave",
+      "payload": [],
+      "composed": true
+    },
+    {
+      "name": "contour:load",
+      "payload": [
+        "src",
+        "count"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:map-control",
+      "payload": [
+        "control"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:map-style",
+      "payload": [
+        "style",
+        "name"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:map-attach",
+      "payload": [],
+      "composed": true
+    },
+    {
+      "name": "contour:map-ready",
+      "payload": [],
+      "composed": true
+    },
+    {
+      "name": "contour:map-detach",
+      "payload": [],
+      "composed": true
+    },
+    {
+      "name": "contour:map-popup-reposition",
+      "payload": [
+        "anchor",
+        "flippedX",
+        "flippedY",
+        "left",
+        "top"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:map-viewport",
+      "payload": [
+        "crossesAntimeridian",
+        "west",
+        "south",
+        "east",
+        "north",
+        "zoom",
+        "center"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:mode-change",
+      "payload": [
+        "mode"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:scope-change",
+      "payload": [
+        "scope"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:move",
+      "payload": [
+        "direction",
+        "from",
+        "to",
+        "dx",
+        "dy"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:open",
+      "payload": [],
+      "composed": true
+    },
+    {
+      "name": "contour:page",
+      "payload": [
+        "page"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:ready",
+      "payload": [
+        "version",
+        "count"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:read",
+      "payload": [
+        "label"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:remove",
+      "payload": [
+        "key",
+        "label",
+        "name",
+        "value"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:reorder",
+      "payload": [
+        "from",
+        "to"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:range-change",
+      "payload": [
+        "value"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:resize",
+      "payload": [
+        "column",
+        "delta",
+        "height",
+        "value",
+        "width"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:retry",
+      "payload": [
+        "src"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:loop-change",
+      "payload": [
+        "loop"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:pause",
+      "payload": [],
+      "composed": true
+    },
+    {
+      "name": "contour:play",
+      "payload": [],
+      "composed": true
+    },
+    {
+      "name": "contour:seek",
+      "payload": [
+        "progress",
+        "value"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:select",
+      "payload": [
+        "area",
+        "col",
+        "expanded",
+        "href",
+        "index",
+        "key",
+        "label",
+        "labels",
+        "level",
+        "path",
+        "range",
+        "result",
+        "row",
+        "rows",
+        "series",
+        "value"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:search",
+      "payload": [
+        "query"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:spatial-filter",
+      "payload": [
+        "action",
+        "mode",
+        "operator"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:split-change",
+      "payload": [
+        "value",
+        "width",
+        "height"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:speed-change",
+      "payload": [
+        "speed"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:showcase-activate",
+      "payload": [
+        "title"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:step-activate",
+      "payload": [
+        "index",
+        "title"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:step-change",
+      "payload": [
+        "direction",
+        "index",
+        "title"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:show",
+      "payload": [],
+      "composed": true
+    },
+    {
+      "name": "contour:sort",
+      "payload": [
+        "column",
+        "direction"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:column-toggle",
+      "payload": [
+        "column",
+        "visible"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:submit",
+      "payload": [
+        "submitting"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:stream-state",
+      "payload": [
+        "running"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:tab-change",
+      "payload": [
+        "index",
+        "label"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:theme-change",
+      "payload": [
+        "theme"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:tick",
+      "payload": [
+        "frame"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:time-change",
+      "payload": [
+        "progress",
+        "value"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:time-range-change",
+      "payload": [
+        "value"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:toggle",
+      "payload": [
+        "collapsed",
+        "expanded",
+        "label",
+        "open",
+        "path",
+        "playing"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:view-enter",
+      "payload": [],
+      "composed": true
+    },
+    {
+      "name": "contour:view-leave",
+      "payload": [],
+      "composed": true
+    }
+  ]
 }

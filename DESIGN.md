@@ -130,10 +130,10 @@ tinted, never pure grey. No pure black, no pure white.
 Separate from the UI palette. A chart colour answers a different question
 from a button colour.
 
-- `--chart-1…8` — categorical series, ordered so neighbours stay apart
+- `--chart-1…12` — categorical series, ordered so neighbours stay apart
 - `--chart-seq-1…7` — one hue, rising lightness (sequential)
 - `--chart-div-neg/mid/pos` — diverging, for a real midpoint
-- `--chart-dash-1…8` — one dash pattern per series
+- `--chart-dash-1…12` — one dash pattern per series
 - `--color-heat-1…6` — multi-hue heat ramp (NOT sequential)
 
 ### Chart geometry contract (T-136, amended by C-24)

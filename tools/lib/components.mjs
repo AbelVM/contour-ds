@@ -28,6 +28,8 @@
 /** The contract's own version, not the package's. */
 export const CONTRACT_VERSION = "2.0";
 
+import { CONTOUR_EVENTS } from "../../src/js/wc/core.mjs";
+
 /**
  * Sort a block's read properties into the three kinds they actually are.
  *
@@ -173,5 +175,13 @@ export function buildComponentsDocument(inv) {
     },
     blocks,
     tokensIndex,
+    // R31-120: the events the system emits, published once at the top level
+    // (the CEM has 117; the contract had 0). Each names its payload keys and
+    // whether it crosses the shadow boundary.
+    events: Object.entries(CONTOUR_EVENTS).map(([name, def]) => ({
+      name,
+      payload: def.payload || [],
+      composed: Boolean(def.composed),
+    })),
   };
 }
