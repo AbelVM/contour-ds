@@ -5,6 +5,8 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.9.0]
+
 ### Added
 - Glyph-scale canvas primitives (`paintDonutGlyph`, `paintSparklineGlyph`, `paintPurityRing`) and the `contour-donut-glyph`, `contour-sparkline-glyph`, `contour-purity-ring` elements, for canvas-first surfaces such as MapLibre symbol layers.
 - Chart colour ramps are registered `<color>` properties, so `getPropertyValue('--chart-N')` returns a resolved colour; `contour-chart` gains per-series `color`, a `label`, `legend="off"` and a brownout shed table, and `contour-brownout` sheds light-DOM children.
