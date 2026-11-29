@@ -55,7 +55,7 @@ if (checked === 0) {
 // may only rise. A drop means a description was removed; a rise is the task
 // (R31-162) progressing. The remaining undescribed tokens are reported, not
 // failed, so the gate is a ratchet rather than a wall.
-const FLOOR = 62;
+const FLOOR = 217;
 const described = checked - undesc.length;
 if (described < FLOOR) {
   console.error(`check-token-descriptions: coverage fell to ${described}/${checked} (floor ${FLOOR}) — a $description was removed`);
