@@ -525,16 +525,27 @@
             map.on("move", write);
             write();
           }
+          // R31-124: MapLibre rejects `var(--color-*)` — it needs a concrete
+          // colour. Resolve the token through a probe element before addLayer.
+          const resolveColor = (c) => {
+            const probe = document.createElement("span");
+            probe.style.color = c;
+            document.body.appendChild(probe);
+            const resolved = getComputedStyle(probe).color;
+            probe.remove();
+            return resolved;
+          };
           const defs = [
             { id: "demo-routing", type: "line", color: "var(--color-primary)", width: 3, data: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [[-3.72, 40.41], [-3.71, 40.418], [-3.70, 40.416], [-3.69, 40.425]] } } },
-            { id: "demo-catchment", type: "fill", color: "var(--color-accent)", data: { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[[-3.72, 40.41], [-3.70, 40.405], [-3.68, 40.415], [-3.70, 40.425], [-3.72, 40.41]]] } } },
+            { id: "demo-catchment", type: "fill", color: "var(--color-accent)", width: 3, data: { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[[-3.72, 40.41], [-3.70, 40.405], [-3.68, 40.415], [-3.70, 40.425], [-3.72, 40.41]]] } } },
           ];
           area.querySelectorAll(".c-layer-switch__toggle").forEach((btn, i) => {
             const def = defs[i % defs.length];
             const apply = () => {
               if (!map.getLayer(def.id)) {
                 if (!map.getSource(def.id)) map.addSource(def.id, { type: "geojson", data: def.data });
-                map.addLayer({ id: def.id, type: def.type, source: def.id, paint: def.type === "fill" ? { "fill-color": def.color, "fill-opacity": 0.25 } : { "line-color": def.color, "line-width": def.width } });
+                const color = resolveColor(def.color);
+                map.addLayer({ id: def.id, type: def.type, source: def.id, paint: def.type === "fill" ? { "fill-color": color, "fill-opacity": 0.25 } : { "line-color": color, "line-width": def.width } });
               }
               const on = btn.getAttribute("aria-pressed") !== "false";
               map.setLayoutProperty(def.id, "visibility", on ? "visible" : "none");
