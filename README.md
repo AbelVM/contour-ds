@@ -52,7 +52,9 @@ builds let you scope the payload by family: `contour-ds/contour-wc.esm.js` regis
 everything, or import a single family (`contour-ds/wc/<family>.mjs`) to load only that
 family. The modules register their components on import (a side effect), so a bundler keeps
 the family you import — the win is choosing one family over the monolith, not dropping
-individual components within a family (R31-117).
+individual components within a family (R31-117). Each family bundle imports the shared
+`contour-wc-core.esm.js`, so loading two families on one page shares one element registry
+(R31-20); the monolith stays self-contained.
 
 ### From a checkout — no build, no dependency
 

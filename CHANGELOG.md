@@ -15,15 +15,30 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - Gate coverage for the behaviours the R24 audit found unmeasured: `wc-contract` gains per-class observed-vs-read, native-IDL-shadow, reconnect-liveness, authored-child-survival, disabled-activation and stacked-modal arms; `guide-contract` gains a paint arm; `check-reflow` gains a standalone-host arm; `check-tokens` scans JS `var()` strings; `check-api-compat` is now owned. `doctor` is 50/50.
 - Twenty catalog widgets promoted to interactive stories; `custom-elements.json` now lists the events each element emits.
 - Map-engine seam: `contour-map-area` gains `attachChrome(map)` (wires the authored zoom / readout / compass to the engine), `fitBounds()` / `flyTo()` camera passthroughs, a `contour:map-viewport` event on every moveend, and `attribution="engine"` / `scale="engine"` to defer the credit and scale to the engine's own controls (no doubling).
+- **Shared web-component core (R31-20):** the shared infrastructure (core + svg + behaviours + states) ships once as `contour-wc-core.esm.js`; each `contour-wc-<family>.esm.js` imports it, so a page that loads two families shares one `ContourBase` / `REGISTERED` / `ContourElements` registry. The monolith stays self-contained.
+- **Trusted Types (R31-160):** a `setHTML()` helper routes every innerHTML sink through a named Trusted Types policy, so the components no longer throw under `require-trusted-types-for 'script'`; a CSP fixture gate proves zero violations.
+- **Semantic token descriptions (R31-162):** all 217 semantic tokens carry a `$description` in the DTCG Format export, so a consumer or agent reading `contour.tokens.json` learns what each token is for.
+- **Attribute semantics in the API cards (R31-11):** each card's Attributes row shows the type and a one-line description for the most-used attributes.
+- **Layer/legend shape (R31-154):** a map layer is a shape first, a colour second — `point`/`line`/`polygon`/`raster`/`heatmap`/`symbol` swatches drawn with `currentColor` + tokens, colour as the second channel.
+- **Container queries (R31-27):** chart, data-table and layer-panel adapt to their own box (legend stacks, ticks shrink, items stack) rather than the viewport.
+- Interaction stories for `contour-checkbox-group` and `contour-radio-list` (toggle emits `contour:change`; disabled state), closing the 20 most-used widgets.
+- New gates: `map-contract` (stub-engine attach/ready/resize/viewport), `shadow-content-model` (deleted control shells stay gone; label wrappers name + toggle), `leak-gate` (100 mount/unmount cycles, flat listeners/sheets), `csp-fixture` (zero Trusted Types violations), `check-token-descriptions`, `check-density`, `check-attr-descriptions`.
 
 ### Changed
 - **Breaking:** the global `.label` eyebrow class is now `.c-eyebrow` / `.c-eyebrow--plain`.
 - **Breaking:** the global `ContourProps` union is removed from the element base; every component declares exactly the attributes it reads, so a typed consumer gets an error for a foreign attribute.
+- **Density is a property of the space scale (R31-10):** the `--space-*` scale is re-declared under `[data-density="compact"]` (×0.72) and `[data-density="roomy"]` (×1.28), and the explicit `* var(--density)` is removed from 423 space-token declarations (426 hand multiplications gone). `--density` remains for non-space geometry (row heights, fixed dimensions).
+- **Per-tag attribute types for subclasses (R31-118):** `gen-types` matches `extends Contour\w+` and inherits the base's properties, so `contour-data-table` types `columns`/`rows`/`page`/`pageSize` instead of a bare `ContourElement`.
+- **Guide-only overrides scoped (R31-116):** bare `.c-*` rules in the guide's `docs.css` are scoped to a guide frame (`.ds-panel`/`.ds-example`/`.section`), so they no longer falsify a src-only render; a `guide-coherence` arm fails on any unscoped override.
 - Storybook catalog slimmed to one existence-only stub per element (previously a duplicate playground twin); `package.json` scripts consolidated (`build:storybook`, `build:stories`, `doctor`, `test:storybook`; `npm test` runs the unit project).
 - Release plumbing: CHANGELOG dated, `CONTOUR_VERSION` stamped into the bundles, unit lane green (175/175), and all-in bundle headroom restored.
 
 ### Fixed
 - Chart marks now encode data: bars sized by value, heatmap value→colour, donut filled slices, axis ticks positioned by value (previously equal-height bars, one heat colour, monochrome outlines).
+- **Shadow label association (R31-19):** a slotted checkbox/radio/switch/field is now named (explicit `aria-label` from the slotted text) and its label click toggles it — `label[for]` does not cross the shadow boundary.
+- **Value-tracking listener leak (R31-161):** the reconnect path no longer re-adds the host value-tracking listeners (CI-11), so N reconnects leave the count flat.
+- **Docs anchor glyph (R31-159):** the docs section anchors use a `link-2` sprite glyph instead of a literal `#`, keeping the `aria-label`.
+- **Conflicting CSS deduped (R31-112):** removed a duplicate `.c-switch__input:disabled`, a redundant `.c-btn:disabled` (the component covers it via `--opacity-disabled`), and a no-op `.c-btn--secondary:hover` border.
 - Virtual tables re-window and scroll instead of pinning to the first rows.
 - Reconnect: the light layer re-wires its disposables and re-renders, the shadow layer no longer duplicates listeners per connect, and an in-flight readout no longer sticks on "loading".
 - Sanitizer closes the control-character `javascript:` and SVG SMIL `href` bypasses (proven non-executing across Chromium/Firefox/WebKit); raw `style.background` / `url()` sinks route through `safeColor` / `safeHref`.
