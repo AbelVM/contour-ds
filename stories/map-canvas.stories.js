@@ -1,19 +1,20 @@
 // A real map, not a mock: this story drives the engine-agnostic seam —
 // <contour-map-area> + attachMap() + attachChrome() — against a live MapLibre
-// engine on OpenFreeMap tiles. The authored chrome (the `controls` zoom buttons,
-// the readout, the layer switch) is wired to the engine by the component, not by
-// the story, so the seam is what is under test.
+// engine on MapLibre's own demo tiles. The authored chrome (the `controls` zoom
+// buttons, the readout, the layer switch) is wired to the engine by the
+// component, not by the story, so the seam is what is under test.
 //
 // The engine is bundled (maplibre-gl is a devDependency) so the workshop needs
-// no CDN; the tiles come from OpenFreeMap at runtime. `play` is defensive: a
-// headless environment with no WebGL skips the mount rather than failing.
+// no CDN; the style comes from demotiles.maplibre.org at runtime. `play` is
+// defensive: a headless environment with no WebGL skips the mount rather than
+// failing.
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "../dist/contour.css";
 import "../dist/wc/map.mjs";
 import { expect } from "storybook/test";
 
-const STYLE = "https://tiles.openfreemap.org/styles/liberty";
+const STYLE = "https://demotiles.maplibre.org/style.json";
 const CENTER = [-3.70379, 40.416775]; // Madrid
 
 // `attribution="engine"` and `scale="engine"` defer the credit and the scale to
@@ -63,7 +64,7 @@ const mountLive = (root) => {
   if (!el) return null;
   let map;
   try {
-    map = new maplibregl.Map({ container: el, style: STYLE, center: CENTER, zoom: 12 });
+    map = new maplibregl.Map({ container: el, style: STYLE, center: CENTER, zoom: 0 });
   } catch (e) {
     return null; // no WebGL (headless CI)
   }

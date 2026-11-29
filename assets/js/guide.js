@@ -327,10 +327,11 @@
     const lib = window.maplibregl;
     if (!lib || typeof lib.Map !== "function") return;
 
-    // OpenFreeMap's Liberty style serves vector tiles to z20+ (the MapLibre
-    // demo style caps at z6, so a z12 specimen rendered an empty canvas). No
-    // key, no attribution requirement beyond the engine's own credit control.
-    const STYLE = "https://tiles.openfreemap.org/styles/liberty";
+    // MapLibre's own demo style: a whole-world basemap served by the engine's
+    // own project, so the guide does not depend on a third-party tile host that
+    // can be blocked per site. It is a low-zoom world style (country polygons,
+    // no street detail), so every specimen opens at zoom 0.
+    const STYLE = "https://demotiles.maplibre.org/style.json";
     const CENTER = [-3.70379, 40.416775]; // Madrid — the readout specimens' centre
     const mounted = new WeakSet();
 
@@ -475,21 +476,24 @@
           container: el,
           style: STYLE,
           center: CENTER,
-          zoom: 12,
+          zoom: 0,
           // The engine's own attribution/scale are only added when the specimen
           // does not already author them, so the credit line is never doubled.
           attributionControl: !authoredAttribution && (host ? !el.hasAttribute("attribution") : true),
-          // A preserved drawing buffer keeps the canvas painted across frames
-          // (some GPUs/compositors clear it otherwise, leaving a blank basemap
-          // even though the style and tiles loaded).
-          preserveDrawingBuffer: true,
+          // No `preserveDrawingBuffer` here: MapLibre 6 hard-codes it to false
+          // when it creates its GL context (checked in maplibre-gl-dev.mjs), so
+          // passing the option is a no-op and cannot be what keeps a canvas
+          // painted.
         });
       } catch (e) {
         mounted.delete(el); // no WebGL — leave the fallback, try nothing else
         return;
       }
-      // The engine is up: drop the no-JS fallback (the canvas replaces it).
-      fallback.forEach((n) => n.remove());
+      // Drop the no-JS fallback only once the style has rendered. Removing it at
+      // construction meant a style request that never landed left an empty
+      // canvas over an empty box — a silent blank specimen instead of the
+      // authored text fallback the comment above promised.
+      map.on("load", () => fallback.forEach((n) => n.remove()));
       if (host && typeof el.attachMap === "function") { try { el.attachMap(map); } catch (e) {} }
       if (!authoredControls) { try { map.addControl(new lib.NavigationControl({ showCompass: true }), "top-right"); } catch (e) {} }
       if (!authoredScale) { try { map.addControl(new lib.ScaleControl({ unit: "metric" }), "bottom-left"); } catch (e) {} }
@@ -531,8 +535,19 @@
   // before DOMContentLoaded. Start then, or on the module's ready event if the
   // order ever differs.
   const startMaps = () => {
-    if (window.maplibregl) initMaps();
-    else window.addEventListener("contour:maplibre-ready", initMaps, { once: true });
+    if (window.maplibregl) { initMaps(); return; }
+    window.addEventListener("contour:maplibre-ready", initMaps, { once: true });
+    // The engine arrives from cdn.jsdelivr.net as a module. A blocker, a CSP or
+    // an offline CDN leaves every specimen on its authored text fallback with
+    // nothing in the console explaining why, so say it once instead of going
+    // quiet — "no request for the style" then has a named cause.
+    setTimeout(() => {
+      if (!window.maplibregl) {
+        console.warn(
+          "contour guide: MapLibre never loaded from cdn.jsdelivr.net, so the map specimens keep their text fallback. Open the module request in the Network panel (blocker, CSP, offline, or a proxy).",
+        );
+      }
+    }, 8000);
   };
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", startMaps, { once: true });

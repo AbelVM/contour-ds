@@ -93,12 +93,15 @@
          the wc entry registers anything. Consumers do not load this module. -->
     <script type="module" src="src/js/wc/hydrate.mjs"></script>
     <script type="module" src="src/js/wc/index.mjs"></script>
-    <!-- MapLibre GL v6 (OpenFreeMap tiles) so the map specimens mount a real
+    <!-- MapLibre GL v6 (MapLibre demo tiles) so the map specimens mount a real
          engine. v6 ships an ES module only, so it is loaded as a module and a
          second inline module exposes it to the classic guide.js below (which
-         mounts the maps). jsdelivr is the one off-origin the guide may load
-         (check-markup OFF_ORIGIN_ALLOWLIST). With the CDN unreachable or no
-         WebGL, guide.js leaves each canvas's text fallback and throws nothing. -->
+         mounts the maps). jsdelivr is the one off-origin the markup loads
+         (check-markup OFF_ORIGIN_ALLOWLIST); the basemap style and its tiles come
+         from demotiles.maplibre.org at runtime, fetched by the engine rather
+         than by a tag. With the CDN or the style unreachable, or no WebGL,
+         guide.js leaves each canvas's authored text fallback and throws
+         nothing. -->
     <script type="module" src="https://cdn.jsdelivr.net/npm/maplibre-gl@6/dist/maplibre-gl.mjs"></script>
     <script type="module">
       import * as maplibregl from "https://cdn.jsdelivr.net/npm/maplibre-gl@6/dist/maplibre-gl.mjs";
