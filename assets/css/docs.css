@@ -548,11 +548,11 @@
      the section's own air above it. Before this rule the nine sub-heads in
      §17–§20 were full-size section heads with an inline margin, which is why a
      workflow inside Patterns read as a section of its own. */
-  .c-section-head--sub {
+  .section .c-section-head--sub {
     margin-block-start: var(--space-xl);
   }
 
-  .c-section-head--sub .c-section-head__title {
+  .section .c-section-head--sub .c-section-head__title {
     font-size: var(--type-h3);
   }
 
@@ -563,16 +563,16 @@
      12 sections looking exactly like all 79 sub-groups. State colours (warning,
      danger, success) are deliberately NOT used for chrome: in this system they
      mean state, and spending them on hierarchy would break that reading. */
-  .c-section-head:not(.c-section-head--sub) .c-eyebrow {
+  .section .c-section-head:not(.c-section-head--sub) .c-eyebrow {
     color: var(--color-accent-text);
   }
 
   /* A sub-group is subordinate: smaller badge, neutral surface, muted eyebrow. */
-  .c-section-head--sub .c-eyebrow {
+  .section .c-section-head--sub .c-eyebrow {
     color: var(--color-text-subtle);
   }
 
-  .c-section-head--sub .c-icon-badge {
+  .section .c-section-head--sub .c-icon-badge {
     inline-size: calc(1.75rem * var(--density, 1));
     block-size: calc(1.75rem * var(--density, 1));
     border-radius: var(--radius-sm);
@@ -580,7 +580,7 @@
     color: var(--color-text-subtle);
   }
 
-  .c-section-head--sub .c-icon-badge svg {
+  .section .c-section-head--sub .c-icon-badge svg {
     inline-size: 1rem;
     block-size: 1rem;
   }
@@ -1545,19 +1545,22 @@
 
 /* Guide prose under a row of specimens: a second muted paragraph is a
    continuation, not a new block. */
-.c-row p.muted + p.muted {
+.ds-panel .c-row p.muted + p.muted,
+.ds-example .c-row p.muted + p.muted {
   font-size: var(--type-sm);
   margin-block-start: 0.5rem;
 }
 
 /* A muted note after an install block. */
-.c-install + p.muted {
+.ds-panel .c-install + p.muted,
+.ds-example .c-install + p.muted {
   font-size: var(--type-xs);
   margin-block-start: 0.75rem;
 }
 
 /* Map-footer prose. */
-.c-map-area > div > p.muted {
+.ds-panel .c-map-area > div > p.muted,
+.ds-example .c-map-area > div > p.muted {
   font-size: var(--type-micro);
   padding: var(--space-sm);
 }
@@ -1583,7 +1586,8 @@
    flex position; the auto-margin moved it right only in the guide, and the
    shipped .c-kpi__foot has no guide frame to carry that alignment. */
 
-.c-heatmap + .c-heatmap__legend {
+.ds-panel > .c-heatmap + .c-heatmap__legend,
+.ds-example > .c-heatmap + .c-heatmap__legend {
   margin-block-start: var(--space-xs);
 }
 
@@ -1633,7 +1637,8 @@
    left-aligned flex position — the auto-margin right-alignment was guide
    framing inside a shipped head with no guide frame to carry it. */
 
-.c-price > .c-btn {
+.ds-panel > .c-price > .c-btn,
+.ds-example > .c-price > .c-btn {
   margin-block-start: auto;
 }
 
@@ -1663,7 +1668,8 @@
   margin-block-start: var(--space-cluster);
 }
 
-.c-affordance .c-disclosure__summary {
+.ds-panel .c-affordance .c-disclosure__summary,
+.ds-example .c-affordance .c-disclosure__summary {
   padding-block: var(--space-sm);
 }
 
@@ -1696,22 +1702,26 @@
    copied snippet — there is no guide frame inside the specimen to carry
    the padding, so the demo now shows the true shipped (unpadded) boxes. */
 
-.c-box > p {
+.ds-panel > .c-box > p,
+.ds-example > .c-box > p {
   margin: 0;
 }
 
 /* Review 28 DC-59: removed — the boxed prose keeps the shipped zero margin
    between paragraphs (the base reset). */
 
-.c-app .c-app-body > div:not([class]) > p {
+.ds-panel .c-app .c-app-body > div:not([class]) > p,
+.ds-example .c-app .c-app-body > div:not([class]) > p {
   margin: 0;
 }
 
-.c-app .c-sidebar > p {
+.ds-panel .c-app .c-sidebar > p,
+.ds-example .c-app .c-sidebar > p {
   margin: 0;
 }
 
-.c-map-panel > p {
+.ds-panel .c-map-panel > p,
+.ds-example .c-map-panel > p {
   margin: 0;
 }
 

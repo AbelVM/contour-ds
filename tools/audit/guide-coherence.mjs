@@ -47,6 +47,10 @@ const DUPLICATE_LEDGER = {};
 const COUNTERPART_LEDGER = {};
 // docs.css rules allowed to name a section id, and why.
 const CSS_ID_LEDGER = {};
+// Bare .c-* overrides allowed outside a guide frame, and why.
+const CSS_BARE_C_LEDGER = {
+  ".c-header": "print-only: hides the sticky site header on paper (@media print), not a screen restyle",
+};
 
 const failures = [];
 const compared = {};
@@ -320,6 +324,27 @@ arm("H/population", cssLines.length >= 500, `docs.css is only ${cssLines.length}
 arm("H/id-scoped", idRules.length === 0, `${idRules.length} rule(s) keyed to a section id (spacing belongs to the frame, not the section):\n    ` + idRules.slice(0, 10).join("\n    "));
 arm("H/style-attr", styleAttrRules.length === 0, `${styleAttrRules.length} rule(s) keyed to an inline-style attribute:\n    ` + styleAttrRules.join("\n    "));
 arm("H/positional", positionalRules.length === 0, `${positionalRules.length} rule(s) keyed to a child position:\n    ` + positionalRules.join("\n    "));
+
+// H/bare-c: a guide-only override must not restyle a shipped component outside
+// a guide frame. A top-level `.c-*` selector in docs.css applies to every
+// `.c-*` on the page — including a bare src-only render — so it falsifies what
+// a consumer gets. The override must be prefixed by a guide frame
+// (.ds-panel/.ds-example/.ds-spec/.section/#landing/.ds-stage) so it shapes only
+// the guide's framed specimen. Modifiers (`.c-x--y`) and element parts
+// (`.c-x__y`) that are themselves the subject are allowed only when framed too.
+const GUIDE_FRAME = /(\.ds-panel|\.ds-example|\.ds-spec|\.section|#landing|\.ds-stage|\.ds-spec__head)/;
+const bareC = [];
+for (let i = 0; i < cssLines.length; i++) {
+  const l = cssLines[i];
+  if (l.trim().startsWith("/*") || l.trim().startsWith("*")) continue;
+  // a top-level selector line (2-space indent, ends with `{` or `,`)
+  const m = /^  (\.c-[a-z0-9-]+[^,{]*)(,|\s*\{)\s*$/.exec(l);
+  if (!m) continue;
+  const sel = m[1].trim();
+  if (!GUIDE_FRAME.test(sel) && !CSS_BARE_C_LEDGER[sel]) bareC.push(`${i + 1}: ${sel}`);
+}
+compared.cssBareC = bareC.length;
+arm("H/bare-c", bareC.length === 0, `${bareC.length} bare .c-* override(s) in docs.css not scoped to a guide frame (they restyle a src-only render):\n    ` + bareC.slice(0, 12).join("\n    "));
 
 // ---------------------------------------------------------------- verdict
 console.log(`guide-coherence: ${compared.heads} heads · ${compared.rail} rail entries / ${compared.markers} markers / ${compared.labels} labels · ${compared.specs} specimens (${compared.specHeadsOk} complete heads) · ${compared.classesUsed} classes used / ${compared.classesDefined} defined · ${compared.tokensChecked} tokens checked · ${compared.snippets} snippets · ${compared.cssIdRules} id-scoped CSS rules`);
