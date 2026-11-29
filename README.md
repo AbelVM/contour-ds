@@ -48,8 +48,11 @@ The machine-readable documents ride the same map: `contour-ds/tokens.json`,
 
 For progressive enhancement the web-component layer is a classic script, so it loads with a
 plain tag — `contour-ds/contour-wc.js` (minified `contour-wc.min.js`). For bundlers, ESM
-builds are tree-shakeable: `contour-ds/contour-wc.esm.js` registers everything, or import a
-single family (`contour-ds/wc/<family>.mjs`) to keep the bundle lean.
+builds let you scope the payload by family: `contour-ds/contour-wc.esm.js` registers
+everything, or import a single family (`contour-ds/wc/<family>.mjs`) to load only that
+family. The modules register their components on import (a side effect), so a bundler keeps
+the family you import — the win is choosing one family over the monolith, not dropping
+individual components within a family (R31-117).
 
 ### From a checkout — no build, no dependency
 
