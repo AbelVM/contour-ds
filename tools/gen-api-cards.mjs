@@ -49,6 +49,15 @@ const cards = blocks.map((b) => {
   const inputs = (b.inputs || []).map((i) => `<code>${i}</code>`).join(", ") || "—";
   const vars = (b.vars || []).map((v) => `<code>${v}</code>`).join(", ") || "—";
   const variants = (b.variants || []).map((v) => `<code>${v}</code>`).join(", ") || "—";
+  // R31-11: attribute semantics. The contract splits string attributes from
+  // boolean attributes (set by presence), so type is derivable: a boolean
+  // attribute is `name` (presence), a string attribute is `name: string`.
+  const strAttrs = (b.attributes || []).filter((a) => a !== "");
+  const boolAttrs = b.booleanAttributes || [];
+  const attrSem = [
+    ...strAttrs.map((a) => `<code>${a}</code>: string`),
+    ...boolAttrs.map((a) => `<code>${a}</code>: boolean`),
+  ].join(", ") || "—";
   const elems = (b.elements || []).length;
   const toks = (b.tokens || []).length;
   const events = eventsByTag[tag] || [];
@@ -60,6 +69,7 @@ const cards = blocks.map((b) => {
             <summary class="c-disclosure__summary"><code>${tag}</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
+                <dt>Attributes</dt><dd>${attrSem}</dd>
                 <dt>Inputs</dt><dd>${inputs}</dd>
                 <dt>Vars</dt><dd>${vars}</dd>
                 <dt>Variants</dt><dd>${variants}</dd>
