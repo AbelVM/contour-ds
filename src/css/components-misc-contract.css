@@ -408,7 +408,7 @@
   .c-resize-handle::after {
     content: "";
     inline-size: 2px;
-    block-size: calc(var(--space-lg) * var(--density, 1));
+    block-size: calc(1.5rem * var(--density, 1));
     border-radius: var(--radius-pill);
     background: currentColor;
   }
@@ -418,7 +418,7 @@
     cursor: row-resize;
   }
   .c-resizable--vertical .c-resize-handle::after {
-    inline-size: calc(var(--space-lg) * var(--density, 1));
+    inline-size: calc(1.5rem * var(--density, 1));
     block-size: 2px;
   }
   .c-resize-handle:hover,

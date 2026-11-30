@@ -25,40 +25,40 @@
   font-weight: var(--weight-medium);
 }
 
-/* Attribute names — accent (magenta) */
+/* Attribute names — accent (magenta), text-safe variant for 4.5:1 on code */
 .hljs-attr {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
-/* Strings — warning (amber) for contrast against teal primary */
+/* Strings — warning (amber) for contrast against teal primary; text-safe */
 .hljs-string,
 .hljs-template-tag,
 .hljs-meta-string,
 .hljs-regexp {
-  color: var(--color-warning);
+  color: var(--color-warning-text);
 }
 
-/* Numbers and constants — info (blue) */
+/* Numbers and constants — info (blue), text-safe */
 .hljs-number,
 .hljs-symbol,
 .hljs-bullet {
-  color: var(--color-info);
+  color: var(--color-info-text);
 }
 
-/* Titles, sections, names, functions — accent (magenta) */
+/* Titles, sections, names, functions — accent (magenta), text-safe */
 .hljs-title,
 .hljs-section,
 .hljs-name,
 .hljs-class .hljs-title,
 .hljs-function .hljs-title {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   font-weight: var(--weight-medium);
 }
 
-/* Built-ins — data (blue) */
+/* Built-ins — data (blue), text-safe */
 .hljs-built_in,
 .hljs-builtin-name {
-  color: var(--color-data);
+  color: var(--color-data-text);
 }
 
 /* Variables and parameters — text-strong */
@@ -68,29 +68,29 @@
   color: var(--color-text-strong);
 }
 
-/* Properties — data (blue) */
+/* Properties — data (blue), text-safe */
 .hljs-property {
-  color: var(--color-data);
+  color: var(--color-data-text);
 }
 
-/* Attributes (HTML/XML) — accent (magenta) */
+/* Attributes (HTML/XML) — accent (magenta), text-safe */
 .hljs-attribute {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 /* Selectors */
 .hljs-selector-id {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   font-weight: var(--weight-medium);
 }
 
 .hljs-selector-class {
-  color: var(--color-info);
+  color: var(--color-info-text);
 }
 
 .hljs-selector-attr,
 .hljs-selector-pseudo {
-  color: var(--color-warning);
+  color: var(--color-warning-text);
 }
 
 /* Meta — subtle */

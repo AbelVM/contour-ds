@@ -521,7 +521,7 @@
     cursor: pointer;
     border-radius: var(--radius-xs);
     padding: var(--space-3xs) calc(var(--space-2xs) * var(--density, 1));
-    min-block-size: calc(var(--space-md) * var(--density, 1));
+    min-block-size: calc(1.5rem * var(--density, 1));
     transition:
       opacity var(--dur-fast) var(--ease-standard),
       color var(--dur-fast) var(--ease-standard),
@@ -543,7 +543,7 @@
   .c-legend__swatch--line {
     block-size: 3px;
     border-radius: var(--radius-pill);
-    inline-size: calc(var(--space-lg) * var(--density, 1));
+    inline-size: calc(2rem * var(--density, 1));
     background-color: transparent;
   }
 
@@ -716,7 +716,7 @@
     position: relative;
     display: block;
     inline-size: 100%;
-    block-size: calc(var(--space-lg) * var(--density, 1));
+    block-size: calc(2rem * var(--density, 1));
     background: var(--color-surface-2);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
@@ -764,7 +764,7 @@
     position: relative;
     display: flex;
     inline-size: 100%;
-    block-size: calc(var(--space-md) * var(--density, 1));
+    block-size: calc(1.5rem * var(--density, 1));
     border-radius: var(--radius-sm);
     overflow: hidden;
     background: var(--color-track);
@@ -879,8 +879,8 @@
     overflow-wrap: anywhere;
   }
   .c-donut__swatch {
-    inline-size: calc(var(--space-sm) * var(--density, 1));
-    block-size: calc(var(--space-sm) * var(--density, 1));
+    inline-size: calc(0.75rem * var(--density, 1));
+    block-size: calc(0.75rem * var(--density, 1));
     border-radius: var(--radius-xs);
   }
 

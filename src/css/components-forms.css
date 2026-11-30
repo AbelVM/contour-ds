@@ -213,8 +213,8 @@
     background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
       linear-gradient(135deg, currentColor 50%, transparent 50%);
     background-position:
-      calc(100% - calc(var(--space-lg) * var(--density, 1))) calc(50% + 1px),
-      calc(100% - calc(var(--space-sm) * var(--density, 1))) calc(50% + 1px);
+      calc(100% - calc(1.15rem * var(--density, 1))) calc(50% + 1px),
+      calc(100% - calc(0.8rem * var(--density, 1))) calc(50% + 1px);
     background-size:
       6px 6px,
       6px 6px;
@@ -250,7 +250,7 @@
   .c-range {
     inline-size: 100%;
     appearance: none;
-    block-size: calc(var(--space-lg) * var(--density, 1));
+    block-size: calc(1.5rem * var(--density, 1));
     background: transparent;
     cursor: pointer;
   }
@@ -350,7 +350,7 @@
       appearance: none;
       position: relative;
      inline-size: calc(var(--space-xl) * var(--density, 1));
-     block-size: calc(var(--space-lg) * var(--density, 1));
+    block-size: calc(1.4rem * var(--density, 1));
       margin: 0;
       border-radius: var(--radius-pill);
       background: var(--color-border-strong);

@@ -297,7 +297,7 @@
 
   /* 3. MENU */
   .c-menu {
-    min-inline-size: calc(var(--space-xl) * var(--density, 1));
+    min-inline-size: calc(12rem * var(--density, 1));
     padding: var(--space-2xs);
     border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-md);
@@ -504,8 +504,8 @@
   .c-drag-handle {
     display: inline-grid;
     place-items: center;
-    inline-size: calc(var(--space-md) * var(--density, 1));
-    block-size: calc(var(--space-md) * var(--density, 1));
+    inline-size: calc(1.5rem * var(--density, 1));
+    block-size: calc(1.5rem * var(--density, 1));
     color: var(--color-text-subtle);
     cursor: grab;
     border-radius: var(--radius-xs);
@@ -546,8 +546,8 @@
       border-radius: var(--radius-xs);
       background: none;
       border: none;
-      min-inline-size: calc(var(--space-md) * var(--density, 1));
-      min-block-size: calc(var(--space-md) * var(--density, 1));
+    min-inline-size: calc(1.5rem * var(--density, 1));
+    min-block-size: calc(1.5rem * var(--density, 1));
       transition: color var(--dur-fast) var(--ease-standard);
    }
 
@@ -577,7 +577,7 @@
     inset-inline-end: 0;
     inset-block: 0;
     /* 24px, not 8px: this is an interactive control (`role="separator"`, */
-    inline-size: calc(var(--space-md) * var(--density, 1));
+    inline-size: calc(1.5rem * var(--density, 1));
     cursor: col-resize;
     display: grid;
     place-items: center;
@@ -596,7 +596,7 @@
   .c-panel .c-resize-handle::after {
     content: "";
     inline-size: 2px;
-    block-size: calc(var(--space-md) * var(--density, 1));
+    block-size: calc(1.5rem * var(--density, 1));
     border-radius: var(--radius-pill);
     background: currentColor;
   }
