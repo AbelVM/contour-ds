@@ -414,6 +414,11 @@ export function inventory() {
   // coverage gate's argTypes validation (SB-04b).
   const wcObserved = {};
   const wcBoolean = {};
+  // R32-23: per-block emitted events, so the contract names what a component
+  // fires as well as what it reads. Derived from the same WC source as
+  // `observed`; prototype-patched emitters (ContourRange.prototype.enhance)
+  // are included because that is where several controls wire their events.
+  const wcEvents = {};
   const wcDir = join(ROOT, "src", "js", "wc");
   if (existsSync(wcDir)) {
     for (const f of readdirSync(wcDir).filter((x) => x.endsWith(".mjs"))) {
@@ -433,10 +438,33 @@ export function inventory() {
         }
         return null;
       };
+      // Brace-bounded bodies of methods patched onto the prototype after the
+      // class definition, so an emitter defined outside `class { … }` is seen.
+      const protoBodies = (source, name) => {
+        const bodies = [];
+        const re = new RegExp(name.replace(/\$/g, "\\$") + "\\.prototype\\.[A-Za-z0-9_$]+\\s*=\\s*function\\s*\\([^)]*\\)\\s*\\{", "g");
+        let m;
+        while ((m = re.exec(source))) {
+          let i = m.index + m[0].length, depth = 1;
+          const start = i;
+          for (; i < source.length && depth > 0; i++) { if (source[i] === "{") depth++; else if (source[i] === "}") depth--; }
+          bodies.push(source.slice(start, i - 1));
+        }
+        return bodies;
+      };
       for (const m of src.matchAll(/define\("(contour-[a-z0-9-]+)",\s*(\w+)\)/g)) {
         const tag = m[1];
         const cls = m[2];
         const body = classBody(src, cls);
+        if (body) {
+          const ev = new Set();
+          for (const b of [body, ...protoBodies(src, cls)]) {
+            for (const x of b.matchAll(/new CustomEvent\(\s*"(contour:[a-z-]+)"/g)) ev.add(x[1]);
+            for (const x of b.matchAll(/\bemit\(\s*"(contour:[a-z-]+)"/g)) ev.add(x[1]);
+            if (/_emitForm\(/.test(b)) { ev.add("contour:input"); ev.add("contour:change"); }
+          }
+          if (ev.size) wcEvents["c-" + tag.replace("contour-", "")] = [...ev].sort();
+        }
         const om = body && body.match(/static get observed\(\)\s*\{\s*return\s*\[([^\]]*)\]/);
         if (om) {
           const attrs = om[1].split(",").map((a) => a.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
@@ -553,6 +581,7 @@ export function inventory() {
     wcBoolean,
     wcSlots,
     wcParts,
+    wcEvents,
     // Every custom property defined in src/css, with the sheets that define it.
     // `{}` rather than a Map so a consumer can JSON-dump it without converting.
     props: Object.fromEntries([...definedProps.entries()].sort((a, b) => a[0].localeCompare(b[0]))),

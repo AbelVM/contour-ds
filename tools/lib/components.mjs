@@ -112,6 +112,9 @@ export function buildComponentsDocument(inv) {
       // Shadow DOM slots and parts published by the wrapper (BY2-I13).
       slots: (inv.wcSlots && inv.wcSlots[name]) || [],
       parts: (inv.wcParts && inv.wcParts[name]) || [],
+      // The `contour:*` events the wrapper emits (R32-23). Empty for CSS-only
+      // blocks and for wrappers that emit nothing.
+      events: (inv.wcEvents && inv.wcEvents[name]) || [],
       // The system's own vocabulary: retune it in tokens.css and this moves.
       tokens,
       // A property the system defines a default for, on the block itself.
