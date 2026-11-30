@@ -17,6 +17,31 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
   /* ---------------------------------------------------------------------
+     Back-to-top visibility (guide-only)
+     ---------------------------------------------------------------------
+     The floating back-to-top control is only useful once the page has
+     scrolled away from the top. Default (no JS) it stays visible; with JS it
+     carries data-visible="false" at the top and flips to "true" past a small
+     threshold, so it fades in only when there is something to scroll back
+     from. Passive listener + rAF coalescing keep it off the critical path. */
+  const backToTop = $(".ds-back-to-top");
+  if (backToTop) {
+    const THRESHOLD = 400;
+    let ticking = false;
+    const sync = () => {
+      ticking = false;
+      backToTop.dataset.visible = String(window.scrollY > THRESHOLD);
+    };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(sync);
+    };
+    sync();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  /* ---------------------------------------------------------------------
      First-visit onboarding (guide-only)
      ---------------------------------------------------------------------
      A dismissable welcome banner that appears once per browser. Tracks

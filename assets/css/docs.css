@@ -200,6 +200,19 @@
     color: var(--color-text-muted);
     text-decoration: none;
     z-index: 10;
+    transition:
+      opacity var(--dur-fast) var(--ease-standard),
+      visibility var(--dur-fast) var(--ease-standard),
+      color var(--dur-fast) var(--ease-standard),
+      background-color var(--dur-fast) var(--ease-standard);
+  }
+  /* Hidden at the top of the page: a back-to-top control is meaningless when
+     there is nothing to scroll back from. guide.js sets data-visible; without
+     JS the attribute is absent, so the button stays visible (progressive). */
+  .ds-back-to-top[data-visible="false"] {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
   .ds-back-to-top:hover {
     color: var(--color-text-strong);
