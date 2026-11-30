@@ -54,6 +54,7 @@
     "test:unit": "vitest run --project unit tests/unit",
     "test:integration": "vitest run --project unit tests/integration",
     "test:e2e": "playwright test",
+    "test:perf": "playwright test tests/e2e/large-data.spec.js --workers=1",
     "test:coverage": "vitest run --project unit --coverage",
     "test:watch": "vitest",
     "test:storybook": "npm run build:core && npm run build:storybook && node tools/storybook-tests.mjs && npm run check:storybook-coverage",

@@ -130,6 +130,7 @@ const BROWSER_GATES = new Set([
   "forced-colors-marks",
   "glass-budget",
   "guide-contract",
+  "guide-hydration",
   "leak-gate",
   "map-contract",
   "perf-budget",

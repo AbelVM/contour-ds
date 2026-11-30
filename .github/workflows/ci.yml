@@ -451,7 +451,13 @@ jobs:
       - name: Run integration tests
         run: npm run test:integration
       - name: Run e2e tests
-        run: npm run test:e2e
+        # The wall-clock perf spec (CDS-064) is excluded here and run alone in
+        # the next step: `playwright test` fans files out across workers, so the
+        # 1K-row p75 budget would be measured under CPU contention and fail on a
+        # runner that is otherwise idle (187 ms under load vs 72 ms isolated).
+        run: npm run test:e2e -- --grep-invert "CDS-064"
+      - name: Run the perf budget in isolation (CDS-064)
+        run: npm run test:perf
       - name: Run coverage
         run: npm run test:coverage
 
@@ -464,8 +470,11 @@ jobs:
           node-version: 24
       - name: Install dependencies
         run: npm install
-      - name: Install chromium
-        run: npx playwright install --with-deps chromium
+      - name: Install chromium and webkit
+        # The storybook vitest project runs both chromium and webkit instances
+        # (vitest.config.js), so installing only chromium fails the run at
+        # browser launch with "Executable doesn't exist ... webkit".
+        run: npx playwright install --with-deps chromium webkit
       - name: Build the design system
         run: node tools/build.mjs
       # Before the build, not after. `npm run build-storybook` rewrites
