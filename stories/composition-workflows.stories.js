@@ -317,7 +317,10 @@ export const EditSettingsAndSave = {
     const second = tabs.querySelectorAll("[role='tab']")[1];
     second.click();
     await new Promise((r) => setTimeout(r, 50));
-    await expect(second).toHaveAttribute("aria-selected", "true");
+    await expect(tabs.querySelectorAll("[role='tab']")[1]).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
     await expect(form).toHaveAttribute("title", "Notifications settings");
 
     // Toggling the switch marks the form dirty.

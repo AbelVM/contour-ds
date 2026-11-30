@@ -73,6 +73,9 @@ jobs:
         run: |
           node -e "const fs=require('fs');const c=fs.readFileSync('dist/contour.single.min.css','utf8');if(/fonts\//.test(c)){console.error('single bundle still references fonts/');process.exit(1);}console.log('single bundle: fonts inlined, no external font references');"
 
+      - name: Write the build manifest
+        run: node tools/build-manifest.mjs
+
       - name: Check size budget and that dist is current
         run: node tools/check-size.mjs
 
@@ -298,6 +301,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Install dependencies
+        run: npm install
       - name: Install the audit harnesses' dev dependency
         run: npm --prefix tools/audit install
       - name: Install chromium
@@ -310,6 +315,7 @@ jobs:
         run: |
           node tools/build.mjs
           node tools/build.mjs --single
+          node tools/build-manifest.mjs
       # Every other token gate counts declarations. This one asks an independent
       # implementation of DTCG 2025.10 whether the shipped documents conform, and
       # confirms each published colour against the declaration it came from.

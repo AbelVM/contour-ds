@@ -50,7 +50,7 @@
     "check:a11y": "node tools/check-a11y.mjs",
     "check:map-wiring": "node tools/check-map-wiring.mjs",
     "check:examples": "node tools/check-examples.mjs",
-    "test": "vitest run --project unit",
+    "test": "npm run test:unit && npm run test:storybook",
     "test:unit": "vitest run --project unit tests/unit",
     "test:integration": "vitest run --project unit tests/integration",
     "test:e2e": "playwright test",

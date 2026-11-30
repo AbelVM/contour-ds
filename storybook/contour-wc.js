@@ -6803,7 +6803,7 @@ class ContourChart extends ContourBase {
       if (own) return own;
       const wide = safeColor(this.getAttribute("color"));
       if (wide) return wide;
-      return "var(--chart-" + ((i % 12) + 1) + ")";
+      return "var(--chart-" + ((i % 8) + 1) + ")";
     }
     // R25-14: legend opt-out. Presence-with-value flags follow the sparkline
     // convention (F-FC11): "off"/"false"/"none"/"0" all mean off.
