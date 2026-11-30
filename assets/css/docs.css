@@ -428,14 +428,42 @@
     inset: 0;
     inline-size: 100%;
     block-size: 100%;
+    /* A quiet arrival: the sheet settles in once, like a map laid on the
+       table. Opacity + scale only; the global prefers-reduced-motion reset
+       collapses it to static. */
+    opacity: 1;
+    scale: 1;
+    @starting-style {
+      opacity: 0;
+      scale: 0.985;
+    }
+    transition:
+      opacity var(--dur-slow) var(--ease-out-expo),
+      scale var(--dur-slow) var(--ease-out-expo);
   }
 
   .ds-instrument__contours {
-    color: var(--color-border-strong);
+    /* Contour-aligned tint: the generated paths run outermost (lowest level)
+       first, so each step warms further toward the brand hue — the rings read
+       as elevation bands climbing to the primary summit. --i is set per path
+       below; one color rule does the ramp (no new tokens). */
+    color: color-mix(in oklab, var(--color-primary) calc(var(--i, 0) * 7%), var(--color-border-strong));
     stroke: currentColor;
     stroke-width: 1;
     stroke-linejoin: round;
   }
+  .ds-instrument__contours > path:nth-child(1) { --i: 1; }
+  .ds-instrument__contours > path:nth-child(2) { --i: 2; }
+  .ds-instrument__contours > path:nth-child(3) { --i: 3; }
+  .ds-instrument__contours > path:nth-child(4) { --i: 4; }
+  .ds-instrument__contours > path:nth-child(5) { --i: 5; }
+  .ds-instrument__contours > path:nth-child(6) { --i: 6; }
+  .ds-instrument__contours > path:nth-child(7) { --i: 7; }
+  .ds-instrument__contours > path:nth-child(8) { --i: 8; }
+  .ds-instrument__contours > path:nth-child(9) { --i: 9; }
+  .ds-instrument__contours > path:nth-child(10) { --i: 10; }
+  .ds-instrument__contours > path:nth-child(11) { --i: 11; }
+  .ds-instrument__contours > path:nth-child(12) { --i: 12; }
 
   .ds-instrument__summit {
     color: var(--color-primary);
