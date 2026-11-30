@@ -67,6 +67,7 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - **Workspace-shell inspector overflow (R32-28):** `.c-workspace-shell__inspector` now `inline-size: 100%` so a long panel title cannot push the fixed 16rem grid column past the viewport (was a 44px horizontal overflow at 1440). `workspace-shell` 20/20.
 - **Nested overlay focus (R32-29):** `tests/unit/overlay-focus.test.mjs` now also covers focus return to a trigger nested inside a panel, and the invoker-removal case (the trigger is removed while the menu is open — Escape must not throw or lose focus). 5/5.
 - **Complete-page recipes (R32-27) + framework fixtures (R32-21):** `COMPOSITION-RECIPES.md` adds docs-site and landing-page complete-page recipes (referencing `templates/documentation.html` / `templates/landing.html`); `integrations/frameworks/README.md` carries the React / Vue / Svelte recipes validated by `check-recipes`.
+- **Map-first dashboard recipe (R32-26):** `COMPOSITION-RECIPES.md` adds the map-first dashboard reference (map stage + layer panel + legend + KPI row + table sharing viewport/selection), referencing `templates/dashboard.html` and the `Contour/Workflows/Dashboard` story.
 
 ### Fixed
 

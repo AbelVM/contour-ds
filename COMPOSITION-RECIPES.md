@@ -191,3 +191,31 @@ The hero carries the primary action; each section is one idea.
 - `.c-landing-hero` — the hero; `.container` + `.section` — the document frame.
 - `.c-footer` — the footer; the primary action is a `.c-btn--primary`.
 - See `templates/landing.html` for a complete shipped page.
+
+## Recipe: map-first dashboard (R32-26)
+
+A map-first dashboard leads with the map and hangs the data surfaces off it:
+the map fills the stage, a layer panel and a legend sit over it, and a KPI row +
+table below share the map's viewport and selection. The map owns the viewport;
+the page wires `contour:map-viewport` to the table and chart.
+
+```html
+<div class="c-dash-shell">
+  <div class="c-dash-shell__stage">
+    <contour-map-area id="map" label="Fleet"></contour-map-area>
+    <contour-layer-panel for="map"></contour-layer-panel>
+    <contour-legend for="map"></contour-legend>
+  </div>
+  <div class="c-dash-kpi-row">
+    <contour-kpi label="Active" value="1,024" delta="+8%" direction="up"></contour-kpi>
+  </div>
+  <contour-data-table id="table" columns='["name","state"]' rows="[]"></contour-data-table>
+</div>
+```
+
+- `contour-map-area` — the stage; emits `contour:map-viewport` (bounds/zoom/center).
+- `contour-layer-panel` / `contour-legend` — overlay chrome bound to the map.
+- `contour-kpi` row + `contour-data-table` — the data surfaces; the page mirrors
+  the map viewport and selection onto them (see `RECIPES-SELECTION.md`).
+- See `templates/dashboard.html` and the `Contour/Workflows/Dashboard` story for
+  a complete shipped composition.
