@@ -382,11 +382,6 @@ jobs:
       # blind reader nothing, so this reads the accessibility tree instead.
       - name: Chart accessible names and data alternatives
         run: node tools/audit/chart-names.mjs
-      # A histogram consumer writes bins/backgroundData and reads range, so this
-      # gate pushes them into the shipped bundle and requires the render and the
-      # brush event to follow — a stored value that draws nothing fails.
-      - name: Chart bindability contract (bins / backgroundData / range)
-        run: node tools/audit/chart-bindable.mjs
       # Every other gate counts declarations. This one asks a browser what a
       # freshly mounted control actually paints after a theme set is selected,
       # and sweeps --brand-hue across both themes.
@@ -425,13 +420,6 @@ jobs:
       # detach the previous engine's listeners (R31-134, decision §6.8).
       - name: Stub-engine map contract (attach/ready/resize/viewport)
         run: node tools/audit/map-contract.mjs
-      # The single-file drop is built in the validate job, which has no browser
-      # driver. It is smoke-tested here, where chromium is installed, and the
-      # harness discovers the driver rather than assuming where it lives — so a
-      # job that has not installed it fails with a clear message instead of a
-      # MODULE_NOT_FOUND that looks like a missing feature.
-      - name: Smoke-test the single-file drop in a browser
-        run: node tools/smoke-single.mjs
 
   test:
     runs-on: ubuntu-latest

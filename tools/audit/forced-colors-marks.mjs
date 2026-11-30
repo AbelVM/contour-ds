@@ -212,7 +212,11 @@ try {
     if (c.w !== 0) fail(`normal mode: heatmap cell grew a ${c.w}px border — forced-colors rules leaked`);
   }
   for (const s of normal.swatches) {
-    if (s.w !== 0) fail(`normal mode: swatch ${s.cls} grew a ${s.w}px border — forced-colors rules leaked`);
+    // A line-style swatch (R31-53) carries an intentional chart-coloured top
+    // border as its line sample, so "any border" is not a leak. The forced-colors
+    // fallback is specifically a CanvasText border; only that colour leaking into
+    // normal mode is the regression this arm guards against.
+    if (s.w > 0 && s.color === normal.CT) fail(`normal mode: swatch ${s.cls} grew a ${s.w}px CanvasText border — forced-colors rules leaked`);
   }
 } finally {
   await browser.close();
