@@ -37,7 +37,11 @@ try {
 }
 const css = readFileSync(`${ROOT}/dist/contour.css`, "utf8");
 
-const CYCLES = 100;
+// R32-24: 1,000 mount/unmount cycles, not 100. A leak that only shows after a
+// few hundred reconnects (a rare early-return path, a listener added once per
+// N upgrades) is invisible at 100. The gate asserts listeners stay flat, so a
+// larger sweep is strictly stronger; runtime stays a few seconds.
+const CYCLES = 1000;
 const shell = `<!doctype html><html><head><link rel="stylesheet" href="/contour.css"></head><body><div id="host"></div><script type="module" src="/wc-esm.js"></script></body></html>`;
 
 const server = createServer((req, res) => {
