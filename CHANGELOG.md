@@ -19,6 +19,7 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - **Time-range presentation (R32-15):** `tests/unit/time-range.test.mjs` pins `contour-time-range` as a labelled group distinct from time playback — it renders its label, re-derives tick marks from `ticks`, syncs `value` onto a slotted input, and emits `contour:time-range-change` when the input changes.
 - **Chart series identity (R32-11):** `tests/unit/chart-series.test.mjs` pins the chart data schema — the legend is derived from `series[].label`, each swatch keeps its ramp stop (`data-series`), dash (`data-style`) and colour (`--c`) across a data re-render, and `legend="off"` removes the legend.
 - **Widget frame primitive (R32-13):** `tests/unit/panel-frame.test.mjs` pins `contour-panel` as the widget frame — a labelled region with title/subtitle/status, an author-chosen heading level, a body that wraps authored content, and a collapsible header that reports its state via `contour:collapse`.
+- **CSS consumer contracts (R32-22, R32-28):** `tests/unit/css-contracts.test.mjs` statically pins the two facts a consumer layering a reset on top relies on — the cascade order `tokens, base, components, utilities` in `ds.css` with the universal `margin:0` reset in the `base` layer — and the density scopes (`[data-density="compact"|"roomy"]`) re-declaring `--density` / `--density-type` / `--density-row` alongside the `--space-*` scale.
 
 ### Fixed
 
