@@ -1377,7 +1377,7 @@
               <li><strong>Landing · roomy</strong> — section spacing <code>var(--space-section)</code> (clamp 4–7.5 rem), hero padding <code>var(--space-3xl)</code> (5 rem) + gutter, feature grid gap <code>var(--space-xl)</code> (2.5 rem).</li>
               <li><strong>Documentation · roomy</strong> — paragraph spacing <code>var(--space-md)</code> (1.25 rem), shell column gap <code>var(--space-2xl)</code> (3.5 rem), code block padding <code>var(--space-md)</code> (1.25 rem).</li>
               <li><strong>Dashboard · compact</strong> — controls, tables, charts and navigation read <code>--density</code> for padding, gaps and mark size.</li>
-              <li><strong>Known gap</strong> — pre-derived tokens such as <code>--density-row</code> resolve once at <code>:root</code> and do not re-derive on a scoped density change; families that read <code>--density</code> directly respond.</li>
+              <li><strong>Scoped re-derivation</strong> — a nested <code>[data-density]</code> re-declares the <code>--space-*</code> scale and the tokens derived from it (<code>--density</code>, <code>--density-type</code>, <code>--density-row</code>), so a scoped density change moves every derived value rather than only the primitives.</li>
             </ul>
           </div>
 

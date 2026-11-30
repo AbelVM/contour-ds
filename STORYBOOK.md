@@ -82,12 +82,15 @@ and a generation step for marginal benefit. Decision: keep disabled; revisit
 when the analyzer is added to the dev dependencies or when Storybook's manifest
 API stabilizes. `agent-rules.json` and `llms*.txt` remain authoritative.
 
-## Measured evidence (SB-29)
+## Measured evidence (SB-29) — snapshot 2026-11-30
+
+Figures below are that day's `node tools/check-storybook-coverage.mjs` run; re-run the
+gate for current values rather than trusting this block.
 
 - Story files: 91; stories: 554; stories with play functions: 554.
-- A11y status (files): error 80, todo 4, off 0, unset 0.
-- Maturity counts (from `tmp/audit/storybook-coverage.json`): complete-widget 436, composition 64, primitive 20, unspecified 2, scaffold 9.
-- Defined custom elements: 289; inventory blocks: 250.
+- A11y status (files): error 87, todo 4, off 0, unset 0.
+- Maturity counts: complete-widget 456, composition 67, primitive 20, unspecified 2, scaffold 9.
+- Defined custom elements: 293; inventory blocks: 254.
 - Composition titles covered: `Contour/Compositions/ChartLegend`, `Contour/Compositions/ChartTable`, `Contour/Compositions/ComboboxField`, `Contour/Compositions/RealWorldDemos`, `Contour/Compositions/DialogForm`, `Contour/Compositions/DocsBehaviors`, `Contour/Compositions/LayerPanelMap`, `Contour/Compositions/SplitPaneOverlays`, `Contour/Compositions/TableFilters`, `Contour/Compositions/WorkspaceShell`.
 - Additional interaction/composition coverage added in existing families: toast-host async action (`Contour/Feedback/Toast`), sidebar + responsive shell (`Contour/Layout/Primitives`), dialog+form validation flow, and table+pagination state interaction.
 - New composition stories in this pass: `stories/composition-workspace-shell.stories.js` (header + sidebar nav + central stage + resize handle + docked collapsible inspector) and `stories/composition-docs-behaviors.stories.js` (docs-nav selection event, TOC current-heading marker, code copy control presence, docs-nav route matching via `current`, and `contour-code` `numbered` gutter) with `play` assertions.

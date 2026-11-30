@@ -9,7 +9,7 @@ this document classifies the *role* of a class.
 | Kind | Prefix / shape | Example | Public API? |
 |---|---|---|---|
 | Block | `.c-<block>` | `.c-card` | yes |
-| Element | `.c-<block>__<element>` | `.c-card__title` | yes (via ::part) |
+| Element | `.c-<block>__<element>` | `.c-card__title` | yes (light-DOM descendant; shadow `::part`) |
 | Variant | `.c-<block>--<variant>` | `.c-card--raised` | yes |
 | State hook | `.is-*` / `[data-*]` / `:state()` | `.is-loading`, `:state(data-invalid)` | yes |
 | Modifier (global) | `variant`/`size`/`color` attrs | `variant="primary"` | yes (closed vocab per block) |
@@ -19,6 +19,13 @@ this document classifies the *role* of a class.
 
 ## Rules
 
+- The light-DOM layer does **not** expose `::part()` hooks: a `part=` attribute
+  on a light-DOM node is inert, so element classes there are themed with
+  ordinary descendant selectors (`.c-card .c-card__title`). The shadow layer
+  (`src/js/wc/shadow.mjs`) keeps real `::part()` hooks on the nodes it
+  generates inside shadow roots. Style each layer through its own mechanism —
+  see `INVENTORY.md` §Parts. Do not describe a light-DOM element class as a
+  `::part` API.
 - A class resolving in CSS is not automatically a good public API. Public
   modifiers must be closed per block (R12 gap: global `variant`/`size`/`color`
   can imply support a block does not implement).

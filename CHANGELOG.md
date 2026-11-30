@@ -5,6 +5,19 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.9.2] - 2026-11-30
+
+### Fixed
+
+- **`contour-range` single ⇄ dual mode (R32-04):** switching a rendered single-thumb range into dual mode now removes the stale single input instead of leaving it beside the low/high thumbs; switching back removes the pair. Focus follows the control across the transition. New regression test `tests/unit/range-mode.test.mjs` covers single → dual → single, repeated attribute writes and focus hand-off.
+- **`contour-range` events in the API reference (R32-10):** the API card now lists `contour:input` / `contour:change`. `tools/gen-api-cards.mjs` also scans methods patched onto the prototype (`Cls.prototype.enhance`), not only the class body, so an emitter defined outside `class { … }` is no longer invisible to the Events row.
+- **Scope-reactive density (R32-05):** `[data-density="compact|roomy"]` now re-declares the tokens derived from the space scale (`--density`, `--density-type`, `--density-row`) alongside the `--space-*` primitives. A custom property is substituted eagerly at its declaring element, so a nested density scope previously kept the `:root` derived values; a nested compact table cell now pads 11.52px vs 16px at the root and 20.48px roomy. The duplicate `[data-density]` declarations in `components-display.css` move to the token layer.
+
+### Changed
+
+- **Docs: light-DOM vs shadow parts (R32-03):** `CSS-VOCABULARY.md` now states that the light-DOM layer has no `::part()` hooks (a `part=` on a light node is inert; theme via descendant selectors) and that only the shadow layer exposes real `::part()` hooks, matching `INVENTORY.md`.
+- **Release identity (R32-01, R32-32):** `dist/build-manifest.json` now carries the package `version` next to `sourceRevision` (the commit SHA), so every surface derived from the build names the same release. `DESIGN.md` drops the stale "320+ custom elements" count, and `STORYBOOK.md`'s measured block is date-stamped and reconciled with `tools/check-storybook-coverage.mjs`.
+
 ## [1.9.1]
 
 - Minor fixes

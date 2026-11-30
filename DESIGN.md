@@ -62,7 +62,7 @@ install:
   development: "src/css/ds.css (a chained @import per sheet — a request waterfall)"
   mandatory: ["src/css/tokens.css", "src/css/base.css"]
   optional_components: ["components-docs.css", "components-data.css", "components-landing.css", "patterns.css", "utilities.css"]
-  behaviour: "src/js/ds.js (optional, exposes window.Contour); src/js/wc/index.mjs (optional, 320+ custom elements: light DOM <contour-*> and shadow DOM <contour-shadow-*>)"
+  behaviour: "src/js/ds.js (optional, exposes window.Contour); src/js/wc/index.mjs (optional custom elements: light DOM <contour-*> and shadow DOM <contour-shadow-*>)"
 ---
 
 # Contour — Design System
@@ -192,10 +192,11 @@ checked.
 ## Web components
 
 Optional progressive-enhancement layer under `src/js/wc/` (entry `src/js/wc/index.mjs`;
-also `dist/contour-wc.js` / `dist/contour-wc.min.js`). Defines 320+ custom elements
-(`<contour-btn>`, `<contour-card>`, `<contour-shadow-card>`, …) that generate their
-scaffolding from attributes and slotted content. No runtime dependencies; the page works
-without it.
+also `dist/contour-wc.js` / `dist/contour-wc.min.js`). Defines the `<contour-*>`
+custom elements (`<contour-btn>`, `<contour-card>`, `<contour-shadow-card>`, …) that generate their
+scaffolding from attributes and slotted content. The exact defined-element count is
+reported by `node tools/check-storybook-coverage.mjs`, not written here. No runtime
+dependencies; the page works without it.
 
 - **Light DOM** (`<contour-*>`) adds CSS classes and generates structure from attributes,
   so `ds.css` styles apply directly. Interactive blocks (tabs, code-tabs, combobox, tree,
