@@ -11,6 +11,7 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 
 - **Remote-loader lifecycle coverage (R32-08):** `tests/unit/remote-loader.test.mjs` exercises the shared loader (`src/js/wc/states.mjs`) through its public surface with a stubbed `fetch`: in-flight dedupe by URL, abort only on the last host leaving (a sibling keeps the request alive), a 404 landing on the error state rather than empty, a malformed body mapped to `ParseError`, an empty array reported as ready with a zero count, a cache hit serving a second host without a second request, and the `timeout` attribute resolving to the error state.
 - **Data-state contract coverage (R32-34):** `tests/unit/states-contract.test.mjs` pins the shared state renderers every data widget inherits — loading wins over error, error wins over skeleton, an error is never rendered as empty (and empty is never an error), the retry affordance is a real `<button>`, and a state node carries the block-scoped class the sheet already styles.
+- **Form-control contract coverage (R32-09):** `tests/unit/form-controls.test.mjs` pins the form-associated contract — `contour-input` / `contour-textarea` reflect `value` / `disabled` / `required` / `name` onto the inner native control, emit `contour:input` with the current value, reset to the authored default on `formResetCallback()`, and disable their inner control via `formDisabledCallback()`.
 
 ### Fixed
 
