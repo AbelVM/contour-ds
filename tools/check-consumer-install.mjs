@@ -157,6 +157,55 @@ for (const fixture of fixtures) {
       else fail(`export path missing: ${key} -> ${rel}`);
     }
     ok(`${resolved} concrete export path(s) resolve to a shipped file`);
+
+    // R32-31: sideEffects must cover the shipped bundles. Root-level globs
+    // ("*.js") match only package-root files, so a `dist/` bundle would be
+    // treated as side-effect-free and a bundler may drop its
+    // customElements.define side effect. Check every concrete JS/MJS/CSS export
+    // target against the declared globs.
+    const sideEffects = Array.isArray(pkg.sideEffects) ? pkg.sideEffects : null;
+    if (!sideEffects) {
+      fail('package.json declares no sideEffects — a bundler may tree-shake custom-element registration');
+    } else {
+      const toRe = (p) => new RegExp(
+        '^' + p.replace(/[.+^${}()|[\]\\]/g, '\\$&')
+          .replace(/\*\*/g, '\u0000').replace(/\*/g, '[^/]*').replace(/\u0000/g, '.*') + '$',
+      );
+      const globs = sideEffects.map(toRe);
+      const targets = [...new Set(
+        Object.values(pkg.exports || {}).flatMap((t) =>
+          typeof t === 'string' ? [t] : t && typeof t === 'object' ? Object.values(t) : [],
+        ),
+      )].filter((r) => typeof r === 'string' && /\.(js|mjs|css)$/.test(r));
+      let uncovered = 0;
+      for (const rel of targets) {
+        const clean = rel.replace(/^\.\//, '');
+        if (!globs.some((g) => g.test(clean))) {
+          uncovered += 1;
+          fail(`sideEffects does not cover ${rel} — a bundler may drop its registration side effect`);
+        }
+      }
+      if (!uncovered) ok(`sideEffects covers all ${targets.length} shipped .js/.mjs/.css export target(s)`);
+    }
+
+    // Types must resolve to a shipped .d.ts (root `types` or `exports["."].types`).
+    const typesRel = pkg.types || (pkg.exports && pkg.exports['.'] && pkg.exports['.'].types);
+    if (typesRel && existsSync(join(pkgDir, typesRel))) ok(`types resolve: ${typesRel}`);
+    else fail(`types entry does not resolve (${typesRel || 'none'})`);
+
+    // Minified/unminified parity: both forms ship and are non-empty.
+    for (const [a, b] of [
+      ['dist/contour.css', 'dist/contour.min.css'],
+      ['dist/contour.js', 'dist/contour.min.js'],
+      ['dist/contour-wc.esm.js', 'dist/contour-wc.esm.min.js'],
+    ]) {
+      const pa = join(pkgDir, a);
+      const pb = join(pkgDir, b);
+      const ea = existsSync(pa) && readFileSync(pa).length > 0;
+      const eb = existsSync(pb) && readFileSync(pb).length > 0;
+      if (ea && eb) ok(`min/unmin pair shipped: ${a} + ${b}`);
+      else fail(`min/unmin pair incomplete: ${a}=${ea} ${b}=${eb}`);
+    }
   } catch (err) {
     fail('could not read installed package.json', err);
   }

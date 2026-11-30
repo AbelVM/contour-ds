@@ -151,9 +151,9 @@
     "./code-snippets": "./dist/contour.code-snippets"
   },
   "sideEffects": [
-    "*.css",
-    "*.js",
-    "*.mjs"
+    "**/*.css",
+    "**/*.js",
+    "**/*.mjs"
   ],
   "engines": {
     "node": ">=18"
