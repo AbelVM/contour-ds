@@ -1,0 +1,109 @@
+# Composition recipes — Contour
+
+Task-oriented patterns that compose shipped elements into real dashboard
+surfaces. Each recipe names the elements, the attributes that carry the state,
+and the `contour:*` events that wire them together. The page is the store; the
+components stay reusable. These complement `RECIPES-SELECTION.md` (map + table +
+chart selection) and `WORKFLOWS.md` (end-to-end guide specimens).
+
+Elements referenced here are all shipped in `dist/wc/` and documented in the
+guide; class names are published in `dist/contour.components.json`.
+
+---
+
+## Recipe: chart data schema and stable series identity (R32-11)
+
+`contour-chart` takes a `series` JSON attribute. Each series is an object; the
+legend is derived from `label`, and the swatch wears the same ramp stop and dash
+as the marks, so a legend keyed to a series stays correct after a data refresh.
+
+```html
+<contour-chart
+  label="Mode share"
+  series='[
+    {"label":"Pedestrians","values":[12,18,22],"style":"line"},
+    {"label":"Cyclists","values":[8,6,9],"style":"dashed"}
+  ]'></contour-chart>
+```
+
+- `series[].label` — legend text and the stable series identity.
+- `series[].values` — numeric points; `series[].color` overrides the ramp stop.
+- `series[].style` — `line` / `dashed`; the swatch mirrors it (`data-style`).
+- `legend="off"` removes the legend; `color` sets a chart-wide override.
+- The swatch keeps its ramp stop (`data-series`) across a re-render, so key a
+  legend to the label, never to array position after filtering.
+
+## Recipe: widget frame and header (R32-13)
+
+`contour-panel` is the frame every dashboard widget is built from: a labelled
+region with an optional subtitle and status, an author-chosen heading level, a
+collapsible header, and a body that wraps the widget's content.
+
+```html
+<contour-panel title="Fleet" subtitle="Live" status="live" collapsible>
+  <p>Vehicle count over the last hour.</p>
+</contour-panel>
+```
+
+- `title` / `subtitle` / `status` — header chrome; `status="live|error"` adds a
+  status modifier.
+- `heading="h2"` — the title's heading level (the outline is the author's).
+- `collapsible` + `collapsed` — the header toggle; it emits `contour:collapse`
+  with `{ collapsed }`.
+- Authored children are wrapped in `.c-panel__body`; the region is labelled by
+  `title`.
+
+## Recipe: filter bar from pills (R32-14)
+
+A filter bar is a row of `contour-filter-pill` elements; each pill carries the
+filter identity and emits `contour:remove` when its remove button is clicked.
+The page owns the filter set and re-renders the bar.
+
+```html
+<div class="c-filter-bar">
+  <contour-filter-pill key="Mode" value="Walk" removable></contour-filter-pill>
+  <contour-filter-pill key="Area" value="North" removable></contour-filter-pill>
+</div>
+```
+
+- `key` / `value` — the filter's field and value (both rendered as parts).
+- `removable` — renders a labelled remove button.
+- `contour:remove` — `{ key, value }`; the page drops the filter and re-renders.
+- Pair with `contour-widget-state` for the empty/loading/error surface a filter
+  can produce.
+
+## Recipe: time range distinct from playback (R32-15)
+
+`contour-time-range` is a labelled range control — not a play/pause timeline. It
+renders a label and tick marks, syncs its `value` onto a slotted `<input>`, and
+emits `contour:time-range-change` when the user moves it.
+
+```html
+<contour-time-range label="Window" ticks="00:00, 06:00, 12:00" value="06:00">
+  <input type="text" />
+</contour-time-range>
+```
+
+- `label` — the group's accessible name; `ticks` — comma-separated tick marks.
+- `value` — synced onto the slotted input; `contour:time-range-change` carries
+  `{ value }`.
+- Use `contour-time-slider` when the interaction is playback (play/pause/speed);
+  use `contour-time-range` when it is a window selection.
+
+## Recipe: data freshness and provenance (R32-16)
+
+A freshness readout and a provenance block answer "how fresh, from where" beside
+a data surface. The freshness element is a polite live region; the provenance
+block exposes labelled parts and drops a part when its attribute is removed.
+
+```html
+<contour-dash-freshness label="Updated" value="5"></contour-dash-freshness>
+<contour-provenance source="GPS" confidence="high" resolution="10 m"></contour-provenance>
+```
+
+- `contour-dash-freshness` — `role="status"`, `aria-live="polite"`, a live dot;
+  re-announces when `value` changes.
+- `contour-provenance` — `source` / `confidence` / `resolution` / `coverage` /
+  `methodology` parts; an unknown `confidence` maps to `--unknown`.
+- Compose both with `contour-widget-state` so a stale or failed source is
+  visible, not silent.
