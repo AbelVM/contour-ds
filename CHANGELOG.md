@@ -12,6 +12,18 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - **Disabled-state pattern (R33-128):** Disabled buttons now layer a tokenized hatch overlay (`--fill-hatch-1`) over the opacity-reduced surface, so unavailability is carried by shape as well as opacity, per `.impeccable.md §60–61`.
 - **Content-visibility on `.c-panel` (R33-78):** Removed `content-visibility: auto` from `.c-panel` because panels contain charts whose SVG/Canvas initialization can be skipped when the panel is off-screen.
 - **Fixed `contain-intrinsic-size` (R33-79):** `.c-panel` now uses `contain-intrinsic-size: 300px 200px` (fixed) instead of `auto 200px`, avoiding content measurement on first render for off-screen panels.
+- **Templates import from `dist/` (R33-51):** All five starter templates (`dashboard`, `landing`, `documentation`, `map`, `smoke`) now link `dist/contour.min.css`, `dist/map-chrome.maplibre.css` and `dist/fonts/` instead of `../src/css/`, so a copied template runs against the built package rather than only inside the repo.
+- **Storybook a11y enforced (R33-55):** `registered-elements.stories.js` moved from `a11y: { test: "todo" }` to `a11y: { test: "error" }`, so the a11y gate fails on violations for the auto-generated catalogue.
+- **Per-element Storybook coverage (R33-57):** `check-storybook-coverage.mjs` now reports per-element `themes`, `viewports`, `forcedColor` and `fullCoverage` in `elementVisualStatus`, and prints the full-coverage count, turning visual coverage into a per-element, per-axis fact.
+- **Per-component perf budgets (R33-62):** `PERFORMANCE.md` gained a per-component mount/render budget table (nine families, 4–60 ms ceilings) alongside the existing page-level budgets.
+- **Remote-load circuit breaker (R33-73):** `states.mjs` now opens a per-URL circuit after three consecutive failures (fail-fast for a 30 s cooldown, then a single half-open probe; a success closes it). `remoteInvalidate` also closes the circuit so an admin action or websocket can force an immediate re-probe.
+- **Button busy state (R33-98):** `.c-btn[aria-busy="true"]` now matches `.c-btn[data-loading="true"]` for the integrated spinner, so the standard ARIA busy state drives the same visual.
+- **Overlay entrance animation (R33-101):** Dialog (scale 0.95→1 + translateY 4px→0), drawer (translateX −12px→0) and sheet (translateY 12px→0) now animate in via `@starting-style` with opacity+transform transitions.
+- **Focus return on close (R33-107):** Verified dialog, drawer and sheet all store `_lastFocus` on open and restore it on close.
+- **Loading reuses the meter ring (R33-129):** `.c-meter__loading::before` renders a conic-gradient ring sweep in the same visual language as `.c-meter::before`, collapsing under `prefers-reduced-motion`, rather than introducing a new spinner.
+- **Streaming endurance gate (R33-63):** New `tools/audit/streaming-endurance.mjs` browser gate feeds a `contour-streaming-chart` a configurable run (`STREAMING_UPDATES`) and asserts DOM, listeners and the drawn window stay bounded; wired into the `contract` job.
+- **Scope-reactive density tokens (R33-06):** Both density scopes in `tokens.css` now also re-declare the space-derived `--map-attribution-padding-inline` / `--map-attribution-gap`, so every token that reads `var(--space-*)` moves with density (R32-05).
+- **Per-element Storybook snapshot (R33-08):** The coverage artifact's `elementVisualStatus` (R33-57) reconciles coverage/maturity per element, closing the per-element snapshot gap.
 
 ## [1.9.2] - 2026-11-30
 
@@ -31,6 +43,7 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - **Overlay focus return (R32-29):** `tests/unit/overlay-focus.test.mjs` pins that `contour-context-menu` returns focus to its trigger when dismissed with Escape (WCAG 2.4.3 focus-not-lost).
 - **Composition recipes (R32-11, R32-13, R32-14, R32-15, R32-16, R32-17, R32-34):** `COMPOSITION-RECIPES.md` documents the dashboard composition patterns — chart series schema and stable identity, the `contour-panel` widget frame, a filter bar from `contour-filter-pill`, `contour-time-range` as distinct from playback, data freshness/provenance, widget scope, and the state/announcement policy (no blanket `aria-live`; route `contour:error` to `#toast-host`) — each with the elements, attributes and `contour:*` events that wire them.
 - **Per-element visual status (R32-06):** `tools/check-storybook-coverage.mjs` now records, per element, whether a committed visual baseline exercises its focused stories (`elementVisualStatus`, `visualCoverage`) — 37/246 elements have a direct baseline across 264 PNGs — so visual coverage is a generated per-element fact rather than a global count.
+- **Per-block keyboard in the contract (R32-23):** `dist/contour.components.json` now carries a `keyboard` array per block (18 blocks), read from the a11y layer via `a11yKeyboard()`, so the combined artifact names the keys that must operate each block. `check-components` and `check-a11y` stay green (393.5 kB / 400 kB).
 
 ### Fixed
 

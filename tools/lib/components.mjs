@@ -29,6 +29,7 @@
 export const CONTRACT_VERSION = "2.0";
 
 import { CONTOUR_EVENTS } from "../../src/js/wc/core.mjs";
+import { a11yKeyboard } from "./a11y.mjs";
 
 /**
  * Sort a block's read properties into the three kinds they actually are.
@@ -67,6 +68,9 @@ export function buildComponentsDocument(inv) {
   const names = inv.components.names;
   const detail = inv.components.rules;
   const census = new Set(Object.keys(inv.tokens.census));
+  // R32-23: per-block keyboard contract, read from the a11y layer (no recursion:
+  // a11yKeyboard is a plain map, not the full doc).
+  const keyboard = a11yKeyboard();
 
   // Maturity classification for Contour components. Defaults to "complete-widget";
   // exceptions listed below. Mirrors stories/registered-elements.stories.js
@@ -119,6 +123,8 @@ export function buildComponentsDocument(inv) {
       // (ElementInternals / attachInternals)? False for CSS-only blocks and
       // presentational wrappers.
       formAssociated: Boolean(inv.wcFormAssociated && inv.wcFormAssociated[name]),
+      // R32-23: the keys that must operate this block (from the a11y layer).
+      keyboard: keyboard[name] || [],
       // The system's own vocabulary: retune it in tokens.css and this moves.
       tokens,
       // A property the system defines a default for, on the block itself.

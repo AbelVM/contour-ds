@@ -277,3 +277,18 @@ export function buildA11y(inv) {
 export function a11yJson(doc) {
   return JSON.stringify(doc, null, 2) + "\n";
 }
+
+/**
+ * Per-block keyboard contract (R32-23): the keys that must operate each block,
+ * as short phrases. Surfaced into `contour.components.json` so the combined
+ * artifact names the keyboard model without a second read of this layer. Kept
+ * as a plain map (not the full a11y doc) so `buildComponentsDocument` can read
+ * it without recursing through `buildA11y`.
+ */
+export function a11yKeyboard() {
+  const out = {};
+  for (const [name, entry] of Object.entries(A11Y)) {
+    if (entry.keyboard && entry.keyboard.length) out[name] = entry.keyboard;
+  }
+  return out;
+}
