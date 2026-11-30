@@ -5,8 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contour · Map demo</title>
     <meta name="color-scheme" content="light dark" />
+    <!-- MapLibre GL's own sheet first, then Contour's chrome on top (unlayered,
+         last). The map below mounts the engine's *default* control cluster
+         (NavigationControl + compass, ScaleControl, AttributionControl) and lets
+         map-chrome.css re-key it onto Contour tokens — the chrome you see is the
+         real engine chrome, not a hand-built imitation. -->
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.css" />
     <link rel="stylesheet" href="../src/css/ds.css" />
-    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@latest/dist/maplibre-gl.css" />
     <link rel="stylesheet" href="../src/css/map-chrome.css" />
     <script>
       try {
@@ -18,51 +23,113 @@
       }
     </script>
     <style>
-      /* Fluid sidebar (R28-24): a fixed 360px track overflowed the page by 40px
-         at 320px and left a 30px map canvas at 390px. The panel keeps a usable
-         floor (10rem) and its 22.5rem desktop width, but yields space to the
-         map as the viewport narrows, so both columns reflow instead of clip. */
-      .map-shell { display: grid; grid-template-columns: minmax(0, 1fr) clamp(10rem, 40%, 22.5rem); height: 100vh; }
-      .map-canvas { position: relative; }
-      .map-panel { overflow: auto; border-inline-start: 1px solid var(--color-border); background: var(--color-surface); display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-md); }
+      /* The workspace is a two-track grid: the map yields a fluid floor to the
+         panel as the viewport narrows, so both columns reflow instead of clip
+         (R28-24). The panel keeps a usable 10rem floor and its 22.5rem desktop
+         width; the map takes the rest. */
+      .map-shell {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(10rem, 38%, 22.5rem);
+        block-size: 100vh;
+      }
+      .map-shell > .c-map-area {
+        /* The map-area is the grid child; the engine fills its [data-map] seam. */
+        min-inline-size: 0;
+      }
+      .map-panel {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+        overflow: auto;
+        overscroll-behavior: contain;
+        border-inline-start: 1px solid var(--color-border);
+        background: var(--color-surface);
+        padding: var(--space-md);
+      }
+      /* The density readout strip: a compact instrument line that itself reflows
+         with density, so the toggle's effect is visible in the panel chrome. */
+      .map-panel .c-dash-kpi-row {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+      }
     </style>
   </head>
   <body>
-    <div class="map-shell">
-      <div class="map-canvas">
-        <contour-map-area id="map" attribution="© OpenStreetMap" controls='[{"label":"+"},{"label":"−"}]' style="position: absolute; inset: 0;"></contour-map-area>
-      </div>
-      <aside class="map-panel">
-      <div class="c-section-head">
-        <div>
-          <span class="c-eyebrow">Layers</span>
-          <h2 class="c-section-head__title">Contour chrome</h2>
+    <div class="map-shell" id="map-shell">
+      <contour-map-area
+        id="map"
+        attribution="engine"
+        scale="engine"
+        aria-label="Live MapLibre map on OpenFreeMap tiles"
+      >
+        <div data-map></div>
+      </contour-map-area>
+
+      <aside class="map-panel" aria-label="Map layers and readouts">
+        <div class="c-section-head">
+          <div>
+            <span class="c-eyebrow">Layers</span>
+            <h1 class="c-section-head__title">Contour chrome</h1>
+          </div>
+          <button
+            class="c-btn c-btn--icon c-btn--secondary c-scheme-toggle"
+            type="button"
+            data-scheme-toggle
+            aria-label="Switch to dark theme"
+            style="margin-inline-start: auto"
+          >
+            <span class="c-scheme-toggle__icons" aria-hidden="true">
+              <svg class="c-scheme-toggle__sun"><use href="#i-sun" /></svg>
+              <svg class="c-scheme-toggle__moon"><use href="#i-moon" /></svg>
+            </span>
+          </button>
         </div>
-        <button class="c-btn c-btn--icon c-btn--secondary c-scheme-toggle" type="button" data-scheme-toggle aria-label="Switch to dark theme" style="margin-inline-start: auto;">
-          <span class="c-scheme-toggle__icons" aria-hidden="true">
-            <svg class="c-scheme-toggle__sun"><use href="#i-sun" /></svg>
-            <svg class="c-scheme-toggle__moon"><use href="#i-moon" /></svg>
-          </span>
-        </button>
-      </div>
-        <contour-layer-panel label="Layers" items='[{"name":"Routing graph","visible":true,"opacity":100},{"name":"Catchment","visible":false,"opacity":60},{"name":"Isochrones","visible":true,"opacity":80}]'></contour-layer-panel>
-        <div class="c-kpi">
-          <div class="c-kpi__value">12</div>
-          <div class="c-kpi__label">Active layers</div>
+
+        <!-- Density showcase: scoping the whole workspace means one toggle
+             re-spaces the panel, the KPI tiles and the layer rows together. -->
+        <div
+          class="c-segmented"
+          role="group"
+          aria-label="Workspace density"
+          data-density-toggle="#map-shell"
+        >
+          <button class="c-segmented__option" type="button" data-value="comfortable" aria-pressed="true">Comfortable</button>
+          <button class="c-segmented__option" type="button" data-value="compact" aria-pressed="false">Compact</button>
         </div>
-        <div class="c-kpi">
-          <div class="c-kpi__value">3.4 km</div>
-          <div class="c-kpi__label">Route length</div>
+
+        <contour-layer-panel
+          label="Layers"
+          items='[{"name":"Routing graph","visible":true,"opacity":100},{"name":"Catchment","visible":false,"opacity":60},{"name":"Isochrones","visible":true,"opacity":80}]'
+          allow-rename="false"
+          allow-duplicate="false"
+          allow-zoom="false"
+          allow-remove="false"
+          allow-reorder="false"
+        ></contour-layer-panel>
+
+        <div class="c-dash-kpi-row">
+          <contour-kpi id="tpl-layer-count" label="Active layers" value="2"></contour-kpi>
+          <contour-kpi label="Route length" value="3.4" unit="km"></contour-kpi>
         </div>
-        <contour-compass needle="42"></contour-compass>
-        <contour-scale-bar label="Scale" value="4rem"></contour-scale-bar>
-        <contour-readout></contour-readout>
-      <div class="c-stack">
-        <button class="c-btn c-btn--primary c-btn--block" type="button">Compute route</button>
-        <button class="c-btn c-btn--ghost c-btn--block" type="button">Export GeoJSON</button>
-      </div>
+
+        <div class="c-readout" data-precision="6">
+          <div class="c-readout__row">
+            <span class="c-readout__key">Centre</span>
+            <span class="c-readout__value c-readout__value--coord">13.400000, 52.500000</span>
+          </div>
+          <div class="c-readout__row">
+            <span class="c-readout__key">Zoom</span>
+            <span class="c-readout__value">1.0</span>
+          </div>
+          <span class="c-readout__order">lon, lat</span>
+        </div>
+
+        <div class="c-stack">
+          <button class="c-btn c-btn--primary c-btn--block" type="button">Compute route</button>
+          <button class="c-btn c-btn--ghost c-btn--block" type="button">Export GeoJSON</button>
+        </div>
       </aside>
     </div>
+
     <svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute">
       <defs>
         <symbol id="i-sun" viewBox="0 0 24 24">
@@ -74,46 +141,182 @@
         <symbol id="i-moon" viewBox="0 0 24 24">
           <path d="M20 14.2A8.4 8.4 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
         </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <path d="m5 12.6 4.6 4.6L19 7.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-minus" viewBox="0 0 24 24">
+          <path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+        </symbol>
       </defs>
     </svg>
+
     <script src="../src/js/ds.js" defer></script>
     <script type="module" src="../src/js/wc/index.mjs"></script>
-<script type="module">
-      import { Map, NavigationControl, Popup } from "https://unpkg.com/maplibre-gl@latest/dist/maplibre-gl.mjs";
-      const area = document.getElementById("map");
-      const map = new Map({
-        container: area,
-        style: "https://demotiles.maplibre.org/style.json",
-        center: [13.4, 52.5],
-        zoom: 0,
-      });
-      area.attachMap(map);
-      map.addControl(new NavigationControl(), "top-right");
+    <script type="module">
+      import { Map, NavigationControl, ScaleControl, AttributionControl, Popup } from "https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.mjs";
 
-      // Hover popup to verify Contour chrome on popups. Content uses the
-      // feature under the cursor when one is present, otherwise coordinates.
-      // Built as DOM nodes, never as an HTML string: feature properties come
-      // from the map style and may contain markup, so setHTML() would be a
-      // DOM-XSS sink. setDOMContent() with textContent is the safe path.
-      const popup = new Popup({ closeButton: true, closeOnClick: false, offset: 12, anchor: "bottom" });
-      map.on("mousemove", (e) => {
-        const features = map.queryRenderedFeatures(e.point);
-        if (!features || !features.length) { popup.remove(); return; }
-        const f = features[0];
-        const props = (f && f.properties) ? f.properties : {};
-        const name = props.name || props.NAME || props.title || "Feature";
-        const body = document.createElement("div");
-        const heading = document.createElement("strong");
-        heading.textContent = name;
-        body.appendChild(heading);
-        Object.keys(props).slice(0, 4).forEach((k) => {
-          body.appendChild(document.createElement("br"));
-          body.appendChild(document.createTextNode(k + ": " + props[k]));
+      const area = document.getElementById("map");
+      const layerPanel = document.querySelector("contour-layer-panel");
+      const layerCount = document.getElementById("tpl-layer-count");
+      let map = null;
+
+      try {
+        map = new Map({
+          container: area.querySelector("[data-map]") || area,
+          style: "https://demotiles.maplibre.org/style.json",
+          center: [13.4, 52.5],
+          zoom: 1,
+          // The engine draws its own credit; the seam renders none, so the two
+          // never double. Compact keeps the default i-button until hovered.
+          attributionControl: false,
         });
-        if (!popup.isOpen()) popup.addTo(map);
-        popup.setLngLat(e.lngLat).setDOMContent(body);
-      });
-      map.on("mouseout", () => popup.remove());
+      } catch (e) {
+        map = null; // no WebGL — the canvas fallback stands, nothing throws
+      }
+
+      if (map) {
+        area.attachMap(map);
+        // Default MapLibre chrome, re-keyed by map-chrome.css. These are the
+        // engine's own controls — not authored look-alikes.
+        map.addControl(new NavigationControl({ showCompass: true }), "top-right");
+        map.addControl(new ScaleControl({ unit: "metric" }), "bottom-left");
+        map.addControl(new AttributionControl({ compact: true }), "bottom-right");
+
+        // MapLibre rejects `var(--color-*)`; resolve the token through a probe
+        // element before addLayer (R31-124).
+        const resolveColor = (c) => {
+          const probe = document.createElement("span");
+          probe.style.color = c;
+          document.body.appendChild(probe);
+          const resolved = getComputedStyle(probe).color;
+          probe.remove();
+          return resolved;
+        };
+
+        const defs = [
+          {
+            id: "demo-routing",
+            name: "Routing graph",
+            type: "line",
+            color: "var(--color-primary)",
+            data: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [[13.35, 52.48], [13.38, 52.5], [13.4, 52.51], [13.43, 52.53]] } },
+          },
+          {
+            id: "demo-catchment",
+            name: "Catchment",
+            type: "fill",
+            color: "var(--color-accent)",
+            data: { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[[13.35, 52.48], [13.4, 52.47], [13.45, 52.5], [13.4, 52.53], [13.35, 52.48]]] } },
+          },
+          {
+            id: "demo-isochrones",
+            name: "Isochrones",
+            type: "line",
+            color: "var(--chart-2)",
+            data: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [[13.36, 52.52], [13.4, 52.54], [13.44, 52.52]] } },
+          },
+        ];
+
+        const addLayers = () => {
+          defs.forEach((def) => {
+            if (!map.getSource(def.id)) map.addSource(def.id, { type: "geojson", data: def.data });
+            if (!map.getLayer(def.id)) {
+              const color = resolveColor(def.color);
+              map.addLayer({
+                id: def.id,
+                type: def.type,
+                source: def.id,
+                paint: def.type === "fill"
+                  ? { "fill-color": color, "fill-opacity": 0.25 }
+                  : { "line-color": color, "line-width": 3 },
+              });
+            }
+          });
+          syncFromPanel();
+        };
+
+        const byName = (name) => defs.find((d) => d.name === name);
+
+        // The layer panel is the source of truth for visibility + opacity; the
+        // engine follows it. `contour:layer-*` bubbles from the component.
+        const applyVisibility = (name, visible) => {
+          const def = byName(name);
+          if (!def || !map.getLayer(def.id)) return;
+          map.setLayoutProperty(def.id, "visibility", visible ? "visible" : "none");
+        };
+        const applyOpacity = (name, opacity) => {
+          const def = byName(name);
+          if (!def || !map.getLayer(def.id)) return;
+          const o = Math.max(0, Math.min(1, opacity / 100));
+          if (def.type === "fill") map.setPaintProperty(def.id, "fill-opacity", o * 0.4);
+          else map.setPaintProperty(def.id, "line-opacity", o);
+        };
+        const syncFromPanel = () => {
+          if (!layerPanel) return;
+          layerPanel.querySelectorAll(".c-layer-panel__item").forEach((item) => {
+            const name = item.querySelector(".c-layer-panel__name")?.textContent || "";
+            const toggle = item.querySelector(".c-layer-panel__toggle");
+            const op = item.querySelector(".c-layer-panel__opacity");
+            const visible = toggle ? toggle.getAttribute("aria-pressed") === "true" : true;
+            applyVisibility(name, visible);
+            if (op) applyOpacity(name, Number(op.value));
+          });
+          updateCount();
+        };
+        const updateCount = () => {
+          if (!layerPanel || !layerCount) return;
+          const n = layerPanel.querySelectorAll('.c-layer-panel__toggle[aria-pressed="true"]').length;
+          layerCount.setAttribute("value", String(n));
+        };
+
+        if (layerPanel) {
+          layerPanel.addEventListener("contour:layer-visibility", (e) => {
+            applyVisibility(e.detail.name, e.detail.visible);
+            updateCount();
+          });
+          layerPanel.addEventListener("contour:layer-opacity", (e) => {
+            applyOpacity(e.detail.name, e.detail.opacity);
+          });
+        }
+
+        map.on("load", addLayers);
+
+        // Readout follows the engine: centre (lon, lat) and zoom update on move.
+        const readout = document.querySelector(".c-readout");
+        if (readout) {
+          const coord = readout.querySelector(".c-readout__value--coord");
+          const zoom = readout.querySelector(".c-readout__row:nth-child(2) .c-readout__value");
+          const write = () => {
+            const c = map.getCenter();
+            if (coord && c) coord.textContent = c.lng.toFixed(6) + ", " + c.lat.toFixed(6);
+            if (zoom) zoom.textContent = map.getZoom().toFixed(1);
+          };
+          map.on("move", write);
+          write();
+        }
+
+        // Hover popup verifies Contour chrome on popups. Built as DOM nodes, not
+        // an HTML string: feature properties come from the style and may contain
+        // markup, so setDOMContent() with textContent is the safe path.
+        const popup = new Popup({ closeButton: true, closeOnClick: false, offset: 12, anchor: "bottom" });
+        map.on("mousemove", (e) => {
+          const features = map.queryRenderedFeatures(e.point);
+          if (!features || !features.length) { popup.remove(); return; }
+          const props = features[0].properties || {};
+          const name = props.name || props.NAME || props.title || "Feature";
+          const body = document.createElement("div");
+          const heading = document.createElement("strong");
+          heading.textContent = name;
+          body.appendChild(heading);
+          Object.keys(props).slice(0, 4).forEach((k) => {
+            body.appendChild(document.createElement("br"));
+            body.appendChild(document.createTextNode(k + ": " + props[k]));
+          });
+          if (!popup.isOpen()) popup.addTo(map);
+          popup.setLngLat(e.lngLat).setDOMContent(body);
+        });
+        map.on("mouseout", () => popup.remove());
+      }
     </script>
   </body>
 </html>

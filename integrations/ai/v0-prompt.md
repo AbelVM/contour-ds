@@ -61,12 +61,22 @@ dashboard or vice versa.
 
 Dark/light via `color-scheme: light dark` on `:root` or `<meta>`.
 
+## Density
+
+The spacing scale is density-aware. Set `data-density="compact"` (or `roomy`)
+on any scope to re-declare the `--space-*` tokens for that subtree — a data
+table packs tighter, a marketing page breathes. The default (`comfortable`)
+needs no attribute. Wire a segmented control with `data-density-toggle="#scope"`
+and the system script flips the attribute for you; without JavaScript the page
+renders at comfortable.
+
 ## Full reference
 
 - Style guide: the repository's `index.html` (hosted once published).
 - Tokens: `contour-ds/tokens.json` (DTCG 2025.10).
 - Components: `contour-ds/components.json`.
-- Intent cookbook (task → block): `contour-ds/cookbook.json`.
+- Intent cookbook (task → block, plus compositions like `map-workspace`): `contour-ds/cookbook.json`.
+- Map chrome wiring (MapLibre / Mapbox / Leaflet): `contour-ds/map-wiring.json`.
 - Accessibility layer (role/ARIA/keyboard/gotchas): `contour-ds/a11y.json`.
 - Agent rules: `contour-ds/agent-rules.json`.
 - LLM index: `llms.txt` / `llms-full.txt`.

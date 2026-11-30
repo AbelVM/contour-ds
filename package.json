@@ -110,6 +110,7 @@
     "./wc/*.mjs": "./dist/wc/*.mjs",
     "./wc/*.js": "./dist/wc/*.mjs",
     "./wc/*": "./dist/wc/*.mjs",
+    "./integrations/*": "./integrations/*",
     "./package.json": "./package.json",
     "./agent-rules": "./dist/agent-rules.json",
     "./agent-rules.json": "./dist/agent-rules.json",

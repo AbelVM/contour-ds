@@ -1,9 +1,17 @@
 /* Contour → Tailwind v4 theme bridge.
  *
  * Drop this into a Tailwind v4 project to expose Contour's tokens as
- * Tailwind utilities (bg-primary, text-muted, rounded-md, font-sans, …).
- * Contour's CSS variables stay the source of truth, so the bridge tracks
- * the system without regeneration.
+ * Tailwind utilities (bg-primary, text-muted, rounded-md, shadow-sm,
+ * font-sans, p-md, text-h1, …). Contour's CSS variables stay the source of
+ * truth, so the bridge tracks the system without regeneration.
+ *
+ * `@theme inline` is deliberate. A plain `@theme` block re-emits each token as
+ * a `:root` variable, so `--color-primary: var(--color-primary)` would
+ * redefine the variable to a cyclic reference and resolve to nothing — every
+ * utility built on it would break. `inline` tells Tailwind to substitute the
+ * referenced variable directly into the generated utility instead of
+ * redeclaring it, so `bg-primary` becomes `background-color: var(--color-primary)`
+ * and Contour's own declaration keeps winning.
  *
  * Usage:
  *   @import "tailwindcss";
@@ -11,7 +19,7 @@
  *   @import "./contour-theme.css";   // this file
  */
 
-@theme {
+@theme inline {
   /* Colour — semantic layer (light-dark aware via Contour's vars) */
   --color-primary: var(--color-primary);
   --color-primary-hover: var(--color-primary-hover);
@@ -31,7 +39,25 @@
   --color-danger: var(--color-danger);
   --color-info: var(--color-info);
 
-  /* Colour — brand families (for data viz / accents) */
+  /* Colour — data + chart series (categorical and cyclic) for data viz */
+  --color-data: var(--color-data);
+  --color-data-soft: var(--color-data-soft);
+  --color-data-text: var(--color-data-text);
+  --color-chart-axis: var(--chart-axis);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-8: var(--chart-8);
+  --color-chart-9: var(--chart-9);
+  --color-chart-10: var(--chart-10);
+  --color-chart-11: var(--chart-11);
+  --color-chart-12: var(--chart-12);
+
+  /* Colour — brand families (for accents and custom series) */
   --color-tidal-500: var(--color-tidal-500);
   --color-plasma-500: var(--color-plasma-500);
   --color-lumen-500: var(--color-lumen-500);
@@ -39,25 +65,58 @@
   --color-clay-500: var(--color-clay-500);
 
   /* Radius */
+  --radius-xs: var(--radius-xs);
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
   --radius-lg: var(--radius-lg);
   --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
   --radius-pill: var(--radius-pill);
 
   /* Spacing (Contour's space scale) */
+  --spacing-3xs: var(--space-3xs);
+  --spacing-2xs: var(--space-2xs);
   --spacing-xs: var(--space-xs);
   --spacing-sm: var(--space-sm);
   --spacing-md: var(--space-md);
   --spacing-lg: var(--space-lg);
   --spacing-xl: var(--space-xl);
   --spacing-2xl: var(--space-2xl);
+  --spacing-3xl: var(--space-3xl);
+  --spacing-cluster: var(--space-cluster);
+  --spacing-stack: var(--space-stack);
+  --spacing-section: var(--space-section);
 
-  /* Typography */
+  /* Typography — families */
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
   --font-mono: var(--font-mono);
 
+  /* Typography — scale (text-h1, text-lead, text-sm, …) */
+  --text-display-1: var(--type-display-1);
+  --text-display-2: var(--type-display-2);
+  --text-h1: var(--type-h1);
+  --text-h2: var(--type-h2);
+  --text-h3: var(--type-h3);
+  --text-h4: var(--type-h4);
+  --text-lead: var(--type-lead);
+  --text-body: var(--type-body);
+  --text-lg: var(--type-lg);
+  --text-sm: var(--type-sm);
+  --text-xs: var(--type-xs);
+  --text-micro: var(--type-micro);
+
+  /* Elevation (shadow-sm … shadow-xl resolve to Contour's light-dark shadows) */
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+
   /* Motion */
   --ease-standard: var(--ease-standard);
+  --ease-out-expo: var(--ease-out-expo);
+  --ease-in-out: var(--ease-in-out);
+  --ease-exit: var(--ease-exit);
+  --ease-linear: var(--ease-linear);
 }

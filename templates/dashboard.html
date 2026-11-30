@@ -89,7 +89,10 @@
             <button class="c-segmented__option" type="button" data-motion-value="auto" aria-pressed="true">Live</button>
             <button class="c-segmented__option" type="button" data-motion-value="paused" aria-pressed="false">Pause</button>
           </div>
-          <div class="c-segmented" role="group" aria-label="Table density" data-density-toggle="#tpl-table">
+          <!-- Density showcase: the toggle re-declares the space scale on #main,
+               so one control re-spaces the whole dashboard — KPI tiles, chart
+               panels, the toolbar and the dense table all move together. -->
+          <div class="c-segmented" role="group" aria-label="Dashboard density" data-density-toggle="#main">
             <button class="c-segmented__option" type="button" data-value="comfortable" aria-pressed="true">Comfortable</button>
             <button class="c-segmented__option" type="button" data-value="compact" aria-pressed="false">Compact</button>
           </div>
@@ -129,7 +132,7 @@
 
       <!-- ===================== KPI ROW ===================== -->
       <div class="c-dash-kpi-row">
-        <contour-kpi label="Routes computed" value="184,320" delta="+12%" direction="up"></contour-kpi>
+        <contour-kpi label="Active routes" value="1,024" delta="+8%" direction="up" note="vs last week"></contour-kpi>
         <div class="c-kpi">
           <div class="c-kpi__head">
             <span class="c-kpi__label">Routes computed</span>

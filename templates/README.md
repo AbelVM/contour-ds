@@ -7,8 +7,8 @@ one and it runs.
 |---|---|---|
 | `landing.html` | Marketing | Hero split, install block, metrics band, features, pricing, testimonial, FAQ, CTA band |
 | `documentation.html` | Documentation | Nav tree, breadcrumb, prose, code tabs, install, code block, callout, options table, pager, on-this-page |
-| `dashboard.html` | Dashboard | Toolbar, filter pills, KPI row, chart panels with a dash-pattern series, dense sortable table |
-| `map.html` | Map | MapLibre map with Contour chrome and a side panel of KPIs |
+| `dashboard.html` | Dashboard | Toolbar, filter pills, KPI row, chart panels with a dash-pattern series, dense sortable table, and a density toggle that reflows the whole page |
+| `map.html` | Map | MapLibre map with default engine chrome (navigation, scale, attribution) re-keyed onto Contour tokens, a layer panel wired to real demo layers, a readout, and a density toggle |
 | `vite/` | Vite + React | Minimal Vite app importing Contour from a local checkout |
 | `astro/` | Astro | Minimal Astro site with the stylesheet wired into the base layout |
 
@@ -53,6 +53,15 @@ into it.
   `src/css/fonts.css`), so the templates look right with no third-party request.
   Copy `src/css/fonts/` along with the stylesheet if you relocate the build.
 - **Content.** Every number, name and quotation is a placeholder.
+
+## The density toggle
+
+`dashboard.html` and `map.html` carry a segmented density control
+(`data-density-toggle="#<scope>"`). Clicking an option sets `data-density`
+(`comfortable` / `compact` / `roomy`) on the named scope, and the token layer
+re-declares the `--space-*` scale for that subtree — so the whole page reflows,
+not just a table. The control is progressive enhancement: with JavaScript off
+the page renders at the default (comfortable) density.
 
 ## Rules to keep
 

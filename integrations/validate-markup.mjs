@@ -13,12 +13,14 @@
  * dist/contour.components.json); run from this repository it falls back to the
  * local dist/. It then asserts the rules an agent most often gets wrong:
  *
- *   - every class resolves in the shipped CSS or the component contract
- *     (a class the system does not style renders unstyled);
+ *   - every class resolves in the shipped CSS, the component contract, or the
+ *     page's own inline <style> (a class the system does not style and the page
+ *     does not define renders unstyled);
  *   - a table.c-table sits in a .c-table-wrap (or it overflows the page);
  *   - an icon-only button (c-btn--icon) has an aria-label;
  *   - a dialog (c-dialog) carries role, aria-modal and aria-labelledby;
  *   - an <img> has an alt;
+ *   - no duplicate id attributes (ids are the page's anchors and label targets);
  *   - no raw hex colour or px length in a style attribute (use tokens).
  *
  * Exit 0 = clean, 1 = errors. Warnings (raw hex/px) do not fail the run.
@@ -54,7 +56,9 @@ if (!shipped) {
 }
 
 // The defined-class set: every selector in the shipped CSS (minified, so each
-// `.foo` is a real selector) plus the names the contract publishes.
+// `.foo` is a real selector) plus the names the contract publishes, plus any
+// class the page defines in its own inline <style> (a consumer page legitimately
+// ships local layout classes that contour.css does not and should not style).
 const defined = new Set();
 for (const token of readFileSync(shipped.css, "utf8").match(/\.[a-zA-Z_-][\w-]*/g) || []) defined.add(token.slice(1));
 const contract = JSON.parse(readFileSync(shipped.contract, "utf8"));
@@ -63,6 +67,15 @@ for (const block of contract.blocks || []) {
   for (const list of [block.elements, block.variants, block.states]) {
     for (const name of list || []) defined.add(String(name).replace(/^\./, "").split(/[\s[]/)[0]);
   }
+}
+
+/** Collect class names the page defines in its own inline <style> blocks. */
+function localClasses(html) {
+  const out = new Set();
+  for (const m of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
+    for (const sel of m[1].match(/\.[a-zA-Z_-][\w-]*/g) || []) out.add(sel.slice(1));
+  }
+  return out;
 }
 
 // Third-party runtime classes a page may legitimately carry (they are not styled
@@ -89,13 +102,14 @@ for (const file of files) {
   const html = readFileSync(file, "utf8");
   const errors = [];
   const warns = [];
+  const local = localClasses(html);
 
   // 1. class resolution
   for (const attr of html.match(/class="([^"]*)"/g) || []) {
     for (const token of attr.slice(7, -1).trim().split(/\s+/)) {
-      if (!token || defined.has(token)) continue;
+      if (!token || defined.has(token) || local.has(token)) continue;
       if (THIRD_PARTY.some((p) => token.startsWith(p))) continue;
-      errors.push(`class \`${token}\` is not defined in contour.css or the component contract — it will render unstyled`);
+      errors.push(`class \`${token}\` is not defined in contour.css, the component contract, or this page's own <style> — it will render unstyled`);
     }
   }
 
@@ -125,7 +139,17 @@ for (const file of files) {
     if (!/\balt=/.test(tag)) errors.push("an <img> has no alt attribute");
   }
 
-  // 6. raw hex / px in a style attribute (warning — tokens are the system)
+  // 6. duplicate id attributes (anchors, label targets and aria-controls collide)
+  const seenIds = new Map();
+  for (const m of html.matchAll(/\bid="([^"]+)"/g)) {
+    const id = m[1];
+    seenIds.set(id, (seenIds.get(id) || 0) + 1);
+  }
+  for (const [id, count] of seenIds) {
+    if (count > 1) errors.push(`duplicate id \`${id}\` appears ${count} times — ids must be unique (anchors, <label for>, aria-controls all resolve by id)`);
+  }
+
+  // 7. raw hex / px in a style attribute (warning — tokens are the system)
   for (const style of html.match(/style="([^"]*)"/g) || []) {
     if (/#[0-9a-fA-F]{3,8}\b/.test(style)) warns.push(`raw hex colour in a style attribute — use a var(--color-…) token`);
     if (/\b\d+px\b/.test(style)) warns.push(`raw px in a style attribute — use a var(--space-…) / var(--type-…) token`);
