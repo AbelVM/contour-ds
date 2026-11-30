@@ -34,7 +34,10 @@ describe("contour-selection-group (R33-43)", () => {
     const events = [];
     g.addEventListener("contour:selection", (e) => events.push(e.detail));
     a.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { value: "b" } }));
-    expect(g.getAttribute("selected")).toBe("b");
+    // The group does NOT write its own observed `selected` (that re-enters
+    // render); the page owns `selected` and round-trips it. The group reflects
+    // onto the children and emits `contour:selection`.
+    expect(g.getAttribute("selected")).toBe("");
     expect(a.getAttribute("data-selected")).toBe("false");
     expect(b.getAttribute("data-selected")).toBe("true");
     expect(events).toHaveLength(1);
