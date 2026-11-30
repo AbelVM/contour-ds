@@ -42,4 +42,101 @@ describe("overlay focus return (contour-context-menu, R32-29)", () => {
     menu.remove();
     opener.remove();
   });
+
+  it("returns focus to a trigger nested inside a panel (nested focus)", async () => {
+    await import("../../src/js/wc/content.mjs"); // contour-panel
+    const panel = document.createElement("contour-panel");
+    panel.setAttribute("title", "Frame");
+    const opener = document.createElement("button");
+    opener.id = "nested-opener";
+    opener.textContent = "Open";
+    panel.appendChild(opener);
+    document.body.appendChild(panel);
+    opener.focus();
+
+    const menu = document.createElement("contour-context-menu");
+    menu.setAttribute("trigger", "#nested-opener");
+    menu.setAttribute("items", JSON.stringify(["One"]));
+    document.body.appendChild(menu);
+
+    opener.dispatchEvent(ctx());
+    expect(menu._ctxOpener).toBe(opener);
+    menu.dispatchEvent(esc());
+    expect(document.activeElement).toBe(opener); // focus returns to the nested trigger
+    expect(panel.contains(document.activeElement)).toBe(true);
+
+    menu.remove();
+    panel.remove();
+  });
+
+  it("does not throw or lose focus when the invoker is removed while open", () => {
+    const opener = document.createElement("button");
+    opener.id = "gone-opener";
+    document.body.appendChild(opener);
+    opener.focus();
+
+    const menu = document.createElement("contour-context-menu");
+    menu.setAttribute("trigger", "#gone-opener");
+    menu.setAttribute("items", JSON.stringify(["One"]));
+    document.body.appendChild(menu);
+
+    opener.dispatchEvent(ctx());
+    expect(menu._ctxOpener).toBe(opener);
+    opener.remove(); // invoker removed while the menu is open
+    expect(() => menu.dispatchEvent(esc())).not.toThrow();
+    expect(menu._ctxOpener).toBeNull();
+
+    menu.remove();
+  });
+});
+
+describe("overlay focus return (contour-drawer, R33-35 / R33-107)", () => {
+  it("returns focus to the previously focused element when closed", async () => {
+    await import("../../src/js/wc/feedback.mjs");
+    const opener = document.createElement("button");
+    opener.id = "opener";
+    opener.textContent = "Open";
+    document.body.appendChild(opener);
+    opener.focus();
+    expect(document.activeElement).toBe(opener);
+
+    const drawer = document.createElement("contour-drawer");
+    drawer.setAttribute("title", "Panel");
+    document.body.appendChild(drawer);
+
+    drawer.show();
+    expect(drawer._drawerLastFocus).toBe(opener);
+    expect(drawer.classList.contains("is-open")).toBe(true);
+
+    drawer.close();
+    expect(document.activeElement).toBe(opener);
+
+    drawer.remove();
+    opener.remove();
+  });
+});
+
+describe("overlay focus return (contour-sheet, R33-35 / R33-107)", () => {
+  it("returns focus to the previously focused element when closed", async () => {
+    await import("../../src/js/wc/feedback.mjs");
+    const opener = document.createElement("button");
+    opener.id = "opener";
+    opener.textContent = "Open";
+    document.body.appendChild(opener);
+    opener.focus();
+    expect(document.activeElement).toBe(opener);
+
+    const sheet = document.createElement("contour-sheet");
+    sheet.setAttribute("title", "Sheet");
+    document.body.appendChild(sheet);
+
+    sheet.show();
+    expect(sheet._sheetLastFocus).toBe(opener);
+
+    sheet.close();
+    expect(document.activeElement).toBe(opener);
+
+    sheet.remove();
+    opener.remove();
+  });
 });

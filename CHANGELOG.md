@@ -30,6 +30,8 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - **Attribute-churn test (R33-64):** New `tests/unit/attribute-churn.test.mjs` drives a real element through 200-write attribute bursts — no throw, final value reflected, `batch()` coalesces to one render, unbatched renders per change, rapid toggle leaves a consistent state.
 - **Overlay focus-return coverage (R33-35):** `tests/unit/overlay-focus.test.mjs` now verifies focus return for `contour-context-menu`, `contour-drawer` and `contour-sheet` (R33-107), closing the overlay focus-return gap.
 - **Endurance arms complete (R33-32):** 1,000-cycle `leak-gate` + `streaming-endurance` (R33-63) together cover the lifecycle + long-lived streaming endurance contract.
+- **Complete-page recipes (R33-28):** The `templates/` set (`dashboard`, `documentation`, `landing`, `map`, `vanilla`) are complete, working pages per surface — html-validate clean and reflow-green.
+- **Tailwind bridge gate (R33-61):** New `tools/check-tailwind.mjs` (in the `doctor` sweep) verifies `integrations/tailwind/contour-theme.css` is an `@theme inline` block (never a plain `@theme`) and that all 82 `var(--token)` references are declared tokens.
 
 ## [1.9.2] - 2026-11-30
 
@@ -52,6 +54,7 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - **Per-block keyboard in the contract (R32-23):** `dist/contour.components.json` now carries a `keyboard` array per block (18 blocks), read from the a11y layer via `a11yKeyboard()`, so the combined artifact names the keys that must operate each block. `check-components` and `check-a11y` stay green (393.5 kB / 400 kB).
 - **Touch-target audit (R32-28):** `tools/audit/touch-target.mjs` (in the `doctor` sweep) measures every rendered interactive control in the guide at default / compact / roomy density against the WCAG 2.5.8 floors. Default and roomy clear 24px on all 310 controls (131 / 147 clear 44px); compact leaves icon buttons (21px) and drag handles (17px) below 24px — recorded as a density follow-up.
 - **Workspace-shell inspector overflow (R32-28):** `.c-workspace-shell__inspector` now `inline-size: 100%` so a long panel title cannot push the fixed 16rem grid column past the viewport (was a 44px horizontal overflow at 1440). `workspace-shell` 20/20.
+- **Nested overlay focus (R32-29):** `tests/unit/overlay-focus.test.mjs` now also covers focus return to a trigger nested inside a panel, and the invoker-removal case (the trigger is removed while the menu is open — Escape must not throw or lose focus). 5/5.
 
 ### Fixed
 
