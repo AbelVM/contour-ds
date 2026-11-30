@@ -25,6 +25,7 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 - Default
 - Daylight
 - Scheme preference
+- Density
 - Accessibility contract
 - Scoped theming
 - Theming tooling
@@ -35,7 +36,7 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-12 block(s). Their facts live in `../contour.components.json`;
+14 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -46,12 +47,14 @@ starts disagreeing with itself.
 - `.c-icon-badge`
 - `.c-kbd`
 - `.c-palette-editor`
+- `.c-scheme-toggle`
 - `.c-section-head`
 - `.c-segmented`
+- `.c-stack`
 - `.c-style-panel`
 - `.c-style-switcher`
 - `.c-theme-scope`
 
 ---
 
-Source `index.html` @ `d5a7a7023d5b100f` · last committed 2026-11-30T12:31:30+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `0d8e3a7d0d92dc70` · last committed 2026-11-30T12:58:09+01:00 · no URL: the project is private until v1.0.

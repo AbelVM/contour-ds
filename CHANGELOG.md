@@ -5,9 +5,14 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.9.1]
+
+- Minor fixes
+
 ## [1.9.0]
 
 ### Added
+
 - Glyph-scale canvas primitives (`paintDonutGlyph`, `paintSparklineGlyph`, `paintPurityRing`) and the `contour-donut-glyph`, `contour-sparkline-glyph`, `contour-purity-ring` elements, for canvas-first surfaces such as MapLibre symbol layers.
 - Chart colour ramps are registered `<color>` properties, so `getPropertyValue('--chart-N')` returns a resolved colour; `contour-chart` gains per-series `color`, a `label`, `legend="off"` and a brownout shed table, and `contour-brownout` sheds light-DOM children.
 - Controlled `selected` rows on `contour-table` / `contour-data-grid`, focusable isolines and a captioned flow-map summary table, and a more accessible tour (announced steps, focus management).
@@ -25,6 +30,7 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - New gates: `map-contract` (stub-engine attach/ready/resize/viewport), `shadow-content-model` (deleted control shells stay gone; label wrappers name + toggle), `leak-gate` (100 mount/unmount cycles, flat listeners/sheets), `csp-fixture` (zero Trusted Types violations), `check-token-descriptions`, `check-density`, `check-attr-descriptions`.
 
 ### Changed
+
 - **Breaking:** the global `.label` eyebrow class is now `.c-eyebrow` / `.c-eyebrow--plain`.
 - **Breaking:** the global `ContourProps` union is removed from the element base; every component declares exactly the attributes it reads, so a typed consumer gets an error for a foreign attribute.
 - **Density is a property of the space scale (R31-10):** the `--space-*` scale is re-declared under `[data-density="compact"]` (×0.72) and `[data-density="roomy"]` (×1.28), and the explicit `* var(--density)` is removed from 423 space-token declarations (426 hand multiplications gone). `--density` remains for non-space geometry (row heights, fixed dimensions).
@@ -34,6 +40,7 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - Release plumbing: CHANGELOG dated, `CONTOUR_VERSION` stamped into the bundles, unit lane green (175/175), and all-in bundle headroom restored.
 
 ### Fixed
+
 - Chart marks now encode data: bars sized by value, heatmap value→colour, donut filled slices, axis ticks positioned by value (previously equal-height bars, one heat colour, monochrome outlines).
 - **Shadow label association (R31-19):** a slotted checkbox/radio/switch/field is now named (explicit `aria-label` from the slotted text) and its label click toggles it — `label[for]` does not cross the shadow boundary.
 - **Value-tracking listener leak (R31-161):** the reconnect path no longer re-adds the host value-tracking listeners (CI-11), so N reconnects leave the count flat.
@@ -56,6 +63,7 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 ## [1.8.1] - 2026-11-21
 
 ### Added
+
 - Component-by-component review fixes across the light-DOM and shadow layers (variant classes, scaffolded chrome, form-association, ARIA, event emission).
 - Measured behaviour gates for performance, glass blur, workspace shell, docs behaviours, RTL, DSD/SSR and shipped-HTML diagnostics — each asserts the behaviour rather than describing it.
 - Visual regression over 36 story ids × 2 themes × 2 widths, plus composition-level Storybook tests (60 files, 627 tests) and a cross-browser contrast/ARIA pass (Chromium, Firefox, WebKit).
@@ -64,10 +72,12 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - Form association and forced-colors fallbacks for the form family; ARIA and `contour:*` events added to the interactive components that lacked them.
 
 ### Changed
+
 - Size budgets raised for the release batches; `contour-feature-inspector` is hidden while closed; `contour-query-builder` emits `contour:change`; `flagOn()` joins the `core.mjs` surface.
 - `doctor` dispatches 35 gates (was 23); `PERFORMANCE.md` names the p75 the gate enforces; consumer install paths reconciled with the `exports` map.
 
 ### Fixed
+
 - Release hygiene: dated version, and `CONTOUR_VERSION` stamped into the all-in bundles.
 - Virtual table scroller no longer snaps back to row 0 (row-height tokens on `:root`, `content-visibility` cleared on the wrap, scroll offset captured before the clear, scroller kept alive across rebuilds).
 - Data-widget, feedback and interaction hardening; alert announcement volume, radiogroup and date-grid semantics, and generated-table captions.
@@ -76,45 +86,55 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 ## [1.7.1] - 2026-11-04
 
 ### Added
+
 - `contour-changelog` element; command-palette focus restoration; component API reference promoted to guide §24.
 - CSS nesting infrastructure (nesting-aware inventory parser and gate, nesting flattener in the minifier). Source adoption deferred: only browser-valid nesting forms are used.
 
 ## [1.6.0] - 2026-11-04
 
 ### Added
+
 - `content-visibility: auto` on `.ds-example` for off-screen specimen optimization, without breaking anchor navigation.
 
 ## [1.5.1] - 2026-11-04
 
 ### Added
+
 - `contour:brush` generic event; `window.Contour.format` / `markers`; `withBrownout()` mixin and `brownoutLevel()` / `shed()` helpers; editable class-break inputs in single-mode `contour-style-panel`; open/close transition on `contour-sheet`.
 
 ### Fixed
+
 - Accessible names on the pivot corner and empty data-grid cells; `aria-label` on the filter-bar region; listbox/option pattern for selectable legends; colour serialisation preserves the original hex spelling.
 
 ## [1.5.0] - 2026-11-02
 
 ### Added
+
 - Web-component enhancements: skeleton shimmer + `aria-busy`; toast queue/dedup/action; tooltip touch + placement flip; popover focus trap + nesting; file-upload thumbnails; `contour-field` inline validation on blur.
 
 ### Fixed
+
 - Listener loss on re-render in seven components (delegated on the host); stale instance ref in `contour-dash-freshness`; unobserved `state`/`live` on `contour-live-badge`; property reflection on Kpi/Card/Alert; stale modifier classes; inline styles cleared on null value; shadow `enhance()` re-runs on `slotchange`.
 
 ## [1.2.0] - 2026-11-01
 
 ### Added
+
 - Component index section covering every shipped CSS block with specimens; `c-legend__swatch` base rule; `c-time-slider` wraps and compact controls for narrow viewports.
 
 ### Fixed
+
 - 390 px horizontal overflow (time-slider loop button) in both themes; undefined `c-legend__swatch` in snippets; global listener cleanup for dropdown, split-button, shortcut, notification center, modal trap, chart zoom/pan and shortcut overlay.
 
 ## [1.0.1] - 2026-10-31
 
 ### Added
+
 - 21 new web components (gauge, donut, brush, bivariate-legend, style-panel, layer-panel, layer-switch, minimap, scale-bar, streaming-chart, time-slider, catchment, flow-map, hexbin, isochrone, contour-plot, heatmap, annotation, measure, coordinate, compass, axis, category, stacked-bar), each with CSS state classes, ARIA roles, brownout shedding and published events.
 - Eight new event types; `contour-coordinate` DMS and web-mercator conversions; time-slider loop/speed; layer-panel rename/duplicate/zoom/projection; style-panel classification/palette/breaks/opacity; KPI threshold badge and sparkline.
 
 ### Fixed
+
 - Gauge zones now parameterised by threshold range; donut clears stale empty state; comparison respects consumer height; brush handles positioned; minimap listeners host-delegated; time-slider interval cleaned up on disconnect; bivariate-legend axis elements removed with attributes; KPI drops the orphaned foot container.
 
 ## [1.0.0] - 2026-10-29
@@ -122,6 +142,7 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 First public release.
 
 ### Added
+
 - The async states contract: one loader with four data states (`loading`, `error` + `retry`, `empty`, `skeleton`), request dedup, caching, abort on disconnect, and `contour:error` reporting.
 - The published event vocabulary (`CONTOUR_EVENTS`, frozen `window.ContourEvents`), gated in both directions.
 - `contour-streaming-chart` live contract; light-layer ARIA parity; custom states (`:state(...)`) for the form family and loader; open/close transitions for the command palette and drawer.
@@ -129,8 +150,10 @@ First public release.
 - A claims register, a token census with a shrink-only ledger, a size budget, a layout ratchet, and the browser-measured contrast/reflow/motion/chart gates that hold the accessibility contract.
 
 ### Changed
+
 - Canonical composition layout names are the `.c-*` set; `.container` and `.section` stay unprefixed as document furniture. `.stack`/`.c-stack` and `.cluster`/`.c-cluster` are not merged — they gap by different tokens.
 - `--color-scale-1…6` renamed to `--color-heat-1…6`; `--gradient-heat` draws all six stops; control-edge and focus-ring tokens retuned to clear 3:1 and 4.5:1 on every surface; target sizes raised to the WCAG 2.5.8 floor; density moves the type scale as well as spacing.
 
 ### Removed
+
 - The four `[data-theme]` sets (positron, dark-matter, voyager, high-contrast) — a named theme is a product decision; `src/` keeps the `[data-theme]` extension point and ships the two system themes.
