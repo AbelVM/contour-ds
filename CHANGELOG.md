@@ -20,6 +20,7 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - **Chart series identity (R32-11):** `tests/unit/chart-series.test.mjs` pins the chart data schema — the legend is derived from `series[].label`, each swatch keeps its ramp stop (`data-series`), dash (`data-style`) and colour (`--c`) across a data re-render, and `legend="off"` removes the legend.
 - **Widget frame primitive (R32-13):** `tests/unit/panel-frame.test.mjs` pins `contour-panel` as the widget frame — a labelled region with title/subtitle/status, an author-chosen heading level, a body that wraps authored content, and a collapsible header that reports its state via `contour:collapse`.
 - **CSS consumer contracts (R32-22, R32-28):** `tests/unit/css-contracts.test.mjs` statically pins the two facts a consumer layering a reset on top relies on — the cascade order `tokens, base, components, utilities` in `ds.css` with the universal `margin:0` reset in the `base` layer — and the density scopes (`[data-density="compact"|"roomy"]`) re-declaring `--density` / `--density-type` / `--density-row` alongside the `--space-*` scale.
+- **Overlay focus return (R32-29):** `tests/unit/overlay-focus.test.mjs` pins that `contour-context-menu` returns focus to its trigger when dismissed with Escape (WCAG 2.4.3 focus-not-lost).
 
 ### Fixed
 
