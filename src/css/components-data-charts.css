@@ -56,7 +56,7 @@
   }
 
   .c-heatmap__legend-bar {
-    inline-size: calc(var(--space-3xl) * var(--density, 1));
+    inline-size: calc(6rem * var(--density, 1));
     block-size: calc(var(--space-2xs) * var(--density, 1));
     border-radius: var(--radius-pill);
     /* R31-45: the bar is the same 7-step --chart-seq ramp the cells use, so a
@@ -566,7 +566,7 @@
   .c-streaming-chart {
     position: relative;
     inline-size: 100%;
-    block-size: calc(var(--space-3xl) * var(--density, 1));
+    block-size: calc(12rem * var(--density, 1));
     background: var(--color-surface-1);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
@@ -621,8 +621,8 @@
     background: var(--color-surface-1);
   }
   .c-gauge__dial {
-    inline-size: calc(var(--space-3xl) * var(--density, 1));
-    block-size: calc(var(--space-3xl) * var(--density, 1));
+    inline-size: calc(8rem * var(--density, 1));
+    block-size: calc(8rem * var(--density, 1));
   }
   .c-gauge__track {
     fill: none;
@@ -705,7 +705,7 @@
     inset-block-start: var(--tick-pos, 0%);
     transform: translateY(-50%);
   }
-  .c-axis__label { white-space: nowrap; text-overflow: ellipsis; overflow: hidden;     max-inline-size: calc(var(--space-3xl) * var(--density, 1)); }
+  .c-axis__label { white-space: nowrap; text-overflow: ellipsis; overflow: hidden;     max-inline-size: calc(6rem * var(--density, 1)); }
   .c-axis__line {
     stroke: var(--chart-axis);
     stroke-width: 1;
@@ -830,8 +830,8 @@
     justify-items: center;
   }
   .c-donut__ring {
-    inline-size: calc(var(--space-3xl) * var(--density, 1));
-    block-size: calc(var(--space-3xl) * var(--density, 1));
+    inline-size: calc(8rem * var(--density, 1));
+    block-size: calc(8rem * var(--density, 1));
     --donut-stroke-width: 6;
   }
   /* Filled annular sectors. Each slice carries its own --c from the item's */
@@ -896,7 +896,7 @@
     display: flex;
     align-items: flex-end;
     gap: 2px;
-    block-size: calc(var(--space-2xl) * var(--density, 1));
+    block-size: calc(6rem * var(--density, 1));
   }
   /* R31-55: index/time x-axis under the plot. */
   .c-time-series__axis {

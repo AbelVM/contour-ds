@@ -64,8 +64,10 @@
   /* 2. COMMAND PALETTE */
   .c-command {
     /* A popover must never carry an author `display` rule: the UA's */
-    inline-size: min(calc(var(--space-3xl) * var(--density, 1)), calc(100vw - calc(var(--space-xl) * var(--density, 1))));
-    max-block-size: min(calc(var(--space-3xl) * var(--density, 1)), calc(100svh - calc(var(--space-2xl) * var(--density, 1))));
+    /* Palette dimensions are fixed geometry, not the space scale (R31-010):
+       --density scales them, --space-* does not. */
+    inline-size: min(calc(38rem * var(--density, 1)), calc(100vw - calc(2rem * var(--density, 1))));
+    max-block-size: min(calc(30rem * var(--density, 1)), calc(100svh - calc(8rem * var(--density, 1))));
     /* Centring is stated explicitly rather than inherited from the user
        agent, so the palette never depends on UA popover defaults. */
     position: fixed;

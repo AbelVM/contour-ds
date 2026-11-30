@@ -8,7 +8,7 @@
     "elements": 955,
     "variants": 148,
     "states": 438,
-    "tokens": 3034,
+    "tokens": 3026,
     "vars": 16,
     "inputs": 28,
     "tokensIndexed": 208
@@ -820,7 +820,6 @@
         "--chart-label",
         "--density",
         "--font-mono",
-        "--space-3xl",
         "--space-3xs",
         "--type-micro"
       ],
@@ -2966,9 +2965,7 @@
         "--radius-xs",
         "--reveal-distance",
         "--shadow-xl",
-        "--space-2xl",
         "--space-2xs",
-        "--space-3xl",
         "--space-3xs",
         "--space-lg",
         "--space-md",
@@ -4596,7 +4593,6 @@
         "--font-display",
         "--radius-xs",
         "--space-2xs",
-        "--space-3xl",
         "--space-3xs",
         "--space-sm",
         "--space-xs",
@@ -6162,7 +6158,6 @@
         "--font-mono",
         "--radius-lg",
         "--space-2xs",
-        "--space-3xl",
         "--space-3xs",
         "--space-md",
         "--type-lg",
@@ -6385,7 +6380,6 @@
         "--radius-pill",
         "--radius-xs",
         "--space-2xs",
-        "--space-3xl",
         "--space-xs",
         "--type-micro",
         "--type-xs",
@@ -12073,7 +12067,6 @@
         "--ease-standard",
         "--radius-md",
         "--space-2xs",
-        "--space-3xl",
         "--space-md"
       ],
       "vars": [],
@@ -13175,7 +13168,6 @@
         "--density",
         "--font-mono",
         "--radius-xs",
-        "--space-2xl",
         "--space-2xs",
         "--space-xs",
         "--type-micro",
@@ -16398,15 +16390,13 @@
     "--space-2xl": [
       "c-btn",
       "c-category",
-      "c-command",
       "c-docs-shell",
       "c-footer",
       "c-landing-hero",
       "c-pager",
       "c-prose",
       "c-recipe",
-      "c-showcase",
-      "c-time-series"
+      "c-showcase"
     ],
     "--space-2xs": [
       "c-affordance",
@@ -16539,14 +16529,8 @@
       "c-workspace-shell"
     ],
     "--space-3xl": [
-      "c-axis",
-      "c-command",
       "c-cta",
-      "c-donut",
-      "c-gauge",
-      "c-heatmap",
-      "c-landing-hero",
-      "c-streaming-chart"
+      "c-landing-hero"
     ],
     "--space-3xs": [
       "c-alert",
