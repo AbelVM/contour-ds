@@ -144,3 +144,50 @@ which is present and empty for that purpose.
   renders a real recovery button.
 - No blanket `aria-live` on the widget; announce from the page's live region.
 - The contract is pinned by `tests/unit/states-contract.test.mjs`.
+
+## Recipe: docs-site complete page (R32-27)
+
+A documentation page is the docs frame (`.c-docs-shell`) with a fixed nav
+(`.c-docs-nav`), a content column, and the TOC behaviour `contour-docs-behaviours`
+adds. The frame owns the layout; the page owns the content.
+
+```html
+<div class="c-docs-shell">
+  <nav class="c-docs-nav" aria-label="Sections">
+    <a href="#intro" aria-current="page">Intro</a>
+    <a href="#install">Install</a>
+  </nav>
+  <main class="c-docs-shell__body">
+    <section id="intro"><h1>Intro</h1><p>…</p></section>
+    <section id="install"><h2>Install</h2><p>…</p></section>
+  </main>
+</div>
+<contour-docs-behaviours></contour-docs-behaviours>
+```
+
+- `.c-docs-shell` — the frame; `.c-docs-nav` — the section nav.
+- `contour-docs-behaviours` — marks the TOC link under the reading line and
+  drives the 390 px drawer; it is progressive, the page works without it.
+- See `templates/documentation.html` for a complete shipped page.
+
+## Recipe: landing-page complete page (R32-27)
+
+A landing page is the landing hero (`.c-landing-hero`) over stacked sections
+(`.section`) inside the document frame (`.container`), closed by the footer.
+The hero carries the primary action; each section is one idea.
+
+```html
+<header class="c-landing-hero">
+  <h1>Contour</h1>
+  <p>A token-driven design system for spatial interfaces.</p>
+  <a class="c-btn c-btn--primary" href="#start">Get started</a>
+</header>
+<main class="container">
+  <section class="section" id="start"><h2>Start</h2><p>…</p></section>
+</main>
+<footer class="c-footer"><p>…</p></footer>
+```
+
+- `.c-landing-hero` — the hero; `.container` + `.section` — the document frame.
+- `.c-footer` — the footer; the primary action is a `.c-btn--primary`.
+- See `templates/landing.html` for a complete shipped page.
