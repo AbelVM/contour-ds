@@ -1027,7 +1027,14 @@ class ContourSelectionGroup extends ContourBase {
       this.addEventListener("contour:select", (e) => {
         const detail = e.detail || {};
         const value = detail.value != null ? String(detail.value) : (detail.key != null ? String(detail.key) : "");
-        this.setAttribute("selected", value);
+        // Reflect the adopted selection onto the children in place. Do NOT write
+        // `selected` back to ourselves: it is an observed attribute, so the write
+        // re-enters render (wc-contract). The page owns `selected`; we emit
+        // `contour:selection` for it to round-trip.
+        const selected = value ? [value] : [];
+        for (const child of this.querySelectorAll("[data-selection]")) {
+          child.setAttribute("data-selected", selected.includes(child.getAttribute("data-selection")) ? "true" : "false");
+        }
         this.dispatchEvent(new CustomEvent("contour:selection", { bubbles: true, composed: true, detail: { value, mode: this.getAttribute("mode") || "single" } }));
       });
     }

@@ -594,8 +594,16 @@
   }
   .c-offline--offline .c-offline__dot { background: var(--color-danger); }
   .c-offline--queued .c-offline__dot { background: var(--color-warning); }
+  .c-offline--online .c-offline__dot { background: var(--color-success); }
   .c-offline--offline { color: var(--color-danger-text); }
   .c-offline--queued { color: var(--color-warning-text); }
+  /* R32-33: the label truncates rather than pushing the indicator off-screen. */
+  .c-offline__text {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 
   /* R33-43: selection coordinator — a transparent scope, no box of its own. */
   .c-selection-group { display: contents; }

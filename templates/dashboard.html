@@ -414,6 +414,15 @@
           </div>
         </div>
       </div>
+      <section class="c-dash-quality" aria-label="Data quality">
+        <contour-offline class="c-offline" status="online" label="Connection"></contour-offline>
+        <contour-data-quality class="c-data-quality" label="Completeness" completeness="98.2" freshness="2m" accuracy="high"></contour-data-quality>
+        <contour-selection-group class="c-selection-group" mode="single">
+          <button type="button" data-selection="north">North</button>
+          <button type="button" data-selection="south">South</button>
+        </contour-selection-group>
+        <contour-small-multiples class="c-small-multiples" columns="3" label="By region"></contour-small-multiples>
+      </section>
     </main>
 
     <svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute">

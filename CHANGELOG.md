@@ -68,6 +68,7 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - **Nested overlay focus (R32-29):** `tests/unit/overlay-focus.test.mjs` now also covers focus return to a trigger nested inside a panel, and the invoker-removal case (the trigger is removed while the menu is open — Escape must not throw or lose focus). 5/5.
 - **Complete-page recipes (R32-27) + framework fixtures (R32-21):** `COMPOSITION-RECIPES.md` adds docs-site and landing-page complete-page recipes (referencing `templates/documentation.html` / `templates/landing.html`); `integrations/frameworks/README.md` carries the React / Vue / Svelte recipes validated by `check-recipes`.
 - **Map-first dashboard recipe (R32-26):** `COMPOSITION-RECIPES.md` adds the map-first dashboard reference (map stage + layer panel + legend + KPI row + table sharing viewport/selection), referencing `templates/dashboard.html` and the `Contour/Workflows/Dashboard` story.
+- **R33 wc-contract green (tree ownership):** add the missing `.c-offline--online` / `.c-offline__text` rules (the text truncates — R32-33); stop `contour-selection-group` writing its own observed `selected` (re-entrant render) — it now reflects onto children and emits `contour:selection` for the page to own; add `c-offline` / `c-data-quality` / `c-selection-group` / `c-small-multiples` specimens to `templates/dashboard.html`. Full doctor 68/68.
 
 ### Fixed
 
