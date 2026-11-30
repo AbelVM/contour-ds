@@ -221,17 +221,10 @@
     font-size: var(--type-xs);
   }
 
-  /* Density modes. Comfortable by default; compact for scanning. */
-  /* R24-185: --density-row is a derived token (`calc(... * var(--density))`) */
-  [data-density="compact"] {
-    --density: var(--density-compact);
-    --density-type: var(--density-type-compact);
-  }
-
-  [data-density="roomy"] {
-    --density: var(--density-roomy);
-    --density-type: 1.08;
-  }
+  /* Density modes. Comfortable by default; compact for scanning.
+     R32-05: the `[data-density]` scope now declares `--density`,
+     `--density-type` and `--density-row` in the token layer (tokens.css), so
+     the table reads scope-reactive values with no local re-declaration here. */
 
   .c-table {
     font-size: calc(var(--type-sm) * var(--density-type));

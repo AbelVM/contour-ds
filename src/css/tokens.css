@@ -530,7 +530,11 @@
 
   /* R31-010: density scopes. The space scale is re-declared per density so a
      component that uses `var(--space-*)` moves with density in one place. The
-     multipliers match --density-compact (0.72) / --density-roomy (1.28). */
+     multipliers match --density-compact (0.72) / --density-roomy (1.28).
+     R32-05: derived tokens that read `var(--space-*)` or `var(--density)` are
+     re-declared here too, because a custom property is substituted eagerly at
+     the element that declares it — `--density-row` inherited from `:root`
+     would otherwise keep the root spacing inside a nested density scope. */
   [data-density="compact"] {
     --space-3xs: 0.18rem;
     --space-2xs: 0.36rem;
@@ -541,6 +545,9 @@
     --space-xl: 1.8rem;
     --space-2xl: 2.52rem;
     --space-3xl: 3.6rem;
+    --density: var(--density-compact);
+    --density-type: var(--density-type-compact);
+    --density-row: calc(var(--space-2xs) * 2);
   }
   [data-density="roomy"] {
     --space-3xs: 0.32rem;
@@ -552,6 +559,9 @@
     --space-xl: 3.2rem;
     --space-2xl: 4.48rem;
     --space-3xl: 6.4rem;
+    --density: var(--density-roomy);
+    --density-type: 1.08;
+    --density-row: calc(var(--space-2xs) * 2);
   }
   /* 17. THEME SET — the extension point, not a set of themes */
 
