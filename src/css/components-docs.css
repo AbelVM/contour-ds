@@ -423,6 +423,8 @@
     }
 
     .c-code-tabs__tab {
+      /* R32-28: 24px floor at compact density (padding alone gives 22px). */
+      min-block-size: 24px;
       padding: calc(var(--space-3xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1));
       border: none;
       background: none;

@@ -354,8 +354,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: calc(2rem * var(--density, 1));
-    block-size: calc(2rem * var(--density, 1));
+    /* R32-28: 24px floor at compact density (2rem * 0.72 = 23px). */
+    inline-size: max(24px, calc(2rem * var(--density, 1)));
+    block-size: max(24px, calc(2rem * var(--density, 1)));
     border-radius: 50%;
     background: var(--color-primary);
     color: var(--color-on-primary);

@@ -165,19 +165,21 @@
   }
 
   .c-btn--icon {
-    inline-size: calc(var(--space-xl) * var(--density, 1));
-    min-inline-size: calc(var(--space-xl) * var(--density, 1));
-    block-size: calc(var(--space-xl) * var(--density, 1));
-    min-block-size: calc(var(--space-xl) * var(--density, 1));
+    /* R32-28: never below the 24px WCAG 2.5.8 AA floor, even at compact
+       density where --space-xl * --density would shrink to ~21px. */
+    inline-size: max(24px, calc(var(--space-xl) * var(--density, 1)));
+    min-inline-size: max(24px, calc(var(--space-xl) * var(--density, 1)));
+    block-size: max(24px, calc(var(--space-xl) * var(--density, 1)));
+    min-block-size: max(24px, calc(var(--space-xl) * var(--density, 1)));
     padding: 0;
     aspect-ratio: 1;
   }
 
   .c-btn--icon.c-btn--sm {
-    inline-size: calc(2rem * var(--density, 1));
-    min-inline-size: calc(2rem * var(--density, 1));
-    block-size: calc(2rem * var(--density, 1));
-    min-block-size: calc(2rem * var(--density, 1));
+    inline-size: max(24px, calc(2rem * var(--density, 1)));
+    min-inline-size: max(24px, calc(2rem * var(--density, 1)));
+    block-size: max(24px, calc(2rem * var(--density, 1)));
+    min-block-size: max(24px, calc(2rem * var(--density, 1)));
   }
 
   .c-btn--block {

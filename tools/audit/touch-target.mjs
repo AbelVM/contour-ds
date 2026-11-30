@@ -20,6 +20,9 @@ const SMALL_OK = [
   "c-dot", "c-swatch", "c-legend-swatch", "c-checkbox__box", "c-radio__box",
   "c-switch__track", "c-tag__remove", "c-filter-pill__remove", "c-skeleton",
   "c-chart__legend-swatch", "c-provenance__confidence",
+  // A drag grip inside a larger draggable row: the row is the pointer target,
+  // so the 24px spacing exception (WCAG 2.5.8) applies to the grip.
+  "c-drag-handle",
 ];
 
 const browser = await chromium.launch({ args: ["--no-sandbox"] });
