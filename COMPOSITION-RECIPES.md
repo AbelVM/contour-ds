@@ -107,3 +107,40 @@ block exposes labelled parts and drops a part when its attribute is removed.
   `methodology` parts; an unknown `confidence` maps to `--unknown`.
 - Compose both with `contour-widget-state` so a stale or failed source is
   visible, not silent.
+
+## Recipe: widget scope (R32-17)
+
+A scope affordance declares what a widget's data covers. `contour-theme-scope`
+is the theme scope: a titled region that re-derives the brand/theme tokens for
+its subtree, so a nested panel can carry a different scheme without leaking.
+
+```html
+<contour-theme-scope title="Fleet — North">
+  <contour-panel title="Vehicles">…</contour-panel>
+</contour-theme-scope>
+```
+
+- `title` — the scope's label; slotted content is preserved and re-themed.
+- Global / viewport / selection scopes are page-level: the page sets the same
+  `selected` / viewport attributes on each widget (see `RECIPES-SELECTION.md`),
+  so "what this widget shows" is one identity the page owns.
+
+## Recipe: state and announcement policy (R32-34)
+
+Every data surface routes its empty / loading / error / skeleton states through
+the shared renderers, and the announcement policy is deliberately restrained:
+a region that already holds text at load announces nothing, so a widget says
+`aria-busy` while it works and stays silent when it has failed. A consumer that
+wants the failure spoken routes `contour:error` to the page's own `#toast-host`,
+which is present and empty for that purpose.
+
+```html
+<contour-widget-state loading aria-busy="true"></contour-widget-state>
+<!-- on failure the widget renders an error node and emits contour:error;
+     the page forwards it to #toast-host, never a blanket aria-live on the widget -->
+```
+
+- `loading` / `error` / `empty` / `skeleton` — the shared states; `retry`
+  renders a real recovery button.
+- No blanket `aria-live` on the widget; announce from the page's live region.
+- The contract is pinned by `tests/unit/states-contract.test.mjs`.
