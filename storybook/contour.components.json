@@ -7,7 +7,7 @@
     "blocks": 254,
     "elements": 955,
     "variants": 148,
-    "states": 437,
+    "states": 438,
     "tokens": 2844,
     "vars": 16,
     "inputs": 28,
@@ -2980,7 +2980,7 @@
         "components-misc-widgets.css",
         "utilities.css"
       ],
-      "rules": 11,
+      "rules": 13,
       "elements": [
         "c-command-palette__empty",
         "c-command-palette__group",
@@ -2991,6 +2991,7 @@
       "states": [
         ".is-active",
         ".is-open",
+        ":popover-open",
         "[popover]"
       ],
       "attributes": [
