@@ -16,6 +16,7 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - **Keyboard-contract coverage (R32-02):** `tests/unit/keyboard-contract.test.mjs` pins the shared `navKey` model every composite control routes through — arrow advance/back with wrap, Home/End jump, RTL axis flip, Enter commit, and the no-op when focus is outside the item set.
 - **Freshness / provenance contract (R32-16):** `tests/unit/freshness-provenance.test.mjs` pins the data-freshness composition — `contour-dash-freshness` is a polite status region with a live dot that re-announces on value change, and `contour-provenance` exposes labelled source/confidence/resolution/coverage parts, drops a part when its attribute is removed, and maps an unknown confidence to `--unknown`.
 - **Filter / scope affordances (R32-14, R32-17):** `tests/unit/filter-scope.test.mjs` pins the shared filter and scope composition — `contour-filter-pill` renders key/value parts and a labelled remove button and emits `contour:remove` with the filter identity, `contour-widget-state` shows the shared loading/error/empty states and keeps slotted content, and `contour-theme-scope` is the titled widget-scope region that preserves slotted content.
+- **Time-range presentation (R32-15):** `tests/unit/time-range.test.mjs` pins `contour-time-range` as a labelled group distinct from time playback — it renders its label, re-derives tick marks from `ticks`, syncs `value` onto a slotted input, and emits `contour:time-range-change` when the input changes.
 
 ### Fixed
 
