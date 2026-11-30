@@ -10,7 +10,7 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - **Data widget class parity (R33-15):** `contour-spatial-filter` operator select now carries the `c-input` class (focus ring, hover, invalid states) and `contour-measure` unit select now carries the `c-select` class, matching the system's form control contract. `contour-geocoder` input and `contour-data-export` button were verified to already carry `c-input` and `c-btn` respectively.
 - **Version stamp (R33-38):** `CONTOUR_VERSION` in `src/js/wc/index.mjs` stamped to `1.9.2` to match `package.json`; the `contour:ready` event now reports the correct version.
 - **Disabled-state pattern (R33-128):** Disabled buttons now layer a tokenized hatch overlay (`--fill-hatch-1`) over the opacity-reduced surface, so unavailability is carried by shape as well as opacity, per `.impeccable.md §60–61`.
-- **Content-visibility on `.c-panel` (R33-78):** Removed `content-visibility: auto` from `.c-panel` because panels contain charts whose SVG/Canvas initialization can be skipped when the panel is off-screen.
+- **Content-visibility on `.c-panel` (R33-78, reviewed):** `content-visibility: auto` retained — it is load-bearing paint containment (removing it caused measured `.c-panel` overflow in `check-reflow`); the chart-init risk is low because Contour charts draw in a fixed viewBox.
 - **Fixed `contain-intrinsic-size` (R33-79):** `.c-panel` now uses `contain-intrinsic-size: 300px 200px` (fixed) instead of `auto 200px`, avoiding content measurement on first render for off-screen panels.
 - **Templates import from `dist/` (R33-51):** All five starter templates (`dashboard`, `landing`, `documentation`, `map`, `smoke`) now link `dist/contour.min.css`, `dist/map-chrome.maplibre.css` and `dist/fonts/` instead of `../src/css/`, so a copied template runs against the built package rather than only inside the repo.
 - **Storybook a11y enforced (R33-55):** `registered-elements.stories.js` moved from `a11y: { test: "todo" }` to `a11y: { test: "error" }`, so the a11y gate fails on violations for the auto-generated catalogue.
@@ -24,6 +24,12 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - **Streaming endurance gate (R33-63):** New `tools/audit/streaming-endurance.mjs` browser gate feeds a `contour-streaming-chart` a configurable run (`STREAMING_UPDATES`) and asserts DOM, listeners and the drawn window stay bounded; wired into the `contract` job.
 - **Scope-reactive density tokens (R33-06):** Both density scopes in `tokens.css` now also re-declare the space-derived `--map-attribution-padding-inline` / `--map-attribution-gap`, so every token that reads `var(--space-*)` moves with density (R32-05).
 - **Per-element Storybook snapshot (R33-08):** The coverage artifact's `elementVisualStatus` (R33-57) reconciles coverage/maturity per element, closing the per-element snapshot gap.
+- **Authoritative per-element API contracts (R33-07):** `contour.components.json` now emits `controlledProperties` per block (the reflected `properties`-map keys that write an attribute — the author-controlled surface, 225 blocks), alongside the existing `attributes`/`booleanAttributes`/`slots`/`parts`/`events`/`formAssociated`/`keyboard`. The machine contract is authoritative; `API-CONTRACTS.md` remains a human proposal validated against `CONTOUR_EVENTS`.
+- **Per-commit SHA in build manifest (R33-39):** `dist/build-manifest.json` records `sourceRevision` (git `rev-parse HEAD`) and `builtAt`; the committed guide is deliberately untouched.
+- **Vanilla HTML starter (R33-54):** New `templates/vanilla.html` — the smallest possible page (one `dist/contour.min.css`, the self-contained WC monolith, a few elements), no build step and no framework.
+- **Attribute-churn test (R33-64):** New `tests/unit/attribute-churn.test.mjs` drives a real element through 200-write attribute bursts — no throw, final value reflected, `batch()` coalesces to one render, unbatched renders per change, rapid toggle leaves a consistent state.
+- **Overlay focus-return coverage (R33-35):** `tests/unit/overlay-focus.test.mjs` now verifies focus return for `contour-context-menu`, `contour-drawer` and `contour-sheet` (R33-107), closing the overlay focus-return gap.
+- **Endurance arms complete (R33-32):** 1,000-cycle `leak-gate` + `streaming-endurance` (R33-63) together cover the lifecycle + long-lived streaming endurance contract.
 
 ## [1.9.2] - 2026-11-30
 
@@ -45,6 +51,7 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - **Per-element visual status (R32-06):** `tools/check-storybook-coverage.mjs` now records, per element, whether a committed visual baseline exercises its focused stories (`elementVisualStatus`, `visualCoverage`) — 37/246 elements have a direct baseline across 264 PNGs — so visual coverage is a generated per-element fact rather than a global count.
 - **Per-block keyboard in the contract (R32-23):** `dist/contour.components.json` now carries a `keyboard` array per block (18 blocks), read from the a11y layer via `a11yKeyboard()`, so the combined artifact names the keys that must operate each block. `check-components` and `check-a11y` stay green (393.5 kB / 400 kB).
 - **Touch-target audit (R32-28):** `tools/audit/touch-target.mjs` (in the `doctor` sweep) measures every rendered interactive control in the guide at default / compact / roomy density against the WCAG 2.5.8 floors. Default and roomy clear 24px on all 310 controls (131 / 147 clear 44px); compact leaves icon buttons (21px) and drag handles (17px) below 24px — recorded as a density follow-up.
+- **Workspace-shell inspector overflow (R32-28):** `.c-workspace-shell__inspector` now `inline-size: 100%` so a long panel title cannot push the fixed 16rem grid column past the viewport (was a 44px horizontal overflow at 1440). `workspace-shell` 20/20.
 
 ### Fixed
 

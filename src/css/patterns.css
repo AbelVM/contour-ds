@@ -280,6 +280,9 @@
   }
 
   .c-workspace-shell__inspector {
+    /* Fill the grid track rather than the panel's min-content width: a long
+       title otherwise pushes the fixed 16rem column past the viewport (R32-28). */
+    inline-size: 100%;
     overflow: auto;
     overscroll-behavior: contain;
   }
