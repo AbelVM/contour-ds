@@ -38,7 +38,7 @@ export const Default = {
     // Depth is carried by the row's inline start, so nesting is visible. The
     // component writes --depth; the sheet computes padding-inline-start from it
     // (depth 2 = 2rem = 32px at the default root size).
-    const helpers = rows(t).find((r) => r.textContent === "helpers.mjs");
+    const helpers = rows(t).find((r) => r.textContent.trim() === "helpers.mjs");
     await expect(getComputedStyle(helpers).paddingInlineStart).toBe("32px");
   },
 };

@@ -45,7 +45,10 @@ export const MapLegend = {
     const head = el.querySelector(".c-map-legend__head");
     await expect(head).toHaveAttribute("aria-expanded", "true");
     head.click();
-    await expect(head).toHaveAttribute("aria-expanded", "false");
+    // The head is a generated node the base class rebuilds on re-render, so the
+    // pre-click reference is detached after the toggle; re-query to read the
+    // live node's reflected state.
+    await expect(el.querySelector(".c-map-legend__head")).toHaveAttribute("aria-expanded", "false");
   },
 };
 
