@@ -27,18 +27,37 @@ function classBody(src, cls) {
   for (; i < src.length && depth > 0; i++) { if (src[i] === "{") depth++; else if (src[i] === "}") depth--; }
   return src.slice(start, i - 1);
 }
+// A class body alone misses events emitted from methods patched onto the
+// prototype after the class definition (`Cls.prototype.enhance = function ()`),
+// which is how serializable ranges emit their `contour:*` events (R32-10).
+// Collect each such function body with the same brace-bounded walk.
+function protoBodies(src, cls) {
+  const bodies = [];
+  const re = new RegExp(cls.replace(/\$/g, "\\$") + "\\.prototype\\.[A-Za-z0-9_$]+\\s*=\\s*function\\s*\\([^)]*\\)\\s*\\{", "g");
+  let m;
+  while ((m = re.exec(src))) {
+    let i = m.index + m[0].length, depth = 1;
+    const start = i;
+    for (; i < src.length && depth > 0; i++) { if (src[i] === "{") depth++; else if (src[i] === "}") depth--; }
+    bodies.push(src.slice(start, i - 1));
+  }
+  return bodies;
+}
 const eventsByTag = {};
 for (const f of listWcFragments()) {
   const src = readWcFragment(f);
   for (const m of src.matchAll(/define\("(contour-[a-z0-9-]+)",\s*([A-Za-z0-9_$]+)\)/g)) {
     const body = classBody(src, m[2]);
     if (!body) continue;
+    const bodies = [body, ...protoBodies(src, m[2])];
     const ev = new Set();
-    for (const x of body.matchAll(/new CustomEvent\(\s*"(contour:[a-z-]+)"/g)) ev.add(x[1]);
-    for (const x of body.matchAll(/\bemit\(\s*"(contour:[a-z-]+)"/g)) ev.add(x[1]);
-    // Form controls emit input/change through the shared `_emitForm(type)` helper
-    // with a dynamic type, so the literal scan cannot see them.
-    if (/_emitForm\(/.test(body)) { ev.add("contour:input"); ev.add("contour:change"); }
+    for (const b of bodies) {
+      for (const x of b.matchAll(/new CustomEvent\(\s*"(contour:[a-z-]+)"/g)) ev.add(x[1]);
+      for (const x of b.matchAll(/\bemit\(\s*"(contour:[a-z-]+)"/g)) ev.add(x[1]);
+      // Form controls emit input/change through the shared `_emitForm(type)`
+      // helper with a dynamic type, so the literal scan cannot see them.
+      if (/_emitForm\(/.test(b)) { ev.add("contour:input"); ev.add("contour:change"); }
+    }
     if (ev.size) eventsByTag[m[1]] = [...ev].sort();
   }
 }

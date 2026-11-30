@@ -57,7 +57,13 @@ try {
   sourceRevision = execSync("git rev-parse HEAD", { cwd: root, stdio: ["ignore", "pipe", "ignore"] }).toString().trim() || null;
 } catch (e) { sourceRevision = null; }
 
+// R32-01/R32-32: one generated identity artifact. The package version travels
+// with the commit SHA so every surface stamped from this manifest names the
+// same release, rather than a hand-maintained count that drifts.
+const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+
 const manifest = {
+  version: pkg.version,
   builtAt: new Date().toISOString(),
   sourceRevision,
   sources: Object.fromEntries(
