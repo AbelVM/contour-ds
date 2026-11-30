@@ -1,4 +1,4 @@
-import { expect, userEvent, within } from "storybook/test";
+import { expect, within } from "storybook/test";
 import "../dist/wc/docs.mjs";
 import "../dist/wc/navigation-menu.mjs";
 
@@ -111,8 +111,11 @@ export const CodeTabs = {
     await expect(tabs[0]).toHaveAttribute("aria-selected", "true");
     await expect(tabs[1]).toHaveAttribute("aria-selected", "false");
     // Selecting the second tab moves aria-selected and leaves the first behind —
-    // a tablist is a single-selection widget, not a set of toggles.
-    await userEvent.click(tabs[1]);
+    // a tablist is a single-selection widget, not a set of toggles. A native
+    // click plus a short wait flushes the same-document view transition the
+    // tab swap runs inside; userEvent's synthetic click does not.
+    tabs[1].click();
+    await new Promise((r) => setTimeout(r, 50));
     await expect(tabs[1]).toHaveAttribute("aria-selected", "true");
     await expect(tabs[0]).toHaveAttribute("aria-selected", "false");
   },

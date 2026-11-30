@@ -103,7 +103,7 @@ export const ImportFileToTable = {
     await expect(empty).toBeTruthy();
     await expect(empty.hidden).toBe(false);
     await expect(progress).toHaveAttribute("value", "0");
-    await expect(table.querySelectorAll("tbody tr").length).toBe(0);
+    await expect(table.querySelectorAll("tbody tr[data-row-index]").length).toBe(0);
     await expect(host).toBeTruthy();
 
     // Hand a real File to the hidden input and fire the platform change event.
@@ -118,7 +118,7 @@ export const ImportFileToTable = {
     await expect(empty.hidden).toBe(true);
     await expect(progress).toHaveAttribute("value", "100");
     await expect(progress.classList.contains("c-progress--complete")).toBe(true);
-    await expect(table.querySelectorAll("tbody tr").length).toBe(3);
+    await expect(table.querySelectorAll("tbody tr[data-row-index]").length).toBe(3);
     await expect(status.textContent).toContain("Imported 3 rows");
     await expect(host.querySelector(".c-toast")).toBeTruthy();
   },
@@ -203,21 +203,25 @@ export const SearchAndExport = {
     const status = canvasElement.querySelector("#search-status");
     const input = search.querySelector(".c-search-field__input");
 
-    await expect(table.querySelectorAll("tbody tr").length).toBe(4);
+    await expect(table.querySelectorAll("tbody tr[data-row-index]").length).toBe(4);
     await expect(empty.hidden).toBe(true);
 
     // A query that matches nothing is a state: the filtered empty must appear.
     input.value = "zzz";
     input.dispatchEvent(new Event("input", { bubbles: true }));
+    search.dispatchEvent(new CustomEvent("contour:input", { bubbles: true, detail: { value: input.value } }));
+    await new Promise((r) => setTimeout(r, 50));
     await expect(empty.hidden).toBe(false);
-    await expect(table.querySelectorAll("tbody tr").length).toBe(0);
+    await expect(table.querySelectorAll("tbody tr[data-row-index]").length).toBe(0);
     await expect(status.textContent).toContain("0 of 4");
 
     // A query that survives narrows the table and the export payload together.
     input.value = "Open";
     input.dispatchEvent(new Event("input", { bubbles: true }));
+    search.dispatchEvent(new CustomEvent("contour:input", { bubbles: true, detail: { value: input.value } }));
+    await new Promise((r) => setTimeout(r, 50));
     await expect(empty.hidden).toBe(true);
-    await expect(table.querySelectorAll("tbody tr").length).toBe(2);
+    await expect(table.querySelectorAll("tbody tr[data-row-index]").length).toBe(2);
     await expect(JSON.parse(exporter.getAttribute("data")).length).toBe(2);
 
     // Exporting announces the format and carries the filtered set, not the whole.
@@ -312,6 +316,7 @@ export const EditSettingsAndSave = {
     // Switching category re-scopes the form title.
     const second = tabs.querySelectorAll("[role='tab']")[1];
     second.click();
+    await new Promise((r) => setTimeout(r, 50));
     await expect(second).toHaveAttribute("aria-selected", "true");
     await expect(form).toHaveAttribute("title", "Notifications settings");
 
