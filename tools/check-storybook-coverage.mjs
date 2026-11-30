@@ -7,6 +7,12 @@ const STORIES_DIR = join(ROOT, "stories");
 const INVENTORY = join(ROOT, "dist", "contour.components.json");
 const WC_DIR = join(ROOT, "dist", "wc");
 const STORYBOOK_DOC = join(ROOT, "STORYBOOK.md");
+// R32-06: the coverage artifact is version-stamped so a consumer can tell which
+// release a report describes, rather than a floating snapshot.
+const PKG_VERSION = (() => {
+  try { return JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version; }
+  catch { return "0"; }
+})();
 
 function walk(dir) {
   const out = [];
@@ -90,6 +96,8 @@ const a11yStatus = { error: 0, todo: 0, off: 0, unset: 0 };
 const a11yTodos = [];
 const perStory = [];
 const inventedTags = new Set();
+// R32-06: per-element story IDs — which story files exercise each element.
+const elementStoryIds = {};
 
 for (const f of files) {
   const src = readFileSync(f, "utf8");
@@ -149,6 +157,10 @@ for (const f of files) {
   // invented tags check. The tag must start at a word boundary: `c-contour-plot`
   // contains the substring `contour-plot`, but that is a class name, not a tag.
   const tagsInFile = [...src.matchAll(/(?<![\w-])contour-[a-z][a-z0-9-]*/g)].map((m) => m[0]);
+  const fileTags = [...new Set(tagsInFile)].filter((t) => t !== "contour-ds" && !t.includes("shadow-"));
+  for (const t of fileTags) {
+    (elementStoryIds[t] || (elementStoryIds[t] = [])).push(title);
+  }
   for (const t of tagsInFile) {
     // contour-ds is a package name, not a custom element — ignore in code snippets
     if (t === "contour-ds") continue;
@@ -226,7 +238,7 @@ for (const f of files) {
     errors.push(`${relative(ROOT, f)} does not reference a shipped dist/ asset`);
   }
 
-  perStory.push({ file: relative(ROOT, f), title, stories: storyNames.length, maturity: fileMaturity, a11y, play: filePlayCount, catalog: f === dedicatedStoryFile });
+  perStory.push({ file: relative(ROOT, f), title, stories: storyNames.length, maturity: fileMaturity, a11y, play: filePlayCount, catalog: f === dedicatedStoryFile, tags: fileTags });
 }
 
 if (inventedTags.size) {
@@ -281,6 +293,7 @@ const focusedFiles = perStory.filter((s) => !s.catalog).length;
 const catalogFiles = perStory.filter((s) => s.catalog).length;
 
 console.log("Storybook coverage report");
+console.log(`  version: ${PKG_VERSION}`);
 console.log(`  story files: ${files.length}`);
 console.log(`  stories: ${storyCount}`);
   console.log(`  stories with play functions (estimated): ${playCount}`);
@@ -306,6 +319,7 @@ if (errors.length) {
 console.log("  high-risk families covered: " + (HIGH_RISK.length - missingHighRisk.length) + "/" + HIGH_RISK.length);
 if (missingHighRisk.length) console.log("  missing high-risk: " + missingHighRisk.join(", "));
 const artifact = {
+  version: PKG_VERSION,
   generatedAt: new Date().toISOString(),
   storyFiles: files.length,
   stories: storyCount,
@@ -325,6 +339,7 @@ const artifact = {
   highRisk: { total: HIGH_RISK.length, covered: HIGH_RISK.length - missingHighRisk.length, missing: missingHighRisk },
   inventoryBlocks: inventoryBlocks.length,
   definedElements: definedTags.size,
+  elementStoryIds,
 };
 try { mkdirSync(join(ROOT, "tmp", "audit"), { recursive: true }); } catch (e) {}
 writeFileSync(join(ROOT, "tmp", "audit", "storybook-coverage.json"), JSON.stringify(artifact, null, 2));

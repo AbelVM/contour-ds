@@ -419,6 +419,10 @@ export function inventory() {
   // `observed`; prototype-patched emitters (ContourRange.prototype.enhance)
   // are included because that is where several controls wire their events.
   const wcEvents = {};
+  // R32-02: whether a wrapper participates in native form submission
+  // (ElementInternals / attachInternals), so the contract distinguishes a
+  // form-associated control from a presentational one without a hand list.
+  const wcFormAssociated = {};
   const wcDir = join(ROOT, "src", "js", "wc");
   if (existsSync(wcDir)) {
     for (const f of readdirSync(wcDir).filter((x) => x.endsWith(".mjs"))) {
@@ -456,6 +460,9 @@ export function inventory() {
         const tag = m[1];
         const cls = m[2];
         const body = classBody(src, cls);
+        if (body && /attachInternals|ElementInternals|this\._internals/.test(body)) {
+          wcFormAssociated["c-" + tag.replace("contour-", "")] = true;
+        }
         if (body) {
           const ev = new Set();
           for (const b of [body, ...protoBodies(src, cls)]) {
@@ -582,6 +589,7 @@ export function inventory() {
     wcSlots,
     wcParts,
     wcEvents,
+    wcFormAssociated,
     // Every custom property defined in src/css, with the sheets that define it.
     // `{}` rather than a Map so a consumer can JSON-dump it without converting.
     props: Object.fromEntries([...definedProps.entries()].sort((a, b) => a[0].localeCompare(b[0]))),

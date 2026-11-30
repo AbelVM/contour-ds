@@ -414,6 +414,11 @@ jobs:
       # future raw sink throws here (R31-160, P-1).
       - name: Trusted Types CSP fixture (zero violations)
         run: node tools/audit/csp-fixture.mjs
+      # R32-30: the same fixture against the *packed* artifact, not the working
+      # tree — `files`/minify changes that only affect the tarball are caught
+      # here. The bytes match dist/; the provenance is the published package.
+      - name: Trusted Types CSP fixture (published tarball bytes)
+        run: node tools/audit/csp-fixture.mjs --from-tarball
       # MapLibre is the supported engine, but the seam is engine-agnostic: this
       # gate drives contour-map-area against a stub engine (no tiles, no network)
       # and requires attach/ready/resize/viewport to hold and a re-attach to

@@ -15,8 +15,11 @@
 //
 // Run: node tools/audit/csp-fixture.mjs   (exit 1 on failure)
 import { chromium } from "./lib/browser.mjs";
-import { readFileSync } from "node:fs";
+import { readFileSync, mkdtempSync, rmSync } from "node:fs";
 import { createServer } from "node:http";
+import { execSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 const ROOT = new URL("../..", import.meta.url).pathname.replace(/\/$/, "");
 const failures = [];
@@ -25,15 +28,41 @@ const fail = (m) => {
   console.error("FAIL:", m);
 };
 
+// R32-30: by default the fixture reads `dist/` (which is exactly what the
+// tarball ships, via `files: ["dist/"]`). With `--from-tarball` it packs the
+// package, extracts it to a temp dir and serves the *installed* bytes instead,
+// so the gate proves the published artifact — not just the working tree —
+// crosses the Trusted Types policy. The bytes are the same; the provenance is
+// not, and a future `files`/minify change that only affects the tarball is
+// caught here.
+const fromTarball = process.argv.includes("--from-tarball");
+let bundleRoot = ROOT;
+let tempDir = null;
+if (fromTarball) {
+  tempDir = mkdtempSync(join(tmpdir(), "contour-csp-"));
+  const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
+  const tgz = join(tempDir, `contour-ds-${pkg.version}.tgz`);
+  try {
+    execSync(`npm pack --pack-destination "${tempDir}"`, { cwd: ROOT, stdio: "ignore" });
+    execSync(`tar -xzf "${tgz}" -C "${tempDir}"`, { stdio: "ignore" });
+    bundleRoot = join(tempDir, "package");
+  } catch (err) {
+    console.error("csp-fixture: could not pack/extract the tarball —", err.message);
+    if (tempDir) rmSync(tempDir, { recursive: true, force: true });
+    process.exit(1);
+  }
+}
+
 const WC_ESM = "dist/contour-wc.esm.js";
 let js;
 try {
-  js = readFileSync(`${ROOT}/${WC_ESM}`, "utf8");
+  js = readFileSync(`${bundleRoot}/${WC_ESM}`, "utf8");
 } catch {
-  console.error(`csp-fixture: ${WC_ESM} is missing — run \`node tools/build.mjs\`; this gate reads the shipped bytes, not src/`);
+  console.error(`csp-fixture: ${WC_ESM} is missing${fromTarball ? " in the packed tarball" : " — run \`node tools/build.mjs\`"}; this gate reads the shipped bytes, not src/`);
+  if (tempDir) rmSync(tempDir, { recursive: true, force: true });
   process.exit(1);
 }
-const css = readFileSync(`${ROOT}/dist/contour.css`, "utf8");
+const css = readFileSync(`${bundleRoot}/dist/contour.css`, "utf8");
 
 // A spread of components whose render paths hit the migrated sinks: icon
 // buttons (feedback/ui-data/navigation), sanitized content (content/docs), a
@@ -86,9 +115,10 @@ if (violations.length) fail(`${violations.length} Trusted Types violation(s): ${
 
 await browser.close();
 server.close();
+if (tempDir) rmSync(tempDir, { recursive: true, force: true });
 
 if (failures.length) {
   console.error(`csp-fixture: ${failures.length} failure(s)`);
   process.exit(1);
 }
-console.log("csp-fixture: OK — zero Trusted Types violations under require-trusted-types-for 'script' across feedback/notification/table/chart/docs/map/tree sinks.");
+console.log(`csp-fixture: OK — zero Trusted Types violations under require-trusted-types-for 'script' across feedback/notification/table/chart/docs/map/tree sinks${fromTarball ? " (published tarball bytes)" : ""}.`);

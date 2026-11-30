@@ -193,18 +193,47 @@ for (const fixture of fixtures) {
     if (typesRel && existsSync(join(pkgDir, typesRel))) ok(`types resolve: ${typesRel}`);
     else fail(`types entry does not resolve (${typesRel || 'none'})`);
 
-    // Minified/unminified parity: both forms ship and are non-empty.
-    for (const [a, b] of [
-      ['dist/contour.css', 'dist/contour.min.css'],
-      ['dist/contour.js', 'dist/contour.min.js'],
-      ['dist/contour-wc.esm.js', 'dist/contour-wc.esm.min.js'],
-    ]) {
+    // Minified/unminified parity: both forms ship, are non-empty, and carry the
+    // same public surface. A minifier that drops a custom-element definition or
+    // a custom-property declaration would still pass a non-empty check, so the
+    // gate compares the *sets* the two forms expose: the defined element names
+    // in the WC monolith and the declared custom properties / class selectors in
+    // the CSS bundle. R32-31: a byte-for-byte diff is impossible (whitespace
+    // differs), so parity is asserted on the tokens a consumer depends on.
+    const cssPair = ['dist/contour.css', 'dist/contour.min.css'];
+    const wcPair = ['dist/contour-wc.esm.js', 'dist/contour-wc.esm.min.js'];
+    const plainPair = ['dist/contour.js', 'dist/contour.min.js'];
+    for (const [a, b] of [cssPair, wcPair, plainPair]) {
       const pa = join(pkgDir, a);
       const pb = join(pkgDir, b);
       const ea = existsSync(pa) && readFileSync(pa).length > 0;
       const eb = existsSync(pb) && readFileSync(pb).length > 0;
-      if (ea && eb) ok(`min/unmin pair shipped: ${a} + ${b}`);
-      else fail(`min/unmin pair incomplete: ${a}=${ea} ${b}=${eb}`);
+      if (!ea || !eb) { fail(`min/unmin pair incomplete: ${a}=${ea} ${b}=${eb}`); continue; }
+      ok(`min/unmin pair shipped: ${a} + ${b}`);
+      const sa = readFileSync(pa, 'utf8');
+      const sb = readFileSync(pb, 'utf8');
+      if (a === cssPair[0]) {
+        // Strip comments first: the unminified sheet explains itself in prose
+        // that names tokens (`--x: light-dark(…)`), which the minifier drops.
+        const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '');
+        const props = (s) => new Set([...s.matchAll(/(--[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
+        const classes = (s) => new Set([...s.matchAll(/\.(c-[a-z0-9-]+)/g)].map((m) => m[1]));
+        const pv = props(strip(sa)), pv2 = props(strip(sb));
+        const cc = classes(sa), cc2 = classes(sb);
+        const missingProps = [...pv].filter((x) => !pv2.has(x));
+        const missingClasses = [...cc].filter((x) => !cc2.has(x));
+        if (missingProps.length || missingClasses.length) {
+          fail(`minifier dropped CSS surface in ${b}: ${missingProps.length} custom prop(s), ${missingClasses.length} class(es) missing`);
+        } else {
+          ok(`CSS parity: ${pv.size} custom props + ${cc.size} classes identical in the pair`);
+        }
+      } else if (a === wcPair[0]) {
+        const defs = (s) => new Set([...s.matchAll(/define\(\s*["'](contour-[a-z0-9-]+)["']/g)].map((m) => m[1]));
+        const da = defs(sa), db = defs(sb);
+        const missing = [...da].filter((x) => !db.has(x));
+        if (missing.length) fail(`minifier dropped element definition(s) in ${b}: ${missing.join(', ')}`);
+        else ok(`JS parity: ${da.size} custom element definition(s) identical in the WC monolith pair`);
+      }
     }
   } catch (err) {
     fail('could not read installed package.json', err);

@@ -115,6 +115,10 @@ export function buildComponentsDocument(inv) {
       // The `contour:*` events the wrapper emits (R32-23). Empty for CSS-only
       // blocks and for wrappers that emit nothing.
       events: (inv.wcEvents && inv.wcEvents[name]) || [],
+      // R32-02: does the wrapper participate in native form submission
+      // (ElementInternals / attachInternals)? False for CSS-only blocks and
+      // presentational wrappers.
+      formAssociated: Boolean(inv.wcFormAssociated && inv.wcFormAssociated[name]),
       // The system's own vocabulary: retune it in tokens.css and this moves.
       tokens,
       // A property the system defines a default for, on the block itself.
