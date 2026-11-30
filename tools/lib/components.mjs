@@ -113,6 +113,8 @@ export function buildComponentsDocument(inv) {
       // CSS-only blocks that have no contour-* wrapper.
       attributes: (inv.wcObserved && inv.wcObserved[name]) || [],
       booleanAttributes: (inv.wcBoolean && inv.wcBoolean[name]) || [],
+      // R32-02: properties typed `Number` (booleans above; string is default).
+      numberAttributes: (inv.wcNumber && inv.wcNumber[name]) || [],
       // R33-07: the author-controlled reflected properties (the `properties` map
       // keys that write an attribute). The controlled surface a consumer drives;
       // internal state is deliberately absent. Empty for CSS-only blocks.

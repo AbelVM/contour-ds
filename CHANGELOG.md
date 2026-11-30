@@ -70,6 +70,7 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - **Map-first dashboard recipe (R32-26):** `COMPOSITION-RECIPES.md` adds the map-first dashboard reference (map stage + layer panel + legend + KPI row + table sharing viewport/selection), referencing `templates/dashboard.html` and the `Contour/Workflows/Dashboard` story.
 - **R33 wc-contract green (tree ownership):** add the missing `.c-offline--online` / `.c-offline__text` rules (the text truncates — R32-33); stop `contour-selection-group` writing its own observed `selected` (re-entrant render) — it now reflects onto children and emits `contour:selection` for the page to own; add `c-offline` / `c-data-quality` / `c-selection-group` / `c-small-multiples` specimens to `templates/dashboard.html`. Full doctor 68/68.
 - **Compact touch-target floor (R32-28):** `.c-btn--icon` / `.c-btn--icon--sm`, `.c-time-slider__play` and `.c-code-tabs__tab` now enforce a 24px minimum (`max(24px, …)` / `min-block-size: 24px`), so compact density no longer drops icon buttons to 21px or tabs to 22px. `touch-target` audit: 0 controls below the WCAG 2.5.8 24px floor at default / compact / roomy (drag grips ledgered as a spacing exception).
+- **Per-attribute types in the contract (R32-02):** `dist/contour.components.json` now carries `numberAttributes` alongside `booleanAttributes` (14 blocks with numeric properties), completing the type picture (string is the default). `check-components` green (258 blocks, 430.7 / 440 kB).
 
 ### Fixed
 

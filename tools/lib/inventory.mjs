@@ -414,6 +414,10 @@ export function inventory() {
   // coverage gate's argTypes validation (SB-04b).
   const wcObserved = {};
   const wcBoolean = {};
+  // R32-02: properties typed `Number` (the other non-string type). Booleans are
+  // in wcBoolean; string is the default, so these two lists complete the type
+  // picture without a per-property type map.
+  const wcNumber = {};
   // R33-07: per-block author-controlled reflected properties — the keys of the
   // `static get properties()` map that carry an `attribute:` (i.e. a JS property
   // that writes/reads an HTML attribute the author sets). This is the controlled
@@ -487,6 +491,8 @@ export function inventory() {
         if (pm) {
           const booleanAttrs = [...pm[1].matchAll(/attribute\s*:\s*["']([^"']+)["'][^{}]*type\s*:\s*Boolean/g)].map((property) => property[1]);
           if (booleanAttrs.length) wcBoolean["c-" + tag.replace("contour-", "")] = booleanAttrs.sort();
+          const numberAttrs = [...pm[1].matchAll(/attribute\s*:\s*["']([^"']+)["'][^{}]*type\s*:\s*Number/g)].map((property) => property[1]);
+          if (numberAttrs.length) wcNumber["c-" + tag.replace("contour-", "")] = numberAttrs.sort();
           // R33-07: every property key that maps to an attribute (the controlled
           // surface). A key without `attribute:` is internal state, not author-set.
           const reflected = [...pm[1].matchAll(/([A-Za-z_$][\w$]*)\s*:\s*\{[^{}]*attribute\s*:\s*["'][^"']+["']/g)].map((prop) => prop[1]);
@@ -595,6 +601,7 @@ export function inventory() {
     },
     wcObserved,
     wcBoolean,
+    wcNumber,
     wcProperties,
     wcSlots,
     wcParts,

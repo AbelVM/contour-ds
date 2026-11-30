@@ -1,7 +1,7 @@
 {
   "version": "1.9.2",
-  "builtAt": "2026-11-30T21:33:10.942Z",
-  "sourceRevision": "dd4480d8131987bea6981c9d512df4fb0db2716c",
+  "builtAt": "2026-11-30T21:46:36.536Z",
+  "sourceRevision": "1c1254f8b608741b72a6010ffc3228990b0ac643",
   "sources": {
     "src/css/base.css": {
       "bytes": 12734,
@@ -436,7 +436,7 @@
     "contour.min.js": 36401,
     "contour.tokens.json": 62522,
     "contour.themes.json": 24190,
-    "contour.components.json": 432873,
+    "contour.components.json": 441038,
     "docs/index.json": 7086,
     "registry/registry.json": 8952,
     "svg/contour-mark.svg": 1727,
