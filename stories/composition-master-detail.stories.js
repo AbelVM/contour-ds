@@ -80,7 +80,7 @@ export const SplitPaneWithDrawer = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
 
     // `c-split-pane` is a CSS block with no custom element behind it, so this
     // is a plain div carrying the class. The composition is the two panes plus
@@ -163,7 +163,7 @@ export const MasterDetailEmptyState = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
 
     const empty = document.createElement("contour-empty");
     empty.setAttribute("title", "No routes yet");

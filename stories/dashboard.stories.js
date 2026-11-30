@@ -17,7 +17,7 @@ export const Default = {
   render: (args = {}) => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
     const kpi = document.createElement("contour-kpi");
     kpi.setAttribute("label", "Active users");
     kpi.setAttribute("value", "1,234");
@@ -77,7 +77,7 @@ export const SavedView = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "0.5rem";
+    wrap.style.gap = "var(--space-2xs)";
     const saved = document.createElement("contour-saved-view");
     saved.setAttribute("name", "default-view");
     wrap.appendChild(saved);
@@ -93,7 +93,7 @@ export const Provenance = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "0.5rem";
+    wrap.style.gap = "var(--space-2xs)";
     const prov = document.createElement("contour-provenance");
     prov.setAttribute("source", "OpenStreetMap contributors");
     prov.setAttribute("confidence", "high");
@@ -116,7 +116,7 @@ export const FeatureInspector = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "0.5rem";
+    wrap.style.gap = "var(--space-2xs)";
     const inspector = document.createElement("contour-feature-inspector");
     inspector.setAttribute("title", "Route 42");
     inspector.setAttribute("open", "");
@@ -135,7 +135,7 @@ export const SplitView = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "0.5rem";
+    wrap.style.gap = "var(--space-2xs)";
     wrap.style.height = "300px";
     const split = document.createElement("contour-split-view");
     split.setAttribute("value", "50");
@@ -162,7 +162,7 @@ export const ActivityFeed = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "0.5rem";
+    wrap.style.gap = "var(--space-2xs)";
     const feed = document.createElement("contour-activity-feed");
     feed.innerHTML = `
       <div class="c-activity-feed__item c-activity-feed__item--unread" tabindex="0">

@@ -124,7 +124,7 @@ export const EmptyAndErrorStates = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
 
     const empty = document.createElement("contour-sparkline");
     empty.setAttribute("points", JSON.stringify([]));

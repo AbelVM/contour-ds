@@ -54,7 +54,7 @@ export const ToastHostAsyncAction = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "0.75rem";
+    wrap.style.gap = "var(--space-xs)";
     const host = document.createElement("contour-toast-host");
     host.setAttribute("id", "demo-toast-host");
     const btn = document.createElement("button");

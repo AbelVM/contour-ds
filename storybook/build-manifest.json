@@ -1,11 +1,11 @@
 {
-  "builtAt": "2026-11-30T07:27:05.530Z",
-  "sourceRevision": "b595c9b37136ba89ab8713eeeff701e9419e8280",
+  "builtAt": "2026-11-30T11:15:42.403Z",
+  "sourceRevision": "6678003d80383933aa880ef0e3d140c70622e955",
   "sources": {
     "src/css/base.css": {
-      "bytes": 12668,
-      "mtimeMs": 1795951449736.5984,
-      "sha256": "16473bfc70e366a7"
+      "bytes": 12734,
+      "mtimeMs": 1796025532809.3806,
+      "sha256": "678c96de25243b5e"
     },
     "src/css/components-brand.css": {
       "bytes": 5259,
@@ -13,39 +13,39 @@
       "sha256": "8b8cadc6d1160cd9"
     },
     "src/css/components-buttons.css": {
-      "bytes": 12725,
-      "mtimeMs": 1795978515320.973,
-      "sha256": "a2671ba1efeb1baa"
+      "bytes": 12562,
+      "mtimeMs": 1796026426403.1616,
+      "sha256": "2674f668db08a9ab"
     },
     "src/css/components-cards.css": {
-      "bytes": 8823,
-      "mtimeMs": 1795968393450.0674,
-      "sha256": "77a927f9aa683fe0"
+      "bytes": 8862,
+      "mtimeMs": 1796025789175.1714,
+      "sha256": "29707f1872b31b25"
     },
     "src/css/components-data-charts.css": {
-      "bytes": 29725,
-      "mtimeMs": 1795969281843.1394,
-      "sha256": "f07f5b2544bfa90a"
+      "bytes": 29996,
+      "mtimeMs": 1796032265797.1704,
+      "sha256": "328ac39cdfe17780"
     },
     "src/css/components-data-dashboard.css": {
-      "bytes": 12176,
-      "mtimeMs": 1795951449739.5984,
-      "sha256": "59ab2074bba24c0b"
+      "bytes": 12269,
+      "mtimeMs": 1796025912463.0564,
+      "sha256": "805620c21c1560b1"
     },
     "src/css/components-data-maps.css": {
-      "bytes": 43038,
-      "mtimeMs": 1795978519574.042,
-      "sha256": "50bec40b4ea029f2"
+      "bytes": 43289,
+      "mtimeMs": 1796034103180.194,
+      "sha256": "5fd39f81d93f57dd"
     },
     "src/css/components-data-tables.css": {
-      "bytes": 10948,
-      "mtimeMs": 1795979549503.9565,
-      "sha256": "44f87c9dc1437041"
+      "bytes": 11051,
+      "mtimeMs": 1796032069340.9863,
+      "sha256": "f904c9d253f8d72c"
     },
     "src/css/components-data-widgets.css": {
-      "bytes": 14873,
-      "mtimeMs": 1795978465337.1619,
-      "sha256": "bd1c9203fd01af98"
+      "bytes": 14891,
+      "mtimeMs": 1796025366293.0515,
+      "sha256": "06b7b9a5841616ad"
     },
     "src/css/components-data.css": {
       "bytes": 54,
@@ -53,39 +53,39 @@
       "sha256": "98121087e73e2c9e"
     },
     "src/css/components-display.css": {
-      "bytes": 24638,
-      "mtimeMs": 1795977987759.5286,
-      "sha256": "710ef057d9260af6"
+      "bytes": 24806,
+      "mtimeMs": 1796030014093.462,
+      "sha256": "08c31789b48b3abe"
     },
     "src/css/components-docs.css": {
-      "bytes": 24199,
-      "mtimeMs": 1795951449740.5984,
-      "sha256": "a4af41f3e8b7f61e"
+      "bytes": 24815,
+      "mtimeMs": 1796031975696.4766,
+      "sha256": "0f7ece5c785651aa"
     },
     "src/css/components-forms.css": {
-      "bytes": 16190,
-      "mtimeMs": 1795979844657.8342,
-      "sha256": "b533e9d31a25dee4"
+      "bytes": 16417,
+      "mtimeMs": 1796025086440.5115,
+      "sha256": "e4cfdae706f18b4e"
     },
     "src/css/components-landing.css": {
-      "bytes": 11587,
-      "mtimeMs": 1795951449741.5984,
-      "sha256": "a1a8d68bc4b9943b"
+      "bytes": 11698,
+      "mtimeMs": 1796025503210.9575,
+      "sha256": "517a899e293139ea"
     },
     "src/css/components-misc-atoms.css": {
-      "bytes": 5980,
-      "mtimeMs": 1795979414742.7317,
-      "sha256": "b9033c0225c5f765"
+      "bytes": 6155,
+      "mtimeMs": 1796031768932.1677,
+      "sha256": "93d16eca2fec6742"
     },
     "src/css/components-misc-contract.css": {
-      "bytes": 19729,
-      "mtimeMs": 1795979440094.1501,
-      "sha256": "c7c15a1af7cd9d66"
+      "bytes": 20164,
+      "mtimeMs": 1796025348186.8066,
+      "sha256": "457e943d283ae0b0"
     },
     "src/css/components-misc-feedback.css": {
-      "bytes": 3564,
-      "mtimeMs": 1795977966727.1992,
-      "sha256": "b4e2209237bdf02e"
+      "bytes": 3619,
+      "mtimeMs": 1796030235907.2302,
+      "sha256": "461470b694e53fe9"
     },
     "src/css/components-misc-inputs.css": {
       "bytes": 7989,
@@ -93,34 +93,34 @@
       "sha256": "0717bf56a09197fb"
     },
     "src/css/components-misc-overlays.css": {
-      "bytes": 20952,
-      "mtimeMs": 1795978442493.7917,
-      "sha256": "75504915b6ac1fdd"
+      "bytes": 21030,
+      "mtimeMs": 1796025861031.266,
+      "sha256": "e3b757070e532dbf"
     },
     "src/css/components-misc-shell.css": {
-      "bytes": 5698,
-      "mtimeMs": 1795951449741.5984,
-      "sha256": "05f42a630f082fb2"
+      "bytes": 5973,
+      "mtimeMs": 1796032274470.3113,
+      "sha256": "032e77415a86cdd5"
     },
     "src/css/components-misc-widgets.css": {
-      "bytes": 21557,
-      "mtimeMs": 1796023281259.69,
-      "sha256": "8d1ae5b4d22dfb75"
+      "bytes": 21728,
+      "mtimeMs": 1796033478884.4253,
+      "sha256": "43d2e1e14e357878"
     },
     "src/css/components-navigation.css": {
-      "bytes": 12856,
-      "mtimeMs": 1795980919309.6904,
-      "sha256": "b20e47730cf52cd9"
+      "bytes": 13140,
+      "mtimeMs": 1796025759734.7263,
+      "sha256": "d776523cff35e934"
     },
     "src/css/components-overlay.css": {
-      "bytes": 5240,
-      "mtimeMs": 1795975413867.6584,
-      "sha256": "b48495700f4ff67b"
+      "bytes": 5353,
+      "mtimeMs": 1796029954761.4482,
+      "sha256": "3426b796b1359784"
     },
     "src/css/components-shell.css": {
-      "bytes": 17442,
-      "mtimeMs": 1795979468222.6145,
-      "sha256": "34ec10cbb8436161"
+      "bytes": 17148,
+      "mtimeMs": 1796033742470.026,
+      "sha256": "570729608aef20f2"
     },
     "src/css/components.css": {
       "bytes": 37,
@@ -138,9 +138,9 @@
       "sha256": "c8762dc0efb7cb6f"
     },
     "src/css/hljs.css": {
-      "bytes": 2665,
-      "mtimeMs": 1795889113032.7668,
-      "sha256": "54df1a6a3efcd3b9"
+      "bytes": 2818,
+      "mtimeMs": 1796035058882.2537,
+      "sha256": "94d2e689c45abe2a"
     },
     "src/css/light-dark-fallback.css": {
       "bytes": 27544,
@@ -153,9 +153,9 @@
       "sha256": "227d42c927150063"
     },
     "src/css/patterns.css": {
-      "bytes": 13783,
-      "mtimeMs": 1795951449742.5984,
-      "sha256": "e3d6a50785979199"
+      "bytes": 13953,
+      "mtimeMs": 1796024851239.7556,
+      "sha256": "759615ba98bb2e8f"
     },
     "src/css/tokens.css": {
       "bytes": 29700,
@@ -163,9 +163,9 @@
       "sha256": "0039c830ca5923dc"
     },
     "src/css/utilities.css": {
-      "bytes": 20460,
-      "mtimeMs": 1795971632040.7732,
-      "sha256": "c8220ed1913d67ad"
+      "bytes": 20480,
+      "mtimeMs": 1796028745507.5789,
+      "sha256": "8b60a6de1f229fac"
     },
     "src/css/fonts/ibm-plex-mono-var-italic.woff2": {
       "bytes": 32868,
@@ -423,26 +423,26 @@
       "sha256": "e3c004dac0dd251e"
     },
     "index.html": {
-      "bytes": 1791379,
-      "mtimeMs": 1796022332789.1104,
-      "sha256": "b4b0d73d5db153a6"
+      "bytes": 1791464,
+      "mtimeMs": 1796035414012.8584,
+      "sha256": "38ec8528d5f8120e"
     }
   },
   "outputs": {
-    "contour.css": 441303,
-    "contour.min.css": 305618,
+    "contour.css": 444585,
+    "contour.min.css": 308716,
     "contour.js": 84147,
     "contour.min.js": 36401,
     "contour.tokens.json": 62522,
     "contour.themes.json": 24190,
-    "contour.components.json": 368181,
+    "contour.components.json": 376270,
     "docs/index.json": 6989,
     "registry/registry.json": 8952,
     "svg/contour-mark.svg": 1727,
-    "surfaces/contour-core.min.css": 205136,
-    "surfaces/contour-data.min.css": 279421,
-    "surfaces/contour-docs.min.css": 222750,
-    "surfaces/contour-landing.min.css": 213679,
+    "surfaces/contour-core.min.css": 206976,
+    "surfaces/contour-data.min.css": 281797,
+    "surfaces/contour-docs.min.css": 225201,
+    "surfaces/contour-landing.min.css": 215630,
     "contour-wc-content.esm.min.js": 64971,
     "contour-wc-core.esm.min.js": 78266,
     "contour-wc-dashboard.esm.min.js": 218447,

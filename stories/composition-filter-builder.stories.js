@@ -31,7 +31,7 @@ export const RulesBecomePillsAndFilter = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
 
     const builder = document.createElement("contour-query-builder");
     builder.id = "fb-builder";
@@ -111,7 +111,7 @@ export const FilterBarWithClearAll = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
 
     const bar = document.createElement("contour-filter-bar");
     bar.id = "fb-bar";
@@ -163,7 +163,7 @@ export const EmptyResultHasAWayOut = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
 
     const table = document.createElement("contour-table");
     table.id = "fb-empty-table";

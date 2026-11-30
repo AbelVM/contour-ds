@@ -13,7 +13,7 @@ export const TableWithFilterBar = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
     wrap.innerHTML = `
       <contour-filter-bar
         label="Filters"
@@ -41,7 +41,7 @@ export const TableWithPaginationAndSorting = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
     wrap.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center">
         <h3>Regional Metrics</h3>
@@ -73,7 +73,7 @@ export const TableWithSelectionAndBulkActions = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
     wrap.innerHTML = `
       <div style="display:flex;gap:0.5rem;align-items:center">
         <span id="selection-count">0 selected</span>

@@ -23,7 +23,7 @@ export const GatedWizard = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
     wrap.style.maxInlineSize = "34rem";
 
     const stepper = document.createElement("contour-stepper");
@@ -167,7 +167,7 @@ export const WizardWithProgressPersistence = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
     wrap.style.maxInlineSize = "30rem";
 
     const progress = document.createElement("contour-progress");

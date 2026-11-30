@@ -38,7 +38,7 @@ export const ImportFileToTable = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
 
     // The live region exists, empty, before anything is said into it.
     const toasts = document.createElement("contour-toast-host");
@@ -138,7 +138,7 @@ export const SearchAndExport = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
 
     const search = document.createElement("contour-search-field");
     search.id = "search-regions";
@@ -236,7 +236,7 @@ export const EditSettingsAndSave = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
 
     const toasts = document.createElement("contour-toast-host");
 

@@ -40,7 +40,7 @@ export const ExplorerWithTimeWindow = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
 
     const kpis = document.createElement("div");
     kpis.style.cssText = "display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem";
@@ -129,7 +129,7 @@ export const ExplorerWithLegendCrossFilter = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
 
     const chart = document.createElement("contour-chart");
     chart.setAttribute("axis", "Volume by region");
@@ -195,7 +195,7 @@ export const ExplorerEmptyAndErrorStates = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
 
     const loading = document.createElement("contour-loading");
     loading.setAttribute("label", "Loading regions");

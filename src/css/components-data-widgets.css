@@ -452,7 +452,7 @@
   .c-provenance__confidence {
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: var(--space-3xs);
     padding: var(--space-2xs) var(--space-xs);
     border-radius: var(--radius-pill);
     font-size: var(--type-xs);
@@ -485,7 +485,7 @@
   .c-provenance__warning {
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: var(--space-3xs);
     padding: var(--space-2xs) var(--space-xs);
     border-radius: var(--radius-pill);
     background: var(--color-warning-soft);

@@ -31,7 +31,7 @@ export const KeyboardOnlyPalette = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
     wrap.style.maxInlineSize = "40rem";
 
     const trigger = document.createElement("button");
@@ -100,7 +100,7 @@ export const PaletteRunsSelection = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
     wrap.style.maxInlineSize = "40rem";
 
     const palette = document.createElement("contour-command-palette");
@@ -147,7 +147,7 @@ export const PaletteEmptyAndSlow = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
     wrap.style.maxInlineSize = "40rem";
 
     const empty = document.createElement("contour-command-palette");

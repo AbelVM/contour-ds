@@ -231,7 +231,7 @@
   @keyframes c-fade-in {
     from {
       opacity: 0;
-      transform: translateY(0.5rem);
+      transform: translateY(var(--space-2xs));
     }
   }
 
@@ -242,7 +242,7 @@
   @keyframes c-fade-out {
     to {
       opacity: 0;
-      transform: translateY(0.5rem);
+      transform: translateY(var(--space-2xs));
     }
   }
 

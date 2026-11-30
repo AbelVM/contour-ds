@@ -24,7 +24,7 @@ export const StreamingWithPause = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
 
     const status = document.createElement("contour-status-light");
     status.id = "lm-status";
@@ -108,7 +108,7 @@ export const MonitorWithThresholdAlert = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
 
     const chart = document.createElement("contour-streaming-chart");
     chart.id = "lm-threshold-chart";
@@ -165,7 +165,7 @@ export const MonitorEmptyAndError = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
 
     const loading = document.createElement("contour-loading");
     loading.setAttribute("label", "Connecting to the stream");

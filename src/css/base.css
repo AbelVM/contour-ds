@@ -17,7 +17,7 @@
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     scroll-behavior: smooth;
-    scroll-padding-block-start: calc(var(--header-height) + 1.5rem);
+    scroll-padding-block-start: calc(var(--header-height) + var(--space-sm) + var(--space-2xs));
     color-scheme: light dark;
   }
 
@@ -416,10 +416,10 @@
 
   .skip-link {
     position: absolute;
-    inset-block-start: 0.5rem;
-    inset-inline-start: 0.75rem;
+    inset-block-start: var(--space-2xs);
+    inset-inline-start: var(--space-sm);
     z-index: var(--z-tooltip);
-    padding: 0.6rem 1rem;
+    padding: var(--space-xs) var(--space-sm);
     border-radius: var(--radius-sm);
     background: var(--color-primary);
     color: var(--color-on-primary);

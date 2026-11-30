@@ -39,17 +39,17 @@
      2. KPI TILE
      The headline number. Value leads, label follows, context last.
      ======================================================================= */
-  .c-kpi {
+.c-kpi {
     container-type: inline-size;
     display: grid;
-    gap: calc(0.35rem * var(--density, 1));
+    gap: calc(var(--space-2xs) * var(--density, 1));
     align-content: start;
     padding: var(--space-md);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     background: var(--color-surface-1);
     min-inline-size: 0;
-/* .c-kpi is a size container (intrinsic 0); give cluster children flex: 1 1 0 so they take their share instead of collapsing to padding. */
+ /* .c-kpi is a size container (intrinsic 0); give cluster children flex: 1 1 0 so they take their share instead of collapsing to padding. */
   }
   .c-cluster > .c-kpi {
     flex: 1 1 0;
@@ -66,7 +66,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(0.4rem * var(--density, 1));
+    gap: calc(var(--space-2xs) * var(--density, 1));
   }
   .c-kpi__head > * {
     min-inline-size: 0;
@@ -90,7 +90,7 @@
   .c-kpi__value {
     display: flex;
     align-items: baseline;
-    gap: calc(0.35rem * var(--density, 1));
+    gap: calc(var(--space-2xs) * var(--density, 1));
     font-family: var(--font-display);
     font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
     font-weight: var(--weight-bold);
@@ -116,7 +116,7 @@
     align-items: center;
     gap: var(--space-2xs);
     flex-wrap: wrap;
-    margin-block-start: calc(0.15rem * var(--density, 1));
+    margin-block-start: calc(var(--space-3xs) * var(--density, 1));
   }
   .c-kpi__foot > * {
     min-inline-size: 0;
@@ -317,14 +317,14 @@
     font-family: var(--font-mono);
     font-size: var(--type-micro);
     color: var(--color-text-subtle);
-    margin-block-start: calc(0.1rem * var(--density, 1));
+    margin-block-start: calc(var(--space-3xs) * var(--density, 1));
   }
 
   .c-panel__actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(0.35rem * var(--density, 1));
+    gap: calc(var(--space-2xs) * var(--density, 1));
     margin-inline-start: auto;
   }
   .c-panel__actions > * {
@@ -348,7 +348,7 @@
   }
 
   .c-panel__foot {
-    padding: calc(0.65rem * var(--density, 1)) var(--space-md);
+    padding: calc(var(--space-2xs) * var(--density, 1)) var(--space-md);
     border-block-start: 1px solid var(--color-border-subtle);
     background: var(--color-surface-2);
     font-family: var(--font-mono);
@@ -373,7 +373,7 @@
   .c-panel__status {
     display: grid;
     justify-items: center;
-    gap: calc(0.4rem * var(--density, 1));
+    gap: calc(var(--space-2xs) * var(--density, 1));
     padding: var(--space-xl) var(--space-md);
     text-align: center;
     color: var(--color-text-subtle);
@@ -465,7 +465,7 @@
   .c-kpi__threshold-badge {
     display: inline-flex;
     align-items: center;
-    padding: calc(0.1rem * var(--density, 1)) calc(0.4rem * var(--density, 1));
+    padding: calc(var(--space-3xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1));
     border-radius: var(--radius-pill);
     font-family: var(--font-mono);
     font-size: var(--type-micro);

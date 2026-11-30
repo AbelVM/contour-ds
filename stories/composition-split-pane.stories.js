@@ -16,7 +16,7 @@ export const SplitPaneWithDialog = {
     wrap.className = "c-split-view";
     wrap.style.display = "grid";
     wrap.style.gridTemplateColumns = "1fr auto 1fr";
-    wrap.style.gap = "0.5rem";
+    wrap.style.gap = "var(--space-2xs)";
     const left = document.createElement("section");
     left.innerHTML = "<h3>Inspector</h3><p>Region details</p>";
     // The real handle element, not a styled div: it owns the separator role,

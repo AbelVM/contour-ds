@@ -26,7 +26,7 @@ export const AcknowledgeAndToast = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
 
     // The live region has to exist, empty, before anything is said into it —
     // a region that already holds text at load announces nothing.
@@ -96,7 +96,7 @@ export const NotificationCentreTriages = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
 
     const centre = document.createElement("contour-notification-center");
     centre.id = "notification-centre";
@@ -159,7 +159,7 @@ export const EscalationWithRetry = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
 
     const alert = document.createElement("contour-alert");
     alert.id = "escalation-alert";

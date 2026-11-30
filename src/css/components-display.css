@@ -38,10 +38,10 @@
 
   .c-code pre {
     margin: 0;
-    padding: calc(1.15rem * var(--density, 1)) calc(1.25rem * var(--density, 1));
+    padding: calc(var(--space-md) * var(--density, 1)) calc(var(--space-md) * var(--density, 1));
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    scroll-padding-inline: calc(0.5rem * var(--density, 1));
+    scroll-padding-inline: calc(var(--space-2xs) * var(--density, 1));
     font-family: var(--font-mono);
     font-size: calc(0.8125rem * var(--density, 1));
     line-height: var(--leading-relaxed);
@@ -70,7 +70,7 @@
   .c-code--numbered .c-code__line {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    column-gap: calc(0.85rem * var(--density, 1));
+    column-gap: calc(var(--space-xs) * var(--density, 1));
     white-space: pre;
   }
 
@@ -79,7 +79,7 @@
     text-align: end;
     color: var(--color-text-subtle);
     font-variant-numeric: tabular-nums slashed-zero;
-    padding-inline: calc(0.9rem * var(--density, 1)) calc(0.6rem * var(--density, 1));
+    padding-inline: calc(var(--space-xs) * var(--density, 1)) calc(var(--space-2xs) * var(--density, 1));
   }
 
   .t-keyword {
@@ -425,7 +425,7 @@
     container-type: inline-size;
     display: grid;
     gap: var(--space-2xs);
-    padding: calc(1rem * var(--density, 1)) calc(1.1rem * var(--density, 1));
+    padding: calc(var(--space-sm) * var(--density, 1)) calc(var(--space-md) * var(--density, 1));
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     background: var(--color-surface-1);
@@ -609,7 +609,7 @@
     grid-template-columns: auto minmax(0, 1fr) auto;
     gap: var(--space-xs);
     align-items: start;
-    padding: calc(0.9rem * var(--density, 1)) calc(1rem * var(--density, 1));
+    padding: calc(var(--space-md) * var(--density, 1)) calc(var(--space-md) * var(--density, 1));
     border: 1px solid var(--color-border);
     border-inline-start: 3px solid var(--color-text-subtle);
     border-radius: var(--radius-md);
@@ -628,9 +628,9 @@
   .c-alert__icon {
     grid-column: 1;
     grid-row: 1;
-    inline-size: calc(1.15rem * var(--density, 1));
-    block-size: calc(1.15rem * var(--density, 1));
-    margin-block-start: calc(0.1rem * var(--density, 1));
+    inline-size: calc(var(--space-md) * var(--density, 1));
+    block-size: calc(var(--space-md) * var(--density, 1));
+    margin-block-start: calc(var(--space-3xs) * var(--density, 1));
     flex: none;
   }
 
@@ -643,7 +643,7 @@
     grid-column: 2;
     font-weight: var(--weight-semibold);
     color: var(--color-text-strong);
-    margin-block-end: calc(0.15rem * var(--density, 1));
+    margin-block-end: calc(var(--space-3xs) * var(--density, 1));
   }
 
   .c-alert__body {
@@ -728,8 +728,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(0.7rem * var(--density, 1));
-    padding: var(--space-xs) calc(0.9rem * var(--density, 1));
+    gap: calc(var(--space-xs) * var(--density, 1));
+    padding: var(--space-xs) calc(var(--space-md) * var(--density, 1));
     border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-md);
     background: var(--color-surface-2);
@@ -746,7 +746,7 @@
   /* R31-148: the status shape is a sprite node, and the variant is a real
      surface, not only a class name. */
   .c-toast__icon { display: inline-flex; flex: none; }
-  .c-toast__icon svg { inline-size: 1rem; block-size: 1rem; }
+  .c-toast__icon svg { inline-size: var(--space-sm); block-size: var(--space-sm); }
   .c-toast--info { border-color: var(--color-info); background: var(--color-info-soft); }
   .c-toast--info .c-toast__icon { color: var(--color-info-text); }
   .c-toast--success { border-color: var(--color-success); background: var(--color-success-soft); }

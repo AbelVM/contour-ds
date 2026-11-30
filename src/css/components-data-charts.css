@@ -56,8 +56,8 @@
   }
 
   .c-heatmap__legend-bar {
-    inline-size: calc(6rem * var(--density, 1));
-    block-size: calc(0.5rem * var(--density, 1));
+    inline-size: calc(var(--space-3xl) * var(--density, 1));
+    block-size: calc(var(--space-2xs) * var(--density, 1));
     border-radius: var(--radius-pill);
     /* R31-45: the bar is the same 7-step --chart-seq ramp the cells use, so a
        reader can map a cell colour back to the legend by eye. */
@@ -273,12 +273,12 @@
   .c-chart__legend-item {
     display: inline-flex;
     align-items: center;
-    gap: calc(0.3rem * var(--density, 1));
+    gap: calc(var(--space-3xs) * var(--density, 1));
   }
 
   .c-chart__legend-swatch {
-    inline-size: 0.7rem;
-    block-size: 0.7rem;
+    inline-size: var(--space-sm);
+    block-size: var(--space-sm);
     border-radius: 2px;
     background: var(--c, var(--chart-1));
   }
@@ -286,7 +286,7 @@
   /* R31-53: a line series' swatch is a dashed line sample, not a solid square,
      so the legend matches the dash the reader sees on the plot. */
   .c-chart__legend-swatch[data-style="line"] {
-    inline-size: 1.1rem;
+    inline-size: var(--space-md);
     block-size: 0;
     border-radius: 0;
     background: transparent;
@@ -520,8 +520,8 @@
   .c-legend--interactive .c-legend__item {
     cursor: pointer;
     border-radius: var(--radius-xs);
-    padding: var(--space-3xs) calc(0.4rem * var(--density, 1));
-    min-block-size: calc(1.5rem * var(--density, 1));
+    padding: var(--space-3xs) calc(var(--space-2xs) * var(--density, 1));
+    min-block-size: calc(var(--space-md) * var(--density, 1));
     transition:
       opacity var(--dur-fast) var(--ease-standard),
       color var(--dur-fast) var(--ease-standard),
@@ -543,7 +543,7 @@
   .c-legend__swatch--line {
     block-size: 3px;
     border-radius: var(--radius-pill);
-    inline-size: calc(2rem * var(--density, 1));
+    inline-size: calc(var(--space-lg) * var(--density, 1));
     background-color: transparent;
   }
 
@@ -566,7 +566,7 @@
   .c-streaming-chart {
     position: relative;
     inline-size: 100%;
-    block-size: calc(12rem * var(--density, 1));
+    block-size: calc(var(--space-3xl) * var(--density, 1));
     background: var(--color-surface-1);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
@@ -621,8 +621,8 @@
     background: var(--color-surface-1);
   }
   .c-gauge__dial {
-    inline-size: calc(8rem * var(--density, 1));
-    block-size: calc(8rem * var(--density, 1));
+    inline-size: calc(var(--space-3xl) * var(--density, 1));
+    block-size: calc(var(--space-3xl) * var(--density, 1));
   }
   .c-gauge__track {
     fill: none;
@@ -705,7 +705,7 @@
     inset-block-start: var(--tick-pos, 0%);
     transform: translateY(-50%);
   }
-  .c-axis__label { white-space: nowrap; text-overflow: ellipsis; overflow: hidden;     max-inline-size: calc(6rem * var(--density, 1)); }
+  .c-axis__label { white-space: nowrap; text-overflow: ellipsis; overflow: hidden;     max-inline-size: calc(var(--space-3xl) * var(--density, 1)); }
   .c-axis__line {
     stroke: var(--chart-axis);
     stroke-width: 1;
@@ -716,7 +716,7 @@
     position: relative;
     display: block;
     inline-size: 100%;
-    block-size: calc(2rem * var(--density, 1));
+    block-size: calc(var(--space-lg) * var(--density, 1));
     background: var(--color-surface-2);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
@@ -750,7 +750,7 @@
     position: absolute;
     inset-block: 0;
     inset-inline-start: 50%;
-    inline-size: 24px;
+    inline-size: calc(var(--target-control) * var(--density, 1));
     transform: translateX(-50%);
   }
   .c-brush__handle:focus-visible {
@@ -764,7 +764,7 @@
     position: relative;
     display: flex;
     inline-size: 100%;
-    block-size: calc(1.5rem * var(--density, 1));
+    block-size: calc(var(--space-md) * var(--density, 1));
     border-radius: var(--radius-sm);
     overflow: hidden;
     background: var(--color-track);
@@ -809,10 +809,10 @@
     display: grid;
     /* Fixed label column so every bar starts at the same x, whatever the
        label text width ("Car" vs "Transit"). */
-    grid-template-columns: minmax(4.5rem, auto) 1fr auto;
+    grid-template-columns: minmax(var(--space-2xl), auto) 1fr auto;
     align-items: center;
     gap: var(--space-2xs);
-    padding: var(--space-3xs) calc(0.5rem * var(--density, 1));
+    padding: var(--space-3xs) calc(var(--space-2xs) * var(--density, 1));
     border-radius: var(--radius-sm);
   }
   .c-category__bar {
@@ -830,8 +830,8 @@
     justify-items: center;
   }
   .c-donut__ring {
-    inline-size: calc(8rem * var(--density, 1));
-    block-size: calc(8rem * var(--density, 1));
+    inline-size: calc(var(--space-3xl) * var(--density, 1));
+    block-size: calc(var(--space-3xl) * var(--density, 1));
     --donut-stroke-width: 6;
   }
   /* Filled annular sectors. Each slice carries its own --c from the item's */
@@ -879,8 +879,8 @@
     overflow-wrap: anywhere;
   }
   .c-donut__swatch {
-    inline-size: calc(0.75rem * var(--density, 1));
-    block-size: calc(0.75rem * var(--density, 1));
+    inline-size: calc(var(--space-sm) * var(--density, 1));
+    block-size: calc(var(--space-sm) * var(--density, 1));
     border-radius: var(--radius-xs);
   }
 
@@ -896,7 +896,7 @@
     display: flex;
     align-items: flex-end;
     gap: 2px;
-    block-size: calc(6rem * var(--density, 1));
+    block-size: calc(var(--space-2xl) * var(--density, 1));
   }
   /* R31-55: index/time x-axis under the plot. */
   .c-time-series__axis {

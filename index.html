@@ -2594,7 +2594,7 @@ means obvious.
             <input class="c-range" id="f-fov" type="range" min="30" max="360" step="30" value="120" data-format="deg" aria-describedby="f-fov-out" />
             <output id="f-fov-out" class="u-mono u-tabular u-subtle" style="font-size: var(--type-xs)">120°</output>
           </div>
-          <div class="c-stack" style="gap: 0.7rem">
+          <div class="c-stack" style="gap: var(--space-xs)">
             <label class="c-switch">
               <input class="c-switch__input" type="checkbox" checked />
               <span>Paths wear in over time</span>
@@ -2604,7 +2604,7 @@ means obvious.
               <span>Show friction overlay</span>
             </label>
           </div>
-          <div class="c-stack" style="gap: 0.7rem">
+          <div class="c-stack" style="gap: var(--space-xs)">
             <label class="c-check">
               <input class="c-check__input" type="checkbox" checked />
               <span>Prefer highways on long trips</span>
@@ -2647,7 +2647,7 @@ means obvious.
   &lt;input class="c-range" id="f-fov" type="range" min="30" max="360" step="30" value="120" data-format="deg" aria-describedby="f-fov-out" /&gt;
   &lt;output id="f-fov-out" class="u-mono u-tabular u-subtle" style="font-size: var(--type-xs)"&gt;120°&lt;/output&gt;
 &lt;/div&gt;
-&lt;div class="c-stack" style="gap: 0.7rem"&gt;
+&lt;div class="c-stack" style="gap: var(--space-xs)"&gt;
   &lt;label class="c-switch"&gt;
     &lt;input class="c-switch__input" type="checkbox" checked /&gt;
     &lt;span&gt;Paths wear in over time&lt;/span&gt;
@@ -2657,7 +2657,7 @@ means obvious.
     &lt;span&gt;Show friction overlay&lt;/span&gt;
   &lt;/label&gt;
 &lt;/div&gt;
-&lt;div class="c-stack" style="gap: 0.7rem"&gt;
+&lt;div class="c-stack" style="gap: var(--space-xs)"&gt;
   &lt;label class="c-check"&gt;
     &lt;input class="c-check__input" type="checkbox" checked /&gt;
     &lt;span&gt;Prefer highways on long trips&lt;/span&gt;
@@ -11157,7 +11157,7 @@ means obvious.
     &lt;option value="0.8"&gt;v0.8&lt;/option&gt;
   &lt;/select&gt;
 &lt;/div&gt;
-&lt;div class="c-version-banner" role="status"&gt;
+&lt;div class="c-version-banner"&gt;
   &lt;svg aria-hidden="true"&gt;
     &lt;use href="#i-alert" /&gt;
   &lt;/svg&gt;
@@ -12919,7 +12919,7 @@ means obvious.
                       <div class="ds-code__body">
                         <pre class="ds-code__pre"><code id="ds-code-223">&lt;div class="c-stack" style="--stack-gap: var(--space-sm);"&gt;
   &lt;contour-time-slider min="0" max="100" value="50" label="Time"&gt;&lt;/contour-time-slider&gt;
-  &lt;contour-chart axis="Value" series="[{&amp;quot;d&amp;quot;:&amp;quot;M0,60 L300,40&amp;quot;}]" data-table&gt;&lt;/contour-chart&gt;
+  &lt;contour-chart axis="Value" series="[{&amp;quot;d&amp;quot;:&amp;quot;M0,60 L300,40&amp;quot;}]"&gt;&lt;/contour-chart&gt;
   &lt;span class="c-badge c-badge--warning"&gt;Stale data&lt;/span&gt;
 &lt;/div&gt;</code></pre>
                       </div>
@@ -13569,8 +13569,8 @@ means obvious.
 
             <div class="ds-example" data-generated="wrap"><div class="c-affordance" data-snippet>
               <div class="c-affordance__demo">
-                <span style="display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-size: var(--type-micro); color: var(--color-text-muted)">
-                  <svg aria-hidden="true" style="width: 0.9rem; height: 0.9rem"><use href="#i-crosshair" /></svg>
+                <span style="display: inline-flex; align-items: center; gap: var(--space-3xs); font-family: var(--font-mono); font-size: var(--type-micro); color: var(--color-text-muted)">
+                  <svg aria-hidden="true" style="width: var(--space-sm); height: var(--space-sm)"><use href="#i-crosshair" /></svg>
                   pointer
                 </span>
               </div>
@@ -13593,8 +13593,8 @@ means obvious.
                       <div class="ds-code__body">
                         <pre class="ds-code__pre"><code id="ds-code-239">&lt;div class="c-affordance"&gt;
   &lt;div class="c-affordance__demo"&gt;
-    &lt;span style="display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-size: var(--type-micro); color: var(--color-text-muted)"&gt;
-      &lt;svg aria-hidden="true" style="width: 0.9rem; height: 0.9rem"&gt;
+    &lt;span style="display: inline-flex; align-items: center; gap: var(--space-3xs); font-family: var(--font-mono); font-size: var(--type-micro); color: var(--color-text-muted)"&gt;
+      &lt;svg aria-hidden="true" style="width: var(--space-sm); height: var(--space-sm)"&gt;
         &lt;use href="#i-crosshair" /&gt;
       &lt;/svg&gt;
       pointer
@@ -14521,7 +14521,7 @@ means obvious.
                       </a>
                       <a class="c-btn c-btn--outline" href="#recipe-docs">Read the docs</a>
                     </div>
-                    <div class="c-install" style="margin-block-start: 1.4rem">
+                    <div class="c-install" style="margin-block-start: var(--space-md)">
                       <span class="c-install__prompt" aria-hidden="true">$</span>
                       <span class="c-install__command">npm install omt-router</span>
                       <button class="c-btn c-btn--ghost c-btn--icon c-btn--sm c-install__copy" type="button" data-copy="#recipe-landing" aria-label="Copy install command">
@@ -14734,7 +14734,7 @@ means obvious.
                           </span>
                           Reference
                         </summary>
-                        <ul class="c-docs-nav__list c-docs-nav__list--nested" style="margin-block-start: 0.35rem">
+                        <ul class="c-docs-nav__list c-docs-nav__list--nested" style="margin-block-start: var(--space-3xs)">
                           <li>
                             <a class="c-docs-nav__link" href="#recipe-docs">
                               route()

@@ -102,12 +102,12 @@
   .c-empty__icon {
     display: grid;
     place-items: center;
-    inline-size: calc(2.75rem * var(--density, 1));
-    block-size: calc(2.75rem * var(--density, 1));
+    inline-size: calc(var(--target-control) * var(--density, 1));
+    block-size: calc(var(--target-control) * var(--density, 1));
     border-radius: var(--radius-md);
     background: var(--color-primary-soft);
     color: var(--color-primary);
-    margin-block-end: calc(0.25rem * var(--density, 1));
+    margin-block-end: calc(var(--space-3xs) * var(--density, 1));
     /* A quiet arrival: the chip settles into place once, like a marker
        dropped on a chart. Opacity + transform only; the global
        prefers-reduced-motion reset collapses it. */
@@ -123,8 +123,8 @@
   }
 
   .c-empty__icon svg {
-    inline-size: 1.3rem;
-    block-size: 1.3rem;
+    inline-size: var(--space-md);
+    block-size: var(--space-md);
   }
 
   .c-empty__title {

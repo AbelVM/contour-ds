@@ -12,7 +12,7 @@ export const ChartWithLegend = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
     const chart = document.createElement("contour-chart");
     chart.setAttribute("axis", "Weekly volume");
     chart.setAttribute("series", JSON.stringify([{ label: "Volume", type: "bar", values: [10, 20, 15] }]));

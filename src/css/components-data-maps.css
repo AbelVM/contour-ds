@@ -935,7 +935,7 @@
     max-block-size: calc(16rem * var(--density, 1));
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    scroll-padding-inline: calc(0.5rem * var(--density, 1));
+    scroll-padding-inline: calc(var(--space-2xs) * var(--density, 1));
     overflow-y: hidden;
     border-block-start: 1px solid var(--color-border);
     background: var(--color-surface-1);
@@ -953,10 +953,15 @@
   }
   /* The legend carries a ramp and scale — give it a floor so it does not
      collapse to an unreadable sliver beside the survey/instrument, and let it
-     take the space the fixed-width cells leave. */
+     take the space the fixed-width cells leave. The footer is already the
+     bordered container, so the legend drops its own border/background/radius
+     and sits flush as a cell (its edge otherwise touches the footer border). */
   .c-map-footer > .c-legend {
     flex: 1 1 auto;
     min-inline-size: calc(12rem * var(--density, 1));
+    border: 0;
+    border-radius: 0;
+    background: none;
   }
   /* A footer cell is a row of small facts, not a paragraph. Break between
      items when the footer is tight; never inside a value, and do not stretch a

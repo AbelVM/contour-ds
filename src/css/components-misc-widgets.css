@@ -18,8 +18,8 @@
   .c-notification-center__panel { position: absolute; inset-block-start: 100%; inset-inline-end: 0; z-index: var(--z-tooltip); margin-block-start: var(--space-2xs); min-inline-size: 16rem; background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-xs); box-shadow: var(--shadow-md); opacity: 0; translate: 0 calc(var(--reveal-distance) * 0.2); transition: opacity var(--dur-fast) var(--ease-standard), translate var(--dur-fast) var(--ease-out-expo), display var(--dur-fast) allow-discrete; }
   .c-notification-center__panel:not([hidden]) { opacity: 1; translate: 0 0; @starting-style { opacity: 0; translate: 0 calc(var(--reveal-distance) * 0.2); } }
   .c-notification-center__item { padding: var(--space-2xs) var(--space-xs); font-size: var(--type-sm); }
-  .c-notification-center__badge { position: absolute;     inset-block-start: calc(-0.25rem * var(--density, 1));
-    inset-inline-end: calc(-0.25rem * var(--density, 1));
+  .c-notification-center__badge { position: absolute;     inset-block-start: calc(var(--space-3xs) * -1 * var(--density, 1));
+    inset-inline-end: calc(var(--space-3xs) * -1 * var(--density, 1));
     z-index: 1; }
   /* -- Stepper (form) ---------------------------------------------------- */
   .c-stepper { display: block; }
@@ -89,7 +89,7 @@
     .c-command-palette[popover] { display: none; }
     .c-command-palette[popover].is-open { display: block; }
   }
-  .c-command-palette__list {     max-block-size: calc(16rem * var(--density, 1)); overflow: auto; }
+  .c-command-palette__list {     max-block-size: calc(16rem * var(--density, 1)); overflow: auto; display: flex; flex-direction: column; gap: var(--space-3xs); }
   .c-command-palette__item { padding: var(--space-2xs) var(--space-xs); cursor: pointer; font-size: var(--type-sm); }
   .c-command-palette__item.is-active { background: var(--color-primary-soft); color: var(--color-primary-text); }
   .c-command-palette__group { padding: var(--space-2xs) var(--space-xs); font-size: var(--type-xs); font-weight: var(--weight-semibold, 600); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
@@ -120,7 +120,7 @@
   /* -- Tour -------------------------------------------------------------- */
   .c-tour { position: fixed; z-index: var(--z-tooltip); background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-sm); box-shadow: var(--shadow-md);     max-inline-size: calc(18rem * var(--density, 1)); }
   .c-tour__tip { font-size: var(--type-sm); margin-block-end: var(--space-xs); }
-  .c-tour__nav { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+  .c-tour__nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2xs); }
   .c-tour__nav > * {
     min-inline-size: 0;
     overflow-wrap: anywhere;
@@ -173,7 +173,7 @@
   .c-swatch__btn { inline-size: 100%; block-size: 100%; border: none; background: transparent; cursor: pointer; }
   /* -- Calendar ---------------------------------------------------------- */
   .c-calendar { display: block; }
-  .c-calendar__grid { display: grid;     grid-template-columns: repeat(7, minmax(calc(2.75rem * var(--density, 1)), 1fr)); gap: 2px; }
+  .c-calendar__grid { display: grid;     grid-template-columns: repeat(7, minmax(var(--target-control), 1fr)); gap: 2px; }
   /* The ARIA rows must not become layout boxes: the seven-column flow is drawn */
   .c-calendar__row { display: contents; }
   .c-calendar__weekday { font-size: var(--type-xs); color: var(--color-text-muted); text-align: center; }
@@ -187,7 +187,7 @@
     overflow-wrap: anywhere;
   }
   .c-calendar__title { font-weight: 600; font-size: var(--type-sm); }
-  .c-calendar__prev, .c-calendar__next, .c-calendar__prev-year, .c-calendar__next-year {     min-inline-size: calc(2rem * var(--density, 1)); }
+  .c-calendar__prev, .c-calendar__next, .c-calendar__prev-year, .c-calendar__next-year {     min-inline-size: var(--target-option); }
   /* -- Carousel ---------------------------------------------------------- */
   contour-carousel { display: block; min-block-size: 4rem; }
   .c-carousel { display: block; position: relative; min-block-size: 4rem; }
@@ -211,8 +211,8 @@
     inset-block-start: 50%;
     transform: translateY(-50%);
     /* Larger than c-btn--sm: the chevron has to read at a glance. */
-    inline-size: calc(2.25rem * var(--density, 1));
-    block-size: calc(2.25rem * var(--density, 1));
+    inline-size: calc(var(--target-control) * var(--density, 1));
+    block-size: calc(var(--target-control) * var(--density, 1));
     font-size: var(--type-lg);
     line-height: 1;
   }
@@ -243,8 +243,8 @@
   .c-tree__row {
     display: flex;
     align-items: center;
-    gap: calc(0.25rem * var(--density, 1));
-    padding: calc(0.125rem * var(--density, 1)) calc(0.375rem * var(--density, 1));
+    gap: calc(var(--space-3xs) * var(--density, 1));
+    padding: calc(var(--space-3xs) * var(--density, 1)) calc(var(--space-2xs) * var(--density, 1));
     border-radius: var(--radius-sm);
     cursor: default;
   }
@@ -254,8 +254,8 @@
   .c-tree__toggle {
     display: inline-grid;
     place-items: center;
-    inline-size: calc(1.5rem * var(--density, 1));
-    block-size: calc(1.5rem * var(--density, 1));
+    inline-size: var(--target-option);
+    block-size: var(--target-option);
     border: none;
     background: transparent;
     color: var(--color-text-muted);
@@ -275,7 +275,7 @@
     transition: transform var(--dur-fast) var(--ease-out-expo);
   }
   .c-tree__children {
-    padding-inline-start: calc(1.25rem * var(--density, 1));
+    padding-inline-start: calc(var(--space-md) * var(--density, 1));
     interpolate-size: allow-keywords;
     transition:
       block-size var(--dur-base) var(--ease-out-expo),
@@ -287,14 +287,14 @@
   .c-tree__leaf {
     display: flex;
     align-items: center;
-    gap: calc(0.25rem * var(--density, 1));
-    padding: calc(0.125rem * var(--density, 1)) calc(0.375rem * var(--density, 1));
+    gap: calc(var(--space-3xs) * var(--density, 1));
+    padding: calc(var(--space-3xs) * var(--density, 1)) calc(var(--space-2xs) * var(--density, 1));
     color: var(--color-text);
   }
   .c-tree__leaf::before {
     content: "";
-    inline-size: calc(0.5rem * var(--density, 1));
-    block-size: calc(0.5rem * var(--density, 1));
+    inline-size: calc(var(--space-2xs) * var(--density, 1));
+    block-size: calc(var(--space-2xs) * var(--density, 1));
     border-radius: 50%;
     background: var(--color-border-subtle);
     flex: none;
@@ -308,15 +308,15 @@
   }
   .c-notification-center__bullet {
     display: inline-block;
-    inline-size: calc(1.25rem * var(--density, 1));
-    block-size: calc(1.25rem * var(--density, 1));
+    inline-size: var(--target-option);
+    block-size: var(--target-option);
     border-radius: 50%;
     background: var(--color-primary);
   }
   .c-notification-center__badge {
     position: absolute;
-    inset-block-start: calc(-0.25rem * var(--density, 1));
-    inset-inline-end: calc(-0.25rem * var(--density, 1));
+    inset-block-start: calc(var(--space-3xs) * -1 * var(--density, 1));
+    inset-inline-end: calc(var(--space-3xs) * -1 * var(--density, 1));
     z-index: 2;
   }
   .c-stepper__prev, .c-stepper__next { /* inherits c-btn */ }

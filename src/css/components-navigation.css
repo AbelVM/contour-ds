@@ -13,18 +13,18 @@
   .c-tabs__list {
     display: flex;
     align-items: center;
-    gap: calc(0.15rem * var(--density, 1));
+    gap: calc(var(--space-3xs) * var(--density, 1));
     border-block-end: 1px solid var(--color-border);
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    scroll-padding-inline: calc(0.5rem * var(--density, 1));
+    scroll-padding-inline: calc(var(--space-2xs) * var(--density, 1));
     scroll-snap-type: x mandatory;
     min-inline-size: 0;
     scrollbar-width: none;
   }
 
   @container (inline-size < 24rem) {
-    .c-tabs__list { gap: calc(0.05rem * var(--density, 1)); }
+    .c-tabs__list { gap: calc(var(--space-3xs) * 0.2 * var(--density, 1)); }
     .c-tabs__tab { padding-inline: var(--space-xs); font-size: var(--type-xs); }
   }
 
@@ -32,14 +32,14 @@
     display: none;
   }
 
-  .c-tabs__tab {
+.c-tabs__tab {
     position: relative;
     scroll-snap-align: start;
-/* Closable tab uses div (button can't contain close control); inline-flex matches button layout. */
+ /* Closable tab uses div (button can't contain close control); inline-flex matches button layout. */
     display: inline-flex;
     align-items: center;
     min-block-size: var(--target-control);
-    padding: calc(0.85rem * var(--density, 1)) calc(0.9rem * var(--density, 1));
+    padding: calc(var(--space-xs) * var(--density, 1)) calc(var(--space-sm) * var(--density, 1));
     background: none;
     border: none;
     font-size: var(--type-xs);
@@ -57,7 +57,7 @@
     content: "";
     position: absolute;
     inset-block-end: -1px;
-    inset-inline: calc(0.6rem * var(--density, 1));
+    inset-inline: calc(var(--space-xs) * var(--density, 1));
     block-size: 2px;
     background: var(--color-primary);
     transform: scaleX(0);
@@ -107,7 +107,7 @@
     inset-block-end: auto;
     inset-inline-end: -1px;
     inset-inline-start: auto;
-    inset-block: calc(0.6rem * var(--density, 1));
+    inset-block: calc(var(--space-xs) * var(--density, 1));
     inline-size: 2px;
     block-size: auto;
     transform: scaleY(0);
@@ -153,8 +153,8 @@
   .c-segmented {
     display: inline-flex;
     min-inline-size: 0;
-    padding: 3px;
-    gap: 2px;
+    padding: calc(var(--space-3xs) * 0.75);
+    gap: calc(var(--space-3xs) * 0.5);
     border-radius: var(--radius-pill);
     border: 1px solid var(--color-border);
     background: var(--color-surface-1);
@@ -170,8 +170,8 @@
   .c-segmented__option {
     display: inline-flex;
     align-items: center;
-    gap: calc(0.35rem * var(--density, 1));
-    padding: calc(0.55rem * var(--density, 1)) calc(0.8rem * var(--density, 1));
+    gap: calc(var(--space-2xs) * var(--density, 1));
+    padding: calc(var(--space-2xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1));
     min-width: 0;
     min-block-size: var(--target-option);
     border: none;
@@ -252,7 +252,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-sm);
-    padding-block: calc(1rem * var(--density, 1));
+    padding-block: calc(var(--space-sm) * var(--density, 1));
     cursor: pointer;
     list-style: none;
     font-family: var(--font-display);
@@ -270,7 +270,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-sm);
-    padding-block: calc(1rem * var(--density, 1));
+    padding-block: calc(var(--space-sm) * var(--density, 1));
     cursor: pointer;
     list-style: none;
     font-family: var(--font-display);
@@ -296,8 +296,8 @@
     margin-inline-start: auto;
     display: grid;
     place-items: center;
-    inline-size: calc(1.75rem * var(--density, 1));
-    block-size: calc(1.75rem * var(--density, 1));
+    inline-size: calc(var(--space-lg) * var(--density, 1));
+    block-size: calc(var(--space-lg) * var(--density, 1));
     border-radius: 50%;
     border: 1px solid var(--color-border);
     color: var(--color-text-muted);
@@ -318,13 +318,13 @@
     border-color: color-mix(in oklab, var(--color-primary) 35%, transparent);
   }
 
-  .c-disclosure__body {
-    padding-block-end: calc(1.1rem * var(--density, 1));
+.c-disclosure__body {
+    padding-block-end: calc(var(--space-md) * var(--density, 1));
     color: var(--color-text-muted);
     font-size: var(--type-sm);
     line-height: var(--leading-relaxed);
     max-inline-size: var(--measure-prose);
-/* interpolate-size: allow-keywords enables smooth height transitions to/from auto (progressive enhancement). */
+ /* interpolate-size: allow-keywords enables smooth height transitions to/from auto (progressive enhancement). */
     interpolate-size: allow-keywords;
     transition: block-size var(--dur-base) var(--ease-out-expo),
       opacity var(--dur-base) var(--ease-standard);
@@ -342,8 +342,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: calc(2.4rem * var(--density, 1));
-    block-size: calc(2.4rem * var(--density, 1));
+    inline-size: calc(var(--space-xl) * var(--density, 1));
+    block-size: calc(var(--space-xl) * var(--density, 1));
     border-radius: 50%;
     border: 1px solid var(--color-control-edge);
     background: var(--color-surface-1);
@@ -378,9 +378,9 @@
     display: inline-grid;
     place-items: center;
     grid-auto-flow: column;
-    gap: calc(0.125rem * var(--density, 1));
-    inline-size: calc(1.5rem * var(--density, 1));
-    block-size: calc(1.5rem * var(--density, 1));
+    gap: calc(var(--space-3xs) * 0.5 * var(--density, 1));
+    inline-size: calc((var(--space-sm) + var(--space-2xs)) * var(--density, 1));
+    block-size: calc((var(--space-sm) + var(--space-2xs)) * var(--density, 1));
   }
   .c-scheme-toggle__sun,
   .c-scheme-toggle__moon,

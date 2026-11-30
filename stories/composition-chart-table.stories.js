@@ -14,7 +14,7 @@ export const ChartWithTableCrossSelection = {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
     wrap.style.gridTemplateColumns = "1fr 1fr";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
     wrap.innerHTML = `
       <div>
         <h3>Volume by Region</h3>
@@ -54,7 +54,7 @@ export const ChartWithTimeSlider = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
     wrap.innerHTML = `
       <contour-chart
         id="timeseries-chart"
@@ -85,7 +85,7 @@ export const MultiSeriesChartWithLegendToggle = {
   render: () => {
     const wrap = document.createElement("div");
     wrap.style.display = "grid";
-    wrap.style.gap = "1rem";
+    wrap.style.gap = "var(--space-sm)";
     wrap.innerHTML = `
       <contour-chart
         id="multi-chart"
