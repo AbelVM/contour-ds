@@ -8271,6 +8271,77 @@
         },
         {
           "kind": "class",
+          "name": "ContourDataQualityElement",
+          "tagName": "contour-data-quality",
+          "customElement": true,
+          "description": "Contour component c-data-quality (complete-widget).",
+          "attributes": [
+            {
+              "name": "accuracy",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-data-quality."
+            },
+            {
+              "name": "completeness",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-data-quality."
+            },
+            {
+              "name": "freshness",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-data-quality."
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-data-quality."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "accuracy",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "accuracy"
+            },
+            {
+              "kind": "field",
+              "name": "completeness",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "completeness"
+            },
+            {
+              "kind": "field",
+              "name": "freshness",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "freshness"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "label"
+            }
+          ]
+        },
+        {
+          "kind": "class",
           "name": "ContourDataTableElement",
           "tagName": "contour-data-table",
           "customElement": true,
@@ -19087,6 +19158,47 @@
                 "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
               },
               "description": "Dispatched by contour-number-field."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "ContourOfflineElement",
+          "tagName": "contour-offline",
+          "customElement": true,
+          "description": "Contour component c-offline (complete-widget).",
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-offline."
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-offline."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "status"
             }
           ]
         },
@@ -30713,6 +30825,13 @@
                 "text": "CustomEvent<{ count, index, label, message, open, value }>"
               },
               "description": "Dispatched by contour-toast."
+            },
+            {
+              "name": "contour:toast-action",
+              "type": {
+                "text": "CustomEvent<{ action }>"
+              },
+              "description": "Dispatched by contour-toast."
             }
           ]
         },
@@ -32597,6 +32716,14 @@
         },
         {
           "kind": "custom-element-definition",
+          "name": "contour-data-quality",
+          "declaration": {
+            "name": "ContourDataQualityElement",
+            "module": "dist/contour-wc.esm.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
           "name": "contour-data-table",
           "declaration": {
             "name": "ContourDataTableElement",
@@ -33240,6 +33367,14 @@
           "name": "contour-number-field",
           "declaration": {
             "name": "ContourNumberFieldElement",
+            "module": "dist/contour-wc.esm.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "contour-offline",
+          "declaration": {
+            "name": "ContourOfflineElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -35599,6 +35734,12 @@
       "name": "contour:dismiss",
       "keys": [
         "label"
+      ]
+    },
+    {
+      "name": "contour:toast-action",
+      "keys": [
+        "action"
       ]
     },
     {

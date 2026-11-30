@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contour — vanilla HTML starter</title>
+  <!-- Follow the OS colour scheme; the reflow gate flips this axis. -->
+  <meta name="color-scheme" content="light dark">
+  <!-- The whole system, one stylesheet. Copy dist/ beside this file. -->
+  <link rel="stylesheet" href="../dist/contour.min.css">
+</head>
+<body>
+  <main class="container section">
+    <h1>Contour vanilla starter</h1>
+    <p>A minimal page that loads the design system straight off <code>dist/</code> — no build step, no framework. Copy this file and the <code>dist/</code> folder together and it runs.</p>
+
+    <contour-card title="Card from a tag">
+      <p>Body content slotted into the card.</p>
+    </contour-card>
+
+    <contour-btn variant="primary">Primary button</contour-btn>
+    <contour-badge variant="accent" label="Accent badge"></contour-badge>
+    <contour-input placeholder="Type here"></contour-input>
+    <contour-alert variant="info" title="Info">An alert message.</contour-alert>
+  </main>
+
+  <!-- The self-contained WC monolith defines every element; load it as a module. -->
+  <script type="module" src="../dist/contour-wc.esm.min.js"></script>
+</body>
+</html>

@@ -703,6 +703,17 @@
     "description": "Contour c-data-grid (complete-widget)",
     "scope": "html,vue,jsx,tsx"
   },
+  "Contour: contour-data-quality": {
+    "prefix": [
+      "contour-data-quality",
+      "c-data-quality"
+    ],
+    "body": [
+      "<contour-data-quality label=\"${1:label}\">$0</contour-data-quality>"
+    ],
+    "description": "Contour c-data-quality (complete-widget)",
+    "scope": "html,vue,jsx,tsx"
+  },
   "Contour: contour-data-table": {
     "prefix": [
       "contour-data-table",
@@ -1592,6 +1603,17 @@
       "<contour-number-field value=\"${1:value}\" label=\"${2:label}\">$0</contour-number-field>"
     ],
     "description": "Contour c-number-field (complete-widget)",
+    "scope": "html,vue,jsx,tsx"
+  },
+  "Contour: contour-offline": {
+    "prefix": [
+      "contour-offline",
+      "c-offline"
+    ],
+    "body": [
+      "<contour-offline label=\"${1:label}\">$0</contour-offline>"
+    ],
+    "description": "Contour c-offline (complete-widget)",
     "scope": "html,vue,jsx,tsx"
   },
   "Contour: contour-pager": {

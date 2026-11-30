@@ -135,8 +135,11 @@
   .c-sheet.is-open {
     display: flex;
     opacity: 1;
+    transform: translateY(0);
+    transition: opacity var(--dur-base) var(--ease-out-expo), transform var(--dur-base) var(--ease-out-expo);
     @starting-style {
       opacity: 0;
+      transform: translateY(12px);
     }
   }
 

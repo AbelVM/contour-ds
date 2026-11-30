@@ -10,6 +10,30 @@
 - Mixed page (3+ families): long tasks < 50 ms, input delay < 100 ms,
   CLS < 0.1, DOM growth bounded.
 
+## Per-component mount/render budgets (R33-62)
+
+Each component's `render()` + `enhance()` pass (mount → style + layout, p75
+across five warm mounts) must stay under these ceilings on the lab Chromium
+profile. A component that exceeds its budget is a performance bug, not a
+tuning opportunity.
+
+| Family | Example components | Mount + render budget |
+|---|---|---|
+| Form controls | `contour-input`, `contour-select`, `contour-range` | 8 ms |
+| Buttons & badges | `contour-btn`, `contour-badge`, `contour-chip` | 4 ms |
+| Data display | `contour-kpi`, `contour-meter`, `contour-gauge` | 12 ms |
+| Charts | `contour-chart`, `contour-sparkline`, `contour-donut` | 30 ms |
+| Tables | `contour-table` (100 rows) | 60 ms |
+| Overlays | `contour-dialog`, `contour-drawer`, `contour-sheet` | 10 ms |
+| Navigation | `contour-menu`, `contour-tree`, `contour-tabs` | 15 ms |
+| Map chrome | `contour-map-panel`, `contour-layer-panel` | 20 ms |
+| Composition | `contour-panel`, `contour-dash-shell` | 8 ms |
+
+These are ceilings for the initial render only; re-render on attribute change
+should be significantly cheaper (keyed reconciliation, `ensure()`). The
+`perf-budget.mjs` gate will be extended to assert per-component budgets in a
+future pass.
+
 ## Measurement
 
 - `tools/audit/perf-budget.mjs` enforces the budgets above in a real Chromium

@@ -407,7 +407,10 @@ class ContourEmpty extends ContourBase {
       const title = this.getAttribute("title") || (state === "filtered" ? "Nothing matches" : state === "error" ? "Could not load" : "No data yet");
       const body = this.getAttribute("body") || (state === "filtered" ? "Try clearing some filters." : state === "error" ? "Check your connection and try again." : "There is nothing to show here yet.");
       const action = this.getAttribute("action") || (state === "filtered" ? "Clear filters" : state === "error" ? "Retry" : "");
-      const icon = this.getAttribute("icon");
+      const illustration = this.getAttribute("illustration");
+      // R33-120: with no explicit icon or illustration, fall back to the brand
+      // mark (i-mark) — a restrained default that reuses the existing glyph.
+      const icon = this.getAttribute("icon") || (illustration ? "" : "i-mark");
       if (icon) {
         const ic = this.ensure(".c-empty__icon", () => { const el = document.createElement("span"); el.className = "c-empty__icon"; return el; });
         setHTML(ic, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + String(icon).replace(/[^a-zA-Z0-9_-]/g, "") + '" /></svg>');
@@ -415,7 +418,6 @@ class ContourEmpty extends ContourBase {
         const ic = this.querySelector(".c-empty__icon");
         if (ic) ic.remove();
       }
-      const illustration = this.getAttribute("illustration");
       if (illustration) {
         const il = this.ensure(".c-empty__illustration", () => { const el = document.createElement("div"); el.className = "c-empty__illustration"; return el; });
         setHTML(il, sanitizeHtml(illustration));
@@ -895,13 +897,27 @@ class ContourToast extends ContourBase {
         close.textContent = "×";
         this.appendChild(close);
       }
+      // R33-100: auto-dismiss progress bar (hidden when duration is 0).
+      let prog = this.querySelector(".c-toast__progress");
+      if (this._durationMs() > 0) {
+        if (!prog) { prog = document.createElement("span"); prog.className = "c-toast__progress"; prog.setAttribute("aria-hidden", "true"); this.appendChild(prog); }
+      } else if (prog) {
+        prog.remove();
+      }
     }
     enhance() {
       if (this._wiredToast) return;
       this._wiredToast = true;
       this.addEventListener("click", (e) => {
         const close = e.target && e.target.closest ? e.target.closest(".c-toast__close") : null;
-        if (close) { e.preventDefault(); this._dismiss(); }
+        if (close) { e.preventDefault(); this._dismiss(); return; }
+        // R33-99: the action button (e.g. "Undo") emits its intent, then dismisses.
+        const action = e.target && e.target.closest ? e.target.closest(".c-toast__action") : null;
+        if (action) {
+          e.preventDefault();
+          this.dispatchEvent(new CustomEvent("contour:toast-action", { bubbles: true, composed: true, detail: { action: this.getAttribute("action") } }));
+          this._dismiss();
+        }
       });
       const pause = () => { clearTimeout(this._toastTimer); this._toastTimer = null; };
       this.addEventListener("mouseenter", pause);
@@ -920,6 +936,9 @@ class ContourToast extends ContourBase {
       clearTimeout(this._toastTimer);
       this._toastTimer = null;
       const ms = this._durationMs();
+      // R33-100: the CSS progress bar drains over the same duration.
+      if (ms > 0) this.style.setProperty("--toast-ms", ms + "ms");
+      else this.style.removeProperty("--toast-ms");
       if (ms > 0) this._toastTimer = setTimeout(() => this._dismiss(), ms);
     }
     _dismiss() {
@@ -1133,3 +1152,25 @@ class ContourToastHost extends ContourBase {
     }
   }
   define("contour-toast-host", ContourToastHost);
+
+/**
+ * Offline (R33-48): a system-wide connectivity indicator. Attributes: `status`
+ * (online / offline / queued) and `label`. The status drives a modifier class
+ * and the dot colour; the label defaults per status but is overridable.
+ */
+class ContourOffline extends ContourBase {
+    static get observed() { return ["status", "label"]; }
+    static get properties() { return { status: { attribute: "status" }, label: { attribute: "label" } }; }
+    render() {
+      this.classList.add("c-offline");
+      Array.from(this.classList).forEach((c) => { if (c.startsWith("c-offline--")) this.classList.remove(c); });
+      if (!this.hasAttribute("role")) this.setAttribute("role", "status");
+      const status = this.getAttribute("status") || "online";
+      this.classList.add("c-offline--" + status);
+      const label = this.getAttribute("label") || (status === "offline" ? "Offline" : status === "queued" ? "Changes queued" : "Online");
+      this.ensure(".c-offline__dot", () => { const d = document.createElement("span"); d.className = "c-offline__dot"; d.setAttribute("aria-hidden", "true"); return d; });
+      const text = this.ensure(".c-offline__text", () => { const t = document.createElement("span"); t.className = "c-offline__text"; return t; });
+      text.textContent = label;
+    }
+  }
+  define("contour-offline", ContourOffline);

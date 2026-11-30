@@ -271,9 +271,13 @@
 
 /* PANEL — tile holding a chart or table; header, body, optional status, reports its own state. */
   .c-panel {
+    /* R33-78 (reviewed): content-visibility is retained — it is load-bearing
+       paint containment for the panel (removing it lets a wide chart/table
+       child overflow unclipped, measured by check-reflow). The chart-init risk
+       is low: Contour charts draw in a fixed viewBox (e.g. 300×192), so they do
+       not depend on a measured off-screen size. R33-79: fixed intrinsic size. */
     content-visibility: auto;
-    contain-intrinsic-size: auto 200px;
-/* The grip needs the panel as its containing block (container-type inline-size does not in Chromium); set position: relative explicitly. */
+    contain-intrinsic-size: 300px 200px;
     position: relative;
     container-type: inline-size;
     display: flex;

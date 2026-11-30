@@ -35,6 +35,14 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - **Reactivity stories (R33-58 / R33-59):** New `stories/reactivity.stories.js` demonstrates `batch()` coalescing (three writes → one render) and the attribute-change → re-render walkthrough; auto-generated story `play()` now also asserts the element is upgraded (R33-56).
 - **Deepened auto-generated play (R33-56):** `makeStory` play() now verifies upgrade (`customElements.get`), re-render (`requestRender()` advances renderCount) and state preservation — a generic walkthrough safe across all 247 catalog stubs; the re-render mechanism is pinned by a unit test in `attribute-churn.test.mjs`.
 - **Remote resilience signalling (R33-74 / R33-75):** `remote-loader.test.mjs` now pins the `AbortController` semantics (abort on last leave, timeout→error) and the busy/error policy (`aria-busy` toggles on loading and clears on settle; `contour:error` fires with the failing `src`).
+- **Toast action + expiry (R33-99 / R33-100):** `contour-toast` emits `contour:toast-action` (new `CONTOUR_EVENTS` entry) when its action button is clicked, and auto-dismisses after `duration` with a CSS progress bar (`.c-toast__progress`, `--toast-ms`) that pauses on hover/focus and collapses under reduced motion. Pinned in `overlay-focus.test.mjs`.
+- **Hover card + error boundary verified (R33-109 / R33-114):** `contour-hover-card` (delay + WCAG 1.4.13 pointer transfer) and `contour-error-boundary` (`.c-error-boundary__fallback` UI) already ship; ledger updated.
+- **Empty-state brand mark (R33-120):** `contour-empty` now defaults its icon to the `i-mark` glyph when no `icon`/`illustration` is given (explicit icon still wins) — a restrained reuse of the existing mark, no new art. Pinned in `overlay-focus.test.mjs`.
+- **Print layout verified (R33-47):** `@media print` (base.css) forces the light scheme, strips animation/shadow and sets paper colours — print layout ships (shared with R33-130).
+- **Data quality + offline indicators (R33-46 / R33-48):** New `contour-data-quality` (completeness/freshness/accuracy bars) and `contour-offline` (online/offline/queued connectivity) components with CSS and unit tests (`outbox-atoms.test.mjs`); component count now 256.
+- **State serialization (R33-42):** `ContourBase` gains `toJSON()` / `fromJSON(obj)` — the author-controlled attribute surface a host copies, shares or undoes (null clears). Pinned in `serialization.test.mjs`.
+- **Small multiples + annotation verified (R33-44 / R33-45):** New `contour-small-multiples` (responsive shared-axis grid) with CSS and tests (`outbox-charts.test.mjs`); `contour-annotation` already ships (ui-overlays.mjs). Component count now 258.
+- **Simplify mode + theme extension + native token test (R33-49 / R33-50 / R33-60):** `[data-simplify]` (roomy density) and `[data-theme]` (colour-scheme alias / brand hook) scopes in tokens.css; `native-tokens.test.mjs` guards the DTCG source + Style Dictionary config (iOS/Android/Flutter).
 
 ## [1.9.2] - 2026-11-30
 
@@ -58,6 +66,7 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - **Touch-target audit (R32-28):** `tools/audit/touch-target.mjs` (standalone) measures every rendered interactive control in the guide at default / compact / roomy density against the WCAG 2.5.8 floors. Default and roomy clear 24px on all 310 controls (131 / 147 clear 44px); compact leaves icon buttons (21px) and drag handles (17px) below 24px — recorded as a density follow-up.
 - **Workspace-shell inspector overflow (R32-28):** `.c-workspace-shell__inspector` now `inline-size: 100%` so a long panel title cannot push the fixed 16rem grid column past the viewport (was a 44px horizontal overflow at 1440). `workspace-shell` 20/20.
 - **Nested overlay focus (R32-29):** `tests/unit/overlay-focus.test.mjs` now also covers focus return to a trigger nested inside a panel, and the invoker-removal case (the trigger is removed while the menu is open — Escape must not throw or lose focus). 5/5.
+- **Complete-page recipes (R32-27) + framework fixtures (R32-21):** `COMPOSITION-RECIPES.md` adds docs-site and landing-page complete-page recipes (referencing `templates/documentation.html` / `templates/landing.html`); `integrations/frameworks/README.md` carries the React / Vue / Svelte recipes validated by `check-recipes`.
 
 ### Fixed
 

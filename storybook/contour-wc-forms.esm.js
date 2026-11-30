@@ -1194,9 +1194,12 @@ class ContourRange extends ContourBase {
           if (c) c.remove();
         }
        if (rangeMode) {
-         // remove single input if present
+         // R32-04: drop the previous single-thumb input when switching into dual
+         // mode, otherwise it lingers beside the low/high pair. Keep focus on the
+         // control by moving it to the low thumb if the removed input held it.
          const single = this.querySelector("input.c-range:not(.c-range__low):not(.c-range__high)");
-         // keep generic input? We'll use two named inputs
+         const singleHadFocus = !!single && this.ownerDocument.activeElement === single;
+         if (single) single.remove();
          let lowInput = this.querySelector("input.c-range__low");
          if (!lowInput) { lowInput = document.createElement("input"); lowInput.type = "range"; lowInput.className = "c-range c-range__low"; lowInput.setAttribute("part", "input"); this.appendChild(lowInput); }
          let highInput = this.querySelector("input.c-range__high");
@@ -1214,11 +1217,15 @@ class ContourRange extends ContourBase {
          else { highInput.value = highVal; this._rangeUserHigh = null; this._rangeAttrHighAtDirty = null; }
          const label = this.getAttribute("label");
          if (label) { lowInput.setAttribute("aria-label", label + " low"); highInput.setAttribute("aria-label", label + " high"); }
+         if (singleHadFocus) lowInput.focus();
 // Remove hidden mirrors from previous dual render.
        } else {
          // remove dual inputs and any leftover mirrors from a dual render
+         const dualHadFocus = this.contains(this.ownerDocument.activeElement) &&
+           !!this.ownerDocument.activeElement.matches("input.c-range__low, input.c-range__high");
          Array.from(this.querySelectorAll("input.c-range__low, input.c-range__high, input[type='hidden'][data-range]")).forEach((n) => n.remove());
          const input = this.ensure("input.c-range", () => { const el = document.createElement("input"); el.type = "range"; el.setAttribute("part", "input"); return el; });
+         if (dualHadFocus) input.focus();
          // ensure class
          input.className = "c-range";
          input.type = "range";

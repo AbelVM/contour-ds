@@ -4,14 +4,14 @@
   "generatedBy": "tools/build.mjs, from tools/lib/inventory.mjs",
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
-    "blocks": 254,
-    "elements": 955,
-    "variants": 148,
-    "states": 438,
-    "tokens": 3014,
+    "blocks": 256,
+    "elements": 961,
+    "variants": 150,
+    "states": 442,
+    "tokens": 3039,
     "vars": 16,
-    "inputs": 28,
-    "tokensIndexed": 208
+    "inputs": 30,
+    "tokensIndexed": 209
   },
   "blocks": [
     {
@@ -48,12 +48,22 @@
       "booleanAttributes": [
         "exclusive"
       ],
+      "controlledProperties": [
+        "exclusive",
+        "items",
+        "src"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "accordion"
       ],
+      "events": [
+        "contour:toggle"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-text-muted",
@@ -104,12 +114,21 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "items",
+        "src"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "activity"
       ],
+      "events": [
+        "contour:activity-select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-accent",
         "--color-danger",
@@ -176,8 +195,19 @@
       "booleanAttributes": [
         "unread-only"
       ],
+      "controlledProperties": [
+        "filter",
+        "items"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:activity-clear",
+        "contour:activity-filter",
+        "contour:activity-select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-border-subtle",
@@ -230,12 +260,20 @@
         "title"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "advanced"
       ],
+      "events": [
+        "contour:advanced-toggle"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-text",
         "--type-sm",
@@ -269,12 +307,22 @@
         "demo"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "demo",
+        "name",
+        "note"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "affordance"
       ],
+      "events": [
+        "contour:affordance-activate"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-border",
@@ -316,12 +364,19 @@
         "title"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "name",
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "affordances"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--space-md"
       ],
@@ -383,6 +438,15 @@
       "booleanAttributes": [
         "closable"
       ],
+      "controlledProperties": [
+        "action",
+        "actions",
+        "body",
+        "closable",
+        "icon",
+        "title",
+        "variant"
+      ],
       "slots": [
         "title",
         "",
@@ -395,6 +459,12 @@
         "actions",
         "close"
       ],
+      "events": [
+        "contour:action",
+        "contour:close"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-accent",
@@ -456,8 +526,15 @@
         "heading"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "heading",
+        "title"
+      ],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-text",
         "--space-sm",
@@ -489,12 +566,19 @@
         "label"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "href",
+        "label"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "anchor"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-text-subtle",
         "--dur-fast",
@@ -543,8 +627,27 @@
         "loop",
         "playing"
       ],
+      "controlledProperties": [
+        "loop",
+        "markers",
+        "max",
+        "min",
+        "playing",
+        "progress",
+        "speed",
+        "step"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:loop-change",
+        "contour:seek",
+        "contour:speed-change",
+        "contour:time-change",
+        "contour:toggle"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-primary",
         "--color-text-subtle",
@@ -577,8 +680,19 @@
         "y"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "label",
+        "x",
+        "y"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:drag",
+        "contour:dragend"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-border",
@@ -619,12 +733,18 @@
         "title"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "app"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-canvas",
         "--color-text",
@@ -658,12 +778,18 @@
         "title"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "app-body"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--space-2xs",
         "--space-md"
@@ -704,12 +830,22 @@
         "status"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "name",
+        "size",
+        "src",
+        "status",
+        "variant"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "avatar"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-accent-soft",
         "--color-accent-text",
@@ -753,8 +889,15 @@
         "max"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "items",
+        "max"
+      ],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-surface-1",
         "--color-surface-2",
@@ -809,12 +952,25 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "format",
+        "locale",
+        "max",
+        "min",
+        "orientation",
+        "src",
+        "ticks",
+        "values"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "axis"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--chart-axis",
         "--chart-label",
@@ -868,12 +1024,21 @@
       "booleanAttributes": [
         "removable"
       ],
+      "controlledProperties": [
+        "label",
+        "removable",
+        "size",
+        "variant"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "badge"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-accent-soft",
@@ -930,8 +1095,15 @@
         "max"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "count",
+        "max"
+      ],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-text-subtle",
@@ -969,8 +1141,15 @@
         "variant"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "message",
+        "variant"
+      ],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-danger",
         "--color-danger-text",
@@ -1016,8 +1195,18 @@
         "label"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "items",
+        "label",
+        "value"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:map-style"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-focus-ring",
@@ -1069,6 +1258,13 @@
         "selected"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "axisX",
+        "axisY",
+        "colors",
+        "selected",
+        "size"
+      ],
       "slots": [
         ""
       ],
@@ -1076,6 +1272,12 @@
         "bivariate",
         "matrix"
       ],
+      "events": [
+        "contour:clear",
+        "contour:select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-border-subtle",
@@ -1130,6 +1332,13 @@
         "selected"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "axisX",
+        "axisY",
+        "colors",
+        "selected",
+        "size"
+      ],
       "slots": [
         ""
       ],
@@ -1137,6 +1346,11 @@
         "legend",
         "matrix"
       ],
+      "events": [
+        "contour:clear"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-focus-ring",
         "--color-surface-2",
@@ -1173,12 +1387,16 @@
       "states": [],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [
         ""
       ],
       "parts": [
         "box"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-surface-1",
@@ -1210,6 +1428,10 @@
         "tag"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "name",
+        "tag"
+      ],
       "slots": [
         "mark",
         "name"
@@ -1219,6 +1441,9 @@
         "mark",
         "name"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-text-strong",
@@ -1279,12 +1504,18 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [
         ""
       ],
       "parts": [
         "breadcrumb"
       ],
+      "events": [
+        "contour:select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-text-muted",
         "--color-text-strong",
@@ -1324,12 +1555,18 @@
         "level"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "level"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "brownout"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-text-muted",
         "--type-xs"
@@ -1376,11 +1613,26 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "end",
+        "max",
+        "min",
+        "src",
+        "start"
+      ],
       "slots": [],
       "parts": [
         "brush",
         "selection"
       ],
+      "events": [
+        "contour:brush",
+        "contour:brush-end",
+        "contour:brush-start",
+        "contour:filter-change"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-focus-ring",
@@ -1411,7 +1663,7 @@
         "components-shell.css",
         "utilities.css"
       ],
-      "rules": 42,
+      "rules": 46,
       "elements": [],
       "variants": [
         "c-btn--accent",
@@ -1432,6 +1684,7 @@
         ":first-child",
         ":hover",
         ":last-child",
+        "[aria-busy=\"true\"]",
         "[aria-disabled=\"true\"]",
         "[aria-pressed=\"true\"]",
         "[data-copied=\"true\"]",
@@ -1451,12 +1704,24 @@
       "booleanAttributes": [
         "disabled"
       ],
+      "controlledProperties": [
+        "color",
+        "disabled",
+        "label",
+        "size",
+        "variant"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "btn"
       ],
+      "events": [
+        "contour:activate"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-accent",
@@ -1489,6 +1754,7 @@
         "--ease-linear",
         "--ease-out-expo",
         "--ease-standard",
+        "--fill-hatch-1",
         "--font-sans",
         "--opacity-disabled",
         "--radius-pill",
@@ -1542,12 +1808,20 @@
         "title"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "btn-group"
       ],
+      "events": [
+        "contour:btn-group-change"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--radius-pill",
         "--space-2xs"
@@ -1596,8 +1870,22 @@
       "booleanAttributes": [
         "range"
       ],
+      "controlledProperties": [
+        "end",
+        "month",
+        "range",
+        "start",
+        "value",
+        "year"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:change",
+        "contour:select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-on-primary",
@@ -1656,6 +1944,12 @@
       "booleanAttributes": [
         "closable"
       ],
+      "controlledProperties": [
+        "closable",
+        "icon",
+        "title",
+        "variant"
+      ],
       "slots": [
         "title",
         ""
@@ -1666,6 +1960,11 @@
         "body",
         "close"
       ],
+      "events": [
+        "contour:close"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-accent",
@@ -1734,6 +2033,10 @@
         "heading"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "title",
+        "variant"
+      ],
       "slots": [
         "title",
         "",
@@ -1745,6 +2048,9 @@
         "body",
         "foot"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-border",
@@ -1812,8 +2118,19 @@
       "booleanAttributes": [
         "paused"
       ],
+      "controlledProperties": [
+        "autoplay",
+        "index",
+        "items",
+        "paused"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:change"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-control-edge",
         "--color-primary",
@@ -1868,12 +2185,23 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "area",
+        "center",
+        "label",
+        "src"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "catchment"
       ],
+      "events": [
+        "contour:select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-primary",
@@ -1937,12 +2265,28 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "format",
+        "items",
+        "limit",
+        "locale",
+        "note",
+        "sort",
+        "src",
+        "unit"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "category"
       ],
+      "events": [
+        "contour:filter-change",
+        "contour:select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-primary",
         "--color-text-muted",
@@ -1995,8 +2339,15 @@
         "error"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "max",
+        "src"
+      ],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-surface-1",
@@ -2126,6 +2477,16 @@
         "brush",
         "zoomable"
       ],
+      "controlledProperties": [
+        "axis",
+        "brush",
+        "color",
+        "label",
+        "legend",
+        "note",
+        "series",
+        "zoomable"
+      ],
       "slots": [
         ""
       ],
@@ -2133,6 +2494,13 @@
         "chart",
         "plot"
       ],
+      "events": [
+        "contour:cap",
+        "contour:filter-change",
+        "contour:select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--chart-1",
@@ -2237,12 +2605,20 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "series",
+        "src",
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "chart-grid"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-text-muted",
         "--space-md",
@@ -2303,11 +2679,31 @@
         "indeterminate",
         "required"
       ],
+      "controlledProperties": [
+        "checked",
+        "disabled",
+        "error",
+        "help",
+        "indeterminate",
+        "label",
+        "name",
+        "required",
+        "type",
+        "value"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "check"
+      ],
+      "events": [
+        "contour:change",
+        "contour:input"
+      ],
+      "formAssociated": true,
+      "keyboard": [
+        "Space toggles"
       ],
       "tokens": [
         "--border-width-thick",
@@ -2360,8 +2756,22 @@
         "disabled",
         "required"
       ],
+      "controlledProperties": [
+        "disabled",
+        "items",
+        "legend",
+        "name",
+        "options",
+        "required",
+        "value"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:change"
+      ],
+      "formAssociated": true,
+      "keyboard": [],
       "tokens": [
         "--color-text",
         "--weight-semibold"
@@ -2403,12 +2813,21 @@
       "booleanAttributes": [
         "live"
       ],
+      "controlledProperties": [
+        "key",
+        "live",
+        "value",
+        "variant"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "chip"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-accent",
@@ -2451,12 +2870,16 @@
       "states": [],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [
         ""
       ],
       "parts": [
         "cluster"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--space-sm"
       ],
@@ -2496,6 +2919,11 @@
         "copyable",
         "numbered"
       ],
+      "controlledProperties": [
+        "copyable",
+        "numbered",
+        "title"
+      ],
       "slots": [
         ""
       ],
@@ -2503,6 +2931,9 @@
         "code",
         "copy"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-border-subtle",
@@ -2570,6 +3001,10 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "src",
+        "tabs"
+      ],
       "slots": [
         "tabs",
         ""
@@ -2578,6 +3013,9 @@
         "code-tabs",
         "list"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-border-subtle",
@@ -2620,8 +3058,12 @@
       "states": [],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--space-sm"
       ],
@@ -2674,8 +3116,23 @@
         "disabled",
         "required"
       ],
+      "controlledProperties": [
+        "alpha",
+        "disabled",
+        "error",
+        "help",
+        "label",
+        "presets",
+        "required",
+        "value"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:change"
+      ],
+      "formAssociated": true,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-danger-text",
@@ -2714,8 +3171,17 @@
         "label"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "columns",
+        "label"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:column-toggle"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-surface-1",
@@ -2787,6 +3253,19 @@
         "required",
         "virtual"
       ],
+      "controlledProperties": [
+        "disabled",
+        "items",
+        "label",
+        "multiple",
+        "name",
+        "options",
+        "placeholder",
+        "required",
+        "src",
+        "value",
+        "virtual"
+      ],
       "slots": [
         ""
       ],
@@ -2794,6 +3273,15 @@
         "combobox",
         "input",
         "list"
+      ],
+      "events": [
+        "contour:change"
+      ],
+      "formAssociated": true,
+      "keyboard": [
+        "Arrow keys move the highlight",
+        "Enter selects",
+        "Escape closes"
       ],
       "tokens": [
         "--border-width-thick",
@@ -2838,8 +3326,12 @@
       "states": [],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [],
       "vars": [],
       "inputs": [],
@@ -2860,8 +3352,12 @@
       "states": [],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--density",
         "--space-2xs",
@@ -2930,11 +3426,27 @@
         "anchor"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "empty",
+        "items",
+        "placeholder",
+        "recent",
+        "src"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "command"
+      ],
+      "events": [
+        "contour:select"
+      ],
+      "formAssociated": false,
+      "keyboard": [
+        "Arrow keys move the cursor",
+        "Enter runs the active command",
+        "Escape closes"
       ],
       "tokens": [
         "--border-width-thick",
@@ -2995,8 +3507,12 @@
       "states": [],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [],
       "vars": [],
       "inputs": [],
@@ -3033,8 +3549,19 @@
       "booleanAttributes": [
         "open"
       ],
+      "controlledProperties": [
+        "items",
+        "open"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:close",
+        "contour:open",
+        "contour:select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-border",
@@ -3097,12 +3624,21 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "no",
+        "src",
+        "text",
+        "yes"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "compare"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-border-subtle",
@@ -3162,12 +3698,25 @@
         "after-src"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "after",
+        "afterSrc",
+        "before",
+        "beforeSrc",
+        "divider",
+        "value"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "comparison"
       ],
+      "events": [
+        "contour:drag"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-primary",
@@ -3229,12 +3778,22 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "label",
+        "needle",
+        "src"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "compass"
       ],
+      "events": [
+        "contour:bearing"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-primary",
@@ -3270,12 +3829,16 @@
       ],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [
         ""
       ],
       "parts": [
         "container"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-control-edge",
         "--radius-pill",
@@ -3310,8 +3873,20 @@
         "trigger"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "items",
+        "trigger"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:select"
+      ],
+      "formAssociated": false,
+      "keyboard": [
+        "Arrow keys move between items",
+        "Escape closes"
+      ],
       "tokens": [
         "--border-width-thick",
         "--color-border",
@@ -3358,12 +3933,22 @@
         "empty"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "label",
+        "levels",
+        "values"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "plot"
       ],
+      "events": [
+        "contour:select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--chart-2",
         "--chart-3",
@@ -3420,6 +4005,14 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "format",
+        "live",
+        "locale",
+        "precision",
+        "src",
+        "value"
+      ],
       "slots": [
         "value"
       ],
@@ -3427,6 +4020,11 @@
         "coordinate",
         "value"
       ],
+      "events": [
+        "contour:copy"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-primary",
@@ -3471,12 +4069,20 @@
         "heading"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "actions",
+        "text",
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "cta"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-primary",
         "--color-surface-1",
@@ -3521,12 +4127,21 @@
         "locale"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "format",
+        "label",
+        "locale",
+        "value"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "dash-freshness"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-text-subtle",
         "--font-mono",
@@ -3557,12 +4172,20 @@
         "title"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "items"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "dash-kpi-row"
       ],
+      "events": [
+        "contour:select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--space-md"
       ],
@@ -3590,12 +4213,18 @@
         "title"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "dash-shell"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--space-md"
       ],
@@ -3625,12 +4254,21 @@
         "actions"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "actions",
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "dash-toolbar"
       ],
+      "events": [
+        "contour:dash-action"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-border",
@@ -3671,8 +4309,15 @@
         "gap"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "cols",
+        "gap"
+      ],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--space-sm"
       ],
@@ -3705,8 +4350,19 @@
         "label"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "data",
+        "filename",
+        "format",
+        "label"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:export"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--space-xs"
       ],
@@ -3751,8 +4407,26 @@
         "resizable",
         "virtual"
       ],
+      "controlledProperties": [
+        "columns",
+        "empty",
+        "error",
+        "filter",
+        "loading",
+        "page",
+        "resizable",
+        "rows",
+        "virtual"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:resize",
+        "contour:select",
+        "contour:sort"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--data-grid-max-height"
       ],
@@ -3760,6 +4434,63 @@
       "inputs": [],
       "renderedIn": {
         "guide": true,
+        "templates": []
+      }
+    },
+    {
+      "name": "c-data-quality",
+      "maturity": "complete-widget",
+      "sheets": [
+        "components-display.css"
+      ],
+      "rules": 7,
+      "elements": [
+        "c-data-quality__bar",
+        "c-data-quality__label",
+        "c-data-quality__row",
+        "c-data-quality__value"
+      ],
+      "variants": [],
+      "states": [
+        "::after",
+        "[hidden]"
+      ],
+      "attributes": [
+        "label",
+        "completeness",
+        "freshness",
+        "accuracy"
+      ],
+      "booleanAttributes": [],
+      "controlledProperties": [
+        "accuracy",
+        "completeness",
+        "freshness",
+        "label"
+      ],
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [
+        "--color-primary",
+        "--color-surface-3",
+        "--color-text",
+        "--color-text-muted",
+        "--font-mono",
+        "--radius-pill",
+        "--space-2xs",
+        "--space-sm",
+        "--type-micro",
+        "--type-sm"
+      ],
+      "vars": [],
+      "inputs": [
+        "--dq"
+      ],
+      "renderedIn": {
+        "guide": false,
         "templates": []
       }
     },
@@ -3775,8 +4506,12 @@
       "states": [],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--density"
       ],
@@ -3817,12 +4552,22 @@
         "locale"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "format",
+        "label",
+        "locale",
+        "unit",
+        "value"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "datamark"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--chart-selection",
         "--color-border",
@@ -3891,8 +4636,27 @@
         "range",
         "time"
       ],
+      "controlledProperties": [
+        "disabled",
+        "error",
+        "help",
+        "label",
+        "locale",
+        "max",
+        "min",
+        "range",
+        "rangeEnd",
+        "rangeStart",
+        "time",
+        "value"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:change"
+      ],
+      "formAssociated": true,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-border",
@@ -3953,8 +4717,25 @@
         "required",
         "time"
       ],
+      "controlledProperties": [
+        "disabled",
+        "end",
+        "label",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "required",
+        "start",
+        "time"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:change"
+      ],
+      "formAssociated": true,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-text-muted",
@@ -4005,12 +4786,20 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "direction",
+        "src",
+        "value"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "delta"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-danger-text",
         "--color-success-text",
@@ -4046,8 +4835,17 @@
         "label"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "label",
+        "value"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:change"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [],
       "vars": [],
       "inputs": [],
@@ -4070,12 +4868,18 @@
         "text"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "text"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "destructive-hint"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-danger-text",
         "--type-xs"
@@ -4117,8 +4921,22 @@
         "open"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "size",
+        "title"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:close",
+        "contour:open"
+      ],
+      "formAssociated": false,
+      "keyboard": [
+        "Escape closes",
+        "focus is trapped inside while open",
+        "focus returns to the trigger on close"
+      ],
       "tokens": [
         "--border-width-thick",
         "--color-border-strong",
@@ -4132,6 +4950,7 @@
         "--density",
         "--dur-base",
         "--dur-fast",
+        "--ease-out-expo",
         "--ease-standard",
         "--font-display",
         "--leading-relaxed",
@@ -4181,6 +5000,10 @@
         "after"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "after",
+        "before"
+      ],
       "slots": [
         "before",
         "after"
@@ -4190,6 +5013,11 @@
         "before",
         "after"
       ],
+      "events": [
+        "contour:diff-activate"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-code-bg",
@@ -4235,6 +5063,10 @@
         "icon"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "icon",
+        "summary"
+      ],
       "slots": [
         "summary",
         ""
@@ -4242,6 +5074,13 @@
       "parts": [
         "disclosure",
         "body"
+      ],
+      "events": [
+        "contour:toggle"
+      ],
+      "formAssociated": false,
+      "keyboard": [
+        "Enter/Space toggle"
       ],
       "tokens": [
         "--border-width-thick",
@@ -4295,8 +5134,15 @@
         "orientation"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "label",
+        "orientation"
+      ],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-surface-1",
@@ -4335,6 +5181,10 @@
         "dont"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "do",
+        "dont"
+      ],
       "slots": [
         "do",
         "dont"
@@ -4344,6 +5194,11 @@
         "do",
         "dont"
       ],
+      "events": [
+        "contour:do-dont-activate"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-danger",
@@ -4413,12 +5268,22 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "items",
+        "src",
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "docs-nav"
       ],
+      "events": [
+        "contour:docs-nav-select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-primary-soft",
@@ -4483,12 +5348,20 @@
         "heading"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "article",
+        "lede",
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "docs-shell"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-scrim",
@@ -4570,6 +5443,15 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "color",
+        "items",
+        "label",
+        "note",
+        "src",
+        "value",
+        "values"
+      ],
       "slots": [
         "value",
         ""
@@ -4580,6 +5462,11 @@
         "center",
         "list"
       ],
+      "events": [
+        "contour:select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--chart-1",
         "--color-surface-1",
@@ -4635,8 +5522,18 @@
         "src"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "bgColor",
+        "color",
+        "size",
+        "strokeWidth",
+        "value"
+      ],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [],
       "vars": [],
       "inputs": [],
@@ -4669,12 +5566,19 @@
       "booleanAttributes": [
         "live"
       ],
+      "controlledProperties": [
+        "live",
+        "variant"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "dot"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-accent",
         "--color-accent-text",
@@ -4720,12 +5624,18 @@
       ],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [
         ""
       ],
       "parts": [
         "drag-handle"
       ],
+      "events": [
+        "contour:drag"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-focus-ring",
         "--color-text",
@@ -4761,12 +5671,21 @@
       ],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [
         ""
       ],
       "parts": [
         "draggable"
       ],
+      "events": [
+        "contour:activate",
+        "contour:dragend",
+        "contour:dragstart",
+        "contour:move"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-surface-3"
@@ -4811,11 +5730,26 @@
         "open"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "body",
+        "size",
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "drawer"
+      ],
+      "events": [
+        "contour:close",
+        "contour:open"
+      ],
+      "formAssociated": false,
+      "keyboard": [
+        "Escape closes",
+        "focus is trapped inside while open",
+        "focus returns to the trigger on close"
       ],
       "tokens": [
         "--border-width-thick",
@@ -4828,6 +5762,7 @@
         "--color-text-subtle",
         "--density",
         "--dur-base",
+        "--ease-out-expo",
         "--ease-standard",
         "--font-display",
         "--radius-lg",
@@ -4869,12 +5804,19 @@
       "booleanAttributes": [
         "open"
       ],
+      "controlledProperties": [
+        "label",
+        "open"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "drop-indicator"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-primary",
         "--color-text-subtle",
@@ -4906,12 +5848,20 @@
         "label"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "label"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "drop-zone"
       ],
+      "events": [
+        "contour:drop"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border-subtle",
         "--color-danger",
@@ -4951,8 +5901,17 @@
         "empty"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "items",
+        "label"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-border",
@@ -4987,12 +5946,16 @@
       "states": [],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [
         ""
       ],
       "parts": [
         "elevation"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--shadow-md"
       ],
@@ -5029,6 +5992,14 @@
         "heading"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "action",
+        "body",
+        "icon",
+        "illustration",
+        "state",
+        "title"
+      ],
       "slots": [
         "illustration",
         "title",
@@ -5041,6 +6012,9 @@
         "title",
         "body"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-border",
@@ -5093,8 +6067,17 @@
         "error"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "error",
+        "fallback"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:error"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-border",
@@ -5137,6 +6120,9 @@
         "summary"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "summary"
+      ],
       "slots": [
         "summary",
         ""
@@ -5145,6 +6131,11 @@
         "expandable",
         "body"
       ],
+      "events": [
+        "contour:toggle"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-text-strong",
@@ -5177,8 +6168,12 @@
       ],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-primary-text",
         "--font-mono",
@@ -5216,8 +6211,17 @@
         "icon"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "icon",
+        "label"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:activate"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-on-primary",
         "--color-primary",
@@ -5277,6 +6281,12 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "answer",
+        "items",
+        "question",
+        "src"
+      ],
       "slots": [
         "question",
         "answer"
@@ -5286,6 +6296,9 @@
         "question",
         "answer"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-border",
@@ -5339,6 +6352,11 @@
         "heading"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "body",
+        "index",
+        "title"
+      ],
       "slots": [
         "index",
         "title",
@@ -5350,6 +6368,9 @@
         "title",
         "body"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-text-muted",
@@ -5405,8 +6426,18 @@
       "booleanAttributes": [
         "open"
       ],
+      "controlledProperties": [
+        "data",
+        "open",
+        "title"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:inspect-action"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-border-subtle",
@@ -5463,6 +6494,18 @@
         "disabled",
         "required"
       ],
+      "controlledProperties": [
+        "customError",
+        "disabled",
+        "error",
+        "hint",
+        "label",
+        "name",
+        "placeholder",
+        "required",
+        "type",
+        "value"
+      ],
       "slots": [
         "label",
         "input",
@@ -5473,6 +6516,13 @@
         "label",
         "hint"
       ],
+      "events": [
+        "contour:change",
+        "contour:input",
+        "contour:invalid"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-danger-text",
@@ -5523,8 +6573,17 @@
       "booleanAttributes": [
         "required"
       ],
+      "controlledProperties": [
+        "error",
+        "hint",
+        "label",
+        "required"
+      ],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-control-edge",
@@ -5569,8 +6628,15 @@
       "booleanAttributes": [
         "disabled"
       ],
+      "controlledProperties": [
+        "disabled",
+        "legend"
+      ],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-text",
@@ -5604,8 +6670,14 @@
         "items"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "items"
+      ],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-primary-text",
         "--color-text-muted",
@@ -5656,8 +6728,20 @@
       "booleanAttributes": [
         "multiple"
       ],
+      "controlledProperties": [
+        "accept",
+        "label",
+        "multiple",
+        "name",
+        "progress"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:change"
+      ],
+      "formAssociated": true,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-border-strong",
@@ -5733,12 +6817,30 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "clearable",
+        "count",
+        "divider",
+        "items",
+        "label",
+        "scope",
+        "src"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "filter-bar"
       ],
+      "events": [
+        "contour:change",
+        "contour:clear-all",
+        "contour:input",
+        "contour:mode-change",
+        "contour:scope-change"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-control-edge",
@@ -5802,6 +6904,11 @@
       "booleanAttributes": [
         "removable"
       ],
+      "controlledProperties": [
+        "key",
+        "removable",
+        "value"
+      ],
       "slots": [
         ""
       ],
@@ -5809,6 +6916,9 @@
         "filter-pill",
         "remove"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-border",
@@ -5857,12 +6967,19 @@
         "label"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "label",
+        "variant"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "flag"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-primary",
@@ -5923,12 +7040,22 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "edges",
+        "flows",
+        "label",
+        "nodes",
+        "src"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "flow-map"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--chart-2",
         "--chart-3",
@@ -5987,6 +7114,12 @@
         "heading"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "brand",
+        "cols",
+        "links",
+        "note"
+      ],
       "slots": [
         "brand",
         "links"
@@ -5997,6 +7130,9 @@
         "brand",
         "links"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-surface-1",
@@ -6055,8 +7191,20 @@
       "booleanAttributes": [
         "submitting"
       ],
+      "controlledProperties": [
+        "error",
+        "submitLabel",
+        "submitting",
+        "summary",
+        "title"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:submit"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-danger",
         "--color-danger-soft",
@@ -6128,6 +7276,18 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "brownout",
+        "format",
+        "heading",
+        "locale",
+        "max",
+        "min",
+        "src",
+        "thresholds",
+        "unit",
+        "value"
+      ],
       "slots": [
         "value",
         "band"
@@ -6141,6 +7301,9 @@
         "value",
         "band"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-surface-1",
@@ -6203,8 +7366,20 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "placeholder",
+        "results",
+        "src",
+        "value"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:search",
+        "contour:select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border-subtle",
         "--color-surface-2",
@@ -6251,6 +7426,10 @@
         "links"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "brand",
+        "links"
+      ],
       "slots": [
         "brand",
         "nav",
@@ -6263,6 +7442,11 @@
         "nav",
         "actions"
       ],
+      "events": [
+        "contour:toggle"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border-subtle",
         "--color-canvas",
@@ -6347,12 +7531,23 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "cells",
+        "count",
+        "legend",
+        "src"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "heatmap"
       ],
+      "events": [
+        "contour:select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--chart-seq-1",
         "--chart-seq-2",
@@ -6428,12 +7623,21 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "cells",
+        "label",
+        "src",
+        "width"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "hexbin"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--chart-tip-block-start",
         "--chart-tip-inline-start",
@@ -6486,8 +7690,19 @@
         "anchor"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "anchor",
+        "content",
+        "title"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:close",
+        "contour:open"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-border",
@@ -6530,8 +7745,16 @@
         "label"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "label",
+        "name",
+        "size"
+      ],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [],
       "vars": [],
       "inputs": [],
@@ -6558,12 +7781,18 @@
         "icon"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "icon"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "icon-badge"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-accent",
         "--color-accent-soft",
@@ -6620,8 +7849,25 @@
         "disabled",
         "required"
       ],
+      "controlledProperties": [
+        "disabled",
+        "error",
+        "help",
+        "label",
+        "name",
+        "placeholder",
+        "required",
+        "type",
+        "value"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:change",
+        "contour:input"
+      ],
+      "formAssociated": true,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-border-subtle",
@@ -6686,12 +7932,28 @@
         "required",
         "submit"
       ],
+      "controlledProperties": [
+        "clearable",
+        "disabled",
+        "label",
+        "name",
+        "placeholder",
+        "required",
+        "submit",
+        "value"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "input-group"
       ],
+      "events": [
+        "contour:change",
+        "contour:input"
+      ],
+      "formAssociated": true,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-surface-1",
@@ -6727,6 +7989,11 @@
         "copyable"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "command",
+        "copyable",
+        "prompt"
+      ],
       "slots": [
         "prompt",
         "command"
@@ -6737,6 +8004,9 @@
         "command",
         "copy"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-code-bg",
@@ -6793,12 +8063,19 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "rows",
+        "src"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "instrument"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-text",
         "--color-text-muted",
@@ -6855,12 +8132,21 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "center",
+        "label",
+        "rings",
+        "src"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "isochrone"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--chart-tip-block-start",
         "--chart-tip-inline-start",
@@ -6900,12 +8186,18 @@
         "key"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "key"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "kbd"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-border",
@@ -6979,6 +8271,21 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "delta",
+        "direction",
+        "format",
+        "label",
+        "locale",
+        "note",
+        "polarity",
+        "sparkline",
+        "threshold",
+        "thresholds",
+        "unit",
+        "value",
+        "variant"
+      ],
       "slots": [
         "value",
         "label",
@@ -6991,6 +8298,9 @@
         "label",
         "foot"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-border",
@@ -7058,12 +8368,19 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "items",
+        "src"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "landing-features"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-primary",
         "--color-primary-soft",
@@ -7114,12 +8431,21 @@
         "preview"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "actions",
+        "preview",
+        "text",
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "landing-hero"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-border-strong",
@@ -7204,12 +8530,29 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "items",
+        "label",
+        "src"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "layer-panel"
       ],
+      "events": [
+        "contour:layer-duplicate",
+        "contour:layer-opacity",
+        "contour:layer-projection",
+        "contour:layer-remove",
+        "contour:layer-rename",
+        "contour:layer-reorder",
+        "contour:layer-visibility",
+        "contour:layer-zoom"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-control-edge",
@@ -7276,12 +8619,21 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "items",
+        "src"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "layer-switch"
       ],
+      "events": [
+        "contour:layer-toggle"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-surface-1",
@@ -7417,12 +8769,33 @@
         "graduated",
         "selectable"
       ],
+      "controlledProperties": [
+        "graduated",
+        "items",
+        "method",
+        "norm",
+        "ramp",
+        "scale",
+        "selectable",
+        "src",
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "legend"
       ],
+      "events": [
+        "contour:break-change",
+        "contour:clear",
+        "contour:filter-change",
+        "contour:legend-toggle",
+        "contour:select",
+        "contour:style-resolved"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--chart-1",
@@ -7499,12 +8872,19 @@
         "label"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "href",
+        "label"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "link"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-link",
         "--dur-fast",
@@ -7535,12 +8915,16 @@
       ],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [
         ""
       ],
       "parts": [
         "linkish"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-link"
       ],
@@ -7576,12 +8960,20 @@
       "booleanAttributes": [
         "live"
       ],
+      "controlledProperties": [
+        "label",
+        "live",
+        "state"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "live-badge"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-control-edge",
         "--color-danger",
@@ -7616,6 +9008,9 @@
         "label"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "label"
+      ],
       "slots": [
         ""
       ],
@@ -7623,6 +9018,9 @@
         "loading",
         "spinner"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--space-xs"
       ],
@@ -7649,12 +9047,16 @@
       ],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [
         ""
       ],
       "parts": [
         "logos"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-text-strong",
         "--color-text-subtle",
@@ -7696,12 +9098,29 @@
         "src"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "attribution",
+        "controls",
+        "scale"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "map-area"
       ],
+      "events": [
+        "contour:error",
+        "contour:layer-reorder",
+        "contour:map-attach",
+        "contour:map-control",
+        "contour:map-detach",
+        "contour:map-ready",
+        "contour:map-style",
+        "contour:map-viewport"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-canvas"
       ],
@@ -7731,12 +9150,18 @@
         "brand"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "brand"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "map-footer"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-surface-1",
@@ -7777,8 +9202,16 @@
       "booleanAttributes": [
         "collapsed"
       ],
+      "controlledProperties": [
+        "collapsed",
+        "items",
+        "label"
+      ],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-surface-1",
@@ -7818,12 +9251,18 @@
         "title"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "map-panel"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-surface-1",
@@ -7879,8 +9318,19 @@
       "booleanAttributes": [
         "cluster-expanded"
       ],
+      "controlledProperties": [
+        "content",
+        "title"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:close",
+        "contour:cluster-toggle",
+        "contour:map-popup-reposition"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-border",
@@ -7930,12 +9380,20 @@
         "chrome"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "attribution",
+        "chrome",
+        "scale"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "map-slot"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-focus-ring",
@@ -7990,12 +9448,20 @@
         "label"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "icon",
+        "label",
+        "src"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "mark"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-primary",
         "--color-primary-soft",
@@ -8052,12 +9518,25 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "label",
+        "line",
+        "point",
+        "src",
+        "unit",
+        "value"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "measure"
       ],
+      "events": [
+        "contour:change"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-primary",
@@ -8130,11 +9609,22 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "items",
+        "src"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "menu"
+      ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [
+        "Arrow keys move between items",
+        "Home/End jump",
+        "Escape closes and returns focus"
       ],
       "tokens": [
         "--border-width-thick",
@@ -8182,7 +9672,7 @@
         "components-display.css",
         "utilities.css"
       ],
-      "rules": 14,
+      "rules": 17,
       "elements": [
         "c-meter__core",
         "c-meter__empty",
@@ -8221,6 +9711,17 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "high",
+        "label",
+        "low",
+        "max",
+        "min",
+        "optimum",
+        "src",
+        "value",
+        "variant"
+      ],
       "slots": [
         "value",
         "label"
@@ -8231,6 +9732,9 @@
         "value",
         "label"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-accent",
@@ -8242,6 +9746,7 @@
         "--color-text-subtle",
         "--density",
         "--dur-slow",
+        "--ease-linear",
         "--ease-out-expo",
         "--font-display",
         "--font-mono",
@@ -8293,12 +9798,19 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "items",
+        "src"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "metrics"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-text-strong",
@@ -8355,12 +9867,22 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "label",
+        "src",
+        "viewport"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "minimap"
       ],
+      "events": [
+        "contour:move"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-primary",
@@ -8415,8 +9937,19 @@
         "color"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "color",
+        "count",
+        "items"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:read",
+        "contour:select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-danger-text",
@@ -8476,8 +10009,23 @@
       "booleanAttributes": [
         "disabled"
       ],
+      "controlledProperties": [
+        "disabled",
+        "error",
+        "help",
+        "label",
+        "max",
+        "min",
+        "step",
+        "value"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:change"
+      ],
+      "formAssociated": true,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-danger-text",
@@ -8491,6 +10039,53 @@
       "inputs": [],
       "renderedIn": {
         "guide": true,
+        "templates": []
+      }
+    },
+    {
+      "name": "c-offline",
+      "maturity": "complete-widget",
+      "sheets": [
+        "components-misc-contract.css"
+      ],
+      "rules": 8,
+      "elements": [
+        "c-offline__dot"
+      ],
+      "variants": [
+        "c-offline--offline",
+        "c-offline--queued"
+      ],
+      "states": [],
+      "attributes": [
+        "status",
+        "label"
+      ],
+      "booleanAttributes": [],
+      "controlledProperties": [
+        "label",
+        "status"
+      ],
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [
+        "--color-danger",
+        "--color-danger-text",
+        "--color-success",
+        "--color-text-muted",
+        "--color-warning",
+        "--color-warning-text",
+        "--radius-pill",
+        "--space-2xs",
+        "--type-sm"
+      ],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
         "templates": []
       }
     },
@@ -8516,12 +10111,19 @@
         "next"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "next",
+        "prev"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "pager"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-border-strong",
@@ -8594,12 +10196,20 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "current",
+        "pages",
+        "src"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "pagination"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-on-primary",
         "--color-primary",
@@ -8644,8 +10254,18 @@
         "colors"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "colors"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:add",
+        "contour:change",
+        "contour:remove"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-text-muted",
@@ -8711,12 +10331,25 @@
         "collapsible",
         "flush"
       ],
+      "controlledProperties": [
+        "collapsed",
+        "collapsible",
+        "flush",
+        "status",
+        "subtitle",
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "panel"
       ],
+      "events": [
+        "contour:collapse"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-accent-text",
@@ -8783,12 +10416,20 @@
       "booleanAttributes": [
         "live"
       ],
+      "controlledProperties": [
+        "label",
+        "live",
+        "variant"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "pill"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-accent",
@@ -8860,8 +10501,26 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "aggregate",
+        "columns",
+        "data",
+        "filter",
+        "rows",
+        "src",
+        "values"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:aggregate",
+        "contour:filter",
+        "contour:filter-change",
+        "contour:select",
+        "contour:sort"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-border",
@@ -8897,12 +10556,16 @@
       ],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [
         ""
       ],
       "parts": [
         "plate"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-primary",
@@ -8943,8 +10606,18 @@
         "anchor"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "content",
+        "title"
+      ],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [
+        "Escape closes",
+        "focus moves into the panel when it opens"
+      ],
       "tokens": [
         "--border-width-thick",
         "--color-border",
@@ -8990,12 +10663,20 @@
       "booleanAttributes": [
         "disabled"
       ],
+      "controlledProperties": [
+        "disabled"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "pressable"
       ],
+      "events": [
+        "contour:activate"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--dur-fast",
         "--ease-standard"
@@ -9033,12 +10714,20 @@
         "locale"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "format",
+        "locale",
+        "value"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "price"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-border",
@@ -9087,12 +10776,16 @@
       "states": [],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [
         ""
       ],
       "parts": [
         "pricing"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--space-md"
       ],
@@ -9137,12 +10830,25 @@
         "pausable",
         "paused"
       ],
+      "controlledProperties": [
+        "label",
+        "max",
+        "min",
+        "pausable",
+        "paused",
+        "value"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "progress"
       ],
+      "events": [
+        "contour:change"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-accent",
         "--color-primary",
@@ -9177,12 +10883,16 @@
       ],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [
         ""
       ],
       "parts": [
         "prose"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-link",
@@ -9244,8 +10954,19 @@
         "methodology"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "confidence",
+        "coverage",
+        "methodology",
+        "resolution",
+        "source",
+        "warning"
+      ],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-success-soft",
         "--color-success-text",
@@ -9289,8 +11010,17 @@
         "threshold"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "threshold"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:error",
+        "contour:refresh"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-danger",
         "--color-link",
@@ -9328,12 +11058,19 @@
         "name"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "name",
+        "quote"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "pullquote"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-primary",
@@ -9383,8 +11120,20 @@
         "src"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "color",
+        "concentration",
+        "hue",
+        "size",
+        "timeStep",
+        "timeSteps",
+        "uncertainty"
+      ],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [],
       "vars": [],
       "inputs": [],
@@ -9424,8 +11173,17 @@
         "fields"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "fields",
+        "query"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:change"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-text-muted",
@@ -9478,11 +11236,29 @@
         "disabled",
         "required"
       ],
+      "controlledProperties": [
+        "checked",
+        "disabled",
+        "error",
+        "help",
+        "label",
+        "name",
+        "required",
+        "value"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "radio"
+      ],
+      "events": [
+        "contour:change",
+        "contour:input"
+      ],
+      "formAssociated": true,
+      "keyboard": [
+        "Arrow keys move within the group"
       ],
       "tokens": [
         "--border-width-thick",
@@ -9544,12 +11320,26 @@
       "booleanAttributes": [
         "required"
       ],
+      "controlledProperties": [
+        "items",
+        "name",
+        "options",
+        "required",
+        "src",
+        "value"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "radio-list"
       ],
+      "events": [
+        "contour:change",
+        "contour:input"
+      ],
+      "formAssociated": true,
+      "keyboard": [],
       "tokens": [
         "--color-text-muted",
         "--space-3xs",
@@ -9605,11 +11395,31 @@
       "booleanAttributes": [
         "disabled"
       ],
+      "controlledProperties": [
+        "disabled",
+        "error",
+        "help",
+        "label",
+        "max",
+        "min",
+        "name",
+        "step",
+        "value"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "range"
+      ],
+      "events": [
+        "contour:change",
+        "contour:input"
+      ],
+      "formAssociated": false,
+      "keyboard": [
+        "Arrow keys change the value",
+        "Home/End jump to the ends"
       ],
       "tokens": [
         "--border-width-thick",
@@ -9657,12 +11467,21 @@
         "ticks"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "label",
+        "ticks"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "range-scale"
       ],
+      "events": [
+        "contour:range-change"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border-strong",
         "--color-primary",
@@ -9708,8 +11527,21 @@
         "disabled",
         "readonly"
       ],
+      "controlledProperties": [
+        "color",
+        "disabled",
+        "max",
+        "name",
+        "readonly",
+        "value"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:change"
+      ],
+      "formAssociated": true,
+      "keyboard": [],
       "tokens": [
         "--color-text-subtle",
         "--color-warning",
@@ -9775,12 +11607,22 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "format",
+        "locale",
+        "precision",
+        "rows",
+        "src"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "readout"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-accent-text",
         "--color-border-subtle",
@@ -9839,12 +11681,24 @@
         "index"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "body",
+        "canvas",
+        "head",
+        "index",
+        "tags",
+        "title",
+        "url"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "recipe"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-border-strong",
@@ -9907,8 +11761,17 @@
         "band"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "band",
+        "direction",
+        "label",
+        "value"
+      ],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-surface-2",
@@ -9940,12 +11803,18 @@
         "title"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "reserved"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-text",
         "--density",
@@ -9983,12 +11852,21 @@
         "value"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "direction",
+        "value"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "resizable"
       ],
+      "events": [
+        "contour:resize"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-surface-2",
@@ -10024,12 +11902,18 @@
       ],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [
         ""
       ],
       "parts": [
         "resize-handle"
       ],
+      "events": [
+        "contour:resize"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border-strong",
         "--color-control-edge",
@@ -10065,8 +11949,16 @@
         "debounce"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "debounce"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:resize"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--density"
       ],
@@ -10095,8 +11987,14 @@
         "breakpoint"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "breakpoint"
+      ],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--type-sm"
       ],
@@ -10119,12 +12017,16 @@
       "states": [],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [
         ""
       ],
       "parts": [
         "row"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--space-sm"
       ],
@@ -10156,12 +12058,21 @@
       "booleanAttributes": [
         "disabled"
       ],
+      "controlledProperties": [
+        "disabled",
+        "label"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "row-action"
       ],
+      "events": [
+        "contour:activate"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [],
       "vars": [],
       "inputs": [],
@@ -10196,8 +12107,20 @@
       "booleanAttributes": [
         "active"
       ],
+      "controlledProperties": [
+        "active",
+        "name",
+        "source",
+        "updated"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:apply",
+        "contour:remove"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-accent",
         "--color-border",
@@ -10263,12 +12186,24 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "distance",
+        "label",
+        "latitude",
+        "resolution",
+        "src",
+        "value",
+        "zoom"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "scale-bar"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-border-strong",
@@ -10317,8 +12252,14 @@
       ],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:theme-change"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-control-edge",
         "--color-focus-ring",
@@ -10367,12 +12308,16 @@
       ],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [
         ""
       ],
       "parts": [
         "scrim"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-scrim",
         "--dur-base",
@@ -10402,12 +12347,18 @@
         "title"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "scroll-area"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border-subtle",
         "--color-text-subtle",
@@ -10446,8 +12397,22 @@
         "disabled",
         "required"
       ],
+      "controlledProperties": [
+        "disabled",
+        "label",
+        "name",
+        "placeholder",
+        "required",
+        "value"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:change",
+        "contour:input"
+      ],
+      "formAssociated": true,
+      "keyboard": [],
       "tokens": [],
       "vars": [],
       "inputs": [],
@@ -10476,6 +12441,10 @@
         "shortcut"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "label",
+        "shortcut"
+      ],
       "slots": [
         "label",
         "shortcut"
@@ -10483,6 +12452,9 @@
       "parts": [
         "trigger"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-border-strong",
@@ -10525,6 +12497,10 @@
         "heading"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "desc",
+        "title"
+      ],
       "slots": [
         "title",
         "desc"
@@ -10534,6 +12510,9 @@
         "title",
         "desc"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-text-muted",
         "--color-text-strong",
@@ -10590,11 +12569,23 @@
         "value"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "items",
+        "label",
+        "options",
+        "selected",
+        "value"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "segmented"
+      ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [
+        "Arrow keys move the selection"
       ],
       "tokens": [
         "--border-width-thick",
@@ -10673,8 +12664,28 @@
         "multiple",
         "required"
       ],
+      "controlledProperties": [
+        "autocomplete",
+        "disabled",
+        "error",
+        "help",
+        "items",
+        "label",
+        "multiple",
+        "name",
+        "options",
+        "placeholder",
+        "required",
+        "value"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:change",
+        "contour:input"
+      ],
+      "formAssociated": true,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-border-subtle",
@@ -10738,11 +12749,25 @@
         "open"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "body",
+        "size",
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "sheet"
+      ],
+      "events": [
+        "contour:close",
+        "contour:open"
+      ],
+      "formAssociated": false,
+      "keyboard": [
+        "Escape closes",
+        "focus is trapped inside while open"
       ],
       "tokens": [
         "--border-width-thick",
@@ -10756,6 +12781,7 @@
         "--density",
         "--dur-base",
         "--dur-fast",
+        "--ease-out-expo",
         "--ease-standard",
         "--font-display",
         "--radius-xl",
@@ -10795,8 +12821,17 @@
         "label"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "key",
+        "label"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:activate"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-surface-3",
         "--color-text-muted",
@@ -10833,12 +12868,18 @@
         "title"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "shortcut-list"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-text",
         "--space-sm",
@@ -10876,12 +12917,23 @@
       "booleanAttributes": [
         "open"
       ],
+      "controlledProperties": [
+        "keybind",
+        "open",
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "shortcut-overlay"
       ],
+      "events": [
+        "contour:close",
+        "contour:open"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-surface-1",
         "--dur-base",
@@ -10915,12 +12967,18 @@
         "title"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "shortcut-panel"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-surface-1",
@@ -10959,12 +13017,19 @@
         "key"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "desc",
+        "key"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "shortcut-row"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-text",
         "--space-2xs",
@@ -11019,12 +13084,25 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "items",
+        "media",
+        "reverse",
+        "src",
+        "text",
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "showcase"
       ],
+      "events": [
+        "contour:showcase-activate"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-primary",
@@ -11092,8 +13170,21 @@
       "booleanAttributes": [
         "open"
       ],
+      "controlledProperties": [
+        "mode",
+        "open",
+        "side",
+        "size",
+        "title"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:close",
+        "contour:open"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-surface-1",
@@ -11144,12 +13235,22 @@
       "booleanAttributes": [
         "collapsed"
       ],
+      "controlledProperties": [
+        "collapsed",
+        "items",
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "sidebar"
       ],
+      "events": [
+        "contour:toggle"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-focus-ring",
         "--color-surface-2",
@@ -11200,12 +13301,19 @@
       "booleanAttributes": [
         "shimmer"
       ],
+      "controlledProperties": [
+        "shimmer",
+        "size"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "skeleton"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-skeleton",
         "--color-text-strong",
@@ -11239,8 +13347,16 @@
       "booleanAttributes": [
         "shimmer"
       ],
+      "controlledProperties": [
+        "count",
+        "shimmer",
+        "size"
+      ],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--space-2xs"
       ],
@@ -11268,8 +13384,15 @@
         "label"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "href",
+        "label"
+      ],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-on-primary",
         "--color-primary",
@@ -11310,8 +13433,18 @@
         "order"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "items",
+        "order"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:move",
+        "contour:reorder"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-text-muted",
@@ -11358,12 +13491,21 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "points",
+        "src"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "sparkline"
       ],
+      "events": [
+        "contour:select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--chart-tip-block-start",
         "--chart-tip-inline-start",
@@ -11412,8 +13554,18 @@
         "src"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "bgColor",
+        "color",
+        "points",
+        "size",
+        "strokeWidth"
+      ],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [],
       "vars": [],
       "inputs": [],
@@ -11459,8 +13611,22 @@
         "src"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "active",
+        "bounds",
+        "mode",
+        "modes",
+        "operator"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:clear",
+        "contour:draw-start",
+        "contour:spatial-filter"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-accent",
         "--color-border",
@@ -11502,10 +13668,16 @@
         "size"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "size"
+      ],
       "slots": [],
       "parts": [
         "spinner"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-primary",
         "--color-track",
@@ -11541,8 +13713,19 @@
         "empty"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "label",
+        "menu"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:activate",
+        "contour:select",
+        "contour:toggle"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--space-2xs",
@@ -11572,8 +13755,12 @@
       "states": [],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-surface-1",
@@ -11604,8 +13791,12 @@
       "states": [],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--density",
         "--space-sm"
@@ -11649,8 +13840,17 @@
         "right-label"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "direction",
+        "value"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:split-change"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-control-edge",
@@ -11684,12 +13884,16 @@
       "states": [],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [
         ""
       ],
       "parts": [
         "stack"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--space-sm"
       ],
@@ -11739,12 +13943,22 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "colors",
+        "max",
+        "segments",
+        "src",
+        "values"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "bar"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-text-subtle",
         "--color-track",
@@ -11796,6 +14010,15 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "delta",
+        "format",
+        "label",
+        "locale",
+        "src",
+        "unit",
+        "value"
+      ],
       "slots": [
         "value",
         "label",
@@ -11807,6 +14030,9 @@
         "label",
         "delta"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-success-text",
         "--color-text-muted",
@@ -11856,8 +14082,15 @@
         "label"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "label",
+        "status"
+      ],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-danger",
         "--color-info",
@@ -11902,8 +14135,17 @@
         "current"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "current",
+        "steps"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:step-change"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-on-primary",
@@ -11966,12 +14208,23 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "current",
+        "src",
+        "steps"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "steps"
       ],
+      "events": [
+        "contour:step-activate",
+        "contour:step-change"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-primary",
@@ -12038,12 +14291,25 @@
       "booleanAttributes": [
         "pause"
       ],
+      "controlledProperties": [
+        "dot",
+        "interval",
+        "line",
+        "pause",
+        "src"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "streaming-chart"
       ],
+      "events": [
+        "contour:stream-state",
+        "contour:tick"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-accent",
         "--color-border",
@@ -12103,8 +14369,23 @@
         "property"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "breaks",
+        "classification",
+        "layers",
+        "opacity",
+        "palette",
+        "title"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:break-change",
+        "contour:layer-opacity",
+        "contour:style-resolved"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-primary",
@@ -12144,8 +14425,17 @@
         "value"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "items",
+        "value"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:change"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-primary-soft",
         "--color-primary-text",
@@ -12191,12 +14481,20 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "date",
+        "instrument",
+        "src"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "survey"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-text-muted",
         "--color-text-strong",
@@ -12248,8 +14546,18 @@
       "booleanAttributes": [
         "selected"
       ],
+      "controlledProperties": [
+        "color",
+        "label",
+        "selected"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-primary",
@@ -12308,11 +14616,27 @@
         "disabled",
         "required"
       ],
+      "controlledProperties": [
+        "checked",
+        "disabled",
+        "error",
+        "help",
+        "label",
+        "required"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "switch"
+      ],
+      "events": [
+        "contour:change",
+        "contour:input"
+      ],
+      "formAssociated": true,
+      "keyboard": [
+        "Space/Enter toggle"
       ],
       "tokens": [
         "--border-width-thick",
@@ -12413,8 +14737,27 @@
         "timeout"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "columns",
+        "page",
+        "pageSize",
+        "rows"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:activate",
+        "contour:filter-change",
+        "contour:hover",
+        "contour:leave",
+        "contour:page",
+        "contour:retry",
+        "contour:select",
+        "contour:sort",
+        "contour:zoom"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--chart-selection",
@@ -12473,12 +14816,16 @@
       "states": [],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [
         ""
       ],
       "parts": [
         "table-wrap"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-surface-1",
@@ -12555,6 +14902,14 @@
         "closable",
         "pause"
       ],
+      "controlledProperties": [
+        "autoplay",
+        "closable",
+        "orientation",
+        "pause",
+        "src",
+        "tabs"
+      ],
       "slots": [
         "tabs",
         ""
@@ -12562,6 +14917,14 @@
       "parts": [
         "tabs",
         "list"
+      ],
+      "events": [
+        "contour:close"
+      ],
+      "formAssociated": false,
+      "keyboard": [
+        "Left/Right move between tabs",
+        "the active tab is the only tab stop (roving tabindex)"
       ],
       "tokens": [
         "--border-width-thick",
@@ -12606,8 +14969,12 @@
       "states": [],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--space-sm"
       ],
@@ -12647,6 +15014,12 @@
         "live",
         "removable"
       ],
+      "controlledProperties": [
+        "label",
+        "live",
+        "removable",
+        "variant"
+      ],
       "slots": [
         ""
       ],
@@ -12654,6 +15027,9 @@
         "tag",
         "remove"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-border",
@@ -12711,8 +15087,23 @@
         "disabled",
         "required"
       ],
+      "controlledProperties": [
+        "disabled",
+        "error",
+        "help",
+        "max",
+        "placeholder",
+        "required",
+        "value"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:add",
+        "contour:remove"
+      ],
+      "formAssociated": true,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-danger-text",
@@ -12756,6 +15147,11 @@
         "role"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "name",
+        "quote",
+        "role"
+      ],
       "slots": [
         "quote",
         "name",
@@ -12768,6 +15164,9 @@
         "name",
         "role"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-surface-1",
@@ -12830,8 +15229,24 @@
         "disabled",
         "required"
       ],
+      "controlledProperties": [
+        "disabled",
+        "error",
+        "help",
+        "label",
+        "name",
+        "placeholder",
+        "required",
+        "value"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:change",
+        "contour:input"
+      ],
+      "formAssociated": true,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-border-subtle",
@@ -12886,12 +15301,18 @@
         "title"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "theme-scope"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--basalt-1000",
         "--brand-200",
@@ -12952,12 +15373,24 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "label",
+        "norm",
+        "src",
+        "state",
+        "value"
+      ],
       "slots": [],
       "parts": [
         "threshold",
         "value",
         "target"
       ],
+      "events": [
+        "contour:filter-change"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-danger",
         "--color-primary",
@@ -13008,8 +15441,20 @@
       "booleanAttributes": [
         "disabled"
       ],
+      "controlledProperties": [
+        "disabled",
+        "error",
+        "help",
+        "label",
+        "value"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:change"
+      ],
+      "formAssociated": true,
+      "keyboard": [],
       "tokens": [
         "--color-danger-text",
         "--color-text-muted",
@@ -13051,12 +15496,24 @@
         "disabled",
         "required"
       ],
+      "controlledProperties": [
+        "disabled",
+        "label",
+        "required",
+        "ticks",
+        "value"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "time-range"
       ],
+      "events": [
+        "contour:time-range-change"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border-strong",
         "--color-primary",
@@ -13131,8 +15588,20 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "note",
+        "points",
+        "series",
+        "src",
+        "values"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--chart-dash-1",
         "--chart-dash-10",
@@ -13213,12 +15682,43 @@
         "loop",
         "show-loop"
       ],
+      "controlledProperties": [
+        "currentTime",
+        "distance",
+        "isPlaying",
+        "label",
+        "latitude",
+        "loop",
+        "loopLabel",
+        "max",
+        "min",
+        "pauseLabel",
+        "playLabel",
+        "resolution",
+        "showLoop",
+        "speed",
+        "speedLabel",
+        "speeds",
+        "src",
+        "timeFormat",
+        "timeLabel",
+        "value"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "time-slider"
       ],
+      "events": [
+        "contour:loop-change",
+        "contour:pause",
+        "contour:play",
+        "contour:speed-change",
+        "contour:time-change"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-on-primary",
@@ -13280,12 +15780,21 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "items",
+        "src"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "timeline"
       ],
+      "events": [
+        "contour:select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-border",
@@ -13320,11 +15829,12 @@
         "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 27,
+      "rules": 33,
       "elements": [
         "c-toast__action",
         "c-toast__close",
         "c-toast__icon",
+        "c-toast__progress",
         "c-toast__text"
       ],
       "variants": [
@@ -13335,6 +15845,7 @@
         "c-toast--warning"
       ],
       "states": [
+        ":focus-within",
         ":hover",
         "[hidden]"
       ],
@@ -13346,12 +15857,24 @@
         "icon"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "action",
+        "duration",
+        "message",
+        "variant"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "toast"
       ],
+      "events": [
+        "contour:close",
+        "contour:toast-action"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--border-width-thick",
         "--color-border-strong",
@@ -13361,6 +15884,7 @@
         "--color-info",
         "--color-info-soft",
         "--color-info-text",
+        "--color-primary",
         "--color-primary-text",
         "--color-success",
         "--color-success-soft",
@@ -13385,7 +15909,9 @@
         "--type-sm"
       ],
       "vars": [],
-      "inputs": [],
+      "inputs": [
+        "--toast-ms"
+      ],
       "renderedIn": {
         "guide": true,
         "templates": []
@@ -13404,12 +15930,18 @@
       "states": [],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [
         ""
       ],
       "parts": [
         "toast-host"
       ],
+      "events": [
+        "contour:close"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--space-2xs",
         "--space-md",
@@ -13459,6 +15991,11 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "items",
+        "src",
+        "title"
+      ],
       "slots": [
         "title",
         ""
@@ -13468,6 +16005,11 @@
         "title",
         "list"
       ],
+      "events": [
+        "contour:select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-primary",
@@ -13522,11 +16064,23 @@
         "overflow"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "actions",
+        "overflow",
+        "title"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "toolbar"
+      ],
+      "events": [
+        "contour:activate"
+      ],
+      "formAssociated": false,
+      "keyboard": [
+        "Arrow keys move between controls (roving tabindex)"
       ],
       "tokens": [
         "--border-width-thick",
@@ -13584,11 +16138,22 @@
         "trigger"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "anchor",
+        "delay",
+        "text",
+        "trigger"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "tooltip"
+      ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [
+        "shows on focus as well as hover"
       ],
       "tokens": [
         "--border-width-thick",
@@ -13642,8 +16207,20 @@
         "open",
         "persist"
       ],
+      "controlledProperties": [
+        "current",
+        "open",
+        "persist",
+        "steps"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:close",
+        "contour:step-change"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-primary",
@@ -13716,11 +16293,24 @@
         "density"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "items",
+        "src"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "tree"
+      ],
+      "events": [
+        "contour:select"
+      ],
+      "formAssociated": false,
+      "keyboard": [
+        "Up/Down move",
+        "Right expands, Left collapses",
+        "Enter selects"
       ],
       "tokens": [
         "--color-border-subtle",
@@ -13777,8 +16367,22 @@
         "empty"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "empty",
+        "error",
+        "expanded",
+        "items",
+        "loading",
+        "rows"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:select",
+        "contour:toggle"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--data-grid-max-height",
         "--type-sm"
@@ -13812,12 +16416,24 @@
         "name"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "items",
+        "name",
+        "options",
+        "value"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "version"
       ],
+      "events": [
+        "contour:change",
+        "contour:input"
+      ],
+      "formAssociated": true,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-border-strong",
@@ -13865,12 +16481,23 @@
       "booleanAttributes": [
         "dismissible"
       ],
+      "controlledProperties": [
+        "dismissible",
+        "href",
+        "link",
+        "message"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "banner"
       ],
+      "events": [
+        "contour:close"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-primary-text",
         "--color-warning-soft",
@@ -13914,8 +16541,18 @@
       "booleanAttributes": [
         "sticky"
       ],
+      "controlledProperties": [
+        "items",
+        "orientation",
+        "sticky"
+      ],
       "slots": [],
       "parts": [],
+      "events": [
+        "contour:select"
+      ],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--density",
@@ -13960,12 +16597,22 @@
         "no-cache"
       ],
       "booleanAttributes": [],
+      "controlledProperties": [
+        "empty",
+        "error",
+        "loading",
+        "retry",
+        "src"
+      ],
       "slots": [
         ""
       ],
       "parts": [
         "widget-state"
       ],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-text-muted",
         "--space-2xs",
@@ -14002,8 +16649,12 @@
       ],
       "attributes": [],
       "booleanAttributes": [],
+      "controlledProperties": [],
       "slots": [],
       "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
       "tokens": [
         "--color-border",
         "--color-scrim",
@@ -14562,6 +17213,7 @@
       "c-input",
       "c-isochrone",
       "c-live-badge",
+      "c-offline",
       "c-pill",
       "c-pull-to-refresh",
       "c-select",
@@ -14615,6 +17267,7 @@
       "c-menu",
       "c-notification-center",
       "c-number-field",
+      "c-offline",
       "c-panel",
       "c-pill",
       "c-radio",
@@ -14738,6 +17391,7 @@
       "c-contour-plot",
       "c-coordinate",
       "c-cta",
+      "c-data-quality",
       "c-datamark",
       "c-disclosure",
       "c-dot",
@@ -14791,6 +17445,7 @@
       "c-time-series",
       "c-time-slider",
       "c-timeline",
+      "c-toast",
       "c-toc",
       "c-toolbar",
       "c-tour",
@@ -14894,6 +17549,7 @@
       "c-dot",
       "c-input",
       "c-live-badge",
+      "c-offline",
       "c-pill",
       "c-select",
       "c-status-light",
@@ -15092,6 +17748,7 @@
       "c-callout",
       "c-catchment",
       "c-command",
+      "c-data-quality",
       "c-dialog",
       "c-draggable",
       "c-drawer",
@@ -15136,6 +17793,7 @@
       "c-comparison",
       "c-context-menu",
       "c-coordinate",
+      "c-data-quality",
       "c-date-picker",
       "c-dialog",
       "c-dot",
@@ -15216,6 +17874,7 @@
       "c-compass",
       "c-coordinate",
       "c-cta",
+      "c-data-quality",
       "c-date-picker",
       "c-date-range",
       "c-delta",
@@ -15259,6 +17918,7 @@
       "c-meter",
       "c-minimap",
       "c-number-field",
+      "c-offline",
       "c-pagination",
       "c-palette-editor",
       "c-panel",
@@ -15490,6 +18150,7 @@
       "c-dot",
       "c-icon-badge",
       "c-live-badge",
+      "c-offline",
       "c-pill",
       "c-rating",
       "c-status-light",
@@ -15512,6 +18173,7 @@
       "c-banner",
       "c-callout",
       "c-dot",
+      "c-offline",
       "c-pill",
       "c-provenance",
       "c-toast",
@@ -15791,6 +18453,7 @@
     ],
     "--ease-linear": [
       "c-btn",
+      "c-meter",
       "c-spinner"
     ],
     "--ease-out-expo": [
@@ -15799,8 +18462,10 @@
       "c-check",
       "c-combobox",
       "c-context-menu",
+      "c-dialog",
       "c-disclosure",
       "c-docs-nav",
+      "c-drawer",
       "c-dropdown",
       "c-empty",
       "c-faq",
@@ -15812,6 +18477,7 @@
       "c-popover",
       "c-progress",
       "c-scheme-toggle",
+      "c-sheet",
       "c-shortcut-panel",
       "c-streaming-chart",
       "c-switch",
@@ -15899,6 +18565,9 @@
       "c-tree",
       "c-version"
     ],
+    "--fill-hatch-1": [
+      "c-btn"
+    ],
     "--focus-width": [
       "c-basemap-switcher",
       "c-brush",
@@ -15970,6 +18639,7 @@
       "c-compass",
       "c-coordinate",
       "c-dash-freshness",
+      "c-data-quality",
       "c-delta",
       "c-diff",
       "c-do-dont",
@@ -16181,6 +18851,7 @@
       "c-category",
       "c-chip",
       "c-container",
+      "c-data-quality",
       "c-docs-shell",
       "c-filter-bar",
       "c-filter-pill",
@@ -16188,6 +18859,7 @@
       "c-kpi",
       "c-legend",
       "c-live-badge",
+      "c-offline",
       "c-panel",
       "c-pill",
       "c-progress",
@@ -16418,6 +19090,7 @@
       "c-cta",
       "c-dash-freshness",
       "c-dash-toolbar",
+      "c-data-quality",
       "c-date-picker",
       "c-date-range",
       "c-dialog",
@@ -16462,6 +19135,7 @@
       "c-minimap",
       "c-notification-center",
       "c-number-field",
+      "c-offline",
       "c-pagination",
       "c-palette-editor",
       "c-panel",
@@ -16727,6 +19401,7 @@
       "c-comparison",
       "c-dash-toolbar",
       "c-dashboard-grid",
+      "c-data-quality",
       "c-dialog",
       "c-disclosure",
       "c-divider",
@@ -17084,6 +19759,7 @@
       "c-command",
       "c-comparison",
       "c-dash-freshness",
+      "c-data-quality",
       "c-do-dont",
       "c-docs-nav",
       "c-eyebrow",
@@ -17152,6 +19828,7 @@
       "c-command-palette",
       "c-compare",
       "c-contour-plot",
+      "c-data-quality",
       "c-date-picker",
       "c-dialog",
       "c-disclosure",
@@ -17176,6 +19853,7 @@
       "c-map-popup",
       "c-measure",
       "c-notification-center",
+      "c-offline",
       "c-palette-editor",
       "c-pivot",
       "c-popover",
@@ -17704,6 +20382,13 @@
       "name": "contour:dismiss",
       "payload": [
         "label"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:toast-action",
+      "payload": [
+        "action"
       ],
       "composed": true
     },

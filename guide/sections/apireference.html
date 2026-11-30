@@ -394,7 +394,7 @@
                 <dt>Variants</dt><dd><code>c-btn--accent</code>, <code>c-btn--block</code>, <code>c-btn--danger</code>, <code>c-btn--ghost</code>, <code>c-btn--icon</code>, <code>c-btn--lg</code>, <code>c-btn--outline</code>, <code>c-btn--primary</code>, <code>c-btn--quiet-danger</code>, <code>c-btn--secondary</code>, <code>c-btn--sm</code></dd>
                 <dt>Events</dt><dd><code>contour:activate</code></dd>
                 <dt>Elements</dt><dd>0</dd>
-                <dt>Tokens</dt><dd>47</dd>
+                <dt>Tokens</dt><dd>48</dd>
               </dl>
             </div>
           </details>
@@ -958,6 +958,20 @@
               </dl>
             </div>
           </details>
+          <details class="c-disclosure" id="api-c-c-data-quality" data-api-card="c-data-quality">
+            <summary class="c-disclosure__summary"><code>contour-data-quality</code></summary>
+            <div class="c-disclosure__body">
+              <dl class="c-stack">
+                <dt>Attributes</dt><dd><code>label</code>: string — The visible label/title text., <code>completeness</code>: string, <code>freshness</code>: string, <code>accuracy</code>: string</dd>
+                <dt>Inputs</dt><dd><code>--dq</code></dd>
+                <dt>Vars</dt><dd>—</dd>
+                <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
+                <dt>Elements</dt><dd>4</dd>
+                <dt>Tokens</dt><dd>10</dd>
+              </dl>
+            </div>
+          </details>
           <details class="c-disclosure" id="api-c-c-data-table" data-api-card="c-data-table">
             <summary class="c-disclosure__summary"><code>contour-data-table</code></summary>
             <div class="c-disclosure__body">
@@ -1066,7 +1080,7 @@
                 <dt>Variants</dt><dd>—</dd>
                 <dt>Events</dt><dd><code>contour:close</code>, <code>contour:open</code></dd>
                 <dt>Elements</dt><dd>5</dd>
-                <dt>Tokens</dt><dd>28</dd>
+                <dt>Tokens</dt><dd>29</dd>
               </dl>
             </div>
           </details>
@@ -1234,7 +1248,7 @@
                 <dt>Variants</dt><dd><code>c-drawer--inline</code></dd>
                 <dt>Events</dt><dd><code>contour:close</code>, <code>contour:open</code></dd>
                 <dt>Elements</dt><dd>5</dd>
-                <dt>Tokens</dt><dd>22</dd>
+                <dt>Tokens</dt><dd>23</dd>
               </dl>
             </div>
           </details>
@@ -2046,7 +2060,7 @@
                 <dt>Variants</dt><dd><code>c-meter--accent</code>, <code>c-meter--data</code></dd>
                 <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>6</dd>
-                <dt>Tokens</dt><dd>18</dd>
+                <dt>Tokens</dt><dd>19</dd>
               </dl>
             </div>
           </details>
@@ -2103,6 +2117,20 @@
                 <dt>Events</dt><dd><code>contour:change</code></dd>
                 <dt>Elements</dt><dd>3</dd>
                 <dt>Tokens</dt><dd>7</dd>
+              </dl>
+            </div>
+          </details>
+          <details class="c-disclosure" id="api-c-c-offline" data-api-card="c-offline">
+            <summary class="c-disclosure__summary"><code>contour-offline</code></summary>
+            <div class="c-disclosure__body">
+              <dl class="c-stack">
+                <dt>Attributes</dt><dd><code>status</code>: string — A status message or state label., <code>label</code>: string — The visible label/title text.</dd>
+                <dt>Inputs</dt><dd>—</dd>
+                <dt>Vars</dt><dd>—</dd>
+                <dt>Variants</dt><dd><code>c-offline--offline</code>, <code>c-offline--queued</code></dd>
+                <dt>Events</dt><dd>—</dd>
+                <dt>Elements</dt><dd>1</dd>
+                <dt>Tokens</dt><dd>9</dd>
               </dl>
             </div>
           </details>
@@ -2718,7 +2746,7 @@
                 <dt>Variants</dt><dd>—</dd>
                 <dt>Events</dt><dd><code>contour:close</code>, <code>contour:open</code></dd>
                 <dt>Elements</dt><dd>5</dd>
-                <dt>Tokens</dt><dd>23</dd>
+                <dt>Tokens</dt><dd>24</dd>
               </dl>
             </div>
           </details>
@@ -3385,12 +3413,12 @@
             <div class="c-disclosure__body">
               <dl class="c-stack">
                 <dt>Attributes</dt><dd><code>message</code>: string — A message shown to the user., <code>variant</code>: string — The visual variant (e.g. primary/secondary/ghost)., <code>duration</code>: string — The duration., <code>action</code>: string — The primary action label or value., <code>icon</code>: string — The icon id.</dd>
-                <dt>Inputs</dt><dd>—</dd>
+                <dt>Inputs</dt><dd><code>--toast-ms</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-toast--danger</code>, <code>c-toast--error</code>, <code>c-toast--info</code>, <code>c-toast--success</code>, <code>c-toast--warning</code></dd>
-                <dt>Events</dt><dd><code>contour:close</code></dd>
-                <dt>Elements</dt><dd>4</dd>
-                <dt>Tokens</dt><dd>30</dd>
+                <dt>Events</dt><dd><code>contour:close</code>, <code>contour:toast-action</code></dd>
+                <dt>Elements</dt><dd>5</dd>
+                <dt>Tokens</dt><dd>31</dd>
               </dl>
             </div>
           </details>

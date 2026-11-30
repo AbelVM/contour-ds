@@ -191,3 +191,34 @@ describe("remote loader — shared request lifecycle (R32-08)", () => {
     expect(a._remoteStatus).toBe("error");
   });
 });
+
+describe("remote loader — busy + error signalling (R33-75)", () => {
+  it("sets aria-busy while loading and clears it on ready", async () => {
+    const f = makeFetch();
+    globalThis.fetch = f;
+    const a = makeHost({ src: "/rows.json" });
+    loadRemote(a, "rows");
+    // The host is mid-update: the platform's own busy word is set.
+    expect(a.getAttribute("aria-busy")).toBe("true");
+    f.calls[0].resolve(response(JSON.stringify([{ x: 1 }])));
+    await flush();
+    expect(a._remoteStatus).toBe("ready");
+    expect(a.hasAttribute("aria-busy")).toBe(false);
+  });
+
+  it("emits contour:error and clears aria-busy on failure", async () => {
+    const f = makeFetch();
+    globalThis.fetch = f;
+    const a = makeHost({ src: "/rows.json" });
+    const errors = [];
+    a.addEventListener("contour:error", (e) => errors.push(e.detail));
+    loadRemote(a, "rows");
+    expect(a.getAttribute("aria-busy")).toBe("true");
+    f.calls[0].reject(new Error("boom"));
+    await flush();
+    expect(a._remoteStatus).toBe("error");
+    expect(a.hasAttribute("aria-busy")).toBe(false);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toMatchObject({ src: "/rows.json" });
+  });
+});

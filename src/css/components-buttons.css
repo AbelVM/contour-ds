@@ -50,6 +50,18 @@
       cursor: not-allowed;
       transform: none;
     }
+    /* R33-128: disabled state carries unavailability by shape (hatch overlay),
+       not by opacity alone, per .impeccable.md §60–61. */
+    &[disabled]::after,
+    &[aria-disabled="true"]::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--fill-hatch-1);
+      pointer-events: none;
+      opacity: 0.55;
+    }
 
     & svg {
       inline-size: var(--space-sm);
@@ -202,13 +214,16 @@
     margin-inline-start: -1px;
   }
 
-  /* -- Loading -------------------------------------------------------- */
-  .c-btn[data-loading="true"] {
+  /* -- Loading / busy ------------------------------------------------ */
+  .c-btn[data-loading="true"],
+  .c-btn[aria-busy="true"] {
     color: transparent;
     pointer-events: none;
+    position: relative;
   }
 
-  .c-btn[data-loading="true"]::after {
+  .c-btn[data-loading="true"]::after,
+  .c-btn[aria-busy="true"]::after {
     content: "";
     position: absolute;
     inline-size: var(--space-sm);

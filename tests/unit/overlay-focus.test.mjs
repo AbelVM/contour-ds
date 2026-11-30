@@ -140,3 +140,56 @@ describe("overlay focus return (contour-sheet, R33-35 / R33-107)", () => {
     opener.remove();
   });
 });
+
+describe("toast action (contour-toast, R33-99)", () => {
+  it("emits contour:toast-action and dismisses when the action is clicked", async () => {
+    await import("../../src/js/wc/feedback.mjs");
+    const toast = document.createElement("contour-toast");
+    toast.setAttribute("message", "Deleted");
+    toast.setAttribute("action", "Undo");
+    toast.setAttribute("duration", "4000");
+    document.body.appendChild(toast);
+
+    const actions = [];
+    toast.addEventListener("contour:toast-action", (e) => actions.push(e.detail));
+
+    const btn = toast.querySelector(".c-toast__action");
+    expect(btn).toBeTruthy();
+    expect(btn.textContent).toBe("Undo");
+
+    // R33-100: auto-dismiss progress bar is present and armed with the duration.
+    const prog = toast.querySelector(".c-toast__progress");
+    expect(prog).toBeTruthy();
+    expect(toast.style.getPropertyValue("--toast-ms")).toBe("4000ms");
+
+    btn.click();
+    expect(actions).toHaveLength(1);
+    expect(actions[0]).toEqual({ action: "Undo" });
+    expect(toast.hasAttribute("hidden")).toBe(true);
+
+    toast.remove();
+  });
+});
+
+describe("empty-state brand mark (contour-empty, R33-120)", () => {
+  it("defaults to the i-mark glyph when no icon or illustration is given", async () => {
+    await import("../../src/js/wc/feedback.mjs");
+    const el = document.createElement("contour-empty");
+    el.setAttribute("title", "No data yet");
+    document.body.appendChild(el);
+    const ic = el.querySelector(".c-empty__icon");
+    expect(ic).toBeTruthy();
+    expect(ic.innerHTML).toContain("#i-mark");
+    el.remove();
+  });
+
+  it("uses an explicit icon over the brand mark", async () => {
+    await import("../../src/js/wc/feedback.mjs");
+    const el = document.createElement("contour-empty");
+    el.setAttribute("icon", "i-alert");
+    document.body.appendChild(el);
+    const ic = el.querySelector(".c-empty__icon");
+    expect(ic.innerHTML).toContain("#i-alert");
+    el.remove();
+  });
+});

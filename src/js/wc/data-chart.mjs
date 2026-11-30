@@ -1335,3 +1335,23 @@ class ContourReferenceRule extends ContourBase {
     }
   }
   define("contour-reference-rule", ContourReferenceRule);
+
+/**
+ * Small Multiples (R33-45): a grid of charts that share axes. Attributes:
+ * `columns` (grid column count) and `label`. Slotted charts are laid out in a
+ * responsive grid; the group is the shared-axis frame, the children are the
+ * individual multiples.
+ */
+class ContourSmallMultiples extends ContourBase {
+    static get observed() { return ["columns", "label"]; }
+    static get properties() { return { columns: { attribute: "columns", type: Number }, label: { attribute: "label" } }; }
+    render() {
+      this.classList.add("c-small-multiples");
+      if (!this.hasAttribute("role")) this.setAttribute("role", "group");
+      const label = this.getAttribute("label");
+      if (label) this.setAttribute("aria-label", label); else this.removeAttribute("aria-label");
+      const cols = this.getAttribute("columns");
+      if (cols) this.style.setProperty("--sm-cols", cols); else this.style.removeProperty("--sm-cols");
+    }
+  }
+  define("contour-small-multiples", ContourSmallMultiples);

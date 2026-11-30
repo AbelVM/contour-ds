@@ -1402,3 +1402,37 @@ class ContourTreeGrid extends ContourBase {
     }
   }
   define("contour-tree-grid", ContourTreeGrid);
+
+/**
+ * Data Quality (R33-46): a compact indicator of a dataset's quality —
+ * completeness, freshness and accuracy, each 0–100. Attributes: `label`,
+ * `completeness`, `freshness`, `accuracy`. Renders one labelled bar per
+ * dimension; a dimension with no value is hidden rather than shown as zero.
+ */
+class ContourDataQuality extends ContourBase {
+    static get observed() { return ["label", "completeness", "freshness", "accuracy"]; }
+    static get properties() { return { label: { attribute: "label" }, completeness: { attribute: "completeness", type: Number }, freshness: { attribute: "freshness", type: Number }, accuracy: { attribute: "accuracy", type: Number } }; }
+    render() {
+      this.classList.add("c-data-quality");
+      if (!this.hasAttribute("role")) this.setAttribute("role", "group");
+      const label = this.getAttribute("label");
+      if (label) this.setAttribute("aria-label", label); else this.removeAttribute("aria-label");
+      for (const [attr, name] of [["completeness", "Completeness"], ["freshness", "Freshness"], ["accuracy", "Accuracy"]]) {
+        const row = this.ensure(".c-data-quality__row[data-dim='" + attr + "']", () => {
+          const r = document.createElement("div"); r.className = "c-data-quality__row"; r.dataset.dim = attr;
+          const l = document.createElement("span"); l.className = "c-data-quality__label"; r.appendChild(l);
+          const bar = document.createElement("span"); bar.className = "c-data-quality__bar"; r.appendChild(bar);
+          const v = document.createElement("span"); v.className = "c-data-quality__value"; r.appendChild(v);
+          return r;
+        });
+        const raw = this.getAttribute(attr);
+        if (raw === null || raw === "") { row.setAttribute("hidden", ""); continue; }
+        row.removeAttribute("hidden");
+        const pct = Math.max(0, Math.min(100, Number(raw) || 0));
+        row.querySelector(".c-data-quality__label").textContent = name;
+        row.querySelector(".c-data-quality__bar").style.setProperty("--dq", pct + "%");
+        row.querySelector(".c-data-quality__value").textContent = pct + "%";
+      }
+    }
+  }
+  define("contour-data-quality", ContourDataQuality);

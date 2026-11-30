@@ -1606,6 +1606,10 @@ class ContourColumnPicker extends ContourBase {
 const STREAM_BUFFER_MAX = 600;
 const capBuffer = (arr, max = STREAM_BUFFER_MAX) => {
   if (!Array.isArray(arr) || arr.length <= max) return arr;
+  // R32-12: a numeric series is reduced with extrema-preserving buckets, so a
+  // short spike survives the 600-point cap instead of being stepped over by a
+  // fixed stride. Non-numeric payloads (histogram bins) keep the stride.
+  if (arr.every((v) => typeof v === "number" && Number.isFinite(v))) return decimateMinMax(arr, max);
   const step = Math.ceil(arr.length / max);
   const out = [];
   for (let i = 0; i < arr.length; i += step) out.push(arr[i]);
@@ -5188,7 +5192,7 @@ class ContourMeasure extends ContourBase {
       }
       // unit selector
       let sel = this.querySelector(".c-measure__unit-select");
-      if (!sel) { sel = document.createElement("select"); sel.className = "c-measure__unit-select"; sel.setAttribute("aria-label", labelText(this, "unit", "Unit")); sel.setAttribute("data-contour-label", "true"); this.appendChild(sel); }
+      if (!sel) { sel = document.createElement("select"); sel.className = "c-select c-measure__unit-select"; sel.setAttribute("aria-label", labelText(this, "unit", "Unit")); sel.setAttribute("data-contour-label", "true"); this.appendChild(sel); }
       ["m","km","mi","ft"].forEach((u) => {
         if (!sel.querySelector('option[value="' + u + '"]')) { const o = document.createElement("option"); o.value = u; o.textContent = u; sel.appendChild(o); }
       });

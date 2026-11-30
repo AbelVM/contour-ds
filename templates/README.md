@@ -9,12 +9,13 @@ one and it runs.
 | `documentation.html` | Documentation | Nav tree, breadcrumb, prose, code tabs, install, code block, callout, options table, pager, on-this-page |
 | `dashboard.html` | Dashboard | Toolbar, filter pills, KPI row, chart panels with a dash-pattern series, dense sortable table, and a density toggle that reflows the whole page |
 | `map.html` | Map | MapLibre map with default engine chrome (navigation, scale, attribution) re-keyed onto Contour tokens, a layer panel wired to real demo layers, a readout, and a density toggle |
+| `vanilla.html` | Minimal | The smallest possible page: one stylesheet, the WC monolith, and a handful of elements — no build step, no framework (R33-54) |
 | `vite/` | Vite + React | Minimal Vite app importing Contour from a local checkout |
 | `astro/` | Astro | Minimal Astro site with the stylesheet wired into the base layout |
 
 ## Running them
 
-They live in the repository, so they load the system from `../src/css/ds.css`:
+They live in the repository, so they load the system from `../dist/contour.min.css`:
 
 ```bash
 python3 -m http.server 8899 --directory /data/projects/DS
@@ -37,8 +38,8 @@ If you have run `node tools/build.mjs`, `dist/` holds the bundled stylesheet
 and script — point the template at those instead:
 
 ```html
-<link rel="stylesheet" href="../contour.css" />
-<script src="../contour.js" defer></script>
+<link rel="stylesheet" href="dist/contour.min.css" />
+<script src="dist/contour-wc-core.esm.min.js" defer></script>
 ```
 
 The build produces the design system only, so the templates are not copied
@@ -49,9 +50,7 @@ into it.
 - **The icon sprite.** Each template carries a small inline sprite with only
   the icons it uses. A real project would have a build step that emits one
   sprite for the whole product.
-- **The fonts.** They are self-hosted through `src/css/ds.css` (which pulls in
-  `src/css/fonts.css`), so the templates look right with no third-party request.
-  Copy `src/css/fonts/` along with the stylesheet if you relocate the build.
+- **The fonts.** They are self-hosted through `dist/contour.min.css` (which pulls in `dist/fonts.css`), so the templates look right with no third-party request. Copy `dist/fonts/` along with the stylesheet if you relocate the build.
 - **Content.** Every number, name and quotation is a placeholder.
 
 ## The density toggle

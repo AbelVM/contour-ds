@@ -113,6 +113,10 @@ export function buildComponentsDocument(inv) {
       // CSS-only blocks that have no contour-* wrapper.
       attributes: (inv.wcObserved && inv.wcObserved[name]) || [],
       booleanAttributes: (inv.wcBoolean && inv.wcBoolean[name]) || [],
+      // R33-07: the author-controlled reflected properties (the `properties` map
+      // keys that write an attribute). The controlled surface a consumer drives;
+      // internal state is deliberately absent. Empty for CSS-only blocks.
+      controlledProperties: (inv.wcProperties && inv.wcProperties[name]) || [],
       // Shadow DOM slots and parts published by the wrapper (BY2-I13).
       slots: (inv.wcSlots && inv.wcSlots[name]) || [],
       parts: (inv.wcParts && inv.wcParts[name]) || [],

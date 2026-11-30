@@ -2761,7 +2761,7 @@ class ContourSpatialFilter extends ContourBase {
       opLabel.textContent = labelText(this, "operator", "Operator") + ":";
       operator.appendChild(opLabel);
       const opSelect = document.createElement("select");
-      opSelect.className = "c-spatial-filter__operator-select";
+      opSelect.className = "c-input c-spatial-filter__operator-select";
       opSelect.setAttribute("aria-label", labelText(this, "operator", "Operator"));
       opSelect.setAttribute("data-contour-label", "true");
       ops.forEach((op) => {

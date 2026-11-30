@@ -276,6 +276,39 @@
     padding: var(--space-md);
   }
 
+  /* R33-129: loading reuses the meter's ring-fill language, not a new spinner.
+     The ring sweeps via --meter-value; collapses under prefers-reduced-motion. */
+  .c-meter__loading {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-block-size: var(--meter-size, calc(6.5rem * var(--density, 1)));
+  }
+
+  .c-meter__loading::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+      from -90deg,
+      var(--meter-color, var(--color-primary)) 0deg,
+      var(--meter-color, var(--color-primary)) 90deg,
+      transparent 90deg
+    );
+    -webkit-mask: radial-gradient(circle, transparent 0 62%, #000 63% 100%);
+    mask: radial-gradient(circle, transparent 0 62%, #000 63% 100%);
+    animation: c-meter-sweep var(--dur-slow, 1.2s) var(--ease-linear, linear) infinite;
+  }
+
+  @keyframes c-meter-sweep {
+    to { transform: rotate(1turn); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .c-meter__loading::before { animation: none; }
+  }
+
   .c-meter::before {
     content: "";
     position: absolute;
@@ -719,6 +752,7 @@
   /* 18. TOAST */
   .c-toast {
     display: flex;
+    position: relative;
     flex-wrap: wrap;
     align-items: center;
     gap: calc(var(--space-xs) * var(--density, 1));
@@ -851,4 +885,36 @@
   .c-live-badge--disconnected::before {
     background: var(--color-danger);
   }
+
+  /* R33-46: data quality indicator — one labelled bar per dimension. */
+  .c-data-quality {
+    display: grid;
+    gap: var(--space-2xs);
+    contain: layout;
+  }
+  .c-data-quality__row {
+    display: grid;
+    grid-template-columns: minmax(6rem, max-content) 1fr auto;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--type-sm);
+  }
+  .c-data-quality__row[hidden] { display: none; }
+  .c-data-quality__label { color: var(--color-text-muted); }
+  .c-data-quality__bar {
+    block-size: var(--space-2xs);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-3);
+    position: relative;
+    overflow: hidden;
+  }
+  .c-data-quality__bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    inline-size: var(--dq, 0%);
+    background: var(--color-primary);
+    border-radius: inherit;
+  }
+  .c-data-quality__value { font-family: var(--font-mono); font-size: var(--type-micro); color: var(--color-text); }
 }

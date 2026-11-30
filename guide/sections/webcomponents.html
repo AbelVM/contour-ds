@@ -814,6 +814,7 @@ el.batch(() =&gt; {
          <tr><td><code>contour:retry</code></td><td><code>src</code></td><td>true</td></tr>
          <tr><td><code>contour:seek</code></td><td><code>progress</code>, <code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:select</code></td><td><code>area</code>, <code>col</code>, <code>expanded</code>, <code>href</code>, <code>index</code>, <code>key</code>, <code>label</code>, <code>labels</code>, <code>level</code>, <code>path</code>, <code>range</code>, <code>result</code>, <code>row</code>, <code>rows</code>, <code>series</code>, <code>value</code></td><td>true</td></tr>
+         <tr><td><code>contour:selection</code></td><td><code>mode</code>, <code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:search</code></td><td><code>query</code></td><td>true</td></tr>
          <tr><td><code>contour:spatial-filter</code></td><td><code>action</code>, <code>mode</code>, <code>operator</code></td><td>true</td></tr>
          <tr><td><code>contour:split-change</code></td><td><code>value</code>, <code>width</code>, <code>height</code></td><td>true</td></tr>
@@ -832,7 +833,8 @@ el.batch(() =&gt; {
          <tr><td><code>contour:tick</code></td><td><code>frame</code></td><td>true</td></tr>
          <tr><td><code>contour:time-change</code></td><td><code>progress</code>, <code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:time-range-change</code></td><td><code>value</code></td><td>true</td></tr>
-         <tr><td><code>contour:toggle</code></td><td><code>collapsed</code>, <code>expanded</code>, <code>label</code>, <code>open</code>, <code>path</code>, <code>playing</code></td><td>true</td></tr>
+          <tr><td><code>contour:toast-action</code></td><td><code>action</code></td><td>true</td></tr>
+          <tr><td><code>contour:toggle</code></td><td><code>collapsed</code>, <code>expanded</code>, <code>label</code>, <code>open</code>, <code>path</code>, <code>playing</code></td><td>true</td></tr>
          <tr><td><code>contour:view-enter</code></td><td>—</td><td>true</td></tr>
          <tr><td><code>contour:view-leave</code></td><td>—</td><td>true</td></tr>
          <tr><td><code>contour:zoom</code></td><td><code>data</code>, <code>index</code>, <code>row</code></td><td>true</td></tr>
@@ -6229,7 +6231,7 @@ el.batch(() =&gt; {
             <div class="c-panel__body">
               <div class="c-table-wrap">
                 <table class="c-table">
-                  <caption>Component attribute reference (226 blocks)</caption>
+                  <caption>Component attribute reference (230 blocks)</caption>
                   <thead>
                     <tr>
                       <th>Block</th>
@@ -6725,6 +6727,14 @@ el.batch(() =&gt; {
       <td><code>c-data-grid</code></td>
       <td><code>columns</code>, <code>rows</code>, <code>page</code>, <code>filter</code>, <code>page-size</code>, <code>resizable</code>, <code>virtual</code>, <code>row-height</code>, <code>selected</code>, <code>loading</code>, <code>error</code>, <code>empty</code></td>
       <td><code>resizable</code>, <code>virtual</code></td>
+      <td>—</td>
+      <td>—</td>
+    </tr>
+
+    <tr>
+      <td><code>c-data-quality</code></td>
+      <td><code>label</code>, <code>completeness</code>, <code>freshness</code>, <code>accuracy</code></td>
+      <td>—</td>
       <td>—</td>
       <td>—</td>
     </tr>
@@ -7330,6 +7340,14 @@ el.batch(() =&gt; {
     </tr>
 
     <tr>
+      <td><code>c-offline</code></td>
+      <td><code>status</code>, <code>label</code></td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+    </tr>
+
+    <tr>
       <td><code>c-pager</code></td>
       <td><code>prev</code>, <code>next</code></td>
       <td>—</td>
@@ -7618,6 +7636,14 @@ el.batch(() =&gt; {
     </tr>
 
     <tr>
+      <td><code>c-selection-group</code></td>
+      <td><code>selected</code>, <code>mode</code></td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+    </tr>
+
+    <tr>
       <td><code>c-sheet</code></td>
       <td><code>title</code>, <code>body</code>, <code>size</code>, <code>open</code></td>
       <td>—</td>
@@ -7708,6 +7734,14 @@ el.batch(() =&gt; {
     <tr>
       <td><code>c-skip-link</code></td>
       <td><code>href</code>, <code>label</code></td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+    </tr>
+
+    <tr>
+      <td><code>c-small-multiples</code></td>
+      <td><code>columns</code>, <code>label</code></td>
       <td>—</td>
       <td>—</td>
       <td>—</td>

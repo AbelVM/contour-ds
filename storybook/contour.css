@@ -606,7 +606,11 @@
 
   /* R31-010: density scopes. The space scale is re-declared per density so a
      component that uses `var(--space-*)` moves with density in one place. The
-     multipliers match --density-compact (0.72) / --density-roomy (1.28). */
+     multipliers match --density-compact (0.72) / --density-roomy (1.28).
+     R32-05: derived tokens that read `var(--space-*)` or `var(--density)` are
+     re-declared here too, because a custom property is substituted eagerly at
+     the element that declares it — `--density-row` inherited from `:root`
+     would otherwise keep the root spacing inside a nested density scope. */
   [data-density="compact"] {
     --space-3xs: 0.18rem;
     --space-2xs: 0.36rem;
@@ -617,6 +621,12 @@
     --space-xl: 1.8rem;
     --space-2xl: 2.52rem;
     --space-3xl: 3.6rem;
+    --density: var(--density-compact);
+    --density-type: var(--density-type-compact);
+    --density-row: calc(var(--space-2xs) * 2);
+    /* R33-06: derived tokens that read var(--space-*) re-declare here too. */
+    --map-attribution-padding-inline: var(--space-2xs);
+    --map-attribution-gap: var(--space-2xs);
   }
   [data-density="roomy"] {
     --space-3xs: 0.32rem;
@@ -628,6 +638,12 @@
     --space-xl: 3.2rem;
     --space-2xl: 4.48rem;
     --space-3xl: 6.4rem;
+    --density: var(--density-roomy);
+    --density-type: 1.08;
+    --density-row: calc(var(--space-2xs) * 2);
+    /* R33-06: derived tokens that read var(--space-*) re-declare here too. */
+    --map-attribution-padding-inline: var(--space-2xs);
+    --map-attribution-gap: var(--space-2xs);
   }
   /* 17. THEME SET — the extension point, not a set of themes */
 
@@ -1494,6 +1510,18 @@
       cursor: not-allowed;
       transform: none;
     }
+    /* R33-128: disabled state carries unavailability by shape (hatch overlay),
+       not by opacity alone, per .impeccable.md §60–61. */
+    &[disabled]::after,
+    &[aria-disabled="true"]::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--fill-hatch-1);
+      pointer-events: none;
+      opacity: 0.55;
+    }
 
     & svg {
       inline-size: var(--space-sm);
@@ -1646,13 +1674,16 @@
     margin-inline-start: -1px;
   }
 
-  /* -- Loading -------------------------------------------------------- */
-  .c-btn[data-loading="true"] {
+  /* -- Loading / busy ------------------------------------------------ */
+  .c-btn[data-loading="true"],
+  .c-btn[aria-busy="true"] {
     color: transparent;
     pointer-events: none;
+    position: relative;
   }
 
-  .c-btn[data-loading="true"]::after {
+  .c-btn[data-loading="true"]::after,
+  .c-btn[aria-busy="true"]::after {
     content: "";
     position: absolute;
     inline-size: var(--space-sm);
@@ -3496,17 +3527,10 @@
     font-size: var(--type-xs);
   }
 
-  /* Density modes. Comfortable by default; compact for scanning. */
-  /* R24-185: --density-row is a derived token (`calc(... * var(--density))`) */
-  [data-density="compact"] {
-    --density: var(--density-compact);
-    --density-type: var(--density-type-compact);
-  }
-
-  [data-density="roomy"] {
-    --density: var(--density-roomy);
-    --density-type: 1.08;
-  }
+  /* Density modes. Comfortable by default; compact for scanning.
+     R32-05: the `[data-density]` scope now declares `--density`,
+     `--density-type` and `--density-row` in the token layer (tokens.css), so
+     the table reads scope-reactive values with no local re-declaration here. */
 
   .c-table {
     font-size: calc(var(--type-sm) * var(--density-type));
@@ -3556,6 +3580,39 @@
   .c-meter__error {
     color: var(--color-text-muted);
     padding: var(--space-md);
+  }
+
+  /* R33-129: loading reuses the meter's ring-fill language, not a new spinner.
+     The ring sweeps via --meter-value; collapses under prefers-reduced-motion. */
+  .c-meter__loading {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-block-size: var(--meter-size, calc(6.5rem * var(--density, 1)));
+  }
+
+  .c-meter__loading::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+      from -90deg,
+      var(--meter-color, var(--color-primary)) 0deg,
+      var(--meter-color, var(--color-primary)) 90deg,
+      transparent 90deg
+    );
+    -webkit-mask: radial-gradient(circle, transparent 0 62%, #000 63% 100%);
+    mask: radial-gradient(circle, transparent 0 62%, #000 63% 100%);
+    animation: c-meter-sweep var(--dur-slow, 1.2s) var(--ease-linear, linear) infinite;
+  }
+
+  @keyframes c-meter-sweep {
+    to { transform: rotate(1turn); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .c-meter__loading::before { animation: none; }
   }
 
   .c-meter::before {
@@ -4001,6 +4058,7 @@
   /* 18. TOAST */
   .c-toast {
     display: flex;
+    position: relative;
     flex-wrap: wrap;
     align-items: center;
     gap: calc(var(--space-xs) * var(--density, 1));
@@ -4133,6 +4191,38 @@
   .c-live-badge--disconnected::before {
     background: var(--color-danger);
   }
+
+  /* R33-46: data quality indicator — one labelled bar per dimension. */
+  .c-data-quality {
+    display: grid;
+    gap: var(--space-2xs);
+    contain: layout;
+  }
+  .c-data-quality__row {
+    display: grid;
+    grid-template-columns: minmax(6rem, max-content) 1fr auto;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--type-sm);
+  }
+  .c-data-quality__row[hidden] { display: none; }
+  .c-data-quality__label { color: var(--color-text-muted); }
+  .c-data-quality__bar {
+    block-size: var(--space-2xs);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-3);
+    position: relative;
+    overflow: hidden;
+  }
+  .c-data-quality__bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    inline-size: var(--dq, 0%);
+    background: var(--color-primary);
+    border-radius: inherit;
+  }
+  .c-data-quality__value { font-family: var(--font-mono); font-size: var(--type-micro); color: var(--color-text); }
 }
 
 /* CONTOUR — Components: Dialog, Tooltip */
@@ -4165,8 +4255,11 @@
     inset: 0;
     z-index: var(--z-modal, 1000);
     opacity: 1;
+    transform: scale(1) translateY(0);
+    transition: opacity var(--dur-base) var(--ease-out-expo), transform var(--dur-base) var(--ease-out-expo);
     @starting-style {
       opacity: 0;
+      transform: scale(0.95) translateY(4px);
     }
   }
 
@@ -4830,8 +4923,11 @@
   .c-sheet.is-open {
     display: flex;
     opacity: 1;
+    transform: translateY(0);
+    transition: opacity var(--dur-base) var(--ease-out-expo), transform var(--dur-base) var(--ease-out-expo);
     @starting-style {
       opacity: 0;
+      transform: translateY(12px);
     }
   }
 
@@ -6762,6 +6858,29 @@
     color: var(--color-text-strong);
   }
 
+  /* R33-100: auto-dismiss progress bar. The bar drains over the toast's
+     duration (--toast-ms, set by the component); it pauses while the reader
+     hovers or focuses the toast, matching the timer's own pause. */
+  .c-toast__progress {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 2px;
+    border-radius: var(--radius-md);
+    background: var(--color-primary);
+    transform-origin: left center;
+    animation: c-toast-progress var(--toast-ms, 4000ms) linear forwards;
+  }
+  @keyframes c-toast-progress {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
+  .c-toast:hover .c-toast__progress,
+  .c-toast:focus-within .c-toast__progress { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    .c-toast__progress { animation: none; }
+  }
+
   .c-tree-grid__label { font-size: var(--type-sm); }
   .c-tree-grid__toggle { line-height: 1; min-block-size: 1.5rem; min-inline-size: 1.5rem; }
   .c-tree-grid__table td[role="gridcell"] { padding-inline-start: calc(var(--tree-depth, 0) * 1.25rem); }
@@ -6840,6 +6959,25 @@
     transition: transform var(--dur-fast) var(--ease-standard);
   }
   .c-skip-link:focus-visible { transform: translateY(0); }
+
+  /* R33-48: offline / connectivity indicator. */
+  .c-offline {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    font-size: var(--type-sm);
+    color: var(--color-text-muted);
+  }
+  .c-offline__dot {
+    inline-size: var(--space-2xs);
+    block-size: var(--space-2xs);
+    border-radius: var(--radius-pill);
+    background: var(--color-success);
+  }
+  .c-offline--offline .c-offline__dot { background: var(--color-danger); }
+  .c-offline--queued .c-offline__dot { background: var(--color-warning); }
+  .c-offline--offline { color: var(--color-danger-text); }
+  .c-offline--queued { color: var(--color-warning-text); }
 }
 
 /* CONTOUR — Shell & shared components */
@@ -7781,9 +7919,13 @@
 
 /* PANEL — tile holding a chart or table; header, body, optional status, reports its own state. */
   .c-panel {
+    /* R33-78 (reviewed): content-visibility is retained — it is load-bearing
+       paint containment for the panel (removing it lets a wide chart/table
+       child overflow unclipped, measured by check-reflow). The chart-init risk
+       is low: Contour charts draw in a fixed viewBox (e.g. 300×192), so they do
+       not depend on a measured off-screen size. R33-79: fixed intrinsic size. */
     content-visibility: auto;
-    contain-intrinsic-size: auto 200px;
-/* The grip needs the panel as its containing block (container-type inline-size does not in Chromium); set position: relative explicitly. */
+    contain-intrinsic-size: 300px 200px;
     position: relative;
     container-type: inline-size;
     display: flex;
@@ -10993,8 +11135,11 @@
   .c-drawer.is-open {
     display: flex;
     opacity: 1;
+    transform: translateX(0);
+    transition: opacity var(--dur-base) var(--ease-out-expo), transform var(--dur-base) var(--ease-out-expo);
     @starting-style {
       opacity: 0;
+      transform: translateX(-12px);
     }
   }
 
@@ -13176,6 +13321,9 @@
   }
 
   .c-workspace-shell__inspector {
+    /* Fill the grid track rather than the panel's min-content width: a long
+       title otherwise pushes the fixed 16rem column past the viewport (R32-28). */
+    inline-size: 100%;
     overflow: auto;
     overscroll-behavior: contain;
   }

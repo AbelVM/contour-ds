@@ -64,11 +64,11 @@ const LEDGER = {
 // purpose; they are documented hooks, not dead tokens.
 const HOOK_LEDGER = new Set([
   "--bleed-left", "--bleed-right",
-  "--annotation-x", "--annotation-y",
+  "--annotation-x", "--annotation-y", "--sm-cols",
   "--swatch-color",
   "--bv-cell", "--bv-cols", "--bv-rows",
   "--depth",
-  "--c", "--fill", "--h", "--w", "--x", "--value", "--progress", "--target",
+  "--c", "--fill", "--h", "--w", "--x", "--value", "--progress", "--target", "--toast-ms", "--dq",
   "--graticule-pitch", "--field-line",
   "--btn-border", "--btn-bg", "--btn-fg", "--btn-shadow",
   "--map-ctrl-gap", "--map-ctrl-size", "--map-ctrl-surface", "--map-ctrl-border", "--map-ctrl-radius", "--map-ctrl-icon",

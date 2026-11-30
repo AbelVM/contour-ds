@@ -476,6 +476,29 @@
     color: var(--color-text-strong);
   }
 
+  /* R33-100: auto-dismiss progress bar. The bar drains over the toast's
+     duration (--toast-ms, set by the component); it pauses while the reader
+     hovers or focuses the toast, matching the timer's own pause. */
+  .c-toast__progress {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 2px;
+    border-radius: var(--radius-md);
+    background: var(--color-primary);
+    transform-origin: left center;
+    animation: c-toast-progress var(--toast-ms, 4000ms) linear forwards;
+  }
+  @keyframes c-toast-progress {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
+  .c-toast:hover .c-toast__progress,
+  .c-toast:focus-within .c-toast__progress { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    .c-toast__progress { animation: none; }
+  }
+
   .c-tree-grid__label { font-size: var(--type-sm); }
   .c-tree-grid__toggle { line-height: 1; min-block-size: 1.5rem; min-inline-size: 1.5rem; }
   .c-tree-grid__table td[role="gridcell"] { padding-inline-start: calc(var(--tree-depth, 0) * 1.25rem); }
@@ -554,4 +577,34 @@
     transition: transform var(--dur-fast) var(--ease-standard);
   }
   .c-skip-link:focus-visible { transform: translateY(0); }
+
+  /* R33-48: offline / connectivity indicator. */
+  .c-offline {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    font-size: var(--type-sm);
+    color: var(--color-text-muted);
+  }
+  .c-offline__dot {
+    inline-size: var(--space-2xs);
+    block-size: var(--space-2xs);
+    border-radius: var(--radius-pill);
+    background: var(--color-success);
+  }
+  .c-offline--offline .c-offline__dot { background: var(--color-danger); }
+  .c-offline--queued .c-offline__dot { background: var(--color-warning); }
+  .c-offline--offline { color: var(--color-danger-text); }
+  .c-offline--queued { color: var(--color-warning-text); }
+
+  /* R33-43: selection coordinator — a transparent scope, no box of its own. */
+  .c-selection-group { display: contents; }
+
+  /* R33-45: small multiples — a responsive grid of shared-axis charts. */
+  .c-small-multiples {
+    display: grid;
+    grid-template-columns: repeat(var(--sm-cols, 2), minmax(0, 1fr));
+    gap: var(--space-sm);
+    contain: layout;
+  }
 }

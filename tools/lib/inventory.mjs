@@ -414,6 +414,11 @@ export function inventory() {
   // coverage gate's argTypes validation (SB-04b).
   const wcObserved = {};
   const wcBoolean = {};
+  // R33-07: per-block author-controlled reflected properties — the keys of the
+  // `static get properties()` map that carry an `attribute:` (i.e. a JS property
+  // that writes/reads an HTML attribute the author sets). This is the controlled
+  // surface a consumer drives; internal state is not listed.
+  const wcProperties = {};
   // R32-23: per-block emitted events, so the contract names what a component
   // fires as well as what it reads. Derived from the same WC source as
   // `observed`; prototype-patched emitters (ContourRange.prototype.enhance)
@@ -482,6 +487,10 @@ export function inventory() {
         if (pm) {
           const booleanAttrs = [...pm[1].matchAll(/attribute\s*:\s*["']([^"']+)["'][^{}]*type\s*:\s*Boolean/g)].map((property) => property[1]);
           if (booleanAttrs.length) wcBoolean["c-" + tag.replace("contour-", "")] = booleanAttrs.sort();
+          // R33-07: every property key that maps to an attribute (the controlled
+          // surface). A key without `attribute:` is internal state, not author-set.
+          const reflected = [...pm[1].matchAll(/([A-Za-z_$][\w$]*)\s*:\s*\{[^{}]*attribute\s*:\s*["'][^"']+["']/g)].map((prop) => prop[1]);
+          if (reflected.length) wcProperties["c-" + tag.replace("contour-", "")] = [...new Set(reflected)].sort();
         }
       }
     }
@@ -586,6 +595,7 @@ export function inventory() {
     },
     wcObserved,
     wcBoolean,
+    wcProperties,
     wcSlots,
     wcParts,
     wcEvents,

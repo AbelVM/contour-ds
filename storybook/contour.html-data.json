@@ -2700,6 +2700,37 @@
       ]
     },
     {
+      "name": "contour-data-quality",
+      "description": {
+        "kind": "markdown",
+        "value": "Contour component `c-data-quality` (complete-widget). Elements: c-data-quality__bar, c-data-quality__label, c-data-quality__row, c-data-quality__value."
+      },
+      "attributes": [
+        {
+          "name": "accuracy",
+          "description": "Attribute for c-data-quality."
+        },
+        {
+          "name": "completeness",
+          "description": "Attribute for c-data-quality."
+        },
+        {
+          "name": "freshness",
+          "description": "Attribute for c-data-quality."
+        },
+        {
+          "name": "label",
+          "description": "Attribute for c-data-quality."
+        }
+      ],
+      "references": [
+        {
+          "name": "Contour docs",
+          "url": "dist/docs/"
+        }
+      ]
+    },
+    {
       "name": "contour-data-table",
       "description": {
         "kind": "markdown",
@@ -6181,6 +6212,29 @@
         {
           "name": "value",
           "description": "Attribute for c-number-field."
+        }
+      ],
+      "references": [
+        {
+          "name": "Contour docs",
+          "url": "dist/docs/"
+        }
+      ]
+    },
+    {
+      "name": "contour-offline",
+      "description": {
+        "kind": "markdown",
+        "value": "Contour component `c-offline` (complete-widget). Variants: c-offline--offline, c-offline--queued. Elements: c-offline__dot."
+      },
+      "attributes": [
+        {
+          "name": "label",
+          "description": "Attribute for c-offline."
+        },
+        {
+          "name": "status",
+          "description": "Attribute for c-offline."
         }
       ],
       "references": [
@@ -10855,7 +10909,7 @@
       "name": "contour-toast",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-toast` (complete-widget). Variants: c-toast--danger, c-toast--error, c-toast--info, c-toast--success, c-toast--warning. Elements: c-toast__action, c-toast__close, c-toast__icon, c-toast__text. Parts: toast. Slots: (default)."
+        "value": "Contour component `c-toast` (complete-widget). Variants: c-toast--danger, c-toast--error, c-toast--info, c-toast--success, c-toast--warning. Elements: c-toast__action, c-toast__close, c-toast__icon, c-toast__progress, c-toast__text. Parts: toast. Slots: (default)."
       },
       "attributes": [
         {

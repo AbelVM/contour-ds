@@ -14,10 +14,10 @@
     <script type="application/ld+json">
       { "@context": "https://schema.org", "@type": "WebPage", "name": "Contour — dashboard template" }
     </script>
-    <!-- Fonts are self-hosted via src/css/ds.css (src/css/fonts/). -->
-    <link rel="preload" href="../src/css/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
-    <link rel="icon" href="../src/svg/contour-mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../src/css/ds.css" fetchpriority="high" />
+    <!-- Fonts are self-hosted via dist/contour.min.css (dist/fonts/). -->
+    <link rel="preload" href="../dist/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
+    <link rel="icon" href="../dist/svg/contour-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../dist/contour.min.css" fetchpriority="high" />
     <!-- MapLibre GL's own sheet, then Contour's chrome on top (unlayered, last).
          The map below mounts a real engine on OpenFreeMap tiles; delete both
          this and the maplibre script at the end of <body> on a page with no map. -->
@@ -27,7 +27,7 @@
          after the engine's stylesheet when the page has one. Delete this link on
          a page that draws no map. The same sheet is published in the package as
          dist/map-chrome.maplibre.css and dist/map-chrome.mapbox.css. -->
-    <link rel="stylesheet" href="../src/css/map-chrome.css" />
+    <link rel="stylesheet" href="../dist/map-chrome.maplibre.css" />
     <script>
       try {
         document

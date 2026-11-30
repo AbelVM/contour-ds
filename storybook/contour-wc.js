@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-var CONTOUR_VERSION = "1.9.1";
+var CONTOUR_VERSION = "1.9.2";
 /* CONTOUR Web Components — two light-DOM layers over ds.css blocks; publishes the frozen `window.ContourElements` registry. */
 "use strict";
 
@@ -123,6 +123,7 @@ const CONTOUR_EVENTS = Object.freeze({
     "contour:dash-action": { payload: ["label"], composed: true },
     "contour:diff-activate": { payload: ["kind", "text"], composed: true },
     "contour:dismiss": { payload: ["label"], composed: true },
+    "contour:toast-action": { payload: ["action"], composed: true },
     "contour:draw-start": { payload: ["mode"], composed: true },
     "contour:drag": { payload: ["delta", "key", "value"], composed: true },
     "contour:do-dont-activate": { payload: ["kind", "text"], composed: true },
@@ -1765,6 +1766,49 @@ function polylinePoints(values, opts) {
     const y = height - ((v - min) / range) * height;
     return x.toFixed(2) + "," + y.toFixed(2);
   }).join(" ");
+}
+
+/**
+ * Downsample a numeric series for rendering while preserving its shape.
+ *
+ * A fixed-stride sample drops extrema and short spikes: a 600-point cap over
+ * 10,000 samples can step straight over a one-sample peak. Partition the
+ * interior into buckets and keep each bucket's minimum and maximum index (in
+ * input order), so peaks and troughs survive the reduction. Endpoints are
+ * always kept. Returns a copy untouched when the input already fits.
+ *
+ * @param {number[]} values finite numbers, in plot order
+ * @param {number} max target maximum length (>= 4)
+ * @returns {number[]}
+ */
+function decimateMinMax(values, max) {
+  if (!Array.isArray(values)) return [];
+  const n = values.length;
+  if (n <= max) return values.slice();
+  if (max < 4) {
+    const step = Math.ceil(n / max);
+    const out = [];
+    for (let i = 0; i < n; i += step) out.push(values[i]);
+    if (out[out.length - 1] !== values[n - 1]) out.push(values[n - 1]);
+    return out;
+  }
+  // Reserve the two endpoints; the rest of the budget is split across buckets,
+  // each contributing up to two points (its min and its max).
+  const buckets = Math.max(1, Math.floor((max - 2) / 2));
+  const picked = new Set([0, n - 1]);
+  for (let b = 0; b < buckets; b++) {
+    const start = Math.floor((b * (n - 2)) / buckets) + 1;
+    const end = Math.floor(((b + 1) * (n - 2)) / buckets) + 1; // exclusive
+    if (end <= start) continue;
+    let lo = start, hi = start;
+    for (let i = start + 1; i < end; i++) {
+      if (values[i] < values[lo]) lo = i;
+      if (values[i] > values[hi]) hi = i;
+    }
+    picked.add(lo);
+    picked.add(hi);
+  }
+  return [...picked].sort((a, b) => a - b).map((i) => values[i]);
 }
 
 /**
@@ -3454,6 +3498,33 @@ function cacheResult(src, data) {
   remoteCache.set(src, data);
 }
 
+// Circuit breaker per URL (R33-73). A dead endpoint must not be hammered on
+// every mount and every `refresh` tick: after CIRCUIT_THRESHOLD consecutive
+// failures the circuit "opens" and hosts fail fast without a network call. It
+// "half-opens" after the cooldown to let a single probe through, and a success
+// closes it. The state is keyed by URL, the same key the cache and the in-flight
+// map use, so one endpoint shares one circuit across every host that asks for it.
+const CIRCUIT_THRESHOLD = 3;
+const CIRCUIT_COOLDOWN_MS = 30000;
+const remoteCircuit = new Map(); // src -> { failures, openUntil }
+
+function circuitState(src) {
+  const c = remoteCircuit.get(src);
+  if (!c || !c.openUntil) return "closed";
+  return Date.now() < c.openUntil ? "open" : "half-open";
+}
+
+function circuitRecordFailure(src) {
+  const c = remoteCircuit.get(src) || { failures: 0, openUntil: 0 };
+  c.failures += 1;
+  if (c.failures >= CIRCUIT_THRESHOLD) c.openUntil = Date.now() + CIRCUIT_COOLDOWN_MS;
+  remoteCircuit.set(src, c);
+}
+
+function circuitRecordSuccess(src) {
+  remoteCircuit.delete(src);
+}
+
 function setStatus(host, status) {
   host._remoteStatus = status;
   if (status !== "error") host._remoteError = null;
@@ -3543,6 +3614,15 @@ function loadRemote(host, fields) {
   // Already asked: a host still waiting, or one whose last ask settled in
   if (host._remoteSrc === src && (host._remoteStatus === "loading" || host._remoteStatus === "error")) return; // already asked
 
+  // Circuit open (R33-73): the endpoint has failed CIRCUIT_THRESHOLD times in a
+  // row and the cooldown has not elapsed. Fail fast without a network call; the
+  // host paints the error state and the next mount after the cooldown probes.
+  if (circuitState(src) === "open") {
+    setStatus(host, "error");
+    host._remoteError = STATE_FALLBACK.error;
+    return;
+  }
+
   leaveRequest(host);
   host._remoteSrc = src;
   setStatus(host, "loading");
@@ -3555,6 +3635,8 @@ function loadRemote(host, fields) {
     entry.promise = startFetch(host, src, entry).then(
       (data) => {
         if (remoteInflight.get(src) === entry) remoteInflight.delete(src);
+        // A success closes the circuit (R33-73): the endpoint answered.
+        circuitRecordSuccess(src);
         // The entry is keyed by URL, but a host that named a cache-key must be
         cacheResult(src, data);
         for (const k of entry.cacheKeys) {
@@ -3569,6 +3651,8 @@ function loadRemote(host, fields) {
       },
       (err) => {
         if (remoteInflight.get(src) === entry) remoteInflight.delete(src);
+        // A failure counts toward opening the circuit (R33-73).
+        circuitRecordFailure(src);
         for (const h of entry.hosts) {
           h._remoteEntry = null;
           setStatus(h, "error");
@@ -3609,6 +3693,10 @@ function loadRemote(host, fields) {
 /** Invalidate cached remote data by source or key. */
 function remoteInvalidate(srcOrKey) {
   remoteCache.delete(srcOrKey);
+  // Clearing the cache is also the page-side way to close an open circuit
+  // (R33-73): an admin action or a websocket that says the endpoint recovered
+  // should let the next host probe immediately rather than wait the cooldown.
+  remoteCircuit.delete(srcOrKey);
 }
 
 // `AbortSignal.timeout` is the platform's own deadline; where it is missing, the
@@ -6668,6 +6756,10 @@ class ContourColumnPicker extends ContourBase {
 const STREAM_BUFFER_MAX = 600;
 const capBuffer = (arr, max = STREAM_BUFFER_MAX) => {
   if (!Array.isArray(arr) || arr.length <= max) return arr;
+  // R32-12: a numeric series is reduced with extrema-preserving buckets, so a
+  // short spike survives the 600-point cap instead of being stepped over by a
+  // fixed stride. Non-numeric payloads (histogram bins) keep the stride.
+  if (arr.every((v) => typeof v === "number" && Number.isFinite(v))) return decimateMinMax(arr, max);
   const step = Math.ceil(arr.length / max);
   const out = [];
   for (let i = 0; i < arr.length; i += step) out.push(arr[i]);
@@ -10250,7 +10342,7 @@ class ContourMeasure extends ContourBase {
       }
       // unit selector
       let sel = this.querySelector(".c-measure__unit-select");
-      if (!sel) { sel = document.createElement("select"); sel.className = "c-measure__unit-select"; sel.setAttribute("aria-label", labelText(this, "unit", "Unit")); sel.setAttribute("data-contour-label", "true"); this.appendChild(sel); }
+      if (!sel) { sel = document.createElement("select"); sel.className = "c-select c-measure__unit-select"; sel.setAttribute("aria-label", labelText(this, "unit", "Unit")); sel.setAttribute("data-contour-label", "true"); this.appendChild(sel); }
       ["m","km","mi","ft"].forEach((u) => {
         if (!sel.querySelector('option[value="' + u + '"]')) { const o = document.createElement("option"); o.value = u; o.textContent = u; sel.appendChild(o); }
       });
@@ -12207,7 +12299,10 @@ class ContourEmpty extends ContourBase {
       const title = this.getAttribute("title") || (state === "filtered" ? "Nothing matches" : state === "error" ? "Could not load" : "No data yet");
       const body = this.getAttribute("body") || (state === "filtered" ? "Try clearing some filters." : state === "error" ? "Check your connection and try again." : "There is nothing to show here yet.");
       const action = this.getAttribute("action") || (state === "filtered" ? "Clear filters" : state === "error" ? "Retry" : "");
-      const icon = this.getAttribute("icon");
+      const illustration = this.getAttribute("illustration");
+      // R33-120: with no explicit icon or illustration, fall back to the brand
+      // mark (i-mark) — a restrained default that reuses the existing glyph.
+      const icon = this.getAttribute("icon") || (illustration ? "" : "i-mark");
       if (icon) {
         const ic = this.ensure(".c-empty__icon", () => { const el = document.createElement("span"); el.className = "c-empty__icon"; return el; });
         setHTML(ic, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + String(icon).replace(/[^a-zA-Z0-9_-]/g, "") + '" /></svg>');
@@ -12215,7 +12310,6 @@ class ContourEmpty extends ContourBase {
         const ic = this.querySelector(".c-empty__icon");
         if (ic) ic.remove();
       }
-      const illustration = this.getAttribute("illustration");
       if (illustration) {
         const il = this.ensure(".c-empty__illustration", () => { const el = document.createElement("div"); el.className = "c-empty__illustration"; return el; });
         setHTML(il, sanitizeHtml(illustration));
@@ -12695,13 +12789,27 @@ class ContourToast extends ContourBase {
         close.textContent = "×";
         this.appendChild(close);
       }
+      // R33-100: auto-dismiss progress bar (hidden when duration is 0).
+      let prog = this.querySelector(".c-toast__progress");
+      if (this._durationMs() > 0) {
+        if (!prog) { prog = document.createElement("span"); prog.className = "c-toast__progress"; prog.setAttribute("aria-hidden", "true"); this.appendChild(prog); }
+      } else if (prog) {
+        prog.remove();
+      }
     }
     enhance() {
       if (this._wiredToast) return;
       this._wiredToast = true;
       this.addEventListener("click", (e) => {
         const close = e.target && e.target.closest ? e.target.closest(".c-toast__close") : null;
-        if (close) { e.preventDefault(); this._dismiss(); }
+        if (close) { e.preventDefault(); this._dismiss(); return; }
+        // R33-99: the action button (e.g. "Undo") emits its intent, then dismisses.
+        const action = e.target && e.target.closest ? e.target.closest(".c-toast__action") : null;
+        if (action) {
+          e.preventDefault();
+          this.dispatchEvent(new CustomEvent("contour:toast-action", { bubbles: true, composed: true, detail: { action: this.getAttribute("action") } }));
+          this._dismiss();
+        }
       });
       const pause = () => { clearTimeout(this._toastTimer); this._toastTimer = null; };
       this.addEventListener("mouseenter", pause);
@@ -12720,6 +12828,9 @@ class ContourToast extends ContourBase {
       clearTimeout(this._toastTimer);
       this._toastTimer = null;
       const ms = this._durationMs();
+      // R33-100: the CSS progress bar drains over the same duration.
+      if (ms > 0) this.style.setProperty("--toast-ms", ms + "ms");
+      else this.style.removeProperty("--toast-ms");
       if (ms > 0) this._toastTimer = setTimeout(() => this._dismiss(), ms);
     }
     _dismiss() {
@@ -12933,6 +13044,28 @@ class ContourToastHost extends ContourBase {
     }
   }
   define("contour-toast-host", ContourToastHost);
+
+/**
+ * Offline (R33-48): a system-wide connectivity indicator. Attributes: `status`
+ * (online / offline / queued) and `label`. The status drives a modifier class
+ * and the dot colour; the label defaults per status but is overridable.
+ */
+class ContourOffline extends ContourBase {
+    static get observed() { return ["status", "label"]; }
+    static get properties() { return { status: { attribute: "status" }, label: { attribute: "label" } }; }
+    render() {
+      this.classList.add("c-offline");
+      Array.from(this.classList).forEach((c) => { if (c.startsWith("c-offline--")) this.classList.remove(c); });
+      if (!this.hasAttribute("role")) this.setAttribute("role", "status");
+      const status = this.getAttribute("status") || "online";
+      this.classList.add("c-offline--" + status);
+      const label = this.getAttribute("label") || (status === "offline" ? "Offline" : status === "queued" ? "Changes queued" : "Online");
+      this.ensure(".c-offline__dot", () => { const d = document.createElement("span"); d.className = "c-offline__dot"; d.setAttribute("aria-hidden", "true"); return d; });
+      const text = this.ensure(".c-offline__text", () => { const t = document.createElement("span"); t.className = "c-offline__text"; return t; });
+      text.textContent = label;
+    }
+  }
+  define("contour-offline", ContourOffline);
 
 /**
  * Forms family barrel — the form-control web components, split into semantic
@@ -13523,9 +13656,12 @@ class ContourRange extends ContourBase {
           if (c) c.remove();
         }
        if (rangeMode) {
-         // remove single input if present
+         // R32-04: drop the previous single-thumb input when switching into dual
+         // mode, otherwise it lingers beside the low/high pair. Keep focus on the
+         // control by moving it to the low thumb if the removed input held it.
          const single = this.querySelector("input.c-range:not(.c-range__low):not(.c-range__high)");
-         // keep generic input? We'll use two named inputs
+         const singleHadFocus = !!single && this.ownerDocument.activeElement === single;
+         if (single) single.remove();
          let lowInput = this.querySelector("input.c-range__low");
          if (!lowInput) { lowInput = document.createElement("input"); lowInput.type = "range"; lowInput.className = "c-range c-range__low"; lowInput.setAttribute("part", "input"); this.appendChild(lowInput); }
          let highInput = this.querySelector("input.c-range__high");
@@ -13543,11 +13679,15 @@ class ContourRange extends ContourBase {
          else { highInput.value = highVal; this._rangeUserHigh = null; this._rangeAttrHighAtDirty = null; }
          const label = this.getAttribute("label");
          if (label) { lowInput.setAttribute("aria-label", label + " low"); highInput.setAttribute("aria-label", label + " high"); }
+         if (singleHadFocus) lowInput.focus();
 // Remove hidden mirrors from previous dual render.
        } else {
          // remove dual inputs and any leftover mirrors from a dual render
+         const dualHadFocus = this.contains(this.ownerDocument.activeElement) &&
+           !!this.ownerDocument.activeElement.matches("input.c-range__low, input.c-range__high");
          Array.from(this.querySelectorAll("input.c-range__low, input.c-range__high, input[type='hidden'][data-range]")).forEach((n) => n.remove());
          const input = this.ensure("input.c-range", () => { const el = document.createElement("input"); el.type = "range"; el.setAttribute("part", "input"); return el; });
+         if (dualHadFocus) input.focus();
          // ensure class
          input.className = "c-range";
          input.type = "range";
@@ -20041,7 +20181,7 @@ class ContourSpatialFilter extends ContourBase {
       opLabel.textContent = labelText(this, "operator", "Operator") + ":";
       operator.appendChild(opLabel);
       const opSelect = document.createElement("select");
-      opSelect.className = "c-spatial-filter__operator-select";
+      opSelect.className = "c-input c-spatial-filter__operator-select";
       opSelect.setAttribute("aria-label", labelText(this, "operator", "Operator"));
       opSelect.setAttribute("data-contour-label", "true");
       ops.forEach((op) => {
@@ -26033,6 +26173,40 @@ class ContourTreeGrid extends ContourBase {
     }
   }
   define("contour-tree-grid", ContourTreeGrid);
+
+/**
+ * Data Quality (R33-46): a compact indicator of a dataset's quality —
+ * completeness, freshness and accuracy, each 0–100. Attributes: `label`,
+ * `completeness`, `freshness`, `accuracy`. Renders one labelled bar per
+ * dimension; a dimension with no value is hidden rather than shown as zero.
+ */
+class ContourDataQuality extends ContourBase {
+    static get observed() { return ["label", "completeness", "freshness", "accuracy"]; }
+    static get properties() { return { label: { attribute: "label" }, completeness: { attribute: "completeness", type: Number }, freshness: { attribute: "freshness", type: Number }, accuracy: { attribute: "accuracy", type: Number } }; }
+    render() {
+      this.classList.add("c-data-quality");
+      if (!this.hasAttribute("role")) this.setAttribute("role", "group");
+      const label = this.getAttribute("label");
+      if (label) this.setAttribute("aria-label", label); else this.removeAttribute("aria-label");
+      for (const [attr, name] of [["completeness", "Completeness"], ["freshness", "Freshness"], ["accuracy", "Accuracy"]]) {
+        const row = this.ensure(".c-data-quality__row[data-dim='" + attr + "']", () => {
+          const r = document.createElement("div"); r.className = "c-data-quality__row"; r.dataset.dim = attr;
+          const l = document.createElement("span"); l.className = "c-data-quality__label"; r.appendChild(l);
+          const bar = document.createElement("span"); bar.className = "c-data-quality__bar"; r.appendChild(bar);
+          const v = document.createElement("span"); v.className = "c-data-quality__value"; r.appendChild(v);
+          return r;
+        });
+        const raw = this.getAttribute(attr);
+        if (raw === null || raw === "") { row.setAttribute("hidden", ""); continue; }
+        row.removeAttribute("hidden");
+        const pct = Math.max(0, Math.min(100, Number(raw) || 0));
+        row.querySelector(".c-data-quality__label").textContent = name;
+        row.querySelector(".c-data-quality__bar").style.setProperty("--dq", pct + "%");
+        row.querySelector(".c-data-quality__value").textContent = pct + "%";
+      }
+    }
+  }
+  define("contour-data-quality", ContourDataQuality);
 
 
   // ---- Registration: class-only wrappers run last (define() skips claimed names) ----

@@ -1,4 +1,4 @@
-export var CONTOUR_VERSION = "1.9.1";
+export var CONTOUR_VERSION = "1.9.2";
 /* CONTOUR Web Components — two light-DOM layers over ds.css blocks; publishes the frozen `window.ContourElements` registry. */
 "use strict";
 
@@ -121,6 +121,7 @@ export var CONTOUR_VERSION = "1.9.1";
     "contour:dash-action": { payload: ["label"], composed: true },
     "contour:diff-activate": { payload: ["kind", "text"], composed: true },
     "contour:dismiss": { payload: ["label"], composed: true },
+    "contour:toast-action": { payload: ["action"], composed: true },
     "contour:draw-start": { payload: ["mode"], composed: true },
     "contour:drag": { payload: ["delta", "key", "value"], composed: true },
     "contour:do-dont-activate": { payload: ["kind", "text"], composed: true },
@@ -1766,6 +1767,49 @@ export function polylinePoints(values, opts) {
 }
 
 /**
+ * Downsample a numeric series for rendering while preserving its shape.
+ *
+ * A fixed-stride sample drops extrema and short spikes: a 600-point cap over
+ * 10,000 samples can step straight over a one-sample peak. Partition the
+ * interior into buckets and keep each bucket's minimum and maximum index (in
+ * input order), so peaks and troughs survive the reduction. Endpoints are
+ * always kept. Returns a copy untouched when the input already fits.
+ *
+ * @param {number[]} values finite numbers, in plot order
+ * @param {number} max target maximum length (>= 4)
+ * @returns {number[]}
+ */
+export function decimateMinMax(values, max) {
+  if (!Array.isArray(values)) return [];
+  const n = values.length;
+  if (n <= max) return values.slice();
+  if (max < 4) {
+    const step = Math.ceil(n / max);
+    const out = [];
+    for (let i = 0; i < n; i += step) out.push(values[i]);
+    if (out[out.length - 1] !== values[n - 1]) out.push(values[n - 1]);
+    return out;
+  }
+  // Reserve the two endpoints; the rest of the budget is split across buckets,
+  // each contributing up to two points (its min and its max).
+  const buckets = Math.max(1, Math.floor((max - 2) / 2));
+  const picked = new Set([0, n - 1]);
+  for (let b = 0; b < buckets; b++) {
+    const start = Math.floor((b * (n - 2)) / buckets) + 1;
+    const end = Math.floor(((b + 1) * (n - 2)) / buckets) + 1; // exclusive
+    if (end <= start) continue;
+    let lo = start, hi = start;
+    for (let i = start + 1; i < end; i++) {
+      if (values[i] < values[lo]) lo = i;
+      if (values[i] > values[hi]) hi = i;
+    }
+    picked.add(lo);
+    picked.add(hi);
+  }
+  return [...picked].sort((a, b) => a - b).map((i) => values[i]);
+}
+
+/**
  * Build a smooth (monotone) SVG path through a list of numbers.
  *
  * @param {number[]} values
@@ -3247,6 +3291,33 @@ function cacheResult(src, data) {
   remoteCache.set(src, data);
 }
 
+// Circuit breaker per URL (R33-73). A dead endpoint must not be hammered on
+// every mount and every `refresh` tick: after CIRCUIT_THRESHOLD consecutive
+// failures the circuit "opens" and hosts fail fast without a network call. It
+// "half-opens" after the cooldown to let a single probe through, and a success
+// closes it. The state is keyed by URL, the same key the cache and the in-flight
+// map use, so one endpoint shares one circuit across every host that asks for it.
+const CIRCUIT_THRESHOLD = 3;
+const CIRCUIT_COOLDOWN_MS = 30000;
+const remoteCircuit = new Map(); // src -> { failures, openUntil }
+
+function circuitState(src) {
+  const c = remoteCircuit.get(src);
+  if (!c || !c.openUntil) return "closed";
+  return Date.now() < c.openUntil ? "open" : "half-open";
+}
+
+function circuitRecordFailure(src) {
+  const c = remoteCircuit.get(src) || { failures: 0, openUntil: 0 };
+  c.failures += 1;
+  if (c.failures >= CIRCUIT_THRESHOLD) c.openUntil = Date.now() + CIRCUIT_COOLDOWN_MS;
+  remoteCircuit.set(src, c);
+}
+
+function circuitRecordSuccess(src) {
+  remoteCircuit.delete(src);
+}
+
 function setStatus(host, status) {
   host._remoteStatus = status;
   if (status !== "error") host._remoteError = null;
@@ -3336,6 +3407,15 @@ export function loadRemote(host, fields) {
   // Already asked: a host still waiting, or one whose last ask settled in
   if (host._remoteSrc === src && (host._remoteStatus === "loading" || host._remoteStatus === "error")) return; // already asked
 
+  // Circuit open (R33-73): the endpoint has failed CIRCUIT_THRESHOLD times in a
+  // row and the cooldown has not elapsed. Fail fast without a network call; the
+  // host paints the error state and the next mount after the cooldown probes.
+  if (circuitState(src) === "open") {
+    setStatus(host, "error");
+    host._remoteError = STATE_FALLBACK.error;
+    return;
+  }
+
   leaveRequest(host);
   host._remoteSrc = src;
   setStatus(host, "loading");
@@ -3348,6 +3428,8 @@ export function loadRemote(host, fields) {
     entry.promise = startFetch(host, src, entry).then(
       (data) => {
         if (remoteInflight.get(src) === entry) remoteInflight.delete(src);
+        // A success closes the circuit (R33-73): the endpoint answered.
+        circuitRecordSuccess(src);
         // The entry is keyed by URL, but a host that named a cache-key must be
         cacheResult(src, data);
         for (const k of entry.cacheKeys) {
@@ -3362,6 +3444,8 @@ export function loadRemote(host, fields) {
       },
       (err) => {
         if (remoteInflight.get(src) === entry) remoteInflight.delete(src);
+        // A failure counts toward opening the circuit (R33-73).
+        circuitRecordFailure(src);
         for (const h of entry.hosts) {
           h._remoteEntry = null;
           setStatus(h, "error");
@@ -3402,6 +3486,10 @@ export function loadRemote(host, fields) {
 /** Invalidate cached remote data by source or key. */
 export function remoteInvalidate(srcOrKey) {
   remoteCache.delete(srcOrKey);
+  // Clearing the cache is also the page-side way to close an open circuit
+  // (R33-73): an admin action or a websocket that says the endpoint recovered
+  // should let the next host probe immediately rather than wait the cooldown.
+  remoteCircuit.delete(srcOrKey);
 }
 
 // `AbortSignal.timeout` is the platform's own deadline; where it is missing, the

@@ -1,11 +1,15 @@
 import { setHTML, ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, parseArrayAttr, stateLabel } from './states.mjs';
-import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths, niceTicks, isMissing } from './svg.mjs';
+import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths, niceTicks, isMissing, decimateMinMax } from './svg.mjs';
 import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.mjs';
 
 const STREAM_BUFFER_MAX = 600;
 const capBuffer = (arr, max = STREAM_BUFFER_MAX) => {
   if (!Array.isArray(arr) || arr.length <= max) return arr;
+  // R32-12: a numeric series is reduced with extrema-preserving buckets, so a
+  // short spike survives the 600-point cap instead of being stepped over by a
+  // fixed stride. Non-numeric payloads (histogram bins) keep the stride.
+  if (arr.every((v) => typeof v === "number" && Number.isFinite(v))) return decimateMinMax(arr, max);
   const step = Math.ceil(arr.length / max);
   const out = [];
   for (let i = 0; i < arr.length; i += step) out.push(arr[i]);

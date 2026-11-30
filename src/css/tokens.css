@@ -548,6 +548,9 @@
     --density: var(--density-compact);
     --density-type: var(--density-type-compact);
     --density-row: calc(var(--space-2xs) * 2);
+    /* R33-06: derived tokens that read var(--space-*) re-declare here too. */
+    --map-attribution-padding-inline: var(--space-2xs);
+    --map-attribution-gap: var(--space-2xs);
   }
   [data-density="roomy"] {
     --space-3xs: 0.32rem;
@@ -562,6 +565,9 @@
     --density: var(--density-roomy);
     --density-type: 1.08;
     --density-row: calc(var(--space-2xs) * 2);
+    /* R33-06: derived tokens that read var(--space-*) re-declare here too. */
+    --map-attribution-padding-inline: var(--space-2xs);
+    --map-attribution-gap: var(--space-2xs);
   }
   /* 17. THEME SET — the extension point, not a set of themes */
 
@@ -622,5 +628,18 @@
   @property --chart-div-neg { syntax: "<color>"; inherits: true; initial-value: oklch(68% 0.175 27); }
   @property --chart-div-mid { syntax: "<color>"; inherits: true; initial-value: oklch(92% 0.01 230); }
   @property --chart-div-pos { syntax: "<color>"; inherits: true; initial-value: oklch(61% 0.115 183); }
+
+  /* R33-49: simplify mode — a scope that lowers cognitive load by increasing
+     whitespace (roomy density) for readers who benefit from a calmer layout. */
+  [data-simplify="true"] {
+    --density: var(--density-roomy);
+    --density-row: calc(var(--space-2xs) * 2);
+  }
+
+  /* R33-50: theme extension contract — [data-theme] aliases the page colour
+     scheme and is the hook a brand theme re-derives the brand layer on (the
+     per-widget equivalent is .c-theme-scope). */
+  [data-theme="light"] { color-scheme: light; }
+  [data-theme="dark"] { color-scheme: dark; }
 
 }

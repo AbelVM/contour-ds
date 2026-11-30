@@ -85,6 +85,33 @@ function cacheResult(src, data) {
   remoteCache.set(src, data);
 }
 
+// Circuit breaker per URL (R33-73). A dead endpoint must not be hammered on
+// every mount and every `refresh` tick: after CIRCUIT_THRESHOLD consecutive
+// failures the circuit "opens" and hosts fail fast without a network call. It
+// "half-opens" after the cooldown to let a single probe through, and a success
+// closes it. The state is keyed by URL, the same key the cache and the in-flight
+// map use, so one endpoint shares one circuit across every host that asks for it.
+const CIRCUIT_THRESHOLD = 3;
+const CIRCUIT_COOLDOWN_MS = 30000;
+const remoteCircuit = new Map(); // src -> { failures, openUntil }
+
+function circuitState(src) {
+  const c = remoteCircuit.get(src);
+  if (!c || !c.openUntil) return "closed";
+  return Date.now() < c.openUntil ? "open" : "half-open";
+}
+
+function circuitRecordFailure(src) {
+  const c = remoteCircuit.get(src) || { failures: 0, openUntil: 0 };
+  c.failures += 1;
+  if (c.failures >= CIRCUIT_THRESHOLD) c.openUntil = Date.now() + CIRCUIT_COOLDOWN_MS;
+  remoteCircuit.set(src, c);
+}
+
+function circuitRecordSuccess(src) {
+  remoteCircuit.delete(src);
+}
+
 function setStatus(host, status) {
   host._remoteStatus = status;
   if (status !== "error") host._remoteError = null;
@@ -174,6 +201,15 @@ export function loadRemote(host, fields) {
   // Already asked: a host still waiting, or one whose last ask settled in
   if (host._remoteSrc === src && (host._remoteStatus === "loading" || host._remoteStatus === "error")) return; // already asked
 
+  // Circuit open (R33-73): the endpoint has failed CIRCUIT_THRESHOLD times in a
+  // row and the cooldown has not elapsed. Fail fast without a network call; the
+  // host paints the error state and the next mount after the cooldown probes.
+  if (circuitState(src) === "open") {
+    setStatus(host, "error");
+    host._remoteError = STATE_FALLBACK.error;
+    return;
+  }
+
   leaveRequest(host);
   host._remoteSrc = src;
   setStatus(host, "loading");
@@ -186,6 +222,8 @@ export function loadRemote(host, fields) {
     entry.promise = startFetch(host, src, entry).then(
       (data) => {
         if (remoteInflight.get(src) === entry) remoteInflight.delete(src);
+        // A success closes the circuit (R33-73): the endpoint answered.
+        circuitRecordSuccess(src);
         // The entry is keyed by URL, but a host that named a cache-key must be
         cacheResult(src, data);
         for (const k of entry.cacheKeys) {
@@ -200,6 +238,8 @@ export function loadRemote(host, fields) {
       },
       (err) => {
         if (remoteInflight.get(src) === entry) remoteInflight.delete(src);
+        // A failure counts toward opening the circuit (R33-73).
+        circuitRecordFailure(src);
         for (const h of entry.hosts) {
           h._remoteEntry = null;
           setStatus(h, "error");
@@ -240,6 +280,10 @@ export function loadRemote(host, fields) {
 /** Invalidate cached remote data by source or key. */
 export function remoteInvalidate(srcOrKey) {
   remoteCache.delete(srcOrKey);
+  // Clearing the cache is also the page-side way to close an open circuit
+  // (R33-73): an admin action or a websocket that says the endpoint recovered
+  // should let the next host probe immediately rather than wait the cooldown.
+  remoteCircuit.delete(srcOrKey);
 }
 
 // `AbortSignal.timeout` is the platform's own deadline; where it is missing, the

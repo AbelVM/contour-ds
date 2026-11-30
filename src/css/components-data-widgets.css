@@ -24,8 +24,11 @@
   .c-drawer.is-open {
     display: flex;
     opacity: 1;
+    transform: translateX(0);
+    transition: opacity var(--dur-base) var(--ease-out-expo), transform var(--dur-base) var(--ease-out-expo);
     @starting-style {
       opacity: 0;
+      transform: translateX(-12px);
     }
   }
 

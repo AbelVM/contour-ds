@@ -190,6 +190,49 @@ export function polylinePoints(values, opts) {
 }
 
 /**
+ * Downsample a numeric series for rendering while preserving its shape.
+ *
+ * A fixed-stride sample drops extrema and short spikes: a 600-point cap over
+ * 10,000 samples can step straight over a one-sample peak. Partition the
+ * interior into buckets and keep each bucket's minimum and maximum index (in
+ * input order), so peaks and troughs survive the reduction. Endpoints are
+ * always kept. Returns a copy untouched when the input already fits.
+ *
+ * @param {number[]} values finite numbers, in plot order
+ * @param {number} max target maximum length (>= 4)
+ * @returns {number[]}
+ */
+export function decimateMinMax(values, max) {
+  if (!Array.isArray(values)) return [];
+  const n = values.length;
+  if (n <= max) return values.slice();
+  if (max < 4) {
+    const step = Math.ceil(n / max);
+    const out = [];
+    for (let i = 0; i < n; i += step) out.push(values[i]);
+    if (out[out.length - 1] !== values[n - 1]) out.push(values[n - 1]);
+    return out;
+  }
+  // Reserve the two endpoints; the rest of the budget is split across buckets,
+  // each contributing up to two points (its min and its max).
+  const buckets = Math.max(1, Math.floor((max - 2) / 2));
+  const picked = new Set([0, n - 1]);
+  for (let b = 0; b < buckets; b++) {
+    const start = Math.floor((b * (n - 2)) / buckets) + 1;
+    const end = Math.floor(((b + 1) * (n - 2)) / buckets) + 1; // exclusive
+    if (end <= start) continue;
+    let lo = start, hi = start;
+    for (let i = start + 1; i < end; i++) {
+      if (values[i] < values[lo]) lo = i;
+      if (values[i] > values[hi]) hi = i;
+    }
+    picked.add(lo);
+    picked.add(hi);
+  }
+  return [...picked].sort((a, b) => a - b).map((i) => values[i]);
+}
+
+/**
  * Build a smooth (monotone) SVG path through a list of numbers.
  *
  * @param {number[]} values
