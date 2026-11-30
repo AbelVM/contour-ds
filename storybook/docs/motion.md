@@ -26,7 +26,6 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 - Motion a reader can stop
 - Button press
-- Button press
 - Web components
 
 ## Blocks documented here
@@ -54,4 +53,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `1f095e02e0043abc` · last committed 2026-11-29T17:28:35+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `e59a15ba0fa53c75` · last committed 2026-11-29T20:19:21+01:00 · no URL: the project is private until v1.0.

@@ -2783,6 +2783,10 @@
           "description": "Attribute for c-date-picker."
         },
         {
+          "name": "name",
+          "description": "Attribute for c-date-picker."
+        },
+        {
           "name": "range",
           "description": "Boolean attribute for c-date-picker."
         },
@@ -5572,6 +5576,10 @@
           "description": "Attribute for c-map-area."
         },
         {
+          "name": "src",
+          "description": "Attribute for c-map-area."
+        },
+        {
           "name": "style",
           "description": "Attribute for c-map-area."
         },
@@ -6555,7 +6563,7 @@
       "name": "contour-progress",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-progress` (complete-widget). Variants: c-progress--accent, c-progress--indeterminate, c-progress--paused. Elements: c-progress__bar, c-progress__pause. Parts: progress. Slots: (default)."
+        "value": "Contour component `c-progress` (complete-widget). Variants: c-progress--accent, c-progress--complete, c-progress--indeterminate, c-progress--paused. Elements: c-progress__bar, c-progress__pause. Parts: progress. Slots: (default)."
       },
       "attributes": [
         {
@@ -9554,10 +9562,6 @@
           "description": "Attribute for c-stacked-bar."
         },
         {
-          "name": "normalize",
-          "description": "Attribute for c-stacked-bar."
-        },
-        {
           "name": "refresh",
           "description": "Attribute for c-stacked-bar."
         },
@@ -10860,6 +10864,10 @@
         },
         {
           "name": "duration",
+          "description": "Attribute for c-toast."
+        },
+        {
+          "name": "icon",
           "description": "Attribute for c-toast."
         },
         {

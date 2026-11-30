@@ -731,7 +731,7 @@
       "c-date-picker"
     ],
     "body": [
-      "<contour-date-picker value=\"${1:value}\" label=\"${2:label}\">$0</contour-date-picker>"
+      "<contour-date-picker value=\"${1:value}\" label=\"${2:label}\" name=\"${3:name}\">$0</contour-date-picker>"
     ],
     "description": "Contour c-date-picker (complete-widget)",
     "scope": "html,vue,jsx,tsx"
@@ -1446,7 +1446,7 @@
       "c-map-area"
     ],
     "body": [
-      "<contour-map-area>$0</contour-map-area>"
+      "<contour-map-area src=\"${1:src}\">$0</contour-map-area>"
     ],
     "description": "Contour c-map-area (complete-widget)",
     "scope": "html,vue,jsx,tsx"

@@ -218,7 +218,9 @@ class ContourSchemeToggle extends ContourBase {
       this.setAttribute("aria-pressed", String(rendered === "dark"));
       this.setAttribute("aria-label", target === "dark" ? "Switch to dark theme" : "Switch to light theme");
       const glyph = this.querySelector(".c-scheme-toggle__glyph");
-      if (glyph) glyph.textContent = rendered === "dark" ? "☾" : "☀";
+      // Target-action convention: the glyph is what a click switches TO, matching
+      // the svg pair (moon in light mode, sun in dark mode) and the aria-label.
+      if (glyph) glyph.textContent = rendered === "dark" ? "☀" : "☾";
     }
     _apply(value) {
       const root = document.documentElement;

@@ -8430,6 +8430,13 @@
               "description": "Attribute for c-date-picker."
             },
             {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-date-picker."
+            },
+            {
               "name": "range",
               "type": {
                 "text": "boolean"
@@ -8528,6 +8535,14 @@
                 "text": "string | null"
               },
               "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "name"
             },
             {
               "kind": "field",
@@ -17107,6 +17122,13 @@
               "description": "Attribute for c-map-area."
             },
             {
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-map-area."
+            },
+            {
               "name": "style",
               "type": {
                 "text": "string"
@@ -17153,6 +17175,14 @@
                 "text": "string | null"
               },
               "attribute": "scale"
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "src"
             },
             {
               "kind": "field",
@@ -26338,13 +26368,6 @@
               "description": "Attribute for c-stacked-bar."
             },
             {
-              "name": "normalize",
-              "type": {
-                "text": "string"
-              },
-              "description": "Attribute for c-stacked-bar."
-            },
-            {
               "name": "refresh",
               "type": {
                 "text": "string"
@@ -26458,14 +26481,6 @@
                 "text": "string | null"
               },
               "attribute": "no-cache"
-            },
-            {
-              "kind": "field",
-              "name": "normalize",
-              "type": {
-                "text": "string | null"
-              },
-              "attribute": "normalize"
             },
             {
               "kind": "field",
@@ -30617,6 +30632,13 @@
               "description": "Attribute for c-toast."
             },
             {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-toast."
+            },
+            {
               "name": "message",
               "type": {
                 "text": "string"
@@ -30647,6 +30669,14 @@
                 "text": "string | null"
               },
               "attribute": "duration"
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "icon"
             },
             {
               "kind": "field",

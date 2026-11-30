@@ -182,6 +182,9 @@ class ContourProgress extends ContourBase {
         else pct = ((num - minV) / rangeV) * 100;
         pct = Math.max(0, Math.min(100, pct));
         this.style.setProperty("--progress", pct + "%");
+        // A quiet acknowledgement at full: the bar gets a one-shot settle
+        // pulse (CSS), a "needle reaching the mark" rather than confetti.
+        this.classList.toggle("c-progress--complete", pct >= 100);
         // aria-valuenow in control's units (min..max), not percentage.
         const ariaNow = Number.isFinite(num) ? Math.max(minV, Math.min(maxV, num)) : minV;
         const prevVal = this._progressAriaValue;

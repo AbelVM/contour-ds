@@ -1396,6 +1396,9 @@ class ContourProgress extends ContourBase {
         else pct = ((num - minV) / rangeV) * 100;
         pct = Math.max(0, Math.min(100, pct));
         this.style.setProperty("--progress", pct + "%");
+        // A quiet acknowledgement at full: the bar gets a one-shot settle
+        // pulse (CSS), a "needle reaching the mark" rather than confetti.
+        this.classList.toggle("c-progress--complete", pct >= 100);
         // aria-valuenow in control's units (min..max), not percentage.
         const ariaNow = Number.isFinite(num) ? Math.max(minV, Math.min(maxV, num)) : minV;
         const prevVal = this._progressAriaValue;
@@ -3850,7 +3853,7 @@ class ContourShortcut extends ContourBase {
  */
 class ContourDatePicker extends ContourBase {
   static get formAssociated() { return true; }
-  static get observed() { return ["value", "range", "range-start", "range-end", "label", "disabled", "error", "help", "time", "min", "max", "locale", "required"]; }
+  static get observed() { return ["value", "range", "range-start", "range-end", "label", "disabled", "error", "help", "time", "min", "max", "locale", "required", "name"]; }
   static get properties() { return { value: { attribute: "value" }, range: { attribute: "range", type: Boolean }, rangeStart: { attribute: "range-start" }, rangeEnd: { attribute: "range-end" }, label: { attribute: "label" }, disabled: { attribute: "disabled", type: Boolean }, error: { attribute: "error" }, help: { attribute: "help" }, time: { attribute: "time", type: Boolean }, min: { attribute: "min" }, max: { attribute: "max" }, locale: { attribute: "locale" } }; }
     render() {
       this.classList.add("c-date-picker");

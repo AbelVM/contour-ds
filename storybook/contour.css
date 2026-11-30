@@ -649,6 +649,11 @@
     inherits: true;
     initial-value: 1;
   }
+  @property --meter-value {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+  }
 
   /* Chart ramps, registered (R25-01) */
   @property --chart-1 { syntax: "<color>"; inherits: true; initial-value: oklch(55% 0.12 182); }
@@ -1378,6 +1383,12 @@
   @media (width < 60rem) {
     .c-header__nav {
       display: none;
+      opacity: 0;
+      translate: 0 -0.5rem;
+      transition:
+        opacity var(--dur-base) var(--ease-standard),
+        translate var(--dur-base) var(--ease-out-expo),
+        display var(--dur-base) allow-discrete;
     }
 
     .c-header__nav.is-open {
@@ -1389,6 +1400,12 @@
       flex-basis: 100%;
       padding-block: var(--space-xs);
       border-block-start: 1px solid var(--color-border-subtle);
+      opacity: 1;
+      translate: 0 0;
+      @starting-style {
+        opacity: 0;
+        translate: 0 -0.5rem;
+      }
     }
 
     .c-header__nav.is-open a {
@@ -1832,10 +1849,21 @@
     justify-content: center;
     background: color-mix(in oklab, var(--color-surface-1) 60%, transparent);
     backdrop-filter: blur(4px);
+    opacity: 0;
+    transition:
+      opacity var(--dur-base) var(--ease-standard),
+      display var(--dur-base) allow-discrete;
   }
 
   .c-shortcut-overlay[hidden] {
     display: none;
+  }
+
+  .c-shortcut-overlay:not([hidden]) {
+    opacity: 1;
+    @starting-style {
+      opacity: 0;
+    }
   }
 
   .c-shortcut-panel {
@@ -1848,6 +1876,15 @@
     max-block-size: 80vh;
     overflow-y: auto;
     box-shadow: var(--shadow-lg);
+    transform: scale(0.98);
+    transition: transform var(--dur-base) var(--ease-out-expo);
+  }
+
+  .c-shortcut-overlay:not([hidden]) .c-shortcut-panel {
+    transform: scale(1);
+    @starting-style {
+      transform: scale(0.98);
+    }
   }
 
   .c-shortcut-panel__title {
@@ -2304,6 +2341,13 @@
   .c-tabs__panel[hidden] {
     display: none;
   }
+  .c-tabs__panel:not([hidden]) {
+    opacity: 1;
+    @starting-style {
+      opacity: 0;
+    }
+    transition: opacity var(--dur-fast) var(--ease-standard);
+  }
 
   .c-tabs--vertical {
     flex-direction: row;
@@ -2586,7 +2630,9 @@
     outline-offset: 2px;
   }
 
-/* Stacked glyphs: active one shown via color-scheme meta, not JS class — toggle is viewer, not state holder. */
+/* Stacked glyphs: active one shown via color-scheme meta, not JS class — toggle is viewer, not state holder.
+     Both icons occupy the same grid cell; the inactive one fades + rotates out
+     rather than `display: none`, so the swap animates. */
   .c-scheme-toggle__icons {
     display: inline-grid;
     place-items: center;
@@ -2603,6 +2649,9 @@
     inline-size: 100%;
     block-size: 100%;
     color: var(--color-text-muted);
+    transition:
+      opacity var(--dur-base) var(--ease-out-expo),
+      transform var(--dur-base) var(--ease-out-expo);
   }
   .c-scheme-toggle__glyph {
     display: grid;
@@ -2610,38 +2659,59 @@
     font-size: var(--type-sm);
     line-height: 1;
   }
-  /* Light scheme — explicit, or the system when the page follows it. */
-  :root:has(> head > meta[name="color-scheme"][content="light"]) .c-scheme-toggle__sun,
+  /* Light scheme — explicit, or the system when the page follows it.
+     The glyph shown is the TARGET, not the current state: a moon in light mode
+     means "switch to dark", a sun in dark mode means "switch to light". */
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .c-scheme-toggle__moon,
   :root:has(> head > meta[name="color-scheme"][content="light"]) .c-scheme-toggle__glyph {
     color: var(--color-text);
+    opacity: 1;
+    transform: rotate(0deg);
   }
-  :root:has(> head > meta[name="color-scheme"][content="light"]) .c-scheme-toggle__moon {
-    display: none;
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .c-scheme-toggle__sun {
+    opacity: 0;
+    transform: rotate(90deg);
   }
   @media (prefers-color-scheme: light) {
-    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__sun,
-    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__glyph {
-      color: var(--color-text);
-    }
-    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__moon {
-      display: none;
-    }
-  }
-  /* Dark scheme — explicit, or the system when the page follows it. */
-  :root:has(> head > meta[name="color-scheme"][content="dark"]) .c-scheme-toggle__moon,
-  :root:has(> head > meta[name="color-scheme"][content="dark"]) .c-scheme-toggle__glyph {
-    color: var(--color-text);
-  }
-  :root:has(> head > meta[name="color-scheme"][content="dark"]) .c-scheme-toggle__sun {
-    display: none;
-  }
-  @media (prefers-color-scheme: dark) {
     :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__moon,
     :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__glyph {
       color: var(--color-text);
+      opacity: 1;
+      transform: rotate(0deg);
     }
     :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__sun {
-      display: none;
+      opacity: 0;
+      transform: rotate(90deg);
+    }
+  }
+  /* Dark scheme — explicit, or the system when the page follows it. */
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .c-scheme-toggle__sun,
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .c-scheme-toggle__glyph {
+    color: var(--color-text);
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .c-scheme-toggle__moon {
+    opacity: 0;
+    transform: rotate(-90deg);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__sun,
+    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__glyph {
+      color: var(--color-text);
+      opacity: 1;
+      transform: rotate(0deg);
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .c-scheme-toggle__moon {
+      opacity: 0;
+      transform: rotate(-90deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .c-scheme-toggle__sun,
+    .c-scheme-toggle__moon,
+    .c-scheme-toggle__glyph {
+      transition: none;
     }
   }
 }
@@ -2675,6 +2745,15 @@
     gap: calc(0.35rem * var(--density, 1));
     font-size: var(--type-xs);
     color: var(--color-danger-text);
+    opacity: 1;
+    translate: 0 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 -2px;
+    }
+    transition:
+      opacity var(--dur-fast) var(--ease-standard),
+      translate var(--dur-fast) var(--ease-out-expo);
   }
   .c-field__error > * {
     min-inline-size: 0;
@@ -2935,6 +3014,7 @@
     background: var(--color-surface-1);
     border: var(--border-width-thick) solid var(--color-primary);
     box-shadow: 0 2px 8px var(--shadow-color-range);
+    transition: transform var(--dur-fast) var(--ease-standard);
   }
 
   .c-range:hover::-webkit-slider-thumb {
@@ -3135,6 +3215,20 @@
     /* Positioned by JS (fixed, from the input rect) so the list escapes any
        ancestor overflow:hidden that would clip an absolute list. */
     z-index: calc(var(--z-sticky) + 10);
+    opacity: 0;
+    translate: 0 calc(var(--reveal-distance) * 0.2);
+    transition:
+      opacity var(--dur-fast) var(--ease-standard),
+      translate var(--dur-fast) var(--ease-out-expo),
+      display var(--dur-fast) allow-discrete;
+  }
+  .c-combobox__list:not([hidden]) {
+    opacity: 1;
+    translate: 0 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 calc(var(--reveal-distance) * 0.2);
+    }
   }
   .c-combobox__option {
     padding: calc(0.5rem * var(--density, 1)) calc(0.75rem * var(--density, 1));
@@ -3454,6 +3548,7 @@
     inline-size: var(--meter-size);
     block-size: var(--meter-size);
     flex: none;
+    transition: --meter-value var(--dur-slow) var(--ease-out-expo);
   }
 
   .c-meter__empty,
@@ -3579,6 +3674,25 @@
 
   .c-progress--accent .c-progress__bar {
     background: var(--color-accent);
+  }
+
+  /* Completion: a single settle pulse when the bar reaches full — the needle
+     coming to rest on the mark. box-shadow + opacity only, one iteration; the
+     global prefers-reduced-motion reset collapses it to a static full bar. */
+  .c-progress--complete .c-progress__bar {
+    animation: c-progress-settle var(--dur-slow) var(--ease-out-expo) 1;
+  }
+
+  @keyframes c-progress-settle {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-primary) 30%, transparent);
+    }
+    55% {
+      box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-primary) 18%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
   }
 
   /* 16. LEGEND */
@@ -4158,6 +4272,22 @@
     font-size: var(--type-xs);
     line-height: 1.45;
     box-shadow: var(--shadow-md);
+    opacity: 0;
+    translate: 0 calc(var(--reveal-distance) * 0.15);
+    transition:
+      opacity var(--dur-fast) var(--ease-standard),
+      translate var(--dur-fast) var(--ease-out-expo),
+      display var(--dur-fast) allow-discrete,
+      overlay var(--dur-fast) allow-discrete;
+  }
+  .c-tooltip:popover-open,
+  .c-tooltip.is-open {
+    opacity: 1;
+    translate: 0 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 calc(var(--reveal-distance) * 0.15);
+    }
   }
 
   .c-tooltip::backdrop {
@@ -4290,6 +4420,18 @@
     background: var(--color-primary-soft);
     color: var(--color-primary);
     margin-block-end: calc(0.25rem * var(--density, 1));
+    /* A quiet arrival: the chip settles into place once, like a marker
+       dropped on a chart. Opacity + transform only; the global
+       prefers-reduced-motion reset collapses it. */
+    opacity: 1;
+    translate: 0 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 4px;
+    }
+    transition:
+      opacity var(--dur-base) var(--ease-out-expo),
+      translate var(--dur-base) var(--ease-out-expo);
   }
 
   .c-empty__icon svg {
@@ -4359,6 +4501,7 @@
   .c-breadcrumb a {
     color: var(--color-text-muted);
     text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-standard);
   }
 
 /* Items are an <ol>; list carries row layout, not host flex */
@@ -4397,6 +4540,7 @@
     font: inherit;
     cursor: pointer;
     line-height: 1;
+    transition: color var(--dur-fast) var(--ease-standard);
   }
 
   .c-breadcrumb__overflow:hover {
@@ -4864,10 +5008,24 @@
     background: var(--color-surface-1);
     box-shadow: var(--shadow-md);
     min-inline-size: calc(10rem * var(--density, 1));
+    opacity: 0;
+    translate: 0 calc(var(--reveal-distance) * 0.25);
+    transition:
+      opacity var(--dur-fast) var(--ease-standard),
+      translate var(--dur-fast) var(--ease-out-expo),
+      display var(--dur-fast) allow-discrete;
   }
   /* The menu is hidden until the trigger opens it; display:flex/grid on the
      menu would otherwise override the hidden attribute. */
   .c-dropdown__menu[hidden] { display: none; }
+  .c-dropdown__menu:not([hidden]) {
+    opacity: 1;
+    translate: 0 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 calc(var(--reveal-distance) * 0.25);
+    }
+  }
 
   .c-banner {
     display: flex;
@@ -4970,6 +5128,17 @@
     place-items: center;
     font-size: var(--type-lg);
     z-index: var(--z-toast);
+    transition:
+      transform var(--dur-fast) var(--ease-standard),
+      box-shadow var(--dur-fast) var(--ease-standard);
+  }
+  .c-fab:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-xl);
+  }
+  .c-fab:active {
+    transform: translateY(1px);
+    box-shadow: var(--shadow-md);
   }
   .c-fab svg { inline-size: 1.5rem; block-size: 1.5rem; }
 }
@@ -4984,6 +5153,22 @@
     border: 1px solid var(--color-border);
     box-shadow: var(--shadow-md);
     min-inline-size: calc(10rem * var(--density, 1));
+    opacity: 0;
+    translate: 0 calc(var(--reveal-distance) * 0.2);
+    transition:
+      opacity var(--dur-fast) var(--ease-standard),
+      translate var(--dur-fast) var(--ease-out-expo),
+      display var(--dur-fast) allow-discrete,
+      overlay var(--dur-fast) allow-discrete;
+  }
+  .c-context-menu:popover-open,
+  .c-context-menu.is-open {
+    opacity: 1;
+    translate: 0 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 calc(var(--reveal-distance) * 0.2);
+    }
   }
   @supports not (selector(:popover-open)) {
     .c-context-menu[popover] { display: none; }
@@ -5034,10 +5219,22 @@
     /* The card reveals its content on hover or keyboard focus; without this
        the preview is always shown and the card does nothing. */
     display: none;
+    opacity: 0;
+    translate: 0 calc(var(--reveal-distance) * 0.15);
+    transition:
+      opacity var(--dur-fast) var(--ease-standard),
+      translate var(--dur-fast) var(--ease-out-expo),
+      display var(--dur-fast) allow-discrete;
   }
   .c-hover-card:hover .c-hover-card__content,
   .c-hover-card:focus-within .c-hover-card__content {
     display: block;
+    opacity: 1;
+    translate: 0 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 calc(var(--reveal-distance) * 0.15);
+    }
   }
   .c-number-field {
     display: inline-flex;
@@ -5230,6 +5427,10 @@
        value that fails 4.5:1 against the calendar surface. */
     color: var(--color-text);
     cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-standard),
+      color var(--dur-fast) var(--ease-standard),
+      border-color var(--dur-fast) var(--ease-standard);
   }
   .c-date-picker__calendar-day.is-selected {
     background: var(--color-primary-solid);
@@ -5247,6 +5448,27 @@
     border: 1px solid var(--color-border);
     box-shadow: var(--shadow-md);
     max-inline-size: min(calc(20rem * var(--density, 1)), 100%);
+  }
+  /* The popover attribute sits on the content, so the entry motion targets the
+     element that actually opens — never the host, which is always rendered. */
+  .c-popover__content[popover],
+  .c-popover[popover] {
+    opacity: 0;
+    translate: 0 calc(var(--reveal-distance) * 0.2);
+    transition:
+      opacity var(--dur-fast) var(--ease-standard),
+      translate var(--dur-fast) var(--ease-out-expo),
+      display var(--dur-fast) allow-discrete,
+      overlay var(--dur-fast) allow-discrete;
+  }
+  .c-popover__content:popover-open,
+  .c-popover[popover]:popover-open {
+    opacity: 1;
+    translate: 0 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 calc(var(--reveal-distance) * 0.2);
+    }
   }
   /* CDS-046: CSS anchor positioning — enhancement-only. The popover attribute
      sits on the content, so the open selector must target it (not the host). */
@@ -5634,7 +5856,7 @@
 @layer components {
   /* -- File upload -------------------------------------------------------- */
   .c-file-upload { display: block; }
-  .c-file-upload__dropzone { border: 2px dashed var(--color-border-strong); border-radius: var(--radius-md); padding: var(--space-lg); text-align: center; cursor: pointer; color: var(--color-text-muted); }
+  .c-file-upload__dropzone { border: 2px dashed var(--color-border-strong); border-radius: var(--radius-md); padding: var(--space-lg); text-align: center; cursor: pointer; color: var(--color-text-muted); transition: border-color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard); }
   .c-file-upload__dropzone.is-dragover { border-color: var(--color-primary); background: var(--color-primary-soft); }
   .c-file-upload__input { display: none; }
   .c-file-upload__progress { inline-size: 100%; margin-block-start: var(--space-xs); }
@@ -5646,7 +5868,8 @@
   .c-file-upload__preview-name { font-size: var(--type-xs); color: var(--color-text-muted);     max-inline-size: calc(8rem * var(--density, 1)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   /* -- Notification center ----------------------------------------------- */
   .c-notification-center { position: relative; display: inline-block; }
-  .c-notification-center__panel { position: absolute; inset-block-start: 100%; inset-inline-end: 0; z-index: var(--z-tooltip); margin-block-start: var(--space-2xs); min-inline-size: 16rem; background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-xs); box-shadow: var(--shadow-md); }
+  .c-notification-center__panel { position: absolute; inset-block-start: 100%; inset-inline-end: 0; z-index: var(--z-tooltip); margin-block-start: var(--space-2xs); min-inline-size: 16rem; background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-xs); box-shadow: var(--shadow-md); opacity: 0; translate: 0 calc(var(--reveal-distance) * 0.2); transition: opacity var(--dur-fast) var(--ease-standard), translate var(--dur-fast) var(--ease-out-expo), display var(--dur-fast) allow-discrete; }
+  .c-notification-center__panel:not([hidden]) { opacity: 1; translate: 0 0; @starting-style { opacity: 0; translate: 0 calc(var(--reveal-distance) * 0.2); } }
   .c-notification-center__item { padding: var(--space-2xs) var(--space-xs); font-size: var(--type-sm); }
   .c-notification-center__badge { position: absolute;     inset-block-start: calc(-0.25rem * var(--density, 1));
     inset-inline-end: calc(-0.25rem * var(--density, 1));
@@ -5665,6 +5888,7 @@
     min-block-size: calc(1.5rem * var(--density, 1));
     font-size: var(--type-sm);
     color: var(--color-text-muted);
+    transition: color var(--dur-fast) var(--ease-standard);
   }
   .c-stepper__step.is-current { color: var(--color-primary); font-weight: 600; }
   .c-stepper__step.is-done { color: var(--color-success); }
@@ -5680,6 +5904,10 @@
     border: 1px solid var(--color-border);
     font-size: var(--type-xs);
     font-variant-numeric: tabular-nums;
+    transition:
+      border-color var(--dur-fast) var(--ease-standard),
+      background-color var(--dur-fast) var(--ease-standard),
+      color var(--dur-fast) var(--ease-standard);
   }
   .c-stepper__step.is-current .c-stepper__marker { border-color: var(--color-primary); }
   .c-stepper__step.is-done .c-stepper__marker { background: var(--color-success); border-color: var(--color-success); color: var(--color-on-primary); }
@@ -5784,8 +6012,14 @@
     border-radius: var(--radius-sm);
     border: 1px solid var(--color-border);
     background: var(--swatch-color, var(--color-surface-1));
-    cursor: pointer; }
-  .c-swatch.is-selected { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+    cursor: pointer;
+    transition: box-shadow var(--dur-fast) var(--ease-standard); }
+  /* Selection ring is a box-shadow so it can transition; outline is the
+     forced-colors fallback where box-shadow is dropped. */
+  .c-swatch.is-selected { box-shadow: 0 0 0 2px var(--color-surface-1), 0 0 0 4px var(--color-primary); }
+  @media (forced-colors: active) {
+    .c-swatch.is-selected { outline: 2px solid Highlight; outline-offset: 2px; box-shadow: none; }
+  }
   .c-swatch__btn { inline-size: 100%; block-size: 100%; border: none; background: transparent; cursor: pointer; }
   /* -- Calendar ---------------------------------------------------------- */
   .c-calendar { display: block; }
@@ -5793,7 +6027,7 @@
   /* The ARIA rows must not become layout boxes: the seven-column flow is drawn */
   .c-calendar__row { display: contents; }
   .c-calendar__weekday { font-size: var(--type-xs); color: var(--color-text-muted); text-align: center; }
-  .c-calendar__day { aspect-ratio: 1; min-inline-size: var(--target-option); min-block-size: var(--target-option); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface-1); color: var(--color-text); cursor: pointer; font-size: var(--type-xs); }
+  .c-calendar__day { aspect-ratio: 1; min-inline-size: var(--target-option); min-block-size: var(--target-option); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface-1); color: var(--color-text); cursor: pointer; font-size: var(--type-xs); transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard); }
   .c-calendar__day.is-selected { background: var(--color-primary); color: var(--color-on-primary); }
   .c-calendar__day.is-in-range { background: var(--color-primary-soft); color: var(--color-primary-text); }
   .c-calendar__day--empty { border: none; background: transparent; }
@@ -5885,9 +6119,20 @@
   .c-tree__toggle[aria-expanded="true"] svg {
     transform: rotate(90deg);
   }
-  .c-tree__toggle svg { inline-size: 1rem; block-size: 1rem; }
+  .c-tree__toggle svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+    transition: transform var(--dur-fast) var(--ease-out-expo);
+  }
   .c-tree__children {
     padding-inline-start: calc(1.25rem * var(--density, 1));
+    interpolate-size: allow-keywords;
+    transition:
+      block-size var(--dur-base) var(--ease-out-expo),
+      opacity var(--dur-base) var(--ease-standard);
+  }
+  .c-tree__children[hidden] {
+    display: none;
   }
   .c-tree__leaf {
     display: flex;
@@ -6298,8 +6543,12 @@
     border-radius: 50%;
     background: transparent;
     cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-standard),
+      border-color var(--dur-fast) var(--ease-standard),
+      transform var(--dur-fast) var(--ease-out-expo);
   }
-  .c-carousel__dot.is-active { background: var(--color-primary); border-color: var(--color-primary); }
+  .c-carousel__dot.is-active { background: var(--color-primary); border-color: var(--color-primary); transform: scale(1.25); }
   /* Notification dismiss / empty / label */
   /* "Read" is a weight change, not an opacity change. `opacity: 0.6` on the */
   .c-notification-center__item.is-read .c-notification-center__item-label { font-weight: 400; }
@@ -6338,6 +6587,12 @@
     color: inherit;
     cursor: pointer;
     line-height: 1;
+    transition:
+      color var(--dur-fast) var(--ease-standard),
+      opacity var(--dur-fast) var(--ease-standard);
+  }
+  .c-badge__remove:hover {
+    color: var(--color-text-strong);
   }
   .c-badge-overflow__more { font-size: var(--type-xs); color: var(--color-text-subtle); }
 
@@ -6889,8 +7144,23 @@
   }
 
   /* Popover behaviour (T-122): closed by default via UA, open via popover. */
+  .c-menu {
+    opacity: 0;
+    translate: 0 calc(var(--reveal-distance) * 0.25);
+    transition:
+      opacity var(--dur-base) var(--ease-standard),
+      translate var(--dur-base) var(--ease-standard),
+      display var(--dur-base) allow-discrete,
+      overlay var(--dur-base) allow-discrete;
+  }
   .c-menu:popover-open {
     display: grid;
+    opacity: 1;
+    translate: 0 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 calc(var(--reveal-distance) * 0.25);
+    }
   }
 
   @supports (anchor-name: --x) {
@@ -7077,6 +7347,7 @@
     color: var(--color-text-subtle);
     cursor: grab;
     border-radius: var(--radius-xs);
+    transition: color var(--dur-fast) var(--ease-standard);
   }
 
   .c-drag-handle:hover {
@@ -7115,6 +7386,7 @@
      border: none;
     min-inline-size: calc(1.5rem * var(--density, 1));
     min-block-size: calc(1.5rem * var(--density, 1));
+    transition: color var(--dur-fast) var(--ease-standard);
    }
 
    .c-drag-handle--dots:focus-visible {
@@ -9497,6 +9769,9 @@
     border: none;
     cursor: pointer;
     flex: none;
+    transition:
+      background-color var(--dur-fast) var(--ease-standard),
+      transform var(--dur-fast) var(--ease-standard);
   }
 
   .c-time-slider__play svg {
@@ -9506,6 +9781,11 @@
 
   .c-time-slider__play:hover {
     background: var(--color-primary-hover, var(--color-primary));
+    transform: translateY(-1px);
+  }
+
+  .c-time-slider__play:active {
+    transform: translateY(1px);
   }
 
   .c-time-slider__track {
@@ -9657,6 +9937,10 @@
 
   .c-hexbin__cell {
     aspect-ratio: 1;
+    /* A grid item's default min-inline-size is min-content; with a numeric
+       label that floors the track and overflows the host on a narrow viewport.
+       The cell clips its own text (clip-path), so it is free to shrink. */
+    min-inline-size: 0;
     clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
     background: var(--color-surface-2);
     transition: background-color var(--dur-fast) var(--ease-standard);
@@ -10709,10 +10993,18 @@
     display: none;
     background: var(--color-scrim);
     z-index: calc(var(--z-drawer) - 1);
+    opacity: 0;
+    transition:
+      opacity var(--dur-base) var(--ease-standard),
+      display var(--dur-base) allow-discrete;
   }
 
   .c-scrim.is-open {
     display: block;
+    opacity: 1;
+    @starting-style {
+      opacity: 0;
+    }
   }
 
   /* The inline variant, matching `.c-drawer--inline`: the base scrim is pinned */
@@ -13917,6 +14209,20 @@
   .u-ms-sm { margin-inline-start: var(--space-sm); }
   .u-mbs-sm { margin-block-start: var(--space-sm); }
   .u-mbe-2xs { margin-block-end: var(--space-2xs); }
+
+  /* -- Inline-style replacements (templates model token usage, not inline
+     values). A small, reusable helper set on the existing space/type scale —
+     not one-off components. */
+  .u-mbs-2xs { margin-block-start: var(--space-2xs); }
+  .u-mbs-xs { margin-block-start: var(--space-xs); }
+  .u-mbs-md { margin-block-start: var(--space-md); }
+  .u-mbs-lg { margin-block-start: var(--space-lg); }
+  .u-mbs-auto { margin-block-start: auto; }
+  .u-gap-md { gap: var(--space-md); }
+  .u-type-sm { font-size: var(--type-sm); }
+  .u-type-xs { font-size: var(--type-xs); }
+  /* A unit set beside a value (metrics, prices): half the value's size. */
+  .u-unit { font-size: 0.5em; }
 }
 
 

@@ -695,7 +695,11 @@ class ContourDialog extends ContourBase {
       this.show = () => {
         if (this.hasAttribute("open")) return;
         this._dialogLastFocus = document.activeElement;
-        this.setAttribute("open", "");
+        // Guard our own `open` write: syncDeclarativeOpen would otherwise see the
+        // attribute change (aria-modal is not set yet) and re-enter show(), firing
+        // contour:open twice and leaking a second modalContain depth.
+        this._declarativeOpen = true;
+        try { this.setAttribute("open", ""); } finally { this._declarativeOpen = false; }
         this.setAttribute("aria-modal", "true");
         const dlg = this.querySelector("dialog") || (this.tagName === "DIALOG" ? this : null);
         if (dlg && typeof dlg.showModal === "function") { try { dlg.showModal(); } catch (e) {} }
@@ -706,10 +710,17 @@ class ContourDialog extends ContourBase {
         this.dispatchEvent(new CustomEvent("contour:open", { bubbles: true, composed: true }));
       };
       this.close = () => {
-        const wasOpen = this.hasAttribute("open");
+        // `open` may already be gone when close() is reached through
+        // syncDeclarativeOpen (the host removed the attribute first); an engaged
+        // modal (aria-modal still set) must still release its inert siblings, or
+        // a lower stacked dialog stays inert.
+        const wasOpen = this.hasAttribute("open") || this.hasAttribute("aria-modal");
         const dlg = this.querySelector("dialog") || (this.tagName === "DIALOG" ? this : null);
         if (dlg && typeof dlg.close === "function") dlg.close();
-        if (this.hasAttribute("open")) this.removeAttribute("open");
+        // Guard our own `open` removal so syncDeclarativeOpen does not re-enter
+        // close() (which would double the close event and the modalContain release).
+        this._declarativeOpen = true;
+        try { if (this.hasAttribute("open")) this.removeAttribute("open"); } finally { this._declarativeOpen = false; }
         this.removeAttribute("aria-modal");
         if (wasOpen) {
           modalContain(this, false);
@@ -1268,7 +1279,10 @@ class ContourDrawer extends ContourBase {
       this.show = () => {
         if (this.hasAttribute("open")) return;
         this._drawerLastFocus = document.activeElement;
-        this.setAttribute("open", "");
+        // Guard our own `open` write (see ContourDialog.show): re-entry doubles
+        // contour:open and leaks a modalContain depth.
+        this._declarativeOpen = true;
+        try { this.setAttribute("open", ""); } finally { this._declarativeOpen = false; }
         this.setAttribute("aria-modal", "true");
         this.classList.add("is-open");
         modalContain(this, true);
@@ -1277,8 +1291,13 @@ class ContourDrawer extends ContourBase {
         this.dispatchEvent(new CustomEvent("contour:open", { bubbles: true, composed: true }));
       };
       this.close = () => {
-        if (!this.hasAttribute("open")) return;
-        this.removeAttribute("open");
+        // `open` may already be gone via syncDeclarativeOpen; an engaged modal
+        // (aria-modal set) must still release its inert siblings.
+        if (!this.hasAttribute("open") && !this.hasAttribute("aria-modal")) return;
+        // Guard our own `open` removal (see ContourDialog.close): re-entry
+        // doubles the close event and the modalContain release.
+        this._declarativeOpen = true;
+        try { this.removeAttribute("open"); } finally { this._declarativeOpen = false; }
         this.removeAttribute("aria-modal");
         this.classList.remove("is-open");
         modalContain(this, false);
@@ -1385,7 +1404,10 @@ class ContourSheet extends ContourBase {
       this.show = () => {
         if (this.hasAttribute("open")) return;
         this._sheetLastFocus = document.activeElement;
-        this.setAttribute("open", "");
+        // Guard our own `open` write (see ContourDialog.show): re-entry doubles
+        // contour:open and leaks a modalContain depth.
+        this._declarativeOpen = true;
+        try { this.setAttribute("open", ""); } finally { this._declarativeOpen = false; }
         this.setAttribute("aria-modal", "true");
         this.classList.add("is-open");
         modalContain(this, true);
@@ -1394,8 +1416,13 @@ class ContourSheet extends ContourBase {
         this.dispatchEvent(new CustomEvent("contour:open", { bubbles: true, composed: true }));
       };
       this.close = () => {
-        if (!this.hasAttribute("open")) return;
-        this.removeAttribute("open");
+        // `open` may already be gone via syncDeclarativeOpen; an engaged modal
+        // (aria-modal set) must still release its inert siblings.
+        if (!this.hasAttribute("open") && !this.hasAttribute("aria-modal")) return;
+        // Guard our own `open` removal (see ContourDialog.close): re-entry
+        // doubles the close event and the modalContain release.
+        this._declarativeOpen = true;
+        try { this.removeAttribute("open"); } finally { this._declarativeOpen = false; }
         this.removeAttribute("aria-modal");
         this.classList.remove("is-open");
         modalContain(this, false);
@@ -1431,7 +1458,7 @@ class ContourSheet extends ContourBase {
   }
   define("contour-sheet", ContourSheet);
 class ContourToast extends ContourBase {
-    static get observed() { return ["message", "variant", "duration", "action"]; }
+    static get observed() { return ["message", "variant", "duration", "action", "icon"]; }
     static get properties() { return { message: { attribute: "message" }, variant: { attribute: "variant" }, duration: { attribute: "duration", type: Number }, action: { attribute: "action" } }; }
     render() {
       this.classList.add("c-toast");

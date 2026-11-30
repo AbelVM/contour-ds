@@ -2102,6 +2102,14 @@ class ContourRadioList extends ContourBase {
     static get observed() { return ["items", "options", "name", "value", "required", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "dir", "no-cache"]; }
     static get properties() { return { items: { attribute: "items" }, options: { attribute: "options" }, name: { attribute: "name" }, value: { attribute: "value" }, required: { attribute: "required", type: Boolean }, src: { attribute: "src" } }; }
     static get formAssociated() { return true; }
+    attributeChangedCallback(name, oldValue, newValue) {
+      // A `value` written by sync() reflects the user's pick; the radios already
+      // show it, so a re-render would only rebuild the list and detach the
+      // focused input (losing focus mid-interaction). The attribute still sets,
+      // so el.value reads it and a later render restores from it.
+      if (name === "value" && this._radioSync) return;
+      super.attributeChangedCallback(name, oldValue, newValue);
+    }
     render() {
       this.classList.add("c-radio-list");
       this.setAttribute("role", "radiogroup");
@@ -2151,8 +2159,12 @@ class ContourRadioList extends ContourBase {
         const val = checked ? checked.value : null;
         if (this._internals) this._internals.setFormValue(val);
         // R31-74: reflect the selection into `value` so el.value reads it and a
-        // re-render restores it; required reports group validity.
-        if (val != null && this.getAttribute("value") !== val) this.setAttribute("value", val);
+        // re-render restores it; required reports group validity. The self-write
+        // is flagged so it does not re-render and detach the focused radio.
+        if (val != null && this.getAttribute("value") !== val) {
+          this._radioSync = true;
+          try { this.setAttribute("value", val); } finally { this._radioSync = false; }
+        }
         this._syncValidity(this.hasAttribute("required") && val == null);
       };
       sync();

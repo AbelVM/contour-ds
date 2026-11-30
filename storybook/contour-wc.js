@@ -367,8 +367,8 @@ function warnBadJson(host, label, error) {
 const OBSERVED = [
     "accept", "action", "actions", "active", "after", "allow-duplicate", "allow-remove", "allow-rename", "allow-zoom", "alpha", "anchor", "answer", "area", "article", "attribution", "attribution-mark", "audit", "autoplay", "axis", "axis-x", "axis-y", "brownout", "brownout-level", "before", "body", "brand", "bounds", "breakpoint", "breaks", "brush", "brush-end", "brush-max", "brush-min", "brush-start", "cache-key", "canvas", "center", "clearable", "cols", "columns", "color", "command",
     "cells", "checked", "chrome", "confidence", "coverage", "debounce", "closable", "collapsed", "collapsible", "classification", "continuous", "content", "controls", "copyable", "count", "data", "data-table", "date", "delta",     "description", "glyphs", "graduated", "demo", "density", "desc", "dir", "direction", "disabled", "distance", "dismissible", "divider", "do", "dont", "dot", "ends", "high", "input", "layer", "low", "mode", "modes", "n", "opacity", "palette", "polarity", "precision", "range", "single",
-    "empty", "exclusive", "fallback", "filename", "format", "heading", "help", "hint", "href", "icon", "illustration", "instrument", "interval", "items", "key", "layers", "level", "markers", "range-end", "range-start",
-    "label", "labels", "latitude", "lazy", "lede", "legend", "left-label", "right-label", "line", "limit", "link", "links", "live", "loading", "locale", "loop", "max", "media", "message", "method", "methodology", "menu", "min", "multiple", "name", "needle", "next", "no", "no-cache", "no-data-message", "nodes", "note", "norm", "normalize",
+    "empty", "exclusive", "fallback", "filename", "format", "heading", "help", "hint", "href", "icon", "illustration", "instrument", "interval", "items", "key", "layers", "level", "markers",
+    "label", "labels", "latitude", "lazy", "lede", "legend", "left-label", "right-label", "line", "limit", "link", "links", "live", "loading", "locale", "loop", "max", "media", "message", "method", "methodology", "menu", "min", "multiple", "name", "needle", "next", "no", "no-cache", "no-data-message", "nodes", "note", "norm",
     "options", "orientation", "page-size", "pages", "pause", "paused", "pausable", "persist", "placeholder", "playing", "point", "points", "prev", "presets", "prompt", "question", "recent", "required",
     "quote", "ramp", "refresh", "removable", "resolution", "reverse", "rings", "retry", "results", "rows", "scale", "selectable", "segments", "show-header", "sparkline", "threshold", "thresholds", "selected", "separator", "series", "shortcut", "side", "size", "skeleton", "sort", "sort-dir", "status", "step", "submit", "submitting", "timeout", "trigger", "virtual", "sticky", "cluster-count", "cluster-expanded", "time", "resizable",
     "state", "steps", "style", "subtitle", "summary", "src", "source", "table", "tabs", "tag", "text", "ticks",     "title", "type", "unread-only", "unit", "updated", "row-height",
@@ -767,10 +767,9 @@ class ContourBase extends _ContourBaseParent {
         return;
       }
       this._installProperties();
-       this._contourAuthored = {
-         nodes: Array.from(this.childNodes),
-         cls: this.getAttribute("class"),
-       };
+        this._contourAuthored = {
+          nodes: Array.from(this.childNodes),
+        };
        // R31-02: the base owns only the classes IT generates, never the whole
        // `class` attribute. A framework's state class, `hidden`, a Tailwind
        // utility or any app-owned modifier added after mount must survive a
@@ -8557,8 +8556,8 @@ define("contour-brush", ContourBrush);
  * Attributes: `segments`, `values`, `colors`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `normalize`.
  */
 class ContourStackedBar extends ContourBase {
-    static get observed() { return ["segments", "values", "colors", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "normalize", "cache-key", "max", "no-cache"]; }
-    static get properties() { return { segments: { attribute: "segments" }, values: { attribute: "values" }, colors: { attribute: "colors" }, src: { attribute: "src" }, normalize: { attribute: "normalize" }, max: { attribute: "max" } }; }
+    static get observed() { return ["segments", "values", "colors", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "max", "no-cache"]; }
+    static get properties() { return { segments: { attribute: "segments" }, values: { attribute: "values" }, colors: { attribute: "colors" }, src: { attribute: "src" }, max: { attribute: "max" } }; }
     render() {
       this.classList.add("c-stacked-bar");
       // The bar carries a listbox of selectable segments; role=img would make
@@ -11889,7 +11888,11 @@ class ContourDialog extends ContourBase {
       this.show = () => {
         if (this.hasAttribute("open")) return;
         this._dialogLastFocus = document.activeElement;
-        this.setAttribute("open", "");
+        // Guard our own `open` write: syncDeclarativeOpen would otherwise see the
+        // attribute change (aria-modal is not set yet) and re-enter show(), firing
+        // contour:open twice and leaking a second modalContain depth.
+        this._declarativeOpen = true;
+        try { this.setAttribute("open", ""); } finally { this._declarativeOpen = false; }
         this.setAttribute("aria-modal", "true");
         const dlg = this.querySelector("dialog") || (this.tagName === "DIALOG" ? this : null);
         if (dlg && typeof dlg.showModal === "function") { try { dlg.showModal(); } catch (e) {} }
@@ -11900,10 +11903,17 @@ class ContourDialog extends ContourBase {
         this.dispatchEvent(new CustomEvent("contour:open", { bubbles: true, composed: true }));
       };
       this.close = () => {
-        const wasOpen = this.hasAttribute("open");
+        // `open` may already be gone when close() is reached through
+        // syncDeclarativeOpen (the host removed the attribute first); an engaged
+        // modal (aria-modal still set) must still release its inert siblings, or
+        // a lower stacked dialog stays inert.
+        const wasOpen = this.hasAttribute("open") || this.hasAttribute("aria-modal");
         const dlg = this.querySelector("dialog") || (this.tagName === "DIALOG" ? this : null);
         if (dlg && typeof dlg.close === "function") dlg.close();
-        if (this.hasAttribute("open")) this.removeAttribute("open");
+        // Guard our own `open` removal so syncDeclarativeOpen does not re-enter
+        // close() (which would double the close event and the modalContain release).
+        this._declarativeOpen = true;
+        try { if (this.hasAttribute("open")) this.removeAttribute("open"); } finally { this._declarativeOpen = false; }
         this.removeAttribute("aria-modal");
         if (wasOpen) {
           modalContain(this, false);
@@ -12462,7 +12472,10 @@ class ContourDrawer extends ContourBase {
       this.show = () => {
         if (this.hasAttribute("open")) return;
         this._drawerLastFocus = document.activeElement;
-        this.setAttribute("open", "");
+        // Guard our own `open` write (see ContourDialog.show): re-entry doubles
+        // contour:open and leaks a modalContain depth.
+        this._declarativeOpen = true;
+        try { this.setAttribute("open", ""); } finally { this._declarativeOpen = false; }
         this.setAttribute("aria-modal", "true");
         this.classList.add("is-open");
         modalContain(this, true);
@@ -12471,8 +12484,13 @@ class ContourDrawer extends ContourBase {
         this.dispatchEvent(new CustomEvent("contour:open", { bubbles: true, composed: true }));
       };
       this.close = () => {
-        if (!this.hasAttribute("open")) return;
-        this.removeAttribute("open");
+        // `open` may already be gone via syncDeclarativeOpen; an engaged modal
+        // (aria-modal set) must still release its inert siblings.
+        if (!this.hasAttribute("open") && !this.hasAttribute("aria-modal")) return;
+        // Guard our own `open` removal (see ContourDialog.close): re-entry
+        // doubles the close event and the modalContain release.
+        this._declarativeOpen = true;
+        try { this.removeAttribute("open"); } finally { this._declarativeOpen = false; }
         this.removeAttribute("aria-modal");
         this.classList.remove("is-open");
         modalContain(this, false);
@@ -12579,7 +12597,10 @@ class ContourSheet extends ContourBase {
       this.show = () => {
         if (this.hasAttribute("open")) return;
         this._sheetLastFocus = document.activeElement;
-        this.setAttribute("open", "");
+        // Guard our own `open` write (see ContourDialog.show): re-entry doubles
+        // contour:open and leaks a modalContain depth.
+        this._declarativeOpen = true;
+        try { this.setAttribute("open", ""); } finally { this._declarativeOpen = false; }
         this.setAttribute("aria-modal", "true");
         this.classList.add("is-open");
         modalContain(this, true);
@@ -12588,8 +12609,13 @@ class ContourSheet extends ContourBase {
         this.dispatchEvent(new CustomEvent("contour:open", { bubbles: true, composed: true }));
       };
       this.close = () => {
-        if (!this.hasAttribute("open")) return;
-        this.removeAttribute("open");
+        // `open` may already be gone via syncDeclarativeOpen; an engaged modal
+        // (aria-modal set) must still release its inert siblings.
+        if (!this.hasAttribute("open") && !this.hasAttribute("aria-modal")) return;
+        // Guard our own `open` removal (see ContourDialog.close): re-entry
+        // doubles the close event and the modalContain release.
+        this._declarativeOpen = true;
+        try { this.removeAttribute("open"); } finally { this._declarativeOpen = false; }
         this.removeAttribute("aria-modal");
         this.classList.remove("is-open");
         modalContain(this, false);
@@ -12625,7 +12651,7 @@ class ContourSheet extends ContourBase {
   }
   define("contour-sheet", ContourSheet);
 class ContourToast extends ContourBase {
-    static get observed() { return ["message", "variant", "duration", "action"]; }
+    static get observed() { return ["message", "variant", "duration", "action", "icon"]; }
     static get properties() { return { message: { attribute: "message" }, variant: { attribute: "variant" }, duration: { attribute: "duration", type: Number }, action: { attribute: "action" } }; }
     render() {
       this.classList.add("c-toast");
@@ -14405,6 +14431,14 @@ class ContourRadioList extends ContourBase {
     static get observed() { return ["items", "options", "name", "value", "required", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "dir", "no-cache"]; }
     static get properties() { return { items: { attribute: "items" }, options: { attribute: "options" }, name: { attribute: "name" }, value: { attribute: "value" }, required: { attribute: "required", type: Boolean }, src: { attribute: "src" } }; }
     static get formAssociated() { return true; }
+    attributeChangedCallback(name, oldValue, newValue) {
+      // A `value` written by sync() reflects the user's pick; the radios already
+      // show it, so a re-render would only rebuild the list and detach the
+      // focused input (losing focus mid-interaction). The attribute still sets,
+      // so el.value reads it and a later render restores from it.
+      if (name === "value" && this._radioSync) return;
+      super.attributeChangedCallback(name, oldValue, newValue);
+    }
     render() {
       this.classList.add("c-radio-list");
       this.setAttribute("role", "radiogroup");
@@ -14454,8 +14488,12 @@ class ContourRadioList extends ContourBase {
         const val = checked ? checked.value : null;
         if (this._internals) this._internals.setFormValue(val);
         // R31-74: reflect the selection into `value` so el.value reads it and a
-        // re-render restores it; required reports group validity.
-        if (val != null && this.getAttribute("value") !== val) this.setAttribute("value", val);
+        // re-render restores it; required reports group validity. The self-write
+        // is flagged so it does not re-render and detach the focused radio.
+        if (val != null && this.getAttribute("value") !== val) {
+          this._radioSync = true;
+          try { this.setAttribute("value", val); } finally { this._radioSync = false; }
+        }
         this._syncValidity(this.hasAttribute("required") && val == null);
       };
       sync();
@@ -16455,7 +16493,11 @@ class ContourHexbin extends ContourBase {
       if (authoredCells.length) {
         // R28-33 (CONS-08): authored cells keep the styles the author painted
         const cols = Math.ceil(Math.sqrt(authoredCells.length || 1));
-        this.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
+        // minmax(0, 1fr), not 1fr: a bare 1fr is minmax(auto, 1fr), so a cell's
+        // text min-content floors the track and the grid overflows its host on
+        // a narrow viewport. Cells clip their own text (clip-path), so the track
+        // is free to shrink to the container.
+        this.style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 1fr))";
         authoredCells.forEach((el, i) => el.setAttribute("tabindex", i === 0 ? "0" : "-1"));
       } else {
         let parsed = null;
@@ -16464,7 +16506,7 @@ class ContourHexbin extends ContourBase {
          try {
             Array.from(this.querySelectorAll(".c-hexbin__cell")).forEach((n) => n.remove());
             const cols = Math.ceil(Math.sqrt(parsed.length || 1));
-            this.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
+            this.style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 1fr))";
             // R28-33 (CONS-08): restore the value→color ramp. Normalise each
             const nums = parsed.map((c) => Number(typeof c === "object" && c !== null ? c.value : c)).filter((n) => Number.isFinite(n));
             const min = nums.length ? Math.min(...nums) : 0;
@@ -17025,8 +17067,8 @@ class ContourMapSlot extends ContourBase {
   }
   define("contour-map-slot", ContourMapSlot);
 class ContourMapArea extends ContourBase {
-    static get observed() { return ["attribution", "attribution-mark", "scale", "controls", "style", "style-name"]; }
-    static get properties() { return { attribution: { attribute: "attribution" }, "attribution-mark": { attribute: "attribution-mark" }, scale: { attribute: "scale" }, controls: { attribute: "controls" }, style: { attribute: "style" }, "style-name": { attribute: "style-name" } }; }
+    static get observed() { return ["attribution", "attribution-mark", "scale", "controls", "style", "style-name", "src"]; }
+    static get properties() { return { attribution: { attribute: "attribution" }, "attribution-mark": { attribute: "attribution-mark" }, scale: { attribute: "scale" }, controls: { attribute: "controls" }, "style-name": { attribute: "style-name" } }; }
     render() {
       this.classList.add("c-map-area");
       // R31-92: the engine container is styled through `.c-map-slot` (the seam
@@ -18808,7 +18850,9 @@ class ContourSchemeToggle extends ContourBase {
       this.setAttribute("aria-pressed", String(rendered === "dark"));
       this.setAttribute("aria-label", target === "dark" ? "Switch to dark theme" : "Switch to light theme");
       const glyph = this.querySelector(".c-scheme-toggle__glyph");
-      if (glyph) glyph.textContent = rendered === "dark" ? "☾" : "☀";
+      // Target-action convention: the glyph is what a click switches TO, matching
+      // the svg pair (moon in light mode, sun in dark mode) and the aria-label.
+      if (glyph) glyph.textContent = rendered === "dark" ? "☀" : "☾";
     }
     _apply(value) {
       const root = document.documentElement;
@@ -20868,6 +20912,9 @@ class ContourProgress extends ContourBase {
         else pct = ((num - minV) / rangeV) * 100;
         pct = Math.max(0, Math.min(100, pct));
         this.style.setProperty("--progress", pct + "%");
+        // A quiet acknowledgement at full: the bar gets a one-shot settle
+        // pulse (CSS), a "needle reaching the mark" rather than confetti.
+        this.classList.toggle("c-progress--complete", pct >= 100);
         // aria-valuenow in control's units (min..max), not percentage.
         const ariaNow = Number.isFinite(num) ? Math.max(minV, Math.min(maxV, num)) : minV;
         const prevVal = this._progressAriaValue;
@@ -23322,7 +23369,7 @@ class ContourShortcut extends ContourBase {
  */
 class ContourDatePicker extends ContourBase {
   static get formAssociated() { return true; }
-  static get observed() { return ["value", "range", "range-start", "range-end", "label", "disabled", "error", "help", "time", "min", "max", "locale", "required"]; }
+  static get observed() { return ["value", "range", "range-start", "range-end", "label", "disabled", "error", "help", "time", "min", "max", "locale", "required", "name"]; }
   static get properties() { return { value: { attribute: "value" }, range: { attribute: "range", type: Boolean }, rangeStart: { attribute: "range-start" }, rangeEnd: { attribute: "range-end" }, label: { attribute: "label" }, disabled: { attribute: "disabled", type: Boolean }, error: { attribute: "error" }, help: { attribute: "help" }, time: { attribute: "time", type: Boolean }, min: { attribute: "min" }, max: { attribute: "max" }, locale: { attribute: "locale" } }; }
     render() {
       this.classList.add("c-date-picker");

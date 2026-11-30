@@ -130,7 +130,7 @@ export interface ContourLegendElement extends ContourDataElement{title?:S;ramp?:
 export interface ContourLinkElement extends ContourElement{href?:S;label?:S;}
 export interface ContourLiveBadgeElement extends ContourElement{label?:S;state?:S;live?:boolean;}
 export interface ContourLoadingElement extends ContourElement{label?:S;}
-export interface ContourMapAreaElement extends ContourElement{attribution?:S;"attribution-mark"?:S;scale?:S;controls?:S;style?:S;"style-name"?:S;}
+export interface ContourMapAreaElement extends ContourElement{attribution?:S;"attribution-mark"?:S;scale?:S;controls?:S;"style-name"?:S;}
 export interface ContourMapFooterElement extends ContourElement{brand?:S;}
 export interface ContourMapLegendElement extends ContourElement{items?:S;label?:S;collapsed?:boolean;}
 export interface ContourMapPanelElement extends ContourElement{title?:S;}
@@ -197,7 +197,7 @@ export interface ContourSpatialFilterElement extends ContourElement{modes?:S;mod
 export interface ContourSpinnerElement extends ContourElement{size?:S;}
 export interface ContourSplitButtonElement extends ContourElement{label?:S;menu?:S;}
 export interface ContourSplitViewElement extends ContourElement{direction?:S;value?:S;"left-label"?:S;"right-label"?:S;}
-export interface ContourStackedBarElement extends ContourDataElement{segments?:S;values?:S;colors?:S;src?:S;normalize?:S;max?:S;}
+export interface ContourStackedBarElement extends ContourDataElement{segments?:S;values?:S;colors?:S;src?:S;max?:S;}
 export interface ContourStatElement extends ContourDataElement{value?:S;label?:S;delta?:S;unit?:S;format?:S;locale?:S;src?:S;}
 export interface ContourStatusLightElement extends ContourElement{status?:S;label?:S;}
 export interface ContourStepperElement extends ContourElement{steps?:S;current?:S;}

@@ -24,6 +24,64 @@
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  /* Anchor landing correction.
+     ----------------------------------------------------------------------------
+     A same-page anchor scrolls to where the target sits *now*. On a long page
+     with `content-visibility: auto` subtrees (specimens, cards, tables) — and
+     while web components, maps and fonts are still upgrading — the page keeps
+     growing, so the target slides away from the offset the browser is animating
+     toward and the browser never retargets mid-flight. The jump lands short, and
+     only a second click, measured against the now-settled layout, gets closer.
+     This pins the target to the root's `scroll-padding-block-start` offset for a
+     short window, re-correcting every frame while late layout keeps moving it.
+     Generic: it names no component, only the target element and the root's own
+     `scroll-padding-block-start`. */
+  let anchorGen = 0;
+  const anchorOffset = () => {
+    const v = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+    return Number.isFinite(v) ? v : 0;
+  };
+  const correctAnchor = (el, gen) => {
+    // Pin, don't snap: the page keeps growing for a moment after the scroll
+    // (web-component upgrades, map mounts, font swap, content-visibility
+    // hydration), so a single correction is undone by the next reflow. Hold the
+    // target at the offset for a short window instead. Starting immediately also
+    // overrides the root's `scroll-behavior: smooth` on the first frame — a
+    // smooth scroll over a long page drifts too far for one correction to catch.
+    const root = document.documentElement;
+    const prevAnchor = root.style.overflowAnchor;
+    root.style.overflowAnchor = "none"; // stop anchoring undoing each correction
+    const until = performance.now() + 2500;
+    let first = true;
+    const tick = () => {
+      if (gen !== anchorGen) {
+        root.style.overflowAnchor = prevAnchor;
+        return;
+      }
+      const delta = el.getBoundingClientRect().top - anchorOffset();
+      // After the first correction, a large delta means the reader has scrolled
+      // well away from the target — pinning would yank them back, the bug not
+      // the fix. The first tick always corrects: that is the landing itself.
+      if (!first && Math.abs(delta) > window.innerHeight * 3) {
+        root.style.overflowAnchor = prevAnchor;
+        return;
+      }
+      first = false;
+      if (Math.abs(delta) > 2) {
+        // "instant", not "auto": the root sets `scroll-behavior: smooth`, and
+        // "auto" would re-run the very animation that landed short.
+        window.scrollTo({ top: window.scrollY + delta, behavior: "instant" });
+      }
+      if (performance.now() < until) setTimeout(tick, 16);
+      else root.style.overflowAnchor = prevAnchor;
+    };
+    tick();
+  };
+  const settleAnchor = (el) => {
+    if (!el) return;
+    correctAnchor(el, ++anchorGen);
+  };
+
   /* Jump to an element and keep the address bar in step, without stacking up
      history entries for a single jump. Hoisted to top level so the public
      API (window.Contour.scrollTo) can reach it. */
@@ -36,7 +94,26 @@
       behavior: reducedMotion.matches ? "auto" : "smooth",
       block: "start",
     });
+    settleAnchor(el);
   };
+
+  /* Native same-page anchors (the guide's side rail, any consumer's in-page
+     links) scroll by the browser's default action, not through goTo. Let that
+     happen, then correct the landing the same way. Capture phase so the target
+     is known before the default scroll starts; never preventDefault. */
+  document.addEventListener(
+    "click",
+    (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const a = event.target.closest && event.target.closest('a[href^="#"]');
+      if (!a) return;
+      const id = a.getAttribute("href").slice(1);
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (target) settleAnchor(target);
+    },
+    true,
+  );
 
   /* ---------------------------------------------------------------------
     1. Colour scheme
@@ -474,6 +551,7 @@
     host.append(toast);
 
     requestAnimationFrame(() => {
+      if (reducedMotion.matches) return;
       toast.animate(
         [
           { opacity: 0, transform: "translateY(0.75rem) scale(0.98)" },
@@ -484,6 +562,10 @@
     });
 
     setTimeout(() => {
+      if (reducedMotion.matches) {
+        toast.remove();
+        return;
+      }
       toast.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200 }).onfinish = () =>
         toast.remove();
     }, 3200);
