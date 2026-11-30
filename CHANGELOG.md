@@ -43,6 +43,8 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - **State serialization (R33-42):** `ContourBase` gains `toJSON()` / `fromJSON(obj)` — the author-controlled attribute surface a host copies, shares or undoes (null clears). Pinned in `serialization.test.mjs`.
 - **Small multiples + annotation verified (R33-44 / R33-45):** New `contour-small-multiples` (responsive shared-axis grid) with CSS and tests (`outbox-charts.test.mjs`); `contour-annotation` already ships (ui-overlays.mjs). Component count now 258.
 - **Simplify mode + theme extension + native token test (R33-49 / R33-50 / R33-60):** `[data-simplify]` (roomy density) and `[data-theme]` (colour-scheme alias / brand hook) scopes in tokens.css; `native-tokens.test.mjs` guards the DTCG source + Style Dictionary config (iOS/Android/Flutter).
+- **Streaming tab-visibility + verified-already-shipped (R33-72 / R33-05 / R33-91 / R33-106 / R33-108 / R33-115 / R33-116):** streaming chart pauses while the tab is hidden (R33-72, `stream-visibility.test.mjs`); `contour-theme-scope` (R33-05), `:user-valid`/`:user-invalid` (R33-91), `interpolate-size` accordion (R33-106), inert pairing (R33-108), `aria-busy` + `contour:error` (R33-115/116) verified already ship.
+- **Density + theme transitions, degraded/undo/inline-validation verified (R33-104 / R33-105 / R33-77 / R33-111 / R33-113):** `[data-density]` padding/gap and `body` colour transitions (R33-104/105, reduced-motion-safe); brownout degraded mode (R33-77), undo toast via `contour-toast` action (R33-111), inline `aria-describedby` validation (R33-113) verified.
 
 ## [1.9.2] - 2026-11-30
 
@@ -71,6 +73,7 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - **R33 wc-contract green (tree ownership):** add the missing `.c-offline--online` / `.c-offline__text` rules (the text truncates — R32-33); stop `contour-selection-group` writing its own observed `selected` (re-entrant render) — it now reflects onto children and emits `contour:selection` for the page to own; add `c-offline` / `c-data-quality` / `c-selection-group` / `c-small-multiples` specimens to `templates/dashboard.html`. Full doctor 68/68.
 - **Compact touch-target floor (R32-28):** `.c-btn--icon` / `.c-btn--icon--sm`, `.c-time-slider__play` and `.c-code-tabs__tab` now enforce a 24px minimum (`max(24px, …)` / `min-block-size: 24px`), so compact density no longer drops icon buttons to 21px or tabs to 22px. `touch-target` audit: 0 controls below the WCAG 2.5.8 24px floor at default / compact / roomy (drag grips ledgered as a spacing exception).
 - **Per-attribute types in the contract (R32-02):** `dist/contour.components.json` now carries `numberAttributes` alongside `booleanAttributes` (14 blocks with numeric properties), completing the type picture (string is the default). `check-components` green (258 blocks, 430.7 / 440 kB).
+- **Form-control audit expanded (R32-09):** `tests/unit/form-controls.test.mjs` now covers input / textarea / select / check / switch (value / checked / disabled / required / name reflection, `contour:input`, `formResetCallback` to authored default, `formDisabledCallback`, `validity.valueMissing`) — 8/8. `COMPOSITION-RECIPES.md` documents the validity / reset / IME / autofill policy (IME/autofill are a real-browser concern).
 
 ### Fixed
 

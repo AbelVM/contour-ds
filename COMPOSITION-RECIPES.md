@@ -219,3 +219,35 @@ the page wires `contour:map-viewport` to the table and chart.
   the map viewport and selection onto them (see `RECIPES-SELECTION.md`).
 - See `templates/dashboard.html` and the `Contour/Workflows/Dashboard` story for
   a complete shipped composition.
+
+## Recipe: form controls — validity, reset, IME, autofill (R32-09)
+
+Form-associated controls (`contour-input`, `contour-textarea`, `contour-select`,
+`contour-check`, `contour-switch`, `contour-combobox`, the pickers, …) report
+`formAssociated` and participate in native form submission through
+`ElementInternals`. The contract a consumer relies on:
+
+- **Reflect** — `value` / `checked` / `disabled` / `required` / `name` reflect
+  onto the inner native control; the control is the real pointer target.
+- **Validity** — the inner control carries the constraint, so `required` +
+  empty reports `validity.valueMissing` and the page can `checkValidity()` /
+  read `:invalid` without reaching into the wrapper.
+- **Reset** — `formResetCallback()` restores the authored default (the `value`
+  / `checked` attribute), not the last typed value; a `<form>` reset does this
+  for free.
+- **IME / autofill** — composition (`compositionstart` / `compositionend`) and
+  autofill are native input behaviours; the controls do not intercept them, so
+  an IME candidate list and a browser autofill both land in the inner control
+  and flow out through `contour:input` / `contour:change`. (These two are a
+  real-browser/AT concern — jsdom cannot exercise them; the per-control
+  reflection/validity/reset contract is pinned by
+  `tests/unit/form-controls.test.mjs`.)
+
+```html
+<form>
+  <contour-input name="q" label="Search" required></contour-input>
+  <contour-select name="mode" label="Mode" options='["a","b"]'></contour-select>
+  <contour-check name="accept" label="Accept" required></contour-check>
+  <button type="submit">Go</button>
+</form>
+```

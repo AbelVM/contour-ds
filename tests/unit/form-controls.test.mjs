@@ -19,7 +19,8 @@ if (typeof ElementInternals !== "undefined" && ElementInternals.prototype) {
 }
 
 async function mount(tag, attrs = {}) {
-  await import("../../src/js/wc/forms-input.mjs");
+  await import("../../src/js/wc/forms-input.mjs"); // contour-input / contour-textarea
+  await import("../../src/js/wc/forms-controls.mjs"); // contour-select / check / switch
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
   document.body.appendChild(el);
@@ -68,5 +69,45 @@ describe("form-associated controls (R32-09)", () => {
     expect(el.querySelector("input").disabled).toBe(true);
     el.formDisabledCallback(false);
     expect(el.querySelector("input").disabled).toBe(false);
+  });
+
+  it("contour-select reflects value / disabled onto the inner native select", async () => {
+    const options = JSON.stringify(["a", "b", "c"]);
+    const el = await mount("contour-select", { options, value: "b", disabled: "" });
+    const sel = el.querySelector("select");
+    expect(sel).toBeTruthy();
+    expect(sel.value).toBe("b");
+    expect(sel.disabled).toBe(true);
+    expect(sel.tagName).toBe("SELECT");
+  });
+
+  it("contour-check reflects checked / disabled and resets to its authored checked", async () => {
+    const el = await mount("contour-check", { label: "Accept", checked: "", disabled: "" });
+    const input = el.querySelector("input.c-check__input");
+    expect(input).toBeTruthy();
+    expect(input.checked).toBe(true);
+    expect(input.disabled).toBe(true);
+    input.checked = false;
+    el.formResetCallback();
+    expect(el.querySelector("input.c-check__input").checked).toBe(true); // authored default
+  });
+
+  it("contour-switch reflects checked and toggles its inner control", async () => {
+    const el = await mount("contour-switch", { label: "On", checked: "" });
+    const input = el.querySelector("input");
+    expect(input).toBeTruthy();
+    expect(input.checked).toBe(true);
+    input.checked = false;
+    el.formResetCallback();
+    expect(el.querySelector("input").checked).toBe(true);
+  });
+
+  it("a required empty control reports invalid (validity contract)", async () => {
+    const el = await mount("contour-input", { required: "", value: "" });
+    // The inner input carries the required constraint; the browser/jsdom
+    // validity surface must reflect it.
+    const input = el.querySelector("input");
+    expect(input.required).toBe(true);
+    expect(input.validity.valueMissing).toBe(true);
   });
 });

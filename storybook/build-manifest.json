@@ -1,12 +1,12 @@
 {
   "version": "1.9.2",
-  "builtAt": "2026-11-30T21:46:36.536Z",
-  "sourceRevision": "1c1254f8b608741b72a6010ffc3228990b0ac643",
+  "builtAt": "2026-11-30T22:07:37.122Z",
+  "sourceRevision": "67b2c9547a239faf0e8a724456e3cb17590625de",
   "sources": {
     "src/css/base.css": {
-      "bytes": 12734,
-      "mtimeMs": 1796025532809.3806,
-      "sha256": "678c96de25243b5e"
+      "bytes": 13343,
+      "mtimeMs": 1796076164167.144,
+      "sha256": "2ebed35f719cd95a"
     },
     "src/css/components-brand.css": {
       "bytes": 5259,
@@ -229,9 +229,9 @@
       "sha256": "1dc6edf87aaa3d60"
     },
     "src/js/wc/data-chart.mjs": {
-      "bytes": 81387,
-      "mtimeMs": 1796070809887.9475,
-      "sha256": "7c6a1c8341a8f1f9"
+      "bytes": 81813,
+      "mtimeMs": 1796076010812.6497,
+      "sha256": "23b3dfe0b0b6b488"
     },
     "src/js/wc/data-export.mjs": {
       "bytes": 21039,
@@ -425,13 +425,13 @@
     },
     "index.html": {
       "bytes": 1798832,
-      "mtimeMs": 1796070881977.005,
+      "mtimeMs": 1796076159699.0713,
       "sha256": "3a30d74ef2e59761"
     }
   },
   "outputs": {
-    "contour.css": 451785,
-    "contour.min.css": 312340,
+    "contour.css": 452394,
+    "contour.min.css": 312611,
     "contour.js": 84147,
     "contour.min.js": 36401,
     "contour.tokens.json": 62522,
@@ -440,14 +440,14 @@
     "docs/index.json": 7086,
     "registry/registry.json": 8952,
     "svg/contour-mark.svg": 1727,
-    "surfaces/contour-core.min.css": 210573,
-    "surfaces/contour-data.min.css": 285419,
-    "surfaces/contour-docs.min.css": 228800,
-    "surfaces/contour-landing.min.css": 219227,
+    "surfaces/contour-core.min.css": 210844,
+    "surfaces/contour-data.min.css": 285690,
+    "surfaces/contour-docs.min.css": 229071,
+    "surfaces/contour-landing.min.css": 219498,
     "contour-wc-content.esm.min.js": 64971,
     "contour-wc-core.esm.min.js": 79773,
-    "contour-wc-dashboard.esm.min.js": 220193,
-    "contour-wc-data.esm.min.js": 206570,
+    "contour-wc-dashboard.esm.min.js": 220408,
+    "contour-wc-data.esm.min.js": 206785,
     "contour-wc-docs.esm.min.js": 35200,
     "contour-wc-feedback.esm.min.js": 62682,
     "contour-wc-forms.esm.min.js": 84974,
