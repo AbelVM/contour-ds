@@ -5,6 +5,14 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **Data widget class parity (R33-15):** `contour-spatial-filter` operator select now carries the `c-input` class (focus ring, hover, invalid states) and `contour-measure` unit select now carries the `c-select` class, matching the system's form control contract. `contour-geocoder` input and `contour-data-export` button were verified to already carry `c-input` and `c-btn` respectively.
+- **Version stamp (R33-38):** `CONTOUR_VERSION` in `src/js/wc/index.mjs` stamped to `1.9.2` to match `package.json`; the `contour:ready` event now reports the correct version.
+- **Disabled-state pattern (R33-128):** Disabled buttons now layer a tokenized hatch overlay (`--fill-hatch-1`) over the opacity-reduced surface, so unavailability is carried by shape as well as opacity, per `.impeccable.md §60–61`.
+- **Content-visibility on `.c-panel` (R33-78):** Removed `content-visibility: auto` from `.c-panel` because panels contain charts whose SVG/Canvas initialization can be skipped when the panel is off-screen.
+- **Fixed `contain-intrinsic-size` (R33-79):** `.c-panel` now uses `contain-intrinsic-size: 300px 200px` (fixed) instead of `auto 200px`, avoiding content measurement on first render for off-screen panels.
+
 ## [1.9.2] - 2026-11-30
 
 ### Added
@@ -22,6 +30,7 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - **CSS consumer contracts (R32-22, R32-28):** `tests/unit/css-contracts.test.mjs` statically pins the two facts a consumer layering a reset on top relies on — the cascade order `tokens, base, components, utilities` in `ds.css` with the universal `margin:0` reset in the `base` layer — and the density scopes (`[data-density="compact"|"roomy"]`) re-declaring `--density` / `--density-type` / `--density-row` alongside the `--space-*` scale.
 - **Overlay focus return (R32-29):** `tests/unit/overlay-focus.test.mjs` pins that `contour-context-menu` returns focus to its trigger when dismissed with Escape (WCAG 2.4.3 focus-not-lost).
 - **Composition recipes (R32-11, R32-13, R32-14, R32-15, R32-16, R32-17, R32-34):** `COMPOSITION-RECIPES.md` documents the dashboard composition patterns — chart series schema and stable identity, the `contour-panel` widget frame, a filter bar from `contour-filter-pill`, `contour-time-range` as distinct from playback, data freshness/provenance, widget scope, and the state/announcement policy (no blanket `aria-live`; route `contour:error` to `#toast-host`) — each with the elements, attributes and `contour:*` events that wire them.
+- **Per-element visual status (R32-06):** `tools/check-storybook-coverage.mjs` now records, per element, whether a committed visual baseline exercises its focused stories (`elementVisualStatus`, `visualCoverage`) — 37/246 elements have a direct baseline across 264 PNGs — so visual coverage is a generated per-element fact rather than a global count.
 
 ### Fixed
 

@@ -7,6 +7,14 @@ const STORIES_DIR = join(ROOT, "stories");
 const INVENTORY = join(ROOT, "dist", "contour.components.json");
 const WC_DIR = join(ROOT, "dist", "wc");
 const STORYBOOK_DOC = join(ROOT, "STORYBOOK.md");
+// R32-06: per-element visual-baseline status. Baselines are committed under
+// tests/visual/baseline, named by the story-title slug, so an element's visual
+// coverage is the number of baseline PNGs whose prefix matches one of its
+// story titles. This turns "is this element visually covered" into a generated,
+// per-element fact rather than a global count.
+const BASELINE_DIR = join(ROOT, "tests", "visual", "baseline");
+const slug = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+const baselineFiles = existsSync(BASELINE_DIR) ? readdirSync(BASELINE_DIR).filter((f) => f.endsWith(".png")) : [];
 // R32-06: the coverage artifact is version-stamped so a consumer can tell which
 // release a report describes, rather than a floating snapshot.
 const PKG_VERSION = (() => {
@@ -98,6 +106,9 @@ const perStory = [];
 const inventedTags = new Set();
 // R32-06: per-element story IDs — which story files exercise each element.
 const elementStoryIds = {};
+// Focused (non-catalog) story titles per element: the catalog stub renders every
+// element in one story, so its baselines are not per-element evidence.
+const elementFocusedStoryIds = {};
 
 for (const f of files) {
   const src = readFileSync(f, "utf8");
@@ -160,6 +171,7 @@ for (const f of files) {
   const fileTags = [...new Set(tagsInFile)].filter((t) => t !== "contour-ds" && !t.includes("shadow-"));
   for (const t of fileTags) {
     (elementStoryIds[t] || (elementStoryIds[t] = [])).push(title);
+    if (f !== dedicatedStoryFile) (elementFocusedStoryIds[t] || (elementFocusedStoryIds[t] = [])).push(title);
   }
   for (const t of tagsInFile) {
     // contour-ds is a package name, not a custom element — ignore in code snippets
@@ -318,6 +330,47 @@ if (errors.length) {
 }
 console.log("  high-risk families covered: " + (HIGH_RISK.length - missingHighRisk.length) + "/" + HIGH_RISK.length);
 if (missingHighRisk.length) console.log("  missing high-risk: " + missingHighRisk.join(", "));
+
+// R32-06 / R33-57: per-element visual-baseline status, broken down by theme
+// (viewport axis) and forced-colour. A baseline filename is
+// `<slug>--<story>--<theme>--<viewport>[--forced].png`, so an element's coverage
+// is not a single count but a per-axis fact: which themes, which viewports, and
+// whether a forced-colour variant exists. `fullCoverage` is the both-themes +
+// both-viewports bar a release gate can assert against.
+const elementVisualStatus = {};
+let elementsWithBaseline = 0;
+let elementsFullCoverage = 0;
+for (const [tag, storyTitles] of Object.entries(elementStoryIds)) {
+  const slugs = new Set((elementFocusedStoryIds[tag] || []).map(slug));
+  const matching = baselineFiles.filter((f) => [...slugs].some((s) => f.startsWith(s + "--")));
+  const themes = new Set();
+  const viewports = new Set();
+  let forcedColor = 0;
+  for (const f of matching) {
+    if (/--dark--/.test(f) || /--dark\.png$/.test(f)) themes.add("dark");
+    else if (/--light--/.test(f) || /--light\.png$/.test(f)) themes.add("light");
+    if (/--1440--/.test(f) || /--1440\.png$/.test(f)) viewports.add("1440");
+    else if (/--390--/.test(f) || /--390\.png$/.test(f)) viewports.add("390");
+    if (/forced/i.test(f)) forcedColor += 1;
+  }
+  const baselines = matching.length;
+  const fullCoverage = themes.size === 2 && viewports.size === 2;
+  elementVisualStatus[tag] = {
+    stories: storyTitles.length,
+    focusedStories: (elementFocusedStoryIds[tag] || []).length,
+    baselines,
+    covered: baselines > 0,
+    themes: [...themes].sort(),
+    viewports: [...viewports].sort(),
+    forcedColor,
+    fullCoverage,
+  };
+  if (baselines > 0) elementsWithBaseline += 1;
+  if (fullCoverage) elementsFullCoverage += 1;
+}
+const elementTotal = Object.keys(elementVisualStatus).length;
+console.log(`  elements with a visual baseline: ${elementsWithBaseline}/${elementTotal}; full coverage (both themes + both viewports): ${elementsFullCoverage}/${elementTotal}; baseline PNGs: ${baselineFiles.length}`);
+
 const artifact = {
   version: PKG_VERSION,
   generatedAt: new Date().toISOString(),
@@ -340,6 +393,8 @@ const artifact = {
   inventoryBlocks: inventoryBlocks.length,
   definedElements: definedTags.size,
   elementStoryIds,
+  elementVisualStatus,
+  visualCoverage: { elementsWithBaseline, elementsFullCoverage, elementTotal, baselineFiles: baselineFiles.length },
 };
 try { mkdirSync(join(ROOT, "tmp", "audit"), { recursive: true }); } catch (e) {}
 writeFileSync(join(ROOT, "tmp", "audit", "storybook-coverage.json"), JSON.stringify(artifact, null, 2));
