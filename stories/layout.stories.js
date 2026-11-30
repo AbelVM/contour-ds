@@ -20,6 +20,10 @@ export const Box = {
     const el = canvasElement.querySelector("contour-box");
     await expect(el).toBeTruthy();
     await expect(el).toHaveClass(/c-box/);
+    // The box is a padded, rounded surface — assert the composition, not the tag.
+    const cs = getComputedStyle(el);
+    await expect(cs.paddingTop).not.toBe("0px");
+    await expect(cs.borderTopLeftRadius).not.toBe("0px");
   },
 };
 
@@ -29,6 +33,10 @@ export const Cluster = {
     const el = canvasElement.querySelector("contour-cluster");
     await expect(el).toBeTruthy();
     await expect(el).toHaveClass(/c-cluster/);
+    // A cluster is a wrapping flex row: it must wrap, not clip or stack.
+    const cs = getComputedStyle(el);
+    await expect(cs.display).toBe("flex");
+    await expect(cs.flexWrap).toBe("wrap");
   },
 };
 
@@ -38,6 +46,10 @@ export const Container = {
     const el = canvasElement.querySelector("contour-container");
     await expect(el).toBeTruthy();
     await expect(el).toHaveClass(/c-container/);
+    // The container is a vertical flex stack.
+    const cs = getComputedStyle(el);
+    await expect(cs.display).toBe("flex");
+    await expect(cs.flexDirection).toBe("column");
   },
 };
 
@@ -47,6 +59,10 @@ export const Row = {
     const el = canvasElement.querySelector("contour-row");
     await expect(el).toBeTruthy();
     await expect(el).toHaveClass(/c-row/);
+    // A row lays children out along the inline axis.
+    const cs = getComputedStyle(el);
+    await expect(cs.display).toBe("flex");
+    await expect(cs.flexDirection).toBe("row");
   },
 };
 
@@ -56,6 +72,11 @@ export const Scrim = {
     const el = canvasElement.querySelector("contour-scrim");
     await expect(el).toBeTruthy();
     await expect(el).toHaveClass(/c-scrim/);
+    // A scrim is a fixed overlay, hidden until opened.
+    await expect(getComputedStyle(el).position).toBe("fixed");
+    await expect(getComputedStyle(el).display).toBe("none");
+    el.classList.add("is-open");
+    await expect(getComputedStyle(el).display).toBe("block");
   },
 };
 
@@ -65,6 +86,10 @@ export const Stack = {
     const el = canvasElement.querySelector("contour-stack");
     await expect(el).toBeTruthy();
     await expect(el).toHaveClass(/c-stack/);
+    // A stack is a vertical flex column — the one primitive that is not a row.
+    const cs = getComputedStyle(el);
+    await expect(cs.display).toBe("flex");
+    await expect(cs.flexDirection).toBe("column");
   },
 };
 
