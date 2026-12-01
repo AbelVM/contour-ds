@@ -2838,7 +2838,7 @@ class ContourStreamingChart extends ContourBase {
 // Stream cadence (BY-40). The layer had no timer at all — the literal gap the row names — so the chart gets its own `interval` loop rather than a second clock inside the loader. Each tick emits contour:tick and, when a src is present, re-validates through the loader's own cache path (remoteInvalidate + requestRender — the two steps the loader's refresh tick performs), so the shared cache and abort semantics stay the loader's. The loader's `refresh` attribute is NOT written here: an attribute a component writes to itself must never be observed, or the write re-enters render (measured by the gate). `pause` stops the loop; `interval` growth is clamped to the loader's own 1 s floor so the two cannot disagree.
       const sync = () => {
         const seconds = parseFloat(this.getAttribute("interval") || "");
-        const want = Number.isFinite(seconds) && seconds > 0 && !this.hasAttribute("pause") && !this._streamPausedByUser && this._viewVisible !== false;
+        const want = Number.isFinite(seconds) && seconds > 0 && !this.hasAttribute("pause") && !this._streamPausedByUser && this._viewVisible !== false && this._tabVisible !== false;
         if (want === this._streamRunning) return;
         this._streamRunning = want;
         if (this._streamTimer !== undefined) { clearInterval(this._streamTimer); this._streamTimer = undefined; }
@@ -2866,7 +2866,12 @@ class ContourStreamingChart extends ContourBase {
       if (this._wiredStream) return;
       this._wiredStream = true;
       this._streamFrame = 0;
-      onDispose(this, () => { if (this._streamTimer !== undefined) { clearInterval(this._streamTimer); this._streamTimer = undefined; } });
+      // R33-72: pause the stream while the tab is hidden (visibilitychange), and
+      // resume when it returns. The document listener is removed on dispose.
+      this._tabVisible = !document.hidden;
+      const onVis = () => { this._tabVisible = !document.hidden; sync(); };
+      document.addEventListener("visibilitychange", onVis);
+      onDispose(this, () => { if (this._streamTimer !== undefined) { clearInterval(this._streamTimer); this._streamTimer = undefined; } document.removeEventListener("visibilitychange", onVis); });
 // Keyboard: Space/Enter toggles pause (BY-08); internal flag prevents re-render re-entry.
       this._streamPausedByUser = false;
 // Delegate pause/play click on host: generated button dies on re-render; host listener survives (rule 12).
@@ -2935,6 +2940,26 @@ class ContourReferenceRule extends ContourBase {
     }
   }
   define("contour-reference-rule", ContourReferenceRule);
+
+/**
+ * Small Multiples (R33-45): a grid of charts that share axes. Attributes:
+ * `columns` (grid column count) and `label`. Slotted charts are laid out in a
+ * responsive grid; the group is the shared-axis frame, the children are the
+ * individual multiples.
+ */
+class ContourSmallMultiples extends ContourBase {
+    static get observed() { return ["columns", "label"]; }
+    static get properties() { return { columns: { attribute: "columns", type: Number }, label: { attribute: "label" } }; }
+    render() {
+      this.classList.add("c-small-multiples");
+      if (!this.hasAttribute("role")) this.setAttribute("role", "group");
+      const label = this.getAttribute("label");
+      if (label) this.setAttribute("aria-label", label); else this.removeAttribute("aria-label");
+      const cols = this.getAttribute("columns");
+      if (cols) this.style.setProperty("--sm-cols", cols); else this.style.removeProperty("--sm-cols");
+    }
+  }
+  define("contour-small-multiples", ContourSmallMultiples);
 
 
 
@@ -4718,6 +4743,44 @@ class ContourMetricsFull extends ContourBase {
     enhance() { wireStates(this); }
   }
   define("contour-metrics", ContourMetricsFull);
+
+/**
+ * Selection Group (R33-43): a cross-component selection coordinator. Holds the
+ * current selection (`selected`, a comma-separated id list) and broadcasts it to
+ * slotted `[data-selection]` children (as `data-selected`) and to the page (as
+ * `contour:selection`). A child's `contour:select` is adopted and rebroadcast,
+ * so a map, table, chart and KPI stay linked without a global store.
+ */
+class ContourSelectionGroup extends ContourBase {
+    static get observed() { return ["selected", "mode"]; }
+    static get properties() { return { selected: { attribute: "selected" }, mode: { attribute: "mode" } }; }
+    render() {
+      this.classList.add("c-selection-group");
+      if (!this.hasAttribute("role")) this.setAttribute("role", "group");
+      const selected = (this.getAttribute("selected") || "").split(",").map((s) => s.trim()).filter(Boolean);
+      for (const child of this.querySelectorAll("[data-selection]")) {
+        child.setAttribute("data-selected", selected.includes(child.getAttribute("data-selection")) ? "true" : "false");
+      }
+    }
+    enhance() {
+      if (this._wiredSelGroup) return;
+      this._wiredSelGroup = true;
+      this.addEventListener("contour:select", (e) => {
+        const detail = e.detail || {};
+        const value = detail.value != null ? String(detail.value) : (detail.key != null ? String(detail.key) : "");
+        // Reflect the adopted selection onto the children in place. Do NOT write
+        // `selected` back to ourselves: it is an observed attribute, so the write
+        // re-enters render (wc-contract). The page owns `selected`; we emit
+        // `contour:selection` for it to round-trip.
+        const selected = value ? [value] : [];
+        for (const child of this.querySelectorAll("[data-selection]")) {
+          child.setAttribute("data-selected", selected.includes(child.getAttribute("data-selection")) ? "true" : "false");
+        }
+        this.dispatchEvent(new CustomEvent("contour:selection", { bubbles: true, composed: true, detail: { value, mode: this.getAttribute("mode") || "single" } }));
+      });
+    }
+  }
+  define("contour-selection-group", ContourSelectionGroup);
 
 
 

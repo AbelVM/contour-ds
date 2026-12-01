@@ -2089,6 +2089,17 @@
     "description": "Contour c-select (complete-widget)",
     "scope": "html,vue,jsx,tsx"
   },
+  "Contour: contour-selection-group": {
+    "prefix": [
+      "contour-selection-group",
+      "c-selection-group"
+    ],
+    "body": [
+      "<contour-selection-group>$0</contour-selection-group>"
+    ],
+    "description": "Contour c-selection-group (complete-widget)",
+    "scope": "html,vue,jsx,tsx"
+  },
   "Contour: contour-shadow-accordion": {
     "prefix": [
       "contour-shadow-accordion",
@@ -4045,6 +4056,17 @@
       "<contour-skip-link label=\"${1:label}\">$0</contour-skip-link>"
     ],
     "description": "Contour c-skip-link (complete-widget)",
+    "scope": "html,vue,jsx,tsx"
+  },
+  "Contour: contour-small-multiples": {
+    "prefix": [
+      "contour-small-multiples",
+      "c-small-multiples"
+    ],
+    "body": [
+      "<contour-small-multiples columns=\"${1:columns}\" label=\"${2:label}\">$0</contour-small-multiples>"
+    ],
+    "description": "Contour c-small-multiples (complete-widget)",
     "scope": "html,vue,jsx,tsx"
   },
   "Contour: contour-sortable-list": {

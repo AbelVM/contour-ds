@@ -705,6 +705,19 @@
   @property --chart-div-mid { syntax: "<color>"; inherits: true; initial-value: oklch(92% 0.01 230); }
   @property --chart-div-pos { syntax: "<color>"; inherits: true; initial-value: oklch(61% 0.115 183); }
 
+  /* R33-49: simplify mode — a scope that lowers cognitive load by increasing
+     whitespace (roomy density) for readers who benefit from a calmer layout. */
+  [data-simplify="true"] {
+    --density: var(--density-roomy);
+    --density-row: calc(var(--space-2xs) * 2);
+  }
+
+  /* R33-50: theme extension contract — [data-theme] aliases the page colour
+     scheme and is the hook a brand theme re-derives the brand layer on (the
+     per-widget equivalent is .c-theme-scope). */
+  [data-theme="light"] { color-scheme: light; }
+  [data-theme="dark"] { color-scheme: dark; }
+
 }
 
 /* CONTOUR — Base: reset, theme, typography, layout primitives */
@@ -1140,6 +1153,19 @@
 
   .skip-link:focus-visible {
     transform: translateY(0);
+  }
+
+  /* R33-104: smooth density reflow — the space tokens a density scope swaps
+     animate over the fast duration. Collapses under reduced motion below. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-density] {
+      transition: padding var(--dur-fast) var(--ease-standard), gap var(--dur-fast) var(--ease-standard);
+    }
+    /* R33-105: smooth theme cross-fade — the page surface and text ease between
+       light and dark instead of snapping. */
+    body {
+      transition: background-color var(--dur-base) var(--ease-standard), color var(--dur-base) var(--ease-standard);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1625,19 +1651,21 @@
   }
 
   .c-btn--icon {
-    inline-size: calc(var(--space-xl) * var(--density, 1));
-    min-inline-size: calc(var(--space-xl) * var(--density, 1));
-    block-size: calc(var(--space-xl) * var(--density, 1));
-    min-block-size: calc(var(--space-xl) * var(--density, 1));
+    /* R32-28: never below the 24px WCAG 2.5.8 AA floor, even at compact
+       density where --space-xl * --density would shrink to ~21px. */
+    inline-size: max(24px, calc(var(--space-xl) * var(--density, 1)));
+    min-inline-size: max(24px, calc(var(--space-xl) * var(--density, 1)));
+    block-size: max(24px, calc(var(--space-xl) * var(--density, 1)));
+    min-block-size: max(24px, calc(var(--space-xl) * var(--density, 1)));
     padding: 0;
     aspect-ratio: 1;
   }
 
   .c-btn--icon.c-btn--sm {
-    inline-size: calc(2rem * var(--density, 1));
-    min-inline-size: calc(2rem * var(--density, 1));
-    block-size: calc(2rem * var(--density, 1));
-    min-block-size: calc(2rem * var(--density, 1));
+    inline-size: max(24px, calc(2rem * var(--density, 1)));
+    min-inline-size: max(24px, calc(2rem * var(--density, 1)));
+    block-size: max(24px, calc(2rem * var(--density, 1)));
+    min-block-size: max(24px, calc(2rem * var(--density, 1)));
   }
 
   .c-btn--block {
@@ -6976,8 +7004,27 @@
   }
   .c-offline--offline .c-offline__dot { background: var(--color-danger); }
   .c-offline--queued .c-offline__dot { background: var(--color-warning); }
+  .c-offline--online .c-offline__dot { background: var(--color-success); }
   .c-offline--offline { color: var(--color-danger-text); }
   .c-offline--queued { color: var(--color-warning-text); }
+  /* R32-33: the label truncates rather than pushing the indicator off-screen. */
+  .c-offline__text {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* R33-43: selection coordinator — a transparent scope, no box of its own. */
+  .c-selection-group { display: contents; }
+
+  /* R33-45: small multiples — a responsive grid of shared-axis charts. */
+  .c-small-multiples {
+    display: grid;
+    grid-template-columns: repeat(var(--sm-cols, 2), minmax(0, 1fr));
+    gap: var(--space-sm);
+    contain: layout;
+  }
 }
 
 /* CONTOUR — Shell & shared components */
@@ -9909,8 +9956,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: calc(2rem * var(--density, 1));
-    block-size: calc(2rem * var(--density, 1));
+    /* R32-28: 24px floor at compact density (2rem * 0.72 = 23px). */
+    inline-size: max(24px, calc(2rem * var(--density, 1)));
+    block-size: max(24px, calc(2rem * var(--density, 1)));
     border-radius: 50%;
     background: var(--color-primary);
     color: var(--color-on-primary);
@@ -12092,6 +12140,8 @@
     }
 
     .c-code-tabs__tab {
+      /* R32-28: 24px floor at compact density (padding alone gives 22px). */
+      min-block-size: 24px;
       padding: calc(var(--space-3xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1));
       border: none;
       background: none;

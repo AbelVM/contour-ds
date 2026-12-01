@@ -5946,7 +5946,7 @@
         },
         {
           "name": "contour-offline",
-          "description": "Contour component `c-offline` (complete-widget). Variants: c-offline--offline, c-offline--queued. Elements: c-offline__dot.",
+          "description": "Contour component `c-offline` (complete-widget). Variants: c-offline--offline, c-offline--online, c-offline--queued. Elements: c-offline__dot, c-offline__text.",
           "attributes": [
             {
               "name": "label",
@@ -7371,6 +7371,27 @@
             {
               "name": "value",
               "description": "Attribute for c-select."
+            }
+          ],
+          "js": {
+            "properties": [],
+            "events": []
+          },
+          "source": {
+            "module": "contour-ds"
+          }
+        },
+        {
+          "name": "contour-selection-group",
+          "description": "Contour component `c-selection-group` (complete-widget).",
+          "attributes": [
+            {
+              "name": "mode",
+              "description": "Attribute for c-selection-group."
+            },
+            {
+              "name": "selected",
+              "description": "Attribute for c-selection-group."
             }
           ],
           "js": {
@@ -9699,6 +9720,27 @@
             {
               "name": "label",
               "description": "Attribute for c-skip-link."
+            }
+          ],
+          "js": {
+            "properties": [],
+            "events": []
+          },
+          "source": {
+            "module": "contour-ds"
+          }
+        },
+        {
+          "name": "contour-small-multiples",
+          "description": "Contour component `c-small-multiples` (complete-widget).",
+          "attributes": [
+            {
+              "name": "columns",
+              "description": "Attribute for c-small-multiples."
+            },
+            {
+              "name": "label",
+              "description": "Attribute for c-small-multiples."
             }
           ],
           "js": {

@@ -176,6 +176,7 @@
     "contour:play": { payload: [], composed: true },
     "contour:seek": { payload: ["progress", "value"], composed: true },
     "contour:select": { payload: ["area", "col", "expanded", "href", "index", "key", "label", "labels", "level", "path", "range", "result", "row", "rows", "series", "value"], composed: true },
+    "contour:selection": { payload: ["mode", "value"], composed: true },
     "contour:search": { payload: ["query"], composed: true },
     "contour:spatial-filter": { payload: ["action", "mode", "operator"], composed: true },
     "contour:split-change": { payload: ["value", "width", "height"], composed: true },
@@ -1293,6 +1294,27 @@
         if (!this.isConnected || !this._contourAuthored) return;
         this.attributeChangedCallback("__rerender__", null, "");
       });
+    }
+
+    // R33-42: state serialization. `toJSON()` captures the author-controlled
+    // surface (the observed attributes that are present) as a plain object;
+    // `fromJSON(obj)` restores it. This is the state a host copies, shares or
+    // undoes — it deliberately excludes internal/generated state.
+    toJSON() {
+      const out = {};
+      for (const attr of this.constructor.observed || []) {
+        const v = this.getAttribute(attr);
+        if (v !== null) out[attr] = v;
+      }
+      return out;
+    }
+    fromJSON(obj) {
+      if (!obj || typeof obj !== "object") return this;
+      for (const [key, value] of Object.entries(obj)) {
+        if (value === null || value === undefined) this.removeAttribute(key);
+        else this.setAttribute(key, String(value));
+      }
+      return this;
     }
 
     // R31-15: the light layer no longer writes `part=` on generated nodes.

@@ -6225,7 +6225,7 @@
       "name": "contour-offline",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-offline` (complete-widget). Variants: c-offline--offline, c-offline--queued. Elements: c-offline__dot."
+        "value": "Contour component `c-offline` (complete-widget). Variants: c-offline--offline, c-offline--online, c-offline--queued. Elements: c-offline__dot, c-offline__text."
       },
       "attributes": [
         {
@@ -7730,6 +7730,29 @@
         {
           "name": "value",
           "description": "Attribute for c-select."
+        }
+      ],
+      "references": [
+        {
+          "name": "Contour docs",
+          "url": "dist/docs/"
+        }
+      ]
+    },
+    {
+      "name": "contour-selection-group",
+      "description": {
+        "kind": "markdown",
+        "value": "Contour component `c-selection-group` (complete-widget)."
+      },
+      "attributes": [
+        {
+          "name": "mode",
+          "description": "Attribute for c-selection-group."
+        },
+        {
+          "name": "selected",
+          "description": "Attribute for c-selection-group."
         }
       ],
       "references": [
@@ -9252,6 +9275,29 @@
         {
           "name": "label",
           "description": "Attribute for c-skip-link."
+        }
+      ],
+      "references": [
+        {
+          "name": "Contour docs",
+          "url": "dist/docs/"
+        }
+      ]
+    },
+    {
+      "name": "contour-small-multiples",
+      "description": {
+        "kind": "markdown",
+        "value": "Contour component `c-small-multiples` (complete-widget)."
+      },
+      "attributes": [
+        {
+          "name": "columns",
+          "description": "Attribute for c-small-multiples."
+        },
+        {
+          "name": "label",
+          "description": "Attribute for c-small-multiples."
         }
       ],
       "references": [

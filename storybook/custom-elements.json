@@ -23398,6 +23398,56 @@
         },
         {
           "kind": "class",
+          "name": "ContourSelectionGroupElement",
+          "tagName": "contour-selection-group",
+          "customElement": true,
+          "description": "Contour component c-selection-group (complete-widget).",
+          "attributes": [
+            {
+              "name": "mode",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-selection-group."
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-selection-group."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "mode",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "mode"
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "selected"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:selection",
+              "type": {
+                "text": "CustomEvent<{ mode, value }>"
+              },
+              "description": "Dispatched by contour-selection-group."
+            }
+          ]
+        },
+        {
+          "kind": "class",
           "name": "ContourElement",
           "tagName": "contour-shadow-accordion",
           "customElement": true,
@@ -25517,6 +25567,47 @@
                 "text": "string | null"
               },
               "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "label"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "ContourSmallMultiplesElement",
+          "tagName": "contour-small-multiples",
+          "customElement": true,
+          "description": "Contour component c-small-multiples (complete-widget).",
+          "attributes": [
+            {
+              "name": "columns",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-small-multiples."
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-small-multiples."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "columns",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "columns"
             },
             {
               "kind": "field",
@@ -33724,6 +33815,14 @@
         },
         {
           "kind": "custom-element-definition",
+          "name": "contour-selection-group",
+          "declaration": {
+            "name": "ContourSelectionGroupElement",
+            "module": "dist/contour-wc.esm.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
           "name": "contour-shadow-accordion",
           "declaration": {
             "name": "ContourElement",
@@ -35148,6 +35247,14 @@
         },
         {
           "kind": "custom-element-definition",
+          "name": "contour-small-multiples",
+          "declaration": {
+            "name": "ContourSmallMultiplesElement",
+            "module": "dist/contour-wc.esm.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
           "name": "contour-sortable-list",
           "declaration": {
             "name": "ContourSortableListElement",
@@ -36124,6 +36231,13 @@
         "row",
         "rows",
         "series",
+        "value"
+      ]
+    },
+    {
+      "name": "contour:selection",
+      "keys": [
+        "mode",
         "value"
       ]
     },

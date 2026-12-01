@@ -1002,3 +1002,41 @@ class ContourMetricsFull extends ContourBase {
     enhance() { wireStates(this); }
   }
   define("contour-metrics", ContourMetricsFull);
+
+/**
+ * Selection Group (R33-43): a cross-component selection coordinator. Holds the
+ * current selection (`selected`, a comma-separated id list) and broadcasts it to
+ * slotted `[data-selection]` children (as `data-selected`) and to the page (as
+ * `contour:selection`). A child's `contour:select` is adopted and rebroadcast,
+ * so a map, table, chart and KPI stay linked without a global store.
+ */
+class ContourSelectionGroup extends ContourBase {
+    static get observed() { return ["selected", "mode"]; }
+    static get properties() { return { selected: { attribute: "selected" }, mode: { attribute: "mode" } }; }
+    render() {
+      this.classList.add("c-selection-group");
+      if (!this.hasAttribute("role")) this.setAttribute("role", "group");
+      const selected = (this.getAttribute("selected") || "").split(",").map((s) => s.trim()).filter(Boolean);
+      for (const child of this.querySelectorAll("[data-selection]")) {
+        child.setAttribute("data-selected", selected.includes(child.getAttribute("data-selection")) ? "true" : "false");
+      }
+    }
+    enhance() {
+      if (this._wiredSelGroup) return;
+      this._wiredSelGroup = true;
+      this.addEventListener("contour:select", (e) => {
+        const detail = e.detail || {};
+        const value = detail.value != null ? String(detail.value) : (detail.key != null ? String(detail.key) : "");
+        // Reflect the adopted selection onto the children in place. Do NOT write
+        // `selected` back to ourselves: it is an observed attribute, so the write
+        // re-enters render (wc-contract). The page owns `selected`; we emit
+        // `contour:selection` for it to round-trip.
+        const selected = value ? [value] : [];
+        for (const child of this.querySelectorAll("[data-selection]")) {
+          child.setAttribute("data-selected", selected.includes(child.getAttribute("data-selection")) ? "true" : "false");
+        }
+        this.dispatchEvent(new CustomEvent("contour:selection", { bubbles: true, composed: true, detail: { value, mode: this.getAttribute("mode") || "single" } }));
+      });
+    }
+  }
+  define("contour-selection-group", ContourSelectionGroup);

@@ -200,4 +200,5 @@ export const Icon = { ...makeStory("contour-icon"), parameters: { contour: { mat
 export const Avatar = { ...makeStory("contour-avatar"), parameters: { contour: { maturity: "complete-widget" } } };
 export const Dot = { ...makeStory("contour-dot"), parameters: { contour: { maturity: "complete-widget" } } };
 export const Kbd = { ...makeStory("contour-kbd"), parameters: { contour: { maturity: "complete-widget" } } };
-export const Swatch = { ...makeStory("contour-swatch"), parameters: { contour: { maturity: "complete-widget" } } };
+export const Swatch = { ...makeStory("contour-swatch"), parameters: { contour: { maturity: "complete-widget" } } };export const SmallMultiples = { ...makeStory("contour-small-multiples"), parameters: { contour: { maturity: "complete-widget" } } };
+export const SelectionGroup = { ...makeStory("contour-selection-group"), parameters: { contour: { maturity: "complete-widget" } } };
