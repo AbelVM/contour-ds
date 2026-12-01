@@ -463,8 +463,12 @@
 
   /* -- Print: flatten chrome, preserve content ---------- */
   @media (pointer: coarse) {
-  /* Touch targets: enlarge interactive controls on coarse pointers. */
-  button, [role="button"], input:not([type="checkbox"]):not([type="radio"]), select, textarea, a {
+  /* Touch targets: enlarge interactive controls on coarse pointers. R34-48:
+     component-owned targets, not a blanket on every <a> — a bare inline link
+     keeps its natural inline box (relying on 24px spacing), while controls and
+     link-buttons own a 44px target. */
+  button, [role="button"], input:not([type="checkbox"]):not([type="radio"]), select, textarea,
+  a.c-btn, a[role="button"], a.c-toolbar__btn, a.c-pagination__link {
     min-block-size: 2.75rem;
     min-inline-size: 2.75rem;
   }

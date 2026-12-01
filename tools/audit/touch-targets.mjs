@@ -52,7 +52,9 @@ const res = await page.evaluate(async (MIN) => {
     <div class="c-dialog" open><button class="c-btn c-btn--icon c-btn--ghost c-dialog__close" aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
     <div class="c-pagination"><button class="c-pagination__link" aria-label="Previous">‹</button></div>
     <div class="c-resizable"><div class="c-resize-handle" role="separator" aria-label="Resize"></div></div>
-    <div class="c-split-view"><div class="c-split-view__divider" role="separator" aria-label="Split"></div></div>`;
+    <div class="c-split-view"><div class="c-split-view__divider" role="separator" aria-label="Split"></div></div>
+    <p><a href="#inline">inline link</a></p>
+    <a class="c-btn" href="#btn">Link button</a>`;
   document.body.appendChild(host);
   // Let the dialog entry animation settle (a @starting-style scale(0.95) would
   // otherwise measure ~42px mid-flight); reduced-motion collapses it, but wait a
@@ -70,7 +72,7 @@ const res = await page.evaluate(async (MIN) => {
     const cs = getComputedStyle(el, "::before");
     handles.push({ cls: el.className, position: cs.position, top: cs.top, content: cs.content });
   });
-  return { out, handles };
+  return { out, handles, inline: host.querySelector("p a").getBoundingClientRect().height, linkBtn: host.querySelector("a.c-btn").getBoundingClientRect().height };
 }, MIN);
 
 let checked = 0;
@@ -87,6 +89,10 @@ for (const h of res.handles) {
   else if (!/^-/.test(h.top) || h.top === "auto") fail(`${h.cls}: ::before has no negative inset — hit area not expanded`);
 }
 if (checked < 3) fail(`measured only ${checked} controls — the fixture did not render the set`);
+
+// R34-48: a bare inline link keeps its natural box; a link-button owns 44px.
+if (res.inline >= MIN) fail(`bare inline link is ${res.inline}px tall — the blanket is back (R34-48)`);
+if (res.linkBtn < MIN) fail(`link-button is ${res.linkBtn}px — under the ${MIN}px coarse target`);
 
 await browser.close();
 await new Promise((r) => server.close(r));
