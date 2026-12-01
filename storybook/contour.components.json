@@ -7,8 +7,8 @@
     "blocks": 258,
     "elements": 963,
     "variants": 151,
-    "states": 446,
-    "tokens": 3047,
+    "states": 459,
+    "tokens": 3051,
     "vars": 16,
     "inputs": 31,
     "tokensIndexed": 210
@@ -2459,7 +2459,7 @@
         "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 84,
+      "rules": 132,
       "elements": [
         "c-chart__axis",
         "c-chart__axis--centered",
@@ -2500,7 +2500,9 @@
         "c-chart--value-axis"
       ],
       "states": [
+        ".is-revealing",
         ":hover",
+        ":is",
         "[data-axis-title=\"y\"]",
         "[data-context]",
         "[data-cvd=\"achromatopsia\"]",
@@ -2618,6 +2620,8 @@
         "--color-surface-1",
         "--color-text-subtle",
         "--density",
+        "--dur-base",
+        "--ease-out-expo",
         "--font-mono",
         "--radius-xs",
         "--space-2xs",
@@ -5581,7 +5585,7 @@
         "components-data-dashboard.css",
         "utilities.css"
       ],
-      "rules": 15,
+      "rules": 27,
       "elements": [
         "c-donut__center",
         "c-donut__item",
@@ -5595,7 +5599,18 @@
       "variants": [],
       "states": [
         ":focus-visible",
-        ":hover"
+        ":hover",
+        ":nth-child(10)",
+        ":nth-child(11)",
+        ":nth-child(2)",
+        ":nth-child(3)",
+        ":nth-child(4)",
+        ":nth-child(5)",
+        ":nth-child(6)",
+        ":nth-child(7)",
+        ":nth-child(8)",
+        ":nth-child(9)",
+        ":nth-child(n + 12)"
       ],
       "attributes": [
         "value",
@@ -5650,7 +5665,9 @@
         "--color-surface-1",
         "--color-text-subtle",
         "--density",
+        "--dur-base",
         "--dur-fast",
+        "--ease-out-expo",
         "--ease-standard",
         "--font-display",
         "--radius-xs",
@@ -18986,10 +19003,12 @@
     ],
     "--dur-base": [
       "c-card",
+      "c-chart",
       "c-command",
       "c-dialog",
       "c-disclosure",
       "c-docs-nav",
+      "c-donut",
       "c-drawer",
       "c-empty",
       "c-faq",
@@ -19107,12 +19126,14 @@
     "--ease-out-expo": [
       "c-btn",
       "c-carousel",
+      "c-chart",
       "c-check",
       "c-combobox",
       "c-context-menu",
       "c-dialog",
       "c-disclosure",
       "c-docs-nav",
+      "c-donut",
       "c-drawer",
       "c-dropdown",
       "c-empty",

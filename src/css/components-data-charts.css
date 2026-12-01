@@ -317,6 +317,29 @@
     fill: var(--c, var(--chart-1));
   }
 
+  /* R33-103: first-mount staggered reveal. The component adds `.is-revealing`
+     to the plot once and clears it after the stagger, so a streaming update
+     that patches new marks in later never replays it; reduced-motion collapses
+     the animation (global reset). */
+  @keyframes c-chart-reveal {
+    from { opacity: 0; transform: translateY(calc(var(--space-2xs) * var(--density, 1))); }
+    to { opacity: 1; transform: none; }
+  }
+  .c-chart__plot.is-revealing :is(.c-chart__bar, .c-chart__line, .c-chart__point, .c-donut__slice) {
+    animation: c-chart-reveal var(--dur-base) var(--ease-out-expo) both;
+  }
+  .c-chart__plot.is-revealing :is(.c-chart__bar, .c-chart__line, .c-chart__point, .c-donut__slice):nth-child(2) { animation-delay: 30ms; }
+  .c-chart__plot.is-revealing :is(.c-chart__bar, .c-chart__line, .c-chart__point, .c-donut__slice):nth-child(3) { animation-delay: 60ms; }
+  .c-chart__plot.is-revealing :is(.c-chart__bar, .c-chart__line, .c-chart__point, .c-donut__slice):nth-child(4) { animation-delay: 90ms; }
+  .c-chart__plot.is-revealing :is(.c-chart__bar, .c-chart__line, .c-chart__point, .c-donut__slice):nth-child(5) { animation-delay: 120ms; }
+  .c-chart__plot.is-revealing :is(.c-chart__bar, .c-chart__line, .c-chart__point, .c-donut__slice):nth-child(6) { animation-delay: 150ms; }
+  .c-chart__plot.is-revealing :is(.c-chart__bar, .c-chart__line, .c-chart__point, .c-donut__slice):nth-child(7) { animation-delay: 180ms; }
+  .c-chart__plot.is-revealing :is(.c-chart__bar, .c-chart__line, .c-chart__point, .c-donut__slice):nth-child(8) { animation-delay: 210ms; }
+  .c-chart__plot.is-revealing :is(.c-chart__bar, .c-chart__line, .c-chart__point, .c-donut__slice):nth-child(9) { animation-delay: 240ms; }
+  .c-chart__plot.is-revealing :is(.c-chart__bar, .c-chart__line, .c-chart__point, .c-donut__slice):nth-child(10) { animation-delay: 270ms; }
+  .c-chart__plot.is-revealing :is(.c-chart__bar, .c-chart__line, .c-chart__point, .c-donut__slice):nth-child(11) { animation-delay: 300ms; }
+  .c-chart__plot.is-revealing :is(.c-chart__bar, .c-chart__line, .c-chart__point, .c-donut__slice):nth-child(n + 12) { animation-delay: 330ms; }
+
   /* The unfiltered distribution behind a histogram selection. Keyed on the
      attribute, not a variant class, so no part surface is invented. */
   .c-chart__bar[data-context] {

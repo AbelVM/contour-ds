@@ -734,6 +734,18 @@ svg.setAttribute("role", "group");
          }
        }
 // R25-03: gridlines/axis/note/brush shed last, over whatever the branches above built. The loading/error/skeleton returns are state chrome, not data chrome, and deliberately skip the shed table.
+      // R33-103: first-mount staggered reveal. The plot persists across renders
+      // (patchChildren reuses its marks), so the class is added once and cleared
+      // after the stagger — a streaming update that patches new marks in later
+      // never replays it. Reduced-motion collapses the animation (global reset).
+      if (!this._chartRevealed) {
+        const plot = this.querySelector(".c-chart__plot");
+        if (plot && plot.querySelector(".c-chart__bar, .c-chart__line, .c-chart__point, .c-donut__slice")) {
+          this._chartRevealed = true;
+          plot.classList.add("is-revealing");
+          setTimeout(() => plot.classList.remove("is-revealing"), 600);
+        }
+      }
       this._applyBrownout();
      }
     enhance() {
