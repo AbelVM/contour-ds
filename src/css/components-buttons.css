@@ -187,6 +187,22 @@
     min-block-size: max(24px, calc(2rem * var(--density, 1)));
   }
 
+  /* R34-117: on a coarse pointer an icon-only control is a primary target, so it
+     owns a 44px hit area regardless of density. The class selectors match the
+     component's own min-* specificity, so they win over the 24px floor above. */
+  @media (pointer: coarse) {
+    .c-btn--icon,
+    .c-btn--icon.c-btn--sm,
+    .c-btn--icon.c-dialog__close,
+    .c-btn--icon.c-sheet__close,
+    .c-btn--icon.c-tabs__close {
+      inline-size: var(--target-control) !important;
+      block-size: var(--target-control) !important;
+      min-inline-size: var(--target-control) !important;
+      min-block-size: var(--target-control) !important;
+    }
+  }
+
   .c-btn--block {
     inline-size: 100%;
   }

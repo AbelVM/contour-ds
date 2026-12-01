@@ -33,6 +33,7 @@
     "gen:libreship-contract": "node tools/gen-libreship-contract.mjs",
     "check:libreship-contract": "node tools/check-libreship-contract.mjs",
     "audit:popover": "node tools/audit/popover-positioning.mjs",
+    "audit:touch-targets": "node tools/audit/touch-targets.mjs",
     "check:markup": "node tools/check-markup.mjs",
     "check:layout": "node tools/check-layout.mjs",
     "check:diagnostics": "node tools/check-diagnostics.mjs",

@@ -1,0 +1,81 @@
+// Touch-target audit (R34-117 / R34-23 / R34-99).
+//
+// WCAG 2.5.8 asks for a 24px floor; the product target is 44px on coarse
+// pointers. jsdom cannot measure a box, so this asks Chromium at a touch
+// viewport (390px, hasTouch) and asserts the icon-only and generated
+// mini-controls resolve to at least 44px on the coarse-pointer axis. It
+// reports every control under target so a fix is targeted, not blanket.
+//
+// Run: node tools/audit/touch-targets.mjs   (exit 1 on failure)
+import { chromium } from "./lib/browser.mjs";
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { join, extname } from "node:path";
+
+const ROOT = new URL("../..", import.meta.url).pathname.replace(/\/$/, "");
+const MIN = 44;
+const MIME = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml" };
+const server = createServer(async (req, res) => {
+  try {
+    const url = decodeURIComponent(req.url.split("?")[0]);
+    if (url === "/__r34_fixture") {
+      res.writeHead(200, { "content-type": "text/html" });
+      res.end(`<!doctype html><html><head><link rel="stylesheet" href="/src/css/ds.css"></head><body></body><script type="module" src="/dist/contour-wc.esm.js"></script></html>`);
+      return;
+    }
+    const path = join(ROOT, url === "/" ? "index.html" : url);
+    const body = await readFile(path);
+    res.writeHead(200, { "content-type": MIME[extname(path)] || "application/octet-stream" });
+    res.end(body);
+  } catch { res.writeHead(404); res.end("not found"); }
+});
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const PORT = server.address().port;
+
+const failures = [];
+const fail = (m) => { failures.push(m); console.error("FAIL:", m); };
+
+const browser = await chromium.launch({ args: ["--no-sandbox"] });
+const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: "reduce" });
+await page.goto(`http://127.0.0.1:${PORT}/__r34_fixture`, { waitUntil: "load" });
+await page.waitForTimeout(800);
+
+const res = await page.evaluate(async (MIN) => {
+  // A representative set of icon-only / mini controls the system ships.
+  const host = document.createElement("div");
+  host.innerHTML = `
+    <div class="c-toolbar">
+      <button class="c-btn c-btn--icon" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button>
+      <button class="c-btn c-btn--icon c-btn--sm" aria-label="More"><svg><use href="#i-more"/></svg></button>
+    </div>
+    <div class="c-tabs"><div class="c-tabs__list"><button role="tab" class="c-tabs__tab">A</button></div></div>
+    <div class="c-dialog" open><button class="c-btn c-btn--icon c-btn--ghost c-dialog__close" aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+    <div class="c-pagination"><button class="c-pagination__link" aria-label="Previous">‹</button></div>`;
+  document.body.appendChild(host);
+  // Let the dialog entry animation settle (a @starting-style scale(0.95) would
+  // otherwise measure ~42px mid-flight); reduced-motion collapses it, but wait a
+  // beat so the box is at its final size.
+  await new Promise((r) => setTimeout(r, 150));
+  const sel = ".c-btn--icon, .c-tabs__close, .c-dialog__close, .c-sheet__close, .c-pagination__link";
+  const out = [];
+  host.querySelectorAll(sel).forEach((el) => {
+    const r = el.getBoundingClientRect();
+    out.push({ cls: el.className, w: Math.round(r.width), h: Math.round(r.height), label: el.getAttribute("aria-label") });
+  });
+  return out;
+}, MIN);
+
+let checked = 0;
+for (const c of res) {
+  checked++;
+  if (c.w < MIN || c.h < MIN) fail(`${c.cls}: ${c.w}x${c.h} is under the ${MIN}px coarse target`);
+  if (!c.label) fail(`${c.cls}: icon-only control has no aria-label`);
+}
+if (checked < 3) fail(`measured only ${checked} controls — the fixture did not render the set`);
+
+await browser.close();
+await new Promise((r) => server.close(r));
+
+if (failures.length) { console.error(`touch-targets: ${failures.length} problem(s)`); process.exit(1); }
+console.log(`touch-targets: ${checked} icon/mini controls meet the ${MIN}px coarse target and are named. OK`);
+process.exit(0);
