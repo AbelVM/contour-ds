@@ -526,6 +526,7 @@ class ContourResizable extends ContourBase {
         if (!handle || document.activeElement !== handle) return;
         const vertical = this.classList.contains("c-resizable--vertical");
         const cur = parseFloat(this.getAttribute("value")) || 50;
+        if (e.key === "Home") { e.preventDefault(); applySplit(50); this._splitValue = null; this.setAttribute("value", "50"); const r = this.getBoundingClientRect(); this.dispatchEvent(new CustomEvent("contour:resize", { bubbles: true, composed: true, detail: { value: 50, width: Math.round(r.width), height: Math.round(r.height) } })); return; }
         if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); applySplit(Math.max(10, cur - 5)); this._splitValue = null; this.setAttribute("value", String(Math.max(10, cur - 5))); }
         else if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); applySplit(Math.min(90, cur + 5)); this._splitValue = null; this.setAttribute("value", String(Math.min(90, cur + 5))); }
         const r = this.getBoundingClientRect();

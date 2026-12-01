@@ -175,3 +175,16 @@ describe("closable tab semantics (R34-11)", () => {
     expect(tab.parentElement.classList.contains("c-tabs__item")).toBe(true);
   });
 });
+
+describe("resize keyboard reset (R34-99)", () => {
+  it("Home resets the split to 50%", async () => {
+    await import("../../src/js/wc/interaction.mjs");
+    const el = mount("contour-resizable", { value: "30" });
+    await sleep(20);
+    const handle = el.querySelector(".c-resize-handle");
+    handle.focus();
+    handle.dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true }));
+    await sleep(10);
+    expect(el.getAttribute("value")).toBe("50");
+  });
+});
