@@ -15,6 +15,38 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from((root || document).querySelectorAll(sel));
 
+  /* R34-127: two-step destructive confirmation. A `.c-btn--danger[data-confirm]`
+     requires a second click within a short window — the first arms it (label →
+     "Confirm?"), the second performs the action. Safe default, explicit action,
+     no modal, and an armed control restores itself if the reader waits. */
+  (() => {
+    let armed = null;
+    let timer = null;
+    const disarm = (btn) => {
+      if (btn && btn.dataset.prevLabel !== undefined) btn.textContent = btn.dataset.prevLabel;
+      if (btn) delete btn.dataset.armed;
+      armed = null;
+      clearTimeout(timer);
+    };
+    document.addEventListener(
+      "click",
+      (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest(".c-btn--danger[data-confirm]") : null;
+        if (!btn) return;
+        if (armed === btn) { disarm(btn); return; } // second click: proceed
+        armed = btn;
+        btn.dataset.prevLabel = btn.textContent;
+        btn.dataset.armed = "";
+        btn.textContent = btn.getAttribute("data-confirm") || "Confirm?";
+        clearTimeout(timer);
+        timer = setTimeout(() => disarm(btn), 3000);
+        e.preventDefault();
+        e.stopPropagation();
+      },
+      true,
+    );
+  })();
+
   /* True when the event target is a place where the reader is typing, so a
      single-key shortcut must not steal the character. */
   const isTyping = (el) =>
