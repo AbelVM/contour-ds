@@ -248,3 +248,17 @@ describe("brush RTL direction (R34-09)", () => {
     expect(Number(el.getAttribute("start"))).toBeGreaterThan(40); // RTL: left = increase
   });
 });
+
+describe("resizable RTL direction (R34-99)", () => {
+  it("ArrowLeft increases the split in RTL", async () => {
+    await import("../../src/js/wc/interaction.mjs");
+    const el = mount("contour-resizable", { value: "50" });
+    el.style.direction = "rtl";
+    await sleep(20);
+    const handle = el.querySelector(".c-resize-handle");
+    handle.focus();
+    handle.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+    await sleep(10);
+    expect(Number(el.getAttribute("value"))).toBeGreaterThan(50);
+  });
+});
