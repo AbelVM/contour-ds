@@ -49,7 +49,10 @@ class ContourDonut extends ContourBase {
         const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
         svg.setAttribute("class", "c-donut__ring");
         svg.setAttribute("viewBox", "0 0 32 32");
-        svg.setAttribute("role", "img");
+        // The ring holds focusable slice buttons, so it is a group, not an img
+        // (role=img would flatten the buttons out of the tree and nest
+        // interactive controls — axe nested-interactive).
+        svg.setAttribute("role", "group");
         const ringLabel = this.getAttribute("label") || "Donut chart";
         svg.setAttribute("aria-label", ringLabel);
         const slices = donutSlices(values, { cx: 16, cy: 16, r: 15, inner: 9, gap: 0.03 });
@@ -908,9 +911,13 @@ class ContourThreshold extends ContourBase {
       const state = this.getAttribute("state") || (this._remoteData && this._remoteData.state);
       const label = this.getAttribute("label") || (this._remoteData && this._remoteData.label);
       if (!rValue && !target && !label) {
+        // A meter with no value is invalid ARIA (aria-valuenow required); the
+        // empty state is a status, not a meter.
+        this.setAttribute("role", "status");
         renderEmpty(this, "threshold");
         return;
       }
+      if (this.getAttribute("role") === "status") this.setAttribute("role", "meter");
 // R24-34: publish meter value range. fill=value, target=goal (both numbers) → announces real percentage, not bare string.
 // R31-57: clamp aria-valuenow into [0,100] (a value of 150 with max 100 is
 // invalid ARIA and the fill was invisible), and fold the target into the

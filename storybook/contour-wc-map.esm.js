@@ -1577,8 +1577,11 @@ class ContourIsochrone extends ContourBase {
              const ringLabel = raw === undefined || raw === null ? "" : String(raw);
              const slug = ringLabel.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
              ring.className = "c-isochrone__ring" + (slug ? " c-isochrone__ring--" + slug : "");
-             ring.setAttribute("tabindex", i === 0 ? "0" : "-1");
-             ring.setAttribute("aria-label", ringLabel || "Isochrone ring " + (i + 1));
+ring.setAttribute("tabindex", i === 0 ? "0" : "-1");
+              // A focusable ring is a graphic: role=img permits the aria-label
+              // (a bare span with aria-label is aria-prohibited-attr).
+              ring.setAttribute("role", "img");
+              ring.setAttribute("aria-label", ringLabel || "Isochrone ring " + (i + 1));
              if (ringLabel) ring.setAttribute("data-title", ringLabel);
              this.appendChild(ring);
            });
@@ -2289,8 +2292,9 @@ class ContourScaleBar extends ContourBase {
     static get properties() { return { label: { attribute: "label" }, value: { attribute: "value" }, distance: { attribute: "distance" }, resolution: { attribute: "resolution" }, latitude: { attribute: "latitude" }, zoom: { attribute: "zoom" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-scale-bar");
-      // R24-49: role=img + aria-label so screen readers announce the scale.
-      if (!this.hasAttribute("role")) this.setAttribute("role", "img");
+      // R24-49: role=group + aria-label so screen readers announce the scale;
+      // a group (not img) because the units toggle is an interactive child.
+      if (!this.hasAttribute("role")) this.setAttribute("role", "group");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "map-scale", "Map scale"));
       wireStates(this);
       loadRemote(this, ["label", "value"]);

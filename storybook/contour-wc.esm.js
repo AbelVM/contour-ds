@@ -8991,7 +8991,10 @@ class ContourDonut extends ContourBase {
         const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
         svg.setAttribute("class", "c-donut__ring");
         svg.setAttribute("viewBox", "0 0 32 32");
-        svg.setAttribute("role", "img");
+        // The ring holds focusable slice buttons, so it is a group, not an img
+        // (role=img would flatten the buttons out of the tree and nest
+        // interactive controls — axe nested-interactive).
+        svg.setAttribute("role", "group");
         const ringLabel = this.getAttribute("label") || "Donut chart";
         svg.setAttribute("aria-label", ringLabel);
         const slices = donutSlices(values, { cx: 16, cy: 16, r: 15, inner: 9, gap: 0.03 });
@@ -9850,9 +9853,13 @@ class ContourThreshold extends ContourBase {
       const state = this.getAttribute("state") || (this._remoteData && this._remoteData.state);
       const label = this.getAttribute("label") || (this._remoteData && this._remoteData.label);
       if (!rValue && !target && !label) {
+        // A meter with no value is invalid ARIA (aria-valuenow required); the
+        // empty state is a status, not a meter.
+        this.setAttribute("role", "status");
         renderEmpty(this, "threshold");
         return;
       }
+      if (this.getAttribute("role") === "status") this.setAttribute("role", "meter");
 // R24-34: publish meter value range. fill=value, target=goal (both numbers) → announces real percentage, not bare string.
 // R31-57: clamp aria-valuenow into [0,100] (a value of 150 with max 100 is
 // invalid ARIA and the fill was invisible), and fold the target into the
@@ -17003,8 +17010,11 @@ class ContourIsochrone extends ContourBase {
              const ringLabel = raw === undefined || raw === null ? "" : String(raw);
              const slug = ringLabel.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
              ring.className = "c-isochrone__ring" + (slug ? " c-isochrone__ring--" + slug : "");
-             ring.setAttribute("tabindex", i === 0 ? "0" : "-1");
-             ring.setAttribute("aria-label", ringLabel || "Isochrone ring " + (i + 1));
+ring.setAttribute("tabindex", i === 0 ? "0" : "-1");
+              // A focusable ring is a graphic: role=img permits the aria-label
+              // (a bare span with aria-label is aria-prohibited-attr).
+              ring.setAttribute("role", "img");
+              ring.setAttribute("aria-label", ringLabel || "Isochrone ring " + (i + 1));
              if (ringLabel) ring.setAttribute("data-title", ringLabel);
              this.appendChild(ring);
            });
@@ -17715,8 +17725,9 @@ class ContourScaleBar extends ContourBase {
     static get properties() { return { label: { attribute: "label" }, value: { attribute: "value" }, distance: { attribute: "distance" }, resolution: { attribute: "resolution" }, latitude: { attribute: "latitude" }, zoom: { attribute: "zoom" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-scale-bar");
-      // R24-49: role=img + aria-label so screen readers announce the scale.
-      if (!this.hasAttribute("role")) this.setAttribute("role", "img");
+      // R24-49: role=group + aria-label so screen readers announce the scale;
+      // a group (not img) because the units toggle is an interactive child.
+      if (!this.hasAttribute("role")) this.setAttribute("role", "group");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "map-scale", "Map scale"));
       wireStates(this);
       loadRemote(this, ["label", "value"]);
