@@ -642,7 +642,12 @@
     background: var(--color-surface-1);
     font-size: var(--type-sm);
     line-height: var(--leading-normal);
+    /* R33-110: swipe-to-dismiss for closable alerts (cards). The drag sets an
+       inline transform; release snaps back or dismisses past the threshold. */
+    transition: transform var(--dur-base) var(--ease-spring), opacity var(--dur-fast) var(--ease-out-expo);
+    touch-action: pan-y;
   }
+  .c-alert.is-swiping { transition: none; }
 
   .c-alert__empty,
   .c-alert__loading,

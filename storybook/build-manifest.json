@@ -1,7 +1,7 @@
 {
   "version": "1.9.2",
-  "builtAt": "2026-12-01T14:29:06.434Z",
-  "sourceRevision": "eafffb5461cb891072564f2655643760127307e0",
+  "builtAt": "2026-12-01T14:39:00.355Z",
+  "sourceRevision": "f7d62b8a309fb5e3c3fffa952b82f88ffed3610d",
   "sources": {
     "src/css/base.css": {
       "bytes": 13343,
@@ -54,9 +54,9 @@
       "sha256": "98121087e73e2c9e"
     },
     "src/css/components-display.css": {
-      "bytes": 27385,
-      "mtimeMs": 1796132545139.0842,
-      "sha256": "c95e3dfb3947321b"
+      "bytes": 27721,
+      "mtimeMs": 1796135829499.4753,
+      "sha256": "9e581a228cc4f04d"
     },
     "src/css/components-docs.css": {
       "bytes": 24903,
@@ -284,9 +284,9 @@
       "sha256": "b92df1389f2bb6f5"
     },
     "src/js/wc/feedback.mjs": {
-      "bytes": 63024,
-      "mtimeMs": 1796130605024.5386,
-      "sha256": "cfd53233aabf1eae"
+      "bytes": 64720,
+      "mtimeMs": 1796135834609.5325,
+      "sha256": "4186fecdcb057422"
     },
     "src/js/wc/forms-controls.mjs": {
       "bytes": 36173,

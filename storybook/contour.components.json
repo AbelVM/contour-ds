@@ -7,8 +7,8 @@
     "blocks": 258,
     "elements": 963,
     "variants": 151,
-    "states": 448,
-    "tokens": 3053,
+    "states": 449,
+    "tokens": 3056,
     "vars": 16,
     "inputs": 31,
     "tokensIndexed": 211
@@ -406,7 +406,7 @@
         "components-display.css",
         "utilities.css"
       ],
-      "rules": 32,
+      "rules": 33,
       "elements": [
         "c-alert__actions",
         "c-alert__body",
@@ -425,6 +425,7 @@
         "c-alert--warning"
       ],
       "states": [
+        ".is-swiping",
         ":hover"
       ],
       "attributes": [
@@ -503,7 +504,10 @@
         "--color-warning-soft",
         "--color-warning-text",
         "--density",
+        "--dur-base",
         "--dur-fast",
+        "--ease-out-expo",
+        "--ease-spring",
         "--ease-standard",
         "--leading-normal",
         "--radius-md",
@@ -18993,6 +18997,7 @@
       "c-table"
     ],
     "--dur-base": [
+      "c-alert",
       "c-card",
       "c-chart",
       "c-command",
@@ -19116,6 +19121,7 @@
       "c-spinner"
     ],
     "--ease-out-expo": [
+      "c-alert",
       "c-btn",
       "c-carousel",
       "c-chart",
@@ -19148,6 +19154,7 @@
       "c-tree"
     ],
     "--ease-spring": [
+      "c-alert",
       "c-toast"
     ],
     "--ease-standard": [

@@ -865,6 +865,44 @@ class ContourAlert extends ContourBase {
       this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true }));
       this.remove();
     });
+    // R33-110: swipe-to-dismiss for closable alerts (cards). A horizontal drag
+    // past 80 px dismisses; a shorter drag snaps back. `touch-action: pan-y`
+    // keeps vertical scroll; a tap still reaches the inner buttons.
+    let swipe = null;
+    const onMove = (e) => {
+      if (!swipe) return;
+      const dx = e.clientX - swipe.x;
+      swipe.dx = dx;
+      if (!swipe.active && Math.abs(dx) > 8) { swipe.active = true; this.classList.add("is-swiping"); }
+      if (swipe.active) this.style.transform = "translateX(" + dx + "px)";
+    };
+    const endSwipe = () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", endSwipe);
+      window.removeEventListener("pointercancel", endSwipe);
+      if (!swipe) return;
+      const { dx, active } = swipe;
+      swipe = null;
+      this.classList.remove("is-swiping");
+      this.style.removeProperty("transform");
+      if (active && Math.abs(dx) > 80) {
+        this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true }));
+        this.remove();
+      }
+    };
+    this.addEventListener("pointerdown", (e) => {
+      if (!flagOn(this, "closable")) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      swipe = { x: e.clientX, dx: 0, active: false };
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", endSwipe);
+      window.addEventListener("pointercancel", endSwipe);
+    });
+    onDispose(this, () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", endSwipe);
+      window.removeEventListener("pointercancel", endSwipe);
+    });
   };
 define("contour-alert", ContourAlert);
 class ContourDisclosure extends ContourBase {

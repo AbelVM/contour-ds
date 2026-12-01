@@ -62,3 +62,18 @@ export const Danger = {
     await expect(a).toHaveAttribute("role", "alert");
   },
 };
+
+export const SwipeToDismiss = {
+  args: { title: "Swipe me away", body: "Drag left or right to dismiss.", closable: true },
+  render,
+  play: async ({ canvasElement }) => {
+    const a = canvasElement.querySelector("contour-alert");
+    await expect(a).toBeTruthy();
+    // A horizontal drag past the threshold dismisses the alert.
+    a.dispatchEvent(new PointerEvent("pointerdown", { clientX: 0, pointerType: "touch", bubbles: true }));
+    window.dispatchEvent(new PointerEvent("pointermove", { clientX: 120, pointerType: "touch", bubbles: true }));
+    await expect(a).toHaveClass(/is-swiping/);
+    window.dispatchEvent(new PointerEvent("pointerup", { clientX: 120, pointerType: "touch", bubbles: true }));
+    await expect(canvasElement.querySelector("contour-alert")).toBeNull();
+  },
+};
