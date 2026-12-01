@@ -7,7 +7,7 @@
     "blocks": 258,
     "elements": 963,
     "variants": 151,
-    "states": 445,
+    "states": 446,
     "tokens": 3047,
     "vars": 16,
     "inputs": 31,
@@ -16074,13 +16074,14 @@
         "components-data-tables.css",
         "components-misc-contract.css"
       ],
-      "rules": 5,
+      "rules": 6,
       "elements": [
         "c-time-range__label",
         "c-time-range__tick"
       ],
       "variants": [],
       "states": [
+        "::before",
         "[type=\"range\"]"
       ],
       "attributes": [

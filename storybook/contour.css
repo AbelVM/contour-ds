@@ -6545,10 +6545,28 @@
     min-block-size: var(--target-option);
     accent-color: var(--color-primary);
   }
-  .c-range-scale__tick,
+  .c-range-scale__tick {
+    position: absolute;
+    inset-block-start: 0;
+    inline-size: 1px;
+    block-size: var(--space-2xs);
+    background: var(--color-border-strong);
+  }
+  /* R33-27: a time-range tick carries its label text, so it is a readable
+     label (transparent ground, subtle ink) with the mark as a ::before — not a
+     1 px solid box the text overflows onto (which failed 4.5:1 contrast). */
   .c-time-range__tick {
     position: absolute;
     inset-block-start: 0;
+    font-size: var(--type-micro);
+    color: var(--color-text-subtle);
+    background: none;
+  }
+  .c-time-range__tick::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
     inline-size: 1px;
     block-size: var(--space-2xs);
     background: var(--color-border-strong);
