@@ -90,6 +90,45 @@ describe("overlay focus return (contour-context-menu, R32-29)", () => {
   });
 });
 
+describe("popover canonical close (contour-popover, R34-01)", () => {
+  it("emits exactly one close and releases the trigger on a native close", async () => {
+    await load(); // ui-overlays.mjs
+    const opener = document.createElement("button");
+    opener.id = "pop-opener";
+    document.body.appendChild(opener);
+
+    const pop = document.createElement("contour-popover");
+    pop.setAttribute("anchor", "#pop-opener");
+    pop.setAttribute("content", "Hi");
+    document.body.appendChild(pop);
+
+    const opens = [];
+    const closes = [];
+    pop.addEventListener("contour:open", () => opens.push(1));
+    pop.addEventListener("contour:close", () => closes.push(1));
+
+    // Open via the native toggle transition.
+    pop.dispatchEvent(Object.assign(new Event("beforetoggle"), { newState: "open" }));
+    expect(pop.classList.contains("is-open")).toBe(true);
+    expect(opens).toHaveLength(1);
+    expect(opener.getAttribute("aria-expanded")).toBe("true");
+
+    // A close the component never initiated (Escape / light-dismiss / external
+    // hidePopover) still runs the canonical cleanup exactly once.
+    pop.dispatchEvent(Object.assign(new Event("beforetoggle"), { newState: "closed" }));
+    expect(pop.classList.contains("is-open")).toBe(false);
+    expect(closes).toHaveLength(1);
+    expect(opener.getAttribute("aria-expanded")).toBe("false");
+
+    // A repeated close transition is a no-op — no double emit.
+    pop.dispatchEvent(Object.assign(new Event("beforetoggle"), { newState: "closed" }));
+    expect(closes).toHaveLength(1);
+
+    pop.remove();
+    opener.remove();
+  });
+});
+
 describe("overlay focus return (contour-drawer, R33-35 / R33-107)", () => {
   it("returns focus to the previously focused element when closed", async () => {
     await import("../../src/js/wc/feedback.mjs");

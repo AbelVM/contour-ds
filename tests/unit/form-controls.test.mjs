@@ -158,4 +158,23 @@ describe("form-associated controls (R32-09)", () => {
     expect(input).toBeTruthy();
     expect(input.disabled).toBe(true);
   });
+
+  it("rebinds form listeners when the form owner changes (R34-45)", async () => {
+    const el = await mount("contour-input", { name: "q", value: "v" });
+    const calls = [];
+    // jsdom has no real form association; drive the owner by hand.
+    el._internals = { form: null, setFormValue: (v) => calls.push(v), setValidity: () => {} };
+    const formA = document.createElement("form");
+    const formB = document.createElement("form");
+    el._internals.form = formA;
+    el._wireFormData();
+    // Move to a different form: the platform fires formAssociatedCallback.
+    el._internals.form = formB;
+    el.formAssociatedCallback();
+    // The old owner no longer drives the host; the new one does.
+    formA.dispatchEvent(new Event("formdata"));
+    expect(calls).toHaveLength(0);
+    formB.dispatchEvent(new Event("formdata"));
+    expect(calls).toHaveLength(1);
+  });
 });

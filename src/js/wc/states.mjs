@@ -112,8 +112,43 @@ function circuitRecordSuccess(src) {
   remoteCircuit.delete(src);
 }
 
+// R34-151: the module-level caches — the URL result cache, the circuit breaker
+// and the in-flight map — outlive any single host, so without a document-lifetime
+// policy a bfcache snapshot restores them into a page the reader left and came
+// back to: a stale result painted without re-asking, an open circuit that fails
+// fast for the rest of the cooldown, or a half-dead in-flight entry no host is
+// waiting on. `pagehide` drops all three and aborts live requests; a persisted
+// `pageshow` (a bfcache restore) leaves them empty so the first host to ask
+// re-fetches. Registered once for the document; a no-op where `window` is absent
+// (SSR import).
+let _docLifetimeWired = false;
+function wireDocumentLifetime() {
+  if (_docLifetimeWired) return;
+  _docLifetimeWired = true;
+  if (typeof window === "undefined" || typeof window.addEventListener !== "function") return;
+  const dropAll = () => {
+    // Clear each entry's waiters before aborting, so the rejection handler that
+    // would mark hosts as errored iterates an empty set — a page going away is
+    // not a load failure, and a restored page must not open on a false error.
+    for (const entry of remoteInflight.values()) {
+      entry.hosts.clear();
+      try { entry.controller.abort(); } catch (e) { /* already settled */ }
+    }
+    remoteInflight.clear();
+    remoteCache.clear();
+    remoteCircuit.clear();
+  };
+  window.addEventListener("pagehide", dropAll);
+  window.addEventListener("pageshow", (e) => { if (e.persisted) dropAll(); });
+}
+wireDocumentLifetime();
+
 function setStatus(host, status) {
   host._remoteStatus = status;
+  // R34-153: a retry is no longer pending once the request re-issues (loading)
+  // or settles (ready/error); `idle` (set by the retry handler itself) leaves
+  // the pending flag for the immediate re-render to clear.
+  if (status === "loading" || status === "ready" || status === "error") host._contourRetryPending = false;
   if (status !== "error") host._remoteError = null;
   // `aria-busy` is the platform's own word for "this region is mid-update", it is
   if (status === "loading") host.setAttribute("aria-busy", "true");
@@ -487,6 +522,26 @@ export function watchViewport(host) {
 
 // ---------------------------------------------------------------------------
 
+/**
+ * R34-17: the one virtual-window range calculation, shared by every virtualized
+ * list/table/grid. Given a scroll offset, the measured row height, the measured
+ * viewport height and the total row count, return the `[start, end)` band to
+ * render plus an `overscan` of rows above and below so a fast wheel never shows
+ * a blank edge. The table and the data grid both call this instead of each
+ * re-deriving the clamp (which is how a 400px guess and a measured height came
+ * to disagree in the first place).
+ */
+export function virtualRange(scrollTop, rowHeight, viewport, total, overscan = 6) {
+  const rh = rowHeight > 0 ? rowHeight : 1;
+  const count = Math.ceil((viewport > 0 ? viewport : 400) / rh) + overscan;
+  let start = Math.floor((scrollTop || 0) / rh);
+  if (start < 0) start = 0;
+  const maxStart = Math.max(0, total - count);
+  if (start > maxStart) start = maxStart;
+  const end = Math.min(total, start + count);
+  return { start, end, count };
+}
+
 // A state node carries the block-scoped element class the sheet already defines
 function stateNode(block, kind, text) {
   const node = document.createElement("div");
@@ -516,9 +571,22 @@ function skeletonRow(i, total) {
 export function renderStates(host, block, opts) {
   const options = opts || {};
   const loading = host.getAttribute("loading");
-  if (loading !== null || host._remoteStatus === "loading") {
+  // R34-152: an authored `loading` always paints the loading state — the author
+  // asked for it. A *remote* load only paints the spinner on the first load,
+  // when there is nothing to show yet; a refresh keeps the previous content on
+  // screen (stale-while-revalidate) under `aria-busy`, so a background poll or
+  // a retry does not blank a grid the reader is scrolled into. Selection and
+  // scroll live in the component and are left untouched.
+  if (loading !== null) {
     host.appendChild(stateNode(block, "loading", loading || stateLabel(host, "loading")));
     return true;
+  }
+  if (host._remoteStatus === "loading") {
+    if (host._remoteData === undefined) {
+      host.appendChild(stateNode(block, "loading", stateLabel(host, "loading")));
+      return true;
+    }
+    return false;
   }
   const error = host.getAttribute("error");
   if (error !== null || host._remoteStatus === "error") {
@@ -582,6 +650,18 @@ export function wireStates(host) {
     const btn = e.target && e.target.closest ? e.target.closest('[data-action="retry"]') : null;
     if (!btn || !host.contains(btn)) return;
     e.preventDefault();
+    // R34-153: one retry at a time. A retry already in flight must not be
+    // re-issued by a second click — that produced duplicate requests and
+    // duplicate start events. The button only exists in the error state, but a
+    // fast double-click (two clicks in one task, before the re-render microtask
+    // flips the status to loading) lands here twice; `_contourRetryPending`
+    // closes that window and is cleared by `setStatus` when the request
+    // re-issues (loading) or settles (ready/error).
+    if (host._contourRetryPending || host._remoteStatus === "loading") return;
+    const hadFocus = document.activeElement === btn;
+    // Invalidate only the source this host asked under (and its named key), so
+    // a retry does not evict an unrelated endpoint's cache. Filters, sort,
+    // selection and scroll are component state and are deliberately preserved.
     const src = host.getAttribute("src");
     const namedKey = host.getAttribute("cache-key");
     if (namedKey) remoteCache.delete(namedKey);
@@ -590,7 +670,19 @@ export function wireStates(host) {
     host._remoteSrc = null;
     host._remoteData = undefined;
     setStatus(host, "idle");
+    if (src) host._contourRetryPending = true;
+    // Start event now; the result arrives as the loader's own contour:load /
+    // contour:error when the request settles, so listeners get a matched pair.
     emitState(host, "contour:retry", { src });
     host.requestRender();
+    // R34-153: the retry button is about to be replaced by the re-render; if it
+    // held focus, return focus to the host's first control (or the host) so
+    // focus is not dropped to <body>.
+    if (hadFocus) queueMicrotask(() => {
+      if (!host.isConnected) return;
+      const f = host.querySelector('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      const t = f || (typeof host.focus === "function" ? host : null);
+      if (t) { try { t.focus(); } catch (err) {} }
+    });
   });
 }

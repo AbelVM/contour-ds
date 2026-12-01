@@ -1207,10 +1207,20 @@
 
     // Keep internals in step with the group. Checking radio B fires `change` on B only — the deselected host A hears nothin...
     _wireFormData() {
-      if (!this._internals || this._wiredFormData) return;
+      if (!this._internals) return;
+      // R34-45: rebind when the form owner changes. The `form` attribute can be
+      // set, removed or changed after the host is connected (and a host can be
+      // moved between forms); the platform updates `_internals.form` and fires
+      // `formAssociatedCallback`, but listeners added for the previous owner
+      // would keep firing on the old form and never on the new one. `_wiredForm`
+      // is the owner the current listeners are bound to; a mismatch detaches the
+      // old listeners before binding the new, so exactly one form is listened to.
       const form = this._internals.form;
+      if (form === this._wiredForm) return; // already bound to this owner
+      if (this._formDataCleanup) { this._formDataCleanup(); this._formDataCleanup = null; }
+      this._wiredForm = form || null;
+      this._wiredFormData = !!form;
       if (!form) return;
-      this._wiredFormData = true;
       const myName = this.getAttribute("name");
       const onFormChange = (e) => {
         const t = e.target;
@@ -1219,10 +1229,28 @@
       form.addEventListener("change", onFormChange);
       const onFormData = () => this._syncFormValue();
       form.addEventListener("formdata", onFormData);
-      onDispose(this, () => {
+      this._formDataCleanup = () => {
         form.removeEventListener("change", onFormChange);
         form.removeEventListener("formdata", onFormData);
-      });
+      };
+      // One onDispose per mount (not per rebind): it runs the *current* cleanup
+      // and resets the guard so a reconnect re-registers against the new owner.
+      if (!this._formDataDisposeWired) {
+        this._formDataDisposeWired = true;
+        onDispose(this, () => {
+          if (this._formDataCleanup) { this._formDataCleanup(); this._formDataCleanup = null; }
+          this._wiredForm = null;
+          this._wiredFormData = false;
+          this._formDataDisposeWired = false;
+        });
+      }
+    }
+
+    // The form owner changed (the `form` attribute was set/removed/changed, or
+    // the host was moved between forms). Rebind the form listeners to the new
+    // owner (R34-45); a no-op for non-form components.
+    formAssociatedCallback() {
+      this._wireFormData();
     }
 
     // User-dirty value tracking (R20 T-02). The restore path only fills controls a render left empty, so a host with an aut...

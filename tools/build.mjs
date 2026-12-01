@@ -450,7 +450,7 @@ const SHARED_EXPORTS = [
   "modalContain", "wcReset", "wireCombobox", "wireCopy", "wireMenu", "wirePagination", "wireRemovable",
   "wireSegmented", "wireTabs", "wireTree",
   "STATE_FALLBACK", "loadRemote", "parseArrayAttr", "remoteData", "remoteInvalidate", "remoteRefresh",
-  "remoteVisible", "renderEmpty", "renderStates", "stateLabel", "watchViewport", "wireStates",
+  "remoteVisible", "renderEmpty", "renderStates", "stateLabel", "virtualRange", "watchViewport", "wireStates",
 ];
 
 // R31-020 option (a): the shared core bundle. Core + svg + behaviours + states,

@@ -131,6 +131,23 @@
   };
 
   const applyScheme = (value) => {
+    renderScheme(value);
+    try {
+      if (value === "light dark") localStorage.removeItem("contour-scheme");
+      else localStorage.setItem("contour-scheme", value);
+    } catch {
+      /* storage unavailable — the page still renders correctly */
+    }
+    syncSchemeControls(value);
+    announceTheme(value);
+  };
+
+  // R34-74: apply the concrete theme to the document without touching storage,
+  // so a cross-tab change and the initial paint share one render path and one
+  // canonical `contour:theme-change` announcement. Canvas/chart consumers
+  // listen for the event to re-read CSS-derived colours instead of waiting for
+  // a resize or attribute change.
+  const renderScheme = (value) => {
     document.documentElement.classList.add("is-theme-switching");
     const meta = schemeMeta();
     if (meta) meta.setAttribute("content", value);
@@ -139,13 +156,15 @@
         document.documentElement.classList.remove("is-theme-switching");
       });
     });
-    try {
-      if (value === "light dark") localStorage.removeItem("contour-scheme");
-      else localStorage.setItem("contour-scheme", value);
-    } catch {
-      /* storage unavailable — the page still renders correctly */
-    }
-    syncSchemeControls(value);
+  };
+
+  const announceTheme = (value) => {
+    const resolved = value === "light dark" ? resolvedScheme() : value;
+    window.dispatchEvent(
+      new CustomEvent("contour:theme-change", {
+        detail: { theme: resolved, source: value === "light dark" ? "system" : "manual", value },
+      }),
+    );
   };
 
   const resolvedScheme = () =>
@@ -220,7 +239,16 @@
   });
 
   window.addEventListener("storage", (event) => {
-    if (event.key === "contour-scheme") syncSchemeControls(storedScheme());
+    // R34-73: a cross-tab change must re-apply the theme, not only relabel the
+    // controls. `event.key` is null when storage is cleared and "contour-scheme"
+    // when the override is set or removed (removeItem fires with newValue null),
+    // so both the set and the removal restore the system choice in every tab.
+    if (event.key === null || event.key === "contour-scheme") {
+      const value = storedScheme();
+      renderScheme(value);
+      syncSchemeControls(value);
+      announceTheme(value);
+    }
   });
 
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {

@@ -13,7 +13,7 @@
  * deterministic and no network is touched.
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { loadRemote, remoteData, remoteInvalidate, renderStates } from "../../src/js/wc/states.mjs";
+import { loadRemote, remoteData, remoteInvalidate, renderStates, wireStates } from "../../src/js/wc/states.mjs";
 
 // A Response-like object: the loader reads `ok`, `status` and `text()`.
 const response = (body, { ok = true, status = 200 } = {}) => ({
@@ -74,6 +74,9 @@ beforeEach(() => {
 });
 afterEach(() => {
   globalThis.fetch = originalFetch;
+  // R34-151: reset the module-level caches/in-flight map between tests so a
+  // pending request from one test cannot wedge the next.
+  window.dispatchEvent(new PageTransitionEvent("pagehide", {}));
   document.body.innerHTML = "";
 });
 
@@ -220,5 +223,97 @@ describe("remote loader — busy + error signalling (R33-75)", () => {
     expect(a.hasAttribute("aria-busy")).toBe(false);
     expect(errors).toHaveLength(1);
     expect(errors[0]).toMatchObject({ src: "/rows.json" });
+  });
+});
+
+describe("remote loader — document-lifetime cache policy (R34-151)", () => {
+  it("drops the shared cache on pagehide so a bfcache restore re-fetches", async () => {
+    const f = makeFetch();
+    globalThis.fetch = f;
+    const a = makeHost({ src: "/rows.json" });
+    loadRemote(a, "rows");
+    f.calls[0].resolve(response("[1,2,3]"));
+    await flush();
+    expect(f.calls).toHaveLength(1); // one request, result cached
+
+    // The page goes away (bfcache snapshot): the module-level cache must not be
+    // restored into the page the reader returns to, so the next host re-fetches.
+    window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+    const b = makeHost({ src: "/rows.json" });
+    loadRemote(b, "rows");
+    expect(f.calls).toHaveLength(2);
+  });
+
+  it("aborts in-flight requests on pagehide without marking hosts errored", async () => {
+    const f = makeFetch();
+    globalThis.fetch = f;
+    const a = makeHost({ src: "/rows.json" });
+    loadRemote(a, "rows");
+    expect(f.calls[0].signal.aborted).toBe(false);
+    window.dispatchEvent(new PageTransitionEvent("pagehide", {}));
+    expect(f.calls[0].signal.aborted).toBe(true);
+    await flush();
+    // A page going away is not a load failure: the host is not flipped to error.
+    expect(a._remoteStatus).not.toBe("error");
+  });
+});
+
+describe("remote loader — stale-while-revalidate + retry (R34-152 / R34-153)", () => {
+  it("keeps previous content visible during a refresh (no loading takeover)", async () => {
+    const f = makeFetch();
+    globalThis.fetch = f;
+    const a = makeHost({ src: "/rows.json" });
+    loadRemote(a, "rows");
+    f.calls[0].resolve(response("[1,2,3]"));
+    await flush();
+    expect(a._remoteStatus).toBe("ready");
+
+    // A refresh flips the status back to loading while the old data is still on
+    // the host: renderStates must NOT take over the render.
+    a.innerHTML = "";
+    a._remoteStatus = "loading";
+    expect(renderStates(a, "readout")).toBe(false);
+    expect(a.querySelector('[data-contour-state="loading"]')).toBeNull();
+  });
+
+  it("still paints the loading state on the first load (nothing to keep)", () => {
+    const a = makeHost({ src: "/rows.json" });
+    a.innerHTML = "";
+    a._remoteStatus = "loading"; // no _remoteData yet
+    expect(renderStates(a, "readout")).toBe(true);
+    expect(a.querySelector('[data-contour-state="loading"]')).toBeTruthy();
+  });
+
+  it("an authored loading attribute always wins", () => {
+    const a = makeHost({ loading: "Fetching…", src: "/rows.json" });
+    a._remoteData = [{ x: 1 }]; // stale data present
+    a._remoteStatus = "loading";
+    a.innerHTML = "";
+    expect(renderStates(a, "readout")).toBe(true);
+    const node = a.querySelector('[data-contour-state="loading"]');
+    expect(node).toBeTruthy();
+    expect(node.textContent).toBe("Fetching…");
+  });
+
+  it("ignores a second retry while one is pending, and emits one start", async () => {
+    const f = makeFetch();
+    globalThis.fetch = f;
+    const a = makeHost({ src: "/rows.json", retry: "Retry" });
+    loadRemote(a, "rows");
+    f.calls[0].reject(new Error("boom"));
+    await flush();
+    expect(a._remoteStatus).toBe("error");
+
+    wireStates(a);
+    a.innerHTML = "";
+    renderStates(a, "readout"); // paints the retry button
+    const btn = a.querySelector('[data-action="retry"]');
+    expect(btn).toBeTruthy();
+    const starts = [];
+    a.addEventListener("contour:retry", (e) => starts.push(e.detail));
+
+    btn.click(); // first retry: pending set, cache cleared, idle
+    btn.click(); // second click in the same task: blocked by the pending guard
+    expect(starts).toHaveLength(1);
   });
 });

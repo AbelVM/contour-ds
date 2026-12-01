@@ -796,14 +796,48 @@ class ContourPopover extends ContourBase {
     enhance() {
       if (this._wiredPopover) return;
       this._wiredPopover = true;
-      const close = () => { try { this.hidePopover(); } catch (e) {} this.classList.remove("is-open"); wcEmitOverlay(this, "contour:close", {}); this._setPopoverTriggerExpanded(false); };
+      // R34-01: one canonical open/close mirror. Native light-dismiss, Escape,
+      // a `popovertarget` trigger and an explicit `hidePopover()` all flip the
+      // top layer without running the close button's handler, so the close
+      // transition is owned here (beforetoggle, both states) and every path
+      // funnels through the idempotent finalize* pair — exactly one
+      // `contour:close`, one trigger-state release, one focus restore.
+      let openState = false;
+      const focusables = () => Array.from(this.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+      const finalizeOpen = () => {
+        if (openState) return;
+        openState = true;
+        this.classList.add("is-open");
+        wcEmitOverlay(this, "contour:open", {});
+        const f = focusables();
+        if (f.length) { try { f[0].focus(); } catch (e) {} }
+        else { try { this.focus(); } catch (e) {} }
+        this._setPopoverTriggerExpanded(true);
+      };
+      const finalizeClose = () => {
+        if (!openState) return;
+        openState = false;
+        // If focus is still inside the popover it is about to be hidden with the
+        // top layer; return it to the anchor trigger (WCAG 2.4.3). Native
+        // light-dismiss usually moved focus already, in which case this is a
+        // no-op and never steals focus from elsewhere.
+        const restore = this.contains(document.activeElement) ? this._popoverAnchorEl : null;
+        this.classList.remove("is-open");
+        wcEmitOverlay(this, "contour:close", {});
+        this._setPopoverTriggerExpanded(false);
+        if (restore && typeof restore.focus === "function") { try { restore.focus(); } catch (e) {} }
+      };
+      const close = () => {
+        if (typeof this.hidePopover === "function") { try { this.hidePopover(); } catch (e) {} }
+        finalizeClose();
+      };
       const keyHandler = (e) => {
-        const open = this.classList.contains("is-open") || this.matches(":popover-open");
+        const open = openState || this.classList.contains("is-open") || this.matches(":popover-open");
         if (!open) return;
         if (e.key === "Escape") { e.preventDefault(); close(); return; }
         // Focus trap: keep Tab within the popover.
         if (e.key === "Tab") {
-          const focusable = Array.from(this.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+          const focusable = focusables();
           if (!focusable.length) { e.preventDefault(); return; }
           const first = focusable[0];
           const last = focusable[focusable.length - 1];
@@ -813,17 +847,12 @@ class ContourPopover extends ContourBase {
       };
       document.addEventListener("keydown", keyHandler);
       onDispose(this, () => document.removeEventListener("keydown", keyHandler));
-      // Focus first focusable on open, emit contour:open (+ deprecated contour:show), reflect open state on anchor.
-      const showHandler = () => {
-        this.classList.add("is-open");
-        wcEmitOverlay(this, "contour:open", {});
-        const focusable = this.querySelector('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
-        if (focusable) { try { focusable.focus(); } catch (e) {} }
-        else { try { this.focus(); } catch (e) {} }
-        this._setPopoverTriggerExpanded(true);
-      };
+      // Canonical open AND close both come from the native toggle transition, so
+      // a close the component never initiated (Escape, light-dismiss, external
+      // hidePopover) still releases is-open, the trigger and focus exactly once.
       this.addEventListener("beforetoggle", (e) => {
-        if (e.newState === "open") showHandler();
+        if (e.newState === "open") finalizeOpen();
+        else if (e.newState === "closed") finalizeClose();
       });
       // Anchor wiring in render() (_applyPopoverAnchor) so post-upgrade anchor change re-anchors — enhance() is one-shot.
       // Nested popover support: mark parent on nested open. Listen to contour:open and deprecated contour:show.
