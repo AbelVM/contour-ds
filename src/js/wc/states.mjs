@@ -247,6 +247,8 @@ export function loadRemote(host, fields) {
 
   leaveRequest(host);
   host._remoteSrc = src;
+  // R34-129: the moment the request was issued, for an opt-in minimum-busy floor.
+  const started = Date.now();
   setStatus(host, "loading");
 
   let entry = remoteInflight.get(src);
@@ -267,8 +269,22 @@ export function loadRemote(host, fields) {
         for (const h of entry.hosts) {
           h._remoteData = data;
           h._remoteEntry = null;
-          setStatus(h, "ready");
-          emitState(h, "contour:load", { src, count: countOf(data) });
+          // R34-129: opt-in minimum-busy floor (`min-busy="<ms>"`). A load that
+          // resolves faster than the floor holds the loading state for the
+          // remainder, so a fast response does not flash a spinner. Default off
+          // (no attribute) keeps the immediate behaviour.
+          const floor = Number(h.getAttribute("min-busy")) || 0;
+          const wait = floor > 0 ? Math.max(0, floor - (Date.now() - started)) : 0;
+          const finish = () => {
+            setStatus(h, "ready");
+            emitState(h, "contour:load", { src, count: countOf(data) });
+          };
+          if (wait > 0) {
+            if (h._remoteMinBusy) clearTimeout(h._remoteMinBusy);
+            h._remoteMinBusy = setTimeout(finish, wait);
+          } else {
+            finish();
+          }
         }
       },
       (err) => {

@@ -317,3 +317,27 @@ describe("remote loader — stale-while-revalidate + retry (R34-152 / R34-153)",
     expect(starts).toHaveLength(1);
   });
 });
+describe("remote loader — minimum busy duration (R34-129)", () => {
+  it("holds the loading state for an opt-in min-busy floor", async () => {
+    const f = makeFetch();
+    globalThis.fetch = f;
+    const a = makeHost({ src: "/rows.json", "min-busy": "200" });
+    loadRemote(a, "rows");
+    f.calls[0].resolve(response("[1,2,3]"));
+    await flush();
+    // The floor is still holding: not ready yet.
+    expect(a._remoteStatus).toBe("loading");
+    await new Promise((r) => setTimeout(r, 260));
+    expect(a._remoteStatus).toBe("ready");
+  });
+
+  it("resolves immediately without min-busy (default)", async () => {
+    const f = makeFetch();
+    globalThis.fetch = f;
+    const a = makeHost({ src: "/rows.json" });
+    loadRemote(a, "rows");
+    f.calls[0].resolve(response("[1,2,3]"));
+    await flush();
+    expect(a._remoteStatus).toBe("ready");
+  });
+});
