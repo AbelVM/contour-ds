@@ -95,3 +95,18 @@ describe("sort affordance reset (R34-122)", () => {
     expect(th().getAttribute("aria-sort")).toBe("none");
   });
 });
+
+describe("toolbar overflow discoverability (R34-128)", () => {
+  it("shows the hidden-action count on the overflow button", async () => {
+    await import("../../src/js/wc/navigation-shell.mjs");
+    const actions = JSON.stringify(["One", "Two", "Three", "Four"]);
+    const el = mount("contour-toolbar", { actions, overflow: "2" });
+    await sleep(30);
+    const btn = el.querySelector(".c-toolbar__overflow-btn");
+    expect(btn).toBeTruthy();
+    const count = btn.querySelector(".c-toolbar__overflow-count");
+    expect(count).toBeTruthy();
+    expect(count.textContent).toBe("2"); // 4 actions, 2 visible → 2 hidden
+    expect(btn.getAttribute("aria-label")).toMatch(/2 more/);
+  });
+});

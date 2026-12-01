@@ -205,6 +205,13 @@
   /* toolbar overflow */
   .c-toolbar__overflow { position: relative; }
   .c-toolbar__overflow-btn { line-height: 1; }
+  /* R34-128: the hidden-action count beside the ellipsis makes the overflow
+     visibly discoverable. */
+  .c-toolbar__overflow-count {
+    margin-inline-start: var(--space-2xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-subtle);
+  }
   .c-toolbar__overflow-menu {
     position: absolute;
     inset-block-start: 100%;
