@@ -444,8 +444,11 @@ class ContourBrush extends ContourBase {
       const max = () => parseFloat(this.getAttribute("max") || "100");
       const toValue = (clientX) => {
         const r = this.getBoundingClientRect();
-        const ratio = Math.max(0, Math.min(1, (clientX - r.left) / (r.width || 1)));
-        return min() + ratio * (max() - min());
+        // R34-09: in RTL the logical start is at the right, so the physical
+        // ratio is mirrored — the pointer maps to the same track unit either way.
+        const rtl = (this.ownerDocument.defaultView ? this.ownerDocument.defaultView.getComputedStyle(this).direction : "ltr") === "rtl";
+        const ratio = rtl ? (r.right - clientX) / (r.width || 1) : (clientX - r.left) / (r.width || 1);
+        return min() + Math.max(0, Math.min(1, ratio)) * (max() - min());
       };
       this.addEventListener("pointerdown", (e) => {
         const handle = e.target && e.target.classList && e.target.classList.contains("c-brush__handle") ? e.target : null;
@@ -520,11 +523,15 @@ class ContourBrush extends ContourBase {
           return;
         }
         let handled = true;
-        if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+        // R34-09: in RTL the arrow keys follow the logical direction.
+        const rtl = (this.ownerDocument.defaultView ? this.ownerDocument.defaultView.getComputedStyle(this).direction : "ltr") === "rtl";
+        const leftKey = rtl ? "ArrowRight" : "ArrowLeft";
+        const rightKey = rtl ? "ArrowLeft" : "ArrowRight";
+        if (e.key === leftKey || e.key === "ArrowDown") {
           if (which === "start") ns -= step;
           else if (which === "end") ne -= step;
           else { const w = ne - ns; ns -= step; ne = ns + w; }
-        } else if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+        } else if (e.key === rightKey || e.key === "ArrowUp") {
           if (which === "start") ns += step;
           else if (which === "end") ne += step;
           else { const w = ne - ns; ne += step; ns = ne - w; }

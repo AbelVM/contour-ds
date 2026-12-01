@@ -233,3 +233,18 @@ describe("draggable pointer-capture parity (R34-56)", () => {
     expect(el.classList.contains("c-draggable--dragging")).toBe(false);
   });
 });
+
+describe("brush RTL direction (R34-09)", () => {
+  it("ArrowLeft increases the start in RTL", async () => {
+    await import("../../src/js/wc/data-gauge.mjs");
+    const el = mount("contour-brush", { start: "40", end: "60", min: "0", max: "100" });
+    el.style.direction = "rtl";
+    await sleep(20);
+    const handle = el.querySelector(".c-brush__handle--start");
+    expect(handle).toBeTruthy();
+    handle.focus();
+    handle.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+    await sleep(10);
+    expect(Number(el.getAttribute("start"))).toBeGreaterThan(40); // RTL: left = increase
+  });
+});
