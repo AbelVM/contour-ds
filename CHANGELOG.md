@@ -83,6 +83,7 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - **Form-control audit expanded (R32-09):** `tests/unit/form-controls.test.mjs` now covers input / textarea / select / check / switch (value / checked / disabled / required / name reflection, `contour:input`, `formResetCallback` to authored default, `formDisabledCallback`, `validity.valueMissing`) — 8/8. `COMPOSITION-RECIPES.md` documents the validity / reset / IME / autofill policy (IME/autofill are a real-browser concern).
 - **Lifecycle matrix extended (R32-07):** `tests/unit/lifecycle-matrix.test.mjs` now drives 5 layers — light-DOM (badge), form (input), data (table), feedback (alert), content (card) — through mount / attribute-change / batch / disconnect-reconnect / form reset (6/6).
 - **IME / autofill browser audit (R32-09):** `tools/audit/ime-autofill.mjs` (in the `doctor` sweep) proves in Chromium that IME composition candidates and browser autofill reach the inner native control and emit `contour:input` — the real-browser behaviours jsdom cannot exercise.
+- **Vite cascade audit (R32-22):** `tools/audit/vite-cascade.mjs` (in the `doctor` sweep) builds a tiny Vite project importing `contour.min.css` + a Tailwind-style `@layer base` reset and asserts the bundled CSS keeps the `@layer tokens, base, components, utilities` order and the reset inside the base layer — the cascade contract survives a real bundler.
 
 ### Fixed
 

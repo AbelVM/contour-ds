@@ -80,6 +80,7 @@ const gates = [
   ["heap-gc", "node", ["tools/audit/heap-gc.mjs"]],
   ["csp-fixture", "node", ["tools/audit/csp-fixture.mjs"]],
   ["ime-autofill", "node", ["tools/audit/ime-autofill.mjs"]],
+  ["vite-cascade", "node", ["tools/audit/vite-cascade.mjs"]],
   ["check-bundles", "node", ["tools/audit/check-bundles.mjs"]],
   ["check-absent-components", "node", ["tools/check-absent-components.mjs"]],
   ["component-inventory", "node", ["tools/audit/component-inventory.mjs"]],
