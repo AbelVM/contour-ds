@@ -23,6 +23,8 @@ async function load() {
   await import("../../src/js/wc/ui-atoms.mjs"); // contour-badge (light DOM)
   await import("../../src/js/wc/forms-input.mjs"); // contour-input (form)
   await import("../../src/js/wc/data-table.mjs"); // contour-table (data)
+  await import("../../src/js/wc/feedback.mjs"); // contour-alert (feedback)
+  await import("../../src/js/wc/content.mjs"); // contour-card (content)
 }
 
 const mount = (tag, attrs = {}) => {
@@ -81,6 +83,36 @@ describe("lifecycle matrix — data (contour-table)", () => {
     el.remove();
     document.body.appendChild(el);
     expect(el.renderCount).toBeGreaterThan(0);
+    el.remove();
+  });
+});
+
+describe("lifecycle matrix — feedback (contour-alert)", () => {
+  it("mounts, re-renders on a title change, and survives reconnect", () => {
+    const el = mount("contour-alert", { title: "Heads up" });
+    expect(el.textContent).toContain("Heads up");
+    const before = el.renderCount;
+    el.setAttribute("title", "Updated");
+    expect(el.textContent).toContain("Updated");
+    expect(el.renderCount).toBeGreaterThan(before);
+    el.remove();
+    document.body.appendChild(el);
+    expect(el.textContent).toContain("Updated");
+    el.remove();
+  });
+});
+
+describe("lifecycle matrix — content (contour-card)", () => {
+  it("mounts, re-renders on a title change, and survives reconnect", () => {
+    const el = mount("contour-card", { title: "Card" });
+    expect(el.textContent).toContain("Card");
+    const before = el.renderCount;
+    el.setAttribute("title", "Renamed");
+    expect(el.textContent).toContain("Renamed");
+    expect(el.renderCount).toBeGreaterThan(before);
+    el.remove();
+    document.body.appendChild(el);
+    expect(el.textContent).toContain("Renamed");
     el.remove();
   });
 });

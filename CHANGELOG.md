@@ -74,6 +74,7 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - **Compact touch-target floor (R32-28):** `.c-btn--icon` / `.c-btn--icon--sm`, `.c-time-slider__play` and `.c-code-tabs__tab` now enforce a 24px minimum (`max(24px, …)` / `min-block-size: 24px`), so compact density no longer drops icon buttons to 21px or tabs to 22px. `touch-target` audit: 0 controls below the WCAG 2.5.8 24px floor at default / compact / roomy (drag grips ledgered as a spacing exception).
 - **Per-attribute types in the contract (R32-02):** `dist/contour.components.json` now carries `numberAttributes` alongside `booleanAttributes` (14 blocks with numeric properties), completing the type picture (string is the default). `check-components` green (258 blocks, 430.7 / 440 kB).
 - **Form-control audit expanded (R32-09):** `tests/unit/form-controls.test.mjs` now covers input / textarea / select / check / switch (value / checked / disabled / required / name reflection, `contour:input`, `formResetCallback` to authored default, `formDisabledCallback`, `validity.valueMissing`) — 8/8. `COMPOSITION-RECIPES.md` documents the validity / reset / IME / autofill policy (IME/autofill are a real-browser concern).
+- **Lifecycle matrix extended (R32-07):** `tests/unit/lifecycle-matrix.test.mjs` now drives 5 layers — light-DOM (badge), form (input), data (table), feedback (alert), content (card) — through mount / attribute-change / batch / disconnect-reconnect / form reset (6/6).
 
 ### Fixed
 
