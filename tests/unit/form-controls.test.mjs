@@ -22,6 +22,7 @@ async function mount(tag, attrs = {}) {
   await import("../../src/js/wc/forms-input.mjs"); // contour-input / contour-textarea
   await import("../../src/js/wc/forms-controls.mjs"); // contour-select / check / switch
   await import("../../src/js/wc/forms-field.mjs"); // contour-combobox
+  await import("../../src/js/wc/ui-inputs.mjs"); // contour-date-picker / color-picker
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
   document.body.appendChild(el);
@@ -119,5 +120,21 @@ describe("form-associated controls (R32-09)", () => {
     expect(input).toBeTruthy();
     expect(input.value).toBe("b");
     expect(input.getAttribute("role")).toBe("combobox");
+  });
+
+  it("contour-date-picker reflects value / disabled onto its inner input", async () => {
+    const el = await mount("contour-date-picker", { value: "2026-01-15", disabled: "", label: "Date" });
+    const input = el.querySelector(".c-date-picker__input");
+    expect(input).toBeTruthy();
+    expect(input.value).toBe("2026-01-15");
+    expect(input.disabled).toBe(true);
+  });
+
+  it("contour-color-picker reflects value / required onto its inner color input", async () => {
+    const el = await mount("contour-color-picker", { value: "#ff0000", required: "", label: "Colour" });
+    const input = el.querySelector(".c-color-picker__input");
+    expect(input).toBeTruthy();
+    expect(input.value).toBe("#ff0000");
+    expect(input.required).toBe(true);
   });
 });
