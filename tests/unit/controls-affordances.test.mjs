@@ -159,3 +159,19 @@ describe("resize handle reset (R34-126)", () => {
     expect(handle.getAttribute("aria-valuenow")).toBe("50");
   });
 });
+
+describe("closable tab semantics (R34-11)", () => {
+  it("renders the close control as a sibling of the tab, not nested", async () => {
+    await import("../../src/js/wc/navigation-menu.mjs");
+    const tabs = JSON.stringify([{ label: "A", content: "a" }, { label: "B", content: "b" }]);
+    const el = mount("contour-tabs", { tabs, closable: "" });
+    await sleep(30);
+    const tab = el.querySelector('[role="tab"]');
+    const close = el.querySelector(".c-tabs__close");
+    expect(tab).toBeTruthy();
+    expect(close).toBeTruthy();
+    expect(tab.contains(close)).toBe(false); // sibling, not nested
+    expect(close.parentElement.classList.contains("c-tabs__item")).toBe(true);
+    expect(tab.parentElement.classList.contains("c-tabs__item")).toBe(true);
+  });
+});

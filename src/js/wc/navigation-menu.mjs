@@ -251,10 +251,11 @@ class ContourTabs extends ContourBase {
               tabLabel.textContent = label;
               btn.textContent = "";
               btn.appendChild(tabLabel);
-              if (this.hasAttribute("closable")) {
-                const closeBtn = document.createElement("button");
-                closeBtn.type = "button";
-                closeBtn.className = "c-tabs__close";
+               let closeBtn = null;
+               if (this.hasAttribute("closable")) {
+                 closeBtn = document.createElement("button");
+                 closeBtn.type = "button";
+                 closeBtn.className = "c-tabs__close";
                 closeBtn.setAttribute("aria-label", labelText(this, "close", "Close") + " " + label);
                 closeBtn.textContent = "×";
                 closeBtn.addEventListener("click", (e) => {
@@ -271,8 +272,18 @@ class ContourTabs extends ContourBase {
                   if (remaining.length) remaining[0].click();
                 });
                 btn.appendChild(closeBtn);
-              }
-              list.appendChild(btn);
+               }
+               // R34-11: the close is a SIBLING of the tab inside a wrapper, not
+               // nested in it — a tab (role=tab) must not contain another control.
+               if (closeBtn) {
+                 const item = document.createElement("div");
+                 item.className = "c-tabs__item";
+                 item.appendChild(btn);
+                 item.appendChild(closeBtn);
+                 list.appendChild(item);
+               } else {
+                 list.appendChild(btn);
+               }
               const panel = document.createElement("div");
               panel.className = "c-tabs__panel";
               panel.id = panelId;

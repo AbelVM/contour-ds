@@ -360,6 +360,12 @@
     transform: translateY(1px);
   }
 
+  /* R34-11: a closable tab and its sibling close control sit in one wrapper. */
+  .c-tabs__item {
+    display: inline-flex;
+    align-items: center;
+  }
+
   /* DRAGGABLE — drag source with native DnD + keyboard move */
   .c-draggable {
     cursor: grab;
