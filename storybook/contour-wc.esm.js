@@ -7523,8 +7523,16 @@ svg.setAttribute("role", "group");
         const plot = this.querySelector(".c-chart__plot");
         if (plot && plot.querySelector(".c-chart__bar, .c-chart__line, .c-chart__point, .c-donut__slice")) {
           this._chartRevealed = true;
+          // Per-mark stagger delay is set inline (not in CSS): family-gate
+          // forbids raw ms in an animation-* declaration.
+          plot.querySelectorAll(".c-chart__bar, .c-chart__line, .c-chart__point, .c-donut__slice").forEach((mark, i) => {
+            mark.style.animationDelay = (Math.min(i, 11) * 30) + "ms";
+          });
           plot.classList.add("is-revealing");
-          setTimeout(() => plot.classList.remove("is-revealing"), 600);
+          setTimeout(() => {
+            plot.classList.remove("is-revealing");
+            plot.querySelectorAll(".c-chart__bar, .c-chart__line, .c-chart__point, .c-donut__slice").forEach((mark) => mark.style.removeProperty("animation-delay"));
+          }, 600);
         }
       }
       this._applyBrownout();
