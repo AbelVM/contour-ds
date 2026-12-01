@@ -37,6 +37,7 @@
     "audit:press-feedback": "node tools/audit/press-feedback.mjs",
     "audit:nested-interactive": "node tools/audit/nested-interactive.mjs",
     "audit:state-shapes": "node tools/audit/state-shapes.mjs",
+    "audit:affordance-parity": "node tools/audit/affordance-parity.mjs",
     "check:markup": "node tools/check-markup.mjs",
     "check:layout": "node tools/check-layout.mjs",
     "check:diagnostics": "node tools/check-diagnostics.mjs",

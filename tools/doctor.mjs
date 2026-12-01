@@ -115,6 +115,7 @@ const gates = [
   ["press-feedback", "node", ["tools/audit/press-feedback.mjs"]],
   ["nested-interactive", "node", ["tools/audit/nested-interactive.mjs"]],
   ["state-shapes", "node", ["tools/audit/state-shapes.mjs"]],
+  ["affordance-parity", "node", ["tools/audit/affordance-parity.mjs"]],
   ["forced-colors-marks", "node", ["tools/audit/forced-colors-marks.mjs"]],
   ["registry-publish", "node", ["tools/audit/registry-publish.mjs"]],
   ["calm-motion", "node", ["tools/audit/calm-motion.mjs"]],
@@ -170,6 +171,7 @@ const BROWSER_GATES = new Set([
   "press-feedback",
   "nested-interactive",
   "state-shapes",
+  "affordance-parity",
   "workspace-shell",
 ]);
 const nodeOnly = process.argv.includes("--node-only");

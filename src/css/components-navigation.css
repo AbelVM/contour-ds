@@ -53,6 +53,18 @@
     transition: color var(--dur-fast) var(--ease-standard);
   }
 
+  /* R34-118: the tab signals its action on hover AND keyboard focus, not only
+     when selected — the same colour lift, plus a visible focus ring. */
+  .c-tabs__tab:hover {
+    color: var(--color-text);
+  }
+  .c-tabs__tab:focus-visible {
+    color: var(--color-text);
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-xs);
+  }
+
   .c-tabs__tab::after {
     content: "";
     position: absolute;
