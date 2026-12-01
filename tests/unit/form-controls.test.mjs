@@ -137,4 +137,25 @@ describe("form-associated controls (R32-09)", () => {
     expect(input.value).toBe("#ff0000");
     expect(input.required).toBe(true);
   });
+
+  it("contour-rating reflects value as filled stars", async () => {
+    const el = await mount("contour-rating", { value: "3", max: "5" });
+    expect(el.querySelectorAll(".c-rating__star--filled")).toHaveLength(3);
+    expect(el.querySelectorAll(".c-rating__star")).toHaveLength(5);
+  });
+
+  it("contour-file-upload reflects accept / multiple onto the file input", async () => {
+    const el = await mount("contour-file-upload", { accept: ".png", multiple: "" });
+    const input = el.querySelector(".c-file-upload__input");
+    expect(input).toBeTruthy();
+    expect(input.accept).toBe(".png");
+    expect(input.multiple).toBe(true);
+  });
+
+  it("contour-tags-input disables its inner text input", async () => {
+    const el = await mount("contour-tags-input", { disabled: "", value: '["a"]' });
+    const input = el.querySelector(".c-tags-input__input");
+    expect(input).toBeTruthy();
+    expect(input.disabled).toBe(true);
+  });
 });
