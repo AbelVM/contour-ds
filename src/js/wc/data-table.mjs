@@ -496,14 +496,18 @@ if (isSelect) {
       const handleSort = (th) => {
         const idx = Number(th.dataset.sortIndex);
         if (!Number.isFinite(idx)) return;
+        // R34-122: three-state cycle — ascending → descending → none (reset), so
+        // a reader can clear the sort from the header without a separate control.
         if (this._sortCol === idx) {
-          this._sortDir = (this._sortDir === 1) ? -1 : 1;
+          if (this._sortDir === 1) this._sortDir = -1;
+          else { this._sortCol = null; this._sortDir = 1; }
         } else {
           this._sortCol = idx;
           this._sortDir = 1;
         }
-        this.dispatchEvent(new CustomEvent("contour:sort", { bubbles: true, composed: true, detail: { column: idx, direction: this._sortDir === 1 ? "ascending" : "descending" } }));
-        this.dispatchEvent(new CustomEvent("contour:filter-change", { bubbles: true, composed: true, detail: { source: "table", filter: { sort: idx, sortDir: this._sortDir === 1 ? "ascending" : "descending" } } }));
+        const dir = this._sortCol === idx ? (this._sortDir === 1 ? "ascending" : "descending") : "none";
+        this.dispatchEvent(new CustomEvent("contour:sort", { bubbles: true, composed: true, detail: { column: idx, direction: dir } }));
+        this.dispatchEvent(new CustomEvent("contour:filter-change", { bubbles: true, composed: true, detail: { source: "table", filter: { sort: this._sortCol === idx ? idx : null, sortDir: dir } } }));
         this.requestRender();
       };
       this.addEventListener("click", (e) => {

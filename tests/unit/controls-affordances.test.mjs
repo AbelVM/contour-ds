@@ -13,6 +13,7 @@ async function load() {
   await import("../../src/js/wc/forms-controls.mjs"); // range
   await import("../../src/js/wc/navigation-tree.mjs"); // command
   await import("../../src/js/wc/behaviours.mjs"); // tabs
+  await import("../../src/js/wc/data-table.mjs"); // table (sort)
 }
 // jsdom's attachInternals stub has no setFormValue; provide one so form-associated
 // controls (the range) enhance without an unhandled async throw.
@@ -73,5 +74,24 @@ describe("host-scoped persistence keys (R34-13)", () => {
     // tabs activation path in jsdom.
     const src = readFileSync("src/js/wc/behaviours.mjs", "utf8");
     expect(src).toMatch(/"c-tabs-" \+ host\.id/);
+  });
+});
+describe("sort affordance reset (R34-122)", () => {
+  it("cycles ascending -> descending -> none", async () => {
+    const cols = JSON.stringify([{ key: "id", label: "ID", sort: true }]);
+    const rows = JSON.stringify([{ id: "r1" }, { id: "r2" }]);
+    const el = mount("contour-table", { columns: cols, rows: rows });
+    await sleep(30);
+    const th = () => el.querySelector("th[aria-sort]");
+    expect(th()).toBeTruthy();
+    th().dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    await sleep(20);
+    expect(th().getAttribute("aria-sort")).toBe("ascending");
+    th().dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    await sleep(20);
+    expect(th().getAttribute("aria-sort")).toBe("descending");
+    th().dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    await sleep(20);
+    expect(th().getAttribute("aria-sort")).toBe("none");
   });
 });
