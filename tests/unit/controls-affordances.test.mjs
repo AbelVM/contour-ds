@@ -144,3 +144,18 @@ describe("dense row selection count (R34-123)", () => {
     expect(el.querySelector(".c-table__selection-status").textContent).toBe("");
   });
 });
+
+describe("resize handle reset (R34-126)", () => {
+  it("double-click resets the split to 50%", async () => {
+    await import("../../src/js/wc/interaction.mjs");
+    const el = mount("contour-resizable", { value: "30" });
+    await sleep(20);
+    const handle = el.querySelector(".c-resize-handle");
+    expect(handle).toBeTruthy();
+    expect(handle.getAttribute("role")).toBe("separator");
+    handle.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+    await sleep(10);
+    expect(el.getAttribute("value")).toBe("50");
+    expect(handle.getAttribute("aria-valuenow")).toBe("50");
+  });
+});

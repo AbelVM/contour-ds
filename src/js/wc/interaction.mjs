@@ -481,6 +481,18 @@ class ContourResizable extends ContourBase {
         const frac = span > 0 ? Math.min(0.9, Math.max(0.1, pos / span)) : 0.5;
         applySplit(Math.round(frac * 100));
       };
+      // R34-126: double-click the handle to reset the split to its default, so
+      // the handle is discoverable as a reversible control, not a one-way drag.
+      this.addEventListener("dblclick", (e) => {
+        const handle = this.querySelector(".c-resize-handle");
+        if (!handle || e.target !== handle) return;
+        e.preventDefault();
+        applySplit(50);
+        this.setAttribute("value", "50");
+        this._splitValue = null;
+        const rect = this.getBoundingClientRect();
+        this.dispatchEvent(new CustomEvent("contour:resize", { bubbles: true, composed: true, detail: { value: 50, width: Math.round(rect.width), height: Math.round(rect.height) } }));
+      });
       this.addEventListener("pointerdown", (e) => {
         const handle = this.querySelector(".c-resize-handle");
         if (!handle || e.target !== handle) return;
