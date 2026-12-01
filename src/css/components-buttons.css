@@ -25,7 +25,12 @@
     letter-spacing: -0.005em;
     line-height: 1.1;
     text-decoration: none;
-    white-space: nowrap;
+    /* R33-37: wrap long labels instead of overflowing the page (short labels
+       render identically to nowrap). The max size gives normal white-space a
+       width to wrap at. */
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-inline-size: 100%;
     cursor: pointer;
     touch-action: manipulation;
     box-shadow: var(--btn-shadow);
