@@ -16,9 +16,13 @@
  *     `tools/build.mjs --single` — a non-atomic rewrite of `dist/` while every
  *     other gate is reading it. See SERIAL below.
  *
- * Concurrency is `DOCTOR_JOBS` (default: min(4, availableParallelism())). Four
- * is the ceiling because the slow gates are browser gates: each one launches a
- * Chromium of its own, and the point of the sweep is to finish, not to thrash.
+ * Concurrency defaults to half the available CPUs for each pool (floor 1), so a
+ * small CI box stays conservative and a workstation uses what it has. The pools
+ * run concurrently — node gates are lightweight file readers, browser gates each
+ * launch a Chromium and are mostly wait-bound — so together they stay near the
+ * core count without oversubscribing. The perf lane (gates that measure timing)
+ * defaults to 2 so a busy machine cannot push a healthy tree over a millisecond
+ * budget. Override with DOCTOR_JOBS_NODE / DOCTOR_JOBS_BROWSER / DOCTOR_JOBS_PERF.
  *
  * Run: node tools/doctor.mjs [--json]
  */
@@ -231,27 +235,50 @@ for (let i = 0; i < present.length; i += 1) {
   flush();
 }
 
-// Phase 2 — readers through two bounded pools:
-//   Node gates: higher concurrency (lightweight file readers)
-//   Browser gates: lower concurrency (each launches its own Chromium)
-// The two pools run concurrently since they use different resources.
-const nodeJobs = Math.max(
-  1,
-  Number(process.env.DOCTOR_JOBS_NODE) || Math.min(8, availableParallelism?.() ?? 1),
-);
-const browserJobs = Math.max(
-  1,
-  Number(process.env.DOCTOR_JOBS_BROWSER) || Math.min(2, availableParallelism?.() ?? 1),
-);
+// Phase 2 — readers through three bounded pools:
+//   Node gates: lightweight file readers
+//   Browser gates: each launches its own Chromium, and are mostly wait-bound
+//   Perf gates: browser gates that MEASURE timing (frame p75, slow-frame %, GC,
+//     endurance). They are contention-sensitive: run them at low concurrency so a
+//     busy machine does not push a healthy tree over a millisecond budget. Left
+//     in the fast browser pool they flake under load (glass-budget failed at 12
+//     concurrent Chromiums, passed 7/7 alone).
+// Each pool defaults to half the available CPUs (floor 1) except the perf lane,
+// which defaults to 2. The pools run concurrently, so together they stay near the
+// core count. The browser pool was once pinned at 2, which left a 24-core box
+// two-thirds idle while the long poles (check-rtl, guide-hydration,
+// contrast-cross-browser) queued two at a time.
+const PERF_GATES = new Set([
+  "glass-budget",
+  "perf-budget",
+  "calm-motion",
+  "streaming-endurance",
+  "mixed-page-stress",
+  "overlay-stress",
+  "data-stress",
+  "heap-gc",
+]);
+const cpus = availableParallelism?.() ?? 1;
+const half = Math.max(1, Math.floor(cpus / 2));
+const nodeJobs = Math.max(1, Number(process.env.DOCTOR_JOBS_NODE) || half);
+const browserJobs = Math.max(1, Number(process.env.DOCTOR_JOBS_BROWSER) || half);
+const perfJobs = Math.max(1, Number(process.env.DOCTOR_JOBS_PERF) || Math.min(2, half || 1));
 
 const nodeWork = present
   .map((g, i) => [g, i])
   .filter(([g]) => !BROWSER_GATES.has(g[0]));
 const browserWork = present
   .map((g, i) => [g, i])
-  .filter(([g]) => BROWSER_GATES.has(g[0]));
+  .filter(([g]) => BROWSER_GATES.has(g[0]) && !PERF_GATES.has(g[0]));
+const perfWork = present
+  .map((g, i) => [g, i])
+  .filter(([g]) => PERF_GATES.has(g[0]));
 
-await Promise.all([drain(nodeWork, nodeJobs), drain(browserWork, browserJobs)]);
+await Promise.all([
+  drain(nodeWork, nodeJobs),
+  drain(browserWork, browserJobs),
+  drain(perfWork, perfJobs),
+]);
 
 const allOk = results.every((r) => r.ok);
 

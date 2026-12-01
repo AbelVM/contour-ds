@@ -8,9 +8,13 @@
  *
  * This does NOT require network access — it installs from the locally
  * generated tarball, simulating what a consumer would do after `npm publish`.
+ *
+ * The fixtures are independent (each installs the same read-only tarball into
+ * its own node_modules), so they install and verify concurrently. Every
+ * assertion is unchanged — only the scheduling is concurrent.
  */
 
-import { execSync } from 'node:child_process';
+import { exec } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
@@ -34,8 +38,14 @@ function fail(msg, err) {
   if (err) console.log(`         ${err.message}`);
 }
 
+/** Run a shell command, resolving with stdout or rejecting with the error. */
 function run(cmd, opts = {}) {
-  return execSync(cmd, { stdio: 'pipe', encoding: 'utf8', ...opts });
+  return new Promise((resolve, reject) => {
+    exec(cmd, { stdio: 'pipe', encoding: 'utf8', ...opts }, (err, stdout, stderr) => {
+      if (err) { err.stdout = stdout; err.stderr = stderr; reject(err); }
+      else resolve(stdout);
+    });
+  });
 }
 
 /**
@@ -72,7 +82,7 @@ function collectSpecifiers(dir) {
 console.log('Step 1: generating npm tarball from dist/');
 
 try {
-  run('npm pack --pack-destination .', { cwd: ROOT });
+  await run('npm pack --pack-destination .', { cwd: ROOT });
   if (!existsSync(TARBALL)) {
     fail(`tarball was not produced at ${TARBALL}`);
     process.exit(1);
@@ -84,7 +94,7 @@ try {
   process.exit(1);
 }
 
-// ── Step 2: install into each fixture ─────────────────────────────────────
+// ── Step 2: install into each fixture (concurrently) ──────────────────────
 
 const fixtures = readdirSync(FIXTURES).filter((f) =>
   existsSync(join(FIXTURES, f, 'package.json'))
@@ -92,32 +102,30 @@ const fixtures = readdirSync(FIXTURES).filter((f) =>
 
 console.log(`\nStep 2: installing tarball into ${fixtures.length} fixture(s)`);
 
-for (const fixture of fixtures) {
+async function verifyFixture(fixture) {
   const dir = join(FIXTURES, fixture);
   console.log(`\n  Fixture: ${fixture}`);
 
   // Remove any existing node_modules to ensure a clean install
   const nm = join(dir, 'node_modules');
   if (existsSync(nm)) {
-    try { run(`rm -rf "${nm}"`, { cwd: dir }); } catch {}
+    try { await run(`rm -rf "${nm}"`, { cwd: dir }); } catch { /* ignore */ }
   }
 
   // Install from the local tarball
   try {
-    run(`npm install "${TARBALL}" --no-save --no-audit --no-fund --prefer-offline`, {
-      cwd: dir,
-    });
+    await run(`npm install "${TARBALL}" --no-save --no-audit --no-fund --prefer-offline`, { cwd: dir });
     ok('tarball installed cleanly');
   } catch (err) {
     fail(`npm install failed in ${fixture}`, err);
-    continue;
+    return;
   }
 
   // Verify the package files exist in node_modules
   const pkgDir = join(dir, 'node_modules', 'contour-ds');
   if (!existsSync(pkgDir)) {
     fail(`contour-ds not found in ${fixture}/node_modules`);
-    continue;
+    return;
   }
   ok('contour-ds present in node_modules');
 
@@ -263,12 +271,14 @@ for (const fixture of fixtures) {
   }
 }
 
+await Promise.all(fixtures.map(verifyFixture));
+
 // ── Step 3: summary ───────────────────────────────────────────────────────
 
 console.log(`\nStep 3: summary — ${passes} passed, ${failures} failed`);
 
 // Clean up the tarball so it doesn't get committed
-try { run(`rm -f "${TARBALL}"`); } catch {}
+try { await run(`rm -f "${TARBALL}"`); } catch { /* ignore */ }
 
 if (failures > 0) {
   process.exit(1);
