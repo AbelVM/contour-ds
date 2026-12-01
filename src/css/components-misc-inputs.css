@@ -83,8 +83,9 @@
   /* Toast host — owned by system so Contour.toast() works on any page. */
   .c-toast-host {
     position: fixed;
-    inset-block-end: var(--space-md);
-    inset-inline-end: var(--space-md);
+    /* R34-83: keep toasts clear of the home indicator / bottom navigation. */
+    inset-block-end: calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
+    inset-inline-end: calc(var(--space-md) + env(safe-area-inset-right, 0px));
     z-index: var(--z-toast);
     display: grid;
     gap: var(--space-2xs);

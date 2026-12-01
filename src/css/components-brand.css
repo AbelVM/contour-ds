@@ -64,6 +64,8 @@
     background: color-mix(in oklab, var(--color-canvas) 86%, transparent);
     backdrop-filter: blur(16px) saturate(1.4);
     border-block-end: 1px solid var(--color-border-subtle);
+    /* R34-83: a sticky header sits under the status bar / notch on mobile. */
+    padding-block-start: env(safe-area-inset-top, 0px);
   }
 
 /* Scrolled header gets shadow (BY-29): scroll listener toggles class; shadows reserved for things that float. */

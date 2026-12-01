@@ -86,7 +86,7 @@ export interface ContourDocsShellElement extends ContourElement{title?:S;lede?:S
 export interface ContourDonutElement extends ContourDataElement{value?:S;values?:S;items?:S;label?:S;color?:S;src?:S;note?:S;}
 export interface ContourDonutGlyphElement extends ContourElement{size?:S;value?:S;color?:S;strokeWidth?:S;bgColor?:S;}
 export interface ContourDotElement extends ContourElement{variant?:S;live?:boolean;}
-export interface ContourDrawerElement extends ContourElement{title?:S;body?:S;size?:S;}
+export interface ContourDrawerElement extends ContourElement{title?:S;body?:S;size?:S;mode?:S;}
 export interface ContourDropIndicatorElement extends ContourElement{label?:S;open?:boolean;}
 export interface ContourDropZoneElement extends ContourElement{label?:S;}
 export interface ContourDropdownElement extends ContourElement{label?:S;items?:S;}
@@ -182,7 +182,7 @@ export interface ContourSectionHeadElement extends ContourElement{title?:S;desc?
 export interface ContourSegmentedElement extends ContourFormElementBase{options?:S;items?:S;selected?:S;label?:S;value?:S;}
 export interface ContourSelectElement extends ContourFormElementBase{options?:S;items?:S;required?:boolean;label?:S;placeholder?:S;disabled?:boolean;error?:S;help?:S;value?:S;name?:S;multiple?:boolean;autocomplete?:S;}
 export interface ContourSelectionGroupElement extends ContourElement{selected?:S;mode?:S;}
-export interface ContourSheetElement extends ContourElement{title?:S;body?:S;size?:S;}
+export interface ContourSheetElement extends ContourElement{title?:S;body?:S;size?:S;mode?:S;}
 export interface ContourShortcutElement extends ContourElement{key?:S;label?:S;}
 export interface ContourShortcutListFullElement extends ContourElement{title?:S;}
 export interface ContourShortcutPanelFullElement extends ContourElement{title?:S;}

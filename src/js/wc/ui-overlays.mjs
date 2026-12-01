@@ -942,6 +942,8 @@ class ContourHoverCard extends ContourBase {
         if (hideTimer) clearTimeout(hideTimer);
         hideTimer = setTimeout(hide, 300);
       };
+      // R34-15: open state is readable for the explicit touch/pen tap toggle.
+      const isOpen = () => (hasPopover ? this.matches(":popover-open") : this.classList.contains("is-open"));
       // WCAG 1.4.13: hoverable — moving the pointer onto the card keeps it open.
       this.addEventListener("mouseenter", cancelTimers);
       this.addEventListener("mouseleave", scheduleHide);
@@ -966,13 +968,26 @@ class ContourHoverCard extends ContourBase {
         const onLeave = () => { scheduleHide(); };
         const onFocus = () => show(trigger);
         const onBlur = () => { scheduleHide(); };
-        const onClick = (e) => { if (e && e.preventDefault) e.preventDefault(); };
+        // R34-15: mouse hover and keyboard focus are the hover/focus paths above;
+        // a touch or pen tap is its own path — it toggles the card explicitly
+        // (there is no hover on a coarse pointer). A mouse click is swallowed so
+        // it does not immediately close a card the hover already opened.
+        let lastPointerType = "mouse";
+        const onPointerDown = (e) => { lastPointerType = e.pointerType || "mouse"; };
+        const onClick = (e) => {
+          if (e && e.preventDefault) e.preventDefault();
+          if (lastPointerType === "touch" || lastPointerType === "pen") {
+            if (isOpen()) hide(); else show(trigger);
+          }
+        };
+        trigger.addEventListener("pointerdown", onPointerDown);
         trigger.addEventListener("mouseenter", onEnter);
         trigger.addEventListener("mouseleave", onLeave);
         trigger.addEventListener("focus", onFocus);
         trigger.addEventListener("blur", onBlur);
         trigger.addEventListener("click", onClick);
         this._hoverAnchorCleanup = () => {
+          trigger.removeEventListener("pointerdown", onPointerDown);
           trigger.removeEventListener("mouseenter", onEnter);
           trigger.removeEventListener("mouseleave", onLeave);
           trigger.removeEventListener("focus", onFocus);

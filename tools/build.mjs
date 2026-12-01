@@ -446,6 +446,7 @@ const SHARED_EXPORTS = [
   "setHTML", "simple", "statusIcon", "supportsUntilFound", "unwrapBounds", "warnBadJson", "wcEmitOverlay",
   "withBrownout",
   "PROPERTY_FIELDS", "normalizeProperty", "propertyDescriptor", "propertyTypeOf",
+  "contourDiagnosticsEnabled", "setContourDiagnostics",
   "MARKER_SHAPES", "arcPath", "assignMarkers", "barRects", "compassNeedle", "contourPaths", "donutSlices",
   "isMissing", "marchingSquares", "markerStyles", "niceTicks", "polylinePoints", "scaleBarTicks", "smoothPath",
   "modalContain", "wcReset", "wireCombobox", "wireCopy", "wireMenu", "wirePagination", "wireRemovable",

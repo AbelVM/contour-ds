@@ -1,6 +1,12 @@
 import { setHTML, ContourBase, define, onDispose, sanitizeHtml, headingTag , warnBadJson, contourId, flagOn, labelText, statusIcon } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 import { wireRemovable, modalContain } from './behaviours.mjs';
+// R34-03: a drawer/sheet/dialog is modal by default; `mode="inline"` opts out
+// of aria-modal, sibling inerting and the scroll lock (an inline panel is part
+// of the page flow, not a modal takeover).
+function overlayIsModal(host) {
+  return host.getAttribute("mode") !== "inline";
+}
 // R31-12: an authored `open` at load displays the modal (CSS [open]) but never
 // ran show(), so it was not actually modal — no aria-modal, no inert siblings,
 // no focus inside. Engage the modal for an initial open without re-entering
@@ -8,8 +14,12 @@ import { wireRemovable, modalContain } from './behaviours.mjs';
 function engageInitialModal(host) {
   if (!host.hasAttribute("open") || host._modalEngaged) return;
   host._modalEngaged = true;
-  host.setAttribute("aria-modal", "true");
-  modalContain(host, true);
+  host._overlayOpen = true;
+  host.classList.add("is-open");
+  if (overlayIsModal(host)) {
+    host.setAttribute("aria-modal", "true");
+    modalContain(host, true);
+  }
   const focusable = host.querySelector("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
   if (focusable) { try { focusable.focus(); } catch (e) {} }
 }
@@ -18,10 +28,10 @@ function syncDeclarativeOpen(host, name, newValue, wired) {
   if (name !== "open" || !wired || host._declarativeOpen) return;
   host._declarativeOpen = true;
   try {
-    if (newValue !== null && !host.hasAttribute("aria-modal")) {
+    if (newValue !== null && !host._overlayOpen) {
       host.removeAttribute("open");
       host.show();
-    } else if (newValue === null && host.hasAttribute("aria-modal")) {
+    } else if (newValue === null && host._overlayOpen) {
       host.close();
     }
   } finally {
@@ -83,10 +93,31 @@ class ContourDialog extends ContourBase {
       if (this._wiredDialog) return;
       this._wiredDialog = true;
       this.returnValue = "";
-      onDispose(this, () => { if (this.hasAttribute("open")) modalContain(this, false); });
+      // R34-02: the host is a fixed modal, not a native <dialog>, so ::backdrop
+      // is a no-op on it. Modal mode owns a real generated scrim instead (an
+      // author-supplied native <dialog> keeps its own ::backdrop and skips this).
+      this._ensureScrim = () => {
+        if (this._overlayScrim || this.querySelector("dialog") || this.tagName === "DIALOG") return;
+        const s = document.createElement("div");
+        s.className = "c-scrim is-open";
+        s.setAttribute("data-contour-overlay-scrim", "");
+        s.addEventListener("click", () => this.close());
+        document.body.appendChild(s);
+        this._overlayScrim = s;
+      };
+      this._removeScrim = () => {
+        if (!this._overlayScrim) return;
+        this._overlayScrim.remove();
+        this._overlayScrim = null;
+      };
+      onDispose(this, () => {
+        if (this.hasAttribute("open")) modalContain(this, false);
+        this._removeScrim();
+      });
 // open attribute is written, never observed — no render re-entry.
       this.show = () => {
         if (this.hasAttribute("open")) return;
+        this._overlayOpen = true;
         this._dialogLastFocus = document.activeElement;
         // Guard our own `open` write: syncDeclarativeOpen would otherwise see the
         // attribute change (aria-modal is not set yet) and re-enter show(), firing
@@ -97,6 +128,7 @@ class ContourDialog extends ContourBase {
         const dlg = this.querySelector("dialog") || (this.tagName === "DIALOG" ? this : null);
         if (dlg && typeof dlg.showModal === "function") { try { dlg.showModal(); } catch (e) {} }
         modalContain(this, true);
+        this._ensureScrim();
         // Focus the close button or the first focusable, like the shadow twin.
         const focusable = this.querySelector("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
         if (focusable) { try { focusable.focus(); } catch (e) {} }
@@ -107,7 +139,8 @@ class ContourDialog extends ContourBase {
         // syncDeclarativeOpen (the host removed the attribute first); an engaged
         // modal (aria-modal still set) must still release its inert siblings, or
         // a lower stacked dialog stays inert.
-        const wasOpen = this.hasAttribute("open") || this.hasAttribute("aria-modal");
+        const wasOpen = this.hasAttribute("open") || this.hasAttribute("aria-modal") || this._overlayOpen;
+        this._overlayOpen = false;
         const dlg = this.querySelector("dialog") || (this.tagName === "DIALOG" ? this : null);
         if (dlg && typeof dlg.close === "function") dlg.close();
         // Guard our own `open` removal so syncDeclarativeOpen does not re-enter
@@ -115,6 +148,7 @@ class ContourDialog extends ContourBase {
         this._declarativeOpen = true;
         try { if (this.hasAttribute("open")) this.removeAttribute("open"); } finally { this._declarativeOpen = false; }
         this.removeAttribute("aria-modal");
+        this._removeScrim();
         if (wasOpen) {
           modalContain(this, false);
           this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true }));
@@ -641,8 +675,8 @@ class ContourAccordion extends ContourBase {
   }
 define("contour-accordion", ContourAccordion);
 class ContourDrawer extends ContourBase {
-    static get observed() { return ["title", "body", "size", "open"]; }
-    static get properties() { return { title: { attribute: "title" }, body: { attribute: "body" }, size: { attribute: "size" } }; }
+    static get observed() { return ["title", "body", "size", "open", "mode"]; }
+    static get properties() { return { title: { attribute: "title" }, body: { attribute: "body" }, size: { attribute: "size" }, mode: { attribute: "mode" } }; }
     attributeChangedCallback(name, oldValue, newValue) {
       if (name === "open") { syncDeclarativeOpen(this, name, newValue, this._wiredDrawer); return; }
       super.attributeChangedCallback(name, oldValue, newValue);
@@ -709,31 +743,63 @@ class ContourDrawer extends ContourBase {
       this.returnValue = "";
       onDispose(this, () => { if (this.hasAttribute("open")) modalContain(this, false); });
       this._drawerLastFocus = null;
+      // R34-03: modal mode owns a generated scrim (the panel can look open
+      // without a backdrop otherwise); inline mode never creates one.
+      this._ensureScrim = () => {
+        if (this._overlayScrim) return;
+        const s = document.createElement("div");
+        s.className = "c-scrim is-open";
+        s.setAttribute("data-contour-overlay-scrim", "");
+        s.addEventListener("click", () => this.close());
+        document.body.appendChild(s);
+        this._overlayScrim = s;
+      };
+      this._removeScrim = () => {
+        if (!this._overlayScrim) return;
+        this._overlayScrim.remove();
+        this._overlayScrim = null;
+      };
+      onDispose(this, () => {
+        if (this.hasAttribute("open") || this._overlayOpen) modalContain(this, false);
+        this._removeScrim();
+      });
       this.show = () => {
         if (this.hasAttribute("open")) return;
+        this._overlayOpen = true;
         this._drawerLastFocus = document.activeElement;
         // Guard our own `open` write (see ContourDialog.show): re-entry doubles
         // contour:open and leaks a modalContain depth.
         this._declarativeOpen = true;
         try { this.setAttribute("open", ""); } finally { this._declarativeOpen = false; }
-        this.setAttribute("aria-modal", "true");
         this.classList.add("is-open");
-        modalContain(this, true);
+        // R34-03: only modal mode takes over the page (aria-modal + inert
+        // siblings + scroll lock + scrim); inline mode is page furniture.
+        if (overlayIsModal(this)) {
+          this.setAttribute("aria-modal", "true");
+          modalContain(this, true);
+          this._ensureScrim();
+        } else {
+          this.removeAttribute("aria-modal");
+        }
         const focusable = this.querySelector("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
         if (focusable) { try { focusable.focus(); } catch (e) {} }
         this.dispatchEvent(new CustomEvent("contour:open", { bubbles: true, composed: true }));
       };
       this.close = () => {
         // `open` may already be gone via syncDeclarativeOpen; an engaged modal
-        // (aria-modal set) must still release its inert siblings.
-        if (!this.hasAttribute("open") && !this.hasAttribute("aria-modal")) return;
+        // (or an open inline panel) must still release its state.
+        if (!this.hasAttribute("open") && !this._overlayOpen) return;
+        this._overlayOpen = false;
         // Guard our own `open` removal (see ContourDialog.close): re-entry
         // doubles the close event and the modalContain release.
         this._declarativeOpen = true;
         try { this.removeAttribute("open"); } finally { this._declarativeOpen = false; }
-        this.removeAttribute("aria-modal");
         this.classList.remove("is-open");
-        modalContain(this, false);
+        if (overlayIsModal(this)) {
+          this.removeAttribute("aria-modal");
+          modalContain(this, false);
+        }
+        this._removeScrim();
         this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true }));
         const last = this._drawerLastFocus;
         if (last && typeof last.focus === "function") { try { last.focus(); } catch (e) {} }
@@ -766,8 +832,8 @@ class ContourDrawer extends ContourBase {
   }
   define("contour-drawer", ContourDrawer);
 class ContourSheet extends ContourBase {
-    static get observed() { return ["title", "body", "size", "open"]; }
-    static get properties() { return { title: { attribute: "title" }, body: { attribute: "body" }, size: { attribute: "size" } }; }
+    static get observed() { return ["title", "body", "size", "open", "mode"]; }
+    static get properties() { return { title: { attribute: "title" }, body: { attribute: "body" }, size: { attribute: "size" }, mode: { attribute: "mode" } }; }
     attributeChangedCallback(name, oldValue, newValue) {
       if (name === "open") { syncDeclarativeOpen(this, name, newValue, this._wiredSheet); return; }
       super.attributeChangedCallback(name, oldValue, newValue);
@@ -834,31 +900,60 @@ class ContourSheet extends ContourBase {
       this.returnValue = "";
       onDispose(this, () => { if (this.hasAttribute("open")) modalContain(this, false); });
       this._sheetLastFocus = null;
+      // R34-03: modal sheet owns a generated scrim; inline sheet never does.
+      this._ensureScrim = () => {
+        if (this._overlayScrim) return;
+        const s = document.createElement("div");
+        s.className = "c-scrim is-open";
+        s.setAttribute("data-contour-overlay-scrim", "");
+        s.addEventListener("click", () => this.close());
+        document.body.appendChild(s);
+        this._overlayScrim = s;
+      };
+      this._removeScrim = () => {
+        if (!this._overlayScrim) return;
+        this._overlayScrim.remove();
+        this._overlayScrim = null;
+      };
+      onDispose(this, () => {
+        if (this.hasAttribute("open") || this._overlayOpen) modalContain(this, false);
+        this._removeScrim();
+      });
       this.show = () => {
         if (this.hasAttribute("open")) return;
+        this._overlayOpen = true;
         this._sheetLastFocus = document.activeElement;
         // Guard our own `open` write (see ContourDialog.show): re-entry doubles
         // contour:open and leaks a modalContain depth.
         this._declarativeOpen = true;
         try { this.setAttribute("open", ""); } finally { this._declarativeOpen = false; }
-        this.setAttribute("aria-modal", "true");
         this.classList.add("is-open");
-        modalContain(this, true);
+        if (overlayIsModal(this)) {
+          this.setAttribute("aria-modal", "true");
+          modalContain(this, true);
+          this._ensureScrim();
+        } else {
+          this.removeAttribute("aria-modal");
+        }
         const focusable = this.querySelector("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
         if (focusable) { try { focusable.focus(); } catch (e) {} }
         this.dispatchEvent(new CustomEvent("contour:open", { bubbles: true, composed: true }));
       };
       this.close = () => {
         // `open` may already be gone via syncDeclarativeOpen; an engaged modal
-        // (aria-modal set) must still release its inert siblings.
-        if (!this.hasAttribute("open") && !this.hasAttribute("aria-modal")) return;
+        // (or an open inline panel) must still release its state.
+        if (!this.hasAttribute("open") && !this._overlayOpen) return;
+        this._overlayOpen = false;
         // Guard our own `open` removal (see ContourDialog.close): re-entry
         // doubles the close event and the modalContain release.
         this._declarativeOpen = true;
         try { this.removeAttribute("open"); } finally { this._declarativeOpen = false; }
-        this.removeAttribute("aria-modal");
         this.classList.remove("is-open");
-        modalContain(this, false);
+        if (overlayIsModal(this)) {
+          this.removeAttribute("aria-modal");
+          modalContain(this, false);
+        }
+        this._removeScrim();
         this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true }));
         const last = this._sheetLastFocus;
         if (last && typeof last.focus === "function") { try { last.focus(); } catch (e) {} }

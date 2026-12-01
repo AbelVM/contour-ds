@@ -646,6 +646,10 @@
   const _ContourBaseParent = (typeof HTMLElement !== "undefined") ? HTMLElement : Object;
   // R31-39: constructors whose property accessors are already installed.
   const INSTALLED_PROPS = new WeakSet();
+  // R34-35: opt-in lifecycle diagnostics (page-wide, off by default).
+  let DIAG = typeof location !== "undefined" && /[?&]contour-diag\b/.test(location.search || "");
+  export function contourDiagnosticsEnabled() { return DIAG; }
+  export function setContourDiagnostics(on) { DIAG = !!on; }
   export class ContourBase extends _ContourBaseParent {
     static formAssociated = false;
     constructor() {
@@ -698,6 +702,24 @@
     }
 
     /**
+     * R34-35: opt-in lifecycle diagnostic. Returns a snapshot of the host's
+     * render/observer/listener counters so a page (or a test) can see what the
+     * component is doing without a devtools trace. Enabled globally with
+     * `?contour-diag` (or `contourDiagnosticsEnabled()`); when off it is a pure
+     * read with no side effects.
+     */
+    contourDiagnostics() {
+      return {
+        tag: this.tagName.toLowerCase(),
+        updateMode: this.constructor.updateMode,
+        renderCount: this.renderCount,
+        observed: [...(this.constructor.observedAttributes || [])],
+        hostListeners: this._contourHostListeners ? this._contourHostListeners.length : 0,
+        childNodes: this.childNodes.length,
+      };
+    }
+
+    /**
      * Resolves one microtask after the last render has settled (render →
      * enhance → restore for a re-render, render → enhance for a first paint).
      * Read it when a caller needs the measured result of an attribute change —
@@ -733,6 +755,8 @@
 
     _countRender() {
       this._contourRenderCount = (this._contourRenderCount || 0) + 1;
+      // R34-35: opt-in lifecycle trace — one line per render, only when enabled.
+      if (DIAG) console.debug("[contour:diag] render", this.tagName.toLowerCase(), this._contourRenderCount);
     }
 
     // Install accessors once per class, so `el.value = 42` writes the attribute

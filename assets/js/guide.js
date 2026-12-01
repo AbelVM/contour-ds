@@ -118,6 +118,18 @@
 
       updateSteps();
       onboard.dataset.visible = "true";
+      // R34-79: announce the first-visit tips once, politely. The banner is a
+      // visual affordance; a screen-reader user is told it exists without the
+      // page shifting, taking focus, or modalizing the first-run experience.
+      if (!state) {
+        const live = document.createElement("p");
+        live.className = "visually-hidden";
+        live.setAttribute("aria-live", "polite");
+        onboard.appendChild(live);
+        requestAnimationFrame(() => {
+          live.textContent = "Welcome. First-visit tips are shown below the header; dismiss them any time.";
+        });
+      }
     }
   }
 

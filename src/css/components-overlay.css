@@ -36,6 +36,10 @@
     }
   }
 
+  /* R34-02: the host is a fixed modal, not a native <dialog>, so this ::backdrop
+     is a no-op on the host — kept for an author-supplied native inner <dialog>
+     (which does render it). The real scrim on the custom host is a generated
+     .c-scrim (modal mode). Full removal of this claim is a release-time change. */
   .c-dialog::backdrop {
     background: var(--color-scrim);
     backdrop-filter: blur(3px);

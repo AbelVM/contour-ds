@@ -14,6 +14,10 @@
     background: var(--color-surface-1);
     box-shadow: var(--shadow-xl);
     z-index: var(--z-drawer);
+    /* R34-83: a fixed drawer reaches the screen edges on mobile — keep content
+       clear of the notch, home indicator and side inset (0 on desktop). */
+    padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
+    padding-inline-end: env(safe-area-inset-right, 0px);
     /* Open/close transition (BY-50). Enhancement-only like the command's: an */
     opacity: 0;
     transition: opacity var(--dur-base) var(--ease-standard),

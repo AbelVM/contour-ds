@@ -817,6 +817,20 @@ class ContourColorPicker extends ContourBase {
       const hasColor = /^#?[0-9a-f]{6}([0-9a-f]{2})?$/i.test(rawValue);
       if (hasColor) { input.value = rawValue.slice(0, 7); this.removeAttribute("data-empty"); }
       else { input.value = ""; this.setAttribute("data-empty", ""); }
+      // R34-20: the empty swatch is a CSS ::before pseudo (visual only); give
+      // assistive tech real text so an empty picker is not announced as a bare
+      // colour input. The pseudo stays for the visual, this carries the words.
+      let emptyNode = this.querySelector(".c-color-picker__empty");
+      if (!hasColor) {
+        if (!emptyNode) {
+          emptyNode = document.createElement("span");
+          emptyNode.className = "c-color-picker__empty visually-hidden";
+          this.appendChild(emptyNode);
+        }
+        emptyNode.textContent = labelText(this, "no-color", "No colour");
+      } else if (emptyNode) {
+        emptyNode.remove();
+      }
       if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", label || "Color");
       // R31-68: a required picker propagates `required` to the native input, so
       // an empty (data-empty) value blocks form submission.
