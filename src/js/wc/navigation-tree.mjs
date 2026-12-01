@@ -560,7 +560,9 @@ class ContourFilterBar extends ContourBase {
       input.setAttribute("aria-label", labelText(this, "command", "Command"));
       input.setAttribute("role", "combobox");
       input.setAttribute("aria-autocomplete", "list");
-      input.setAttribute("aria-expanded", "true");
+      // R34-12: the command is a closed popover at first render, so aria-expanded
+      // starts false and the beforetoggle handler flips it — not true before open.
+      input.setAttribute("aria-expanded", "false");
        const list = this.querySelector(".c-command__list");
        if (list && !list.id) list.id = contourId("c-command-list");
        if (list && list.id) input.setAttribute("aria-controls", list.id);
@@ -766,6 +768,8 @@ class ContourFilterBar extends ContourBase {
         } else {
           this.classList.remove("is-open");
           wcEmitOverlay(this, "contour:close", {});
+          const inp = this.querySelector(".c-command__field");
+          if (inp) inp.setAttribute("aria-expanded", "false");
           this._setCommandTriggerExpanded(false);
         }
       });

@@ -210,8 +210,11 @@ export function wireTabs(host) {
       try { restored = localStorage.getItem("contour-tabs:" + host.id); } catch (e) { restored = null; }
     } else if (persist === "url") {
       try {
+        // R34-13: scope the URL key to the host id so two tab sets on one page
+        // do not share (and overwrite) a single `c-tabs` parameter.
+        const urlKey = host.id ? "c-tabs-" + host.id : "c-tabs";
         const params = new URLSearchParams(window.location.search);
-        const v = params.get("c-tabs");
+        const v = params.get(urlKey);
         if (v !== null) restored = v;
       } catch (e) { restored = null; }
     }
@@ -231,7 +234,8 @@ export function wireTabs(host) {
       wcTrack(host, host, "contour:tab-change", (e) => {
         try {
           const url = new URL(window.location.href);
-          url.searchParams.set("c-tabs", String(e.detail && e.detail.index));
+          const urlKey = host.id ? "c-tabs-" + host.id : "c-tabs"; // R34-13
+          url.searchParams.set(urlKey, String(e.detail && e.detail.index));
           window.history.replaceState(null, "", url.toString());
         } catch (err) { /* no history API */ }
       });

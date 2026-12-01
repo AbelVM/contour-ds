@@ -626,16 +626,28 @@ class ContourDatePicker extends ContourBase {
           if (btn) btn.click();
           return;
         }
+        const isDisabled = (c) => c.disabled === true || c.getAttribute("aria-disabled") === "true";
         let next = -1;
-        if (e.key === "ArrowRight") next = i + 1;
-        else if (e.key === "ArrowLeft") next = i - 1;
-        else if (e.key === "ArrowDown") next = i + 7;
-        else if (e.key === "ArrowUp") next = i - 7;
-        else if (e.key === "Home") next = 0;
-        else if (e.key === "End") next = cells.length - 1;
-        else return;
+        let delta = 0;
+        if (e.key === "ArrowRight") { next = i + 1; delta = 1; }
+        else if (e.key === "ArrowLeft") { next = i - 1; delta = -1; }
+        else if (e.key === "ArrowDown") { next = i + 7; delta = 7; }
+        else if (e.key === "ArrowUp") { next = i - 7; delta = -7; }
+        else if (e.key === "Home" || e.key === "End") {
+          // R34-14: Home/End land on the first/last *enabled* cell, not a disabled one.
+          e.preventDefault();
+          if (e.key === "Home") next = cells.findIndex((c) => !isDisabled(c));
+          else { for (let k = cells.length - 1; k >= 0; k--) { if (!isDisabled(cells[k])) { next = k; break; } } }
+          if (next < 0) return;
+          cells.forEach((cell, j) => cell.setAttribute("tabindex", j === next ? "0" : "-1"));
+          cells[next].focus();
+          return;
+        } else return;
         e.preventDefault();
-        if (next < 0 || next >= cells.length) return;
+        // R34-14: arrow navigation skips disabled (out-of-range) cells in the move
+        // direction instead of focusing a disabled button.
+        while (next >= 0 && next < cells.length && isDisabled(cells[next])) next += delta;
+        if (next < 0 || next >= cells.length || isDisabled(cells[next])) return;
         cells.forEach((cell, j) => cell.setAttribute("tabindex", j === next ? "0" : "-1"));
         cells[next].focus();
       });

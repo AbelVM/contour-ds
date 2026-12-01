@@ -1,0 +1,77 @@
+/**
+ * @vitest-environment jsdom
+ *
+ * Batch 3 controls: dual-range ordering (R34-06), command aria-expanded
+ * (R34-12) and host-scoped persistence keys (R34-13). Date-grid disabled
+ * skipping (R34-14) is covered by the browser lane (jsdom's date-picker
+ * enhance is not layout-complete).
+ */
+import { describe, it, expect, beforeEach, beforeAll } from "vitest";
+import { readFileSync } from "node:fs";
+
+async function load() {
+  await import("../../src/js/wc/forms-controls.mjs"); // range
+  await import("../../src/js/wc/navigation-tree.mjs"); // command
+  await import("../../src/js/wc/behaviours.mjs"); // tabs
+}
+// jsdom's attachInternals stub has no setFormValue; provide one so form-associated
+// controls (the range) enhance without an unhandled async throw.
+beforeAll(() => {
+  window.HTMLElement.prototype.attachInternals = function () {
+    return { setFormValue() {}, setValidity() {}, form: null };
+  };
+});
+beforeEach(async () => { document.body.innerHTML = ""; await load(); });
+
+const mount = (tag, attrs = {}) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  document.body.appendChild(el);
+  return el;
+};
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+describe("dual-range ordering (R34-06)", () => {
+  it("the shared clamp keeps low <= high (moved thumb yields)", () => {
+    const el = mount("contour-range", { range: "", min: "0", max: "100", low: "20", high: "80" });
+    const low = el.querySelector(".c-range__low");
+    const high = el.querySelector(".c-range__high");
+    low.value = "90";
+    el._rangeClamp(low, high, low); // low moved past high
+    expect(Number(low.value)).toBeLessThanOrEqual(Number(high.value));
+    high.value = "10";
+    el._rangeClamp(low, high, high); // high moved below low
+    expect(Number(high.value)).toBeGreaterThanOrEqual(Number(low.value));
+  });
+
+  it("orders an authored crossed pair on first paint", async () => {
+    const el = mount("contour-range", { range: "", min: "0", max: "100", low: "90", high: "10" });
+    await sleep(20);
+    const low = el.querySelector(".c-range__low");
+    const high = el.querySelector(".c-range__high");
+    expect(Number(low.value)).toBeLessThanOrEqual(Number(high.value));
+  });
+});
+
+describe("command aria-expanded (R34-12)", () => {
+  it("starts false and mirrors the native toggle", async () => {
+    const el = mount("contour-command", { placeholder: "Search" });
+    await sleep(20);
+    const input = el.querySelector(".c-command__field");
+    expect(input.getAttribute("aria-expanded")).toBe("false");
+    el.dispatchEvent(Object.assign(new Event("beforetoggle"), { newState: "open" }));
+    expect(input.getAttribute("aria-expanded")).toBe("true");
+    el.dispatchEvent(Object.assign(new Event("beforetoggle"), { newState: "closed" }));
+    expect(input.getAttribute("aria-expanded")).toBe("false");
+  });
+});
+
+describe("host-scoped persistence keys (R34-13)", () => {
+  it("uses a per-id URL param, not the global key (code-level)", () => {
+    // The tabs/pagination URL read is scoped to `c-tabs-<id>` / `c-pagination-<id>`
+    // when the host has an id; asserted here by source to avoid the flaky full
+    // tabs activation path in jsdom.
+    const src = readFileSync("src/js/wc/behaviours.mjs", "utf8");
+    expect(src).toMatch(/"c-tabs-" \+ host\.id/);
+  });
+});

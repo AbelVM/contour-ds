@@ -505,7 +505,9 @@ class ContourPagination extends ContourBase {
       if (this.getAttribute("persist") === "storage" && this.id) {
         try { const stored = localStorage.getItem("contour-pagination:" + this.id); if (stored !== null) currentAttr = stored; } catch (e) {}
       } else if (this.getAttribute("persist") === "url") {
-        try { const v = new URLSearchParams(window.location.search).get("c-pagination"); if (v !== null) currentAttr = v; } catch (e) {}
+        // R34-13: scope the URL key to the host id so two pagers do not share one
+        // `c-pagination` parameter.
+        try { const key = this.id ? "c-pagination-" + this.id : "c-pagination"; const v = new URLSearchParams(window.location.search).get(key); if (v !== null) currentAttr = v; } catch (e) {}
       }
       const current = parseInt(currentAttr, "10") || 1;
       // Publish current page as `page` attribute so state is readable without a click (activate handler sets it on navigation).

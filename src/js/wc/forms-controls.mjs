@@ -50,8 +50,11 @@ class ContourRange extends ContourBase {
          const highVal = this.getAttribute("high") || max;
          if (this._rangeUserLow !== null && this._rangeAttrLowAtDirty === (this.getAttribute("low") || min)) lowInput.value = this._rangeUserLow;
          else { lowInput.value = lowVal; this._rangeUserLow = null; this._rangeAttrLowAtDirty = null; }
-         if (this._rangeUserHigh !== null && this._rangeAttrHighAtDirty === (this.getAttribute("high") || max)) highInput.value = this._rangeUserHigh;
-         else { highInput.value = highVal; this._rangeUserHigh = null; this._rangeAttrHighAtDirty = null; }
+          if (this._rangeUserHigh !== null && this._rangeAttrHighAtDirty === (this.getAttribute("high") || max)) highInput.value = this._rangeUserHigh;
+          else { highInput.value = highVal; this._rangeUserHigh = null; this._rangeAttrHighAtDirty = null; }
+          // R34-06: enforce low <= high on first paint too, so an authored or
+          // restored crossed pair cannot render an inverted fill.
+          this._rangeClamp(lowInput, highInput, null);
          const label = this.getAttribute("label");
          if (label) { lowInput.setAttribute("aria-label", label + " low"); highInput.setAttribute("aria-label", label + " high"); }
          if (singleHadFocus) lowInput.focus();
@@ -194,12 +197,14 @@ class ContourRange extends ContourBase {
        const low = this.querySelector("input.c-range__low");
        const high = this.querySelector("input.c-range__high");
        const single = this.querySelector("input.c-range:not(.c-range__low):not(.c-range__high)");
-       if (low && high && (e.target === low || e.target === high)) {
-         this._rangeUserLow = low.value;
-         this._rangeUserHigh = high.value;
-         this._rangeAttrLowAtDirty = this.getAttribute("low") || (this.getAttribute("min") || "0");
-         this._rangeAttrHighAtDirty = this.getAttribute("high") || (this.getAttribute("max") || "100");
-         sync();
+        if (low && high && (e.target === low || e.target === high)) {
+          // R34-06: the moved thumb cannot cross the other — clamp before read.
+          this._rangeClamp(low, high, e.target);
+          this._rangeUserLow = low.value;
+          this._rangeUserHigh = high.value;
+          this._rangeAttrLowAtDirty = this.getAttribute("low") || (this.getAttribute("min") || "0");
+          this._rangeAttrHighAtDirty = this.getAttribute("high") || (this.getAttribute("max") || "100");
+          sync();
          this._emitForm("contour:input", { low: Number(low.value), high: Number(high.value) });
          this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { low: Number(low.value), high: Number(high.value) } }));
        } else if (single && e.target === single) {
@@ -213,8 +218,10 @@ class ContourRange extends ContourBase {
        const low = this.querySelector("input.c-range__low");
        const high = this.querySelector("input.c-range__high");
        const single = this.querySelector("input.c-range:not(.c-range__low):not(.c-range__high)");
-       if (low && high && (e.target === low || e.target === high)) {
-         sync();
+        if (low && high && (e.target === low || e.target === high)) {
+          // R34-06: clamp on commit too, so change events never carry crossed values.
+          this._rangeClamp(low, high, e.target);
+          sync();
          this._emitForm("contour:change", { low: Number(low.value), high: Number(high.value) });
          this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { low: Number(low.value), high: Number(high.value) } }));
        } else if (single && e.target === single) {
@@ -222,9 +229,20 @@ class ContourRange extends ContourBase {
          this._emitForm("contour:change");
        }
      });
-     sync();
+      sync();
+    };
+   // R34-06: shared dual-range ordering invariant. The moved thumb is clamped to
+   // the other so `low <= high` always holds — for the initial paint (moved=null),
+   // live input and committed change alike. Without it the two thumbs cross, the
+   // fill inverts and the emitted values disagree with what the reader sees.
+   ContourRange.prototype._rangeClamp = function(low, high, moved) {
+     if (!low || !high) return;
+     const lo = Number(low.value), hi = Number(high.value);
+     if (moved === low && lo > hi) low.value = high.value;
+     else if (moved === high && hi < lo) high.value = low.value;
+     else if (moved === null && lo > hi) low.value = high.value;
    };
-  define("contour-range", ContourRange);
+   define("contour-range", ContourRange);
 /**
  * Switch: a `role="switch"` checkbox control with label, required, disabled,
  * error and help states. Form associated; emits `contour:change` on toggle.
