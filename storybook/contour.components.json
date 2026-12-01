@@ -7,10 +7,10 @@
     "blocks": 258,
     "elements": 965,
     "variants": 151,
-    "states": 452,
-    "tokens": 3060,
+    "states": 453,
+    "tokens": 3062,
     "vars": 16,
-    "inputs": 33,
+    "inputs": 34,
     "tokensIndexed": 211
   },
   "blocks": [
@@ -13625,7 +13625,7 @@
         "components-misc-widgets.css",
         "utilities.css"
       ],
-      "rules": 17,
+      "rules": 18,
       "elements": [
         "c-side-sheet__panel",
         "c-side-sheet__title"
@@ -13639,6 +13639,7 @@
       ],
       "states": [
         ".is-open",
+        ".is-swiping",
         "[dir=\"rtl\"]"
       ],
       "attributes": [
@@ -13672,6 +13673,8 @@
         "--border-width-thick",
         "--color-surface-1",
         "--dur-base",
+        "--dur-fast",
+        "--ease-spring",
         "--ease-standard",
         "--shadow-lg",
         "--space-md",
@@ -13680,7 +13683,9 @@
         "--z-drawer"
       ],
       "vars": [],
-      "inputs": [],
+      "inputs": [
+        "--sheet-swipe-x"
+      ],
       "renderedIn": {
         "guide": true,
         "templates": []
@@ -19097,6 +19102,7 @@
       "c-segmented",
       "c-select",
       "c-sheet",
+      "c-side-sheet",
       "c-skip-link",
       "c-sortable-list",
       "c-split-view",
@@ -19175,6 +19181,7 @@
     ],
     "--ease-spring": [
       "c-alert",
+      "c-side-sheet",
       "c-toast"
     ],
     "--ease-standard": [

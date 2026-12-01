@@ -87,7 +87,7 @@ API stabilizes. `agent-rules.json` and `llms*.txt` remain authoritative.
 Figures below are that day's `node tools/check-storybook-coverage.mjs` run; re-run the
 gate for current values rather than trusting this block.
 
-- Story files: 96; stories: 574; stories with play functions: 574.
+- Story files: 96; stories: 575; stories with play functions: 575.
 - A11y status (files): error 92, todo 4, off 0, unset 0.
 - Maturity counts: complete-widget 469, composition 71, primitive 20, unspecified 2, scaffold 9.
 - Defined custom elements: 297; inventory blocks: 258.

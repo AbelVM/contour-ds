@@ -68,3 +68,17 @@ export const EscapeCloses = {
     await waitFor(() => expect(s.hasAttribute("open")).toBe(false));
   },
 };
+
+export const SwipeToClose = {
+  args: { side: "end", size: "md", mode: "overlay", title: "Filters", open: true },
+  render,
+  play: async ({ canvasElement }) => {
+    const s = canvasElement.querySelector("contour-side-sheet");
+    await expect(s.hasAttribute("open")).toBe(true);
+    // Swipe toward the anchored (end) edge past the threshold closes the sheet.
+    s.dispatchEvent(new PointerEvent("pointerdown", { clientX: 0, pointerType: "touch", bubbles: true }));
+    window.dispatchEvent(new PointerEvent("pointermove", { clientX: 120, pointerType: "touch", bubbles: true }));
+    window.dispatchEvent(new PointerEvent("pointerup", { clientX: 120, pointerType: "touch", bubbles: true }));
+    await waitFor(() => expect(s.hasAttribute("open")).toBe(false));
+  },
+};

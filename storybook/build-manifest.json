@@ -1,7 +1,7 @@
 {
   "version": "1.9.2",
-  "builtAt": "2026-12-01T15:02:33.421Z",
-  "sourceRevision": "d357782dc599df4c23b3c5b1910b074f3fdeb819",
+  "builtAt": "2026-12-01T15:16:49.178Z",
+  "sourceRevision": "f9132982115f3aef1fef53ebed09374f48c07663",
   "sources": {
     "src/css/base.css": {
       "bytes": 13343,
@@ -104,9 +104,9 @@
       "sha256": "8b08948a40732409"
     },
     "src/css/components-misc-widgets.css": {
-      "bytes": 22695,
-      "mtimeMs": 1796136970909.4592,
-      "sha256": "126c3cdb073353cd"
+      "bytes": 22938,
+      "mtimeMs": 1796138122880.548,
+      "sha256": "5244bef4c605390a"
     },
     "src/css/components-navigation.css": {
       "bytes": 13348,
@@ -404,9 +404,9 @@
       "sha256": "b48bf5d3d6231fba"
     },
     "src/js/wc/ui-overlays.mjs": {
-      "bytes": 93848,
-      "mtimeMs": 1795942594879.5708,
-      "sha256": "13a16c5f1aaf87e8"
+      "bytes": 95625,
+      "mtimeMs": 1796138128922.6536,
+      "sha256": "b76174a81d17a41e"
     },
     "src/js/wc/index.mjs": {
       "bytes": 2914,

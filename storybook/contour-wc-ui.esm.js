@@ -3323,6 +3323,41 @@ class ContourSideSheet extends ContourBase {
       this.addEventListener("click", (e) => {
         if (e.target === this) this.close();
       });
+      // R33-110: swipe-to-close. Touch/pen only; drag the sheet toward its
+      // anchored edge past 80 px to close, a shorter drag snaps back.
+      let sheetSwipe = null;
+      const onSheetMove = (e) => {
+        if (!sheetSwipe) return;
+        const dx = e.clientX - sheetSwipe.x;
+        sheetSwipe.dx = dx;
+        if (!sheetSwipe.active && Math.abs(dx) > 8) { sheetSwipe.active = true; this.classList.add("is-swiping"); }
+        if (sheetSwipe.active) this.style.setProperty("--sheet-swipe-x", dx + "px");
+      };
+      const endSheetSwipe = () => {
+        window.removeEventListener("pointermove", onSheetMove);
+        window.removeEventListener("pointerup", endSheetSwipe);
+        window.removeEventListener("pointercancel", endSheetSwipe);
+        if (!sheetSwipe) return;
+        const { dx, active } = sheetSwipe;
+        sheetSwipe = null;
+        this.classList.remove("is-swiping");
+        this.style.removeProperty("--sheet-swipe-x");
+        const closing = this.getAttribute("side") === "start" ? dx < -80 : dx > 80;
+        if (active && closing) this.close();
+      };
+      this.addEventListener("pointerdown", (e) => {
+        if (!this.hasAttribute("open")) return;
+        if (e.pointerType === "mouse") return; // mouse keeps text/scroll selection
+        sheetSwipe = { x: e.clientX, dx: 0, active: false };
+        window.addEventListener("pointermove", onSheetMove);
+        window.addEventListener("pointerup", endSheetSwipe);
+        window.addEventListener("pointercancel", endSheetSwipe);
+      });
+      onDispose(this, () => {
+        window.removeEventListener("pointermove", onSheetMove);
+        window.removeEventListener("pointerup", endSheetSwipe);
+        window.removeEventListener("pointercancel", endSheetSwipe);
+      });
       // Focus management: capture focus on open, restore on close; the transition guard decides whether a close happened.
       let wasOpen = false;
       const transition = () => {
