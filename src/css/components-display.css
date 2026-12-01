@@ -898,11 +898,15 @@
     background: var(--color-success);
     animation: c-dot-pulse calc(2s * var(--density, 1)) infinite;
   }
+  /* R34-130: state is carried by shape as well as hue — stale adds a ring, and
+     disconnected is a hollow ring, so the three states differ without colour. */
   .c-live-badge--stale::before {
     background: var(--color-warning);
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-warning) 40%, transparent);
   }
   .c-live-badge--disconnected::before {
-    background: var(--color-danger);
+    background: transparent;
+    box-shadow: inset 0 0 0 2px var(--color-danger);
   }
 
   /* R33-46: data quality indicator — one labelled bar per dimension. */
