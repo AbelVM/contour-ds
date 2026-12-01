@@ -110,3 +110,16 @@ describe("toolbar overflow discoverability (R34-128)", () => {
     expect(btn.getAttribute("aria-label")).toMatch(/2 more/);
   });
 });
+
+describe("progress completion text (R34-121)", () => {
+  it("announces completion as a word, not only a full bar", async () => {
+    await import("../../src/js/wc/ui-feedback.mjs");
+    const el = mount("contour-progress", { value: "100", label: "Loading" });
+    await sleep(20);
+    expect(el.getAttribute("role")).toBe("progressbar");
+    expect(el.getAttribute("aria-valuetext")).toBe("Complete");
+    el.setAttribute("value", "40");
+    await sleep(20);
+    expect(el.getAttribute("aria-valuetext")).toBe("40%");
+  });
+});
