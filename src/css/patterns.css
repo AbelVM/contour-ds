@@ -379,6 +379,10 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
     gap: var(--space-md);
+    /* R33-80: the KPI row scrolls off-screen on narrow viewports; skip its
+       layout/paint when it is. */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 120px;
   }
 
   /* A live indicator that says when the data was last refreshed. */

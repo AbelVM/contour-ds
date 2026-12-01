@@ -142,6 +142,10 @@
 
   .c-tabs__panel {
     min-inline-size: 0;
+    /* R33-83: inactive tab panels are display:none via [hidden]; the active
+       panel skips layout/paint when scrolled off-screen. */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 300px;
   }
 
   .c-tabs__panels,
