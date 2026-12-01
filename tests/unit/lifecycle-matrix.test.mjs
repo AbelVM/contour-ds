@@ -24,7 +24,8 @@ async function load() {
   await import("../../src/js/wc/forms-input.mjs"); // contour-input (form)
   await import("../../src/js/wc/data-table.mjs"); // contour-table (data)
   await import("../../src/js/wc/feedback.mjs"); // contour-alert (feedback)
-  await import("../../src/js/wc/content.mjs"); // contour-card (content)
+  await import("../../src/js/wc/content.mjs"); // contour-card (content) + contour-panel
+  await import("../../src/js/wc/ui-overlays.mjs"); // contour-dialog (overlay)
 }
 
 const mount = (tag, attrs = {}) => {
@@ -113,6 +114,50 @@ describe("lifecycle matrix — content (contour-card)", () => {
     el.remove();
     document.body.appendChild(el);
     expect(el.textContent).toContain("Renamed");
+    el.remove();
+  });
+});
+
+describe("lifecycle matrix — controlled (contour-table selected)", () => {
+  it("round-trips the controlled `selected` door", () => {
+    const el = mount("contour-table", {
+      columns: JSON.stringify([{ key: "id", label: "ID" }]),
+      rows: JSON.stringify([{ id: 1 }, { id: 2 }]),
+    });
+    el.setAttribute("selected", JSON.stringify([1]));
+    expect(el.selected).toEqual(["1"]); // row keys are strings
+    el.setAttribute("selected", JSON.stringify([2]));
+    expect(el.selected).toEqual(["2"]);
+    el.remove();
+  });
+});
+
+describe("lifecycle matrix — light-DOM (slotted content survives)", () => {
+  it("keeps authored children across a re-render", () => {
+    const el = mount("contour-panel", { title: "Frame" });
+    const child = document.createElement("span");
+    child.textContent = "payload";
+    el.appendChild(child);
+    el.setAttribute("title", "Renamed"); // re-render
+    expect(el.querySelector(".c-panel__body").textContent).toContain("payload");
+    el.remove();
+  });
+});
+
+describe("lifecycle matrix — a11y (role + name)", () => {
+  it("exposes role=dialog", () => {
+    const el = mount("contour-dialog", { label: "Confirm" });
+    expect(el.getAttribute("role")).toBe("dialog");
+    el.remove();
+  });
+});
+
+describe("lifecycle matrix — reconfigured (batched writes coalesce)", () => {
+  it("coalesces multiple attribute writes into one render", () => {
+    const el = mount("contour-card", { title: "A" });
+    const before = el.renderCount;
+    el.batch(() => { el.setAttribute("title", "B"); el.setAttribute("variant", "success"); });
+    expect(el.renderCount).toBe(before + 1);
     el.remove();
   });
 });
