@@ -123,3 +123,24 @@ describe("progress completion text (R34-121)", () => {
     expect(el.getAttribute("aria-valuetext")).toBe("40%");
   });
 });
+
+describe("dense row selection count (R34-123)", () => {
+  it("announces a stable selected-count and resets", async () => {
+    const cols = JSON.stringify([{ key: "id", label: "ID" }, { key: "sel", label: "Sel", select: true }]);
+    const rows = JSON.stringify([{ id: "r1" }, { id: "r2" }]);
+    const el = mount("contour-table", { columns: cols, rows: rows });
+    await sleep(30);
+    const status = el.querySelector(".c-table__selection-status");
+    expect(status).toBeTruthy();
+    expect(status.getAttribute("aria-live")).toBe("polite");
+    const rowCheck = el.querySelector('tbody input[type="checkbox"]');
+    expect(rowCheck).toBeTruthy();
+    rowCheck.click();
+    await sleep(20);
+    expect(el.querySelector(".c-table__selection-status").textContent).toBe("1 selected");
+    // Reset via select-all off (click checks all, click again clears).
+    const all = el.querySelector(".c-table__select-all");
+    if (all) { all.click(); await sleep(20); all.click(); await sleep(20); }
+    expect(el.querySelector(".c-table__selection-status").textContent).toBe("");
+  });
+});

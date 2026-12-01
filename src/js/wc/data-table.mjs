@@ -105,6 +105,20 @@ class ContourTable extends ContourBase {
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
       // An authored label names the table; "Table" is the fallback.
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("title") || "Table");
+      // R34-123: a stable, announced selected-count. The region is visually
+      // hidden and polite, so the count is read without shifting the layout;
+      // clearing the selection (select-all off) resets it to empty.
+      let selStatus = this.querySelector(".c-table__selection-status");
+      if (!selStatus) {
+        selStatus = document.createElement("span");
+        selStatus.className = "c-table__selection-status visually-hidden";
+        selStatus.setAttribute("aria-live", "polite");
+        this.appendChild(selStatus);
+      }
+      const selCount = this._selectionControlled
+        ? (this._selectedKeys ? this._selectedKeys.size : 0)
+        : (this._selectedRows ? this._selectedRows.size : 0);
+      selStatus.textContent = selCount ? `${selCount} selected` : "";
       wireStates(this);
       loadRemote(this, "rows");
       if (renderStates(this, "table")) return;
@@ -113,7 +127,7 @@ class ContourTable extends ContourBase {
       const columns = this.getAttribute("columns");
       const rows = remoteData(this, "rows");
       // Slot composition: an authored table wins over the JSON attributes.
-      const authored = Array.from(this.children).filter((n) => !n.classList || !n.classList.contains("c-table-wrap"));
+      const authored = Array.from(this.children).filter((n) => !n.classList || (!n.classList.contains("c-table-wrap") && !n.classList.contains("c-table__selection-status")));
       if (columns && rows && !authored.length) {
         try {
           const cols = JSON.parse(columns);
@@ -464,6 +478,13 @@ if (isSelect) {
       }
     }
 // R25-04: re-assert the selection AFTER the base's form-control restore. That restore preserves user-typed state across a re-render and runs after render(); for a CONTROLLED selection the store-driven state is the truth, so the rendered checks are re-applied here — enhance() runs last on both the connect and the re-render path. Idempotent and window-sized; the select-all box keeps the base's own restoration.
+    // R34-123: refresh the announced selected-count without a full re-render.
+    _updateSelectionStatus() {
+      const st = this.querySelector(".c-table__selection-status");
+      if (!st) return;
+      const n = this._selectionControlled ? (this._selectedKeys ? this._selectedKeys.size : 0) : (this._selectedRows ? this._selectedRows.size : 0);
+      st.textContent = n ? `${n} selected` : "";
+    }
     _applySelectionToDom() {
       this.querySelectorAll(".c-table__row-select").forEach((cb) => {
         const idx = Number(cb.dataset.rowIndex);
@@ -600,6 +621,7 @@ if (isSelect) {
             if (cb.checked) this._selectedRows.add(idx); else this._selectedRows.delete(idx);
           }
           this._applySelectionToDom();
+          this._updateSelectionStatus();
           const rows = Array.from(this._selectedRows);
           const keys = this._selectionKeys();
           this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { rows, key, index: idx } }));
@@ -622,6 +644,7 @@ if (isSelect) {
             this._selectedRows = new Set(all.checked ? cbs.map((c) => Number(c.dataset.rowIndex)) : []);
           }
           all.indeterminate = false;
+          this._updateSelectionStatus();
           const rows = Array.from(this._selectedRows);
           const keys = this._selectionKeys();
           this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { rows } }));
