@@ -100,3 +100,18 @@ export const WithAction = {
     await expect(action.textContent).toBe("Undo");
   },
 };
+
+export const SwipeToDismiss = {
+  args: { message: "Swipe me away", duration: "0" },
+  render,
+  play: async ({ canvasElement }) => {
+    const t = canvasElement.querySelector("contour-toast");
+    await expect(t).toBeTruthy();
+    // A horizontal drag past the threshold dismisses the toast.
+    t.dispatchEvent(new PointerEvent("pointerdown", { clientX: 0, pointerType: "touch", bubbles: true }));
+    window.dispatchEvent(new PointerEvent("pointermove", { clientX: 120, pointerType: "touch", bubbles: true }));
+    await expect(t).toHaveClass(/is-swiping/);
+    window.dispatchEvent(new PointerEvent("pointerup", { clientX: 120, pointerType: "touch", bubbles: true }));
+    await expect(t).toHaveAttribute("hidden", "");
+  },
+};

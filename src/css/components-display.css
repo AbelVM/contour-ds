@@ -765,7 +765,21 @@
     color: var(--color-text);
     inline-size: max-content;
     max-inline-size: min(calc(28rem * var(--density, 1)), calc(100vw - calc(2rem * var(--density, 1))));
+    /* R33-110: swipe-to-dismiss — the drag translates the toast; release snaps
+       it back (or dismisses past the threshold). `pan-y` keeps vertical scroll. */
+    transform: translateX(var(--toast-swipe-x, 0));
+    transition: transform var(--dur-fast) var(--ease-out-expo), opacity var(--dur-fast) var(--ease-out-expo);
+    touch-action: pan-y;
   }
+  /* R33-93: entry animation for a freshly shown toast (progressive; the global
+     reduced-motion reset collapses it). */
+  @starting-style {
+    .c-toast:not([hidden]) {
+      opacity: 0;
+      transform: translateY(calc(var(--space-sm) * var(--density, 1)));
+    }
+  }
+  .c-toast.is-swiping { transition: none; }
   /* A dismissed toast hides rather than removing itself, so `display: flex`
      above must yield to the hidden attribute. */
   .c-toast[hidden] { display: none; }

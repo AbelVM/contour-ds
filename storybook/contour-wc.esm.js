@@ -12910,6 +12910,42 @@ class ContourToast extends ContourBase {
       this.addEventListener("focusin", pause);
       this.addEventListener("mouseleave", () => this._arm());
       this.addEventListener("focusout", () => this._arm());
+      // R33-110: swipe-to-dismiss. A horizontal drag past the threshold
+      // dismisses; a shorter drag snaps back. Vertical scrolling is untouched
+      // (`touch-action: pan-y`), and a tap still reaches the inner buttons
+      // because the drag only claims the gesture after 8 px of horizontal move.
+      let swipe = null;
+      const onMove = (e) => {
+        if (!swipe) return;
+        const dx = e.clientX - swipe.x;
+        swipe.dx = dx;
+        if (!swipe.active && Math.abs(dx) > 8) { swipe.active = true; this.classList.add("is-swiping"); pause(); }
+        if (swipe.active) this.style.setProperty("--toast-swipe-x", dx + "px");
+      };
+      const endSwipe = () => {
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", endSwipe);
+        window.removeEventListener("pointercancel", endSwipe);
+        if (!swipe) return;
+        const { dx, active } = swipe;
+        swipe = null;
+        this.classList.remove("is-swiping");
+        this.style.removeProperty("--toast-swipe-x");
+        if (active && Math.abs(dx) > 80) { this._dismiss(); return; }
+        this._arm();
+      };
+      this.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        swipe = { x: e.clientX, dx: 0, active: false };
+        window.addEventListener("pointermove", onMove);
+        window.addEventListener("pointerup", endSwipe);
+        window.addEventListener("pointercancel", endSwipe);
+      });
+      onDispose(this, () => {
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", endSwipe);
+        window.removeEventListener("pointercancel", endSwipe);
+      });
       this._arm();
       onDispose(this, () => clearTimeout(this._toastTimer));
     }

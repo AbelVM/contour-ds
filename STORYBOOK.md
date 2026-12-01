@@ -87,9 +87,9 @@ API stabilizes. `agent-rules.json` and `llms*.txt` remain authoritative.
 Figures below are that day's `node tools/check-storybook-coverage.mjs` run; re-run the
 gate for current values rather than trusting this block.
 
-- Story files: 96; stories: 571; stories with play functions: 571.
+- Story files: 96; stories: 572; stories with play functions: 572.
 - A11y status (files): error 92, todo 4, off 0, unset 0.
-- Maturity counts: complete-widget 468, composition 71, primitive 20, unspecified 2, scaffold 9.
+- Maturity counts: complete-widget 469, composition 71, primitive 20, unspecified 2, scaffold 9.
 - Defined custom elements: 297; inventory blocks: 258.
 - Composition titles covered: `Contour/Compositions/ChartLegend`, `Contour/Compositions/ChartTable`, `Contour/Compositions/ComboboxField`, `Contour/Compositions/RealWorldDemos`, `Contour/Compositions/DialogForm`, `Contour/Compositions/DocsBehaviors`, `Contour/Compositions/LayerPanelMap`, `Contour/Compositions/SplitPaneOverlays`, `Contour/Compositions/TableFilters`, `Contour/Compositions/WorkspaceShell`.
 - Additional interaction/composition coverage added in existing families: toast-host async action (`Contour/Feedback/Toast`), sidebar + responsive shell (`Contour/Layout/Primitives`), dialog+form validation flow, and table+pagination state interaction.
