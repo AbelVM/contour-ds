@@ -288,8 +288,44 @@ class ContourDraggable extends ContourBase {
         this.classList.remove("c-draggable--dragging");
         this.dispatchEvent(new CustomEvent("contour:dragend", { bubbles: true, composed: true, detail: { value: this._dragValue() } }));
       });
+      // R34-56: pointer-capture drag for touch/pen (native DnD is mouse-only).
+      // It reuses the SAME dragstart/dragend detail shape, so keyboard and
+      // pointer parity hold; Escape cancels an in-flight drag.
+      let pointerDrag = null;
+      this.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse") return; // mouse keeps native DnD
+        pointerDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+        if (this.setPointerCapture) { try { this.setPointerCapture(e.pointerId); } catch (err) { /* synthetic */ } }
+      });
+      this.addEventListener("pointermove", (e) => {
+        if (!pointerDrag || e.pointerId !== pointerDrag.id) return;
+        if (!pointerDrag.moved && (Math.abs(e.clientX - pointerDrag.x) > 6 || Math.abs(e.clientY - pointerDrag.y) > 6)) {
+          pointerDrag.moved = true;
+          this.classList.add("c-draggable--dragging");
+          this.dispatchEvent(new CustomEvent("contour:dragstart", { bubbles: true, composed: true, detail: { value: this._dragValue() } }));
+        }
+      });
+      const endPointer = (e) => {
+        if (!pointerDrag || e.pointerId !== pointerDrag.id) return;
+        if (pointerDrag.moved) {
+          this.classList.remove("c-draggable--dragging");
+          this.dispatchEvent(new CustomEvent("contour:dragend", { bubbles: true, composed: true, detail: { value: this._dragValue() } }));
+        }
+        try { if (this.hasPointerCapture && this.hasPointerCapture(e.pointerId)) this.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+        pointerDrag = null;
+      };
+      this.addEventListener("pointerup", endPointer);
+      this.addEventListener("pointercancel", endPointer);
 // Keyboard move: ArrowUp/Down dispatches contour:move (DnD has no keyboard story).
       this.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && (pointerDrag && pointerDrag.moved)) {
+          // R34-56: Escape cancels an in-flight pointer drag (same end shape).
+          e.preventDefault();
+          this.classList.remove("c-draggable--dragging");
+          this.dispatchEvent(new CustomEvent("contour:dragend", { bubbles: true, composed: true, detail: { value: this._dragValue() } }));
+          pointerDrag = null;
+          return;
+        }
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); this.dispatchEvent(new CustomEvent("contour:activate", { bubbles: true, composed: true })); return; }
         if (e.key === "ArrowUp" || e.key === "ArrowDown") {
           e.preventDefault();

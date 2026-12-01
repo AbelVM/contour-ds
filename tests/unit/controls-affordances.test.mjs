@@ -203,3 +203,33 @@ describe("split-view RTL direction (R34-09)", () => {
     expect(Number(el.getAttribute("value"))).toBeGreaterThan(50); // RTL: left = increase
   });
 });
+
+describe("draggable pointer-capture parity (R34-56)", () => {
+  const pe = (type, props) => Object.assign(new Event(type, { bubbles: true }), props);
+  it("touch pointer drag emits the same dragstart/dragend shape", async () => {
+    await import("../../src/js/wc/interaction.mjs");
+    const el = mount("contour-draggable", { value: "r1" });
+    await sleep(20);
+    const starts = [], ends = [];
+    el.addEventListener("contour:dragstart", (e) => starts.push(e.detail));
+    el.addEventListener("contour:dragend", (e) => ends.push(e.detail));
+    el.dispatchEvent(pe("pointerdown", { pointerType: "touch", pointerId: 1, clientX: 0, clientY: 0 }));
+    el.dispatchEvent(pe("pointermove", { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 0 }));
+    el.dispatchEvent(pe("pointerup", { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 0 }));
+    expect(starts).toEqual([{ value: "r1" }]);
+    expect(ends).toEqual([{ value: "r1" }]);
+  });
+
+  it("Escape cancels an in-flight drag", async () => {
+    await import("../../src/js/wc/interaction.mjs");
+    const el = mount("contour-draggable", { value: "r2" });
+    await sleep(20);
+    const ends = [];
+    el.addEventListener("contour:dragend", (e) => ends.push(e.detail));
+    el.dispatchEvent(pe("pointerdown", { pointerType: "touch", pointerId: 2, clientX: 0, clientY: 0 }));
+    el.dispatchEvent(pe("pointermove", { pointerType: "touch", pointerId: 2, clientX: 20, clientY: 0 }));
+    el.dispatchEvent(pe("keydown", { key: "Escape" }));
+    expect(ends).toEqual([{ value: "r2" }]);
+    expect(el.classList.contains("c-draggable--dragging")).toBe(false);
+  });
+});
