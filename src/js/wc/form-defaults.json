@@ -1,0 +1,82 @@
+{
+  "contour-check": {
+    "value": "on",
+    "checked": false
+  },
+  "contour-checkbox-group": {
+    "value": null,
+    "checked": null
+  },
+  "contour-color-picker": {
+    "value": "#000000",
+    "checked": null
+  },
+  "contour-combobox": {
+    "value": null,
+    "checked": null
+  },
+  "contour-date-picker": {
+    "value": "",
+    "checked": null
+  },
+  "contour-date-range": {
+    "value": "",
+    "checked": null
+  },
+  "contour-file-upload": {
+    "value": "",
+    "checked": null
+  },
+  "contour-input": {
+    "value": "",
+    "checked": null
+  },
+  "contour-input-group": {
+    "value": "",
+    "checked": null
+  },
+  "contour-number-field": {
+    "value": "",
+    "checked": null
+  },
+  "contour-radio": {
+    "value": "on",
+    "checked": false
+  },
+  "contour-radio-list": {
+    "value": null,
+    "checked": null
+  },
+  "contour-rating": {
+    "value": null,
+    "checked": null
+  },
+  "contour-search-field": {
+    "value": "",
+    "checked": null
+  },
+  "contour-select": {
+    "value": null,
+    "checked": null
+  },
+  "contour-switch": {
+    "value": "on",
+    "checked": false
+  },
+  "contour-tags-input": {
+    "value": "",
+    "checked": null
+  },
+  "contour-textarea": {
+    "value": "",
+    "checked": null
+  },
+  "contour-time-picker": {
+    "value": "",
+    "checked": null
+  },
+  "contour-version": {
+    "value": null,
+    "checked": null
+  }
+}
