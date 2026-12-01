@@ -791,6 +791,22 @@
     z-index: var(--z-raised);
   }
 
+  /* R33-76: shown over the stage when no engine is available (host sets
+     `fallback`). Centred, non-interactive, in ink-on-surface tokens. */
+  .c-map-slot__fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: var(--space-md);
+    background: var(--color-canvas-sunken);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    text-align: center;
+    pointer-events: none;
+    z-index: var(--z-raised);
+  }
+
   .c-map-slot__chrome > * {
     pointer-events: auto;
   }

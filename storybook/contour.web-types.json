@@ -5351,6 +5351,10 @@
               "description": "Attribute for c-map-area."
             },
             {
+              "name": "fallback",
+              "description": "Attribute for c-map-area."
+            },
+            {
               "name": "scale",
               "description": "Attribute for c-map-area."
             },
@@ -5473,7 +5477,7 @@
         },
         {
           "name": "contour-map-slot",
-          "description": "Contour component `c-map-slot` (complete-widget). Elements: c-map-slot__attribution, c-map-slot__attribution-mark, c-map-slot__chrome, c-map-slot__control, c-map-slot__controls, c-map-slot__scale. Parts: map-slot. Slots: (default).",
+          "description": "Contour component `c-map-slot` (complete-widget). Elements: c-map-slot__attribution, c-map-slot__attribution-mark, c-map-slot__chrome, c-map-slot__control, c-map-slot__controls, c-map-slot__fallback, c-map-slot__scale. Parts: map-slot. Slots: (default).",
           "attributes": [
             {
               "name": "attribution",

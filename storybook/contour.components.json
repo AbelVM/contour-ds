@@ -5,13 +5,13 @@
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
     "blocks": 258,
-    "elements": 962,
+    "elements": 963,
     "variants": 151,
-    "states": 442,
-    "tokens": 3040,
+    "states": 443,
+    "tokens": 3044,
     "vars": 16,
-    "inputs": 31,
-    "tokensIndexed": 209
+    "inputs": 32,
+    "tokensIndexed": 210
   },
   "blocks": [
     {
@@ -8490,7 +8490,7 @@
         "components-data-maps.css",
         "utilities.css"
       ],
-      "rules": 24,
+      "rules": 26,
       "elements": [
         "c-kpi__empty",
         "c-kpi__error",
@@ -8505,7 +8505,9 @@
         "c-kpi__value"
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        ".is-updating"
+      ],
       "attributes": [
         "value",
         "label",
@@ -8574,6 +8576,8 @@
         "--color-text-strong",
         "--color-text-subtle",
         "--density",
+        "--dur-base",
+        "--ease-standard",
         "--font-display",
         "--font-mono",
         "--radius-lg",
@@ -9379,7 +9383,8 @@
         "controls",
         "style",
         "style-name",
-        "src"
+        "src",
+        "fallback"
       ],
       "booleanAttributes": [],
       "numberAttributes": [],
@@ -9387,6 +9392,7 @@
       "controlledProperties": [
         "attribution",
         "controls",
+        "fallback",
         "scale"
       ],
       "slots": [
@@ -9656,13 +9662,14 @@
       "sheets": [
         "components-data-maps.css"
       ],
-      "rules": 14,
+      "rules": 15,
       "elements": [
         "c-map-slot__attribution",
         "c-map-slot__attribution-mark",
         "c-map-slot__chrome",
         "c-map-slot__control",
         "c-map-slot__controls",
+        "c-map-slot__fallback",
         "c-map-slot__scale"
       ],
       "variants": [],
@@ -9694,6 +9701,7 @@
       "keyboard": [],
       "tokens": [
         "--color-border",
+        "--color-canvas-sunken",
         "--color-focus-ring",
         "--color-surface-1",
         "--color-text",
@@ -9710,6 +9718,7 @@
         "--map-attribution-surface",
         "--radius-sm",
         "--space-3xs",
+        "--space-md",
         "--space-sm",
         "--type-micro",
         "--z-raised"
@@ -9722,7 +9731,9 @@
         "--map-ctrl-size",
         "--map-ctrl-surface"
       ],
-      "inputs": [],
+      "inputs": [
+        "--text-sm"
+      ],
       "renderedIn": {
         "guide": true,
         "templates": [
@@ -17787,6 +17798,9 @@
       "c-map-area",
       "c-recipe"
     ],
+    "--color-canvas-sunken": [
+      "c-map-slot"
+    ],
     "--color-code-bg": [
       "c-code",
       "c-code-tabs",
@@ -18976,6 +18990,7 @@
       "c-empty",
       "c-faq",
       "c-header",
+      "c-kpi",
       "c-logos",
       "c-menu",
       "c-scheme-toggle",
@@ -19149,6 +19164,7 @@
       "c-hexbin",
       "c-hover-card",
       "c-input",
+      "c-kpi",
       "c-layer-switch",
       "c-legend",
       "c-link",
@@ -19971,6 +19987,7 @@
       "c-layer-switch",
       "c-legend",
       "c-map-popup",
+      "c-map-slot",
       "c-measure",
       "c-menu",
       "c-meter",

@@ -131,7 +131,7 @@ export interface ContourLegendElement extends ContourDataElement{title?:S;ramp?:
 export interface ContourLinkElement extends ContourElement{href?:S;label?:S;}
 export interface ContourLiveBadgeElement extends ContourElement{label?:S;state?:S;live?:boolean;}
 export interface ContourLoadingElement extends ContourElement{label?:S;}
-export interface ContourMapAreaElement extends ContourElement{attribution?:S;"attribution-mark"?:S;scale?:S;controls?:S;"style-name"?:S;}
+export interface ContourMapAreaElement extends ContourElement{attribution?:S;"attribution-mark"?:S;scale?:S;controls?:S;"style-name"?:S;fallback?:S;}
 export interface ContourMapFooterElement extends ContourElement{brand?:S;}
 export interface ContourMapLegendElement extends ContourElement{items?:S;label?:S;collapsed?:boolean;}
 export interface ContourMapPanelElement extends ContourElement{title?:S;}

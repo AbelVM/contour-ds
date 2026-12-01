@@ -17186,6 +17186,13 @@
               "description": "Attribute for c-map-area."
             },
             {
+              "name": "fallback",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-map-area."
+            },
+            {
               "name": "scale",
               "type": {
                 "text": "string"
@@ -17238,6 +17245,14 @@
                 "text": "string | null"
               },
               "attribute": "controls"
+            },
+            {
+              "kind": "field",
+              "name": "fallback",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "fallback"
             },
             {
               "kind": "field",

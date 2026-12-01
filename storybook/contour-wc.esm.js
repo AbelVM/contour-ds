@@ -5868,7 +5868,18 @@ class ContourKpi extends ContourBase {
       if (variant) this.classList.add("c-kpi--" + variant);
       if (value) {
         const v = this.ensure(".c-kpi__value", () => { const el = document.createElement("div"); el.className = "c-kpi__value"; el.setAttribute("aria-live", "polite"); return el; });
-        v.textContent = formatValue(value, this.getAttribute("format"), this.getAttribute("locale"), this.getAttribute("unit"));
+        const text = formatValue(value, this.getAttribute("format"), this.getAttribute("locale"), this.getAttribute("unit"));
+        // R33-102: cross-fade the value when it changes (not on first render).
+        // The node may be recreated per render, so the last value is tracked on
+        // the host; each change restarts the one-shot animation.
+        const changed = this._kpiLastValue != null && this._kpiLastValue !== text;
+        this._kpiLastValue = text;
+        v.textContent = text;
+        if (changed) {
+          v.classList.remove("is-updating");
+          void v.offsetWidth;
+          v.classList.add("is-updating");
+        }
       } else {
         const v = this.querySelector(".c-kpi__value");
         if (v) v.remove();
@@ -17290,8 +17301,8 @@ class ContourMapSlot extends ContourBase {
   }
   define("contour-map-slot", ContourMapSlot);
 class ContourMapArea extends ContourBase {
-    static get observed() { return ["attribution", "attribution-mark", "scale", "controls", "style", "style-name", "src"]; }
-    static get properties() { return { attribution: { attribute: "attribution" }, "attribution-mark": { attribute: "attribution-mark" }, scale: { attribute: "scale" }, controls: { attribute: "controls" }, "style-name": { attribute: "style-name" } }; }
+    static get observed() { return ["attribution", "attribution-mark", "scale", "controls", "style", "style-name", "src", "fallback"]; }
+    static get properties() { return { attribution: { attribute: "attribution" }, "attribution-mark": { attribute: "attribution-mark" }, scale: { attribute: "scale" }, controls: { attribute: "controls" }, "style-name": { attribute: "style-name" }, fallback: { attribute: "fallback" } }; }
     render() {
       this.classList.add("c-map-area");
       // R31-92: the engine container is styled through `.c-map-slot` (the seam
@@ -17367,6 +17378,18 @@ class ContourMapArea extends ContourBase {
       } else {
         const w = this.querySelector(".c-map-slot__controls");
         if (w) w.remove();
+      }
+      // R33-76: graceful degradation when no engine is available. The host sets
+      // `fallback` (e.g. on the engine's `error` event or a failed dynamic
+      // import) and clears it on `load`; the seam shows the note over the stage
+      // so a missing MapLibre/Mapbox never leaves a silent blank panel.
+      const fallback = this.getAttribute("fallback");
+      if (fallback) {
+        const f = this.ensure(".c-map-slot__fallback", () => { const el = document.createElement("div"); el.className = "c-map-slot__fallback"; el.setAttribute("role", "note"); return el; });
+        f.textContent = fallback;
+      } else {
+        const f = this.querySelector(".c-map-slot__fallback");
+        if (f) f.remove();
       }
     }
     enhance() {

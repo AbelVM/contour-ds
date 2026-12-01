@@ -33,6 +33,15 @@ as the marks, so a legend keyed to a series stays correct after a data refresh.
 - The swatch keeps its ramp stop (`data-series`) across a re-render, so key a
   legend to the label, never to array position after filtering.
 
+**Update semantics.** A data refresh re-renders the plot in place: the chart
+reconciles the SVG children by position + tag (`patchChildren`), so the node
+count tracks the series count and a shrinking series drops its trailing marks.
+Because reconciliation is positional, the *stable* identity a consumer relies on
+is `series[].label`, not array index — filter or reorder the array and the legend
+keyed to the label stays correct while the swatch keeps its ramp stop. A streaming
+chart caps its buffer and decimates with min/max preservation, so extrema survive
+the cap; the drawn window is bounded regardless of run length.
+
 ## Recipe: widget frame and header (R32-13)
 
 `contour-panel` is the frame every dashboard widget is built from: a labelled
@@ -219,6 +228,17 @@ the page wires `contour:map-viewport` to the table and chart.
   the map viewport and selection onto them (see `RECIPES-SELECTION.md`).
 - See `templates/dashboard.html` and the `Contour/Workflows/Dashboard` story for
   a complete shipped composition.
+
+**Missing-engine fallback (R33-76).** The seam never imports a map library, so a
+failed MapLibre/Mapbox load is the host's to detect. Set `fallback` on
+`contour-map-area` when the engine errors (its `error` event, or a rejected
+dynamic import) and clear it on the engine's `load`; the seam shows a centred
+note over the stage so a missing engine never leaves a silent blank panel.
+
+```html
+<contour-map-area id="map" label="Fleet"
+  fallback="Map engine unavailable — showing the last known extent."></contour-map-area>
+```
 
 ## Recipe: form controls — validity, reset, IME, autofill (R32-09)
 

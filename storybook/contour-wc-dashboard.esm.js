@@ -698,7 +698,18 @@ class ContourKpi extends ContourBase {
       if (variant) this.classList.add("c-kpi--" + variant);
       if (value) {
         const v = this.ensure(".c-kpi__value", () => { const el = document.createElement("div"); el.className = "c-kpi__value"; el.setAttribute("aria-live", "polite"); return el; });
-        v.textContent = formatValue(value, this.getAttribute("format"), this.getAttribute("locale"), this.getAttribute("unit"));
+        const text = formatValue(value, this.getAttribute("format"), this.getAttribute("locale"), this.getAttribute("unit"));
+        // R33-102: cross-fade the value when it changes (not on first render).
+        // The node may be recreated per render, so the last value is tracked on
+        // the host; each change restarts the one-shot animation.
+        const changed = this._kpiLastValue != null && this._kpiLastValue !== text;
+        this._kpiLastValue = text;
+        v.textContent = text;
+        if (changed) {
+          v.classList.remove("is-updating");
+          void v.offsetWidth;
+          v.classList.add("is-updating");
+        }
       } else {
         const v = this.querySelector(".c-kpi__value");
         if (v) v.remove();
