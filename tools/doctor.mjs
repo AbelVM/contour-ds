@@ -81,6 +81,7 @@ const gates = [
   ["csp-fixture", "node", ["tools/audit/csp-fixture.mjs"]],
   ["ime-autofill", "node", ["tools/audit/ime-autofill.mjs"]],
   ["vite-cascade", "node", ["tools/audit/vite-cascade.mjs"]],
+  ["at-a11y-tree", "node", ["tools/audit/at-a11y-tree.mjs"]],
   ["check-bundles", "node", ["tools/audit/check-bundles.mjs"]],
   ["check-absent-components", "node", ["tools/check-absent-components.mjs"]],
   ["component-inventory", "node", ["tools/audit/component-inventory.mjs"]],

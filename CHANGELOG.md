@@ -84,6 +84,7 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 - **Lifecycle matrix extended (R32-07):** `tests/unit/lifecycle-matrix.test.mjs` now drives 5 layers — light-DOM (badge), form (input), data (table), feedback (alert), content (card) — through mount / attribute-change / batch / disconnect-reconnect / form reset (6/6).
 - **IME / autofill browser audit (R32-09):** `tools/audit/ime-autofill.mjs` (in the `doctor` sweep) proves in Chromium that IME composition candidates and browser autofill reach the inner native control and emit `contour:input` — the real-browser behaviours jsdom cannot exercise.
 - **Vite cascade audit (R32-22):** `tools/audit/vite-cascade.mjs` (in the `doctor` sweep) builds a tiny Vite project importing `contour.min.css` + a Tailwind-style `@layer base` reset and asserts the bundled CSS keeps the `@layer tokens, base, components, utilities` order and the reset inside the base layer — the cascade contract survives a real bundler.
+- **AT accessibility-tree audit (R32-25):** `tools/audit/at-a11y-tree.mjs` (in the `doctor` sweep) walks the Chromium AX tree (the surface NVDA/VoiceOver consume) and asserts tabs / combobox / menu / switch expose the expected roles + accessible names, and the dialog host carries `role=dialog` + a name — the automatable half of the AT pass.
 
 ### Fixed
 
