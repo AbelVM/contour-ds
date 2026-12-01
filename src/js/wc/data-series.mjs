@@ -1019,7 +1019,7 @@ class ContourMetricsFull extends ContourBase {
  */
 class ContourSelectionGroup extends ContourBase {
     static get observed() { return ["selected", "mode"]; }
-    static get properties() { return { selected: { attribute: "selected" }, mode: { attribute: "mode" } }; }
+    static get properties() { return { selected: { attribute: "selected", controlled: true }, mode: { attribute: "mode" } }; }
     render() {
       this.classList.add("c-selection-group");
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");

@@ -445,6 +445,7 @@ const SHARED_EXPORTS = [
   "mercatorResolution", "navKey", "normaliseLng", "onDispose", "safeColor", "safeHref", "sanitizeHtml",
   "setHTML", "simple", "statusIcon", "supportsUntilFound", "unwrapBounds", "warnBadJson", "wcEmitOverlay",
   "withBrownout",
+  "PROPERTY_FIELDS", "normalizeProperty", "propertyDescriptor", "propertyTypeOf",
   "MARKER_SHAPES", "arcPath", "assignMarkers", "barRects", "compassNeedle", "contourPaths", "donutSlices",
   "isMissing", "marchingSquares", "markerStyles", "niceTicks", "polylinePoints", "scaleBarTicks", "smoothPath",
   "modalContain", "wcReset", "wireCombobox", "wireCopy", "wireMenu", "wirePagination", "wireRemovable",

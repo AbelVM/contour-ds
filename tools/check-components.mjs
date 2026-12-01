@@ -190,29 +190,56 @@ function main() {
     reach++;
   }
 
+  // -- 5b. Property metadata is complete and matches the source (R34-46) -----
+  // The executable descriptor model: every declared property publishes all seven
+  // fields with valid values, and the published record equals a fresh derivation
+  // from src/js/wc (arm 6 also compares whole bytes; this gives a targeted
+  // message and refuses a descriptor that is missing a field rather than merely
+  // wrong).
+  const PROP_FIELDS = ["type", "reflect", "controlled", "null", "collection", "json"];
+  let metaChecked = 0;
+  for (const b of listed) {
+    const meta = b.propertyMetadata || {};
+    const derived = (inv.wcPropertyMeta && inv.wcPropertyMeta[b.name]) || {};
+    for (const p of new Set([...Object.keys(meta), ...Object.keys(derived)])) {
+      const m = meta[p];
+      if (!m) { fail(`${b.name}.${p}: property metadata is missing from the contract`); continue; }
+      for (const f of PROP_FIELDS) if (!(f in m)) fail(`${b.name}.${p}: descriptor field "${f}" is missing`);
+      if ("attribute" in m && typeof m.attribute !== "string") fail(`${b.name}.${p}: attribute must be a string when present`);
+      if (!["string", "number", "boolean", "json"].includes(m.type)) fail(`${b.name}.${p}: type ${JSON.stringify(m.type)} is not string|number|boolean|json`);
+      if (typeof m.reflect !== "boolean" || typeof m.controlled !== "boolean" || typeof m.json !== "boolean") fail(`${b.name}.${p}: reflect/controlled/json must be boolean`);
+      if (!["clear", "preserve"].includes(m.null)) fail(`${b.name}.${p}: null ${JSON.stringify(m.null)} is not clear|preserve`);
+      if (!["none", "copy", "mutate"].includes(m.collection)) fail(`${b.name}.${p}: collection ${JSON.stringify(m.collection)} is not none|copy|mutate`);
+      const d = derived[p];
+      if (d && JSON.stringify(d) !== JSON.stringify(m)) fail(`${b.name}.${p}: metadata ${JSON.stringify(m)} does not match the source derivation ${JSON.stringify(d)}`);
+      metaChecked++;
+    }
+  }
+
   // -- 6. The shipped bytes are what src/css produces -------------------------
   if (JSON.stringify(buildComponentsDocument(inv)) !== JSON.stringify(doc)) {
     fail("dist/contour.components.json is not what src/css produces — it is generated; run `node tools/build.mjs`");
   }
 
-  return report(failures, partitioned, resolved, reach, listed.length);
+  return report(failures, partitioned, resolved, reach, listed.length, metaChecked);
 }
 
-function report(failures, partitioned, resolved, reach, blocks) {
+function report(failures, partitioned, resolved, reach, blocks, metaChecked) {
   if (failures.length) {
     console.error(`check-components: ${failures.length} problem(s) with the component contract`);
     for (const f of failures) console.error("  " + f);
     console.error("\nFix tools/lib/inventory.mjs, tools/lib/components.mjs or tools/build.mjs — the contract is generated, never hand-edited.");
     return 1;
   }
-  const c = partitioned + resolved + reach;
+  const c = partitioned + resolved + reach + metaChecked;
   if (c < blocks * 3) {
     console.error(`check-components: only ${c} assertions over ${blocks} blocks — the sweep did not cover the contract`);
     return 1;
   }
   console.log(
     `check-components: ${blocks} blocks asserted present and unique; ${partitioned} property partitions closed against the raw read list; ` +
-      `${resolved} blocks' elements, variants, states and sheets resolve in src/css; ${reach} reach records match the inventory. OK`,
+      `${resolved} blocks' elements, variants, states and sheets resolve in src/css; ${reach} reach records match the inventory; ` +
+      `${metaChecked} property descriptors complete and matching src/js/wc. OK`,
   );
   return 0;
 }

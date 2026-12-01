@@ -90,14 +90,26 @@ function main() {
             description: isBool ? `Boolean attribute for ${block.name}.` : `Attribute for ${block.name}.`,
           };
         });
+        // R34-46: the complete property descriptor (attribute, type, reflect,
+        // controlled, null, collection, json) drives the member type and rides
+        // along as a non-standard field, so a framework wrapper reads one model.
+        const meta = block.propertyMetadata || {};
+        const byAttr = {};
+        for (const d of Object.values(meta)) byAttr[d.attribute] = d;
         decl.members = attrs.map(a => {
           const isBool = (block.booleanAttributes||[]).includes(a);
-          return {
+          const hit = byAttr[a];
+          const typeText = hit
+            ? (hit.type === "boolean" ? "boolean" : hit.type + " | null")
+            : (isBool ? "boolean" : "string | null");
+          const member = {
             kind: "field",
             name: a.replace(/-([a-z])/g, (_,c)=>c.toUpperCase()),
-            type: { text: isBool ? "boolean" : "string | null" },
+            type: { text: typeText },
             attribute: a,
           };
+          if (hit) member["x-contour-property"] = hit;
+          return member;
         });
       }
       const slots = (block.slots||[]).filter(s => s !== undefined);

@@ -89,6 +89,78 @@
    */
   const JSON_TYPE = Symbol("JSON");
 
+  /**
+   * R34-46: the complete, executable property-descriptor model. Every declared
+   * property resolves to exactly these fields — the ones a framework wrapper (or
+   * a generated declaration) needs to agree with the runtime about:
+   *
+   *   attribute   the reflected attribute name (or the property name).
+   *   type        String | Number | Boolean | JSON_TYPE (runtime constructor/sentinel).
+   *   reflect     assignment writes the attribute (default true). `false` keeps
+   *               the value in an internal store and never touches the attribute.
+   *   controlled  the parent owns the value (value/checked/selected); the host
+   *               never treats its own write as the source of truth.
+   *   null        "clear" removes the attribute on null/undefined (default), or
+   *               "preserve" keeps the previous value.
+   *   collection  "none" (default) | "copy" (a JSON value is parsed fresh on
+   *               each read, so a caller cannot mutate the host's state) | "mutate"
+   *               (the same object reference is handed back).
+   *   json        the value is JSON-serialised (default: type === JSON_TYPE).
+   */
+  export const PROPERTY_FIELDS = Object.freeze(["attribute", "type", "reflect", "controlled", "null", "collection", "json"]);
+
+  /** The artifact-facing type name for a runtime `type` (symbol/constructor). */
+  export function propertyTypeOf(type) {
+    if (type === Boolean) return "boolean";
+    if (type === Number) return "number";
+    if (type === JSON_TYPE) return "json";
+    return "string";
+  }
+
+  /**
+   * Resolve a raw `properties` entry to the complete descriptor, filling every
+   * field with its default so an unannotated property is still *complete* (the
+   * defaults are the correct semantics for the common case). The runtime install
+   * and the generators both call this, so the published metadata cannot disagree
+   * with what the element actually does.
+   */
+  export function normalizeProperty(name, spec) {
+    const s = spec || {};
+    const type = s.type || String;
+    const json = s.json !== undefined ? !!s.json : type === JSON_TYPE;
+    let collection = s.collection;
+    if (collection !== "copy" && collection !== "mutate") collection = json ? "copy" : "none";
+    return {
+      name,
+      attribute: s.attribute || name,
+      type,
+      reflect: s.reflect !== undefined ? !!s.reflect : true,
+      controlled: !!s.controlled,
+      null: s.null === "preserve" ? "preserve" : "clear",
+      collection,
+      json,
+    };
+  }
+
+  /**
+   * The complete descriptor as a compact JSON-safe record (for generated
+   * artifacts). `name` is the map key and `attribute` is omitted when it equals
+   * the name, so the common case carries only the six behavioural fields; a
+   * consumer fills the two implied defaults (name = key, attribute = name).
+   */
+  export function propertyDescriptor(name, spec) {
+    const d = normalizeProperty(name, spec);
+    const rec = {};
+    if (d.attribute !== name) rec.attribute = d.attribute;
+    rec.type = propertyTypeOf(d.type);
+    rec.reflect = d.reflect;
+    rec.controlled = d.controlled;
+    rec.null = d.null;
+    rec.collection = d.collection;
+    rec.json = d.json;
+    return rec;
+  }
+
   /** Frozen event vocabulary with the public detail keys for each event. */
   export const CONTOUR_EVENTS = Object.freeze({
     "contour:activate": { payload: ["files", "label", "row", "value"], composed: true },
@@ -686,12 +758,25 @@
         }
         return raw;
       };
-      for (const [name, spec] of Object.entries(props)) {
-        const attr = (spec && spec.attribute) || name;
-        declared.add(attr);
-        const type = (spec && spec.type) || String;
+      for (const [name, rawSpec] of Object.entries(props)) {
+        // R34-46: resolve the complete descriptor; the runtime honours every
+        // field, and the defaults reproduce the historical behaviour exactly
+        // (reflect true, null clears, JSON copied) so an unannotated property
+        // is unchanged.
+        const spec = normalizeProperty(name, rawSpec);
+        const attr = spec.attribute;
+        const type = spec.type;
+        const reflect = spec.reflect;
+        const nullMode = spec.null;
+        const collection = spec.collection;
+        if (reflect) declared.add(attr);
+        const store = () => (this._contourPropValues || (this._contourPropValues = {}));
         Object.defineProperty(ctor.prototype, name, {
           get() {
+            if (!reflect) {
+              const s = store.call(this);
+              return name in s ? s[name] : (rawSpec && rawSpec.default !== undefined ? rawSpec.default : null);
+            }
             const raw = this.getAttribute(attr);
             // R31-37: a boolean property must agree with what render() draws.
             // The render path reads flags through flagOn()/flagOnValue(), which
@@ -699,19 +784,40 @@
             // `el.closable` true for `closable="false"` while the close button
             // was absent. Presence with a false-y string is off.
             if (type === Boolean) return flagOnValue(raw);
-            if (raw === null) return spec && spec.default !== undefined ? spec.default : null;
+            if (raw === null) return rawSpec && rawSpec.default !== undefined ? rawSpec.default : null;
             if (type === Number) { const n = Number(raw); return Number.isNaN(n) ? null : n; }
-            if (type === JSON_TYPE) return deserialize(raw);
+            if (type === JSON_TYPE) {
+              if (collection === "mutate") { const s = store.call(this); if (name in s) return s[name]; }
+              return deserialize(raw);
+            }
             return raw;
           },
           set(v) {
-            if (v === null || v === undefined || v === false) this.removeAttribute(attr);
-            else if (type === Boolean) {
-              // R24-91: route string negatives ("false", "0", "no", "off", …) through the flagOn vocabulary so el.disabled = "false" ...
+            if (!reflect) {
+              if (v === null || v === undefined) {
+                if (nullMode === "preserve") return;
+                delete store.call(this)[name];
+              } else store.call(this)[name] = v;
+              this.requestRender();
+              return;
+            }
+            if (v === null || v === undefined) {
+              if (nullMode === "preserve") return;
+              this.removeAttribute(attr);
+              return;
+            }
+            // R24-91: `false` removes a reflected attribute (a boolean's off
+            // state and the historical non-boolean behaviour agree here).
+            if (v === false) { this.removeAttribute(attr); return; }
+            if (type === Boolean) {
+              // route string negatives ("false", "0", "no", "off", …) through
+              // the flagOn vocabulary so el.disabled = "false" stays off.
               if (!flagOnValue(v)) this.removeAttribute(attr);
               else this.setAttribute(attr, "");
+              return;
             }
-            else this.setAttribute(attr, serialize(v));
+            if (type === JSON_TYPE && collection === "mutate") store.call(this)[name] = v;
+            this.setAttribute(attr, serialize(v));
           },
           configurable: true,
         });

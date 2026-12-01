@@ -423,6 +423,11 @@ export function inventory() {
   // that writes/reads an HTML attribute the author sets). This is the controlled
   // surface a consumer drives; internal state is not listed.
   const wcProperties = {};
+  // R34-46: the complete per-property descriptor (attribute, type, reflect,
+  // controlled, null, collection, json) for every declared property. The same
+  // fields the runtime `normalizeProperty` resolves, so the published metadata
+  // cannot disagree with the element's actual behaviour.
+  const wcPropertyMeta = {};
   // R32-23: per-block emitted events, so the contract names what a component
   // fires as well as what it reads. Derived from the same WC source as
   // `observed`; prototype-patched emitters (ContourRange.prototype.enhance)
@@ -497,6 +502,36 @@ export function inventory() {
           // surface). A key without `attribute:` is internal state, not author-set.
           const reflected = [...pm[1].matchAll(/([A-Za-z_$][\w$]*)\s*:\s*\{[^{}]*attribute\s*:\s*["'][^"']+["']/g)].map((prop) => prop[1]);
           if (reflected.length) wcProperties["c-" + tag.replace("contour-", "")] = [...new Set(reflected)].sort();
+          // R34-46: the full descriptor per property, defaults matching
+          // normalizeProperty so an unannotated field is still complete.
+          const meta = {};
+          for (const e of pm[1].matchAll(/([A-Za-z_$][\w$]*)\s*:\s*\{([^{}]*)\}/g)) {
+            const pname = e[1], pb = e[2];
+            const attrM = pb.match(/attribute\s*:\s*["']([^"']+)["']/);
+            const typeM = pb.match(/type\s*:\s*(Boolean|Number|JSON_TYPE)/);
+            const reflectM = pb.match(/reflect\s*:\s*(true|false)/);
+            const ctrlM = pb.match(/controlled\s*:\s*(true|false)/);
+            const nullM = pb.match(/null\s*:\s*["'](clear|preserve)["']/);
+            const collM = pb.match(/collection\s*:\s*["'](copy|mutate|none)["']/);
+            const jsonM = pb.match(/json\s*:\s*(true|false)/);
+            const t = typeM ? typeM[1] : "String";
+            const json = jsonM ? jsonM[1] === "true" : t === "JSON_TYPE";
+            let collection = collM ? collM[1] : (json ? "copy" : "none");
+            if (collection !== "copy" && collection !== "mutate") collection = "none";
+            // Compact record (R34-46): name is the key, attribute omitted when
+            // it equals the name — matches core.propertyDescriptor byte for byte.
+            const rec = {};
+            const attr = attrM ? attrM[1] : pname;
+            if (attr !== pname) rec.attribute = attr;
+            rec.type = t === "Boolean" ? "boolean" : t === "Number" ? "number" : t === "JSON_TYPE" ? "json" : "string";
+            rec.reflect = reflectM ? reflectM[1] === "true" : true;
+            rec.controlled = ctrlM ? ctrlM[1] === "true" : false;
+            rec.null = nullM ? nullM[1] : "clear";
+            rec.collection = collection;
+            rec.json = json;
+            meta[pname] = rec;
+          }
+          if (Object.keys(meta).length) wcPropertyMeta["c-" + tag.replace("contour-", "")] = meta;
         }
       }
     }
@@ -603,6 +638,7 @@ export function inventory() {
     wcBoolean,
     wcNumber,
     wcProperties,
+    wcPropertyMeta,
     wcSlots,
     wcParts,
     wcEvents,

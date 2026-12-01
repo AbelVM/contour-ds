@@ -131,6 +131,10 @@ export function buildComponentsDocument(inv) {
       // keys that write an attribute). The controlled surface a consumer drives;
       // internal state is deliberately absent. Empty for CSS-only blocks.
       controlledProperties: (inv.wcProperties && inv.wcProperties[name]) || [],
+      // R34-46: the complete executable property descriptor per declared
+      // property (attribute, type, reflect, controlled, null, collection, json).
+      // The one model framework wrappers and generated declarations consume.
+      propertyMetadata: (inv.wcPropertyMeta && inv.wcPropertyMeta[name]) || {},
       // Shadow DOM slots and parts published by the wrapper (BY2-I13).
       slots: (inv.wcSlots && inv.wcSlots[name]) || [],
       parts: (inv.wcParts && inv.wcParts[name]) || [],
