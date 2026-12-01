@@ -296,6 +296,16 @@
     content: "";
   }
 
+  /* R34-124: the expandable uses the same summary grammar as the disclosure, so
+     it hides the platform marker the same way — one disclosure grammar, not two. */
+  .c-expandable__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .c-expandable__summary::marker {
+    content: "";
+  }
+
   .c-disclosure__icon {
     margin-inline-start: auto;
     display: grid;
