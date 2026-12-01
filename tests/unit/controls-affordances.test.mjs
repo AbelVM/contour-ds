@@ -188,3 +188,18 @@ describe("resize keyboard reset (R34-99)", () => {
     expect(el.getAttribute("value")).toBe("50");
   });
 });
+
+describe("split-view RTL direction (R34-09)", () => {
+  it("ArrowLeft grows the start pane in RTL", async () => {
+    await import("../../src/js/wc/interaction.mjs");
+    const el = mount("contour-split-view", { value: "50" });
+    el.style.direction = "rtl";
+    await sleep(20);
+    const divider = el.querySelector(".c-split-view__divider");
+    expect(divider).toBeTruthy();
+    divider.focus();
+    divider.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+    await sleep(10);
+    expect(Number(el.getAttribute("value"))).toBeGreaterThan(50); // RTL: left = increase
+  });
+});
