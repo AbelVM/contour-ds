@@ -82,6 +82,7 @@ const gates = [
   ["overlay-stress", "node", ["tools/audit/overlay-stress.mjs"]],
   ["data-stress", "node", ["tools/audit/data-stress.mjs"]],
   ["heap-gc", "node", ["tools/audit/heap-gc.mjs"]],
+  ["web-vitals", "node", ["tools/audit/web-vitals.mjs"]],
   ["csp-fixture", "node", ["tools/audit/csp-fixture.mjs"]],
   ["ime-autofill", "node", ["tools/audit/ime-autofill.mjs"]],
   ["vite-cascade", "node", ["tools/audit/vite-cascade.mjs"]],
@@ -150,6 +151,7 @@ const BROWSER_GATES = new Set([
   "overlay-stress",
   "data-stress",
   "heap-gc",
+  "web-vitals",
   "map-contract",
   "perf-budget",
   "registry-publish",
@@ -257,6 +259,7 @@ const PERF_GATES = new Set([
   "overlay-stress",
   "data-stress",
   "heap-gc",
+  "web-vitals",
 ]);
 const cpus = availableParallelism?.() ?? 1;
 const half = Math.max(1, Math.floor(cpus / 2));
