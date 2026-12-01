@@ -35,6 +35,7 @@
     "audit:popover": "node tools/audit/popover-positioning.mjs",
     "audit:touch-targets": "node tools/audit/touch-targets.mjs",
     "audit:press-feedback": "node tools/audit/press-feedback.mjs",
+    "audit:nested-interactive": "node tools/audit/nested-interactive.mjs",
     "check:markup": "node tools/check-markup.mjs",
     "check:layout": "node tools/check-layout.mjs",
     "check:diagnostics": "node tools/check-diagnostics.mjs",
