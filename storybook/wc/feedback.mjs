@@ -934,7 +934,7 @@ class ContourToast extends ContourBase {
         const dx = e.clientX - swipe.x;
         swipe.dx = dx;
         if (!swipe.active && Math.abs(dx) > 8) { swipe.active = true; this.classList.add("is-swiping"); pause(); }
-        if (swipe.active) this.style.setProperty("--toast-swipe-x", dx + "px");
+        if (swipe.active) this.style.transform = "translateX(" + dx + "px)";
       };
       const endSwipe = () => {
         window.removeEventListener("pointermove", onMove);
@@ -944,7 +944,7 @@ class ContourToast extends ContourBase {
         const { dx, active } = swipe;
         swipe = null;
         this.classList.remove("is-swiping");
-        this.style.removeProperty("--toast-swipe-x");
+        this.style.removeProperty("transform");
         if (active && Math.abs(dx) > 80) { this._dismiss(); return; }
         this._arm();
       };

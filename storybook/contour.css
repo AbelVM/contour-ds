@@ -4108,9 +4108,9 @@
     color: var(--color-text);
     inline-size: max-content;
     max-inline-size: min(calc(28rem * var(--density, 1)), calc(100vw - calc(2rem * var(--density, 1))));
-    /* R33-110: swipe-to-dismiss — the drag translates the toast; release snaps
-       it back (or dismisses past the threshold). `pan-y` keeps vertical scroll. */
-    transform: translateX(var(--toast-swipe-x, 0));
+    /* R33-110: swipe-to-dismiss — the drag sets an inline transform; release
+       snaps it back (or dismisses past the threshold). `pan-y` keeps vertical
+       scroll. */
     transition: transform var(--dur-fast) var(--ease-out-expo), opacity var(--dur-fast) var(--ease-out-expo);
     touch-action: pan-y;
   }
@@ -10435,7 +10435,7 @@
     padding: var(--space-md);
     background: var(--color-canvas-sunken);
     color: var(--color-text-muted);
-    font-size: var(--text-sm);
+    font-size: var(--type-sm);
     text-align: center;
     pointer-events: none;
     z-index: var(--z-raised);

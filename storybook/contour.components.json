@@ -8,9 +8,9 @@
     "elements": 963,
     "variants": 151,
     "states": 445,
-    "tokens": 3046,
+    "tokens": 3047,
     "vars": 16,
-    "inputs": 33,
+    "inputs": 31,
     "tokensIndexed": 210
   },
   "blocks": [
@@ -9721,6 +9721,7 @@
         "--space-md",
         "--space-sm",
         "--type-micro",
+        "--type-sm",
         "--z-raised"
       ],
       "vars": [
@@ -9731,9 +9732,7 @@
         "--map-ctrl-size",
         "--map-ctrl-surface"
       ],
-      "inputs": [
-        "--text-sm"
-      ],
+      "inputs": [],
       "renderedIn": {
         "guide": true,
         "templates": [
@@ -16525,8 +16524,7 @@
       ],
       "vars": [],
       "inputs": [
-        "--toast-ms",
-        "--toast-swipe-x"
+        "--toast-ms"
       ],
       "renderedIn": {
         "guide": true,
@@ -20504,6 +20502,7 @@
       "c-layer-switch",
       "c-map-legend",
       "c-map-popup",
+      "c-map-slot",
       "c-measure",
       "c-notification-center",
       "c-offline",
