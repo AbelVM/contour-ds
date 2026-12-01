@@ -75,6 +75,7 @@ const gates = [
   ["leak-gate", "node", ["tools/audit/leak-gate.mjs"]],
   ["streaming-endurance", "node", ["tools/audit/streaming-endurance.mjs"]],
   ["csp-fixture", "node", ["tools/audit/csp-fixture.mjs"]],
+  ["ime-autofill", "node", ["tools/audit/ime-autofill.mjs"]],
   ["check-bundles", "node", ["tools/audit/check-bundles.mjs"]],
   ["check-absent-components", "node", ["tools/check-absent-components.mjs"]],
   ["component-inventory", "node", ["tools/audit/component-inventory.mjs"]],
