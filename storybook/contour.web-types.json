@@ -9757,7 +9757,7 @@
         },
         {
           "name": "contour-sortable-list",
-          "description": "Contour component `c-sortable-list` (complete-widget). Elements: c-sortable-list__handle, c-sortable-list__item, c-sortable-list__label, c-sortable-list__list, c-sortable-list__live.",
+          "description": "Contour component `c-sortable-list` (complete-widget). Elements: c-sortable-list__front, c-sortable-list__handle, c-sortable-list__item, c-sortable-list__label, c-sortable-list__list, c-sortable-list__live, c-sortable-list__reveal.",
           "attributes": [
             {
               "name": "items",
@@ -9765,6 +9765,10 @@
             },
             {
               "name": "order",
+              "description": "Attribute for c-sortable-list."
+            },
+            {
+              "name": "reveal",
               "description": "Attribute for c-sortable-list."
             }
           ],

@@ -66,3 +66,29 @@ export const Reactivity = {
     await expect(labels(s)).toEqual(["X", "Y", "Z"]);
   },
 };
+
+export const SwipeToReveal = {
+  render: () => {
+    const s = document.createElement("contour-sortable-list");
+    s.setAttribute("items", JSON.stringify(["First", "Second"]));
+    s.setAttribute("reveal", JSON.stringify(["Archive", "Delete"]));
+    return s;
+  },
+  play: async ({ canvasElement }) => {
+    const s = canvasElement.querySelector("contour-sortable-list");
+    const row = s.querySelector(".c-sortable-list__item.has-reveal");
+    await expect(row).toBeTruthy();
+    await expect(row.querySelectorAll(".c-sortable-list__reveal-btn").length).toBe(2);
+    // A touch swipe left past the threshold opens the reveal layer.
+    row.dispatchEvent(new PointerEvent("pointerdown", { clientX: 200, pointerType: "touch", bubbles: true }));
+    window.dispatchEvent(new PointerEvent("pointermove", { clientX: 80, pointerType: "touch", bubbles: true }));
+    window.dispatchEvent(new PointerEvent("pointerup", { clientX: 80, pointerType: "touch", bubbles: true }));
+    await expect(row).toHaveClass(/is-open/);
+    // A reveal action emits its intent and closes the row.
+    const seen = [];
+    s.addEventListener("contour:row-action", (e) => seen.push(e.detail.label));
+    row.querySelector(".c-sortable-list__reveal-btn").click();
+    expect(seen.length).toBe(1);
+    await expect(row).not.toHaveClass(/is-open/);
+  },
+};

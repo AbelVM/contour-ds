@@ -25480,8 +25480,8 @@ class ContourVirtualList extends ContourBase {
  * claim was false — render cleared innerHTML).
  */
 class ContourSortableList extends ContourBase {
-    static get observed() { return ["items", "order"]; }
-    static get properties() { return { items: { attribute: "items" }, order: { attribute: "order" } }; }
+    static get observed() { return ["items", "order", "reveal"]; }
+    static get properties() { return { items: { attribute: "items" }, order: { attribute: "order" }, reveal: { attribute: "reveal" } }; }
     render() {
       this.classList.add("c-sortable-list");
       const list = this.ensure(".c-sortable-list__list", () => { const el = document.createElement("ul"); el.className = "c-sortable-list__list"; return el; });
@@ -25504,6 +25504,13 @@ class ContourSortableList extends ContourBase {
       }
       this._sortableSourceOrder = sourceOrder;
       this._sortableItems = parsed;
+      // R33-110: optional swipe-to-reveal actions (JSON array of labels).
+      const revealRaw = this.getAttribute("reveal");
+      let revealActions = [];
+      if (revealRaw) {
+        try { const p = JSON.parse(revealRaw); if (Array.isArray(p)) revealActions = p.map((x) => String(x)); } catch (e) { revealActions = [revealRaw]; }
+      }
+      this._sortableReveal = revealActions;
       setHTML(list, "");
       parsed.forEach((it, i) => {
         const li = document.createElement("li");
@@ -25511,6 +25518,26 @@ class ContourSortableList extends ContourBase {
         li.setAttribute("draggable", "true");
         li.dataset.index = String(i);
         const itemLabel = typeof it === "string" ? it : (it.label || it.text || "");
+        // R33-110: with `reveal`, the row content moves into a front layer over
+        // a behind layer of action buttons the swipe uncovers.
+        let front = li;
+        if (revealActions.length) {
+          li.classList.add("has-reveal");
+          const rev = document.createElement("div");
+          rev.className = "c-sortable-list__reveal";
+          revealActions.forEach((label) => {
+            const rb = document.createElement("button");
+            rb.type = "button";
+            rb.className = "c-btn c-btn--sm c-sortable-list__reveal-btn";
+            rb.dataset.reveal = label;
+            rb.textContent = label;
+            rev.appendChild(rb);
+          });
+          li.appendChild(rev);
+          front = document.createElement("div");
+          front.className = "c-sortable-list__front";
+          li.appendChild(front);
+        }
         const handle = document.createElement("span");
         handle.className = "c-sortable-list__handle";
         handle.textContent = "⋮⋮";
@@ -25522,11 +25549,11 @@ class ContourSortableList extends ContourBase {
         // focus back on the handle that moved, not the one at its old index.
         handle.setAttribute("data-contour-preserve-key", itemLabel || String(i));
         handle.tabIndex = 0;
-        li.appendChild(handle);
+        front.appendChild(handle);
         const labelEl = document.createElement("span");
         labelEl.className = "c-sortable-list__label";
         labelEl.textContent = itemLabel;
-        li.appendChild(labelEl);
+        front.appendChild(labelEl);
         list.appendChild(li);
       });
     }
@@ -25646,6 +25673,70 @@ class ContourSortableList extends ContourBase {
           l.appendChild(li);
           moved("down", l.children.length - 1);
         }
+      });
+      // R33-110: swipe-to-reveal. Touch/pen only (mouse keeps native HTML5 drag);
+      // a horizontal drag past 80 px opens the row's action layer, a shorter one
+      // snaps back. Escape or a reveal action closes it.
+      const closeAll = () => {
+        this.querySelectorAll(".c-sortable-list__item.is-open").forEach((n) => {
+          n.classList.remove("is-open");
+          n.style.removeProperty("--reveal-w");
+        });
+      };
+      let open = null;
+      const onMove = (e) => {
+        if (!open) return;
+        const dx = e.clientX - open.x;
+        open.dx = dx;
+        if (!open.active && Math.abs(dx) > 8) { open.active = true; open.li.classList.add("is-revealing"); }
+        if (open.active) open.li.style.setProperty("--reveal-x", dx + "px");
+      };
+      const endSwipe = () => {
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", endSwipe);
+        window.removeEventListener("pointercancel", endSwipe);
+        if (!open) return;
+        const { li, dx, active } = open;
+        open = null;
+        li.classList.remove("is-revealing");
+        li.style.removeProperty("--reveal-x");
+        if (active && dx < -80) {
+          closeAll();
+          const rev = li.querySelector(".c-sortable-list__reveal");
+          if (rev) li.style.setProperty("--reveal-w", rev.offsetWidth + "px");
+          li.classList.add("is-open");
+          const first = li.querySelector(".c-sortable-list__reveal-btn");
+          if (first) first.focus();
+        }
+      };
+      this.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse") return; // mouse = native drag reorder
+        if (!(e.target && e.target.closest)) return;
+        if (e.target.closest(".c-sortable-list__handle")) return;
+        const li = e.target.closest(".c-sortable-list__item.has-reveal");
+        if (!li || !this.contains(li)) return;
+        closeAll();
+        open = { li, x: e.clientX, dx: 0, active: false };
+        window.addEventListener("pointermove", onMove);
+        window.addEventListener("pointerup", endSwipe);
+        window.addEventListener("pointercancel", endSwipe);
+      });
+      this.addEventListener("click", (e) => {
+        const rb = e.target && e.target.closest ? e.target.closest(".c-sortable-list__reveal-btn") : null;
+        if (!rb || !this.contains(rb)) return;
+        const li = rb.closest(".c-sortable-list__item");
+        const idx = Number(li && li.dataset.index);
+        const item = (this._sortableItems || [])[idx];
+        closeAll();
+        this.dispatchEvent(new CustomEvent("contour:row-action", { bubbles: true, composed: true, detail: { index: idx, label: rb.dataset.reveal, item } }));
+      });
+      this.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeAll();
+      });
+      onDispose(this, () => {
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", endSwipe);
+        window.removeEventListener("pointercancel", endSwipe);
       });
     }
   }

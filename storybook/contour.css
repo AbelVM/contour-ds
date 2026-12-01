@@ -6164,6 +6164,30 @@
     overflow-wrap: anywhere;
   }
   .c-sortable-list__handle { cursor: grab; color: var(--color-text-muted); }
+  /* R33-110: swipe-to-reveal rows — a front layer over a behind action layer. */
+  .c-sortable-list__item.has-reveal { display: block; position: relative; overflow: hidden; padding: 0; }
+  .c-sortable-list__front {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-2xs) var(--space-xs);
+    background: var(--color-surface-1);
+    transform: translateX(var(--reveal-x, 0));
+    transition: transform var(--dur-fast) var(--ease-out-expo);
+  }
+  .c-sortable-list__item.is-revealing .c-sortable-list__front { transition: none; }
+  .c-sortable-list__item.is-open .c-sortable-list__front { transform: translateX(calc(-1 * var(--reveal-w, 5rem))); }
+  .c-sortable-list__reveal {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--space-2xs);
+    padding-inline-end: var(--space-xs);
+    background: var(--color-surface-2);
+  }
   /* -- Swatch ------------------------------------------------------------ */
   .c-swatch { display: inline-block;     inline-size: calc(1.5rem * var(--density, 1));
     block-size: calc(1.5rem * var(--density, 1));

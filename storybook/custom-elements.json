@@ -25654,6 +25654,13 @@
                 "text": "string"
               },
               "description": "Attribute for c-sortable-list."
+            },
+            {
+              "name": "reveal",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-sortable-list."
             }
           ],
           "members": [
@@ -25672,6 +25679,14 @@
                 "text": "string | null"
               },
               "attribute": "order"
+            },
+            {
+              "kind": "field",
+              "name": "reveal",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "reveal"
             }
           ],
           "events": [
@@ -25686,6 +25701,13 @@
               "name": "contour:reorder",
               "type": {
                 "text": "CustomEvent<{ from, to }>"
+              },
+              "description": "Dispatched by contour-sortable-list."
+            },
+            {
+              "name": "contour:row-action",
+              "type": {
+                "text": "CustomEvent<Record<string, unknown>>"
               },
               "description": "Dispatched by contour-sortable-list."
             }

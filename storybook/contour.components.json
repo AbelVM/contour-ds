@@ -5,12 +5,12 @@
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
     "blocks": 258,
-    "elements": 963,
+    "elements": 965,
     "variants": 151,
-    "states": 449,
-    "tokens": 3056,
+    "states": 452,
+    "tokens": 3060,
     "vars": 16,
-    "inputs": 31,
+    "inputs": 33,
     "tokensIndexed": 211
   },
   "blocks": [
@@ -13953,46 +13953,62 @@
         "components-misc-contract.css",
         "components-misc-widgets.css"
       ],
-      "rules": 7,
+      "rules": 14,
       "elements": [
+        "c-sortable-list__front",
         "c-sortable-list__handle",
         "c-sortable-list__item",
         "c-sortable-list__label",
         "c-sortable-list__list",
-        "c-sortable-list__live"
+        "c-sortable-list__live",
+        "c-sortable-list__reveal"
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        ".has-reveal",
+        ".is-open",
+        ".is-revealing"
+      ],
       "attributes": [
         "items",
-        "order"
+        "order",
+        "reveal"
       ],
       "booleanAttributes": [],
       "numberAttributes": [],
       "defaultValue": null,
       "controlledProperties": [
         "items",
-        "order"
+        "order",
+        "reveal"
       ],
       "slots": [],
       "parts": [],
       "events": [
         "contour:move",
-        "contour:reorder"
+        "contour:reorder",
+        "contour:row-action"
       ],
       "formAssociated": false,
       "keyboard": [],
       "tokens": [
         "--color-border",
+        "--color-surface-1",
+        "--color-surface-2",
         "--color-text-muted",
         "--color-text-subtle",
+        "--dur-fast",
+        "--ease-out-expo",
         "--space-2xs",
         "--space-xs",
         "--type-sm",
         "--type-xs"
       ],
       "vars": [],
-      "inputs": [],
+      "inputs": [
+        "--reveal-w",
+        "--reveal-x"
+      ],
       "renderedIn": {
         "guide": true,
         "templates": []
@@ -18325,6 +18341,7 @@
       "c-shortcut-panel",
       "c-showcase",
       "c-side-sheet",
+      "c-sortable-list",
       "c-spatial-filter",
       "c-split-map",
       "c-split-view",
@@ -18390,6 +18407,7 @@
       "c-select",
       "c-sheet",
       "c-sidebar",
+      "c-sortable-list",
       "c-spatial-filter",
       "c-swatch",
       "c-table",
@@ -19080,6 +19098,7 @@
       "c-select",
       "c-sheet",
       "c-skip-link",
+      "c-sortable-list",
       "c-split-view",
       "c-stepper",
       "c-streaming-chart",
@@ -19146,6 +19165,7 @@
       "c-scheme-toggle",
       "c-sheet",
       "c-shortcut-panel",
+      "c-sortable-list",
       "c-streaming-chart",
       "c-switch",
       "c-tabs",

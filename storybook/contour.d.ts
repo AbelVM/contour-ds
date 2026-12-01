@@ -194,7 +194,7 @@ export interface ContourSkeletonElement extends ContourElement{size?:S;shimmer?:
 export interface ContourSkeletonGroupElement extends ContourElement{count?:number;size?:S;shimmer?:boolean;}
 export interface ContourSkipLinkElement extends ContourElement{href?:S;label?:S;}
 export interface ContourSmallMultiplesElement extends ContourElement{columns?:number;label?:S;}
-export interface ContourSortableListElement extends ContourElement{items?:S;order?:S;}
+export interface ContourSortableListElement extends ContourElement{items?:S;order?:S;reveal?:S;}
 export interface ContourSparklineElement extends ContourDataElement{points?:S;src?:S;}
 export interface ContourSparklineGlyphElement extends ContourElement{size?:S;points?:S;color?:S;strokeWidth?:S;bgColor?:S;}
 export interface ContourSpatialFilterElement extends ContourElement{modes?:S;mode?:S;active?:S;bounds?:S;operator?:S;}
