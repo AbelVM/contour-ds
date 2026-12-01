@@ -99,6 +99,15 @@
     color: var(--color-text-strong);
     font-variant-numeric: tabular-nums slashed-zero;
   }
+  /* R33-102: value cross-fade on change (reduced-motion-safe). */
+  .c-kpi__value.is-updating { animation: c-kpi-value var(--dur-base) var(--ease-standard); }
+  @keyframes c-kpi-value {
+    from { opacity: 0.35; transform: translateY(2px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .c-kpi__value.is-updating { animation: none; }
+  }
   .c-kpi__value > * {
     min-inline-size: 0;
     overflow-wrap: anywhere;
