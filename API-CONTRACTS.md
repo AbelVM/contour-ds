@@ -112,3 +112,40 @@ work for R12-05.
 | CSS parts | `list`, `item`, `trigger`, `panel`, `indicator` |
 | Custom properties (inputs) | `--nav-gap`, `--nav-indicator` |
 | Controlled vs uncontrolled | value/selected/expanded controlled via attribute or internal |
+
+## Lifecycle & reactivity contract (R33-09)
+
+The per-component matrix is **generated, not hand-written**: `dist/contour.components.json`
+is the machine-checked source of truth for every block's observed attributes,
+reflected properties, emitted events and host-set inputs, and
+`tools/audit/wc-contract.mjs` enforces it (the global "reads but never observes"
+arm plus arm 5b, which diffs each class's own `observed` list against its own
+reads). A prose matrix that restates it would drift; this section records the
+rules the matrix encodes.
+
+**Lifecycle.** `connectedCallback` → `render()` (snapshot light DOM, then rebuild
+the generated node) → `enhance()` (wire behaviour). `attributeChangedCallback`
+for an observed attribute re-runs `render()`; `disconnectedCallback` runs the
+`onDispose` cleanups. Behaviour listeners are **delegated on the host**, never on
+a generated node, so a re-render that rebuilds the node cannot orphan them.
+
+**Reactivity.** An attribute read in `render()` via `getAttribute(...)` MUST be
+listed in the shared `OBSERVED` array or the class's own `static get observed()`
+— otherwise the control renders once and never updates. Adding an attribute to
+`render()` means adding it to `observed` in the same change.
+
+**Controlled vs uncontrolled.** Identity state the page owns (`selected`,
+`value`, viewport) is controlled: the component reflects it and emits intent
+(e.g. `contour:select`, `contour:change`) for the page to round-trip; it never
+writes the controlled attribute back to itself (that would re-enter `render`).
+Presentation state a component owns (open/closed, hover) may be uncontrolled.
+
+**Update mode.** Small wrappers rebuild on every render; high-volume components
+(virtual-list, data-grid, tree-grid, streaming chart) set `updateMode = "keyed"`
+and reuse nodes via `ensure()` / `patchChildren`, preserving semantic completeness
+(row/item counts, focus) and a bounded node count.
+
+**Leak contract.** Across 100 mount/unmount cycles the host listeners and adopted
+stylesheets stay flat — no per-mount listener or sheet accumulates
+(`tools/audit/leak-gate.mjs`). A component that adopts a shadow stylesheet
+re-adopts (not re-appends) on theme change.
