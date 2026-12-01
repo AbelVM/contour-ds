@@ -25707,7 +25707,7 @@
             {
               "name": "contour:row-action",
               "type": {
-                "text": "CustomEvent<Record<string, unknown>>"
+                "text": "CustomEvent<{ index, item, label }>"
               },
               "description": "Dispatched by contour-sortable-list."
             }
@@ -36205,6 +36205,14 @@
       "keys": [
         "from",
         "to"
+      ]
+    },
+    {
+      "name": "contour:row-action",
+      "keys": [
+        "index",
+        "item",
+        "label"
       ]
     },
     {

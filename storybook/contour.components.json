@@ -21464,6 +21464,15 @@
       "composed": true
     },
     {
+      "name": "contour:row-action",
+      "payload": [
+        "index",
+        "item",
+        "label"
+      ],
+      "composed": true
+    },
+    {
       "name": "contour:range-change",
       "payload": [
         "value"

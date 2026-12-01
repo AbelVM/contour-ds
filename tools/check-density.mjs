@@ -34,7 +34,7 @@ for (const f of files) {
 // The floor: the hand-multiplication count when the gate landed. It may only
 // fall. A rise means a new hand multiplication was added instead of using the
 // scale (or a ledgered exemption).
-const FLOOR = 550;
+const FLOOR = 505;
 
 if (handMult > FLOOR) {
   console.error(`check-density: hand multiplications rose to ${handMult} (floor ${FLOOR}) — a new calc(var(--space-*) * var(--density)) was added; use the scale or ledger it`);

@@ -169,6 +169,7 @@ export var CONTOUR_VERSION = "1.9.2";
     "contour:read": { payload: ["label"], composed: true },
     "contour:remove": { payload: ["key", "label", "name", "value"], composed: true },
     "contour:reorder": { payload: ["from", "to"], composed: true },
+    "contour:row-action": { payload: ["index", "item", "label"], composed: true },
     "contour:range-change": { payload: ["value"], composed: true },
     "contour:resize": { payload: ["column", "delta", "height", "value", "width"], composed: true },
     "contour:retry": { payload: ["src"], composed: true },

@@ -69,6 +69,7 @@ const HOOK_LEDGER = new Set([
   "--bv-cell", "--bv-cols", "--bv-rows",
   "--depth",
   "--c", "--fill", "--h", "--w", "--x", "--value", "--progress", "--target", "--toast-ms", "--dq",
+  "--sheet-swipe-x", "--reveal-x", "--reveal-w",
   "--graticule-pitch", "--field-line",
   "--btn-border", "--btn-bg", "--btn-fg", "--btn-shadow",
   "--map-ctrl-gap", "--map-ctrl-size", "--map-ctrl-surface", "--map-ctrl-border", "--map-ctrl-radius", "--map-ctrl-icon",
