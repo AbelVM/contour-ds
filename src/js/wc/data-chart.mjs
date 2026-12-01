@@ -1238,7 +1238,7 @@ class ContourStreamingChart extends ContourBase {
 // Stream cadence (BY-40). The layer had no timer at all — the literal gap the row names — so the chart gets its own `interval` loop rather than a second clock inside the loader. Each tick emits contour:tick and, when a src is present, re-validates through the loader's own cache path (remoteInvalidate + requestRender — the two steps the loader's refresh tick performs), so the shared cache and abort semantics stay the loader's. The loader's `refresh` attribute is NOT written here: an attribute a component writes to itself must never be observed, or the write re-enters render (measured by the gate). `pause` stops the loop; `interval` growth is clamped to the loader's own 1 s floor so the two cannot disagree.
       const sync = () => {
         const seconds = parseFloat(this.getAttribute("interval") || "");
-        const want = Number.isFinite(seconds) && seconds > 0 && !this.hasAttribute("pause") && !this._streamPausedByUser && this._viewVisible !== false;
+        const want = Number.isFinite(seconds) && seconds > 0 && !this.hasAttribute("pause") && !this._streamPausedByUser && this._viewVisible !== false && this._tabVisible !== false;
         if (want === this._streamRunning) return;
         this._streamRunning = want;
         if (this._streamTimer !== undefined) { clearInterval(this._streamTimer); this._streamTimer = undefined; }
@@ -1266,7 +1266,12 @@ class ContourStreamingChart extends ContourBase {
       if (this._wiredStream) return;
       this._wiredStream = true;
       this._streamFrame = 0;
-      onDispose(this, () => { if (this._streamTimer !== undefined) { clearInterval(this._streamTimer); this._streamTimer = undefined; } });
+      // R33-72: pause the stream while the tab is hidden (visibilitychange), and
+      // resume when it returns. The document listener is removed on dispose.
+      this._tabVisible = !document.hidden;
+      const onVis = () => { this._tabVisible = !document.hidden; sync(); };
+      document.addEventListener("visibilitychange", onVis);
+      onDispose(this, () => { if (this._streamTimer !== undefined) { clearInterval(this._streamTimer); this._streamTimer = undefined; } document.removeEventListener("visibilitychange", onVis); });
 // Keyboard: Space/Enter toggles pause (BY-08); internal flag prevents re-render re-entry.
       this._streamPausedByUser = false;
 // Delegate pause/play click on host: generated button dies on re-render; host listener survives (rule 12).
