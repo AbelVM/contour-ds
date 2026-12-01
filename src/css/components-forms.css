@@ -409,6 +409,19 @@
     line-height: 1.4;
   }
 
+  /* R34-119: complete the press-feedback matrix — the small selection controls
+     press down 1px like every other control, so a check/radio/switch reads as
+     pressed before it toggles. */
+  .c-check:active,
+  .c-check__input:active,
+  .c-radio:active,
+  .c-radio__input:active,
+  .c-switch:active,
+  .c-switch__input:active,
+  .c-segmented:active {
+    transform: translateY(1px);
+  }
+
   .c-check__input {
     appearance: none;
     position: relative;

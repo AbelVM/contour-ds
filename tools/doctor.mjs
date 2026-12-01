@@ -112,6 +112,7 @@ const gates = [
   ["guide-hydration", "node", ["tools/audit/guide-hydration.mjs"]],
   ["popover-positioning", "node", ["tools/audit/popover-positioning.mjs"]],
   ["touch-targets", "node", ["tools/audit/touch-targets.mjs"]],
+  ["press-feedback", "node", ["tools/audit/press-feedback.mjs"]],
   ["forced-colors-marks", "node", ["tools/audit/forced-colors-marks.mjs"]],
   ["registry-publish", "node", ["tools/audit/registry-publish.mjs"]],
   ["calm-motion", "node", ["tools/audit/calm-motion.mjs"]],
@@ -164,6 +165,7 @@ const BROWSER_GATES = new Set([
   "wc-contract",
   "popover-positioning",
   "touch-targets",
+  "press-feedback",
   "workspace-shell",
 ]);
 const nodeOnly = process.argv.includes("--node-only");
