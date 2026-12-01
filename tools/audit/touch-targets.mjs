@@ -50,7 +50,9 @@ const res = await page.evaluate(async (MIN) => {
     </div>
     <div class="c-tabs"><div class="c-tabs__list"><button role="tab" class="c-tabs__tab">A</button></div></div>
     <div class="c-dialog" open><button class="c-btn c-btn--icon c-btn--ghost c-dialog__close" aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
-    <div class="c-pagination"><button class="c-pagination__link" aria-label="Previous">‹</button></div>`;
+    <div class="c-pagination"><button class="c-pagination__link" aria-label="Previous">‹</button></div>
+    <div class="c-resizable"><div class="c-resize-handle" role="separator" aria-label="Resize"></div></div>
+    <div class="c-split-view"><div class="c-split-view__divider" role="separator" aria-label="Split"></div></div>`;
   document.body.appendChild(host);
   // Let the dialog entry animation settle (a @starting-style scale(0.95) would
   // otherwise measure ~42px mid-flight); reduced-motion collapses it, but wait a
@@ -62,14 +64,27 @@ const res = await page.evaluate(async (MIN) => {
     const r = el.getBoundingClientRect();
     out.push({ cls: el.className, w: Math.round(r.width), h: Math.round(r.height), label: el.getAttribute("aria-label") });
   });
-  return out;
+  // Thin handles: the hit area is expanded by a ::before (R34-23), not the bar.
+  const handles = [];
+  host.querySelectorAll(".c-resize-handle, .c-split-view__divider").forEach((el) => {
+    const cs = getComputedStyle(el, "::before");
+    handles.push({ cls: el.className, position: cs.position, top: cs.top, content: cs.content });
+  });
+  return { out, handles };
 }, MIN);
 
 let checked = 0;
-for (const c of res) {
+for (const c of res.out) {
   checked++;
   if (c.w < MIN || c.h < MIN) fail(`${c.cls}: ${c.w}x${c.h} is under the ${MIN}px coarse target`);
   if (!c.label) fail(`${c.cls}: icon-only control has no aria-label`);
+}
+// R34-23: each thin handle must have an absolutely-positioned ::before that
+// expands the hit area (a negative inset), so it is hittable on touch.
+for (const h of res.handles) {
+  checked++;
+  if (h.position !== "absolute") fail(`${h.cls}: ::before is not absolutely positioned — no expanded hit area`);
+  else if (!/^-/.test(h.top) || h.top === "auto") fail(`${h.cls}: ::before has no negative inset — hit area not expanded`);
 }
 if (checked < 3) fail(`measured only ${checked} controls — the fixture did not render the set`);
 

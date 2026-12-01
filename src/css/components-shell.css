@@ -512,6 +512,19 @@
     transition: color var(--dur-fast) var(--ease-standard);
   }
 
+  /* R34-23: expand the thin drag handle's hit area to ~44px on a coarse
+     pointer via a transparent ::before. */
+  @media (pointer: coarse) {
+    .c-drag-handle {
+      position: relative;
+    }
+    .c-drag-handle::before {
+      content: "";
+      position: absolute;
+      inset: -10px;
+    }
+  }
+
   .c-drag-handle:hover {
     color: var(--color-text);
   }
