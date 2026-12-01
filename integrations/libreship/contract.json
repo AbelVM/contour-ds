@@ -1,0 +1,970 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedFrom": "contour-ds",
+  "version": "1.9.2",
+  "components": [
+    "contour-accordion",
+    "contour-activity",
+    "contour-activity-feed",
+    "contour-advanced",
+    "contour-affordance",
+    "contour-affordances",
+    "contour-alert",
+    "contour-analysis-stack",
+    "contour-anchor",
+    "contour-animation-controls",
+    "contour-annotation",
+    "contour-app",
+    "contour-app-body",
+    "contour-avatar",
+    "contour-avatar-group",
+    "contour-axis",
+    "contour-badge",
+    "contour-badge-overflow",
+    "contour-banner",
+    "contour-basemap-switcher",
+    "contour-bivariate",
+    "contour-bivariate-legend",
+    "contour-box",
+    "contour-brand",
+    "contour-breadcrumb",
+    "contour-brownout",
+    "contour-brush",
+    "contour-btn",
+    "contour-btn-group",
+    "contour-calendar",
+    "contour-callout",
+    "contour-card",
+    "contour-carousel",
+    "contour-catchment",
+    "contour-category",
+    "contour-changelog",
+    "contour-chart",
+    "contour-chart-grid",
+    "contour-check",
+    "contour-checkbox-group",
+    "contour-chip",
+    "contour-cluster",
+    "contour-code",
+    "contour-code-tabs",
+    "contour-color-picker",
+    "contour-column-picker",
+    "contour-combobox",
+    "contour-command",
+    "contour-command-palette",
+    "contour-compare",
+    "contour-comparison",
+    "contour-compass",
+    "contour-container",
+    "contour-context-menu",
+    "contour-contour-plot",
+    "contour-coordinate",
+    "contour-cta",
+    "contour-dash-freshness",
+    "contour-dash-kpi-row",
+    "contour-dash-shell",
+    "contour-dash-toolbar",
+    "contour-dashboard-grid",
+    "contour-data-export",
+    "contour-data-grid",
+    "contour-data-quality",
+    "contour-data-table",
+    "contour-datamark",
+    "contour-date-picker",
+    "contour-date-range",
+    "contour-delta",
+    "contour-density-toggle",
+    "contour-destructive-hint",
+    "contour-dialog",
+    "contour-diff",
+    "contour-disclosure",
+    "contour-divider",
+    "contour-do-dont",
+    "contour-docs-nav",
+    "contour-docs-shell",
+    "contour-donut",
+    "contour-donut-glyph",
+    "contour-dot",
+    "contour-drag-handle",
+    "contour-draggable",
+    "contour-drawer",
+    "contour-drop-indicator",
+    "contour-drop-zone",
+    "contour-dropdown",
+    "contour-elevation",
+    "contour-empty",
+    "contour-error-boundary",
+    "contour-expandable",
+    "contour-fab",
+    "contour-faq",
+    "contour-feature",
+    "contour-feature-inspector",
+    "contour-field",
+    "contour-field-group",
+    "contour-fieldset",
+    "contour-file-tree",
+    "contour-file-upload",
+    "contour-filter-bar",
+    "contour-filter-pill",
+    "contour-flag",
+    "contour-flow-map",
+    "contour-footer",
+    "contour-form",
+    "contour-gauge",
+    "contour-geocoder",
+    "contour-header",
+    "contour-heatmap",
+    "contour-hexbin",
+    "contour-hover-card",
+    "contour-icon",
+    "contour-icon-badge",
+    "contour-input",
+    "contour-input-group",
+    "contour-install",
+    "contour-instrument",
+    "contour-isochrone",
+    "contour-kbd",
+    "contour-kpi",
+    "contour-landing-features",
+    "contour-landing-hero",
+    "contour-layer-panel",
+    "contour-layer-switch",
+    "contour-legend",
+    "contour-link",
+    "contour-linkish",
+    "contour-live-badge",
+    "contour-loading",
+    "contour-logos",
+    "contour-map-area",
+    "contour-map-footer",
+    "contour-map-legend",
+    "contour-map-panel",
+    "contour-map-popup",
+    "contour-map-slot",
+    "contour-mark",
+    "contour-measure",
+    "contour-menu",
+    "contour-meter",
+    "contour-metrics",
+    "contour-minimap",
+    "contour-notification-center",
+    "contour-number-field",
+    "contour-offline",
+    "contour-pager",
+    "contour-pagination",
+    "contour-palette-editor",
+    "contour-panel",
+    "contour-pill",
+    "contour-pivot",
+    "contour-plate",
+    "contour-popover",
+    "contour-pressable",
+    "contour-price",
+    "contour-pricing",
+    "contour-progress",
+    "contour-prose",
+    "contour-provenance",
+    "contour-pull-to-refresh",
+    "contour-pullquote",
+    "contour-purity-ring",
+    "contour-query-builder",
+    "contour-radio",
+    "contour-radio-list",
+    "contour-range",
+    "contour-range-scale",
+    "contour-rating",
+    "contour-readout",
+    "contour-recipe",
+    "contour-reference-rule",
+    "contour-reserved",
+    "contour-resizable",
+    "contour-resize-handle",
+    "contour-resize-observer",
+    "contour-responsive-content",
+    "contour-row",
+    "contour-row-action",
+    "contour-saved-view",
+    "contour-scale-bar",
+    "contour-scheme-toggle",
+    "contour-scrim",
+    "contour-scroll-area",
+    "contour-search-field",
+    "contour-search-trigger",
+    "contour-section-head",
+    "contour-segmented",
+    "contour-select",
+    "contour-selection-group",
+    "contour-shadow-dialog",
+    "contour-sheet",
+    "contour-shortcut",
+    "contour-shortcut-list",
+    "contour-shortcut-overlay",
+    "contour-shortcut-panel",
+    "contour-shortcut-row",
+    "contour-showcase",
+    "contour-side-sheet",
+    "contour-sidebar",
+    "contour-skeleton",
+    "contour-skeleton-group",
+    "contour-skip-link",
+    "contour-small-multiples",
+    "contour-sortable-list",
+    "contour-sparkline",
+    "contour-sparkline-glyph",
+    "contour-spatial-filter",
+    "contour-spinner",
+    "contour-split-button",
+    "contour-split-map",
+    "contour-split-view",
+    "contour-stack",
+    "contour-stacked-bar",
+    "contour-stat",
+    "contour-status-light",
+    "contour-stepper",
+    "contour-steps",
+    "contour-streaming-chart",
+    "contour-style-panel",
+    "contour-style-switcher",
+    "contour-survey",
+    "contour-swatch",
+    "contour-switch",
+    "contour-table",
+    "contour-table-wrap",
+    "contour-tabs",
+    "contour-tag",
+    "contour-tags-input",
+    "contour-testimonial",
+    "contour-textarea",
+    "contour-theme-scope",
+    "contour-threshold",
+    "contour-time-picker",
+    "contour-time-range",
+    "contour-time-series",
+    "contour-time-slider",
+    "contour-timeline",
+    "contour-toast",
+    "contour-toast-host",
+    "contour-toc",
+    "contour-toolbar",
+    "contour-tooltip",
+    "contour-tour",
+    "contour-tree",
+    "contour-tree-grid",
+    "contour-version",
+    "contour-version-banner",
+    "contour-virtual-list",
+    "contour-widget-state"
+  ],
+  "cssBlocks": [
+    "c-accordion",
+    "c-activity",
+    "c-activity-feed",
+    "c-advanced",
+    "c-affordance",
+    "c-affordances",
+    "c-alert",
+    "c-analysis-stack",
+    "c-anchor",
+    "c-animation-controls",
+    "c-annotation",
+    "c-app",
+    "c-app-body",
+    "c-avatar",
+    "c-avatar-group",
+    "c-axis",
+    "c-badge",
+    "c-badge-overflow",
+    "c-banner",
+    "c-basemap-switcher",
+    "c-bivariate",
+    "c-bivariate-legend",
+    "c-box",
+    "c-brand",
+    "c-breadcrumb",
+    "c-brownout",
+    "c-brush",
+    "c-btn",
+    "c-btn-group",
+    "c-calendar",
+    "c-callout",
+    "c-card",
+    "c-carousel",
+    "c-catchment",
+    "c-category",
+    "c-changelog",
+    "c-chart",
+    "c-chart-grid",
+    "c-check",
+    "c-checkbox-group",
+    "c-chip",
+    "c-cluster",
+    "c-code",
+    "c-code-tabs",
+    "c-code-tabs-panel",
+    "c-color-picker",
+    "c-column-picker",
+    "c-combobox",
+    "c-combobox-list",
+    "c-combobox-option",
+    "c-command",
+    "c-command-list",
+    "c-command-palette",
+    "c-compare",
+    "c-comparison",
+    "c-compass",
+    "c-container",
+    "c-context-menu",
+    "c-contour-plot",
+    "c-coordinate",
+    "c-cta",
+    "c-dash-freshness",
+    "c-dash-kpi-row",
+    "c-dash-shell",
+    "c-dash-toolbar",
+    "c-dashboard-grid",
+    "c-data-export",
+    "c-data-grid",
+    "c-data-quality",
+    "c-data-table",
+    "c-datamark",
+    "c-date-picker",
+    "c-date-range",
+    "c-delta",
+    "c-density-toggle",
+    "c-destructive-hint",
+    "c-dialog",
+    "c-diff",
+    "c-disclosure",
+    "c-divider",
+    "c-do-dont",
+    "c-docs-nav",
+    "c-docs-shell",
+    "c-donut",
+    "c-donut-glyph",
+    "c-dot",
+    "c-drag-handle",
+    "c-draggable",
+    "c-drawer",
+    "c-drop-indicator",
+    "c-drop-zone",
+    "c-dropdown",
+    "c-elevation",
+    "c-empty",
+    "c-error-boundary",
+    "c-expandable",
+    "c-eyebrow",
+    "c-fab",
+    "c-faq",
+    "c-feature",
+    "c-feature-inspector",
+    "c-field",
+    "c-field-group",
+    "c-fieldset",
+    "c-file-tree",
+    "c-file-upload",
+    "c-filter-bar",
+    "c-filter-pill",
+    "c-flag",
+    "c-flow-map",
+    "c-footer",
+    "c-form",
+    "c-gauge",
+    "c-geocoder",
+    "c-header",
+    "c-heatmap",
+    "c-hexbin",
+    "c-hover-card",
+    "c-icon",
+    "c-icon-badge",
+    "c-input",
+    "c-input-group",
+    "c-install",
+    "c-instrument",
+    "c-isochrone",
+    "c-kbd",
+    "c-kpi",
+    "c-landing-features",
+    "c-landing-hero",
+    "c-layer-panel",
+    "c-layer-switch",
+    "c-legend",
+    "c-link",
+    "c-linkish",
+    "c-live-badge",
+    "c-loading",
+    "c-logos",
+    "c-map-area",
+    "c-map-footer",
+    "c-map-legend",
+    "c-map-panel",
+    "c-map-popup",
+    "c-map-slot",
+    "c-mark",
+    "c-measure",
+    "c-menu",
+    "c-meter",
+    "c-metrics",
+    "c-minimap",
+    "c-notification-center",
+    "c-number-field",
+    "c-offline",
+    "c-pager",
+    "c-pagination",
+    "c-palette-editor",
+    "c-panel",
+    "c-pill",
+    "c-pivot",
+    "c-plate",
+    "c-popover",
+    "c-pressable",
+    "c-price",
+    "c-pricing",
+    "c-progress",
+    "c-prose",
+    "c-provenance",
+    "c-pull-to-refresh",
+    "c-pullquote",
+    "c-purity-ring",
+    "c-query-builder",
+    "c-radio",
+    "c-radio-list",
+    "c-range",
+    "c-range-scale",
+    "c-rating",
+    "c-readout",
+    "c-recipe",
+    "c-reference-rule",
+    "c-reserved",
+    "c-resizable",
+    "c-resize-handle",
+    "c-resize-observer",
+    "c-responsive-content",
+    "c-row",
+    "c-row-action",
+    "c-saved-view",
+    "c-scale-bar",
+    "c-scheme-toggle",
+    "c-scrim",
+    "c-scroll-area",
+    "c-search-field",
+    "c-search-trigger",
+    "c-section-head",
+    "c-segmented",
+    "c-select",
+    "c-selection-group",
+    "c-sheet",
+    "c-shortcut",
+    "c-shortcut-list",
+    "c-shortcut-overlay",
+    "c-shortcut-panel",
+    "c-shortcut-row",
+    "c-showcase",
+    "c-side-sheet",
+    "c-sidebar",
+    "c-skeleton",
+    "c-skeleton-group",
+    "c-skip-link",
+    "c-small-multiples",
+    "c-sortable-list",
+    "c-sparkline",
+    "c-sparkline-glyph",
+    "c-spatial-filter",
+    "c-spinner",
+    "c-split-button",
+    "c-split-map",
+    "c-split-pane",
+    "c-split-view",
+    "c-stack",
+    "c-stacked-bar",
+    "c-stat",
+    "c-status-light",
+    "c-stepper",
+    "c-steps",
+    "c-streaming-chart",
+    "c-style-panel",
+    "c-style-switcher",
+    "c-survey",
+    "c-swatch",
+    "c-switch",
+    "c-table",
+    "c-table-wrap",
+    "c-tabs",
+    "c-tabs-panel",
+    "c-tag",
+    "c-tags-input",
+    "c-testimonial",
+    "c-textarea",
+    "c-theme-scope",
+    "c-threshold",
+    "c-time-picker",
+    "c-time-range",
+    "c-time-series",
+    "c-time-slider",
+    "c-timeline",
+    "c-toast",
+    "c-toast-host",
+    "c-toc",
+    "c-toolbar",
+    "c-tooltip",
+    "c-tour",
+    "c-tree",
+    "c-tree-grid",
+    "c-version",
+    "c-version-banner",
+    "c-virtual-list",
+    "c-widget-state",
+    "c-workspace-shell"
+  ],
+  "events": {
+    "contour:activate": [
+      "files",
+      "label",
+      "row",
+      "value"
+    ],
+    "contour:add": [
+      "value"
+    ],
+    "contour:activity-clear": [],
+    "contour:activity-filter": [
+      "unread"
+    ],
+    "contour:activity-select": [
+      "index",
+      "text"
+    ],
+    "contour:rendered": [
+      "renderCount"
+    ],
+    "contour:cap": [
+      "series",
+      "total",
+      "shown"
+    ],
+    "contour:action": [
+      "label"
+    ],
+    "contour:break-change": [
+      "layer",
+      "value"
+    ],
+    "contour:style-resolved": [
+      "applied",
+      "classification",
+      "colors",
+      "items",
+      "layer",
+      "n",
+      "palette",
+      "property",
+      "value"
+    ],
+    "contour:advanced-toggle": [
+      "title"
+    ],
+    "contour:affordance-activate": [
+      "name"
+    ],
+    "contour:aggregate": [
+      "aggregate"
+    ],
+    "contour:bearing": [
+      "direction",
+      "degrees"
+    ],
+    "contour:btn-group-change": [
+      "index",
+      "label"
+    ],
+    "contour:brush-start": [
+      "end",
+      "range",
+      "start",
+      "value"
+    ],
+    "contour:brush-end": [
+      "end",
+      "range",
+      "start",
+      "value"
+    ],
+    "contour:brush": [
+      "end",
+      "range",
+      "start",
+      "value"
+    ],
+    "contour:change": [
+      "checked",
+      "color",
+      "direction",
+      "end",
+      "files",
+      "high",
+      "index",
+      "low",
+      "month",
+      "name",
+      "paused",
+      "query",
+      "speed",
+      "start",
+      "unit",
+      "value",
+      "values",
+      "year"
+    ],
+    "contour:collapse": [
+      "collapsed"
+    ],
+    "contour:cluster-toggle": [
+      "count",
+      "expanded"
+    ],
+    "contour:clear": [],
+    "contour:clear-all": [],
+    "contour:close": [
+      "count",
+      "index",
+      "label",
+      "message",
+      "open",
+      "value"
+    ],
+    "contour:copy": [
+      "text"
+    ],
+    "contour:apply": [
+      "name"
+    ],
+    "contour:dash-action": [
+      "label"
+    ],
+    "contour:diff-activate": [
+      "kind",
+      "text"
+    ],
+    "contour:dismiss": [
+      "label"
+    ],
+    "contour:toast-action": [
+      "action"
+    ],
+    "contour:draw-start": [
+      "mode"
+    ],
+    "contour:drag": [
+      "delta",
+      "key",
+      "value"
+    ],
+    "contour:do-dont-activate": [
+      "kind",
+      "text"
+    ],
+    "contour:docs-nav-select": [
+      "label",
+      "href"
+    ],
+    "contour:dragend": [
+      "value"
+    ],
+    "contour:dragstart": [
+      "value"
+    ],
+    "contour:drop": [
+      "value",
+      "label"
+    ],
+    "contour:empty-action": [
+      "state"
+    ],
+    "contour:filter": [
+      "query"
+    ],
+    "contour:filter-change": [
+      "source",
+      "filter"
+    ],
+    "contour:error": [
+      "src",
+      "message",
+      "name",
+      "status"
+    ],
+    "contour:export": [
+      "format"
+    ],
+    "contour:refresh": [],
+    "contour:hide": [],
+    "contour:hover": [
+      "row"
+    ],
+    "contour:input": [
+      "name",
+      "value",
+      "checked"
+    ],
+    "contour:invalid": [
+      "field",
+      "input",
+      "message"
+    ],
+    "contour:inspect-action": [
+      "label",
+      "value"
+    ],
+    "contour:layer-opacity": [
+      "layerId",
+      "name",
+      "opacity"
+    ],
+    "contour:layer-rename": [
+      "layerId",
+      "name",
+      "newName"
+    ],
+    "contour:layer-duplicate": [
+      "layerId",
+      "name"
+    ],
+    "contour:layer-zoom": [
+      "layerId",
+      "name"
+    ],
+    "contour:zoom": [
+      "data",
+      "index",
+      "row"
+    ],
+    "contour:layer-projection": [
+      "layerId",
+      "name",
+      "projection"
+    ],
+    "contour:layer-remove": [
+      "layerId",
+      "name"
+    ],
+    "contour:layer-reorder": [
+      "layerIds"
+    ],
+    "contour:layer-toggle": [
+      "layerId",
+      "name",
+      "visible"
+    ],
+    "contour:layer-visibility": [
+      "layerId",
+      "name",
+      "visible"
+    ],
+    "contour:legend-toggle": [
+      "index",
+      "key",
+      "label",
+      "pressed"
+    ],
+    "contour:leave": [],
+    "contour:load": [
+      "src",
+      "count"
+    ],
+    "contour:map-control": [
+      "control"
+    ],
+    "contour:map-style": [
+      "style",
+      "name"
+    ],
+    "contour:map-attach": [],
+    "contour:map-ready": [],
+    "contour:map-detach": [],
+    "contour:map-popup-reposition": [
+      "anchor",
+      "flippedX",
+      "flippedY",
+      "left",
+      "top"
+    ],
+    "contour:map-viewport": [
+      "crossesAntimeridian",
+      "west",
+      "south",
+      "east",
+      "north",
+      "zoom",
+      "center"
+    ],
+    "contour:mode-change": [
+      "mode"
+    ],
+    "contour:scope-change": [
+      "scope"
+    ],
+    "contour:move": [
+      "direction",
+      "from",
+      "to",
+      "dx",
+      "dy"
+    ],
+    "contour:open": [],
+    "contour:page": [
+      "page"
+    ],
+    "contour:ready": [
+      "version",
+      "count"
+    ],
+    "contour:read": [
+      "label"
+    ],
+    "contour:remove": [
+      "key",
+      "label",
+      "name",
+      "value"
+    ],
+    "contour:reorder": [
+      "from",
+      "to"
+    ],
+    "contour:row-action": [
+      "index",
+      "item",
+      "label"
+    ],
+    "contour:range-change": [
+      "value"
+    ],
+    "contour:resize": [
+      "column",
+      "delta",
+      "height",
+      "value",
+      "width"
+    ],
+    "contour:retry": [
+      "src"
+    ],
+    "contour:loop-change": [
+      "loop"
+    ],
+    "contour:pause": [],
+    "contour:play": [],
+    "contour:seek": [
+      "progress",
+      "value"
+    ],
+    "contour:select": [
+      "area",
+      "col",
+      "expanded",
+      "href",
+      "index",
+      "key",
+      "label",
+      "labels",
+      "level",
+      "path",
+      "range",
+      "result",
+      "row",
+      "rows",
+      "series",
+      "value"
+    ],
+    "contour:selection": [
+      "mode",
+      "value"
+    ],
+    "contour:search": [
+      "query"
+    ],
+    "contour:spatial-filter": [
+      "action",
+      "mode",
+      "operator"
+    ],
+    "contour:split-change": [
+      "value",
+      "width",
+      "height"
+    ],
+    "contour:speed-change": [
+      "speed"
+    ],
+    "contour:showcase-activate": [
+      "title"
+    ],
+    "contour:step-activate": [
+      "index",
+      "title"
+    ],
+    "contour:step-change": [
+      "direction",
+      "index",
+      "title"
+    ],
+    "contour:show": [],
+    "contour:sort": [
+      "column",
+      "direction"
+    ],
+    "contour:column-toggle": [
+      "column",
+      "visible"
+    ],
+    "contour:submit": [
+      "submitting"
+    ],
+    "contour:stream-state": [
+      "running"
+    ],
+    "contour:tab-change": [
+      "index",
+      "label"
+    ],
+    "contour:theme-change": [
+      "theme"
+    ],
+    "contour:tick": [
+      "frame"
+    ],
+    "contour:time-change": [
+      "progress",
+      "value"
+    ],
+    "contour:time-range-change": [
+      "value"
+    ],
+    "contour:toggle": [
+      "collapsed",
+      "expanded",
+      "label",
+      "open",
+      "path",
+      "playing"
+    ],
+    "contour:view-enter": [],
+    "contour:view-leave": []
+  },
+  "mapHooks": {
+    "host": "contour-map-area",
+    "methods": [
+      "attachMap",
+      "detachMap",
+      "getViewport"
+    ],
+    "events": [
+      "contour:map-attach",
+      "contour:map-control",
+      "contour:map-detach",
+      "contour:map-popup-reposition",
+      "contour:map-ready",
+      "contour:map-style",
+      "contour:map-viewport"
+    ]
+  }
+}
