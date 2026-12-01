@@ -21,6 +21,7 @@ if (typeof ElementInternals !== "undefined" && ElementInternals.prototype) {
 async function mount(tag, attrs = {}) {
   await import("../../src/js/wc/forms-input.mjs"); // contour-input / contour-textarea
   await import("../../src/js/wc/forms-controls.mjs"); // contour-select / check / switch
+  await import("../../src/js/wc/forms-field.mjs"); // contour-combobox
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
   document.body.appendChild(el);
@@ -104,10 +105,19 @@ describe("form-associated controls (R32-09)", () => {
 
   it("a required empty control reports invalid (validity contract)", async () => {
     const el = await mount("contour-input", { required: "", value: "" });
-    // The inner input carries the required constraint; the browser/jsdom
+    // The inner input carries the constraint; the browser/jsdom
     // validity surface must reflect it.
     const input = el.querySelector("input");
     expect(input.required).toBe(true);
     expect(input.validity.valueMissing).toBe(true);
+  });
+
+  it("contour-combobox reflects its value onto the inner input", async () => {
+    const options = JSON.stringify(["a", "b", "c"]);
+    const el = await mount("contour-combobox", { options, value: "b", label: "Pick" });
+    const input = el.querySelector(".c-combobox__input");
+    expect(input).toBeTruthy();
+    expect(input.value).toBe("b");
+    expect(input.getAttribute("role")).toBe("combobox");
   });
 });
