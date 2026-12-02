@@ -383,9 +383,79 @@ class ContourProvenance extends ContourBase {
     }
   }
   define("contour-provenance", ContourProvenance);
+/** Parse a JSON object attribute into a plain map, or {} when absent/invalid. */
+function parseJsonMap(raw) {
+  if (!raw) return {};
+  try { const v = JSON.parse(raw); return (v && typeof v === "object" && !Array.isArray(v)) ? v : {}; }
+  catch (e) { return {}; }
+}
+/** True for a GeoJSON-style geometry object (rendered as a scalar, not a group). */
+function isGeometryObject(v) {
+  return !!(v && typeof v === "object" && !Array.isArray(v) && typeof v.type === "string" && ("coordinates" in v || "geometry" in v || "features" in v));
+}
+/** Render one inspector field (group/list/scalar) into `container` (R34-167). */
+function addInspectorFields(container, data, ctx, depth) {
+  for (const [k, v] of Object.entries(data)) {
+    if (v && typeof v === "object" && !Array.isArray(v) && !isGeometryObject(v)) {
+      const group = document.createElement("div");
+      group.className = "c-feature-inspector__group";
+      const head = document.createElement("div");
+      head.className = "c-feature-inspector__group-label";
+      head.textContent = k;
+      group.appendChild(head);
+      addInspectorFields(group, v, ctx, depth + 1);
+      container.appendChild(group);
+      continue;
+    }
+    const field = document.createElement("div");
+    field.className = "c-feature-inspector__field";
+    const label = document.createElement("span");
+    label.className = "c-feature-inspector__label";
+    label.textContent = k;
+    const value = document.createElement("span");
+    value.className = "c-feature-inspector__value";
+    if (Array.isArray(v)) {
+      const list = document.createElement("ul");
+      list.className = "c-feature-inspector__list";
+      v.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = (item && typeof item === "object") ? JSON.stringify(item) : String(item);
+        list.appendChild(li);
+      });
+      value.appendChild(list);
+    } else {
+      const type = ctx.types[k];
+      let text;
+      if (type === "timestamp" && v) { const d = new Date(v); text = Number.isNaN(d.getTime()) ? String(v) : d.toISOString(); }
+      else if (type === "geometry" || isGeometryObject(v)) text = geometrySummary(v);
+      else text = String(v);
+      if (ctx.units[k]) text += " " + ctx.units[k];
+      value.textContent = text;
+      if (ctx.conf[k] != null && ctx.conf[k] !== "") {
+        const bar = document.createElement("span");
+        bar.className = "c-feature-inspector__confidence";
+        bar.setAttribute("role", "img");
+        bar.setAttribute("aria-label", `Confidence ${ctx.conf[k]}`);
+        bar.dataset.confidence = String(ctx.conf[k]);
+        value.appendChild(document.createTextNode(" "));
+        value.appendChild(bar);
+      }
+    }
+    field.appendChild(label);
+    field.appendChild(value);
+    container.appendChild(field);
+  }
+}
+/** Compact one-line summary of a geometry object (R34-167). */
+function geometrySummary(v) {
+  if (!v || typeof v !== "object") return String(v);
+  if (v.type === "Point" && Array.isArray(v.coordinates)) return `Point (${v.coordinates.join(", ")})`;
+  if (Array.isArray(v.coordinates)) return `${v.type || "Geometry"} (${v.coordinates.length} pts)`;
+  return v.type || "Geometry";
+}
 class ContourFeatureInspector extends ContourBase {
-    static get observed() { return ["title", "open", "data", "actions"]; }
-    static get properties() { return { title: { attribute: "title" }, open: { attribute: "open", type: Boolean }, data: { attribute: "data" } }; }
+    static get observed() { return ["title", "open", "data", "actions", "units", "types", "confidence"]; }
+    static get properties() { return { title: { attribute: "title" }, open: { attribute: "open", type: Boolean }, data: { attribute: "data" }, units: { attribute: "units" }, types: { attribute: "types" }, confidence: { attribute: "confidence" } }; }
     render() {
       this.classList.add("c-feature-inspector");
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
@@ -406,21 +476,14 @@ class ContourFeatureInspector extends ContourBase {
       if (data) {
         try {
           const parsed = JSON.parse(data);
-// only plain objects become fields; arrays stay out.
+// R34-167: rich field schema. A plain object becomes a group (recursive), an
+// array becomes a list, and a scalar is formatted by `types` (timestamp/
+// geometry), suffixed by `units`, and badged with `confidence`.
           if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-            for (const [k, v] of Object.entries(parsed)) {
-              const field = document.createElement("div");
-              field.className = "c-feature-inspector__field";
-              const label = document.createElement("span");
-              label.className = "c-feature-inspector__label";
-              label.textContent = k;
-              const value = document.createElement("span");
-              value.className = "c-feature-inspector__value";
-              value.textContent = String(v);
-              field.appendChild(label);
-              field.appendChild(value);
-              body.appendChild(field);
-            }
+            const units = parseJsonMap(this.getAttribute("units"));
+            const types = parseJsonMap(this.getAttribute("types"));
+            const conf = parseJsonMap(this.getAttribute("confidence"));
+            addInspectorFields(body, parsed, { units, types, conf }, 0);
           }
         } catch (e) { warnBadJson(this, "attribute", e); }
       }

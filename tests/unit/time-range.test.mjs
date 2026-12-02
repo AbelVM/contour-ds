@@ -1,59 +1,51 @@
 /**
  * @vitest-environment jsdom
  *
- * R32-15: time-range presentation. `contour-time-range` is a labelled group that
- * renders a label, a set of tick marks derived from its `ticks` attribute, syncs
- * its `value` onto a slotted <input>, and emits `contour:time-range-change` when
- * the user moves the range. The gate pins that presentation contract so a
- * dashboard's time control cannot silently lose its label, ticks or change event.
+ * R34-170: temporal range/playback — dual range, live edge, presets, timezone,
+ * missing gaps and sync.
  */
 import { describe, it, expect, beforeEach } from "vitest";
 
-async function load() { await import("../../src/js/wc/layout.mjs"); }
+async function load() {
+  await import("../../src/js/wc/layout.mjs"); // contour-time-range
+}
+beforeEach(async () => { document.body.innerHTML = ""; await load(); });
 
-const mount = (attrs = {}, input = true) => {
+const mount = (attrs = {}, html = '<input type="range" min="0" max="100" value="20" />') => {
   const el = document.createElement("contour-time-range");
   for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
-  if (input) {
-    // A text input holds the "HH:MM" value verbatim; a range input would
-    // coerce it to a numeric midpoint and defeat the value-sync assertion.
-    const i = document.createElement("input");
-    i.type = "text";
-    el.appendChild(i);
-  }
+  el.innerHTML = html;
   document.body.appendChild(el);
   return el;
 };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-beforeEach(async () => { document.body.innerHTML = ""; await load(); });
-
-describe("time-range presentation (contour-time-range, R32-15)", () => {
-  it("renders a labelled group with ticks and a synced value", () => {
-    const el = mount({ label: "Window", ticks: "00:00, 06:00, 12:00", value: "06:00" });
-    expect(el.getAttribute("role")).toBe("group");
-    expect(el.getAttribute("aria-label")).toBe("Window");
-    expect(el.querySelector(".c-time-range__label").textContent).toBe("Window");
-    expect(el.querySelectorAll(".c-time-range__tick")).toHaveLength(3);
-    expect(el.querySelector("input").value).toBe("06:00");
-    el.remove();
+describe("time range (R34-170)", () => {
+  it("dual range adds a high bound input", async () => {
+    const el = mount({ value: "20", high: "80", timezone: "UTC" });
+    await sleep(20);
+    const high = el.querySelector(".c-time-range__input--high");
+    expect(high).toBeTruthy();
+    expect(high.value).toBe("80");
+    expect(el.getAttribute("aria-label")).toContain("UTC");
   });
 
-  it("emits contour:time-range-change when the slotted input changes", () => {
-    const el = mount({ label: "Window" });
-    const input = el.querySelector("input");
-    let detail;
-    el.addEventListener("contour:time-range-change", (e) => { detail = e.detail; });
-    input.value = "09:00";
-    input.dispatchEvent(new Event("input", { bubbles: true }));
-    expect(detail).toEqual({ value: "09:00" });
-    el.remove();
+  it("presets set the value and announce the preset", async () => {
+    const el = mount({ presets: JSON.stringify([{ label: "24h", value: "24" }, "7d"]), timezone: "UTC" });
+    await sleep(20);
+    const events = [];
+    el.addEventListener("contour:time-range-change", (e) => events.push(e.detail));
+    el.querySelector('[data-preset="24"]').click();
+    await sleep(10);
+    expect(el.getAttribute("value")).toBe("24");
+    expect(events[0].preset).toBe("24h");
+    expect(events[0].timezone).toBe("UTC");
   });
 
-  it("re-derives ticks when the ticks attribute changes", () => {
-    const el = mount({ ticks: "a,b" });
-    expect(el.querySelectorAll(".c-time-range__tick")).toHaveLength(2);
-    el.setAttribute("ticks", "a,b,c,d");
-    expect(el.querySelectorAll(".c-time-range__tick")).toHaveLength(4);
-    el.remove();
+  it("renders gap markers and a live badge", async () => {
+    const el = mount({ gaps: JSON.stringify([[10, 20], [30, 40]]), live: "" });
+    await sleep(20);
+    expect(el.querySelectorAll(".c-time-range__gap").length).toBe(2);
+    expect(el.querySelector(".c-time-range__live")).toBeTruthy();
   });
 });

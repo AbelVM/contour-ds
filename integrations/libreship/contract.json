@@ -525,6 +525,11 @@
     "contour:add": [
       "value"
     ],
+    "contour:annotation-action": [
+      "action",
+      "kind",
+      "label"
+    ],
     "contour:activity-clear": [],
     "contour:activity-filter": [
       "unread"
@@ -959,6 +964,10 @@
       "value"
     ],
     "contour:time-range-change": [
+      "end",
+      "preset",
+      "start",
+      "timezone",
       "value"
     ],
     "contour:toggle": [

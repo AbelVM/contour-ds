@@ -340,18 +340,29 @@ class ContourAnimationControls extends ContourBase {
  * `contour:drag` per move and `contour:dragend` on release (R20 T-11).
  */
 class ContourAnnotation extends ContourBase {
-    static get observed() { return ["label", "x", "y"]; }
-    static get properties() { return { label: { attribute: "label" }, x: { attribute: "x" }, y: { attribute: "y" } }; }
+    static get observed() { return ["label", "x", "y", "kind", "locked"]; }
+    static get properties() { return { label: { attribute: "label" }, x: { attribute: "x" }, y: { attribute: "y" }, kind: { attribute: "kind" }, locked: { attribute: "locked", type: Boolean } }; }
     render() {
       this.classList.add("c-annotation");
       this.setAttribute("role", "note");
       if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
       const label = this.getAttribute("label");
       if (label) this.setAttribute("aria-label", label);
+      // R34-168: annotation kind (pin/text/arrow/box) is a shape+word, and a
+      // locked annotation is not draggable.
+      const kind = (this.getAttribute("kind") || "pin").toLowerCase();
+      this.dataset.kind = kind;
+      if (this.hasAttribute("locked")) this.setAttribute("aria-disabled", "true");
+      else this.removeAttribute("aria-disabled");
       if (label) {
         const l = this.ensure(".c-annotation__label", () => { const el = document.createElement("span"); el.className = "c-annotation__label"; return el; });
         l.textContent = label;
       }
+      // R34-168: edit/delete actions (icon+text small buttons).
+      const edit = this.ensure("button.c-annotation__edit", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--sm c-btn--ghost c-annotation__edit"; b.setAttribute("data-annotation-edit", ""); b.textContent = labelText(this, "edit", "Edit"); return b; });
+      const del = this.ensure("button.c-annotation__delete", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--sm c-btn--ghost c-annotation__delete"; b.setAttribute("data-annotation-delete", ""); b.textContent = labelText(this, "delete", "Delete"); return b; });
+      if (edit.parentNode !== this) this.appendChild(edit);
+      if (del.parentNode !== this) this.appendChild(del);
       const x = this.getAttribute("x");
       const y = this.getAttribute("y");
       if (x !== null) this.style.setProperty("--annotation-x", x);
@@ -373,8 +384,18 @@ class ContourAnnotation extends ContourBase {
         });
         this.dispatchEvent(new CustomEvent("contour:drag", { bubbles: true, composed: true, detail: { delta: key ? 1 : 0, key: key || "pointer", value: x + "," + y } }));
       };
+      // R34-168: edit/delete emit a single annotation-action event.
+      this.addEventListener("click", (e) => {
+        const t = e.target && e.target.closest ? e.target.closest("button") : null;
+        if (!t || !this.contains(t)) return;
+        const action = t.hasAttribute("data-annotation-edit") ? "edit" : t.hasAttribute("data-annotation-delete") ? "delete" : null;
+        if (!action) return;
+        e.stopPropagation();
+        this.dispatchEvent(new CustomEvent("contour:annotation-action", { bubbles: true, composed: true, detail: { action, kind: this.dataset.kind || "pin", label: this.getAttribute("label") || "" } }));
+      });
       let drag = null;
       this.addEventListener("pointerdown", (e) => {
+        if (this.hasAttribute("locked")) return; // R34-168: locked annotations do not drag.
         if (e.button !== undefined && e.button !== 0) return;
         const parent = this.offsetParent || this.parentElement;
         if (!parent) return;

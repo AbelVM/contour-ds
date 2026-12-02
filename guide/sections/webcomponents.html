@@ -740,6 +740,7 @@ el.batch(() =&gt; {
          <tr><td><code>contour:add</code></td><td><code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:advanced-toggle</code></td><td><code>title</code></td><td>true</td></tr>
          <tr><td><code>contour:affordance-activate</code></td><td><code>name</code></td><td>true</td></tr>
+         <tr><td><code>contour:annotation-action</code></td><td><code>action</code>, <code>kind</code>, <code>label</code></td><td>true</td></tr>
          <tr><td><code>contour:aggregate</code></td><td><code>aggregate</code></td><td>true</td></tr>
          <tr><td><code>contour:bearing</code></td><td><code>direction</code>, <code>degrees</code></td><td>true</td></tr>
          <tr><td><code>contour:break-change</code></td><td><code>layer</code>, <code>value</code></td><td>true</td></tr>
@@ -837,7 +838,7 @@ el.batch(() =&gt; {
          <tr><td><code>contour:theme-change</code></td><td><code>theme</code></td><td>true</td></tr>
          <tr><td><code>contour:tick</code></td><td><code>frame</code></td><td>true</td></tr>
          <tr><td><code>contour:time-change</code></td><td><code>progress</code>, <code>value</code></td><td>true</td></tr>
-         <tr><td><code>contour:time-range-change</code></td><td><code>value</code></td><td>true</td></tr>
+         <tr><td><code>contour:time-range-change</code></td><td><code>end</code>, <code>preset</code>, <code>start</code>, <code>timezone</code>, <code>value</code></td><td>true</td></tr>
           <tr><td><code>contour:toast-action</code></td><td><code>action</code></td><td>true</td></tr>
           <tr><td><code>contour:toggle</code></td><td><code>collapsed</code>, <code>expanded</code>, <code>label</code>, <code>open</code>, <code>path</code>, <code>playing</code></td><td>true</td></tr>
          <tr><td><code>contour:view-enter</code></td><td>—</td><td>true</td></tr>
@@ -6330,8 +6331,8 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-annotation</code></td>
-      <td><code>label</code>, <code>x</code>, <code>y</code></td>
-      <td>—</td>
+      <td><code>label</code>, <code>x</code>, <code>y</code>, <code>kind</code>, <code>locked</code></td>
+      <td><code>locked</code></td>
       <td>—</td>
       <td>—</td>
     </tr>
@@ -6954,7 +6955,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-feature-inspector</code></td>
-      <td><code>title</code>, <code>open</code>, <code>data</code>, <code>actions</code></td>
+      <td><code>title</code>, <code>open</code>, <code>data</code>, <code>actions</code>, <code>units</code>, <code>types</code>, <code>confidence</code></td>
       <td><code>open</code></td>
       <td>—</td>
       <td>—</td>
@@ -7202,8 +7203,8 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-legend</code></td>
-      <td><code>title</code>, <code>ramp</code>, <code>scale</code>, <code>items</code>, <code>method</code>, <code>norm</code>, <code>selectable</code>, <code>brownout</code>, <code>brownout-level</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>glyphs</code>, <code>thresholds</code>, <code>breaks</code>, <code>no-data-color</code>, <code>no-data-label</code>, <code>size</code>, <code>table</code>, <code>classification</code>, <code>audit</code>, <code>continuous</code>, <code>ends</code>, <code>caption</code>, <code>graduated</code>, <code>cache-key</code>, <code>no-cache</code></td>
-      <td><code>graduated</code>, <code>selectable</code></td>
+      <td><code>title</code>, <code>ramp</code>, <code>scale</code>, <code>items</code>, <code>method</code>, <code>norm</code>, <code>selectable</code>, <code>brownout</code>, <code>brownout-level</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>glyphs</code>, <code>thresholds</code>, <code>breaks</code>, <code>no-data-color</code>, <code>no-data-label</code>, <code>size</code>, <code>table</code>, <code>classification</code>, <code>audit</code>, <code>continuous</code>, <code>ends</code>, <code>caption</code>, <code>graduated</code>, <code>cache-key</code>, <code>no-cache</code>, <code>domain</code>, <code>reverse</code></td>
+      <td><code>graduated</code>, <code>reverse</code>, <code>selectable</code></td>
       <td><code>(default)</code></td>
       <td><code>legend</code></td>
     </tr>
@@ -7970,8 +7971,8 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-time-range</code></td>
-      <td><code>label</code>, <code>value</code>, <code>ticks</code>, <code>required</code>, <code>disabled</code></td>
-      <td><code>disabled</code>, <code>required</code></td>
+      <td><code>label</code>, <code>value</code>, <code>ticks</code>, <code>required</code>, <code>disabled</code>, <code>high</code>, <code>timezone</code>, <code>presets</code>, <code>gaps</code>, <code>live</code></td>
+      <td><code>disabled</code>, <code>live</code>, <code>required</code></td>
       <td><code>(default)</code></td>
       <td><code>time-range</code></td>
     </tr>

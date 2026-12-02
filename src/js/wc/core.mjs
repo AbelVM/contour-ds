@@ -165,6 +165,7 @@
   export const CONTOUR_EVENTS = Object.freeze({
     "contour:activate": { payload: ["files", "label", "row", "value"], composed: true },
     "contour:add": { payload: ["value"], composed: true },
+    "contour:annotation-action": { payload: ["action", "kind", "label"], composed: true },
     "contour:activity-clear": { payload: [], composed: true },
     "contour:activity-filter": { payload: ["unread"], composed: true },
     "contour:activity-select": { payload: ["index", "text"], composed: true },
@@ -270,7 +271,7 @@
     "contour:theme-change": { payload: ["theme"], composed: true },
     "contour:tick": { payload: ["frame"], composed: true },
     "contour:time-change": { payload: ["progress", "value"], composed: true },
-    "contour:time-range-change": { payload: ["value"], composed: true },
+    "contour:time-range-change": { payload: ["end", "preset", "start", "timezone", "value"], composed: true },
     "contour:toggle": { payload: ["collapsed", "expanded", "label", "open", "path", "playing"], composed: true },
     "contour:view-enter": { payload: [], composed: true },
     "contour:view-leave": { payload: [], composed: true },
