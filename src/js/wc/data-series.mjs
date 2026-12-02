@@ -1,5 +1,5 @@
 import { ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText } from './core.mjs';
-import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, parseArrayAttr, stateLabel } from './states.mjs';
+import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, parseArrayAttr, stateLabel, setAnalysisState } from './states.mjs';
 import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths } from './svg.mjs';
 import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.mjs';
 
@@ -564,14 +564,34 @@ define("contour-pivot", ContourPivot);
  * Attributes: `loading`, `error`, `empty`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourWidgetState extends ContourBase {
-    static get observed() { return ["loading", "error", "empty", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
-    static get properties() { return { loading: { attribute: "loading" }, error: { attribute: "error" }, empty: { attribute: "empty" }, retry: { attribute: "retry" }, src: { attribute: "src" } }; }
+    static get observed() { return ["loading", "error", "empty", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache", "analysis-state"]; }
+    static get properties() { return { loading: { attribute: "loading" }, error: { attribute: "error" }, empty: { attribute: "empty" }, retry: { attribute: "retry" }, src: { attribute: "src" }, "analysis-state": { attribute: "analysis-state" } }; }
     render() {
       this.classList.add("c-widget-state");
       wireStates(this);
       loadRemote(this, []);
       if (renderStates(this, "widget-state")) return;
-      // if no state, render slotted content (already in DOM)
+      // R34-162: reflect the shared analysis state (loading/stale/partial/
+      // filtered/selected/locked/pinned) as data-analysis-state + a label so a
+      // dashboard shell and assistive tech read one vocabulary, not per-widget
+      // words. Rendered only in the ready branch — the load lifecycle owns the
+      // loading/error/empty chrome above.
+      const as = this.getAttribute("analysis-state");
+      if (as) {
+        const label = setAnalysisState(this, as);
+        let badge = this.querySelector(".c-widget-state__analysis");
+        if (!badge) {
+          badge = document.createElement("span");
+          badge.className = "c-widget-state__analysis visually-hidden";
+          badge.dataset.contourGenerated = "1";
+          this.appendChild(badge);
+        }
+        badge.textContent = label;
+      } else if (this.hasAttribute("data-analysis-state")) {
+        setAnalysisState(this, null);
+        const badge = this.querySelector(".c-widget-state__analysis");
+        if (badge) badge.remove();
+      }
     }
     enhance() {}
   }

@@ -234,7 +234,7 @@ export interface ContourTreeGridElement extends ContourElement{items?:S;rows?:S;
 export interface ContourVersionControlElement extends ContourFormElementBase{options?:S;items?:S;value?:S;name?:S;}
 export interface ContourVersionBannerFullElement extends ContourElement{message?:S;link?:S;href?:S;dismissible?:boolean;}
 export interface ContourVirtualListElement extends ContourElement{items?:S;"item-height"?:S;orientation?:S;sticky?:boolean;}
-export interface ContourWidgetStateElement extends ContourElement{loading?:S;error?:S;empty?:S;retry?:S;src?:S;}
+export interface ContourWidgetStateElement extends ContourElement{loading?:S;error?:S;empty?:S;retry?:S;src?:S;"analysis-state"?:S;}
 declare global { interface HTMLElementTagNameMap {
   "contour-accordion":ContourAccordionElement;
   "contour-activity":ContourActivityElement;

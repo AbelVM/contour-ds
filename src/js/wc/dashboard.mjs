@@ -10,6 +10,12 @@ import { ContourBase, define, formatValue, navKey , warnBadJson, labelText, appl
  *   stale    -> data present but older than the freshness threshold
  *   ready    -> data present and current (default)
  *
+ * Analysis overlays (R34-162): on top of the load lifecycle a widget may be
+ * loading/stale/partial/filtered/selected/locked/pinned. That vocabulary is
+ * shared (states.mjs `ANALYSIS_STATES`): contour-widget-state reflects it as
+ * `data-analysis-state` and announces the label, so a dashboard shell badges
+ * every widget with one set of words rather than per-widget inventions.
+ *
  * Components that participate:
  *   - contour-widget-state  : renders the state chrome (loading/empty/error)
  *     via its `state` attribute; emits `contour:retry` on retry click.

@@ -74,6 +74,46 @@ export function stateLabel(host, key) {
   return fallback;
 }
 
+/**
+ * Shared dashboard analysis-state vocabulary (R34-162).
+ *
+ * A dashboard composes several widgets and each may be loading, stale,
+ * partial, filtered, selected, locked or pinned at once. This is the one
+ * vocabulary a shell reads to badge a widget and a consumer reads to reason
+ * about it: a component reflects its state as `data-analysis-state` and
+ * announces the label, so no widget invents its own word for the same
+ * condition. `ready` is the neutral default; the seven analysis states are
+ * additive overlays on top of the load lifecycle (empty/loading/error).
+ */
+export const ANALYSIS_STATES = Object.freeze({
+  loading: "Loading…",
+  stale: "Updating…",
+  partial: "Partial data",
+  filtered: "Filtered",
+  selected: "Selected",
+  locked: "Locked",
+  pinned: "Pinned",
+  ready: "Ready",
+});
+
+/** Resolve an analysis-state label (R34-162). Unknown keys fall back to ready. */
+export function analysisLabel(key) {
+  return ANALYSIS_STATES[key] || ANALYSIS_STATES.ready;
+}
+
+/**
+ * Reflect a host's analysis state (R34-162): set `data-analysis-state` (the
+ * styling/test hook) and return the label. An unknown or absent key clears the
+ * attribute back to the neutral `ready` contract. The host renders the label;
+ * this only owns the vocabulary and the attribute.
+ */
+export function setAnalysisState(host, key) {
+  const state = ANALYSIS_STATES[key] ? key : "ready";
+  if (state === "ready") host.removeAttribute("data-analysis-state");
+  else host.setAttribute("data-analysis-state", state);
+  return analysisLabel(state);
+}
+
 // One in-flight request per URL, shared by every host that asked for it.
 const remoteInflight = new Map();
 // The last result per URL, so a re-mounted host paints instead of re-asking. A
