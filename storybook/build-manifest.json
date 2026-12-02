@@ -1,7 +1,7 @@
 {
   "version": "1.9.2",
-  "builtAt": "2026-12-02T19:27:58.736Z",
-  "sourceRevision": "664a35d92ecbfa7056280670970aff64e61ebb7a",
+  "builtAt": "2026-12-02T19:29:57.898Z",
+  "sourceRevision": "a46afe9eff73710e68bfce538d381763b22a11b0",
   "sources": {
     "src/css/base.css": {
       "bytes": 14457,
