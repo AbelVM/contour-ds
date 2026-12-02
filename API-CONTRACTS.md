@@ -149,3 +149,25 @@ and reuse nodes via `ensure()` / `patchChildren`, preserving semantic completene
 stylesheets stay flat — no per-mount listener or sheet accumulates
 (`tools/audit/leak-gate.mjs`). A component that adopts a shadow stylesheet
 re-adopts (not re-appends) on theme change.
+
+### Authored widget & resource lifecycle (R34-148/149/150)
+
+A component may host a third-party widget (a map canvas, a media element, a
+chart library's node) whose identity carries state the markup does not. Three
+rules govern that, each enforced by `tests/unit/widget-preservation.test.mjs`:
+
+- **Preservation (`keepNode`).** A generated node registered with `keepNode()`
+  survives every re-render by identity; its own state (drawn pixels,
+  `currentTime`, a library handle) is never dropped or rebuilt. A node that is
+  NOT kept is replaced on the next render. This is the only sanctioned way to
+  carry state the attribute snapshot cannot — an authored widget must be kept,
+  not re-created.
+- **Listener ownership.** A listener a component adds to its **host** during
+  `enhance()` is owned by that mount and removed on `disconnectedCallback`, so a
+  detached host never fires it and a reconnect re-wires exactly one. Listeners
+  are delegated on the host, never on a generated node.
+- **Resource disposal (`onDispose`).** Anything a mount starts against the
+  document — a blob/object URL, a `ResizeObserver`, a timer, a fetch — registers
+  its teardown with `onDispose(host, fn)` and runs it on disconnect, once per
+  mount (guard the registration; `enhance()` runs on every render). A reconnect
+  starts a fresh resource with a fresh disposer.
