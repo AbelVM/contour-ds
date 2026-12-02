@@ -1149,12 +1149,19 @@ class ContourFileUpload extends ContourBase {
                 return f.type.toLowerCase() === a;
               });
             });
-            if (valid.length === 0) return;
-            assignFiles(i, valid);
-            renderPreview(valid);
+            if (valid.length === 0) {
+              // R34-21: a fully rejected drop is announced, not swallowed.
+              const msg = labelText(this, "file-rejected", "No files match the accepted types");
+              this.dispatchEvent(new CustomEvent("contour:error", { bubbles: true, composed: true, detail: { src: "", message: msg, name: "file-rejected", status: 0 } }));
+              return;
+            }
+            // R34-21: enforce multiple=false — keep only the first accepted file.
+            const accepted = this.hasAttribute("multiple") ? valid : valid.slice(0, 1);
+            assignFiles(i, accepted);
+            renderPreview(accepted);
             // R24-116: sync form value on drop.
             this._syncFormValue();
-            this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { files: valid } }));
+            this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { files: accepted } }));
           } else {
             assignFiles(i, e.dataTransfer.files);
             renderPreview(e.dataTransfer.files);
