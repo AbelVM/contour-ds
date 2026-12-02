@@ -25,6 +25,22 @@ python3 -m http.server 8899 --directory /data/projects/DS
 
 A file:// open works too — there is no module or fetch dependency.
 
+### The Vite and Astro starters: two modes
+
+`vite/` and `astro/` build in two modes, both proved by
+`node tools/check-starters.mjs` (it packs the tarball and builds each starter
+twice):
+
+- **Local mode** (default, for running inside this checkout) — the config
+  aliases `contour-ds` to `../../dist`, so the starter works before the package
+  is published. `npm run build:local`.
+- **npm mode** (`CONTOUR_LOCAL=0`) — the alias is dropped and `contour-ds`
+  resolves from `node_modules`, exactly what a consumer who ran
+  `npm install contour-ds` gets. `npm run build:npm`.
+
+The gate installs the packed tarball for npm mode, so a broken `exports` map or
+a missing shipped file fails the build rather than hiding behind the alias.
+
 ## Using them in a project
 
 Copy the file, delete what you do not need, and point the stylesheet at your

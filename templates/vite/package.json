@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:local": "CONTOUR_LOCAL=1 vite build",
+    "build:npm": "CONTOUR_LOCAL=0 vite build",
     "preview": "vite preview"
   },
   "dependencies": {

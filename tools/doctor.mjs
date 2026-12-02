@@ -64,6 +64,7 @@ const gates = [
    ["gen-icons", "node", ["tools/gen-icons.mjs", "--check"]],
   ["check-size", "node", ["tools/check-size.mjs"]],
   ["check-consumer-install", "node", ["tools/check-consumer-install.mjs"]],
+  ["check-starters", "node", ["tools/check-starters.mjs"]],
   ["check-ssr", "node", ["tools/check-ssr.mjs"]],
   ["check-dist", "node", ["tools/check-dist.mjs"]],
   ["check-agent-rules", "node", ["tools/check-agent-rules.mjs"]],
@@ -128,7 +129,7 @@ const gates = [
 // package's `prepack` (`tools/build.mjs --single`) before packing, which
 // rewrites `dist/` in place with plain writeFileSync calls. Everything else in
 // the list only reads, or writes under its own tmp/ subdirectory.
-const SERIAL = new Set(["check-consumer-install"]);
+const SERIAL = new Set(["check-consumer-install", "check-starters"]);
 
 // Gates that import tools/audit/lib/browser.mjs. That module calls process.exit(1)
 // at import time when it cannot resolve a driver, so in a job with no browser and

@@ -44,6 +44,7 @@
     "check:diagnostics": "node tools/check-diagnostics.mjs",
     "check:dsd": "node tools/check-dsd.mjs",
     "check:recipes": "node tools/check-recipes.mjs",
+    "check:starters": "node tools/check-starters.mjs",
     "check:docs-exec": "node tools/execute-docs.mjs",
     "check:theme": "node tools/audit/theme-render-probe.mjs",
     "check:chart": "node tools/audit/chart-geometry.mjs",

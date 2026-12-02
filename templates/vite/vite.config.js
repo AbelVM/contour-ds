@@ -1,14 +1,17 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
+// Two modes, one config (R34-134). Local mode (the default, for running inside
+// this checkout) resolves `contour-ds` from ../../dist through an alias, so the
+// starter works before the package is published. npm mode (`CONTOUR_LOCAL=0`)
+// drops the alias and resolves the published package from node_modules, which is
+// what a consumer who ran `npm install contour-ds` gets. The build gate
+// (tools/check-starters.mjs) installs the packed tarball and proves both modes.
+const local = process.env.CONTOUR_LOCAL !== "0";
+
 export default defineConfig({
   plugins: [react()],
-  // Resolve contour-ds from the local checkout until it is published to npm.
-  // The alias points at dist/ because that is where contour.min.css is built;
-  // once published, drop the alias and keep the bare import.
-  resolve: {
-    alias: {
-      "contour-ds": new URL("../../dist", import.meta.url).pathname,
-    },
-  },
+  resolve: local
+    ? { alias: { "contour-ds": new URL("../../dist", import.meta.url).pathname } }
+    : undefined,
 });

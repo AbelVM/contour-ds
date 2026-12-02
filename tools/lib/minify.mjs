@@ -49,9 +49,18 @@ function flattenNested(text, parent) {
     i = k;
     if (!selector) continue;
     if (selector.startsWith("@")) {
-      const inner = flattenNested(body, null);
+      // A nested at-rule (e.g. `@starting-style` inside a style rule) carries
+      // the parent selector's context: its declarations apply to that element,
+      // so they must be wrapped in the parent selector. Emitting them bare at
+      // the top level (`@starting-style { opacity: 0 }`) is invalid CSS —
+      // lightningcss rejects it with "Unexpected end of input", which broke
+      // every Vite/Astro consumer that re-minifies the shipped bundle (R34-134).
+      const inner = flattenNested(body, parent);
       if (inner.length === 0) {
-        if (body.trim()) result.push(`${selector} { ${body.trim()} }`);
+        if (body.trim()) {
+          const wrapped = parent ? `${parent} { ${body.trim()} }` : body.trim();
+          result.push(`${selector} { ${wrapped} }`);
+        }
       } else {
         result.push(`${selector} { ${inner.join(" ")} }`);
       }
@@ -165,6 +174,11 @@ export function minifyCss(css) {
     .replace(/\s*([{};,])\s*/g, "$1")
     .replace(/;}/g, "}")
     .replace(/\s+!important/g, "!important")
+    // A named container query needs the space between the name and `(`:
+    // `@container table(…)` tokenizes `table(` as a function and lightningcss
+    // rejects it (R34-134). At-keyword queries (`@container(…)`, `@scope(…)`)
+    // are fine without it, so only the named form is repaired.
+    .replace(/@container\s+([a-zA-Z_][\w-]*?)\(/g, "@container $1 (")
     .trim();
 }
 
