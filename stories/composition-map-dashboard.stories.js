@@ -53,8 +53,10 @@ export const MapFirst = {
     const chartPanel = document.createElement("contour-panel");
     chartPanel.setAttribute("title", "Volume by hour");
     const chart = document.createElement("contour-chart");
-    chart.setAttribute("type", "line");
-    chart.setAttribute("data", JSON.stringify({ labels: ["0", "6", "12", "18"], values: [3, 5, 8, 6] }));
+    // R34-133: ContourChart reads `series`/`axis`, not `type`/`data`. A chart
+    // fed `type`/`data` falls through to the empty branch and certifies nothing.
+    chart.setAttribute("axis", "Volume by hour");
+    chart.setAttribute("series", JSON.stringify([{ label: "Volume", type: "line", values: [3, 5, 8, 6] }]));
     chartPanel.appendChild(chart);
 
     const layers = document.createElement("contour-layer-panel");
@@ -76,6 +78,10 @@ export const MapFirst = {
     await expect(kpis).toBeTruthy();
     await expect(kpis.querySelectorAll("contour-kpi").length).toBe(2);
     await expect(canvasElement.querySelector("contour-chart")).toBeTruthy();
+    // The chart must paint its series, not fall through to the empty branch.
+    const chart = canvasElement.querySelector("contour-chart");
+    await expect(chart.querySelector(".c-chart__empty")).toBeNull();
+    await expect(chart.querySelectorAll(".c-chart__line").length).toBe(1);
     const layers = canvasElement.querySelector("contour-layer-panel");
     await expect(layers.querySelectorAll(".c-layer-panel__toggle").length).toBe(2);
   },
