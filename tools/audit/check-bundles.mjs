@@ -89,6 +89,11 @@ const browser = await chromium.launch();
 const page = await browser.newPage();
 
 let compared = 0;
+const timings = [];
+// R34-147: a generous per-entry ceiling. This is a regression tripwire, not a
+// performance budget — a healthy entry is a few hundred ms cold; 8 s means a
+// bundle stopped becoming live at all.
+const COLD_CEILING_MS = 8000;
 for (const e of ENTRIES) {
   const file = e.file.split("/").pop();
   const pageErrors = [];
@@ -102,6 +107,7 @@ for (const e of ENTRIES) {
     window.__ready = 0;
     window.addEventListener("contour:ready", () => { window.__ready += 1; });
     let importError = null;
+    const t0 = performance.now();
     try {
       if (esm) await import(`/${file}`);
       else {
@@ -125,17 +131,25 @@ for (const e of ENTRIES) {
       ready: window.__ready,
       defined: !!customElements.get(tag),
       tag,
+      // R34-147: cold cost of this entry — parse + execute + upgrade, measured
+      // from just before the import to just after contour:ready settles. A
+      // report with a generous ceiling, not a microsecond budget: it catches a
+      // bundle that became catastrophically slow to become live, not scheduler
+      // noise on a busy CI box.
+      ms: performance.now() - t0,
     };
   }, { file, esm: e.esm, tag: e.tag });
 
   page.off("pageerror", onErr);
   compared += 1;
+  timings.push({ family: e.family, ms: result.ms });
 
   if (result.importError) fail(`${e.family}: import threw — ${result.importError}`);
   if (pageErrors.length) fail(`${e.family}: uncaught page error — ${pageErrors.join("; ")}`);
   if (result.version !== VERSION) fail(`${e.family}: window.ContourVersion is ${JSON.stringify(result.version)}, expected ${JSON.stringify(VERSION)}`);
   if (result.ready !== 1) fail(`${e.family}: contour:ready fired ${result.ready} times, expected exactly 1`);
   if (!result.defined) fail(`${e.family}: <${result.tag}> is not defined after import`);
+  if (result.ms > COLD_CEILING_MS) fail(`${e.family}: cold parse+execute+upgrade took ${Math.round(result.ms)} ms (ceiling ${COLD_CEILING_MS} ms)`);
 }
 
 // R34-28: the per-entry loop above imports each shipped entry in isolation. It
@@ -191,6 +205,10 @@ for (const e of ENTRIES) {
   if (!mixed.frozen) fail('mixed core+2 families: window.ContourElements is not frozen');
   if (!mixed.hasUi || !mixed.hasData) fail('mixed core+2 families: the frozen registry does not carry both families (shared registry broken)');
 }
+
+// R34-147: cold-cost report — parse + execute + upgrade per shipped entry.
+const worst = timings.reduce((a, b) => (b.ms > a.ms ? b : a), timings[0] || { family: "—", ms: 0 });
+console.log(`check-bundles: cold parse+execute+upgrade — ${timings.map((t) => `${t.family} ${Math.round(t.ms)} ms`).join(", ")} (worst ${worst.family} ${Math.round(worst.ms)} ms)`);
 
 await browser.close();
 await new Promise((r) => server.close(r));
