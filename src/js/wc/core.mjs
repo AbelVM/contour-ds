@@ -249,6 +249,11 @@
     "contour:range-change": { payload: ["value"], composed: true },
     "contour:resize": { payload: ["column", "delta", "height", "value", "width"], composed: true },
     "contour:retry": { payload: ["src"], composed: true },
+    "contour:chart-zoom": { payload: ["zoom", "panX", "panY"], composed: true },
+    "contour:brownout": { payload: ["level", "reason", "shed", "recovery"], composed: true },
+    "contour:offline": { payload: ["reason"], composed: true },
+    "contour:online": { payload: [], composed: true },
+    "contour:parse-error": { payload: ["src", "reason", "partial"], composed: true },
     "contour:loop-change": { payload: ["loop"], composed: true },
     "contour:pause": { payload: [], composed: true },
     "contour:play": { payload: [], composed: true },
@@ -1557,11 +1562,29 @@
     return class extends Base {
       static get observed() {
         const base = (super.observed && Array.isArray(super.observed)) ? super.observed : [];
-        const extra = ["brownout", "brownout-level"];
+        const extra = ["brownout", "brownout-level", "brownout-reason", "brownout-recovery"];
         return Array.from(new Set(base.concat(extra)));
       }
       brownoutLevel() { return super.brownoutLevel ? super.brownoutLevel() : (parseInt(this.getAttribute("brownout-level") || this.getAttribute("brownout") || "0", 10) || 0); }
       shed(kind, threshold) { return this.brownoutLevel() >= (threshold || 1); }
+      // R34-154: the degraded-state contract — why it is degraded, what was
+      // shed, and the action that recovers it — published as one event so a
+      // shell can badge the widget and a consumer can offer the recovery.
+      brownoutDetail() {
+        const level = this.brownoutLevel();
+        return {
+          level,
+          reason: this.getAttribute("brownout-reason") || "",
+          shed: level > 0,
+          recovery: this.getAttribute("brownout-recovery") || "",
+        };
+      }
+      attributeChangedCallback(name, old, val) {
+        if (super.attributeChangedCallback) super.attributeChangedCallback(name, old, val);
+        if (name === "brownout" || name === "brownout-level" || name === "brownout-reason" || name === "brownout-recovery") {
+          this.dispatchEvent(new CustomEvent("contour:brownout", { bubbles: true, composed: true, detail: this.brownoutDetail() }));
+        }
+      }
     };
   }
   /** Pure helper: compute brownout level from an attribute bag (framework-neutral). */

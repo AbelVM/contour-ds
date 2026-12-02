@@ -743,13 +743,15 @@ el.batch(() =&gt; {
          <tr><td><code>contour:annotation-action</code></td><td><code>action</code>, <code>kind</code>, <code>label</code></td><td>true</td></tr>
          <tr><td><code>contour:aggregate</code></td><td><code>aggregate</code></td><td>true</td></tr>
          <tr><td><code>contour:bearing</code></td><td><code>direction</code>, <code>degrees</code></td><td>true</td></tr>
-         <tr><td><code>contour:break-change</code></td><td><code>layer</code>, <code>value</code></td><td>true</td></tr>
+          <tr><td><code>contour:break-change</code></td><td><code>layer</code>, <code>value</code></td><td>true</td></tr>
+          <tr><td><code>contour:brownout</code></td><td><code>level</code>, <code>reason</code>, <code>shed</code>, <code>recovery</code></td><td>true</td></tr>
          <tr><td><code>contour:brush-end</code></td><td><code>end</code>, <code>range</code>, <code>start</code>, <code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:brush</code></td><td><code>end</code>, <code>range</code>, <code>start</code>, <code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:brush-start</code></td><td><code>end</code>, <code>range</code>, <code>start</code>, <code>value</code></td><td>true</td></tr>
           <tr><td><code>contour:btn-group-change</code></td><td><code>index</code>, <code>label</code></td><td>true</td></tr>
           <tr><td><code>contour:cap</code></td><td><code>series</code>, <code>total</code>, <code>shown</code></td><td>true</td></tr>
-          <tr><td><code>contour:change</code></td><td><code>checked</code>, <code>color</code>, <code>direction</code>, <code>draft</code>, <code>end</code>, <code>files</code>, <code>high</code>, <code>index</code>, <code>low</code>, <code>month</code>, <code>name</code>, <code>paused</code>, <code>query</code>, <code>speed</code>, <code>start</code>, <code>unit</code>, <code>value</code>, <code>values</code>, <code>year</code></td><td>true</td></tr>
+           <tr><td><code>contour:change</code></td><td><code>checked</code>, <code>color</code>, <code>direction</code>, <code>draft</code>, <code>end</code>, <code>files</code>, <code>high</code>, <code>index</code>, <code>low</code>, <code>month</code>, <code>name</code>, <code>paused</code>, <code>query</code>, <code>speed</code>, <code>start</code>, <code>unit</code>, <code>value</code>, <code>values</code>, <code>year</code></td><td>true</td></tr>
+          <tr><td><code>contour:chart-zoom</code></td><td><code>zoom</code>, <code>panX</code>, <code>panY</code></td><td>true</td></tr>
          <tr><td><code>contour:collapse</code></td><td><code>collapsed</code></td><td>true</td></tr>
          <tr><td><code>contour:cluster-toggle</code></td><td><code>count</code>, <code>expanded</code></td><td>true</td></tr>
          <tr><td><code>contour:clear</code></td><td>—</td><td>true</td></tr>
@@ -803,8 +805,11 @@ el.batch(() =&gt; {
          <tr><td><code>contour:mode-change</code></td><td><code>mode</code></td><td>true</td></tr>
          <tr><td><code>contour:scope-change</code></td><td><code>scope</code></td><td>true</td></tr>
          <tr><td><code>contour:move</code></td><td><code>direction</code>, <code>from</code>, <code>to</code>, <code>dx</code>, <code>dy</code></td><td>true</td></tr>
+         <tr><td><code>contour:offline</code></td><td><code>reason</code></td><td>true</td></tr>
+         <tr><td><code>contour:online</code></td><td>—</td><td>true</td></tr>
          <tr><td><code>contour:open</code></td><td>—</td><td>true</td></tr>
          <tr><td><code>contour:page</code></td><td><code>page</code></td><td>true</td></tr>
+         <tr><td><code>contour:parse-error</code></td><td><code>src</code>, <code>reason</code>, <code>partial</code></td><td>true</td></tr>
          <tr><td><code>contour:pause</code></td><td>—</td><td>true</td></tr>
          <tr><td><code>contour:play</code></td><td>—</td><td>true</td></tr>
          <tr><td><code>contour:range-change</code></td><td><code>value</code></td><td>true</td></tr>

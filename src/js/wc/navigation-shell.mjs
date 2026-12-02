@@ -102,6 +102,10 @@ class ContourHeader extends ContourBase {
         if (!nav) return;
         const open = nav.classList.toggle("is-open");
         toggle.setAttribute("aria-expanded", String(open));
+        // R34-10: remember the exact toggle that opened the nav so Escape can
+        // return focus to it (a page may carry more than one header toggle).
+        if (open) this._navOpener = toggle;
+        else if (this._navOpener === toggle) this._navOpener = null;
         this.dispatchEvent(new CustomEvent("contour:toggle", { bubbles: true, composed: true, detail: { open } }));
       });
       this.addEventListener("keydown", (e) => {
@@ -111,6 +115,11 @@ class ContourHeader extends ContourBase {
         if (!toggle || !nav || !nav.classList.contains("is-open")) return;
         nav.classList.remove("is-open");
         toggle.setAttribute("aria-expanded", "false");
+        // R34-10: close the nav AND restore focus to the toggle that opened it,
+        // so a keyboard user is not dropped to the top of the document.
+        const opener = this._navOpener && this.contains(this._navOpener) ? this._navOpener : toggle;
+        this._navOpener = null;
+        try { opener.focus(); } catch (err) { /* focus unsupported */ }
       });
     }
   }

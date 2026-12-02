@@ -873,6 +873,26 @@
     "contour:retry": [
       "src"
     ],
+    "contour:chart-zoom": [
+      "zoom",
+      "panX",
+      "panY"
+    ],
+    "contour:brownout": [
+      "level",
+      "reason",
+      "shed",
+      "recovery"
+    ],
+    "contour:offline": [
+      "reason"
+    ],
+    "contour:online": [],
+    "contour:parse-error": [
+      "src",
+      "reason",
+      "partial"
+    ],
     "contour:loop-change": [
       "loop"
     ],

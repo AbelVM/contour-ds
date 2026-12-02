@@ -765,3 +765,104 @@ export function wireStates(host) {
     });
   });
 }
+
+/* ============================================================================
+   Resilience (R34-154/155/156/159/161)
+   ----------------------------------------------------------------------------
+   A degraded surface is not a blank one: the widget keeps its last good data,
+   says why it is degraded, names what was shed and the action that recovers it.
+   These helpers are the shared vocabulary the state, map and data families use
+   so a shell reads one shape and a consumer writes one handler.
+   ========================================================================= */
+
+/** R34-161: a malformed payload is typed and non-fatal — never a blank widget. */
+export function emitParseError(host, { src, reason, partial } = {}) {
+  emitState(host, "contour:parse-error", {
+    src: src || (host.getAttribute && host.getAttribute("src")) || "",
+    reason: reason || "parse",
+    partial: !!partial,
+  });
+}
+
+/** R34-155: bridge an async / engine / render error into the page error contract. */
+export function bridgeError(host, err, name) {
+  const n = name || (err && err.name) || "error";
+  const message = (err && err.message) || String(err || "Unknown error");
+  const status = (err && err.status) || 0;
+  if (host._remoteStatus !== "error") setStatus(host, "error");
+  host._remoteError = message;
+  emitState(host, "contour:error", {
+    src: (host.getAttribute && host.getAttribute("src")) || "",
+    message,
+    name: n,
+    status,
+  });
+}
+
+/**
+ * R34-159: a debounced ResizeObserver with stale-callback cancellation. The
+ * callback runs on the trailing edge only, so a drag that fires a burst of
+ * observations collapses to one settle; the returned disposer disconnects and
+ * cancels any pending callback, so a detached host never runs a stale one.
+ */
+export function onResizeSettled(el, cb, { wait = 120, immediate = false } = {}) {
+  if (!el || typeof ResizeObserver === "undefined") return () => {};
+  let timer = 0;
+  const ro = new ResizeObserver(() => {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => { timer = 0; cb(); }, wait);
+  });
+  ro.observe(el);
+  if (immediate) cb();
+  return () => { ro.disconnect(); if (timer) clearTimeout(timer); };
+}
+
+/** R34-156: is the browser offline? (navigator is absent under jsdom/SSR.) */
+export function offlineFlag() {
+  return typeof navigator !== "undefined" && navigator.onLine === false;
+}
+
+/**
+ * R34-156: offline/online lifecycle mixin. Reflects `data-offline`, emits
+ * `contour:offline` / `contour:online`, and exposes `isOffline()` so a host
+ * can pause remote refresh and hold stale data rather than blanking. A host
+ * that is already offline at connect is announced once.
+ */
+export function withResilience(Base) {
+  return class extends Base {
+    static get observed() {
+      const base = (super.observed && Array.isArray(super.observed)) ? super.observed : [];
+      return Array.from(new Set(base.concat(["offline"])));
+    }
+    connectedCallback() {
+      if (super.connectedCallback) super.connectedCallback();
+      if (this._resilienceWired || typeof window === "undefined") return;
+      this._resilienceWired = true;
+      this._onOffline = () => {
+        this._offline = true;
+        this.setAttribute("data-offline", "");
+        emitState(this, "contour:offline", { reason: "network" });
+      };
+      this._onOnline = () => {
+        this._offline = false;
+        this.removeAttribute("data-offline");
+        emitState(this, "contour:online", {});
+      };
+      window.addEventListener("offline", this._onOffline);
+      window.addEventListener("online", this._onOnline);
+      onDispose(this, () => {
+        window.removeEventListener("offline", this._onOffline);
+        window.removeEventListener("online", this._onOnline);
+      });
+      if (offlineFlag()) this._onOffline();
+    }
+    attributeChangedCallback(name, old, val) {
+      if (super.attributeChangedCallback) super.attributeChangedCallback(name, old, val);
+      if (name === "offline" && this.isConnected) {
+        this._offline = this.hasAttribute("offline");
+        this.toggleAttribute("data-offline", this._offline);
+      }
+    }
+    isOffline() { return !!this._offline; }
+  };
+}
