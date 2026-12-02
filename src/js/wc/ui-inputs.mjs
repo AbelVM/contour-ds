@@ -1297,6 +1297,11 @@ class ContourTagsInput extends ContourBase {
         }
         if (added.length) {
           this.setAttribute("value", JSON.stringify(tags));
+          // R34-22: one atomic contour:change for the whole batch (paste adds
+          // many), so a consumer sees a single event with the full value rather
+          // than a loop of per-tag notifications. contour:add still fires per
+          // tag for granular listeners.
+          this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { value: tags } }));
           for (const v of added) this.dispatchEvent(new CustomEvent("contour:add", { bubbles: true, composed: true, detail: { value: v } }));
         }
         // One composed announcement AFTER the writeback re-render, so the
