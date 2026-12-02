@@ -323,6 +323,13 @@
     spec.setAttribute("data-command-component", name);
     const token = $(".ds-spec__token", spec)?.textContent.trim();
     if (token) spec.setAttribute("data-command-hint", token);
+    // Provenance (R34-63): name the section the specimen sits in, so a palette
+    // result says where the component is documented before it is opened.
+    const section = spec.closest("main section[id]");
+    const ctx = section
+      ? ($(".c-section-head__title", section)?.textContent || $("h2", section)?.textContent || "").replace(/[\u00b6#]/g, "").trim()
+      : "";
+    if (ctx) spec.setAttribute("data-command-context", ctx);
   });
 
   // A specimen's demo nav is not chrome (GC-07): inside main, a

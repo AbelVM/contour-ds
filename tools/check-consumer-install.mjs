@@ -129,6 +129,10 @@ async function verifyFixture(fixture) {
   }
   ok('contour-ds present in node_modules');
 
+  // A consumer's resolver, rooted at this fixture, used both by the wildcard
+  // export expansion below and by the fixture's own import specifiers.
+  const fixtureRequire = createRequire(join(dir, 'package.json'));
+
   // Verify key exports exist
   const keyExports = [
     'dist/contour.css',
@@ -165,6 +169,53 @@ async function verifyFixture(fixture) {
       else fail(`export path missing: ${key} -> ${rel}`);
     }
     ok(`${resolved} concrete export path(s) resolve to a shipped file`);
+
+    // R34-27: the wildcard export groups (`./surfaces/*`, `./wc/*`, `./wc/*.js`,
+    // `./map-chrome/*`, `./svg/*`, `./fonts/*`, `./contour-wc-*.esm.js`, …) were
+    // skipped above, so a wildcard could hide a missing file or a subpath the
+    // exports map refuses until a consumer's bundler hit it. Expand each wildcard
+    // against the files that ACTUALLY shipped in the tarball (pkgDir is the
+    // installed tarball, not the source tree) and resolve the concrete specifier
+    // a consumer would write. A wildcard that expands to nothing is itself a
+    // failure — an export group that matches no shipped file is a broken promise.
+    const wildcardGroups = Object.entries(pkg.exports || {}).filter(
+      ([key, target]) => key.includes('*') &&
+        (typeof target === 'string' ? target.includes('*')
+          : target && typeof target === 'object' && Object.values(target).some((t) => typeof t === 'string' && t.includes('*'))),
+    );
+    let wildcardFiles = 0;
+    for (const [key, target] of wildcardGroups) {
+      const rel = typeof target === 'string' ? target
+        : Object.values(target).find((t) => typeof t === 'string' && t.includes('*'));
+      if (typeof rel !== 'string') continue;
+      const lastSlash = rel.lastIndexOf('/');
+      const dirPart = rel.slice(0, lastSlash + 1).replace(/^\.\//, '');
+      const filePart = rel.slice(lastSlash + 1);
+      const fileRe = new RegExp(
+        '^' + filePart.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '([^/]*)') + '$',
+      );
+      let entries;
+      try { entries = readdirSync(join(pkgDir, dirPart), { withFileTypes: true }); }
+      catch { fail(`wildcard export ${key} -> ${rel}: directory ${dirPart} did not ship`); continue; }
+      let matched = 0;
+      for (const e of entries) {
+        if (e.isDirectory()) continue;
+        const m = fileRe.exec(e.name);
+        if (!m) continue;
+        matched += 1;
+        wildcardFiles += 1;
+        const spec = 'contour-ds' + key.replace('*', m[1]).replace(/^\./, '');
+        try {
+          fixtureRequire.resolve(spec, { paths: [dir] });
+          ok(`wildcard specifier resolves: ${spec}`);
+        } catch (err) {
+          fail(`wildcard specifier does not resolve: ${spec}`, err);
+        }
+      }
+      if (matched === 0) fail(`wildcard export ${key} -> ${rel} matched no shipped file`);
+    }
+    if (wildcardFiles === 0) fail('no wildcard export expanded to a shipped file — the wildcard contract was not exercised');
+    else ok(`${wildcardFiles} shipped file(s) across ${wildcardGroups.length} wildcard export group(s) resolve`);
 
     // R32-31: sideEffects must cover the shipped bundles. Root-level globs
     // ("*.js") match only package-root files, so a `dist/` bundle would be
@@ -253,7 +304,6 @@ async function verifyFixture(fixture) {
   // the file on disk (it is copied by `files`), and still blow up at runtime
   // because the exports map refuses the subpath. Resolving the specifier is
   // what a consumer's bundler does, so it is what this gate does.
-  const fixtureRequire = createRequire(join(dir, 'package.json'));
   const specifiers = collectSpecifiers(dir);
   if (!specifiers.length) {
     fail('fixture imports no contour-ds specifier — nothing was resolved');

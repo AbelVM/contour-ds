@@ -26,10 +26,10 @@
  * Exit 0 = clean, 1 = errors. Warnings (raw hex/px) do not fail the run.
  */
 
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { dirname, join, extname } from "node:path";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -78,13 +78,63 @@ function localClasses(html) {
   return out;
 }
 
+/**
+ * Every class-token string a file carries, across HTML and framework source.
+ *
+ * Rendered framework output is plain HTML (`class="…"`), so it is scanned the
+ * same way authored HTML is. Authored framework source is not HTML: React/JSX
+ * writes `className="…"`, Vue writes `:class="'…'"` or `class="…"`, and Astro/
+ * Svelte write `class="…"`. A quoted, space-separated value is a static class
+ * list the validator can check; a dynamic `{…}` / `{{…}}` binding is skipped
+ * (its classes are not knowable from source). This is what lets the validator
+ * check rendered output AND authored components (R34-138).
+ */
+function classTokens(src) {
+  const out = [];
+  const add = (value) => {
+    const v = value.trim();
+    if (v && !/[{}]/.test(v)) out.push(v);
+  };
+  for (const m of src.matchAll(/\bclass="([^"]*)"/g)) add(m[1]);
+  for (const m of src.matchAll(/\bclassName="([^"]*)"/g)) add(m[1]);
+  for (const m of src.matchAll(/\bclassName='([^']*)'/g)) add(m[1]);
+  for (const m of src.matchAll(/\b:class="([^"]*)"/g)) add(m[1]);
+  for (const m of src.matchAll(/\bclass='([^']*)'/g)) add(m[1]);
+  return out;
+}
+
+/** Framework-authored source extensions, validated when no build output exists. */
+const FRAMEWORK_EXT = new Set([".jsx", ".tsx", ".vue", ".astro", ".svelte"]);
+
+/**
+ * Expand the CLI arguments into a file list. A directory is walked for rendered
+ * build output (.html) and authored framework source, so a consumer can point
+ * the validator at `dist/` (the rendered DOM a framework actually ships) rather
+ * than only at hand-written HTML (R34-138).
+ */
+function collectFiles(args) {
+  const out = [];
+  const walk = (p) => {
+    let st;
+    try { st = statSync(p); } catch { return; }
+    if (st.isDirectory()) {
+      for (const name of readdirSync(p).sort()) walk(join(p, name));
+      return;
+    }
+    const ext = extname(p).toLowerCase();
+    if (ext === ".html" || ext === ".htm" || FRAMEWORK_EXT.has(ext)) out.push(p);
+  };
+  for (const a of args) walk(a);
+  return out;
+}
+
 // Third-party runtime classes a page may legitimately carry (they are not styled
 // by contour.css and are not supposed to be).
 const THIRD_PARTY = ["hljs-", "language-", "function_", "nohighlight", "maplibregl-", "mapboxgl-", "leaflet-", "icon-", "fa-", "bi-", "material-icons"];
 
-const files = process.argv.slice(2);
+const files = collectFiles(process.argv.slice(2));
 if (!files.length) {
-  console.error("usage: node integrations/validate-markup.mjs <file.html> [more.html …]");
+  console.error("usage: node integrations/validate-markup.mjs <file.html | dir> [more …]");
   process.exit(1);
 }
 
@@ -104,9 +154,9 @@ for (const file of files) {
   const warns = [];
   const local = localClasses(html);
 
-  // 1. class resolution
-  for (const attr of html.match(/class="([^"]*)"/g) || []) {
-    for (const token of attr.slice(7, -1).trim().split(/\s+/)) {
+  // 1. class resolution (HTML class= and framework className= / :class=)
+  for (const value of classTokens(html)) {
+    for (const token of value.split(/\s+/)) {
       if (!token || defined.has(token) || local.has(token)) continue;
       if (THIRD_PARTY.some((p) => token.startsWith(p))) continue;
       errors.push(`class \`${token}\` is not defined in contour.css, the component contract, or this page's own <style> — it will render unstyled`);

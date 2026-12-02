@@ -170,6 +170,9 @@ function exampleOf(container, parent) {
   if (marked && !isFrame) {
     const element = JSON.parse(JSON.stringify(container));
     delete element.attrs["data-snippet"];
+    // The tier marker is guide machinery like data-snippet: it classifies the
+    // example for the disclosure, it is not part of the markup a reader copies.
+    delete element.attrs["data-snippet-tier"];
     return [format(element, 0)].filter(Boolean);
   }
 
@@ -304,13 +307,26 @@ for (const example of examples) {
 
   const code = lines.join("\n");
   const id = `ds-code-${count + 1}`;
+  // Snippet tier (R34-64): a reader must be able to tell copy-paste runtime
+  // from a composition recipe, a visual demo, or engine glue. The tier is read
+  // from the example and labels the disclosure; demo/adapter add a note so no
+  // one copies a mock or a map-engine stub as standalone runtime.
+  const tier = example.attrs["data-snippet-tier"] || "copy";
+  const tierLabel = { copy: "HTML", recipe: "Recipe", demo: "Demo", adapter: "Adapter" }[tier] || "HTML";
+  const tierNote = {
+    demo: "Visual demo — the markup is illustrative. Wire your own data and behaviour; this is not copy-paste runtime.",
+    adapter: "Engine adapter — this glue needs a map or data engine (MapLibre/Mapbox or a data source). It is not standalone runtime.",
+  }[tier];
+  const noteLine = tierNote
+    ? `\n                        <div class="ds-code__note">${escape(tierNote)}</div>`
+    : "";
   const snippet =
     `\n                    <details class="ds-code" data-generated="code">\n` +
     `                      <summary class="ds-code__summary">\n` +
     `                        <span class="ds-code__chevron">\n` +
     `                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>\n` +
     `                        </span>\n` +
-    `                        <span>HTML</span>\n` +
+    `                        <span>${tierLabel}</span>\n` +
     `                        <button\n` +
     `                          class="c-btn c-btn--ghost c-btn--sm ds-code__copy"\n` +
     `                          type="button"\n` +
@@ -321,7 +337,7 @@ for (const example of examples) {
     `                          Copy\n` +
     `                        </button>\n` +
     `                      </summary>\n` +
-    `                      <div class="ds-code__body">\n` +
+    `                      <div class="ds-code__body">${noteLine}\n` +
     `                        <pre class="ds-code__pre"><code id="${id}">${escape(code)}</code></pre>\n` +
     `                      </div>\n` +
     `                    </details>\n`;

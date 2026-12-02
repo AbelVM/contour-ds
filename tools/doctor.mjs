@@ -65,6 +65,7 @@ const gates = [
   ["check-size", "node", ["tools/check-size.mjs"]],
   ["check-consumer-install", "node", ["tools/check-consumer-install.mjs"]],
   ["check-starters", "node", ["tools/check-starters.mjs"]],
+  ["check-framework-markup", "node", ["tools/check-framework-markup.mjs"]],
   ["check-ssr", "node", ["tools/check-ssr.mjs"]],
   ["check-dist", "node", ["tools/check-dist.mjs"]],
   ["check-agent-rules", "node", ["tools/check-agent-rules.mjs"]],
@@ -113,6 +114,7 @@ const gates = [
   ["check-libreship-contract", "node", ["tools/check-libreship-contract.mjs"]],
   ["guide-contract", "node", ["tools/audit/guide-contract.mjs"]],
   ["guide-hydration", "node", ["tools/audit/guide-hydration.mjs"]],
+  ["command-palette", "node", ["tools/audit/command-palette.mjs"]],
   ["popover-positioning", "node", ["tools/audit/popover-positioning.mjs"]],
   ["touch-targets", "node", ["tools/audit/touch-targets.mjs"]],
   ["press-feedback", "node", ["tools/audit/press-feedback.mjs"]],
@@ -182,6 +184,7 @@ const BROWSER_GATES = new Set([
   "affordance-parity",
   "date-grid-nav",
   "workspace-shell",
+  "command-palette",
 ]);
 const nodeOnly = process.argv.includes("--node-only");
 const selected = nodeOnly ? gates.filter(([n]) => !BROWSER_GATES.has(n)) : gates;

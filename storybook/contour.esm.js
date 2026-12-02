@@ -882,6 +882,21 @@
     let filtered = [];
     let active = 0;
 
+    /* Recent results (R34-63): the palette remembers the last few commands the
+       reader ran this session and surfaces them first when it opens empty, so a
+       repeated jump is one keystroke. Session memory only — no storage, so a
+       blocked-storage context is unaffected. */
+    const RECENT_MAX = 5;
+    const recent = [];
+    const recentKey = (cmd) => cmd.group + "\u0000" + cmd.title;
+    const rememberRecent = (cmd) => {
+      const key = recentKey(cmd);
+      const at = recent.findIndex((r) => recentKey(r) === key);
+      if (at !== -1) recent.splice(at, 1);
+      recent.unshift({ group: cmd.group, title: cmd.title });
+      if (recent.length > RECENT_MAX) recent.length = RECENT_MAX;
+    };
+
     /* Subsequence match with a bonus for prefix and substring hits. */
     const fuzzy = (query, text) => {
       if (!query) return { score: 0, hits: [] };
@@ -909,9 +924,9 @@
 
     const buildIndex = () => {
       const found = [];
-      const push = (group, title, hint, icon, run) => {
+      const push = (group, title, hint, icon, run, context) => {
         if (!title) return;
-        found.push({ group, title, hint, icon, run });
+        found.push({ group, title, hint, icon, run, context: context || "" });
       };
 
       // Navigation: any list marked as a command source.
@@ -950,6 +965,7 @@
           el.dataset.commandHint || "",
           el.dataset.commandIcon || "i-grid",
           () => goTo(el),
+          el.dataset.commandContext || "",
         );
       });
 
@@ -1027,7 +1043,12 @@
        indices with it. */
     const matchCommand = (query, cmd) => {
       const title = fuzzy(query, cmd.title);
-      if (title) return { score: title.score + 24, hits: title.hits, hintHits: [] };
+      if (title) {
+        // An exact title match is what the reader typed; lift it above every
+        // fuzzy hit so "button" lands Button first, not a substring match.
+        const exact = query && cmd.title.toLowerCase() === query.toLowerCase() ? 40 : 0;
+        return { score: title.score + 24 + exact, hits: title.hits, hintHits: [] };
+      }
       const hint = fuzzy(query, cmd.hint);
       if (hint) return { score: hint.score + 8, hits: [], hintHits: hint.hits };
       const group = fuzzy(query, cmd.group);
@@ -1053,12 +1074,20 @@
 
     const render = () => {
       const query = field.value.trim();
+      const recentKeys = new Set(recent.map(recentKey));
       filtered = index
         .map((cmd) => {
           const match = matchCommand(query, cmd);
           return match ? Object.assign({}, cmd, match) : null;
         })
         .filter(Boolean)
+        // With an empty query, lift this session's recent commands into a
+        // "Recent" group at the top; a typed query keeps the real groups.
+        .map((cmd) =>
+          !query && recentKeys.has(recentKey(cmd))
+            ? Object.assign({}, cmd, { group: "Recent", score: cmd.score + 100 })
+            : cmd,
+        )
         .sort((a, b) => b.score - a.score);
 
       if (!filtered.length) {
@@ -1079,9 +1108,14 @@
           .map((cmd) => {
             const position = filtered.indexOf(cmd);
             const safeGroup = escapeHtml(group);
-            const hint = cmd.hint
-              ? safeGroup + " \u00b7 " + highlight(cmd.hint, cmd.hintHits)
-              : safeGroup;
+            // Provenance (R34-63): the hint line carries the group, the
+            // selector, and — when the page supplied it — the owning context
+            // (the section a component specimen lives in), so a result says
+            // where it comes from before it is opened.
+            const parts = [];
+            if (cmd.hint) parts.push(highlight(cmd.hint, cmd.hintHits));
+            if (cmd.context) parts.push(escapeHtml(cmd.context));
+            const hint = parts.length ? safeGroup + " \u00b7 " + parts.join(" \u00b7 ") : safeGroup;
             return (
               '<button class="c-command__item" role="option" aria-selected="false" tabindex="-1" id="command-item-' +
               position +
@@ -1190,6 +1224,7 @@
       const cmd = filtered[Number(item.dataset.index)];
       if (!cmd) return;
       close();
+      rememberRecent(cmd);
       cmd.run();
     });
 

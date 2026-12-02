@@ -17533,6 +17533,7 @@
         "guide": true,
         "templates": [
           "dashboard",
+          "landing",
           "map"
         ]
       }

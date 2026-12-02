@@ -44,10 +44,16 @@
       }
     </script>
 
-    <!-- Fonts are self-hosted (src/css/fonts.css); no third-party request. -->
+    <!-- Fonts are self-hosted (src/css/fonts.css); no third-party request.
+         Preload ONLY the first paint-critical face (the body sans). The bare
+         `crossorigin` is anonymous credentials, which is the mode the spec uses
+         for every @font-face fetch, so the preload and the real request share a
+         credentials mode and the preload is reused rather than fetched twice.
+         The mono and italic faces are NOT preloaded: they are not needed for
+         first paint, so preloading them only earns a "resource was preloaded
+         but not used within a few seconds" warning. They still load on demand
+         via @font-face (font-display: swap). -->
     <link rel="preload" href="src/css/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
-    <link rel="preload" href="src/css/fonts/ibm-plex-mono-var.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="src/css/fonts/ibm-plex-sans-var-italic.woff2" as="font" type="font/woff2" crossorigin />
 
     <link rel="icon" href="src/svg/contour-mark.svg" type="image/svg+xml" />
     <link rel="manifest" href="manifest.webmanifest" />

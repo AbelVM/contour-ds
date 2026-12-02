@@ -91,6 +91,11 @@ jobs:
       - name: Check the consumer install and its specifiers
         run: node tools/check-consumer-install.mjs
 
+      # The markup validator must check rendered framework output and authored
+      # framework source (className / :class), not only hand-written HTML (R34-138).
+      - name: Check the framework markup validator
+        run: node tools/check-framework-markup.mjs
+
       - name: Check guide-only identifiers have not leaked into src/
         run: node tools/check-ownership.mjs
 
@@ -356,6 +361,12 @@ jobs:
       # instance, and a deep link must arrive hydrated (R26-93).
       - name: Check the guide hydrates per section without breaking JS-off
         run: node tools/audit/guide-hydration.mjs
+      # The palette promises "Search components, sections and actions": a
+      # component result must name its section (provenance), an exact title must
+      # outrank a fuzzy hit, and a just-run command must lead a "Recent" group on
+      # the next empty open (R34-63).
+      - name: Command palette provenance, exact-over-fuzzy and recent results
+        run: node tools/audit/command-palette.mjs
       # Forced-colors used to border chart containers only: heatmap cells, donut
       # slices and legend swatches collapsed to Canvas with no mark-level
       # redundancy. This gate measures mark visibility and distinguishability

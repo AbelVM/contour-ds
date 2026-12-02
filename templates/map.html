@@ -153,12 +153,26 @@
     <script src="../src/js/ds.js" defer></script>
     <script type="module" src="../src/js/wc/index.mjs"></script>
     <script type="module">
-      import { Map, NavigationControl, ScaleControl, AttributionControl, Popup } from "https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.mjs";
-
       const area = document.getElementById("map");
       const layerPanel = document.querySelector("contour-layer-panel");
       const layerCount = document.getElementById("tpl-layer-count");
       let map = null;
+
+      // The engine is an off-origin ES module. Load it dynamically so a CDN
+      // failure (offline, blocked network) degrades to the authored canvas
+      // fallback with a visible note instead of a silently dead module (R34-135).
+      let maplibre = null;
+      try {
+        maplibre = await import("https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.mjs");
+      } catch (e) {
+        area.setAttribute("data-map-fallback", "engine-unavailable");
+        const seam = area.querySelector("[data-map]") || area;
+        const note = document.createElement("p");
+        note.setAttribute("role", "status");
+        note.textContent = "Map engine unavailable (offline). The authored field below stands in; reconnect to load live tiles.";
+        seam.appendChild(note);
+      }
+      const { Map, NavigationControl, ScaleControl, AttributionControl, Popup } = maplibre || {};
 
       try {
         map = new Map({
@@ -171,7 +185,7 @@
           attributionControl: false,
         });
       } catch (e) {
-        map = null; // no WebGL — the canvas fallback stands, nothing throws
+        map = null; // no engine / no WebGL — the canvas fallback stands, nothing throws
       }
 
       if (map) {

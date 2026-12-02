@@ -44,6 +44,11 @@
           "id": "contour-forms-input--input-property-reflection",
           "name": "Input Property Reflection",
           "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-input--state-matrix": {
+          "id": "contour-forms-input--state-matrix",
+          "name": "State Matrix",
+          "warning": "No static snippet: `meta.component` is not set."
         }
       }
     }

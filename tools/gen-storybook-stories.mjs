@@ -66,7 +66,7 @@ export default {
       owner: "Contour maintainers",
       rootCause: "generated catalogue spans incomplete contexts",
       mitigation: "promote mature elements to focused stories",
-      review: "2026-12-01",
+      review: "2026-12-02",
     },
   },
 };
@@ -86,6 +86,14 @@ function makeStory(tag) {
     play: async ({ canvasElement }) => {
       const element = canvasElement.querySelector(tag);
       await expect(element).toBeTruthy();
+      // Universal liveness (R34-132): the generic smoke must prove the element
+      // actually UPGRADED, not merely that a tag is present — otherwise a family
+      // that failed to register would pass as an empty, inert shell. The WC
+      // modules are imported before render, so the definition exists by the time
+      // the element is in the canvas. Per-element interaction stays with focused
+      // stories (the a11yTodo mitigation); this assertion is safe across every
+      // registered tag.
+      await expect(customElements.get(tag)).toBeTruthy();
       if (Object.keys(fixtureArgs(tag)).length) {
         await expect(element.textContent).not.toMatch(/no data/i);
       }

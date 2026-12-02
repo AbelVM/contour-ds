@@ -142,3 +142,66 @@ export const InputPropertyReflection = {
     await expect(input).not.toHaveAttribute("value");
   },
 };
+
+// Per-state matrix (R34-26 / R34-65): the field in each state a consumer meets,
+// in one frame, so a single story is the per-state evidence for the control.
+export const StateMatrix = {
+  render: () => {
+    const grid = document.createElement("div");
+    grid.style.display = "grid";
+    grid.style.gridTemplateColumns = "repeat(auto-fit, minmax(min(100%, 12rem), 1fr))";
+    grid.style.gap = "var(--space-md)";
+
+    const cell = (name, field) => {
+      const wrap = document.createElement("div");
+      wrap.setAttribute("data-state", name);
+      wrap.appendChild(field);
+      return wrap;
+    };
+    const field = (args) => {
+      const f = document.createElement("contour-field");
+      f.setAttribute("label", args.label || "Email");
+      if (args.hint) f.setAttribute("hint", args.hint);
+      if (args.error) f.setAttribute("error", args.error);
+      if (args.required) f.setAttribute("required", "");
+      if (args.disabled) f.setAttribute("disabled", "");
+      if (args.value) f.setAttribute("value", args.value);
+      if (args.placeholder) f.setAttribute("placeholder", args.placeholder);
+      return f;
+    };
+
+    grid.appendChild(cell("default", field({ placeholder: "you@example.com" })));
+    grid.appendChild(cell("value", field({ value: "abel@example.com" })));
+    grid.appendChild(cell("error", field({ error: "Enter a valid email" })));
+    grid.appendChild(cell("disabled", field({ disabled: true })));
+    grid.appendChild(cell("required", field({ required: true })));
+
+    const rtl = document.createElement("div");
+    rtl.setAttribute("dir", "rtl");
+    rtl.appendChild(field({ label: "البريد الإلكتروني" }));
+    grid.appendChild(cell("rtl", rtl));
+
+    const compact = document.createElement("div");
+    compact.setAttribute("data-density", "compact");
+    compact.appendChild(field({}));
+    grid.appendChild(cell("compact", compact));
+    const roomy = document.createElement("div");
+    roomy.setAttribute("data-density", "roomy");
+    roomy.appendChild(field({}));
+    grid.appendChild(cell("roomy", roomy));
+
+    return grid;
+  },
+  play: async ({ canvasElement }) => {
+    // Eight state cells, each a real field in its state.
+    await expect(canvasElement.querySelectorAll("contour-field").length).toBe(8);
+    await expect(canvasElement.querySelector('[data-state="error"] contour-field')).toHaveAttribute("error", "Enter a valid email");
+    await expect(canvasElement.querySelector('[data-state="disabled"] contour-field')).toHaveAttribute("disabled", "");
+    await expect(canvasElement.querySelector('[data-state="required"] contour-field')).toHaveAttribute("required", "");
+    await expect(canvasElement.querySelector('[dir="rtl"]')).toBeTruthy();
+    await expect(canvasElement.querySelector('[data-density="compact"]')).toBeTruthy();
+    await expect(canvasElement.querySelector('[data-density="roomy"]')).toBeTruthy();
+    const errorCell = canvasElement.querySelector('[data-state="error"] contour-field');
+    await expect(errorCell.querySelector(".c-field__error")).toHaveTextContent("Enter a valid email");
+  },
+};

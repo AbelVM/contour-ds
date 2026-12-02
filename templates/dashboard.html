@@ -499,9 +499,23 @@
          global is needed. Guarded so a page opened without the CDN, or without
          WebGL, keeps the canvas fallback and throws nothing. -->
     <script type="module">
-      import * as lib from "https://cdn.jsdelivr.net/npm/maplibre-gl@6/dist/maplibre-gl.mjs";
       const el = document.querySelector("[data-map]");
-      if (el) {
+      // Load the engine dynamically: a CDN failure (offline) must degrade to the
+      // authored map chrome with a visible note, not a silently dead module
+      // (R34-135). Local Contour CSS/JS keep working regardless.
+      let lib = null;
+      try {
+        lib = await import("https://cdn.jsdelivr.net/npm/maplibre-gl@6/dist/maplibre-gl.mjs");
+      } catch (e) {
+        if (el) {
+          el.setAttribute("data-map-fallback", "engine-unavailable");
+          const note = document.createElement("p");
+          note.setAttribute("role", "status");
+          note.textContent = "Map engine unavailable (offline). Authored chrome stands in; reconnect to load live tiles.";
+          el.appendChild(note);
+        }
+      }
+      if (el && lib) {
         const area = el.closest(".c-map-area, .c-map-slot") || el;
         const authored = (sel) => !!area.querySelector(sel);
         el.textContent = "";

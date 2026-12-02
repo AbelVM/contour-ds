@@ -23,7 +23,22 @@ python3 -m http.server 8899 --directory /data/projects/DS
 # http://localhost:8899/templates/landing.html
 ```
 
-A file:// open works too — there is no module or fetch dependency.
+### Which launch modes actually work
+
+The templates are not all the same shape, so "just open the file" is only true
+for some of them. What each one loads decides:
+
+| Template | Loads | `file://` | HTTP server |
+|---|---|---|---|
+| `landing.html`, `documentation.html` | one stylesheet + the classic `src/js/ds.js` | ✅ works | ✅ works |
+| `dashboard.html`, `map.html`, `vanilla.html` | ES modules (`type="module"`: the WC bundle, and for the map templates the MapLibre engine) | ❌ blocked — browsers refuse module loads over `file://` (origin `null`) | ✅ works |
+| `vite/`, `astro/` | a bundler | — | ✅ via `npm run dev` / `npm run build` |
+
+So the file:// shortcut is for the two CSS-only pages. The module-based pages
+(and the starters) must be served over HTTP. The map templates also pull the
+MapLibre engine from a CDN; offline they fall back to the authored field with a
+visible note (R34-135) — the local Contour CSS and script keep working either
+way.
 
 ### The Vite and Astro starters: two modes
 

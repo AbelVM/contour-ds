@@ -138,6 +138,60 @@ for (const e of ENTRIES) {
   if (!result.defined) fail(`${e.family}: <${result.tag}> is not defined after import`);
 }
 
+// R34-28: the per-entry loop above imports each shipped entry in isolation. It
+// cannot catch a broken singleton: a page that loads the shared core and two
+// families must share ONE ContourBase, ONE frozen registry and ONE contour:ready,
+// or a consumer that imports a core + two families gets two registries, two
+// version stamps and duplicate definitions. So load core + two families in one
+// page — core first (late definition), then a family, then a second family, then
+// a DUPLICATE import of the first family — and assert the singleton holds.
+{
+  const pageErrors = [];
+  const onErr = (err) => pageErrors.push(String(err && err.message ? err.message : err));
+  page.on("pageerror", onErr);
+  await page.goto(`${origin}/probe.html`);
+  const mixed = await page.evaluate(async () => {
+    window.__ready = 0;
+    window.addEventListener("contour:ready", () => { window.__ready += 1; });
+    const importErrors = [];
+    const load = async (f) => {
+      try { await import(`/${f}`); } catch (err) { importErrors.push(`${f}: ${err && err.message ? err.message : err}`); }
+    };
+    // Core first, then a pause so a family imported afterwards is a genuinely
+    // late definition against an already-frozen registry.
+    await load("contour-wc-core.esm.js");
+    await new Promise((r) => setTimeout(r, 30));
+    await load("contour-wc-ui.esm.js");
+    await load("contour-wc-data.esm.js");
+    // Duplicate import of the first family: the browser's module map must dedupe
+    // it, so it neither throws nor re-defines nor re-fires contour:ready.
+    await load("contour-wc-ui.esm.js");
+    await new Promise((r) => setTimeout(r, 50));
+    const reg = window.ContourElements || [];
+    return {
+      importErrors,
+      version: window.ContourVersion ?? null,
+      ready: window.__ready,
+      ui: !!customElements.get("contour-tooltip"),
+      data: !!customElements.get("contour-chart"),
+      frozen: Object.isFrozen(reg),
+      hasUi: reg.includes("contour-tooltip"),
+      hasData: reg.includes("contour-chart"),
+    };
+  });
+  page.off("pageerror", onErr);
+  compared += 1;
+
+  if (mixed.importErrors.length) fail(`mixed core+2 families: import threw — ${mixed.importErrors.join("; ")}`);
+  if (pageErrors.length) fail(`mixed core+2 families: uncaught page error — ${pageErrors.join("; ")}`);
+  if (mixed.version !== VERSION) fail(`mixed core+2 families: ContourVersion is ${JSON.stringify(mixed.version)}, expected ${JSON.stringify(VERSION)}`);
+  if (mixed.ready !== 1) fail(`mixed core+2 families: contour:ready fired ${mixed.ready} times, expected exactly 1 (singleton core)`);
+  if (!mixed.ui) fail('mixed core+2 families: <contour-tooltip> (ui) not defined');
+  if (!mixed.data) fail('mixed core+2 families: <contour-chart> (data) not defined');
+  if (!mixed.frozen) fail('mixed core+2 families: window.ContourElements is not frozen');
+  if (!mixed.hasUi || !mixed.hasData) fail('mixed core+2 families: the frozen registry does not carry both families (shared registry broken)');
+}
+
 await browser.close();
 await new Promise((r) => server.close(r));
 
