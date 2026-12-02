@@ -204,7 +204,7 @@
     "contour:filter": { payload: ["query"], composed: true },
     "contour:filter-change": { payload: ["source", "filter"], composed: true },
      "contour:error": { payload: ["src", "message", "name", "status"], composed: true },
-     "contour:export": { payload: ["format"], composed: true },
+     "contour:export": { payload: ["format", "scope", "count", "total", "filename", "crs", "provenance"], composed: true },
      "contour:refresh": { payload: [], composed: true },
     "contour:hide": { payload: [], composed: true, deprecated: "use contour:close instead" },
     "contour:hover": { payload: ["row"], composed: true },

@@ -73,8 +73,24 @@ class ContourErrorBoundary extends ContourBase {
   define("contour-error-boundary", ContourErrorBoundary);
 
 class ContourDataExport extends ContourBase {
-    static get observed() { return ["data", "format", "filename", "label"]; }
-    static get properties() { return { data: { attribute: "data" }, format: { attribute: "format" }, filename: { attribute: "filename" }, label: { attribute: "label" } }; }
+    static get observed() { return ["data", "format", "filename", "label", "scope", "crs", "provenance", "selected"]; }
+    static get properties() { return { data: { attribute: "data" }, format: { attribute: "format" }, filename: { attribute: "filename" }, label: { attribute: "label" }, scope: { attribute: "scope" }, crs: { attribute: "crs" }, provenance: { attribute: "provenance" }, selected: { attribute: "selected" } }; }
+// R34-164: export intent. `scope` narrows the `data` array to the rows a
+// consumer means to export — visible / filtered / selected / all (default).
+// `selected` is a JSON array of row keys (or rows carrying `selected: true`);
+// `visible`/`filtered` read a per-row flag so a host that already computed the
+// view can hand the full array and let the export honour the scope.
+  scopeRows(rows, scope) {
+    if (scope === "selected") {
+      let keys = null;
+      const sel = this.getAttribute("selected");
+      if (sel) { try { const a = JSON.parse(sel); if (Array.isArray(a)) keys = new Set(a.map((k) => String(k))); } catch (e) { warnBadJson(this, "selected", e); } }
+      return rows.filter((r) => (keys ? keys.has(String(r && (r.key ?? r.id ?? ""))) : !!(r && r.selected)));
+    }
+    if (scope === "visible") return rows.filter((r) => r && r.visible !== false);
+    if (scope === "filtered") return rows.filter((r) => r && r.filtered !== true);
+    return rows;
+  }
     render() {
       this.classList.add("c-data-export");
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
@@ -109,20 +125,26 @@ class ContourDataExport extends ContourBase {
         if (!btn || !this.contains(btn)) return;
         const rawFmt = (this.getAttribute("format") || "json").toLowerCase();
         const fmt = (rawFmt === "csv" || rawFmt === "json") ? rawFmt : (console.warn("[contour-data-export] unsupported format:", rawFmt), "json");
+        const scope = (this.getAttribute("scope") || "all").toLowerCase();
         const raw = this.getAttribute("data") || "[]";
+        let allRows = [];
+        let parsed = false;
+        try { const a = JSON.parse(raw); if (Array.isArray(a)) { allRows = a; parsed = true; } } catch (err) { warnBadJson(this, "data", err); }
+        const rows = this.scopeRows(allRows, scope);
+        const count = rows.length;
+        const total = allRows.length;
         let text = raw;
-        if (fmt === "csv") {
-          try {
-            const arr = JSON.parse(raw);
-            if (Array.isArray(arr)) {
-              if (arr.length === 0) {
-                text = "";
-              } else {
-                const keys = Object.keys(arr[0]);
-                text = [keys.map(csvCell).join(",")].concat(arr.map((r) => keys.map((k) => csvCell(r[k])).join(","))).join("\r\n");
-              }
+        if (parsed && (scope !== "all" || fmt === "csv")) {
+          if (fmt === "csv") {
+            if (rows.length === 0) {
+              text = "";
+            } else {
+              const keys = Object.keys(rows[0]);
+              text = [keys.map(csvCell).join(",")].concat(rows.map((r) => keys.map((k) => csvCell(r[k])).join(","))).join("\r\n");
             }
-          } catch (err) { warnBadJson(this, "data", err); }
+          } else {
+            text = JSON.stringify(rows);
+          }
         }
         // R31-49: prepend a UTF-8 BOM to CSV so Excel/Sheets read non-ASCII
         // correctly; revoke the object URL asynchronously so the download has
@@ -130,14 +152,22 @@ class ContourDataExport extends ContourBase {
         // it in some engines).
         const blob = new Blob([fmt === "csv" ? "\uFEFF" + text : text], { type: fmt === "csv" ? "text/csv" : "application/json" });
         const url = URL.createObjectURL(blob);
+        const filename = this.getAttribute("filename") || ("export." + fmt);
         const a = document.createElement("a");
         a.href = url;
-        a.download = this.getAttribute("filename") || ("export." + fmt);
+        a.download = filename;
         document.body.appendChild(a);
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 0);
-        this.dispatchEvent(new CustomEvent("contour:export", { bubbles: true, composed: true, detail: { format: fmt } }));
+        // R34-164: file metadata + intent so a host can report what was written
+        // (scope, count/total for progress, resolved filename, CRS/provenance).
+        const detail = { format: fmt, scope, count, total, filename };
+        const crs = this.getAttribute("crs");
+        if (crs) detail.crs = crs;
+        const provenance = this.getAttribute("provenance");
+        if (provenance) detail.provenance = provenance;
+        this.dispatchEvent(new CustomEvent("contour:export", { bubbles: true, composed: true, detail }));
       });
     }
   }

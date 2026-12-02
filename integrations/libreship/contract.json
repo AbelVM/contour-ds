@@ -693,7 +693,13 @@
       "status"
     ],
     "contour:export": [
-      "format"
+      "format",
+      "scope",
+      "count",
+      "total",
+      "filename",
+      "crs",
+      "provenance"
     ],
     "contour:refresh": [],
     "contour:hide": [],

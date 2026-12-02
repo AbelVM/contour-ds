@@ -66,7 +66,7 @@ export interface ContourDashKpiRowElement extends ContourDataElement{items?:S;}
 export interface ContourDashShellElement extends ContourElement{title?:S;}
 export interface ContourDashToolbarElement extends ContourElement{title?:S;actions?:S;}
 export interface ContourDashboardGridElement extends ContourElement{cols?:S;gap?:S;}
-export interface ContourDataExportElement extends ContourElement{data?:S;format?:S;filename?:S;label?:S;}
+export interface ContourDataExportElement extends ContourElement{data?:S;format?:S;filename?:S;label?:S;scope?:S;crs?:S;provenance?:S;selected?:S;}
 export interface ContourDataGridElement extends ContourDataElement{columns?:S;rows?:S;page?:S;filter?:S;"page-size"?:S;resizable?:boolean;virtual?:boolean;"row-height"?:S;loading?:S;error?:S;empty?:S;}
 export interface ContourDataQualityElement extends ContourElement{label?:S;completeness?:number;freshness?:number;accuracy?:number;}
 export interface ContourDataTableElement extends ContourDataElement{columns?:S;rows?:S;page?:number;pageSize?:number;}
@@ -701,7 +701,7 @@ export interface ContourEventMap {
   "contour:filter": { query: unknown };
   "contour:filter-change": { source: unknown; filter: unknown };
   "contour:error": { src: unknown; message: unknown; name: unknown; status: unknown };
-  "contour:export": { format: unknown };
+  "contour:export": { format: unknown; scope: unknown; count: unknown; total: unknown; filename: unknown; crs: unknown; provenance: unknown };
   "contour:refresh": Record<string, unknown>;
   "contour:hide": Record<string, unknown>;
   "contour:hover": { row: unknown };
