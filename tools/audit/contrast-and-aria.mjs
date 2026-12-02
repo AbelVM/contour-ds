@@ -21,6 +21,9 @@ const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
 await page.goto(`http://localhost:${port}/index.html`, { waitUntil: "load" });
 await page.waitForTimeout(1000);
+// The document as served, before any script runs — the true "at load" snapshot
+// the live-region check compares against (see results.live below).
+const rawHtml = readFileSync(join(ROOT, "index.html"), "utf8");
 
 const RESOLVER = `
 window.__canvas = document.createElement('canvas');
@@ -442,10 +445,16 @@ results.document = await page.evaluate(() => {
    Both were "verified" once by a throwaway probe in tmp/, which is gitignored:
    the behaviour shipped with nothing to hold it. These are the assertions that
    should have existed the day the code did. */
-results.live = await page.evaluate(async () => {
+results.live = await page.evaluate(async (rawHtml) => {
   const FOCUSABLE =
     'a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])';
   const regions = [...document.querySelectorAll('[role="status"],[role="alert"],[aria-live]')];
+  // A live region announces a CHANGE, so the defect is a region that already
+  // holds text in the document as served — before any script runs. A region a
+  // script creates empty and fills a frame later (the first-visit tip, R34-79)
+  // is the announce mechanism working, not a pre-filled callout; the live-DOM
+  // scan could not tell the two apart. Snapshot the served HTML instead.
+  const served = new DOMParser().parseFromString(rawHtml, "text/html");
   const out = {
     hostAtLoad: null,
     hostRole: null,
@@ -457,7 +466,7 @@ results.live = await page.evaluate(async () => {
     // is fine; a pre-filled callout wearing the role is the defect. This scan
     // runs before any toast is fired, so the toast host belongs in it — excluding
     // it by id was a hole my own sabotage fell straight through.
-    prefilled: regions
+    prefilled: [...served.querySelectorAll('[role="status"],[role="alert"],[aria-live]')]
       .filter((r) => (r.textContent || "").trim() !== "")
       .map((r) => `${r.tagName.toLowerCase()}#${r.id || "-"}="${r.textContent.trim().slice(0, 40)}"`),
     regionCount: regions.length,
@@ -533,7 +542,7 @@ results.live = await page.evaluate(async () => {
     out.inert.afterClose = document.querySelectorAll("[inert]").length;
   }
   return out;
-});
+}, rawHtml);
 
 /* ---- dark theme repeat ---- */
 await page.evaluate(() => {

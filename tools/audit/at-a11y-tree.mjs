@@ -38,19 +38,29 @@ await page.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>$
 </body></html>`);
 await page.addScriptTag({ content: wc });
 await page.waitForFunction(() => customElements.get("contour-tabs") && customElements.get("contour-combobox"), null, { timeout: 15000 });
-await page.waitForTimeout(200);
 
-// Flatten the AX tree (CDP) into a list of {role, name}.
+// The AX tree is computed asynchronously after the components render, so a
+// fixed sleep races a loaded runner (the roles are simply not there yet). Poll
+// the tree until every required role appears, or time out — the assertion then
+// waits on the condition rather than on a guess about how slow the machine is.
 const client = await page.context().newCDPSession(page);
-const { nodes } = await client.send("Accessibility.getFullAXTree");
-const flat = nodes
-  .filter((n) => !n.ignored)
-  .map((n) => ({ role: (n.role && n.role.value) || "", name: (n.name && n.name.value) || "" }));
+const REQUIRED = ["tablist", "tab", "tabpanel", "combobox", "menu", "menuitem", "switch"];
+let flat = [];
+const deadline = Date.now() + 8000;
+while (Date.now() < deadline) {
+  const { nodes } = await client.send("Accessibility.getFullAXTree");
+  flat = nodes
+    .filter((n) => !n.ignored)
+    .map((n) => ({ role: (n.role && n.role.value) || "", name: (n.name && n.name.value) || "" }));
+  const have = new Set(flat.map((n) => n.role));
+  if (REQUIRED.every((r) => have.has(r))) break;
+  await page.waitForTimeout(100);
+}
 
 const roles = new Set(flat.map((n) => n.role));
 const named = (role) => flat.some((n) => n.role === role && n.name && n.name.trim());
 
-for (const r of ["tablist", "tab", "tabpanel", "combobox", "menu", "menuitem", "switch"]) {
+for (const r of REQUIRED) {
   if (!roles.has(r)) fail(`AX tree has no role "${r}" (composite controls must expose it to AT)`);
 }
 if (!named("combobox")) fail("combobox has no accessible name in the AX tree");

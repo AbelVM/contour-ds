@@ -1,7 +1,12 @@
 import { test, expect } from "@playwright/test";
 
 const BUDGET_MS = 100;
-const RUNS = 5;
+// p75 of 9 runs is the 3rd-slowest, so three transient spikes are needed to move
+// the estimate. p75 of 5 was the 2nd-slowest, and a single slow pair on a shared
+// runner (the 102.6 ms red run) was enough to fail it. More runs change the
+// estimator's variance, not the contract: the budget stays 100 ms and the
+// statistic stays p75.
+const RUNS = 9;
 
 // R24-94 decision: this budget stays CI-only enforced and is NOT weakened by a
 // load-guard. The one red run at R24 was a wall-clock artifact measured while

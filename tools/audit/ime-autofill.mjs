@@ -28,6 +28,14 @@ await page.setContent(`<!doctype html><html><head><meta charset="utf-8">
 </body></html>`);
 await page.addScriptTag({ content: wc });
 await page.waitForFunction(() => customElements.get("contour-input"), null, { timeout: 15000 });
+// The inner <input>/<select> are created during the component's first render;
+// wait for them so a slow upgrade on a loaded runner does not read a null
+// control and throw instead of measuring.
+await page.waitForFunction(
+  () => document.querySelector("#f input") && document.querySelector("#s select"),
+  null,
+  { timeout: 15000 },
+);
 
 // --- IME composition: the candidate must reach the inner input and emit ---
 const ime = await page.evaluate(() => {
