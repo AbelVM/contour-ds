@@ -4900,7 +4900,7 @@
             {
               "name": "contour:chart-zoom",
               "type": {
-                "text": "CustomEvent<Record<string, unknown>>"
+                "text": "CustomEvent<{ zoom, panX, panY }>"
               },
               "description": "Dispatched by contour-chart."
             },
@@ -11755,7 +11755,42 @@
               "description": "Attribute for c-field."
             },
             {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-field."
+            },
+            {
+              "name": "maxlength",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-field."
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-field."
+            },
+            {
+              "name": "minlength",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-field."
+            },
+            {
               "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-field."
+            },
+            {
+              "name": "pattern",
               "type": {
                 "text": "string"
               },
@@ -11774,6 +11809,13 @@
                 "text": "boolean"
               },
               "description": "Boolean attribute for c-field."
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-field."
             },
             {
               "name": "type",
@@ -11842,11 +11884,51 @@
             },
             {
               "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "maxlength",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "maxlength"
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "minlength",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "minlength"
+            },
+            {
+              "kind": "field",
               "name": "name",
               "type": {
                 "text": "string | null"
               },
               "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "pattern",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "pattern"
             },
             {
               "kind": "field",
@@ -11863,6 +11945,14 @@
                 "text": "boolean"
               },
               "attribute": "required"
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "step"
             },
             {
               "kind": "field",
@@ -36955,6 +37045,41 @@
       "name": "contour:retry",
       "keys": [
         "src"
+      ]
+    },
+    {
+      "name": "contour:chart-zoom",
+      "keys": [
+        "zoom",
+        "panX",
+        "panY"
+      ]
+    },
+    {
+      "name": "contour:brownout",
+      "keys": [
+        "level",
+        "reason",
+        "shed",
+        "recovery"
+      ]
+    },
+    {
+      "name": "contour:offline",
+      "keys": [
+        "reason"
+      ]
+    },
+    {
+      "name": "contour:online",
+      "keys": []
+    },
+    {
+      "name": "contour:parse-error",
+      "keys": [
+        "src",
+        "reason",
+        "partial"
       ]
     },
     {

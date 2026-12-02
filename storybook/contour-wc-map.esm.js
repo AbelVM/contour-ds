@@ -2069,6 +2069,10 @@ class ContourMapArea extends ContourBase {
         // removed too, and `_chromeMap` cleared, so a detach or engine swap does
         // not leave the old engine's handlers firing against a stale map.
         if (this._detachChrome) this._detachChrome();
+        // R34-160: remove the WebGL context-loss listeners before the engine is
+        // swapped, so a lost context on the old canvas cannot fire against a
+        // detached host.
+        if (this._detachContext) this._detachContext();
       };
       // R34-05/R34-19: every chrome attach listener has a matching detach here.
       this._detachChrome = () => {
@@ -2133,6 +2137,33 @@ class ContourMapArea extends ContourBase {
         }
         this.dispatchEvent(new CustomEvent("contour:map-attach", { bubbles: true, composed: true }));
         this._emitViewport();
+        // R34-160: WebGL context-loss recovery. A lost context is recoverable —
+        // the engine restores itself and keeps its viewport/data — so the seam
+        // announces contour:error (map's own retry surface) on loss and
+        // contour:map-ready on restore, rather than tearing the engine down.
+        this._detachContext = () => {
+          if (this._ctxOff) { for (const off of this._ctxOff) { try { off(); } catch (e) { /* ignore */ } } this._ctxOff = []; }
+        };
+        if (this._map) {
+          let canvas = null;
+          try { if (typeof this._map.getCanvas === "function") canvas = this._map.getCanvas(); } catch (e) { /* engine without getCanvas */ }
+          if (!canvas && typeof this.querySelector === "function") canvas = this.querySelector("canvas");
+          if (canvas && typeof canvas.addEventListener === "function") {
+            this._ctxOff = [];
+            const onLost = (ev) => {
+              if (ev && typeof ev.preventDefault === "function") ev.preventDefault(); // allow the engine to restore
+              this.dispatchEvent(new CustomEvent("contour:error", { bubbles: true, composed: true, detail: { src: this.getAttribute("src") || "", message: "WebGL context lost; the map cannot render.", name: "webgl-context-lost", status: 0 } }));
+            };
+            const onRestored = () => {
+              this.dispatchEvent(new CustomEvent("contour:map-ready", { bubbles: true, composed: true }));
+              this._emitViewport();
+            };
+            canvas.addEventListener("webglcontextlost", onLost);
+            canvas.addEventListener("webglcontextrestored", onRestored);
+            this._ctxOff.push(() => { try { canvas.removeEventListener("webglcontextlost", onLost); } catch (e) {} });
+            this._ctxOff.push(() => { try { canvas.removeEventListener("webglcontextrestored", onRestored); } catch (e) {} });
+          }
+        }
         // An engine that is already loaded fires no idle/load; send ready now.
         if (this._map && typeof this._map.loaded === "function") {
           try { if (this._map.loaded()) this._onMapIdle(); } catch (e) { /* engine without loaded() */ }

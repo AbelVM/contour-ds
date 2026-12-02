@@ -9648,7 +9648,13 @@
         "name",
         "value",
         "disabled",
-        "custom-error"
+        "custom-error",
+        "min",
+        "max",
+        "step",
+        "pattern",
+        "minlength",
+        "maxlength"
       ],
       "booleanAttributes": [
         "disabled",
@@ -9662,9 +9668,15 @@
         "error",
         "hint",
         "label",
+        "max",
+        "maxlength",
+        "min",
+        "minlength",
         "name",
+        "pattern",
         "placeholder",
         "required",
+        "step",
         "type",
         "value"
       ],
@@ -9743,6 +9755,54 @@
         },
         "customError": {
           "attribute": "custom-error",
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "min": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "max": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "step": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "pattern": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "minlength": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "maxlength": {
           "type": "string",
           "reflect": true,
           "controlled": false,
@@ -29453,6 +29513,46 @@
       "name": "contour:retry",
       "payload": [
         "src"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:chart-zoom",
+      "payload": [
+        "zoom",
+        "panX",
+        "panY"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:brownout",
+      "payload": [
+        "level",
+        "reason",
+        "shed",
+        "recovery"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:offline",
+      "payload": [
+        "reason"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:online",
+      "payload": [],
+      "composed": true
+    },
+    {
+      "name": "contour:parse-error",
+      "payload": [
+        "src",
+        "reason",
+        "partial"
       ],
       "composed": true
     },

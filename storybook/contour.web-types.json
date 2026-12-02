@@ -3685,7 +3685,27 @@
               "description": "Attribute for c-field."
             },
             {
+              "name": "max",
+              "description": "Attribute for c-field."
+            },
+            {
+              "name": "maxlength",
+              "description": "Attribute for c-field."
+            },
+            {
+              "name": "min",
+              "description": "Attribute for c-field."
+            },
+            {
+              "name": "minlength",
+              "description": "Attribute for c-field."
+            },
+            {
               "name": "name",
+              "description": "Attribute for c-field."
+            },
+            {
+              "name": "pattern",
               "description": "Attribute for c-field."
             },
             {
@@ -3695,6 +3715,10 @@
             {
               "name": "required",
               "description": "Boolean attribute for c-field."
+            },
+            {
+              "name": "step",
+              "description": "Attribute for c-field."
             },
             {
               "name": "type",

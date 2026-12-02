@@ -512,6 +512,15 @@ export function remoteRefresh(host) {
     host._remoteTimer = undefined;
     if (!host.isConnected || !host.hasAttribute("refresh")) { host._remoteLoop = false; return; }
     if (document.hidden) { host._remoteTimer = setTimeout(tick, 1000); return; }
+    // R34-50: honour prefers-reduced-data at runtime — a 4× longer poll and a
+    // reflected flag, so a metered/limited user is not re-fetching on the
+    // default cadence. The data stays live, just cheaper.
+    if (prefersReducedData()) {
+      host.setAttribute("data-reduced-data", "");
+      host._remoteTimer = setTimeout(tick, Math.max(1000, seconds * 1000 * reducedDataFactor()));
+      return;
+    }
+    host.removeAttribute("data-reduced-data");
     const src = host.getAttribute("src");
     const namedKey = host.getAttribute("cache-key");
     if (namedKey) cacheEvict(namedKey);
@@ -820,6 +829,22 @@ export function onResizeSettled(el, cb, { wait = 120, immediate = false } = {}) 
 /** R34-156: is the browser offline? (navigator is absent under jsdom/SSR.) */
 export function offlineFlag() {
   return typeof navigator !== "undefined" && navigator.onLine === false;
+}
+
+/**
+ * R34-50: `prefers-reduced-data` is a runtime budget, not a CSS media query.
+ * Removing an animation saves no bytes; the bytes are the remote refresh, the
+ * streaming cadence and the tile quality. A host reads this to slow its poll,
+ * thin its stream and drop tile detail. Absent under jsdom/SSR (matchMedia is
+ * not defined there), so it degrades to "no preference".
+ */
+export function prefersReducedData() {
+  return typeof matchMedia === "function" && matchMedia("(prefers-reduced-data: reduce)").matches;
+}
+
+/** R34-50: the reduced-data poll multiplier — a 4× longer interval, floored. */
+export function reducedDataFactor() {
+  return prefersReducedData() ? 4 : 1;
 }
 
 /**

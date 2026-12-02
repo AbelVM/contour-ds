@@ -252,6 +252,11 @@ const CONTOUR_EVENTS = Object.freeze({
     "contour:range-change": { payload: ["value"], composed: true },
     "contour:resize": { payload: ["column", "delta", "height", "value", "width"], composed: true },
     "contour:retry": { payload: ["src"], composed: true },
+    "contour:chart-zoom": { payload: ["zoom", "panX", "panY"], composed: true },
+    "contour:brownout": { payload: ["level", "reason", "shed", "recovery"], composed: true },
+    "contour:offline": { payload: ["reason"], composed: true },
+    "contour:online": { payload: [], composed: true },
+    "contour:parse-error": { payload: ["src", "reason", "partial"], composed: true },
     "contour:loop-change": { payload: ["loop"], composed: true },
     "contour:pause": { payload: [], composed: true },
     "contour:play": { payload: [], composed: true },
@@ -1560,11 +1565,29 @@ function withBrownout(Base) {
     return class extends Base {
       static get observed() {
         const base = (super.observed && Array.isArray(super.observed)) ? super.observed : [];
-        const extra = ["brownout", "brownout-level"];
+        const extra = ["brownout", "brownout-level", "brownout-reason", "brownout-recovery"];
         return Array.from(new Set(base.concat(extra)));
       }
       brownoutLevel() { return super.brownoutLevel ? super.brownoutLevel() : (parseInt(this.getAttribute("brownout-level") || this.getAttribute("brownout") || "0", 10) || 0); }
       shed(kind, threshold) { return this.brownoutLevel() >= (threshold || 1); }
+      // R34-154: the degraded-state contract — why it is degraded, what was
+      // shed, and the action that recovers it — published as one event so a
+      // shell can badge the widget and a consumer can offer the recovery.
+      brownoutDetail() {
+        const level = this.brownoutLevel();
+        return {
+          level,
+          reason: this.getAttribute("brownout-reason") || "",
+          shed: level > 0,
+          recovery: this.getAttribute("brownout-recovery") || "",
+        };
+      }
+      attributeChangedCallback(name, old, val) {
+        if (super.attributeChangedCallback) super.attributeChangedCallback(name, old, val);
+        if (name === "brownout" || name === "brownout-level" || name === "brownout-reason" || name === "brownout-recovery") {
+          this.dispatchEvent(new CustomEvent("contour:brownout", { bubbles: true, composed: true, detail: this.brownoutDetail() }));
+        }
+      }
     };
   }
   /** Pure helper: compute brownout level from an attribute bag (framework-neutral). */
@@ -1616,9 +1639,13 @@ function supportsUntilFound() {
 function formatValue(value, format, locale, unit) {
     if (!format) return value;
     const loc = locale || (typeof navigator !== "undefined" && navigator.language) || "en";
-    if (format === "date" || format === "time") {
+    // R34-59: a JSON format string is Intl options, so a consumer can name the
+    // calendar system, numbering system and time zone (DST is resolved by Intl
+    // for the named zone) rather than being stuck with the runtime defaults.
+    const jsonOpts = (() => { if (typeof format === "string" && format.trim()[0] === "{") { try { return JSON.parse(format); } catch (e) { return null; } } return null; })();
+    if (format === "date" || format === "time" || (jsonOpts && ("dateStyle" in jsonOpts || "timeStyle" in jsonOpts || "calendar" in jsonOpts || "timeZone" in jsonOpts))) {
       try {
-        const opts = format === "time" ? { timeStyle: "short" } : undefined;
+        const opts = jsonOpts || (format === "time" ? { timeStyle: "short" } : undefined);
         return new Intl.DateTimeFormat(loc, opts).format(new Date(value));
       } catch (e) { return value; }
     }
@@ -1648,6 +1675,29 @@ function formatValue(value, format, locale, unit) {
     }
     try { return new Intl.NumberFormat(loc, opts).format(Number(value)); }
     catch (e) { return value; }
+  }
+
+  /**
+   * R34-59: the locale's first day of the week (0=Sunday … 6=Saturday), for a
+   * calendar or date grid that must not assume Sunday. Uses `Intl.Locale`
+   * `weekInfo`/`firstDay` where the platform exposes it, else a small region
+   * table, else 0. DST and calendar-system edges are Intl's job; this is only
+   * the week-start seam a grid needs.
+   */
+function weekStart(locale) {
+    const loc = locale || (typeof navigator !== "undefined" && navigator.language) || "en";
+    try {
+      const info = new Intl.Locale(loc).weekInfo || new Intl.Locale(loc).getWeekInfo?.();
+      if (info && typeof info.firstDay === "number") return info.firstDay % 7;
+      const fd = new Intl.Locale(loc).firstDay;
+      if (typeof fd === "number") return fd % 7;
+    } catch (e) { /* older platform without weekInfo */ }
+    // Region fallback: most of the world starts Monday (1); the US/Canada/JP
+    // start Sunday (0); much of the Middle East starts Saturday (6).
+    const region = (() => { try { return new Intl.Locale(loc).region; } catch (e) { return ""; } })();
+    if (/^(US|CA|JP|IL|MO|PH|IN|TW|HK|KR|ZA|NG|KE|GH|ET|UG|TZ|ZW|ZM|MW|NA|BW|LS|SZ|SS|SD|MU|SC|AO|MZ|CV|ST|GW|GQ|GA|CF|TD|CD|CG|CM|CI|BJ|BF|ML|NE|SN|TG|LR|SL|GM|GN|GW|MR|DJ|SO|ER|BI|RW|AF|IR|SY|IQ|JO|LB|PS|YE|OM|AE|QA|BH|KW|SA|EG|LY|TN|DZ|MA|EH|SU|NP|BD|PK|MM|LA|KH|TH|VN|MY|SG|BN|TL|PG|FJ|SB|VU|WS|TO|KI|TV|NR|MH|FM|PW|CL|PE|CO|VE|EC|GY|SR|PY|UY|BO|AR|CR|DO|GT|HN|NI|PA|SV|BZ|JM|TT|GD|LC|VC|BB|BS|KN|DM|AG|AW|CW|SX|BQ|AI|GP|MQ|MS|KY|TC|VG|PR|VI|GU|AS|MP|UM|FK|GS|IO|TF|HM|NF|CX|CC|AQ|BV|HK|MO|TW|KR|KP|JP)$/.test(region)) return 0;
+    if (/^(IL|IR|AF|BD|PK|MM|NP|BT|MV|SD|DJ|SO|YE|OM|QA|BH|KW|AE|SA|JO|LB|SY|IQ|PS|EG|LY|TN|DZ|MA|EH)$/.test(region)) return 6;
+    return 1;
   }
 
   // Shared keyboard navigation for roving-tabindex patterns. Options: { wrap=true, enter=true, homeEnd=false, onKey(key,idx,item)→truthy prevents default, onNavigate(newIdx), rtl (defaults to dir attr) }.
@@ -4115,6 +4165,15 @@ function remoteRefresh(host) {
     host._remoteTimer = undefined;
     if (!host.isConnected || !host.hasAttribute("refresh")) { host._remoteLoop = false; return; }
     if (document.hidden) { host._remoteTimer = setTimeout(tick, 1000); return; }
+    // R34-50: honour prefers-reduced-data at runtime — a 4× longer poll and a
+    // reflected flag, so a metered/limited user is not re-fetching on the
+    // default cadence. The data stays live, just cheaper.
+    if (prefersReducedData()) {
+      host.setAttribute("data-reduced-data", "");
+      host._remoteTimer = setTimeout(tick, Math.max(1000, seconds * 1000 * reducedDataFactor()));
+      return;
+    }
+    host.removeAttribute("data-reduced-data");
     const src = host.getAttribute("src");
     const namedKey = host.getAttribute("cache-key");
     if (namedKey) cacheEvict(namedKey);
@@ -4367,6 +4426,123 @@ function wireStates(host) {
       if (t) { try { t.focus(); } catch (err) {} }
     });
   });
+}
+
+/* ============================================================================
+   Resilience (R34-154/155/156/159/161)
+   ----------------------------------------------------------------------------
+   A degraded surface is not a blank one: the widget keeps its last good data,
+   says why it is degraded, names what was shed and the action that recovers it.
+   These helpers are the shared vocabulary the state, map and data families use
+   so a shell reads one shape and a consumer writes one handler.
+   ========================================================================= */
+
+/** R34-161: a malformed payload is typed and non-fatal — never a blank widget. */
+function emitParseError(host, { src, reason, partial } = {}) {
+  emitState(host, "contour:parse-error", {
+    src: src || (host.getAttribute && host.getAttribute("src")) || "",
+    reason: reason || "parse",
+    partial: !!partial,
+  });
+}
+
+/** R34-155: bridge an async / engine / render error into the page error contract. */
+function bridgeError(host, err, name) {
+  const n = name || (err && err.name) || "error";
+  const message = (err && err.message) || String(err || "Unknown error");
+  const status = (err && err.status) || 0;
+  if (host._remoteStatus !== "error") setStatus(host, "error");
+  host._remoteError = message;
+  emitState(host, "contour:error", {
+    src: (host.getAttribute && host.getAttribute("src")) || "",
+    message,
+    name: n,
+    status,
+  });
+}
+
+/**
+ * R34-159: a debounced ResizeObserver with stale-callback cancellation. The
+ * callback runs on the trailing edge only, so a drag that fires a burst of
+ * observations collapses to one settle; the returned disposer disconnects and
+ * cancels any pending callback, so a detached host never runs a stale one.
+ */
+function onResizeSettled(el, cb, { wait = 120, immediate = false } = {}) {
+  if (!el || typeof ResizeObserver === "undefined") return () => {};
+  let timer = 0;
+  const ro = new ResizeObserver(() => {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => { timer = 0; cb(); }, wait);
+  });
+  ro.observe(el);
+  if (immediate) cb();
+  return () => { ro.disconnect(); if (timer) clearTimeout(timer); };
+}
+
+/** R34-156: is the browser offline? (navigator is absent under jsdom/SSR.) */
+function offlineFlag() {
+  return typeof navigator !== "undefined" && navigator.onLine === false;
+}
+
+/**
+ * R34-50: `prefers-reduced-data` is a runtime budget, not a CSS media query.
+ * Removing an animation saves no bytes; the bytes are the remote refresh, the
+ * streaming cadence and the tile quality. A host reads this to slow its poll,
+ * thin its stream and drop tile detail. Absent under jsdom/SSR (matchMedia is
+ * not defined there), so it degrades to "no preference".
+ */
+function prefersReducedData() {
+  return typeof matchMedia === "function" && matchMedia("(prefers-reduced-data: reduce)").matches;
+}
+
+/** R34-50: the reduced-data poll multiplier — a 4× longer interval, floored. */
+function reducedDataFactor() {
+  return prefersReducedData() ? 4 : 1;
+}
+
+/**
+ * R34-156: offline/online lifecycle mixin. Reflects `data-offline`, emits
+ * `contour:offline` / `contour:online`, and exposes `isOffline()` so a host
+ * can pause remote refresh and hold stale data rather than blanking. A host
+ * that is already offline at connect is announced once.
+ */
+function withResilience(Base) {
+  return class extends Base {
+    static get observed() {
+      const base = (super.observed && Array.isArray(super.observed)) ? super.observed : [];
+      return Array.from(new Set(base.concat(["offline"])));
+    }
+    connectedCallback() {
+      if (super.connectedCallback) super.connectedCallback();
+      if (this._resilienceWired || typeof window === "undefined") return;
+      this._resilienceWired = true;
+      this._onOffline = () => {
+        this._offline = true;
+        this.setAttribute("data-offline", "");
+        emitState(this, "contour:offline", { reason: "network" });
+      };
+      this._onOnline = () => {
+        this._offline = false;
+        this.removeAttribute("data-offline");
+        emitState(this, "contour:online", {});
+      };
+      window.addEventListener("offline", this._onOffline);
+      window.addEventListener("online", this._onOnline);
+      onDispose(this, () => {
+        window.removeEventListener("offline", this._onOffline);
+        window.removeEventListener("online", this._onOnline);
+      });
+      if (offlineFlag()) this._onOffline();
+    }
+    attributeChangedCallback(name, old, val) {
+      if (super.attributeChangedCallback) super.attributeChangedCallback(name, old, val);
+      if (name === "offline" && this.isConnected) {
+        this._offline = this.hasAttribute("offline");
+        this.toggleAttribute("data-offline", this._offline);
+      }
+    }
+    isOffline() { return !!this._offline; }
+  };
 }
 
 
@@ -14365,9 +14541,9 @@ define("contour-combobox", ContourCombobox);
  * sync via `_internals.setFormValue`. Emits `contour:input` / `contour:change`.
  */
 class ContourField extends ContourBase {
-    static get observed() { return ["label", "hint", "error", "placeholder", "type", "required", "name", "value", "disabled", "custom-error"]; }
+    static get observed() { return ["label", "hint", "error", "placeholder", "type", "required", "name", "value", "disabled", "custom-error", "min", "max", "step", "pattern", "minlength", "maxlength"]; }
     static get formAssociated() { return true; }
-    static get properties() { return { label: { attribute: "label" }, hint: { attribute: "hint" }, error: { attribute: "error" }, placeholder: { attribute: "placeholder" }, type: { attribute: "type" }, required: { attribute: "required", type: Boolean }, name: { attribute: "name" }, value: { attribute: "value" }, disabled: { attribute: "disabled", type: Boolean }, customError: { attribute: "custom-error" } }; }
+    static get properties() { return { label: { attribute: "label" }, hint: { attribute: "hint" }, error: { attribute: "error" }, placeholder: { attribute: "placeholder" }, type: { attribute: "type" }, required: { attribute: "required", type: Boolean }, name: { attribute: "name" }, value: { attribute: "value" }, disabled: { attribute: "disabled", type: Boolean }, customError: { attribute: "custom-error" }, min: { attribute: "min" }, max: { attribute: "max" }, step: { attribute: "step" }, pattern: { attribute: "pattern" }, minlength: { attribute: "minlength" }, maxlength: { attribute: "maxlength" } }; }
     render() {
       this.classList.add("c-field");
       const label = this.getAttribute("label");
@@ -14383,6 +14559,9 @@ class ContourField extends ContourBase {
       }
 // Skip generating input when nested form host submits its own value.
       const nestedFormHost = Array.from(this.children).find((c) => c.constructor && c.constructor.formAssociated);
+      // R34-60: remember the nested host regardless of whether this render made
+      // an input, so checkValidity() can delegate to it (input is null here).
+      this._nestedFormHost = nestedFormHost || null;
       const input = nestedFormHost ? null : this.ensure("input.c-input, textarea, select", () => {
         const el = document.createElement("input");
         el.className = "c-input";
@@ -14439,6 +14618,17 @@ class ContourField extends ContourBase {
       else { input.removeAttribute("aria-required"); input.removeAttribute("required"); }
       if (this.hasAttribute("name")) input.setAttribute("name", this.getAttribute("name"));
       if (this.hasAttribute("value")) input.value = this.getAttribute("value");
+      // R34-60: reflect the full native constraint matrix so the platform's own
+      // checkValidity enforces min/max/step/pattern/length — the field does not
+      // re-implement validity, it forwards the author's constraints to the input.
+      const CONSTRAINTS = ["min", "max", "step", "pattern", "minlength", "maxlength"];
+      for (const c of CONSTRAINTS) {
+        if (this.hasAttribute(c)) input.setAttribute(c, this.getAttribute(c));
+        else input.removeAttribute(c);
+      }
+      // R34-60: a nested form host submits its own value; the field's checkValidity
+      // delegates to the child rather than validating an input it did not render.
+      // (this._nestedFormHost is set above, outside this branch.)
       if (this.hasAttribute("disabled")) { input.setAttribute("disabled", ""); this.classList.add("is-disabled"); }
       else { input.removeAttribute("disabled"); this.classList.remove("is-disabled"); }
       } // end if (input)
@@ -14517,6 +14707,34 @@ class ContourField extends ContourBase {
     sync();
   };
   define("contour-field", ContourField);
+
+  // R34-60: async / programmatic validity. A consumer (or an async check) sets a
+  // message; the field reflects aria-invalid and the error text, and clears back
+  // to native validity when the message is empty. checkValidity delegates to a
+  // nested form host when one is present, so the platform validates the control
+  // that actually submits the value.
+  ContourField.prototype.setValidity = function (message) {
+    const input = this.querySelector("input, textarea, select");
+    if (message) {
+      this.setAttribute("custom-error", message);
+      if (input) input.setAttribute("aria-invalid", "true");
+      this.classList.add("is-invalid");
+      this.setAttribute("data-invalid", "");
+    } else {
+      this.removeAttribute("custom-error");
+      if (input) input.setAttribute("aria-invalid", "false");
+      this.classList.remove("is-invalid");
+      this.removeAttribute("data-invalid");
+    }
+    this.requestRender();
+  };
+  ContourField.prototype.checkValidity = function () {
+    if (this._nestedFormHost && typeof this._nestedFormHost.checkValidity === "function") {
+      return this._nestedFormHost.checkValidity();
+    }
+    const input = this.querySelector("input, textarea, select");
+    return input ? input.checkValidity() : true;
+  };
 
   /**
  * Field-group: a grouped field with a shared label, optional hint and error
@@ -18530,6 +18748,10 @@ class ContourMapArea extends ContourBase {
         // removed too, and `_chromeMap` cleared, so a detach or engine swap does
         // not leave the old engine's handlers firing against a stale map.
         if (this._detachChrome) this._detachChrome();
+        // R34-160: remove the WebGL context-loss listeners before the engine is
+        // swapped, so a lost context on the old canvas cannot fire against a
+        // detached host.
+        if (this._detachContext) this._detachContext();
       };
       // R34-05/R34-19: every chrome attach listener has a matching detach here.
       this._detachChrome = () => {
@@ -18594,6 +18816,33 @@ class ContourMapArea extends ContourBase {
         }
         this.dispatchEvent(new CustomEvent("contour:map-attach", { bubbles: true, composed: true }));
         this._emitViewport();
+        // R34-160: WebGL context-loss recovery. A lost context is recoverable —
+        // the engine restores itself and keeps its viewport/data — so the seam
+        // announces contour:error (map's own retry surface) on loss and
+        // contour:map-ready on restore, rather than tearing the engine down.
+        this._detachContext = () => {
+          if (this._ctxOff) { for (const off of this._ctxOff) { try { off(); } catch (e) { /* ignore */ } } this._ctxOff = []; }
+        };
+        if (this._map) {
+          let canvas = null;
+          try { if (typeof this._map.getCanvas === "function") canvas = this._map.getCanvas(); } catch (e) { /* engine without getCanvas */ }
+          if (!canvas && typeof this.querySelector === "function") canvas = this.querySelector("canvas");
+          if (canvas && typeof canvas.addEventListener === "function") {
+            this._ctxOff = [];
+            const onLost = (ev) => {
+              if (ev && typeof ev.preventDefault === "function") ev.preventDefault(); // allow the engine to restore
+              this.dispatchEvent(new CustomEvent("contour:error", { bubbles: true, composed: true, detail: { src: this.getAttribute("src") || "", message: "WebGL context lost; the map cannot render.", name: "webgl-context-lost", status: 0 } }));
+            };
+            const onRestored = () => {
+              this.dispatchEvent(new CustomEvent("contour:map-ready", { bubbles: true, composed: true }));
+              this._emitViewport();
+            };
+            canvas.addEventListener("webglcontextlost", onLost);
+            canvas.addEventListener("webglcontextrestored", onRestored);
+            this._ctxOff.push(() => { try { canvas.removeEventListener("webglcontextlost", onLost); } catch (e) {} });
+            this._ctxOff.push(() => { try { canvas.removeEventListener("webglcontextrestored", onRestored); } catch (e) {} });
+          }
+        }
         // An engine that is already loaded fires no idle/load; send ready now.
         if (this._map && typeof this._map.loaded === "function") {
           try { if (this._map.loaded()) this._onMapIdle(); } catch (e) { /* engine without loaded() */ }
@@ -20101,6 +20350,10 @@ class ContourHeader extends ContourBase {
         if (!nav) return;
         const open = nav.classList.toggle("is-open");
         toggle.setAttribute("aria-expanded", String(open));
+        // R34-10: remember the exact toggle that opened the nav so Escape can
+        // return focus to it (a page may carry more than one header toggle).
+        if (open) this._navOpener = toggle;
+        else if (this._navOpener === toggle) this._navOpener = null;
         this.dispatchEvent(new CustomEvent("contour:toggle", { bubbles: true, composed: true, detail: { open } }));
       });
       this.addEventListener("keydown", (e) => {
@@ -20110,6 +20363,11 @@ class ContourHeader extends ContourBase {
         if (!toggle || !nav || !nav.classList.contains("is-open")) return;
         nav.classList.remove("is-open");
         toggle.setAttribute("aria-expanded", "false");
+        // R34-10: close the nav AND restore focus to the toggle that opened it,
+        // so a keyboard user is not dropped to the top of the document.
+        const opener = this._navOpener && this.contains(this._navOpener) ? this._navOpener : toggle;
+        this._navOpener = null;
+        try { opener.focus(); } catch (err) { /* focus unsupported */ }
       });
     }
   }

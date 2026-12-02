@@ -97,7 +97,7 @@ export interface ContourFabElement extends ContourElement{label?:S;icon?:S;}
 export interface ContourFaqElement extends ContourElement{question?:S;answer?:S;items?:S;src?:S;}
 export interface ContourFeatureElement extends ContourElement{index?:S;title?:S;body?:S;}
 export interface ContourFeatureInspectorElement extends ContourElement{title?:S;open?:boolean;data?:S;units?:S;types?:S;confidence?:S;}
-export interface ContourFieldElement extends ContourElement{label?:S;hint?:S;error?:S;placeholder?:S;type?:S;required?:boolean;name?:S;value?:S;disabled?:boolean;customError?:S;}
+export interface ContourFieldElement extends ContourElement{label?:S;hint?:S;error?:S;placeholder?:S;type?:S;required?:boolean;name?:S;value?:S;disabled?:boolean;customError?:S;min?:S;max?:S;step?:S;pattern?:S;minlength?:S;maxlength?:S;}
 export interface ContourFieldGroupElement extends ContourElement{label?:S;hint?:S;error?:S;required?:boolean;}
 export interface ContourFieldsetElement extends ContourElement{legend?:S;disabled?:boolean;}
 export interface ContourFileTreeElement extends ContourElement{items?:S;}

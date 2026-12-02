@@ -1,7 +1,7 @@
 {
   "version": "1.9.2",
-  "builtAt": "2026-12-02T14:24:02.708Z",
-  "sourceRevision": "6776477d22f31543192cb66ce1346dadc1e3054c",
+  "builtAt": "2026-12-02T16:29:02.182Z",
+  "sourceRevision": "f46682d8a7ab1e52de2ceea1a747fe55195e5c6e",
   "sources": {
     "src/css/base.css": {
       "bytes": 13614,
@@ -219,9 +219,9 @@
       "sha256": "c19542c562269c53"
     },
     "src/js/wc/core.mjs": {
-      "bytes": 93324,
-      "mtimeMs": 1796214314649.6638,
-      "sha256": "4e8fad51e71bc10e"
+      "bytes": 96980,
+      "mtimeMs": 1796227882561.9778,
+      "sha256": "09ada3139db81a84"
     },
     "src/js/wc/dashboard.mjs": {
       "bytes": 29738,
@@ -294,9 +294,9 @@
       "sha256": "980d182f295a780b"
     },
     "src/js/wc/forms-field.mjs": {
-      "bytes": 29847,
-      "mtimeMs": 1795935949608.717,
-      "sha256": "639356bdc9679569"
+      "bytes": 32317,
+      "mtimeMs": 1796227339282.585,
+      "sha256": "a5fbcb91d342e33f"
     },
     "src/js/wc/forms-groups.mjs": {
       "bytes": 19435,
@@ -329,9 +329,9 @@
       "sha256": "e9741a90e1a44d9d"
     },
     "src/js/wc/map.mjs": {
-      "bytes": 107649,
-      "mtimeMs": 1796160666544.8853,
-      "sha256": "f8db00eecdbfc702"
+      "bytes": 109808,
+      "mtimeMs": 1796223144848.4094,
+      "sha256": "9a33f067751a9e5c"
     },
     "src/js/wc/misc.mjs": {
       "bytes": 19015,
@@ -344,9 +344,9 @@
       "sha256": "b637dfb3e61367e2"
     },
     "src/js/wc/navigation-shell.mjs": {
-      "bytes": 25163,
-      "mtimeMs": 1796154588497.2336,
-      "sha256": "63e726f3da10c34f"
+      "bytes": 25792,
+      "mtimeMs": 1796222897882.1802,
+      "sha256": "ad0affbb2b714da6"
     },
     "src/js/wc/navigation-tree.mjs": {
       "bytes": 56185,
@@ -369,9 +369,9 @@
       "sha256": "fc4b1599d33b63ba"
     },
     "src/js/wc/states.mjs": {
-      "bytes": 32725,
-      "mtimeMs": 1796209471862.3022,
-      "sha256": "f4a631f28395752e"
+      "bytes": 38058,
+      "mtimeMs": 1796227173009.0408,
+      "sha256": "9c23b46ce70cc123"
     },
     "src/js/wc/svg.mjs": {
       "bytes": 17616,
@@ -424,9 +424,9 @@
       "sha256": "e3c004dac0dd251e"
     },
     "index.html": {
-      "bytes": 1803821,
-      "mtimeMs": 1796219094589.0198,
-      "sha256": "c8b3326d848da6a5"
+      "bytes": 1804564,
+      "mtimeMs": 1796228481597.2954,
+      "sha256": "398320266b3d2612"
     }
   },
   "outputs": {}
