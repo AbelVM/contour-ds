@@ -85,7 +85,7 @@ export const SavedView = {
   },
   play: async ({ canvasElement }) => {
     await expect(canvasElement.querySelector("contour-saved-view")).toBeTruthy();
-    await expect(canvasElement.querySelectorAll("button").length).toBe(2);
+    await expect(canvasElement.querySelectorAll("button").length).toBe(6);
   },
 };
 

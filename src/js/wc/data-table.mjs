@@ -388,6 +388,7 @@ if (isSelect) {
                     cb.type = "checkbox";
                     cb.className = "c-table__row-select";
                     cb.dataset.rowIndex = String(windowStart + ri);
+                    cb.setAttribute("aria-label", labelText(this, "select-row", "Select row") + " " + (rowKey ?? (windowStart + ri + 1)));
                     // The base class preserves form-control state across a re-render; UNKEYED checkboxes restore by position, which would paint the pre-sort checked positions onto the new row order (and a virtual window's onto different rows). The preserve key makes that restoration identity-based: a row's checked state follows its datum, and a row newly scrolled into the window keeps the state render gave it.
                     cb.dataset.contourPreserveKey = rowKey;
                     // Controlled mode checks by KEY (survives sort/filter/window moves); legacy mode keeps the positional contract. The checkbox's checked state is the ARIA reflection — a plain <table> row must not carry aria-selected (grid-only state).

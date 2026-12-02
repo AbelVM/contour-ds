@@ -25,7 +25,7 @@ export const TableToInspector = {
     split.setAttribute("left-label", "Routes");
     const table = document.createElement("contour-data-table");
     table.setAttribute("label", "Routes");
-    table.setAttribute("columns", JSON.stringify(["name", "features"]));
+    table.setAttribute("columns", JSON.stringify([{ select: true }, "name", "features"]));
     table.setAttribute("rows", JSON.stringify(ROWS));
     const inspector = document.createElement("contour-feature-inspector");
     inspector.setAttribute("title", "Route detail");

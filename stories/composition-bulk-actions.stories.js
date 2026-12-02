@@ -30,7 +30,7 @@ export const SelectAndAct = {
     toolbar.setAttribute("actions", JSON.stringify([{ label: "Delete", value: "delete" }, { label: "Undo", value: "undo" }]));
     const table = document.createElement("contour-data-table");
     table.setAttribute("label", "Items");
-    table.setAttribute("columns", JSON.stringify(["name"]));
+    table.setAttribute("columns", JSON.stringify([{ select: true }, "name"]));
     table.setAttribute("rows", JSON.stringify(ROWS));
     const host = document.createElement("contour-toast-host");
     host.id = "bulk-toast-host";
@@ -47,7 +47,7 @@ export const SelectAndAct = {
   play: async ({ canvasElement }) => {
     const table = canvasElement.querySelector("contour-data-table");
     await expect(table).toBeTruthy();
-    const box = table.querySelector("input[type='checkbox']");
+    const box = table.querySelector(".c-table__row-select");
     await expect(box).toBeTruthy();
     box.click();
     await expect(canvasElement.querySelector("#bulk-status")).toHaveTextContent(/1 selected/);
