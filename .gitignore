@@ -18,3 +18,8 @@ build/
 test-results/
 
 *storybook.log
+
+# Regenerable build/test byproducts (npm pack, coverage, bundler caches)
+coverage/
+*.tgz
+.astro/
