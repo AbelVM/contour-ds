@@ -1,19 +1,24 @@
 import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,t as n}from"./runtime-DS1TRcCX.js";import{t as r}from"./feedback-CFH3HQpH.js";import{t as i}from"./data-Cb1NeICN.js";import{t as a}from"./forms-DSBzudEF.js";import{t as o}from"./layout-D2wzeTMR.js";import{t as s}from"./map-DWW67uWy.js";import{t as c}from"./navigation-LQupr7DW.js";var l,u,d,f,p,m,h,g,_;function v(){return(v=e((()=>{n(),i(),a(),r(),s(),c(),o(),t(),{expect:l}=__STORYBOOK_MODULE_TEST__,u={title:`Contour/Compositions/RealWorldDemos`,tags:[`autodocs`],parameters:{a11y:{test:`error`},contour:{maturity:`composition`}}},d={render:()=>{let e=document.createElement(`div`);return e.style.display=`grid`,e.style.gridTemplateColumns=`260px 1fr`,e.style.gap=`1rem`,e.innerHTML=`
       <aside class="c-panel">
         <h3>Layers</h3>
-        <contour-layer-panel items='[{"name":"Base map","visible":true},{"name":"Routes","visible":true}]'></contour-layer-panel>
+        <contour-layer-panel items='[{"name":"3DEP elevation","visible":true},{"name":"Evac routes","visible":true},{"name":"Hazard zones","visible":false}]'></contour-layer-panel>
         <h3 style="margin-top:1rem">Filter</h3>
-        <contour-input name="q" placeholder="Search region"></contour-input>
+        <contour-input name="q" placeholder="Search Marin County"></contour-input>
       </aside>
       <main style="display:grid;gap:1rem">
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem">
-          <contour-kpi label="Active routes" value="842"></contour-kpi>
-          <contour-kpi label="Alerts" value="3"></contour-kpi>
-          <contour-kpi label="Coverage" value="96%"></contour-kpi>
+          <contour-kpi label="Open routes" value="842"></contour-kpi>
+          <contour-kpi label="Active alerts" value="3"></contour-kpi>
+          <contour-kpi label="3DEP coverage" value="96%"></contour-kpi>
         </div>
-        <contour-chart axis="Weekly volume" series='[{"label":"Volume","type":"bar","values":[12,18,15,23,28]}]'></contour-chart>
-        <div class="c-table-wrap"><contour-table columns='["Region","Volume","Status"]' rows='[["North","842","Open"],["South","617","Review"]]'></contour-table></div>
-      </main>`,e},play:async({canvasElement:e})=>{await l(e.querySelector(`contour-layer-panel`)).toBeTruthy(),await l(e.querySelectorAll(`contour-kpi`).length).toBe(3),await l(e.querySelector(`contour-chart`)).toBeTruthy(),await l(e.querySelector(`contour-chart .c-chart__empty`)).toBeNull(),await l(e.querySelectorAll(`contour-chart .c-chart__bar`).length).toBe(5),await l(e.querySelector(`contour-table`)).toBeTruthy()}},f={render:()=>{let e=document.createElement(`div`);return e.style.display=`grid`,e.style.gridTemplateColumns=`220px 1fr`,e.style.gap=`1rem`,e.innerHTML=`
+        <contour-chart axis="Evac traffic · Mill Valley" series='[{"label":"Volume","type":"bar","values":[12,18,15,23,28]}]' note="Caltrans PeMS · 5-min bins"></contour-chart>
+        <div class="c-table-wrap"><contour-table columns='["Route","Corridor","Volume","Status"]' rows='[["101","Mill Valley–Sausalito","842","Open"],["1","Stinson Beach","617","Review"],["37","Novato–Napa","233","Closed"]]'></contour-table></div>
+        <div class="c-readout" data-precision="5">
+          <div class="c-readout__row"><span class="c-readout__key">Cursor</span><span class="c-readout__value c-readout__value--coord">37.82720, -122.49970</span></div>
+          <div class="c-readout__row"><span class="c-readout__key">Field</span><span class="c-readout__value">312 m · 3DEP</span></div>
+          <div class="c-readout__row"><span class="c-readout__key">Provenance</span><span class="c-readout__value">USGS 3DEP · 2024-11-02</span></div>
+        </div>
+      </main>`,e},play:async({canvasElement:e})=>{await l(e.querySelector(`contour-layer-panel`)).toBeTruthy(),await l(e.querySelectorAll(`contour-kpi`).length).toBe(3),await l(e.querySelector(`contour-chart`)).toBeTruthy(),await l(e.querySelector(`contour-chart .c-chart__empty`)).toBeNull(),await l(e.querySelectorAll(`contour-chart .c-chart__bar`).length).toBe(5),await l(e.querySelector(`contour-table`)).toBeTruthy(),await l(e.querySelector(`.c-readout__value--coord`)).toHaveTextContent(`37.82720`),await l(e.textContent).toContain(`USGS 3DEP`),await l(e.textContent).toContain(`Mill Valley`)}},f={render:()=>{let e=document.createElement(`div`);return e.style.display=`grid`,e.style.gridTemplateColumns=`220px 1fr`,e.style.gap=`1rem`,e.innerHTML=`
       <aside class="c-panel">
         <contour-toc items='[{"label":"Overview","href":"#demo-overview"},{"label":"Usage","href":"#demo-usage"}]'></contour-toc>
       </aside>
@@ -117,21 +122,29 @@ import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,t as n}from"./r
     root.style.display = "grid";
     root.style.gridTemplateColumns = "260px 1fr";
     root.style.gap = "1rem";
+    // R34-114: believable spatial fixtures — real regions, a route id, a
+    // coordinate, a field value, a provenance line and an operator, not
+    // "North/South" placeholders.
     root.innerHTML = \`
       <aside class="c-panel">
         <h3>Layers</h3>
-        <contour-layer-panel items='[{"name":"Base map","visible":true},{"name":"Routes","visible":true}]'></contour-layer-panel>
+        <contour-layer-panel items='[{"name":"3DEP elevation","visible":true},{"name":"Evac routes","visible":true},{"name":"Hazard zones","visible":false}]'></contour-layer-panel>
         <h3 style="margin-top:1rem">Filter</h3>
-        <contour-input name="q" placeholder="Search region"></contour-input>
+        <contour-input name="q" placeholder="Search Marin County"></contour-input>
       </aside>
       <main style="display:grid;gap:1rem">
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem">
-          <contour-kpi label="Active routes" value="842"></contour-kpi>
-          <contour-kpi label="Alerts" value="3"></contour-kpi>
-          <contour-kpi label="Coverage" value="96%"></contour-kpi>
+          <contour-kpi label="Open routes" value="842"></contour-kpi>
+          <contour-kpi label="Active alerts" value="3"></contour-kpi>
+          <contour-kpi label="3DEP coverage" value="96%"></contour-kpi>
         </div>
-        <contour-chart axis="Weekly volume" series='[{"label":"Volume","type":"bar","values":[12,18,15,23,28]}]'></contour-chart>
-        <div class="c-table-wrap"><contour-table columns='["Region","Volume","Status"]' rows='[["North","842","Open"],["South","617","Review"]]'></contour-table></div>
+        <contour-chart axis="Evac traffic · Mill Valley" series='[{"label":"Volume","type":"bar","values":[12,18,15,23,28]}]' note="Caltrans PeMS · 5-min bins"></contour-chart>
+        <div class="c-table-wrap"><contour-table columns='["Route","Corridor","Volume","Status"]' rows='[["101","Mill Valley–Sausalito","842","Open"],["1","Stinson Beach","617","Review"],["37","Novato–Napa","233","Closed"]]'></contour-table></div>
+        <div class="c-readout" data-precision="5">
+          <div class="c-readout__row"><span class="c-readout__key">Cursor</span><span class="c-readout__value c-readout__value--coord">37.82720, -122.49970</span></div>
+          <div class="c-readout__row"><span class="c-readout__key">Field</span><span class="c-readout__value">312 m · 3DEP</span></div>
+          <div class="c-readout__row"><span class="c-readout__key">Provenance</span><span class="c-readout__value">USGS 3DEP · 2024-11-02</span></div>
+        </div>
       </main>\`;
     return root;
   },
@@ -144,6 +157,10 @@ import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,t as n}from"./r
     await expect(canvasElement.querySelector("contour-chart .c-chart__empty")).toBeNull();
     await expect(canvasElement.querySelectorAll("contour-chart .c-chart__bar").length).toBe(5);
     await expect(canvasElement.querySelector("contour-table")).toBeTruthy();
+    // Believable fixtures: a coordinate, a field value and a provenance line.
+    await expect(canvasElement.querySelector(".c-readout__value--coord")).toHaveTextContent("37.82720");
+    await expect(canvasElement.textContent).toContain("USGS 3DEP");
+    await expect(canvasElement.textContent).toContain("Mill Valley");
   },
 }`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
   render: () => {

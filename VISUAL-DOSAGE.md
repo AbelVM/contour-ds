@@ -212,8 +212,34 @@ need a designer's eye against the rendered guide, not a gate:
 
 - **R34-26 / R34-65** — per-element visual / per-state Story matrix: coverage
   metadata exists (R33); a full per-state visual baseline is a manual review.
-- **R34-82 / R34-106 / R34-114 / R34-115 / R34-116** — landing card-grid
-  repetition, guide editorial rhythm, believable spatial fixtures, real landing
-  preview, landing feature rhythm: these edit the gated `templates/landing.html`
-  (scanned by `check-claims`) and the generated guide (`check-guide-fresh`,
-  `check-docs`); they are a focused design pass, not a mechanical change.
+- **R34-106** — guide editorial rhythm: edits the generated guide
+  (`check-guide-fresh`, `check-docs`); a focused design pass, not a mechanical
+  change.
+- **R34-82 / R34-116** — landing feature rhythm: demonstrated as the
+  `FeaturesEditorial` story (§11); applying it to the gated
+  `templates/landing.html` (scanned by `check-claims`, `release-matrix`) is a
+  separate consumer-page change.
+
+---
+
+## 11. Editorial rhythm & the anti-SaaS silhouette (R34-82, R34-101, R34-116)
+
+The reference is a *precision field device*, not a friendly SaaS. The failure
+mode is the "component catalogue landing page": repeated rounded cards, repeated
+icon tiles, equal-height 3×2 grids, symmetric metric cards, pill labels
+everywhere (R34-C27, R34-W36). The lever is **flat hairline bands + asymmetry**,
+demonstrated by two stories:
+
+| Lever | Rule | Story |
+|---|---|---|
+| Flat, not rounded | use `.c-feature` (border-top hairline, no card radius) for feature groups; radius packages a component, it is not the brand | `Contour/Content/LandingHero → FeaturesEditorial` |
+| Asymmetry | a 1:2 rhythm — one dominant instrument beside a 2-part column — never 1:1:1:1 | `FeaturesEditorial` |
+| One accent | a single Plasma moment per section (the first index, the live waypoint) | `FeaturesEditorial` |
+| Real instrument | the dominant specimen is a map/route/field, not a grey rectangle | `LandingHero → SpatialPreview`, `RealWorldDemos → SpatialDashboardDemo` |
+
+**Dose:** at most four strong items per feature section; one dominant instrument;
+one Plasma accent. A 3×2 grid of identical cards is a catalogue, not a product.
+
+**Owner:** `tools/audit/contrast-and-aria.mjs`, `release-matrix` (the asymmetric
+grid must still reflow at 390/1440), the Storybook a11y gate; this ledger for the
+dose.

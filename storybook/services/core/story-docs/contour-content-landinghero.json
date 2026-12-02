@@ -15,6 +15,16 @@
           "name": "With Preview",
           "warning": "No static snippet: `meta.component` is not set."
         },
+        "contour-content-landinghero--spatial-preview": {
+          "id": "contour-content-landinghero--spatial-preview",
+          "name": "Spatial Preview",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-content-landinghero--features-editorial": {
+          "id": "contour-content-landinghero--features-editorial",
+          "name": "Features Editorial",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
         "contour-content-landinghero--reactivity": {
           "id": "contour-content-landinghero--reactivity",
           "name": "Reactivity",
