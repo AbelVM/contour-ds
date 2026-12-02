@@ -165,31 +165,44 @@
             </div>
           </div>
 
-          <div class="grid grid--3">
-            <article class="c-feature">
-              <span class="c-feature__index">01</span>
-              <h3 class="c-feature__title">Explainable cost</h3>
-              <p class="c-feature__body">
-                Every route carries the edges it crossed and what each one cost, so a planner
-                can argue with the result instead of trusting it.
-              </p>
-            </article>
-            <article class="c-feature">
-              <span class="c-feature__index">02</span>
-              <h3 class="c-feature__title">Runs in the browser</h3>
-              <p class="c-feature__body">
-                Point it at the tiles you already serve. There is no server to run, no key to
-                rotate and nothing to keep alive.
-              </p>
-            </article>
-            <article class="c-feature">
-              <span class="c-feature__index">03</span>
-              <h3 class="c-feature__title">One graph, two answers</h3>
-              <p class="c-feature__body">
-                Routes and isolines come out of the same pass over the same graph, so a
-                catchment and the road inside it always agree.
-              </p>
-            </article>
+          <div class="split">
+            <div class="u-isoline-field" style="position: relative; border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; min-block-size: 20rem; background: var(--color-surface-2)">
+              <svg aria-hidden="true" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; inline-size: 100%; block-size: 100%">
+                <polyline points="24,200 96,150 150,164 210,96 268,112 300,50" fill="none" stroke="var(--color-primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="210" cy="96" r="6" fill="var(--color-surface-1)" stroke="var(--color-accent)" stroke-width="2.5" />
+                <circle cx="210" cy="96" r="2" fill="var(--color-accent)" />
+              </svg>
+              <div class="c-readout" data-precision="3" style="position: absolute; inset-block-end: var(--space-sm); inset-inline-start: var(--space-sm); background: var(--color-surface-1); padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-md)">
+                <div class="c-readout__row"><span class="c-readout__key">Route</span><span class="c-readout__value">Headlands loop</span></div>
+                <div class="c-readout__row"><span class="c-readout__key">Climb</span><span class="c-readout__value">312 m</span></div>
+              </div>
+            </div>
+            <div class="grid" style="gap: var(--space-md)">
+              <article class="c-feature">
+                <span class="c-feature__index">01</span>
+                <h3 class="c-feature__title">Explainable cost</h3>
+                <p class="c-feature__body">
+                  Every route carries the edges it crossed and what each one cost, so a planner
+                  can argue with the result instead of trusting it.
+                </p>
+              </article>
+              <article class="c-feature">
+                <span class="c-feature__index">02</span>
+                <h3 class="c-feature__title">Runs in the browser</h3>
+                <p class="c-feature__body">
+                  Point it at the tiles you already serve. There is no server to run, no key to
+                  rotate and nothing to keep alive.
+                </p>
+              </article>
+              <article class="c-feature">
+                <span class="c-feature__index">03</span>
+                <h3 class="c-feature__title">One graph, two answers</h3>
+                <p class="c-feature__body">
+                  Routes and isolines come out of the same pass over the same graph, so a
+                  catchment and the road inside it always agree.
+                </p>
+              </article>
+            </div>
           </div>
         </div>
       </section>
@@ -206,7 +219,7 @@
               </p>
             </div>
           </div>
-          <div class="grid grid--3 u-gap-md">
+          <div class="grid grid--2 u-gap-md">
             <div class="c-card"><p class="c-card__title">MapLibre GL ≥6</p><p class="muted u-type-sm">Map chrome re-keyed via map-chrome.css</p></div>
             <div class="c-card"><p class="c-card__title">Mapbox GL JS</p><p class="muted u-type-sm">Same re-key profile, both namespaces</p></div>
             <div class="c-card"><p class="c-card__title">deck.gl</p><p class="muted u-type-sm">Composes over the map canvas</p></div>
