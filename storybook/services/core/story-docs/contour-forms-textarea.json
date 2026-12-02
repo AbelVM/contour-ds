@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-forms-textarea": {
+      "id": "contour-forms-textarea",
+      "name": "Textarea",
+      "path": "./stories/textarea.stories.js",
+      "stories": {
+        "contour-forms-textarea--default": {
+          "id": "contour-forms-textarea--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-textarea--reactivity": {
+          "id": "contour-forms-textarea--reactivity",
+          "name": "Reactivity",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-textarea--input-event": {
+          "id": "contour-forms-textarea--input-event",
+          "name": "Input Event",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

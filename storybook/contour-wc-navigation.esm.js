@@ -1,4 +1,4 @@
-import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, withBrownout, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, watchViewport, wireStates } from "./contour-wc-core.esm.js";
+import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, withBrownout, PROPERTY_FIELDS, normalizeProperty, propertyDescriptor, propertyTypeOf, contourDiagnosticsEnabled, setContourDiagnostics, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, virtualRange, watchViewport, wireStates } from "./contour-wc-core.esm.js";
 
   // ---- Registration: class-only wrappers run last (define() skips claimed names) ----
   define("contour-box", simple(["c-box"]));
@@ -868,10 +868,11 @@ class ContourTabs extends ContourBase {
               tabLabel.textContent = label;
               btn.textContent = "";
               btn.appendChild(tabLabel);
-              if (this.hasAttribute("closable")) {
-                const closeBtn = document.createElement("button");
-                closeBtn.type = "button";
-                closeBtn.className = "c-tabs__close";
+               let closeBtn = null;
+               if (this.hasAttribute("closable")) {
+                 closeBtn = document.createElement("button");
+                 closeBtn.type = "button";
+                 closeBtn.className = "c-tabs__close";
                 closeBtn.setAttribute("aria-label", labelText(this, "close", "Close") + " " + label);
                 closeBtn.textContent = "×";
                 closeBtn.addEventListener("click", (e) => {
@@ -888,8 +889,18 @@ class ContourTabs extends ContourBase {
                   if (remaining.length) remaining[0].click();
                 });
                 btn.appendChild(closeBtn);
-              }
-              list.appendChild(btn);
+               }
+               // R34-11: the close is a SIBLING of the tab inside a wrapper, not
+               // nested in it — a tab (role=tab) must not contain another control.
+               if (closeBtn) {
+                 const item = document.createElement("div");
+                 item.className = "c-tabs__item";
+                 item.appendChild(btn);
+                 item.appendChild(closeBtn);
+                 list.appendChild(item);
+               } else {
+                 list.appendChild(btn);
+               }
               const panel = document.createElement("div");
               panel.className = "c-tabs__panel";
               panel.id = panelId;
@@ -1122,7 +1133,9 @@ class ContourPagination extends ContourBase {
       if (this.getAttribute("persist") === "storage" && this.id) {
         try { const stored = localStorage.getItem("contour-pagination:" + this.id); if (stored !== null) currentAttr = stored; } catch (e) {}
       } else if (this.getAttribute("persist") === "url") {
-        try { const v = new URLSearchParams(window.location.search).get("c-pagination"); if (v !== null) currentAttr = v; } catch (e) {}
+        // R34-13: scope the URL key to the host id so two pagers do not share one
+        // `c-pagination` parameter.
+        try { const key = this.id ? "c-pagination-" + this.id : "c-pagination"; const v = new URLSearchParams(window.location.search).get(key); if (v !== null) currentAttr = v; } catch (e) {}
       }
       const current = parseInt(currentAttr, "10") || 1;
       // Publish current page as `page` attribute so state is readable without a click (activate handler sets it on navigation).
@@ -1729,8 +1742,15 @@ class ContourToolbar extends ContourBase {
             btn.tabIndex = -1;
             btn.setAttribute("aria-haspopup", "menu");
             btn.setAttribute("aria-expanded", "false");
-            btn.textContent = "…";
-            btn.setAttribute("aria-label", labelText(this, "more-options", "More options"));
+            // R34-128: the overflow is visibly discoverable — a chevron plus the
+            // count of hidden actions, not a bare ellipsis a reader may miss.
+            btn.textContent = "… ";
+            const count = document.createElement("span");
+            count.className = "c-toolbar__overflow-count";
+            count.setAttribute("aria-hidden", "true");
+            count.textContent = String(excess.length);
+            btn.appendChild(count);
+            btn.setAttribute("aria-label", `${labelText(this, "more-options", "More options")} (${excess.length} more)`);
             wrap.appendChild(btn);
             const menu = document.createElement("div");
             menu.className = "c-toolbar__overflow-menu";
@@ -2407,7 +2427,9 @@ class ContourFilterBar extends ContourBase {
       input.setAttribute("aria-label", labelText(this, "command", "Command"));
       input.setAttribute("role", "combobox");
       input.setAttribute("aria-autocomplete", "list");
-      input.setAttribute("aria-expanded", "true");
+      // R34-12: the command is a closed popover at first render, so aria-expanded
+      // starts false and the beforetoggle handler flips it — not true before open.
+      input.setAttribute("aria-expanded", "false");
        const list = this.querySelector(".c-command__list");
        if (list && !list.id) list.id = contourId("c-command-list");
        if (list && list.id) input.setAttribute("aria-controls", list.id);
@@ -2613,6 +2635,8 @@ class ContourFilterBar extends ContourBase {
         } else {
           this.classList.remove("is-open");
           wcEmitOverlay(this, "contour:close", {});
+          const inp = this.querySelector(".c-command__field");
+          if (inp) inp.setAttribute("aria-expanded", "false");
           this._setCommandTriggerExpanded(false);
         }
       });
@@ -2714,8 +2738,8 @@ define("contour-command", ContourCommand);
  */
 class ContourSpatialFilter extends ContourBase {
     // Pure UI component; unused loader attrs dropped from observed.
-    static get observed() { return ["modes", "mode", "active", "bounds", "operator", "loading", "error", "retry", "cache-key", "skeleton", "src"]; }
-    static get properties() { return { modes: { attribute: "modes" }, mode: { attribute: "mode" }, active: { attribute: "active" }, bounds: { attribute: "bounds" }, operator: { attribute: "operator" } }; }
+    static get observed() { return ["modes", "mode", "active", "bounds", "operator", "loading", "error", "retry", "cache-key", "skeleton", "src", "crs", "count", "validation"]; }
+    static get properties() { return { modes: { attribute: "modes" }, mode: { attribute: "mode" }, active: { attribute: "active" }, bounds: { attribute: "bounds" }, operator: { attribute: "operator" }, crs: { attribute: "crs" }, count: { attribute: "count" }, validation: { attribute: "validation" } }; }
     render() {
       this.classList.add("c-spatial-filter");
       // The host is a labelled group; the mode bar is a labelled toolbar, so a
@@ -2776,7 +2800,34 @@ class ContourSpatialFilter extends ContourBase {
       let readout = this.querySelector(".c-spatial-filter__readout");
       if (!readout) { readout = document.createElement("div"); readout.className = "c-spatial-filter__readout"; this.appendChild(readout); }
       const bounds = this.getAttribute("bounds");
+      // R34-166: result preview + CRS. The readout names the drawn extent, the
+      // CRS it is in, and the feature count the host computed.
+      const crs = this.getAttribute("crs");
+      const count = this.getAttribute("count");
       readout.textContent = bounds || "—";
+      if (crs) readout.textContent += ` · ${crs}`;
+      let preview = this.querySelector(".c-spatial-filter__preview");
+      if (count != null && count !== "") {
+        if (!preview) { preview = document.createElement("div"); preview.className = "c-spatial-filter__preview"; this.appendChild(preview); }
+        preview.textContent = `${count} ${labelText(this, "features", "features")}`;
+      } else if (preview) { preview.remove(); }
+      // R34-166: validation message is a live, assertive error (shape+word).
+      const validation = this.getAttribute("validation");
+      let err = this.querySelector(".c-spatial-filter__validation");
+      if (validation) {
+        if (!err) { err = document.createElement("div"); err.className = "c-spatial-filter__validation"; err.setAttribute("role", "alert"); this.appendChild(err); }
+        err.textContent = validation;
+      } else if (err) { err.remove(); }
+      // R34-166: draft/commit/cancel. A drawn shape is a draft until applied.
+      if (this._spatialDraft) {
+        const apply = this.ensure("button.c-spatial-filter__apply", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--sm c-btn--primary c-spatial-filter__apply"; b.setAttribute("data-spatial-apply", ""); return b; });
+        applyLabel(apply, this, "apply", "Apply");
+        const cancel = this.ensure("button.c-spatial-filter__cancel", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--sm c-btn--ghost c-spatial-filter__cancel"; b.setAttribute("data-spatial-cancel", ""); return b; });
+        applyLabel(cancel, this, "cancel", "Cancel");
+      } else {
+        const a = this.querySelector(".c-spatial-filter__apply"); if (a) a.remove();
+        const c = this.querySelector(".c-spatial-filter__cancel"); if (c) c.remove();
+      }
       // Clear all
       let clearAll = this.querySelector(".c-spatial-filter__clear-all");
       if (!clearAll) { clearAll = document.createElement("button"); clearAll.type = "button"; clearAll.className = "c-spatial-filter__clear-all"; this.appendChild(clearAll); }
@@ -2796,6 +2847,19 @@ class ContourSpatialFilter extends ContourBase {
       this.addEventListener("click", (e) => {
         const btn = e.target && e.target.closest ? e.target.closest("button") : null;
         if (!btn || !this.contains(btn)) return;
+        // R34-166: apply commits the draft; cancel discards it.
+        if (btn.hasAttribute("data-spatial-apply")) {
+          this._spatialDraft = false;
+          this.dispatchEvent(new CustomEvent("contour:spatial-filter", { bubbles: true, composed: true, detail: { action: "commit", crs: this.getAttribute("crs") || "", count: this.getAttribute("count") || "" } }));
+          this.render();
+          return;
+        }
+        if (btn.hasAttribute("data-spatial-cancel")) {
+          this._spatialDraft = false;
+          this.dispatchEvent(new CustomEvent("contour:spatial-filter", { bubbles: true, composed: true, detail: { action: "cancel" } }));
+          this.render();
+          return;
+        }
         if (btn.classList.contains("c-spatial-filter__clear-all")) {
           this.classList.remove("c-spatial-filter--active");
           Array.from(this.querySelectorAll(".c-spatial-filter__mode")).forEach((b) => b.setAttribute("aria-pressed", "false"));
@@ -2803,6 +2867,7 @@ class ContourSpatialFilter extends ContourBase {
           // cannot restore the old selection.
           this._spatialActive = false;
           this._spatialMode = null;
+          this._spatialDraft = false;
           this.dispatchEvent(new CustomEvent("contour:clear", { bubbles: true, composed: true, detail: {} }));
           this.dispatchEvent(new CustomEvent("contour:spatial-filter", { bubbles: true, composed: true, detail: { action: "clear-all" } }));
           return;
@@ -2823,8 +2888,12 @@ class ContourSpatialFilter extends ContourBase {
          // Persist mode/active in private fields to survive re-render.
         this._spatialActive = true;
         this._spatialMode = mode;
+        // R34-166: a drawn shape is a draft until Apply; show the commit/cancel
+        // controls and announce the draft.
+        this._spatialDraft = true;
         this.dispatchEvent(new CustomEvent("contour:draw-start", { bubbles: true, composed: true, detail: { mode } }));
         this.dispatchEvent(new CustomEvent("contour:spatial-filter", { bubbles: true, composed: true, detail: { action: "draw-start", mode } }));
+        this.render();
       });
       this.addEventListener("change", (e) => {
         const select = e.target;

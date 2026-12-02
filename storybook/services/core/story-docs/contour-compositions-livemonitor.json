@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-compositions-livemonitor": {
+      "id": "contour-compositions-livemonitor",
+      "name": "LiveMonitor",
+      "path": "./stories/composition-live-monitor.stories.js",
+      "stories": {
+        "contour-compositions-livemonitor--streaming-with-pause": {
+          "id": "contour-compositions-livemonitor--streaming-with-pause",
+          "name": "Streaming With Pause",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-livemonitor--monitor-with-threshold-alert": {
+          "id": "contour-compositions-livemonitor--monitor-with-threshold-alert",
+          "name": "Monitor With Threshold Alert",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-livemonitor--monitor-empty-and-error": {
+          "id": "contour-compositions-livemonitor--monitor-empty-and-error",
+          "name": "Monitor Empty And Error",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

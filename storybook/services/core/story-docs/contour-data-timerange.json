@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-data-timerange": {
+      "id": "contour-data-timerange",
+      "name": "TimeRange",
+      "path": "./stories/time-range.stories.js",
+      "stories": {
+        "contour-data-timerange--default": {
+          "id": "contour-data-timerange--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-timerange--ticks-reflect-attribute": {
+          "id": "contour-data-timerange--ticks-reflect-attribute",
+          "name": "Ticks Reflect Attribute",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-timerange--emits-change": {
+          "id": "contour-data-timerange--emits-change",
+          "name": "Emits Change",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

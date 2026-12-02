@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-map-timeslider": {
+      "id": "contour-map-timeslider",
+      "name": "TimeSlider",
+      "path": "./stories/time-slider.stories.js",
+      "stories": {
+        "contour-map-timeslider--default": {
+          "id": "contour-map-timeslider--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-map-timeslider--value-reflects": {
+          "id": "contour-map-timeslider--value-reflects",
+          "name": "Value Reflects",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-map-timeslider--play-pause": {
+          "id": "contour-map-timeslider--play-pause",
+          "name": "Play Pause",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,47 @@
+{
+  "components": {
+    "contour-overlays-dialog": {
+      "id": "contour-overlays-dialog",
+      "name": "Dialog",
+      "path": "./stories/dialog.stories.js",
+      "stories": {
+        "contour-overlays-dialog--default": {
+          "id": "contour-overlays-dialog--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-overlays-dialog--open-close": {
+          "id": "contour-overlays-dialog--open-close",
+          "name": "Open Close",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-overlays-dialog--escape-closes": {
+          "id": "contour-overlays-dialog--escape-closes",
+          "name": "Escape Closes",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-overlays-dialog--open-event": {
+          "id": "contour-overlays-dialog--open-event",
+          "name": "Open Event",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-overlays-dialog--focus-return": {
+          "id": "contour-overlays-dialog--focus-return",
+          "name": "Focus Return",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-overlays-dialog--modal-tab-trap": {
+          "id": "contour-overlays-dialog--modal-tab-trap",
+          "name": "Modal Tab Trap",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-overlays-dialog--nested-overlay-escape": {
+          "id": "contour-overlays-dialog--nested-overlay-escape",
+          "name": "Nested Overlay Escape",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

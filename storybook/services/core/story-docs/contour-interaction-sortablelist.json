@@ -1,0 +1,32 @@
+{
+  "components": {
+    "contour-interaction-sortablelist": {
+      "id": "contour-interaction-sortablelist",
+      "name": "SortableList",
+      "path": "./stories/sortable-list.stories.js",
+      "stories": {
+        "contour-interaction-sortablelist--default": {
+          "id": "contour-interaction-sortablelist--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-interaction-sortablelist--keyboard-reorder": {
+          "id": "contour-interaction-sortablelist--keyboard-reorder",
+          "name": "Keyboard Reorder",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-interaction-sortablelist--reactivity": {
+          "id": "contour-interaction-sortablelist--reactivity",
+          "name": "Reactivity",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-interaction-sortablelist--swipe-to-reveal": {
+          "id": "contour-interaction-sortablelist--swipe-to-reveal",
+          "name": "Swipe To Reveal",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

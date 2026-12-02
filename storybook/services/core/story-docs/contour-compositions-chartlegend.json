@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-compositions-chartlegend": {
+      "id": "contour-compositions-chartlegend",
+      "name": "ChartLegend",
+      "path": "./stories/composition-chart-legend.stories.js",
+      "stories": {
+        "contour-compositions-chartlegend--chart-with-legend": {
+          "id": "contour-compositions-chartlegend--chart-with-legend",
+          "name": "Chart With Legend",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-chartlegend--legend-toggle-emits-intent": {
+          "id": "contour-compositions-chartlegend--legend-toggle-emits-intent",
+          "name": "Legend Toggle Emits Intent",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

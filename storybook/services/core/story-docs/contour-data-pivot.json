@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-data-pivot": {
+      "id": "contour-data-pivot",
+      "name": "Pivot",
+      "path": "./stories/pivot.stories.js",
+      "stories": {
+        "contour-data-pivot--default": {
+          "id": "contour-data-pivot--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-pivot--aggregate-event": {
+          "id": "contour-data-pivot--aggregate-event",
+          "name": "Aggregate Event",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-pivot--filter-event": {
+          "id": "contour-data-pivot--filter-event",
+          "name": "Filter Event",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

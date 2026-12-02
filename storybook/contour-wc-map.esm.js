@@ -1,4 +1,4 @@
-import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, withBrownout, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, watchViewport, wireStates } from "./contour-wc-core.esm.js";
+import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, withBrownout, PROPERTY_FIELDS, normalizeProperty, propertyDescriptor, propertyTypeOf, contourDiagnosticsEnabled, setContourDiagnostics, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, virtualRange, watchViewport, wireStates } from "./contour-wc-core.esm.js";
 
   // ---- Registration: class-only wrappers run last (define() skips claimed names) ----
   define("contour-box", simple(["c-box"]));
@@ -2065,6 +2065,18 @@ class ContourMapArea extends ContourBase {
           try { m.off("load", this._onMapIdle); } catch (e) { /* engine without events */ }
         }
         if (this._mapRO) { try { this._mapRO.disconnect(); } catch (e) { /* ignore */ } this._mapRO = null; }
+        // R34-05/R34-19: the chrome's own engine listeners (move/rotate) must be
+        // removed too, and `_chromeMap` cleared, so a detach or engine swap does
+        // not leave the old engine's handlers firing against a stale map.
+        if (this._detachChrome) this._detachChrome();
+      };
+      // R34-05/R34-19: every chrome attach listener has a matching detach here.
+      this._detachChrome = () => {
+        if (this._chromeOff) {
+          for (const off of this._chromeOff) { try { off(); } catch (e) { /* engine without off */ } }
+          this._chromeOff = [];
+        }
+        this._chromeMap = null;
       };
       // R31-77: readiness is announced once, after the first idle/load — not at
       // attach, when the engine may still be loading its style/tiles.
@@ -2158,6 +2170,7 @@ class ContourMapArea extends ContourBase {
         const m = map || this._map;
         if (!m || this._chromeMap === m) return;
         this._chromeMap = m;
+        this._chromeOff = [];
         // Zoom controls are delegated on the host so a render() that rebuilds
         // the buttons (the `controls` attribute) cannot leave them unwired.
         if (!this._chromeDelegated) {
@@ -2209,7 +2222,7 @@ class ContourMapArea extends ContourBase {
             if (coord && c) coord.textContent = `${c.lng.toFixed(6)}, ${c.lat.toFixed(6)}`;
             if (zoom && typeof mm.getZoom === "function") zoom.textContent = mm.getZoom().toFixed(1);
           };
-          try { m.on("move", write); } catch (e) { /* engine without events */ }
+          try { m.on("move", write); this._chromeOff.push(() => { try { m.off("move", write); } catch (e) {} }); } catch (e) { /* engine without events */ }
           write();
         }
         const needle = this.querySelector(".c-compass__needle");
@@ -2235,7 +2248,7 @@ class ContourMapArea extends ContourBase {
               }
             }
           };
-          try { m.on("rotate", draw); } catch (e) { /* engine without events */ }
+          try { m.on("rotate", draw); this._chromeOff.push(() => { try { m.off("rotate", draw); } catch (e) {} }); } catch (e) { /* engine without events */ }
           draw();
         }
       };

@@ -340,18 +340,29 @@ class ContourAnimationControls extends ContourBase {
  * `contour:drag` per move and `contour:dragend` on release (R20 T-11).
  */
 class ContourAnnotation extends ContourBase {
-    static get observed() { return ["label", "x", "y"]; }
-    static get properties() { return { label: { attribute: "label" }, x: { attribute: "x" }, y: { attribute: "y" } }; }
+    static get observed() { return ["label", "x", "y", "kind", "locked"]; }
+    static get properties() { return { label: { attribute: "label" }, x: { attribute: "x" }, y: { attribute: "y" }, kind: { attribute: "kind" }, locked: { attribute: "locked", type: Boolean } }; }
     render() {
       this.classList.add("c-annotation");
       this.setAttribute("role", "note");
       if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
       const label = this.getAttribute("label");
       if (label) this.setAttribute("aria-label", label);
+      // R34-168: annotation kind (pin/text/arrow/box) is a shape+word, and a
+      // locked annotation is not draggable.
+      const kind = (this.getAttribute("kind") || "pin").toLowerCase();
+      this.dataset.kind = kind;
+      if (this.hasAttribute("locked")) this.setAttribute("aria-disabled", "true");
+      else this.removeAttribute("aria-disabled");
       if (label) {
         const l = this.ensure(".c-annotation__label", () => { const el = document.createElement("span"); el.className = "c-annotation__label"; return el; });
         l.textContent = label;
       }
+      // R34-168: edit/delete actions (icon+text small buttons).
+      const edit = this.ensure("button.c-annotation__edit", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--sm c-btn--ghost c-annotation__edit"; b.setAttribute("data-annotation-edit", ""); b.textContent = labelText(this, "edit", "Edit"); return b; });
+      const del = this.ensure("button.c-annotation__delete", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--sm c-btn--ghost c-annotation__delete"; b.setAttribute("data-annotation-delete", ""); b.textContent = labelText(this, "delete", "Delete"); return b; });
+      if (edit.parentNode !== this) this.appendChild(edit);
+      if (del.parentNode !== this) this.appendChild(del);
       const x = this.getAttribute("x");
       const y = this.getAttribute("y");
       if (x !== null) this.style.setProperty("--annotation-x", x);
@@ -373,8 +384,18 @@ class ContourAnnotation extends ContourBase {
         });
         this.dispatchEvent(new CustomEvent("contour:drag", { bubbles: true, composed: true, detail: { delta: key ? 1 : 0, key: key || "pointer", value: x + "," + y } }));
       };
+      // R34-168: edit/delete emit a single annotation-action event.
+      this.addEventListener("click", (e) => {
+        const t = e.target && e.target.closest ? e.target.closest("button") : null;
+        if (!t || !this.contains(t)) return;
+        const action = t.hasAttribute("data-annotation-edit") ? "edit" : t.hasAttribute("data-annotation-delete") ? "delete" : null;
+        if (!action) return;
+        e.stopPropagation();
+        this.dispatchEvent(new CustomEvent("contour:annotation-action", { bubbles: true, composed: true, detail: { action, kind: this.dataset.kind || "pin", label: this.getAttribute("label") || "" } }));
+      });
       let drag = null;
       this.addEventListener("pointerdown", (e) => {
+        if (this.hasAttribute("locked")) return; // R34-168: locked annotations do not drag.
         if (e.button !== undefined && e.button !== 0) return;
         const parent = this.offsetParent || this.parentElement;
         if (!parent) return;
@@ -796,14 +817,48 @@ class ContourPopover extends ContourBase {
     enhance() {
       if (this._wiredPopover) return;
       this._wiredPopover = true;
-      const close = () => { try { this.hidePopover(); } catch (e) {} this.classList.remove("is-open"); wcEmitOverlay(this, "contour:close", {}); this._setPopoverTriggerExpanded(false); };
+      // R34-01: one canonical open/close mirror. Native light-dismiss, Escape,
+      // a `popovertarget` trigger and an explicit `hidePopover()` all flip the
+      // top layer without running the close button's handler, so the close
+      // transition is owned here (beforetoggle, both states) and every path
+      // funnels through the idempotent finalize* pair — exactly one
+      // `contour:close`, one trigger-state release, one focus restore.
+      let openState = false;
+      const focusables = () => Array.from(this.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+      const finalizeOpen = () => {
+        if (openState) return;
+        openState = true;
+        this.classList.add("is-open");
+        wcEmitOverlay(this, "contour:open", {});
+        const f = focusables();
+        if (f.length) { try { f[0].focus(); } catch (e) {} }
+        else { try { this.focus(); } catch (e) {} }
+        this._setPopoverTriggerExpanded(true);
+      };
+      const finalizeClose = () => {
+        if (!openState) return;
+        openState = false;
+        // If focus is still inside the popover it is about to be hidden with the
+        // top layer; return it to the anchor trigger (WCAG 2.4.3). Native
+        // light-dismiss usually moved focus already, in which case this is a
+        // no-op and never steals focus from elsewhere.
+        const restore = this.contains(document.activeElement) ? this._popoverAnchorEl : null;
+        this.classList.remove("is-open");
+        wcEmitOverlay(this, "contour:close", {});
+        this._setPopoverTriggerExpanded(false);
+        if (restore && typeof restore.focus === "function") { try { restore.focus(); } catch (e) {} }
+      };
+      const close = () => {
+        if (typeof this.hidePopover === "function") { try { this.hidePopover(); } catch (e) {} }
+        finalizeClose();
+      };
       const keyHandler = (e) => {
-        const open = this.classList.contains("is-open") || this.matches(":popover-open");
+        const open = openState || this.classList.contains("is-open") || this.matches(":popover-open");
         if (!open) return;
         if (e.key === "Escape") { e.preventDefault(); close(); return; }
         // Focus trap: keep Tab within the popover.
         if (e.key === "Tab") {
-          const focusable = Array.from(this.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+          const focusable = focusables();
           if (!focusable.length) { e.preventDefault(); return; }
           const first = focusable[0];
           const last = focusable[focusable.length - 1];
@@ -813,17 +868,12 @@ class ContourPopover extends ContourBase {
       };
       document.addEventListener("keydown", keyHandler);
       onDispose(this, () => document.removeEventListener("keydown", keyHandler));
-      // Focus first focusable on open, emit contour:open (+ deprecated contour:show), reflect open state on anchor.
-      const showHandler = () => {
-        this.classList.add("is-open");
-        wcEmitOverlay(this, "contour:open", {});
-        const focusable = this.querySelector('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
-        if (focusable) { try { focusable.focus(); } catch (e) {} }
-        else { try { this.focus(); } catch (e) {} }
-        this._setPopoverTriggerExpanded(true);
-      };
+      // Canonical open AND close both come from the native toggle transition, so
+      // a close the component never initiated (Escape, light-dismiss, external
+      // hidePopover) still releases is-open, the trigger and focus exactly once.
       this.addEventListener("beforetoggle", (e) => {
-        if (e.newState === "open") showHandler();
+        if (e.newState === "open") finalizeOpen();
+        else if (e.newState === "closed") finalizeClose();
       });
       // Anchor wiring in render() (_applyPopoverAnchor) so post-upgrade anchor change re-anchors — enhance() is one-shot.
       // Nested popover support: mark parent on nested open. Listen to contour:open and deprecated contour:show.
@@ -913,6 +963,8 @@ class ContourHoverCard extends ContourBase {
         if (hideTimer) clearTimeout(hideTimer);
         hideTimer = setTimeout(hide, 300);
       };
+      // R34-15: open state is readable for the explicit touch/pen tap toggle.
+      const isOpen = () => (hasPopover ? this.matches(":popover-open") : this.classList.contains("is-open"));
       // WCAG 1.4.13: hoverable — moving the pointer onto the card keeps it open.
       this.addEventListener("mouseenter", cancelTimers);
       this.addEventListener("mouseleave", scheduleHide);
@@ -937,13 +989,26 @@ class ContourHoverCard extends ContourBase {
         const onLeave = () => { scheduleHide(); };
         const onFocus = () => show(trigger);
         const onBlur = () => { scheduleHide(); };
-        const onClick = (e) => { if (e && e.preventDefault) e.preventDefault(); };
+        // R34-15: mouse hover and keyboard focus are the hover/focus paths above;
+        // a touch or pen tap is its own path — it toggles the card explicitly
+        // (there is no hover on a coarse pointer). A mouse click is swallowed so
+        // it does not immediately close a card the hover already opened.
+        let lastPointerType = "mouse";
+        const onPointerDown = (e) => { lastPointerType = e.pointerType || "mouse"; };
+        const onClick = (e) => {
+          if (e && e.preventDefault) e.preventDefault();
+          if (lastPointerType === "touch" || lastPointerType === "pen") {
+            if (isOpen()) hide(); else show(trigger);
+          }
+        };
+        trigger.addEventListener("pointerdown", onPointerDown);
         trigger.addEventListener("mouseenter", onEnter);
         trigger.addEventListener("mouseleave", onLeave);
         trigger.addEventListener("focus", onFocus);
         trigger.addEventListener("blur", onBlur);
         trigger.addEventListener("click", onClick);
         this._hoverAnchorCleanup = () => {
+          trigger.removeEventListener("pointerdown", onPointerDown);
           trigger.removeEventListener("mouseenter", onEnter);
           trigger.removeEventListener("mouseleave", onLeave);
           trigger.removeEventListener("focus", onFocus);

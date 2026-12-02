@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-data-bivariate": {
+      "id": "contour-data-bivariate",
+      "name": "Bivariate",
+      "path": "./stories/bivariate.stories.js",
+      "stories": {
+        "contour-data-bivariate--matrix": {
+          "id": "contour-data-bivariate--matrix",
+          "name": "Matrix",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-bivariate--legend": {
+          "id": "contour-data-bivariate--legend",
+          "name": "Legend",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

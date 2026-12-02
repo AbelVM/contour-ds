@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-navigation-pagination": {
+      "id": "contour-navigation-pagination",
+      "name": "Pagination",
+      "path": "./stories/pagination.stories.js",
+      "stories": {
+        "contour-navigation-pagination--default": {
+          "id": "contour-navigation-pagination--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-navigation-pagination--next-page": {
+          "id": "contour-navigation-pagination--next-page",
+          "name": "Next Page",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-navigation-pagination--disabled-edges": {
+          "id": "contour-navigation-pagination--disabled-edges",
+          "name": "Disabled Edges",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

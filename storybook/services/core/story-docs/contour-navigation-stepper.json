@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-navigation-stepper": {
+      "id": "contour-navigation-stepper",
+      "name": "Stepper",
+      "path": "./stories/stepper.stories.js",
+      "stories": {
+        "contour-navigation-stepper--default": {
+          "id": "contour-navigation-stepper--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-navigation-stepper--next-prev": {
+          "id": "contour-navigation-stepper--next-prev",
+          "name": "Next Prev",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-navigation-stepper--jump-to-step": {
+          "id": "contour-navigation-stepper--jump-to-step",
+          "name": "Jump To Step",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

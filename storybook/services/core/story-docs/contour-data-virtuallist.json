@@ -1,0 +1,32 @@
+{
+  "components": {
+    "contour-data-virtuallist": {
+      "id": "contour-data-virtuallist",
+      "name": "VirtualList",
+      "path": "./stories/virtuallist.stories.js",
+      "stories": {
+        "contour-data-virtuallist--windowing": {
+          "id": "contour-data-virtuallist--windowing",
+          "name": "Windowing",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-virtuallist--measured-heights": {
+          "id": "contour-data-virtuallist--measured-heights",
+          "name": "Measured Heights",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-virtuallist--horizontal": {
+          "id": "contour-data-virtuallist--horizontal",
+          "name": "Horizontal",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-virtuallist--keyboard": {
+          "id": "contour-data-virtuallist--keyboard",
+          "name": "Keyboard",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

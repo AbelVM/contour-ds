@@ -1,0 +1,32 @@
+{
+  "components": {
+    "contour-overlays-drawer": {
+      "id": "contour-overlays-drawer",
+      "name": "Drawer",
+      "path": "./stories/drawer.stories.js",
+      "stories": {
+        "contour-overlays-drawer--default": {
+          "id": "contour-overlays-drawer--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-overlays-drawer--open": {
+          "id": "contour-overlays-drawer--open",
+          "name": "Open",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-overlays-drawer--open-close-events": {
+          "id": "contour-overlays-drawer--open-close-events",
+          "name": "Open Close Events",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-overlays-drawer--escape-closes": {
+          "id": "contour-overlays-drawer--escape-closes",
+          "name": "Escape Closes",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

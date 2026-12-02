@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-content-landinghero": {
+      "id": "contour-content-landinghero",
+      "name": "LandingHero",
+      "path": "./stories/landing-hero.stories.js",
+      "stories": {
+        "contour-content-landinghero--default": {
+          "id": "contour-content-landinghero--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-content-landinghero--with-preview": {
+          "id": "contour-content-landinghero--with-preview",
+          "name": "With Preview",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-content-landinghero--reactivity": {
+          "id": "contour-content-landinghero--reactivity",
+          "name": "Reactivity",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

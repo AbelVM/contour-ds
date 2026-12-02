@@ -111,6 +111,9 @@ try {
         resizeDisplay: getComputedStyle(resize).display,
         open: inspector.matches(":popover-open"),
         right: Math.round(rect.right),
+        left: Math.round(rect.left),
+        top: Math.round(rect.top),
+        bottom: Math.round(rect.bottom),
         width: Math.round(rect.width),
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       };
@@ -135,6 +138,14 @@ try {
     if (s.width > 0 && s.width <= 390) ok(`390: inspector has a usable drawer width (${s.width}px)`);
     else fail(`390: inspector width is unusable (${s.width}px)`);
     expectEqual(s.overflow, 0, "390: open drawer adds no horizontal page overflow");
+    // R34-94: on a compact phone the inspector is a bottom sheet — full width,
+    // docked to the bottom edge, not a narrow right column.
+    if (s.width >= 380) ok(`390: inspector is a full-width bottom sheet (${s.width}px)`);
+    else fail(`390: inspector is not full width (${s.width}px) — a narrow right column overflows`);
+    if (s.left <= 2) ok(`390: bottom sheet is anchored to the inline-start edge (left ${s.left})`);
+    else fail(`390: bottom sheet is not full-bleed (left ${s.left})`);
+    if (s.bottom >= 840 && s.top > 100) ok(`390: bottom sheet is docked to the bottom (top ${s.top}, bottom ${s.bottom})`);
+    else fail(`390: inspector is not a bottom sheet (top ${s.top}, bottom ${s.bottom})`);
 
     await page.keyboard.press("Escape");
     await page.waitForTimeout(120);
@@ -150,4 +161,4 @@ if (failures) {
   console.log(`FAIL workspace-shell: ${failures} check(s) failed`);
   process.exit(1);
 }
-console.log("OK   workspace-shell: four columns wide, one column narrow, inspector a native drawer");
+console.log("OK   workspace-shell: four columns wide, one column narrow, inspector a native bottom-sheet drawer");

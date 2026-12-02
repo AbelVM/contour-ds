@@ -1,0 +1,32 @@
+{
+  "components": {
+    "contour-data-map-overlays": {
+      "id": "contour-data-map-overlays",
+      "name": "Map overlays",
+      "path": "./stories/map-overlays.stories.js",
+      "stories": {
+        "contour-data-map-overlays--basemap-switcher": {
+          "id": "contour-data-map-overlays--basemap-switcher",
+          "name": "Basemap Switcher",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-map-overlays--map-legend": {
+          "id": "contour-data-map-overlays--map-legend",
+          "name": "Map Legend",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-map-overlays--reference-rule": {
+          "id": "contour-data-map-overlays--reference-rule",
+          "name": "Reference Rule",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-map-overlays--column-picker": {
+          "id": "contour-data-map-overlays--column-picker",
+          "name": "Column Picker",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

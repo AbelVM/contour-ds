@@ -626,16 +626,28 @@ class ContourDatePicker extends ContourBase {
           if (btn) btn.click();
           return;
         }
+        const isDisabled = (c) => c.disabled === true || c.getAttribute("aria-disabled") === "true";
         let next = -1;
-        if (e.key === "ArrowRight") next = i + 1;
-        else if (e.key === "ArrowLeft") next = i - 1;
-        else if (e.key === "ArrowDown") next = i + 7;
-        else if (e.key === "ArrowUp") next = i - 7;
-        else if (e.key === "Home") next = 0;
-        else if (e.key === "End") next = cells.length - 1;
-        else return;
+        let delta = 0;
+        if (e.key === "ArrowRight") { next = i + 1; delta = 1; }
+        else if (e.key === "ArrowLeft") { next = i - 1; delta = -1; }
+        else if (e.key === "ArrowDown") { next = i + 7; delta = 7; }
+        else if (e.key === "ArrowUp") { next = i - 7; delta = -7; }
+        else if (e.key === "Home" || e.key === "End") {
+          // R34-14: Home/End land on the first/last *enabled* cell, not a disabled one.
+          e.preventDefault();
+          if (e.key === "Home") next = cells.findIndex((c) => !isDisabled(c));
+          else { for (let k = cells.length - 1; k >= 0; k--) { if (!isDisabled(cells[k])) { next = k; break; } } }
+          if (next < 0) return;
+          cells.forEach((cell, j) => cell.setAttribute("tabindex", j === next ? "0" : "-1"));
+          cells[next].focus();
+          return;
+        } else return;
         e.preventDefault();
-        if (next < 0 || next >= cells.length) return;
+        // R34-14: arrow navigation skips disabled (out-of-range) cells in the move
+        // direction instead of focusing a disabled button.
+        while (next >= 0 && next < cells.length && isDisabled(cells[next])) next += delta;
+        if (next < 0 || next >= cells.length || isDisabled(cells[next])) return;
         cells.forEach((cell, j) => cell.setAttribute("tabindex", j === next ? "0" : "-1"));
         cells[next].focus();
       });
@@ -817,6 +829,20 @@ class ContourColorPicker extends ContourBase {
       const hasColor = /^#?[0-9a-f]{6}([0-9a-f]{2})?$/i.test(rawValue);
       if (hasColor) { input.value = rawValue.slice(0, 7); this.removeAttribute("data-empty"); }
       else { input.value = ""; this.setAttribute("data-empty", ""); }
+      // R34-20: the empty swatch is a CSS ::before pseudo (visual only); give
+      // assistive tech real text so an empty picker is not announced as a bare
+      // colour input. The pseudo stays for the visual, this carries the words.
+      let emptyNode = this.querySelector(".c-color-picker__empty");
+      if (!hasColor) {
+        if (!emptyNode) {
+          emptyNode = document.createElement("span");
+          emptyNode.className = "c-color-picker__empty visually-hidden";
+          this.appendChild(emptyNode);
+        }
+        emptyNode.textContent = labelText(this, "no-color", "No colour");
+      } else if (emptyNode) {
+        emptyNode.remove();
+      }
       if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", label || "Color");
       // R31-68: a required picker propagates `required` to the native input, so
       // an empty (data-empty) value blocks form submission.
@@ -1123,12 +1149,19 @@ class ContourFileUpload extends ContourBase {
                 return f.type.toLowerCase() === a;
               });
             });
-            if (valid.length === 0) return;
-            assignFiles(i, valid);
-            renderPreview(valid);
+            if (valid.length === 0) {
+              // R34-21: a fully rejected drop is announced, not swallowed.
+              const msg = labelText(this, "file-rejected", "No files match the accepted types");
+              this.dispatchEvent(new CustomEvent("contour:error", { bubbles: true, composed: true, detail: { src: "", message: msg, name: "file-rejected", status: 0 } }));
+              return;
+            }
+            // R34-21: enforce multiple=false — keep only the first accepted file.
+            const accepted = this.hasAttribute("multiple") ? valid : valid.slice(0, 1);
+            assignFiles(i, accepted);
+            renderPreview(accepted);
             // R24-116: sync form value on drop.
             this._syncFormValue();
-            this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { files: valid } }));
+            this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { files: accepted } }));
           } else {
             assignFiles(i, e.dataTransfer.files);
             renderPreview(e.dataTransfer.files);
@@ -1264,6 +1297,11 @@ class ContourTagsInput extends ContourBase {
         }
         if (added.length) {
           this.setAttribute("value", JSON.stringify(tags));
+          // R34-22: one atomic contour:change for the whole batch (paste adds
+          // many), so a consumer sees a single event with the full value rather
+          // than a loop of per-tag notifications. contour:add still fires per
+          // tag for granular listeners.
+          this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { value: tags } }));
           for (const v of added) this.dispatchEvent(new CustomEvent("contour:add", { bubbles: true, composed: true, detail: { value: v } }));
         }
         // One composed announcement AFTER the writeback re-render, so the

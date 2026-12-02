@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-catalog-registered-elements": {
+      "id": "contour-catalog-registered-elements",
+      "name": "Registered elements",
+      "path": "./stories/catalog.stories.js",
+      "stories": {
+        "contour-catalog-registered-elements--all-registered": {
+          "id": "contour-catalog-registered-elements--all-registered",
+          "name": "All Registered",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

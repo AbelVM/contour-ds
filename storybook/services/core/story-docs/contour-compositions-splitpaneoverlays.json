@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-compositions-splitpaneoverlays": {
+      "id": "contour-compositions-splitpaneoverlays",
+      "name": "SplitPaneOverlays",
+      "path": "./stories/composition-split-pane.stories.js",
+      "stories": {
+        "contour-compositions-splitpaneoverlays--split-pane-with-dialog": {
+          "id": "contour-compositions-splitpaneoverlays--split-pane-with-dialog",
+          "name": "Split Pane With Dialog",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

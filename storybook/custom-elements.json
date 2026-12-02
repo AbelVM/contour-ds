@@ -1531,11 +1531,25 @@
           "description": "Contour component c-annotation (complete-widget).",
           "attributes": [
             {
+              "name": "kind",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-annotation."
+            },
+            {
               "name": "label",
               "type": {
                 "text": "string"
               },
               "description": "Attribute for c-annotation."
+            },
+            {
+              "name": "locked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-annotation."
             },
             {
               "name": "x",
@@ -1555,11 +1569,27 @@
           "members": [
             {
               "kind": "field",
+              "name": "kind",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "kind"
+            },
+            {
+              "kind": "field",
               "name": "label",
               "type": {
                 "text": "string | null"
               },
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "locked",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "locked"
             },
             {
               "kind": "field",
@@ -1579,6 +1609,13 @@
             }
           ],
           "events": [
+            {
+              "name": "contour:annotation-action",
+              "type": {
+                "text": "CustomEvent<{ action, kind, label }>"
+              },
+              "description": "Dispatched by contour-annotation."
+            },
             {
               "name": "contour:drag",
               "type": {
@@ -2378,7 +2415,16 @@
               "type": {
                 "text": "string | null"
               },
-              "attribute": "axis-x"
+              "attribute": "axis-x",
+              "x-contour-property": {
+                "attribute": "axis-x",
+                "type": "string",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -2386,7 +2432,16 @@
               "type": {
                 "text": "string | null"
               },
-              "attribute": "axis-y"
+              "attribute": "axis-y",
+              "x-contour-property": {
+                "attribute": "axis-y",
+                "type": "string",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -2494,7 +2549,16 @@
               "type": {
                 "text": "string | null"
               },
-              "attribute": "axis-x"
+              "attribute": "axis-x",
+              "x-contour-property": {
+                "attribute": "axis-x",
+                "type": "string",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -2502,7 +2566,16 @@
               "type": {
                 "text": "string | null"
               },
-              "attribute": "axis-y"
+              "attribute": "axis-y",
+              "x-contour-property": {
+                "attribute": "axis-y",
+                "type": "string",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -3379,7 +3452,7 @@
             {
               "name": "contour:time-range-change",
               "type": {
-                "text": "CustomEvent<{ value }>"
+                "text": "CustomEvent<{ end, preset, start, timezone, value }>"
               },
               "description": "Dispatched by contour-btn-group."
             }
@@ -3489,7 +3562,7 @@
             {
               "name": "contour:change",
               "type": {
-                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+                "text": "CustomEvent<{ checked, color, direction, draft, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
               },
               "description": "Dispatched by contour-calendar."
             },
@@ -3761,7 +3834,7 @@
             {
               "name": "contour:change",
               "type": {
-                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+                "text": "CustomEvent<{ checked, color, direction, draft, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
               },
               "description": "Dispatched by contour-carousel."
             }
@@ -4825,6 +4898,13 @@
               "description": "Dispatched by contour-chart."
             },
             {
+              "name": "contour:chart-zoom",
+              "type": {
+                "text": "CustomEvent<Record<string, unknown>>"
+              },
+              "description": "Dispatched by contour-chart."
+            },
+            {
               "name": "contour:filter-change",
               "type": {
                 "text": "CustomEvent<{ source, filter }>"
@@ -5348,7 +5428,7 @@
             {
               "name": "contour:change",
               "type": {
-                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+                "text": "CustomEvent<{ checked, color, direction, draft, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
               },
               "description": "Dispatched by contour-checkbox-group."
             }
@@ -5881,7 +5961,7 @@
             {
               "name": "contour:change",
               "type": {
-                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+                "text": "CustomEvent<{ checked, color, direction, draft, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
               },
               "description": "Dispatched by contour-color-picker."
             }
@@ -6283,7 +6363,7 @@
             {
               "name": "contour:change",
               "type": {
-                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+                "text": "CustomEvent<{ checked, color, direction, draft, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
               },
               "description": "Dispatched by contour-combobox."
             }
@@ -6897,7 +6977,16 @@
               "type": {
                 "text": "string | null"
               },
-              "attribute": "after-src"
+              "attribute": "after-src",
+              "x-contour-property": {
+                "attribute": "after-src",
+                "type": "string",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -6913,7 +7002,16 @@
               "type": {
                 "text": "string | null"
               },
-              "attribute": "before-src"
+              "attribute": "before-src",
+              "x-contour-property": {
+                "attribute": "before-src",
+                "type": "string",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -7983,6 +8081,13 @@
           "description": "Contour component c-data-export (complete-widget).",
           "attributes": [
             {
+              "name": "crs",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-data-export."
+            },
+            {
               "name": "data",
               "type": {
                 "text": "string"
@@ -8009,9 +8114,38 @@
                 "text": "string"
               },
               "description": "Attribute for c-data-export."
+            },
+            {
+              "name": "provenance",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-data-export."
+            },
+            {
+              "name": "scope",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-data-export."
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-data-export."
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "crs",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "crs"
+            },
             {
               "kind": "field",
               "name": "data",
@@ -8043,13 +8177,37 @@
                 "text": "string | null"
               },
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "provenance",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "provenance"
+            },
+            {
+              "kind": "field",
+              "name": "scope",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "scope"
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "selected"
             }
           ],
           "events": [
             {
               "name": "contour:export",
               "type": {
-                "text": "CustomEvent<{ format }>"
+                "text": "CustomEvent<{ format, scope, count, total, filename, crs, provenance }>"
               },
               "description": "Dispatched by contour-data-export."
             }
@@ -8629,7 +8787,16 @@
               "type": {
                 "text": "string | null"
               },
-              "attribute": "range-end"
+              "attribute": "range-end",
+              "x-contour-property": {
+                "attribute": "range-end",
+                "type": "string",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -8637,7 +8804,16 @@
               "type": {
                 "text": "string | null"
               },
-              "attribute": "range-start"
+              "attribute": "range-start",
+              "x-contour-property": {
+                "attribute": "range-start",
+                "type": "string",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -8668,7 +8844,7 @@
             {
               "name": "contour:change",
               "type": {
-                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+                "text": "CustomEvent<{ checked, color, direction, draft, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
               },
               "description": "Dispatched by contour-date-picker."
             }
@@ -8838,7 +9014,7 @@
             {
               "name": "contour:change",
               "type": {
-                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+                "text": "CustomEvent<{ checked, color, direction, draft, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
               },
               "description": "Dispatched by contour-date-range."
             }
@@ -9105,7 +9281,7 @@
             {
               "name": "contour:change",
               "type": {
-                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+                "text": "CustomEvent<{ checked, color, direction, draft, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
               },
               "description": "Dispatched by contour-density-toggle."
             }
@@ -10238,7 +10414,16 @@
               "type": {
                 "text": "string | null"
               },
-              "attribute": "bg-color"
+              "attribute": "bg-color",
+              "x-contour-property": {
+                "attribute": "bg-color",
+                "type": "string",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -10326,7 +10511,16 @@
               "type": {
                 "text": "string | null"
               },
-              "attribute": "stroke-width"
+              "attribute": "stroke-width",
+              "x-contour-property": {
+                "attribute": "stroke-width",
+                "type": "string",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -10480,6 +10674,13 @@
               "description": "Attribute for c-drawer."
             },
             {
+              "name": "mode",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-drawer."
+            },
+            {
               "name": "open",
               "type": {
                 "text": "string"
@@ -10509,6 +10710,14 @@
                 "text": "string | null"
               },
               "attribute": "body"
+            },
+            {
+              "kind": "field",
+              "name": "mode",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "mode"
             },
             {
               "kind": "field",
@@ -11393,6 +11602,13 @@
               "description": "Attribute for c-feature-inspector."
             },
             {
+              "name": "confidence",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-feature-inspector."
+            },
+            {
               "name": "data",
               "type": {
                 "text": "string"
@@ -11412,6 +11628,20 @@
                 "text": "string"
               },
               "description": "Attribute for c-feature-inspector."
+            },
+            {
+              "name": "types",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-feature-inspector."
+            },
+            {
+              "name": "units",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-feature-inspector."
             }
           ],
           "members": [
@@ -11422,6 +11652,14 @@
                 "text": "string | null"
               },
               "attribute": "actions"
+            },
+            {
+              "kind": "field",
+              "name": "confidence",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "confidence"
             },
             {
               "kind": "field",
@@ -11446,6 +11684,22 @@
                 "text": "string | null"
               },
               "attribute": "title"
+            },
+            {
+              "kind": "field",
+              "name": "types",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "types"
+            },
+            {
+              "kind": "field",
+              "name": "units",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "units"
             }
           ],
           "events": [
@@ -11543,7 +11797,16 @@
               "type": {
                 "text": "string | null"
               },
-              "attribute": "custom-error"
+              "attribute": "custom-error",
+              "x-contour-property": {
+                "attribute": "custom-error",
+                "type": "string",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -11877,7 +12140,14 @@
             {
               "name": "contour:change",
               "type": {
-                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+                "text": "CustomEvent<{ checked, color, direction, draft, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+              },
+              "description": "Dispatched by contour-file-upload."
+            },
+            {
+              "name": "contour:error",
+              "type": {
+                "text": "CustomEvent<{ src, message, name, status }>"
               },
               "description": "Dispatched by contour-file-upload."
             }
@@ -12223,7 +12493,7 @@
             {
               "name": "contour:change",
               "type": {
-                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+                "text": "CustomEvent<{ checked, color, direction, draft, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
               },
               "description": "Dispatched by contour-filter-bar."
             },
@@ -12799,7 +13069,16 @@
               "type": {
                 "text": "string | null"
               },
-              "attribute": "submit-label"
+              "attribute": "submit-label",
+              "x-contour-property": {
+                "attribute": "submit-label",
+                "type": "string",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -14557,7 +14836,7 @@
             {
               "name": "contour:change",
               "type": {
-                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+                "text": "CustomEvent<{ checked, color, direction, draft, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
               },
               "description": "Dispatched by contour-input-group."
             }
@@ -16465,6 +16744,13 @@
               "description": "Attribute for c-legend."
             },
             {
+              "name": "domain",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-legend."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -16575,6 +16861,13 @@
                 "text": "string"
               },
               "description": "Attribute for c-legend."
+            },
+            {
+              "name": "reverse",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-legend."
             },
             {
               "name": "scale",
@@ -16707,6 +17000,14 @@
             },
             {
               "kind": "field",
+              "name": "domain",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "domain"
+            },
+            {
+              "kind": "field",
               "name": "empty",
               "type": {
                 "text": "string | null"
@@ -16832,6 +17133,14 @@
                 "text": "string | null"
               },
               "attribute": "retry"
+            },
+            {
+              "kind": "field",
+              "name": "reverse",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "reverse"
             },
             {
               "kind": "field",
@@ -18010,7 +18319,7 @@
             {
               "name": "contour:change",
               "type": {
-                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+                "text": "CustomEvent<{ checked, color, direction, draft, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
               },
               "description": "Dispatched by contour-measure."
             }
@@ -19170,7 +19479,7 @@
             {
               "name": "contour:change",
               "type": {
-                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+                "text": "CustomEvent<{ checked, color, direction, draft, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
               },
               "description": "Dispatched by contour-number-field."
             }
@@ -19537,7 +19846,7 @@
             {
               "name": "contour:change",
               "type": {
-                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+                "text": "CustomEvent<{ checked, color, direction, draft, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
               },
               "description": "Dispatched by contour-palette-editor."
             },
@@ -20391,7 +20700,7 @@
             {
               "name": "contour:change",
               "type": {
-                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+                "text": "CustomEvent<{ checked, color, direction, draft, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
               },
               "description": "Dispatched by contour-progress."
             }
@@ -20826,7 +21135,16 @@
               "type": {
                 "text": "string | null"
               },
-              "attribute": "time-step"
+              "attribute": "time-step",
+              "x-contour-property": {
+                "attribute": "time-step",
+                "type": "string",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -20834,7 +21152,16 @@
               "type": {
                 "text": "string | null"
               },
-              "attribute": "time-steps"
+              "attribute": "time-steps",
+              "x-contour-property": {
+                "attribute": "time-steps",
+                "type": "string",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -20854,6 +21181,13 @@
           "description": "Contour component c-query-builder (complete-widget).",
           "attributes": [
             {
+              "name": "draft",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-query-builder."
+            },
+            {
               "name": "fields",
               "type": {
                 "text": "string"
@@ -20869,6 +21203,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "draft",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "draft"
+            },
             {
               "kind": "field",
               "name": "fields",
@@ -20890,7 +21232,7 @@
             {
               "name": "contour:change",
               "type": {
-                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+                "text": "CustomEvent<{ checked, color, direction, draft, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
               },
               "description": "Dispatched by contour-query-builder."
             }
@@ -21535,7 +21877,7 @@
             {
               "name": "contour:change",
               "type": {
-                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+                "text": "CustomEvent<{ checked, color, direction, draft, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
               },
               "description": "Dispatched by contour-range."
             }
@@ -21697,7 +22039,7 @@
             {
               "name": "contour:change",
               "type": {
-                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+                "text": "CustomEvent<{ checked, color, direction, draft, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
               },
               "description": "Dispatched by contour-rating."
             }
@@ -22458,6 +22800,27 @@
               "description": "Boolean attribute for c-saved-view."
             },
             {
+              "name": "conflict",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-saved-view."
+            },
+            {
+              "name": "default",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-saved-view."
+            },
+            {
+              "name": "dirty",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-saved-view."
+            },
+            {
               "name": "name",
               "type": {
                 "text": "string"
@@ -22487,6 +22850,30 @@
                 "text": "boolean"
               },
               "attribute": "active"
+            },
+            {
+              "kind": "field",
+              "name": "conflict",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "conflict"
+            },
+            {
+              "kind": "field",
+              "name": "default",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "default"
+            },
+            {
+              "kind": "field",
+              "name": "dirty",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "dirty"
             },
             {
               "kind": "field",
@@ -22522,9 +22909,37 @@
               "description": "Dispatched by contour-saved-view."
             },
             {
+              "name": "contour:default",
+              "type": {
+                "text": "CustomEvent<{ default, name }>"
+              },
+              "description": "Dispatched by contour-saved-view."
+            },
+            {
+              "name": "contour:duplicate",
+              "type": {
+                "text": "CustomEvent<{ name }>"
+              },
+              "description": "Dispatched by contour-saved-view."
+            },
+            {
               "name": "contour:remove",
               "type": {
                 "text": "CustomEvent<{ key, label, name, value }>"
+              },
+              "description": "Dispatched by contour-saved-view."
+            },
+            {
+              "name": "contour:rename",
+              "type": {
+                "text": "CustomEvent<{ name }>"
+              },
+              "description": "Dispatched by contour-saved-view."
+            },
+            {
+              "name": "contour:share",
+              "type": {
+                "text": "CustomEvent<{ name }>"
               },
               "description": "Dispatched by contour-saved-view."
             }
@@ -24638,6 +25053,13 @@
               "description": "Attribute for c-sheet."
             },
             {
+              "name": "mode",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-sheet."
+            },
+            {
               "name": "open",
               "type": {
                 "text": "string"
@@ -24667,6 +25089,14 @@
                 "text": "string | null"
               },
               "attribute": "body"
+            },
+            {
+              "kind": "field",
+              "name": "mode",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "mode"
             },
             {
               "kind": "field",
@@ -26030,7 +26460,16 @@
               "type": {
                 "text": "string | null"
               },
-              "attribute": "bg-color"
+              "attribute": "bg-color",
+              "x-contour-property": {
+                "attribute": "bg-color",
+                "type": "string",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -26126,7 +26565,16 @@
               "type": {
                 "text": "string | null"
               },
-              "attribute": "stroke-width"
+              "attribute": "stroke-width",
+              "x-contour-property": {
+                "attribute": "stroke-width",
+                "type": "string",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             }
           ]
         },
@@ -26153,6 +26601,20 @@
             },
             {
               "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-spatial-filter."
+            },
+            {
+              "name": "count",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-spatial-filter."
+            },
+            {
+              "name": "crs",
               "type": {
                 "text": "string"
               },
@@ -26213,6 +26675,13 @@
                 "text": "string"
               },
               "description": "Attribute for c-spatial-filter."
+            },
+            {
+              "name": "validation",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-spatial-filter."
             }
           ],
           "members": [
@@ -26239,6 +26708,22 @@
                 "text": "string | null"
               },
               "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
+              "name": "count",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "count"
+            },
+            {
+              "kind": "field",
+              "name": "crs",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "crs"
             },
             {
               "kind": "field",
@@ -26303,6 +26788,14 @@
                 "text": "string | null"
               },
               "attribute": "src"
+            },
+            {
+              "kind": "field",
+              "name": "validation",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "validation"
             }
           ],
           "events": [
@@ -26323,7 +26816,7 @@
             {
               "name": "contour:spatial-filter",
               "type": {
-                "text": "CustomEvent<{ action, mode, operator }>"
+                "text": "CustomEvent<{ action, count, crs, mode, operator }>"
               },
               "description": "Dispatched by contour-spatial-filter."
             }
@@ -27972,7 +28465,7 @@
             {
               "name": "contour:change",
               "type": {
-                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+                "text": "CustomEvent<{ checked, color, direction, draft, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
               },
               "description": "Dispatched by contour-style-switcher."
             }
@@ -28618,9 +29111,18 @@
               "kind": "field",
               "name": "pageSize",
               "type": {
-                "text": "string | null"
+                "text": "number | null"
               },
-              "attribute": "page-size"
+              "attribute": "page-size",
+              "x-contour-property": {
+                "attribute": "page-size",
+                "type": "number",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -29327,6 +29829,13 @@
               "description": "Dispatched by contour-tags-input."
             },
             {
+              "name": "contour:change",
+              "type": {
+                "text": "CustomEvent<{ checked, color, direction, draft, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+              },
+              "description": "Dispatched by contour-tags-input."
+            },
+            {
               "name": "contour:remove",
               "type": {
                 "text": "CustomEvent<{ key, label, name, value }>"
@@ -29932,7 +30441,7 @@
             {
               "name": "contour:change",
               "type": {
-                "text": "CustomEvent<{ checked, color, direction, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
+                "text": "CustomEvent<{ checked, color, direction, draft, end, files, high, index, low, month, name, paused, query, speed, start, unit, value, values, year }>"
               },
               "description": "Dispatched by contour-time-picker."
             }
@@ -29953,7 +30462,35 @@
               "description": "Boolean attribute for c-time-range."
             },
             {
+              "name": "gaps",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-time-range."
+            },
+            {
+              "name": "high",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-time-range."
+            },
+            {
               "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-time-range."
+            },
+            {
+              "name": "live",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-time-range."
+            },
+            {
+              "name": "presets",
               "type": {
                 "text": "string"
               },
@@ -29968,6 +30505,13 @@
             },
             {
               "name": "ticks",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-time-range."
+            },
+            {
+              "name": "timezone",
               "type": {
                 "text": "string"
               },
@@ -29992,11 +30536,43 @@
             },
             {
               "kind": "field",
+              "name": "gaps",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "gaps"
+            },
+            {
+              "kind": "field",
+              "name": "high",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "high"
+            },
+            {
+              "kind": "field",
               "name": "label",
               "type": {
                 "text": "string | null"
               },
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "live",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "live"
+            },
+            {
+              "kind": "field",
+              "name": "presets",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "presets"
             },
             {
               "kind": "field",
@@ -30013,6 +30589,14 @@
                 "text": "string | null"
               },
               "attribute": "ticks"
+            },
+            {
+              "kind": "field",
+              "name": "timezone",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "timezone"
             },
             {
               "kind": "field",
@@ -30467,7 +31051,16 @@
               "type": {
                 "text": "string | null"
               },
-              "attribute": "current-time"
+              "attribute": "current-time",
+              "x-contour-property": {
+                "attribute": "current-time",
+                "type": "string",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -30475,7 +31068,16 @@
               "type": {
                 "text": "boolean"
               },
-              "attribute": "is-playing"
+              "attribute": "is-playing",
+              "x-contour-property": {
+                "attribute": "is-playing",
+                "type": "boolean",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -30499,7 +31101,16 @@
               "type": {
                 "text": "string | null"
               },
-              "attribute": "loop-label"
+              "attribute": "loop-label",
+              "x-contour-property": {
+                "attribute": "loop-label",
+                "type": "string",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -30523,7 +31134,16 @@
               "type": {
                 "text": "string | null"
               },
-              "attribute": "pause-label"
+              "attribute": "pause-label",
+              "x-contour-property": {
+                "attribute": "pause-label",
+                "type": "string",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -30531,7 +31151,16 @@
               "type": {
                 "text": "string | null"
               },
-              "attribute": "play-label"
+              "attribute": "play-label",
+              "x-contour-property": {
+                "attribute": "play-label",
+                "type": "string",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -30539,7 +31168,16 @@
               "type": {
                 "text": "boolean"
               },
-              "attribute": "show-loop"
+              "attribute": "show-loop",
+              "x-contour-property": {
+                "attribute": "show-loop",
+                "type": "boolean",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -30555,7 +31193,16 @@
               "type": {
                 "text": "string | null"
               },
-              "attribute": "speed-label"
+              "attribute": "speed-label",
+              "x-contour-property": {
+                "attribute": "speed-label",
+                "type": "string",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -30571,7 +31218,16 @@
               "type": {
                 "text": "string | null"
               },
-              "attribute": "time-format"
+              "attribute": "time-format",
+              "x-contour-property": {
+                "attribute": "time-format",
+                "type": "string",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -30579,7 +31235,16 @@
               "type": {
                 "text": "string | null"
               },
-              "attribute": "time-label"
+              "attribute": "time-label",
+              "x-contour-property": {
+                "attribute": "time-label",
+                "type": "string",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
             },
             {
               "kind": "field",
@@ -32149,6 +32814,13 @@
           "description": "Contour component c-widget-state (scaffold).",
           "attributes": [
             {
+              "name": "analysis-state",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-widget-state."
+            },
+            {
               "name": "cache-key",
               "type": {
                 "text": "string"
@@ -32227,6 +32899,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "analysisState",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "analysis-state"
+            },
             {
               "kind": "field",
               "name": "cacheKey",
@@ -35678,6 +36358,14 @@
       ]
     },
     {
+      "name": "contour:annotation-action",
+      "keys": [
+        "action",
+        "kind",
+        "label"
+      ]
+    },
+    {
       "name": "contour:activity-clear",
       "keys": []
     },
@@ -35800,6 +36488,7 @@
         "checked",
         "color",
         "direction",
+        "draft",
         "end",
         "files",
         "high",
@@ -35853,6 +36542,19 @@
       "name": "contour:copy",
       "keys": [
         "text"
+      ]
+    },
+    {
+      "name": "contour:default",
+      "keys": [
+        "default",
+        "name"
+      ]
+    },
+    {
+      "name": "contour:duplicate",
+      "keys": [
+        "name"
       ]
     },
     {
@@ -35964,7 +36666,13 @@
     {
       "name": "contour:export",
       "keys": [
-        "format"
+        "format",
+        "scope",
+        "count",
+        "total",
+        "filename",
+        "crs",
+        "provenance"
       ]
     },
     {
@@ -36201,6 +36909,18 @@
       ]
     },
     {
+      "name": "contour:rename",
+      "keys": [
+        "name"
+      ]
+    },
+    {
+      "name": "contour:share",
+      "keys": [
+        "name"
+      ]
+    },
+    {
       "name": "contour:reorder",
       "keys": [
         "from",
@@ -36296,6 +37016,8 @@
       "name": "contour:spatial-filter",
       "keys": [
         "action",
+        "count",
+        "crs",
         "mode",
         "operator"
       ]
@@ -36394,6 +37116,10 @@
     {
       "name": "contour:time-range-change",
       "keys": [
+        "end",
+        "preset",
+        "start",
+        "timezone",
         "value"
       ]
     },

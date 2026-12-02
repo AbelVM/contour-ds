@@ -1,0 +1,37 @@
+{
+  "components": {
+    "contour-forms-fieldgroup": {
+      "id": "contour-forms-fieldgroup",
+      "name": "FieldGroup",
+      "path": "./stories/fieldgroup.stories.js",
+      "stories": {
+        "contour-forms-fieldgroup--default": {
+          "id": "contour-forms-fieldgroup--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-fieldgroup--with-fields": {
+          "id": "contour-forms-fieldgroup--with-fields",
+          "name": "With Fields",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-fieldgroup--error-state": {
+          "id": "contour-forms-fieldgroup--error-state",
+          "name": "Error State",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-fieldgroup--required": {
+          "id": "contour-forms-fieldgroup--required",
+          "name": "Required",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-fieldgroup--reactivity": {
+          "id": "contour-forms-fieldgroup--reactivity",
+          "name": "Reactivity",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-forms-switch": {
+      "id": "contour-forms-switch",
+      "name": "Switch",
+      "path": "./stories/switch.stories.js",
+      "stories": {
+        "contour-forms-switch--default": {
+          "id": "contour-forms-switch--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-switch--checked": {
+          "id": "contour-forms-switch--checked",
+          "name": "Checked",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-switch--change-event": {
+          "id": "contour-forms-switch--change-event",
+          "name": "Change Event",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

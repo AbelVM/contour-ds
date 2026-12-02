@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-foundation-icon-gallery": {
+      "id": "contour-foundation-icon-gallery",
+      "name": "Icon gallery",
+      "path": "./stories/icon-gallery.stories.js",
+      "stories": {
+        "contour-foundation-icon-gallery--gallery": {
+          "id": "contour-foundation-icon-gallery--gallery",
+          "name": "Gallery",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,122 @@
+{
+  "components": {
+    "contour-promoted": {
+      "id": "contour-promoted",
+      "name": "Promoted",
+      "path": "./stories/promoted-elements.stories.js",
+      "stories": {
+        "contour-promoted--check": {
+          "id": "contour-promoted--check",
+          "name": "Check",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-promoted--radio": {
+          "id": "contour-promoted--radio",
+          "name": "Radio",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-promoted--number-field": {
+          "id": "contour-promoted--number-field",
+          "name": "Number Field",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-promoted--color-picker": {
+          "id": "contour-promoted--color-picker",
+          "name": "Color Picker",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-promoted--time-picker": {
+          "id": "contour-promoted--time-picker",
+          "name": "Time Picker",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-promoted--breadcrumb": {
+          "id": "contour-promoted--breadcrumb",
+          "name": "Breadcrumb",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-promoted--range": {
+          "id": "contour-promoted--range",
+          "name": "Range",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-promoted--rating": {
+          "id": "contour-promoted--rating",
+          "name": "Rating",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-promoted--split-button": {
+          "id": "contour-promoted--split-button",
+          "name": "Split Button",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-promoted--dropdown": {
+          "id": "contour-promoted--dropdown",
+          "name": "Dropdown",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-promoted--fab": {
+          "id": "contour-promoted--fab",
+          "name": "Fab",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-promoted--skeleton": {
+          "id": "contour-promoted--skeleton",
+          "name": "Skeleton",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-promoted--spinner": {
+          "id": "contour-promoted--spinner",
+          "name": "Spinner",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-promoted--steps": {
+          "id": "contour-promoted--steps",
+          "name": "Steps",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-promoted--pager": {
+          "id": "contour-promoted--pager",
+          "name": "Pager",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-promoted--icon": {
+          "id": "contour-promoted--icon",
+          "name": "Icon",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-promoted--avatar": {
+          "id": "contour-promoted--avatar",
+          "name": "Avatar",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-promoted--dot": {
+          "id": "contour-promoted--dot",
+          "name": "Dot",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-promoted--kbd": {
+          "id": "contour-promoted--kbd",
+          "name": "Kbd",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-promoted--swatch": {
+          "id": "contour-promoted--swatch",
+          "name": "Swatch",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-promoted--small-multiples": {
+          "id": "contour-promoted--small-multiples",
+          "name": "Small Multiples",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-promoted--selection-group": {
+          "id": "contour-promoted--selection-group",
+          "name": "Selection Group",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

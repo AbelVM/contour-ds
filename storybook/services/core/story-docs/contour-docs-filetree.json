@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-docs-filetree": {
+      "id": "contour-docs-filetree",
+      "name": "FileTree",
+      "path": "./stories/file-tree.stories.js",
+      "stories": {
+        "contour-docs-filetree--default": {
+          "id": "contour-docs-filetree--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-docs-filetree--reactivity": {
+          "id": "contour-docs-filetree--reactivity",
+          "name": "Reactivity",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

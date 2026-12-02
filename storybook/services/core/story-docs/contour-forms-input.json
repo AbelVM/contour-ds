@@ -1,0 +1,52 @@
+{
+  "components": {
+    "contour-forms-input": {
+      "id": "contour-forms-input",
+      "name": "Input",
+      "path": "./stories/input.stories.js",
+      "stories": {
+        "contour-forms-input--default": {
+          "id": "contour-forms-input--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-input--with-value": {
+          "id": "contour-forms-input--with-value",
+          "name": "With Value",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-input--disabled": {
+          "id": "contour-forms-input--disabled",
+          "name": "Disabled",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-input--typing": {
+          "id": "contour-forms-input--typing",
+          "name": "Typing",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-input--input-event": {
+          "id": "contour-forms-input--input-event",
+          "name": "Input Event",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-input--required-validation": {
+          "id": "contour-forms-input--required-validation",
+          "name": "Required Validation",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-input--reactivity": {
+          "id": "contour-forms-input--reactivity",
+          "name": "Reactivity",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-input--input-property-reflection": {
+          "id": "contour-forms-input--input-property-reflection",
+          "name": "Input Property Reflection",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

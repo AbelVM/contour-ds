@@ -104,6 +104,28 @@ class ContourChart extends ContourBase {
   _showsBrush() {
     return this.hasAttribute("brush") || this._rangeOverride !== undefined;
   }
+  // R34-53: nearest-mark hit tolerance. Given a pointer position, return the
+  // closest visible mark within `tol` px — a mark whose box contains the
+  // pointer wins outright (a tall bar's centre is far from a click near its
+  // top), otherwise the nearest mark centre. Unlaid-out boxes (jsdom, a hidden
+  // plot) are skipped so a zero-size rect never captures a tap.
+  _nearestMark(clientX, clientY, tol = 22) {
+    const plot = this.querySelector(".c-chart__plot");
+    if (!plot) return null;
+    const marks = plot.querySelectorAll(".c-chart__bar, .c-chart__point, .c-donut__slice");
+    let best = null;
+    let bestScore = tol;
+    for (const m of marks) {
+      if (m.getAttribute("aria-hidden") === "true") continue;
+      const r = m.getBoundingClientRect();
+      if (!r.width && !r.height) continue;
+      const inside = clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom;
+      const centre = Math.hypot(clientX - (r.left + r.width / 2), clientY - (r.top + r.height / 2));
+      const score = inside ? 0 : centre;
+      if (score < bestScore) { bestScore = score; best = m; }
+    }
+    return best;
+  }
   get range() {
     const override = this._rangeOverride;
     if (override !== undefined) return override ? override.slice() : null;
@@ -791,38 +813,100 @@ svg.setAttribute("role", "group");
           detail: e.detail,
         }));
       });
-      // Zoom/pan (F-10 deferred): wheel to zoom, drag to pan, double-click to reset.
+      // Zoom/pan (F-10; R34-52 keyboard/touch/announced contract): wheel or
+      // `+`/`-`/`0` to zoom, drag or arrow keys to pan, double-click or `0` to
+      // reset. Pointer events with capture cover mouse, touch and pen; a
+      // two-pointer pinch zooms around its midpoint and `pointercancel` settles
+      // back without emitting a phantom change. Every committed change is
+      // announced through a polite live region and a `contour:chart-zoom`
+      // event, so a table, a minimap or an AT user follows the same viewport.
+      // `touch-action: pan-y` (CSS) keeps native vertical page scroll while the
+      // plot owns horizontal pan and pinch — the chart never traps the page.
       if (this.hasAttribute("zoomable")) {
         let zoom = 1, panX = 0, panY = 0;
         const plot = this.querySelector(".c-chart__plot");
-        const apply = () => {
+        // A zoomable plot is a focusable control with its own instructions; the
+        // marks keep their roving tabindex inside it.
+        if (plot) {
+          plot.classList.add("c-chart__plot--zoomable");
+          if (!plot.hasAttribute("tabindex")) plot.setAttribute("tabindex", "0");
+          if (!plot.hasAttribute("aria-label")) {
+            plot.setAttribute("aria-label", labelText(this, "chart", "Chart") + ", zoomable. Use plus and minus to zoom, arrow keys to pan, 0 to reset.");
+          }
+        }
+        const status = this.ensure("[data-chart-zoom-status]", () => {
+          const el = document.createElement("span");
+          el.className = "visually-hidden";
+          el.setAttribute("data-chart-zoom-status", "");
+          el.setAttribute("role", "status");
+          el.setAttribute("aria-live", "polite");
+          return el;
+        });
+        const apply = (announce = true) => {
           if (!plot) return;
           plot.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
           plot.style.transformOrigin = "center center";
+          plot.classList.toggle("is-zoomed", zoom !== 1 || panX !== 0 || panY !== 0);
+          if (!announce) return;
+          status.textContent = `Zoom ${Math.round(zoom * 100)} percent`;
+          this.dispatchEvent(new CustomEvent("contour:chart-zoom", { bubbles: true, composed: true, detail: { zoom, panX, panY } }));
         };
+        const zoomBy = (factor) => { zoom = Math.min(5, Math.max(0.5, zoom * factor)); apply(); };
+        const reset = () => { zoom = 1; panX = 0; panY = 0; apply(); };
         this.addEventListener("wheel", (e) => {
           e.preventDefault();
-          const factor = e.deltaY < 0 ? 1.1 : 0.9;
-          zoom = Math.min(5, Math.max(0.5, zoom * factor));
-          apply();
+          zoomBy(e.deltaY < 0 ? 1.1 : 0.9);
         }, { passive: false });
-        let dragging = false, startX = 0, startY = 0, startPanX = 0, startPanY = 0;
-        this.addEventListener("mousedown", (e) => {
-          if (e.button !== 0) return;
-          dragging = true; startX = e.clientX; startY = e.clientY; startPanX = panX; startPanY = panY;
-          this.style.cursor = "grabbing";
+        // Pointer pan/pinch with capture; a single pointer pans, a second turns
+        // the gesture into a pinch-zoom around the two-pointer midpoint.
+        const pointers = new Map();
+        let dragging = false, startX = 0, startY = 0, startPanX = 0, startPanY = 0, pinchDist = 0, pinchZoom = 1;
+        const spread = () => { const p = [...pointers.values()]; return p.length >= 2 ? Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) : 0; };
+        this.addEventListener("pointerdown", (e) => {
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          try { this.setPointerCapture(e.pointerId); } catch (err) { /* capture unsupported */ }
+          if (pointers.size === 1) {
+            dragging = true; startX = e.clientX; startY = e.clientY; startPanX = panX; startPanY = panY;
+            this.style.cursor = "grabbing";
+          } else if (pointers.size === 2) {
+            dragging = false; pinchDist = spread(); pinchZoom = zoom;
+          }
         });
-        const onMove = (e) => {
+        this.addEventListener("pointermove", (e) => {
+          if (!pointers.has(e.pointerId)) return;
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (pointers.size >= 2 && pinchDist) {
+            zoom = Math.min(5, Math.max(0.5, pinchZoom * (spread() / pinchDist)));
+            apply();
+            return;
+          }
           if (!dragging) return;
           panX = startPanX + (e.clientX - startX);
           panY = startPanY + (e.clientY - startY);
-          apply();
+          apply(false); // pan is not announced per-pixel; pointerup settles it
+        });
+        const endPointer = (e) => {
+          pointers.delete(e.pointerId);
+          try { this.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+          if (pointers.size < 2) pinchDist = 0;
+          if (pointers.size === 0) { dragging = false; this.style.cursor = ""; apply(); }
         };
-        const onUp = () => { if (dragging) { dragging = false; this.style.cursor = ""; } };
-        window.addEventListener("mousemove", onMove);
-        window.addEventListener("mouseup", onUp);
-        onDispose(this, () => { window.removeEventListener("mousemove", onMove); window.removeEventListener("mouseup", onUp); });
-        this.addEventListener("dblclick", () => { zoom = 1; panX = 0; panY = 0; apply(); });
+        this.addEventListener("pointerup", endPointer);
+        this.addEventListener("pointercancel", endPointer);
+        this.addEventListener("dblclick", reset);
+        // Keyboard (plot-focused only): +/= zoom in, -/_ zoom out, 0 reset,
+        // arrows pan. Marks keep their own Enter/Space/arrow contract.
+        this.addEventListener("keydown", (e) => {
+          if (e.target !== plot) return;
+          if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomBy(1.1); }
+          else if (e.key === "-" || e.key === "_") { e.preventDefault(); zoomBy(0.9); }
+          else if (e.key === "0") { e.preventDefault(); reset(); }
+          else if (e.key === "ArrowLeft") { e.preventDefault(); panX += 20; apply(); }
+          else if (e.key === "ArrowRight") { e.preventDefault(); panX -= 20; apply(); }
+          else if (e.key === "ArrowUp") { e.preventDefault(); panY += 20; apply(); }
+          else if (e.key === "ArrowDown") { e.preventDefault(); panY -= 20; apply(); }
+        });
       }
 // Tooltip: show on hover of a mark. Cache the plot rect across mousemove events: it only changes on resize/scroll, so re-measuring on every pixel is wasted layout work (B3-22). A ResizeObserver invalidates the cache; scroll invalidates via the same observer-less fallback (recompute).
       let plotRectCache = null;
@@ -897,6 +981,17 @@ svg.setAttribute("role", "group");
             const series = parseInt(slice.getAttribute("data-series") || "1", 10);
             const index = parseInt(slice.dataset.index || "0", 10);
             this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series, index, value: slice.getAttribute("data-title") || slice.getAttribute("title") } }));
+            return;
+          }
+          // R34-53: nearest-mark selection with pointer tolerance. A tap that
+          // lands on the plot between marks — or on a thin bar/point too small
+          // for a 44px coarse target — still selects the closest datum, so
+          // pointer and keyboard share one selection path and one datum.
+          const nearest = this._nearestMark(e.clientX, e.clientY);
+          if (nearest) {
+            const series = parseInt(nearest.getAttribute("data-series") || "1", 10);
+            const index = parseInt(nearest.dataset.index || "0", 10);
+            this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series, index } }));
           }
         });
         this.addEventListener("keydown", (e) => {

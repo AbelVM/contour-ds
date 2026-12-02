@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-data-brownout": {
+      "id": "contour-data-brownout",
+      "name": "Brownout",
+      "path": "./stories/brownout.stories.js",
+      "stories": {
+        "contour-data-brownout--default": {
+          "id": "contour-data-brownout--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-brownout--level-3": {
+          "id": "contour-data-brownout--level-3",
+          "name": "Level 3",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-brownout--reactivity": {
+          "id": "contour-data-brownout--reactivity",
+          "name": "Reactivity",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

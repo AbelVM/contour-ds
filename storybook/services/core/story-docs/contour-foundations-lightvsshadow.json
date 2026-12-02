@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-foundations-lightvsshadow": {
+      "id": "contour-foundations-lightvsshadow",
+      "name": "LightVsShadow",
+      "path": "./stories/parity.stories.js",
+      "stories": {
+        "contour-foundations-lightvsshadow--default": {
+          "id": "contour-foundations-lightvsshadow--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-foundations-lightvsshadow--reactivity": {
+          "id": "contour-foundations-lightvsshadow--reactivity",
+          "name": "Reactivity",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

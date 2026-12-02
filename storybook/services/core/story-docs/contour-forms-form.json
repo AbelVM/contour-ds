@@ -1,0 +1,37 @@
+{
+  "components": {
+    "contour-forms-form": {
+      "id": "contour-forms-form",
+      "name": "Form",
+      "path": "./stories/form.stories.js",
+      "stories": {
+        "contour-forms-form--default": {
+          "id": "contour-forms-form--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-form--with-fields": {
+          "id": "contour-forms-form--with-fields",
+          "name": "With Fields",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-form--submit-state": {
+          "id": "contour-forms-form--submit-state",
+          "name": "Submit State",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-form--submit-event": {
+          "id": "contour-forms-form--submit-event",
+          "name": "Submit Event",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-form--error-summary": {
+          "id": "contour-forms-form--error-summary",
+          "name": "Error Summary",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

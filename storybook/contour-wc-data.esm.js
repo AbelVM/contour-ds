@@ -1,4 +1,4 @@
-import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, withBrownout, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, watchViewport, wireStates } from "./contour-wc-core.esm.js";
+import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, withBrownout, PROPERTY_FIELDS, normalizeProperty, propertyDescriptor, propertyTypeOf, contourDiagnosticsEnabled, setContourDiagnostics, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, virtualRange, watchViewport, wireStates } from "./contour-wc-core.esm.js";
 
   // ---- Registration: class-only wrappers run last (define() skips claimed names) ----
   define("contour-box", simple(["c-box"]));
@@ -965,6 +965,20 @@ class ContourTable extends ContourBase {
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
       // An authored label names the table; "Table" is the fallback.
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("title") || "Table");
+      // R34-123: a stable, announced selected-count. The region is visually
+      // hidden and polite, so the count is read without shifting the layout;
+      // clearing the selection (select-all off) resets it to empty.
+      let selStatus = this.querySelector(".c-table__selection-status");
+      if (!selStatus) {
+        selStatus = document.createElement("span");
+        selStatus.className = "c-table__selection-status visually-hidden";
+        selStatus.setAttribute("aria-live", "polite");
+        this.appendChild(selStatus);
+      }
+      const selCount = this._selectionControlled
+        ? (this._selectedKeys ? this._selectedKeys.size : 0)
+        : (this._selectedRows ? this._selectedRows.size : 0);
+      selStatus.textContent = selCount ? `${selCount} selected` : "";
       wireStates(this);
       loadRemote(this, "rows");
       if (renderStates(this, "table")) return;
@@ -973,7 +987,7 @@ class ContourTable extends ContourBase {
       const columns = this.getAttribute("columns");
       const rows = remoteData(this, "rows");
       // Slot composition: an authored table wins over the JSON attributes.
-      const authored = Array.from(this.children).filter((n) => !n.classList || !n.classList.contains("c-table-wrap"));
+      const authored = Array.from(this.children).filter((n) => !n.classList || (!n.classList.contains("c-table-wrap") && !n.classList.contains("c-table__selection-status")));
       if (columns && rows && !authored.length) {
         try {
           const cols = JSON.parse(columns);
@@ -1184,9 +1198,10 @@ if (isFilter) {
           let windowStart = 0;
           let visibleData = pageData;
           if (useVirtual) {
-            const maxStart = Math.max(0, pageData.length - windowSize);
-            // Compute from wrapScrollTop, not wrap.scrollTop: clearing the body above already clamped the live scrollTop to 0, so reading it here would always yield windowStart 0 and the table would snap back to the first row on every scroll frame (DW-5).
-            windowStart = Math.min(maxStart, Math.max(0, Math.floor(wrapScrollTop / rowHeight) - overscan));
+            // R34-58: the start clamp is the shared virtualRange geometry (the
+            // grid uses the same helper), so the table and grid agree on where a
+            // scroll offset lands; the table keeps its count-based window size.
+            windowStart = virtualRange(wrapScrollTop, rowHeight, (windowSize - overscan) * rowHeight, pageData.length, overscan).start;
             visibleData = pageData.slice(windowStart, windowStart + windowSize + overscan * 2);
             table.setAttribute("aria-rowcount", String(pageData.length + 1));
             // Record which window is on screen so the scroll handler can tell a scroll that moves the window from one that does not.
@@ -1233,6 +1248,7 @@ if (isSelect) {
                     cb.type = "checkbox";
                     cb.className = "c-table__row-select";
                     cb.dataset.rowIndex = String(windowStart + ri);
+                    cb.setAttribute("aria-label", labelText(this, "select-row", "Select row") + " " + (rowKey ?? (windowStart + ri + 1)));
                     // The base class preserves form-control state across a re-render; UNKEYED checkboxes restore by position, which would paint the pre-sort checked positions onto the new row order (and a virtual window's onto different rows). The preserve key makes that restoration identity-based: a row's checked state follows its datum, and a row newly scrolled into the window keeps the state render gave it.
                     cb.dataset.contourPreserveKey = rowKey;
                     // Controlled mode checks by KEY (survives sort/filter/window moves); legacy mode keeps the positional contract. The checkbox's checked state is the ARIA reflection — a plain <table> row must not carry aria-selected (grid-only state).
@@ -1324,6 +1340,13 @@ if (isSelect) {
       }
     }
 // R25-04: re-assert the selection AFTER the base's form-control restore. That restore preserves user-typed state across a re-render and runs after render(); for a CONTROLLED selection the store-driven state is the truth, so the rendered checks are re-applied here — enhance() runs last on both the connect and the re-render path. Idempotent and window-sized; the select-all box keeps the base's own restoration.
+    // R34-123: refresh the announced selected-count without a full re-render.
+    _updateSelectionStatus() {
+      const st = this.querySelector(".c-table__selection-status");
+      if (!st) return;
+      const n = this._selectionControlled ? (this._selectedKeys ? this._selectedKeys.size : 0) : (this._selectedRows ? this._selectedRows.size : 0);
+      st.textContent = n ? `${n} selected` : "";
+    }
     _applySelectionToDom() {
       this.querySelectorAll(".c-table__row-select").forEach((cb) => {
         const idx = Number(cb.dataset.rowIndex);
@@ -1356,14 +1379,18 @@ if (isSelect) {
       const handleSort = (th) => {
         const idx = Number(th.dataset.sortIndex);
         if (!Number.isFinite(idx)) return;
+        // R34-122: three-state cycle — ascending → descending → none (reset), so
+        // a reader can clear the sort from the header without a separate control.
         if (this._sortCol === idx) {
-          this._sortDir = (this._sortDir === 1) ? -1 : 1;
+          if (this._sortDir === 1) this._sortDir = -1;
+          else { this._sortCol = null; this._sortDir = 1; }
         } else {
           this._sortCol = idx;
           this._sortDir = 1;
         }
-        this.dispatchEvent(new CustomEvent("contour:sort", { bubbles: true, composed: true, detail: { column: idx, direction: this._sortDir === 1 ? "ascending" : "descending" } }));
-        this.dispatchEvent(new CustomEvent("contour:filter-change", { bubbles: true, composed: true, detail: { source: "table", filter: { sort: idx, sortDir: this._sortDir === 1 ? "ascending" : "descending" } } }));
+        const dir = this._sortCol === idx ? (this._sortDir === 1 ? "ascending" : "descending") : "none";
+        this.dispatchEvent(new CustomEvent("contour:sort", { bubbles: true, composed: true, detail: { column: idx, direction: dir } }));
+        this.dispatchEvent(new CustomEvent("contour:filter-change", { bubbles: true, composed: true, detail: { source: "table", filter: { sort: this._sortCol === idx ? idx : null, sortDir: dir } } }));
         this.requestRender();
       };
       this.addEventListener("click", (e) => {
@@ -1456,6 +1483,7 @@ if (isSelect) {
             if (cb.checked) this._selectedRows.add(idx); else this._selectedRows.delete(idx);
           }
           this._applySelectionToDom();
+          this._updateSelectionStatus();
           const rows = Array.from(this._selectedRows);
           const keys = this._selectionKeys();
           this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { rows, key, index: idx } }));
@@ -1478,6 +1506,7 @@ if (isSelect) {
             this._selectedRows = new Set(all.checked ? cbs.map((c) => Number(c.dataset.rowIndex)) : []);
           }
           all.indeterminate = false;
+          this._updateSelectionStatus();
           const rows = Array.from(this._selectedRows);
           const keys = this._selectionKeys();
           this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { rows } }));
@@ -1714,6 +1743,28 @@ class ContourChart extends ContourBase {
 // `range` is JS property, not attr write: chart observes brush/start/end; setter calling setAttribute would re-enter render (wc-contract). Override consumed by render, never reflected back.
   _showsBrush() {
     return this.hasAttribute("brush") || this._rangeOverride !== undefined;
+  }
+  // R34-53: nearest-mark hit tolerance. Given a pointer position, return the
+  // closest visible mark within `tol` px — a mark whose box contains the
+  // pointer wins outright (a tall bar's centre is far from a click near its
+  // top), otherwise the nearest mark centre. Unlaid-out boxes (jsdom, a hidden
+  // plot) are skipped so a zero-size rect never captures a tap.
+  _nearestMark(clientX, clientY, tol = 22) {
+    const plot = this.querySelector(".c-chart__plot");
+    if (!plot) return null;
+    const marks = plot.querySelectorAll(".c-chart__bar, .c-chart__point, .c-donut__slice");
+    let best = null;
+    let bestScore = tol;
+    for (const m of marks) {
+      if (m.getAttribute("aria-hidden") === "true") continue;
+      const r = m.getBoundingClientRect();
+      if (!r.width && !r.height) continue;
+      const inside = clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom;
+      const centre = Math.hypot(clientX - (r.left + r.width / 2), clientY - (r.top + r.height / 2));
+      const score = inside ? 0 : centre;
+      if (score < bestScore) { bestScore = score; best = m; }
+    }
+    return best;
   }
   get range() {
     const override = this._rangeOverride;
@@ -2402,38 +2453,100 @@ svg.setAttribute("role", "group");
           detail: e.detail,
         }));
       });
-      // Zoom/pan (F-10 deferred): wheel to zoom, drag to pan, double-click to reset.
+      // Zoom/pan (F-10; R34-52 keyboard/touch/announced contract): wheel or
+      // `+`/`-`/`0` to zoom, drag or arrow keys to pan, double-click or `0` to
+      // reset. Pointer events with capture cover mouse, touch and pen; a
+      // two-pointer pinch zooms around its midpoint and `pointercancel` settles
+      // back without emitting a phantom change. Every committed change is
+      // announced through a polite live region and a `contour:chart-zoom`
+      // event, so a table, a minimap or an AT user follows the same viewport.
+      // `touch-action: pan-y` (CSS) keeps native vertical page scroll while the
+      // plot owns horizontal pan and pinch — the chart never traps the page.
       if (this.hasAttribute("zoomable")) {
         let zoom = 1, panX = 0, panY = 0;
         const plot = this.querySelector(".c-chart__plot");
-        const apply = () => {
+        // A zoomable plot is a focusable control with its own instructions; the
+        // marks keep their roving tabindex inside it.
+        if (plot) {
+          plot.classList.add("c-chart__plot--zoomable");
+          if (!plot.hasAttribute("tabindex")) plot.setAttribute("tabindex", "0");
+          if (!plot.hasAttribute("aria-label")) {
+            plot.setAttribute("aria-label", labelText(this, "chart", "Chart") + ", zoomable. Use plus and minus to zoom, arrow keys to pan, 0 to reset.");
+          }
+        }
+        const status = this.ensure("[data-chart-zoom-status]", () => {
+          const el = document.createElement("span");
+          el.className = "visually-hidden";
+          el.setAttribute("data-chart-zoom-status", "");
+          el.setAttribute("role", "status");
+          el.setAttribute("aria-live", "polite");
+          return el;
+        });
+        const apply = (announce = true) => {
           if (!plot) return;
           plot.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
           plot.style.transformOrigin = "center center";
+          plot.classList.toggle("is-zoomed", zoom !== 1 || panX !== 0 || panY !== 0);
+          if (!announce) return;
+          status.textContent = `Zoom ${Math.round(zoom * 100)} percent`;
+          this.dispatchEvent(new CustomEvent("contour:chart-zoom", { bubbles: true, composed: true, detail: { zoom, panX, panY } }));
         };
+        const zoomBy = (factor) => { zoom = Math.min(5, Math.max(0.5, zoom * factor)); apply(); };
+        const reset = () => { zoom = 1; panX = 0; panY = 0; apply(); };
         this.addEventListener("wheel", (e) => {
           e.preventDefault();
-          const factor = e.deltaY < 0 ? 1.1 : 0.9;
-          zoom = Math.min(5, Math.max(0.5, zoom * factor));
-          apply();
+          zoomBy(e.deltaY < 0 ? 1.1 : 0.9);
         }, { passive: false });
-        let dragging = false, startX = 0, startY = 0, startPanX = 0, startPanY = 0;
-        this.addEventListener("mousedown", (e) => {
-          if (e.button !== 0) return;
-          dragging = true; startX = e.clientX; startY = e.clientY; startPanX = panX; startPanY = panY;
-          this.style.cursor = "grabbing";
+        // Pointer pan/pinch with capture; a single pointer pans, a second turns
+        // the gesture into a pinch-zoom around the two-pointer midpoint.
+        const pointers = new Map();
+        let dragging = false, startX = 0, startY = 0, startPanX = 0, startPanY = 0, pinchDist = 0, pinchZoom = 1;
+        const spread = () => { const p = [...pointers.values()]; return p.length >= 2 ? Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) : 0; };
+        this.addEventListener("pointerdown", (e) => {
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          try { this.setPointerCapture(e.pointerId); } catch (err) { /* capture unsupported */ }
+          if (pointers.size === 1) {
+            dragging = true; startX = e.clientX; startY = e.clientY; startPanX = panX; startPanY = panY;
+            this.style.cursor = "grabbing";
+          } else if (pointers.size === 2) {
+            dragging = false; pinchDist = spread(); pinchZoom = zoom;
+          }
         });
-        const onMove = (e) => {
+        this.addEventListener("pointermove", (e) => {
+          if (!pointers.has(e.pointerId)) return;
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (pointers.size >= 2 && pinchDist) {
+            zoom = Math.min(5, Math.max(0.5, pinchZoom * (spread() / pinchDist)));
+            apply();
+            return;
+          }
           if (!dragging) return;
           panX = startPanX + (e.clientX - startX);
           panY = startPanY + (e.clientY - startY);
-          apply();
+          apply(false); // pan is not announced per-pixel; pointerup settles it
+        });
+        const endPointer = (e) => {
+          pointers.delete(e.pointerId);
+          try { this.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+          if (pointers.size < 2) pinchDist = 0;
+          if (pointers.size === 0) { dragging = false; this.style.cursor = ""; apply(); }
         };
-        const onUp = () => { if (dragging) { dragging = false; this.style.cursor = ""; } };
-        window.addEventListener("mousemove", onMove);
-        window.addEventListener("mouseup", onUp);
-        onDispose(this, () => { window.removeEventListener("mousemove", onMove); window.removeEventListener("mouseup", onUp); });
-        this.addEventListener("dblclick", () => { zoom = 1; panX = 0; panY = 0; apply(); });
+        this.addEventListener("pointerup", endPointer);
+        this.addEventListener("pointercancel", endPointer);
+        this.addEventListener("dblclick", reset);
+        // Keyboard (plot-focused only): +/= zoom in, -/_ zoom out, 0 reset,
+        // arrows pan. Marks keep their own Enter/Space/arrow contract.
+        this.addEventListener("keydown", (e) => {
+          if (e.target !== plot) return;
+          if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomBy(1.1); }
+          else if (e.key === "-" || e.key === "_") { e.preventDefault(); zoomBy(0.9); }
+          else if (e.key === "0") { e.preventDefault(); reset(); }
+          else if (e.key === "ArrowLeft") { e.preventDefault(); panX += 20; apply(); }
+          else if (e.key === "ArrowRight") { e.preventDefault(); panX -= 20; apply(); }
+          else if (e.key === "ArrowUp") { e.preventDefault(); panY += 20; apply(); }
+          else if (e.key === "ArrowDown") { e.preventDefault(); panY -= 20; apply(); }
+        });
       }
 // Tooltip: show on hover of a mark. Cache the plot rect across mousemove events: it only changes on resize/scroll, so re-measuring on every pixel is wasted layout work (B3-22). A ResizeObserver invalidates the cache; scroll invalidates via the same observer-less fallback (recompute).
       let plotRectCache = null;
@@ -2508,6 +2621,17 @@ svg.setAttribute("role", "group");
             const series = parseInt(slice.getAttribute("data-series") || "1", 10);
             const index = parseInt(slice.dataset.index || "0", 10);
             this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series, index, value: slice.getAttribute("data-title") || slice.getAttribute("title") } }));
+            return;
+          }
+          // R34-53: nearest-mark selection with pointer tolerance. A tap that
+          // lands on the plot between marks — or on a thin bar/point too small
+          // for a 44px coarse target — still selects the closest datum, so
+          // pointer and keyboard share one selection path and one datum.
+          const nearest = this._nearestMark(e.clientX, e.clientY);
+          if (nearest) {
+            const series = parseInt(nearest.getAttribute("data-series") || "1", 10);
+            const index = parseInt(nearest.dataset.index || "0", 10);
+            this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series, index } }));
           }
         });
         this.addEventListener("keydown", (e) => {
@@ -3437,8 +3561,11 @@ class ContourBrush extends ContourBase {
       const max = () => parseFloat(this.getAttribute("max") || "100");
       const toValue = (clientX) => {
         const r = this.getBoundingClientRect();
-        const ratio = Math.max(0, Math.min(1, (clientX - r.left) / (r.width || 1)));
-        return min() + ratio * (max() - min());
+        // R34-09: in RTL the logical start is at the right, so the physical
+        // ratio is mirrored — the pointer maps to the same track unit either way.
+        const rtl = (this.ownerDocument.defaultView ? this.ownerDocument.defaultView.getComputedStyle(this).direction : "ltr") === "rtl";
+        const ratio = rtl ? (r.right - clientX) / (r.width || 1) : (clientX - r.left) / (r.width || 1);
+        return min() + Math.max(0, Math.min(1, ratio)) * (max() - min());
       };
       this.addEventListener("pointerdown", (e) => {
         const handle = e.target && e.target.classList && e.target.classList.contains("c-brush__handle") ? e.target : null;
@@ -3513,11 +3640,15 @@ class ContourBrush extends ContourBase {
           return;
         }
         let handled = true;
-        if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+        // R34-09: in RTL the arrow keys follow the logical direction.
+        const rtl = (this.ownerDocument.defaultView ? this.ownerDocument.defaultView.getComputedStyle(this).direction : "ltr") === "rtl";
+        const leftKey = rtl ? "ArrowRight" : "ArrowLeft";
+        const rightKey = rtl ? "ArrowLeft" : "ArrowRight";
+        if (e.key === leftKey || e.key === "ArrowDown") {
           if (which === "start") ns -= step;
           else if (which === "end") ne -= step;
           else { const w = ne - ns; ns -= step; ne = ns + w; }
-        } else if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+        } else if (e.key === rightKey || e.key === "ArrowUp") {
           if (which === "start") ns += step;
           else if (which === "end") ne += step;
           else { const w = ne - ns; ne += step; ns = ne - w; }
@@ -4336,14 +4467,34 @@ define("contour-pivot", ContourPivot);
  * Attributes: `loading`, `error`, `empty`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourWidgetState extends ContourBase {
-    static get observed() { return ["loading", "error", "empty", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
-    static get properties() { return { loading: { attribute: "loading" }, error: { attribute: "error" }, empty: { attribute: "empty" }, retry: { attribute: "retry" }, src: { attribute: "src" } }; }
+    static get observed() { return ["loading", "error", "empty", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache", "analysis-state"]; }
+    static get properties() { return { loading: { attribute: "loading" }, error: { attribute: "error" }, empty: { attribute: "empty" }, retry: { attribute: "retry" }, src: { attribute: "src" }, "analysis-state": { attribute: "analysis-state" } }; }
     render() {
       this.classList.add("c-widget-state");
       wireStates(this);
       loadRemote(this, []);
       if (renderStates(this, "widget-state")) return;
-      // if no state, render slotted content (already in DOM)
+      // R34-162: reflect the shared analysis state (loading/stale/partial/
+      // filtered/selected/locked/pinned) as data-analysis-state + a label so a
+      // dashboard shell and assistive tech read one vocabulary, not per-widget
+      // words. Rendered only in the ready branch — the load lifecycle owns the
+      // loading/error/empty chrome above.
+      const as = this.getAttribute("analysis-state");
+      if (as) {
+        const label = setAnalysisState(this, as);
+        let badge = this.querySelector(".c-widget-state__analysis");
+        if (!badge) {
+          badge = document.createElement("span");
+          badge.className = "c-widget-state__analysis visually-hidden";
+          badge.dataset.contourGenerated = "1";
+          this.appendChild(badge);
+        }
+        badge.textContent = label;
+      } else if (this.hasAttribute("data-analysis-state")) {
+        setAnalysisState(this, null);
+        const badge = this.querySelector(".c-widget-state__analysis");
+        if (badge) badge.remove();
+      }
     }
     enhance() {}
   }
@@ -4791,7 +4942,7 @@ class ContourMetricsFull extends ContourBase {
  */
 class ContourSelectionGroup extends ContourBase {
     static get observed() { return ["selected", "mode"]; }
-    static get properties() { return { selected: { attribute: "selected" }, mode: { attribute: "mode" } }; }
+    static get properties() { return { selected: { attribute: "selected", controlled: true }, mode: { attribute: "mode" } }; }
     render() {
       this.classList.add("c-selection-group");
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
@@ -4829,8 +4980,8 @@ class ContourSelectionGroup extends ContourBase {
  * Attributes: `title`, `ramp`, `scale`, `items`, `method`, `norm`, `selectable`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `glyphs`, `thresholds`, `breaks`, `no-data-color`, `size`, `table`, `classification`, `audit`, `continuous`, `ends`, `caption`.
  */
 class ContourLegend extends ContourBase {
-    static get observed() { return ["title", "ramp", "scale", "items", "method", "norm", "selectable", "brownout", "brownout-level", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "glyphs", "thresholds", "breaks", "no-data-color", "no-data-label", "size", "table", "classification", "audit", "continuous", "ends", "caption", "graduated", "cache-key", "no-cache"]; }
-    static get properties() { return { title: { attribute: "title" }, ramp: { attribute: "ramp" }, scale: { attribute: "scale" }, items: { attribute: "items" }, method: { attribute: "method" }, norm: { attribute: "norm" }, selectable: { attribute: "selectable", type: Boolean }, src: { attribute: "src" }, graduated: { attribute: "graduated", type: Boolean } }; }
+    static get observed() { return ["title", "ramp", "scale", "items", "method", "norm", "selectable", "brownout", "brownout-level", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "glyphs", "thresholds", "breaks", "no-data-color", "no-data-label", "size", "table", "classification", "audit", "continuous", "ends", "caption", "graduated", "cache-key", "no-cache", "domain", "reverse"]; }
+    static get properties() { return { title: { attribute: "title" }, ramp: { attribute: "ramp" }, scale: { attribute: "scale" }, items: { attribute: "items" }, method: { attribute: "method" }, norm: { attribute: "norm" }, selectable: { attribute: "selectable", type: Boolean }, src: { attribute: "src" }, graduated: { attribute: "graduated", type: Boolean }, domain: { attribute: "domain" }, reverse: { attribute: "reverse", type: Boolean } }; }
     render() {
       this.classList.add("c-legend");
       const graduated = this.hasAttribute("graduated");
@@ -5052,6 +5203,19 @@ class ContourLegend extends ContourBase {
          const c = this.querySelector(".c-legend__classification");
          if (c) c.remove();
        }
+       // R34-169: value domain + ramp direction. The domain names the mapped
+       // range; `reverse` flips the ramp so a high-is-low scale reads correctly.
+       const domain = this.getAttribute("domain");
+       if (domain) {
+         const d = this.ensure(".c-legend__domain", () => { const el = document.createElement("div"); el.className = "c-legend__domain"; return el; });
+         const parts = domain.split(",");
+         d.textContent = (labelText(this, "domain", "Domain") || "Domain") + ": " + parts.join(" – ");
+       } else {
+         const d = this.querySelector(".c-legend__domain");
+         if (d) d.remove();
+       }
+       if (this.hasAttribute("reverse")) this.classList.add("c-legend--reverse");
+       else this.classList.remove("c-legend--reverse");
        // data table (collapsible)
        const tableAttr = this.getAttribute("table");
        if (tableAttr) {
@@ -6021,8 +6185,24 @@ class ContourErrorBoundary extends ContourBase {
   define("contour-error-boundary", ContourErrorBoundary);
 
 class ContourDataExport extends ContourBase {
-    static get observed() { return ["data", "format", "filename", "label"]; }
-    static get properties() { return { data: { attribute: "data" }, format: { attribute: "format" }, filename: { attribute: "filename" }, label: { attribute: "label" } }; }
+    static get observed() { return ["data", "format", "filename", "label", "scope", "crs", "provenance", "selected"]; }
+    static get properties() { return { data: { attribute: "data" }, format: { attribute: "format" }, filename: { attribute: "filename" }, label: { attribute: "label" }, scope: { attribute: "scope" }, crs: { attribute: "crs" }, provenance: { attribute: "provenance" }, selected: { attribute: "selected" } }; }
+// R34-164: export intent. `scope` narrows the `data` array to the rows a
+// consumer means to export — visible / filtered / selected / all (default).
+// `selected` is a JSON array of row keys (or rows carrying `selected: true`);
+// `visible`/`filtered` read a per-row flag so a host that already computed the
+// view can hand the full array and let the export honour the scope.
+  scopeRows(rows, scope) {
+    if (scope === "selected") {
+      let keys = null;
+      const sel = this.getAttribute("selected");
+      if (sel) { try { const a = JSON.parse(sel); if (Array.isArray(a)) keys = new Set(a.map((k) => String(k))); } catch (e) { warnBadJson(this, "selected", e); } }
+      return rows.filter((r) => (keys ? keys.has(String(r && (r.key ?? r.id ?? ""))) : !!(r && r.selected)));
+    }
+    if (scope === "visible") return rows.filter((r) => r && r.visible !== false);
+    if (scope === "filtered") return rows.filter((r) => r && r.filtered !== true);
+    return rows;
+  }
     render() {
       this.classList.add("c-data-export");
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
@@ -6057,20 +6237,26 @@ class ContourDataExport extends ContourBase {
         if (!btn || !this.contains(btn)) return;
         const rawFmt = (this.getAttribute("format") || "json").toLowerCase();
         const fmt = (rawFmt === "csv" || rawFmt === "json") ? rawFmt : (console.warn("[contour-data-export] unsupported format:", rawFmt), "json");
+        const scope = (this.getAttribute("scope") || "all").toLowerCase();
         const raw = this.getAttribute("data") || "[]";
+        let allRows = [];
+        let parsed = false;
+        try { const a = JSON.parse(raw); if (Array.isArray(a)) { allRows = a; parsed = true; } } catch (err) { warnBadJson(this, "data", err); }
+        const rows = this.scopeRows(allRows, scope);
+        const count = rows.length;
+        const total = allRows.length;
         let text = raw;
-        if (fmt === "csv") {
-          try {
-            const arr = JSON.parse(raw);
-            if (Array.isArray(arr)) {
-              if (arr.length === 0) {
-                text = "";
-              } else {
-                const keys = Object.keys(arr[0]);
-                text = [keys.map(csvCell).join(",")].concat(arr.map((r) => keys.map((k) => csvCell(r[k])).join(","))).join("\r\n");
-              }
+        if (parsed && (scope !== "all" || fmt === "csv")) {
+          if (fmt === "csv") {
+            if (rows.length === 0) {
+              text = "";
+            } else {
+              const keys = Object.keys(rows[0]);
+              text = [keys.map(csvCell).join(",")].concat(rows.map((r) => keys.map((k) => csvCell(r[k])).join(","))).join("\r\n");
             }
-          } catch (err) { warnBadJson(this, "data", err); }
+          } else {
+            text = JSON.stringify(rows);
+          }
         }
         // R31-49: prepend a UTF-8 BOM to CSV so Excel/Sheets read non-ASCII
         // correctly; revoke the object URL asynchronously so the download has
@@ -6078,23 +6264,44 @@ class ContourDataExport extends ContourBase {
         // it in some engines).
         const blob = new Blob([fmt === "csv" ? "\uFEFF" + text : text], { type: fmt === "csv" ? "text/csv" : "application/json" });
         const url = URL.createObjectURL(blob);
+        const filename = this.getAttribute("filename") || ("export." + fmt);
         const a = document.createElement("a");
         a.href = url;
-        a.download = this.getAttribute("filename") || ("export." + fmt);
+        a.download = filename;
         document.body.appendChild(a);
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 0);
-        this.dispatchEvent(new CustomEvent("contour:export", { bubbles: true, composed: true, detail: { format: fmt } }));
+        // R34-164: file metadata + intent so a host can report what was written
+        // (scope, count/total for progress, resolved filename, CRS/provenance).
+        const detail = { format: fmt, scope, count, total, filename };
+        const crs = this.getAttribute("crs");
+        if (crs) detail.crs = crs;
+        const provenance = this.getAttribute("provenance");
+        if (provenance) detail.provenance = provenance;
+        this.dispatchEvent(new CustomEvent("contour:export", { bubbles: true, composed: true, detail }));
       });
     }
   }
   define("contour-data-export", ContourDataExport);
 
 // Query builder: field/operator/value rows with AND/OR connectors, remove button per row, Add rule button; renders from `query` JSON, emits contour:change.
+/**
+ * Read a rule's value from its type-aware editor (R34-165): a range is two
+ * inputs joined "low,high", a null checkbox is the string "null", everything
+ * else is the single control's value.
+ */
+function readRuleValue(row) {
+  const low = row.querySelector('.c-query-builder__value[data-part="low"]');
+  const high = row.querySelector('.c-query-builder__value[data-part="high"]');
+  if (low || high) return [low ? low.value : "", high ? high.value : ""].join(",");
+  const nullBox = row.querySelector(".c-query-builder__null");
+  if (nullBox) return nullBox.checked ? "null" : "";
+  return row.querySelector(".c-query-builder__value")?.value || "";
+}
 class ContourQueryBuilder extends ContourBase {
-  static get observed() { return ["query", "fields"]; }
-  static get properties() { return { query: { attribute: "query" }, fields: { attribute: "fields" } }; }
+  static get observed() { return ["query", "fields", "draft"]; }
+  static get properties() { return { query: { attribute: "query" }, fields: { attribute: "fields" }, draft: { attribute: "draft", type: Boolean } }; }
 // Single reader for whole component: add/remove/move/group-edit all need same DOM→query projection; three copies had drifted (connector never read, AND/OR edits silently dropped).
   readRules() {
     const rows = [];
@@ -6103,13 +6310,19 @@ class ContourQueryBuilder extends ContourBase {
     const conns = Array.from(this.querySelectorAll(".c-query-builder__connector__op"));
     nodes.forEach((r, i) => {
       const rule = {
+// R34-165: stable identity. A rule keeps its `id` across structural edits so a
+// consumer's optimistic write targets the same rule, not the row that slid into
+// its index.
+        id: r.dataset.ruleId || ("r" + i),
         field: r.querySelector(".c-query-builder__field")?.value || "",
         op: r.querySelector(".c-query-builder__op")?.value || "=",
-        value: r.querySelector(".c-query-builder__value")?.value || "",
+        value: readRuleValue(r),
       };
       if (i > 0 && conns[i - 1]) rule.connector = conns[i - 1].value || "AND";
       const g = r.closest(".c-query-builder__group");
       if (g) rule.group = g._groupName || "";
+      // R34-165: NOT is a per-rule negation, a shape+word toggle (never colour).
+      if (r.querySelector(".c-query-builder__not")?.getAttribute("aria-pressed") === "true") rule.not = true;
       rows.push(rule);
     });
     return rows;
@@ -6126,17 +6339,35 @@ class ContourQueryBuilder extends ContourBase {
   attributeChangedCallback(name, oldValue, newValue) {
     if (name === "query" && this._suppressQueryRender) return;
     super.attributeChangedCallback(name, oldValue, newValue);
+    // R34-165: removing `draft` finalizes the held draft into `query`.
+    if (name === "draft" && oldValue != null && newValue == null && this._draftRows) {
+      this.commitDraft();
+    }
   }
   // Write the model back and say so.
   commit(rows, rerender = true) {
-    if (rerender) {
+    // R34-165: draft/commit. In draft mode edits are held locally and announced
+    // with draft:true; the author's `query` attribute is untouched until the
+    // draft is committed (attribute removed or commitDraft() called).
+    const draft = this.hasAttribute("draft");
+    if (draft) {
+      this._draftRows = rows;
+    } else if (rerender) {
       this.setAttribute("query", JSON.stringify(rows));
     } else {
       this._suppressQueryRender = true;
       try { this.setAttribute("query", JSON.stringify(rows)); }
       finally { this._suppressQueryRender = false; }
     }
-    this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { query: rows } }));
+    this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { query: rows, draft } }));
+  }
+  // Finalize a draft: write it to `query` and announce draft:false (R34-165).
+  commitDraft() {
+    const rows = this._draftRows || this.readRules();
+    this._draftRows = null;
+    this.removeAttribute("draft");
+    this.setAttribute("query", JSON.stringify(rows));
+    this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { query: rows, draft: false } }));
   }
   render() {
     this.classList.add("c-query-builder");
@@ -6145,7 +6376,12 @@ class ContourQueryBuilder extends ContourBase {
     if (fields) { try { fieldList = JSON.parse(fields); } catch (e) { fieldList = []; } }
     const query = this.getAttribute("query");
     let rules = [];
-    if (query) { try { rules = JSON.parse(query); } catch (e) { rules = []; } }
+    // R34-165: in draft mode the rows come from the held draft, not the attr.
+    if (this.hasAttribute("draft") && this._draftRows) {
+      rules = this._draftRows;
+    } else if (query) { try { rules = JSON.parse(query); } catch (e) { rules = []; } }
+    // Field metadata (type/options) drives the value editor (R34-165).
+    const fieldMeta = (name) => fieldList.find((f) => (typeof f === "string" ? f : (f.value || f.label || "")) === name) || {};
     const list = this.ensure(".c-query-builder__list", () => { const el = document.createElement("div"); el.className = "c-query-builder__list"; return el; });
     Array.from(list.querySelectorAll(".c-query-builder__row, .c-query-builder__connector, .c-query-builder__group")).forEach((n) => n.remove());
     let currentGroup = null;
@@ -6201,6 +6437,7 @@ class ContourQueryBuilder extends ContourBase {
       }
       const row = document.createElement("div");
       row.className = "c-query-builder__row";
+      row.dataset.ruleId = rule.id || ("r" + i);
       const field = document.createElement("select");
       field.className = "c-input c-query-builder__field";
       field.setAttribute("aria-label", labelText(this, "field", "Field") + " " + (i + 1));
@@ -6220,13 +6457,53 @@ class ContourQueryBuilder extends ContourBase {
         if (o === rule.op) opt.selected = true;
         op.appendChild(opt);
       });
-      const val = document.createElement("input");
-      val.className = "c-input c-query-builder__value";
-      val.type = "text";
-// Value attr is identity for base class restore; without it, control matched by index which shifts after structural edits (DW-4).
-      val.setAttribute("value", rule.value || "");
-      val.value = rule.value || "";
-      val.setAttribute("aria-label", labelText(this, "value", "Value") + " " + (i + 1));
+// R34-165: type-aware value editor from field metadata — date picker, enum
+// select, null checkbox, range (two inputs), text fallback.
+      const meta = fieldMeta(rule.field);
+      const vtype = meta.type || "text";
+      const mkText = (type, value, part) => {
+        const el = document.createElement("input");
+        el.className = "c-input c-query-builder__value";
+        el.type = type;
+        if (part) el.dataset.part = part;
+        el.setAttribute("value", value || "");
+        el.value = value || "";
+        el.setAttribute("aria-label", labelText(this, "value", "Value") + " " + (i + 1) + (part ? " " + part : ""));
+        return el;
+      };
+      let val;
+      if (vtype === "enum" && Array.isArray(meta.options) && meta.options.length) {
+        val = document.createElement("select");
+        val.className = "c-input c-query-builder__value";
+        val.setAttribute("aria-label", labelText(this, "value", "Value") + " " + (i + 1));
+        meta.options.forEach((o) => {
+          const opt = document.createElement("option");
+          opt.value = typeof o === "string" ? o : (o.value ?? o);
+          opt.textContent = typeof o === "string" ? o : (o.label ?? o.value ?? o);
+          if (opt.value === rule.value) opt.selected = true;
+          val.appendChild(opt);
+        });
+      } else if (vtype === "null") {
+        val = document.createElement("input");
+        val.type = "checkbox";
+        val.className = "c-query-builder__value c-query-builder__null";
+        val.checked = rule.value === "null";
+        val.setAttribute("aria-label", labelText(this, "is-null", "Is null") + " " + (i + 1));
+      } else if (vtype === "range") {
+        const parts = String(rule.value || "").split(",");
+        val = document.createDocumentFragment();
+        val.appendChild(mkText("number", parts[0], "low"));
+        val.appendChild(mkText("number", parts[1], "high"));
+      } else {
+        val = mkText(vtype === "date" ? "date" : "text", rule.value);
+      }
+// R34-165: NOT is a per-rule negation toggle (shape+word, aria-pressed).
+      const notBtn = document.createElement("button");
+      notBtn.type = "button";
+      notBtn.className = "c-btn c-btn--sm c-btn--ghost c-query-builder__not";
+      notBtn.setAttribute("aria-label", labelText(this, "negate", "Negate") + " " + (i + 1));
+      notBtn.setAttribute("aria-pressed", rule.not ? "true" : "false");
+      notBtn.textContent = "NOT";
 // Reordering (WC5-75): buttons not drag handles (pointer-only), so keyboard can reach same operation.
       const up = document.createElement("button");
       up.type = "button";
@@ -6245,7 +6522,7 @@ class ContourQueryBuilder extends ContourBase {
       remove.className = "c-btn c-btn--sm c-btn--ghost c-query-builder__remove";
       remove.setAttribute("aria-label", labelText(this, "remove-rule", "Remove rule") + " " + (i + 1));
       remove.textContent = "\u00d7";
-      row.appendChild(field); row.appendChild(op); row.appendChild(val);
+      row.appendChild(field); row.appendChild(op); row.appendChild(val); row.appendChild(notBtn);
       row.appendChild(up); row.appendChild(down); row.appendChild(remove);
       if (currentGroup) currentGroup.appendChild(row); else list.appendChild(row);
     });
@@ -6272,6 +6549,14 @@ class ContourQueryBuilder extends ContourBase {
     this.addEventListener("click", (e) => {
       const t = e.target;
       if (!(t instanceof Element)) return;
+      // R34-165: NOT toggle flips aria-pressed and commits the negation.
+      const notBtn = t.closest(".c-query-builder__not");
+      if (notBtn) {
+        const next = notBtn.getAttribute("aria-pressed") !== "true";
+        notBtn.setAttribute("aria-pressed", String(next));
+        this.commit(this.readRules(), false);
+        return;
+      }
       if (t.closest(".c-query-builder__add")) {
         const conns = this.readRules().map((r) => r.connector);
         const rows = this.readRules();

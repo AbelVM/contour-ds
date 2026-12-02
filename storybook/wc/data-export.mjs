@@ -73,8 +73,24 @@ class ContourErrorBoundary extends ContourBase {
   define("contour-error-boundary", ContourErrorBoundary);
 
 class ContourDataExport extends ContourBase {
-    static get observed() { return ["data", "format", "filename", "label"]; }
-    static get properties() { return { data: { attribute: "data" }, format: { attribute: "format" }, filename: { attribute: "filename" }, label: { attribute: "label" } }; }
+    static get observed() { return ["data", "format", "filename", "label", "scope", "crs", "provenance", "selected"]; }
+    static get properties() { return { data: { attribute: "data" }, format: { attribute: "format" }, filename: { attribute: "filename" }, label: { attribute: "label" }, scope: { attribute: "scope" }, crs: { attribute: "crs" }, provenance: { attribute: "provenance" }, selected: { attribute: "selected" } }; }
+// R34-164: export intent. `scope` narrows the `data` array to the rows a
+// consumer means to export — visible / filtered / selected / all (default).
+// `selected` is a JSON array of row keys (or rows carrying `selected: true`);
+// `visible`/`filtered` read a per-row flag so a host that already computed the
+// view can hand the full array and let the export honour the scope.
+  scopeRows(rows, scope) {
+    if (scope === "selected") {
+      let keys = null;
+      const sel = this.getAttribute("selected");
+      if (sel) { try { const a = JSON.parse(sel); if (Array.isArray(a)) keys = new Set(a.map((k) => String(k))); } catch (e) { warnBadJson(this, "selected", e); } }
+      return rows.filter((r) => (keys ? keys.has(String(r && (r.key ?? r.id ?? ""))) : !!(r && r.selected)));
+    }
+    if (scope === "visible") return rows.filter((r) => r && r.visible !== false);
+    if (scope === "filtered") return rows.filter((r) => r && r.filtered !== true);
+    return rows;
+  }
     render() {
       this.classList.add("c-data-export");
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
@@ -109,20 +125,26 @@ class ContourDataExport extends ContourBase {
         if (!btn || !this.contains(btn)) return;
         const rawFmt = (this.getAttribute("format") || "json").toLowerCase();
         const fmt = (rawFmt === "csv" || rawFmt === "json") ? rawFmt : (console.warn("[contour-data-export] unsupported format:", rawFmt), "json");
+        const scope = (this.getAttribute("scope") || "all").toLowerCase();
         const raw = this.getAttribute("data") || "[]";
+        let allRows = [];
+        let parsed = false;
+        try { const a = JSON.parse(raw); if (Array.isArray(a)) { allRows = a; parsed = true; } } catch (err) { warnBadJson(this, "data", err); }
+        const rows = this.scopeRows(allRows, scope);
+        const count = rows.length;
+        const total = allRows.length;
         let text = raw;
-        if (fmt === "csv") {
-          try {
-            const arr = JSON.parse(raw);
-            if (Array.isArray(arr)) {
-              if (arr.length === 0) {
-                text = "";
-              } else {
-                const keys = Object.keys(arr[0]);
-                text = [keys.map(csvCell).join(",")].concat(arr.map((r) => keys.map((k) => csvCell(r[k])).join(","))).join("\r\n");
-              }
+        if (parsed && (scope !== "all" || fmt === "csv")) {
+          if (fmt === "csv") {
+            if (rows.length === 0) {
+              text = "";
+            } else {
+              const keys = Object.keys(rows[0]);
+              text = [keys.map(csvCell).join(",")].concat(rows.map((r) => keys.map((k) => csvCell(r[k])).join(","))).join("\r\n");
             }
-          } catch (err) { warnBadJson(this, "data", err); }
+          } else {
+            text = JSON.stringify(rows);
+          }
         }
         // R31-49: prepend a UTF-8 BOM to CSV so Excel/Sheets read non-ASCII
         // correctly; revoke the object URL asynchronously so the download has
@@ -130,23 +152,44 @@ class ContourDataExport extends ContourBase {
         // it in some engines).
         const blob = new Blob([fmt === "csv" ? "\uFEFF" + text : text], { type: fmt === "csv" ? "text/csv" : "application/json" });
         const url = URL.createObjectURL(blob);
+        const filename = this.getAttribute("filename") || ("export." + fmt);
         const a = document.createElement("a");
         a.href = url;
-        a.download = this.getAttribute("filename") || ("export." + fmt);
+        a.download = filename;
         document.body.appendChild(a);
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 0);
-        this.dispatchEvent(new CustomEvent("contour:export", { bubbles: true, composed: true, detail: { format: fmt } }));
+        // R34-164: file metadata + intent so a host can report what was written
+        // (scope, count/total for progress, resolved filename, CRS/provenance).
+        const detail = { format: fmt, scope, count, total, filename };
+        const crs = this.getAttribute("crs");
+        if (crs) detail.crs = crs;
+        const provenance = this.getAttribute("provenance");
+        if (provenance) detail.provenance = provenance;
+        this.dispatchEvent(new CustomEvent("contour:export", { bubbles: true, composed: true, detail }));
       });
     }
   }
   define("contour-data-export", ContourDataExport);
 
 // Query builder: field/operator/value rows with AND/OR connectors, remove button per row, Add rule button; renders from `query` JSON, emits contour:change.
+/**
+ * Read a rule's value from its type-aware editor (R34-165): a range is two
+ * inputs joined "low,high", a null checkbox is the string "null", everything
+ * else is the single control's value.
+ */
+function readRuleValue(row) {
+  const low = row.querySelector('.c-query-builder__value[data-part="low"]');
+  const high = row.querySelector('.c-query-builder__value[data-part="high"]');
+  if (low || high) return [low ? low.value : "", high ? high.value : ""].join(",");
+  const nullBox = row.querySelector(".c-query-builder__null");
+  if (nullBox) return nullBox.checked ? "null" : "";
+  return row.querySelector(".c-query-builder__value")?.value || "";
+}
 class ContourQueryBuilder extends ContourBase {
-  static get observed() { return ["query", "fields"]; }
-  static get properties() { return { query: { attribute: "query" }, fields: { attribute: "fields" } }; }
+  static get observed() { return ["query", "fields", "draft"]; }
+  static get properties() { return { query: { attribute: "query" }, fields: { attribute: "fields" }, draft: { attribute: "draft", type: Boolean } }; }
 // Single reader for whole component: add/remove/move/group-edit all need same DOM→query projection; three copies had drifted (connector never read, AND/OR edits silently dropped).
   readRules() {
     const rows = [];
@@ -155,13 +198,19 @@ class ContourQueryBuilder extends ContourBase {
     const conns = Array.from(this.querySelectorAll(".c-query-builder__connector__op"));
     nodes.forEach((r, i) => {
       const rule = {
+// R34-165: stable identity. A rule keeps its `id` across structural edits so a
+// consumer's optimistic write targets the same rule, not the row that slid into
+// its index.
+        id: r.dataset.ruleId || ("r" + i),
         field: r.querySelector(".c-query-builder__field")?.value || "",
         op: r.querySelector(".c-query-builder__op")?.value || "=",
-        value: r.querySelector(".c-query-builder__value")?.value || "",
+        value: readRuleValue(r),
       };
       if (i > 0 && conns[i - 1]) rule.connector = conns[i - 1].value || "AND";
       const g = r.closest(".c-query-builder__group");
       if (g) rule.group = g._groupName || "";
+      // R34-165: NOT is a per-rule negation, a shape+word toggle (never colour).
+      if (r.querySelector(".c-query-builder__not")?.getAttribute("aria-pressed") === "true") rule.not = true;
       rows.push(rule);
     });
     return rows;
@@ -178,17 +227,35 @@ class ContourQueryBuilder extends ContourBase {
   attributeChangedCallback(name, oldValue, newValue) {
     if (name === "query" && this._suppressQueryRender) return;
     super.attributeChangedCallback(name, oldValue, newValue);
+    // R34-165: removing `draft` finalizes the held draft into `query`.
+    if (name === "draft" && oldValue != null && newValue == null && this._draftRows) {
+      this.commitDraft();
+    }
   }
   // Write the model back and say so.
   commit(rows, rerender = true) {
-    if (rerender) {
+    // R34-165: draft/commit. In draft mode edits are held locally and announced
+    // with draft:true; the author's `query` attribute is untouched until the
+    // draft is committed (attribute removed or commitDraft() called).
+    const draft = this.hasAttribute("draft");
+    if (draft) {
+      this._draftRows = rows;
+    } else if (rerender) {
       this.setAttribute("query", JSON.stringify(rows));
     } else {
       this._suppressQueryRender = true;
       try { this.setAttribute("query", JSON.stringify(rows)); }
       finally { this._suppressQueryRender = false; }
     }
-    this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { query: rows } }));
+    this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { query: rows, draft } }));
+  }
+  // Finalize a draft: write it to `query` and announce draft:false (R34-165).
+  commitDraft() {
+    const rows = this._draftRows || this.readRules();
+    this._draftRows = null;
+    this.removeAttribute("draft");
+    this.setAttribute("query", JSON.stringify(rows));
+    this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { query: rows, draft: false } }));
   }
   render() {
     this.classList.add("c-query-builder");
@@ -197,7 +264,12 @@ class ContourQueryBuilder extends ContourBase {
     if (fields) { try { fieldList = JSON.parse(fields); } catch (e) { fieldList = []; } }
     const query = this.getAttribute("query");
     let rules = [];
-    if (query) { try { rules = JSON.parse(query); } catch (e) { rules = []; } }
+    // R34-165: in draft mode the rows come from the held draft, not the attr.
+    if (this.hasAttribute("draft") && this._draftRows) {
+      rules = this._draftRows;
+    } else if (query) { try { rules = JSON.parse(query); } catch (e) { rules = []; } }
+    // Field metadata (type/options) drives the value editor (R34-165).
+    const fieldMeta = (name) => fieldList.find((f) => (typeof f === "string" ? f : (f.value || f.label || "")) === name) || {};
     const list = this.ensure(".c-query-builder__list", () => { const el = document.createElement("div"); el.className = "c-query-builder__list"; return el; });
     Array.from(list.querySelectorAll(".c-query-builder__row, .c-query-builder__connector, .c-query-builder__group")).forEach((n) => n.remove());
     let currentGroup = null;
@@ -253,6 +325,7 @@ class ContourQueryBuilder extends ContourBase {
       }
       const row = document.createElement("div");
       row.className = "c-query-builder__row";
+      row.dataset.ruleId = rule.id || ("r" + i);
       const field = document.createElement("select");
       field.className = "c-input c-query-builder__field";
       field.setAttribute("aria-label", labelText(this, "field", "Field") + " " + (i + 1));
@@ -272,13 +345,53 @@ class ContourQueryBuilder extends ContourBase {
         if (o === rule.op) opt.selected = true;
         op.appendChild(opt);
       });
-      const val = document.createElement("input");
-      val.className = "c-input c-query-builder__value";
-      val.type = "text";
-// Value attr is identity for base class restore; without it, control matched by index which shifts after structural edits (DW-4).
-      val.setAttribute("value", rule.value || "");
-      val.value = rule.value || "";
-      val.setAttribute("aria-label", labelText(this, "value", "Value") + " " + (i + 1));
+// R34-165: type-aware value editor from field metadata — date picker, enum
+// select, null checkbox, range (two inputs), text fallback.
+      const meta = fieldMeta(rule.field);
+      const vtype = meta.type || "text";
+      const mkText = (type, value, part) => {
+        const el = document.createElement("input");
+        el.className = "c-input c-query-builder__value";
+        el.type = type;
+        if (part) el.dataset.part = part;
+        el.setAttribute("value", value || "");
+        el.value = value || "";
+        el.setAttribute("aria-label", labelText(this, "value", "Value") + " " + (i + 1) + (part ? " " + part : ""));
+        return el;
+      };
+      let val;
+      if (vtype === "enum" && Array.isArray(meta.options) && meta.options.length) {
+        val = document.createElement("select");
+        val.className = "c-input c-query-builder__value";
+        val.setAttribute("aria-label", labelText(this, "value", "Value") + " " + (i + 1));
+        meta.options.forEach((o) => {
+          const opt = document.createElement("option");
+          opt.value = typeof o === "string" ? o : (o.value ?? o);
+          opt.textContent = typeof o === "string" ? o : (o.label ?? o.value ?? o);
+          if (opt.value === rule.value) opt.selected = true;
+          val.appendChild(opt);
+        });
+      } else if (vtype === "null") {
+        val = document.createElement("input");
+        val.type = "checkbox";
+        val.className = "c-query-builder__value c-query-builder__null";
+        val.checked = rule.value === "null";
+        val.setAttribute("aria-label", labelText(this, "is-null", "Is null") + " " + (i + 1));
+      } else if (vtype === "range") {
+        const parts = String(rule.value || "").split(",");
+        val = document.createDocumentFragment();
+        val.appendChild(mkText("number", parts[0], "low"));
+        val.appendChild(mkText("number", parts[1], "high"));
+      } else {
+        val = mkText(vtype === "date" ? "date" : "text", rule.value);
+      }
+// R34-165: NOT is a per-rule negation toggle (shape+word, aria-pressed).
+      const notBtn = document.createElement("button");
+      notBtn.type = "button";
+      notBtn.className = "c-btn c-btn--sm c-btn--ghost c-query-builder__not";
+      notBtn.setAttribute("aria-label", labelText(this, "negate", "Negate") + " " + (i + 1));
+      notBtn.setAttribute("aria-pressed", rule.not ? "true" : "false");
+      notBtn.textContent = "NOT";
 // Reordering (WC5-75): buttons not drag handles (pointer-only), so keyboard can reach same operation.
       const up = document.createElement("button");
       up.type = "button";
@@ -297,7 +410,7 @@ class ContourQueryBuilder extends ContourBase {
       remove.className = "c-btn c-btn--sm c-btn--ghost c-query-builder__remove";
       remove.setAttribute("aria-label", labelText(this, "remove-rule", "Remove rule") + " " + (i + 1));
       remove.textContent = "\u00d7";
-      row.appendChild(field); row.appendChild(op); row.appendChild(val);
+      row.appendChild(field); row.appendChild(op); row.appendChild(val); row.appendChild(notBtn);
       row.appendChild(up); row.appendChild(down); row.appendChild(remove);
       if (currentGroup) currentGroup.appendChild(row); else list.appendChild(row);
     });
@@ -324,6 +437,14 @@ class ContourQueryBuilder extends ContourBase {
     this.addEventListener("click", (e) => {
       const t = e.target;
       if (!(t instanceof Element)) return;
+      // R34-165: NOT toggle flips aria-pressed and commits the negation.
+      const notBtn = t.closest(".c-query-builder__not");
+      if (notBtn) {
+        const next = notBtn.getAttribute("aria-pressed") !== "true";
+        notBtn.setAttribute("aria-pressed", String(next));
+        this.commit(this.readRules(), false);
+        return;
+      }
       if (t.closest(".c-query-builder__add")) {
         const conns = this.readRules().map((r) => r.connector);
         const rows = this.readRules();

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-compositions-dialogform": {
+      "id": "contour-compositions-dialogform",
+      "name": "DialogForm",
+      "path": "./stories/composition-dialog-form.stories.js",
+      "stories": {
+        "contour-compositions-dialogform--dialog-with-form-validation": {
+          "id": "contour-compositions-dialogform--dialog-with-form-validation",
+          "name": "Dialog With Form Validation",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

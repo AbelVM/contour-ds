@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-compositions-layerpanelmap": {
+      "id": "contour-compositions-layerpanelmap",
+      "name": "LayerPanelMap",
+      "path": "./stories/composition-layer-map.stories.js",
+      "stories": {
+        "contour-compositions-layerpanelmap--layer-panel-emits-visibility-intent": {
+          "id": "contour-compositions-layerpanelmap--layer-panel-emits-visibility-intent",
+          "name": "Layer Panel Emits Visibility Intent",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,37 @@
+{
+  "components": {
+    "contour-interaction-button": {
+      "id": "contour-interaction-button",
+      "name": "Button",
+      "path": "./stories/button.stories.js",
+      "stories": {
+        "contour-interaction-button--default": {
+          "id": "contour-interaction-button--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-interaction-button--disabled": {
+          "id": "contour-interaction-button--disabled",
+          "name": "Disabled",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-interaction-button--primary": {
+          "id": "contour-interaction-button--primary",
+          "name": "Primary",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-interaction-button--keyboard-activate": {
+          "id": "contour-interaction-button--keyboard-activate",
+          "name": "Keyboard Activate",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-interaction-button--reactivity": {
+          "id": "contour-interaction-button--reactivity",
+          "name": "Reactivity",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

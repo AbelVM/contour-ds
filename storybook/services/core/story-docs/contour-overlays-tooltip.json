@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-overlays-tooltip": {
+      "id": "contour-overlays-tooltip",
+      "name": "Tooltip",
+      "path": "./stories/tooltip.stories.js",
+      "stories": {
+        "contour-overlays-tooltip--default": {
+          "id": "contour-overlays-tooltip--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-overlays-tooltip--anchor-association": {
+          "id": "contour-overlays-tooltip--anchor-association",
+          "name": "Anchor Association",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-overlays-tooltip--trigger-click": {
+          "id": "contour-overlays-tooltip--trigger-click",
+          "name": "Trigger Click",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

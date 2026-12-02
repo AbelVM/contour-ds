@@ -1,0 +1,47 @@
+{
+  "components": {
+    "contour-workflows-dashboard": {
+      "id": "contour-workflows-dashboard",
+      "name": "Dashboard",
+      "path": "./stories/dashboard.stories.js",
+      "stories": {
+        "contour-workflows-dashboard--default": {
+          "id": "contour-workflows-dashboard--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-workflows-dashboard--dashboard-filter-to-data": {
+          "id": "contour-workflows-dashboard--dashboard-filter-to-data",
+          "name": "Dashboard Filter To Data",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-workflows-dashboard--saved-view": {
+          "id": "contour-workflows-dashboard--saved-view",
+          "name": "Saved View",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-workflows-dashboard--provenance": {
+          "id": "contour-workflows-dashboard--provenance",
+          "name": "Provenance",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-workflows-dashboard--feature-inspector": {
+          "id": "contour-workflows-dashboard--feature-inspector",
+          "name": "Feature Inspector",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-workflows-dashboard--split-view": {
+          "id": "contour-workflows-dashboard--split-view",
+          "name": "Split View",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-workflows-dashboard--activity-feed": {
+          "id": "contour-workflows-dashboard--activity-feed",
+          "name": "Activity Feed",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

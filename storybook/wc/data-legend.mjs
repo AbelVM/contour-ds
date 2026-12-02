@@ -8,8 +8,8 @@ import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.m
  * Attributes: `title`, `ramp`, `scale`, `items`, `method`, `norm`, `selectable`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `glyphs`, `thresholds`, `breaks`, `no-data-color`, `size`, `table`, `classification`, `audit`, `continuous`, `ends`, `caption`.
  */
 class ContourLegend extends ContourBase {
-    static get observed() { return ["title", "ramp", "scale", "items", "method", "norm", "selectable", "brownout", "brownout-level", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "glyphs", "thresholds", "breaks", "no-data-color", "no-data-label", "size", "table", "classification", "audit", "continuous", "ends", "caption", "graduated", "cache-key", "no-cache"]; }
-    static get properties() { return { title: { attribute: "title" }, ramp: { attribute: "ramp" }, scale: { attribute: "scale" }, items: { attribute: "items" }, method: { attribute: "method" }, norm: { attribute: "norm" }, selectable: { attribute: "selectable", type: Boolean }, src: { attribute: "src" }, graduated: { attribute: "graduated", type: Boolean } }; }
+    static get observed() { return ["title", "ramp", "scale", "items", "method", "norm", "selectable", "brownout", "brownout-level", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "glyphs", "thresholds", "breaks", "no-data-color", "no-data-label", "size", "table", "classification", "audit", "continuous", "ends", "caption", "graduated", "cache-key", "no-cache", "domain", "reverse"]; }
+    static get properties() { return { title: { attribute: "title" }, ramp: { attribute: "ramp" }, scale: { attribute: "scale" }, items: { attribute: "items" }, method: { attribute: "method" }, norm: { attribute: "norm" }, selectable: { attribute: "selectable", type: Boolean }, src: { attribute: "src" }, graduated: { attribute: "graduated", type: Boolean }, domain: { attribute: "domain" }, reverse: { attribute: "reverse", type: Boolean } }; }
     render() {
       this.classList.add("c-legend");
       const graduated = this.hasAttribute("graduated");
@@ -231,6 +231,19 @@ class ContourLegend extends ContourBase {
          const c = this.querySelector(".c-legend__classification");
          if (c) c.remove();
        }
+       // R34-169: value domain + ramp direction. The domain names the mapped
+       // range; `reverse` flips the ramp so a high-is-low scale reads correctly.
+       const domain = this.getAttribute("domain");
+       if (domain) {
+         const d = this.ensure(".c-legend__domain", () => { const el = document.createElement("div"); el.className = "c-legend__domain"; return el; });
+         const parts = domain.split(",");
+         d.textContent = (labelText(this, "domain", "Domain") || "Domain") + ": " + parts.join(" – ");
+       } else {
+         const d = this.querySelector(".c-legend__domain");
+         if (d) d.remove();
+       }
+       if (this.hasAttribute("reverse")) this.classList.add("c-legend--reverse");
+       else this.classList.remove("c-legend--reverse");
        // data table (collapsible)
        const tableAttr = this.getAttribute("table");
        if (tableAttr) {

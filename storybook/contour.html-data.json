@@ -479,8 +479,16 @@
       },
       "attributes": [
         {
+          "name": "kind",
+          "description": "Attribute for c-annotation."
+        },
+        {
           "name": "label",
           "description": "Attribute for c-annotation."
+        },
+        {
+          "name": "locked",
+          "description": "Boolean attribute for c-annotation."
         },
         {
           "name": "x",
@@ -1447,7 +1455,7 @@
       "name": "contour-chart",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-chart` (complete-widget). Variants: c-chart--donut, c-chart--histogram, c-chart--value-axis. Elements: c-chart__axis, c-chart__axis--centered, c-chart__axis--y, c-chart__axis-x, c-chart__band, c-chart__band--div-mid, c-chart__band--div-neg, c-chart__band--div-pos, c-chart__band--seq-1, c-chart__band--seq-2, c-chart__band--seq-3, c-chart__band--seq-4, c-chart__band--seq-5, c-chart__band--seq-6, c-chart__band--seq-7, c-chart__bar, c-chart__control, c-chart__data-table, c-chart__empty, c-chart__error, c-chart__legend, c-chart__legend-item, c-chart__legend-swatch, c-chart__line, c-chart__loading, c-chart__missing, c-chart__note, c-chart__plot, c-chart__point, c-chart__tick, c-chart__tooltip, c-chart__zero. Parts: chart, plot. Slots: (default)."
+        "value": "Contour component `c-chart` (complete-widget). Variants: c-chart--donut, c-chart--histogram, c-chart--value-axis. Elements: c-chart__axis, c-chart__axis--centered, c-chart__axis--y, c-chart__axis-x, c-chart__band, c-chart__band--div-mid, c-chart__band--div-neg, c-chart__band--div-pos, c-chart__band--seq-1, c-chart__band--seq-2, c-chart__band--seq-3, c-chart__band--seq-4, c-chart__band--seq-5, c-chart__band--seq-6, c-chart__band--seq-7, c-chart__bar, c-chart__control, c-chart__data-table, c-chart__empty, c-chart__error, c-chart__legend, c-chart__legend-item, c-chart__legend-swatch, c-chart__line, c-chart__loading, c-chart__missing, c-chart__note, c-chart__plot, c-chart__plot--zoomable, c-chart__point, c-chart__tick, c-chart__tooltip, c-chart__zero. Parts: chart, plot. Slots: (default)."
       },
       "attributes": [
         {
@@ -2613,6 +2621,10 @@
       },
       "attributes": [
         {
+          "name": "crs",
+          "description": "Attribute for c-data-export."
+        },
+        {
           "name": "data",
           "description": "Attribute for c-data-export."
         },
@@ -2626,6 +2638,18 @@
         },
         {
           "name": "label",
+          "description": "Attribute for c-data-export."
+        },
+        {
+          "name": "provenance",
+          "description": "Attribute for c-data-export."
+        },
+        {
+          "name": "scope",
+          "description": "Attribute for c-data-export."
+        },
+        {
+          "name": "selected",
           "description": "Attribute for c-data-export."
         }
       ],
@@ -3457,6 +3481,10 @@
           "description": "Attribute for c-drawer."
         },
         {
+          "name": "mode",
+          "description": "Attribute for c-drawer."
+        },
+        {
           "name": "open",
           "description": "Attribute for c-drawer."
         },
@@ -3780,6 +3808,10 @@
           "description": "Attribute for c-feature-inspector."
         },
         {
+          "name": "confidence",
+          "description": "Attribute for c-feature-inspector."
+        },
+        {
           "name": "data",
           "description": "Attribute for c-feature-inspector."
         },
@@ -3789,6 +3821,14 @@
         },
         {
           "name": "title",
+          "description": "Attribute for c-feature-inspector."
+        },
+        {
+          "name": "types",
+          "description": "Attribute for c-feature-inspector."
+        },
+        {
+          "name": "units",
           "description": "Attribute for c-feature-inspector."
         }
       ],
@@ -5381,6 +5421,10 @@
           "description": "Attribute for c-legend."
         },
         {
+          "name": "domain",
+          "description": "Attribute for c-legend."
+        },
+        {
           "name": "empty",
           "description": "Attribute for c-legend."
         },
@@ -5443,6 +5487,10 @@
         {
           "name": "retry",
           "description": "Attribute for c-legend."
+        },
+        {
+          "name": "reverse",
+          "description": "Boolean attribute for c-legend."
         },
         {
           "name": "scale",
@@ -6833,6 +6881,10 @@
       },
       "attributes": [
         {
+          "name": "draft",
+          "description": "Boolean attribute for c-query-builder."
+        },
+        {
           "name": "fields",
           "description": "Attribute for c-query-builder."
         },
@@ -7402,6 +7454,18 @@
       "attributes": [
         {
           "name": "active",
+          "description": "Boolean attribute for c-saved-view."
+        },
+        {
+          "name": "conflict",
+          "description": "Boolean attribute for c-saved-view."
+        },
+        {
+          "name": "default",
+          "description": "Boolean attribute for c-saved-view."
+        },
+        {
+          "name": "dirty",
           "description": "Boolean attribute for c-saved-view."
         },
         {
@@ -8940,6 +9004,10 @@
           "description": "Attribute for c-sheet."
         },
         {
+          "name": "mode",
+          "description": "Attribute for c-sheet."
+        },
+        {
           "name": "open",
           "description": "Attribute for c-sheet."
         },
@@ -9488,6 +9556,14 @@
           "description": "Attribute for c-spatial-filter."
         },
         {
+          "name": "count",
+          "description": "Attribute for c-spatial-filter."
+        },
+        {
+          "name": "crs",
+          "description": "Attribute for c-spatial-filter."
+        },
+        {
           "name": "error",
           "description": "Attribute for c-spatial-filter."
         },
@@ -9517,6 +9593,10 @@
         },
         {
           "name": "src",
+          "description": "Attribute for c-spatial-filter."
+        },
+        {
+          "name": "validation",
           "description": "Attribute for c-spatial-filter."
         }
       ],
@@ -10331,7 +10411,7 @@
       "name": "contour-tabs",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-tabs` (complete-widget). Variants: c-tabs--vertical. Elements: c-tabs__close, c-tabs__empty, c-tabs__error, c-tabs__list, c-tabs__loading, c-tabs__panel, c-tabs__panels, c-tabs__tab. Parts: tabs, list. Slots: tabs, (default)."
+        "value": "Contour component `c-tabs` (complete-widget). Variants: c-tabs--vertical. Elements: c-tabs__close, c-tabs__empty, c-tabs__error, c-tabs__item, c-tabs__list, c-tabs__loading, c-tabs__panel, c-tabs__panels, c-tabs__tab. Parts: tabs, list. Slots: tabs, (default)."
       },
       "attributes": [
         {
@@ -10703,7 +10783,23 @@
           "description": "Boolean attribute for c-time-range."
         },
         {
+          "name": "gaps",
+          "description": "Attribute for c-time-range."
+        },
+        {
+          "name": "high",
+          "description": "Attribute for c-time-range."
+        },
+        {
           "name": "label",
+          "description": "Attribute for c-time-range."
+        },
+        {
+          "name": "live",
+          "description": "Boolean attribute for c-time-range."
+        },
+        {
+          "name": "presets",
           "description": "Attribute for c-time-range."
         },
         {
@@ -10712,6 +10808,10 @@
         },
         {
           "name": "ticks",
+          "description": "Attribute for c-time-range."
+        },
+        {
+          "name": "timezone",
           "description": "Attribute for c-time-range."
         },
         {
@@ -11078,7 +11178,7 @@
       "name": "contour-toolbar",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-toolbar` (complete-widget). Elements: c-toolbar__btn, c-toolbar__btn--text, c-toolbar__overflow, c-toolbar__overflow-btn, c-toolbar__overflow-menu. Parts: toolbar. Slots: (default)."
+        "value": "Contour component `c-toolbar` (complete-widget). Elements: c-toolbar__btn, c-toolbar__btn--text, c-toolbar__overflow, c-toolbar__overflow-btn, c-toolbar__overflow-count, c-toolbar__overflow-menu. Parts: toolbar. Slots: (default)."
       },
       "attributes": [
         {
@@ -11389,6 +11489,10 @@
         "value": "Contour component `c-widget-state` (scaffold). Elements: c-widget-state__empty, c-widget-state__error, c-widget-state__label, c-widget-state__loading. Parts: widget-state. Slots: (default)."
       },
       "attributes": [
+        {
+          "name": "analysis-state",
+          "description": "Attribute for c-widget-state."
+        },
         {
           "name": "cache-key",
           "description": "Attribute for c-widget-state."

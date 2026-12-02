@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-forms-datepicker": {
+      "id": "contour-forms-datepicker",
+      "name": "DatePicker",
+      "path": "./stories/datepicker.stories.js",
+      "stories": {
+        "contour-forms-datepicker--calendar-toggle": {
+          "id": "contour-forms-datepicker--calendar-toggle",
+          "name": "Calendar Toggle",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-datepicker--select-day": {
+          "id": "contour-forms-datepicker--select-day",
+          "name": "Select Day",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-datepicker--range-mode": {
+          "id": "contour-forms-datepicker--range-mode",
+          "name": "Range Mode",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

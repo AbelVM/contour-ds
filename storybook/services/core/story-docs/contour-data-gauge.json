@@ -1,0 +1,37 @@
+{
+  "components": {
+    "contour-data-gauge": {
+      "id": "contour-data-gauge",
+      "name": "Gauge",
+      "path": "./stories/gauge.stories.js",
+      "stories": {
+        "contour-data-gauge--default": {
+          "id": "contour-data-gauge--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-gauge--thresholds-select-a-band": {
+          "id": "contour-data-gauge--thresholds-select-a-band",
+          "name": "Thresholds Select A Band",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-gauge--out-of-range-clamps": {
+          "id": "contour-data-gauge--out-of-range-clamps",
+          "name": "Out Of Range Clamps",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-gauge--empty-state-says-so": {
+          "id": "contour-data-gauge--empty-state-says-so",
+          "name": "Empty State Says So",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-gauge--unit-is-published": {
+          "id": "contour-data-gauge--unit-is-published",
+          "name": "Unit Is Published",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-ui-chip": {
+      "id": "contour-ui-chip",
+      "name": "Chip",
+      "path": "./stories/chip.stories.js",
+      "stories": {
+        "contour-ui-chip--default": {
+          "id": "contour-ui-chip--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-ui-chip--with-key": {
+          "id": "contour-ui-chip--with-key",
+          "name": "With Key",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-ui-chip--with-value": {
+          "id": "contour-ui-chip--with-value",
+          "name": "With Value",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

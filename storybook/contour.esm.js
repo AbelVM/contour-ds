@@ -15,6 +15,38 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from((root || document).querySelectorAll(sel));
 
+  /* R34-127: two-step destructive confirmation. A `.c-btn--danger[data-confirm]`
+     requires a second click within a short window — the first arms it (label →
+     "Confirm?"), the second performs the action. Safe default, explicit action,
+     no modal, and an armed control restores itself if the reader waits. */
+  (() => {
+    let armed = null;
+    let timer = null;
+    const disarm = (btn) => {
+      if (btn && btn.dataset.prevLabel !== undefined) btn.textContent = btn.dataset.prevLabel;
+      if (btn) delete btn.dataset.armed;
+      armed = null;
+      clearTimeout(timer);
+    };
+    document.addEventListener(
+      "click",
+      (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest(".c-btn--danger[data-confirm]") : null;
+        if (!btn) return;
+        if (armed === btn) { disarm(btn); return; } // second click: proceed
+        armed = btn;
+        btn.dataset.prevLabel = btn.textContent;
+        btn.dataset.armed = "";
+        btn.textContent = btn.getAttribute("data-confirm") || "Confirm?";
+        clearTimeout(timer);
+        timer = setTimeout(() => disarm(btn), 3000);
+        e.preventDefault();
+        e.stopPropagation();
+      },
+      true,
+    );
+  })();
+
   /* True when the event target is a place where the reader is typing, so a
      single-key shortcut must not steal the character. */
   const isTyping = (el) =>
@@ -131,6 +163,23 @@
   };
 
   const applyScheme = (value) => {
+    renderScheme(value);
+    try {
+      if (value === "light dark") localStorage.removeItem("contour-scheme");
+      else localStorage.setItem("contour-scheme", value);
+    } catch {
+      /* storage unavailable — the page still renders correctly */
+    }
+    syncSchemeControls(value);
+    announceTheme(value);
+  };
+
+  // R34-74: apply the concrete theme to the document without touching storage,
+  // so a cross-tab change and the initial paint share one render path and one
+  // canonical `contour:theme-change` announcement. Canvas/chart consumers
+  // listen for the event to re-read CSS-derived colours instead of waiting for
+  // a resize or attribute change.
+  const renderScheme = (value) => {
     document.documentElement.classList.add("is-theme-switching");
     const meta = schemeMeta();
     if (meta) meta.setAttribute("content", value);
@@ -139,13 +188,15 @@
         document.documentElement.classList.remove("is-theme-switching");
       });
     });
-    try {
-      if (value === "light dark") localStorage.removeItem("contour-scheme");
-      else localStorage.setItem("contour-scheme", value);
-    } catch {
-      /* storage unavailable — the page still renders correctly */
-    }
-    syncSchemeControls(value);
+  };
+
+  const announceTheme = (value) => {
+    const resolved = value === "light dark" ? resolvedScheme() : value;
+    window.dispatchEvent(
+      new CustomEvent("contour:theme-change", {
+        detail: { theme: resolved, source: value === "light dark" ? "system" : "manual", value },
+      }),
+    );
   };
 
   const resolvedScheme = () =>
@@ -220,7 +271,16 @@
   });
 
   window.addEventListener("storage", (event) => {
-    if (event.key === "contour-scheme") syncSchemeControls(storedScheme());
+    // R34-73: a cross-tab change must re-apply the theme, not only relabel the
+    // controls. `event.key` is null when storage is cleared and "contour-scheme"
+    // when the override is set or removed (removeItem fires with newValue null),
+    // so both the set and the removal restore the system choice in every tab.
+    if (event.key === null || event.key === "contour-scheme") {
+      const value = storedScheme();
+      renderScheme(value);
+      syncSchemeControls(value);
+      announceTheme(value);
+    }
   });
 
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {

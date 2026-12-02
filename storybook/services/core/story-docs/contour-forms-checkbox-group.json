@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-forms-checkbox-group": {
+      "id": "contour-forms-checkbox-group",
+      "name": "Checkbox group",
+      "path": "./stories/checkbox.stories.js",
+      "stories": {
+        "contour-forms-checkbox-group--default": {
+          "id": "contour-forms-checkbox-group--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-checkbox-group--disabled": {
+          "id": "contour-forms-checkbox-group--disabled",
+          "name": "Disabled",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

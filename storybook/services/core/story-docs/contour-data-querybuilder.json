@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-data-querybuilder": {
+      "id": "contour-data-querybuilder",
+      "name": "QueryBuilder",
+      "path": "./stories/query-builder.stories.js",
+      "stories": {
+        "contour-data-querybuilder--default": {
+          "id": "contour-data-querybuilder--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-querybuilder--multiple-rules": {
+          "id": "contour-data-querybuilder--multiple-rules",
+          "name": "Multiple Rules",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-querybuilder--remove-rule": {
+          "id": "contour-data-querybuilder--remove-rule",
+          "name": "Remove Rule",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

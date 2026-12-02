@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-content-card": {
+      "id": "contour-content-card",
+      "name": "Card",
+      "path": "./stories/card.stories.js",
+      "stories": {
+        "contour-content-card--default": {
+          "id": "contour-content-card--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-content-card--raised": {
+          "id": "contour-content-card--raised",
+          "name": "Raised",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-content-card--sunken": {
+          "id": "contour-content-card--sunken",
+          "name": "Sunken",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

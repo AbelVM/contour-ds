@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-compositions-workflows": {
+      "id": "contour-compositions-workflows",
+      "name": "Workflows",
+      "path": "./stories/composition-workflows.stories.js",
+      "stories": {
+        "contour-compositions-workflows--import-file-to-table": {
+          "id": "contour-compositions-workflows--import-file-to-table",
+          "name": "Import File To Table",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-workflows--search-and-export": {
+          "id": "contour-compositions-workflows--search-and-export",
+          "name": "Search And Export",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-workflows--edit-settings-and-save": {
+          "id": "contour-compositions-workflows--edit-settings-and-save",
+          "name": "Edit Settings And Save",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

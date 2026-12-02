@@ -1,4 +1,4 @@
-import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, withBrownout, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, watchViewport, wireStates } from "./contour-wc-core.esm.js";
+import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, withBrownout, PROPERTY_FIELDS, normalizeProperty, propertyDescriptor, propertyTypeOf, contourDiagnosticsEnabled, setContourDiagnostics, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, virtualRange, watchViewport, wireStates } from "./contour-wc-core.esm.js";
 
   // ---- Registration: class-only wrappers run last (define() skips claimed names) ----
   define("contour-box", simple(["c-box"]));
@@ -1385,6 +1385,7 @@ class ContourProgress extends ContourBase {
         if (this.getAttribute("aria-valuenow") === this._progressAriaValue) {
           this.removeAttribute("aria-valuenow");
         }
+        this.removeAttribute("aria-valuetext");
         this._progressAriaValue = null;
       } else {
         this.classList.remove("c-progress--indeterminate");
@@ -1406,6 +1407,9 @@ class ContourProgress extends ContourBase {
           this.setAttribute("aria-valuenow", String(ariaNow));
           this._progressAriaValue = String(ariaNow);
         }
+        // R34-121: a text channel for the value, so completion is announced as a
+        // word (not only a full bar / colour) and the percentage is readable.
+        this.setAttribute("aria-valuetext", pct >= 100 ? labelText(this, "complete", "Complete") : Math.round(pct) + "%");
       }
       this.ensure(".c-progress__bar", () => { const el = document.createElement("span"); el.className = "c-progress__bar"; return el; });
        if (!this.hasAttribute("role")) this.setAttribute("role", "progressbar");
@@ -2280,18 +2284,29 @@ class ContourAnimationControls extends ContourBase {
  * `contour:drag` per move and `contour:dragend` on release (R20 T-11).
  */
 class ContourAnnotation extends ContourBase {
-    static get observed() { return ["label", "x", "y"]; }
-    static get properties() { return { label: { attribute: "label" }, x: { attribute: "x" }, y: { attribute: "y" } }; }
+    static get observed() { return ["label", "x", "y", "kind", "locked"]; }
+    static get properties() { return { label: { attribute: "label" }, x: { attribute: "x" }, y: { attribute: "y" }, kind: { attribute: "kind" }, locked: { attribute: "locked", type: Boolean } }; }
     render() {
       this.classList.add("c-annotation");
       this.setAttribute("role", "note");
       if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
       const label = this.getAttribute("label");
       if (label) this.setAttribute("aria-label", label);
+      // R34-168: annotation kind (pin/text/arrow/box) is a shape+word, and a
+      // locked annotation is not draggable.
+      const kind = (this.getAttribute("kind") || "pin").toLowerCase();
+      this.dataset.kind = kind;
+      if (this.hasAttribute("locked")) this.setAttribute("aria-disabled", "true");
+      else this.removeAttribute("aria-disabled");
       if (label) {
         const l = this.ensure(".c-annotation__label", () => { const el = document.createElement("span"); el.className = "c-annotation__label"; return el; });
         l.textContent = label;
       }
+      // R34-168: edit/delete actions (icon+text small buttons).
+      const edit = this.ensure("button.c-annotation__edit", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--sm c-btn--ghost c-annotation__edit"; b.setAttribute("data-annotation-edit", ""); b.textContent = labelText(this, "edit", "Edit"); return b; });
+      const del = this.ensure("button.c-annotation__delete", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--sm c-btn--ghost c-annotation__delete"; b.setAttribute("data-annotation-delete", ""); b.textContent = labelText(this, "delete", "Delete"); return b; });
+      if (edit.parentNode !== this) this.appendChild(edit);
+      if (del.parentNode !== this) this.appendChild(del);
       const x = this.getAttribute("x");
       const y = this.getAttribute("y");
       if (x !== null) this.style.setProperty("--annotation-x", x);
@@ -2313,8 +2328,18 @@ class ContourAnnotation extends ContourBase {
         });
         this.dispatchEvent(new CustomEvent("contour:drag", { bubbles: true, composed: true, detail: { delta: key ? 1 : 0, key: key || "pointer", value: x + "," + y } }));
       };
+      // R34-168: edit/delete emit a single annotation-action event.
+      this.addEventListener("click", (e) => {
+        const t = e.target && e.target.closest ? e.target.closest("button") : null;
+        if (!t || !this.contains(t)) return;
+        const action = t.hasAttribute("data-annotation-edit") ? "edit" : t.hasAttribute("data-annotation-delete") ? "delete" : null;
+        if (!action) return;
+        e.stopPropagation();
+        this.dispatchEvent(new CustomEvent("contour:annotation-action", { bubbles: true, composed: true, detail: { action, kind: this.dataset.kind || "pin", label: this.getAttribute("label") || "" } }));
+      });
       let drag = null;
       this.addEventListener("pointerdown", (e) => {
+        if (this.hasAttribute("locked")) return; // R34-168: locked annotations do not drag.
         if (e.button !== undefined && e.button !== 0) return;
         const parent = this.offsetParent || this.parentElement;
         if (!parent) return;
@@ -2736,14 +2761,48 @@ class ContourPopover extends ContourBase {
     enhance() {
       if (this._wiredPopover) return;
       this._wiredPopover = true;
-      const close = () => { try { this.hidePopover(); } catch (e) {} this.classList.remove("is-open"); wcEmitOverlay(this, "contour:close", {}); this._setPopoverTriggerExpanded(false); };
+      // R34-01: one canonical open/close mirror. Native light-dismiss, Escape,
+      // a `popovertarget` trigger and an explicit `hidePopover()` all flip the
+      // top layer without running the close button's handler, so the close
+      // transition is owned here (beforetoggle, both states) and every path
+      // funnels through the idempotent finalize* pair — exactly one
+      // `contour:close`, one trigger-state release, one focus restore.
+      let openState = false;
+      const focusables = () => Array.from(this.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+      const finalizeOpen = () => {
+        if (openState) return;
+        openState = true;
+        this.classList.add("is-open");
+        wcEmitOverlay(this, "contour:open", {});
+        const f = focusables();
+        if (f.length) { try { f[0].focus(); } catch (e) {} }
+        else { try { this.focus(); } catch (e) {} }
+        this._setPopoverTriggerExpanded(true);
+      };
+      const finalizeClose = () => {
+        if (!openState) return;
+        openState = false;
+        // If focus is still inside the popover it is about to be hidden with the
+        // top layer; return it to the anchor trigger (WCAG 2.4.3). Native
+        // light-dismiss usually moved focus already, in which case this is a
+        // no-op and never steals focus from elsewhere.
+        const restore = this.contains(document.activeElement) ? this._popoverAnchorEl : null;
+        this.classList.remove("is-open");
+        wcEmitOverlay(this, "contour:close", {});
+        this._setPopoverTriggerExpanded(false);
+        if (restore && typeof restore.focus === "function") { try { restore.focus(); } catch (e) {} }
+      };
+      const close = () => {
+        if (typeof this.hidePopover === "function") { try { this.hidePopover(); } catch (e) {} }
+        finalizeClose();
+      };
       const keyHandler = (e) => {
-        const open = this.classList.contains("is-open") || this.matches(":popover-open");
+        const open = openState || this.classList.contains("is-open") || this.matches(":popover-open");
         if (!open) return;
         if (e.key === "Escape") { e.preventDefault(); close(); return; }
         // Focus trap: keep Tab within the popover.
         if (e.key === "Tab") {
-          const focusable = Array.from(this.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+          const focusable = focusables();
           if (!focusable.length) { e.preventDefault(); return; }
           const first = focusable[0];
           const last = focusable[focusable.length - 1];
@@ -2753,17 +2812,12 @@ class ContourPopover extends ContourBase {
       };
       document.addEventListener("keydown", keyHandler);
       onDispose(this, () => document.removeEventListener("keydown", keyHandler));
-      // Focus first focusable on open, emit contour:open (+ deprecated contour:show), reflect open state on anchor.
-      const showHandler = () => {
-        this.classList.add("is-open");
-        wcEmitOverlay(this, "contour:open", {});
-        const focusable = this.querySelector('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
-        if (focusable) { try { focusable.focus(); } catch (e) {} }
-        else { try { this.focus(); } catch (e) {} }
-        this._setPopoverTriggerExpanded(true);
-      };
+      // Canonical open AND close both come from the native toggle transition, so
+      // a close the component never initiated (Escape, light-dismiss, external
+      // hidePopover) still releases is-open, the trigger and focus exactly once.
       this.addEventListener("beforetoggle", (e) => {
-        if (e.newState === "open") showHandler();
+        if (e.newState === "open") finalizeOpen();
+        else if (e.newState === "closed") finalizeClose();
       });
       // Anchor wiring in render() (_applyPopoverAnchor) so post-upgrade anchor change re-anchors — enhance() is one-shot.
       // Nested popover support: mark parent on nested open. Listen to contour:open and deprecated contour:show.
@@ -2853,6 +2907,8 @@ class ContourHoverCard extends ContourBase {
         if (hideTimer) clearTimeout(hideTimer);
         hideTimer = setTimeout(hide, 300);
       };
+      // R34-15: open state is readable for the explicit touch/pen tap toggle.
+      const isOpen = () => (hasPopover ? this.matches(":popover-open") : this.classList.contains("is-open"));
       // WCAG 1.4.13: hoverable — moving the pointer onto the card keeps it open.
       this.addEventListener("mouseenter", cancelTimers);
       this.addEventListener("mouseleave", scheduleHide);
@@ -2877,13 +2933,26 @@ class ContourHoverCard extends ContourBase {
         const onLeave = () => { scheduleHide(); };
         const onFocus = () => show(trigger);
         const onBlur = () => { scheduleHide(); };
-        const onClick = (e) => { if (e && e.preventDefault) e.preventDefault(); };
+        // R34-15: mouse hover and keyboard focus are the hover/focus paths above;
+        // a touch or pen tap is its own path — it toggles the card explicitly
+        // (there is no hover on a coarse pointer). A mouse click is swallowed so
+        // it does not immediately close a card the hover already opened.
+        let lastPointerType = "mouse";
+        const onPointerDown = (e) => { lastPointerType = e.pointerType || "mouse"; };
+        const onClick = (e) => {
+          if (e && e.preventDefault) e.preventDefault();
+          if (lastPointerType === "touch" || lastPointerType === "pen") {
+            if (isOpen()) hide(); else show(trigger);
+          }
+        };
+        trigger.addEventListener("pointerdown", onPointerDown);
         trigger.addEventListener("mouseenter", onEnter);
         trigger.addEventListener("mouseleave", onLeave);
         trigger.addEventListener("focus", onFocus);
         trigger.addEventListener("blur", onBlur);
         trigger.addEventListener("click", onClick);
         this._hoverAnchorCleanup = () => {
+          trigger.removeEventListener("pointerdown", onPointerDown);
           trigger.removeEventListener("mouseenter", onEnter);
           trigger.removeEventListener("mouseleave", onLeave);
           trigger.removeEventListener("focus", onFocus);
@@ -4206,16 +4275,28 @@ class ContourDatePicker extends ContourBase {
           if (btn) btn.click();
           return;
         }
+        const isDisabled = (c) => c.disabled === true || c.getAttribute("aria-disabled") === "true";
         let next = -1;
-        if (e.key === "ArrowRight") next = i + 1;
-        else if (e.key === "ArrowLeft") next = i - 1;
-        else if (e.key === "ArrowDown") next = i + 7;
-        else if (e.key === "ArrowUp") next = i - 7;
-        else if (e.key === "Home") next = 0;
-        else if (e.key === "End") next = cells.length - 1;
-        else return;
+        let delta = 0;
+        if (e.key === "ArrowRight") { next = i + 1; delta = 1; }
+        else if (e.key === "ArrowLeft") { next = i - 1; delta = -1; }
+        else if (e.key === "ArrowDown") { next = i + 7; delta = 7; }
+        else if (e.key === "ArrowUp") { next = i - 7; delta = -7; }
+        else if (e.key === "Home" || e.key === "End") {
+          // R34-14: Home/End land on the first/last *enabled* cell, not a disabled one.
+          e.preventDefault();
+          if (e.key === "Home") next = cells.findIndex((c) => !isDisabled(c));
+          else { for (let k = cells.length - 1; k >= 0; k--) { if (!isDisabled(cells[k])) { next = k; break; } } }
+          if (next < 0) return;
+          cells.forEach((cell, j) => cell.setAttribute("tabindex", j === next ? "0" : "-1"));
+          cells[next].focus();
+          return;
+        } else return;
         e.preventDefault();
-        if (next < 0 || next >= cells.length) return;
+        // R34-14: arrow navigation skips disabled (out-of-range) cells in the move
+        // direction instead of focusing a disabled button.
+        while (next >= 0 && next < cells.length && isDisabled(cells[next])) next += delta;
+        if (next < 0 || next >= cells.length || isDisabled(cells[next])) return;
         cells.forEach((cell, j) => cell.setAttribute("tabindex", j === next ? "0" : "-1"));
         cells[next].focus();
       });
@@ -4397,6 +4478,20 @@ class ContourColorPicker extends ContourBase {
       const hasColor = /^#?[0-9a-f]{6}([0-9a-f]{2})?$/i.test(rawValue);
       if (hasColor) { input.value = rawValue.slice(0, 7); this.removeAttribute("data-empty"); }
       else { input.value = ""; this.setAttribute("data-empty", ""); }
+      // R34-20: the empty swatch is a CSS ::before pseudo (visual only); give
+      // assistive tech real text so an empty picker is not announced as a bare
+      // colour input. The pseudo stays for the visual, this carries the words.
+      let emptyNode = this.querySelector(".c-color-picker__empty");
+      if (!hasColor) {
+        if (!emptyNode) {
+          emptyNode = document.createElement("span");
+          emptyNode.className = "c-color-picker__empty visually-hidden";
+          this.appendChild(emptyNode);
+        }
+        emptyNode.textContent = labelText(this, "no-color", "No colour");
+      } else if (emptyNode) {
+        emptyNode.remove();
+      }
       if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", label || "Color");
       // R31-68: a required picker propagates `required` to the native input, so
       // an empty (data-empty) value blocks form submission.
@@ -4703,12 +4798,19 @@ class ContourFileUpload extends ContourBase {
                 return f.type.toLowerCase() === a;
               });
             });
-            if (valid.length === 0) return;
-            assignFiles(i, valid);
-            renderPreview(valid);
+            if (valid.length === 0) {
+              // R34-21: a fully rejected drop is announced, not swallowed.
+              const msg = labelText(this, "file-rejected", "No files match the accepted types");
+              this.dispatchEvent(new CustomEvent("contour:error", { bubbles: true, composed: true, detail: { src: "", message: msg, name: "file-rejected", status: 0 } }));
+              return;
+            }
+            // R34-21: enforce multiple=false — keep only the first accepted file.
+            const accepted = this.hasAttribute("multiple") ? valid : valid.slice(0, 1);
+            assignFiles(i, accepted);
+            renderPreview(accepted);
             // R24-116: sync form value on drop.
             this._syncFormValue();
-            this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { files: valid } }));
+            this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { files: accepted } }));
           } else {
             assignFiles(i, e.dataTransfer.files);
             renderPreview(e.dataTransfer.files);
@@ -4844,6 +4946,11 @@ class ContourTagsInput extends ContourBase {
         }
         if (added.length) {
           this.setAttribute("value", JSON.stringify(tags));
+          // R34-22: one atomic contour:change for the whole batch (paste adds
+          // many), so a consumer sees a single event with the full value rather
+          // than a loop of per-tag notifications. contour:add still fires per
+          // tag for granular listeners.
+          this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { value: tags } }));
           for (const v of added) this.dispatchEvent(new CustomEvent("contour:add", { bubbles: true, composed: true, detail: { value: v } }));
         }
         // One composed announcement AFTER the writeback re-render, so the
@@ -6239,10 +6346,7 @@ class ContourDataGrid extends ContourBase {
       this._dgRows = parsedRows;
       this._dgReadSelection();
       const virtual = this.hasAttribute("virtual") && !(Number(this.getAttribute("page-size")) > 0);
-      if (virtual) {
-        const wrapEl = this.querySelector(".c-data-grid__wrap");
-        this._renderDataGridWindow(wrapEl ? wrapEl.scrollTop : 0);
-      } else {
+      if (!virtual) {
         setHTML(tbody, "");
         const selStart = pageSize > 0 ? (page - 1) * pageSize : 0;
         parsedRows.forEach((r, di) => {
@@ -6268,6 +6372,11 @@ class ContourDataGrid extends ContourBase {
       if (!wrap) { wrap = document.createElement("div"); wrap.className = "c-table-wrap c-data-grid__wrap"; }
       if (table.parentNode !== wrap) wrap.appendChild(table);
       if (wrap.parentNode !== this) this.appendChild(wrap);
+      // R34-04: paint the virtual window only after the wrap exists, so the
+      // first measurement is the real clientHeight rather than the 400px
+      // fallback (which under-rendered a tall scroller and over-rendered a
+      // short one).
+      if (virtual) this._renderDataGridWindow(wrap.scrollTop);
       // One tab stop per grid: cells are -1 and the arrow keys move a roving
       // tabindex, so a 1,000-row grid is not 1,000 tab stops.
       if (!table.querySelector('[tabindex="0"]')) {
@@ -6281,6 +6390,12 @@ class ContourDataGrid extends ContourBase {
       if (this._measuredRowHeight > 0) return this._measuredRowHeight;
       return cssLength("--data-grid-row-height", 32);
     }
+    // R34-04: first-paint viewport fallback, used only before the wrap has a
+    // measured clientHeight. The measured height is the source of truth; this
+    // is the documented pre-layout estimate.
+    _dataGridViewport() {
+      return 400;
+    }
     _renderDataGridWindow(scrollTop) {
       const table = this.querySelector(".c-data-grid__table");
       const tbody = table && table.querySelector("tbody");
@@ -6288,12 +6403,17 @@ class ContourDataGrid extends ContourBase {
       const cols = this._dgCols || [];
       const rows = this._dgRows || [];
       const rh = this._rowHeight();
-      const viewport = 400;
-      const visibleCount = Math.ceil(viewport / rh) + 6;
-      let start = Math.floor((scrollTop || 0) / rh);
-      if (start < 0) start = 0;
-      if (start > Math.max(0, rows.length - visibleCount)) start = Math.max(0, rows.length - visibleCount);
-      const end = Math.min(rows.length, start + visibleCount);
+      // R34-04: the window is sized to the *actual* scroller, not a 400px guess.
+      // A short wrapper over-rendered and a tall one under-rendered (a blank
+      // scroller); the measured clientHeight is the source of truth, with the
+      // `viewport` attribute / 400px only as a first-paint fallback before the
+      // wrap is laid out. A ResizeObserver (enhance) re-runs this on resize.
+      const wrapEl = this.querySelector(".c-data-grid__wrap");
+      const measured = wrapEl ? wrapEl.clientHeight : 0;
+      const viewport = measured > 0 ? measured : this._dataGridViewport();
+      // R34-17: the range math is the shared `virtualRange` helper, so the grid
+      // and the table clamp and overscan identically.
+      const { start, end } = virtualRange(scrollTop, rh, viewport, rows.length);
       setHTML(tbody, "");
       // top spacer
       if (start > 0) {
@@ -6352,6 +6472,18 @@ class ContourDataGrid extends ContourBase {
         const w = e.target && e.target.classList && e.target.classList.contains("c-data-grid__wrap") ? e.target : null;
         if (w && this.hasAttribute("virtual")) this._renderDataGridWindow(w.scrollTop);
       }, true);
+      // R34-04: re-render the window when the scroller's height changes (a layout
+      // shift, a responsive breakpoint, a panel opening), so the rendered band
+      // always covers the measured viewport instead of a stale first guess.
+      if (typeof ResizeObserver === "function") {
+        const ro = new ResizeObserver(() => {
+          const w = wrap();
+          if (w && this.hasAttribute("virtual")) this._renderDataGridWindow(w.scrollTop);
+        });
+        const w0 = wrap();
+        if (w0) ro.observe(w0);
+        onDispose(this, () => ro.disconnect());
+      }
       this.addEventListener("keydown", (e) => {
         const cell = e.target && e.target.closest ? e.target.closest("[role='gridcell'], [role='columnheader']") : null;
         if (!cell || !this.contains(cell)) return;
@@ -6381,14 +6513,34 @@ class ContourDataGrid extends ContourBase {
         let target = null;
         if (e.key === "ArrowRight") target = row.children[ci + 1];
         else if (e.key === "ArrowLeft") target = row.children[ci - 1];
-        else if (e.key === "ArrowDown") target = rows[ri + 1] && rows[ri + 1].children[ci];
-        else if (e.key === "ArrowUp") target = rows[ri - 1] && rows[ri - 1].children[ci];
+        else if (e.key === "ArrowDown") { const r = rows[ri + 1]; target = r && r.dataset.index !== undefined ? r.children[ci] : null; }
+        else if (e.key === "ArrowUp") { const r = rows[ri - 1]; target = r && r.dataset.index !== undefined ? r.children[ci] : null; }
         if (target) {
           e.preventDefault();
           // Move the single tab stop with the focus.
           table.querySelectorAll('[tabindex="0"]').forEach((c) => c.setAttribute("tabindex", "-1"));
           target.setAttribute("tabindex", "0");
           try { target.focus(); } catch (err) {}
+        } else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && this.hasAttribute("virtual")) {
+          // R34-16: the next row is outside the rendered window. Step the window
+          // by one row and focus the cell that scrolled in, so arrowing down
+          // through a large virtual grid never dead-ends at the window edge.
+          const cur = Number(row.dataset.index);
+          if (!Number.isFinite(cur)) return;
+          const next = cur + (e.key === "ArrowDown" ? 1 : -1);
+          const total = (this._dgRows || []).length;
+          if (next < 0 || next >= total) return;
+          e.preventDefault();
+          const wrapEl = wrap();
+          if (wrapEl) wrapEl.scrollTop = Math.max(0, next * this._rowHeight());
+          this._renderDataGridWindow(wrapEl ? wrapEl.scrollTop : 0);
+          const nextRow = this.querySelector('tr[data-index="' + next + '"]');
+          const nextCell = nextRow && nextRow.children[ci];
+          if (nextCell) {
+            table.querySelectorAll('[tabindex="0"]').forEach((c) => c.setAttribute("tabindex", "-1"));
+            nextCell.setAttribute("tabindex", "0");
+            try { nextCell.focus(); } catch (err) {}
+          }
         }
       });
       this.addEventListener("click", (e) => {

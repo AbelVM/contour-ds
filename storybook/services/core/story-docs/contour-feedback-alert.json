@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-feedback-alert": {
+      "id": "contour-feedback-alert",
+      "name": "Alert",
+      "path": "./stories/alert.stories.js",
+      "stories": {
+        "contour-feedback-alert--default": {
+          "id": "contour-feedback-alert--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-feedback-alert--danger": {
+          "id": "contour-feedback-alert--danger",
+          "name": "Danger",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-feedback-alert--swipe-to-dismiss": {
+          "id": "contour-feedback-alert--swipe-to-dismiss",
+          "name": "Swipe To Dismiss",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

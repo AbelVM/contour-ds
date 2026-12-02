@@ -1,4 +1,4 @@
-import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, withBrownout, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, watchViewport, wireStates } from "./contour-wc-core.esm.js";
+import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, withBrownout, PROPERTY_FIELDS, normalizeProperty, propertyDescriptor, propertyTypeOf, contourDiagnosticsEnabled, setContourDiagnostics, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, virtualRange, watchViewport, wireStates } from "./contour-wc-core.esm.js";
 
   // ---- Registration: class-only wrappers run last (define() skips claimed names) ----
   define("contour-box", simple(["c-box"]));
@@ -725,13 +725,14 @@ class ContourBtnGroup extends ContourBase {
   }
   define("contour-range-scale", ContourRangeScale);
   class ContourTimeRange extends ContourBase {
-    static get observed() { return ["label", "value", "ticks", "required", "disabled"]; }
-    static get properties() { return { label: { attribute: "label" }, value: { attribute: "value" }, ticks: { attribute: "ticks" }, required: { attribute: "required", type: Boolean }, disabled: { attribute: "disabled", type: Boolean } }; }
+    static get observed() { return ["label", "value", "ticks", "required", "disabled", "high", "timezone", "presets", "gaps", "live"]; }
+    static get properties() { return { label: { attribute: "label" }, value: { attribute: "value" }, ticks: { attribute: "ticks" }, required: { attribute: "required", type: Boolean }, disabled: { attribute: "disabled", type: Boolean }, high: { attribute: "high" }, timezone: { attribute: "timezone" }, presets: { attribute: "presets" }, gaps: { attribute: "gaps" }, live: { attribute: "live", type: Boolean } }; }
     render() {
       this.classList.add("c-time-range");
       this.setAttribute("role", "group");
-      if (this.getAttribute("label")) this.setAttribute("aria-label", this.getAttribute("label"));
+      const tz = this.getAttribute("timezone");
       const label = this.getAttribute("label");
+      if (label || tz) this.setAttribute("aria-label", [label, tz].filter(Boolean).join(" "));
       if (label) {
         const t = this.ensure(".c-time-range__label", () => { const el = document.createElement("span"); el.className = "c-time-range__label"; return el; });
         t.textContent = label;
@@ -742,6 +743,57 @@ class ContourBtnGroup extends ContourBase {
 // sync observed `value` onto slotted input.
       const value = this.getAttribute("value");
       if (value !== null && inp && inp.value !== value) inp.value = value;
+      // R34-170: dual range. A `high` attribute adds a second bound input.
+      const high = this.getAttribute("high");
+      let highInp = this.querySelector(".c-time-range__input--high");
+      if (high !== null) {
+        if (!highInp) {
+          highInp = document.createElement("input");
+          highInp.type = inp && inp.type ? inp.type : "range";
+          highInp.className = "c-time-range__input c-time-range__input--high";
+          highInp.setAttribute("aria-label", (label || "End") + (tz ? " " + tz : ""));
+          this.appendChild(highInp);
+        }
+        if (highInp.value !== high) highInp.value = high;
+      } else if (highInp) { highInp.remove(); }
+      // R34-170: live edge badge (the range follows now).
+      if (this.hasAttribute("live")) {
+        const live = this.ensure(".c-time-range__live", () => { const el = document.createElement("span"); el.className = "c-time-range__live"; return el; });
+        live.textContent = labelText(this, "live", "Live");
+      } else {
+        const live = this.querySelector(".c-time-range__live"); if (live) live.remove();
+      }
+      // R34-170: presets (quick ranges) as small buttons.
+      const presets = this.getAttribute("presets");
+      Array.from(this.querySelectorAll(".c-time-range__preset")).forEach((n) => n.remove());
+      if (presets) {
+        try {
+          const list = JSON.parse(presets);
+          if (Array.isArray(list)) list.forEach((p) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "c-btn c-btn--sm c-btn--ghost c-time-range__preset";
+            b.setAttribute("data-preset", typeof p === "string" ? p : (p.value ?? ""));
+            b.textContent = typeof p === "string" ? p : (p.label ?? p.value ?? "");
+            this.appendChild(b);
+          });
+        } catch (e) { /* ignore malformed presets */ }
+      }
+      // R34-170: missing-data gaps rendered as markers over the track.
+      const gaps = this.getAttribute("gaps");
+      Array.from(this.querySelectorAll(".c-time-range__gap")).forEach((n) => n.remove());
+      if (gaps) {
+        try {
+          const list = JSON.parse(gaps);
+          if (Array.isArray(list)) list.forEach((g) => {
+            const m = document.createElement("span");
+            m.className = "c-time-range__gap";
+            m.setAttribute("aria-hidden", "true");
+            m.dataset.gap = Array.isArray(g) ? g.join(",") : String(g);
+            this.appendChild(m);
+          });
+        } catch (e) { /* ignore malformed gaps */ }
+      }
       const ticksAttr = this.getAttribute("ticks");
       Array.from(this.querySelectorAll(".c-time-range__tick")).forEach((n) => n.remove());
       if (ticksAttr) {
@@ -756,17 +808,27 @@ class ContourBtnGroup extends ContourBase {
     enhance() {
       if (this._wiredTimeRange) return;
       this._wiredTimeRange = true;
+      const emit = (t) => {
+        const high = this.querySelector(".c-time-range__input--high");
+        const detail = { value: t.value, timezone: this.getAttribute("timezone") || "" };
+        if (high) { detail.start = t.classList.contains("c-time-range__input--high") ? this.getAttribute("value") || "" : t.value; detail.end = high.value; }
+        this.dispatchEvent(new CustomEvent("contour:time-range-change", { bubbles: true, composed: true, detail }));
+      };
       this.addEventListener("input", (e) => {
         const t = e.target;
-        if (t && t.matches && t.matches("input")) {
-          this.dispatchEvent(new CustomEvent("contour:time-range-change", { bubbles: true, composed: true, detail: { value: t.value } }));
-        }
+        if (t && t.matches && t.matches("input")) emit(t);
       });
       this.addEventListener("change", (e) => {
         const t = e.target;
-        if (t && t.matches && t.matches("input")) {
-          this.dispatchEvent(new CustomEvent("contour:time-range-change", { bubbles: true, composed: true, detail: { value: t.value } }));
-        }
+        if (t && t.matches && t.matches("input")) emit(t);
+      });
+      // R34-170: preset click sets the value and announces it.
+      this.addEventListener("click", (e) => {
+        const b = e.target && e.target.closest ? e.target.closest(".c-time-range__preset") : null;
+        if (!b) return;
+        const v = b.getAttribute("data-preset") || "";
+        this.setAttribute("value", v);
+        this.dispatchEvent(new CustomEvent("contour:time-range-change", { bubbles: true, composed: true, detail: { value: v, preset: b.textContent || "", timezone: this.getAttribute("timezone") || "" } }));
       });
     }
   }

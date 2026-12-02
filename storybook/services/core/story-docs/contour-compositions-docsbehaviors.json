@@ -1,0 +1,32 @@
+{
+  "components": {
+    "contour-compositions-docsbehaviors": {
+      "id": "contour-compositions-docsbehaviors",
+      "name": "DocsBehaviors",
+      "path": "./stories/composition-docs-behaviors.stories.js",
+      "stories": {
+        "contour-compositions-docsbehaviors--docs-shell-navigation-toc-and-code": {
+          "id": "contour-compositions-docsbehaviors--docs-shell-navigation-toc-and-code",
+          "name": "Docs Shell Navigation Toc And Code",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-docsbehaviors--docs-nav-route-matching": {
+          "id": "contour-compositions-docsbehaviors--docs-nav-route-matching",
+          "name": "Docs Nav Route Matching",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-docsbehaviors--code-block-line-numbers": {
+          "id": "contour-compositions-docsbehaviors--code-block-line-numbers",
+          "name": "Code Block Line Numbers",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-docsbehaviors--docs-nav-drawer-contract": {
+          "id": "contour-compositions-docsbehaviors--docs-nav-drawer-contract",
+          "name": "Docs Nav Drawer Contract",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

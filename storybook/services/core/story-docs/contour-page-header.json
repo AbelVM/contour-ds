@@ -1,0 +1,37 @@
+{
+  "components": {
+    "contour-page-header": {
+      "id": "contour-page-header",
+      "name": "Header",
+      "path": "./stories/header.stories.js",
+      "stories": {
+        "contour-page-header--default": {
+          "id": "contour-page-header--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-page-header--narrow-390": {
+          "id": "contour-page-header--narrow-390",
+          "name": "Narrow 390",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-page-header--compact-320": {
+          "id": "contour-page-header--compact-320",
+          "name": "Compact 320",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-page-header--zoom-200": {
+          "id": "contour-page-header--zoom-200",
+          "name": "Zoom 200",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-page-header--long-localized-labels": {
+          "id": "contour-page-header--long-localized-labels",
+          "name": "Long Localized Labels",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-data-comparison": {
+      "id": "contour-data-comparison",
+      "name": "Comparison",
+      "path": "./stories/comparison.stories.js",
+      "stories": {
+        "contour-data-comparison--default": {
+          "id": "contour-data-comparison--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-comparison--reactivity": {
+          "id": "contour-data-comparison--reactivity",
+          "name": "Reactivity",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

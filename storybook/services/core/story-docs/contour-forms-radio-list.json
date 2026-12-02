@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-forms-radio-list": {
+      "id": "contour-forms-radio-list",
+      "name": "Radio list",
+      "path": "./stories/radio.stories.js",
+      "stories": {
+        "contour-forms-radio-list--default": {
+          "id": "contour-forms-radio-list--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

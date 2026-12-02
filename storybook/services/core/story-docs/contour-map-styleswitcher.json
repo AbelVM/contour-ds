@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-map-styleswitcher": {
+      "id": "contour-map-styleswitcher",
+      "name": "StyleSwitcher",
+      "path": "./stories/style-switcher.stories.js",
+      "stories": {
+        "contour-map-styleswitcher--default": {
+          "id": "contour-map-styleswitcher--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-map-styleswitcher--satellite": {
+          "id": "contour-map-styleswitcher--satellite",
+          "name": "Satellite",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

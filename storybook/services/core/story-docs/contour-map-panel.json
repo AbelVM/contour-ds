@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-map-panel": {
+      "id": "contour-map-panel",
+      "name": "Panel",
+      "path": "./stories/map.stories.js",
+      "stories": {
+        "contour-map-panel--default": {
+          "id": "contour-map-panel--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-map-panel--author-label-wins": {
+          "id": "contour-map-panel--author-label-wins",
+          "name": "Author Label Wins",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-map-panel--title-follows": {
+          "id": "contour-map-panel--title-follows",
+          "name": "Title Follows",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

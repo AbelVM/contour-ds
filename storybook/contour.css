@@ -1188,8 +1188,12 @@
 
   /* -- Print: flatten chrome, preserve content ---------- */
   @media (pointer: coarse) {
-  /* Touch targets: enlarge interactive controls on coarse pointers. */
-  button, [role="button"], input:not([type="checkbox"]):not([type="radio"]), select, textarea, a {
+  /* Touch targets: enlarge interactive controls on coarse pointers. R34-48:
+     component-owned targets, not a blanket on every <a> — a bare inline link
+     keeps its natural inline box (relying on 24px spacing), while controls and
+     link-buttons own a 44px target. */
+  button, [role="button"], input:not([type="checkbox"]):not([type="radio"]), select, textarea,
+  a.c-btn, a[role="button"], a.c-toolbar__btn, a.c-pagination__link {
     min-block-size: 2.75rem;
     min-inline-size: 2.75rem;
   }
@@ -1342,6 +1346,8 @@
     background: color-mix(in oklab, var(--color-canvas) 86%, transparent);
     backdrop-filter: blur(16px) saturate(1.4);
     border-block-end: 1px solid var(--color-border-subtle);
+    /* R34-83: a sticky header sits under the status bar / notch on mobile. */
+    padding-block-start: env(safe-area-inset-top, 0px);
   }
 
 /* Scrolled header gets shadow (BY-29): scroll listener toggles class; shadows reserved for things that float. */
@@ -1674,6 +1680,22 @@
     min-inline-size: max(24px, calc(2rem * var(--density, 1)));
     block-size: max(24px, calc(2rem * var(--density, 1)));
     min-block-size: max(24px, calc(2rem * var(--density, 1)));
+  }
+
+  /* R34-117: on a coarse pointer an icon-only control is a primary target, so it
+     owns a 44px hit area regardless of density. The class selectors match the
+     component's own min-* specificity, so they win over the 24px floor above. */
+  @media (pointer: coarse) {
+    .c-btn--icon,
+    .c-btn--icon.c-btn--sm,
+    .c-btn--icon.c-dialog__close,
+    .c-btn--icon.c-sheet__close,
+    .c-btn--icon.c-tabs__close {
+      inline-size: var(--target-control) !important;
+      block-size: var(--target-control) !important;
+      min-inline-size: var(--target-control) !important;
+      min-block-size: var(--target-control) !important;
+    }
   }
 
   .c-btn--block {
@@ -2379,6 +2401,18 @@
     transition: color var(--dur-fast) var(--ease-standard);
   }
 
+  /* R34-118: the tab signals its action on hover AND keyboard focus, not only
+     when selected — the same colour lift, plus a visible focus ring. */
+  .c-tabs__tab:hover {
+    color: var(--color-text);
+  }
+  .c-tabs__tab:focus-visible {
+    color: var(--color-text);
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-xs);
+  }
+
   .c-tabs__tab::after {
     content: "";
     position: absolute;
@@ -2619,6 +2653,16 @@
   }
 
   .c-disclosure__summary::marker {
+    content: "";
+  }
+
+  /* R34-124: the expandable uses the same summary grammar as the disclosure, so
+     it hides the platform marker the same way — one disclosure grammar, not two. */
+  .c-expandable__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .c-expandable__summary::marker {
     content: "";
   }
 
@@ -3196,6 +3240,19 @@
     cursor: pointer;
     font-size: var(--type-sm);
     line-height: 1.4;
+  }
+
+  /* R34-119: complete the press-feedback matrix — the small selection controls
+     press down 1px like every other control, so a check/radio/switch reads as
+     pressed before it toggles. */
+  .c-check:active,
+  .c-check__input:active,
+  .c-radio:active,
+  .c-radio__input:active,
+  .c-switch:active,
+  .c-switch__input:active,
+  .c-segmented:active {
+    transform: translateY(1px);
   }
 
   .c-check__input {
@@ -4244,11 +4301,15 @@
     background: var(--color-success);
     animation: c-dot-pulse calc(2s * var(--density, 1)) infinite;
   }
+  /* R34-130: state is carried by shape as well as hue — stale adds a ring, and
+     disconnected is a hollow ring, so the three states differ without colour. */
   .c-live-badge--stale::before {
     background: var(--color-warning);
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-warning) 40%, transparent);
   }
   .c-live-badge--disconnected::before {
-    background: var(--color-danger);
+    background: transparent;
+    box-shadow: inset 0 0 0 2px var(--color-danger);
   }
 
   /* R33-46: data quality indicator — one labelled bar per dimension. */
@@ -4322,6 +4383,10 @@
     }
   }
 
+  /* R34-02: the host is a fixed modal, not a native <dialog>, so this ::backdrop
+     is a no-op on the host — kept for an author-supplied native inner <dialog>
+     (which does render it). The real scrim on the custom host is a generated
+     .c-scrim (modal mode). Full removal of this claim is a release-time change. */
   .c-dialog::backdrop {
     background: var(--color-scrim);
     backdrop-filter: blur(3px);
@@ -4973,6 +5038,10 @@
     border-radius: var(--radius-xl);
     background: var(--color-surface-1);
     overflow: hidden;
+    /* R34-83: a sheet can reach the screen edge on mobile — keep its content
+       clear of the notch, home indicator and side inset (0 on desktop). */
+    padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
+    padding-inline-end: env(safe-area-inset-right, 0px);
 /* Open/close transition (BY-50). Enhancement-only: engines without `transition-behavior: allow-discrete` drop the declaration. Fade, not translate: sheet is light host in normal flow. */
     opacity: 0;
     transition: opacity var(--dur-base) var(--ease-standard),
@@ -5132,8 +5201,9 @@
   /* Toast host — owned by system so Contour.toast() works on any page. */
   .c-toast-host {
     position: fixed;
-    inset-block-end: var(--space-md);
-    inset-inline-end: var(--space-md);
+    /* R34-83: keep toasts clear of the home indicator / bottom navigation. */
+    inset-block-end: calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
+    inset-inline-end: calc(var(--space-md) + env(safe-area-inset-right, 0px));
     z-index: var(--z-toast);
     display: grid;
     gap: var(--space-2xs);
@@ -6368,6 +6438,12 @@
     transform: translateY(1px);
   }
 
+  /* R34-11: a closable tab and its sibling close control sit in one wrapper. */
+  .c-tabs__item {
+    display: inline-flex;
+    align-items: center;
+  }
+
   /* DRAGGABLE — drag source with native DnD + keyboard move */
   .c-draggable {
     cursor: grab;
@@ -6672,6 +6748,13 @@
   /* toolbar overflow */
   .c-toolbar__overflow { position: relative; }
   .c-toolbar__overflow-btn { line-height: 1; }
+  /* R34-128: the hidden-action count beside the ellipsis makes the overflow
+     visibly discoverable. */
+  .c-toolbar__overflow-count {
+    margin-inline-start: var(--space-2xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-subtle);
+  }
   .c-toolbar__overflow-menu {
     position: absolute;
     inset-block-start: 100%;
@@ -6905,6 +6988,18 @@
   .c-resizable--vertical .c-resize-handle::after {
     inline-size: calc(1.5rem * var(--density, 1));
     block-size: 2px;
+  }
+  /* R34-23: on a coarse pointer a thin handle is hard to hit; expand the hit
+     area with a transparent ::before (the grip is ::after) to ~44px. */
+  @media (pointer: coarse) {
+    .c-resize-handle {
+      position: relative;
+    }
+    .c-resize-handle::before {
+      content: "";
+      position: absolute;
+      inset: -10px;
+    }
   }
   .c-resize-handle:hover,
   .c-resize-handle:focus-visible {
@@ -7614,6 +7709,19 @@
     cursor: grab;
     border-radius: var(--radius-xs);
     transition: color var(--dur-fast) var(--ease-standard);
+  }
+
+  /* R34-23: expand the thin drag handle's hit area to ~44px on a coarse
+     pointer via a transparent ::before. */
+  @media (pointer: coarse) {
+    .c-drag-handle {
+      position: relative;
+    }
+    .c-drag-handle::before {
+      content: "";
+      position: absolute;
+      inset: -10px;
+    }
   }
 
   .c-drag-handle:hover {
@@ -8397,6 +8505,21 @@
       var(--chart-grid) 0 1px,
       transparent 1px calc(100% / (var(--chart-ticks, 5) - 1))
     );
+  }
+
+  /* R34-52: a zoomable plot owns horizontal pan and pinch but never traps the
+     page — `pan-y` keeps native vertical scroll. The grab cursor is the honest
+     affordance for a surface that drags; the global :focus-visible ring covers
+     keyboard focus because the plot is focusable. */
+  .c-chart__plot--zoomable {
+    touch-action: pan-y;
+    cursor: grab;
+  }
+  .c-chart__plot--zoomable.is-zoomed {
+    cursor: grab;
+  }
+  .c-chart__plot--zoomable:active {
+    cursor: grabbing;
   }
 
     .c-chart--donut {
@@ -11217,6 +11340,18 @@
     border-radius: var(--radius-pill);
     background: currentColor;
   }
+  /* R34-23: expand the thin divider's hit area to ~44px on a coarse pointer
+     via a transparent ::before (the grip is ::after). */
+  @media (pointer: coarse) {
+    .c-split-view__divider {
+      position: relative;
+    }
+    .c-split-view__divider::before {
+      content: "";
+      position: absolute;
+      inset: -10px;
+    }
+  }
   .c-split-view__divider:hover,
   .c-split-view__divider:focus-visible {
     color: var(--color-text-muted);
@@ -11287,6 +11422,10 @@
     background: var(--color-surface-1);
     box-shadow: var(--shadow-xl);
     z-index: var(--z-drawer);
+    /* R34-83: a fixed drawer reaches the screen edges on mobile — keep content
+       clear of the notch, home indicator and side inset (0 on desktop). */
+    padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
+    padding-inline-end: env(safe-area-inset-right, 0px);
     /* Open/close transition (BY-50). Enhancement-only like the command's: an */
     opacity: 0;
     transition: opacity var(--dur-base) var(--ease-standard),
@@ -13280,6 +13419,34 @@
     gap: var(--space-sm);
   }
 
+  /* R34-87: the compact first viewport. The roomy hero stacks into a tall
+     editorial column that clips the title and pushes the action and preview
+     below the fold, so on a phone the hero tightens: a smaller display size, a
+     shorter top pad, and a full-width primary action that is reachable without
+     scrolling. The preview stays readable rather than filling the viewport. */
+  @media (width < 30rem) {
+    .c-landing-hero {
+      padding-block: var(--space-2xl) var(--space-lg);
+      gap: var(--space-lg);
+    }
+    .c-landing-hero__title {
+      font-size: var(--type-display-2);
+    }
+    .c-landing-hero__actions {
+      margin-block-start: var(--space-md);
+    }
+    .c-landing-hero__actions > * {
+      flex: 1 1 14rem;
+    }
+    .c-landing-hero__preview {
+      border-radius: var(--radius-xl);
+    }
+    .c-landing-hero__preview-body {
+      padding: var(--space-sm);
+      gap: var(--space-xs);
+    }
+  }
+
   /* Feature grid — deliberately not a uniform card grid. */
   .c-landing-features {
     display: grid;
@@ -13538,6 +13705,25 @@
       padding: 0;
       background: transparent;
       box-shadow: none;
+    }
+  }
+
+  /* R34-94: on a compact phone the inspector is a bottom sheet, not a narrow
+     right column that pushes the page into horizontal scroll. Full width, docked
+     to the bottom edge, capped at 85svh so the stage stays visible above it; the
+     top corners and top border read as a sheet, and the bottom inset clears the
+     home indicator. */
+  @media (width < 30rem) {
+    .c-workspace-shell__inspector[popover]:popover-open {
+      inset-block: auto 0;
+      inset-inline: 0;
+      inline-size: 100%;
+      max-inline-size: none;
+      max-block-size: min(85svh, 40rem);
+      padding-block-end: calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
+      border-inline-start: 0;
+      border-block-start: 1px solid var(--color-border);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     }
   }
 

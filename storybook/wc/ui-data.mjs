@@ -1,6 +1,6 @@
 import { setHTML, ContourBase, define, contourId, onDispose, navKey, safeColor, safeHref, cssLength , warnBadJson, labelText, flagOn, formatValue, wcEmitOverlay } from './core.mjs';
 import { wireRemovable, modalContain } from './behaviours.mjs';
-import { parseArrayAttr, renderEmpty } from './states.mjs';
+import { parseArrayAttr, renderEmpty, virtualRange } from './states.mjs';
 
 /**
  * Notification Center: web component wrapper.
@@ -1089,10 +1089,7 @@ class ContourDataGrid extends ContourBase {
       this._dgRows = parsedRows;
       this._dgReadSelection();
       const virtual = this.hasAttribute("virtual") && !(Number(this.getAttribute("page-size")) > 0);
-      if (virtual) {
-        const wrapEl = this.querySelector(".c-data-grid__wrap");
-        this._renderDataGridWindow(wrapEl ? wrapEl.scrollTop : 0);
-      } else {
+      if (!virtual) {
         setHTML(tbody, "");
         const selStart = pageSize > 0 ? (page - 1) * pageSize : 0;
         parsedRows.forEach((r, di) => {
@@ -1118,6 +1115,11 @@ class ContourDataGrid extends ContourBase {
       if (!wrap) { wrap = document.createElement("div"); wrap.className = "c-table-wrap c-data-grid__wrap"; }
       if (table.parentNode !== wrap) wrap.appendChild(table);
       if (wrap.parentNode !== this) this.appendChild(wrap);
+      // R34-04: paint the virtual window only after the wrap exists, so the
+      // first measurement is the real clientHeight rather than the 400px
+      // fallback (which under-rendered a tall scroller and over-rendered a
+      // short one).
+      if (virtual) this._renderDataGridWindow(wrap.scrollTop);
       // One tab stop per grid: cells are -1 and the arrow keys move a roving
       // tabindex, so a 1,000-row grid is not 1,000 tab stops.
       if (!table.querySelector('[tabindex="0"]')) {
@@ -1131,6 +1133,12 @@ class ContourDataGrid extends ContourBase {
       if (this._measuredRowHeight > 0) return this._measuredRowHeight;
       return cssLength("--data-grid-row-height", 32);
     }
+    // R34-04: first-paint viewport fallback, used only before the wrap has a
+    // measured clientHeight. The measured height is the source of truth; this
+    // is the documented pre-layout estimate.
+    _dataGridViewport() {
+      return 400;
+    }
     _renderDataGridWindow(scrollTop) {
       const table = this.querySelector(".c-data-grid__table");
       const tbody = table && table.querySelector("tbody");
@@ -1138,12 +1146,17 @@ class ContourDataGrid extends ContourBase {
       const cols = this._dgCols || [];
       const rows = this._dgRows || [];
       const rh = this._rowHeight();
-      const viewport = 400;
-      const visibleCount = Math.ceil(viewport / rh) + 6;
-      let start = Math.floor((scrollTop || 0) / rh);
-      if (start < 0) start = 0;
-      if (start > Math.max(0, rows.length - visibleCount)) start = Math.max(0, rows.length - visibleCount);
-      const end = Math.min(rows.length, start + visibleCount);
+      // R34-04: the window is sized to the *actual* scroller, not a 400px guess.
+      // A short wrapper over-rendered and a tall one under-rendered (a blank
+      // scroller); the measured clientHeight is the source of truth, with the
+      // `viewport` attribute / 400px only as a first-paint fallback before the
+      // wrap is laid out. A ResizeObserver (enhance) re-runs this on resize.
+      const wrapEl = this.querySelector(".c-data-grid__wrap");
+      const measured = wrapEl ? wrapEl.clientHeight : 0;
+      const viewport = measured > 0 ? measured : this._dataGridViewport();
+      // R34-17: the range math is the shared `virtualRange` helper, so the grid
+      // and the table clamp and overscan identically.
+      const { start, end } = virtualRange(scrollTop, rh, viewport, rows.length);
       setHTML(tbody, "");
       // top spacer
       if (start > 0) {
@@ -1202,6 +1215,18 @@ class ContourDataGrid extends ContourBase {
         const w = e.target && e.target.classList && e.target.classList.contains("c-data-grid__wrap") ? e.target : null;
         if (w && this.hasAttribute("virtual")) this._renderDataGridWindow(w.scrollTop);
       }, true);
+      // R34-04: re-render the window when the scroller's height changes (a layout
+      // shift, a responsive breakpoint, a panel opening), so the rendered band
+      // always covers the measured viewport instead of a stale first guess.
+      if (typeof ResizeObserver === "function") {
+        const ro = new ResizeObserver(() => {
+          const w = wrap();
+          if (w && this.hasAttribute("virtual")) this._renderDataGridWindow(w.scrollTop);
+        });
+        const w0 = wrap();
+        if (w0) ro.observe(w0);
+        onDispose(this, () => ro.disconnect());
+      }
       this.addEventListener("keydown", (e) => {
         const cell = e.target && e.target.closest ? e.target.closest("[role='gridcell'], [role='columnheader']") : null;
         if (!cell || !this.contains(cell)) return;
@@ -1231,14 +1256,34 @@ class ContourDataGrid extends ContourBase {
         let target = null;
         if (e.key === "ArrowRight") target = row.children[ci + 1];
         else if (e.key === "ArrowLeft") target = row.children[ci - 1];
-        else if (e.key === "ArrowDown") target = rows[ri + 1] && rows[ri + 1].children[ci];
-        else if (e.key === "ArrowUp") target = rows[ri - 1] && rows[ri - 1].children[ci];
+        else if (e.key === "ArrowDown") { const r = rows[ri + 1]; target = r && r.dataset.index !== undefined ? r.children[ci] : null; }
+        else if (e.key === "ArrowUp") { const r = rows[ri - 1]; target = r && r.dataset.index !== undefined ? r.children[ci] : null; }
         if (target) {
           e.preventDefault();
           // Move the single tab stop with the focus.
           table.querySelectorAll('[tabindex="0"]').forEach((c) => c.setAttribute("tabindex", "-1"));
           target.setAttribute("tabindex", "0");
           try { target.focus(); } catch (err) {}
+        } else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && this.hasAttribute("virtual")) {
+          // R34-16: the next row is outside the rendered window. Step the window
+          // by one row and focus the cell that scrolled in, so arrowing down
+          // through a large virtual grid never dead-ends at the window edge.
+          const cur = Number(row.dataset.index);
+          if (!Number.isFinite(cur)) return;
+          const next = cur + (e.key === "ArrowDown" ? 1 : -1);
+          const total = (this._dgRows || []).length;
+          if (next < 0 || next >= total) return;
+          e.preventDefault();
+          const wrapEl = wrap();
+          if (wrapEl) wrapEl.scrollTop = Math.max(0, next * this._rowHeight());
+          this._renderDataGridWindow(wrapEl ? wrapEl.scrollTop : 0);
+          const nextRow = this.querySelector('tr[data-index="' + next + '"]');
+          const nextCell = nextRow && nextRow.children[ci];
+          if (nextCell) {
+            table.querySelectorAll('[tabindex="0"]').forEach((c) => c.setAttribute("tabindex", "-1"));
+            nextCell.setAttribute("tabindex", "0");
+            try { nextCell.focus(); } catch (err) {}
+          }
         }
       });
       this.addEventListener("click", (e) => {

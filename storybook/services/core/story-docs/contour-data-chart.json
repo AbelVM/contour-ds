@@ -1,0 +1,42 @@
+{
+  "components": {
+    "contour-data-chart": {
+      "id": "contour-data-chart",
+      "name": "Chart",
+      "path": "./stories/chart.stories.js",
+      "stories": {
+        "contour-data-chart--default": {
+          "id": "contour-data-chart--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-chart--loading": {
+          "id": "contour-data-chart--loading",
+          "name": "Loading",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-chart--empty": {
+          "id": "contour-data-chart--empty",
+          "name": "Empty",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-chart--data-table": {
+          "id": "contour-data-chart--data-table",
+          "name": "Data Table",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-chart--legend": {
+          "id": "contour-data-chart--legend",
+          "name": "Legend",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-chart--reactivity": {
+          "id": "contour-data-chart--reactivity",
+          "name": "Reactivity",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

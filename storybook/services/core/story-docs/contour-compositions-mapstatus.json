@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-compositions-mapstatus": {
+      "id": "contour-compositions-mapstatus",
+      "name": "MapStatus",
+      "path": "./stories/composition-map-status.stories.js",
+      "stories": {
+        "contour-compositions-mapstatus--map-with-status": {
+          "id": "contour-compositions-mapstatus--map-with-status",
+          "name": "Map With Status",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -251,10 +251,11 @@ class ContourTabs extends ContourBase {
               tabLabel.textContent = label;
               btn.textContent = "";
               btn.appendChild(tabLabel);
-              if (this.hasAttribute("closable")) {
-                const closeBtn = document.createElement("button");
-                closeBtn.type = "button";
-                closeBtn.className = "c-tabs__close";
+               let closeBtn = null;
+               if (this.hasAttribute("closable")) {
+                 closeBtn = document.createElement("button");
+                 closeBtn.type = "button";
+                 closeBtn.className = "c-tabs__close";
                 closeBtn.setAttribute("aria-label", labelText(this, "close", "Close") + " " + label);
                 closeBtn.textContent = "×";
                 closeBtn.addEventListener("click", (e) => {
@@ -271,8 +272,18 @@ class ContourTabs extends ContourBase {
                   if (remaining.length) remaining[0].click();
                 });
                 btn.appendChild(closeBtn);
-              }
-              list.appendChild(btn);
+               }
+               // R34-11: the close is a SIBLING of the tab inside a wrapper, not
+               // nested in it — a tab (role=tab) must not contain another control.
+               if (closeBtn) {
+                 const item = document.createElement("div");
+                 item.className = "c-tabs__item";
+                 item.appendChild(btn);
+                 item.appendChild(closeBtn);
+                 list.appendChild(item);
+               } else {
+                 list.appendChild(btn);
+               }
               const panel = document.createElement("div");
               panel.className = "c-tabs__panel";
               panel.id = panelId;
@@ -505,7 +516,9 @@ class ContourPagination extends ContourBase {
       if (this.getAttribute("persist") === "storage" && this.id) {
         try { const stored = localStorage.getItem("contour-pagination:" + this.id); if (stored !== null) currentAttr = stored; } catch (e) {}
       } else if (this.getAttribute("persist") === "url") {
-        try { const v = new URLSearchParams(window.location.search).get("c-pagination"); if (v !== null) currentAttr = v; } catch (e) {}
+        // R34-13: scope the URL key to the host id so two pagers do not share one
+        // `c-pagination` parameter.
+        try { const key = this.id ? "c-pagination-" + this.id : "c-pagination"; const v = new URLSearchParams(window.location.search).get(key); if (v !== null) currentAttr = v; } catch (e) {}
       }
       const current = parseInt(currentAttr, "10") || 1;
       // Publish current page as `page` attribute so state is readable without a click (activate handler sets it on navigation).

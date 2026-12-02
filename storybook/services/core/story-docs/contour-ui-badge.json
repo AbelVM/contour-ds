@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-ui-badge": {
+      "id": "contour-ui-badge",
+      "name": "Badge",
+      "path": "./stories/badge.stories.js",
+      "stories": {
+        "contour-ui-badge--default": {
+          "id": "contour-ui-badge--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-ui-badge--count": {
+          "id": "contour-ui-badge--count",
+          "name": "Count",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-ui-badge--removable": {
+          "id": "contour-ui-badge--removable",
+          "name": "Removable",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

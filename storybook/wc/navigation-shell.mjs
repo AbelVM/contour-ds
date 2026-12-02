@@ -377,8 +377,15 @@ class ContourToolbar extends ContourBase {
             btn.tabIndex = -1;
             btn.setAttribute("aria-haspopup", "menu");
             btn.setAttribute("aria-expanded", "false");
-            btn.textContent = "…";
-            btn.setAttribute("aria-label", labelText(this, "more-options", "More options"));
+            // R34-128: the overflow is visibly discoverable — a chevron plus the
+            // count of hidden actions, not a bare ellipsis a reader may miss.
+            btn.textContent = "… ";
+            const count = document.createElement("span");
+            count.className = "c-toolbar__overflow-count";
+            count.setAttribute("aria-hidden", "true");
+            count.textContent = String(excess.length);
+            btn.appendChild(count);
+            btn.setAttribute("aria-label", `${labelText(this, "more-options", "More options")} (${excess.length} more)`);
             wrap.appendChild(btn);
             const menu = document.createElement("div");
             menu.className = "c-toolbar__overflow-menu";

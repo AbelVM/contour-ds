@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-map-mappopup": {
+      "id": "contour-map-mappopup",
+      "name": "MapPopup",
+      "path": "./stories/mappopup.stories.js",
+      "stories": {
+        "contour-map-mappopup--default": {
+          "id": "contour-map-mappopup--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-map-mappopup--cluster-toggle": {
+          "id": "contour-map-mappopup--cluster-toggle",
+          "name": "Cluster Toggle",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-map-mappopup--with-actions": {
+          "id": "contour-map-mappopup--with-actions",
+          "name": "With Actions",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

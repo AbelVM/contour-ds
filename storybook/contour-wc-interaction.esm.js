@@ -1,4 +1,4 @@
-import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, withBrownout, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, watchViewport, wireStates } from "./contour-wc-core.esm.js";
+import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, withBrownout, PROPERTY_FIELDS, normalizeProperty, propertyDescriptor, propertyTypeOf, contourDiagnosticsEnabled, setContourDiagnostics, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, virtualRange, watchViewport, wireStates } from "./contour-wc-core.esm.js";
 
   // ---- Registration: class-only wrappers run last (define() skips claimed names) ----
   define("contour-box", simple(["c-box"]));
@@ -895,8 +895,44 @@ class ContourDraggable extends ContourBase {
         this.classList.remove("c-draggable--dragging");
         this.dispatchEvent(new CustomEvent("contour:dragend", { bubbles: true, composed: true, detail: { value: this._dragValue() } }));
       });
+      // R34-56: pointer-capture drag for touch/pen (native DnD is mouse-only).
+      // It reuses the SAME dragstart/dragend detail shape, so keyboard and
+      // pointer parity hold; Escape cancels an in-flight drag.
+      let pointerDrag = null;
+      this.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse") return; // mouse keeps native DnD
+        pointerDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+        if (this.setPointerCapture) { try { this.setPointerCapture(e.pointerId); } catch (err) { /* synthetic */ } }
+      });
+      this.addEventListener("pointermove", (e) => {
+        if (!pointerDrag || e.pointerId !== pointerDrag.id) return;
+        if (!pointerDrag.moved && (Math.abs(e.clientX - pointerDrag.x) > 6 || Math.abs(e.clientY - pointerDrag.y) > 6)) {
+          pointerDrag.moved = true;
+          this.classList.add("c-draggable--dragging");
+          this.dispatchEvent(new CustomEvent("contour:dragstart", { bubbles: true, composed: true, detail: { value: this._dragValue() } }));
+        }
+      });
+      const endPointer = (e) => {
+        if (!pointerDrag || e.pointerId !== pointerDrag.id) return;
+        if (pointerDrag.moved) {
+          this.classList.remove("c-draggable--dragging");
+          this.dispatchEvent(new CustomEvent("contour:dragend", { bubbles: true, composed: true, detail: { value: this._dragValue() } }));
+        }
+        try { if (this.hasPointerCapture && this.hasPointerCapture(e.pointerId)) this.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+        pointerDrag = null;
+      };
+      this.addEventListener("pointerup", endPointer);
+      this.addEventListener("pointercancel", endPointer);
 // Keyboard move: ArrowUp/Down dispatches contour:move (DnD has no keyboard story).
       this.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && (pointerDrag && pointerDrag.moved)) {
+          // R34-56: Escape cancels an in-flight pointer drag (same end shape).
+          e.preventDefault();
+          this.classList.remove("c-draggable--dragging");
+          this.dispatchEvent(new CustomEvent("contour:dragend", { bubbles: true, composed: true, detail: { value: this._dragValue() } }));
+          pointerDrag = null;
+          return;
+        }
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); this.dispatchEvent(new CustomEvent("contour:activate", { bubbles: true, composed: true })); return; }
         if (e.key === "ArrowUp" || e.key === "ArrowDown") {
           e.preventDefault();
@@ -1088,6 +1124,18 @@ class ContourResizable extends ContourBase {
         const frac = span > 0 ? Math.min(0.9, Math.max(0.1, pos / span)) : 0.5;
         applySplit(Math.round(frac * 100));
       };
+      // R34-126: double-click the handle to reset the split to its default, so
+      // the handle is discoverable as a reversible control, not a one-way drag.
+      this.addEventListener("dblclick", (e) => {
+        const handle = this.querySelector(".c-resize-handle");
+        if (!handle || e.target !== handle) return;
+        e.preventDefault();
+        applySplit(50);
+        this.setAttribute("value", "50");
+        this._splitValue = null;
+        const rect = this.getBoundingClientRect();
+        this.dispatchEvent(new CustomEvent("contour:resize", { bubbles: true, composed: true, detail: { value: 50, width: Math.round(rect.width), height: Math.round(rect.height) } }));
+      });
       this.addEventListener("pointerdown", (e) => {
         const handle = this.querySelector(".c-resize-handle");
         if (!handle || e.target !== handle) return;
@@ -1121,8 +1169,13 @@ class ContourResizable extends ContourBase {
         if (!handle || document.activeElement !== handle) return;
         const vertical = this.classList.contains("c-resizable--vertical");
         const cur = parseFloat(this.getAttribute("value")) || 50;
-        if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); applySplit(Math.max(10, cur - 5)); this._splitValue = null; this.setAttribute("value", String(Math.max(10, cur - 5))); }
-        else if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); applySplit(Math.min(90, cur + 5)); this._splitValue = null; this.setAttribute("value", String(Math.min(90, cur + 5))); }
+        if (e.key === "Home") { e.preventDefault(); applySplit(50); this._splitValue = null; this.setAttribute("value", "50"); const r = this.getBoundingClientRect(); this.dispatchEvent(new CustomEvent("contour:resize", { bubbles: true, composed: true, detail: { value: 50, width: Math.round(r.width), height: Math.round(r.height) } })); return; }
+        // R34-99: in a horizontal RTL resizable the arrow keys follow the logical direction.
+        const rtl = (this.ownerDocument.defaultView ? this.ownerDocument.defaultView.getComputedStyle(this).direction : "ltr") === "rtl";
+        const leftKey = rtl && !vertical ? "ArrowRight" : "ArrowLeft";
+        const rightKey = rtl && !vertical ? "ArrowLeft" : "ArrowRight";
+        if (e.key === leftKey || e.key === "ArrowDown") { e.preventDefault(); applySplit(Math.max(10, cur - 5)); this._splitValue = null; this.setAttribute("value", String(Math.max(10, cur - 5))); }
+        else if (e.key === rightKey || e.key === "ArrowUp") { e.preventDefault(); applySplit(Math.min(90, cur + 5)); this._splitValue = null; this.setAttribute("value", String(Math.min(90, cur + 5))); }
         const r = this.getBoundingClientRect();
         this.dispatchEvent(new CustomEvent("contour:resize", { bubbles: true, composed: true, detail: { width: Math.round(r.width), height: Math.round(r.height) } }));
       });
@@ -1256,8 +1309,14 @@ class ContourSplitView extends ContourBase {
         const divider = this.querySelector(".c-split-view__divider");
         if (!divider || document.activeElement !== divider) return;
         const cur = parseFloat(this.getAttribute("value")) || 50;
-        if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); const nv = Math.max(10, cur - 5); const p1 = this.querySelector(".c-split-view__pane--left"); if (p1) p1.style.flex = `0 0 ${nv}%`; this.setAttribute("value", String(nv)); const d = this.querySelector(".c-split-view__divider"); if (d) d.setAttribute("aria-valuenow", String(nv)); }
-        else if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); const nv = Math.min(90, cur + 5); const p1 = this.querySelector(".c-split-view__pane--left"); if (p1) p1.style.flex = `0 0 ${nv}%`; this.setAttribute("value", String(nv)); const d = this.querySelector(".c-split-view__divider"); if (d) d.setAttribute("aria-valuenow", String(nv)); }
+        // R34-09: in a horizontal RTL split the panes are mirrored, so the arrow
+        // keys follow the LOGICAL direction — ArrowLeft grows the start pane.
+        const rtl = (this.ownerDocument.defaultView ? this.ownerDocument.defaultView.getComputedStyle(this).direction : "ltr") === "rtl";
+        const horiz = !this.classList.contains("c-split-view--vertical");
+        const leftKey = rtl && horiz ? "ArrowRight" : "ArrowLeft";
+        const rightKey = rtl && horiz ? "ArrowLeft" : "ArrowRight";
+        if (e.key === leftKey || e.key === "ArrowDown") { e.preventDefault(); const nv = Math.max(10, cur - 5); const p1 = this.querySelector(".c-split-view__pane--left"); if (p1) p1.style.flex = `0 0 ${nv}%`; this.setAttribute("value", String(nv)); const d = this.querySelector(".c-split-view__divider"); if (d) d.setAttribute("aria-valuenow", String(nv)); }
+        else if (e.key === rightKey || e.key === "ArrowUp") { e.preventDefault(); const nv = Math.min(90, cur + 5); const p1 = this.querySelector(".c-split-view__pane--left"); if (p1) p1.style.flex = `0 0 ${nv}%`; this.setAttribute("value", String(nv)); const d = this.querySelector(".c-split-view__divider"); if (d) d.setAttribute("aria-valuenow", String(nv)); }
         const r = this.getBoundingClientRect();
         this.dispatchEvent(new CustomEvent("contour:split-change", { bubbles: true, composed: true, detail: { value: this.getAttribute("value"), width: Math.round(r.width), height: Math.round(r.height) } }));
       });

@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-forms-calendar": {
+      "id": "contour-forms-calendar",
+      "name": "Calendar",
+      "path": "./stories/calendar.stories.js",
+      "stories": {
+        "contour-forms-calendar--default": {
+          "id": "contour-forms-calendar--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-calendar--range": {
+          "id": "contour-forms-calendar--range",
+          "name": "Range",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-calendar--reactivity": {
+          "id": "contour-forms-calendar--reactivity",
+          "name": "Reactivity",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

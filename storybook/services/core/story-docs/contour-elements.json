@@ -1,0 +1,1267 @@
+{
+  "components": {
+    "contour-elements": {
+      "id": "contour-elements",
+      "name": "Elements",
+      "path": "./stories/registered-elements.stories.js",
+      "stories": {
+        "contour-elements--accordion": {
+          "id": "contour-elements--accordion",
+          "name": "Accordion",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--activity": {
+          "id": "contour-elements--activity",
+          "name": "Activity",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--activity-feed": {
+          "id": "contour-elements--activity-feed",
+          "name": "Activity Feed",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--advanced": {
+          "id": "contour-elements--advanced",
+          "name": "Advanced",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--affordance": {
+          "id": "contour-elements--affordance",
+          "name": "Affordance",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--affordances": {
+          "id": "contour-elements--affordances",
+          "name": "Affordances",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--alert": {
+          "id": "contour-elements--alert",
+          "name": "Alert",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--analysis-stack": {
+          "id": "contour-elements--analysis-stack",
+          "name": "Analysis Stack",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--anchor": {
+          "id": "contour-elements--anchor",
+          "name": "Anchor",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--animation-controls": {
+          "id": "contour-elements--animation-controls",
+          "name": "Animation Controls",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--annotation": {
+          "id": "contour-elements--annotation",
+          "name": "Annotation",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--app": {
+          "id": "contour-elements--app",
+          "name": "App",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--app-body": {
+          "id": "contour-elements--app-body",
+          "name": "App Body",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--avatar": {
+          "id": "contour-elements--avatar",
+          "name": "Avatar",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--avatar-group": {
+          "id": "contour-elements--avatar-group",
+          "name": "Avatar Group",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--axis": {
+          "id": "contour-elements--axis",
+          "name": "Axis",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--badge": {
+          "id": "contour-elements--badge",
+          "name": "Badge",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--badge-overflow": {
+          "id": "contour-elements--badge-overflow",
+          "name": "Badge Overflow",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--banner": {
+          "id": "contour-elements--banner",
+          "name": "Banner",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--basemap-switcher": {
+          "id": "contour-elements--basemap-switcher",
+          "name": "Basemap Switcher",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--bivariate": {
+          "id": "contour-elements--bivariate",
+          "name": "Bivariate",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--bivariate-legend": {
+          "id": "contour-elements--bivariate-legend",
+          "name": "Bivariate Legend",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--box": {
+          "id": "contour-elements--box",
+          "name": "Box",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--brand": {
+          "id": "contour-elements--brand",
+          "name": "Brand",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--breadcrumb": {
+          "id": "contour-elements--breadcrumb",
+          "name": "Breadcrumb",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--brownout": {
+          "id": "contour-elements--brownout",
+          "name": "Brownout",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--brush": {
+          "id": "contour-elements--brush",
+          "name": "Brush",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--btn": {
+          "id": "contour-elements--btn",
+          "name": "Btn",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--btn-group": {
+          "id": "contour-elements--btn-group",
+          "name": "Btn Group",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--calendar": {
+          "id": "contour-elements--calendar",
+          "name": "Calendar",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--callout": {
+          "id": "contour-elements--callout",
+          "name": "Callout",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--card": {
+          "id": "contour-elements--card",
+          "name": "Card",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--carousel": {
+          "id": "contour-elements--carousel",
+          "name": "Carousel",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--catchment": {
+          "id": "contour-elements--catchment",
+          "name": "Catchment",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--category": {
+          "id": "contour-elements--category",
+          "name": "Category",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--changelog": {
+          "id": "contour-elements--changelog",
+          "name": "Changelog",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--chart": {
+          "id": "contour-elements--chart",
+          "name": "Chart",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--chart-grid": {
+          "id": "contour-elements--chart-grid",
+          "name": "Chart Grid",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--check": {
+          "id": "contour-elements--check",
+          "name": "Check",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--checkbox-group": {
+          "id": "contour-elements--checkbox-group",
+          "name": "Checkbox Group",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--chip": {
+          "id": "contour-elements--chip",
+          "name": "Chip",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--cluster": {
+          "id": "contour-elements--cluster",
+          "name": "Cluster",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--code": {
+          "id": "contour-elements--code",
+          "name": "Code",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--code-tabs": {
+          "id": "contour-elements--code-tabs",
+          "name": "Code Tabs",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--color-picker": {
+          "id": "contour-elements--color-picker",
+          "name": "Color Picker",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--column-picker": {
+          "id": "contour-elements--column-picker",
+          "name": "Column Picker",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--combobox": {
+          "id": "contour-elements--combobox",
+          "name": "Combobox",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--command": {
+          "id": "contour-elements--command",
+          "name": "Command",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--command-palette": {
+          "id": "contour-elements--command-palette",
+          "name": "Command Palette",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--compare": {
+          "id": "contour-elements--compare",
+          "name": "Compare",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--comparison": {
+          "id": "contour-elements--comparison",
+          "name": "Comparison",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--compass": {
+          "id": "contour-elements--compass",
+          "name": "Compass",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--container": {
+          "id": "contour-elements--container",
+          "name": "Container",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--context-menu": {
+          "id": "contour-elements--context-menu",
+          "name": "Context Menu",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--contour-plot": {
+          "id": "contour-elements--contour-plot",
+          "name": "Contour Plot",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--coordinate": {
+          "id": "contour-elements--coordinate",
+          "name": "Coordinate",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--cta": {
+          "id": "contour-elements--cta",
+          "name": "Cta",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--dash-freshness": {
+          "id": "contour-elements--dash-freshness",
+          "name": "Dash Freshness",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--dash-kpi-row": {
+          "id": "contour-elements--dash-kpi-row",
+          "name": "Dash Kpi Row",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--dash-shell": {
+          "id": "contour-elements--dash-shell",
+          "name": "Dash Shell",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--dash-toolbar": {
+          "id": "contour-elements--dash-toolbar",
+          "name": "Dash Toolbar",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--dashboard-grid": {
+          "id": "contour-elements--dashboard-grid",
+          "name": "Dashboard Grid",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--data-export": {
+          "id": "contour-elements--data-export",
+          "name": "Data Export",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--data-grid": {
+          "id": "contour-elements--data-grid",
+          "name": "Data Grid",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--data-quality": {
+          "id": "contour-elements--data-quality",
+          "name": "Data Quality",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--data-table": {
+          "id": "contour-elements--data-table",
+          "name": "Data Table",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--datamark": {
+          "id": "contour-elements--datamark",
+          "name": "Datamark",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--date-picker": {
+          "id": "contour-elements--date-picker",
+          "name": "Date Picker",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--date-range": {
+          "id": "contour-elements--date-range",
+          "name": "Date Range",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--delta": {
+          "id": "contour-elements--delta",
+          "name": "Delta",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--density-toggle": {
+          "id": "contour-elements--density-toggle",
+          "name": "Density Toggle",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--destructive-hint": {
+          "id": "contour-elements--destructive-hint",
+          "name": "Destructive Hint",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--dialog": {
+          "id": "contour-elements--dialog",
+          "name": "Dialog",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--diff": {
+          "id": "contour-elements--diff",
+          "name": "Diff",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--disclosure": {
+          "id": "contour-elements--disclosure",
+          "name": "Disclosure",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--divider": {
+          "id": "contour-elements--divider",
+          "name": "Divider",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--do-dont": {
+          "id": "contour-elements--do-dont",
+          "name": "Do Dont",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--docs-nav": {
+          "id": "contour-elements--docs-nav",
+          "name": "Docs Nav",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--docs-shell": {
+          "id": "contour-elements--docs-shell",
+          "name": "Docs Shell",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--donut": {
+          "id": "contour-elements--donut",
+          "name": "Donut",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--donut-glyph": {
+          "id": "contour-elements--donut-glyph",
+          "name": "Donut Glyph",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--dot": {
+          "id": "contour-elements--dot",
+          "name": "Dot",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--drag-handle": {
+          "id": "contour-elements--drag-handle",
+          "name": "Drag Handle",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--draggable": {
+          "id": "contour-elements--draggable",
+          "name": "Draggable",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--drawer": {
+          "id": "contour-elements--drawer",
+          "name": "Drawer",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--drop-indicator": {
+          "id": "contour-elements--drop-indicator",
+          "name": "Drop Indicator",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--drop-zone": {
+          "id": "contour-elements--drop-zone",
+          "name": "Drop Zone",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--dropdown": {
+          "id": "contour-elements--dropdown",
+          "name": "Dropdown",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--elevation": {
+          "id": "contour-elements--elevation",
+          "name": "Elevation",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--empty": {
+          "id": "contour-elements--empty",
+          "name": "Empty",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--error-boundary": {
+          "id": "contour-elements--error-boundary",
+          "name": "Error Boundary",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--expandable": {
+          "id": "contour-elements--expandable",
+          "name": "Expandable",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--fab": {
+          "id": "contour-elements--fab",
+          "name": "Fab",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--faq": {
+          "id": "contour-elements--faq",
+          "name": "Faq",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--feature": {
+          "id": "contour-elements--feature",
+          "name": "Feature",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--feature-inspector": {
+          "id": "contour-elements--feature-inspector",
+          "name": "Feature Inspector",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--field": {
+          "id": "contour-elements--field",
+          "name": "Field",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--field-group": {
+          "id": "contour-elements--field-group",
+          "name": "Field Group",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--fieldset": {
+          "id": "contour-elements--fieldset",
+          "name": "Fieldset",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--file-tree": {
+          "id": "contour-elements--file-tree",
+          "name": "File Tree",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--file-upload": {
+          "id": "contour-elements--file-upload",
+          "name": "File Upload",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--filter-bar": {
+          "id": "contour-elements--filter-bar",
+          "name": "Filter Bar",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--filter-pill": {
+          "id": "contour-elements--filter-pill",
+          "name": "Filter Pill",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--flag": {
+          "id": "contour-elements--flag",
+          "name": "Flag",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--flow-map": {
+          "id": "contour-elements--flow-map",
+          "name": "Flow Map",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--footer": {
+          "id": "contour-elements--footer",
+          "name": "Footer",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--form": {
+          "id": "contour-elements--form",
+          "name": "Form",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--gauge": {
+          "id": "contour-elements--gauge",
+          "name": "Gauge",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--geocoder": {
+          "id": "contour-elements--geocoder",
+          "name": "Geocoder",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--header": {
+          "id": "contour-elements--header",
+          "name": "Header",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--heatmap": {
+          "id": "contour-elements--heatmap",
+          "name": "Heatmap",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--hexbin": {
+          "id": "contour-elements--hexbin",
+          "name": "Hexbin",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--hover-card": {
+          "id": "contour-elements--hover-card",
+          "name": "Hover Card",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--icon": {
+          "id": "contour-elements--icon",
+          "name": "Icon",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--icon-badge": {
+          "id": "contour-elements--icon-badge",
+          "name": "Icon Badge",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--input": {
+          "id": "contour-elements--input",
+          "name": "Input",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--input-group": {
+          "id": "contour-elements--input-group",
+          "name": "Input Group",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--install": {
+          "id": "contour-elements--install",
+          "name": "Install",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--instrument": {
+          "id": "contour-elements--instrument",
+          "name": "Instrument",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--isochrone": {
+          "id": "contour-elements--isochrone",
+          "name": "Isochrone",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--kbd": {
+          "id": "contour-elements--kbd",
+          "name": "Kbd",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--kpi": {
+          "id": "contour-elements--kpi",
+          "name": "Kpi",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--landing-features": {
+          "id": "contour-elements--landing-features",
+          "name": "Landing Features",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--landing-hero": {
+          "id": "contour-elements--landing-hero",
+          "name": "Landing Hero",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--layer-panel": {
+          "id": "contour-elements--layer-panel",
+          "name": "Layer Panel",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--layer-switch": {
+          "id": "contour-elements--layer-switch",
+          "name": "Layer Switch",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--legend": {
+          "id": "contour-elements--legend",
+          "name": "Legend",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--link": {
+          "id": "contour-elements--link",
+          "name": "Link",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--linkish": {
+          "id": "contour-elements--linkish",
+          "name": "Linkish",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--live-badge": {
+          "id": "contour-elements--live-badge",
+          "name": "Live Badge",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--loading": {
+          "id": "contour-elements--loading",
+          "name": "Loading",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--logos": {
+          "id": "contour-elements--logos",
+          "name": "Logos",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--map-area": {
+          "id": "contour-elements--map-area",
+          "name": "Map Area",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--map-footer": {
+          "id": "contour-elements--map-footer",
+          "name": "Map Footer",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--map-legend": {
+          "id": "contour-elements--map-legend",
+          "name": "Map Legend",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--map-panel": {
+          "id": "contour-elements--map-panel",
+          "name": "Map Panel",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--map-popup": {
+          "id": "contour-elements--map-popup",
+          "name": "Map Popup",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--map-slot": {
+          "id": "contour-elements--map-slot",
+          "name": "Map Slot",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--mark": {
+          "id": "contour-elements--mark",
+          "name": "Mark",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--measure": {
+          "id": "contour-elements--measure",
+          "name": "Measure",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--menu": {
+          "id": "contour-elements--menu",
+          "name": "Menu",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--meter": {
+          "id": "contour-elements--meter",
+          "name": "Meter",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--metrics": {
+          "id": "contour-elements--metrics",
+          "name": "Metrics",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--minimap": {
+          "id": "contour-elements--minimap",
+          "name": "Minimap",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--notification-center": {
+          "id": "contour-elements--notification-center",
+          "name": "Notification Center",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--number-field": {
+          "id": "contour-elements--number-field",
+          "name": "Number Field",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--offline": {
+          "id": "contour-elements--offline",
+          "name": "Offline",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--pager": {
+          "id": "contour-elements--pager",
+          "name": "Pager",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--pagination": {
+          "id": "contour-elements--pagination",
+          "name": "Pagination",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--palette-editor": {
+          "id": "contour-elements--palette-editor",
+          "name": "Palette Editor",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--panel": {
+          "id": "contour-elements--panel",
+          "name": "Panel",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--pill": {
+          "id": "contour-elements--pill",
+          "name": "Pill",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--pivot": {
+          "id": "contour-elements--pivot",
+          "name": "Pivot",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--plate": {
+          "id": "contour-elements--plate",
+          "name": "Plate",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--popover": {
+          "id": "contour-elements--popover",
+          "name": "Popover",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--pressable": {
+          "id": "contour-elements--pressable",
+          "name": "Pressable",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--price": {
+          "id": "contour-elements--price",
+          "name": "Price",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--pricing": {
+          "id": "contour-elements--pricing",
+          "name": "Pricing",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--progress": {
+          "id": "contour-elements--progress",
+          "name": "Progress",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--prose": {
+          "id": "contour-elements--prose",
+          "name": "Prose",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--provenance": {
+          "id": "contour-elements--provenance",
+          "name": "Provenance",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--pull-to-refresh": {
+          "id": "contour-elements--pull-to-refresh",
+          "name": "Pull To Refresh",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--pullquote": {
+          "id": "contour-elements--pullquote",
+          "name": "Pullquote",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--purity-ring": {
+          "id": "contour-elements--purity-ring",
+          "name": "Purity Ring",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--query-builder": {
+          "id": "contour-elements--query-builder",
+          "name": "Query Builder",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--radio": {
+          "id": "contour-elements--radio",
+          "name": "Radio",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--radio-list": {
+          "id": "contour-elements--radio-list",
+          "name": "Radio List",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--range": {
+          "id": "contour-elements--range",
+          "name": "Range",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--range-scale": {
+          "id": "contour-elements--range-scale",
+          "name": "Range Scale",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--rating": {
+          "id": "contour-elements--rating",
+          "name": "Rating",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--readout": {
+          "id": "contour-elements--readout",
+          "name": "Readout",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--recipe": {
+          "id": "contour-elements--recipe",
+          "name": "Recipe",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--reference-rule": {
+          "id": "contour-elements--reference-rule",
+          "name": "Reference Rule",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--reserved": {
+          "id": "contour-elements--reserved",
+          "name": "Reserved",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--resizable": {
+          "id": "contour-elements--resizable",
+          "name": "Resizable",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--resize-handle": {
+          "id": "contour-elements--resize-handle",
+          "name": "Resize Handle",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--resize-observer": {
+          "id": "contour-elements--resize-observer",
+          "name": "Resize Observer",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--responsive-content": {
+          "id": "contour-elements--responsive-content",
+          "name": "Responsive Content",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--row": {
+          "id": "contour-elements--row",
+          "name": "Row",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--row-action": {
+          "id": "contour-elements--row-action",
+          "name": "Row Action",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--saved-view": {
+          "id": "contour-elements--saved-view",
+          "name": "Saved View",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--scale-bar": {
+          "id": "contour-elements--scale-bar",
+          "name": "Scale Bar",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--scheme-toggle": {
+          "id": "contour-elements--scheme-toggle",
+          "name": "Scheme Toggle",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--scrim": {
+          "id": "contour-elements--scrim",
+          "name": "Scrim",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--scroll-area": {
+          "id": "contour-elements--scroll-area",
+          "name": "Scroll Area",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--search-field": {
+          "id": "contour-elements--search-field",
+          "name": "Search Field",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--search-trigger": {
+          "id": "contour-elements--search-trigger",
+          "name": "Search Trigger",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--section-head": {
+          "id": "contour-elements--section-head",
+          "name": "Section Head",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--segmented": {
+          "id": "contour-elements--segmented",
+          "name": "Segmented",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--select": {
+          "id": "contour-elements--select",
+          "name": "Select",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--selection-group": {
+          "id": "contour-elements--selection-group",
+          "name": "Selection Group",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--shadow-dialog": {
+          "id": "contour-elements--shadow-dialog",
+          "name": "Shadow Dialog",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--sheet": {
+          "id": "contour-elements--sheet",
+          "name": "Sheet",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--shortcut": {
+          "id": "contour-elements--shortcut",
+          "name": "Shortcut",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--shortcut-list": {
+          "id": "contour-elements--shortcut-list",
+          "name": "Shortcut List",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--shortcut-overlay": {
+          "id": "contour-elements--shortcut-overlay",
+          "name": "Shortcut Overlay",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--shortcut-panel": {
+          "id": "contour-elements--shortcut-panel",
+          "name": "Shortcut Panel",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--shortcut-row": {
+          "id": "contour-elements--shortcut-row",
+          "name": "Shortcut Row",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--showcase": {
+          "id": "contour-elements--showcase",
+          "name": "Showcase",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--side-sheet": {
+          "id": "contour-elements--side-sheet",
+          "name": "Side Sheet",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--sidebar": {
+          "id": "contour-elements--sidebar",
+          "name": "Sidebar",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--skeleton": {
+          "id": "contour-elements--skeleton",
+          "name": "Skeleton",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--skeleton-group": {
+          "id": "contour-elements--skeleton-group",
+          "name": "Skeleton Group",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--skip-link": {
+          "id": "contour-elements--skip-link",
+          "name": "Skip Link",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--small-multiples": {
+          "id": "contour-elements--small-multiples",
+          "name": "Small Multiples",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--sortable-list": {
+          "id": "contour-elements--sortable-list",
+          "name": "Sortable List",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--sparkline": {
+          "id": "contour-elements--sparkline",
+          "name": "Sparkline",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--sparkline-glyph": {
+          "id": "contour-elements--sparkline-glyph",
+          "name": "Sparkline Glyph",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--spatial-filter": {
+          "id": "contour-elements--spatial-filter",
+          "name": "Spatial Filter",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--spinner": {
+          "id": "contour-elements--spinner",
+          "name": "Spinner",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--split-button": {
+          "id": "contour-elements--split-button",
+          "name": "Split Button",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--split-map": {
+          "id": "contour-elements--split-map",
+          "name": "Split Map",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--split-view": {
+          "id": "contour-elements--split-view",
+          "name": "Split View",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--stack": {
+          "id": "contour-elements--stack",
+          "name": "Stack",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--stacked-bar": {
+          "id": "contour-elements--stacked-bar",
+          "name": "Stacked Bar",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--stat": {
+          "id": "contour-elements--stat",
+          "name": "Stat",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--status-light": {
+          "id": "contour-elements--status-light",
+          "name": "Status Light",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--stepper": {
+          "id": "contour-elements--stepper",
+          "name": "Stepper",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--steps": {
+          "id": "contour-elements--steps",
+          "name": "Steps",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--streaming-chart": {
+          "id": "contour-elements--streaming-chart",
+          "name": "Streaming Chart",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--style-panel": {
+          "id": "contour-elements--style-panel",
+          "name": "Style Panel",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--style-switcher": {
+          "id": "contour-elements--style-switcher",
+          "name": "Style Switcher",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--survey": {
+          "id": "contour-elements--survey",
+          "name": "Survey",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--swatch": {
+          "id": "contour-elements--swatch",
+          "name": "Swatch",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--switch": {
+          "id": "contour-elements--switch",
+          "name": "Switch",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--table": {
+          "id": "contour-elements--table",
+          "name": "Table",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--table-wrap": {
+          "id": "contour-elements--table-wrap",
+          "name": "Table Wrap",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--tabs": {
+          "id": "contour-elements--tabs",
+          "name": "Tabs",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--tag": {
+          "id": "contour-elements--tag",
+          "name": "Tag",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--tags-input": {
+          "id": "contour-elements--tags-input",
+          "name": "Tags Input",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--testimonial": {
+          "id": "contour-elements--testimonial",
+          "name": "Testimonial",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--textarea": {
+          "id": "contour-elements--textarea",
+          "name": "Textarea",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--theme-scope": {
+          "id": "contour-elements--theme-scope",
+          "name": "Theme Scope",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--threshold": {
+          "id": "contour-elements--threshold",
+          "name": "Threshold",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--time-picker": {
+          "id": "contour-elements--time-picker",
+          "name": "Time Picker",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--time-range": {
+          "id": "contour-elements--time-range",
+          "name": "Time Range",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--time-series": {
+          "id": "contour-elements--time-series",
+          "name": "Time Series",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--time-slider": {
+          "id": "contour-elements--time-slider",
+          "name": "Time Slider",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--timeline": {
+          "id": "contour-elements--timeline",
+          "name": "Timeline",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--toast": {
+          "id": "contour-elements--toast",
+          "name": "Toast",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--toast-host": {
+          "id": "contour-elements--toast-host",
+          "name": "Toast Host",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--toc": {
+          "id": "contour-elements--toc",
+          "name": "Toc",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--toolbar": {
+          "id": "contour-elements--toolbar",
+          "name": "Toolbar",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--tooltip": {
+          "id": "contour-elements--tooltip",
+          "name": "Tooltip",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--tour": {
+          "id": "contour-elements--tour",
+          "name": "Tour",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--tree": {
+          "id": "contour-elements--tree",
+          "name": "Tree",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--tree-grid": {
+          "id": "contour-elements--tree-grid",
+          "name": "Tree Grid",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--version": {
+          "id": "contour-elements--version",
+          "name": "Version",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--version-banner": {
+          "id": "contour-elements--version-banner",
+          "name": "Version Banner",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--virtual-list": {
+          "id": "contour-elements--virtual-list",
+          "name": "Virtual List",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--widget-state": {
+          "id": "contour-elements--widget-state",
+          "name": "Widget State",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

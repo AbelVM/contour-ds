@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-compositions-dataexplorer": {
+      "id": "contour-compositions-dataexplorer",
+      "name": "DataExplorer",
+      "path": "./stories/composition-data-explorer.stories.js",
+      "stories": {
+        "contour-compositions-dataexplorer--explorer-with-time-window": {
+          "id": "contour-compositions-dataexplorer--explorer-with-time-window",
+          "name": "Explorer With Time Window",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-dataexplorer--explorer-with-legend-cross-filter": {
+          "id": "contour-compositions-dataexplorer--explorer-with-legend-cross-filter",
+          "name": "Explorer With Legend Cross Filter",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-dataexplorer--explorer-empty-and-error-states": {
+          "id": "contour-compositions-dataexplorer--explorer-empty-and-error-states",
+          "name": "Explorer Empty And Error States",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-compositions-masterdetail": {
+      "id": "contour-compositions-masterdetail",
+      "name": "MasterDetail",
+      "path": "./stories/composition-master-detail.stories.js",
+      "stories": {
+        "contour-compositions-masterdetail--table-to-inspector": {
+          "id": "contour-compositions-masterdetail--table-to-inspector",
+          "name": "Table To Inspector",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

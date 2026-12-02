@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-compositions-charttable": {
+      "id": "contour-compositions-charttable",
+      "name": "ChartTable",
+      "path": "./stories/composition-chart-table.stories.js",
+      "stories": {
+        "contour-compositions-charttable--chart-with-table-cross-selection": {
+          "id": "contour-compositions-charttable--chart-with-table-cross-selection",
+          "name": "Chart With Table Cross Selection",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-charttable--chart-with-time-slider": {
+          "id": "contour-compositions-charttable--chart-with-time-slider",
+          "name": "Chart With Time Slider",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-charttable--multi-series-chart-with-legend-toggle": {
+          "id": "contour-compositions-charttable--multi-series-chart-with-legend-toggle",
+          "name": "Multi Series Chart With Legend Toggle",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

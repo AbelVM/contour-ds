@@ -1,0 +1,42 @@
+{
+  "components": {
+    "contour-forms-field": {
+      "id": "contour-forms-field",
+      "name": "Field",
+      "path": "./stories/field.stories.js",
+      "stories": {
+        "contour-forms-field--default": {
+          "id": "contour-forms-field--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-field--error-is-linked-to-the-input": {
+          "id": "contour-forms-field--error-is-linked-to-the-input",
+          "name": "Error Is Linked To The Input",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-field--required-reaches-the-platform": {
+          "id": "contour-forms-field--required-reaches-the-platform",
+          "name": "Required Reaches The Platform",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-field--custom-error-overrides-validity": {
+          "id": "contour-forms-field--custom-error-overrides-validity",
+          "name": "Custom Error Overrides Validity",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-field--clearing-the-error-clears-the-state": {
+          "id": "contour-forms-field--clearing-the-error-clears-the-state",
+          "name": "Clearing The Error Clears The State",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-field--typing-does-not-error": {
+          "id": "contour-forms-field--typing-does-not-error",
+          "name": "Typing Does Not Error",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

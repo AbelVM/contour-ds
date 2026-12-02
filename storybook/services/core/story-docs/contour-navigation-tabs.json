@@ -1,0 +1,42 @@
+{
+  "components": {
+    "contour-navigation-tabs": {
+      "id": "contour-navigation-tabs",
+      "name": "Tabs",
+      "path": "./stories/tabs.stories.js",
+      "stories": {
+        "contour-navigation-tabs--default": {
+          "id": "contour-navigation-tabs--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-navigation-tabs--keyboard-roving": {
+          "id": "contour-navigation-tabs--keyboard-roving",
+          "name": "Keyboard Roving",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-navigation-tabs--tab-change-event": {
+          "id": "contour-navigation-tabs--tab-change-event",
+          "name": "Tab Change Event",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-navigation-tabs--horizontal-keyboard-matrix": {
+          "id": "contour-navigation-tabs--horizontal-keyboard-matrix",
+          "name": "Horizontal Keyboard Matrix",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-navigation-tabs--vertical-keyboard-matrix": {
+          "id": "contour-navigation-tabs--vertical-keyboard-matrix",
+          "name": "Vertical Keyboard Matrix",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-navigation-tabs--reactivity": {
+          "id": "contour-navigation-tabs--reactivity",
+          "name": "Reactivity",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

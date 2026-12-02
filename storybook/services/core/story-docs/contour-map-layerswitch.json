@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-map-layerswitch": {
+      "id": "contour-map-layerswitch",
+      "name": "LayerSwitch",
+      "path": "./stories/layer-switch.stories.js",
+      "stories": {
+        "contour-map-layerswitch--default": {
+          "id": "contour-map-layerswitch--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-map-layerswitch--all-visible": {
+          "id": "contour-map-layerswitch--all-visible",
+          "name": "All Visible",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

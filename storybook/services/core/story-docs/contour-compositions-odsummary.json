@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-compositions-odsummary": {
+      "id": "contour-compositions-odsummary",
+      "name": "OdSummary",
+      "path": "./stories/composition-od-summary.stories.js",
+      "stories": {
+        "contour-compositions-odsummary--matrix-and-routes": {
+          "id": "contour-compositions-odsummary--matrix-and-routes",
+          "name": "Matrix And Routes",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

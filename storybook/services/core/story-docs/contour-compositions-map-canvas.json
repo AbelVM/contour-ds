@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-compositions-map-canvas": {
+      "id": "contour-compositions-map-canvas",
+      "name": "Map canvas",
+      "path": "./stories/map-canvas.stories.js",
+      "stories": {
+        "contour-compositions-map-canvas--live-map": {
+          "id": "contour-compositions-map-canvas--live-map",
+          "name": "Live Map",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-map-canvas--dark-themed": {
+          "id": "contour-compositions-map-canvas--dark-themed",
+          "name": "Dark Themed",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

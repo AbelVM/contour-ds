@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-overlays-popover": {
+      "id": "contour-overlays-popover",
+      "name": "Popover",
+      "path": "./stories/popover.stories.js",
+      "stories": {
+        "contour-overlays-popover--default": {
+          "id": "contour-overlays-popover--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-overlays-popover--trigger-and-dismiss": {
+          "id": "contour-overlays-popover--trigger-and-dismiss",
+          "name": "Trigger And Dismiss",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-forms-select": {
+      "id": "contour-forms-select",
+      "name": "Select",
+      "path": "./stories/select.stories.js",
+      "stories": {
+        "contour-forms-select--default": {
+          "id": "contour-forms-select--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-select--reactivity": {
+          "id": "contour-forms-select--reactivity",
+          "name": "Reactivity",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-select--change-event": {
+          "id": "contour-forms-select--change-event",
+          "name": "Change Event",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

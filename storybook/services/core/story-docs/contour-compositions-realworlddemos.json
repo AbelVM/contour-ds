@@ -1,0 +1,42 @@
+{
+  "components": {
+    "contour-compositions-realworlddemos": {
+      "id": "contour-compositions-realworlddemos",
+      "name": "RealWorldDemos",
+      "path": "./stories/composition-demos.stories.js",
+      "stories": {
+        "contour-compositions-realworlddemos--spatial-dashboard-demo": {
+          "id": "contour-compositions-realworlddemos--spatial-dashboard-demo",
+          "name": "Spatial Dashboard Demo",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-realworlddemos--documentation-page-demo": {
+          "id": "contour-compositions-realworlddemos--documentation-page-demo",
+          "name": "Documentation Page Demo",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-realworlddemos--landing-page-demo": {
+          "id": "contour-compositions-realworlddemos--landing-page-demo",
+          "name": "Landing Page Demo",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-realworlddemos--analytics-workspace-demo": {
+          "id": "contour-compositions-realworlddemos--analytics-workspace-demo",
+          "name": "Analytics Workspace Demo",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-realworlddemos--documentation-portal-demo": {
+          "id": "contour-compositions-realworlddemos--documentation-portal-demo",
+          "name": "Documentation Portal Demo",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-realworlddemos--comparison-workspace-demo": {
+          "id": "contour-compositions-realworlddemos--comparison-workspace-demo",
+          "name": "Comparison Workspace Demo",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

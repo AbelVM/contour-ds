@@ -10,6 +10,12 @@ import { ContourBase, define, formatValue, navKey , warnBadJson, labelText, appl
  *   stale    -> data present but older than the freshness threshold
  *   ready    -> data present and current (default)
  *
+ * Analysis overlays (R34-162): on top of the load lifecycle a widget may be
+ * loading/stale/partial/filtered/selected/locked/pinned. That vocabulary is
+ * shared (states.mjs `ANALYSIS_STATES`): contour-widget-state reflects it as
+ * `data-analysis-state` and announces the label, so a dashboard shell badges
+ * every widget with one set of words rather than per-widget inventions.
+ *
  * Components that participate:
  *   - contour-widget-state  : renders the state chrome (loading/empty/error)
  *     via its `state` attribute; emits `contour:retry` on retry click.
@@ -209,8 +215,8 @@ class ContourDashFreshness extends ContourBase {
   }
   define("contour-dash-freshness", ContourDashFreshness);
 class ContourSavedView extends ContourBase {
-    static get observed() { return ["name", "updated", "source", "active"]; }
-    static get properties() { return { name: { attribute: "name" }, updated: { attribute: "updated" }, source: { attribute: "source" }, active: { attribute: "active", type: Boolean } }; }
+    static get observed() { return ["name", "updated", "source", "active", "dirty", "conflict", "default"]; }
+    static get properties() { return { name: { attribute: "name" }, updated: { attribute: "updated" }, source: { attribute: "source" }, active: { attribute: "active", type: Boolean }, dirty: { attribute: "dirty", type: Boolean }, conflict: { attribute: "conflict", type: Boolean }, "default": { attribute: "default", type: Boolean } }; }
     render() {
       this.classList.add("c-saved-view");
       this.setAttribute("role", "region");
@@ -237,7 +243,22 @@ class ContourSavedView extends ContourBase {
       const updated = this.getAttribute("updated");
       const source = this.getAttribute("source");
       meta.replaceChildren();
+      // R34-163: lifecycle badges. Default/dirty/conflict are shape+word, never
+      // colour alone; they lead the meta line so a shell reads the view's state
+      // before its provenance.
+      const badges = [];
+      if (this.hasAttribute("default")) badges.push(labelText(this, "default", "Default"));
+      if (this.hasAttribute("dirty")) badges.push(labelText(this, "dirty", "Unsaved"));
+      if (this.hasAttribute("conflict")) badges.push(labelText(this, "conflict", "Conflict"));
+      badges.forEach((text, i) => {
+        if (i > 0 || updated || source) meta.appendChild(document.createTextNode(" · "));
+        const wrap = document.createElement("span");
+        wrap.className = "c-saved-view__badge";
+        wrap.textContent = text;
+        meta.appendChild(wrap);
+      });
       if (updated) {
+        if (meta.childNodes.length) meta.appendChild(document.createTextNode(" · "));
         const wrap = document.createElement("span");
         wrap.textContent = `Updated ${updated}`;
         meta.appendChild(wrap);
@@ -253,6 +274,21 @@ class ContourSavedView extends ContourBase {
 // Controls matched by data-*, not text (localisation + R18-80 defect).
       const apply = actions.querySelector(".c-saved-view__apply") || (() => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--ghost c-btn--sm"; b.setAttribute("data-saved-view-apply", ""); actions.appendChild(b); return b; })();
       applyLabel(apply, this, "apply", "Apply");
+      // R34-163: full lifecycle actions — rename, duplicate, share, and a
+      // default toggle — alongside apply/remove. Each is a small ghost button
+      // with an accessible name; the host owns the actual create/rename/share.
+      const lifecycle = [
+        ["rename", "rename", "Rename"],
+        ["duplicate", "duplicate", "Duplicate"],
+        ["share", "share", "Share"],
+      ];
+      lifecycle.forEach(([key, labelKey, fallback]) => {
+        const btn = actions.querySelector(`.c-saved-view__${key}`) || (() => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--ghost c-btn--sm"; b.setAttribute(`data-saved-view-${key}`, ""); actions.appendChild(b); return b; })();
+        applyLabel(btn, this, labelKey, fallback);
+      });
+      const defBtn = actions.querySelector(".c-saved-view__default") || (() => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--ghost c-btn--sm"; b.setAttribute("data-saved-view-default", ""); actions.appendChild(b); return b; })();
+      applyLabel(defBtn, this, "default", "Set as default");
+      defBtn.setAttribute("aria-pressed", this.hasAttribute("default") ? "true" : "false");
       const remove = actions.querySelector(".c-saved-view__remove") || (() => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--ghost c-btn--sm"; b.setAttribute("data-saved-view-remove", ""); actions.appendChild(b); return b; })();
       applyLabel(remove, this, "remove", "Remove");
     }
@@ -262,10 +298,20 @@ class ContourSavedView extends ContourBase {
       this.addEventListener("click", (e) => {
         const btn = e.target && e.target.closest ? e.target.closest("button") : null;
         if (!btn || !this.contains(btn)) return;
+        const name = this.getAttribute("name");
         if (btn.hasAttribute("data-saved-view-apply")) {
-          this.dispatchEvent(new CustomEvent("contour:apply", { bubbles: true, composed: true, detail: { name: this.getAttribute("name") } }));
+          this.dispatchEvent(new CustomEvent("contour:apply", { bubbles: true, composed: true, detail: { name } }));
         } else if (btn.hasAttribute("data-saved-view-remove")) {
-          this.dispatchEvent(new CustomEvent("contour:remove", { bubbles: true, composed: true, detail: { name: this.getAttribute("name") } }));
+          this.dispatchEvent(new CustomEvent("contour:remove", { bubbles: true, composed: true, detail: { name } }));
+        } else if (btn.hasAttribute("data-saved-view-rename")) {
+          this.dispatchEvent(new CustomEvent("contour:rename", { bubbles: true, composed: true, detail: { name } }));
+        } else if (btn.hasAttribute("data-saved-view-duplicate")) {
+          this.dispatchEvent(new CustomEvent("contour:duplicate", { bubbles: true, composed: true, detail: { name } }));
+        } else if (btn.hasAttribute("data-saved-view-share")) {
+          this.dispatchEvent(new CustomEvent("contour:share", { bubbles: true, composed: true, detail: { name } }));
+        } else if (btn.hasAttribute("data-saved-view-default")) {
+          const next = !this.hasAttribute("default");
+          this.dispatchEvent(new CustomEvent("contour:default", { bubbles: true, composed: true, detail: { name, default: next } }));
         }
       });
     }
@@ -337,9 +383,79 @@ class ContourProvenance extends ContourBase {
     }
   }
   define("contour-provenance", ContourProvenance);
+/** Parse a JSON object attribute into a plain map, or {} when absent/invalid. */
+function parseJsonMap(raw) {
+  if (!raw) return {};
+  try { const v = JSON.parse(raw); return (v && typeof v === "object" && !Array.isArray(v)) ? v : {}; }
+  catch (e) { return {}; }
+}
+/** True for a GeoJSON-style geometry object (rendered as a scalar, not a group). */
+function isGeometryObject(v) {
+  return !!(v && typeof v === "object" && !Array.isArray(v) && typeof v.type === "string" && ("coordinates" in v || "geometry" in v || "features" in v));
+}
+/** Render one inspector field (group/list/scalar) into `container` (R34-167). */
+function addInspectorFields(container, data, ctx, depth) {
+  for (const [k, v] of Object.entries(data)) {
+    if (v && typeof v === "object" && !Array.isArray(v) && !isGeometryObject(v)) {
+      const group = document.createElement("div");
+      group.className = "c-feature-inspector__group";
+      const head = document.createElement("div");
+      head.className = "c-feature-inspector__group-label";
+      head.textContent = k;
+      group.appendChild(head);
+      addInspectorFields(group, v, ctx, depth + 1);
+      container.appendChild(group);
+      continue;
+    }
+    const field = document.createElement("div");
+    field.className = "c-feature-inspector__field";
+    const label = document.createElement("span");
+    label.className = "c-feature-inspector__label";
+    label.textContent = k;
+    const value = document.createElement("span");
+    value.className = "c-feature-inspector__value";
+    if (Array.isArray(v)) {
+      const list = document.createElement("ul");
+      list.className = "c-feature-inspector__list";
+      v.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = (item && typeof item === "object") ? JSON.stringify(item) : String(item);
+        list.appendChild(li);
+      });
+      value.appendChild(list);
+    } else {
+      const type = ctx.types[k];
+      let text;
+      if (type === "timestamp" && v) { const d = new Date(v); text = Number.isNaN(d.getTime()) ? String(v) : d.toISOString(); }
+      else if (type === "geometry" || isGeometryObject(v)) text = geometrySummary(v);
+      else text = String(v);
+      if (ctx.units[k]) text += " " + ctx.units[k];
+      value.textContent = text;
+      if (ctx.conf[k] != null && ctx.conf[k] !== "") {
+        const bar = document.createElement("span");
+        bar.className = "c-feature-inspector__confidence";
+        bar.setAttribute("role", "img");
+        bar.setAttribute("aria-label", `Confidence ${ctx.conf[k]}`);
+        bar.dataset.confidence = String(ctx.conf[k]);
+        value.appendChild(document.createTextNode(" "));
+        value.appendChild(bar);
+      }
+    }
+    field.appendChild(label);
+    field.appendChild(value);
+    container.appendChild(field);
+  }
+}
+/** Compact one-line summary of a geometry object (R34-167). */
+function geometrySummary(v) {
+  if (!v || typeof v !== "object") return String(v);
+  if (v.type === "Point" && Array.isArray(v.coordinates)) return `Point (${v.coordinates.join(", ")})`;
+  if (Array.isArray(v.coordinates)) return `${v.type || "Geometry"} (${v.coordinates.length} pts)`;
+  return v.type || "Geometry";
+}
 class ContourFeatureInspector extends ContourBase {
-    static get observed() { return ["title", "open", "data", "actions"]; }
-    static get properties() { return { title: { attribute: "title" }, open: { attribute: "open", type: Boolean }, data: { attribute: "data" } }; }
+    static get observed() { return ["title", "open", "data", "actions", "units", "types", "confidence"]; }
+    static get properties() { return { title: { attribute: "title" }, open: { attribute: "open", type: Boolean }, data: { attribute: "data" }, units: { attribute: "units" }, types: { attribute: "types" }, confidence: { attribute: "confidence" } }; }
     render() {
       this.classList.add("c-feature-inspector");
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
@@ -360,21 +476,14 @@ class ContourFeatureInspector extends ContourBase {
       if (data) {
         try {
           const parsed = JSON.parse(data);
-// only plain objects become fields; arrays stay out.
+// R34-167: rich field schema. A plain object becomes a group (recursive), an
+// array becomes a list, and a scalar is formatted by `types` (timestamp/
+// geometry), suffixed by `units`, and badged with `confidence`.
           if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-            for (const [k, v] of Object.entries(parsed)) {
-              const field = document.createElement("div");
-              field.className = "c-feature-inspector__field";
-              const label = document.createElement("span");
-              label.className = "c-feature-inspector__label";
-              label.textContent = k;
-              const value = document.createElement("span");
-              value.className = "c-feature-inspector__value";
-              value.textContent = String(v);
-              field.appendChild(label);
-              field.appendChild(value);
-              body.appendChild(field);
-            }
+            const units = parseJsonMap(this.getAttribute("units"));
+            const types = parseJsonMap(this.getAttribute("types"));
+            const conf = parseJsonMap(this.getAttribute("confidence"));
+            addInspectorFields(body, parsed, { units, types, conf }, 0);
           }
         } catch (e) { warnBadJson(this, "attribute", e); }
       }

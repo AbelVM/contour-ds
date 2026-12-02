@@ -1,0 +1,32 @@
+{
+  "components": {
+    "contour-overlays-sidesheet": {
+      "id": "contour-overlays-sidesheet",
+      "name": "SideSheet",
+      "path": "./stories/side-sheet.stories.js",
+      "stories": {
+        "contour-overlays-sidesheet--default": {
+          "id": "contour-overlays-sidesheet--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-overlays-sidesheet--open-close-events": {
+          "id": "contour-overlays-sidesheet--open-close-events",
+          "name": "Open Close Events",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-overlays-sidesheet--escape-closes": {
+          "id": "contour-overlays-sidesheet--escape-closes",
+          "name": "Escape Closes",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-overlays-sidesheet--swipe-to-close": {
+          "id": "contour-overlays-sidesheet--swipe-to-close",
+          "name": "Swipe To Close",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

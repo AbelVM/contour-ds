@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-data-kpi": {
+      "id": "contour-data-kpi",
+      "name": "KPI",
+      "path": "./stories/kpi.stories.js",
+      "stories": {
+        "contour-data-kpi--default": {
+          "id": "contour-data-kpi--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-kpi--reactivity": {
+          "id": "contour-data-kpi--reactivity",
+          "name": "Reactivity",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

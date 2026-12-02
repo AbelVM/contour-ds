@@ -1,0 +1,37 @@
+{
+  "components": {
+    "contour-data-datagrid": {
+      "id": "contour-data-datagrid",
+      "name": "DataGrid",
+      "path": "./stories/datagrid.stories.js",
+      "stories": {
+        "contour-data-datagrid--default": {
+          "id": "contour-data-datagrid--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-datagrid--filterable": {
+          "id": "contour-data-datagrid--filterable",
+          "name": "Filterable",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-datagrid--virtual-windowing": {
+          "id": "contour-data-datagrid--virtual-windowing",
+          "name": "Virtual Windowing",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-datagrid--sort-and-filter": {
+          "id": "contour-data-datagrid--sort-and-filter",
+          "name": "Sort And Filter",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-datagrid--reactivity": {
+          "id": "contour-data-datagrid--reactivity",
+          "name": "Reactivity",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

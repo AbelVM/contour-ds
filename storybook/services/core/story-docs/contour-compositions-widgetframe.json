@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-compositions-widgetframe": {
+      "id": "contour-compositions-widgetframe",
+      "name": "WidgetFrame",
+      "path": "./stories/composition-widget-frame.stories.js",
+      "stories": {
+        "contour-compositions-widgetframe--frame": {
+          "id": "contour-compositions-widgetframe--frame",
+          "name": "Frame",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

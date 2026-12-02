@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-foundations-latedefinition": {
+      "id": "contour-foundations-latedefinition",
+      "name": "LateDefinition",
+      "path": "./stories/late-definition.stories.js",
+      "stories": {
+        "contour-foundations-latedefinition--native-fallback": {
+          "id": "contour-foundations-latedefinition--native-fallback",
+          "name": "Native Fallback",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-foundations-latedefinition--late-upgrade": {
+          "id": "contour-foundations-latedefinition--late-upgrade",
+          "name": "Late Upgrade",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

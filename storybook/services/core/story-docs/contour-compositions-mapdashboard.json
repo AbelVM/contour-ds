@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-compositions-mapdashboard": {
+      "id": "contour-compositions-mapdashboard",
+      "name": "MapDashboard",
+      "path": "./stories/composition-map-dashboard.stories.js",
+      "stories": {
+        "contour-compositions-mapdashboard--map-first": {
+          "id": "contour-compositions-mapdashboard--map-first",
+          "name": "Map First",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-mapdashboard--engine-unavailable": {
+          "id": "contour-compositions-mapdashboard--engine-unavailable",
+          "name": "Engine Unavailable",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

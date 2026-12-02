@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-map-layerandstyle": {
+      "id": "contour-map-layerandstyle",
+      "name": "LayerAndStyle",
+      "path": "./stories/layer-style.stories.js",
+      "stories": {
+        "contour-map-layerandstyle--layer-panel": {
+          "id": "contour-map-layerandstyle--layer-panel",
+          "name": "Layer Panel",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-map-layerandstyle--style-panel": {
+          "id": "contour-map-layerandstyle--style-panel",
+          "name": "Style Panel",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

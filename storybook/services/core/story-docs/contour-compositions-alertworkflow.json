@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-compositions-alertworkflow": {
+      "id": "contour-compositions-alertworkflow",
+      "name": "AlertWorkflow",
+      "path": "./stories/composition-alert-workflow.stories.js",
+      "stories": {
+        "contour-compositions-alertworkflow--acknowledge-and-toast": {
+          "id": "contour-compositions-alertworkflow--acknowledge-and-toast",
+          "name": "Acknowledge And Toast",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-alertworkflow--notification-centre-triages": {
+          "id": "contour-compositions-alertworkflow--notification-centre-triages",
+          "name": "Notification Centre Triages",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-alertworkflow--escalation-with-retry": {
+          "id": "contour-compositions-alertworkflow--escalation-with-retry",
+          "name": "Escalation With Retry",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

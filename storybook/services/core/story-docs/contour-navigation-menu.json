@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-navigation-menu": {
+      "id": "contour-navigation-menu",
+      "name": "Menu",
+      "path": "./stories/menu.stories.js",
+      "stories": {
+        "contour-navigation-menu--default": {
+          "id": "contour-navigation-menu--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-navigation-menu--keyboard-navigation": {
+          "id": "contour-navigation-menu--keyboard-navigation",
+          "name": "Keyboard Navigation",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

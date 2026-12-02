@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-ui-tag": {
+      "id": "contour-ui-tag",
+      "name": "Tag",
+      "path": "./stories/tag.stories.js",
+      "stories": {
+        "contour-ui-tag--default": {
+          "id": "contour-ui-tag--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-ui-tag--removable": {
+          "id": "contour-ui-tag--removable",
+          "name": "Removable",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-ui-tag--with-icon": {
+          "id": "contour-ui-tag--with-icon",
+          "name": "With Icon",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

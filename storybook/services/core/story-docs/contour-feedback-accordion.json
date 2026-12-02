@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-feedback-accordion": {
+      "id": "contour-feedback-accordion",
+      "name": "Accordion",
+      "path": "./stories/accordion.stories.js",
+      "stories": {
+        "contour-feedback-accordion--default": {
+          "id": "contour-feedback-accordion--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-feedback-accordion--exclusive": {
+          "id": "contour-feedback-accordion--exclusive",
+          "name": "Exclusive",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-feedback-accordion--toggle-event": {
+          "id": "contour-feedback-accordion--toggle-event",
+          "name": "Toggle Event",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

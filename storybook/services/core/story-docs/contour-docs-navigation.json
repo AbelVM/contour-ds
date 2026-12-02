@@ -1,0 +1,32 @@
+{
+  "components": {
+    "contour-docs-navigation": {
+      "id": "contour-docs-navigation",
+      "name": "Navigation",
+      "path": "./stories/docs-navigation.stories.js",
+      "stories": {
+        "contour-docs-navigation--docs-nav": {
+          "id": "contour-docs-navigation--docs-nav",
+          "name": "Docs Nav",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-docs-navigation--toc": {
+          "id": "contour-docs-navigation--toc",
+          "name": "Toc",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-docs-navigation--breadcrumb": {
+          "id": "contour-docs-navigation--breadcrumb",
+          "name": "Breadcrumb",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-docs-navigation--code-tabs": {
+          "id": "contour-docs-navigation--code-tabs",
+          "name": "Code Tabs",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

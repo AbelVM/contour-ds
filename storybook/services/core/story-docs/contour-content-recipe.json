@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-content-recipe": {
+      "id": "contour-content-recipe",
+      "name": "Recipe",
+      "path": "./stories/recipe.stories.js",
+      "stories": {
+        "contour-content-recipe--default": {
+          "id": "contour-content-recipe--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-content-recipe--with-frame": {
+          "id": "contour-content-recipe--with-frame",
+          "name": "With Frame",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-content-recipe--reactivity": {
+          "id": "contour-content-recipe--reactivity",
+          "name": "Reactivity",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

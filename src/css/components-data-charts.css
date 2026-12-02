@@ -136,6 +136,21 @@
     );
   }
 
+  /* R34-52: a zoomable plot owns horizontal pan and pinch but never traps the
+     page — `pan-y` keeps native vertical scroll. The grab cursor is the honest
+     affordance for a surface that drags; the global :focus-visible ring covers
+     keyboard focus because the plot is focusable. */
+  .c-chart__plot--zoomable {
+    touch-action: pan-y;
+    cursor: grab;
+  }
+  .c-chart__plot--zoomable.is-zoomed {
+    cursor: grab;
+  }
+  .c-chart__plot--zoomable:active {
+    cursor: grabbing;
+  }
+
     .c-chart--donut {
     display: grid;
     place-items: center;

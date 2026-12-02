@@ -1,0 +1,37 @@
+{
+  "components": {
+    "contour-forms-tagsinput": {
+      "id": "contour-forms-tagsinput",
+      "name": "TagsInput",
+      "path": "./stories/tags-input.stories.js",
+      "stories": {
+        "contour-forms-tagsinput--default": {
+          "id": "contour-forms-tagsinput--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-tagsinput--add-tag": {
+          "id": "contour-forms-tagsinput--add-tag",
+          "name": "Add Tag",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-tagsinput--remove-tag": {
+          "id": "contour-forms-tagsinput--remove-tag",
+          "name": "Remove Tag",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-tagsinput--empty": {
+          "id": "contour-forms-tagsinput--empty",
+          "name": "Empty",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-tagsinput--with-max": {
+          "id": "contour-forms-tagsinput--with-max",
+          "name": "With Max",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

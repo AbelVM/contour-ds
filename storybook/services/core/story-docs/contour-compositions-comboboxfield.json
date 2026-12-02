@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-compositions-comboboxfield": {
+      "id": "contour-compositions-comboboxfield",
+      "name": "ComboboxField",
+      "path": "./stories/composition-combobox-field.stories.js",
+      "stories": {
+        "contour-compositions-comboboxfield--combobox-with-label-and-error": {
+          "id": "contour-compositions-comboboxfield--combobox-with-label-and-error",
+          "name": "Combobox With Label And Error",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

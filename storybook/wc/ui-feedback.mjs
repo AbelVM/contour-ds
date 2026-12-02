@@ -171,6 +171,7 @@ class ContourProgress extends ContourBase {
         if (this.getAttribute("aria-valuenow") === this._progressAriaValue) {
           this.removeAttribute("aria-valuenow");
         }
+        this.removeAttribute("aria-valuetext");
         this._progressAriaValue = null;
       } else {
         this.classList.remove("c-progress--indeterminate");
@@ -192,6 +193,9 @@ class ContourProgress extends ContourBase {
           this.setAttribute("aria-valuenow", String(ariaNow));
           this._progressAriaValue = String(ariaNow);
         }
+        // R34-121: a text channel for the value, so completion is announced as a
+        // word (not only a full bar / colour) and the percentage is readable.
+        this.setAttribute("aria-valuetext", pct >= 100 ? labelText(this, "complete", "Complete") : Math.round(pct) + "%");
       }
       this.ensure(".c-progress__bar", () => { const el = document.createElement("span"); el.className = "c-progress__bar"; return el; });
        if (!this.hasAttribute("role")) this.setAttribute("role", "progressbar");

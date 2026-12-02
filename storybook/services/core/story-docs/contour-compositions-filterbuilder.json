@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-compositions-filterbuilder": {
+      "id": "contour-compositions-filterbuilder",
+      "name": "FilterBuilder",
+      "path": "./stories/composition-filter-builder.stories.js",
+      "stories": {
+        "contour-compositions-filterbuilder--rules-become-pills-and-filter": {
+          "id": "contour-compositions-filterbuilder--rules-become-pills-and-filter",
+          "name": "Rules Become Pills And Filter",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-filterbuilder--filter-bar-with-clear-all": {
+          "id": "contour-compositions-filterbuilder--filter-bar-with-clear-all",
+          "name": "Filter Bar With Clear All",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-filterbuilder--empty-result-has-a-way-out": {
+          "id": "contour-compositions-filterbuilder--empty-result-has-a-way-out",
+          "name": "Empty Result Has A Way Out",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

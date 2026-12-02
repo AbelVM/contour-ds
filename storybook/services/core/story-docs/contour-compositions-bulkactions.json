@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-compositions-bulkactions": {
+      "id": "contour-compositions-bulkactions",
+      "name": "BulkActions",
+      "path": "./stories/composition-bulk-actions.stories.js",
+      "stories": {
+        "contour-compositions-bulkactions--select-and-act": {
+          "id": "contour-compositions-bulkactions--select-and-act",
+          "name": "Select And Act",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

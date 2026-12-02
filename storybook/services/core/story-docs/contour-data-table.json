@@ -1,0 +1,37 @@
+{
+  "components": {
+    "contour-data-table": {
+      "id": "contour-data-table",
+      "name": "Table",
+      "path": "./stories/table.stories.js",
+      "stories": {
+        "contour-data-table--default": {
+          "id": "contour-data-table--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-table--loading": {
+          "id": "contour-data-table--loading",
+          "name": "Loading",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-table--empty": {
+          "id": "contour-data-table--empty",
+          "name": "Empty",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-table--table-controlled-rows": {
+          "id": "contour-data-table--table-controlled-rows",
+          "name": "Table Controlled Rows",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-table--error-retry": {
+          "id": "contour-data-table--error-retry",
+          "name": "Error Retry",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

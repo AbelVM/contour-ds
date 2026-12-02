@@ -1,0 +1,37 @@
+{
+  "components": {
+    "contour-forms-combobox": {
+      "id": "contour-forms-combobox",
+      "name": "Combobox",
+      "path": "./stories/combobox.stories.js",
+      "stories": {
+        "contour-forms-combobox--multi-select": {
+          "id": "contour-forms-combobox--multi-select",
+          "name": "Multi Select",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-combobox--filtering": {
+          "id": "contour-forms-combobox--filtering",
+          "name": "Filtering",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-combobox--selection": {
+          "id": "contour-forms-combobox--selection",
+          "name": "Selection",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-combobox--clear": {
+          "id": "contour-forms-combobox--clear",
+          "name": "Clear",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-combobox--no-results": {
+          "id": "contour-forms-combobox--no-results",
+          "name": "No Results",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

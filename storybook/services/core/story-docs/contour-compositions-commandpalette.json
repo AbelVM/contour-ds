@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-compositions-commandpalette": {
+      "id": "contour-compositions-commandpalette",
+      "name": "CommandPalette",
+      "path": "./stories/composition-command-palette.stories.js",
+      "stories": {
+        "contour-compositions-commandpalette--keyboard-only-palette": {
+          "id": "contour-compositions-commandpalette--keyboard-only-palette",
+          "name": "Keyboard Only Palette",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-commandpalette--palette-runs-selection": {
+          "id": "contour-compositions-commandpalette--palette-runs-selection",
+          "name": "Palette Runs Selection",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-commandpalette--palette-empty-and-slow": {
+          "id": "contour-compositions-commandpalette--palette-empty-and-slow",
+          "name": "Palette Empty And Slow",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

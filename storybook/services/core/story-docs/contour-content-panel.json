@@ -1,0 +1,32 @@
+{
+  "components": {
+    "contour-content-panel": {
+      "id": "contour-content-panel",
+      "name": "Panel",
+      "path": "./stories/panel.stories.js",
+      "stories": {
+        "contour-content-panel--default": {
+          "id": "contour-content-panel--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-content-panel--with-status": {
+          "id": "contour-content-panel--with-status",
+          "name": "With Status",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-content-panel--flush": {
+          "id": "contour-content-panel--flush",
+          "name": "Flush",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-content-panel--collapsible": {
+          "id": "contour-content-panel--collapsible",
+          "name": "Collapsible",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-data-filter": {
+      "id": "contour-data-filter",
+      "name": "Filter",
+      "path": "./stories/filter.stories.js",
+      "stories": {
+        "contour-data-filter--pill": {
+          "id": "contour-data-filter--pill",
+          "name": "Pill",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-filter--pill-remove-emits-intent": {
+          "id": "contour-data-filter--pill-remove-emits-intent",
+          "name": "Pill Remove Emits Intent",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-filter--bar": {
+          "id": "contour-data-filter--bar",
+          "name": "Bar",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

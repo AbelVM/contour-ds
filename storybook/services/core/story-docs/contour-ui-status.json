@@ -1,0 +1,32 @@
+{
+  "components": {
+    "contour-ui-status": {
+      "id": "contour-ui-status",
+      "name": "Status",
+      "path": "./stories/status.stories.js",
+      "stories": {
+        "contour-ui-status--badge": {
+          "id": "contour-ui-status--badge",
+          "name": "Badge",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-ui-status--live-badge": {
+          "id": "contour-ui-status--live-badge",
+          "name": "Live Badge",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-ui-status--status-light": {
+          "id": "contour-ui-status--status-light",
+          "name": "Status Light",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-ui-status--banner": {
+          "id": "contour-ui-status--banner",
+          "name": "Banner",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

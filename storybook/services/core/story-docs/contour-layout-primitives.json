@@ -1,0 +1,47 @@
+{
+  "components": {
+    "contour-layout-primitives": {
+      "id": "contour-layout-primitives",
+      "name": "Primitives",
+      "path": "./stories/layout.stories.js",
+      "stories": {
+        "contour-layout-primitives--box": {
+          "id": "contour-layout-primitives--box",
+          "name": "Box",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-layout-primitives--cluster": {
+          "id": "contour-layout-primitives--cluster",
+          "name": "Cluster",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-layout-primitives--container": {
+          "id": "contour-layout-primitives--container",
+          "name": "Container",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-layout-primitives--row": {
+          "id": "contour-layout-primitives--row",
+          "name": "Row",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-layout-primitives--scrim": {
+          "id": "contour-layout-primitives--scrim",
+          "name": "Scrim",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-layout-primitives--stack": {
+          "id": "contour-layout-primitives--stack",
+          "name": "Stack",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-layout-primitives--sidebar-responsive-shell": {
+          "id": "contour-layout-primitives--sidebar-responsive-shell",
+          "name": "Sidebar Responsive Shell",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

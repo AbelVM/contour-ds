@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-compositions-workspaceshell": {
+      "id": "contour-compositions-workspaceshell",
+      "name": "WorkspaceShell",
+      "path": "./stories/composition-workspace-shell.stories.js",
+      "stories": {
+        "contour-compositions-workspaceshell--dock-workspace-shell": {
+          "id": "contour-compositions-workspaceshell--dock-workspace-shell",
+          "name": "Dock Workspace Shell",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,5 +1,5 @@
 import { setHTML, ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText, flagOn } from './core.mjs';
-import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, parseArrayAttr, stateLabel } from './states.mjs';
+import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, parseArrayAttr, stateLabel, virtualRange } from './states.mjs';
 import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths } from './svg.mjs';
 import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.mjs';
 
@@ -105,6 +105,20 @@ class ContourTable extends ContourBase {
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
       // An authored label names the table; "Table" is the fallback.
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("title") || "Table");
+      // R34-123: a stable, announced selected-count. The region is visually
+      // hidden and polite, so the count is read without shifting the layout;
+      // clearing the selection (select-all off) resets it to empty.
+      let selStatus = this.querySelector(".c-table__selection-status");
+      if (!selStatus) {
+        selStatus = document.createElement("span");
+        selStatus.className = "c-table__selection-status visually-hidden";
+        selStatus.setAttribute("aria-live", "polite");
+        this.appendChild(selStatus);
+      }
+      const selCount = this._selectionControlled
+        ? (this._selectedKeys ? this._selectedKeys.size : 0)
+        : (this._selectedRows ? this._selectedRows.size : 0);
+      selStatus.textContent = selCount ? `${selCount} selected` : "";
       wireStates(this);
       loadRemote(this, "rows");
       if (renderStates(this, "table")) return;
@@ -113,7 +127,7 @@ class ContourTable extends ContourBase {
       const columns = this.getAttribute("columns");
       const rows = remoteData(this, "rows");
       // Slot composition: an authored table wins over the JSON attributes.
-      const authored = Array.from(this.children).filter((n) => !n.classList || !n.classList.contains("c-table-wrap"));
+      const authored = Array.from(this.children).filter((n) => !n.classList || (!n.classList.contains("c-table-wrap") && !n.classList.contains("c-table__selection-status")));
       if (columns && rows && !authored.length) {
         try {
           const cols = JSON.parse(columns);
@@ -324,9 +338,10 @@ if (isFilter) {
           let windowStart = 0;
           let visibleData = pageData;
           if (useVirtual) {
-            const maxStart = Math.max(0, pageData.length - windowSize);
-            // Compute from wrapScrollTop, not wrap.scrollTop: clearing the body above already clamped the live scrollTop to 0, so reading it here would always yield windowStart 0 and the table would snap back to the first row on every scroll frame (DW-5).
-            windowStart = Math.min(maxStart, Math.max(0, Math.floor(wrapScrollTop / rowHeight) - overscan));
+            // R34-58: the start clamp is the shared virtualRange geometry (the
+            // grid uses the same helper), so the table and grid agree on where a
+            // scroll offset lands; the table keeps its count-based window size.
+            windowStart = virtualRange(wrapScrollTop, rowHeight, (windowSize - overscan) * rowHeight, pageData.length, overscan).start;
             visibleData = pageData.slice(windowStart, windowStart + windowSize + overscan * 2);
             table.setAttribute("aria-rowcount", String(pageData.length + 1));
             // Record which window is on screen so the scroll handler can tell a scroll that moves the window from one that does not.
@@ -373,6 +388,7 @@ if (isSelect) {
                     cb.type = "checkbox";
                     cb.className = "c-table__row-select";
                     cb.dataset.rowIndex = String(windowStart + ri);
+                    cb.setAttribute("aria-label", labelText(this, "select-row", "Select row") + " " + (rowKey ?? (windowStart + ri + 1)));
                     // The base class preserves form-control state across a re-render; UNKEYED checkboxes restore by position, which would paint the pre-sort checked positions onto the new row order (and a virtual window's onto different rows). The preserve key makes that restoration identity-based: a row's checked state follows its datum, and a row newly scrolled into the window keeps the state render gave it.
                     cb.dataset.contourPreserveKey = rowKey;
                     // Controlled mode checks by KEY (survives sort/filter/window moves); legacy mode keeps the positional contract. The checkbox's checked state is the ARIA reflection — a plain <table> row must not carry aria-selected (grid-only state).
@@ -464,6 +480,13 @@ if (isSelect) {
       }
     }
 // R25-04: re-assert the selection AFTER the base's form-control restore. That restore preserves user-typed state across a re-render and runs after render(); for a CONTROLLED selection the store-driven state is the truth, so the rendered checks are re-applied here — enhance() runs last on both the connect and the re-render path. Idempotent and window-sized; the select-all box keeps the base's own restoration.
+    // R34-123: refresh the announced selected-count without a full re-render.
+    _updateSelectionStatus() {
+      const st = this.querySelector(".c-table__selection-status");
+      if (!st) return;
+      const n = this._selectionControlled ? (this._selectedKeys ? this._selectedKeys.size : 0) : (this._selectedRows ? this._selectedRows.size : 0);
+      st.textContent = n ? `${n} selected` : "";
+    }
     _applySelectionToDom() {
       this.querySelectorAll(".c-table__row-select").forEach((cb) => {
         const idx = Number(cb.dataset.rowIndex);
@@ -496,14 +519,18 @@ if (isSelect) {
       const handleSort = (th) => {
         const idx = Number(th.dataset.sortIndex);
         if (!Number.isFinite(idx)) return;
+        // R34-122: three-state cycle — ascending → descending → none (reset), so
+        // a reader can clear the sort from the header without a separate control.
         if (this._sortCol === idx) {
-          this._sortDir = (this._sortDir === 1) ? -1 : 1;
+          if (this._sortDir === 1) this._sortDir = -1;
+          else { this._sortCol = null; this._sortDir = 1; }
         } else {
           this._sortCol = idx;
           this._sortDir = 1;
         }
-        this.dispatchEvent(new CustomEvent("contour:sort", { bubbles: true, composed: true, detail: { column: idx, direction: this._sortDir === 1 ? "ascending" : "descending" } }));
-        this.dispatchEvent(new CustomEvent("contour:filter-change", { bubbles: true, composed: true, detail: { source: "table", filter: { sort: idx, sortDir: this._sortDir === 1 ? "ascending" : "descending" } } }));
+        const dir = this._sortCol === idx ? (this._sortDir === 1 ? "ascending" : "descending") : "none";
+        this.dispatchEvent(new CustomEvent("contour:sort", { bubbles: true, composed: true, detail: { column: idx, direction: dir } }));
+        this.dispatchEvent(new CustomEvent("contour:filter-change", { bubbles: true, composed: true, detail: { source: "table", filter: { sort: this._sortCol === idx ? idx : null, sortDir: dir } } }));
         this.requestRender();
       };
       this.addEventListener("click", (e) => {
@@ -596,6 +623,7 @@ if (isSelect) {
             if (cb.checked) this._selectedRows.add(idx); else this._selectedRows.delete(idx);
           }
           this._applySelectionToDom();
+          this._updateSelectionStatus();
           const rows = Array.from(this._selectedRows);
           const keys = this._selectionKeys();
           this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { rows, key, index: idx } }));
@@ -618,6 +646,7 @@ if (isSelect) {
             this._selectedRows = new Set(all.checked ? cbs.map((c) => Number(c.dataset.rowIndex)) : []);
           }
           all.indeterminate = false;
+          this._updateSelectionStatus();
           const rows = Array.from(this._selectedRows);
           const keys = this._selectionKeys();
           this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { rows } }));

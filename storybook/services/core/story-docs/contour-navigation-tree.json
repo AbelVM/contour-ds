@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-navigation-tree": {
+      "id": "contour-navigation-tree",
+      "name": "Tree",
+      "path": "./stories/tree.stories.js",
+      "stories": {
+        "contour-navigation-tree--keyboard-navigation": {
+          "id": "contour-navigation-tree--keyboard-navigation",
+          "name": "Keyboard Navigation",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-navigation-tree--label-click-toggle": {
+          "id": "contour-navigation-tree--label-click-toggle",
+          "name": "Label Click Toggle",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-navigation-tree--virtual-windowing": {
+          "id": "contour-navigation-tree--virtual-windowing",
+          "name": "Virtual Windowing",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,42 @@
+{
+  "components": {
+    "contour-data-sparkline": {
+      "id": "contour-data-sparkline",
+      "name": "Sparkline",
+      "path": "./stories/sparkline.stories.js",
+      "stories": {
+        "contour-data-sparkline--default": {
+          "id": "contour-data-sparkline--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-sparkline--rising": {
+          "id": "contour-data-sparkline--rising",
+          "name": "Rising",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-sparkline--falling": {
+          "id": "contour-data-sparkline--falling",
+          "name": "Falling",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-sparkline--single-point-does-not-disappear": {
+          "id": "contour-data-sparkline--single-point-does-not-disappear",
+          "name": "Single Point Does Not Disappear",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-sparkline--tooltip-follows-pointer": {
+          "id": "contour-data-sparkline--tooltip-follows-pointer",
+          "name": "Tooltip Follows Pointer",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-sparkline--empty-and-error-states": {
+          "id": "contour-data-sparkline--empty-and-error-states",
+          "name": "Empty And Error States",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

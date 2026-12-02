@@ -90,10 +90,83 @@ export var CONTOUR_VERSION = "1.9.2";
    */
   const JSON_TYPE = Symbol("JSON");
 
+  /**
+   * R34-46: the complete, executable property-descriptor model. Every declared
+   * property resolves to exactly these fields — the ones a framework wrapper (or
+   * a generated declaration) needs to agree with the runtime about:
+   *
+   *   attribute   the reflected attribute name (or the property name).
+   *   type        String | Number | Boolean | JSON_TYPE (runtime constructor/sentinel).
+   *   reflect     assignment writes the attribute (default true). `false` keeps
+   *               the value in an internal store and never touches the attribute.
+   *   controlled  the parent owns the value (value/checked/selected); the host
+   *               never treats its own write as the source of truth.
+   *   null        "clear" removes the attribute on null/undefined (default), or
+   *               "preserve" keeps the previous value.
+   *   collection  "none" (default) | "copy" (a JSON value is parsed fresh on
+   *               each read, so a caller cannot mutate the host's state) | "mutate"
+   *               (the same object reference is handed back).
+   *   json        the value is JSON-serialised (default: type === JSON_TYPE).
+   */
+  export const PROPERTY_FIELDS = Object.freeze(["attribute", "type", "reflect", "controlled", "null", "collection", "json"]);
+
+  /** The artifact-facing type name for a runtime `type` (symbol/constructor). */
+  export function propertyTypeOf(type) {
+    if (type === Boolean) return "boolean";
+    if (type === Number) return "number";
+    if (type === JSON_TYPE) return "json";
+    return "string";
+  }
+
+  /**
+   * Resolve a raw `properties` entry to the complete descriptor, filling every
+   * field with its default so an unannotated property is still *complete* (the
+   * defaults are the correct semantics for the common case). The runtime install
+   * and the generators both call this, so the published metadata cannot disagree
+   * with what the element actually does.
+   */
+  export function normalizeProperty(name, spec) {
+    const s = spec || {};
+    const type = s.type || String;
+    const json = s.json !== undefined ? !!s.json : type === JSON_TYPE;
+    let collection = s.collection;
+    if (collection !== "copy" && collection !== "mutate") collection = json ? "copy" : "none";
+    return {
+      name,
+      attribute: s.attribute || name,
+      type,
+      reflect: s.reflect !== undefined ? !!s.reflect : true,
+      controlled: !!s.controlled,
+      null: s.null === "preserve" ? "preserve" : "clear",
+      collection,
+      json,
+    };
+  }
+
+  /**
+   * The complete descriptor as a compact JSON-safe record (for generated
+   * artifacts). `name` is the map key and `attribute` is omitted when it equals
+   * the name, so the common case carries only the six behavioural fields; a
+   * consumer fills the two implied defaults (name = key, attribute = name).
+   */
+  export function propertyDescriptor(name, spec) {
+    const d = normalizeProperty(name, spec);
+    const rec = {};
+    if (d.attribute !== name) rec.attribute = d.attribute;
+    rec.type = propertyTypeOf(d.type);
+    rec.reflect = d.reflect;
+    rec.controlled = d.controlled;
+    rec.null = d.null;
+    rec.collection = d.collection;
+    rec.json = d.json;
+    return rec;
+  }
+
   /** Frozen event vocabulary with the public detail keys for each event. */
   export const CONTOUR_EVENTS = Object.freeze({
     "contour:activate": { payload: ["files", "label", "row", "value"], composed: true },
     "contour:add": { payload: ["value"], composed: true },
+    "contour:annotation-action": { payload: ["action", "kind", "label"], composed: true },
     "contour:activity-clear": { payload: [], composed: true },
     "contour:activity-filter": { payload: ["unread"], composed: true },
     "contour:activity-select": { payload: ["index", "text"], composed: true },
@@ -110,13 +183,15 @@ export var CONTOUR_VERSION = "1.9.2";
     "contour:brush-start": { payload: ["end", "range", "start", "value"], composed: true },
     "contour:brush-end": { payload: ["end", "range", "start", "value"], composed: true },
     "contour:brush": { payload: ["end", "range", "start", "value"], composed: true },
-    "contour:change": { payload: ["checked", "color", "direction", "end", "files", "high", "index", "low", "month", "name", "paused", "query", "speed", "start", "unit", "value", "values", "year"], composed: true },
+    "contour:change": { payload: ["checked", "color", "direction", "draft", "end", "files", "high", "index", "low", "month", "name", "paused", "query", "speed", "start", "unit", "value", "values", "year"], composed: true },
     "contour:collapse": { payload: ["collapsed"], composed: true },
       "contour:cluster-toggle": { payload: ["count", "expanded"], composed: true },
     "contour:clear": { payload: [], composed: true },
     "contour:clear-all": { payload: [], composed: true },
     "contour:close": { payload: ["count", "index", "label", "message", "open", "value"], composed: true },
     "contour:copy": { payload: ["text"], composed: true },
+    "contour:default": { payload: ["default", "name"], composed: true },
+    "contour:duplicate": { payload: ["name"], composed: true },
     "contour:apply": { payload: ["name"], composed: true },
     "contour:dash-action": { payload: ["label"], composed: true },
     "contour:diff-activate": { payload: ["kind", "text"], composed: true },
@@ -133,7 +208,7 @@ export var CONTOUR_VERSION = "1.9.2";
     "contour:filter": { payload: ["query"], composed: true },
     "contour:filter-change": { payload: ["source", "filter"], composed: true },
      "contour:error": { payload: ["src", "message", "name", "status"], composed: true },
-     "contour:export": { payload: ["format"], composed: true },
+     "contour:export": { payload: ["format", "scope", "count", "total", "filename", "crs", "provenance"], composed: true },
      "contour:refresh": { payload: [], composed: true },
     "contour:hide": { payload: [], composed: true, deprecated: "use contour:close instead" },
     "contour:hover": { payload: ["row"], composed: true },
@@ -168,6 +243,8 @@ export var CONTOUR_VERSION = "1.9.2";
     "contour:ready": { payload: ["version", "count"], composed: true },
     "contour:read": { payload: ["label"], composed: true },
     "contour:remove": { payload: ["key", "label", "name", "value"], composed: true },
+    "contour:rename": { payload: ["name"], composed: true },
+    "contour:share": { payload: ["name"], composed: true },
     "contour:reorder": { payload: ["from", "to"], composed: true },
     "contour:row-action": { payload: ["index", "item", "label"], composed: true },
     "contour:range-change": { payload: ["value"], composed: true },
@@ -180,7 +257,7 @@ export var CONTOUR_VERSION = "1.9.2";
     "contour:select": { payload: ["area", "col", "expanded", "href", "index", "key", "label", "labels", "level", "path", "range", "result", "row", "rows", "series", "value"], composed: true },
     "contour:selection": { payload: ["mode", "value"], composed: true },
     "contour:search": { payload: ["query"], composed: true },
-    "contour:spatial-filter": { payload: ["action", "mode", "operator"], composed: true },
+    "contour:spatial-filter": { payload: ["action", "count", "crs", "mode", "operator"], composed: true },
     "contour:split-change": { payload: ["value", "width", "height"], composed: true },
     "contour:speed-change": { payload: ["speed"], composed: true },
     "contour:showcase-activate": { payload: ["title"], composed: true },
@@ -195,7 +272,7 @@ export var CONTOUR_VERSION = "1.9.2";
     "contour:theme-change": { payload: ["theme"], composed: true },
     "contour:tick": { payload: ["frame"], composed: true },
     "contour:time-change": { payload: ["progress", "value"], composed: true },
-    "contour:time-range-change": { payload: ["value"], composed: true },
+    "contour:time-range-change": { payload: ["end", "preset", "start", "timezone", "value"], composed: true },
     "contour:toggle": { payload: ["collapsed", "expanded", "label", "open", "path", "playing"], composed: true },
     "contour:view-enter": { payload: [], composed: true },
     "contour:view-leave": { payload: [], composed: true },
@@ -575,6 +652,10 @@ export var CONTOUR_VERSION = "1.9.2";
   const _ContourBaseParent = (typeof HTMLElement !== "undefined") ? HTMLElement : Object;
   // R31-39: constructors whose property accessors are already installed.
   const INSTALLED_PROPS = new WeakSet();
+  // R34-35: opt-in lifecycle diagnostics (page-wide, off by default).
+  let DIAG = typeof location !== "undefined" && /[?&]contour-diag\b/.test(location.search || "");
+  export function contourDiagnosticsEnabled() { return DIAG; }
+  export function setContourDiagnostics(on) { DIAG = !!on; }
   export class ContourBase extends _ContourBaseParent {
     static formAssociated = false;
     constructor() {
@@ -627,6 +708,24 @@ export var CONTOUR_VERSION = "1.9.2";
     }
 
     /**
+     * R34-35: opt-in lifecycle diagnostic. Returns a snapshot of the host's
+     * render/observer/listener counters so a page (or a test) can see what the
+     * component is doing without a devtools trace. Enabled globally with
+     * `?contour-diag` (or `contourDiagnosticsEnabled()`); when off it is a pure
+     * read with no side effects.
+     */
+    contourDiagnostics() {
+      return {
+        tag: this.tagName.toLowerCase(),
+        updateMode: this.constructor.updateMode,
+        renderCount: this.renderCount,
+        observed: [...(this.constructor.observedAttributes || [])],
+        hostListeners: this._contourHostListeners ? this._contourHostListeners.length : 0,
+        childNodes: this.childNodes.length,
+      };
+    }
+
+    /**
      * Resolves one microtask after the last render has settled (render →
      * enhance → restore for a re-render, render → enhance for a first paint).
      * Read it when a caller needs the measured result of an attribute change —
@@ -662,6 +761,8 @@ export var CONTOUR_VERSION = "1.9.2";
 
     _countRender() {
       this._contourRenderCount = (this._contourRenderCount || 0) + 1;
+      // R34-35: opt-in lifecycle trace — one line per render, only when enabled.
+      if (DIAG) console.debug("[contour:diag] render", this.tagName.toLowerCase(), this._contourRenderCount);
     }
 
     // Install accessors once per class, so `el.value = 42` writes the attribute
@@ -687,12 +788,25 @@ export var CONTOUR_VERSION = "1.9.2";
         }
         return raw;
       };
-      for (const [name, spec] of Object.entries(props)) {
-        const attr = (spec && spec.attribute) || name;
-        declared.add(attr);
-        const type = (spec && spec.type) || String;
+      for (const [name, rawSpec] of Object.entries(props)) {
+        // R34-46: resolve the complete descriptor; the runtime honours every
+        // field, and the defaults reproduce the historical behaviour exactly
+        // (reflect true, null clears, JSON copied) so an unannotated property
+        // is unchanged.
+        const spec = normalizeProperty(name, rawSpec);
+        const attr = spec.attribute;
+        const type = spec.type;
+        const reflect = spec.reflect;
+        const nullMode = spec.null;
+        const collection = spec.collection;
+        if (reflect) declared.add(attr);
+        const store = () => (this._contourPropValues || (this._contourPropValues = {}));
         Object.defineProperty(ctor.prototype, name, {
           get() {
+            if (!reflect) {
+              const s = store.call(this);
+              return name in s ? s[name] : (rawSpec && rawSpec.default !== undefined ? rawSpec.default : null);
+            }
             const raw = this.getAttribute(attr);
             // R31-37: a boolean property must agree with what render() draws.
             // The render path reads flags through flagOn()/flagOnValue(), which
@@ -700,19 +814,40 @@ export var CONTOUR_VERSION = "1.9.2";
             // `el.closable` true for `closable="false"` while the close button
             // was absent. Presence with a false-y string is off.
             if (type === Boolean) return flagOnValue(raw);
-            if (raw === null) return spec && spec.default !== undefined ? spec.default : null;
+            if (raw === null) return rawSpec && rawSpec.default !== undefined ? rawSpec.default : null;
             if (type === Number) { const n = Number(raw); return Number.isNaN(n) ? null : n; }
-            if (type === JSON_TYPE) return deserialize(raw);
+            if (type === JSON_TYPE) {
+              if (collection === "mutate") { const s = store.call(this); if (name in s) return s[name]; }
+              return deserialize(raw);
+            }
             return raw;
           },
           set(v) {
-            if (v === null || v === undefined || v === false) this.removeAttribute(attr);
-            else if (type === Boolean) {
-              // R24-91: route string negatives ("false", "0", "no", "off", …) through the flagOn vocabulary so el.disabled = "false" ...
+            if (!reflect) {
+              if (v === null || v === undefined) {
+                if (nullMode === "preserve") return;
+                delete store.call(this)[name];
+              } else store.call(this)[name] = v;
+              this.requestRender();
+              return;
+            }
+            if (v === null || v === undefined) {
+              if (nullMode === "preserve") return;
+              this.removeAttribute(attr);
+              return;
+            }
+            // R24-91: `false` removes a reflected attribute (a boolean's off
+            // state and the historical non-boolean behaviour agree here).
+            if (v === false) { this.removeAttribute(attr); return; }
+            if (type === Boolean) {
+              // route string negatives ("false", "0", "no", "off", …) through
+              // the flagOn vocabulary so el.disabled = "false" stays off.
               if (!flagOnValue(v)) this.removeAttribute(attr);
               else this.setAttribute(attr, "");
+              return;
             }
-            else this.setAttribute(attr, serialize(v));
+            if (type === JSON_TYPE && collection === "mutate") store.call(this)[name] = v;
+            this.setAttribute(attr, serialize(v));
           },
           configurable: true,
         });
@@ -1208,10 +1343,20 @@ export var CONTOUR_VERSION = "1.9.2";
 
     // Keep internals in step with the group. Checking radio B fires `change` on B only — the deselected host A hears nothin...
     _wireFormData() {
-      if (!this._internals || this._wiredFormData) return;
+      if (!this._internals) return;
+      // R34-45: rebind when the form owner changes. The `form` attribute can be
+      // set, removed or changed after the host is connected (and a host can be
+      // moved between forms); the platform updates `_internals.form` and fires
+      // `formAssociatedCallback`, but listeners added for the previous owner
+      // would keep firing on the old form and never on the new one. `_wiredForm`
+      // is the owner the current listeners are bound to; a mismatch detaches the
+      // old listeners before binding the new, so exactly one form is listened to.
       const form = this._internals.form;
+      if (form === this._wiredForm) return; // already bound to this owner
+      if (this._formDataCleanup) { this._formDataCleanup(); this._formDataCleanup = null; }
+      this._wiredForm = form || null;
+      this._wiredFormData = !!form;
       if (!form) return;
-      this._wiredFormData = true;
       const myName = this.getAttribute("name");
       const onFormChange = (e) => {
         const t = e.target;
@@ -1220,10 +1365,28 @@ export var CONTOUR_VERSION = "1.9.2";
       form.addEventListener("change", onFormChange);
       const onFormData = () => this._syncFormValue();
       form.addEventListener("formdata", onFormData);
-      onDispose(this, () => {
+      this._formDataCleanup = () => {
         form.removeEventListener("change", onFormChange);
         form.removeEventListener("formdata", onFormData);
-      });
+      };
+      // One onDispose per mount (not per rebind): it runs the *current* cleanup
+      // and resets the guard so a reconnect re-registers against the new owner.
+      if (!this._formDataDisposeWired) {
+        this._formDataDisposeWired = true;
+        onDispose(this, () => {
+          if (this._formDataCleanup) { this._formDataCleanup(); this._formDataCleanup = null; }
+          this._wiredForm = null;
+          this._wiredFormData = false;
+          this._formDataDisposeWired = false;
+        });
+      }
+    }
+
+    // The form owner changed (the `form` attribute was set/removed/changed, or
+    // the host was moved between forms). Rebind the form listeners to the new
+    // owner (R34-45); a no-op for non-form components.
+    formAssociatedCallback() {
+      this._wireFormData();
     }
 
     // User-dirty value tracking (R20 T-02). The restore path only fills controls a render left empty, so a host with an aut...
@@ -2260,8 +2423,11 @@ export function wireTabs(host) {
       try { restored = localStorage.getItem("contour-tabs:" + host.id); } catch (e) { restored = null; }
     } else if (persist === "url") {
       try {
+        // R34-13: scope the URL key to the host id so two tab sets on one page
+        // do not share (and overwrite) a single `c-tabs` parameter.
+        const urlKey = host.id ? "c-tabs-" + host.id : "c-tabs";
         const params = new URLSearchParams(window.location.search);
-        const v = params.get("c-tabs");
+        const v = params.get(urlKey);
         if (v !== null) restored = v;
       } catch (e) { restored = null; }
     }
@@ -2281,7 +2447,8 @@ export function wireTabs(host) {
       wcTrack(host, host, "contour:tab-change", (e) => {
         try {
           const url = new URL(window.location.href);
-          url.searchParams.set("c-tabs", String(e.detail && e.detail.index));
+          const urlKey = host.id ? "c-tabs-" + host.id : "c-tabs"; // R34-13
+          url.searchParams.set(urlKey, String(e.detail && e.detail.index));
           window.history.replaceState(null, "", url.toString());
         } catch (err) { /* no history API */ }
       });
@@ -3303,15 +3470,78 @@ export function stateLabel(host, key) {
   return fallback;
 }
 
+/**
+ * Shared dashboard analysis-state vocabulary (R34-162).
+ *
+ * A dashboard composes several widgets and each may be loading, stale,
+ * partial, filtered, selected, locked or pinned at once. This is the one
+ * vocabulary a shell reads to badge a widget and a consumer reads to reason
+ * about it: a component reflects its state as `data-analysis-state` and
+ * announces the label, so no widget invents its own word for the same
+ * condition. `ready` is the neutral default; the seven analysis states are
+ * additive overlays on top of the load lifecycle (empty/loading/error).
+ */
+export const ANALYSIS_STATES = Object.freeze({
+  loading: "Loading…",
+  stale: "Updating…",
+  partial: "Partial data",
+  filtered: "Filtered",
+  selected: "Selected",
+  locked: "Locked",
+  pinned: "Pinned",
+  ready: "Ready",
+});
+
+/** Resolve an analysis-state label (R34-162). Unknown keys fall back to ready. */
+export function analysisLabel(key) {
+  return ANALYSIS_STATES[key] || ANALYSIS_STATES.ready;
+}
+
+/**
+ * Reflect a host's analysis state (R34-162): set `data-analysis-state` (the
+ * styling/test hook) and return the label. An unknown or absent key clears the
+ * attribute back to the neutral `ready` contract. The host renders the label;
+ * this only owns the vocabulary and the attribute.
+ */
+export function setAnalysisState(host, key) {
+  const state = ANALYSIS_STATES[key] ? key : "ready";
+  if (state === "ready") host.removeAttribute("data-analysis-state");
+  else host.setAttribute("data-analysis-state", state);
+  return analysisLabel(state);
+}
+
 // One in-flight request per URL, shared by every host that asked for it.
 const remoteInflight = new Map();
 // The last result per URL, so a re-mounted host paints instead of re-asking. A
+// bounded entry count AND byte budget (R34-143): a few huge payloads must not
+// crowd out many small ones, and the cache must not grow without limit.
 const REMOTE_CACHE_MAX = 64;
+const REMOTE_CACHE_MAX_BYTES = 5 * 1024 * 1024; // 5 MB
 const remoteCache = new Map();
+let remoteCacheBytes = 0;
+
+const byteLen = (v) => { try { return JSON.stringify(v).length; } catch (e) { return 0; } };
+function cacheEvict(key) {
+  if (!remoteCache.has(key)) return;
+  remoteCacheBytes -= byteLen(remoteCache.get(key));
+  remoteCache.delete(key);
+}
+function cacheClear() {
+  remoteCache.clear();
+  remoteCacheBytes = 0;
+}
 
 function cacheResult(src, data) {
-  if (remoteCache.size >= REMOTE_CACHE_MAX) remoteCache.delete(remoteCache.keys().next().value);
+  const size = byteLen(data);
+  // A single payload larger than the whole budget is not cached.
+  if (size > REMOTE_CACHE_MAX_BYTES) return;
+  // Evict oldest (Map insertion order) until both the entry and byte bounds hold.
+  while (remoteCache.size >= REMOTE_CACHE_MAX || (remoteCacheBytes + size > REMOTE_CACHE_MAX_BYTES && remoteCache.size > 0)) {
+    cacheEvict(remoteCache.keys().next().value);
+  }
+  cacheEvict(src); // replace an existing key without double-counting bytes
   remoteCache.set(src, data);
+  remoteCacheBytes += size;
 }
 
 // Circuit breaker per URL (R33-73). A dead endpoint must not be hammered on
@@ -3341,8 +3571,43 @@ function circuitRecordSuccess(src) {
   remoteCircuit.delete(src);
 }
 
+// R34-151: the module-level caches — the URL result cache, the circuit breaker
+// and the in-flight map — outlive any single host, so without a document-lifetime
+// policy a bfcache snapshot restores them into a page the reader left and came
+// back to: a stale result painted without re-asking, an open circuit that fails
+// fast for the rest of the cooldown, or a half-dead in-flight entry no host is
+// waiting on. `pagehide` drops all three and aborts live requests; a persisted
+// `pageshow` (a bfcache restore) leaves them empty so the first host to ask
+// re-fetches. Registered once for the document; a no-op where `window` is absent
+// (SSR import).
+let _docLifetimeWired = false;
+function wireDocumentLifetime() {
+  if (_docLifetimeWired) return;
+  _docLifetimeWired = true;
+  if (typeof window === "undefined" || typeof window.addEventListener !== "function") return;
+  const dropAll = () => {
+    // Clear each entry's waiters before aborting, so the rejection handler that
+    // would mark hosts as errored iterates an empty set — a page going away is
+    // not a load failure, and a restored page must not open on a false error.
+    for (const entry of remoteInflight.values()) {
+      entry.hosts.clear();
+      try { entry.controller.abort(); } catch (e) { /* already settled */ }
+    }
+    remoteInflight.clear();
+    cacheClear();
+    remoteCircuit.clear();
+  };
+  window.addEventListener("pagehide", dropAll);
+  window.addEventListener("pageshow", (e) => { if (e.persisted) dropAll(); });
+}
+wireDocumentLifetime();
+
 function setStatus(host, status) {
   host._remoteStatus = status;
+  // R34-153: a retry is no longer pending once the request re-issues (loading)
+  // or settles (ready/error); `idle` (set by the retry handler itself) leaves
+  // the pending flag for the immediate re-render to clear.
+  if (status === "loading" || status === "ready" || status === "error") host._contourRetryPending = false;
   if (status !== "error") host._remoteError = null;
   // `aria-busy` is the platform's own word for "this region is mid-update", it is
   if (status === "loading") host.setAttribute("aria-busy", "true");
@@ -3441,6 +3706,8 @@ export function loadRemote(host, fields) {
 
   leaveRequest(host);
   host._remoteSrc = src;
+  // R34-129: the moment the request was issued, for an opt-in minimum-busy floor.
+  const started = Date.now();
   setStatus(host, "loading");
 
   let entry = remoteInflight.get(src);
@@ -3461,8 +3728,22 @@ export function loadRemote(host, fields) {
         for (const h of entry.hosts) {
           h._remoteData = data;
           h._remoteEntry = null;
-          setStatus(h, "ready");
-          emitState(h, "contour:load", { src, count: countOf(data) });
+          // R34-129: opt-in minimum-busy floor (`min-busy="<ms>"`). A load that
+          // resolves faster than the floor holds the loading state for the
+          // remainder, so a fast response does not flash a spinner. Default off
+          // (no attribute) keeps the immediate behaviour.
+          const floor = Number(h.getAttribute("min-busy")) || 0;
+          const wait = floor > 0 ? Math.max(0, floor - (Date.now() - started)) : 0;
+          const finish = () => {
+            setStatus(h, "ready");
+            emitState(h, "contour:load", { src, count: countOf(data) });
+          };
+          if (wait > 0) {
+            if (h._remoteMinBusy) clearTimeout(h._remoteMinBusy);
+            h._remoteMinBusy = setTimeout(finish, wait);
+          } else {
+            finish();
+          }
         }
       },
       (err) => {
@@ -3508,7 +3789,7 @@ export function loadRemote(host, fields) {
  */
 /** Invalidate cached remote data by source or key. */
 export function remoteInvalidate(srcOrKey) {
-  remoteCache.delete(srcOrKey);
+  cacheEvict(srcOrKey);
   // Clearing the cache is also the page-side way to close an open circuit
   // (R33-73): an admin action or a websocket that says the endpoint recovered
   // should let the next host probe immediately rather than wait the cooldown.
@@ -3629,8 +3910,8 @@ export function remoteRefresh(host) {
     if (document.hidden) { host._remoteTimer = setTimeout(tick, 1000); return; }
     const src = host.getAttribute("src");
     const namedKey = host.getAttribute("cache-key");
-    if (namedKey) remoteCache.delete(namedKey);
-    remoteCache.delete(src);
+    if (namedKey) cacheEvict(namedKey);
+    cacheEvict(src);
     host._remoteSrc = null;
     host._remoteLoop = false;
     host.requestRender();
@@ -3716,6 +3997,26 @@ export function watchViewport(host) {
 
 // ---------------------------------------------------------------------------
 
+/**
+ * R34-17: the one virtual-window range calculation, shared by every virtualized
+ * list/table/grid. Given a scroll offset, the measured row height, the measured
+ * viewport height and the total row count, return the `[start, end)` band to
+ * render plus an `overscan` of rows above and below so a fast wheel never shows
+ * a blank edge. The table and the data grid both call this instead of each
+ * re-deriving the clamp (which is how a 400px guess and a measured height came
+ * to disagree in the first place).
+ */
+export function virtualRange(scrollTop, rowHeight, viewport, total, overscan = 6) {
+  const rh = rowHeight > 0 ? rowHeight : 1;
+  const count = Math.ceil((viewport > 0 ? viewport : 400) / rh) + overscan;
+  let start = Math.floor((scrollTop || 0) / rh);
+  if (start < 0) start = 0;
+  const maxStart = Math.max(0, total - count);
+  if (start > maxStart) start = maxStart;
+  const end = Math.min(total, start + count);
+  return { start, end, count };
+}
+
 // A state node carries the block-scoped element class the sheet already defines
 function stateNode(block, kind, text) {
   const node = document.createElement("div");
@@ -3745,9 +4046,22 @@ function skeletonRow(i, total) {
 export function renderStates(host, block, opts) {
   const options = opts || {};
   const loading = host.getAttribute("loading");
-  if (loading !== null || host._remoteStatus === "loading") {
+  // R34-152: an authored `loading` always paints the loading state — the author
+  // asked for it. A *remote* load only paints the spinner on the first load,
+  // when there is nothing to show yet; a refresh keeps the previous content on
+  // screen (stale-while-revalidate) under `aria-busy`, so a background poll or
+  // a retry does not blank a grid the reader is scrolled into. Selection and
+  // scroll live in the component and are left untouched.
+  if (loading !== null) {
     host.appendChild(stateNode(block, "loading", loading || stateLabel(host, "loading")));
     return true;
+  }
+  if (host._remoteStatus === "loading") {
+    if (host._remoteData === undefined) {
+      host.appendChild(stateNode(block, "loading", stateLabel(host, "loading")));
+      return true;
+    }
+    return false;
   }
   const error = host.getAttribute("error");
   if (error !== null || host._remoteStatus === "error") {
@@ -3811,16 +4125,40 @@ export function wireStates(host) {
     const btn = e.target && e.target.closest ? e.target.closest('[data-action="retry"]') : null;
     if (!btn || !host.contains(btn)) return;
     e.preventDefault();
+    // R34-153: one retry at a time. A retry already in flight must not be
+    // re-issued by a second click — that produced duplicate requests and
+    // duplicate start events. The button only exists in the error state, but a
+    // fast double-click (two clicks in one task, before the re-render microtask
+    // flips the status to loading) lands here twice; `_contourRetryPending`
+    // closes that window and is cleared by `setStatus` when the request
+    // re-issues (loading) or settles (ready/error).
+    if (host._contourRetryPending || host._remoteStatus === "loading") return;
+    const hadFocus = document.activeElement === btn;
+    // Invalidate only the source this host asked under (and its named key), so
+    // a retry does not evict an unrelated endpoint's cache. Filters, sort,
+    // selection and scroll are component state and are deliberately preserved.
     const src = host.getAttribute("src");
     const namedKey = host.getAttribute("cache-key");
-    if (namedKey) remoteCache.delete(namedKey);
-    if (src) remoteCache.delete(src);
+    if (namedKey) cacheEvict(namedKey);
+    if (src) cacheEvict(src);
     leaveRequest(host);
     host._remoteSrc = null;
     host._remoteData = undefined;
     setStatus(host, "idle");
+    if (src) host._contourRetryPending = true;
+    // Start event now; the result arrives as the loader's own contour:load /
+    // contour:error when the request settles, so listeners get a matched pair.
     emitState(host, "contour:retry", { src });
     host.requestRender();
+    // R34-153: the retry button is about to be replaced by the re-render; if it
+    // held focus, return focus to the host's first control (or the host) so
+    // focus is not dropped to <body>.
+    if (hadFocus) queueMicrotask(() => {
+      if (!host.isConnected) return;
+      const f = host.querySelector('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      const t = f || (typeof host.focus === "function" ? host : null);
+      if (t) { try { t.focus(); } catch (err) {} }
+    });
   });
 }
 
