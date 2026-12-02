@@ -77,12 +77,35 @@ export function stateLabel(host, key) {
 // One in-flight request per URL, shared by every host that asked for it.
 const remoteInflight = new Map();
 // The last result per URL, so a re-mounted host paints instead of re-asking. A
+// bounded entry count AND byte budget (R34-143): a few huge payloads must not
+// crowd out many small ones, and the cache must not grow without limit.
 const REMOTE_CACHE_MAX = 64;
+const REMOTE_CACHE_MAX_BYTES = 5 * 1024 * 1024; // 5 MB
 const remoteCache = new Map();
+let remoteCacheBytes = 0;
+
+const byteLen = (v) => { try { return JSON.stringify(v).length; } catch (e) { return 0; } };
+function cacheEvict(key) {
+  if (!remoteCache.has(key)) return;
+  remoteCacheBytes -= byteLen(remoteCache.get(key));
+  remoteCache.delete(key);
+}
+function cacheClear() {
+  remoteCache.clear();
+  remoteCacheBytes = 0;
+}
 
 function cacheResult(src, data) {
-  if (remoteCache.size >= REMOTE_CACHE_MAX) remoteCache.delete(remoteCache.keys().next().value);
+  const size = byteLen(data);
+  // A single payload larger than the whole budget is not cached.
+  if (size > REMOTE_CACHE_MAX_BYTES) return;
+  // Evict oldest (Map insertion order) until both the entry and byte bounds hold.
+  while (remoteCache.size >= REMOTE_CACHE_MAX || (remoteCacheBytes + size > REMOTE_CACHE_MAX_BYTES && remoteCache.size > 0)) {
+    cacheEvict(remoteCache.keys().next().value);
+  }
+  cacheEvict(src); // replace an existing key without double-counting bytes
   remoteCache.set(src, data);
+  remoteCacheBytes += size;
 }
 
 // Circuit breaker per URL (R33-73). A dead endpoint must not be hammered on
@@ -135,7 +158,7 @@ function wireDocumentLifetime() {
       try { entry.controller.abort(); } catch (e) { /* already settled */ }
     }
     remoteInflight.clear();
-    remoteCache.clear();
+    cacheClear();
     remoteCircuit.clear();
   };
   window.addEventListener("pagehide", dropAll);
@@ -330,7 +353,7 @@ export function loadRemote(host, fields) {
  */
 /** Invalidate cached remote data by source or key. */
 export function remoteInvalidate(srcOrKey) {
-  remoteCache.delete(srcOrKey);
+  cacheEvict(srcOrKey);
   // Clearing the cache is also the page-side way to close an open circuit
   // (R33-73): an admin action or a websocket that says the endpoint recovered
   // should let the next host probe immediately rather than wait the cooldown.
@@ -451,8 +474,8 @@ export function remoteRefresh(host) {
     if (document.hidden) { host._remoteTimer = setTimeout(tick, 1000); return; }
     const src = host.getAttribute("src");
     const namedKey = host.getAttribute("cache-key");
-    if (namedKey) remoteCache.delete(namedKey);
-    remoteCache.delete(src);
+    if (namedKey) cacheEvict(namedKey);
+    cacheEvict(src);
     host._remoteSrc = null;
     host._remoteLoop = false;
     host.requestRender();
@@ -680,8 +703,8 @@ export function wireStates(host) {
     // selection and scroll are component state and are deliberately preserved.
     const src = host.getAttribute("src");
     const namedKey = host.getAttribute("cache-key");
-    if (namedKey) remoteCache.delete(namedKey);
-    if (src) remoteCache.delete(src);
+    if (namedKey) cacheEvict(namedKey);
+    if (src) cacheEvict(src);
     leaveRequest(host);
     host._remoteSrc = null;
     host._remoteData = undefined;
