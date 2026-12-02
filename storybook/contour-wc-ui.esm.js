@@ -6122,10 +6122,18 @@ class ContourCarousel extends ContourBase {
     _reducedMotion() {
       try { return typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; }
     }
-    enhance() {
-      // Autoplay reconciles with the attributes every render: `paused`, a removed `autoplay`, or reduced motion stops the timer.
+    // R34-55: one reconcile point for the autoplay timer. It is gated by every
+    // pause reason — the `paused` attribute, reduced motion, a short list, the
+    // reader hovering or focusing the carousel, an in-flight pointer drag, and a
+    // background tab — so each trigger only flips a flag and re-syncs.
+    _syncCarouselTimer() {
       const autoplay = Number(this.getAttribute("autoplay"));
-      const want = Number.isFinite(autoplay) && autoplay > 0 && !this.hasAttribute("paused") && !this._reducedMotion() && this._items().length > 1;
+      const want = Number.isFinite(autoplay) && autoplay > 0
+        && !this.hasAttribute("paused")
+        && !this._reducedMotion()
+        && this._items().length > 1
+        && !this._hoverPaused && !this._focusPaused && !this._dragPaused
+        && !(typeof document !== "undefined" && document.hidden);
       if (want && !this._carouselTimer) {
         this._carouselTimer = setInterval(() => {
           const items = this._items();
@@ -6138,9 +6146,18 @@ class ContourCarousel extends ContourBase {
         clearInterval(this._carouselTimer);
         this._carouselTimer = null;
       }
+    }
+    enhance() {
+      // Autoplay reconciles with the attributes every render: `paused`, a removed `autoplay`, or reduced motion stops the timer.
+      this._syncCarouselTimer();
       if (this._wiredCarousel) return;
       this._wiredCarousel = true;
-      onDispose(this, () => { if (this._carouselTimer) { clearInterval(this._carouselTimer); this._carouselTimer = null; } });
+      onDispose(this, () => {
+        if (this._carouselTimer) { clearInterval(this._carouselTimer); this._carouselTimer = null; }
+        if (typeof document !== "undefined") document.removeEventListener("visibilitychange", this._onVisibility);
+      });
+      this._onVisibility = () => this._syncCarouselTimer();
+      if (typeof document !== "undefined") document.addEventListener("visibilitychange", this._onVisibility);
       const go = (dir) => {
         const items = this._items();
         if (!items.length) return;
@@ -6150,6 +6167,12 @@ class ContourCarousel extends ContourBase {
         this.setAttribute("index", String(idx));
         this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { index: idx, direction: dir } }));
       };
+      // Pause while the reader is over or inside the carousel (WCAG 2.2.2): the
+      // timer stops, and resumes on leave/blur unless another reason still holds.
+      this.addEventListener("pointerenter", () => { this._hoverPaused = true; this._syncCarouselTimer(); });
+      this.addEventListener("pointerleave", () => { this._hoverPaused = false; this._syncCarouselTimer(); });
+      this.addEventListener("focusin", () => { this._focusPaused = true; this._syncCarouselTimer(); });
+      this.addEventListener("focusout", (e) => { if (!this.contains(e.relatedTarget)) { this._focusPaused = false; this._syncCarouselTimer(); } });
       this.addEventListener("click", (e) => {
         const pp = e.target && e.target.closest ? e.target.closest(".c-carousel__pause") : null;
         if (pp && this.contains(pp)) {
@@ -6157,6 +6180,10 @@ class ContourCarousel extends ContourBase {
           // start motion the reader asked not to see.
           if (this._reducedMotion()) return;
           const nowPaused = !this.hasAttribute("paused");
+          // An explicit play is a deliberate override: drop the transient
+          // hover/focus/drag pauses so the timer resumes even though the
+          // control itself still holds focus.
+          if (!nowPaused) { this._hoverPaused = false; this._focusPaused = false; this._dragPaused = false; }
           this.toggleAttribute("paused", nowPaused);
           this.dispatchEvent(new CustomEvent(nowPaused ? "contour:pause" : "contour:play", { bubbles: true, composed: true }));
           return;
@@ -6174,16 +6201,20 @@ class ContourCarousel extends ContourBase {
           }
         }
       });
-      // Swipe: a horizontal drag past the threshold advances one slide.
+      // Swipe: a horizontal drag past the threshold advances one slide. A drag
+      // also pauses autoplay for its duration so the timer never advances a
+      // slide out from under the reader's finger.
       let startX = null;
-      this.addEventListener("pointerdown", (e) => { startX = e.clientX; });
+      this.addEventListener("pointerdown", (e) => { startX = e.clientX; this._dragPaused = true; this._syncCarouselTimer(); });
       this.addEventListener("pointerup", (e) => {
         if (startX === null) return;
         const dx = e.clientX - startX;
         startX = null;
+        this._dragPaused = false;
+        this._syncCarouselTimer();
         if (Math.abs(dx) > 40) { if (dx < 0) go("next"); else go("prev"); }
       });
-      this.addEventListener("pointercancel", () => { startX = null; });
+      this.addEventListener("pointercancel", () => { startX = null; this._dragPaused = false; this._syncCarouselTimer(); });
       this.addEventListener("keydown", (e) => {
         if (e.key === "ArrowLeft") { e.preventDefault(); go("prev"); }
         else if (e.key === "ArrowRight") { e.preventDefault(); go("next"); }

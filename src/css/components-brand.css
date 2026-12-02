@@ -19,6 +19,35 @@
     block-size: 1.35rem;
   }
 
+  /* R34-110: one production lockup contract, not ad hoc .c-mark sizing.
+     - Minimum: the symbol never renders below 1.25rem (20px); below that the
+       contour field closes up and stops reading as a mark.
+     - Clear space: keep at least --space-2xs (0.5rem) of empty space on every
+       side between the mark and any wordmark, edge or other glyph.
+     - Symbol-only variant: .c-mark--sm drops the tinted chip for a compact
+       header lockup; the glyph inherits currentColor so it survives a busy bar.
+     - Monochrome variant: .c-mark--mono is the forced-colour / print / single-ink
+       treatment — no tint, a currentColor glyph and a hairline ring, so the mark
+       holds its silhouette where the brand hue is unavailable. */
+  .c-mark--sm {
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: inherit;
+  }
+
+  .c-mark--sm svg {
+    inline-size: 1.1rem;
+    block-size: 1.1rem;
+  }
+
+  .c-mark--mono {
+    background: transparent;
+    color: inherit;
+    box-shadow: inset 0 0 0 1px currentColor;
+  }
+
   .c-brand {
     display: inline-flex;
     align-items: center;

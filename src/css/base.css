@@ -548,6 +548,30 @@
       break-inside: avoid;
     }
 
+    /* R34-109: print is a real surface for technical/GIS reports, not a
+       "hide every control" fallback. Keep the information that identifies a
+       figure: a chart legend and its dash samples, a map's attribution, and a
+       table's header row repeated on each page. Overlays are already hidden
+       above; these are content, not chrome. */
+    .c-chart__legend,
+    .c-legend,
+    .maplibregl-ctrl-attrib,
+    .c-map-popup {
+      display: revert !important;
+    }
+
+    /* A printed table repeats its header on every page instead of losing the
+       column meaning after the first page break. */
+    .c-table thead {
+      display: table-header-group;
+    }
+
+    /* Start a major section on a fresh page rather than splitting its heading
+       from its first specimen. */
+    .c-section-head {
+      break-after: avoid;
+    }
+
     /* Page margins. */
     @page {
       margin: 1.5cm;

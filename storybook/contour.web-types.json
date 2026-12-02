@@ -1147,7 +1147,7 @@
         },
         {
           "name": "contour-card",
-          "description": "Contour component `c-card` (complete-widget). Elements: c-card__body, c-card__foot, c-card__title. Parts: card, head, body, foot. Slots: title, (default), foot.",
+          "description": "Contour component `c-card` (complete-widget). Variants: c-card--link, c-card--selectable. Elements: c-card__body, c-card__foot, c-card__title. Parts: card, head, body, foot. Slots: title, (default), foot.",
           "attributes": [
             {
               "name": "heading",
@@ -3423,7 +3423,7 @@
         },
         {
           "name": "contour-empty",
-          "description": "Contour component `c-empty` (scaffold). Elements: c-empty__icon, c-empty__illustration, c-empty__text, c-empty__title. Parts: empty, illustration, title, body. Slots: illustration, title, (default), action.",
+          "description": "Contour component `c-empty` (scaffold). Variants: c-empty--complete, c-empty--error, c-empty--no-results, c-empty--offline, c-empty--permission. Elements: c-empty__icon, c-empty__illustration, c-empty__text, c-empty__title. Parts: empty, illustration, title, body. Slots: illustration, title, (default), action.",
           "attributes": [
             {
               "name": "action",
@@ -5574,7 +5574,7 @@
         },
         {
           "name": "contour-mark",
-          "description": "Contour component `c-mark` (complete-widget). Parts: mark. Slots: (default).",
+          "description": "Contour component `c-mark` (complete-widget). Variants: c-mark--mono, c-mark--sm. Parts: mark. Slots: (default).",
           "attributes": [
             {
               "name": "icon",

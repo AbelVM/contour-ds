@@ -145,4 +145,60 @@
     place-items: center;
     margin-block-end: var(--space-sm);
   }
+
+  /* R34-111: severity is not the brand tint. The base .c-empty is the neutral
+     "nothing here yet" state (primary arrival); a modifier re-keys the accent
+     and the icon chip to the state's meaning, so no-data, no-results, an error
+     boundary, a denied permission, an offline page and a completed workflow do
+     not all read as the same brand moment. Each pairs a hue with the icon the
+     author supplies — colour is never the only signal (WCAG 1.4.1). */
+  .c-empty--no-results {
+    background:
+      radial-gradient(60% 80% at 50% 0%, color-mix(in oklab, var(--color-text-subtle) 6%, transparent), transparent),
+      var(--color-surface-1);
+  }
+  .c-empty--no-results .c-empty__icon {
+    background: var(--color-surface-2);
+    color: var(--color-text-subtle);
+  }
+
+  .c-empty--error {
+    background:
+      radial-gradient(60% 80% at 50% 0%, color-mix(in oklab, var(--color-danger) 8%, transparent), transparent),
+      var(--color-surface-1);
+  }
+  .c-empty--error .c-empty__icon {
+    background: var(--color-danger-soft);
+    color: var(--color-danger-text);
+  }
+
+  .c-empty--offline {
+    background:
+      radial-gradient(60% 80% at 50% 0%, color-mix(in oklab, var(--color-warning) 8%, transparent), transparent),
+      var(--color-surface-1);
+  }
+  .c-empty--offline .c-empty__icon {
+    background: var(--color-warning-soft);
+    color: var(--color-warning-text);
+  }
+
+  .c-empty--permission {
+    background:
+      radial-gradient(60% 80% at 50% 0%, color-mix(in oklab, var(--color-info) 8%, transparent), transparent),
+      var(--color-surface-1);
+  }
+  .c-empty--permission .c-empty__icon {
+    background: var(--color-info-soft);
+    color: var(--color-info-text);
+  }
+
+  .c-empty--complete {
+    background:
+      radial-gradient(60% 80% at 50% 0%, color-mix(in oklab, var(--color-success) 8%, transparent), transparent),
+      var(--color-surface-1);
+  }
+  .c-empty--complete .c-empty__icon {
+    background: var(--color-success-soft);
+    color: var(--color-success-text);
+  }
 }

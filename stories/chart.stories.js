@@ -120,3 +120,38 @@ export const Reactivity = {
     await expect(chart).toHaveAttribute("aria-label", "Updated axis");
   },
 };
+
+// R34-112: the eight-series CVD/dash matrix. Eight hues cannot all be told
+// apart, so each line also carries its own dash pattern (WCAG 1.4.1); this
+// story renders all eight in both themes (Storybook theme globals) so the
+// swatches and the labelled dash samples can be judged together.
+const SERIES_8 = JSON.stringify(
+  Array.from({ length: 8 }, (_, i) => ({
+    label: "Series " + (i + 1),
+    type: "line",
+    values: [3, 5, 4, 7, 6, 8].map((v) => v + i),
+  })),
+);
+
+export const SeriesMatrix = {
+  render: () => {
+    const chart = document.createElement("contour-chart");
+    chart.setAttribute("type", "line");
+    chart.setAttribute("axis", "Eight-series CVD / dash matrix");
+    chart.setAttribute("series", SERIES_8);
+    chart.setAttribute("legend", "");
+    return chart;
+  },
+  play: async ({ canvasElement }) => {
+    const chart = canvasElement.querySelector("contour-chart");
+    await expect(chart).toHaveClass(/c-chart/);
+    const lines = chart.querySelectorAll(".c-chart__line");
+    await expect(lines.length).toBe(8);
+    const legendItems = chart.querySelectorAll(".c-chart__legend-item");
+    await expect(legendItems.length).toBe(8);
+    // Each line names its series index, which is what selects its dash pattern.
+    const seen = new Set();
+    lines.forEach((l) => seen.add(l.getAttribute("data-series")));
+    await expect(seen.size).toBe(8);
+  },
+};

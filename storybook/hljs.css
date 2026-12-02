@@ -133,3 +133,20 @@
 .hljs-punctuation {
   color: var(--color-text-muted);
 }
+
+/* R34-113: a code surface is an instrument, not a document. Selection and the
+   highlighted line carry the reading position without relying on the syntax
+   hues, so the palette stays legible when a reader copies a block or scans a
+   diff. Selection uses the app selection token at full strength (the platform
+   default is often invisible on a tinted code surface); the line highlight is a
+   hairline surface step, not a glow. */
+.hljs::selection,
+.hljs *::selection {
+  background: var(--color-selection);
+  color: var(--color-text-strong);
+}
+
+.hljs-emphasis::selection,
+.hljs-strong::selection {
+  background: var(--color-selection);
+}

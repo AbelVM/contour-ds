@@ -82,6 +82,34 @@
     padding-block-start: var(--space-sm);
   }
 
+  /* R34-51: a card must not imply an action its DOM does not offer. The base
+     .c-card is static — its hover/focus-within trace is a readability lift, not
+     a click promise. Two explicit action models:
+     - link: the whole card is one primary action (wrap it in <a>, or put a
+       single stretched link inside); it owns a pointer cursor and a
+       focus-visible ring so keyboard users get the same affordance as hover.
+     - selectable: the card toggles a selected state (a checkbox or
+       aria-pressed child); pointer cursor plus a shape rail, never colour alone
+       (pairs with R34-123 dense-row selection). */
+  .c-card--link {
+    cursor: pointer;
+  }
+
+  .c-card--link:focus-within {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .c-card--selectable {
+    cursor: pointer;
+  }
+
+  .c-card--selectable[aria-selected="true"],
+  .c-card--selectable.is-selected {
+    border-color: var(--color-primary);
+    box-shadow: inset 3px 0 0 var(--color-primary);
+  }
+
   /* Plate: a raised, gradient-backed specimen surface */
   .c-plate {
     position: relative;
