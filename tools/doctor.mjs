@@ -121,6 +121,7 @@ const gates = [
   ["affordance-parity", "node", ["tools/audit/affordance-parity.mjs"]],
   ["date-grid-nav", "node", ["tools/audit/date-grid-nav.mjs"]],
   ["forced-colors-marks", "node", ["tools/audit/forced-colors-marks.mjs"]],
+  ["release-matrix", "node", ["tools/audit/release-matrix.mjs"]],
   ["registry-publish", "node", ["tools/audit/registry-publish.mjs"]],
   ["calm-motion", "node", ["tools/audit/calm-motion.mjs"]],
 ];
@@ -154,6 +155,7 @@ const BROWSER_GATES = new Set([
   "csp-fixture",
   "docs-behaviours",
   "forced-colors-marks",
+  "release-matrix",
   "glass-budget",
   "guide-contract",
   "guide-hydration",
