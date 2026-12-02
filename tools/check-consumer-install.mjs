@@ -16,7 +16,7 @@
 
 import { exec } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve, relative, dirname } from 'node:path';
 import { createRequire } from 'node:module';
 
 const ROOT = process.cwd();
@@ -247,7 +247,57 @@ async function verifyFixture(fixture) {
       if (!uncovered) ok(`sideEffects covers all ${targets.length} shipped .js/.mjs/.css export target(s)`);
     }
 
-    // Types must resolve to a shipped .d.ts (root `types` or `exports["."].types`).
+    // R34-66: the assets a shipped stylesheet references must travel with it. A
+  // `@font-face src: url("fonts/…")` or an SVG `url(svg/…)` is resolved by the
+  // browser relative to the *stylesheet*, so a font or sprite the build copied
+  // into `src/` but never emitted into `dist/` ships a 404 the consumer only
+  // sees at paint time. Walk every shipped `.css`, resolve each relative
+  // `url()` against the installed file, and fail on a target that is missing or
+  // that escapes the package into guide-only territory (`src/`, `assets/`,
+  // `guide/`, `../`). Fragment (`#id`), `data:` and remote URLs are not files.
+  const cssFiles = [];
+  const walkDist = (d) => {
+    let entries;
+    try { entries = readdirSync(d, { withFileTypes: true }); } catch { return; }
+    for (const e of entries) {
+      const p = join(d, e.name);
+      if (e.isDirectory()) walkDist(p);
+      else if (e.name.endsWith('.css')) cssFiles.push(p);
+    }
+  };
+  walkDist(join(pkgDir, 'dist'));
+  if (!cssFiles.length) fail('no shipped .css found in the tarball — the asset contract was not exercised');
+  let fontRefs = 0;
+  let svgRefs = 0;
+  for (const css of cssFiles) {
+    const text = readFileSync(css, 'utf8');
+    for (const m of text.matchAll(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g)) {
+      const ref = m[2].trim();
+      if (/^(data:|#|https?:|\/\/)/.test(ref)) continue;
+      const clean = ref.replace(/[?#].*$/, '');
+      // Resolve relative to the stylesheet (as a browser does) and require the
+      // target to stay inside the installed package. A path that climbs out
+      // (`../../src/…`, `assets/…`) is a guide-only leak that happened to ship.
+      const target = resolve(dirname(css), clean);
+      const rel = relative(pkgDir, target);
+      if (rel.startsWith('..')) {
+        fail(`shipped ${css.replace(pkgDir + '/', '')} references ${ref} — resolves outside the package (guide-only or escaping asset)`);
+        continue;
+      }
+      if (existsSync(target)) {
+        if (/\.woff2?$/.test(clean)) fontRefs += 1;
+        if (/\.svg$/.test(clean)) svgRefs += 1;
+      } else {
+        fail(`shipped ${css.replace(pkgDir + '/', '')} references ${ref}, which is not in the tarball`);
+      }
+    }
+  }
+  if (fontRefs) ok(`${fontRefs} font url() reference(s) resolve inside the tarball`);
+  else fail('no font url() reference resolved — the font asset contract was not exercised');
+  if (svgRefs) ok(`${svgRefs} SVG url() reference(s) resolve inside the tarball`);
+  else ok('no SVG url() reference in shipped CSS (sprite is inlined) — nothing to resolve');
+
+  // Types must resolve to a shipped .d.ts (root `types` or `exports["."].types`).
     const typesRel = pkg.types || (pkg.exports && pkg.exports['.'] && pkg.exports['.'].types);
     if (typesRel && existsSync(join(pkgDir, typesRel))) ok(`types resolve: ${typesRel}`);
     else fail(`types entry does not resolve (${typesRel || 'none'})`);

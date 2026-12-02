@@ -103,6 +103,8 @@ const gates = [
   ["workspace-shell", "node", ["tools/audit/workspace-shell.mjs"]],
   ["glass-budget", "node", ["tools/audit/glass-budget.mjs"]],
   ["check-recipes", "node", ["tools/check-recipes.mjs"]],
+  ["check-ai-prompts", "node", ["tools/check-ai-prompts.mjs"]],
+  ["check-event-types", "node", ["tools/check-event-types.mjs"]],
   ["check-tailwind", "node", ["tools/check-tailwind.mjs"]],
   ["perf-budget", "node", ["tools/audit/perf-budget.mjs"]],
   ["check-visual", "node", ["tools/check-visual.mjs", "--verify"]],

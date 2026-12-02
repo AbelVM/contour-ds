@@ -1,7 +1,7 @@
 {
   "version": "1.9.2",
-  "builtAt": "2026-12-02T21:06:22.878Z",
-  "sourceRevision": "515dfc5c3fc2e5a4f736963f0a641f0ffe982531",
+  "builtAt": "2026-12-02T21:31:18.039Z",
+  "sourceRevision": "b365bae8be2b986ebd109ede92cc083885165d98",
   "sources": {
     "src/css/base.css": {
       "bytes": 14457,
@@ -440,10 +440,10 @@
     "docs/index.json": 7086,
     "registry/registry.json": 8952,
     "svg/contour-mark.svg": 1727,
-    "surfaces/contour-core.min.css": 217740,
-    "surfaces/contour-data.min.css": 293874,
-    "surfaces/contour-docs.min.css": 235967,
-    "surfaces/contour-landing.min.css": 226394,
+    "surfaces/contour-core.min.css": 217761,
+    "surfaces/contour-data.min.css": 293895,
+    "surfaces/contour-docs.min.css": 235988,
+    "surfaces/contour-landing.min.css": 226415,
     "contour-wc-content.esm.min.js": 65100,
     "contour-wc-core.esm.min.js": 89223,
     "contour-wc-dashboard.esm.min.js": 233215,

@@ -320,7 +320,12 @@ const surfaceSizes = {};
 for (const [name, files] of Object.entries(SURFACES)) {
   const bundle = bundleOf(files);
   assertNoUnlayeredRules(bundle);
-  const min = minifyCss(bundle);
+  // The @font-face `url("fonts/…")` paths resolve relative to the stylesheet.
+  // A surface bundle lives one level deeper (dist/surfaces/) than dist/, so the
+  // same relative path would resolve to dist/surfaces/fonts/ — which does not
+  // ship — and the consumer's browser 404s every font (R34-66). Re-point the
+  // surface copy at the package's dist/fonts/ with `../fonts/`.
+  const min = minifyCss(bundle).replace(/url\((['"]?)fonts\//g, 'url($1../fonts/');
   writeFileSync(join(surfacesDir, `contour-${name}.min.css`), `${min}\n`, "utf-8");
   surfaceSizes[`surfaces/contour-${name}.min.css`] = Buffer.byteLength(min, "utf8") + 1;
 }
