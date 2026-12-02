@@ -94,6 +94,7 @@ const gates = [
   ["vite-cascade", "node", ["tools/audit/vite-cascade.mjs"]],
   ["at-a11y-tree", "node", ["tools/audit/at-a11y-tree.mjs"]],
   ["check-bundles", "node", ["tools/audit/check-bundles.mjs"]],
+  ["css-paint-parity", "node", ["tools/audit/css-paint-parity.mjs"]],
   ["check-absent-components", "node", ["tools/check-absent-components.mjs"]],
   ["component-inventory", "node", ["tools/audit/component-inventory.mjs"]],
   ["check-rtl", "node", ["tools/audit/check-rtl.mjs"]],
@@ -153,6 +154,7 @@ const SERIAL = new Set(["check-consumer-install", "check-starters"]);
 const BROWSER_GATES = new Set([
   "calm-motion",
   "check-bundles",
+  "css-paint-parity",
   "component-inventory",
   "check-rtl",
   "check-visual",

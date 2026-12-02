@@ -50,6 +50,7 @@
     "check:event-types": "node tools/check-event-types.mjs",
     "gen:native-tokens": "node tools/gen-native-tokens.mjs",
     "check:native-tokens": "node tools/gen-native-tokens.mjs --check",
+    "check:paint-parity": "node tools/audit/css-paint-parity.mjs",
     "check:starters": "node tools/check-starters.mjs",
     "check:docs-exec": "node tools/execute-docs.mjs",
     "check:theme": "node tools/audit/theme-render-probe.mjs",
