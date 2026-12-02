@@ -598,6 +598,7 @@
       "checked",
       "color",
       "direction",
+      "draft",
       "end",
       "files",
       "high",
@@ -633,6 +634,13 @@
     ],
     "contour:copy": [
       "text"
+    ],
+    "contour:default": [
+      "default",
+      "name"
+    ],
+    "contour:duplicate": [
+      "name"
     ],
     "contour:apply": [
       "name"
@@ -832,6 +840,12 @@
       "name",
       "value"
     ],
+    "contour:rename": [
+      "name"
+    ],
+    "contour:share": [
+      "name"
+    ],
     "contour:reorder": [
       "from",
       "to"
@@ -890,6 +904,8 @@
     ],
     "contour:spatial-filter": [
       "action",
+      "count",
+      "crs",
       "mode",
       "operator"
     ],

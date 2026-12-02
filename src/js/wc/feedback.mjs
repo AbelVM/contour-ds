@@ -469,6 +469,21 @@ class ContourCallout extends ContourBase {
     });
   };
   define("contour-callout", ContourCallout);
+/**
+ * Empty-state copy by cause (R34-175). A dashboard empty state names the
+ * condition that produced it; the author's own title/body/action override any
+ * entry. `empty` is the neutral fallback for an unknown state.
+ */
+const EMPTY_STATE_COPY = {
+  empty: { title: "No data yet", body: "There is nothing to show here yet.", action: "" },
+  filtered: { title: "Nothing matches", body: "Try clearing some filters.", action: "Clear filters" },
+  selection: { title: "No selection", body: "Select one or more items to see details.", action: "" },
+  viewport: { title: "Nothing in view", body: "Pan or zoom to an area with data.", action: "" },
+  "saved-view": { title: "No saved view", body: "Save this view to return to it later.", action: "" },
+  permission: { title: "No access", body: "You do not have permission to see this.", action: "" },
+  setup: { title: "Not set up yet", body: "Finish setup to see data here.", action: "" },
+  error: { title: "Could not load", body: "Check your connection and try again.", action: "Retry" },
+};
 class ContourEmpty extends ContourBase {
     static get observed() { return ["state", "title", "body", "action", "icon", "illustration", "heading"]; }
     static get properties() { return { state: { attribute: "state" }, title: { attribute: "title" }, body: { attribute: "body" }, action: { attribute: "action" }, icon: { attribute: "icon" }, illustration: { attribute: "illustration" } }; }
@@ -476,9 +491,15 @@ class ContourEmpty extends ContourBase {
       this.classList.add("c-empty");
       if (!this.hasAttribute("role")) this.setAttribute("role", "status");
       const state = this.getAttribute("state") || "empty";
-      const title = this.getAttribute("title") || (state === "filtered" ? "Nothing matches" : state === "error" ? "Could not load" : "No data yet");
-      const body = this.getAttribute("body") || (state === "filtered" ? "Try clearing some filters." : state === "error" ? "Check your connection and try again." : "There is nothing to show here yet.");
-      const action = this.getAttribute("action") || (state === "filtered" ? "Clear filters" : state === "error" ? "Retry" : "");
+      // R34-175: split the generic empty state by cause, so a dashboard says
+      // which condition produced it (nothing selected, nothing in the viewport,
+      // a filter that excluded everything, no saved view, no permission, not
+      // set up) instead of one "No data" for all six. Author title/body/action
+      // still win; the map only fills the gaps.
+      const copy = EMPTY_STATE_COPY[state] || EMPTY_STATE_COPY.empty;
+      const title = this.getAttribute("title") || copy.title;
+      const body = this.getAttribute("body") || copy.body;
+      const action = this.getAttribute("action") || copy.action;
       const illustration = this.getAttribute("illustration");
       // R33-120: with no explicit icon or illustration, fall back to the brand
       // mark (i-mark) — a restrained default that reuses the existing glyph.

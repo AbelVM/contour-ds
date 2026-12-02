@@ -871,8 +871,8 @@ define("contour-command", ContourCommand);
  */
 class ContourSpatialFilter extends ContourBase {
     // Pure UI component; unused loader attrs dropped from observed.
-    static get observed() { return ["modes", "mode", "active", "bounds", "operator", "loading", "error", "retry", "cache-key", "skeleton", "src"]; }
-    static get properties() { return { modes: { attribute: "modes" }, mode: { attribute: "mode" }, active: { attribute: "active" }, bounds: { attribute: "bounds" }, operator: { attribute: "operator" } }; }
+    static get observed() { return ["modes", "mode", "active", "bounds", "operator", "loading", "error", "retry", "cache-key", "skeleton", "src", "crs", "count", "validation"]; }
+    static get properties() { return { modes: { attribute: "modes" }, mode: { attribute: "mode" }, active: { attribute: "active" }, bounds: { attribute: "bounds" }, operator: { attribute: "operator" }, crs: { attribute: "crs" }, count: { attribute: "count" }, validation: { attribute: "validation" } }; }
     render() {
       this.classList.add("c-spatial-filter");
       // The host is a labelled group; the mode bar is a labelled toolbar, so a
@@ -933,7 +933,34 @@ class ContourSpatialFilter extends ContourBase {
       let readout = this.querySelector(".c-spatial-filter__readout");
       if (!readout) { readout = document.createElement("div"); readout.className = "c-spatial-filter__readout"; this.appendChild(readout); }
       const bounds = this.getAttribute("bounds");
+      // R34-166: result preview + CRS. The readout names the drawn extent, the
+      // CRS it is in, and the feature count the host computed.
+      const crs = this.getAttribute("crs");
+      const count = this.getAttribute("count");
       readout.textContent = bounds || "—";
+      if (crs) readout.textContent += ` · ${crs}`;
+      let preview = this.querySelector(".c-spatial-filter__preview");
+      if (count != null && count !== "") {
+        if (!preview) { preview = document.createElement("div"); preview.className = "c-spatial-filter__preview"; this.appendChild(preview); }
+        preview.textContent = `${count} ${labelText(this, "features", "features")}`;
+      } else if (preview) { preview.remove(); }
+      // R34-166: validation message is a live, assertive error (shape+word).
+      const validation = this.getAttribute("validation");
+      let err = this.querySelector(".c-spatial-filter__validation");
+      if (validation) {
+        if (!err) { err = document.createElement("div"); err.className = "c-spatial-filter__validation"; err.setAttribute("role", "alert"); this.appendChild(err); }
+        err.textContent = validation;
+      } else if (err) { err.remove(); }
+      // R34-166: draft/commit/cancel. A drawn shape is a draft until applied.
+      if (this._spatialDraft) {
+        const apply = this.ensure("button.c-spatial-filter__apply", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--sm c-btn--primary c-spatial-filter__apply"; b.setAttribute("data-spatial-apply", ""); return b; });
+        applyLabel(apply, this, "apply", "Apply");
+        const cancel = this.ensure("button.c-spatial-filter__cancel", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--sm c-btn--ghost c-spatial-filter__cancel"; b.setAttribute("data-spatial-cancel", ""); return b; });
+        applyLabel(cancel, this, "cancel", "Cancel");
+      } else {
+        const a = this.querySelector(".c-spatial-filter__apply"); if (a) a.remove();
+        const c = this.querySelector(".c-spatial-filter__cancel"); if (c) c.remove();
+      }
       // Clear all
       let clearAll = this.querySelector(".c-spatial-filter__clear-all");
       if (!clearAll) { clearAll = document.createElement("button"); clearAll.type = "button"; clearAll.className = "c-spatial-filter__clear-all"; this.appendChild(clearAll); }
@@ -953,6 +980,19 @@ class ContourSpatialFilter extends ContourBase {
       this.addEventListener("click", (e) => {
         const btn = e.target && e.target.closest ? e.target.closest("button") : null;
         if (!btn || !this.contains(btn)) return;
+        // R34-166: apply commits the draft; cancel discards it.
+        if (btn.hasAttribute("data-spatial-apply")) {
+          this._spatialDraft = false;
+          this.dispatchEvent(new CustomEvent("contour:spatial-filter", { bubbles: true, composed: true, detail: { action: "commit", crs: this.getAttribute("crs") || "", count: this.getAttribute("count") || "" } }));
+          this.render();
+          return;
+        }
+        if (btn.hasAttribute("data-spatial-cancel")) {
+          this._spatialDraft = false;
+          this.dispatchEvent(new CustomEvent("contour:spatial-filter", { bubbles: true, composed: true, detail: { action: "cancel" } }));
+          this.render();
+          return;
+        }
         if (btn.classList.contains("c-spatial-filter__clear-all")) {
           this.classList.remove("c-spatial-filter--active");
           Array.from(this.querySelectorAll(".c-spatial-filter__mode")).forEach((b) => b.setAttribute("aria-pressed", "false"));
@@ -960,6 +1000,7 @@ class ContourSpatialFilter extends ContourBase {
           // cannot restore the old selection.
           this._spatialActive = false;
           this._spatialMode = null;
+          this._spatialDraft = false;
           this.dispatchEvent(new CustomEvent("contour:clear", { bubbles: true, composed: true, detail: {} }));
           this.dispatchEvent(new CustomEvent("contour:spatial-filter", { bubbles: true, composed: true, detail: { action: "clear-all" } }));
           return;
@@ -980,8 +1021,12 @@ class ContourSpatialFilter extends ContourBase {
          // Persist mode/active in private fields to survive re-render.
         this._spatialActive = true;
         this._spatialMode = mode;
+        // R34-166: a drawn shape is a draft until Apply; show the commit/cancel
+        // controls and announce the draft.
+        this._spatialDraft = true;
         this.dispatchEvent(new CustomEvent("contour:draw-start", { bubbles: true, composed: true, detail: { mode } }));
         this.dispatchEvent(new CustomEvent("contour:spatial-filter", { bubbles: true, composed: true, detail: { action: "draw-start", mode } }));
+        this.render();
       });
       this.addEventListener("change", (e) => {
         const select = e.target;

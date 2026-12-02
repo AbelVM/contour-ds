@@ -748,13 +748,14 @@ el.batch(() =&gt; {
          <tr><td><code>contour:brush-start</code></td><td><code>end</code>, <code>range</code>, <code>start</code>, <code>value</code></td><td>true</td></tr>
           <tr><td><code>contour:btn-group-change</code></td><td><code>index</code>, <code>label</code></td><td>true</td></tr>
           <tr><td><code>contour:cap</code></td><td><code>series</code>, <code>total</code>, <code>shown</code></td><td>true</td></tr>
-          <tr><td><code>contour:change</code></td><td><code>checked</code>, <code>color</code>, <code>direction</code>, <code>end</code>, <code>files</code>, <code>high</code>, <code>index</code>, <code>low</code>, <code>month</code>, <code>name</code>, <code>paused</code>, <code>query</code>, <code>speed</code>, <code>start</code>, <code>unit</code>, <code>value</code>, <code>values</code>, <code>year</code></td><td>true</td></tr>
+          <tr><td><code>contour:change</code></td><td><code>checked</code>, <code>color</code>, <code>direction</code>, <code>draft</code>, <code>end</code>, <code>files</code>, <code>high</code>, <code>index</code>, <code>low</code>, <code>month</code>, <code>name</code>, <code>paused</code>, <code>query</code>, <code>speed</code>, <code>start</code>, <code>unit</code>, <code>value</code>, <code>values</code>, <code>year</code></td><td>true</td></tr>
          <tr><td><code>contour:collapse</code></td><td><code>collapsed</code></td><td>true</td></tr>
          <tr><td><code>contour:cluster-toggle</code></td><td><code>count</code>, <code>expanded</code></td><td>true</td></tr>
          <tr><td><code>contour:clear</code></td><td>—</td><td>true</td></tr>
          <tr><td><code>contour:clear-all</code></td><td>—</td><td>true</td></tr>
          <tr><td><code>contour:close</code></td><td><code>count</code>, <code>index</code>, <code>label</code>, <code>message</code>, <code>open</code>, <code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:copy</code></td><td><code>text</code></td><td>true</td></tr>
+         <tr><td><code>contour:default</code></td><td><code>default</code>, <code>name</code></td><td>true</td></tr>
          <tr><td><code>contour:dash-action</code></td><td><code>label</code></td><td>true</td></tr>
          <tr><td><code>contour:diff-activate</code></td><td><code>kind</code>, <code>text</code></td><td>true</td></tr>
          <tr><td><code>contour:dismiss</code></td><td><code>label</code></td><td>true</td></tr>
@@ -765,6 +766,7 @@ el.batch(() =&gt; {
          <tr><td><code>contour:dragend</code></td><td><code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:dragstart</code></td><td><code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:drop</code></td><td><code>value</code>, <code>label</code></td><td>true</td></tr>
+         <tr><td><code>contour:duplicate</code></td><td><code>name</code></td><td>true</td></tr>
          <tr><td><code>contour:action</code></td><td><code>label</code></td><td>true</td></tr>
          <tr><td><code>contour:empty-action</code></td><td><code>state</code></td><td>true</td></tr>
           <tr><td><code>contour:error</code></td><td><code>src</code>, <code>message</code>, <code>name</code>, <code>status</code></td><td>true</td></tr>
@@ -810,14 +812,16 @@ el.batch(() =&gt; {
          <tr><td><code>contour:read</code></td><td><code>label</code></td><td>true</td></tr>
          <tr><td><code>contour:rendered</code></td><td><code>renderCount</code></td><td>true</td></tr>
          <tr><td><code>contour:remove</code></td><td><code>key</code>, <code>label</code>, <code>name</code>, <code>value</code></td><td>true</td></tr>
+         <tr><td><code>contour:rename</code></td><td><code>name</code></td><td>true</td></tr>
          <tr><td><code>contour:row-action</code></td><td><code>index</code>, <code>item</code>, <code>label</code></td><td>true</td></tr>
          <tr><td><code>contour:reorder</code></td><td><code>from</code>, <code>to</code></td><td>true</td></tr>
          <tr><td><code>contour:retry</code></td><td><code>src</code></td><td>true</td></tr>
          <tr><td><code>contour:seek</code></td><td><code>progress</code>, <code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:select</code></td><td><code>area</code>, <code>col</code>, <code>expanded</code>, <code>href</code>, <code>index</code>, <code>key</code>, <code>label</code>, <code>labels</code>, <code>level</code>, <code>path</code>, <code>range</code>, <code>result</code>, <code>row</code>, <code>rows</code>, <code>series</code>, <code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:selection</code></td><td><code>mode</code>, <code>value</code></td><td>true</td></tr>
+         <tr><td><code>contour:share</code></td><td><code>name</code></td><td>true</td></tr>
          <tr><td><code>contour:search</code></td><td><code>query</code></td><td>true</td></tr>
-         <tr><td><code>contour:spatial-filter</code></td><td><code>action</code>, <code>mode</code>, <code>operator</code></td><td>true</td></tr>
+         <tr><td><code>contour:spatial-filter</code></td><td><code>action</code>, <code>count</code>, <code>crs</code>, <code>mode</code>, <code>operator</code></td><td>true</td></tr>
          <tr><td><code>contour:split-change</code></td><td><code>value</code>, <code>width</code>, <code>height</code></td><td>true</td></tr>
          <tr><td><code>contour:show</code></td><td>—</td><td>true</td></tr>
          <tr><td><code>contour:showcase-activate</code></td><td><code>title</code></td><td>true</td></tr>
@@ -7462,8 +7466,8 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-query-builder</code></td>
-      <td><code>query</code>, <code>fields</code></td>
-      <td>—</td>
+      <td><code>query</code>, <code>fields</code>, <code>draft</code></td>
+      <td><code>draft</code></td>
       <td>—</td>
       <td>—</td>
     </tr>
@@ -7574,8 +7578,8 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-saved-view</code></td>
-      <td><code>name</code>, <code>updated</code>, <code>source</code>, <code>active</code></td>
-      <td><code>active</code></td>
+      <td><code>name</code>, <code>updated</code>, <code>source</code>, <code>active</code>, <code>dirty</code>, <code>conflict</code>, <code>default</code></td>
+      <td><code>active</code>, <code>conflict</code>, <code>default</code>, <code>dirty</code></td>
       <td>—</td>
       <td>—</td>
     </tr>
@@ -7774,7 +7778,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-spatial-filter</code></td>
-      <td><code>modes</code>, <code>mode</code>, <code>active</code>, <code>bounds</code>, <code>operator</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>cache-key</code>, <code>skeleton</code>, <code>src</code></td>
+      <td><code>modes</code>, <code>mode</code>, <code>active</code>, <code>bounds</code>, <code>operator</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>cache-key</code>, <code>skeleton</code>, <code>src</code>, <code>crs</code>, <code>count</code>, <code>validation</code></td>
       <td>—</td>
       <td>—</td>
       <td>—</td>

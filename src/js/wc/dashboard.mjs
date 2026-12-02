@@ -215,8 +215,8 @@ class ContourDashFreshness extends ContourBase {
   }
   define("contour-dash-freshness", ContourDashFreshness);
 class ContourSavedView extends ContourBase {
-    static get observed() { return ["name", "updated", "source", "active"]; }
-    static get properties() { return { name: { attribute: "name" }, updated: { attribute: "updated" }, source: { attribute: "source" }, active: { attribute: "active", type: Boolean } }; }
+    static get observed() { return ["name", "updated", "source", "active", "dirty", "conflict", "default"]; }
+    static get properties() { return { name: { attribute: "name" }, updated: { attribute: "updated" }, source: { attribute: "source" }, active: { attribute: "active", type: Boolean }, dirty: { attribute: "dirty", type: Boolean }, conflict: { attribute: "conflict", type: Boolean }, "default": { attribute: "default", type: Boolean } }; }
     render() {
       this.classList.add("c-saved-view");
       this.setAttribute("role", "region");
@@ -243,7 +243,22 @@ class ContourSavedView extends ContourBase {
       const updated = this.getAttribute("updated");
       const source = this.getAttribute("source");
       meta.replaceChildren();
+      // R34-163: lifecycle badges. Default/dirty/conflict are shape+word, never
+      // colour alone; they lead the meta line so a shell reads the view's state
+      // before its provenance.
+      const badges = [];
+      if (this.hasAttribute("default")) badges.push(labelText(this, "default", "Default"));
+      if (this.hasAttribute("dirty")) badges.push(labelText(this, "dirty", "Unsaved"));
+      if (this.hasAttribute("conflict")) badges.push(labelText(this, "conflict", "Conflict"));
+      badges.forEach((text, i) => {
+        if (i > 0 || updated || source) meta.appendChild(document.createTextNode(" · "));
+        const wrap = document.createElement("span");
+        wrap.className = "c-saved-view__badge";
+        wrap.textContent = text;
+        meta.appendChild(wrap);
+      });
       if (updated) {
+        if (meta.childNodes.length) meta.appendChild(document.createTextNode(" · "));
         const wrap = document.createElement("span");
         wrap.textContent = `Updated ${updated}`;
         meta.appendChild(wrap);
@@ -259,6 +274,21 @@ class ContourSavedView extends ContourBase {
 // Controls matched by data-*, not text (localisation + R18-80 defect).
       const apply = actions.querySelector(".c-saved-view__apply") || (() => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--ghost c-btn--sm"; b.setAttribute("data-saved-view-apply", ""); actions.appendChild(b); return b; })();
       applyLabel(apply, this, "apply", "Apply");
+      // R34-163: full lifecycle actions — rename, duplicate, share, and a
+      // default toggle — alongside apply/remove. Each is a small ghost button
+      // with an accessible name; the host owns the actual create/rename/share.
+      const lifecycle = [
+        ["rename", "rename", "Rename"],
+        ["duplicate", "duplicate", "Duplicate"],
+        ["share", "share", "Share"],
+      ];
+      lifecycle.forEach(([key, labelKey, fallback]) => {
+        const btn = actions.querySelector(`.c-saved-view__${key}`) || (() => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--ghost c-btn--sm"; b.setAttribute(`data-saved-view-${key}`, ""); actions.appendChild(b); return b; })();
+        applyLabel(btn, this, labelKey, fallback);
+      });
+      const defBtn = actions.querySelector(".c-saved-view__default") || (() => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--ghost c-btn--sm"; b.setAttribute("data-saved-view-default", ""); actions.appendChild(b); return b; })();
+      applyLabel(defBtn, this, "default", "Set as default");
+      defBtn.setAttribute("aria-pressed", this.hasAttribute("default") ? "true" : "false");
       const remove = actions.querySelector(".c-saved-view__remove") || (() => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--ghost c-btn--sm"; b.setAttribute("data-saved-view-remove", ""); actions.appendChild(b); return b; })();
       applyLabel(remove, this, "remove", "Remove");
     }
@@ -268,10 +298,20 @@ class ContourSavedView extends ContourBase {
       this.addEventListener("click", (e) => {
         const btn = e.target && e.target.closest ? e.target.closest("button") : null;
         if (!btn || !this.contains(btn)) return;
+        const name = this.getAttribute("name");
         if (btn.hasAttribute("data-saved-view-apply")) {
-          this.dispatchEvent(new CustomEvent("contour:apply", { bubbles: true, composed: true, detail: { name: this.getAttribute("name") } }));
+          this.dispatchEvent(new CustomEvent("contour:apply", { bubbles: true, composed: true, detail: { name } }));
         } else if (btn.hasAttribute("data-saved-view-remove")) {
-          this.dispatchEvent(new CustomEvent("contour:remove", { bubbles: true, composed: true, detail: { name: this.getAttribute("name") } }));
+          this.dispatchEvent(new CustomEvent("contour:remove", { bubbles: true, composed: true, detail: { name } }));
+        } else if (btn.hasAttribute("data-saved-view-rename")) {
+          this.dispatchEvent(new CustomEvent("contour:rename", { bubbles: true, composed: true, detail: { name } }));
+        } else if (btn.hasAttribute("data-saved-view-duplicate")) {
+          this.dispatchEvent(new CustomEvent("contour:duplicate", { bubbles: true, composed: true, detail: { name } }));
+        } else if (btn.hasAttribute("data-saved-view-share")) {
+          this.dispatchEvent(new CustomEvent("contour:share", { bubbles: true, composed: true, detail: { name } }));
+        } else if (btn.hasAttribute("data-saved-view-default")) {
+          const next = !this.hasAttribute("default");
+          this.dispatchEvent(new CustomEvent("contour:default", { bubbles: true, composed: true, detail: { name, default: next } }));
         }
       });
     }
