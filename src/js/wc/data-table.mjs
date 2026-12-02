@@ -1,5 +1,5 @@
 import { setHTML, ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText, flagOn } from './core.mjs';
-import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, parseArrayAttr, stateLabel } from './states.mjs';
+import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, parseArrayAttr, stateLabel, virtualRange } from './states.mjs';
 import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths } from './svg.mjs';
 import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.mjs';
 
@@ -338,9 +338,10 @@ if (isFilter) {
           let windowStart = 0;
           let visibleData = pageData;
           if (useVirtual) {
-            const maxStart = Math.max(0, pageData.length - windowSize);
-            // Compute from wrapScrollTop, not wrap.scrollTop: clearing the body above already clamped the live scrollTop to 0, so reading it here would always yield windowStart 0 and the table would snap back to the first row on every scroll frame (DW-5).
-            windowStart = Math.min(maxStart, Math.max(0, Math.floor(wrapScrollTop / rowHeight) - overscan));
+            // R34-58: the start clamp is the shared virtualRange geometry (the
+            // grid uses the same helper), so the table and grid agree on where a
+            // scroll offset lands; the table keeps its count-based window size.
+            windowStart = virtualRange(wrapScrollTop, rowHeight, (windowSize - overscan) * rowHeight, pageData.length, overscan).start;
             visibleData = pageData.slice(windowStart, windowStart + windowSize + overscan * 2);
             table.setAttribute("aria-rowcount", String(pageData.length + 1));
             // Record which window is on screen so the scroll handler can tell a scroll that moves the window from one that does not.
