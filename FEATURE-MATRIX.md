@@ -38,3 +38,21 @@ a browser that ignores it still renders correctly and stays usable.**
 A new feature lands here **with its detection and its fallback**, or it does not
 land: an enhancement with no fallback is a page that breaks on the browser it
 did not test.
+
+## Native AT interoperability checklist (R34-29)
+
+Automated a11y (axe, the `contrast-and-aria` gate, the Storybook a11y suite)
+proves the *markup* is correct; it cannot prove a screen reader *announces* it.
+That last mile is manual and is checked per release on the real combinations:
+
+- **NVDA + Firefox/Chrome (Windows)** — every control reachable by Tab, name +
+  role + state spoken; `contour:*` state changes announced via the page's live
+  region (`#toast-host`), not double-spoken.
+- **JAWS + Chrome (Windows)** — landmark and heading navigation; the data table
+  fallback of every chart reads row/column headers.
+- **VoiceOver + Safari (macOS/iOS)** — the roving-tabindex grid/legend moves one
+  item per arrow; a bottom-sheet inspector (R34-94) traps and returns focus.
+- **TalkBack + Chrome (Android)** — coarse-pointer targets meet the 24 px floor;
+  a chart tap selects the nearest datum and announces it (R34-53).
+
+A failure here is a release blocker even when every automated gate is green.

@@ -163,3 +163,27 @@ export const NestedOverlayEscape = {
     await expect(dlg).not.toHaveAttribute("open");
   },
 };
+
+// R34-25: re-render + state preservation. An attribute change re-renders the
+// dialog; an open dialog stays open and keeps its body — the re-render arm the
+// universal interaction contract names.
+export const ReRenderPreservesOpen = {
+  render: (args = {}) => {
+    const dlg = document.createElement("contour-dialog");
+    dlg.setAttribute("title", args.title || "Confirm");
+    const p = document.createElement("p");
+    p.textContent = "Dialog body content.";
+    dlg.appendChild(p);
+    return dlg;
+  },
+  play: async ({ canvasElement }) => {
+    const dlg = canvasElement.querySelector("contour-dialog");
+    dlg.show();
+    await expect(dlg).toHaveAttribute("open", "");
+    dlg.setAttribute("title", "Renamed");
+    await expect(dlg).toHaveAttribute("open", "");
+    await expect(canvasElement.textContent).toContain("Dialog body content.");
+    dlg.close();
+    await expect(dlg).not.toHaveAttribute("open");
+  },
+};
