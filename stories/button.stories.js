@@ -111,3 +111,76 @@ export const Reactivity = {
     await expect(btn).toHaveClass(/c-btn--danger/);
   },
 };
+
+// R34-65 / R34-26: the per-state consistency matrix as a reference pattern.
+// One control (the button) shown across the state vocabulary the system
+// recognises — default, primary, error(danger), disabled, loading(busy),
+// RTL and compact/roomy density — so a reviewer judges the states together
+// rather than trusting that each story's default is enough. Other components
+// copy this shape with their own state set.
+const cell = (label, node) => {
+  const wrap = document.createElement("div");
+  wrap.style.display = "grid";
+  wrap.style.gap = "var(--space-2xs)";
+  wrap.style.justifyItems = "start";
+  const cap = document.createElement("span");
+  cap.className = "c-eyebrow";
+  cap.textContent = label;
+  wrap.appendChild(cap);
+  wrap.appendChild(node);
+  return wrap;
+};
+
+export const StateMatrix = {
+  render: () => {
+    const grid = document.createElement("div");
+    grid.style.display = "grid";
+    grid.style.gridTemplateColumns = "repeat(auto-fit, minmax(min(100%, 12rem), 1fr))";
+    grid.style.gap = "var(--space-md)";
+
+    const mk = (variant, label, disabled) => {
+      const b = document.createElement("contour-btn");
+      if (variant) b.setAttribute("variant", variant);
+      if (disabled) b.setAttribute("disabled", "");
+      b.setAttribute("label", label);
+      return b;
+    };
+
+    const busy = document.createElement("div");
+    busy.setAttribute("aria-busy", "true");
+    busy.appendChild(mk("", "Exporting…"));
+
+    const rtl = document.createElement("div");
+    rtl.setAttribute("dir", "rtl");
+    rtl.appendChild(mk("", "حفظ التغييرات"));
+
+    const compact = document.createElement("div");
+    compact.setAttribute("data-density", "compact");
+    compact.appendChild(mk("", "Compact"));
+    const roomy = document.createElement("div");
+    roomy.setAttribute("data-density", "roomy");
+    roomy.appendChild(mk("", "Roomy"));
+
+    grid.appendChild(cell("default", mk("", "Save changes")));
+    grid.appendChild(cell("primary", mk("primary", "Save changes")));
+    grid.appendChild(cell("error", mk("danger", "Delete")));
+    grid.appendChild(cell("disabled", mk("", "Save changes", true)));
+    grid.appendChild(cell("loading", busy));
+    grid.appendChild(cell("rtl", rtl));
+    grid.appendChild(cell("compact", compact));
+    grid.appendChild(cell("roomy", roomy));
+    return grid;
+  },
+  play: async ({ canvasElement }) => {
+    // Eight state cells, each a real control in its state.
+    await expect(canvasElement.querySelectorAll("contour-btn").length).toBe(8);
+    await expect(canvasElement.querySelector('[aria-busy="true"]')).toBeTruthy();
+    await expect(canvasElement.querySelector('[dir="rtl"]')).toBeTruthy();
+    await expect(canvasElement.querySelector('[data-density="compact"]')).toBeTruthy();
+    await expect(canvasElement.querySelector('[data-density="roomy"]')).toBeTruthy();
+    const disabled = canvasElement.querySelector('contour-btn[disabled]');
+    await expect(disabled).toHaveAttribute("aria-disabled", "true");
+    const danger = canvasElement.querySelector('contour-btn[variant="danger"]');
+    await expect(danger).toHaveClass(/c-btn--danger/);
+  },
+};
