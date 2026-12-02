@@ -262,3 +262,27 @@ describe("resizable RTL direction (R34-99)", () => {
     expect(Number(el.getAttribute("value"))).toBeGreaterThan(50);
   });
 });
+
+describe("map chrome listener detach (R34-05 / R34-19)", () => {
+  it("detach removes move/rotate listeners and clears _chromeMap", async () => {
+    await import("../../src/js/wc/map.mjs");
+    const el = mount("contour-map-area", {});
+    el.innerHTML = '<div class="c-readout"><span class="c-readout__value--coord"></span><div class="c-readout__row"><span class="c-readout__value"></span></div></div><div class="c-compass"><div class="c-compass__needle"><i class="c-compass__needle--n"></i><i class="c-compass__needle--s"></i></div></div>';
+    await sleep(20);
+    const offCalls = [];
+    const engine = {
+      _ev: {},
+      on(ev, fn) { (this._ev[ev] = this._ev[ev] || []).push(fn); },
+      off(ev, fn) { offCalls.push(ev); },
+      zoomIn() {}, zoomOut() {}, getCenter: () => ({ lng: 0, lat: 0 }), getZoom: () => 5, getBearing: () => 0, loaded: () => true, resize() {},
+    };
+    el.attachMap(engine);
+    el.attachChrome(engine);
+    await sleep(10);
+    expect(el._chromeMap).toBe(engine);
+    el.detachMap();
+    expect(offCalls).toContain("move");
+    expect(offCalls).toContain("rotate");
+    expect(el._chromeMap).toBeNull();
+  });
+});
