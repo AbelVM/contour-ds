@@ -17,7 +17,7 @@
     "build:guide": "node tools/gen-guide.mjs pipeline guide",
     "build:manifest": "node tools/build-manifest.mjs",
     "build:stories": "node tools/gen-storybook-stories.mjs",
-    "build:storybook": "npm run build:stories && storybook build --output-dir storybook && node tools/build-manifest.mjs --storybook-only",
+    "build:storybook": "node tools/stamp.mjs && npm run build:stories && storybook build --output-dir storybook && node tools/build-manifest.mjs --storybook-only",
     "storybook": "npm run build:core && npm run build:stories && storybook dev -p 6006",
     "prepack": "node tools/build.mjs --single && npm run build:manifest",
     "snippets": "node tools/snippets.mjs",

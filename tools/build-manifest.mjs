@@ -19,7 +19,7 @@
  */
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { execSync } from "node:child_process";
 
 import { manifestSources, digest } from "./lib/manifest-sources.mjs";
@@ -75,7 +75,31 @@ const manifest = {
   outputs,
 };
 
+// R35-037: the Storybook *site* is built from more than src/ — the stories and
+// the .storybook config are inputs too, and the overview prose (stories/*.mdx)
+// is where the published component/token counts live. The dist manifest must
+// not name them (they are not dist inputs, so check-size would read a story
+// edit as a stale dist), so they ride in a separate key the storybook copy
+// carries and check-storybook-stale compares.
+const storybookSources = {};
+for (const dir of ["stories", ".storybook"]) {
+  const abs = join(root, dir);
+  if (!existsSync(abs)) continue;
+  const walk = (d) => {
+    for (const e of readdirSync(d, { withFileTypes: true })) {
+      const p = join(d, e.name);
+      if (e.isDirectory()) walk(p);
+      else {
+        const buf = readFileSync(p);
+        storybookSources[relative(root, p)] = { bytes: buf.length, mtimeMs: statSync(p).mtimeMs, sha256: digest(buf) };
+      }
+    }
+  };
+  walk(abs);
+}
+
 const manifestText = `${JSON.stringify(manifest, null, 2)}\n`;
+const storybookManifestText = `${JSON.stringify({ ...manifest, storybookSources }, null, 2)}\n`;
 
 // storybook/ is a committed, deployed artifact served by GitHub Pages with no
 // build step. The Storybook builder does not produce a build-manifest.json, so
@@ -84,7 +108,7 @@ const manifestText = `${JSON.stringify(manifest, null, 2)}\n`;
 // then measures an old hash set against the live sources.
 const storybookDir = join(root, "storybook");
 if (!existsSync(storybookDir)) mkdirSync(storybookDir, { recursive: true });
-writeFileSync(join(storybookDir, "build-manifest.json"), manifestText, "utf-8");
+writeFileSync(join(storybookDir, "build-manifest.json"), storybookManifestText, "utf-8");
 
 if (!storybookOnly) {
   writeFileSync(join(dist, "build-manifest.json"), manifestText, "utf-8");

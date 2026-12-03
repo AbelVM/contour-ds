@@ -26,7 +26,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { compareSources } from "./lib/manifest-sources.mjs";
+import { compareSources, digest } from "./lib/manifest-sources.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const MANIFEST = join(ROOT, "storybook", "build-manifest.json");
@@ -58,6 +58,21 @@ if (!names.length) {
 
 const { stale, missing } = compareSources(manifest, ROOT);
 
+// R35-037: the site is also built from the stories and .storybook config, which
+// the dist source list does not name. The storybook manifest carries them under
+// `storybookSources`; a story or overview edit that was not rebuilt must fail
+// here, or the published counts drift from the inventory with a green stale gate.
+const storybookSources = manifest.storybookSources || {};
+const storyNames = Object.keys(storybookSources);
+const storyStale = [];
+const storyMissing = [];
+for (const rel of storyNames) {
+  const abs = join(ROOT, rel);
+  if (!existsSync(abs)) { storyMissing.push(rel); continue; }
+  const recorded = storybookSources[rel].sha256;
+  if (recorded && recorded !== digest(readFileSync(abs))) storyStale.push(rel);
+}
+
 // A source the manifest does not name but the build would consume is invisible
 // to the comparison above, so the two directories the manifest covers are
 // checked for new files too. Only files that exist in both places are compared;
@@ -88,6 +103,14 @@ if (missing.length) {
   problems.push(`  ${missing.length} source(s) in the manifest no longer exist:`);
   for (const s of missing) problems.push(`    ${s}`);
 }
+if (storyStale.length) {
+  problems.push(`  ${storyStale.length} story/overview source(s) changed after the build (the published counts may be stale):`);
+  for (const s of storyStale) problems.push(`    ${s}`);
+}
+if (storyMissing.length) {
+  problems.push(`  ${storyMissing.length} story source(s) in the manifest no longer exist:`);
+  for (const s of storyMissing) problems.push(`    ${s}`);
+}
 if (uncovered.length) {
   problems.push(`  ${uncovered.length} source file(s) the manifest does not cover:`);
   for (const s of uncovered.slice(0, 20)) problems.push(`    ${s}`);
@@ -103,6 +126,6 @@ if (problems.length) {
 }
 
 console.log(
-  `check-storybook-stale: ${names.length} source hashes compared against the committed site ` +
-  `(built ${manifest.builtAt}); no source is newer, none is missing, none is uncovered. OK`
+  `check-storybook-stale: ${names.length} source hashes + ${storyNames.length} story/overview hashes compared ` +
+  `against the committed site (built ${manifest.builtAt}); no source is newer, none is missing, none is uncovered. OK`
 );

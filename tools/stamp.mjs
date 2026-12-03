@@ -187,6 +187,24 @@ const REWRITES = [
     to: () => `Defines ${FIGURES.elements} custom elements`,
   },
   {
+    // The Storybook overview is a published prose surface, and it was the one
+    // count-bearing artifact the stamp did not own: it read "300 design tokens"
+    // and "219 components" while the inventory published 322/258, so a
+    // contributor who changed the inventory never saw the Storybook docs move.
+    // Anchored to the phrase (MDX carries no `<!-- ds: -->` markers), the same
+    // shape as llms.txt.
+    file: "stories/foundations.mdx",
+    label: "token count",
+    re: /\d+ design tokens defined in `src\/css\/tokens\.css`/,
+    to: () => `${FIGURES.tokens} design tokens defined in \`src/css/tokens.css\``,
+  },
+  {
+    file: "stories/foundations.mdx",
+    label: "component count",
+    re: /\d+ components\. See the Elements catalogue/,
+    to: () => `${FIGURES.components} components. See the Elements catalogue`,
+  },
+  {
     // v0 / Bolt / Lovable system prompt. It is read verbatim by a generator, so a
     // stale "249 components" is a wrong instruction, not a typo. Own both counts
     // in the one phrase they share.
@@ -308,6 +326,7 @@ const TARGETS = [
   "DESIGN.md",
   "CHANGELOG.md",
   "integrations/ai/v0-prompt.md",
+  "stories/foundations.mdx",
   "index.html",
   "templates/landing.html",
   "templates/dashboard.html",

@@ -407,7 +407,7 @@ The repository has a stamp/claims system, but the static Storybook docs artifact
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 2)  
 
 ### R35-032 — 96 Storybook files are marked a11y error
 
@@ -437,7 +437,7 @@ Every count in every delivered prose surface should be derived from inventory or
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 2)  
 
 ### R35-035 — Guide example suite is dense but the 507 snippet inventory may exceed reader comprehension
 
@@ -467,7 +467,7 @@ Add `check-storybook-counts` or fold count derivation into `check-storybook-stal
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 2)  
 
 ---
 
@@ -1003,7 +1003,7 @@ Do not describe cross-browser contrast as measured. Point the CI lane at an exis
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 2 — false positive: audit ships as `tools/audit/contrast-and-aria-cross-browser.mjs`, wired into doctor as `contrast-cross-browser`)  
 
 ### R35-080 — CSS layer order has no direct consumer-level conflict check across installed third-party CSS
 
@@ -1470,13 +1470,13 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | R35-028 | ⬜ open | Replace 38% map panel split with mobile drawer/stack | P1 | High | Medium | M | Keep map usable at 320/390 px. |
 | R35-029 | ⬜ open | Replace template `100vh` with dynamic viewport | P1 | High | Low | S | `100dvh` plus fallback. |
 | R35-030 | 🟡 partial | Convert guide-like inline starter styles to recipes | P2 | Medium | Low | M | Keep runtime values only inline. |
-| R35-031 | ⬜ open | Replace stale Storybook overview counts | P1 | Very high | Medium | S | 258/322 or derived text. |
+| R35-031 | ✅ landed (batch 2) | Replace stale Storybook overview counts | P1 | Very high | Medium | S | 258/322 or derived text. |
 | R35-032 | ⬜ open | Remediate 96 Storybook a11y-error files | P1 | Very high | High | XL | Triage by violation and component. |
 | R35-033 | 🟡 partial | Raise visual baseline coverage from 37/250 | P1 | Very high | Medium | L | Add per-element matrix. |
-| R35-034 | 🟡 partial | Derive every count from inventory across artifacts | P1 | High | Medium | M | Stamp all guide/Storybook/docs surfaces. |
+| R35-034 | ✅ landed (batch 2) | Derive every count from inventory across artifacts | P1 | High | Medium | M | Stamp all guide/Storybook/docs surfaces. |
 | R35-035 | 🟡 partial | Add a visual editorial rhythm to dense guide sections | P2 | Medium | Low | M | Break repeated specimen grids intentionally. |
 | R35-036 | 🟡 partial | Split Storybook large map and axe chunks | P2 | Medium | Medium | M | Improve workshop cold load. |
-| R35-037 | ⬜ open | Add a Storybook count/stamp CI gate | P1 | Very high | Medium | S | Fail on stale count claims. |
+| R35-037 | ✅ landed (batch 2) | Add a Storybook count/stamp CI gate | P1 | Very high | Medium | S | Fail on stale count claims. |
 | R35-038 | ✅ landed (batch 1) | Remove or correctly classify 8 stale CSS ledger entries | P1 | High | Medium | S | Restore green `check-dead-css`. |
 | R35-039 | ✅ landed (batch 1) | Prove clean fixed-point build in CI | P1 | Very high | Medium | M | Build twice, diff zero. |
 | R35-040 | 🟡 partial | Add mixed-surface bundle cold-load budget | P2 | Medium | Medium | M | Sum and isolate 4 surface bundles. |
@@ -1518,7 +1518,7 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | R35-076 | ⬜ open | Add 1px active press to carousel arrows | P1 | High | Medium | S | Centering override removes press feedback. |
 | R35-077 | ⬜ open | Add guide specimens for 4 template-only blocks | P1 | High | Medium | M | Dashboard template-only component inventory. |
 | R35-078 | ⬜ open | Document dashboard custom-element contracts | P1 | High | Medium | M | Offline/data-quality/selection/multiples lack guide parity. |
-| R35-079 | ⬜ open | Restore or remove the cross-browser contrast audit claim | P1 | High | Medium | S | Script path absent. |
+| R35-079 | ✅ landed (batch 2) | Restore or remove the cross-browser contrast audit claim | P1 | High | Medium | S | Script path absent. |
 | R35-080 | 🟡 partial | Add third-party CSS collision/loading fixture | P1 | High | Medium | M | Contour-only cross-sheet audit passes. |
 | R35-081 | ⬜ open | Add code-tab focus ring reserve | P1 | High | Medium | S | Overflow hidden can clip positive outline offset. |
 | R35-082 | ⬜ open | Add chart edge-ring reserve | P1 | High | High | M | 2px ring + 1px offset can clip edge marks. |
