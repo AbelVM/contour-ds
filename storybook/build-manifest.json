@@ -1,7 +1,7 @@
 {
   "version": "1.9.2",
-  "builtAt": "2026-12-03T13:12:02.804Z",
-  "sourceRevision": "e1e785dbacf90af49076182bfc31526cb73503dd",
+  "builtAt": "2026-12-03T13:17:24.108Z",
+  "sourceRevision": "520ac757b413b28265be017a9a675582f64ad68c",
   "sources": {
     "src/css/base.css": {
       "bytes": 14624,
@@ -429,5 +429,33 @@
       "sha256": "73b14e258d3cb793"
     }
   },
-  "outputs": {}
+  "outputs": {
+    "contour.css": 470947,
+    "contour.min.css": 321088,
+    "contour.js": 88659,
+    "contour.min.js": 37630,
+    "contour.tokens.json": 63893,
+    "contour.themes.json": 24190,
+    "contour.components.json": 649288,
+    "docs/index.json": 7086,
+    "registry/registry.json": 8952,
+    "svg/contour-mark.svg": 1727,
+    "surfaces/contour-core.min.css": 218036,
+    "surfaces/contour-data.min.css": 294188,
+    "surfaces/contour-docs.min.css": 236263,
+    "surfaces/contour-landing.min.css": 226690,
+    "contour-wc-content.esm.min.js": 65100,
+    "contour-wc-core.esm.min.js": 89345,
+    "contour-wc-dashboard.esm.min.js": 233220,
+    "contour-wc-data.esm.min.js": 215608,
+    "contour-wc-docs.esm.min.js": 35329,
+    "contour-wc-feedback.esm.min.js": 67178,
+    "contour-wc-forms.esm.min.js": 86734,
+    "contour-wc-interaction.esm.min.js": 54094,
+    "contour-wc-layout.esm.min.js": 34928,
+    "contour-wc-map.esm.min.js": 88933,
+    "contour-wc-misc.esm.min.js": 37464,
+    "contour-wc-navigation.esm.min.js": 95757,
+    "contour-wc-ui.esm.min.js": 228886
+  }
 }

@@ -304,6 +304,8 @@ const PERF_GATES = new Set([
   "streaming-allocations",
   "web-vitals",
   "locale-rtl",
+  "sticky-stress",
+  "press-feedback",
 ]);
 const cpus = availableParallelism?.() ?? 1;
 const half = Math.max(1, Math.floor(cpus / 2));
