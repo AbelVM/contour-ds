@@ -3693,9 +3693,9 @@ try {
         el.addEventListener("contour:play", () => plays++);
         // The page is heavy by this point (the render-all arm mounted 416 tags
         // with their own timers/observers), so the first 500 ms autoplay tick
-        // can slip past a tight fixed wait. Poll up to 3 s for the first advance
+        // can slip past a tight fixed wait. Poll up to 5 s for the first advance
         // rather than asserting on a single deadline.
-        for (let i = 0; i < 30 && !(Number(el.getAttribute("index") || "0") > 0); i++) await wait(100);
+        for (let i = 0; i < 50 && !(Number(el.getAttribute("index") || "0") > 0); i++) await wait(100);
         r.advanced = Number(el.getAttribute("index") || "0") > 0;
         el.querySelector(".c-carousel__pause").click();
         await wait(20);

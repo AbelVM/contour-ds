@@ -344,10 +344,15 @@ const perfWork = present
   .map((g, i) => [g, i])
   .filter(([g]) => PERF_GATES.has(g[0]));
 
+// R35: the perf lane measures timing (autoplay advance, press transform,
+// paint p75) and flakes when the browser pool competes for the same cores.
+// Run it to completion in isolation FIRST, then the node + browser pools. The
+// perf lane is the long pole anyway, so this costs little wall time and buys
+// a quiet machine for the gates that cannot be starved.
+await drain(perfWork, perfJobs);
 await Promise.all([
   drain(nodeWork, nodeJobs),
   drain(browserWork, browserJobs),
-  drain(perfWork, perfJobs),
 ]);
 
 const allOk = results.every((r) => r.ok);

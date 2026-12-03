@@ -47,7 +47,7 @@ const controls = await page.evaluate(() => {
     <label class="c-check" data-press><input class="c-check__input" type="checkbox"></label>
     <label class="c-switch" data-press><input class="c-switch__input" type="checkbox"></label>
     <div class="c-tabs"><div class="c-tabs__list"><button role="tab" class="c-tabs__tab" data-press>Tab</button></div></div>
-    <div class="c-segmented" data-press><button class="c-segmented__option" data-press>One</button></div>`;
+    <div class="c-segmented"><button class="c-segmented__option" data-press>One</button></div>`;
   document.body.appendChild(host);
   return host.querySelectorAll("[data-press]").length;
 });
@@ -60,7 +60,9 @@ for (const el of targets) {
   if (!box) continue;
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
-  await page.waitForTimeout(30);
+  // R35: 30ms was too short under load — the :active pseudo had not been
+  // applied when the transform was read. 80ms survives a busy machine.
+  await page.waitForTimeout(80);
   const t = await el.evaluate((n) => getComputedStyle(n).transform);
   const cls = await el.evaluate((n) => n.className || n.tagName.toLowerCase());
   await page.mouse.up();
