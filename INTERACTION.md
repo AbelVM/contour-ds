@@ -118,6 +118,26 @@ gesture (≥ one frame), and fall back to distance for an instant release. The
 existing drag/zoom surfaces (`contour-drag-handle`, chart pan/pinch, carousel,
 side sheet) already follow this; a new gesture surface must too.
 
+## Pull-to-refresh state machine (R34-97)
+
+`contour-pull-to-refresh` runs one explicit machine so a reload never fires
+by accident and a navigation gesture is never hijacked:
+
+`idle → pulling → (armed | cancelled) → refreshing → (complete | fail) → idle`
+
+- **threshold** — `threshold` px of *offset* (post-resistance) arms a refresh;
+  default 60. Read live, so it is retunable without a re-render.
+- **resistance** — `resistance` (0..1, default 0.6) damps the raw drag: a
+  higher value resists more. `offset = min(120, dy * resistance)`. Read live.
+- **cancel** — `pointercancel`, a drag that reverses (`dy <= 0`), a pull that
+  turns into a scroll (`scrollTop > 0`), a non-primary pointer, or a disconnect
+  mid-pull all snap back and **never** commit a refresh. A cancelled pull must
+  leave the same state as if it never started.
+- **settle** — `complete()` / `fail(message)` are the consumer's promise settle
+  (the fetch is the consumer's); both clear the offset, `fail` also emits
+  `contour:error`. The button (`.c-pull-to-refresh__btn`) is the keyboard path
+  and calls the same `_refresh()`, so pointer and keyboard share one machine.
+
 ## Announcements
 
 - Reorder emits `contour:move` / `contour:reorder` with from/to.

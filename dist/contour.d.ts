@@ -157,7 +157,7 @@ export interface ContourPressableFullElement extends ContourElement{disabled?:bo
 export interface ContourPriceFullElement extends ContourElement{value?:S;format?:S;locale?:S;}
 export interface ContourProgressElement extends ContourElement{value?:S;label?:S;min?:S;max?:S;paused?:boolean;pausable?:boolean;}
 export interface ContourProvenanceElement extends ContourElement{source?:S;confidence?:S;resolution?:S;coverage?:S;warning?:S;methodology?:S;}
-export interface ContourPullToRefreshElement extends ContourElement{threshold?:S;}
+export interface ContourPullToRefreshElement extends ContourElement{threshold?:S;resistance?:S;}
 export interface ContourPullquoteElement extends ContourElement{quote?:S;name?:S;}
 export interface ContourPurityRingElement extends ContourElement{size?:S;hue?:S;concentration?:S;color?:S;uncertainty?:S;timeStep?:S;timeSteps?:S;}
 export interface ContourQueryBuilderElement extends ContourElement{query?:S;fields?:S;draft?:boolean;}

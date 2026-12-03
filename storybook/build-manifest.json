@@ -1,7 +1,7 @@
 {
   "version": "1.9.2",
-  "builtAt": "2026-12-03T12:00:39.969Z",
-  "sourceRevision": "dd9c139295121fb8100f50e2d0c0fd6943ac782e",
+  "builtAt": "2026-12-03T12:09:30.930Z",
+  "sourceRevision": "e689619e72f1f39115f76afcf7674f2d4a2411a1",
   "sources": {
     "src/css/base.css": {
       "bytes": 14624,
@@ -389,9 +389,9 @@
       "sha256": "4ef8100c777cd6e5"
     },
     "src/js/wc/ui-feedback.mjs": {
-      "bytes": 21186,
-      "mtimeMs": 1796155366271.3665,
-      "sha256": "5f21db61528f0f8f"
+      "bytes": 22617,
+      "mtimeMs": 1796299744053.4463,
+      "sha256": "7505a16af773b11d"
     },
     "src/js/wc/ui-inputs.mjs": {
       "bytes": 90259,
@@ -436,7 +436,7 @@
     "contour.min.js": 37667,
     "contour.tokens.json": 63893,
     "contour.themes.json": 24190,
-    "contour.components.json": 649005,
+    "contour.components.json": 649253,
     "docs/index.json": 7086,
     "registry/registry.json": 8952,
     "svg/contour-mark.svg": 1727,
@@ -456,6 +456,6 @@
     "contour-wc-map.esm.min.js": 88933,
     "contour-wc-misc.esm.min.js": 37464,
     "contour-wc-navigation.esm.min.js": 95501,
-    "contour-wc-ui.esm.min.js": 228666
+    "contour-wc-ui.esm.min.js": 228886
   }
 }
