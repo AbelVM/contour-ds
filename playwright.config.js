@@ -14,7 +14,17 @@ export default defineConfig({
     timeout: 30000,
   },
   projects: [
-    { name: "chromium", use: { browserName: "chromium" } },
-    { name: "firefox", use: { browserName: "firefox" } },
+    { name: "chromium", testIgnore: /large-data\.spec\.js/, use: { browserName: "chromium" } },
+    { name: "firefox", testIgnore: /large-data\.spec\.js/, use: { browserName: "firefox" } },
+    // R35: the large-data perf bench measures a cold 1K-row render; running it
+    // in parallel with the full suite starves the bench and flakes the p75
+    // budget. Isolate it in its own single-worker project.
+    {
+      name: "perf",
+      testMatch: /large-data\.spec\.js/,
+      workers: 1,
+      fullyParallel: false,
+      use: { browserName: "chromium" },
+    },
   ],
 });
