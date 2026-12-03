@@ -138,3 +138,65 @@ describe("R34-55 carousel autoplay pause/resume", () => {
     remove.mockRestore();
   });
 });
+
+/**
+ * R34-95 finger-following swipe:
+ *   - the active slide follows the finger (translateX) during a drag;
+ *   - a drag past the distance threshold commits to the next/prev slide;
+ *   - a short drag snaps back without changing the index;
+ *   - pointercancel snaps back and never commits.
+ */
+const pointer = (type, x) => {
+  const e = new Event(type);
+  Object.defineProperty(e, "clientX", { value: x });
+  Object.defineProperty(e, "pointerType", { value: "touch" });
+  Object.defineProperty(e, "pointerId", { value: 1 });
+  return e;
+};
+
+describe("R34-95 finger-following swipe", () => {
+  it("tracks the finger with translateX during a drag", () => {
+    const el = mount();
+    const track = el.querySelector(".c-carousel__track");
+    el.dispatchEvent(pointer("pointerdown", 10));
+    el.dispatchEvent(pointer("pointermove", 80));
+    expect(track.style.transform).toBe("translateX(70px)");
+    el.dispatchEvent(pointer("pointerup", 80));
+  });
+
+  it("commits to the next slide on a left drag past the threshold", () => {
+    const el = mount();
+    expect(index(el)).toBe(0);
+    el.dispatchEvent(pointer("pointerdown", 100));
+    el.dispatchEvent(pointer("pointermove", 10)); // dx = -90
+    el.dispatchEvent(pointer("pointerup", 10));
+    expect(index(el)).toBe(1);
+  });
+
+  it("commits to the previous slide on a right drag past the threshold", () => {
+    const el = mount();
+    el.setAttribute("index", "1");
+    el.dispatchEvent(pointer("pointerdown", 10));
+    el.dispatchEvent(pointer("pointermove", 100)); // dx = +90
+    el.dispatchEvent(pointer("pointerup", 100));
+    expect(index(el)).toBe(0);
+  });
+
+  it("snaps back without changing the index on a short drag", () => {
+    const el = mount();
+    const track = el.querySelector(".c-carousel__track");
+    el.dispatchEvent(pointer("pointerdown", 10));
+    el.dispatchEvent(pointer("pointermove", 25)); // dx = 15, under threshold
+    el.dispatchEvent(pointer("pointerup", 25));
+    expect(index(el)).toBe(0);
+    expect(track.style.transform).toBe("translateX(0px)");
+  });
+
+  it("snaps back and never commits on pointercancel", () => {
+    const el = mount();
+    el.dispatchEvent(pointer("pointerdown", 100));
+    el.dispatchEvent(pointer("pointermove", 10)); // a big drag...
+    el.dispatchEvent(pointer("pointercancel", 10)); // ...but cancelled
+    expect(index(el)).toBe(0);
+  });
+});

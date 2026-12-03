@@ -944,20 +944,59 @@ class ContourCarousel extends ContourBase {
           }
         }
       });
-      // Swipe: a horizontal drag past the threshold advances one slide. A drag
-      // also pauses autoplay for its duration so the timer never advances a
-      // slide out from under the reader's finger.
+      // R34-95: finger-following swipe. The active slide tracks the finger
+      // (translateX); on release a distance OR velocity threshold commits to
+      // the next/prev slide (go() re-renders the track at rest), otherwise the
+      // track snaps back. A drag pauses autoplay for its duration so the timer
+      // never advances a slide out from under the reader's finger.
+      const SWIPE_DISTANCE = 40; // px
+      const SWIPE_VELOCITY = 0.5; // px/ms — a fast flick commits even a short drag
       let startX = null;
-      this.addEventListener("pointerdown", (e) => { startX = e.clientX; this._dragPaused = true; this._syncCarouselTimer(); });
-      this.addEventListener("pointerup", (e) => {
+      let lastX = 0;
+      let startTime = 0;
+      let lastT = 0;
+      const trackEl = () => this.querySelector(".c-carousel__track");
+      const resetTransform = (animate) => {
+        const t = trackEl();
+        if (!t) return;
+        t.style.transition = animate && !this._reducedMotion() ? "transform 200ms" : "none";
+        t.style.transform = animate ? "translateX(0px)" : "";
+      };
+      this.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (e.target && e.target.closest && e.target.closest("button, a, input, select, textarea")) return;
+        startX = lastX = e.clientX;
+        startTime = lastT = performance.now();
+        this._dragPaused = true;
+        this._syncCarouselTimer();
+        try { this.setPointerCapture(e.pointerId); } catch (_) { /* capture unsupported */ }
+      });
+      this.addEventListener("pointermove", (e) => {
         if (startX === null) return;
-        const dx = e.clientX - startX;
+        const t = trackEl();
+        if (t) { t.style.transition = "none"; t.style.transform = `translateX(${e.clientX - startX}px)`; }
+        lastX = e.clientX;
+        lastT = performance.now();
+      });
+      const endDrag = (commit) => {
+        if (startX === null) return;
+        const dx = lastX - startX;
+        const elapsed = performance.now() - startTime;
+        // Velocity only counts for a real gesture (>= one frame); a synchronous
+        // or instant release is judged on distance alone.
+        const v = elapsed >= 16 ? dx / elapsed : 0;
         startX = null;
         this._dragPaused = false;
         this._syncCarouselTimer();
-        if (Math.abs(dx) > 40) { if (dx < 0) go("next"); else go("prev"); }
-      });
-      this.addEventListener("pointercancel", () => { startX = null; this._dragPaused = false; this._syncCarouselTimer(); });
+        if (commit && (Math.abs(dx) > SWIPE_DISTANCE || Math.abs(v) > SWIPE_VELOCITY)) {
+          if (dx < 0) go("next"); else go("prev");
+          resetTransform(false); // the rebuilt track is already at rest
+        } else {
+          resetTransform(true); // snapback
+        }
+      };
+      this.addEventListener("pointerup", () => endDrag(true));
+      this.addEventListener("pointercancel", () => endDrag(false));
       this.addEventListener("keydown", (e) => {
         if (e.key === "ArrowLeft") { e.preventDefault(); go("prev"); }
         else if (e.key === "ArrowRight") { e.preventDefault(); go("next"); }

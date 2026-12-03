@@ -217,7 +217,7 @@
   /* -- Carousel ---------------------------------------------------------- */
   contour-carousel { display: block; min-block-size: 4rem; }
   .c-carousel { display: block; position: relative; min-block-size: 4rem; }
-  .c-carousel__track { display: flex; overflow: hidden; gap: var(--space-sm); min-block-size: 4rem; }
+  .c-carousel__track { display: flex; overflow: hidden; gap: var(--space-sm); min-block-size: 4rem; touch-action: pan-y; }
   .c-carousel__status { font-size: var(--type-micro); color: var(--color-text-muted); }
   .c-carousel__slide { flex: 0 0 100%; }
   /* R31-75: a media slide's image/video fills the slide width without
