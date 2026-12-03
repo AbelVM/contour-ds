@@ -1448,8 +1448,27 @@ class ContourSideSheet extends ContourBase {
       this.addEventListener("click", (e) => {
         if (e.target === this) this.close();
       });
-      // R33-110: swipe-to-close. Touch/pen only; drag the sheet toward its
-      // anchored edge past 80 px to close, a shorter drag snaps back.
+      // R33-110 / R34-96: swipe-to-close, scoped to a dedicated edge zone.
+      // Touch/pen only; a drag that starts within EDGE_ZONE px of the anchored
+      // edge and is not on an interactive/scrollable control moves the sheet;
+      // past 80 px toward the edge it closes, a shorter drag snaps back. The
+      // old handler started on any pointerdown, so a horizontal drag on a
+      // nested input, table or range slider closed the sheet from inside it.
+      const EDGE_ZONE = 24; // px; the WCAG 2.5.8 target floor, kept physical
+      const SWIPE_CLOSE = 80; // px past which the sheet commits to closing
+      // A control that owns its own horizontal gesture must never yield to the
+      // sheet's swipe (nested input/table/range/select/editable/canvas).
+      const SWIPE_BLOCK = "input, select, textarea, button, a[href], [role=slider], [role=spinbutton], [contenteditable], table, .c-table-wrap, canvas, [data-no-swipe]";
+      const onBlocked = (t) => t instanceof Element && !!t.closest(SWIPE_BLOCK);
+      // The anchored edge is physical: side=end is the inline-end edge, which
+      // is the right in LTR and the left under RTL.
+      const nearEdge = (clientX) => {
+        const r = this.getBoundingClientRect();
+        const rtl = getComputedStyle(this).direction === "rtl";
+        const atInlineStart = this.getAttribute("side") === "start";
+        const nearLeft = rtl ? !atInlineStart : atInlineStart;
+        return nearLeft ? (clientX - r.left) <= EDGE_ZONE : (r.right - clientX) <= EDGE_ZONE;
+      };
       let sheetSwipe = null;
       const onSheetMove = (e) => {
         if (!sheetSwipe) return;
@@ -1467,12 +1486,15 @@ class ContourSideSheet extends ContourBase {
         sheetSwipe = null;
         this.classList.remove("is-swiping");
         this.style.removeProperty("--sheet-swipe-x");
-        const closing = this.getAttribute("side") === "start" ? dx < -80 : dx > 80;
+        const closing = this.getAttribute("side") === "start" ? dx < -SWIPE_CLOSE : dx > SWIPE_CLOSE;
         if (active && closing) this.close();
       };
       this.addEventListener("pointerdown", (e) => {
         if (!this.hasAttribute("open")) return;
         if (e.pointerType === "mouse") return; // mouse keeps text/scroll selection
+        // R34-96: only a drag that begins in the dedicated edge zone, off any
+        // interactive/scrollable control, may swipe the sheet closed.
+        if (onBlocked(e.target) || !nearEdge(e.clientX)) return;
         sheetSwipe = { x: e.clientX, dx: 0, active: false };
         window.addEventListener("pointermove", onSheetMove);
         window.addEventListener("pointerup", endSheetSwipe);
