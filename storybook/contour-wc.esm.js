@@ -3680,7 +3680,11 @@ export function modalContain(host, open) {
       for (const el of modalInerted) el.inert = false;
       modalInerted.clear();
       document.documentElement.style.overflow = modalSavedOverflow || "";
-      window.scrollTo(modalSavedX, modalSavedY);
+      // jsdom defines window.scrollTo but logs "Not implemented" and throws;
+      // skip it there. Real browsers restore the scroll position.
+      if (typeof window.scrollTo === "function" && !navigator.userAgent.includes("jsdom")) {
+        try { window.scrollTo(modalSavedX, modalSavedY); } catch (err) { /* jsdom */ }
+      }
       if (modalTrapWired) {
         document.removeEventListener("keydown", modalTrapHandler);
         modalTrapWired = false;
