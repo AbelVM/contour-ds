@@ -38,6 +38,30 @@ const files = walk(STORIES_DIR);
 const errors = [];
 if (files.length === 0) errors.push("no story files discovered under stories/");
 
+// R34-65: per-state Story matrix ratchet. A `StateMatrix` export gathers a
+// component's states (default/value/error/disabled/loading/rtl/compact/roomy…)
+// into one story so a reviewer judges them together. The rollout across all
+// state-bearing blocks is large and partly manual, so this is a floor, not a
+// full-coverage demand: it fails only if coverage *drops* below the recorded
+// floor. Raise STATE_MATRIX_FLOOR as the rollout proceeds (never lower it).
+const STATE_MATRIX_FLOOR = 2;
+const stateMatrixDetector = (src) => /export\s+const\s+StateMatrix\b/.test(src);
+// Self-test the detector: it must find a planted matrix and reject a non-matrix
+// source, or the floor is measured against a matcher that matches nothing.
+if (!stateMatrixDetector("export const StateMatrix = { render: () => {} };")) {
+  errors.push("self-test FAILED: the StateMatrix detector did not match a planted matrix export");
+}
+if (stateMatrixDetector("export const Default = { render: () => {} };")) {
+  errors.push("self-test FAILED: the StateMatrix detector matched a non-matrix export");
+}
+const stateMatrixFiles = [];
+for (const f of files) {
+  if (stateMatrixDetector(readFileSync(f, "utf8"))) stateMatrixFiles.push(relative(ROOT, f));
+}
+if (stateMatrixFiles.length < STATE_MATRIX_FLOOR) {
+  errors.push(`StateMatrix coverage dropped to ${stateMatrixFiles.length} file(s), below the ratchet floor of ${STATE_MATRIX_FLOOR} (${stateMatrixFiles.join(", ") || "none"}) — do not remove a StateMatrix story; raise STATE_MATRIX_FLOOR instead`);
+}
+
 const dedicatedStoryFile = join(STORIES_DIR, "registered-elements.stories.js");
 const dedicatedStorySource = existsSync(dedicatedStoryFile)
   ? readFileSync(dedicatedStoryFile, "utf8")
@@ -330,6 +354,7 @@ if (errors.length) {
 }
 console.log("  high-risk families covered: " + (HIGH_RISK.length - missingHighRisk.length) + "/" + HIGH_RISK.length);
 if (missingHighRisk.length) console.log("  missing high-risk: " + missingHighRisk.join(", "));
+console.log(`  per-state Story matrix (R34-65): ${stateMatrixFiles.length} file(s) (floor ${STATE_MATRIX_FLOOR}): ${stateMatrixFiles.join(", ") || "(none)"}`);
 
 // R32-06 / R33-57: per-element visual-baseline status, broken down by theme
 // (viewport axis) and forced-colour. A baseline filename is
@@ -390,6 +415,7 @@ const artifact = {
   familyPlayMin: familyMin,
   zeroPlayFamilies,
   highRisk: { total: HIGH_RISK.length, covered: HIGH_RISK.length - missingHighRisk.length, missing: missingHighRisk },
+  stateMatrix: { files: stateMatrixFiles.length, floor: STATE_MATRIX_FLOOR, list: stateMatrixFiles },
   inventoryBlocks: inventoryBlocks.length,
   definedElements: definedTags.size,
   elementStoryIds,
