@@ -353,7 +353,7 @@ The reflow gate passed but did not evaluate the demo's actual visual hierarchy, 
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 5)
 
 ### R35-027 — Dashboard toolbar is dense and likely to wrap unpredictably
 
@@ -363,7 +363,7 @@ The current layout can prioritize low-value metadata over primary actions. It ne
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 5)
 
 ### R35-028 — Map template split is only 1fr + 38% and can starve controls
 
@@ -373,7 +373,7 @@ Below 56 rem, the template should switch to an overlay drawer or stacked map/pan
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 5)
 
 ### R35-029 — Fixed `100vh` should be `100svh/dvh` for mobile browser chrome
 
@@ -383,7 +383,7 @@ Use `100dvh` with `100svh` or `100vh` fallback order. The repository already use
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 5)
 
 ### R35-030 — Landing template has a visual layer that is too dependent on inline guide-like spacing
 
@@ -678,7 +678,7 @@ The desktop docs nav is hidden by the media contract, but the template does not 
 
 **Priority:** P0  
 **Risk:** High  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 5)
 
 ### R35-054 — The 320 px map template splits a 320 px viewport into two 160 px tracks
 
@@ -695,7 +695,7 @@ This is a real starter defect beyond the map-component contract. It must become 
 
 **Priority:** P0  
 **Risk:** High  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 5)
 
 ### R35-055 — The map template uses `100vh` and not the dynamic viewport
 
@@ -705,7 +705,7 @@ On iOS/Android dynamic browser chrome, `100vh` can leave the map/panel behind th
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 5)
 
 ### R35-056 — The dashboard toolbar wraps but has no narrow-screen priority model
 
@@ -722,7 +722,7 @@ All controls compete in the same wrap group, so an operator gets a tall, flat to
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 5)
 
 ### R35-057 — Map panel controls have minimum widths that are incompatible with 160 px columns
 
@@ -732,7 +732,7 @@ Readout precision should respond to container width, not only decimal precision.
 
 **Priority:** P1  
 **Risk:** High  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 5)
 
 ### R35-058 — The landing template's mobile header omits section navigation
 
@@ -742,7 +742,7 @@ At 390 px this is a navigation dead end if the user wants Features/Pricing/FAQ. 
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 5)
 
 ### R35-059 — The landing template comparison may need an entire mobile layout, not a wrapper
 
@@ -772,7 +772,7 @@ Use real links for navigation/download paths, and use real buttons/dialogs only 
 
 **Priority:** P1  
 **Risk:** High  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 5)
 
 ### R35-061 — Compact density can reduce a coordinate copy control below 24 px
 
@@ -834,7 +834,7 @@ This is a reusable pattern with incomplete adoption: hiding desktop navigation i
 
 **Priority:** P1  
 **Risk:** High  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 5)
 
 ### R35-066 — A 320 px dashboard coordinate readout escapes a 236 px map
 
@@ -844,7 +844,7 @@ The dashboard is reflowed but the map coordinate surface is not container-aware.
 
 **Priority:** P1  
 **Risk:** High  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 5)
 
 ### R35-067 — The landing and documentation templates do not currently serve their fonts in the browser server
 
@@ -1386,7 +1386,7 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | 1. Release integrity ✅ | — | R35-001, R35-002, R35-003, R35-038, R35-039 | Make form internals, unit execution and generated artifacts deterministic | Unit suite exits zero with zero unhandled errors; dead-CSS and fixed-point build gates are green |
 | 2. Published claims ✅ | 1 | R35-031, R35-034, R35-037, R35-079 | Synchronize guide, Storybook and audit claims with inventory output | Storybook counts, stamp claims and the contrast/a11y audit paths agree with executable artifacts |
 | 3. Core control affordances ✅ | 1 | R35-004, R35-005, R35-006, R35-007, R35-014, R35-024, R35-061, R35-071, R35-076, R35-087, R35-088, R35-089 | Standardize targets, press states and safe hover geometry | Icon/close/tab/carousel/coordinate controls meet target and press contracts in light/dark/coarse/RTL modes |
-| 4. Overlay and dialog geometry | 1, 3 | R35-008, R35-009, R35-010, R35-011, R35-012, R35-013, R35-015, R35-064, R35-081, R35-085, R35-086 | Finish floating surfaces, focus reserve, sheet motion and viewport containment | Overlay, tooltip, dialog, sheet and divider tests pass at 320/390/768/1440 and RTL |
+| 4. Overlay and dialog geometry ✅ | 1, 3 | R35-008, R35-009, R35-010, R35-011, R35-012, R35-013, R35-015, R35-064, R35-081, R35-085, R35-086 | Finish floating surfaces, focus reserve, sheet motion and viewport containment | Overlay, tooltip, dialog, sheet and divider tests pass at 320/390/768/1440 and RTL |
 | 5. Layout and template states | 1, 2, 3, 4 | R35-026, R35-027, R35-028, R35-029, R35-053, R35-054, R35-055, R35-056, R35-057, R35-058, R35-059, R35-060, R35-065, R35-066 | Make landing, docs, dashboard and map templates mobile-safe and actionable | 320/390 templates have no page or element overflow, real navigation, dynamic viewport and usable map/panel layouts |
 | 6. Dense data and corner ownership | 3, 5 | R35-016, R35-017, R35-018, R35-019, R35-021, R35-022, R35-023, R35-051, R35-063, R35-091, R35-092, R35-093, R35-094, R35-095, R35-096, R35-097, R35-100 | Finish rounded and dense table/code/list/pill layouts | Comparison, table, code, virtual-list and reveal-row corner contracts pass measured hover/focus states |
 | 7. Data, chart and map clipping | 3, 4, 5, 6 | R35-020, R35-025, R35-062, R35-066, R35-082, R35-083, R35-090, R35-098, R35-099 | Fix chart edge, range thumb, map, split and RTL micro-geometry | Real MapLibre, chart, range, forced-contrast, RTL and corner probes pass |
@@ -1465,10 +1465,10 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | R35-023 | 🟡 partial | Add tab-strip overflow affordance | P2 | Medium | Low | S | Edge cue or partial next tab. |
 | R35-024 | 🟡 partial | Enumerate every icon-only target in a11y/target matrix | P1 | High | Medium | M | Include generated mini-controls. |
 | R35-025 | 🟡 partial | Complete light/shadow visual parity matrix | P1 | High | High | L | Theme, density, forced-colour, focus and state. |
-| R35-026 | 🟡 partial | Add a real mobile landing header | P1 | High | Medium | M | Collapse nav and prioritize primary action. |
-| R35-027 | 🟡 partial | Re-order dashboard toolbar for narrow screens | P1 | High | Medium | M | Primary actions before metadata/low-value controls. |
-| R35-028 | ⬜ open | Replace 38% map panel split with mobile drawer/stack | P1 | High | Medium | M | Keep map usable at 320/390 px. |
-| R35-029 | ⬜ open | Replace template `100vh` with dynamic viewport | P1 | High | Low | S | `100dvh` plus fallback. |
+| R35-026 | ✅ landed (batch 5) | Add a real mobile landing header | P1 | High | Medium | M | c-header__toggle + #primary-nav. |
+| R35-027 | ✅ landed (batch 5) | Re-order dashboard toolbar for narrow screens | P1 | High | Medium | M | Column title + single-row scroll strip below 40rem. |
+| R35-028 | ✅ landed (batch 5) | Replace 38% map panel split with mobile drawer/stack | P1 | High | Medium | M | Stacked map over bounded panel below 40rem. |
+| R35-029 | ✅ landed (batch 5) | Replace template `100vh` with dynamic viewport | P1 | High | Low | S | 100dvh after 100vh fallback. |
 | R35-030 | 🟡 partial | Convert guide-like inline starter styles to recipes | P2 | Medium | Low | M | Keep runtime values only inline. |
 | R35-031 | ✅ landed (batch 2) | Replace stale Storybook overview counts | P1 | Very high | Medium | S | 258/322 or derived text. |
 | R35-032 | ⬜ open | Remediate 96 Storybook a11y-error files | P1 | Very high | High | XL | Triage by violation and component. |
@@ -1492,20 +1492,20 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | R35-050 | 🟡 partial | Human visual sign-off 320/390/768/1440 | P1 | Very high | High | L | Machine reflow is not visual polish. |
 | R35-051 | ⬜ open | Fix landing comparison-table viewport overflow | P0 | Very high | High | M | Live 390 px: right edge ~400.5 px. |
 | R35-052 | 🟡 partial | Give documentation code-region keyboard/scroll affordance | P1 | High | Medium | S | Add tabindex and scroll edge/cue. |
-| R35-053 | ⬜ open | Add mobile docs navigation trigger | P0 | Very high | High | M | Nav was 0×0 at 390 px. |
-| R35-054 | ⬜ open | Reflow map template below 40 rem | P0 | Very high | High | M | Live 320 px: map/panel split 160/160 with real overflow. |
-| R35-055 | ⬜ open | Replace map template `100vh` with dynamic viewport fallback | P1 | High | Medium | S | Use 100dvh/100svh/100vh. |
-| R35-056 | 🟡 partial | Establish dashboard toolbar priority at narrow widths | P1 | High | Medium | M | 390 px toolbar is 216.8 px tall. |
-| R35-057 | ⬜ open | Make map readouts/ranges container-width-aware | P1 | High | High | M | Coordinates/sliders overflow 160 px panel. |
-| R35-058 | ⬜ open | Add mobile landing section navigation | P1 | High | Medium | S | Features/Pricing/FAQ are absent as a mobile menu. |
-| R35-059 | 🟡 partial | Replace narrow landing comparison table with snap/cards | P1 | High | Medium | M | Horizontal scroll alone is weak marketing UX. |
-| R35-060 | ⬜ open | Replace inert landing CTAs with links/actions | P1 | Very high | High | S | Nine landing CTAs had no destinations or handlers. |
+| R35-053 | ✅ landed (batch 5) | Add mobile docs navigation trigger | P0 | Very high | High | M | Native popover drawer + nav-toggle. |
+| R35-054 | ✅ landed (batch 5) | Reflow map template below 40 rem | P0 | Very high | High | M | Stacked; reflow gate green at 320/390. |
+| R35-055 | ✅ landed (batch 5) | Replace map template `100vh` with dynamic viewport fallback | P1 | High | Medium | S | 100dvh. |
+| R35-056 | ✅ landed (batch 5) | Establish dashboard toolbar priority at narrow widths | P1 | High | Medium | M | Title + horizontal action strip. |
+| R35-057 | ✅ landed (batch 5) | Make map readouts/ranges container-width-aware | P1 | High | High | M | Readout wraps; panel full-width when stacked. |
+| R35-058 | ✅ landed (batch 5) | Add mobile landing section navigation | P1 | High | Medium | S | c-header__toggle + #primary-nav. |
+| R35-059 | 🟡 partial | Replace narrow landing comparison table with snap/cards | P1 | High | Medium | M | Wrapped scroll retained (no page overflow); card redesign residual. |
+| R35-060 | ✅ landed (batch 5) | Replace inert landing CTAs with links/actions | P1 | Very high | High | S | Real links to docs/map/install/download/mailto. |
 | R35-061 | ✅ landed (batch 3) | Floor coordinate-copy target in compact mode | P1 | High | Medium | S | `max(24px, …)` + 44px coarse band. |
 | R35-062 | ⬜ open | Fix RTL comparison divider centering | P1 | High | High | S | Logical start plus physical X transform disagree. |
 | R35-063 | 🟡 partial | Make pinned-table separator logical/RTL-aware | P2 | Medium | Medium | S | Sticky side + physical shadow mismatch. |
 | R35-064 | ✅ landed (batch 4) | Make dialog body independently scrollable | P1 | High | High | M | Head/foot fixed, body flex scroll region. |
-| R35-065 | 🟡 partial | Complete mobile header navigation in templates | P1 | High | High | M | CSS pattern exists but navigation adoption is incomplete. |
-| R35-066 | ⬜ open | Container-format 320 px dashboard coordinates | P1 | High | High | S | Live right edge 369.187 px in 236 px map. |
+| R35-065 | ✅ landed (batch 5) | Complete mobile header navigation in templates | P1 | High | High | M | Landing + docs toggles; dashboard has no nav sections. |
+| R35-066 | ✅ landed (batch 5) | Container-format 320 px dashboard coordinates | P1 | High | High | S | Readout wraps within the panel. |
 | R35-067 | 🟡 partial | Verify template font URL resolution under static servers | P2 | Medium | Medium | S | Live server returned 404 for fonts in one probe. |
 | R35-068 | 🟡 partial | Add real print preview/pagination gate | P2 | Medium | Medium | M | Print CSS exists, pagination behavior does not. |
 | R35-069 | 🟡 partial | Test reduced-transparency against vendor map chrome | P2 | Medium | Medium | S | Global backdrop filter removal needs vendor edge test. |
