@@ -5,6 +5,26 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **R34 audit hardening (batches 1–11):** the R34 review (`tmp/review_34.md`) drove a full instrumentation and hardening pass across lifecycle/state, data and virtualization, resilience, Storybook/guide/templates, packaging and framework adoption, performance/memory, and release sign-off. Highlights below; the review ledger carries the per-task status.
+- **Per-family render budgets (R34-141):** `tools/audit/perf-budget.mjs` now mounts and re-renders one representative component per `PERFORMANCE.md` family and asserts mount + re-render p75 against the family ceiling, painted frame reported beside (16/16 in Chromium).
+- **Paint-cost matrix (R34-146):** new `tools/audit/paint-budget.mjs` measures the per-frame paint cost of blur, sticky-under-scroll, `content-visibility: auto`, 100-series SVG, canvas DPR, a shadow stack, `light-dark()` recalculation and the forced-colour paint path (25/25), with a full-frame-readback sensitivity arm at 6× CPU so the zeros are evidence.
+- **Guide-only CSS ownership ratchet (R34-38):** `tools/check-ownership.mjs` (in the `doctor` sweep) forbids the `ds-` guide class family and the `ridgeline` / `chart-paper` / `--contour-field` / `--contour-opacity` tokens from `src/`, prints the population scanned, and self-tests against a planted leak.
+- **Cold bundle cost report (R34-147):** parse / execute / first-upgrade cost per bundle, not only compressed bytes.
+- **Authored widget & resource lifecycle contract (R34-148/149/150):** `onDispose()` teardown runs exactly once per mount, host-owned child widgets are preserved across re-render, and canvas/image resources have an explicit disposal path.
+- **Native token fixtures (R34-140):** deterministic Swift / Android / Flutter fixtures generated from the DTCG export.
+- **Release visual/viewport matrix (R34-72):** `tools/audit/release-matrix.mjs` — 4 widths × LTR/RTL × light/dark × default/forced-colour/coarse-pointer on the shipped templates (96/96 reflow).
+- **Catalogue a11y coverage (R34-131):** `check-storybook-coverage.mjs` enforces the isolation — a11y is `error` on focused mature-element stories and `todo` (with required owner/rootCause/mitigation/review + issue id) on the auto-generated catalogue stubs; `off` is forbidden.
+
+### Changed
+
+- **Cross-component composition event schema (R34-176):** selection, viewport, filter, export, freshness and engine-status events published as a schema with a cross-component fixture test.
+- **Split dashboard empty states (R34-175):** selection, viewport, filter, saved view, permission and setup are distinct states rather than one generic empty panel.
+- **Browser paint parity (R34-68):** `contour.css` and `contour.min.css` measured to paint identically.
+- **Command palette provenance (R34-63):** a component result names its section, an exact title outranks a fuzzy hit, and a just-run command leads a "Recent" group on the next empty open.
+- **Guide font preload (R34-61):** only the first paint-critical face is preloaded, with anonymous `crossorigin`, so no "preloaded but not used" warning remains.
+
 ### Fixed
 
 - **Data widget class parity (R33-15):** `contour-spatial-filter` operator select now carries the `c-input` class (focus ring, hover, invalid states) and `contour-measure` unit select now carries the `c-select` class, matching the system's form control contract. `contour-geocoder` input and `contour-data-export` button were verified to already carry `c-input` and `c-btn` respectively.
