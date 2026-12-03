@@ -1,7 +1,7 @@
 {
   "version": "1.9.2",
-  "builtAt": "2026-12-03T18:33:26.807Z",
-  "sourceRevision": "93277ab949a8f265678557663da1f2ad1354ecf8",
+  "builtAt": "2026-12-03T19:31:11.394Z",
+  "sourceRevision": "543d8c713610f20696b2208e113f5136e913637f",
   "sources": {
     "src/css/base.css": {
       "bytes": 14624,
@@ -424,40 +424,12 @@
       "sha256": "e3c004dac0dd251e"
     },
     "index.html": {
-      "bytes": 1813102,
-      "mtimeMs": 1796319756049.285,
-      "sha256": "c36ed14979f71e25"
+      "bytes": 1813128,
+      "mtimeMs": 1796325998333.2375,
+      "sha256": "d501d604e0d51434"
     }
   },
-  "outputs": {
-    "contour.css": 484401,
-    "contour.min.css": 324904,
-    "contour.js": 89404,
-    "contour.min.js": 37881,
-    "contour.tokens.json": 63893,
-    "contour.themes.json": 24190,
-    "contour.components.json": 649974,
-    "docs/index.json": 6989,
-    "registry/registry.json": 8952,
-    "svg/contour-mark.svg": 1727,
-    "surfaces/contour-core.min.css": 220811,
-    "surfaces/contour-data.min.css": 297715,
-    "surfaces/contour-docs.min.css": 239327,
-    "surfaces/contour-landing.min.css": 229465,
-    "contour-wc-content.esm.min.js": 65100,
-    "contour-wc-core.esm.min.js": 89556,
-    "contour-wc-dashboard.esm.min.js": 233220,
-    "contour-wc-data.esm.min.js": 215608,
-    "contour-wc-docs.esm.min.js": 35329,
-    "contour-wc-feedback.esm.min.js": 67178,
-    "contour-wc-forms.esm.min.js": 86629,
-    "contour-wc-interaction.esm.min.js": 54094,
-    "contour-wc-layout.esm.min.js": 34928,
-    "contour-wc-map.esm.min.js": 88933,
-    "contour-wc-misc.esm.min.js": 37464,
-    "contour-wc-navigation.esm.min.js": 95757,
-    "contour-wc-ui.esm.min.js": 228756
-  },
+  "outputs": {},
   "storybookSources": {
     "stories/accordion.stories.js": {
       "bytes": 3437,
@@ -876,7 +848,7 @@
     },
     "stories/registered-elements.stories.js": {
       "bytes": 32691,
-      "mtimeMs": 1796322571671.4297,
+      "mtimeMs": 1796326269189.872,
       "sha256": "4e8aff39a85c2dc5"
     },
     "stories/select.stories.js": {

@@ -136,8 +136,8 @@ const measure = () => page.evaluate(({ INTENTIONAL, OVERLAYS }) => {
         specs.push({
           name, token,
           named: name.length > 0,
-          registered: isTag && !!customElements.get(token),
-          present: isTag && snippet.includes("<" + token),
+          registered: isTag ? !!customElements.get(token) : /^c-[a-z0-9-]+$/.test(token),
+          present: isTag ? snippet.includes("<" + token) : snippet.includes('class="' + token),
         });
       }
       return { label: (h.querySelector(".label")?.textContent || "").trim(), specs };
