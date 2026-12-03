@@ -376,7 +376,7 @@
       inline-size: 100%;
       max-inline-size: none;
       max-block-size: min(85svh, 40rem);
-      padding-block-end: calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
+      padding-block-end: calc(var(--space-md) + var(--safe-area-bottom));
       border-inline-start: 0;
       border-block-start: 1px solid var(--color-border);
       border-radius: var(--radius-lg) var(--radius-lg) 0 0;

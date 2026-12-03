@@ -128,8 +128,8 @@
     overflow: hidden;
     /* R34-83: a sheet can reach the screen edge on mobile — keep its content
        clear of the notch, home indicator and side inset (0 on desktop). */
-    padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
-    padding-inline-end: env(safe-area-inset-right, 0px);
+    padding-block: var(--safe-area-top) var(--safe-area-bottom);
+    padding-inline-end: var(--safe-area-right);
 /* Open/close transition (BY-50). Enhancement-only: engines without `transition-behavior: allow-discrete` drop the declaration. Fade, not translate: sheet is light host in normal flow. */
     opacity: 0;
     transition: opacity var(--dur-base) var(--ease-standard),

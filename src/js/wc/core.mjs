@@ -1235,7 +1235,11 @@
 
     // Form lifecycle (form-associated components only). The platform calls these on <form>.reset(), on disable by a fieldse...
     _syncFormValue() {
-      if (!this._internals) return;
+      // jsdom's attachInternals() returns an ElementInternals without
+      // setFormValue/setValidity; guard so a form-associated component under
+      // test does not throw an unhandled async TypeError (the unit lane then
+      // exits non-zero despite every test passing).
+      if (!this._internals || typeof this._internals.setFormValue !== "function") return;
       // A boolean group (a contour-radio-list) submits the *checked* item's
       // value, so prefer the checked control over the first one found.
       const ctl = this.querySelector("input:checked, textarea, select") || this.querySelector("input, textarea, select");
