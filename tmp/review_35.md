@@ -658,7 +658,7 @@ The fix is template/source discipline, not `overflow-x: hidden`:
 
 **Priority:** P0  
 **Risk:** High  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 6)
 
 ### R35-052 — Documentation code at 390 px is intentionally scrollable but has no keyboard affordance cue
 
@@ -668,7 +668,7 @@ The code block is a real two-dimensional reading surface; a `tabindex="0"` scrol
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 6)
 
 ### R35-053 — The documentation template has no mobile navigation surface
 
@@ -799,7 +799,7 @@ The divider/handle can be off by half its own width in RTL. Use logical centerin
 
 **Priority:** P1  
 **Risk:** High  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 6)
 
 ### R35-063 — Pinned-table separators use a physical shadow direction
 
@@ -809,7 +809,7 @@ In RTL the sticky column is physically right, so a positive-right shadow is on t
 
 **Priority:** P2  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 6)
 
 ### R35-064 — Dialog cap is not a complete body-scroll contract
 
@@ -1387,7 +1387,7 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | 2. Published claims ✅ | 1 | R35-031, R35-034, R35-037, R35-079 | Synchronize guide, Storybook and audit claims with inventory output | Storybook counts, stamp claims and the contrast/a11y audit paths agree with executable artifacts |
 | 3. Core control affordances ✅ | 1 | R35-004, R35-005, R35-006, R35-007, R35-014, R35-024, R35-061, R35-071, R35-076, R35-087, R35-088, R35-089 | Standardize targets, press states and safe hover geometry | Icon/close/tab/carousel/coordinate controls meet target and press contracts in light/dark/coarse/RTL modes |
 | 4. Overlay and dialog geometry ✅ | 1, 3 | R35-008, R35-009, R35-010, R35-011, R35-012, R35-013, R35-015, R35-064, R35-081, R35-085, R35-086 | Finish floating surfaces, focus reserve, sheet motion and viewport containment | Overlay, tooltip, dialog, sheet and divider tests pass at 320/390/768/1440 and RTL |
-| 5. Layout and template states | 1, 2, 3, 4 | R35-026, R35-027, R35-028, R35-029, R35-053, R35-054, R35-055, R35-056, R35-057, R35-058, R35-059, R35-060, R35-065, R35-066 | Make landing, docs, dashboard and map templates mobile-safe and actionable | 320/390 templates have no page or element overflow, real navigation, dynamic viewport and usable map/panel layouts |
+| 5. Layout and template states ✅ | 1, 2, 3, 4 | R35-026, R35-027, R35-028, R35-029, R35-053, R35-054, R35-055, R35-056, R35-057, R35-058, R35-059, R35-060, R35-065, R35-066 | Make landing, docs, dashboard and map templates mobile-safe and actionable | 320/390 templates have no page or element overflow, real navigation, dynamic viewport and usable map/panel layouts |
 | 6. Dense data and corner ownership | 3, 5 | R35-016, R35-017, R35-018, R35-019, R35-021, R35-022, R35-023, R35-051, R35-063, R35-091, R35-092, R35-093, R35-094, R35-095, R35-096, R35-097, R35-100 | Finish rounded and dense table/code/list/pill layouts | Comparison, table, code, virtual-list and reveal-row corner contracts pass measured hover/focus states |
 | 7. Data, chart and map clipping | 3, 4, 5, 6 | R35-020, R35-025, R35-062, R35-066, R35-082, R35-083, R35-090, R35-098, R35-099 | Fix chart edge, range thumb, map, split and RTL micro-geometry | Real MapLibre, chart, range, forced-contrast, RTL and corner probes pass |
 | 8. Documentation and specimen coverage | 2, 5, 6 | R35-030, R35-033, R35-035, R35-052, R35-072, R35-077, R35-078, R35-080 | Complete guide, Storybook and template exemplars | Four template-only blocks and all small target/scroll/documentation patterns are represented and tested |
@@ -1490,8 +1490,8 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | R35-048 | 🟡 partial | Add compact-density 200%/coarse baseline | P1 | High | Medium | M | Density must retain target floor. |
 | R35-049 | ✅ landed and measured this pass | Preserve neutral/tidal/plasma role split | P2 | Medium | Low | S | Current palette is strong. |
 | R35-050 | 🟡 partial | Human visual sign-off 320/390/768/1440 | P1 | Very high | High | L | Machine reflow is not visual polish. |
-| R35-051 | ⬜ open | Fix landing comparison-table viewport overflow | P0 | Very high | High | M | Live 390 px: right edge ~400.5 px. |
-| R35-052 | 🟡 partial | Give documentation code-region keyboard/scroll affordance | P1 | High | Medium | S | Add tabindex and scroll edge/cue. |
+| R35-051 | ✅ landed (batch 6) | Fix landing comparison-table viewport overflow | P0 | Very high | High | M | Labelled scrollable region (role+tabindex); no page overflow. |
+| R35-052 | ✅ landed (batch 6) | Give documentation code-region keyboard/scroll affordance | P1 | High | Medium | S | pre is a labelled tabindex=0 scroll region. |
 | R35-053 | ✅ landed (batch 5) | Add mobile docs navigation trigger | P0 | Very high | High | M | Native popover drawer + nav-toggle. |
 | R35-054 | ✅ landed (batch 5) | Reflow map template below 40 rem | P0 | Very high | High | M | Stacked; reflow gate green at 320/390. |
 | R35-055 | ✅ landed (batch 5) | Replace map template `100vh` with dynamic viewport fallback | P1 | High | Medium | S | 100dvh. |
@@ -1501,8 +1501,8 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | R35-059 | 🟡 partial | Replace narrow landing comparison table with snap/cards | P1 | High | Medium | M | Wrapped scroll retained (no page overflow); card redesign residual. |
 | R35-060 | ✅ landed (batch 5) | Replace inert landing CTAs with links/actions | P1 | Very high | High | S | Real links to docs/map/install/download/mailto. |
 | R35-061 | ✅ landed (batch 3) | Floor coordinate-copy target in compact mode | P1 | High | Medium | S | `max(24px, …)` + 44px coarse band. |
-| R35-062 | ⬜ open | Fix RTL comparison divider centering | P1 | High | High | S | Logical start plus physical X transform disagree. |
-| R35-063 | 🟡 partial | Make pinned-table separator logical/RTL-aware | P2 | Medium | Medium | S | Sticky side + physical shadow mismatch. |
+| R35-062 | ✅ landed (batch 6) | Fix RTL comparison divider centering | P1 | High | High | S | Divider mirrors translateX under [dir=rtl]. |
+| R35-063 | ✅ landed (batch 6) | Make pinned-table separator logical/RTL-aware | P2 | Medium | Medium | S | Shadow mirrors under [dir=rtl]. |
 | R35-064 | ✅ landed (batch 4) | Make dialog body independently scrollable | P1 | High | High | M | Head/foot fixed, body flex scroll region. |
 | R35-065 | ✅ landed (batch 5) | Complete mobile header navigation in templates | P1 | High | High | M | Landing + docs toggles; dashboard has no nav sections. |
 | R35-066 | ✅ landed (batch 5) | Container-format 320 px dashboard coordinates | P1 | High | High | S | Readout wraps within the panel. |

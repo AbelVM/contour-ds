@@ -167,6 +167,13 @@
     box-shadow: 1px 0 0 var(--color-border);
   }
 
+  /* R35-063: the pinned column sticks to the logical start edge (physical
+     right under RTL), so a positive-right separator shadow falls on the wrong
+     side. Mirror it under RTL. */
+  [dir="rtl"] .c-table__pinned {
+    box-shadow: -1px 0 0 var(--color-border);
+  }
+
   .c-table thead .c-table__pinned {
     z-index: var(--z-sticky);
     background: var(--color-surface-2);

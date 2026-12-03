@@ -7,7 +7,7 @@
     "blocks": 258,
     "elements": 968,
     "variants": 160,
-    "states": 465,
+    "states": 467,
     "tokens": 3098,
     "vars": 16,
     "inputs": 34,
@@ -5423,7 +5423,7 @@
       "sheets": [
         "components-data-maps.css"
       ],
-      "rules": 18,
+      "rules": 19,
       "elements": [
         "c-comparison__divider",
         "c-comparison__label",
@@ -5437,7 +5437,8 @@
       "states": [
         "::after",
         "::before",
-        ":not(.c-comparison__pane--before)"
+        ":not(.c-comparison__pane--before)",
+        "[dir=\"rtl\"]"
       ],
       "attributes": [
         "divider",
@@ -22243,7 +22244,7 @@
         "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 59,
+      "rules": 60,
       "elements": [
         "c-table__actions",
         "c-table__filter-input",
@@ -22272,7 +22273,8 @@
         "[aria-sort]",
         "[data-col=\"optional\"]",
         "[data-mono]",
-        "[data-numeric]"
+        "[data-numeric]",
+        "[dir=\"rtl\"]"
       ],
       "attributes": [
         "columns",

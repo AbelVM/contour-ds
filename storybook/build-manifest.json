@@ -1,7 +1,7 @@
 {
   "version": "1.9.2",
-  "builtAt": "2026-12-03T15:48:39.820Z",
-  "sourceRevision": "ddea397815868c8a26459dcfd6187916bc5217a2",
+  "builtAt": "2026-12-03T16:15:15.935Z",
+  "sourceRevision": "5e3cff8c7c6aaecadc01c64845a5af3244628413",
   "sources": {
     "src/css/base.css": {
       "bytes": 14624,
@@ -34,14 +34,14 @@
       "sha256": "05852c407516a2e6"
     },
     "src/css/components-data-maps.css": {
-      "bytes": 44875,
-      "mtimeMs": 1796312477287.3806,
-      "sha256": "fa95d408305df77e"
+      "bytes": 45255,
+      "mtimeMs": 1796314212640.8398,
+      "sha256": "17b378951c8d379a"
     },
     "src/css/components-data-tables.css": {
-      "bytes": 11051,
-      "mtimeMs": 1796032069340.9863,
-      "sha256": "f904c9d253f8d72c"
+      "bytes": 11324,
+      "mtimeMs": 1796314217771.9172,
+      "sha256": "98a910e97f37c474"
     },
     "src/css/components-data-widgets.css": {
       "bytes": 15615,
@@ -425,23 +425,23 @@
     },
     "index.html": {
       "bytes": 1806020,
-      "mtimeMs": 1796312710542.978,
+      "mtimeMs": 1796314369513.2437,
       "sha256": "a46e5c39a13d9af8"
     }
   },
   "outputs": {
-    "contour.css": 477168,
-    "contour.min.css": 322814,
+    "contour.css": 477821,
+    "contour.min.css": 322945,
     "contour.js": 88659,
     "contour.min.js": 37630,
     "contour.tokens.json": 63893,
     "contour.themes.json": 24190,
-    "contour.components.json": 649454,
+    "contour.components.json": 649504,
     "docs/index.json": 7086,
     "registry/registry.json": 8952,
     "svg/contour-mark.svg": 1727,
     "surfaces/contour-core.min.css": 219329,
-    "surfaces/contour-data.min.css": 295785,
+    "surfaces/contour-data.min.css": 295916,
     "surfaces/contour-docs.min.css": 237685,
     "surfaces/contour-landing.min.css": 227983,
     "contour-wc-content.esm.min.js": 65100,
@@ -876,7 +876,7 @@
     },
     "stories/registered-elements.stories.js": {
       "bytes": 32691,
-      "mtimeMs": 1796312712520.016,
+      "mtimeMs": 1796314371280.2712,
       "sha256": "4e8aff39a85c2dc5"
     },
     "stories/select.stories.js": {

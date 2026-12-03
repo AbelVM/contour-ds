@@ -513,6 +513,14 @@
     transform: translate(-50%, -50%);
   }
 
+  /* R35-062: the divider is placed by logical `inset-inline-start` (physical
+     right under RTL) but centred with a physical `translateX(-50%)` (always
+     left). Under RTL that pushes it half its width off the split. Mirror the
+     centring so it stays on `--comparison-pos` in both directions. */
+  [dir="rtl"] .c-comparison__divider {
+    transform: translateX(50%);
+  }
+
   .c-comparison__label {
     position: absolute;
     inset-block-start: var(--space-sm);
