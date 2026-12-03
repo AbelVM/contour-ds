@@ -41,6 +41,15 @@ this document classifies the *role* of a class.
   When in doubt, the registry (`dist/contour.components.json` / the
   `custom-elements.json` manifest) is the authority for which blocks have an
   element.
+- **List markers (R34-78).** The reset is scoped to *classed* lists only —
+  `ul[class], ol[class] { list-style: none; padding: 0 }` in `base.css`. A
+  component list (`.c-menu`, `.c-tabs`, `.c-timeline__list`, …) drops its
+  markers intentionally because the block draws its own structure; an
+  *unclassed* content list (prose `<ul>`/`<ol>`) keeps its native markers and
+  indentation, and a nested unclassed list inside a classed one keeps its
+  markers too (the selector matches only the classed element). Marker removal is
+  therefore always opt-in by adding a class — never a blanket reset that strips
+  semantics from content lists.
 - Deprecated items ship for at least one minor release with a console warning,
   then are removed in the next major (see AGENTS.md deprecation policy).
 
