@@ -389,6 +389,12 @@ jobs:
       # --chart-ticks and requires the rendered band to follow it.
       - name: Chart geometry seam (derived band, tooltip, hover state)
         run: node tools/audit/chart-geometry.mjs
+      # A chart that renders once is not a chart that survives the page: this
+      # gate mounts the five chart surfaces and requires each to survive a
+      # 390 px resize (no overflow), a device-pixel-ratio change and an
+      # off-screen round-trip without blanking (R34-37).
+      - name: Chart off-screen / DPR / resize survival
+        run: node tools/audit/chart-dpr.mjs
       # A chart whose aria-label is the word "Chart" satisfies a grep and tells a
       # blind reader nothing, so this reads the accessibility tree instead.
       - name: Chart accessible names and data alternatives

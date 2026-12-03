@@ -57,6 +57,7 @@
     "check:docs-exec": "node tools/execute-docs.mjs",
     "check:theme": "node tools/audit/theme-render-probe.mjs",
     "check:chart": "node tools/audit/chart-geometry.mjs",
+    "check:chart-dpr": "node tools/audit/chart-dpr.mjs",
     "check:chart-names": "node tools/audit/chart-names.mjs",
     "check:reflow": "node tools/audit/check-reflow.mjs",
     "check:perf": "node tools/audit/perf-budget.mjs",
