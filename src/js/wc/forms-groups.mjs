@@ -205,8 +205,16 @@ class ContourCheckboxGroup extends ContourBase {
     if (selected.length) {
       const apply = () => {
         if (!this.isConnected) return;
+        // Enforce the EXACT, CURRENT selection — re-read the live value, do not
+        // trust the snapshot captured when this render ran. A reset schedules an
+        // apply on a microtask AND a frame; if the user unchecks before that
+        // frame fires (a loaded machine delays rAF past the test's settle), a
+        // snapshot-based apply would re-check the old box and the required group
+        // would never report empty. Reading the live value makes a stale apply a
+        // no-op that agrees with the newest state.
+        const current = (this.getAttribute("value") || "").split(",").map((s) => s.trim()).filter(Boolean);
         for (const input of this.querySelectorAll("input[type=checkbox]")) {
-          if (selected.includes(input.value)) input.checked = true;
+          input.checked = current.includes(input.value);
         }
         if (this._internals) this._syncFormValue();
       };
