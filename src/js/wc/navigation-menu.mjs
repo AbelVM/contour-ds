@@ -155,11 +155,30 @@ define("contour-menu", ContourMenu);
 class ContourTabs extends ContourBase {
     static get observed() { return ["tabs", "items", "autoplay", "pause", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "persist", "orientation", "closable", "cache-key", "no-cache"]; }
     static get properties() { return { tabs: { attribute: "tabs" }, autoplay: { attribute: "autoplay", type: Number }, pause: { attribute: "pause", type: Boolean }, src: { attribute: "src" }, orientation: { attribute: "orientation" }, closable: { attribute: "closable", type: Boolean } }; }
+    // R34-98: reveal the selected tab inside the horizontal scroller (native
+    // scroll, `scrollIntoView` with block:"nearest" so the page never moves),
+    // and restore focus to it when a tab was focused before the rebuild — the
+    // base class rebuilds the list, which would otherwise drop focus to <body>.
+    _revealSelectedTab(focusedIdx) {
+      const list = this.querySelector(".c-tabs__list");
+      if (!list) return;
+      const sel = list.querySelector('[role="tab"][aria-selected="true"]') || list.querySelector('[role="tab"]');
+      if (!sel) return;
+      try { sel.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (_) { /* jsdom */ }
+      if (focusedIdx >= 0) {
+        try { sel.focus({ preventScroll: true }); } catch (_) { try { sel.focus(); } catch (__) { /* ignore */ } }
+      }
+    }
     render() {
       this.classList.add("c-tabs");
       wireStates(this);
       loadRemote(this, "tabs");
       if (renderStates(this, "tabs")) return;
+      // Capture a focused tab before any rebuild so it can be restored after.
+      const _active = document.activeElement;
+      const _focusedTabIdx = _active && _active.getAttribute && _active.getAttribute("role") === "tab" && this.contains(_active)
+        ? Array.from(this.querySelectorAll("[role='tab']")).indexOf(_active)
+        : -1;
       // `items` is the attribute the guide's counterpart markup uses (same name CSS block reads); `tabs` is legacy. Accept both so documented markup works.
       const tabs = remoteData(this, "tabs") || remoteData(this, "items") || this.getAttribute("tabs") || this.getAttribute("items");
       // Slot composition wins over JSON attribute (same as ContourMenu): authored tabs/panels used as-is; JSON fills gaps only.
@@ -217,6 +236,7 @@ class ContourTabs extends ContourBase {
           const panel = ctrl ? document.getElementById(ctrl) : null;
           if (panel) panel.hidden = !selected;
         });
+        this._revealSelectedTab(_focusedTabIdx);
         return;
       }
 
@@ -294,8 +314,9 @@ class ContourTabs extends ContourBase {
                if (i !== _keepIdx) panel.hidden = true;
               this.appendChild(panel);
             });
-            if (list.parentNode !== this) this.prepend(list);
-         } catch (e) { warnBadJson(this, "attribute", e); }
+             if (list.parentNode !== this) this.prepend(list);
+             this._revealSelectedTab(_focusedTabIdx);
+          } catch (e) { warnBadJson(this, "attribute", e); }
         } else if (!tabs && !authoredTabs.length) {
           const list = this.querySelector(".c-tabs__list");
           if (list) list.remove();
