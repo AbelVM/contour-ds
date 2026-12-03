@@ -209,6 +209,9 @@
   }
 
   .c-segmented__option {
+    /* R35-097: parent radius = option radius + control padding, so the selected
+       fill stays inside the pill rim at a 1px border and small width. */
+    border-radius: calc(var(--radius-pill) - var(--space-3xs) * 0.75);
     display: inline-flex;
     align-items: center;
     gap: calc(var(--space-2xs) * var(--density, 1));
@@ -216,7 +219,6 @@
     min-width: 0;
     min-block-size: var(--target-option);
     border: none;
-    border-radius: var(--radius-pill);
     background: transparent;
     color: var(--color-text-muted);
     font-size: var(--type-micro);

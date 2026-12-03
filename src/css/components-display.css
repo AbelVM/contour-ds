@@ -123,6 +123,13 @@
     border-radius: var(--radius-lg);
     background: var(--color-surface-1);
     container: table / inline-size;
+    /* R35-091: the rounded wrapper owns the clip; the square inner table is
+       clipped to the wrapper's radius so a sticky header / selected row /
+       sort hover fill cannot paint a square corner over the rounded rim. */
+    isolation: isolate;
+  }
+  .c-table-wrap > .c-table {
+    border-radius: inherit;
   }
 
 
@@ -543,6 +550,8 @@
     min-block-size: var(--target-option);
     min-inline-size: var(--target-option);
   }
+  .c-legend__item:first-child { border-start-start-radius: var(--radius-md); border-end-start-radius: var(--radius-md); }
+  .c-legend__item:last-child { border-start-end-radius: var(--radius-md); border-end-end-radius: var(--radius-md); }
   .c-legend__item:focus-visible {
     outline-offset: -2px;
   }

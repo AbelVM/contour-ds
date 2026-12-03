@@ -2681,6 +2681,9 @@
   }
 
   .c-segmented__option {
+    /* R35-097: parent radius = option radius + control padding, so the selected
+       fill stays inside the pill rim at a 1px border and small width. */
+    border-radius: calc(var(--radius-pill) - var(--space-3xs) * 0.75);
     display: inline-flex;
     align-items: center;
     gap: calc(var(--space-2xs) * var(--density, 1));
@@ -2688,7 +2691,6 @@
     min-width: 0;
     min-block-size: var(--target-option);
     border: none;
-    border-radius: var(--radius-pill);
     background: transparent;
     color: var(--color-text-muted);
     font-size: var(--type-micro);
@@ -3677,6 +3679,13 @@
     border-radius: var(--radius-lg);
     background: var(--color-surface-1);
     container: table / inline-size;
+    /* R35-091: the rounded wrapper owns the clip; the square inner table is
+       clipped to the wrapper's radius so a sticky header / selected row /
+       sort hover fill cannot paint a square corner over the rounded rim. */
+    isolation: isolate;
+  }
+  .c-table-wrap > .c-table {
+    border-radius: inherit;
   }
 
 
@@ -4097,6 +4106,8 @@
     min-block-size: var(--target-option);
     min-inline-size: var(--target-option);
   }
+  .c-legend__item:first-child { border-start-start-radius: var(--radius-md); border-end-start-radius: var(--radius-md); }
+  .c-legend__item:last-child { border-start-end-radius: var(--radius-md); border-end-end-radius: var(--radius-md); }
   .c-legend__item:focus-visible {
     outline-offset: -2px;
   }
@@ -5252,6 +5263,11 @@
     inline-size: var(--space-sm);
     block-size: var(--space-sm);
   }
+
+  /* R35-098: the pill toolbar is not overflow:hidden, so a child hover/active
+     fill is inset by the toolbar padding to keep it inside the pill rim. */
+  .c-toolbar > .c-toolbar__btn:first-child { border-start-start-radius: var(--radius-pill); border-end-start-radius: var(--radius-pill); }
+  .c-toolbar > .c-toolbar__btn:last-child { border-start-end-radius: var(--radius-pill); border-end-end-radius: var(--radius-pill); }
 
   .c-toolbar__btn:hover {
     background: var(--color-surface-3);
@@ -6433,6 +6449,11 @@
   .c-virtual-list__spacer--top { display: block; }
   .c-virtual-list__spacer--bottom { display: block; }
   .c-virtual-list__item { padding: var(--space-2xs) var(--space-sm); border-block-end: 1px solid var(--color-border); font-size: var(--type-sm); }
+  /* R35-094: the rounded scroller owns the clip, but a full-width first/last row
+     fill gets matching radii so a selected/hover surface never paints a square
+     corner over the rounded rim. */
+  .c-virtual-list__item:first-child { border-start-start-radius: var(--radius-md); border-start-end-radius: var(--radius-md); }
+  .c-virtual-list__item:last-child { border-end-start-radius: var(--radius-md); border-end-end-radius: var(--radius-md); border-block-end: none; }
   /* -- Command palette --------------------------------------------------- */
   .c-command-palette {
     border: 1px solid var(--color-border);
@@ -9790,6 +9811,9 @@
       color var(--dur-fast) var(--ease-standard);
   }
 
+  .c-filter-bar > .c-filter-pill:first-child { border-start-start-radius: var(--radius-lg); border-end-start-radius: var(--radius-lg); }
+  .c-filter-bar > .c-filter-pill:last-child { border-start-end-radius: var(--radius-lg); border-end-end-radius: var(--radius-lg); }
+
   .c-filter-pill__remove:hover {
     background: var(--color-danger-soft);
     color: var(--color-danger-text);
@@ -12162,7 +12186,10 @@
   .c-saved-view__thumb {
     inline-size: 100%;
     block-size: 9rem;
-    border-radius: var(--radius-sm);
+    /* R35-100: nested radius arithmetic — parent radius = thumb radius + card
+       padding, so the thumb never extends past the card edge with a mismatched
+       corner. */
+    border-radius: calc(var(--radius-md) - var(--space-sm));
     background: var(--color-surface-2);
     overflow: clip;
   }
@@ -12768,6 +12795,11 @@
     }
 
     .c-code-tabs__panel {
+      /* R35-093: the panel is the last child inside the rounded root, so it owns
+         the bottom radius; a full-width fill cannot meet the outer bottom corner
+         square. */
+      border-end-start-radius: var(--radius-lg);
+      border-end-end-radius: var(--radius-lg);
       padding: calc(var(--space-md) * var(--density, 1)) calc(var(--space-md) * var(--density, 1));
       overflow-x: auto;
       overscroll-behavior-x: contain;

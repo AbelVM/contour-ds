@@ -419,7 +419,10 @@
   .c-saved-view__thumb {
     inline-size: 100%;
     block-size: 9rem;
-    border-radius: var(--radius-sm);
+    /* R35-100: nested radius arithmetic — parent radius = thumb radius + card
+       padding, so the thumb never extends past the card edge with a mismatched
+       corner. */
+    border-radius: calc(var(--radius-md) - var(--space-sm));
     background: var(--color-surface-2);
     overflow: clip;
   }

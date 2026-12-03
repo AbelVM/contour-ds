@@ -105,6 +105,11 @@
     block-size: var(--space-sm);
   }
 
+  /* R35-098: the pill toolbar is not overflow:hidden, so a child hover/active
+     fill is inset by the toolbar padding to keep it inside the pill rim. */
+  .c-toolbar > .c-toolbar__btn:first-child { border-start-start-radius: var(--radius-pill); border-end-start-radius: var(--radius-pill); }
+  .c-toolbar > .c-toolbar__btn:last-child { border-start-end-radius: var(--radius-pill); border-end-end-radius: var(--radius-pill); }
+
   .c-toolbar__btn:hover {
     background: var(--color-surface-3);
     color: var(--color-text-strong);

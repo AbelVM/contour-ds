@@ -67,6 +67,9 @@
       color var(--dur-fast) var(--ease-standard);
   }
 
+  .c-filter-bar > .c-filter-pill:first-child { border-start-start-radius: var(--radius-lg); border-end-start-radius: var(--radius-lg); }
+  .c-filter-bar > .c-filter-pill:last-child { border-start-end-radius: var(--radius-lg); border-end-end-radius: var(--radius-lg); }
+
   .c-filter-pill__remove:hover {
     background: var(--color-danger-soft);
     color: var(--color-danger-text);

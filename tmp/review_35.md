@@ -1121,7 +1121,7 @@ Audit contrast mode on code blocks, tabs, cards, split views and dense controls.
 
 **Priority:** P1  
 **Risk:** High  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 8)
 
 ### R35-091 — The table wrapper is rounded, while the inner table is square
 
@@ -1133,7 +1133,7 @@ Add a definitive corner-fill contract: set `isolation`, clip the table layer, or
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 8)
 
 ### R35-092 — Code blocks are rounded while code/copy surfaces are square
 
@@ -1157,7 +1157,7 @@ Reserve both top and bottom child geometry, with active fills rounded against th
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 8)
 
 ### R35-094 — Virtual-list scroller is rounded but rows have square full-width backgrounds
 
@@ -1169,7 +1169,7 @@ Add a top/bottom first/last-row radius contract or constrain full-width selectio
 
 **Priority:** P2  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 8)
 
 ### R35-095 — Sortable reveal rows are rounded by the parent, but front/reveal layers are square
 
@@ -1191,7 +1191,7 @@ Inherit or match parent radii for first/last removeable pills and keep 1–2 px 
 
 **Priority:** P2  
 **Risk:** Low  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 8)
 
 ### R35-097 — Segmented controls are rounded, but option internals have separate pill radii
 
@@ -1201,7 +1201,7 @@ The result is usually correct, but at a 1px border and small width the selected 
 
 **Priority:** P2  
 **Risk:** Low  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 8)
 
 ### R35-098 — Toolbar is rounded and glassy, while child controls inherit independent radii
 
@@ -1211,7 +1211,7 @@ The root is not `overflow:hidden`, so a child hover or focus surface can extend 
 
 **Priority:** P2  
 **Risk:** Low  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 8)
 
 ### R35-099 — Map status/legend cards are rounded while full-width legends remain square
 
@@ -1221,7 +1221,7 @@ Set first/last legend/ramp child radii or use parent overflow clipping with a de
 
 **Priority:** P2  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 8)
 
 ### R35-100 — Saved-view cards and thumb surfaces need matching corner ownership
 
@@ -1231,7 +1231,7 @@ Use nested radius arithmetic or keep the card itself flat while the thumb owns t
 
 **Priority:** P2  
 **Risk:** Low  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 8)
 
 ---
 
@@ -1529,17 +1529,17 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | R35-087 | ✅ landed (batch 3) | Restore carousel arrow active press without breaking center | P1 | High | Medium | S | Compose -50% with +1px. |
 | R35-088 | ✅ landed and measured this pass | Preserve map inset-shadow hover pattern | P2 | Low | Low | S | No layout or geometry changes. |
 | R35-089 | ✅ landed and measured this pass | Preserve safe border-color-only hover pattern | P2 | Low | Low | S | Layout-safe but may need stronger visual pair. |
-| R35-090 | 🟡 partial | Audit prefers-contrast 1→2px border changes | P1 | High | High | M | Overflow roots can lose content/clip effects. |
-| R35-091 | 🟡 partial | Round and clip table wrapper children consistently | P1 | High | Medium | S | Rounded wrapper with square inner table. |
+| R35-090 | ✅ landed (batch 8) | Audit prefers-contrast 1→2px border changes | P1 | High | High | M | Overflow roots can lose content/clip effects. |
+| R35-091 | ✅ landed (batch 8) | Round and clip table wrapper children consistently | P1 | High | Medium | S | Rounded wrapper with square inner table. |
 | R35-092 | ⬜ open | Inherit/align code block corner ownership | P1 | High | Medium | S | Rounded frame, square head/pre/copy surfaces. |
-| R35-093 | 🟡 partial | Align code-tab list and panel corner ownership | P1 | High | Medium | S | Rounded root, wrapping and square panel fills. |
-| R35-094 | 🟡 partial | Add virtual-list first/last row radius contract | P2 | Medium | Medium | S | Rounded scroller, square full-width rows. |
+| R35-093 | ✅ landed (batch 8) | Align code-tab list and panel corner ownership | P1 | High | Medium | S | Rounded root, wrapping and square panel fills. |
+| R35-094 | ✅ landed (batch 8) | Add virtual-list first/last row radius contract | P2 | Medium | Medium | S | Rounded scroller, square full-width rows. |
 | R35-095 | ⬜ open | Add sortable reveal front/reveal radius | P1 | High | Medium | S | Square action/front surfaces inside rounded item. |
-| R35-096 | 🟡 partial | Match filter-bar removable-edge radii | P2 | Medium | Low | S | Rounded bar with square pill/remove surfaces. |
-| R35-097 | 🟡 partial | Align segmented parent/option radii | P2 | Medium | Low | S | Parent = option radius plus padding. |
-| R35-098 | 🟡 partial | Contain toolbar pill hover fills | P2 | Medium | Low | S | Independent child and glass-toolbar radii. |
-| R35-099 | 🟡 partial | Align map legend/status corner ownership | P2 | Medium | Medium | S | Rounded cards with full-width legend rows. |
-| R35-100 | 🟡 partial | Match saved-view card/thumb radii | P2 | Medium | Low | S | Nested radius families need arithmetic. |
+| R35-096 | ✅ landed (batch 8) | Match filter-bar removable-edge radii | P2 | Medium | Low | S | Rounded bar with square pill/remove surfaces. |
+| R35-097 | ✅ landed (batch 8) | Align segmented parent/option radii | P2 | Medium | Low | S | Parent = option radius plus padding. |
+| R35-098 | ✅ landed (batch 8) | Contain toolbar pill hover fills | P2 | Medium | Low | S | Independent child and glass-toolbar radii. |
+| R35-099 | ✅ landed (batch 8) | Align map legend/status corner ownership | P2 | Medium | Medium | S | Rounded cards with full-width legend rows. |
+| R35-100 | ✅ landed (batch 8) | Match saved-view card/thumb radii | P2 | Medium | Low | S | Nested radius families need arithmetic. |
 
 ---
 

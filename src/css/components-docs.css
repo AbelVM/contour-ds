@@ -458,6 +458,11 @@
     }
 
     .c-code-tabs__panel {
+      /* R35-093: the panel is the last child inside the rounded root, so it owns
+         the bottom radius; a full-width fill cannot meet the outer bottom corner
+         square. */
+      border-end-start-radius: var(--radius-lg);
+      border-end-end-radius: var(--radius-lg);
       padding: calc(var(--space-md) * var(--density, 1)) calc(var(--space-md) * var(--density, 1));
       overflow-x: auto;
       overscroll-behavior-x: contain;

@@ -84,6 +84,11 @@
   .c-virtual-list__spacer--top { display: block; }
   .c-virtual-list__spacer--bottom { display: block; }
   .c-virtual-list__item { padding: var(--space-2xs) var(--space-sm); border-block-end: 1px solid var(--color-border); font-size: var(--type-sm); }
+  /* R35-094: the rounded scroller owns the clip, but a full-width first/last row
+     fill gets matching radii so a selected/hover surface never paints a square
+     corner over the rounded rim. */
+  .c-virtual-list__item:first-child { border-start-start-radius: var(--radius-md); border-start-end-radius: var(--radius-md); }
+  .c-virtual-list__item:last-child { border-end-start-radius: var(--radius-md); border-end-end-radius: var(--radius-md); border-block-end: none; }
   /* -- Command palette --------------------------------------------------- */
   .c-command-palette {
     border: 1px solid var(--color-border);
