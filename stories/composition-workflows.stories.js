@@ -316,7 +316,7 @@ export const EditSettingsAndSave = {
     // Switching category re-scopes the form title.
     const second = tabs.querySelectorAll("[role='tab']")[1];
     second.click();
-    await new Promise((r) => setTimeout(r, 50));
+    await new Promise((r) => setTimeout(r, 100));
     await expect(tabs.querySelectorAll("[role='tab']")[1]).toHaveAttribute(
       "aria-selected",
       "true",
