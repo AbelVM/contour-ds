@@ -70,7 +70,8 @@ const res = await page.evaluate(async (MIN) => {
   const handles = [];
   host.querySelectorAll(".c-resize-handle, .c-split-view__divider").forEach((el) => {
     const cs = getComputedStyle(el, "::before");
-    handles.push({ cls: el.className, position: cs.position, top: cs.top, content: cs.content });
+    const r = el.getBoundingClientRect();
+    handles.push({ cls: el.className, position: cs.position, top: cs.top, content: cs.content, w: Math.round(r.width), h: Math.round(r.height) });
   });
   return { out, handles, inline: host.querySelector("p a").getBoundingClientRect().height, linkBtn: host.querySelector("a.c-btn").getBoundingClientRect().height };
 }, MIN);
@@ -81,10 +82,45 @@ for (const c of res.out) {
   if (c.w < MIN || c.h < MIN) fail(`${c.cls}: ${c.w}x${c.h} is under the ${MIN}px coarse target`);
   if (!c.label) fail(`${c.cls}: icon-only control has no aria-label`);
 }
-// R34-23: each thin handle must have an absolutely-positioned ::before that
-// expands the hit area (a negative inset), so it is hittable on touch.
+// R35-024: enumerate every icon-only control the guide actually renders, by
+// name and size, so the matrix is the shipped set rather than a hand-picked
+// fixture. The guide mounts every specimen, so this is the full icon-only
+// population a consumer can meet.
+const guide = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" });
+await guide.goto("file://" + `${ROOT}/index.html`, { waitUntil: "load" });
+await guide.waitForTimeout(800);
+const enumerated = await guide.evaluate(() => {
+  const out = [];
+  document.querySelectorAll("button, [role=button], a.c-btn").forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) return;
+    const cls = String(el.className || "");
+    // Icon-only: a control whose accessible name is not visible text (aria-label
+    // present, or only an svg/visually-hidden child).
+    const hasText = (el.textContent || "").trim().length > 0 && !el.querySelector(".visually-hidden");
+    const iconOnly = cls.includes("c-btn--icon") || (el.getAttribute("aria-label") && !hasText && el.querySelector("svg"));
+    if (!iconOnly) return;
+    out.push({ cls, label: el.getAttribute("aria-label") || "(none)", w: Math.round(r.width), h: Math.round(r.height) });
+  });
+  return out;
+});
+for (const c of enumerated) {
+  checked++;
+  if (!c.label || c.label === "(none)") fail(`guide icon-only control ${c.cls} has no accessible name`);
+  if (c.w < 24 || c.h < 24) fail(`guide icon-only control ${c.cls} (${c.label}) is ${c.w}x${c.h} — under the 24px AA floor`);
+}
+if (enumerated.length < 5) fail(`enumerated only ${enumerated.length} icon-only controls in the guide — the guide did not render the set`);
+await guide.close();
+// R34-23 / R35-086: each thin handle must have an expanded hit area. The
+// resize handle uses an absolutely-positioned ::before with a negative inset;
+// the split-view divider (R35-086) owns its 44px hit directly on its box, so
+// it is measured by size, not by a ::before.
 for (const h of res.handles) {
   checked++;
+  if (h.cls.includes("c-split-view__divider")) {
+    if (h.w < MIN || h.h < MIN) fail(`${h.cls}: ${h.w}x${h.h} — coarse hit area under ${MIN}px`);
+    continue;
+  }
   if (h.position !== "absolute") fail(`${h.cls}: ::before is not absolutely positioned — no expanded hit area`);
   else if (!/^-/.test(h.top) || h.top === "auto") fail(`${h.cls}: ::before has no negative inset — hit area not expanded`);
 }
@@ -98,5 +134,5 @@ await browser.close();
 await new Promise((r) => server.close(r));
 
 if (failures.length) { console.error(`touch-targets: ${failures.length} problem(s)`); process.exit(1); }
-console.log(`touch-targets: ${checked} icon/mini controls meet the ${MIN}px coarse target and are named. OK`);
+console.log(`touch-targets: ${checked} icon/mini controls meet the ${MIN}px coarse target and are named (${enumerated.length} enumerated from the guide). OK`);
 process.exit(0);

@@ -1,7 +1,7 @@
 {
   "version": "1.9.2",
-  "builtAt": "2026-12-03T16:59:54.949Z",
-  "sourceRevision": "c8d4ebe816c64984c19fa453663e2364ccdb5976",
+  "builtAt": "2026-12-03T17:14:30.059Z",
+  "sourceRevision": "7ead356a5837acb7d2542c1bac6026fa0f70344f",
   "sources": {
     "src/css/base.css": {
       "bytes": 14624,
@@ -425,7 +425,7 @@
     },
     "index.html": {
       "bytes": 1806020,
-      "mtimeMs": 1796315025560.8818,
+      "mtimeMs": 1796317964915.4202,
       "sha256": "a46e5c39a13d9af8"
     }
   },
@@ -436,7 +436,7 @@
     "contour.min.js": 37881,
     "contour.tokens.json": 63893,
     "contour.themes.json": 24190,
-    "contour.components.json": 649529,
+    "contour.components.json": 649550,
     "docs/index.json": 7086,
     "registry/registry.json": 8952,
     "svg/contour-mark.svg": 1727,
@@ -876,7 +876,7 @@
     },
     "stories/registered-elements.stories.js": {
       "bytes": 32691,
-      "mtimeMs": 1796317114496.0667,
+      "mtimeMs": 1796317966683.4521,
       "sha256": "4e8aff39a85c2dc5"
     },
     "stories/select.stories.js": {
@@ -975,9 +975,9 @@
       "sha256": "f71bbc3ef5c1bf07"
     },
     ".storybook/main.js": {
-      "bytes": 790,
-      "mtimeMs": 1793707153876.324,
-      "sha256": "f6c6a4b13cfc62fe"
+      "bytes": 1157,
+      "mtimeMs": 1796317392327.364,
+      "sha256": "d50819bd94ca2d59"
     },
     ".storybook/manager-head.html": {
       "bytes": 2709,

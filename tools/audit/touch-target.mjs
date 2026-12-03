@@ -60,6 +60,36 @@ const measure = async (density) =>
 
 const report = {};
 let violations = 0;
+// R35-048: the 200% text baseline. WCAG 1.4.4 asks that text reflow at 200%
+// without loss of content or function; the target floor must hold there too.
+// Measure at compact density with the root font doubled, so a control that only
+// clears 24px at default text is caught.
+const measure200 = async () =>
+  page.evaluate(() => {
+    const root = document.documentElement;
+    root.setAttribute("data-density", "compact");
+    root.style.fontSize = "200%";
+    const sel =
+      'button, input, select, textarea, [role="button"], [role="tab"], [role="menuitem"], [role="switch"], .c-btn, .c-icon-btn';
+    const out = [];
+    for (const el of document.querySelectorAll(sel)) {
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) continue;
+      const cls = (el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className) || "";
+      const cs = getComputedStyle(el);
+      if (cs.opacity === "0" || /__input$/.test(cls) || (r.width <= 1 && r.height <= 1)) continue;
+      out.push({ tag: el.tagName.toLowerCase(), cls: String(cls), w: Math.round(r.width), h: Math.round(r.height), min: Math.round(Math.min(r.width, r.height)) });
+    }
+    root.style.fontSize = "";
+    root.removeAttribute("data-density");
+    return out;
+  });
+const rows200 = await measure200();
+const small200 = rows200.filter((r) => r.min < 24 && !SMALL_OK.some((c) => r.cls.includes(c)));
+report["compact@200%"] = { controls: rows200.length, below24: small200.length };
+console.log(`[compact@200%] controls=${rows200.length}  below24=${small200.length}`);
+for (const s of small200.slice(0, 8)) console.log(`   sub-24@200%: <${s.tag} class="${s.cls}"> ${s.w}x${s.h}`);
+violations += small200.length;
 for (const density of [null, "compact", "roomy"]) {
   const rows = await measure(density);
   const label = density || "default";

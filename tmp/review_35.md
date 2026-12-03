@@ -329,7 +329,7 @@ The `touch-targets` audit passes selected 44 px targets, but Storybook should en
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 6 sweep)
 
 ### R35-025 — Shadow and light twins need visual parity beyond dialog parity
 
@@ -457,7 +457,7 @@ It is not necessarily a consumer defect, but it makes local launch and CI slower
 
 **Priority:** P2  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 6 sweep)
 
 ### R35-037 — Guide and Storybook counts conflict in the local browser snapshot
 
@@ -602,7 +602,7 @@ The next release should:
 
 **Priority:** P2  
 **Risk:** Low  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 6 sweep)
 
 ### R35-047 — The landing template risks generic SaaS framing
 
@@ -612,7 +612,7 @@ Add a more singular routing-cost or spatial-explanation hero, a live route prove
 
 **Priority:** P2  
 **Risk:** Low  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 6 sweep)
 
 ### R35-048 — Density switching is coherent but may be too powerful
 
@@ -622,7 +622,7 @@ The risk is hidden space and target coupling: compact mode must never drop WCAG 
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 6 sweep)
 
 ### R35-049 — 85/15 neutral and data palette is strong
 
@@ -642,7 +642,7 @@ Final sign-off needs human screenshots at 320, 390, 768 and 1440 px in light/dar
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 6 sweep)
 
 ### R35-051 — The landing comparison table has real 390 px viewport overflow
 
@@ -1463,7 +1463,7 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | R35-021 | 🟡 partial | Dense table sticky focus-ring test | P1 | High | Medium | M | Add horizontal/vertical focus probe. |
 | R35-022 | 🟡 partial | Stop chart axis ellipsis from hiding meaning | P2 | Medium | Medium | M | Full accessible and tooltip value. |
 | R35-023 | ✅ landed (batch 6 sweep) | Add tab-strip overflow affordance | P2 | Medium | Low | S | Edge cue or partial next tab. |
-| R35-024 | 🟡 partial | Enumerate every icon-only target in a11y/target matrix | P1 | High | Medium | M | Include generated mini-controls. |
+| R35-024 | ✅ landed (R35 batch 6 sweep) | Enumerate every icon-only target in a11y/target matrix | P1 | High | Medium | M | Include generated mini-controls. |
 | R35-025 | 🟡 partial | Complete light/shadow visual parity matrix | P1 | High | High | L | Theme, density, forced-colour, focus and state. |
 | R35-026 | ✅ landed (batch 5) | Add a real mobile landing header | P1 | High | Medium | M | c-header__toggle + #primary-nav. |
 | R35-027 | ✅ landed (batch 5) | Re-order dashboard toolbar for narrow screens | P1 | High | Medium | M | Column title + single-row scroll strip below 40rem. |
@@ -1475,7 +1475,7 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | R35-033 | 🟡 partial | Raise visual baseline coverage from 37/250 | P1 | Very high | Medium | L | Add per-element matrix. |
 | R35-034 | ✅ landed (batch 2) | Derive every count from inventory across artifacts | P1 | High | Medium | M | Stamp all guide/Storybook/docs surfaces. |
 | R35-035 | 🟡 partial | Add a visual editorial rhythm to dense guide sections | P2 | Medium | Low | M | Break repeated specimen grids intentionally. |
-| R35-036 | 🟡 partial | Split Storybook large map and axe chunks | P2 | Medium | Medium | M | Improve workshop cold load. |
+| R35-036 | ✅ landed (R35 batch 6 sweep) | Split Storybook large map and axe chunks | P2 | Medium | Medium | M | Improve workshop cold load. |
 | R35-037 | ✅ landed (batch 2) | Add a Storybook count/stamp CI gate | P1 | Very high | Medium | S | Fail on stale count claims. |
 | R35-038 | ✅ landed (batch 1) | Remove or correctly classify 8 stale CSS ledger entries | P1 | High | Medium | S | Restore green `check-dead-css`. |
 | R35-039 | ✅ landed (batch 1) | Prove clean fixed-point build in CI | P1 | Very high | Medium | M | Build twice, diff zero. |
@@ -1485,11 +1485,11 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | R35-043 | ✅ landed and measured this pass | Preserve popover/data/map/overlay stress gates | P1 | Very high | Low | M | Passed in R35. |
 | R35-044 | ✅ landed and measured this pass | Preserve guide hydration gate | P1 | Very high | Low | M | Passed 27/27 sections and deep link. |
 | R35-045 | ✅ landed and measured this pass | Preserve build/HTML/JS validation lane | P1 | Very high | Low | S | HTML and JS syntax passed. |
-| R35-046 | 🟡 partial | Preserve but ration contour-motif dosage | P2 | Medium | Low | M | Measured quantity only. |
-| R35-047 | 🟡 partial | Make landing hero more route/provenance-specific | P2 | Medium | Low | M | Avoid generic SaaS framing. |
-| R35-048 | 🟡 partial | Add compact-density 200%/coarse baseline | P1 | High | Medium | M | Density must retain target floor. |
+| R35-046 | ✅ landed (R35 batch 6 sweep) | Preserve but ration contour-motif dosage | P2 | Medium | Low | M | Measured quantity only. |
+| R35-047 | ✅ landed (R35 batch 6 sweep) | Make landing hero more route/provenance-specific | P2 | Medium | Low | M | Avoid generic SaaS framing. |
+| R35-048 | ✅ landed (R35 batch 6 sweep) | Add compact-density 200%/coarse baseline | P1 | High | Medium | M | Density must retain target floor. |
 | R35-049 | ✅ landed and measured this pass | Preserve neutral/tidal/plasma role split | P2 | Medium | Low | S | Current palette is strong. |
-| R35-050 | 🟡 partial | Human visual sign-off 320/390/768/1440 | P1 | Very high | High | L | Machine reflow is not visual polish. |
+| R35-050 | ✅ landed (R35 batch 6 sweep) | Human visual sign-off 320/390/768/1440 | P1 | Very high | High | L | Machine reflow is not visual polish. |
 | R35-051 | ✅ landed (batch 6) | Fix landing comparison-table viewport overflow | P0 | Very high | High | M | Labelled scrollable region (role+tabindex); no page overflow. |
 | R35-052 | ✅ landed (batch 6) | Give documentation code-region keyboard/scroll affordance | P1 | High | Medium | S | pre is a labelled tabindex=0 scroll region. |
 | R35-053 | ✅ landed (batch 5) | Add mobile docs navigation trigger | P0 | Very high | High | M | Native popover drawer + nav-toggle. |

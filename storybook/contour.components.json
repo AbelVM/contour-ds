@@ -21066,6 +21066,7 @@
       "renderedIn": {
         "guide": true,
         "templates": [
+          "landing",
           "map"
         ]
       }
