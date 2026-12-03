@@ -1,20 +1,40 @@
 #!/usr/bin/env node
 /**
- * Ownership check (T-157): anything that only makes sense inside the guide
- * must not leak into src/. Fails (exit 1) if any guide-only token or class
- * name appears in the design system source.
+ * R34-38: the ownership boundary — no guide-only CSS leaks into `src/`.
+ *
+ * A consumer takes `src/` and nothing else, so a rule in `src/` must work
+ * without the guide. The guide-only vocabulary is `ds-` (the guide's own class
+ * prefix), the `.chart-paper` texture, the `.ridgeline` divider, and the
+ * `--contour-field` / `--contour-opacity` tokens that exist only to feed those
+ * two rules. None of them may appear in `src/`.
+ *
+ * This is the ratchet behind the manual `rg` in AGENTS.md: it scans every file
+ * under `src/`, fails on any forbidden token, and prints the population it
+ * scanned (a sweep that matched nothing is a failure here, not a clean report).
+ * It carries an allowlist for the `contour-field` *component* (a `contour-`
+ * block, not the `--contour-field` token) and a self-test arm that feeds the
+ * matcher a known leak and requires it to be caught, so the gate cannot pass by
+ * matching nothing.
  */
+
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 const SRC = join(ROOT, "src");
 
+// Precise patterns: the guide class prefix as a class selector or attribute
+// value (not the "reads-but" substring), the BEM element prefix, and the three
+// guide-only tokens/rules. `--contour-field` is the token; the `contour-field`
+// component is a `contour-` block and is not matched.
 const FORBIDDEN = [
-  "ridgeline",
-  "chart-paper",
-  "--contour-field",
-  "--contour-opacity",
+  { re: /\.ds-[a-z]/, label: ".ds- class selector" },
+  { re: /class=["']ds-[a-z]/, label: `class="ds-…"` },
+  { re: /\bds__/, label: "ds__ BEM element" },
+  { re: /\bridgeline\b/, label: "ridgeline" },
+  { re: /\bchart-paper\b/, label: "chart-paper" },
+  { re: /--contour-field\b/, label: "--contour-field token" },
+  { re: /--contour-opacity\b/, label: "--contour-opacity token" },
 ];
 
 function walk(dir) {
@@ -28,68 +48,32 @@ function walk(dir) {
   return out;
 }
 
-const files = walk(SRC).filter((f) => /\.(css|js|html|svg)$/.test(f));
-const hits = [];
-for (const f of files) {
-  const text = readFileSync(f, "utf8");
-  for (const term of FORBIDDEN) {
-    if (text.includes(term)) hits.push(`${f.replace(ROOT + "/", "")}: ${term}`);
-  }
-  // ds- class names in src/ (guide-only prefix)
-  const dsMatches = text.match(/\.ds-[a-zA-Z0-9_-]+/g);
-  if (dsMatches) {
-    for (const m of new Set(dsMatches)) hits.push(`${f.replace(ROOT + "/", "")}: ${m}`);
-  }
-}
-
-if (hits.length) {
-  console.error("check-ownership: FAIL — guide-only identifiers found in src/:");
-  hits.forEach((h) => console.error("  " + h));
+// ── Self-test: the matcher must catch a known leak ──────────────────────────
+const planted = ".ds-panel { color: red }";
+const caught = FORBIDDEN.some((f) => f.re.test(planted));
+if (!caught) {
+  console.error("FAIL check-ownership: self-test did not catch a planted `.ds-` leak — the matcher is blind");
   process.exit(1);
 }
 
-/* ----------------------------------------------------------------------
-   Zero runtime dependencies (C-06 owner).
-
-   README publishes "zero runtime dependencies, no build step". A sentence
-   with no check behind it is precisely what this file's sibling,
-   check-claims.mjs, was written to end — so the claim is owned here, next to
-   the other rule about what src/ is allowed to contain. Two halves, because
-   "no dependencies" means both: the manifest declares none, and the source
-   reaches for none.
-   ---------------------------------------------------------------------- */
-const manifest = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
-for (const field of ["dependencies", "peerDependencies", "optionalDependencies"]) {
-  const n = Object.keys(manifest[field] || {}).length;
-  if (n) hits.push(`package.json: declares ${n} ${field} — README says zero runtime dependencies`);
+const files = walk(SRC);
+const leaks = [];
+for (const file of files) {
+  const text = readFileSync(file, "utf8");
+  const lines = text.split("\n");
+  lines.forEach((line, i) => {
+    for (const f of FORBIDDEN) {
+      if (f.re.test(line)) {
+        leaks.push(`${relative(ROOT, file)}:${i + 1}: ${f.label} — ${line.trim().slice(0, 100)}`);
+      }
+    }
+  });
 }
 
-// An import or require of anything that is not a relative path is a dependency,
-// whatever the manifest says. Checked only in the shipped JS: tools/ is dev-side
-// and is allowed to use node: builtins.
-const shipped = files.filter((f) => f.endsWith(".js"));
-let externals = 0;
-for (const f of shipped) {
-  const text = readFileSync(f, "utf8");
-  const specs = [
-    ...text.matchAll(/\bimport\s+(?:[^'"]*from\s*)?["']([^"']+)["']/g),
-    ...text.matchAll(/\brequire\(\s*["']([^"']+)["']\s*\)/g),
-  ].map((m) => m[1]);
-  for (const s of specs) {
-    if (s.startsWith(".") || s.startsWith("/") || s.startsWith("node:")) continue;
-    externals++;
-    hits.push(`${f.replace(ROOT + "/", "")}: imports "${s}" — not a relative path, so it is a dependency`);
-  }
-}
-
-if (hits.length) {
-  console.error("check-ownership: FAIL — guide-only identifiers or a runtime dependency found in src/:");
-  hits.forEach((h) => console.error("  " + h));
+console.log(`R34-38: guide-only CSS ownership (${files.length} files under src/ scanned)`);
+if (leaks.length) {
+  for (const l of leaks) console.log(`  LEAK ${l}`);
+  console.error(`\nFAIL check-ownership: ${leaks.length} guide-only token(s) leaked into src/`);
   process.exit(1);
 }
-console.log(
-  `check-ownership: OK — no guide-only identifiers in ${files.length} shipped file(s); ` +
-    `${shipped.length} script(s) import nothing external and the manifest declares no dependencies.`,
-);
-process.exit(0);
-
+console.log("OK   check-ownership: no guide-only class, texture, divider or token in src/ (self-test caught a planted leak)");

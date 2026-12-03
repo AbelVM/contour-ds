@@ -57,10 +57,16 @@ without the guide. The rules that broke that rule and were moved:
 **Check for leftovers before you finish:**
 
 ```bash
-rg 'ridgeline|chart-paper|contour-field|contour-opacity|ds-' src/
+node tools/check-ownership.mjs   # the ratchet: fails on any guide-only token in src/, with a self-test arm
 ```
 
-Anything that matches is either a leak or a false positive you must justify.
+The gate is the enforced form of the old manual sweep
+(`rg 'ridgeline|chart-paper|--contour-field|--contour-opacity|\.ds-' src/`); it
+scans every file under `src/`, prints the population it scanned, and carries a
+self-test that feeds the matcher a planted `.ds-` leak and requires it to be
+caught, so it cannot pass by matching nothing. The `contour-field` *component*
+is a `contour-` block and is not the `--contour-field` token, so it is not a
+leak.
 
 ---
 
@@ -504,6 +510,7 @@ node tools/check-a11y.mjs       # the a11y layer's blocks and required ARIA reso
 node tools/check-map-wiring.mjs # the map-wiring layer's events/blocks/tokens resolve against CONTOUR_EVENTS and the contract
 node tools/check-examples.mjs   # the examples teach only classes the shipped CSS or contract defines
 node tools/check-layout.mjs     # layout primitives are a ratchet; @deprecated must match the ledger
+node tools/check-ownership.mjs  # no guide-only class/texture/divider/token leaks into src/ (self-test arm)
 node tools/gen-light-dark.mjs --check  # the light-dark() fallback matches src/css
 node tools/stamp.mjs --check   # published numbers match src/
 node tools/check-llms.mjs      # llms-full.txt and .well-known/llms.txt match dist/docs/
