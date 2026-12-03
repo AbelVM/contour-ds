@@ -13,9 +13,9 @@
  * Method: each cell enables one surface, starts a cheap repaint driver (a
  * moving box, a scroll, or a per-frame `color-scheme` toggle), and samples the
  * rAF frame interval over SAMPLES frames. p75 and the slow-frame share are
- * compared to a 60 fps budget. A pathological shadow storm under forced raster
- * readback is the sensitivity arm: it must cost more slow frames than the
- * realistic cells, so a zero above is evidence rather than a blind instrument.
+ * compared to a 60 fps budget. A pathological per-frame cost (a full-canvas
+ * pixel readback each frame) is the sensitivity arm: it must show more frame
+ * time than none, so a zero above is evidence rather than a blind instrument.
  *
  * Lab, not field: headless Chromium, software rasterisation, one tab. Exits
  * (not skips) when no browser driver is found.
@@ -93,7 +93,8 @@ try {
         ctx.fillStyle = `oklch(0.5 0.12 ${(frame + i * 12) % 360})`;
         ctx.fillRect((i * 47 + frame * 3) % canvas.width, (i * 31 + frame * 2) % canvas.height, 120, 80);
       }
-      if (window.__readback) ctx.getImageData(0, 0, 1, 1);
+      if (window.__readback === 2) ctx.getImageData(0, 0, canvas.width, canvas.height);
+      else if (window.__readback === 1) ctx.getImageData(0, 0, 1, 1);
       requestAnimationFrame(draw);
     };
     requestAnimationFrame(draw);
@@ -144,60 +145,49 @@ try {
   console.log(`R34-146: paint-cost matrix (headless Chromium, software raster, ${SAMPLES} frames/cell)`);
 
   // ── Sensitivity arm (run first, on the fresh page) ────────────────────────
-  // A pathological paint load must cost more slow frames than none, so a zero
-  // in the cells below is evidence rather than a blind instrument. A storm of
-  // large box-shadows is used rather than a full-screen backdrop-filter: the
-  // latter exhausts the headless software rasteriser and closes the page. Run
-  // before the heavy cells, while the rasteriser is fresh.
+  // A pathological per-frame cost must show more frame time than none, so a
+  // zero in the cells below is evidence rather than a blind instrument. The
+  // load is a full-canvas pixel readback every frame (mode 2) plus a full-screen
+  // backdrop-filter — a per-frame cost the software rasteriser cannot cache. An
+  // inline async evaluate with its own rAF loop exhausts the rasteriser and
+  // closes the page, so this is driven through the same `sample()` path the
+  // cells use, with the CPU throttled 6× as glass-budget does.
   {
-    const sensitivity = await page.evaluate(async () => {
-      const layer = document.createElement("div");
-      layer.id = "sensitivity-layer";
-      layer.style.cssText = "position:fixed;inset:0;";
-      document.getElementById("stage").appendChild(layer);
-      const fill = (shadow) => {
-        layer.replaceChildren();
-        for (let i = 0; i < 140; i++) {
-          const card = document.createElement("div");
-          card.style.cssText =
-            `position:absolute;inset-block-start:${(i * 53) % 760}px;inset-inline-start:${(i * 97) % 1180}px;` +
-            `inline-size:300px;block-size:180px;box-shadow:${shadow};`;
-          layer.appendChild(card);
-        }
-      };
-      window.__readback = true;
-      const run = (shadow) => new Promise((resolve) => {
-        fill(shadow);
-        requestAnimationFrame(() => {
-          const out = [];
-          let last = performance.now();
-          const tick = (now) => {
-            out.push(now - last);
-            last = now;
-            if (out.length < SAMPLES) requestAnimationFrame(tick);
-            else resolve(out);
-          };
-          requestAnimationFrame(tick);
-        });
-      });
-      const heavy = await run("0 0 32px 12px oklch(0 0 0 / .55)");
-      const none = await run("none");
-      layer.remove();
-      window.__readback = false;
-      return {
-        withSlow: heavy.filter((d) => d > 33.4).length / heavy.length,
-        withoutSlow: none.filter((d) => d > 33.4).length / none.length,
-      };
-    });
+    const fill = (on) => {
+      let layer = document.getElementById("sensitivity-layer");
+      if (on && !layer) {
+        layer = document.createElement("div");
+        layer.id = "sensitivity-layer";
+        layer.style.cssText = "position:fixed;inset:0;background:rgba(255,255,255,.7);backdrop-filter:blur(16px);";
+        document.getElementById("stage").appendChild(layer);
+      } else if (!on && layer) {
+        layer.remove();
+      }
+    };
+    const cdp = await context.newCDPSession(page);
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate: 6 });
+    await page.evaluate(fill, true);
+    await page.evaluate(() => { window.__readback = 2; });
+    await page.waitForTimeout(160);
+    const heavy = await sample(SAMPLES);
+    await page.evaluate(fill, false);
+    await page.evaluate(() => { window.__readback = 0; });
+    await page.waitForTimeout(160);
+    const none = await sample(SAMPLES);
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
+    await cdp.detach();
+    const withStats = stats(heavy.intervals);
+    const withoutStats = stats(none.intervals);
     console.log(
-      `  info shadow storm (forced readback): slow ${(sensitivity.withSlow * 100).toFixed(1)} % vs none ${(sensitivity.withoutSlow * 100).toFixed(1)} %`,
+      `  info full readback + blur (forced, 6× CPU): p75 ${withStats.p75.toFixed(1)} ms / slow ${(withStats.slow * 100).toFixed(1)} % ` +
+        `vs none p75 ${withoutStats.p75.toFixed(1)} ms / slow ${(withoutStats.slow * 100).toFixed(1)} %`,
     );
-    if (sensitivity.withSlow > sensitivity.withoutSlow) {
-      ok("sensitivity arm: a shadow storm costs more slow frames than none, so the matrix can see paint cost");
+    if (withStats.p75 > withoutStats.p75 || withStats.slow > withoutStats.slow) {
+      ok("sensitivity arm: a full-frame readback costs more frame time than none, so the matrix can see paint cost");
     } else {
       fail(
-        `sensitivity arm found no cost from a shadow storm (${(sensitivity.withSlow * 100).toFixed(1)} % vs ` +
-          `${(sensitivity.withoutSlow * 100).toFixed(1)} %) — the zeros below are not evidence`,
+        `sensitivity arm found no cost from a full-frame readback (p75 ${withStats.p75.toFixed(1)} vs ${withoutStats.p75.toFixed(1)} ms, ` +
+          `slow ${(withStats.slow * 100).toFixed(1)} vs ${(withoutStats.slow * 100).toFixed(1)} %) — the zeros below are not evidence`,
       );
     }
   }

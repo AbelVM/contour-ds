@@ -165,6 +165,7 @@ const BROWSER_GATES = new Set([
   "forced-colors-marks",
   "release-matrix",
   "glass-budget",
+  "paint-budget",
   "guide-contract",
   "guide-hydration",
   "leak-gate",
@@ -286,6 +287,7 @@ for (let i = 0; i < present.length; i += 1) {
 // contrast-cross-browser) queued two at a time.
 const PERF_GATES = new Set([
   "glass-budget",
+  "paint-budget",
   "perf-budget",
   "calm-motion",
   "streaming-endurance",

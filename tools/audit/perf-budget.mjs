@@ -11,10 +11,13 @@
  *
  * What is measured: append → layout → next painted frame (two rAFs) around a
  * fresh mount, p75 over RUNS attempts, per workload. Interaction delay is a
- * real click on a rendered row followed by the same painted-frame wait. Long
- * tasks are PerformanceObserver entries (`longtask`) collected while a mixed
- * page mounts. Lab conditions are stated in the output: unthrottled, headless,
- * one tab — these are lab budgets, not field INP.
+ * real click on a rendered row followed by the same painted-frame wait. A
+ * per-family section (R34-141) mounts and re-renders one representative
+ * component per PERFORMANCE.md family and asserts mount + re-render against
+ * the family ceiling, painted reported beside. Long tasks are
+ * PerformanceObserver entries (`longtask`) collected while a mixed page mounts.
+ * Lab conditions are stated in the output: unthrottled, headless, one tab —
+ * these are lab budgets, not field INP.
  *
  * Exits non-zero when a budget is exceeded, and exits (not skips) when no
  * browser driver is found, because a gate that does not run is a gate that
@@ -65,6 +68,37 @@ function record(name, series, budget, note = "") {
 }
 
 /**
+ * R34-141 / R34-P10: per-family render budget. Records a family's mount cost
+ * (mount → style + layout), its painted frame, and its re-render cost (a
+ * host-driven `requestRender()` — the microtask-coalesced reset/restore/render
+ * path a resolved fetch or observer takes), all split by family and compared to
+ * the PERFORMANCE.md ceiling. Re-render must not exceed the mount ceiling: the
+ * policy is that an update is cheaper than the first render, never dearer.
+ */
+function recordFamily(fam, series) {
+  const mount = p75(series.mountMain);
+  const rerender = p75(series.rerender);
+  const painted = p75(series.mountPainted);
+  const ok = mount <= fam.budget && rerender <= fam.budget;
+  results.push({
+    name: `family:${fam.name}`,
+    budget: fam.budget,
+    p75: mount,
+    avg: series.mountMain.reduce((a, b) => a + b, 0) / series.mountMain.length,
+    min: Math.min(...series.mountMain),
+    max: Math.max(...series.mountMain),
+    paintedP75: painted,
+    rerenderP75: rerender,
+    ok,
+  });
+  console.log(
+    `  ${ok ? "OK  " : "FAIL"} family:${fam.name}: mount p75 ${mount.toFixed(1)} ms, ` +
+      `re-render p75 ${rerender.toFixed(1)} ms (painted ${painted.toFixed(1)}) — budget ${fam.budget} ms`,
+  );
+  return ok;
+}
+
+/**
  * Runs `build` N times in the page. Returns two series:
  *   main    — mount → forced style/layout, the component's own main-thread cost;
  *   painted — mount → next painted frame (adds the fixed vsync wait, ~16–33 ms,
@@ -98,6 +132,51 @@ async function measure(page, build) {
     }
     document.body.replaceChildren();
     return { main, painted };
+  }, { src, runs: RUNS });
+}
+
+/**
+ * R34-141: mount + re-render per family. Returns three series:
+ *   mountMain    — mount → forced style/layout, the first-render main-thread cost;
+ *   mountPainted — mount → next painted frame (adds the fixed vsync wait);
+ *   rerender     — a host-driven `requestRender()` → forced style/layout.
+ * The first pass is a warm-up (font loading, first layout) and is not recorded.
+ */
+async function measureFamily(page, build) {
+  const src = typeof build === "function" ? build.toString() : build;
+  return page.evaluate(async ({ src, runs }) => {
+    const build = window.eval("(" + src + ")");
+    const mountMain = [];
+    const mountPainted = [];
+    const rerender = [];
+    const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    for (let i = 0; i <= runs; i++) {
+      document.body.replaceChildren();
+      await frame();
+      const t0 = performance.now();
+      const node = build();
+      document.body.appendChild(node);
+      void document.body.offsetHeight; // style + layout
+      const t1 = performance.now();
+      await frame();
+      const t2 = performance.now();
+      // A host-driven re-render through the same reset/restore/render path an
+      // attribute change or a resolved fetch takes. Two microtask yields let the
+      // queued render callback run before the layout read.
+      const r0 = performance.now();
+      node.requestRender();
+      await Promise.resolve();
+      await Promise.resolve();
+      void document.body.offsetHeight;
+      const r1 = performance.now();
+      if (i > 0) {
+        mountMain.push(t1 - t0);
+        mountPainted.push(t2 - t0);
+        rerender.push(r1 - r0);
+      }
+    }
+    document.body.replaceChildren();
+    return { mountMain, mountPainted, rerender };
   }, { src, runs: RUNS });
 }
 
@@ -338,6 +417,113 @@ try {
       }));
     }
     record("interaction-delay", { main: times, painted: times }, BUDGETS["interaction-delay"], "(update-to-paint; includes the frame wait)");
+  }
+
+  // 7. Per-family render budgets (R34-141 / R34-P10). One representative
+  //    component per PERFORMANCE.md family, mounted and re-rendered RUNS times;
+  //    mount and re-render p75 are compared to the family ceiling, painted is
+  //    reported. Interaction is covered by the page-level workload above; the
+  //    split here is mount / re-render / paint / layout per family.
+  console.log("\nPer-family render budgets (mount / re-render / paint):");
+  const FAMILIES = [
+    {
+      name: "form-controls",
+      budget: 8,
+      build: () => {
+        const el = document.createElement("contour-input");
+        el.setAttribute("label", "Route name");
+        el.setAttribute("name", "route");
+        return el;
+      },
+    },
+    {
+      name: "buttons-badges",
+      budget: 4,
+      build: () => {
+        const el = document.createElement("contour-btn");
+        el.setAttribute("variant", "primary");
+        el.textContent = "Export";
+        return el;
+      },
+    },
+    {
+      name: "data-display",
+      budget: 12,
+      build: () => {
+        const el = document.createElement("contour-kpi");
+        el.setAttribute("label", "Active users");
+        el.setAttribute("value", "1,234");
+        el.setAttribute("delta", "+5%");
+        el.setAttribute("direction", "up");
+        return el;
+      },
+    },
+    {
+      name: "charts",
+      budget: 30,
+      build: () => {
+        const el = document.createElement("contour-chart");
+        el.setAttribute("type", "bar");
+        el.setAttribute("axis", "Sales by category");
+        el.setAttribute("data", JSON.stringify({ labels: ["A", "B", "C"], values: [3, 7, 5] }));
+        return el;
+      },
+    },
+    {
+      name: "tables",
+      budget: 60,
+      build: () => {
+        const el = document.createElement("contour-table");
+        const rows = [];
+        for (let r = 0; r < 100; r++) rows.push([r + 1, `Row ${r + 1}`, r % 7, r % 13, r % 31, "—"]);
+        el.setAttribute("columns", JSON.stringify(["#", "Name", "A", "B", "C", "D"]));
+        el.setAttribute("rows", JSON.stringify(rows));
+        return el;
+      },
+    },
+    {
+      name: "overlays",
+      budget: 10,
+      build: () => {
+        const el = document.createElement("contour-dialog");
+        el.setAttribute("label", "Confirm export");
+        const p = document.createElement("p");
+        p.textContent = "Export the current view as a PNG image.";
+        el.appendChild(p);
+        return el;
+      },
+    },
+    {
+      name: "navigation",
+      budget: 15,
+      build: () => {
+        const el = document.createElement("contour-menu");
+        el.setAttribute("items", JSON.stringify([{ label: "Open" }, { label: "Rename" }, { label: "Delete", danger: true }]));
+        return el;
+      },
+    },
+    {
+      name: "map-chrome",
+      budget: 20,
+      build: () => {
+        const el = document.createElement("contour-map-panel");
+        el.setAttribute("title", "Layers");
+        return el;
+      },
+    },
+    {
+      name: "composition",
+      budget: 8,
+      build: () => {
+        const el = document.createElement("contour-panel");
+        el.setAttribute("title", "Live metrics");
+        return el;
+      },
+    },
+  ];
+  for (const fam of FAMILIES) {
+    const series = await measureFamily(page, fam.build);
+    recordFamily(fam, series);
   }
 
   await context.close();

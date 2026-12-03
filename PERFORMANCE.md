@@ -31,8 +31,10 @@ tuning opportunity.
 
 These are ceilings for the initial render only; re-render on attribute change
 should be significantly cheaper (keyed reconciliation, `ensure()`). The
-`perf-budget.mjs` gate will be extended to assert per-component budgets in a
-future pass.
+`perf-budget.mjs` gate asserts these per-family budgets in real Chromium: it
+mounts and re-renders one representative component per family and compares the
+p75 of **mount → style + layout** and of a host-driven `requestRender()` to the
+ceiling, with the painted frame reported beside (R34-141).
 
 ## Measurement
 
@@ -55,6 +57,13 @@ future pass.
   full-screen blur control shows 4.4–6.7 % slow frames, so the zero is not a
   blind instrument. Every blur surface resolves to `backdrop-filter: none`
   under `prefers-reduced-transparency: reduce`.
+- `tools/audit/paint-budget.mjs` is the rest of the paint matrix (R34-146): it
+  measures the per-frame paint cost of backdrop blur, a sticky header under
+  scroll, a `content-visibility: auto` list, a 100-series SVG, a canvas backing
+  store, a shadow stack, a `light-dark()` recalculation and the forced-colour
+  paint path, each held at a 60 fps p75 with under 6 % slow frames. A
+  full-frame readback sensitivity arm at 6× CPU proves the sampler can see a
+  per-frame cost, so the zeros are evidence.
 - `tools/audit/wc-contract.mjs` covers load/render/rerender/leak for a slice.
 - Endurance and contention budgets (R12-07, R12-32) are not yet automated.
 - Field measurement: opt-in hook for INP-shaped interaction timing with
