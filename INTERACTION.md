@@ -52,6 +52,29 @@ keyboard. The policy every scroller in the system follows (`.c-table-wrap`,
 `.c-table-wrap` ancestor, which is the structural half of this policy; the
 attributes above are the keyboard half.
 
+## Viewport height — overlays (R34-85)
+
+A full-height overlay (drawer, sheet, dialog) must fit the *visible* viewport,
+not the layout viewport, so mobile browser toolbars and the on-screen keyboard
+do not clip its controls or push its footer off-screen:
+
+- **Dynamic viewport units.** Size with `block-size: 100dvh` (adapts as toolbars
+  collapse and the keyboard opens), with `100svh` declared first as the fallback
+  (toolbars shown — the smallest the viewport gets). Avoid a bare `100vh`, which
+  is the *largest* viewport and hides the bottom under the toolbar.
+- **Pin to the top, size down.** Use `inset-block-start: 0` + `block-size` (not
+  `inset-block: 0`), so the height is the dvh value and not stretched by a
+  bottom pin.
+- **Keyboard adaptation.** When the keyboard opens, `dvh` shrinks and the overlay
+  reflows; a pinned footer/CTA stays reachable because the box is the visible
+  height. Do not add a fixed-height body that assumes the keyboard is closed.
+- **Safe area.** Pair with the safe-area tokens (`--safe-area-top/bottom/…`) so
+  content clears the notch and home indicator (R34-49).
+
+`.c-drawer` follows this (svh fallback + dvh). Sheets/dialogs that size with
+`100%`/`inset` resolve to the layout viewport and are acceptable, but `dvh` is
+preferred where the overlay can reach the screen edge on mobile.
+
 ## Announcements
 
 - Reorder emits `contour:move` / `contour:reorder` with from/to.

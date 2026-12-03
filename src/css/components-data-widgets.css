@@ -5,7 +5,12 @@
   /* 10. DRAWER */
   .c-drawer {
     position: fixed;
-    inset-block: 0;
+    inset-block-start: 0;
+    /* R34-85: size to the *visible* viewport so mobile toolbars and the
+       on-screen keyboard do not clip the drawer. svh is the fallback (toolbars
+       shown); dvh adapts as they collapse and the keyboard opens. */
+    block-size: 100svh;
+    block-size: 100dvh;
     inset-inline-end: 0;
     inline-size: min(calc(26rem * var(--density, 1)), 100vw);
     display: none;
