@@ -1,7 +1,7 @@
 {
   "version": "1.9.2",
-  "builtAt": "2026-12-03T13:17:24.108Z",
-  "sourceRevision": "520ac757b413b28265be017a9a675582f64ad68c",
+  "builtAt": "2026-12-03T13:54:08.352Z",
+  "sourceRevision": "261d29d8cc4376e9a3f96fffb6de5f3822642f0a",
   "sources": {
     "src/css/base.css": {
       "bytes": 14624,
@@ -299,9 +299,9 @@
       "sha256": "a5fbcb91d342e33f"
     },
     "src/js/wc/forms-groups.mjs": {
-      "bytes": 20095,
-      "mtimeMs": 1796302632301.34,
-      "sha256": "74958a296dfac4ea"
+      "bytes": 20730,
+      "mtimeMs": 1796305287390.581,
+      "sha256": "ed7a2229030a6484"
     },
     "src/js/wc/forms-input.mjs": {
       "bytes": 16342,
@@ -424,9 +424,9 @@
       "sha256": "e3c004dac0dd251e"
     },
     "index.html": {
-      "bytes": 1805488,
-      "mtimeMs": 1796302861127.966,
-      "sha256": "73b14e258d3cb793"
+      "bytes": 1806020,
+      "mtimeMs": 1796304439365.768,
+      "sha256": "151f5fae79119269"
     }
   },
   "outputs": {
@@ -450,7 +450,7 @@
     "contour-wc-data.esm.min.js": 215608,
     "contour-wc-docs.esm.min.js": 35329,
     "contour-wc-feedback.esm.min.js": 67178,
-    "contour-wc-forms.esm.min.js": 86734,
+    "contour-wc-forms.esm.min.js": 86819,
     "contour-wc-interaction.esm.min.js": 54094,
     "contour-wc-layout.esm.min.js": 34928,
     "contour-wc-map.esm.min.js": 88933,
