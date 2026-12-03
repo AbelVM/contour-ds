@@ -538,6 +538,7 @@ node tools/audit/leak-gate.mjs          # 100 mount/unmount cycles: host listene
 node tools/audit/csp-fixture.mjs        # zero Trusted Types violations under require-trusted-types-for 'script' (setHTML sinks)
 node tools/audit/map-contract.mjs       # stub-engine map seam: attach/ready/resize/viewport, re-attach detaches, antimeridian unwrapped
 node tools/audit/check-reflow.mjs       # the reflow contract at the widths it names, both themes, JS off
+node tools/audit/sticky-stress.mjs      # sticky/fixed surfaces stay painted and contained through the full scroll at 320/390/640px (R34-88)
 node tools/audit/guide-contract.mjs     # guide structure: frame ancestry, band extent, specimen paint, snippet hygiene
 node tools/audit/guide-hydration.mjs    # lazy hydration: JS-off complete, deferral real, scroll hydrates all, deep link arrives hydrated
 ```

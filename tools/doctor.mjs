@@ -133,6 +133,7 @@ const gates = [
   ["release-matrix", "node", ["tools/audit/release-matrix.mjs"]],
   ["registry-publish", "node", ["tools/audit/registry-publish.mjs"]],
   ["calm-motion", "node", ["tools/audit/calm-motion.mjs"]],
+  ["sticky-stress", "node", ["tools/audit/sticky-stress.mjs"]],
 ];
 
 // Gates that write to a path another gate reads. They run alone, before the
@@ -193,6 +194,7 @@ const BROWSER_GATES = new Set([
   "state-shapes",
   "affordance-parity",
   "date-grid-nav",
+  "sticky-stress",
   "workspace-shell",
   "command-palette",
 ]);

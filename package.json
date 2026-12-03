@@ -62,6 +62,7 @@
     "check:chart-dpr": "node tools/audit/chart-dpr.mjs",
     "check:chart-names": "node tools/audit/chart-names.mjs",
     "check:reflow": "node tools/audit/check-reflow.mjs",
+    "check:sticky-stress": "node tools/audit/sticky-stress.mjs",
     "check:perf": "node tools/audit/perf-budget.mjs",
     "check:glass": "node tools/audit/glass-budget.mjs",
     "check:workspace-shell": "node tools/audit/workspace-shell.mjs",

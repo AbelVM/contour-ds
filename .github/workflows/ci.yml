@@ -347,6 +347,13 @@ jobs:
       # wide specimen cannot repeat that quietly.
       - name: Reflow contract at the published widths
         run: node tools/audit/check-reflow.mjs
+      # The reflow gate measures the document at rest. This one scrolls every
+      # shipped page through its full height at the zoom/mobile widths and
+      # asserts each sticky/fixed surface (header, rail, sticky thead, popup,
+      # progress, back-to-top) stays painted and horizontally contained, and
+      # that scrolling introduces no horizontal page scroll (R34-88).
+      - name: Sticky/fixed surfaces stay painted and contained through scroll
+        run: node tools/audit/sticky-stress.mjs
       # The guide's structure is a rendered claim, not a source claim: a section
       # can be "inside main" in the markup and outside it after a misplaced close
       # tag (it happened twice), a band can compute full-width and paint clipped,
