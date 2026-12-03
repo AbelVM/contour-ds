@@ -770,7 +770,7 @@ export interface ContourEventMap {
   "contour:submit": { submitting: unknown };
   "contour:stream-state": { running: unknown };
   "contour:tab-change": { index: unknown; label: unknown };
-  "contour:theme-change": { theme: unknown };
+  "contour:theme-change": { source: unknown; theme: unknown; value: unknown };
   "contour:tick": { frame: unknown; interval: unknown; timestamp: unknown };
   "contour:time-change": { progress: unknown; value: unknown };
   "contour:time-range-change": { end: unknown; preset: unknown; start: unknown; timezone: unknown; value: unknown };

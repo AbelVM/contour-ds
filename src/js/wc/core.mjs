@@ -273,7 +273,7 @@
     "contour:submit": { payload: ["submitting"], composed: true },
     "contour:stream-state": { payload: ["running"], composed: true },
     "contour:tab-change": { payload: ["index", "label"], composed: true },
-    "contour:theme-change": { payload: ["theme"], composed: true },
+    "contour:theme-change": { payload: ["source", "theme", "value"], composed: true },
     "contour:tick": { payload: ["frame", "interval", "timestamp"], composed: true },
     "contour:time-change": { payload: ["progress", "value"], composed: true },
     "contour:time-range-change": { payload: ["end", "preset", "start", "timezone", "value"], composed: true },

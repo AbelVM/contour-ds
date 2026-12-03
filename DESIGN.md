@@ -102,6 +102,26 @@ decision, so a product writes one on the semantic layer in its own stylesheet
 changes and sets `color-scheme` in the same block. The guide carries one worked
 example, `daylight`, in `assets/css/docs.css` — as a consumer, not as the system.
 
+### Theme controls and source semantics (R34-80)
+
+Every theme control — the ds.js `[data-scheme-toggle]` button, the native
+`[data-scheme-option]` radios, and the `contour-scheme-toggle` web component —
+shares one contract so a page can mix them freely:
+
+- **One storage key.** The override lives in `localStorage["contour-scheme"]`
+  as `light`, `dark`, or absent (`light dark` = follow the OS). The pre-R25
+  `contour-theme` key is migrated once, then removed.
+- **One render path.** Initial paint, a user override and a cross-tab change all
+  render the same way: set `<meta name="color-scheme">`, publish the resolved
+  `data-theme`, and emit one `contour:theme-change`.
+- **One event shape.** `contour:theme-change` carries
+  `{ theme, source, value }` — `theme` is the resolved concrete scheme,
+  `source` is `"system"` (value `"light dark"`) or `"manual"`, and `value` is the
+  stored choice. Canvas/chart consumers re-read CSS colours on this event.
+- **Cross-tab state.** A `storage` event for `contour-scheme` (or a cleared
+  store, `event.key === null`) re-applies the theme in every tab, not just the
+  one that changed it — so all controls and every tab stay in step.
+
 ## Colour
 
 Five OKLCH families plus a tinted neutral ramp (Basalt, h≈230):
