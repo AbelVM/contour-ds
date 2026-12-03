@@ -1,7 +1,7 @@
 {
   "version": "1.9.2",
-  "builtAt": "2026-12-03T16:15:15.935Z",
-  "sourceRevision": "5e3cff8c7c6aaecadc01c64845a5af3244628413",
+  "builtAt": "2026-12-03T16:35:07.237Z",
+  "sourceRevision": "f72df29cec546b2f2097b815a4515799413e76e5",
   "sources": {
     "src/css/base.css": {
       "bytes": 14624,
@@ -104,14 +104,14 @@
       "sha256": "88fa89bdc02853ba"
     },
     "src/css/components-misc-widgets.css": {
-      "bytes": 24500,
-      "mtimeMs": 1796312462412.079,
-      "sha256": "fdf9b2666f1ab037"
+      "bytes": 24885,
+      "mtimeMs": 1796314879624.4634,
+      "sha256": "47c06116c5fa7516"
     },
     "src/css/components-navigation.css": {
-      "bytes": 14507,
-      "mtimeMs": 1796309539948.9446,
-      "sha256": "e39eb06192e4a4d8"
+      "bytes": 15165,
+      "mtimeMs": 1796315225656.2246,
+      "sha256": "39c391b635f65b19"
     },
     "src/css/components-overlay.css": {
       "bytes": 6848,
@@ -164,9 +164,9 @@
       "sha256": "2bdb39d09a315961"
     },
     "src/css/utilities.css": {
-      "bytes": 20480,
-      "mtimeMs": 1796028745507.5789,
-      "sha256": "8b60a6de1f229fac"
+      "bytes": 20830,
+      "mtimeMs": 1796314884696.547,
+      "sha256": "15b45e1ffbae1c6c"
     },
     "src/css/fonts/ibm-plex-mono-var-italic.woff2": {
       "bytes": 32868,
@@ -425,25 +425,25 @@
     },
     "index.html": {
       "bytes": 1806020,
-      "mtimeMs": 1796314369513.2437,
+      "mtimeMs": 1796315025560.8818,
       "sha256": "a46e5c39a13d9af8"
     }
   },
   "outputs": {
-    "contour.css": 477821,
-    "contour.min.css": 322945,
+    "contour.css": 479214,
+    "contour.min.css": 323393,
     "contour.js": 88659,
     "contour.min.js": 37630,
     "contour.tokens.json": 63893,
     "contour.themes.json": 24190,
-    "contour.components.json": 649504,
+    "contour.components.json": 649529,
     "docs/index.json": 7086,
     "registry/registry.json": 8952,
     "svg/contour-mark.svg": 1727,
-    "surfaces/contour-core.min.css": 219329,
-    "surfaces/contour-data.min.css": 295916,
-    "surfaces/contour-docs.min.css": 237685,
-    "surfaces/contour-landing.min.css": 227983,
+    "surfaces/contour-core.min.css": 219777,
+    "surfaces/contour-data.min.css": 296364,
+    "surfaces/contour-docs.min.css": 238133,
+    "surfaces/contour-landing.min.css": 228431,
     "contour-wc-content.esm.min.js": 65100,
     "contour-wc-core.esm.min.js": 89556,
     "contour-wc-dashboard.esm.min.js": 233220,
@@ -876,7 +876,7 @@
     },
     "stories/registered-elements.stories.js": {
       "bytes": 32691,
-      "mtimeMs": 1796314371280.2712,
+      "mtimeMs": 1796315269173.9546,
       "sha256": "4e8aff39a85c2dc5"
     },
     "stories/select.stories.js": {

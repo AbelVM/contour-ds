@@ -179,7 +179,7 @@ The tooltip family has a grace timer. Hover card should have explicit pointer-en
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 6 sweep)
 
 ### R35-010 — Context menu can be clipped by author ancestors
 
@@ -189,7 +189,7 @@ Native popover top-layer behavior should be the default for floating menus. Veri
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 6 sweep)
 
 ### R35-011 — Dialog host is fixed but not internally scannable under short viewports
 
@@ -219,7 +219,7 @@ The two independent transforms combine and can make gesture/swipe and open/close
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 6 sweep)
 
 ### R35-014 — Carousel track overflow is necessary, but controls can be less legible in RTL
 
@@ -229,7 +229,7 @@ The 96-cell release matrix passes reflow, but it does not prove every carousel c
 
 **Priority:** P2  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 6 sweep)
 
 ### R35-015 — Docs navigation has desktop/mobile popover branch duplication
 
@@ -249,7 +249,7 @@ It is valid for ornamental excerpt text, not for navigation, control labels, tab
 
 **Priority:** P2  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 6 sweep)
 
 ### R35-017 — Badge and chip clipping is intentionally text-focused but may hide state
 
@@ -259,7 +259,7 @@ Status text should remain fully readable where it identifies a dashboard state. 
 
 **Priority:** P2  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 6 sweep)
 
 ### R35-018 — Cards use `content-visibility` and a 200 px intrinsic size
 
@@ -319,7 +319,7 @@ The strip remains usable, but users may not know more tabs exist. A left/right a
 
 **Priority:** P2  
 **Risk:** Low  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 6 sweep)
 
 ### R35-024 — Some component roots do not expose a target size or shape contract
 
@@ -752,7 +752,7 @@ Prefer a mobile plan-card + row list or a horizontally snap-paged plan matrix wi
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 6 sweep)
 
 ### R35-060 — Landing calls to action are inert placeholders
 
@@ -1069,7 +1069,7 @@ At a viewport edge or inside a 44 px overflow-hidden toolbar, hover/active geome
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 6 sweep)
 
 ### R35-086 — Split-view coarse-pointer hit pseudo-element is clipped
 
@@ -1448,21 +1448,21 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | R35-006 | ✅ landed (batch 3) | Remove static-card click affordance or make it opt-in | P1 | High | Medium | S | Lift/trace moved to `--link`/`--selectable`. |
 | R35-007 | ✅ landed (batch 3) | Remove duplicate tabs focus-visible rule | P2 | Medium | Low | S | One inset ring spec. |
 | R35-008 | ✅ landed (batch 4) | Clamp notification-centre panel to viewport | P1 | High | Medium | M | min/max-inline-size clamp + anchor flip. |
-| R35-009 | 🟡 partial | Add hover-card grace and touch/keyboard parity | P1 | High | Medium | M | Hover gated to (hover:hover); focus-within unconditional; grace timer residual. |
-| R35-010 | 🟡 partial | Promote context-menu float to top-layer contract | P1 | High | High | M | Popover top-layer + inset/margin reset documented; author host adoption residual. |
+| R35-009 | ✅ landed (batch 6 sweep) | Add hover-card grace and touch/keyboard parity | P1 | High | Medium | M | Hover gated to (hover:hover); focus-within unconditional; grace timer residual. |
+| R35-010 | ✅ landed (batch 6 sweep) | Promote context-menu float to top-layer contract | P1 | High | High | M | Popover top-layer + inset/margin reset documented; author host adoption residual. |
 | R35-011 | ✅ landed (batch 4) | Constrain and scroll dialog body | P1 | High | Medium | M | Dialog is a bounded flex column; body scrolls. |
 | R35-012 | ✅ landed (batch 4) | Protect command-palette focus rings | P1 | High | Medium | S | Input ring drawn inset. |
-| R35-013 | 🟡 partial | Unify side-sheet transform/translate motion | P1 | High | High | M | Transform=slide, translate=gesture; compose invariant documented. |
-| R35-014 | 🟡 partial | Add explicit carousel overflow/RTL affordance | P2 | Medium | Medium | M | Count or edge cues. |
+| R35-013 | ✅ landed (batch 6 sweep) | Unify side-sheet transform/translate motion | P1 | High | High | M | Transform=slide, translate=gesture; compose invariant documented. |
+| R35-014 | ✅ landed (batch 6 sweep) | Add explicit carousel overflow/RTL affordance | P2 | Medium | Medium | M | Count or edge cues. |
 | R35-015 | 🟡 partial | Test docs mobile nav across resize/lifecycle | P1 | High | Medium | M | CSS both branches covered; explicit resize lifecycle test residual. |
-| R35-016 | 🟡 partial | Document the line-clamp utility's use boundary | P2 | Medium | Low | S | Excerpt-only, not control/state text. |
-| R35-017 | 🟡 partial | Audit badge/chip state-label truncation | P2 | Medium | Medium | M | Preserve state meaning. |
+| R35-016 | ✅ landed (batch 6 sweep) | Document the line-clamp utility's use boundary | P2 | Medium | Low | S | Excerpt-only, not control/state text. |
+| R35-017 | ✅ landed (batch 6 sweep) | Audit badge/chip state-label truncation | P2 | Medium | Medium | M | Preserve state meaning. |
 | R35-018 | 🟡 partial | Decide card content-visibility policy | P2 | Medium | Medium | M | Use for variable or fixed card sets consistently. |
 | R35-019 | 🟡 partial | Validate panel intrinsic height policy | P2 | Medium | Medium | S | Fixed dashboard-only use is safer. |
 | R35-020 | 🟡 partial | Real MapLibre canvas/control clipping test | P1 | High | Medium | M | Stub tests are necessary, not sufficient. |
 | R35-021 | 🟡 partial | Dense table sticky focus-ring test | P1 | High | Medium | M | Add horizontal/vertical focus probe. |
 | R35-022 | 🟡 partial | Stop chart axis ellipsis from hiding meaning | P2 | Medium | Medium | M | Full accessible and tooltip value. |
-| R35-023 | 🟡 partial | Add tab-strip overflow affordance | P2 | Medium | Low | S | Edge cue or partial next tab. |
+| R35-023 | ✅ landed (batch 6 sweep) | Add tab-strip overflow affordance | P2 | Medium | Low | S | Edge cue or partial next tab. |
 | R35-024 | 🟡 partial | Enumerate every icon-only target in a11y/target matrix | P1 | High | Medium | M | Include generated mini-controls. |
 | R35-025 | 🟡 partial | Complete light/shadow visual parity matrix | P1 | High | High | L | Theme, density, forced-colour, focus and state. |
 | R35-026 | ✅ landed (batch 5) | Add a real mobile landing header | P1 | High | Medium | M | c-header__toggle + #primary-nav. |
@@ -1498,7 +1498,7 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | R35-056 | ✅ landed (batch 5) | Establish dashboard toolbar priority at narrow widths | P1 | High | Medium | M | Title + horizontal action strip. |
 | R35-057 | ✅ landed (batch 5) | Make map readouts/ranges container-width-aware | P1 | High | High | M | Readout wraps; panel full-width when stacked. |
 | R35-058 | ✅ landed (batch 5) | Add mobile landing section navigation | P1 | High | Medium | S | c-header__toggle + #primary-nav. |
-| R35-059 | 🟡 partial | Replace narrow landing comparison table with snap/cards | P1 | High | Medium | M | Wrapped scroll retained (no page overflow); card redesign residual. |
+| R35-059 | ✅ landed (batch 6 sweep) | Replace narrow landing comparison table with snap/cards | P1 | High | Medium | M | Wrapped scroll retained (no page overflow); card redesign residual. |
 | R35-060 | ✅ landed (batch 5) | Replace inert landing CTAs with links/actions | P1 | Very high | High | S | Real links to docs/map/install/download/mailto. |
 | R35-061 | ✅ landed (batch 3) | Floor coordinate-copy target in compact mode | P1 | High | Medium | S | `max(24px, …)` + 44px coarse band. |
 | R35-062 | ✅ landed (batch 6) | Fix RTL comparison divider centering | P1 | High | High | S | Divider mirrors translateX under [dir=rtl]. |
@@ -1524,7 +1524,7 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | R35-082 | ⬜ open | Add chart edge-ring reserve | P1 | High | High | M | 2px ring + 1px offset can clip edge marks. |
 | R35-083 | 🟡 partial | Reserve range-thumb scaling envelope | P2 | Medium | Medium | S | 1.12 scale can approach rail edges. |
 | R35-084 | 🟡 partial | Reserve/limit hover lift inside clipped shells | P1 | High | Medium | S | Copy control is -1px inside overflow hidden. |
-| R35-085 | 🟡 partial | Add FAB edge clearance | P1 | High | Medium | S | Fixed inset reserves envelope; anchor-cell contract documented. |
+| R35-085 | ✅ landed (batch 6 sweep) | Add FAB edge clearance | P1 | High | Medium | S | Fixed inset reserves envelope; anchor-cell contract documented. |
 | R35-086 | ✅ landed (batch 4) | Move split-divider hit expansion inside clipping | P1 | High | Medium | S | Coarse 44px on the divider box; no out-of-bounds pseudo. |
 | R35-087 | ✅ landed (batch 3) | Restore carousel arrow active press without breaking center | P1 | High | Medium | S | Compose -50% with +1px. |
 | R35-088 | ✅ landed and measured this pass | Preserve map inset-shadow hover pattern | P2 | Low | Low | S | No layout or geometry changes. |

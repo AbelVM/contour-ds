@@ -28,6 +28,22 @@
     .c-tabs__tab { padding-inline: var(--space-xs); font-size: var(--type-xs); }
   }
 
+  /* R35-023: a scroll-driven edge fade hints that more tabs exist past the
+     boundary (the strip hides its scrollbar). The mask is a no-op when the list
+     is not actually scrollable, so a short row is never faded. */
+  .c-tabs__list {
+    mask-image: linear-gradient(to right, currentColor 0, currentColor 100%);
+  }
+  @supports (animation-timeline: scroll()) {
+    .c-tabs__list {
+      animation: c-tabs-fade linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+  @keyframes c-tabs-fade {
+    to { mask-image: linear-gradient(to right, transparent 0, currentColor 1.5rem, currentColor calc(100% - 1.5rem), transparent 100%); }
+  }
+
   .c-tabs__list::-webkit-scrollbar {
     display: none;
   }

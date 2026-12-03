@@ -7,7 +7,7 @@
     "blocks": 258,
     "elements": 968,
     "variants": 160,
-    "states": 467,
+    "states": 468,
     "tokens": 3098,
     "vars": 16,
     "inputs": 34,
@@ -3048,7 +3048,7 @@
         "components-misc-widgets.css",
         "utilities.css"
       ],
-      "rules": 19,
+      "rules": 21,
       "elements": [
         "c-carousel__dot",
         "c-carousel__dots",
@@ -3064,7 +3064,8 @@
         ".is-active",
         ":active",
         ":hover",
-        ":not(.is-active)"
+        ":not(.is-active)",
+        "[dir=\"rtl\"]"
       ],
       "attributes": [
         "items",
@@ -22461,7 +22462,7 @@
         "components-navigation.css",
         "utilities.css"
       ],
-      "rules": 40,
+      "rules": 42,
       "elements": [
         "c-tabs__close",
         "c-tabs__empty",

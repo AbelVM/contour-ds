@@ -49,6 +49,11 @@
     white-space: nowrap;
   }
 
+  /* R35-016: line-clamp is for ornamental excerpt text only. It silently
+     removes content, so it must not be applied to navigation, control labels,
+     table cells or status messages — a clipped control label is an operable
+     control whose name is hidden. Use it on prose previews, not on anything a
+     user must read in full to act. */
   .u-clamp-2 {
     display: -webkit-box;
     -webkit-line-clamp: 2;

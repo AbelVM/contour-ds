@@ -2485,6 +2485,22 @@
     .c-tabs__tab { padding-inline: var(--space-xs); font-size: var(--type-xs); }
   }
 
+  /* R35-023: a scroll-driven edge fade hints that more tabs exist past the
+     boundary (the strip hides its scrollbar). The mask is a no-op when the list
+     is not actually scrollable, so a short row is never faded. */
+  .c-tabs__list {
+    mask-image: linear-gradient(to right, currentColor 0, currentColor 100%);
+  }
+  @supports (animation-timeline: scroll()) {
+    .c-tabs__list {
+      animation: c-tabs-fade linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+  @keyframes c-tabs-fade {
+    to { mask-image: linear-gradient(to right, transparent 0, currentColor 1.5rem, currentColor calc(100% - 1.5rem), transparent 100%); }
+  }
+
   .c-tabs__list::-webkit-scrollbar {
     display: none;
   }
@@ -6581,6 +6597,12 @@
   .c-carousel__prev:active, .c-carousel__next:active { transform: translateY(calc(-50% + 1px)); }
   .c-carousel__prev { inset-inline-start: var(--space-xs); }
   .c-carousel__next { inset-inline-end: var(--space-xs); }
+  /* R35-014: the track shows one active slide and the `.c-carousel__status`
+     count is the overflow affordance; the arrows are labelled prev/next. The
+     chevrons are physical glyphs, so mirror them under RTL to match the logical
+     direction the buttons already anchor to. */
+  [dir="rtl"] .c-carousel__prev svg,
+  [dir="rtl"] .c-carousel__next svg { transform: scaleX(-1); }
   /* -- Data grid --------------------------------------------------------- */
   .c-data-grid { display: block; overflow: auto; content-visibility: auto; contain-intrinsic-size: auto 300px; }
   .c-data-grid__table { inline-size: 100%; }
@@ -14287,6 +14309,11 @@
     white-space: nowrap;
   }
 
+  /* R35-016: line-clamp is for ornamental excerpt text only. It silently
+     removes content, so it must not be applied to navigation, control labels,
+     table cells or status messages — a clipped control label is an operable
+     control whose name is hidden. Use it on prose previews, not on anything a
+     user must read in full to act. */
   .u-clamp-2 {
     display: -webkit-box;
     -webkit-line-clamp: 2;
