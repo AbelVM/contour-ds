@@ -250,6 +250,13 @@
       color: var(--color-text-strong);
       background: var(--color-surface-2);
     }
+    /* R34-84: the same scroll-spy state that marks the rail marks the mobile
+       dropdown, so the active section is visible in both menus. */
+    .ds-header__mobile-nav nav a[aria-current="true"] {
+      color: var(--color-text-strong);
+      background: var(--color-surface-2);
+      font-weight: var(--weight-semibold);
+    }
   }
 
   /* In-page nav (R16-40): visible only below 390px (the media query is strictly

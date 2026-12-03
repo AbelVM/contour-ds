@@ -458,16 +458,22 @@
   });
 
   /* ---------------------------------------------------------------------
-    5. Section spy — highlights the current section in the spec rail
+    5. Section spy — highlights the current section in every section menu
+    (the desktop rail AND the mobile <details> dropdown) from one scroll
+    state, so the two never disagree about where the reader is (R34-84).
      --------------------------------------------------------------------- */
-  const railLinks = $$("[data-spy] a");
-  if (railLinks.length) {
-    const sections = railLinks
-      .map((link) => document.getElementById(link.getAttribute("href")?.slice(1)))
-      .filter(Boolean);
+  const spyLinks = $$("[data-spy] a, .ds-header__mobile-nav a[href^='#']");
+  if (spyLinks.length) {
+    const sections = [
+      ...new Set(
+        spyLinks
+          .map((link) => document.getElementById(link.getAttribute("href")?.slice(1)))
+          .filter(Boolean),
+      ),
+    ];
 
     const setActive = (id) => {
-      railLinks.forEach((link) => {
+      spyLinks.forEach((link) => {
         const active = link.getAttribute("href") === `#${id}`;
         link.setAttribute("aria-current", active ? "true" : "false");
       });
