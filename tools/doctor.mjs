@@ -48,6 +48,7 @@ const gates = [
   ["check-registry", "node", ["tools/check-registry.mjs"]],
   ["check-ownership", "node", ["tools/check-ownership.mjs"]],
   ["check-breakpoints", "node", ["tools/check-breakpoints.mjs"]],
+  ["check-touch-action", "node", ["tools/check-touch-action.mjs"]],
   ["check-css", "node", ["tools/check-css.mjs"]],
   ["check-dead-css", "node", ["tools/check-dead-css.mjs"]],
   ["check-cvd", "node", ["tools/check-cvd.mjs"]],

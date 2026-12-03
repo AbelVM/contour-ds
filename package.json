@@ -45,6 +45,7 @@
     "check:layout": "node tools/check-layout.mjs",
     "check:ownership": "node tools/check-ownership.mjs",
     "check:breakpoints": "node tools/check-breakpoints.mjs",
+    "check:touch-action": "node tools/check-touch-action.mjs",
     "check:diagnostics": "node tools/check-diagnostics.mjs",
     "check:dsd": "node tools/check-dsd.mjs",
     "check:recipes": "node tools/check-recipes.mjs",

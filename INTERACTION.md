@@ -75,6 +75,49 @@ do not clip its controls or push its footer off-screen:
 `100%`/`inset` resolve to the layout viewport and are acceptable, but `dvh` is
 preferred where the overlay can reach the screen edge on mobile.
 
+## Touch-action ledger (R34-90)
+
+A surface that owns a pointer gesture must tell the browser which native pan it
+is *not* taking — otherwise the browser reads a horizontal drag as a page scroll
+and cancels the drag with `pointercancel`. `touch-action` is a closed
+vocabulary (it cannot be a token), enforced by `tools/check-touch-action.mjs`
+(in the `doctor` sweep): a sheet may only use a ledgered value.
+
+| Value | Role |
+|---|---|
+| `none` | a handle that owns the whole drag (map comparison slider, resize grip) — no native pan at all |
+| `pan-y` | a surface that owns a horizontal drag (carousel track, side sheet, chart plot) or a vertical scroller — the browser keeps vertical page scroll, horizontal reaches the component |
+| `pan-x` | a horizontal-only scroller — the browser keeps horizontal scroll |
+| `manipulation` | buttons — allow pan/zoom but drop the double-tap-zoom delay |
+
+Never fall back to the implicit `auto` on a gesture surface. Add a value here
+**and** to `LEDGER` in `check-touch-action.mjs` in the same change.
+
+## Gesture lifecycle — start / update / end / cancel (R34-34, R34-91)
+
+Every pointer gesture (pan, pinch, swipe, drag) follows one lifecycle, so a
+consumer can reason about any surface the same way:
+
+- **start** — `pointerdown` (or the first pointer of a pinch). Capture the
+  pointer (`setPointerCapture`) so the drag survives leaving the element. Emit a
+  start event (`contour:dragstart`, `contour:gesture-start`, or the surface's
+  existing start event) and pause autoplay.
+- **update** — `pointermove`. The surface follows the pointer (translateX/scale)
+  and emits an update (`contour:drag`, `contour:chart-zoom`, …). The browser's
+  native pan is already excluded by `touch-action` (above).
+- **end (commit)** — `pointerup`. Decide commit on **distance OR velocity**
+  (a fast flick commits a short drag), then emit the end event
+  (`contour:dragend`, `contour:change`, …) and resume autoplay.
+- **cancel** — `pointercancel` **or** `lostpointercapture`. The gesture is
+  aborted (the browser took it, the tab hid, the element was removed): snap back,
+  emit a cancel (`contour:gesture-cancel` or the surface's cancel), and never
+  commit. A cancelled gesture must leave the same state as if it never started.
+
+Velocity is `Δposition / Δt` over the last move; only trust it for a real
+gesture (≥ one frame), and fall back to distance for an instant release. The
+existing drag/zoom surfaces (`contour-drag-handle`, chart pan/pinch, carousel,
+side sheet) already follow this; a new gesture surface must too.
+
 ## Announcements
 
 - Reorder emits `contour:move` / `contour:reorder` with from/to.
