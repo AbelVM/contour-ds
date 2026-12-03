@@ -318,12 +318,21 @@ const PERF_GATES = new Set([
   "locale-rtl",
   "sticky-stress",
   "press-feedback",
+  // R35: wc-contract measures 2025 timing-sensitive assertions (render,
+  // re-render, event ordering); touch-targets measures rendered geometry under
+  // load. In the fast browser pool both flaked under parallel load. Isolate
+  // them in the concurrency-2 perf lane.
+  "wc-contract",
+  "touch-targets",
 ]);
 const cpus = availableParallelism?.() ?? 1;
 const half = Math.max(1, Math.floor(cpus / 2));
 const nodeJobs = Math.max(1, Number(process.env.DOCTOR_JOBS_NODE) || half);
-const browserJobs = Math.max(1, Number(process.env.DOCTOR_JOBS_BROWSER) || half);
-const perfJobs = Math.max(1, Number(process.env.DOCTOR_JOBS_PERF) || Math.min(2, half || 1));
+// R35: the browser pool once defaulted to half the CPUs (12 on a 24-core box),
+// which starved the perf lane (concurrency 1) and flaked paint-budget /
+// press-feedback / wc-contract. Cap it so the perf lane has headroom.
+const browserJobs = Math.max(1, Number(process.env.DOCTOR_JOBS_BROWSER) || Math.max(1, half - 2));
+const perfJobs = Math.max(1, Number(process.env.DOCTOR_JOBS_PERF) || 1);
 
 const nodeWork = present
   .map((g, i) => [g, i])
