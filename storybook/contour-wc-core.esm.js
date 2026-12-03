@@ -532,6 +532,10 @@ export var CONTOUR_VERSION = "1.10.0";
     }
   }
 
+  // R35: hosts that have already logged the contour:show/hide deprecation
+  // warning, so the warning fires once per host rather than on every emission.
+  let wcOverlayDeprecationWarned = null;
+
   /**
    * R24-93: Emit an overlay visibility event. `contour:open`/`contour:close`
    * are the canonical pair; `contour:show`/`contour:hide` are deprecated
@@ -554,12 +558,18 @@ export var CONTOUR_VERSION = "1.10.0";
     }
     // Canonical event first.
     host.dispatchEvent(new CustomEvent(type, { detail, bubbles: true, composed: true }));
-    // Deprecated alias with a one-minor deprecation warning.
+    // Deprecated alias with a one-minor deprecation warning — once per host,
+    // not on every emission (R35: the per-emit warning spammed every open/close
+    // in tests and the guide).
     const alias = isOpen ? "contour:show" : "contour:hide";
-    console.warn(
-      `[Contour] ${alias} is deprecated, use ${type} instead. ` +
-      `Will be removed in v2.0. (host: ${host.tagName || host.constructor.name})`
-    );
+    if (!wcOverlayDeprecationWarned) wcOverlayDeprecationWarned = new WeakSet();
+    if (!wcOverlayDeprecationWarned.has(host)) {
+      wcOverlayDeprecationWarned.add(host);
+      console.warn(
+        `[Contour] ${alias} is deprecated, use ${type} instead. ` +
+        `Will be removed in v2.0. (host: ${host.tagName || host.constructor.name})`
+      );
+    }
     host.dispatchEvent(new CustomEvent(alias, { detail, bubbles: true, composed: true }));
   }
 
@@ -668,6 +678,11 @@ export var CONTOUR_VERSION = "1.10.0";
   export function setContourDiagnostics(on) { DIAG = !!on; }
   export class ContourBase extends _ContourBaseParent {
     static formAssociated = false;
+    // R35: a behavior-only subclass (a withResilience/withBrownout mixin that
+    // adds lifecycle without drawing markup) has nothing to render. Default to
+    // a no-op so connectedCallback/attributeChangedCallback do not throw
+    // "this.render is not a function" — subclasses that draw override it.
+    render() {}
     constructor() {
       super();
       if (this.constructor.formAssociated && typeof this.attachInternals === "function") {
