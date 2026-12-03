@@ -974,10 +974,14 @@
       "label"
     ],
     "contour:theme-change": [
-      "theme"
+      "source",
+      "theme",
+      "value"
     ],
     "contour:tick": [
-      "frame"
+      "frame",
+      "interval",
+      "timestamp"
     ],
     "contour:time-change": [
       "progress",
