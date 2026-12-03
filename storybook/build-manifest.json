@@ -1,7 +1,7 @@
 {
   "version": "1.9.2",
-  "builtAt": "2026-12-03T11:06:33.710Z",
-  "sourceRevision": "4d793c44c686646e02e6eadb4046a47eeb268cd1",
+  "builtAt": "2026-12-03T11:12:50.003Z",
+  "sourceRevision": "0324b7084170d6c182bc31be6214d618971b8f47",
   "sources": {
     "src/css/base.css": {
       "bytes": 14624,
@@ -339,9 +339,9 @@
       "sha256": "71ef99a276a42260"
     },
     "src/js/wc/navigation-menu.mjs": {
-      "bytes": 40179,
-      "mtimeMs": 1796157025008.7588,
-      "sha256": "b637dfb3e61367e2"
+      "bytes": 41463,
+      "mtimeMs": 1796296268440.4001,
+      "sha256": "4beb259430e9e30a"
     },
     "src/js/wc/navigation-shell.mjs": {
       "bytes": 25792,
@@ -455,7 +455,7 @@
     "contour-wc-layout.esm.min.js": 34928,
     "contour-wc-map.esm.min.js": 88933,
     "contour-wc-misc.esm.min.js": 37464,
-    "contour-wc-navigation.esm.min.js": 94965,
+    "contour-wc-navigation.esm.min.js": 95501,
     "contour-wc-ui.esm.min.js": 228281
   }
 }
