@@ -531,8 +531,10 @@
       break-inside: avoid;
     }
 
-    /* Ensure links show their URL. */
-    a[href]::after {
+    /* R34-47: show the URL only for external HTTP(S) links. A fragment
+       (`#section`) or a relative/mailto target prints as its own text — a
+       " (#section)" suffix is noise, not a citation. */
+    a[href^="http"]::after {
       content: " (" attr(href) ")";
       font-size: 0.8em;
       color: var(--color-text-subtle);

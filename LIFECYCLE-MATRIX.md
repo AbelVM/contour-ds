@@ -266,3 +266,30 @@ The shared contract (lifecycle order, delegated listeners, controlled vs uncontr
 | `c-workspace-shell` | — | — | — | — | rebuild |
 
 Total: 258 blocks; 9 keyed, 249 rebuild.
+
+## Notification center — eviction and identity policy (R34-57)
+
+`contour-notification-center` renders a notification list from a JSON `items`
+attribute, or from authored `.c-notification-center__item` children (which take
+precedence). The component owns the *rendering* contract; the host owns the
+*source list* and its lifetime. The policy the two sides share:
+
+- **Limit / windowing.** The list renders the first window (`_notifShown`,
+  default 50) and a "show more" control reveals the rest, so a long list's DOM
+  stays bounded. The host caps the source array; the center never grows it.
+- **Identity.** Items are positional — there is no `id` field and identity is the
+  array index. A consumer that needs stable identity across refreshes keeps its
+  own `id` in the source object and re-orders the array; replacing the array
+  replaces identity wholesale (the center does not diff by key).
+- **Read / unread.** An item's `read` boolean drives the `is-read` class and
+  `data-read`; `current` marks the active item (`aria-current`). Read state is
+  host-owned data, not component state — the center reflects it, it does not
+  store it.
+- **Priority.** There is no priority field; order is array order. A host that
+  needs priority sorts the array before assigning `items`.
+- **Clear scope.** *Dismiss* (`contour:close`-shaped row action) removes the item
+  from the host's list; *archive* keeps it out of the list without the dismiss
+  semantics. Both are per-item, keyboard-reachable, and the host re-renders with
+  the item removed — the center holds no hidden copy.
+- **Malformed payload.** A non-array `items` is an error state (`role="alert"`),
+  never a silent empty panel.
