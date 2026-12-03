@@ -599,6 +599,15 @@ const ORPHAN_LEDGER = {
   "c-time-series__empty": "empty-state placeholder styled by the host data-state hook",
   "c-timeline__empty": "empty-state placeholder styled by the host data-state hook",
 
+  // Extra hook classes the JS adds beside a real styling class: the annotation
+  // buttons carry c-btn (the rule), the color-picker/table empty + selection
+  // nodes carry visually-hidden (the rule). The extra name is a JS/DOM hook
+  // with no dedicated rule of its own.
+  "c-annotation__edit": "hook beside c-btn on the annotation edit button; c-btn carries the rule",
+  "c-annotation__delete": "hook beside c-btn on the annotation delete button; c-btn carries the rule",
+  "c-color-picker__empty": "visually-hidden empty marker; visually-hidden carries the rule",
+  "c-table__selection-status": "visually-hidden selection live region; visually-hidden carries the rule",
+
   // Combobox internals: defined in components-forms.css (§11), so the host
   // rule is a real one and this name is no longer scaffolding.
   // (c-combobox__input, c-combobox__option were ledgered here while the
@@ -3674,10 +3683,19 @@ try {
       {
         const el = await mk("contour-carousel", { items: '["one","two","three"]', autoplay: "500" });
         const r = { pauseBtn: !!el.querySelector(".c-carousel__pause") };
+        // Headless keeps the virtual mouse at (0,0); if the freshly-mounted
+        // carousel lands under it, pointerenter hover-pauses autoplay (correct
+        // component behaviour). Clear it so this arm measures autoplay, not
+        // hover-pause — pause/resume is asserted below.
+        el.dispatchEvent(new Event("pointerleave"));
         let pauses = 0, plays = 0;
         el.addEventListener("contour:pause", () => pauses++);
         el.addEventListener("contour:play", () => plays++);
-        await wait(1200);
+        // The page is heavy by this point (the render-all arm mounted 416 tags
+        // with their own timers/observers), so the first 500 ms autoplay tick
+        // can slip past a tight fixed wait. Poll up to 3 s for the first advance
+        // rather than asserting on a single deadline.
+        for (let i = 0; i < 30 && !(Number(el.getAttribute("index") || "0") > 0); i++) await wait(100);
         r.advanced = Number(el.getAttribute("index") || "0") > 0;
         el.querySelector(".c-carousel__pause").click();
         await wait(20);

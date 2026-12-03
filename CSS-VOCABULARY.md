@@ -32,6 +32,15 @@ this document classifies the *role* of a class.
 - State hooks (loading/error/empty/skeleton) should be standardized across all
   data components, including announcement and retry semantics.
 - Guide-only classes (`ds-`) never appear in `src/`.
+- **Static vs interactive (R34-81).** A block is *interactive* iff a `contour-*`
+  custom element backs it — the element is the behavior, and it is listed with
+  its events in `LIFECYCLE-MATRIX.md` (a block with no element and no
+  `contour:*` event is CSS-only and *static*). A static block must never be
+  described as if it had JS behavior: styling `.c-card` gives you a surface, not
+  a widget; the interactive contract starts at `<contour-card>` and its events.
+  When in doubt, the registry (`dist/contour.components.json` / the
+  `custom-elements.json` manifest) is the authority for which blocks have an
+  element.
 - Deprecated items ship for at least one minor release with a console warning,
   then are removed in the next major (see AGENTS.md deprecation policy).
 

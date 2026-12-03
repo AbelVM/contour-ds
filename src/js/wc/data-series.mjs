@@ -587,7 +587,10 @@ class ContourWidgetState extends ContourBase {
           this.appendChild(badge);
         }
         badge.textContent = label;
-      } else if (this.hasAttribute("data-analysis-state")) {
+      } else {
+        // No input analysis-state: clear any reflected badge unconditionally.
+        // (Reading `data-analysis-state` here made the class read an attribute
+        // it does not observe, so a post-upgrade change could not re-render.)
         setAnalysisState(this, null);
         const badge = this.querySelector(".c-widget-state__analysis");
         if (badge) badge.remove();

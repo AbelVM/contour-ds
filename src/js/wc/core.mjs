@@ -462,7 +462,12 @@
     "autocomplete", "levels", "submit-label",
     "fields", "gap",
     "flush", "head", "preview", "tags", "url",
-    "custom-error",
+    // R34-154/156: the brownout detail and offline lifecycle are read by the
+    // base brownout/offline mixins, so they belong in the shared vocabulary.
+    "brownout-reason", "brownout-recovery", "offline",
+    // `custom-error` is written by the field itself (setCustomValidity) and
+    // observed per-class (forms-field), so it is NOT in the shared list: a
+    // shared entry plus the self-write is the re-entrant arm wc-contract flags.
   ];
 
   /** Resolve an authored heading level while keeping the fallback valid. */
