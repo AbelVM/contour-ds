@@ -3918,15 +3918,15 @@ class ContourDateRange extends ContourBase {
         const fd = new FormData();
         if (start) fd.append(name, start);
         if (end) fd.append(name, end);
-        this._internals.setFormValue(fd);
+        this._setFormValue(fd);
       } else {
-        this._internals.setFormValue(null);
+        this._setFormValue(null);
       }
       const missing = this.hasAttribute("required") && (!start || !end);
       const inverted = !!(start && end && start > end);
-      if (missing) this._internals.setValidity({ valueMissing: true }, "Both dates are required.");
-      else if (inverted) this._internals.setValidity({ customError: true }, "Start must be on or before end.");
-      else this._internals.setValidity({});
+      if (missing) this._setValidity({ valueMissing: true }, "Both dates are required.");
+      else if (inverted) this._setValidity({ customError: true }, "Start must be on or before end.");
+      else this._setValidity({});
       this._setCustomState("data-invalid", missing || inverted);
       for (const input of this.querySelectorAll("input")) input.setAttribute("aria-invalid", String(missing || inverted));
     }
@@ -4225,12 +4225,12 @@ class ContourDatePicker extends ContourBase {
           const fd = new FormData();
           if (s) fd.append(name, s);
           if (e) fd.append(name, e);
-          this._internals.setFormValue(fd);
+          this._setFormValue(fd);
         } else {
-          this._internals.setFormValue(null);
+          this._setFormValue(null);
         }
       } else {
-        this._internals.setFormValue(start && start.value ? start.value : null);
+        this._setFormValue(start && start.value ? start.value : null);
       }
       this._syncValidity(this.hasAttribute("required") && !(start && start.value));
     }
@@ -4402,8 +4402,8 @@ class ContourRating extends ContourBase {
       if (!this._internals) return;
       const name = this.getAttribute("name");
       const value = this.getAttribute("value");
-      if (name && value) this._internals.setFormValue(value);
-      else this._internals.setFormValue(null);
+      if (name && value) this._setFormValue(value);
+      else this._setFormValue(null);
     }
     enhance() {
       if (this._wiredRating) return;
@@ -4883,9 +4883,9 @@ class ContourFileUpload extends ContourBase {
         // declared, not a hard-coded "file" key.
         const key = this.getAttribute("name") || "file";
         Array.from(inp.files).forEach((f) => fd.append(key, f));
-        this._internals.setFormValue(fd);
+        this._setFormValue(fd);
       } else {
-        this._internals.setFormValue(null);
+        this._setFormValue(null);
       }
     }
   }
@@ -5058,7 +5058,7 @@ class ContourTagsInput extends ContourBase {
     // Form-value sync override: tags live as a JSON array on the host, so submit the host's value; required means at least one tag.
     _syncFormValue() {
       if (!this._internals) return;
-      this._internals.setFormValue(this.getAttribute("value") || "[]");
+      this._setFormValue(this.getAttribute("value") || "[]");
       let count = 0;
       try { const p = JSON.parse(this.getAttribute("value") || "[]"); count = Array.isArray(p) ? p.length : 0; } catch (err) { count = (this.getAttribute("value") || "").split(",").filter((s) => s.trim()).length; }
       this._syncValidity(this.hasAttribute("required") && count === 0);

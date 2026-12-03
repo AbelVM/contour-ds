@@ -189,7 +189,7 @@ class ContourCombobox extends ContourBase {
 // Committed value on host attribute; form submits value, field shows label.
        const raw = this.getAttribute("value");
        const value = raw != null && raw !== "" ? raw : null;
-       this._internals.setFormValue(value);
+       this._setFormValue(value);
        this._syncValidity(this.hasAttribute("required") && !value);
      }
      enhance() {
@@ -339,7 +339,7 @@ class ContourField extends ContourBase {
     const sync = () => {
       const input = this.querySelector("input, textarea, select");
       if (!input || !this._internals) return;
-      this._internals.setFormValue(input.value);
+      this._setFormValue(input.value);
       // Mirror required-missing into form association (not just ARIA) so checkValidity fails.
       this._syncValidity(this.hasAttribute("required") && !input.value);
     };

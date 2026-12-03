@@ -1234,6 +1234,20 @@
     }
 
     // Form lifecycle (form-associated components only). The platform calls these on <form>.reset(), on disable by a fieldse...
+    // R35-001/003: the single capability-safe writers. jsdom's attachInternals()
+    // returns an ElementInternals without setFormValue/setValidity; a direct call
+    // throws an unhandled async TypeError (the unit lane then exits non-zero
+    // despite every test passing). Every form family routes through these two
+    // helpers instead of touching `this._internals` directly, so one partial
+    // platform implementation degrades cleanly across the whole family.
+    _setFormValue(value) {
+      if (!this._internals || typeof this._internals.setFormValue !== "function") return;
+      this._internals.setFormValue(value);
+    }
+    _setValidity(flags, msg) {
+      if (!this._internals || typeof this._internals.setValidity !== "function") return;
+      this._internals.setValidity(flags, msg);
+    }
     _syncFormValue() {
       // jsdom's attachInternals() returns an ElementInternals without
       // setFormValue/setValidity; guard so a form-associated component under
@@ -1246,7 +1260,7 @@
       if (!ctl) return;
       const boolean = ctl.type === "checkbox" || ctl.type === "radio";
       const value = boolean ? (ctl.checked ? (ctl.value || "on") : null) : ctl.value;
-      this._internals.setFormValue(value);
+      this._setFormValue(value);
       this._syncValidity(this.hasAttribute("required") && !value);
     }
 
@@ -1272,7 +1286,7 @@
         if (v.tooShort) { flags.tooShort = true; msg = msg || "Value is too short."; }
         if (v.badInput) { flags.badInput = true; msg = msg || "Invalid input."; }
       }
-      this._internals.setValidity(flags, msg);
+      this._setValidity(flags, msg);
       this._setCustomState("data-invalid", Object.keys(flags).length > 0);
     }
 

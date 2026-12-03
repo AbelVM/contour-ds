@@ -67,7 +67,7 @@ class ContourRadioList extends ContourBase {
       const sync = () => {
         const checked = this.querySelector("input.c-radio__input:checked");
         const val = checked ? checked.value : null;
-        if (this._internals) this._internals.setFormValue(val);
+        if (this._internals) this._setFormValue(val);
         // R31-74: reflect the selection into `value` so el.value reads it and a
         // re-render restores it; required reports group validity. The self-write
         // is flagged so it does not re-render and detach the focused radio.
@@ -259,9 +259,9 @@ class ContourCheckboxGroup extends ContourBase {
     if (name && checked.length) {
       const fd = new FormData();
       for (const c of checked) fd.append(name, c.value);
-      this._internals.setFormValue(fd);
+      this._setFormValue(fd);
     } else {
-      this._internals.setFormValue(null);
+      this._setFormValue(null);
     }
     this._syncValidity(this.hasAttribute("required") && !checked.length);
   }
@@ -314,7 +314,7 @@ class ContourSearchField extends ContourBase {
   enhance() {
     const input = this.querySelector("input");
     if (input && this._internals) {
-      this._internals.setFormValue(input.value);
+      this._setFormValue(input.value);
       this._syncValidity(this.hasAttribute("required") && !input.value.trim());
     }
     if (this._wiredSearchField) return;
@@ -323,7 +323,7 @@ class ContourSearchField extends ContourBase {
       const t = e.target;
       if (t && t.matches && t.matches("input")) {
         if (this._internals) {
-          this._internals.setFormValue(t.value);
+          this._setFormValue(t.value);
           this._syncValidity(this.hasAttribute("required") && !t.value.trim());
         }
         this._emitForm("contour:input");
@@ -332,7 +332,7 @@ class ContourSearchField extends ContourBase {
     this.addEventListener("change", (e) => {
       const t = e.target;
       if (!t || !t.matches || !t.matches("input") || !this._internals) return;
-      this._internals.setFormValue(t.value);
+      this._setFormValue(t.value);
       this._emitForm("contour:change");
       this._syncValidity(this.hasAttribute("required") && !t.value.trim());
     });

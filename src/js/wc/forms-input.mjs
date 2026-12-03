@@ -47,7 +47,7 @@ class ContourVersionControl extends ContourBase {
       const sync = () => {
         const select = this.querySelector("select");
         if (!select || !this._internals) return;
-        this._internals.setFormValue(select.value);
+        this._setFormValue(select.value);
       };
       sync();
       if (this._wiredVersion) return;
@@ -113,7 +113,7 @@ class ContourTextarea extends ContourBase {
     enhance() {
       const ta = this.querySelector("textarea");
       if (ta && this._internals) {
-        this._internals.setFormValue(ta.value);
+        this._setFormValue(ta.value);
         this._syncValidity(this.hasAttribute("required") && !ta.value.trim());
       }
       if (this._wiredTextarea) return;
@@ -121,14 +121,14 @@ class ContourTextarea extends ContourBase {
       this.addEventListener("input", (e) => {
         const t = this.querySelector("textarea");
         if (!t || e.target !== t || !this._internals) return;
-        this._internals.setFormValue(t.value);
+        this._setFormValue(t.value);
         this._emitForm("contour:input");
         this._syncValidity(this.hasAttribute("required") && !t.value.trim());
       });
       this.addEventListener("change", (e) => {
         const t = this.querySelector("textarea");
         if (!t || e.target !== t || !this._internals) return;
-        this._internals.setFormValue(t.value);
+        this._setFormValue(t.value);
         this._emitForm("contour:change");
         this._syncValidity(this.hasAttribute("required") && !t.value.trim());
       });
@@ -179,7 +179,7 @@ class ContourInputFull extends ContourBase {
     enhance() {
       const input = this.querySelector("input");
       if (input && this._internals) {
-        this._internals.setFormValue(input.value);
+        this._setFormValue(input.value);
         this._syncValidity(this.hasAttribute("required") && !input.value.trim());
       }
       if (this._wiredInput) return;
@@ -187,14 +187,14 @@ class ContourInputFull extends ContourBase {
       this.addEventListener("input", (e) => {
         const inp = this.querySelector("input");
         if (!inp || e.target !== inp || !this._internals) return;
-        this._internals.setFormValue(inp.value);
+        this._setFormValue(inp.value);
         this._emitForm("contour:input");
         this._syncValidity(this.hasAttribute("required") && !inp.value.trim());
       });
       this.addEventListener("change", (e) => {
         const inp = this.querySelector("input");
         if (!inp || e.target !== inp || !this._internals) return;
-        this._internals.setFormValue(inp.value);
+        this._setFormValue(inp.value);
         this._emitForm("contour:change");
         this._syncValidity(this.hasAttribute("required") && !inp.value.trim());
       });
@@ -255,7 +255,7 @@ class ContourInputGroup extends ContourBase {
     enhance() {
       const input = this.querySelector("input.c-input");
       if (input && this._internals) {
-        this._internals.setFormValue(input.value);
+        this._setFormValue(input.value);
         this._syncValidity(this.hasAttribute("required") && !input.value.trim());
       }
       if (this._wiredInputGroup) return;
@@ -263,14 +263,14 @@ class ContourInputGroup extends ContourBase {
       this.addEventListener("input", (e) => {
         const inp = this.querySelector("input.c-input");
         if (!inp || e.target !== inp || !this._internals) return;
-        this._internals.setFormValue(inp.value);
+        this._setFormValue(inp.value);
         this._emitForm("contour:input");
         this._syncValidity(this.hasAttribute("required") && !inp.value.trim());
       });
       this.addEventListener("change", (e) => {
         const inp = this.querySelector("input.c-input");
         if (!inp || e.target !== inp || !this._internals) return;
-        this._internals.setFormValue(inp.value);
+        this._setFormValue(inp.value);
         this._emitForm("contour:change");
         this._syncValidity(this.hasAttribute("required") && !inp.value.trim());
       });
@@ -281,7 +281,7 @@ class ContourInputGroup extends ContourBase {
           const input = this.querySelector("input.c-input");
           if (input) { input.value = ""; input.focus(); }
           if (this._internals) {
-            this._internals.setFormValue("");
+            this._setFormValue("");
             this._syncValidity(this.hasAttribute("required"));
           }
           this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { value: "" } }));

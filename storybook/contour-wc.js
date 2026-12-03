@@ -1237,6 +1237,20 @@ class ContourBase extends _ContourBaseParent {
     }
 
     // Form lifecycle (form-associated components only). The platform calls these on <form>.reset(), on disable by a fieldse...
+    // R35-001/003: the single capability-safe writers. jsdom's attachInternals()
+    // returns an ElementInternals without setFormValue/setValidity; a direct call
+    // throws an unhandled async TypeError (the unit lane then exits non-zero
+    // despite every test passing). Every form family routes through these two
+    // helpers instead of touching `this._internals` directly, so one partial
+    // platform implementation degrades cleanly across the whole family.
+    _setFormValue(value) {
+      if (!this._internals || typeof this._internals.setFormValue !== "function") return;
+      this._internals.setFormValue(value);
+    }
+    _setValidity(flags, msg) {
+      if (!this._internals || typeof this._internals.setValidity !== "function") return;
+      this._internals.setValidity(flags, msg);
+    }
     _syncFormValue() {
       // jsdom's attachInternals() returns an ElementInternals without
       // setFormValue/setValidity; guard so a form-associated component under
@@ -1249,7 +1263,7 @@ class ContourBase extends _ContourBaseParent {
       if (!ctl) return;
       const boolean = ctl.type === "checkbox" || ctl.type === "radio";
       const value = boolean ? (ctl.checked ? (ctl.value || "on") : null) : ctl.value;
-      this._internals.setFormValue(value);
+      this._setFormValue(value);
       this._syncValidity(this.hasAttribute("required") && !value);
     }
 
@@ -1275,7 +1289,7 @@ class ContourBase extends _ContourBaseParent {
         if (v.tooShort) { flags.tooShort = true; msg = msg || "Value is too short."; }
         if (v.badInput) { flags.badInput = true; msg = msg || "Invalid input."; }
       }
-      this._internals.setValidity(flags, msg);
+      this._setValidity(flags, msg);
       this._setCustomState("data-invalid", Object.keys(flags).length > 0);
     }
 
@@ -14506,7 +14520,7 @@ class ContourCombobox extends ContourBase {
 // Committed value on host attribute; form submits value, field shows label.
        const raw = this.getAttribute("value");
        const value = raw != null && raw !== "" ? raw : null;
-       this._internals.setFormValue(value);
+       this._setFormValue(value);
        this._syncValidity(this.hasAttribute("required") && !value);
      }
      enhance() {
@@ -14656,7 +14670,7 @@ class ContourField extends ContourBase {
     const sync = () => {
       const input = this.querySelector("input, textarea, select");
       if (!input || !this._internals) return;
-      this._internals.setFormValue(input.value);
+      this._setFormValue(input.value);
       // Mirror required-missing into form association (not just ARIA) so checkValidity fails.
       this._syncValidity(this.hasAttribute("required") && !input.value);
     };
@@ -15615,7 +15629,7 @@ class ContourVersionControl extends ContourBase {
       const sync = () => {
         const select = this.querySelector("select");
         if (!select || !this._internals) return;
-        this._internals.setFormValue(select.value);
+        this._setFormValue(select.value);
       };
       sync();
       if (this._wiredVersion) return;
@@ -15681,7 +15695,7 @@ class ContourTextarea extends ContourBase {
     enhance() {
       const ta = this.querySelector("textarea");
       if (ta && this._internals) {
-        this._internals.setFormValue(ta.value);
+        this._setFormValue(ta.value);
         this._syncValidity(this.hasAttribute("required") && !ta.value.trim());
       }
       if (this._wiredTextarea) return;
@@ -15689,14 +15703,14 @@ class ContourTextarea extends ContourBase {
       this.addEventListener("input", (e) => {
         const t = this.querySelector("textarea");
         if (!t || e.target !== t || !this._internals) return;
-        this._internals.setFormValue(t.value);
+        this._setFormValue(t.value);
         this._emitForm("contour:input");
         this._syncValidity(this.hasAttribute("required") && !t.value.trim());
       });
       this.addEventListener("change", (e) => {
         const t = this.querySelector("textarea");
         if (!t || e.target !== t || !this._internals) return;
-        this._internals.setFormValue(t.value);
+        this._setFormValue(t.value);
         this._emitForm("contour:change");
         this._syncValidity(this.hasAttribute("required") && !t.value.trim());
       });
@@ -15747,7 +15761,7 @@ class ContourInputFull extends ContourBase {
     enhance() {
       const input = this.querySelector("input");
       if (input && this._internals) {
-        this._internals.setFormValue(input.value);
+        this._setFormValue(input.value);
         this._syncValidity(this.hasAttribute("required") && !input.value.trim());
       }
       if (this._wiredInput) return;
@@ -15755,14 +15769,14 @@ class ContourInputFull extends ContourBase {
       this.addEventListener("input", (e) => {
         const inp = this.querySelector("input");
         if (!inp || e.target !== inp || !this._internals) return;
-        this._internals.setFormValue(inp.value);
+        this._setFormValue(inp.value);
         this._emitForm("contour:input");
         this._syncValidity(this.hasAttribute("required") && !inp.value.trim());
       });
       this.addEventListener("change", (e) => {
         const inp = this.querySelector("input");
         if (!inp || e.target !== inp || !this._internals) return;
-        this._internals.setFormValue(inp.value);
+        this._setFormValue(inp.value);
         this._emitForm("contour:change");
         this._syncValidity(this.hasAttribute("required") && !inp.value.trim());
       });
@@ -15823,7 +15837,7 @@ class ContourInputGroup extends ContourBase {
     enhance() {
       const input = this.querySelector("input.c-input");
       if (input && this._internals) {
-        this._internals.setFormValue(input.value);
+        this._setFormValue(input.value);
         this._syncValidity(this.hasAttribute("required") && !input.value.trim());
       }
       if (this._wiredInputGroup) return;
@@ -15831,14 +15845,14 @@ class ContourInputGroup extends ContourBase {
       this.addEventListener("input", (e) => {
         const inp = this.querySelector("input.c-input");
         if (!inp || e.target !== inp || !this._internals) return;
-        this._internals.setFormValue(inp.value);
+        this._setFormValue(inp.value);
         this._emitForm("contour:input");
         this._syncValidity(this.hasAttribute("required") && !inp.value.trim());
       });
       this.addEventListener("change", (e) => {
         const inp = this.querySelector("input.c-input");
         if (!inp || e.target !== inp || !this._internals) return;
-        this._internals.setFormValue(inp.value);
+        this._setFormValue(inp.value);
         this._emitForm("contour:change");
         this._syncValidity(this.hasAttribute("required") && !inp.value.trim());
       });
@@ -15849,7 +15863,7 @@ class ContourInputGroup extends ContourBase {
           const input = this.querySelector("input.c-input");
           if (input) { input.value = ""; input.focus(); }
           if (this._internals) {
-            this._internals.setFormValue("");
+            this._setFormValue("");
             this._syncValidity(this.hasAttribute("required"));
           }
           this.dispatchEvent(new CustomEvent("contour:change", { bubbles: true, composed: true, detail: { value: "" } }));
@@ -15927,7 +15941,7 @@ class ContourRadioList extends ContourBase {
       const sync = () => {
         const checked = this.querySelector("input.c-radio__input:checked");
         const val = checked ? checked.value : null;
-        if (this._internals) this._internals.setFormValue(val);
+        if (this._internals) this._setFormValue(val);
         // R31-74: reflect the selection into `value` so el.value reads it and a
         // re-render restores it; required reports group validity. The self-write
         // is flagged so it does not re-render and detach the focused radio.
@@ -16065,8 +16079,16 @@ class ContourCheckboxGroup extends ContourBase {
     if (selected.length) {
       const apply = () => {
         if (!this.isConnected) return;
+        // Enforce the EXACT, CURRENT selection — re-read the live value, do not
+        // trust the snapshot captured when this render ran. A reset schedules an
+        // apply on a microtask AND a frame; if the user unchecks before that
+        // frame fires (a loaded machine delays rAF past the test's settle), a
+        // snapshot-based apply would re-check the old box and the required group
+        // would never report empty. Reading the live value makes a stale apply a
+        // no-op that agrees with the newest state.
+        const current = (this.getAttribute("value") || "").split(",").map((s) => s.trim()).filter(Boolean);
         for (const input of this.querySelectorAll("input[type=checkbox]")) {
-          if (selected.includes(input.value)) input.checked = true;
+          input.checked = current.includes(input.value);
         }
         if (this._internals) this._syncFormValue();
       };
@@ -16111,9 +16133,9 @@ class ContourCheckboxGroup extends ContourBase {
     if (name && checked.length) {
       const fd = new FormData();
       for (const c of checked) fd.append(name, c.value);
-      this._internals.setFormValue(fd);
+      this._setFormValue(fd);
     } else {
-      this._internals.setFormValue(null);
+      this._setFormValue(null);
     }
     this._syncValidity(this.hasAttribute("required") && !checked.length);
   }
@@ -16166,7 +16188,7 @@ class ContourSearchField extends ContourBase {
   enhance() {
     const input = this.querySelector("input");
     if (input && this._internals) {
-      this._internals.setFormValue(input.value);
+      this._setFormValue(input.value);
       this._syncValidity(this.hasAttribute("required") && !input.value.trim());
     }
     if (this._wiredSearchField) return;
@@ -16175,7 +16197,7 @@ class ContourSearchField extends ContourBase {
       const t = e.target;
       if (t && t.matches && t.matches("input")) {
         if (this._internals) {
-          this._internals.setFormValue(t.value);
+          this._setFormValue(t.value);
           this._syncValidity(this.hasAttribute("required") && !t.value.trim());
         }
         this._emitForm("contour:input");
@@ -16184,7 +16206,7 @@ class ContourSearchField extends ContourBase {
     this.addEventListener("change", (e) => {
       const t = e.target;
       if (!t || !t.matches || !t.matches("input") || !this._internals) return;
-      this._internals.setFormValue(t.value);
+      this._setFormValue(t.value);
       this._emitForm("contour:change");
       this._syncValidity(this.hasAttribute("required") && !t.value.trim());
     });
@@ -25187,15 +25209,15 @@ class ContourDateRange extends ContourBase {
         const fd = new FormData();
         if (start) fd.append(name, start);
         if (end) fd.append(name, end);
-        this._internals.setFormValue(fd);
+        this._setFormValue(fd);
       } else {
-        this._internals.setFormValue(null);
+        this._setFormValue(null);
       }
       const missing = this.hasAttribute("required") && (!start || !end);
       const inverted = !!(start && end && start > end);
-      if (missing) this._internals.setValidity({ valueMissing: true }, "Both dates are required.");
-      else if (inverted) this._internals.setValidity({ customError: true }, "Start must be on or before end.");
-      else this._internals.setValidity({});
+      if (missing) this._setValidity({ valueMissing: true }, "Both dates are required.");
+      else if (inverted) this._setValidity({ customError: true }, "Start must be on or before end.");
+      else this._setValidity({});
       this._setCustomState("data-invalid", missing || inverted);
       for (const input of this.querySelectorAll("input")) input.setAttribute("aria-invalid", String(missing || inverted));
     }
@@ -25494,12 +25516,12 @@ class ContourDatePicker extends ContourBase {
           const fd = new FormData();
           if (s) fd.append(name, s);
           if (e) fd.append(name, e);
-          this._internals.setFormValue(fd);
+          this._setFormValue(fd);
         } else {
-          this._internals.setFormValue(null);
+          this._setFormValue(null);
         }
       } else {
-        this._internals.setFormValue(start && start.value ? start.value : null);
+        this._setFormValue(start && start.value ? start.value : null);
       }
       this._syncValidity(this.hasAttribute("required") && !(start && start.value));
     }
@@ -25671,8 +25693,8 @@ class ContourRating extends ContourBase {
       if (!this._internals) return;
       const name = this.getAttribute("name");
       const value = this.getAttribute("value");
-      if (name && value) this._internals.setFormValue(value);
-      else this._internals.setFormValue(null);
+      if (name && value) this._setFormValue(value);
+      else this._setFormValue(null);
     }
     enhance() {
       if (this._wiredRating) return;
@@ -26152,9 +26174,9 @@ class ContourFileUpload extends ContourBase {
         // declared, not a hard-coded "file" key.
         const key = this.getAttribute("name") || "file";
         Array.from(inp.files).forEach((f) => fd.append(key, f));
-        this._internals.setFormValue(fd);
+        this._setFormValue(fd);
       } else {
-        this._internals.setFormValue(null);
+        this._setFormValue(null);
       }
     }
   }
@@ -26327,7 +26349,7 @@ class ContourTagsInput extends ContourBase {
     // Form-value sync override: tags live as a JSON array on the host, so submit the host's value; required means at least one tag.
     _syncFormValue() {
       if (!this._internals) return;
-      this._internals.setFormValue(this.getAttribute("value") || "[]");
+      this._setFormValue(this.getAttribute("value") || "[]");
       let count = 0;
       try { const p = JSON.parse(this.getAttribute("value") || "[]"); count = Array.isArray(p) ? p.length : 0; } catch (err) { count = (this.getAttribute("value") || "").split(",").filter((s) => s.trim()).length; }
       this._syncValidity(this.hasAttribute("required") && count === 0);
