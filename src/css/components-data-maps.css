@@ -1529,16 +1529,18 @@
     border-radius: var(--radius-pill);
     background: currentColor;
   }
-  /* R34-23: expand the thin divider's hit area to ~44px on a coarse pointer
-     via a transparent ::before (the grip is ::after). */
+  /* R35-086: on a coarse pointer the divider owns a 44px hit area directly on
+     its own box rather than via an out-of-bounds `::before` (which the
+     `overflow: hidden` split-view root clipped). The visible 2px grip stays on
+     ::after; only the hit box grows. */
   @media (pointer: coarse) {
     .c-split-view__divider {
-      position: relative;
+      inline-size: var(--target-control);
+      min-inline-size: var(--target-control);
     }
-    .c-split-view__divider::before {
-      content: "";
-      position: absolute;
-      inset: -10px;
+    .c-split-view--vertical .c-split-view__divider {
+      block-size: var(--target-control);
+      min-block-size: var(--target-control);
     }
   }
   .c-split-view__divider:hover,

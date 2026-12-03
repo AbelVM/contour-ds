@@ -219,6 +219,10 @@
     margin-block-start: var(--space-2xs);
   }
   /* -- FAB --------------------------------------------------------------- */
+  /* R35-085: the FAB lifts -1px on hover and +1px on active. Its fixed
+     `inset-block-end`/`inset-inline-end` of --space-lg already reserves more
+     than the 1px press envelope from the viewport edge; a consumer placing it
+     inside a clipped toolbar must reserve the same 2-4px in the anchor cell. */
   .c-fab {
     position: fixed;
     inset-block-end: var(--space-lg);

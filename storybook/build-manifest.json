@@ -1,7 +1,7 @@
 {
   "version": "1.9.2",
-  "builtAt": "2026-12-03T15:01:31.867Z",
-  "sourceRevision": "3e3257ec98f876e1a130ab8216184175d58ff014",
+  "builtAt": "2026-12-03T15:48:39.820Z",
+  "sourceRevision": "ddea397815868c8a26459dcfd6187916bc5217a2",
   "sources": {
     "src/css/base.css": {
       "bytes": 14624,
@@ -34,9 +34,9 @@
       "sha256": "05852c407516a2e6"
     },
     "src/css/components-data-maps.css": {
-      "bytes": 44639,
-      "mtimeMs": 1796309475638.829,
-      "sha256": "eca1c12df429b4e6"
+      "bytes": 44875,
+      "mtimeMs": 1796312477287.3806,
+      "sha256": "fa95d408305df77e"
     },
     "src/css/components-data-tables.css": {
       "bytes": 11051,
@@ -59,9 +59,9 @@
       "sha256": "ce54a0564300fa1b"
     },
     "src/css/components-docs.css": {
-      "bytes": 24903,
-      "mtimeMs": 1796074285822.4314,
-      "sha256": "7a6f724e0b38dbfa"
+      "bytes": 25239,
+      "mtimeMs": 1796312472784.2896,
+      "sha256": "6b047059461ac775"
     },
     "src/css/components-forms.css": {
       "bytes": 16775,
@@ -89,14 +89,14 @@
       "sha256": "53a3905e9bcad7b9"
     },
     "src/css/components-misc-inputs.css": {
-      "bytes": 8131,
-      "mtimeMs": 1796295213789.273,
-      "sha256": "9f3c344ce85baa9f"
+      "bytes": 8441,
+      "mtimeMs": 1796312483741.5112,
+      "sha256": "23f8c7939819565f"
     },
     "src/css/components-misc-overlays.css": {
-      "bytes": 21030,
-      "mtimeMs": 1796025861031.266,
-      "sha256": "e3b757070e532dbf"
+      "bytes": 21924,
+      "mtimeMs": 1796312369542.1675,
+      "sha256": "1dedb467f2109136"
     },
     "src/css/components-misc-shell.css": {
       "bytes": 6766,
@@ -104,9 +104,9 @@
       "sha256": "88fa89bdc02853ba"
     },
     "src/css/components-misc-widgets.css": {
-      "bytes": 23462,
-      "mtimeMs": 1796309368099.959,
-      "sha256": "c39d416c69a6c36b"
+      "bytes": 24500,
+      "mtimeMs": 1796312462412.079,
+      "sha256": "fdf9b2666f1ab037"
     },
     "src/css/components-navigation.css": {
       "bytes": 14507,
@@ -114,14 +114,14 @@
       "sha256": "e39eb06192e4a4d8"
     },
     "src/css/components-overlay.css": {
-      "bytes": 6320,
-      "mtimeMs": 1796309532758.82,
-      "sha256": "479c7e7c3c126a8f"
+      "bytes": 6848,
+      "mtimeMs": 1796312375005.2815,
+      "sha256": "cda407ee4b6537b1"
     },
     "src/css/components-shell.css": {
-      "bytes": 17469,
-      "mtimeMs": 1796159122363.8364,
-      "sha256": "264f31b7384a59d9"
+      "bytes": 17653,
+      "mtimeMs": 1796312437768.5767,
+      "sha256": "cabf5ed114e69417"
     },
     "src/css/components.css": {
       "bytes": 37,
@@ -425,25 +425,25 @@
     },
     "index.html": {
       "bytes": 1806020,
-      "mtimeMs": 1796309574012.535,
-      "sha256": "4a3e2ed2c6b49348"
+      "mtimeMs": 1796312710542.978,
+      "sha256": "a46e5c39a13d9af8"
     }
   },
   "outputs": {
-    "contour.css": 473642,
-    "contour.min.css": 321995,
+    "contour.css": 477168,
+    "contour.min.css": 322814,
     "contour.js": 88659,
     "contour.min.js": 37630,
     "contour.tokens.json": 63893,
     "contour.themes.json": 24190,
-    "contour.components.json": 649299,
+    "contour.components.json": 649454,
     "docs/index.json": 7086,
     "registry/registry.json": 8952,
     "svg/contour-mark.svg": 1727,
-    "surfaces/contour-core.min.css": 218737,
-    "surfaces/contour-data.min.css": 295095,
-    "surfaces/contour-docs.min.css": 236964,
-    "surfaces/contour-landing.min.css": 227391,
+    "surfaces/contour-core.min.css": 219329,
+    "surfaces/contour-data.min.css": 295785,
+    "surfaces/contour-docs.min.css": 237685,
+    "surfaces/contour-landing.min.css": 227983,
     "contour-wc-content.esm.min.js": 65100,
     "contour-wc-core.esm.min.js": 89556,
     "contour-wc-dashboard.esm.min.js": 233220,
@@ -876,7 +876,7 @@
     },
     "stories/registered-elements.stories.js": {
       "bytes": 32691,
-      "mtimeMs": 1796309575910.5676,
+      "mtimeMs": 1796312712520.016,
       "sha256": "4e8aff39a85c2dc5"
     },
     "stories/select.stories.js": {

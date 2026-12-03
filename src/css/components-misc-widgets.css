@@ -15,7 +15,18 @@
   .c-file-upload__preview-name { font-size: var(--type-xs); color: var(--color-text-muted);     max-inline-size: calc(8rem * var(--density, 1)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   /* -- Notification center ----------------------------------------------- */
   .c-notification-center { position: relative; display: inline-block; }
-  .c-notification-center__panel { position: absolute; inset-block-start: 100%; inset-inline-end: 0; z-index: var(--z-tooltip); margin-block-start: var(--space-2xs); min-inline-size: 16rem; background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-xs); box-shadow: var(--shadow-md); opacity: 0; translate: 0 calc(var(--reveal-distance) * 0.2); transition: opacity var(--dur-fast) var(--ease-standard), translate var(--dur-fast) var(--ease-out-expo), display var(--dur-fast) allow-discrete; }
+  .c-notification-center__panel { position: absolute; inset-block-start: 100%; inset-inline-end: 0; z-index: var(--z-tooltip); margin-block-start: var(--space-2xs); /* R35-008: clamp to the viewport so a right-anchored panel cannot create horizontal overflow at 320px. min-inline-size is a floor, max-inline-size the ceiling. */ min-inline-size: min(16rem, calc(100vw - 2rem)); max-inline-size: calc(100vw - 2rem); background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-xs); box-shadow: var(--shadow-md); opacity: 0; translate: 0 calc(var(--reveal-distance) * 0.2); transition: opacity var(--dur-fast) var(--ease-standard), translate var(--dur-fast) var(--ease-out-expo), display var(--dur-fast) allow-discrete; }
+  /* R35-008: when CSS anchor positioning is available, flip the panel to stay in view rather than relying on the static end-anchor. */
+  @supports (anchor-name: --x) {
+    .c-notification-center__panel {
+      position: absolute;
+      inset: auto;
+      margin: 0;
+      position-area: block-start;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+      position-try-order: most-block-size;
+    }
+  }
   .c-notification-center__panel:not([hidden]) { opacity: 1; translate: 0 0; @starting-style { opacity: 0; translate: 0 calc(var(--reveal-distance) * 0.2); } }
   .c-notification-center__item { padding: var(--space-2xs) var(--space-xs); font-size: var(--type-sm); }
   .c-notification-center__badge { position: absolute;     inset-block-start: calc(var(--space-3xs) * -1 * var(--density, 1));
@@ -97,6 +108,11 @@
   /* -- Badge overflow ---------------------------------------------------- */
   .c-badge-overflow { display: inline-flex; }
   /* -- Side sheet -------------------------------------------------------- */
+  /* R35-013: one canonical model — `transform` owns the open/close slide and
+     the separate `translate` property owns the live gesture offset
+     (`--sheet-swipe-x`). They are independent CSS properties that compose
+     additively, so a swipe and an open/close restore never double-apply; the
+     gesture is zeroed on release and the transform transition takes over. */
   .c-side-sheet { position: fixed; inset-block: 0; inline-size: min(24rem, 90vw); z-index: var(--z-drawer); background: var(--color-surface-1); box-shadow: var(--shadow-lg); padding: var(--space-md); transform: translateX(100%); translate: var(--sheet-swipe-x, 0) 0; transition: transform var(--dur-base) var(--ease-standard), translate var(--dur-fast) var(--ease-spring); overflow-y: auto; scrollbar-gutter: stable; touch-action: pan-y; }
   /* R33-110: swipe-to-close drag (translate composes with the open/close transform). */
   .c-side-sheet.is-swiping { transition: none; }

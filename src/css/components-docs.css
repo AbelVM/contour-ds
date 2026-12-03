@@ -443,6 +443,14 @@
         color: var(--color-text);
       }
 
+      /* R35-081: `.c-code-tabs` is `overflow: hidden` to protect its radius, so
+         a positive outline offset on a tab would be clipped at the list edge.
+         Draw the focus ring inset. */
+      &:focus-visible {
+        outline: 2px solid var(--color-focus-ring, var(--color-primary));
+        outline-offset: -2px;
+      }
+
       &[aria-selected="true"] {
         color: var(--color-text-strong);
         background: var(--color-code-bg);

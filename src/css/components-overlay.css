@@ -23,7 +23,11 @@
   }
 
   .c-dialog[open] {
-    display: block;
+    /* R35-011/064: a fixed modal is a bounded column — head and foot stay
+       reachable, only the body scrolls. Without this a long title/form/actions
+       push the whole dialog past a short viewport and the foot is unreachable. */
+    display: flex;
+    flex-direction: column;
     position: fixed;
     inset: 0;
     z-index: var(--z-modal, 1000);
@@ -34,6 +38,18 @@
       opacity: 0;
       transform: scale(0.95) translateY(4px);
     }
+  }
+
+  /* R35-011/064: head and foot are fixed-size; the body is the scroll region. */
+  .c-dialog__head,
+  .c-dialog__foot {
+    flex: none;
+  }
+  .c-dialog__body {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
   }
 
   /* R34-02: the host is a fixed modal, not a native <dialog>, so this ::backdrop

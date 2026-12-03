@@ -137,9 +137,12 @@
     color: var(--color-text);
   }
 
+  /* R35-012: the shell is `overflow: hidden` to protect the radius, so a
+     positive outline offset on the top input would be clipped at the top edge.
+     Draw the ring inset. */
   .c-command__field:focus-visible {
     outline: 2px solid var(--color-focus-ring, var(--color-primary));
-    outline-offset: 2px;
+    outline-offset: -2px;
   }
 
   .c-command__field::placeholder {
