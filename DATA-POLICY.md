@@ -24,6 +24,30 @@ flow-map, isochrone, catchment).
   cleanup. Cache policy and stale-while-refreshing are per-component but must
   use these primitives.
 
+## Streaming freshness / gap / sequence (R34-54)
+
+A streaming chart (`contour-streaming-chart`) emits a monotonic `contour:tick`
+per interval and a `contour:stream-state` on every running/paused transition.
+The freshness contract every consumer reads the same way:
+
+- **Sequence.** `contour:tick.detail.frame` is a monotonic counter — the
+  sequence. A gap in the sequence (frame *n* then *n+2*) means a tick was
+  dropped; never assume contiguity.
+- **Timestamp.** `contour:tick.detail.timestamp` is the emit time (ms). Use it
+  for "time since last datum", never the frame count.
+- **Interval / gap.** `contour:tick.detail.interval` is the expected cadence
+  (ms). A **gap** is an inter-tick delta greater than `interval` (a tick was
+  late or missed); the consumer detects it from `timestamp` deltas — the chart
+  does not invent a second clock.
+- **Paused.** `pause` (attribute or the user's play/pause control) and an
+  off-screen tab stop the loop; `contour:stream-state {running:false}` fires.
+  A paused stream is not stalled — it is intentionally not ticking.
+- **Stalled.** No tick for N consecutive intervals while `running` is true. The
+  page owns the threshold (N) and the "reconnecting…" affordance; the chart
+  only guarantees the timestamped ticks to measure it.
+- **Brownout.** `brownout` / `brownout-level` shed chrome (gridlines, then
+  marks) under load — a degraded *presentation*, not an error or a stall.
+
 ## Announcements
 
 - Loading/error/empty states are not live regions themselves; the host's

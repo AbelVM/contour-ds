@@ -274,7 +274,7 @@
     "contour:stream-state": { payload: ["running"], composed: true },
     "contour:tab-change": { payload: ["index", "label"], composed: true },
     "contour:theme-change": { payload: ["theme"], composed: true },
-    "contour:tick": { payload: ["frame"], composed: true },
+    "contour:tick": { payload: ["frame", "interval", "timestamp"], composed: true },
     "contour:time-change": { payload: ["progress", "value"], composed: true },
     "contour:time-range-change": { payload: ["end", "preset", "start", "timezone", "value"], composed: true },
     "contour:toggle": { payload: ["collapsed", "expanded", "label", "open", "path", "playing"], composed: true },
