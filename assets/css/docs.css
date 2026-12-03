@@ -1782,10 +1782,15 @@
    is fully usable without it). guide.js reveals it on first visit.
    ========================================================================= */
 .ds-onboard {
-  display: none;
+  /* R34-76: reveal by animating grid-template-rows 0fr -> 1fr so the content
+     below slides down smoothly instead of jumping when the banner appears.
+     Collapsed + visibility:hidden by default, so no-JS shows nothing and the
+     hidden banner's controls leave the tab order. */
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
   position: relative;
   margin-block: 0;
-  padding: var(--space-md) var(--space-lg);
   background: var(--color-primary-soft);
   border-block-end: 1px solid var(--color-border);
   font-size: var(--type-sm);
@@ -1793,14 +1798,21 @@
   opacity: 0;
   transform: translateY(-0.5rem);
   transition:
+    grid-template-rows var(--dur-base) var(--ease-out-expo),
     opacity var(--dur-base) var(--ease-out-expo),
-    transform var(--dur-base) var(--ease-out-expo);
+    transform var(--dur-base) var(--ease-out-expo),
+    visibility 0s linear var(--dur-base);
 }
 
 .ds-onboard[data-visible="true"] {
-  display: block;
+  grid-template-rows: 1fr;
+  visibility: visible;
   opacity: 1;
   transform: translateY(0);
+  transition:
+    grid-template-rows var(--dur-base) var(--ease-out-expo),
+    opacity var(--dur-base) var(--ease-out-expo),
+    transform var(--dur-base) var(--ease-out-expo);
 }
 
 .ds-onboard.is-leaving {
@@ -1809,6 +1821,8 @@
 }
 
 .ds-onboard__inner {
+  overflow: hidden;
+  padding: var(--space-md) var(--space-lg);
   display: flex;
   flex-wrap: wrap;
   align-items: center;

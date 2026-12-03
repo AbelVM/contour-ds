@@ -92,12 +92,25 @@
       };
 
       const dismiss = () => {
+        // R34-76: remember whether focus was inside the banner so it can be
+        // recovered to the page after the banner is hidden (focus must not be
+        // lost to <body> when the focused dismiss button disappears).
+        const hadFocus = onboard.contains(document.activeElement);
         try { localStorage.setItem(ONBOARD_KEY, JSON.stringify({ done: [...done], dismissed: true })); } catch (e) {}
         onboard.classList.add("is-leaving");
         const onEnd = () => {
           onboard.dataset.visible = "false";
           onboard.classList.remove("is-leaving");
           onboard.removeEventListener("transitionend", onEnd);
+          if (hadFocus) {
+            const target =
+              document.querySelector(".c-skip-link, a[href='#main']") ||
+              document.querySelector("main");
+            if (target) {
+              if (target.tagName === "MAIN" && !target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+              try { target.focus(); } catch (e) {}
+            }
+          }
         };
         onboard.addEventListener("transitionend", onEnd);
         // Fallback if transition doesn't fire (reduced motion, etc.)
