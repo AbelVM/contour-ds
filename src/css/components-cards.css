@@ -18,33 +18,10 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     background: var(--color-surface-1);
-    transition:
-      border-color var(--dur-base) var(--ease-standard),
-      background-color var(--dur-base) var(--ease-standard),
-      transform var(--dur-base) var(--ease-standard);
-
-/* Hairline trace along top edge lights up on hover; replaces coloured left border reflex. */
-    &::before {
-      content: "";
-      position: absolute;
-      inset-block-start: -1px;
-      inset-inline: 22%;
-      block-size: 1px;
-      background: var(--color-primary);
-      opacity: 0;
-      transition: opacity var(--dur-base) var(--ease-standard);
-    }
-
-    &:hover,
-    &:focus-within {
-      border-color: var(--color-border-strong);
-      background: var(--color-surface-2);
-    }
-
-    &:hover::before,
-    &:focus-within::before {
-      opacity: 0.8;
-    }
+    /* R35-006: a static card is not an action, so it owns no hover/focus lift
+       and no transition — a strong hover response on a genuinely static card
+       reads as a link. The interactive lift is opt-in on `.c-card--link` /
+       `.c-card--selectable` below. */
   }
 
   /* @scope pilot (PF2): scope element rules to .c-card descendants. */
@@ -93,6 +70,43 @@
        (pairs with R34-123 dense-row selection). */
   .c-card--link {
     cursor: pointer;
+  }
+
+  /* R35-006: the hover/focus lift is opt-in. An interactive card (link or
+     selectable) carries the surface change and the hairline trace; a static
+     card stays flat. */
+  .c-card--link,
+  .c-card--selectable {
+    transition:
+      border-color var(--dur-base) var(--ease-standard),
+      background-color var(--dur-base) var(--ease-standard);
+  }
+
+  .c-card--link::before,
+  .c-card--selectable::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -1px;
+    inset-inline: 22%;
+    block-size: 1px;
+    background: var(--color-primary);
+    opacity: 0;
+    transition: opacity var(--dur-base) var(--ease-standard);
+  }
+
+  .c-card--link:hover,
+  .c-card--link:focus-within,
+  .c-card--selectable:hover,
+  .c-card--selectable:focus-within {
+    border-color: var(--color-border-strong);
+    background: var(--color-surface-2);
+  }
+
+  .c-card--link:hover::before,
+  .c-card--link:focus-within::before,
+  .c-card--selectable:hover::before,
+  .c-card--selectable:focus-within::before {
+    opacity: 0.8;
   }
 
   .c-card--link:focus-within {

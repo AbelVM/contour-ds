@@ -189,7 +189,10 @@
 
   /* R34-117: on a coarse pointer an icon-only control is a primary target, so it
      owns a 44px hit area regardless of density. The class selectors match the
-     component's own min-* specificity, so they win over the 24px floor above. */
+     component's own min-* specificity, so they win over the 24px floor above.
+     R35-004: the bare close controls (`.c-dialog__close`, `.c-sheet__close`,
+     `.c-tabs__close`) own their 44px coarse target in their own sheets, so this
+     block lists only the `c-btn--icon` compounds it owns. */
   @media (pointer: coarse) {
     .c-btn--icon,
     .c-btn--icon.c-btn--sm,

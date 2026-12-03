@@ -129,7 +129,7 @@ Thus the compound coarse-pointer selectors do not match the actual close element
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 3)  
 
 ### R35-005 — Carousel arrow pressed feedback does not implement the press language
 
@@ -139,7 +139,7 @@ The system-level `:active` contract is otherwise mostly consistent. Carousel arr
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 3)  
 
 ### R35-006 — Static cards still have hover/focus affordance
 
@@ -149,7 +149,7 @@ The visual result is still a link-like affordance. In a dense page, a static car
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 3)  
 
 ### R35-007 — Tabs declare two competing focus-visible rules
 
@@ -159,7 +159,7 @@ The later rule wins. The earlier rule is dead CSS complexity and makes the inten
 
 **Priority:** P2  
 **Risk:** Low  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 3)  
 
 ### R35-008 — Notification-center panel has no measured viewport clamping
 
@@ -784,7 +784,7 @@ Use `min-inline-size: max(24px, ...)`, `min-block-size: max(24px, ...)`, and a 4
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 3)  
 
 ### R35-062 — Comparison divider alignment retains a physical X transform
 
@@ -964,7 +964,7 @@ Preserve centering by composing vertical centering with an active offset, for ex
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 3)  
 
 ### R35-077 — Component inventory reports four template-only blocks
 
@@ -1089,7 +1089,7 @@ This prevents jumping and clipping, but it also removes the 1 px press movement 
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 3)  
 
 ### R35-088 — Vendor map hover uses inset border and is safer than changing geometry
 
@@ -1443,10 +1443,10 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | R35-001 | ✅ landed (batch 1) | Guard `ContourField` form internals against missing methods | P0 | Very high | Medium | S | Use the shared capability-safe form helper. |
 | R35-002 | ✅ landed (batch 1) | Eliminate 5 unhandled unit exceptions | P0 | Very high | High | S | Required before release claim. |
 | R35-003 | ✅ landed (batch 1) | Centralize form capability and validity helpers | P0 | Very high | High | M | Audit every `setFormValue`, `setValidity` and `attachInternals` call. |
-| R35-004 | ⬜ open | Normalize coarse-pointer close targets | P1 | High | Medium | S | Fix compound selectors or add direct close target ownership. |
-| R35-005 | ⬜ open | Add 1 px press feedback to carousel arrows | P1 | High | Medium | S | Preserve vertical centering plus press offset. |
-| R35-006 | ⬜ open | Remove static-card click affordance or make it opt-in | P1 | High | Medium | S | Static hover should not imply action. |
-| R35-007 | ⬜ open | Remove duplicate tabs focus-visible rule | P2 | Medium | Low | S | One ring spec. |
+| R35-004 | ✅ landed (batch 3) | Normalize coarse-pointer close targets | P1 | High | Medium | S | Bare close controls own 44px coarse target in their home sheets. |
+| R35-005 | ✅ landed (batch 3) | Add 1 px press feedback to carousel arrows | P1 | High | Medium | S | Active composes -50% centring with +1px press. |
+| R35-006 | ✅ landed (batch 3) | Remove static-card click affordance or make it opt-in | P1 | High | Medium | S | Lift/trace moved to `--link`/`--selectable`. |
+| R35-007 | ✅ landed (batch 3) | Remove duplicate tabs focus-visible rule | P2 | Medium | Low | S | One inset ring spec. |
 | R35-008 | ⬜ open | Clamp notification-centre panel to viewport | P1 | High | Medium | M | Prefer native popover/anchor positioning. |
 | R35-009 | 🟡 partial | Add hover-card grace and touch/keyboard parity | P1 | High | Medium | M | CSS and lifecycle contract must agree. |
 | R35-010 | 🟡 partial | Promote context-menu float to top-layer contract | P1 | High | High | M | Prevent ancestor clipping. |
@@ -1500,7 +1500,7 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | R35-058 | ⬜ open | Add mobile landing section navigation | P1 | High | Medium | S | Features/Pricing/FAQ are absent as a mobile menu. |
 | R35-059 | 🟡 partial | Replace narrow landing comparison table with snap/cards | P1 | High | Medium | M | Horizontal scroll alone is weak marketing UX. |
 | R35-060 | ⬜ open | Replace inert landing CTAs with links/actions | P1 | Very high | High | S | Nine landing CTAs had no destinations or handlers. |
-| R35-061 | ⬜ open | Floor coordinate-copy target in compact mode | P1 | High | Medium | S | 1.5rem × density can be 17.28 px. |
+| R35-061 | ✅ landed (batch 3) | Floor coordinate-copy target in compact mode | P1 | High | Medium | S | `max(24px, …)` + 44px coarse band. |
 | R35-062 | ⬜ open | Fix RTL comparison divider centering | P1 | High | High | S | Logical start plus physical X transform disagree. |
 | R35-063 | 🟡 partial | Make pinned-table separator logical/RTL-aware | P2 | Medium | Medium | S | Sticky side + physical shadow mismatch. |
 | R35-064 | ⬜ open | Make dialog body independently scrollable | P1 | High | High | M | Cap/width alone does not protect short viewports. |
@@ -1515,7 +1515,7 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | R35-073 | 🟡 partial | Make text-link arrow motion logical in RTL | P2 | Medium | Medium | S | Physical +3px X motion. |
 | R35-074 | 🟡 partial | Simplify side-sheet translation state | P1 | High | High | M | Transform plus translate plus RTL overrides. |
 | R35-075 | 🟡 partial | Mirror sortable reveal actions in RTL | P1 | High | High | M | Negative physical X reveal. |
-| R35-076 | ⬜ open | Add 1px active press to carousel arrows | P1 | High | Medium | S | Centering override removes press feedback. |
+| R35-076 | ✅ landed (batch 3) | Add 1px active press to carousel arrows | P1 | High | Medium | S | Active composes -50% with +1px. |
 | R35-077 | ⬜ open | Add guide specimens for 4 template-only blocks | P1 | High | Medium | M | Dashboard template-only component inventory. |
 | R35-078 | ⬜ open | Document dashboard custom-element contracts | P1 | High | Medium | M | Offline/data-quality/selection/multiples lack guide parity. |
 | R35-079 | ✅ landed (batch 2) | Restore or remove the cross-browser contrast audit claim | P1 | High | Medium | S | Script path absent. |
@@ -1526,7 +1526,7 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | R35-084 | 🟡 partial | Reserve/limit hover lift inside clipped shells | P1 | High | Medium | S | Copy control is -1px inside overflow hidden. |
 | R35-085 | 🟡 partial | Add FAB edge clearance | P1 | High | Medium | S | Hover/active 1px movement needs anchor reserve. |
 | R35-086 | 🟡 partial | Move split-divider hit expansion inside clipping | P1 | High | Medium | S | -10px pseudo is clipped by overflow hidden. |
-| R35-087 | ⬜ open | Restore carousel arrow active press without breaking center | P1 | High | Medium | S | Compose -50% with +1px. |
+| R35-087 | ✅ landed (batch 3) | Restore carousel arrow active press without breaking center | P1 | High | Medium | S | Compose -50% with +1px. |
 | R35-088 | ✅ landed and measured this pass | Preserve map inset-shadow hover pattern | P2 | Low | Low | S | No layout or geometry changes. |
 | R35-089 | ✅ landed and measured this pass | Preserve safe border-color-only hover pattern | P2 | Low | Low | S | Layout-safe but may need stronger visual pair. |
 | R35-090 | 🟡 partial | Audit prefers-contrast 1→2px border changes | P1 | High | High | M | Overflow roots can lose content/clip effects. |

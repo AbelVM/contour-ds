@@ -243,9 +243,12 @@
     line-height: 1;
   }
   /* The base .c-btn:hover sets translateY(-1px), which would override the
-     translateY(-50%) centring and make the button jump on hover. */
+     translateY(-50%) centring and make the button jump on hover.
+     R35-005/076/087: hover keeps the centring, but :active composes the press
+     language (translateY(1px)) with the -50% centring so the arrow still moves
+     down 1px under press instead of freezing. */
   .c-carousel__prev:hover, .c-carousel__next:hover { transform: translateY(-50%); }
-  .c-carousel__prev:active, .c-carousel__next:active { transform: translateY(-50%); }
+  .c-carousel__prev:active, .c-carousel__next:active { transform: translateY(calc(-50% + 1px)); }
   .c-carousel__prev { inset-inline-start: var(--space-xs); }
   .c-carousel__next { inset-inline-end: var(--space-xs); }
   /* -- Data grid --------------------------------------------------------- */

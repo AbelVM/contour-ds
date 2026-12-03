@@ -1748,7 +1748,10 @@
 
   /* R34-117: on a coarse pointer an icon-only control is a primary target, so it
      owns a 44px hit area regardless of density. The class selectors match the
-     component's own min-* specificity, so they win over the 24px floor above. */
+     component's own min-* specificity, so they win over the 24px floor above.
+     R35-004: the bare close controls (`.c-dialog__close`, `.c-sheet__close`,
+     `.c-tabs__close`) own their 44px coarse target in their own sheets, so this
+     block lists only the `c-btn--icon` compounds it owns. */
   @media (pointer: coarse) {
     .c-btn--icon,
     .c-btn--icon.c-btn--sm,
@@ -2099,33 +2102,10 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     background: var(--color-surface-1);
-    transition:
-      border-color var(--dur-base) var(--ease-standard),
-      background-color var(--dur-base) var(--ease-standard),
-      transform var(--dur-base) var(--ease-standard);
-
-/* Hairline trace along top edge lights up on hover; replaces coloured left border reflex. */
-    &::before {
-      content: "";
-      position: absolute;
-      inset-block-start: -1px;
-      inset-inline: 22%;
-      block-size: 1px;
-      background: var(--color-primary);
-      opacity: 0;
-      transition: opacity var(--dur-base) var(--ease-standard);
-    }
-
-    &:hover,
-    &:focus-within {
-      border-color: var(--color-border-strong);
-      background: var(--color-surface-2);
-    }
-
-    &:hover::before,
-    &:focus-within::before {
-      opacity: 0.8;
-    }
+    /* R35-006: a static card is not an action, so it owns no hover/focus lift
+       and no transition — a strong hover response on a genuinely static card
+       reads as a link. The interactive lift is opt-in on `.c-card--link` /
+       `.c-card--selectable` below. */
   }
 
   /* @scope pilot (PF2): scope element rules to .c-card descendants. */
@@ -2174,6 +2154,43 @@
        (pairs with R34-123 dense-row selection). */
   .c-card--link {
     cursor: pointer;
+  }
+
+  /* R35-006: the hover/focus lift is opt-in. An interactive card (link or
+     selectable) carries the surface change and the hairline trace; a static
+     card stays flat. */
+  .c-card--link,
+  .c-card--selectable {
+    transition:
+      border-color var(--dur-base) var(--ease-standard),
+      background-color var(--dur-base) var(--ease-standard);
+  }
+
+  .c-card--link::before,
+  .c-card--selectable::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -1px;
+    inset-inline: 22%;
+    block-size: 1px;
+    background: var(--color-primary);
+    opacity: 0;
+    transition: opacity var(--dur-base) var(--ease-standard);
+  }
+
+  .c-card--link:hover,
+  .c-card--link:focus-within,
+  .c-card--selectable:hover,
+  .c-card--selectable:focus-within {
+    border-color: var(--color-border-strong);
+    background: var(--color-surface-2);
+  }
+
+  .c-card--link:hover::before,
+  .c-card--link:focus-within::before,
+  .c-card--selectable:hover::before,
+  .c-card--selectable:focus-within::before {
+    opacity: 0.8;
   }
 
   .c-card--link:focus-within {
@@ -2498,12 +2515,6 @@
   .c-tabs__tab:hover {
     color: var(--color-text);
   }
-  .c-tabs__tab:focus-visible {
-    color: var(--color-text);
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
-    border-radius: var(--radius-xs);
-  }
 
   .c-tabs__tab::after {
     content: "";
@@ -2518,7 +2529,12 @@
   }
   :dir(rtl) .c-tabs__tab::after { transform-origin: right; }
 
+  /* R35-007: the single focus-ring spec. The colour lift lives on the shared
+     hover/focus-visible rule above; this owns only the ring. An earlier
+     duplicate `:focus-visible` (outline 2px / offset 2px) was dead — this inset
+     rule won — and made the focus shape hard to audit, so it is removed. */
   .c-tabs__tab:focus-visible {
+    color: var(--color-text);
     outline: 2px solid var(--color-focus-ring);
     outline-offset: -2px;
   }
@@ -2583,6 +2599,16 @@
 
   .c-tabs__close:hover {
     color: var(--color-text-strong);
+  }
+
+  /* R35-004: bare close button owns its 44px coarse target here. */
+  @media (pointer: coarse) {
+    .c-tabs__close {
+      inline-size: var(--target-control);
+      block-size: var(--target-control);
+      min-inline-size: var(--target-control);
+      min-block-size: var(--target-control);
+    }
   }
 
   .c-tabs__empty,
@@ -4553,6 +4579,17 @@
     outline-offset: -2px;
   }
 
+  /* R35-004: the close ships as a bare button (no `c-btn--icon`), so on a coarse
+     pointer it owns its 44px target here rather than via the buttons compound. */
+  @media (pointer: coarse) {
+    .c-dialog__close {
+      inline-size: var(--target-control) !important;
+      block-size: var(--target-control) !important;
+      min-inline-size: var(--target-control) !important;
+      min-block-size: var(--target-control) !important;
+    }
+  }
+
 /* 19a. DIALOG shadow parts (::part) — R16-50 */
 /* Shadow host closed: inner dialog is display:none but host stayed full-width; hide host. */
   contour-shadow-dialog:not([open]) {
@@ -5242,6 +5279,16 @@
 
   .c-sheet__close:focus-visible {
     outline-offset: -2px;
+  }
+
+  /* R35-004: bare close button owns its 44px coarse target here. */
+  @media (pointer: coarse) {
+    .c-sheet__close {
+      inline-size: var(--target-control) !important;
+      block-size: var(--target-control) !important;
+      min-inline-size: var(--target-control) !important;
+      min-block-size: var(--target-control) !important;
+    }
   }
 
 .c-sheet__body {
@@ -6469,9 +6516,12 @@
     line-height: 1;
   }
   /* The base .c-btn:hover sets translateY(-1px), which would override the
-     translateY(-50%) centring and make the button jump on hover. */
+     translateY(-50%) centring and make the button jump on hover.
+     R35-005/076/087: hover keeps the centring, but :active composes the press
+     language (translateY(1px)) with the -50% centring so the arrow still moves
+     down 1px under press instead of freezing. */
   .c-carousel__prev:hover, .c-carousel__next:hover { transform: translateY(-50%); }
-  .c-carousel__prev:active, .c-carousel__next:active { transform: translateY(-50%); }
+  .c-carousel__prev:active, .c-carousel__next:active { transform: translateY(calc(-50% + 1px)); }
   .c-carousel__prev { inset-inline-start: var(--space-xs); }
   .c-carousel__next { inset-inline-end: var(--space-xs); }
   /* -- Data grid --------------------------------------------------------- */
@@ -10151,13 +10201,25 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: calc(1.5rem * var(--density, 1));
-    block-size: calc(1.5rem * var(--density, 1));
+    /* R35-061: `1.5rem * density` fell to 17.28px at compact density (0.72),
+       below the 24px target floor. Floor at 24px; the coarse band below lifts
+       it to 44px. */
+    inline-size: max(24px, calc(1.5rem * var(--density, 1)));
+    block-size: max(24px, calc(1.5rem * var(--density, 1)));
     color: var(--color-text-subtle);
     cursor: pointer;
     border: none;
     background: none;
     padding: 0;
+  }
+
+  @media (pointer: coarse) {
+    .c-coordinate__copy {
+      inline-size: var(--target-control);
+      block-size: var(--target-control);
+      min-inline-size: var(--target-control);
+      min-block-size: var(--target-control);
+    }
   }
 
   .c-coordinate__copy:hover {

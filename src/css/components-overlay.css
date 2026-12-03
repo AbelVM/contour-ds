@@ -114,6 +114,17 @@
     outline-offset: -2px;
   }
 
+  /* R35-004: the close ships as a bare button (no `c-btn--icon`), so on a coarse
+     pointer it owns its 44px target here rather than via the buttons compound. */
+  @media (pointer: coarse) {
+    .c-dialog__close {
+      inline-size: var(--target-control) !important;
+      block-size: var(--target-control) !important;
+      min-inline-size: var(--target-control) !important;
+      min-block-size: var(--target-control) !important;
+    }
+  }
+
 /* 19a. DIALOG shadow parts (::part) — R16-50 */
 /* Shadow host closed: inner dialog is display:none but host stayed full-width; hide host. */
   contour-shadow-dialog:not([open]) {

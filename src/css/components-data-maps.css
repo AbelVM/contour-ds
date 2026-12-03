@@ -180,13 +180,25 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: calc(1.5rem * var(--density, 1));
-    block-size: calc(1.5rem * var(--density, 1));
+    /* R35-061: `1.5rem * density` fell to 17.28px at compact density (0.72),
+       below the 24px target floor. Floor at 24px; the coarse band below lifts
+       it to 44px. */
+    inline-size: max(24px, calc(1.5rem * var(--density, 1)));
+    block-size: max(24px, calc(1.5rem * var(--density, 1)));
     color: var(--color-text-subtle);
     cursor: pointer;
     border: none;
     background: none;
     padding: 0;
+  }
+
+  @media (pointer: coarse) {
+    .c-coordinate__copy {
+      inline-size: var(--target-control);
+      block-size: var(--target-control);
+      min-inline-size: var(--target-control);
+      min-block-size: var(--target-control);
+    }
   }
 
   .c-coordinate__copy:hover {

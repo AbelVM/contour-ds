@@ -58,12 +58,6 @@
   .c-tabs__tab:hover {
     color: var(--color-text);
   }
-  .c-tabs__tab:focus-visible {
-    color: var(--color-text);
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
-    border-radius: var(--radius-xs);
-  }
 
   .c-tabs__tab::after {
     content: "";
@@ -78,7 +72,12 @@
   }
   :dir(rtl) .c-tabs__tab::after { transform-origin: right; }
 
+  /* R35-007: the single focus-ring spec. The colour lift lives on the shared
+     hover/focus-visible rule above; this owns only the ring. An earlier
+     duplicate `:focus-visible` (outline 2px / offset 2px) was dead — this inset
+     rule won — and made the focus shape hard to audit, so it is removed. */
   .c-tabs__tab:focus-visible {
+    color: var(--color-text);
     outline: 2px solid var(--color-focus-ring);
     outline-offset: -2px;
   }
@@ -143,6 +142,16 @@
 
   .c-tabs__close:hover {
     color: var(--color-text-strong);
+  }
+
+  /* R35-004: bare close button owns its 44px coarse target here. */
+  @media (pointer: coarse) {
+    .c-tabs__close {
+      inline-size: var(--target-control);
+      block-size: var(--target-control);
+      min-inline-size: var(--target-control);
+      min-block-size: var(--target-control);
+    }
   }
 
   .c-tabs__empty,

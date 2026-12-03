@@ -184,6 +184,16 @@
     outline-offset: -2px;
   }
 
+  /* R35-004: bare close button owns its 44px coarse target here. */
+  @media (pointer: coarse) {
+    .c-sheet__close {
+      inline-size: var(--target-control) !important;
+      block-size: var(--target-control) !important;
+      min-inline-size: var(--target-control) !important;
+      min-block-size: var(--target-control) !important;
+    }
+  }
+
 .c-sheet__body {
     flex: 1;
     overflow-y: auto;
