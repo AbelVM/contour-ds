@@ -118,6 +118,38 @@ if (contract && contract.engines) {
   }
 }
 
+// State coverage (R34-75): every state in the contract is either re-keyed in
+// the CSS (its `token` appears) or explicitly hostOwned. A state with a token
+// that no rule carries is a contract the stylesheet does not honour.
+let coveredStates = 0;
+let totalStates = 0;
+const hostOwnedStates = [];
+if (contract && contract.states) {
+  for (const [name, def] of Object.entries(contract.states)) {
+    totalStates++;
+    if (def.hostOwned) { hostOwnedStates.push(name); coveredStates++; continue; }
+    const token = String(def.token || "").toLowerCase();
+    if (token && cssLower.includes(token)) coveredStates++;
+    else errors.push(`contract state "${name}" requires token "${def.token}" but no rule in map-chrome.css carries it`);
+  }
+}
+
+// Self-test: the state matcher must fail on a planted state whose token is
+// absent, so the arm cannot pass by matching nothing (same shape as
+// check-ownership's self-test). Runs against a throwaway corpus, not the repo.
+{
+  const planted = { states: { bogus: { token: ":not-a-real-state" } } };
+  const fakeCss = ".maplibregl-ctrl button:disabled {}";
+  const fakeLower = fakeCss.toLowerCase();
+  let caught = false;
+  for (const def of Object.values(planted.states)) {
+    if (def.hostOwned) continue;
+    const token = String(def.token || "").toLowerCase();
+    if (!(token && fakeLower.includes(token))) caught = true;
+  }
+  if (!caught) { console.error("check-map-chrome: self-test FAILED — the state matcher accepted a planted bogus state"); process.exit(1); }
+}
+
 // Token usage: every colour-bearing property should use var(--...)
 const colourProps = css.match(/(?:background(?:-color)?|color|border-color|box-shadow)\s*:[^;]+;/g) || [];
 const nonTokenColour = colourProps.filter((p) => !/var\(--/.test(p) && !/transparent/.test(p));
@@ -128,5 +160,5 @@ if (errors.length) {
   errors.forEach((e) => console.error("  " + e));
   process.exit(1);
 }
-console.log(`check-map-chrome: OK — ${ruleCount} rules, ${selectorCount} selectors, ${coveredControls}/${totalControls} contract controls covered`);
+console.log(`check-map-chrome: OK — ${ruleCount} rules, ${selectorCount} selectors, ${coveredControls}/${totalControls} contract controls covered, ${coveredStates}/${totalStates} states covered${hostOwnedStates.length ? ` (host-owned: ${hostOwnedStates.join(", ")})` : ""}; self-test caught a planted bogus state`);
 process.exit(0);

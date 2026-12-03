@@ -668,6 +668,18 @@ const mapChromeContract = {
     maplibre: { controls: ["navigation","fullscreen","compass","geolocate","scale","attribution","layer-control"] },
     mapbox: { controls: ["navigation","fullscreen","geolocate","scale","attribution","indoor"] },
   },
+  // R34-75: the state contract. Each state names the CSS token a host can rely
+  // on, or is marked hostOwned when the vendor's affordance is not a stable
+  // class across engines (loading) and the host renders its own. check-map-chrome
+  // asserts every state is either present in map-chrome.css or hostOwned.
+  states: {
+    active: { token: ":active", covers: "pressed control (navigation / fullscreen / geolocate)" },
+    disabled: { token: ":disabled", covers: "unavailable control" },
+    loading: { hostOwned: true, covers: "host renders its own busy affordance; the vendor loading class is not stable across engines" },
+    popup: { token: "-popup-content", covers: "map popup surface and tip" },
+    attribution: { token: "-ctrl-attrib", covers: "attribution control, button and inner" },
+    compass: { token: "-ctrl-compass", covers: "compass control and icon" },
+  },
 };
 writeFileSync(join(dist, "map-chrome-contract.json"), `${JSON.stringify(mapChromeContract, null, 2)}\n`, "utf-8");
 
