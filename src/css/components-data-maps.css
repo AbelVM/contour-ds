@@ -261,8 +261,9 @@
   }
 
    .c-layer-panel__toggle {
-      inline-size: calc(1.5rem * var(--density, 1));
-      block-size: calc(1.5rem * var(--density, 1));
+      /* R35-071: floor at 24px (was 1.5rem×density = 17px compact). */
+      inline-size: max(24px, calc(1.5rem * var(--density, 1)));
+      block-size: max(24px, calc(1.5rem * var(--density, 1)));
       /* R24-47: WCAG 2.5.8 24px floor. */
       accent-color: var(--color-primary);
       border: 1px solid var(--color-border);
@@ -283,7 +284,8 @@
   .c-layer-panel__opacity {
     flex: 1 1 calc(8rem * var(--density, 1));
     min-inline-size: 0;
-    min-block-size: calc(1.5rem * var(--density, 1));
+    /* R35-071: floor the range hit area at 24px. */
+    min-block-size: max(24px, calc(1.5rem * var(--density, 1)));
     accent-color: var(--color-primary);
   }
 

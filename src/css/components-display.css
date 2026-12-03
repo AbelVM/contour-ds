@@ -11,6 +11,11 @@
   }
 
   .c-code__head {
+    /* R35-092: the head is the first child inside the rounded root, so it owns
+       the top radius; a full-width hover fill cannot meet the outer top corner
+       square. */
+    border-start-start-radius: var(--radius-lg);
+    border-start-end-radius: var(--radius-lg);
     display: flex;
     flex-wrap: wrap;
     align-items: center;

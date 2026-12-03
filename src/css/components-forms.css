@@ -252,7 +252,8 @@
   .c-range {
     inline-size: 100%;
     appearance: none;
-    block-size: calc(1.75rem * var(--density, 1));
+    /* R35-071: floor the range hit area at 24px (was 1.5rem×density = 20px). */
+    block-size: max(24px, calc(1.75rem * var(--density, 1)));
     background: transparent;
     cursor: pointer;
   }

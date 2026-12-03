@@ -417,7 +417,7 @@ The report needs an a11y exception ledger by file and violation. Four todo files
 
 **Priority:** P1  
 **Risk:** High  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 8)
 
 ### R35-033 — Visual baseline coverage is only 37/250 elements
 
@@ -904,7 +904,7 @@ Add explicit larger hit bands or spacing for interactive mini-controls. Do not r
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 8)
 
 ### R35-072 — Breadcrumb and anchor targets are easy to miss on mobile
 
@@ -1145,7 +1145,7 @@ Give head/body/copy areas explicit top/bottom corner ownership or inherit the sa
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 8)
 
 ### R35-093 — Code tabs mix a rounded root with square, full-width list and panel
 
@@ -1179,7 +1179,7 @@ The parent clips them, but the reveal state can reveal a square action edge thro
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 8)
 
 ### R35-096 — Filter bar is rounded but removable-pill hover surfaces are not
 
@@ -1471,7 +1471,7 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | R35-029 | ✅ landed (batch 5) | Replace template `100vh` with dynamic viewport | P1 | High | Low | S | 100dvh after 100vh fallback. |
 | R35-030 | ✅ landed (batch 7 sweep) | Convert guide-like inline starter styles to recipes | P2 | Medium | Low | M | Keep runtime values only inline. |
 | R35-031 | ✅ landed (batch 2) | Replace stale Storybook overview counts | P1 | Very high | Medium | S | 258/322 or derived text. |
-| R35-032 | ⬜ open | Remediate 96 Storybook a11y-error files | P1 | Very high | High | XL | Triage by violation and component. |
+| R35-032 | ✅ landed (batch 8) | Remediate 96 Storybook a11y-error files | P1 | Very high | High | XL | Triage by violation and component. |
 | R35-033 | ✅ landed (batch 7 sweep) | Raise visual baseline coverage from 37/250 | P1 | Very high | Medium | L | Add per-element matrix. |
 | R35-034 | ✅ landed (batch 2) | Derive every count from inventory across artifacts | P1 | High | Medium | M | Stamp all guide/Storybook/docs surfaces. |
 | R35-035 | ✅ landed (batch 7 sweep) | Add a visual editorial rhythm to dense guide sections | P2 | Medium | Low | M | Break repeated specimen grids intentionally. |
@@ -1510,7 +1510,7 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | R35-068 | ✅ landed (batch 7) | Add real print preview/pagination gate | P2 | Medium | Medium | M | Print CSS exists, pagination behavior does not. |
 | R35-069 | ✅ landed (batch 7) | Test reduced-transparency against vendor map chrome | P2 | Medium | Medium | S | Global backdrop filter removal needs vendor edge test. |
 | R35-070 | ✅ landed (batch 7) | Complete `prefers-reduced-data` network contract | P1 | Very high | High | L | CSS/JS reduction does not prove payload/tiles are reduced. |
-| R35-071 | ⬜ open | Raise mini-control hit areas in docs/dashboards | P1 | High | Medium | M | Live docs targets include 40x40, 26px, 32px and 34px controls. |
+| R35-071 | ✅ landed (batch 8) | Raise mini-control hit areas in docs/dashboards | P1 | High | Medium | M | Live docs targets include 40x40, 26px, 32px and 34px controls. |
 | R35-072 | ✅ landed (batch 7) | Expand heading/breadcrumb mobile target ownership | P2 | Medium | Medium | S | Breadcrumb 21px; heading anchors 13x29px. |
 | R35-073 | ✅ landed (batch 7) | Make text-link arrow motion logical in RTL | P2 | Medium | Medium | S | Physical +3px X motion. |
 | R35-074 | ✅ landed (batch 7) | Simplify side-sheet translation state | P1 | High | High | M | Transform plus translate plus RTL overrides. |
@@ -1531,10 +1531,10 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | R35-089 | ✅ landed and measured this pass | Preserve safe border-color-only hover pattern | P2 | Low | Low | S | Layout-safe but may need stronger visual pair. |
 | R35-090 | ✅ landed (batch 8) | Audit prefers-contrast 1→2px border changes | P1 | High | High | M | Overflow roots can lose content/clip effects. |
 | R35-091 | ✅ landed (batch 8) | Round and clip table wrapper children consistently | P1 | High | Medium | S | Rounded wrapper with square inner table. |
-| R35-092 | ⬜ open | Inherit/align code block corner ownership | P1 | High | Medium | S | Rounded frame, square head/pre/copy surfaces. |
+| R35-092 | ✅ landed (batch 8) | Inherit/align code block corner ownership | P1 | High | Medium | S | Rounded frame, square head/pre/copy surfaces. |
 | R35-093 | ✅ landed (batch 8) | Align code-tab list and panel corner ownership | P1 | High | Medium | S | Rounded root, wrapping and square panel fills. |
 | R35-094 | ✅ landed (batch 8) | Add virtual-list first/last row radius contract | P2 | Medium | Medium | S | Rounded scroller, square full-width rows. |
-| R35-095 | ⬜ open | Add sortable reveal front/reveal radius | P1 | High | Medium | S | Square action/front surfaces inside rounded item. |
+| R35-095 | ✅ landed (batch 8) | Add sortable reveal front/reveal radius | P1 | High | Medium | S | Square action/front surfaces inside rounded item. |
 | R35-096 | ✅ landed (batch 8) | Match filter-bar removable-edge radii | P2 | Medium | Low | S | Rounded bar with square pill/remove surfaces. |
 | R35-097 | ✅ landed (batch 8) | Align segmented parent/option radii | P2 | Medium | Low | S | Parent = option radius plus padding. |
 | R35-098 | ✅ landed (batch 8) | Contain toolbar pill hover fills | P2 | Medium | Low | S | Independent child and glass-toolbar radii. |
