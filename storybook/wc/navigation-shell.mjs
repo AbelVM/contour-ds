@@ -231,7 +231,11 @@ class ContourSchemeToggle extends ContourBase {
       // the svg pair (moon in light mode, sun in dark mode) and the aria-label.
       if (glyph) glyph.textContent = rendered === "dark" ? "☀" : "☾";
     }
-    _apply(value) {
+    // R34-80: one render path for the initial paint, a user override and a
+    // cross-tab change, so all three emit the same `contour:theme-change`
+    // ({theme, source, value}) the ds.js controls emit. `source` is "system"
+    // when following the OS (value "light dark") and "manual" otherwise.
+    _render(value) {
       const root = document.documentElement;
       const rendered = value === "light dark" ? this._resolved() : value;
       root.classList.add("is-theme-switching");
@@ -240,13 +244,17 @@ class ContourSchemeToggle extends ContourBase {
       // data-theme stays published as a consumer hook, resolved to a concrete
       // scheme; the cascade itself reads the meta element, not this attribute.
       root.setAttribute("data-theme", rendered);
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("is-theme-switching")));
+      this._sync();
+      this.dispatchEvent(new CustomEvent("contour:theme-change", { detail: { theme: rendered, source: value === "light dark" ? "system" : "manual", value }, bubbles: true, composed: true }));
+    }
+    _apply(value) {
+      // Persist first so _sync/_render read the stored value back, then render.
       try {
         if (value === "light dark") localStorage.removeItem("contour-scheme");
         else localStorage.setItem("contour-scheme", value);
       } catch (e) {}
-      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("is-theme-switching")));
-      this._sync();
-      this.dispatchEvent(new CustomEvent("contour:theme-change", { detail: { theme: rendered }, bubbles: true, composed: true }));
+      this._render(value);
     }
     enhance() {
       if (this._wiredScheme) return;
@@ -269,6 +277,15 @@ class ContourSchemeToggle extends ContourBase {
         }
       };
       if (mq.addEventListener) mq.addEventListener("change", onSystemChange);
+      // R34-80: a cross-tab override change re-applies the theme here too, not
+      // only relabels the control — one source of truth across every tab. Key is
+      // null when storage is cleared and "contour-scheme" when set/removed
+      // (removeItem fires with newValue null), so both restore the system choice.
+      const onStorage = (e) => {
+        if (e.key === null || e.key === "contour-scheme") this._render(this._stored());
+      };
+      window.addEventListener("storage", onStorage);
+      onDispose(this, () => window.removeEventListener("storage", onStorage));
       // Migrate the pre-R25 `contour-theme` key once, then restore the stored
       // override so a standalone consumer page (no ds.js) lands on its theme.
       try {

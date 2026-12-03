@@ -3002,7 +3002,11 @@ class ContourStreamingChart extends ContourBase {
         this._streamTimer = setInterval(() => {
           if (!this.isConnected || this.hasAttribute("pause")) return;
           this._streamFrame += 1;
-          this.dispatchEvent(new CustomEvent("contour:tick", { detail: { frame: this._streamFrame }, bubbles: true, composed: true }));
+          // R34-54: each tick carries its sequence (frame), emit timestamp and
+          // the expected interval, so a consumer can detect a gap (a missing
+          // tick beyond `interval`) and a stall (no tick for N intervals)
+          // without a second clock.
+          this.dispatchEvent(new CustomEvent("contour:tick", { detail: { frame: this._streamFrame, timestamp: Date.now(), interval: Math.max(1000, seconds * 1000) }, bubbles: true, composed: true }));
           const src = this.getAttribute("src");
           if (src) { remoteInvalidate(src); this.requestRender(); }
         }, Math.max(1000, seconds * 1000));
@@ -4490,7 +4494,10 @@ class ContourWidgetState extends ContourBase {
           this.appendChild(badge);
         }
         badge.textContent = label;
-      } else if (this.hasAttribute("data-analysis-state")) {
+      } else {
+        // No input analysis-state: clear any reflected badge unconditionally.
+        // (Reading `data-analysis-state` here made the class read an attribute
+        // it does not observe, so a post-upgrade change could not re-render.)
         setAnalysisState(this, null);
         const badge = this.querySelector(".c-widget-state__analysis");
         if (badge) badge.remove();

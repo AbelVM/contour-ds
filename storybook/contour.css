@@ -215,6 +215,15 @@
     --space-section: clamp(4rem, 2.5rem + 6vw, 7.5rem); /* page sections */
     --gutter: clamp(1.25rem, 0.6rem + 2.4vw, 2.5rem);
 
+    /* Safe-area insets (R34-49): fixed mobile surfaces (header, toast, sheet,
+       drawer, bottom controls) read these to clear notches and the home
+       indicator. env() resolves to 0 where the platform has no inset; the
+       fallback keeps each var() valid where env() is unsupported. */
+    --safe-area-top: env(safe-area-inset-top, 0px); /* top notch / status bar */
+    --safe-area-bottom: env(safe-area-inset-bottom, 0px); /* home indicator */
+    --safe-area-left: env(safe-area-inset-left, 0px); /* left notch, landscape */
+    --safe-area-right: env(safe-area-inset-right, 0px); /* right notch, landscape */
+
 /* 9. RADIUS — generously round, driven by --radius-scale so product can tighten/soften from one value. */
     --radius-scale: 1;
     --radius-xs: calc(6px * var(--radius-scale));
@@ -857,7 +866,7 @@
 
   /* Safe-area insets for notched devices (R11-25). */
   body {
-    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+    padding-inline: var(--safe-area-left) var(--safe-area-right);
   }
 
   ::placeholder {
@@ -1256,8 +1265,10 @@
       break-inside: avoid;
     }
 
-    /* Ensure links show their URL. */
-    a[href]::after {
+    /* R34-47: show the URL only for external HTTP(S) links. A fragment
+       (`#section`) or a relative/mailto target prints as its own text — a
+       " (#section)" suffix is noise, not a citation. */
+    a[href^="http"]::after {
       content: " (" attr(href) ")";
       font-size: 0.8em;
       color: var(--color-text-subtle);
@@ -1400,7 +1411,7 @@
     backdrop-filter: blur(16px) saturate(1.4);
     border-block-end: 1px solid var(--color-border-subtle);
     /* R34-83: a sticky header sits under the status bar / notch on mobile. */
-    padding-block-start: env(safe-area-inset-top, 0px);
+    padding-block-start: var(--safe-area-top);
   }
 
 /* Scrolled header gets shadow (BY-29): scroll listener toggles class; shadows reserved for things that float. */
@@ -5177,8 +5188,8 @@
     overflow: hidden;
     /* R34-83: a sheet can reach the screen edge on mobile — keep its content
        clear of the notch, home indicator and side inset (0 on desktop). */
-    padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
-    padding-inline-end: env(safe-area-inset-right, 0px);
+    padding-block: var(--safe-area-top) var(--safe-area-bottom);
+    padding-inline-end: var(--safe-area-right);
 /* Open/close transition (BY-50). Enhancement-only: engines without `transition-behavior: allow-discrete` drop the declaration. Fade, not translate: sheet is light host in normal flow. */
     opacity: 0;
     transition: opacity var(--dur-base) var(--ease-standard),
@@ -5339,8 +5350,8 @@
   .c-toast-host {
     position: fixed;
     /* R34-83: keep toasts clear of the home indicator / bottom navigation. */
-    inset-block-end: calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
-    inset-inline-end: calc(var(--space-md) + env(safe-area-inset-right, 0px));
+    inset-block-end: calc(var(--space-md) + var(--safe-area-bottom));
+    inset-inline-end: calc(var(--space-md) + var(--safe-area-right));
     z-index: var(--z-toast);
     display: grid;
     gap: var(--space-2xs);
@@ -6282,7 +6293,7 @@
   }
   /* -- Virtual list ------------------------------------------------------ */
   .c-virtual-list { display: block; content-visibility: auto; contain-intrinsic-size: auto 200px; }
-  .c-virtual-list__scroller {     max-block-size: calc(20rem * var(--density, 1)); overflow: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+  .c-virtual-list__scroller {     max-block-size: calc(20rem * var(--density, 1)); overflow: auto; scrollbar-gutter: stable; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
   .c-virtual-list__inner { position: relative; }
   .c-virtual-list__spacer { display: block; }
   .c-virtual-list__spacer--top { display: block; }
@@ -6304,7 +6315,7 @@
     .c-command-palette[popover] { display: none; }
     .c-command-palette[popover].is-open { display: block; }
   }
-  .c-command-palette__list {     max-block-size: calc(16rem * var(--density, 1)); overflow: auto; display: flex; flex-direction: column; gap: var(--space-3xs); }
+  .c-command-palette__list {     max-block-size: calc(16rem * var(--density, 1)); overflow: auto; scrollbar-gutter: stable; display: flex; flex-direction: column; gap: var(--space-3xs); }
   .c-command-palette__item { padding: var(--space-2xs) var(--space-xs); cursor: pointer; font-size: var(--type-sm); }
   .c-command-palette__item.is-active { background: var(--color-primary-soft); color: var(--color-primary-text); }
   .c-command-palette__group { padding: var(--space-2xs) var(--space-xs); font-size: var(--type-xs); font-weight: var(--weight-semibold, 600); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
@@ -6312,7 +6323,7 @@
   /* -- Badge overflow ---------------------------------------------------- */
   .c-badge-overflow { display: inline-flex; }
   /* -- Side sheet -------------------------------------------------------- */
-  .c-side-sheet { position: fixed; inset-block: 0; inline-size: min(24rem, 90vw); z-index: var(--z-drawer); background: var(--color-surface-1); box-shadow: var(--shadow-lg); padding: var(--space-md); transform: translateX(100%); translate: var(--sheet-swipe-x, 0) 0; transition: transform var(--dur-base) var(--ease-standard), translate var(--dur-fast) var(--ease-spring); overflow-y: auto; touch-action: pan-y; }
+  .c-side-sheet { position: fixed; inset-block: 0; inline-size: min(24rem, 90vw); z-index: var(--z-drawer); background: var(--color-surface-1); box-shadow: var(--shadow-lg); padding: var(--space-md); transform: translateX(100%); translate: var(--sheet-swipe-x, 0) 0; transition: transform var(--dur-base) var(--ease-standard), translate var(--dur-fast) var(--ease-spring); overflow-y: auto; scrollbar-gutter: stable; touch-action: pan-y; }
   /* R33-110: swipe-to-close drag (translate composes with the open/close transform). */
   .c-side-sheet.is-swiping { transition: none; }
   .c-side-sheet.is-open { transform: translateX(0); }
@@ -6432,7 +6443,7 @@
   /* -- Carousel ---------------------------------------------------------- */
   contour-carousel { display: block; min-block-size: 4rem; }
   .c-carousel { display: block; position: relative; min-block-size: 4rem; }
-  .c-carousel__track { display: flex; overflow: hidden; gap: var(--space-sm); min-block-size: 4rem; }
+  .c-carousel__track { display: flex; overflow: hidden; gap: var(--space-sm); min-block-size: 4rem; touch-action: pan-y; }
   .c-carousel__status { font-size: var(--type-micro); color: var(--color-text-muted); }
   .c-carousel__slide { flex: 0 0 100%; }
   /* R31-75: a media slide's image/video fills the slide width without
@@ -6466,8 +6477,8 @@
   /* -- Data grid --------------------------------------------------------- */
   .c-data-grid { display: block; overflow: auto; content-visibility: auto; contain-intrinsic-size: auto 300px; }
   .c-data-grid__table { inline-size: 100%; }
-  .c-data-grid__wrap { max-block-size: var(--data-grid-max-height, 400px); overflow: auto; }
-  .c-tree-grid__wrap { max-block-size: var(--data-grid-max-height, 400px); overflow: auto; }
+  .c-data-grid__wrap { max-block-size: var(--data-grid-max-height, 400px); overflow: auto; scrollbar-gutter: stable; }
+  .c-tree-grid__wrap { max-block-size: var(--data-grid-max-height, 400px); overflow: auto; scrollbar-gutter: stable; }
   /* -- Tree grid --------------------------------------------------------- */
   .c-tree-grid { display: block; overflow: auto; content-visibility: auto; contain-intrinsic-size: auto 300px; }
   .c-tree-grid__table { inline-size: 100%; }
@@ -11550,7 +11561,12 @@
   /* 10. DRAWER */
   .c-drawer {
     position: fixed;
-    inset-block: 0;
+    inset-block-start: 0;
+    /* R34-85: size to the *visible* viewport so mobile toolbars and the
+       on-screen keyboard do not clip the drawer. svh is the fallback (toolbars
+       shown); dvh adapts as they collapse and the keyboard opens. */
+    block-size: 100svh;
+    block-size: 100dvh;
     inset-inline-end: 0;
     inline-size: min(calc(26rem * var(--density, 1)), 100vw);
     display: none;
@@ -11561,8 +11577,8 @@
     z-index: var(--z-drawer);
     /* R34-83: a fixed drawer reaches the screen edges on mobile — keep content
        clear of the notch, home indicator and side inset (0 on desktop). */
-    padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
-    padding-inline-end: env(safe-area-inset-right, 0px);
+    padding-block: var(--safe-area-top) var(--safe-area-bottom);
+    padding-inline-end: var(--safe-area-right);
     /* Open/close transition (BY-50). Enhancement-only like the command's: an */
     opacity: 0;
     transition: opacity var(--dur-base) var(--ease-standard),
@@ -13857,7 +13873,7 @@
       inline-size: 100%;
       max-inline-size: none;
       max-block-size: min(85svh, 40rem);
-      padding-block-end: calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
+      padding-block-end: calc(var(--space-md) + var(--safe-area-bottom));
       border-inline-start: 0;
       border-block-start: 1px solid var(--color-border);
       border-radius: var(--radius-lg) var(--radius-lg) 0 0;

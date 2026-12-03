@@ -6788,6 +6788,10 @@
       },
       "attributes": [
         {
+          "name": "resistance",
+          "description": "Attribute for c-pull-to-refresh."
+        },
+        {
           "name": "threshold",
           "description": "Attribute for c-pull-to-refresh."
         }

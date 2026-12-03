@@ -19,6 +19,11 @@
           "id": "contour-content-card--sunken",
           "name": "Sunken",
           "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-content-card--state-matrix": {
+          "id": "contour-content-card--state-matrix",
+          "name": "State Matrix",
+          "warning": "No static snippet: `meta.component` is not set."
         }
       }
     }

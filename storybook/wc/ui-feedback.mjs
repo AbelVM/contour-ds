@@ -328,8 +328,8 @@ class ContourBanner extends ContourBase {
   }
   define("contour-banner", ContourBanner);
 class ContourPullToRefresh extends ContourBase {
-    static get observed() { return ["threshold"]; }
-    static get properties() { return { threshold: { attribute: "threshold" } }; }
+    static get observed() { return ["threshold", "resistance"]; }
+    static get properties() { return { threshold: { attribute: "threshold" }, resistance: { attribute: "resistance" } }; }
     render() {
       this.classList.add("c-pull-to-refresh");
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
@@ -389,11 +389,30 @@ class ContourPullToRefresh extends ContourBase {
         if (btn && this.contains(btn)) this._refresh();
       });
       // Pointer events cover touch AND mouse; the gesture had been touch-only.
+      // R34-97 state machine: idle → pulling → (armed | cancelled) → refreshing.
+      //  - threshold: `threshold` px of *offset* (post-resistance) arms a refresh.
+      //  - resistance: `resistance` (0..1, default 0.6) damps the raw drag; a
+      //    higher value resists more. Read live so both knobs are retunable.
+      //  - cancel: pointercancel, a drag that reverses (dy<=0) or turns into a
+      //    scroll (scrollTop>0) always snaps back and never commits a refresh,
+      //    so a navigation/scroll gesture is never hijacked into a reload.
+      //  - settle: complete()/fail() are the consumer's promise settle; both
+      //    clear the offset. Disconnect mid-pull also clears it (navigation away).
       let startY = 0;
       let pulling = false;
       let offset = 0;
+      const resistance = () => {
+        const r = parseFloat(this.getAttribute("resistance"));
+        return Number.isFinite(r) && r >= 0 && r <= 1 ? r : 0.6;
+      };
+      const reset = () => {
+        pulling = false;
+        offset = 0;
+        this.style.removeProperty("--ptr-offset");
+      };
       this.addEventListener("pointerdown", (e) => {
         if (this._ptrRefreshing || this.scrollTop > 0) return;
+        if (pulling) return; // a second pointer mid-pull is not a new gesture
         if (e.target && e.target.closest && e.target.closest(".c-pull-to-refresh__btn")) return;
         startY = e.clientY;
         pulling = true;
@@ -403,21 +422,23 @@ class ContourPullToRefresh extends ContourBase {
       this.addEventListener("pointermove", (e) => {
         if (!pulling) return;
         const dy = e.clientY - startY;
-        if (dy > 0) {
-          offset = Math.min(120, dy * 0.6);
-          this.style.setProperty("--ptr-offset", offset + "px");
-        }
+        // Reverse or scroll: this is navigation, not a pull — cancel outright.
+        if (dy <= 0 || this.scrollTop > 0) { reset(); return; }
+        offset = Math.min(120, dy * resistance());
+        this.style.setProperty("--ptr-offset", offset + "px");
       });
       const end = () => {
         if (!pulling) return;
-        pulling = false;
         const thr = Number(this.getAttribute("threshold")) || 60;
-        if (offset >= thr) this._refresh();
-        else this.style.removeProperty("--ptr-offset");
-        offset = 0;
+        const armed = offset >= thr;
+        reset();
+        if (armed) this._refresh();
       };
       this.addEventListener("pointerup", end);
-      this.addEventListener("pointercancel", end);
+      // A cancelled pointer never commits: snap back without a refresh.
+      this.addEventListener("pointercancel", reset);
+      // Navigation away mid-pull must not leave a stale offset behind.
+      onDispose(this, () => { if (pulling) reset(); });
     }
   }
   define("contour-pull-to-refresh", ContourPullToRefresh);

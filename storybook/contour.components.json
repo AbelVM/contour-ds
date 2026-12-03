@@ -8,10 +8,10 @@
     "elements": 968,
     "variants": 160,
     "states": 465,
-    "tokens": 3085,
+    "tokens": 3095,
     "vars": 16,
     "inputs": 34,
-    "tokensIndexed": 211
+    "tokensIndexed": 214
   },
   "blocks": [
     {
@@ -8645,6 +8645,9 @@
         "--font-display",
         "--radius-lg",
         "--radius-xs",
+        "--safe-area-bottom",
+        "--safe-area-right",
+        "--safe-area-top",
         "--shadow-xl",
         "--space-2xs",
         "--space-3xs",
@@ -11278,6 +11281,7 @@
         "--ease-standard",
         "--header-height",
         "--radius-sm",
+        "--safe-area-top",
         "--shadow-sm",
         "--space-2xs",
         "--space-3xs",
@@ -16452,16 +16456,26 @@
         ":focus-within"
       ],
       "attributes": [
-        "threshold"
+        "threshold",
+        "resistance"
       ],
       "booleanAttributes": [],
       "numberAttributes": [],
       "defaultValue": null,
       "controlledProperties": [
+        "resistance",
         "threshold"
       ],
       "propertyMetadata": {
         "threshold": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "resistance": {
           "type": "string",
           "reflect": true,
           "controlled": false,
@@ -19329,6 +19343,9 @@
         "--font-display",
         "--radius-xl",
         "--radius-xs",
+        "--safe-area-bottom",
+        "--safe-area-right",
+        "--safe-area-top",
         "--space-2xs",
         "--space-3xs",
         "--space-md",
@@ -24262,6 +24279,8 @@
       "formAssociated": false,
       "keyboard": [],
       "tokens": [
+        "--safe-area-bottom",
+        "--safe-area-right",
         "--space-2xs",
         "--space-md",
         "--z-toast"
@@ -25338,6 +25357,7 @@
         "--header-height",
         "--radius-lg",
         "--radius-pill",
+        "--safe-area-bottom",
         "--shadow-lg",
         "--shadow-sm",
         "--space-2xs",
@@ -27710,6 +27730,22 @@
     "--ring-3": [
       "c-avatar"
     ],
+    "--safe-area-bottom": [
+      "c-drawer",
+      "c-sheet",
+      "c-toast-host",
+      "c-workspace-shell"
+    ],
+    "--safe-area-right": [
+      "c-drawer",
+      "c-sheet",
+      "c-toast-host"
+    ],
+    "--safe-area-top": [
+      "c-drawer",
+      "c-header",
+      "c-sheet"
+    ],
     "--shadow-color-accent": [
       "c-btn"
     ],
@@ -29763,14 +29799,18 @@
     {
       "name": "contour:theme-change",
       "payload": [
-        "theme"
+        "source",
+        "theme",
+        "value"
       ],
       "composed": true
     },
     {
       "name": "contour:tick",
       "payload": [
-        "frame"
+        "frame",
+        "interval",
+        "timestamp"
       ],
       "composed": true
     },

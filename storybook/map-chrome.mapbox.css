@@ -646,3 +646,124 @@
 .mapboxgl-ctrl button.mapboxgl-ctrl-level-button-selected:hover {
   background: var(--color-surface-3);
 }
+
+/* Forced Colors Mode (Windows High Contrast). A vendor control that relies on
+   a themed background, a mask-painted icon (drawn by `background-color`) or a
+   box-shadow focus ring collapses or loses its ring when the UA forces the
+   palette. Re-key every surface, edge and icon to system colours, and move the
+   focus ring from box-shadow (dropped) to an outline (kept). R34-86. */
+@media (forced-colors: active) {
+  .maplibregl-ctrl,
+  .mapboxgl-ctrl,
+  .maplibregl-ctrl-group,
+  .mapboxgl-ctrl-group,
+  .maplibregl-ctrl-layers,
+  .mapboxgl-ctrl-layers,
+  .maplibregl-popup-content,
+  .mapboxgl-popup-content {
+    background: Canvas;
+    border-color: CanvasText;
+    color: CanvasText;
+    box-shadow: none;
+  }
+
+  .maplibregl-ctrl button,
+  .mapboxgl-ctrl button,
+  .maplibregl-ctrl-layers button,
+  .mapboxgl-ctrl-layers button {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .maplibregl-ctrl button:disabled,
+  .mapboxgl-ctrl button:disabled {
+    color: GrayText;
+  }
+
+  .maplibregl-ctrl button:not(:disabled):active,
+  .mapboxgl-ctrl button:not(:disabled):active,
+  .maplibregl-ctrl button:not(:disabled):hover,
+  .mapboxgl-ctrl button:not(:disabled):hover {
+    background: Highlight;
+    color: HighlightText;
+    box-shadow: none;
+  }
+
+  /* Mask-painted icons are drawn by background-color; a forced author
+     background collapses to Canvas, so point the mask at CanvasText. */
+  .maplibregl-ctrl button .maplibregl-ctrl-icon,
+  .mapboxgl-ctrl button .mapboxgl-ctrl-icon,
+  .maplibregl-ctrl-attrib-button,
+  .mapboxgl-ctrl-attrib-button {
+    background-color: CanvasText;
+  }
+
+  .maplibregl-ctrl button:disabled .maplibregl-ctrl-icon,
+  .mapboxgl-ctrl button:disabled .mapboxgl-ctrl-icon {
+    background-color: GrayText;
+  }
+
+  .maplibregl-ctrl-attrib,
+  .mapboxgl-ctrl-attrib,
+  .maplibregl-ctrl-attrib-inner,
+  .mapboxgl-ctrl-attrib-inner {
+    background: Canvas !important;
+    color: CanvasText;
+  }
+
+  .maplibregl-ctrl-attrib a,
+  .mapboxgl-ctrl-attrib a {
+    color: LinkText;
+  }
+
+  .maplibregl-ctrl-scale,
+  .mapboxgl-ctrl-scale {
+    background: Canvas;
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+
+  .maplibregl-marker,
+  .mapboxgl-marker {
+    color: CanvasText;
+  }
+
+  /* One coloured side per anchor keeps the popup tip a triangle. */
+  .maplibregl-popup-anchor-top .maplibregl-popup-tip,
+  .maplibregl-popup-anchor-top-left .maplibregl-popup-tip,
+  .maplibregl-popup-anchor-top-right .maplibregl-popup-tip,
+  .mapboxgl-popup-anchor-top .mapboxgl-popup-tip,
+  .mapboxgl-popup-anchor-top-left .mapboxgl-popup-tip,
+  .mapboxgl-popup-anchor-top-right .mapboxgl-popup-tip {
+    border-bottom-color: CanvasText;
+  }
+
+  .maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+  .maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
+  .maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip,
+  .mapboxgl-popup-anchor-bottom .mapboxgl-popup-tip,
+  .mapboxgl-popup-anchor-bottom-left .mapboxgl-popup-tip,
+  .mapboxgl-popup-anchor-bottom-right .mapboxgl-popup-tip {
+    border-top-color: CanvasText;
+  }
+
+  .maplibregl-popup-anchor-left .maplibregl-popup-tip,
+  .mapboxgl-popup-anchor-left .mapboxgl-popup-tip {
+    border-right-color: CanvasText;
+  }
+
+  .maplibregl-popup-anchor-right .maplibregl-popup-tip,
+  .mapboxgl-popup-anchor-right .mapboxgl-popup-tip {
+    border-left-color: CanvasText;
+  }
+
+  /* Focus ring survives forced colours as an outline, not a shadow. */
+  .maplibregl-ctrl-attrib-button:focus-visible,
+  .maplibregl-ctrl-group button:focus-visible,
+  .mapboxgl-ctrl-attrib-button:focus-visible,
+  .mapboxgl-ctrl-group button:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+}

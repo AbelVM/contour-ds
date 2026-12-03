@@ -274,8 +274,8 @@ export var CONTOUR_VERSION = "1.9.2";
     "contour:submit": { payload: ["submitting"], composed: true },
     "contour:stream-state": { payload: ["running"], composed: true },
     "contour:tab-change": { payload: ["index", "label"], composed: true },
-    "contour:theme-change": { payload: ["theme"], composed: true },
-    "contour:tick": { payload: ["frame"], composed: true },
+    "contour:theme-change": { payload: ["source", "theme", "value"], composed: true },
+    "contour:tick": { payload: ["frame", "interval", "timestamp"], composed: true },
     "contour:time-change": { payload: ["progress", "value"], composed: true },
     "contour:time-range-change": { payload: ["end", "preset", "start", "timezone", "value"], composed: true },
     "contour:toggle": { payload: ["collapsed", "expanded", "label", "open", "path", "playing"], composed: true },
@@ -463,7 +463,12 @@ export var CONTOUR_VERSION = "1.9.2";
     "autocomplete", "levels", "submit-label",
     "fields", "gap",
     "flush", "head", "preview", "tags", "url",
-    "custom-error",
+    // R34-154/156: the brownout detail and offline lifecycle are read by the
+    // base brownout/offline mixins, so they belong in the shared vocabulary.
+    "brownout-reason", "brownout-recovery", "offline",
+    // `custom-error` is written by the field itself (setCustomValidity) and
+    // observed per-class (forms-field), so it is NOT in the shared list: a
+    // shared entry plus the self-write is the re-entrant arm wc-contract flags.
   ];
 
   /** Resolve an authored heading level while keeping the fallback valid. */
@@ -1231,7 +1236,11 @@ export var CONTOUR_VERSION = "1.9.2";
 
     // Form lifecycle (form-associated components only). The platform calls these on <form>.reset(), on disable by a fieldse...
     _syncFormValue() {
-      if (!this._internals) return;
+      // jsdom's attachInternals() returns an ElementInternals without
+      // setFormValue/setValidity; guard so a form-associated component under
+      // test does not throw an unhandled async TypeError (the unit lane then
+      // exits non-zero despite every test passing).
+      if (!this._internals || typeof this._internals.setFormValue !== "function") return;
       // A boolean group (a contour-radio-list) submits the *checked* item's
       // value, so prefer the checked control over the first one found.
       const ctl = this.querySelector("input:checked, textarea, select") || this.querySelector("input, textarea, select");

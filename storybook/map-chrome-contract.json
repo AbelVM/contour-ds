@@ -30,5 +30,31 @@
         "indoor"
       ]
     }
+  },
+  "states": {
+    "active": {
+      "token": ":active",
+      "covers": "pressed control (navigation / fullscreen / geolocate)"
+    },
+    "disabled": {
+      "token": ":disabled",
+      "covers": "unavailable control"
+    },
+    "loading": {
+      "hostOwned": true,
+      "covers": "host renders its own busy affordance; the vendor loading class is not stable across engines"
+    },
+    "popup": {
+      "token": "-popup-content",
+      "covers": "map popup surface and tip"
+    },
+    "attribution": {
+      "token": "-ctrl-attrib",
+      "covers": "attribution control, button and inner"
+    },
+    "compass": {
+      "token": "-ctrl-compass",
+      "covers": "compass control and icon"
+    }
   }
 }

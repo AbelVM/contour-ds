@@ -14,6 +14,11 @@
           "id": "contour-forms-checkbox-group--disabled",
           "name": "Disabled",
           "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-checkbox-group--state-matrix": {
+          "id": "contour-forms-checkbox-group--state-matrix",
+          "name": "State Matrix",
+          "warning": "No static snippet: `meta.component` is not set."
         }
       }
     }

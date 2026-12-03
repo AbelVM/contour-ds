@@ -19,6 +19,11 @@
           "id": "contour-forms-select--change-event",
           "name": "Change Event",
           "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-select--state-matrix": {
+          "id": "contour-forms-select--state-matrix",
+          "name": "State Matrix",
+          "warning": "No static snippet: `meta.component` is not set."
         }
       }
     }

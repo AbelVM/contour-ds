@@ -6481,6 +6481,10 @@
           "description": "Contour component `c-pull-to-refresh` (complete-widget). Elements: c-pull-to-refresh__btn, c-pull-to-refresh__indicator.",
           "attributes": [
             {
+              "name": "resistance",
+              "description": "Attribute for c-pull-to-refresh."
+            },
+            {
               "name": "threshold",
               "description": "Attribute for c-pull-to-refresh."
             }

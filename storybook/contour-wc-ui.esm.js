@@ -1542,8 +1542,8 @@ class ContourBanner extends ContourBase {
   }
   define("contour-banner", ContourBanner);
 class ContourPullToRefresh extends ContourBase {
-    static get observed() { return ["threshold"]; }
-    static get properties() { return { threshold: { attribute: "threshold" } }; }
+    static get observed() { return ["threshold", "resistance"]; }
+    static get properties() { return { threshold: { attribute: "threshold" }, resistance: { attribute: "resistance" } }; }
     render() {
       this.classList.add("c-pull-to-refresh");
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
@@ -1603,11 +1603,30 @@ class ContourPullToRefresh extends ContourBase {
         if (btn && this.contains(btn)) this._refresh();
       });
       // Pointer events cover touch AND mouse; the gesture had been touch-only.
+      // R34-97 state machine: idle → pulling → (armed | cancelled) → refreshing.
+      //  - threshold: `threshold` px of *offset* (post-resistance) arms a refresh.
+      //  - resistance: `resistance` (0..1, default 0.6) damps the raw drag; a
+      //    higher value resists more. Read live so both knobs are retunable.
+      //  - cancel: pointercancel, a drag that reverses (dy<=0) or turns into a
+      //    scroll (scrollTop>0) always snaps back and never commits a refresh,
+      //    so a navigation/scroll gesture is never hijacked into a reload.
+      //  - settle: complete()/fail() are the consumer's promise settle; both
+      //    clear the offset. Disconnect mid-pull also clears it (navigation away).
       let startY = 0;
       let pulling = false;
       let offset = 0;
+      const resistance = () => {
+        const r = parseFloat(this.getAttribute("resistance"));
+        return Number.isFinite(r) && r >= 0 && r <= 1 ? r : 0.6;
+      };
+      const reset = () => {
+        pulling = false;
+        offset = 0;
+        this.style.removeProperty("--ptr-offset");
+      };
       this.addEventListener("pointerdown", (e) => {
         if (this._ptrRefreshing || this.scrollTop > 0) return;
+        if (pulling) return; // a second pointer mid-pull is not a new gesture
         if (e.target && e.target.closest && e.target.closest(".c-pull-to-refresh__btn")) return;
         startY = e.clientY;
         pulling = true;
@@ -1617,21 +1636,23 @@ class ContourPullToRefresh extends ContourBase {
       this.addEventListener("pointermove", (e) => {
         if (!pulling) return;
         const dy = e.clientY - startY;
-        if (dy > 0) {
-          offset = Math.min(120, dy * 0.6);
-          this.style.setProperty("--ptr-offset", offset + "px");
-        }
+        // Reverse or scroll: this is navigation, not a pull — cancel outright.
+        if (dy <= 0 || this.scrollTop > 0) { reset(); return; }
+        offset = Math.min(120, dy * resistance());
+        this.style.setProperty("--ptr-offset", offset + "px");
       });
       const end = () => {
         if (!pulling) return;
-        pulling = false;
         const thr = Number(this.getAttribute("threshold")) || 60;
-        if (offset >= thr) this._refresh();
-        else this.style.removeProperty("--ptr-offset");
-        offset = 0;
+        const armed = offset >= thr;
+        reset();
+        if (armed) this._refresh();
       };
       this.addEventListener("pointerup", end);
-      this.addEventListener("pointercancel", end);
+      // A cancelled pointer never commits: snap back without a refresh.
+      this.addEventListener("pointercancel", reset);
+      // Navigation away mid-pull must not leave a stale offset behind.
+      onDispose(this, () => { if (pulling) reset(); });
     }
   }
   define("contour-pull-to-refresh", ContourPullToRefresh);
@@ -3392,8 +3413,27 @@ class ContourSideSheet extends ContourBase {
       this.addEventListener("click", (e) => {
         if (e.target === this) this.close();
       });
-      // R33-110: swipe-to-close. Touch/pen only; drag the sheet toward its
-      // anchored edge past 80 px to close, a shorter drag snaps back.
+      // R33-110 / R34-96: swipe-to-close, scoped to a dedicated edge zone.
+      // Touch/pen only; a drag that starts within EDGE_ZONE px of the anchored
+      // edge and is not on an interactive/scrollable control moves the sheet;
+      // past 80 px toward the edge it closes, a shorter drag snaps back. The
+      // old handler started on any pointerdown, so a horizontal drag on a
+      // nested input, table or range slider closed the sheet from inside it.
+      const EDGE_ZONE = 24; // px; the WCAG 2.5.8 target floor, kept physical
+      const SWIPE_CLOSE = 80; // px past which the sheet commits to closing
+      // A control that owns its own horizontal gesture must never yield to the
+      // sheet's swipe (nested input/table/range/select/editable/canvas).
+      const SWIPE_BLOCK = "input, select, textarea, button, a[href], [role=slider], [role=spinbutton], [contenteditable], table, .c-table-wrap, canvas, [data-no-swipe]";
+      const onBlocked = (t) => t instanceof Element && !!t.closest(SWIPE_BLOCK);
+      // The anchored edge is physical: side=end is the inline-end edge, which
+      // is the right in LTR and the left under RTL.
+      const nearEdge = (clientX) => {
+        const r = this.getBoundingClientRect();
+        const rtl = getComputedStyle(this).direction === "rtl";
+        const atInlineStart = this.getAttribute("side") === "start";
+        const nearLeft = rtl ? !atInlineStart : atInlineStart;
+        return nearLeft ? (clientX - r.left) <= EDGE_ZONE : (r.right - clientX) <= EDGE_ZONE;
+      };
       let sheetSwipe = null;
       const onSheetMove = (e) => {
         if (!sheetSwipe) return;
@@ -3411,12 +3451,15 @@ class ContourSideSheet extends ContourBase {
         sheetSwipe = null;
         this.classList.remove("is-swiping");
         this.style.removeProperty("--sheet-swipe-x");
-        const closing = this.getAttribute("side") === "start" ? dx < -80 : dx > 80;
+        const closing = this.getAttribute("side") === "start" ? dx < -SWIPE_CLOSE : dx > SWIPE_CLOSE;
         if (active && closing) this.close();
       };
       this.addEventListener("pointerdown", (e) => {
         if (!this.hasAttribute("open")) return;
         if (e.pointerType === "mouse") return; // mouse keeps text/scroll selection
+        // R34-96: only a drag that begins in the dedicated edge zone, off any
+        // interactive/scrollable control, may swipe the sheet closed.
+        if (onBlocked(e.target) || !nearEdge(e.clientX)) return;
         sheetSwipe = { x: e.clientX, dx: 0, active: false };
         window.addEventListener("pointermove", onSheetMove);
         window.addEventListener("pointerup", endSheetSwipe);
@@ -6201,20 +6244,59 @@ class ContourCarousel extends ContourBase {
           }
         }
       });
-      // Swipe: a horizontal drag past the threshold advances one slide. A drag
-      // also pauses autoplay for its duration so the timer never advances a
-      // slide out from under the reader's finger.
+      // R34-95: finger-following swipe. The active slide tracks the finger
+      // (translateX); on release a distance OR velocity threshold commits to
+      // the next/prev slide (go() re-renders the track at rest), otherwise the
+      // track snaps back. A drag pauses autoplay for its duration so the timer
+      // never advances a slide out from under the reader's finger.
+      const SWIPE_DISTANCE = 40; // px
+      const SWIPE_VELOCITY = 0.5; // px/ms — a fast flick commits even a short drag
       let startX = null;
-      this.addEventListener("pointerdown", (e) => { startX = e.clientX; this._dragPaused = true; this._syncCarouselTimer(); });
-      this.addEventListener("pointerup", (e) => {
+      let lastX = 0;
+      let startTime = 0;
+      let lastT = 0;
+      const trackEl = () => this.querySelector(".c-carousel__track");
+      const resetTransform = (animate) => {
+        const t = trackEl();
+        if (!t) return;
+        t.style.transition = animate && !this._reducedMotion() ? "transform 200ms" : "none";
+        t.style.transform = animate ? "translateX(0px)" : "";
+      };
+      this.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (e.target && e.target.closest && e.target.closest("button, a, input, select, textarea")) return;
+        startX = lastX = e.clientX;
+        startTime = lastT = performance.now();
+        this._dragPaused = true;
+        this._syncCarouselTimer();
+        try { this.setPointerCapture(e.pointerId); } catch (_) { /* capture unsupported */ }
+      });
+      this.addEventListener("pointermove", (e) => {
         if (startX === null) return;
-        const dx = e.clientX - startX;
+        const t = trackEl();
+        if (t) { t.style.transition = "none"; t.style.transform = `translateX(${e.clientX - startX}px)`; }
+        lastX = e.clientX;
+        lastT = performance.now();
+      });
+      const endDrag = (commit) => {
+        if (startX === null) return;
+        const dx = lastX - startX;
+        const elapsed = performance.now() - startTime;
+        // Velocity only counts for a real gesture (>= one frame); a synchronous
+        // or instant release is judged on distance alone.
+        const v = elapsed >= 16 ? dx / elapsed : 0;
         startX = null;
         this._dragPaused = false;
         this._syncCarouselTimer();
-        if (Math.abs(dx) > 40) { if (dx < 0) go("next"); else go("prev"); }
-      });
-      this.addEventListener("pointercancel", () => { startX = null; this._dragPaused = false; this._syncCarouselTimer(); });
+        if (commit && (Math.abs(dx) > SWIPE_DISTANCE || Math.abs(v) > SWIPE_VELOCITY)) {
+          if (dx < 0) go("next"); else go("prev");
+          resetTransform(false); // the rebuilt track is already at rest
+        } else {
+          resetTransform(true); // snapback
+        }
+      };
+      this.addEventListener("pointerup", () => endDrag(true));
+      this.addEventListener("pointercancel", () => endDrag(false));
       this.addEventListener("keydown", (e) => {
         if (e.key === "ArrowLeft") { e.preventDefault(); go("prev"); }
         else if (e.key === "ArrowRight") { e.preventDefault(); go("next"); }

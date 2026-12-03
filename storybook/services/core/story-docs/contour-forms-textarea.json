@@ -19,6 +19,11 @@
           "id": "contour-forms-textarea--input-event",
           "name": "Input Event",
           "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-forms-textarea--state-matrix": {
+          "id": "contour-forms-textarea--state-matrix",
+          "name": "State Matrix",
+          "warning": "No static snippet: `meta.component` is not set."
         }
       }
     }

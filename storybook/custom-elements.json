@@ -20923,6 +20923,13 @@
           "description": "Contour component c-pull-to-refresh (complete-widget).",
           "attributes": [
             {
+              "name": "resistance",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-pull-to-refresh."
+            },
+            {
               "name": "threshold",
               "type": {
                 "text": "string"
@@ -20931,6 +20938,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "resistance",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "resistance"
+            },
             {
               "kind": "field",
               "name": "threshold",
@@ -23337,7 +23352,7 @@
             {
               "name": "contour:theme-change",
               "type": {
-                "text": "CustomEvent<{ theme }>"
+                "text": "CustomEvent<{ source, theme, value }>"
               },
               "description": "Dispatched by contour-scheme-toggle."
             }
@@ -28306,7 +28321,7 @@
             {
               "name": "contour:tick",
               "type": {
-                "text": "CustomEvent<{ frame }>"
+                "text": "CustomEvent<{ frame, interval, timestamp }>"
               },
               "description": "Dispatched by contour-streaming-chart."
             }
@@ -37222,13 +37237,17 @@
     {
       "name": "contour:theme-change",
       "keys": [
-        "theme"
+        "source",
+        "theme",
+        "value"
       ]
     },
     {
       "name": "contour:tick",
       "keys": [
-        "frame"
+        "frame",
+        "interval",
+        "timestamp"
       ]
     },
     {

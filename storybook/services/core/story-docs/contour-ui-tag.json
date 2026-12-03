@@ -19,6 +19,11 @@
           "id": "contour-ui-tag--with-icon",
           "name": "With Icon",
           "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-ui-tag--state-matrix": {
+          "id": "contour-ui-tag--state-matrix",
+          "name": "State Matrix",
+          "warning": "No static snippet: `meta.component` is not set."
         }
       }
     }
