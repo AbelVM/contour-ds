@@ -176,6 +176,30 @@ describe("remote loader — shared request lifecycle (R32-08)", () => {
     expect(remoteData(b, "rows")).toBe("[1,2,3]");
   });
 
+  it("evicts the oldest URL past the 64-entry cache bound (R34-143)", async () => {
+    const f = makeFetch();
+    globalThis.fetch = f;
+    const hosts = [];
+    for (let i = 0; i < 65; i++) {
+      const h = makeHost({ src: `/r${i}.json` });
+      loadRemote(h, "rows");
+      hosts.push(h);
+    }
+    for (const c of f.calls) c.resolve(response("[1]"));
+    await flush();
+    expect(f.calls).toHaveLength(65);
+
+    // The most recent URL is still cached: a fresh host's reload is a hit.
+    loadRemote(makeHost({ src: "/r64.json" }), "rows");
+    await flush();
+    expect(f.calls).toHaveLength(65);
+
+    // The oldest was evicted to stay within 64 entries: a fresh host re-fetches.
+    loadRemote(makeHost({ src: "/r0.json" }), "rows");
+    await flush();
+    expect(f.calls).toHaveLength(66);
+  });
+
   it("honours the timeout attribute and lands on the error state", async () => {
     const f = makeFetch((src, opts) => {
       // Reject when the deadline aborts the signal.
