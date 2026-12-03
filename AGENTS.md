@@ -90,7 +90,8 @@ leak.
 | `node tools/check-storybook-coverage.mjs` | Storybook coverage report; fails on zero discovered stories |
 | `node tools/gen-llms.mjs` | Regenerates `llms-full.txt` and `.well-known/llms.txt` from `dist/docs/` and `llms.txt`. The build runs this step itself (so a fresh `dist/` also refreshes the agent-facing copies), and `node tools/check-llms.mjs` — in the `doctor` sweep and the `validate` CI job — fails when either committed copy has drifted from `dist/docs/`. `--check` is the CI form |
 | `node tools/check-layout.mjs` | The layout ratchet: frozen primitive set, the `@deprecated` ledger, and the two gap tokens that make `.stack`/`.c-stack` different values | 
-| `node tools/check-map-chrome.mjs` | Map chrome: no raw colours/geometry, contract controls covered, tokens only |
+| `node tools/check-map-chrome.mjs` | Map chrome: no raw colours/geometry, contract controls covered, tokens only. Also requires the `@media (forced-colors: active)` block that re-keys vendor surfaces and moves focus to an outline (R34-86) |
+| `node tools/check-scrollbars.mjs` | The branded-scrollbar contract: a thin track with a token thumb and `padding-box` clip (no transparent thumb), no WebKit track above 12px, and `scrollbar-gutter: stable` on every primary vertical scroller. Prints the overflow-scroller population and self-tests a missing gutter + a transparent thumb. Cross-engine painting stays a manual per-release check |
 | `node tools/snippets.mjs` | Regenerates the code snippets in `index.html` — **run after editing any specimen**. Also the spacing guard: it reads the **emitted** snippets and fails the build when one leads with guide spacing, so a warning is not a pass |
 | `node tools/build.mjs` | Bundles and minifies the **design system only** into `dist/` (no guide markup, no templates), and exports the token layer as two DTCG 2025.10 documents: `contour.tokens.json` (Format) and `contour.themes.json` (Resolver). Its per-surface file list is **derived from `ds.css`** and asserted, so a new sheet cannot land in `contour.css` and miss every surface bundle. The one guide-derived thing that ships is `dist/docs/` — prose and pointers, never specimen markup, and `check-docs.mjs` asserts that rather than asserting the sentence |
 | `node tools/build.mjs --single` | Additionally emits `dist/contour.single.min.css`: the minified CSS with the self-hosted fonts inlined as data URIs, so a consumer can ship one file. Off by default (~260 kB larger, defeats font caching) |
@@ -504,6 +505,7 @@ node tools/check-docs.mjs      # dist/docs/ is the guide's own prose re-derived 
 node tools/check-registry.mjs  # dist/registry/ points at files that exist, says nothing about a host it does not have, and equals a fresh derivation
 node tools/check-css.mjs      # cross-sheet CSS selector collisions
 node tools/check-map-chrome.mjs # map chrome: no raw colours/geometry, contract controls covered, tokens only
+node tools/check-scrollbars.mjs # branded scrollbars: thin track, token thumb, padding-box clip, stable gutter on primary scrollers
 node tools/check-agent-rules.mjs # the agent-rules artifact cites only gates that exist and run in CI
 node tools/check-cookbook.mjs   # the agent cookbook's intents resolve against the component contract
 node tools/check-a11y.mjs       # the a11y layer's blocks and required ARIA resolve against the contract
