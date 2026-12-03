@@ -239,7 +239,7 @@ Desktop mode converts a closed popover to `display: block` and hides chrome; mob
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 6 sweep)
 
 ### R35-016 — The `u-clamp-*` utilities use line-clamp plus overflow clip
 
@@ -1454,7 +1454,7 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | R35-012 | ✅ landed (batch 4) | Protect command-palette focus rings | P1 | High | Medium | S | Input ring drawn inset. |
 | R35-013 | ✅ landed (batch 6 sweep) | Unify side-sheet transform/translate motion | P1 | High | High | M | Transform=slide, translate=gesture; compose invariant documented. |
 | R35-014 | ✅ landed (batch 6 sweep) | Add explicit carousel overflow/RTL affordance | P2 | Medium | Medium | M | Count or edge cues. |
-| R35-015 | 🟡 partial | Test docs mobile nav across resize/lifecycle | P1 | High | Medium | M | CSS both branches covered; explicit resize lifecycle test residual. |
+| R35-015 | ✅ landed (R35 batch 6 sweep) | Test docs mobile nav across resize/lifecycle | P1 | High | Medium | M | CSS both branches covered; explicit resize lifecycle test residual. |
 | R35-016 | ✅ landed (batch 6 sweep) | Document the line-clamp utility's use boundary | P2 | Medium | Low | S | Excerpt-only, not control/state text. |
 | R35-017 | ✅ landed (batch 6 sweep) | Audit badge/chip state-label truncation | P2 | Medium | Medium | M | Preserve state meaning. |
 | R35-018 | 🟡 partial | Decide card content-visibility policy | P2 | Medium | Medium | M | Use for variable or fixed card sets consistently. |
