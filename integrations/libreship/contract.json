@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "generatedFrom": "contour-ds",
-  "version": "1.9.2",
+  "version": "1.10.0",
   "components": [
     "contour-accordion",
     "contour-activity",

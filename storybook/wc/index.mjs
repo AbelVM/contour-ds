@@ -37,7 +37,7 @@ export { SHADOW_MARKUP, renderShadowDSD };
 // Published version + readiness signal, fired after every fragment runs. The
 // literal is a source-time fallback; the build stamps the package.json version.
 /** Published component runtime version. */
-export const CONTOUR_VERSION = "1.9.2";
+export const CONTOUR_VERSION = "1.10.0";
 if (typeof window !== "undefined") {
   window.ContourVersion = CONTOUR_VERSION;
   if (!window.Contour) {

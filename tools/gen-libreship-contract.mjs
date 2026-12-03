@@ -7,7 +7,7 @@
  * the `contour:*` event vocabulary with each event's payload keys, the `c-*` CSS
  * block names, the map-engine seam (attach/detach/getViewport + map events) and
  * the Contour version. Libreship validates its bindings against this file; a
- * stale pin (e.g. `contour-ds: ^1.8.1` while this says 1.9.2) is then a
+ * stale pin (e.g. `contour-ds: ^1.8.1` while this says 1.10.0) is then a
  * machine-detectable drift rather than a silent mismatch.
  *
  * The fixture is DERIVED from the shipped source, never hand-edited:

@@ -3,7 +3,7 @@
 Notable changes to Contour, in [Keep a Changelog](https://keepachangelog.com/)
 form. The project follows [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.10.0] - 2026-12-03
 
 ### Added
 
@@ -28,7 +28,7 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 ### Fixed
 
 - **Data widget class parity (R33-15):** `contour-spatial-filter` operator select now carries the `c-input` class (focus ring, hover, invalid states) and `contour-measure` unit select now carries the `c-select` class, matching the system's form control contract. `contour-geocoder` input and `contour-data-export` button were verified to already carry `c-input` and `c-btn` respectively.
-- **Version stamp (R33-38):** `CONTOUR_VERSION` in `src/js/wc/index.mjs` stamped to `1.9.2` to match `package.json`; the `contour:ready` event now reports the correct version.
+- **Version stamp (R33-38):** `CONTOUR_VERSION` in `src/js/wc/index.mjs` stamped to `1.10.0` to match `package.json`; the `contour:ready` event now reports the correct version.
 - **Disabled-state pattern (R33-128):** Disabled buttons now layer a tokenized hatch overlay (`--fill-hatch-1`) over the opacity-reduced surface, so unavailability is carried by shape as well as opacity, per `.impeccable.md §60–61`.
 - **Content-visibility on `.c-panel` (R33-78, reviewed):** `content-visibility: auto` retained — it is load-bearing paint containment (removing it caused measured `.c-panel` overflow in `check-reflow`); the chart-init risk is low because Contour charts draw in a fixed viewBox.
 - **Fixed `contain-intrinsic-size` (R33-79):** `.c-panel` now uses `contain-intrinsic-size: 300px 200px` (fixed) instead of `auto 200px`, avoiding content measurement on first render for off-screen panels.
