@@ -56,3 +56,75 @@ export const Sunken = {
     await expect(c.classList.contains("c-card--sunken")).toBe(true);
   },
 };
+
+// Per-state matrix (R34-26 / R34-65): the card's surface and action models.
+export const StateMatrix = {
+  render: () => {
+    const grid = document.createElement("div");
+    grid.style.display = "grid";
+    grid.style.gridTemplateColumns = "repeat(auto-fit, minmax(min(100%, 14rem), 1fr))";
+    grid.style.gap = "var(--space-md)";
+
+    const cell = (name, node) => {
+      const wrap = document.createElement("div");
+      wrap.setAttribute("data-state", name);
+      wrap.appendChild(node);
+      return wrap;
+    };
+    const card = (args = {}) => {
+      const c = document.createElement("contour-card");
+      c.setAttribute("title", args.title || "Card title");
+      if (args.variant) c.setAttribute("variant", args.variant);
+      const p = document.createElement("p");
+      p.textContent = args.body || "Card body content.";
+      c.appendChild(p);
+      return c;
+    };
+
+    grid.appendChild(cell("default", card()));
+
+    const raised = card({ variant: "raised", title: "Raised" });
+    grid.appendChild(cell("raised", raised));
+
+    const sunken = card({ variant: "sunken", title: "Sunken" });
+    grid.appendChild(cell("sunken", sunken));
+
+    const link = card({ variant: "link", title: "Open route" });
+    const a = document.createElement("a");
+    a.href = "#route-1";
+    a.textContent = "View route details";
+    link.appendChild(a);
+    grid.appendChild(cell("link", link));
+
+    const selectable = card({ variant: "selectable", title: "Selectable" });
+    const label = document.createElement("label");
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    label.appendChild(box);
+    label.appendChild(document.createTextNode(" Include this layer"));
+    selectable.appendChild(label);
+    grid.appendChild(cell("selectable", selectable));
+
+    const rtl = document.createElement("div");
+    rtl.setAttribute("dir", "rtl");
+    rtl.appendChild(card({ title: "بطاقة" }));
+    grid.appendChild(cell("rtl", rtl));
+
+    const compact = document.createElement("div");
+    compact.setAttribute("data-density", "compact");
+    compact.appendChild(card({ title: "Compact" }));
+    grid.appendChild(cell("compact", compact));
+
+    return grid;
+  },
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelectorAll("contour-card").length).toBe(7);
+    await expect(canvasElement.querySelector('[data-state="raised"] contour-card')).toHaveClass(/c-card--raised/);
+    await expect(canvasElement.querySelector('[data-state="sunken"] contour-card')).toHaveClass(/c-card--sunken/);
+    await expect(canvasElement.querySelector('[data-state="link"] contour-card')).toHaveClass(/c-card--link/);
+    await expect(canvasElement.querySelector('[data-state="link"] a')).toHaveAttribute("href", "#route-1");
+    await expect(canvasElement.querySelector('[data-state="selectable"] input[type="checkbox"]')).toBeTruthy();
+    await expect(canvasElement.querySelector('[dir="rtl"]')).toBeTruthy();
+    await expect(canvasElement.querySelector('[data-density="compact"]')).toBeTruthy();
+  },
+};

@@ -21,7 +21,6 @@ const DYNAMIC_LEDGER = {
   // R34 batch 7: authored public modifiers (card/empty/brand-mark). They have
   // no in-repo consumer because they are applied by consumers and demonstrated
   // in VISUAL-DOSAGE.md, not generated at runtime.
-  "c-card--link": "public card link affordance (VISUAL-DOSAGE.md §10)",
   "c-card--selectable": "public card selectable affordance (VISUAL-DOSAGE.md §10)",
   "c-empty--no-results": "public empty-state severity (VISUAL-DOSAGE.md §7)",
   "c-empty--error": "public empty-state severity (VISUAL-DOSAGE.md §7)",

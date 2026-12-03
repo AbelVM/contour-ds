@@ -72,3 +72,62 @@ export const InputEvent = {
     await expect(detail).toEqual({ name: null, value: "N", checked: null });
   },
 };
+
+// Per-state matrix (R34-26 / R34-65): the textarea in each state a consumer meets.
+export const StateMatrix = {
+  render: () => {
+    const grid = document.createElement("div");
+    grid.style.display = "grid";
+    grid.style.gridTemplateColumns = "repeat(auto-fit, minmax(min(100%, 14rem), 1fr))";
+    grid.style.gap = "var(--space-md)";
+
+    const cell = (name, node) => {
+      const wrap = document.createElement("div");
+      wrap.setAttribute("data-state", name);
+      wrap.appendChild(node);
+      return wrap;
+    };
+    const ta = (args = {}) => {
+      const t = document.createElement("contour-textarea");
+      t.setAttribute("label", args.label || "Notes");
+      if (args.placeholder) t.setAttribute("placeholder", args.placeholder);
+      if (args.value) t.setAttribute("value", args.value);
+      if (args.required) t.setAttribute("required", "");
+      if (args.disabled) t.setAttribute("disabled", "");
+      if (args.error) t.setAttribute("error", args.error);
+      return t;
+    };
+
+    grid.appendChild(cell("default", ta({ placeholder: "Write something…" })));
+    grid.appendChild(cell("value", ta({ value: "Route 1 closed between 9 and 11." })));
+    grid.appendChild(cell("error", ta({ error: "An operator note is required" })));
+    grid.appendChild(cell("disabled", ta({ disabled: true })));
+    grid.appendChild(cell("required", ta({ required: true })));
+
+    const rtl = document.createElement("div");
+    rtl.setAttribute("dir", "rtl");
+    rtl.appendChild(ta({ label: "ملاحظات" }));
+    grid.appendChild(cell("rtl", rtl));
+
+    const compact = document.createElement("div");
+    compact.setAttribute("data-density", "compact");
+    compact.appendChild(ta({}));
+    grid.appendChild(cell("compact", compact));
+
+    const roomy = document.createElement("div");
+    roomy.setAttribute("data-density", "roomy");
+    roomy.appendChild(ta({}));
+    grid.appendChild(cell("roomy", roomy));
+
+    return grid;
+  },
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelectorAll("contour-textarea").length).toBe(8);
+    await expect(canvasElement.querySelector('[data-state="error"] contour-textarea')).toHaveAttribute("error", "An operator note is required");
+    await expect(canvasElement.querySelector('[data-state="disabled"] textarea')).toBeDisabled();
+    await expect(canvasElement.querySelector('[data-state="required"] textarea')).toHaveAttribute("required", "");
+    await expect(canvasElement.querySelector('[dir="rtl"]')).toBeTruthy();
+    await expect(canvasElement.querySelector('[data-density="compact"]')).toBeTruthy();
+    await expect(canvasElement.querySelector('[data-density="roomy"]')).toBeTruthy();
+  },
+};

@@ -263,8 +263,11 @@ class ContourSwitch extends ContourBase {
        input.setAttribute("role", "switch");
       input.setAttribute("aria-checked", String(input.checked));
       this._setCustomState("data-checked", input.checked);
-      if (this.hasAttribute("disabled")) { input.setAttribute("disabled", ""); this.classList.add("is-disabled"); }
-      else { input.removeAttribute("disabled"); this.classList.remove("is-disabled"); }
+      // `is-disabled` dims the whole host via opacity, so the label span is not
+      // a form control axe can recognise as inactive; aria-disabled marks the
+      // component inactive for AT (and exempts the dimmed text from contrast).
+      if (this.hasAttribute("disabled")) { input.setAttribute("disabled", ""); this.classList.add("is-disabled"); this.setAttribute("aria-disabled", "true"); }
+      else { input.removeAttribute("disabled"); this.classList.remove("is-disabled"); this.removeAttribute("aria-disabled"); }
       const err = this.getAttribute("error");
       const help = this.getAttribute("help");
       let msg = this.querySelector(".c-switch__message");

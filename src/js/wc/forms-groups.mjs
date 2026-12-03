@@ -159,7 +159,10 @@ class ContourCheckboxGroup extends ContourBase {
     if (this._checkboxGroupDefault === undefined) this._checkboxGroupDefault = this.getAttribute("value");
     const fs = this.ensure("fieldset", () => { const el = document.createElement("fieldset"); el.className = "c-checkbox-group__fieldset"; return el; });
     if (this.hasAttribute("disabled")) fs.setAttribute("disabled", ""); else fs.removeAttribute("disabled");
-    if (this.hasAttribute("required")) fs.setAttribute("aria-required", "true"); else fs.removeAttribute("aria-required");
+    // `aria-required` is not allowed on a <fieldset> (axe aria-allowed-attr);
+    // a checkbox does accept it, so the required flag travels on each box.
+    // The group's own validity still enforces "at least one checked".
+    fs.removeAttribute("aria-required");
     const legend = this.getAttribute("legend");
     let lg = fs.querySelector("legend");
     if (legend) {
@@ -211,9 +214,21 @@ class ContourCheckboxGroup extends ContourBase {
       if (typeof queueMicrotask === "function") queueMicrotask(apply);
       if (typeof requestAnimationFrame === "function") requestAnimationFrame(apply);
     }
+    // Required travels on each checkbox, not the fieldset (see above).
+    this._syncRequired();
+  }
+  _syncRequired() {
+    const req = this.hasAttribute("required");
+    for (const input of this.querySelectorAll("input[type=checkbox]")) {
+      if (req) input.setAttribute("aria-required", "true");
+      else input.removeAttribute("aria-required");
+    }
   }
   enhance() {
     if (this._internals) this._syncFormValue();
+    // Authored children create their inner input during upgrade, after render;
+    // re-apply the required flag once they exist.
+    this._syncRequired();
     if (this._wiredCheckboxGroup) return;
     this._wiredCheckboxGroup = true;
     this.addEventListener("change", (e) => {

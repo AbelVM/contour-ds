@@ -70,3 +70,56 @@ export const WithIcon = {
     await expect(t).toHaveTextContent("Route");
   },
 };
+
+// Per-state matrix (R34-26 / R34-65): the tag in each state a consumer meets.
+export const StateMatrix = {
+  render: () => {
+    const grid = document.createElement("div");
+    grid.style.display = "grid";
+    grid.style.gridTemplateColumns = "repeat(auto-fit, minmax(min(100%, 9rem), 1fr))";
+    grid.style.gap = "var(--space-md)";
+
+    const cell = (name, node) => {
+      const wrap = document.createElement("div");
+      wrap.setAttribute("data-state", name);
+      wrap.appendChild(node);
+      return wrap;
+    };
+    const tag = (args = {}) => {
+      const t = document.createElement("contour-tag");
+      if (args.variant) t.setAttribute("variant", args.variant);
+      if (args.removable) t.setAttribute("removable", "");
+      t.setAttribute("label", args.label || "v1.2");
+      return t;
+    };
+
+    grid.appendChild(cell("default", tag({ label: "v1.2" })));
+    grid.appendChild(cell("primary", tag({ variant: "primary", label: "Route" })));
+    grid.appendChild(cell("removable", tag({ removable: true, label: "beta" })));
+
+    const rtl = document.createElement("div");
+    rtl.setAttribute("dir", "rtl");
+    rtl.appendChild(tag({ label: "مسار" }));
+    grid.appendChild(cell("rtl", rtl));
+
+    const compact = document.createElement("div");
+    compact.setAttribute("data-density", "compact");
+    compact.appendChild(tag({ label: "Compact" }));
+    grid.appendChild(cell("compact", compact));
+
+    const roomy = document.createElement("div");
+    roomy.setAttribute("data-density", "roomy");
+    roomy.appendChild(tag({ label: "Roomy" }));
+    grid.appendChild(cell("roomy", roomy));
+
+    return grid;
+  },
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelectorAll("contour-tag").length).toBe(6);
+    await expect(canvasElement.querySelector('[data-state="primary"] contour-tag')).toHaveAttribute("variant", "primary");
+    await expect(canvasElement.querySelector('[data-state="removable"] contour-tag')).toHaveAttribute("removable", "");
+    await expect(canvasElement.querySelector('[dir="rtl"]')).toBeTruthy();
+    await expect(canvasElement.querySelector('[data-density="compact"]')).toBeTruthy();
+    await expect(canvasElement.querySelector('[data-density="roomy"]')).toBeTruthy();
+  },
+};

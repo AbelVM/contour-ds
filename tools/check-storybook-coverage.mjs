@@ -44,7 +44,7 @@ if (files.length === 0) errors.push("no story files discovered under stories/");
 // state-bearing blocks is large and partly manual, so this is a floor, not a
 // full-coverage demand: it fails only if coverage *drops* below the recorded
 // floor. Raise STATE_MATRIX_FLOOR as the rollout proceeds (never lower it).
-const STATE_MATRIX_FLOOR = 2;
+const STATE_MATRIX_FLOOR = 10;
 const stateMatrixDetector = (src) => /export\s+const\s+StateMatrix\b/.test(src);
 // Self-test the detector: it must find a planted matrix and reject a non-matrix
 // source, or the floor is measured against a matcher that matches nothing.

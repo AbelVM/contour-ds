@@ -462,7 +462,7 @@
     (the desktop rail AND the mobile <details> dropdown) from one scroll
     state, so the two never disagree about where the reader is (R34-84).
      --------------------------------------------------------------------- */
-  const spyLinks = $$("[data-spy] a, .ds-header__mobile-nav a[href^='#']");
+  const spyLinks = $$("[data-spy] a");
   if (spyLinks.length) {
     const sections = [
       ...new Set(

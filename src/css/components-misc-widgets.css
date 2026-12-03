@@ -67,7 +67,7 @@
   }
   /* -- Virtual list ------------------------------------------------------ */
   .c-virtual-list { display: block; content-visibility: auto; contain-intrinsic-size: auto 200px; }
-  .c-virtual-list__scroller {     max-block-size: calc(20rem * var(--density, 1)); overflow: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+  .c-virtual-list__scroller {     max-block-size: calc(20rem * var(--density, 1)); overflow: auto; scrollbar-gutter: stable; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
   .c-virtual-list__inner { position: relative; }
   .c-virtual-list__spacer { display: block; }
   .c-virtual-list__spacer--top { display: block; }
@@ -89,7 +89,7 @@
     .c-command-palette[popover] { display: none; }
     .c-command-palette[popover].is-open { display: block; }
   }
-  .c-command-palette__list {     max-block-size: calc(16rem * var(--density, 1)); overflow: auto; display: flex; flex-direction: column; gap: var(--space-3xs); }
+  .c-command-palette__list {     max-block-size: calc(16rem * var(--density, 1)); overflow: auto; scrollbar-gutter: stable; display: flex; flex-direction: column; gap: var(--space-3xs); }
   .c-command-palette__item { padding: var(--space-2xs) var(--space-xs); cursor: pointer; font-size: var(--type-sm); }
   .c-command-palette__item.is-active { background: var(--color-primary-soft); color: var(--color-primary-text); }
   .c-command-palette__group { padding: var(--space-2xs) var(--space-xs); font-size: var(--type-xs); font-weight: var(--weight-semibold, 600); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
@@ -97,7 +97,7 @@
   /* -- Badge overflow ---------------------------------------------------- */
   .c-badge-overflow { display: inline-flex; }
   /* -- Side sheet -------------------------------------------------------- */
-  .c-side-sheet { position: fixed; inset-block: 0; inline-size: min(24rem, 90vw); z-index: var(--z-drawer); background: var(--color-surface-1); box-shadow: var(--shadow-lg); padding: var(--space-md); transform: translateX(100%); translate: var(--sheet-swipe-x, 0) 0; transition: transform var(--dur-base) var(--ease-standard), translate var(--dur-fast) var(--ease-spring); overflow-y: auto; touch-action: pan-y; }
+  .c-side-sheet { position: fixed; inset-block: 0; inline-size: min(24rem, 90vw); z-index: var(--z-drawer); background: var(--color-surface-1); box-shadow: var(--shadow-lg); padding: var(--space-md); transform: translateX(100%); translate: var(--sheet-swipe-x, 0) 0; transition: transform var(--dur-base) var(--ease-standard), translate var(--dur-fast) var(--ease-spring); overflow-y: auto; scrollbar-gutter: stable; touch-action: pan-y; }
   /* R33-110: swipe-to-close drag (translate composes with the open/close transform). */
   .c-side-sheet.is-swiping { transition: none; }
   .c-side-sheet.is-open { transform: translateX(0); }
@@ -251,8 +251,8 @@
   /* -- Data grid --------------------------------------------------------- */
   .c-data-grid { display: block; overflow: auto; content-visibility: auto; contain-intrinsic-size: auto 300px; }
   .c-data-grid__table { inline-size: 100%; }
-  .c-data-grid__wrap { max-block-size: var(--data-grid-max-height, 400px); overflow: auto; }
-  .c-tree-grid__wrap { max-block-size: var(--data-grid-max-height, 400px); overflow: auto; }
+  .c-data-grid__wrap { max-block-size: var(--data-grid-max-height, 400px); overflow: auto; scrollbar-gutter: stable; }
+  .c-tree-grid__wrap { max-block-size: var(--data-grid-max-height, 400px); overflow: auto; scrollbar-gutter: stable; }
   /* -- Tree grid --------------------------------------------------------- */
   .c-tree-grid { display: block; overflow: auto; content-visibility: auto; contain-intrinsic-size: auto 300px; }
   .c-tree-grid__table { inline-size: 100%; }

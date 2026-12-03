@@ -53,6 +53,7 @@ const gates = [
   ["check-dead-css", "node", ["tools/check-dead-css.mjs"]],
   ["check-cvd", "node", ["tools/check-cvd.mjs"]],
   ["check-map-chrome", "node", ["tools/check-map-chrome.mjs"]],
+  ["check-scrollbars", "node", ["tools/check-scrollbars.mjs"]],
   ["check-layout", "node", ["tools/check-layout.mjs"]],
   ["check-motion", "node", ["tools/check-motion.mjs"]],
    ["check-defs", "node", ["tools/check-defs.mjs"]],

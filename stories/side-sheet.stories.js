@@ -75,10 +75,15 @@ export const SwipeToClose = {
   play: async ({ canvasElement }) => {
     const s = canvasElement.querySelector("contour-side-sheet");
     await expect(s.hasAttribute("open")).toBe(true);
-    // Swipe toward the anchored (end) edge past the threshold closes the sheet.
-    s.dispatchEvent(new PointerEvent("pointerdown", { clientX: 0, pointerType: "touch", bubbles: true }));
-    window.dispatchEvent(new PointerEvent("pointermove", { clientX: 120, pointerType: "touch", bubbles: true }));
-    window.dispatchEvent(new PointerEvent("pointerup", { clientX: 120, pointerType: "touch", bubbles: true }));
+    // R34-96: a swipe only starts inside the edge zone of the anchored edge
+    // (24px), so the drag must begin at the sheet's physical end edge — not at
+    // clientX 0, which is the far side of the viewport.
+    const r = s.getBoundingClientRect();
+    const startX = r.right - 4;
+    const endX = r.right + 120;
+    s.dispatchEvent(new PointerEvent("pointerdown", { clientX: startX, pointerType: "touch", bubbles: true }));
+    window.dispatchEvent(new PointerEvent("pointermove", { clientX: endX, pointerType: "touch", bubbles: true }));
+    window.dispatchEvent(new PointerEvent("pointerup", { clientX: endX, pointerType: "touch", bubbles: true }));
     await waitFor(() => expect(s.hasAttribute("open")).toBe(false));
   },
 };

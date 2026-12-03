@@ -150,10 +150,48 @@ if (contract && contract.states) {
   if (!caught) { console.error("check-map-chrome: self-test FAILED — the state matcher accepted a planted bogus state"); process.exit(1); }
 }
 
-// Token usage: every colour-bearing property should use var(--...)
+// Forced Colors Mode (R34-86): the vendor chrome must survive a forced-colour
+// user agent, where an author background collapses to Canvas and a box-shadow
+// focus ring is dropped. Require one @media (forced-colors: active) block that
+// re-keys the surfaces and icons and moves focus to an outline. The same
+// matcher is fed a planted block that omits the contract, so the arm cannot
+// pass by matching nothing.
+const FC_REQUIRED = ["-ctrl-group", "-popup-content", "-ctrl-attrib", "canvastext", "graytext", "highlight"];
+function forcedColorsGaps(text) {
+  const m = /@media\s*\(\s*forced-colors:\s*active\s*\)\s*\{/i.exec(text);
+  if (!m) return ["missing @media (forced-colors: active) block"];
+  const block = text.slice(m.index).toLowerCase();
+  const gaps = [];
+  for (const token of FC_REQUIRED) {
+    if (!block.includes(token)) gaps.push(`forced-colors block does not re-key "${token}"`);
+  }
+  if (!/outline\s*:\s*2px\s+solid\s+highlight/.test(block)) gaps.push("forced-colors block does not restore the focus ring as an outline");
+  return gaps;
+}
+errors.push(...forcedColorsGaps(noComments));
+{
+  const good = "@media (forced-colors: active) { .maplibregl-ctrl-group{background:Canvas;color:CanvasText} .maplibregl-popup-content{border-color:CanvasText} .maplibregl-ctrl-attrib{color:GrayText} .maplibregl-ctrl button:focus-visible{outline:2px solid Highlight} }";
+  const bad = "@media (forced-colors: active) { .maplibregl-ctrl-group{background:Canvas} }";
+  if (forcedColorsGaps(good).length !== 0) {
+    console.error("check-map-chrome: self-test FAILED — the forced-colors matcher rejected a complete block (" + forcedColorsGaps(good).join("; ") + ")");
+    process.exit(1);
+  }
+  if (forcedColorsGaps(bad).length === 0) {
+    console.error("check-map-chrome: self-test FAILED — the forced-colors matcher accepted a block with no icons, surfaces or outline");
+    process.exit(1);
+  }
+}
+
+// Token usage: every colour-bearing property should use var(--...), or a
+// forced-colors system keyword / `none` (both intentional).
+const SYSTEM_COLOUR = /^(canvas|canvastext|graytext|buttontext|buttonface|buttonborder|highlight|highlighttext|linktext|visitedtext|activetext|field|fieldtext|mark|marktext|selecteditem|selecteditemtext|accentcolor|accentcolortext|none)$/i;
 const colourProps = css.match(/(?:background(?:-color)?|color|border-color|box-shadow)\s*:[^;]+;/g) || [];
-const nonTokenColour = colourProps.filter((p) => !/var\(--/.test(p) && !/transparent/.test(p));
-if (nonTokenColour.length) errors.push(`colour-bearing declarations not using tokens: ${nonTokenColour.length}`);
+const nonTokenColour = colourProps.filter((p) => {
+  if (/var\(--/.test(p) || /transparent/.test(p)) return false;
+  const value = p.slice(p.indexOf(":") + 1).replace(/!important/i, "").replace(/;$/, "").trim();
+  return !SYSTEM_COLOUR.test(value);
+});
+if (nonTokenColour.length) errors.push(`colour-bearing declarations not using tokens: ${nonTokenColour.length} (${nonTokenColour.slice(0, 4).join(" ")})`);
 
 if (errors.length) {
   console.error("check-map-chrome: FAIL");

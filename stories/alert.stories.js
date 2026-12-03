@@ -77,3 +77,56 @@ export const SwipeToDismiss = {
     await expect(canvasElement.querySelector("contour-alert")).toBeNull();
   },
 };
+
+// Per-state matrix (R34-26 / R34-65): the alert in each state a consumer meets.
+export const StateMatrix = {
+  render: () => {
+    const grid = document.createElement("div");
+    grid.style.display = "grid";
+    grid.style.gridTemplateColumns = "repeat(auto-fit, minmax(min(100%, 16rem), 1fr))";
+    grid.style.gap = "var(--space-md)";
+
+    const cell = (name, node) => {
+      const wrap = document.createElement("div");
+      wrap.setAttribute("data-state", name);
+      wrap.appendChild(node);
+      return wrap;
+    };
+    const alert = (args = {}) => {
+      const a = document.createElement("contour-alert");
+      a.setAttribute("variant", args.variant || "info");
+      a.setAttribute("title", args.title || "Route updated");
+      a.setAttribute("body", args.body || "The detour now runs via Harbour Road.");
+      if (args.closable) a.setAttribute("closable", "");
+      return a;
+    };
+
+    grid.appendChild(cell("info", alert({ variant: "info" })));
+    grid.appendChild(cell("success", alert({ variant: "success", title: "Import complete" })));
+    grid.appendChild(cell("warning", alert({ variant: "warning", title: "Stale tiles" })));
+    grid.appendChild(cell("danger", alert({ variant: "danger", title: "Engine offline" })));
+    grid.appendChild(cell("accent", alert({ variant: "accent", title: "New layer" })));
+    grid.appendChild(cell("closable", alert({ variant: "info", closable: true })));
+
+    const rtl = document.createElement("div");
+    rtl.setAttribute("dir", "rtl");
+    rtl.appendChild(alert({ variant: "info", title: "تم تحديث المسار" }));
+    grid.appendChild(cell("rtl", rtl));
+
+    const compact = document.createElement("div");
+    compact.setAttribute("data-density", "compact");
+    compact.appendChild(alert({ variant: "info" }));
+    grid.appendChild(cell("compact", compact));
+
+    return grid;
+  },
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelectorAll("contour-alert").length).toBe(8);
+    await expect(canvasElement.querySelector('[data-state="danger"] contour-alert')).toHaveAttribute("variant", "danger");
+    await expect(canvasElement.querySelector('[data-state="danger"] contour-alert')).toHaveAttribute("role", "alert");
+    await expect(canvasElement.querySelector('[data-state="info"] contour-alert')).toHaveAttribute("role", "status");
+    await expect(canvasElement.querySelector('[data-state="closable"] contour-alert')).toHaveAttribute("closable", "");
+    await expect(canvasElement.querySelector('[dir="rtl"]')).toBeTruthy();
+    await expect(canvasElement.querySelector('[data-density="compact"]')).toBeTruthy();
+  },
+};
