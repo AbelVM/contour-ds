@@ -53,6 +53,29 @@ this document classifies the *role* of a class.
 - Deprecated items ship for at least one minor release with a console warning,
   then are removed in the next major (see AGENTS.md deprecation policy).
 
+## Breakpoint ledger (R34-92)
+
+`@media` queries cannot read `var()`, so a breakpoint cannot be a token. The
+width thresholds are instead a closed ledger, enforced by
+`tools/check-breakpoints.mjs` (in the `doctor` sweep): a sheet may only use a
+threshold in this list, and the list may not name a threshold no sheet uses.
+
+| Threshold | Role |
+|---|---|
+| `30rem` | narrow phone — single-column collapse (patterns, brand) |
+| `40rem` | phone → tablet (dashboard, charts, cards, map chrome) |
+| `48rem` | tablet — overlay/shell reflow (overlays, shell) |
+| `52rem` | base layout step (base) |
+| `56rem` | small desktop (patterns) |
+| `60rem` | brand header step (brand) |
+| `64rem` | desktop (patterns, dashboard) |
+| `78rem` | wide desktop (patterns) |
+
+To add a step, add it here **and** to `LEDGER` in `check-breakpoints.mjs` in the
+same change; the gate fails if the two disagree. Re-typing an existing threshold
+in a new sheet is allowed (the gate only checks the value is ledgered), but
+prefer reusing the ledger value so the layout cannot jump at a bespoke edge.
+
 ## Motion contract — calm by default (R25-07)
 
 `src/css/base.css` applies a universal reset in `@layer base`:

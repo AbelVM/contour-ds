@@ -47,6 +47,7 @@ const gates = [
   ["check-docs", "node", ["tools/check-docs.mjs"]],
   ["check-registry", "node", ["tools/check-registry.mjs"]],
   ["check-ownership", "node", ["tools/check-ownership.mjs"]],
+  ["check-breakpoints", "node", ["tools/check-breakpoints.mjs"]],
   ["check-css", "node", ["tools/check-css.mjs"]],
   ["check-dead-css", "node", ["tools/check-dead-css.mjs"]],
   ["check-cvd", "node", ["tools/check-cvd.mjs"]],
