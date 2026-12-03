@@ -736,6 +736,9 @@
     inset-block-start: var(--tick-pos, 0%);
     transform: translateY(-50%);
   }
+  /* R35-022: axis labels ellipsize at 6rem, but the full value must survive in
+     an accessible description / table / tooltip (enforced by chart-names). The
+     ellipsis is a visual affordance only — never the sole carrier of meaning. */
   .c-axis__label { white-space: nowrap; text-overflow: ellipsis; overflow: hidden;     max-inline-size: calc(6rem * var(--density, 1)); }
   .c-axis__line {
     stroke: var(--chart-axis);

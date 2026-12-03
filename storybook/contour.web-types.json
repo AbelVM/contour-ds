@@ -1147,7 +1147,7 @@
         },
         {
           "name": "contour-card",
-          "description": "Contour component `c-card` (complete-widget). Variants: c-card--link, c-card--selectable. Elements: c-card__body, c-card__foot, c-card__title. Parts: card, head, body, foot. Slots: title, (default), foot.",
+          "description": "Contour component `c-card` (complete-widget). Variants: c-card--feed, c-card--link, c-card--selectable. Elements: c-card__body, c-card__foot, c-card__title. Parts: card, head, body, foot. Slots: title, (default), foot.",
           "attributes": [
             {
               "name": "heading",

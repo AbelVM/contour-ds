@@ -139,6 +139,8 @@ const gates = [
   ["template-fonts", "node", ["tools/audit/template-fonts.mjs"]],
   ["print-pagination", "node", ["tools/audit/print-pagination.mjs"]],
   ["reduced-transparency", "node", ["tools/audit/reduced-transparency.mjs"]],
+  ["contrast-mode", "node", ["tools/audit/contrast-mode.mjs"]],
+  ["map-table-focus", "node", ["tools/audit/map-table-focus.mjs"]],
 ];
 
 // Gates that write to a path another gate reads. They run alone, before the
@@ -206,6 +208,8 @@ const BROWSER_GATES = new Set([
   "template-fonts",
   "print-pagination",
   "reduced-transparency",
+  "contrast-mode",
+  "map-table-focus",
 ]);
 const nodeOnly = process.argv.includes("--node-only");
 const selected = nodeOnly ? gates.filter(([n]) => !BROWSER_GATES.has(n)) : gates;

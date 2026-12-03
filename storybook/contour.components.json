@@ -6,7 +6,7 @@
   "counts": {
     "blocks": 258,
     "elements": 968,
-    "variants": 160,
+    "variants": 161,
     "states": 469,
     "tokens": 3099,
     "vars": 16,
@@ -2947,13 +2947,14 @@
         "components-cards.css",
         "utilities.css"
       ],
-      "rules": 29,
+      "rules": 30,
       "elements": [
         "c-card__body",
         "c-card__foot",
         "c-card__title"
       ],
       "variants": [
+        "c-card--feed",
         "c-card--link",
         "c-card--selectable"
       ],

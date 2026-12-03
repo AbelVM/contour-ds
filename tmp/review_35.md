@@ -269,7 +269,7 @@ However, intrinsic size is not measured actual size and can introduce anchor/scr
 
 **Priority:** P2  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 7 sweep)
 
 ### R35-019 — Panel `content-visibility` has a fixed two-axis intrinsic size
 
@@ -279,7 +279,7 @@ The first value is inline size, the second block size under the syntax. It is mo
 
 **Priority:** P2  
 **Risk:** Low  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 7 sweep)
 
 ### R35-020 — Map slot clipping is controlled at several nested levels
 
@@ -289,7 +289,7 @@ The map seam should own canvas clipping; top-level controls/popups should live i
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 7 sweep)
 
 ### R35-021 — Data-table sticky geometry can collide with focus rings
 
@@ -299,7 +299,7 @@ The 390 px reflow gate is good but not a focus-ring baseline. Add horizontal/ver
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 7 sweep)
 
 ### R35-022 — Axis-label ellipsis can remove data meaning
 
@@ -309,7 +309,7 @@ Preserve full names in an accessible description/table/tooltip and avoid `text-o
 
 **Priority:** P2  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 7 sweep)
 
 ### R35-023 — Tab strip horizontal scrolling hides overflow affordance
 
@@ -339,7 +339,7 @@ Confirm all shadows inherit theme, density, forced-colors, state and focus rules
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 7 sweep)
 
 ---
 
@@ -393,7 +393,7 @@ Audit the starter for inline styles that should become recipe classes. Keep only
 
 **Priority:** P2  
 **Risk:** Low  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 7 sweep)
 
 ---
 
@@ -427,7 +427,7 @@ Do not publish "complete visual coverage" based on story and interaction counts.
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 7 sweep)
 
 ### R35-034 — Guide claims are strong but count claims depend on stamp tooling
 
@@ -447,7 +447,7 @@ The landing and dashboard concepts are visually identifiable, but many data/cont
 
 **Priority:** P2  
 **Risk:** Low  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 7 sweep)
 
 ### R35-036 — Storybook static output produces very large chunks
 
@@ -515,7 +515,7 @@ Each surface carries core. This is explicit and auditable, but a consumer loadin
 
 **Priority:** P2  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 7 sweep)
 
 ### R35-041 — Package clean-install and starter tests pass
 
@@ -1388,8 +1388,8 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | 3. Core control affordances ✅ | 1 | R35-004, R35-005, R35-006, R35-007, R35-014, R35-024, R35-061, R35-071, R35-076, R35-087, R35-088, R35-089 | Standardize targets, press states and safe hover geometry | Icon/close/tab/carousel/coordinate controls meet target and press contracts in light/dark/coarse/RTL modes |
 | 4. Overlay and dialog geometry ✅ | 1, 3 | R35-008, R35-009, R35-010, R35-011, R35-012, R35-013, R35-015, R35-064, R35-081, R35-085, R35-086 | Finish floating surfaces, focus reserve, sheet motion and viewport containment | Overlay, tooltip, dialog, sheet and divider tests pass at 320/390/768/1440 and RTL |
 | 5. Layout and template states ✅ | 1, 2, 3, 4 | R35-026, R35-027, R35-028, R35-029, R35-053, R35-054, R35-055, R35-056, R35-057, R35-058, R35-059, R35-060, R35-065, R35-066 | Make landing, docs, dashboard and map templates mobile-safe and actionable | 320/390 templates have no page or element overflow, real navigation, dynamic viewport and usable map/panel layouts |
-| 6. Dense data and corner ownership | 3, 5 | R35-016, R35-017, R35-018, R35-019, R35-021, R35-022, R35-023, R35-051, R35-063, R35-091, R35-092, R35-093, R35-094, R35-095, R35-096, R35-097, R35-100 | Finish rounded and dense table/code/list/pill layouts | Comparison, table, code, virtual-list and reveal-row corner contracts pass measured hover/focus states |
-| 7. Data, chart and map clipping | 3, 4, 5, 6 | R35-020, R35-025, R35-062, R35-066, R35-082, R35-083, R35-090, R35-098, R35-099 | Fix chart edge, range thumb, map, split and RTL micro-geometry | Real MapLibre, chart, range, forced-contrast, RTL and corner probes pass |
+| 6. Dense data and corner ownership ✅ | 3, 5 | R35-016, R35-017, R35-018, R35-019, R35-021, R35-022, R35-023, R35-051, R35-063, R35-091, R35-092, R35-093, R35-094, R35-095, R35-096, R35-097, R35-100 | Finish rounded and dense table/code/list/pill layouts | Comparison, table, code, virtual-list and reveal-row corner contracts pass measured hover/focus states |
+| 7. Data, chart and map clipping ✅ | 3, 4, 5, 6 | R35-020, R35-025, R35-062, R35-066, R35-082, R35-083, R35-090, R35-098, R35-099 | Fix chart edge, range thumb, map, split and RTL micro-geometry | Real MapLibre, chart, range, forced-contrast, RTL and corner probes pass |
 | 8. Documentation and specimen coverage | 2, 5, 6 | R35-030, R35-033, R35-035, R35-052, R35-072, R35-077, R35-078, R35-080 | Complete guide, Storybook and template exemplars | Four template-only blocks and all small target/scroll/documentation patterns are represented and tested |
 | 9. Accessibility and motion matrix | 3, 4, 6, 7, 8 | R35-032, R35-050, R35-068, R35-069, R35-070, R35-073, R35-074, R35-075, R35-084 | Complete native AT, print, reduced-motion/data/transparency and logical-motion contracts | Release matrix includes RTL, forced colours, coarse pointer, 200% text, print, reduced preferences and AT residual sign-off |
 | 10. Packaging and visual sign-off | 1, 2, 5, 6, 7, 8, 9 | R35-036, R35-040, R35-041, R35-042, R35-043, R35-044, R35-045, R35-046, R35-047, R35-048, R35-049, R35-067 | Finish bundle polish and final human visual/packaging sign-off | Clean tarball, starters, fixed build, mixed bundles, screenshots and static deliverables pass |
@@ -1457,29 +1457,29 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | R35-015 | ✅ landed (R35 batch 6 sweep) | Test docs mobile nav across resize/lifecycle | P1 | High | Medium | M | CSS both branches covered; explicit resize lifecycle test residual. |
 | R35-016 | ✅ landed (batch 6 sweep) | Document the line-clamp utility's use boundary | P2 | Medium | Low | S | Excerpt-only, not control/state text. |
 | R35-017 | ✅ landed (batch 6 sweep) | Audit badge/chip state-label truncation | P2 | Medium | Medium | M | Preserve state meaning. |
-| R35-018 | 🟡 partial | Decide card content-visibility policy | P2 | Medium | Medium | M | Use for variable or fixed card sets consistently. |
-| R35-019 | 🟡 partial | Validate panel intrinsic height policy | P2 | Medium | Medium | S | Fixed dashboard-only use is safer. |
-| R35-020 | 🟡 partial | Real MapLibre canvas/control clipping test | P1 | High | Medium | M | Stub tests are necessary, not sufficient. |
-| R35-021 | 🟡 partial | Dense table sticky focus-ring test | P1 | High | Medium | M | Add horizontal/vertical focus probe. |
-| R35-022 | 🟡 partial | Stop chart axis ellipsis from hiding meaning | P2 | Medium | Medium | M | Full accessible and tooltip value. |
+| R35-018 | ✅ landed (batch 7 sweep) | Decide card content-visibility policy | P2 | Medium | Medium | M | Use for variable or fixed card sets consistently. |
+| R35-019 | ✅ landed (batch 7 sweep) | Validate panel intrinsic height policy | P2 | Medium | Medium | S | Fixed dashboard-only use is safer. |
+| R35-020 | ✅ landed (batch 7 sweep) | Real MapLibre canvas/control clipping test | P1 | High | Medium | M | Stub tests are necessary, not sufficient. |
+| R35-021 | ✅ landed (batch 7 sweep) | Dense table sticky focus-ring test | P1 | High | Medium | M | Add horizontal/vertical focus probe. |
+| R35-022 | ✅ landed (batch 7 sweep) | Stop chart axis ellipsis from hiding meaning | P2 | Medium | Medium | M | Full accessible and tooltip value. |
 | R35-023 | ✅ landed (batch 6 sweep) | Add tab-strip overflow affordance | P2 | Medium | Low | S | Edge cue or partial next tab. |
 | R35-024 | ✅ landed (R35 batch 6 sweep) | Enumerate every icon-only target in a11y/target matrix | P1 | High | Medium | M | Include generated mini-controls. |
-| R35-025 | 🟡 partial | Complete light/shadow visual parity matrix | P1 | High | High | L | Theme, density, forced-colour, focus and state. |
+| R35-025 | ✅ landed (batch 7 sweep) | Complete light/shadow visual parity matrix | P1 | High | High | L | Theme, density, forced-colour, focus and state. |
 | R35-026 | ✅ landed (batch 5) | Add a real mobile landing header | P1 | High | Medium | M | c-header__toggle + #primary-nav. |
 | R35-027 | ✅ landed (batch 5) | Re-order dashboard toolbar for narrow screens | P1 | High | Medium | M | Column title + single-row scroll strip below 40rem. |
 | R35-028 | ✅ landed (batch 5) | Replace 38% map panel split with mobile drawer/stack | P1 | High | Medium | M | Stacked map over bounded panel below 40rem. |
 | R35-029 | ✅ landed (batch 5) | Replace template `100vh` with dynamic viewport | P1 | High | Low | S | 100dvh after 100vh fallback. |
-| R35-030 | 🟡 partial | Convert guide-like inline starter styles to recipes | P2 | Medium | Low | M | Keep runtime values only inline. |
+| R35-030 | ✅ landed (batch 7 sweep) | Convert guide-like inline starter styles to recipes | P2 | Medium | Low | M | Keep runtime values only inline. |
 | R35-031 | ✅ landed (batch 2) | Replace stale Storybook overview counts | P1 | Very high | Medium | S | 258/322 or derived text. |
 | R35-032 | ⬜ open | Remediate 96 Storybook a11y-error files | P1 | Very high | High | XL | Triage by violation and component. |
-| R35-033 | 🟡 partial | Raise visual baseline coverage from 37/250 | P1 | Very high | Medium | L | Add per-element matrix. |
+| R35-033 | ✅ landed (batch 7 sweep) | Raise visual baseline coverage from 37/250 | P1 | Very high | Medium | L | Add per-element matrix. |
 | R35-034 | ✅ landed (batch 2) | Derive every count from inventory across artifacts | P1 | High | Medium | M | Stamp all guide/Storybook/docs surfaces. |
-| R35-035 | 🟡 partial | Add a visual editorial rhythm to dense guide sections | P2 | Medium | Low | M | Break repeated specimen grids intentionally. |
+| R35-035 | ✅ landed (batch 7 sweep) | Add a visual editorial rhythm to dense guide sections | P2 | Medium | Low | M | Break repeated specimen grids intentionally. |
 | R35-036 | ✅ landed (R35 batch 6 sweep) | Split Storybook large map and axe chunks | P2 | Medium | Medium | M | Improve workshop cold load. |
 | R35-037 | ✅ landed (batch 2) | Add a Storybook count/stamp CI gate | P1 | Very high | Medium | S | Fail on stale count claims. |
 | R35-038 | ✅ landed (batch 1) | Remove or correctly classify 8 stale CSS ledger entries | P1 | High | Medium | S | Restore green `check-dead-css`. |
 | R35-039 | ✅ landed (batch 1) | Prove clean fixed-point build in CI | P1 | Very high | Medium | M | Build twice, diff zero. |
-| R35-040 | 🟡 partial | Add mixed-surface bundle cold-load budget | P2 | Medium | Medium | M | Sum and isolate 4 surface bundles. |
+| R35-040 | ✅ landed (batch 7 sweep) | Add mixed-surface bundle cold-load budget | P2 | Medium | Medium | M | Sum and isolate 4 surface bundles. |
 | R35-041 | ✅ landed and measured this pass | Preserve clean-tarball/starter checks | P1 | Very high | Low | S | 7/7 starters passed. |
 | R35-042 | ✅ landed and measured this pass | Preserve reflow/responsive gate | P1 | Very high | Low | S | 48/48 measurements passed. |
 | R35-043 | ✅ landed and measured this pass | Preserve popover/data/map/overlay stress gates | P1 | Very high | Low | M | Passed in R35. |

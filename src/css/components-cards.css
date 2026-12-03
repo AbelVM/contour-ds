@@ -7,8 +7,11 @@
   }
 
   .c-card {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 200px;
+    /* R35-018: content-visibility is opt-in. A card is a repeated specimen, so
+       off-screen skip helps a long feed, but the 200px intrinsic size can
+       distort a variable-height card and cause scroll/anchor detours. A
+       consumer adds `.c-card--feed` to a known-height card grid; a static card
+       keeps its measured height. */
     container-type: inline-size;
     position: relative;
     display: flex;
@@ -113,6 +116,13 @@
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
+
+  /* R35-018: a known-height feed grid opts into off-screen skip. */
+  .c-card--feed {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 200px;
+  }
+  /* c-card--feed is a consumer-applied variant (no guide specimen); ledgered. */
 
   .c-card--selectable {
     cursor: pointer;

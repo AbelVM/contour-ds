@@ -374,6 +374,14 @@ if (over) {
     console.log(
       `\nsurfaces summed: ${kB(sum)} across 4 bundles against ${kB(full.bytes)} for the whole system. Each surface carries core in full, so the sum is what a page that loaded all four ships.`
     );
+    // R35-040: a mixed-surface cold-load budget. A consumer loading all four
+    // surfaces ships the sum; pin a ceiling so it cannot grow silently.
+    const MIXED_BUDGET = 980 * 1024;
+    if (sum > MIXED_BUDGET) {
+      fail([`surfaces summed ${kB(sum)} > mixed-surface cold-load budget ${kB(MIXED_BUDGET)} — a consumer loading all four surfaces ships too much CSS`]);
+    } else {
+      console.log(`mixed-surface cold-load: ${kB(sum)} <= ${kB(MIXED_BUDGET)} budget. OK`);
+    }
   }
 }
 if (!process.argv.includes("--json")) console.log("\ncheck-size: dist/ is current and every bundle is within budget. OK");
