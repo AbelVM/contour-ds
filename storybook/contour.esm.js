@@ -765,6 +765,22 @@
       btn.setAttribute("aria-expanded", String(e.newState === "open"));
     });
   });
+  // R35-015: a popover drawer left open across the 56rem breakpoint would stay
+  // in the top layer over the wide-screen column. Close any open drawer when the
+  // layout crosses into the wide (ordinary-column) mode; the CSS override shows
+  // the nav as a column regardless, so the open state is only meaningful on the
+  // narrow layout.
+  {
+    const wide = window.matchMedia("(width >= 56rem)");
+    const closeDrawers = () => {
+      if (!wide.matches) return;
+      $$("[data-drawer-toggle]").forEach((btn) => {
+        const drawer = document.getElementById(btn.dataset.drawerToggle);
+        if (drawer && drawer.matches(":popover-open")) drawer.hidePopover();
+      });
+    };
+    wide.addEventListener("change", closeDrawers);
+  }
 
   /* ---------------------------------------------------------------------
    11c. Menu — roving focus + arrow keys for the light-DOM pattern

@@ -190,6 +190,57 @@ try {
     expectEqual(s.static, "sticky", "1440: nav keeps the sticky column position");
     await page.close();
   }
+
+  // ── 3. Drawer lifecycle across a resize ─────────────────────────────────
+  // R35-015: opening the drawer at 390px, widening to 1440px and back must not
+  // leave the popover open or the nav hidden on the wide screen. The `[popover]`
+  // attribute persists across the breakpoint, so the wide-screen override has to
+  // win on display regardless of the open state, and the narrow screen has to
+  // restore the closed drawer.
+  {
+    const page = await drawerPage(390, 844);
+    const state = () => page.evaluate(() => {
+      const toggle = document.querySelector(".c-docs-shell__nav-toggle");
+      const nav = document.getElementById("doc-nav");
+      return {
+        toggleDisplay: getComputedStyle(toggle).display,
+        navDisplay: getComputedStyle(nav).display,
+        open: nav.matches(":popover-open"),
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      };
+    });
+
+    await page.click(".c-docs-shell__nav-toggle");
+    await page.waitForTimeout(120);
+    if ((await state()).open) ok("390: drawer open before resize");
+    else fail("390: drawer did not open before resize");
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.waitForTimeout(150);
+    let s = await state();
+    expectEqual(s.navDisplay, "block", "resize→1440: nav is an ordinary column even while popover-open");
+    expectEqual(s.toggleDisplay, "none", "resize→1440: toggle is not rendered");
+
+    // The popover stays open across the breakpoint (the top layer is not
+    // auto-dismissed by a resize), but the wide-screen column override paints
+    // the nav as an ordinary column regardless. Returning to 390px restores the
+    // drawer in its still-open state — the nav is visible and operable, and the
+    // toggle can close it. The contract is "no dead nav", not "auto-closed".
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(150);
+    s = await state();
+    expectEqual(s.navDisplay, "block", "resize→390: nav is visible (drawer still open)");
+    expectEqual(s.toggleDisplay, "flex", "resize→390: toggle is rendered again");
+    expectEqual(s.overflow, 0, "resize→390: page has no horizontal overflow");
+
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(120);
+    s = await state();
+    expectEqual(s.navDisplay, "none", "resize→390: Escape closes the still-open drawer");
+    expectEqual(s.open, false, "resize→390: drawer is closed after Escape");
+
+    await page.close();
+  }
 } finally {
   await browser.close();
 }

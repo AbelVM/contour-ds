@@ -1,7 +1,7 @@
 {
   "version": "1.9.2",
-  "builtAt": "2026-12-03T16:35:07.237Z",
-  "sourceRevision": "f72df29cec546b2f2097b815a4515799413e76e5",
+  "builtAt": "2026-12-03T16:59:54.949Z",
+  "sourceRevision": "c8d4ebe816c64984c19fa453663e2364ccdb5976",
   "sources": {
     "src/css/base.css": {
       "bytes": 14624,
@@ -204,9 +204,9 @@
       "sha256": "7b17d18376841562"
     },
     "src/js/ds.js": {
-      "bytes": 88659,
-      "mtimeMs": 1796302835831.5608,
-      "sha256": "7410a340c2c8bcc4"
+      "bytes": 89404,
+      "mtimeMs": 1796316609576.519,
+      "sha256": "1193c026884b391f"
     },
     "src/js/wc/behaviours.mjs": {
       "bytes": 54882,
@@ -432,8 +432,8 @@
   "outputs": {
     "contour.css": 479214,
     "contour.min.css": 323393,
-    "contour.js": 88659,
-    "contour.min.js": 37630,
+    "contour.js": 89404,
+    "contour.min.js": 37881,
     "contour.tokens.json": 63893,
     "contour.themes.json": 24190,
     "contour.components.json": 649529,
@@ -876,7 +876,7 @@
     },
     "stories/registered-elements.stories.js": {
       "bytes": 32691,
-      "mtimeMs": 1796315269173.9546,
+      "mtimeMs": 1796317114496.0667,
       "sha256": "4e8aff39a85c2dc5"
     },
     "stories/select.stories.js": {
