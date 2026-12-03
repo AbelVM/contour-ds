@@ -71,7 +71,7 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-41 block(s). Their facts live in `../contour.components.json`;
+45 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -90,6 +90,7 @@ starts disagreeing with itself.
 - `.c-contour-plot`
 - `.c-data-export`
 - `.c-data-grid`
+- `.c-data-quality`
 - `.c-data-table`
 - `.c-delta`
 - `.c-donut`
@@ -100,6 +101,7 @@ starts disagreeing with itself.
 - `.c-kbd`
 - `.c-kpi`
 - `.c-legend`
+- `.c-offline`
 - `.c-panel`
 - `.c-pivot`
 - `.c-readout`
@@ -107,6 +109,8 @@ starts disagreeing with itself.
 - `.c-scroll-area`
 - `.c-section-head`
 - `.c-segmented`
+- `.c-selection-group`
+- `.c-small-multiples`
 - `.c-stacked-bar`
 - `.c-streaming-chart`
 - `.c-table`
@@ -119,4 +123,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `a46e5c39a13d9af8` · last committed 2026-12-03T16:50:39+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `7f8768c80c3b6ba1` · last committed 2026-12-03T16:50:39+01:00 · no URL: the project is private until v1.0.

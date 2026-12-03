@@ -287,6 +287,11 @@
   .c-link:hover svg {
     transform: translateX(3px);
   }
+  /* R35-073: the arrow is a physical glyph, so mirror its motion under RTL to
+     match the logical inline-end direction the link text reads toward. */
+  [dir="rtl"] .c-link:hover svg {
+    transform: translateX(-3px);
+  }
 
 /* 4. BADGES, CHIPS, PILLS */
   .c-badge {

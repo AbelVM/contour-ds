@@ -424,12 +424,14 @@
   /* Hover is a STATE on the marks themselves, so it works with no script; one
      rule serves both paint routes (div background, SVG fill). Highlight, not
      replace: a ring + slight brighten keeps the mark visible (the old
-     --chart-hover surface token made the mark vanish into the plot). */
+     --chart-hover surface token made the mark vanish into the plot).
+     R35-082: the ring is drawn as an inset box-shadow rather than an outline +
+     offset, so a mark against the `overflow: hidden` plot edge keeps its full
+     3px ring instead of being clipped. */
   .c-chart__bar:hover,
   .c-chart__point:hover,
   .c-chart__band:hover {
-    outline: 2px solid var(--color-focus-ring);
-    outline-offset: 1px;
+    box-shadow: 0 0 0 2px var(--color-focus-ring), 0 0 0 3px var(--color-focus-halo);
     filter: brightness(1.08);
   }
 

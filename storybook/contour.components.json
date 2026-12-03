@@ -7,8 +7,8 @@
     "blocks": 258,
     "elements": 968,
     "variants": 160,
-    "states": 468,
-    "tokens": 3098,
+    "states": 469,
+    "tokens": 3099,
     "vars": 16,
     "inputs": 34,
     "tokensIndexed": 214
@@ -3730,6 +3730,7 @@
         "--chart-tooltip-bg",
         "--chart-tooltip-fg",
         "--color-danger-text",
+        "--color-focus-halo",
         "--color-focus-ring",
         "--color-surface-1",
         "--color-text-subtle",
@@ -6748,7 +6749,7 @@
         "--dq"
       ],
       "renderedIn": {
-        "guide": false,
+        "guide": true,
         "templates": [
           "dashboard"
         ]
@@ -13383,11 +13384,12 @@
       "sheets": [
         "components-buttons.css"
       ],
-      "rules": 3,
+      "rules": 4,
       "elements": [],
       "variants": [],
       "states": [
-        ":hover"
+        ":hover",
+        "[dir=\"rtl\"]"
       ],
       "attributes": [
         "href",
@@ -15164,7 +15166,7 @@
       "vars": [],
       "inputs": [],
       "renderedIn": {
-        "guide": false,
+        "guide": true,
         "templates": [
           "dashboard"
         ]
@@ -19238,7 +19240,7 @@
       "vars": [],
       "inputs": [],
       "renderedIn": {
-        "guide": false,
+        "guide": true,
         "templates": [
           "dashboard"
         ]
@@ -19855,7 +19857,7 @@
         "components-misc-widgets.css",
         "utilities.css"
       ],
-      "rules": 18,
+      "rules": 14,
       "elements": [
         "c-side-sheet__panel",
         "c-side-sheet__title"
@@ -19869,8 +19871,7 @@
       ],
       "states": [
         ".is-open",
-        ".is-swiping",
-        "[dir=\"rtl\"]"
+        ".is-swiping"
       ],
       "attributes": [
         "open",
@@ -20323,7 +20324,7 @@
         "--sm-cols"
       ],
       "renderedIn": {
-        "guide": false,
+        "guide": true,
         "templates": [
           "dashboard"
         ]
@@ -20336,7 +20337,7 @@
         "components-misc-contract.css",
         "components-misc-widgets.css"
       ],
-      "rules": 14,
+      "rules": 17,
       "elements": [
         "c-sortable-list__front",
         "c-sortable-list__handle",
@@ -20350,7 +20351,8 @@
       "states": [
         ".has-reveal",
         ".is-open",
-        ".is-revealing"
+        ".is-revealing",
+        "[dir=\"rtl\"]"
       ],
       "attributes": [
         "items",
@@ -25998,6 +26000,7 @@
       "c-badge"
     ],
     "--color-focus-halo": [
+      "c-chart",
       "c-input",
       "c-range",
       "c-select",

@@ -742,9 +742,15 @@
     }
   }
 
-  /* An anchor link that appears on hover next to a heading. */
+  /* An anchor link that appears on hover next to a heading. R35-072: it owns a
+     24px hit box (the WCAG 2.5.8 floor) rather than a 13px glyph, so the `#`
+     is a deliberate target, not a stray inline mark. */
   .c-anchor {
     opacity: 0;
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 24px;
+    min-block-size: 24px;
     margin-inline-start: 0.4rem;
     color: var(--color-text-subtle);
     text-decoration: none;

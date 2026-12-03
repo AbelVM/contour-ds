@@ -247,10 +247,12 @@
   }
 
   /* -- Range --------------------------------------------------------- */
+  /* R35-083: the block reserves the thumb's 1.12 hover-scale envelope so the
+     thumb never crosses the control's own edge at compact density. */
   .c-range {
     inline-size: 100%;
     appearance: none;
-    block-size: calc(1.5rem * var(--density, 1));
+    block-size: calc(1.75rem * var(--density, 1));
     background: transparent;
     cursor: pointer;
   }

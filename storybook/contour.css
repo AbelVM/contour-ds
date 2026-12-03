@@ -1846,6 +1846,11 @@
   .c-link:hover svg {
     transform: translateX(3px);
   }
+  /* R35-073: the arrow is a physical glyph, so mirror its motion under RTL to
+     match the logical inline-end direction the link text reads toward. */
+  [dir="rtl"] .c-link:hover svg {
+    transform: translateX(-3px);
+  }
 
 /* 4. BADGES, CHIPS, PILLS */
   .c-badge {
@@ -3214,10 +3219,12 @@
   }
 
   /* -- Range --------------------------------------------------------- */
+  /* R35-083: the block reserves the thumb's 1.12 hover-scale envelope so the
+     thumb never crosses the control's own edge at compact density. */
   .c-range {
     inline-size: 100%;
     appearance: none;
-    block-size: calc(1.5rem * var(--density, 1));
+    block-size: calc(1.75rem * var(--density, 1));
     background: transparent;
     cursor: pointer;
   }
@@ -3552,7 +3559,9 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-sm);
-    padding: calc(0.55rem * var(--density, 1)) calc(0.6rem * var(--density, 1)) calc(0.55rem * var(--density, 1)) calc(1rem * var(--density, 1));
+    /* R35-084: reserve the copy control's -1px hover lift so it never crosses
+       the overflow:hidden code root at short densities. */
+    padding: calc(0.65rem * var(--density, 1)) calc(0.6rem * var(--density, 1)) calc(0.65rem * var(--density, 1)) calc(1rem * var(--density, 1));
     background: var(--color-code-header-bg);
     border-block-end: 1px solid var(--color-border-subtle);
   }
@@ -6438,27 +6447,22 @@
   /* -- Badge overflow ---------------------------------------------------- */
   .c-badge-overflow { display: inline-flex; }
   /* -- Side sheet -------------------------------------------------------- */
-  /* R35-013: one canonical model — `transform` owns the open/close slide and
-     the separate `translate` property owns the live gesture offset
-     (`--sheet-swipe-x`). They are independent CSS properties that compose
-     additively, so a swipe and an open/close restore never double-apply; the
-     gesture is zeroed on release and the transform transition takes over. */
-  .c-side-sheet { position: fixed; inset-block: 0; inline-size: min(24rem, 90vw); z-index: var(--z-drawer); background: var(--color-surface-1); box-shadow: var(--shadow-lg); padding: var(--space-md); transform: translateX(100%); translate: var(--sheet-swipe-x, 0) 0; transition: transform var(--dur-base) var(--ease-standard), translate var(--dur-fast) var(--ease-spring); overflow-y: auto; scrollbar-gutter: stable; touch-action: pan-y; }
-  /* R33-110: swipe-to-close drag (translate composes with the open/close transform). */
+  /* R35-074: one open/close position property. The slide is `translate` (the
+     independent property), always toward the inline-end edge the sheet is
+     anchored to; the live gesture is the `transform` offset. Using one property
+     per concern means RTL needs no mirror — `translate` is already logical —
+     and a swipe + restore can never double-apply. */
+  .c-side-sheet { position: fixed; inset-block: 0; inline-size: min(24rem, 90vw); z-index: var(--z-drawer); background: var(--color-surface-1); box-shadow: var(--shadow-lg); padding: var(--space-md); translate: 100% 0; transform: translate(var(--sheet-swipe-x, 0), 0); transition: translate var(--dur-base) var(--ease-standard), transform var(--dur-fast) var(--ease-spring); overflow-y: auto; scrollbar-gutter: stable; touch-action: pan-y; }
+  /* R33-110: swipe-to-close drag (transform composes with the open/close translate). */
   .c-side-sheet.is-swiping { transition: none; }
-  .c-side-sheet.is-open { transform: translateX(0); }
-/* Side and size contract (R20 T-19): sheet anchors to named edge and slides off toward it; without inset-inline modifiers had no rules. */
+  .c-side-sheet.is-open { translate: 0 0; }
+/* Side and size contract (R20 T-19): sheet anchors to named edge and slides off toward it. */
   .c-side-sheet--end { inset-inline-end: 0; }
-  .c-side-sheet--start { inset-inline-start: 0; transform: translateX(-100%); }
-  .c-side-sheet--start.is-open { transform: translateX(0); }
+  .c-side-sheet--start { inset-inline-start: 0; translate: -100% 0; }
+  .c-side-sheet--start.is-open { translate: 0 0; }
   .c-side-sheet--sm { inline-size: min(18rem, 90vw); }
   .c-side-sheet--md { inline-size: min(24rem, 90vw); }
   .c-side-sheet--lg { inline-size: min(32rem, 90vw); }
-  /* translateX is physical; flip the slide direction under RTL. */
-  [dir="rtl"] .c-side-sheet--end { transform: translateX(-100%); }
-  [dir="rtl"] .c-side-sheet--end.is-open { transform: translateX(0); }
-  [dir="rtl"] .c-side-sheet--start { transform: translateX(100%); }
-  [dir="rtl"] .c-side-sheet--start.is-open { transform: translateX(0); }
   .c-side-sheet__title { font-size: var(--type-h4); font-weight: 600; margin-block-end: var(--space-sm); }
   .c-side-sheet__panel {
     display: flex;
@@ -6518,6 +6522,10 @@
   }
   .c-sortable-list__item.is-revealing .c-sortable-list__front { transition: none; }
   .c-sortable-list__item.is-open .c-sortable-list__front { transform: translateX(calc(-1 * var(--reveal-w, 5rem))); }
+  /* R35-075: the reveal exposes the action layer from the inline-end edge, so
+     under RTL the front must slide the other way. Mirror the open transform. */
+  [dir="rtl"] .c-sortable-list__item.is-open .c-sortable-list__front { transform: translateX(var(--reveal-w, 5rem)); }
+  [dir="rtl"] .c-sortable-list__reveal { justify-content: flex-start; padding-inline-end: 0; padding-inline-start: var(--space-xs); }
   .c-sortable-list__reveal {
     position: absolute;
     inset: 0;
@@ -9075,12 +9083,14 @@
   /* Hover is a STATE on the marks themselves, so it works with no script; one
      rule serves both paint routes (div background, SVG fill). Highlight, not
      replace: a ring + slight brighten keeps the mark visible (the old
-     --chart-hover surface token made the mark vanish into the plot). */
+     --chart-hover surface token made the mark vanish into the plot).
+     R35-082: the ring is drawn as an inset box-shadow rather than an outline +
+     offset, so a mark against the `overflow: hidden` plot edge keeps its full
+     3px ring instead of being clipped. */
   .c-chart__bar:hover,
   .c-chart__point:hover,
   .c-chart__band:hover {
-    outline: 2px solid var(--color-focus-ring);
-    outline-offset: 1px;
+    box-shadow: 0 0 0 2px var(--color-focus-ring), 0 0 0 3px var(--color-focus-halo);
     filter: brightness(1.08);
   }
 
@@ -13026,9 +13036,15 @@
     }
   }
 
-  /* An anchor link that appears on hover next to a heading. */
+  /* An anchor link that appears on hover next to a heading. R35-072: it owns a
+     24px hit box (the WCAG 2.5.8 floor) rather than a 13px glyph, so the `#`
+     is a deliberate target, not a stray inline mark. */
   .c-anchor {
     opacity: 0;
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 24px;
+    min-block-size: 24px;
     margin-inline-start: 0.4rem;
     color: var(--color-text-subtle);
     text-decoration: none;

@@ -856,7 +856,7 @@ The Python server used `/data/projects/DS` as root and `/templates/landing.html`
 
 **Priority:** P2  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 7)
 
 ### R35-068 — Print mode can hide all data tables and overlays but does not prove print pagination
 
@@ -866,7 +866,7 @@ The system publishes print claims but has no browser print preview gate. Long ta
 
 **Priority:** P2  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 7)
 
 ### R35-069 — Reduced-transparency mode is globally elegant but broad
 
@@ -876,7 +876,7 @@ The behavior is defensible for OS preference, but third-party map/overlay isolat
 
 **Priority:** P2  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 7)
 
 ### R35-070 — Reduced-data implementation is split across CSS and JS
 
@@ -886,7 +886,7 @@ The current contract is mostly presentation reduction, not a complete network/da
 
 **Priority:** P1  
 **Risk:** High  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 7)
 
 ### R35-071 — Documentation targets do not consistently meet the stronger 44 px control policy
 
@@ -916,7 +916,7 @@ Wrap heading-copy affordance in a stable-sized anchor control or show it only wi
 
 **Priority:** P2  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 7)
 
 ### R35-073 — Text-link arrow motion is physical-X only
 
@@ -928,7 +928,7 @@ Use `translateInline` only where supported, or switch to `translateX` sign chang
 
 **Priority:** P2  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 7)
 
 ### R35-074 — Side-sheet motion combines physical transform and logical swipe state
 
@@ -940,7 +940,7 @@ Define one open/close position property and one gesture property. Do not use two
 
 **Priority:** P1  
 **Risk:** High  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 7)
 
 ### R35-075 — Sortable reveal gestures retain physical X semantics
 
@@ -952,7 +952,7 @@ Add direction-aware reveal variables or logical positioning and test RTL swipe c
 
 **Priority:** P1  
 **Risk:** High  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 7)
 
 ### R35-076 — Carousel avoids hover centering jump but removes the active press model
 
@@ -981,7 +981,7 @@ The project has a strict ownership/specimen rule. Either document these blocks i
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 7)
 
 ### R35-078 — Dashboard template uses custom elements whose guide parity is not complete
 
@@ -993,7 +993,7 @@ Promote each to a guide/data section or a clearly labeled dashboard composition 
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 7)
 
 ### R35-079 — The `contrast-cross-browser` audit path is stale or missing
 
@@ -1013,7 +1013,7 @@ MapLibre is handled with a deliberately unlayered map-chrome file, but framework
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 7)
 
 ### R35-081 — Code-tab focus and active affordances have no inner reserve in an overflow-hidden root
 
@@ -1037,7 +1037,7 @@ Add edge-safe padding/inset for mark plots or draw rings as inner strokes for ed
 
 **Priority:** P1  
 **Risk:** High  
-**Status:** ⬜ open
+**Status:** ✅ landed (R35 batch 7)
 
 ### R35-083 — Range thumb scaling has no reserved collision envelope
 
@@ -1047,7 +1047,7 @@ A 12% scale is especially visible at compact density and on short forms beside a
 
 **Priority:** P2  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 7)
 
 ### R35-084 — Button and copy-control -1 px hover movement can cross clipped edges
 
@@ -1059,7 +1059,7 @@ Reserve 1 px vertical and 1 px horizontal clearance for every translated control
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** 🟡 partial
+**Status:** ✅ landed (R35 batch 7)
 
 ### R35-085 — FAB hover/active movement can collide with viewport or panel edges
 
@@ -1506,24 +1506,24 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | R35-064 | ✅ landed (batch 4) | Make dialog body independently scrollable | P1 | High | High | M | Head/foot fixed, body flex scroll region. |
 | R35-065 | ✅ landed (batch 5) | Complete mobile header navigation in templates | P1 | High | High | M | Landing + docs toggles; dashboard has no nav sections. |
 | R35-066 | ✅ landed (batch 5) | Container-format 320 px dashboard coordinates | P1 | High | High | S | Readout wraps within the panel. |
-| R35-067 | 🟡 partial | Verify template font URL resolution under static servers | P2 | Medium | Medium | S | Live server returned 404 for fonts in one probe. |
-| R35-068 | 🟡 partial | Add real print preview/pagination gate | P2 | Medium | Medium | M | Print CSS exists, pagination behavior does not. |
-| R35-069 | 🟡 partial | Test reduced-transparency against vendor map chrome | P2 | Medium | Medium | S | Global backdrop filter removal needs vendor edge test. |
-| R35-070 | 🟡 partial | Complete `prefers-reduced-data` network contract | P1 | Very high | High | L | CSS/JS reduction does not prove payload/tiles are reduced. |
+| R35-067 | ✅ landed (batch 7) | Verify template font URL resolution under static servers | P2 | Medium | Medium | S | Live server returned 404 for fonts in one probe. |
+| R35-068 | ✅ landed (batch 7) | Add real print preview/pagination gate | P2 | Medium | Medium | M | Print CSS exists, pagination behavior does not. |
+| R35-069 | ✅ landed (batch 7) | Test reduced-transparency against vendor map chrome | P2 | Medium | Medium | S | Global backdrop filter removal needs vendor edge test. |
+| R35-070 | ✅ landed (batch 7) | Complete `prefers-reduced-data` network contract | P1 | Very high | High | L | CSS/JS reduction does not prove payload/tiles are reduced. |
 | R35-071 | ⬜ open | Raise mini-control hit areas in docs/dashboards | P1 | High | Medium | M | Live docs targets include 40x40, 26px, 32px and 34px controls. |
-| R35-072 | 🟡 partial | Expand heading/breadcrumb mobile target ownership | P2 | Medium | Medium | S | Breadcrumb 21px; heading anchors 13x29px. |
-| R35-073 | 🟡 partial | Make text-link arrow motion logical in RTL | P2 | Medium | Medium | S | Physical +3px X motion. |
-| R35-074 | 🟡 partial | Simplify side-sheet translation state | P1 | High | High | M | Transform plus translate plus RTL overrides. |
-| R35-075 | 🟡 partial | Mirror sortable reveal actions in RTL | P1 | High | High | M | Negative physical X reveal. |
+| R35-072 | ✅ landed (batch 7) | Expand heading/breadcrumb mobile target ownership | P2 | Medium | Medium | S | Breadcrumb 21px; heading anchors 13x29px. |
+| R35-073 | ✅ landed (batch 7) | Make text-link arrow motion logical in RTL | P2 | Medium | Medium | S | Physical +3px X motion. |
+| R35-074 | ✅ landed (batch 7) | Simplify side-sheet translation state | P1 | High | High | M | Transform plus translate plus RTL overrides. |
+| R35-075 | ✅ landed (batch 7) | Mirror sortable reveal actions in RTL | P1 | High | High | M | Negative physical X reveal. |
 | R35-076 | ✅ landed (batch 3) | Add 1px active press to carousel arrows | P1 | High | Medium | S | Active composes -50% with +1px. |
-| R35-077 | ⬜ open | Add guide specimens for 4 template-only blocks | P1 | High | Medium | M | Dashboard template-only component inventory. |
-| R35-078 | ⬜ open | Document dashboard custom-element contracts | P1 | High | Medium | M | Offline/data-quality/selection/multiples lack guide parity. |
+| R35-077 | ✅ landed (batch 7) | Add guide specimens for 4 template-only blocks | P1 | High | Medium | M | Dashboard template-only component inventory. |
+| R35-078 | ✅ landed (batch 7) | Document dashboard custom-element contracts | P1 | High | Medium | M | Offline/data-quality/selection/multiples lack guide parity. |
 | R35-079 | ✅ landed (batch 2) | Restore or remove the cross-browser contrast audit claim | P1 | High | Medium | S | Script path absent. |
-| R35-080 | 🟡 partial | Add third-party CSS collision/loading fixture | P1 | High | Medium | M | Contour-only cross-sheet audit passes. |
+| R35-080 | ✅ landed (batch 7) | Add third-party CSS collision/loading fixture | P1 | High | Medium | M | Contour-only cross-sheet audit passes. |
 | R35-081 | ✅ landed (batch 4) | Add code-tab focus ring reserve | P1 | High | Medium | S | Tab ring drawn inset. |
-| R35-082 | ⬜ open | Add chart edge-ring reserve | P1 | High | High | M | 2px ring + 1px offset can clip edge marks. |
-| R35-083 | 🟡 partial | Reserve range-thumb scaling envelope | P2 | Medium | Medium | S | 1.12 scale can approach rail edges. |
-| R35-084 | 🟡 partial | Reserve/limit hover lift inside clipped shells | P1 | High | Medium | S | Copy control is -1px inside overflow hidden. |
+| R35-082 | ✅ landed (batch 7) | Add chart edge-ring reserve | P1 | High | High | M | 2px ring + 1px offset can clip edge marks. |
+| R35-083 | ✅ landed (batch 7) | Reserve range-thumb scaling envelope | P2 | Medium | Medium | S | 1.12 scale can approach rail edges. |
+| R35-084 | ✅ landed (batch 7) | Reserve/limit hover lift inside clipped shells | P1 | High | Medium | S | Copy control is -1px inside overflow hidden. |
 | R35-085 | ✅ landed (batch 6 sweep) | Add FAB edge clearance | P1 | High | Medium | S | Fixed inset reserves envelope; anchor-cell contract documented. |
 | R35-086 | ✅ landed (batch 4) | Move split-divider hit expansion inside clipping | P1 | High | Medium | S | Coarse 44px on the divider box; no out-of-bounds pseudo. |
 | R35-087 | ✅ landed (batch 3) | Restore carousel arrow active press without breaking center | P1 | High | Medium | S | Compose -50% with +1px. |

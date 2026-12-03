@@ -40,7 +40,7 @@
       "meta": {
         "distribution": "pointer",
         "selfContained": true,
-        "bundleBytes": 219777,
+        "bundleBytes": 219792,
         "shared": [
           {
             "path": "contour.tokens.json",
@@ -70,7 +70,7 @@
       "name": "contour-data",
       "type": "registry:style",
       "title": "Contour data",
-      "description": "Contour data surface: 289.4 kB of layered CSS, self-contained (the core layer is already inside it), 258 blocks and 322 custom properties declared under src/.",
+      "description": "Contour data surface: 289.5 kB of layered CSS, self-contained (the core layer is already inside it), 258 blocks and 322 custom properties declared under src/.",
       "registryDependencies": [],
       "files": [
         {
@@ -102,7 +102,7 @@
       "meta": {
         "distribution": "pointer",
         "selfContained": true,
-        "bundleBytes": 296364,
+        "bundleBytes": 296397,
         "shared": [
           {
             "path": "contour.tokens.json",
@@ -164,7 +164,7 @@
       "meta": {
         "distribution": "pointer",
         "selfContained": true,
-        "bundleBytes": 238133,
+        "bundleBytes": 238228,
         "shared": [
           {
             "path": "contour.tokens.json",
@@ -226,7 +226,7 @@
       "meta": {
         "distribution": "pointer",
         "selfContained": true,
-        "bundleBytes": 228431,
+        "bundleBytes": 228446,
         "shared": [
           {
             "path": "contour.tokens.json",
