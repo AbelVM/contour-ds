@@ -717,6 +717,13 @@ class ContourTimeSlider extends ContourBase {
     }
   }
   define("contour-time-slider", ContourTimeSlider);
+/**
+ * Hexbin: a grid of hexagonal value bins for density. Each cell is a square
+ * clipped to a hexagon by `.c-hexbin__cell`; this is a compact density table,
+ * NOT a geographic hex layer — engine-side hex binning reaches the page through
+ * `contour-map-area`. A cell is focusable and a click/Enter emits
+ * `contour:select` (via `wireMapItems`).
+ */
 class ContourHexbin extends ContourBase {
     static get observed() { return ["label", "cells", "width", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, cells: { attribute: "cells" }, width: { attribute: "width" }, src: { attribute: "src" } }; }

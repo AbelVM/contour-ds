@@ -157,8 +157,8 @@ which is present and empty for that purpose.
 ## Recipe: docs-site complete page (R32-27)
 
 A documentation page is the docs frame (`.c-docs-shell`) with a fixed nav
-(`.c-docs-nav`), a content column, and the TOC behaviour `contour-docs-behaviours`
-adds. The frame owns the layout; the page owns the content.
+(`.c-docs-nav`), a content column, and an on-page TOC built by `contour-toc`.
+The frame owns the layout; the page owns the content.
 
 ```html
 <div class="c-docs-shell">
@@ -171,12 +171,13 @@ adds. The frame owns the layout; the page owns the content.
     <section id="install"><h2>Install</h2><p>…</p></section>
   </main>
 </div>
-<contour-docs-behaviours></contour-docs-behaviours>
+<contour-toc items='[{"label":"Intro","href":"#intro","current":true},{"label":"Install","href":"#install"}]'></contour-toc>
 ```
 
 - `.c-docs-shell` — the frame; `.c-docs-nav` — the section nav.
-- `contour-docs-behaviours` — marks the TOC link under the reading line and
-  drives the 390 px drawer; it is progressive, the page works without it.
+- `contour-toc` — builds the on-page list from `items` and, in `enhance()`,
+  scroll-spies the link whose section crossed the reading line. It is
+  progressive: without JavaScript the authored `items` still render as links.
 - See `templates/documentation.html` for a complete shipped page.
 
 ## Recipe: landing-page complete page (R32-27)
@@ -271,3 +272,34 @@ Form-associated controls (`contour-input`, `contour-textarea`, `contour-select`,
   <button type="submit">Go</button>
 </form>
 ```
+
+## Recipe: small multiples — children supply the marks
+
+`contour-small-multiples` is a **frame**, not a data component: it lays its
+children into a responsive grid and every child owns its own data. There is
+deliberately no `multiples[]` attribute — a data array on the frame would
+duplicate state the children already hold and force the frame to guess each
+chart's mark type and encoding.
+
+```html
+<contour-small-multiples columns="3" label="Pedestrian counts by approach">
+  <contour-sparkline points="[12,18,15,22,20,26]" aria-label="North"></contour-sparkline>
+  <contour-sparkline points="[8,9,7,12,11,14]" aria-label="East"></contour-sparkline>
+  <contour-sparkline points="[20,17,19,16,18,15]" aria-label="South"></contour-sparkline>
+</contour-small-multiples>
+```
+
+- `columns` — grid column count (also settable as `--sm-cols`). Tracks are
+  `minmax(0, 1fr)`, so a child's content cannot floor the grid on a narrow
+  viewport.
+- `label` — the accessible name of the `role="group"` frame.
+- Each child carries its own `aria-label`. `contour-sparkline` reads a `points`
+  JSON array of finite numbers; non-finite entries are dropped and an empty
+  array renders the component's empty state.
+- The frame adds no selection of its own. A child that selects (a chart's
+  `contour:select`) bubbles through the frame, so a page can listen once.
+
+**Why no `multiples[]`.** Such an array would have to describe each child's mark
+type, domain and encoding — exactly the contracts the child components already
+publish — and would become a second, drifting source of truth. The frame stays a
+layout + shared-axis atom; data lives with the marks.

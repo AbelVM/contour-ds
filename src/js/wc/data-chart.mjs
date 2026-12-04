@@ -1465,6 +1465,11 @@ class ContourReferenceRule extends ContourBase {
  * `columns` (grid column count) and `label`. Slotted charts are laid out in a
  * responsive grid; the group is the shared-axis frame, the children are the
  * individual multiples.
+ *
+ * The data contract is "children supply the marks": there is deliberately no
+ * `multiples[]` attribute. Each child owns its data and its encoding, so the
+ * frame cannot become a second source of truth for either. A child that selects
+ * bubbles `contour:select` through this group, so a page listens once.
  */
 class ContourSmallMultiples extends ContourBase {
     static get observed() { return ["columns", "label"]; }

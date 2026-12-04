@@ -9968,6 +9968,7 @@ means obvious.
               <span class="ds-spec__name">Hexbin</span>
               <span class="ds-spec__token">.c-hexbin</span>
             </div>
+            <p class="ds-spec__desc">Each bin is a hexagon (a <code>clip-path</code> on a square cell), so the element is a compact value grid for density, not a map layer. Geographic hex binning belongs to the engine and reaches the page through <code>contour-map-area</code>; here the value per bin is the whole contract, and a click or Enter on a bin emits <code>contour:select</code>.</p>
             <div class="ds-example" data-generated="wrap"><div class="ds-panel">
               <div class="c-hexbin" style="grid-template-columns: repeat(6, 1fr); inline-size: 12rem">
                 <div class="c-hexbin__cell" style="background: color-mix(in oklab, var(--color-primary) 20%, var(--color-surface-2))"></div>
@@ -28241,7 +28242,7 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-stacked-bar--diverging</code></dd>
-                <dt>Events</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:select</code></dd>
                 <dt>Elements</dt><dd>4</dd>
                 <dt>Tokens</dt><dd>4</dd>
               </dl>

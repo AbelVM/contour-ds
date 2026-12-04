@@ -27,6 +27,7 @@ const ROOT = process.cwd();
 const DOCS = [
   "integrations/frameworks/README.md",
   "RECIPES-SELECTION.md",
+  "COMPOSITION-RECIPES.md",
 ];
 const WC_DIR = join(ROOT, "src/js/wc");
 const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
