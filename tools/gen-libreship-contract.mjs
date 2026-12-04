@@ -28,6 +28,11 @@ const PKG = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
 
 const SCHEMA_VERSION = "1.0.0";
 
+// The release-tested compatibility range. LIBRESHIP.md carries the same range as
+// prose; check-libreship-contract asserts the two agree and that `version`
+// falls inside it, so the claim is enforced rather than merely published.
+const COMPAT_RANGE = ">=1.10.0 <2.0.0";
+
 /** The `contour:*` event vocabulary with each event's declared payload keys. */
 function readEvents() {
   const src = readFileSync(CORE, "utf8");
@@ -64,6 +69,7 @@ export function build() {
     schemaVersion: SCHEMA_VERSION,
     generatedFrom: "contour-ds",
     version: PKG.version,
+    compatibility: COMPAT_RANGE,
     components: readTags(),
     cssBlocks: [...inv.components.names].sort(),
     events,

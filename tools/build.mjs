@@ -564,7 +564,20 @@ console.log("  BUILD: WC bundles done, starting types");
 // HTMLElementTagNameMap entries.
 const dts = generateTypes();
 writeFileSync(join(dist, "contour.d.ts"), dts, "utf-8");
-console.log("  BUILD: types done, starting tokens");
+// A declaration a consumer cannot parse is worse than none: an unquoted
+// `attribution-mark` once produced 96 parse errors and made every typed
+// consumer's JSX/Vue types unusable. Check the shipped bytes, not the source.
+try {
+  execSync(`"${process.execPath}" "${join(root, "node_modules/typescript/bin/tsc")}" -p tools/tsconfig.types.json`, {
+    cwd: root,
+    stdio: "pipe",
+  });
+} catch (err) {
+  console.error("  BUILD FAIL: dist/contour.d.ts does not parse as TypeScript");
+  console.error((err.stdout?.toString() || "") + (err.stderr?.toString() || err.message));
+  process.exit(1);
+}
+console.log("  BUILD: types done (tsc --noEmit clean), starting tokens");
 
 if (process.argv.includes("--single") && existsSync(join(dist, "contour.single.min.css"))) {
   const singleMinCss = readFileSync(join(dist, "contour.single.min.css"), "utf-8");

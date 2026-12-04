@@ -247,11 +247,33 @@ for (const comp of allComponents) {
   tagToBase.set(comp.tag, baseInterfaceFor(comp));
 }
 
+// A property name is a bare identifier only when it matches this; every other
+// name (`attribution-mark`, `axis-x`) must be quoted or the declaration is
+// unparseable TypeScript (96 errors, measured 2026-12-03).
+const tsKey = (name) => (/^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(name) ? name : JSON.stringify(name));
+
+// A per-component interface extends HTMLElement, so it cannot redeclare an
+// inherited member with an attribute's type: `title?:string|null` is not
+// assignable to `HTMLElement.title:string`, and `after?:string|null` is not a
+// method. Such attributes are dropped from the interface (the DOM member keeps
+// its own type; a consumer still sets the attribute with setAttribute). The
+// build's tsc step fails on any collision this set misses, so the list is
+// self-guarding rather than a hopeful guess.
+const DOM_RESERVED = new Set(
+  ("title lang dir translate hidden inert accessKey draggable spellcheck autofocus tabIndex " +
+    "innerText outerText contentEditable enterKeyHint inputMode nonce slot part popover id role " +
+    "style className children dataset shadowRoot innerHTML outerHTML textContent " +
+    "after before remove replaceWith append prepend appendChild cloneNode contains matches closest " +
+    "hasAttribute getAttribute setAttribute removeAttribute toggleAttribute getBoundingClientRect " +
+    "scrollIntoView animate focus blur click attachInternals requestFullscreen").split(" "),
+);
+
 const lines = [];
 lines.push("type S=string|null;");
-lines.push("export interface ContourAPI{__loaded:true;version:string;toast:(m:string)=>void;setScheme:(s:'dark'|'light')=>void;scrollTo:(id:string|HTMLElement)=>void;copy:(t:string)=>Promise<void>;format:{number:(value:any,format?:string,locale?:string)=>string;time:(value:any,locale?:string)=>string;locale:(locale?:string)=>string;};chart:{scale:(d:[number,number],r:[number,number])=>(v:number)=>number;ticks:(min:number,max:number,c:number)=>number[];datum:(x:number,y:number)=>{x:number;y:number};};commands:{register:(cmd:{title:string;hint?:S;icon?:S;shortcut?:S;run:()=>void})=>void;list:()=>Array<{title:string;hint:S;icon:S;shortcut:S|null}>;};};");
+lines.push("export interface ContourAPI{__loaded:true;version:string;toast:(m:string)=>void;setScheme:(s:'dark'|'light')=>void;scrollTo:(id:string|HTMLElement)=>void;copy:(t:string)=>Promise<void>;format:{number:(value:any,format?:string,locale?:string)=>string;time:(value:any,locale?:string)=>string;locale:(locale?:string)=>string;};chart:{scale:(d:[number,number],r:[number,number])=>(v:number)=>number;ticks:(min:number,max:number,c:number)=>number[];datum:(x:number,y:number)=>{x:number;y:number};};commands:{register:(cmd:{title:string;hint?:S;icon?:S;shortcut?:S;run:()=>void})=>void;list:()=>Array<{title:string;hint:S;icon:S;shortcut:S|null}>;};}");
 lines.push("");
-lines.push("export interface ContourProps{action?:S;actions?:S;after?:S;anchor?:S;answer?:S;area?:S;article?:S;attribution?:S;attribution-mark?:S;axis?:S;axis-x?:S;axis-y?:S;before?:S;body?:S;brand?:S;canvas?:S;cells?:S;center?:S;chrome?:S;closable?:S;color?:S;cols?:S;columns?:S;command?:S;controls?:S;copyable?:S;count?:S;current?:S;date?:S;delta?:S;demo?:S;desc?:S;direction?:S;divider?:S;do?:S;dont?:S;dot?:S;empty?:S;error?:S;hint?:S;href?:S;icon?:S;index?:S;instrument?:S;items?:S;key?:S;label?:S;lede?:S;legend?:S;line?:S;links?:S;live?:S;max?:S;media?:S;message?:S;method?:S;min?:S;name?:S;needle?:S;next?:S;no?:S;nodes?:S;norm?:S;note?:S;options?:S;pages?:S;placeholder?:S;point?:S;points?:S;prev?:S;prompt?:S;question?:S;quote?:S;ramp?:S;removable?:S;required?:S;reverse?:S;rings?:S;rows?:S;scale?:S;separator?:S;series?:S;shortcut?:S;size?:S;state?:S;status?:S;steps?:S;subtitle?:S;summary?:S;tabs?:S;tag?:S;text?:S;title?:S;type?:S;unit?:S;value?:S;variant?:S;viewport?:S;yes?:S;}");
+const propsKeys = "action actions after anchor answer area article attribution attribution-mark axis axis-x axis-y before body brand canvas cells center chrome closable color cols columns command controls copyable count current date delta demo desc direction divider do dont dot empty error hint href icon index instrument items key label lede legend line links live max media message method min name needle next no nodes norm note options pages placeholder point points prev prompt question quote ramp removable required reverse rings rows scale separator series shortcut size state status steps subtitle summary tabs tag text title type unit value variant viewport yes".split(" ");
+lines.push(`export interface ContourProps{${propsKeys.map((k) => `${tsKey(k)}?:S;`).join("")}}`);
 lines.push("");
 // R24-175: the base carries NO attribute union. Each element's own interface
 // declares exactly the attributes it reads, so a typed consumer gets an error
@@ -268,14 +290,25 @@ lines.push("");
 for (const ci of componentInterfaces) {
   const propLines = [];
   for (const [propName, spec] of Object.entries(ci.props)) {
+    if (DOM_RESERVED.has(propName)) continue;
     const tsType = propTypeToTS(spec);
-    const safeName = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(propName) ? propName : JSON.stringify(propName);
+    const safeName = tsKey(propName);
     propLines.push(`${safeName}?:${tsType};`);
   }
   const propsBlock = propLines.length ? propLines.join("") : "";
   lines.push(`export interface ${ci.ifaceName} extends ${ci.base}{${propsBlock}}`);
 }
 
+// The SSR surface. `renderShadowDSD` and `SHADOW_MARKUP` are exported from
+// `contour-wc` for Node/string emission, and `ContourShadowTemplates` is the
+// frozen global the browser build publishes. Without these a TypeScript
+// consumer importing the SSR entry gets an implicit `any`, which is the one
+// place the package asks a build tool to run it. These are module exports, so
+// they live at top level — `export declare` inside `declare global` is TS1038.
+lines.push("export type ContourShadowMarkup = Record<string, string>;");
+lines.push("export declare function renderShadowDSD(tag: string, attrs?: string, light?: string): string | null;");
+lines.push("export declare const SHADOW_MARKUP: ContourShadowMarkup;");
+lines.push("");
 lines.push("declare global { interface HTMLElementTagNameMap {");
 // Light-DOM components: only tags actually registered via define() are typed,
 // so the map never promises elements the bundle does not define.
@@ -295,14 +328,6 @@ for (const tag of [...actualShadowTags].sort()) {
   lines.push(`  "${tag}":ContourElement;`);
 }
 lines.push("  }");
-// The SSR surface. `renderShadowDSD` and `SHADOW_MARKUP` are exported from
-// `contour-wc` for Node/string emission, and `ContourShadowTemplates` is the
-// frozen global the browser build publishes. Without these a TypeScript
-// consumer importing the SSR entry gets an implicit `any`, which is the one
-// place the package asks a build tool to run it.
-lines.push("export type ContourShadowMarkup = Record<string, string>;");
-lines.push("export declare function renderShadowDSD(tag: string, attrs?: string, light?: string): string | null;");
-lines.push("export declare const SHADOW_MARKUP: ContourShadowMarkup;");
 lines.push("interface Window { Contour: ContourAPI; ContourShadowTemplates: ContourShadowMarkup; ContourShadowParts: Record<string, string[]>; ContourEvents: Record<string, { payload: string[]; composed: boolean }>; } }");
 
 // Typed event map (R24-175): every bubbling `contour:*` event mapped to its
@@ -315,7 +340,7 @@ if (events.length) {
   lines.push("export interface ContourEventMap {");
   for (const e of events) {
     const detail = e.keys.length
-      ? "{ " + e.keys.map((k) => (/^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(k) ? k : JSON.stringify(k)) + ": unknown").join("; ") + " }"
+      ? "{ " + e.keys.map((k) => tsKey(k) + ": unknown").join("; ") + " }"
       : "Record<string, unknown>";
     lines.push("  " + JSON.stringify(e.name) + ": " + detail + ";");
   }
