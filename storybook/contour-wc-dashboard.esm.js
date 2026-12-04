@@ -1,6 +1,11 @@
 import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, withBrownout, PROPERTY_FIELDS, normalizeProperty, propertyDescriptor, propertyTypeOf, contourDiagnosticsEnabled, setContourDiagnostics, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, virtualRange, watchViewport, wireStates } from "./contour-wc-core.esm.js";
 
   // ---- Registration: class-only wrappers run last (define() skips claimed names) ----
+  // Layout atoms. Each is the element form of a layout primitive and is inert
+  // by design: no data attribute, no state, no events — the `c-*` class is the
+  // whole contract, and tools/check-layout.mjs pins the closed set. A
+  // `contour-cluster` is not a data component missing a payload; reach for a
+  // mark component (chart, legend, table) when the region carries data.
   define("contour-box", simple(["c-box"]));
   define("contour-cluster", simple(["c-cluster"]));
   define("contour-container", simple(["c-container"]));
@@ -3105,6 +3110,11 @@ class ContourReferenceRule extends ContourBase {
  * `columns` (grid column count) and `label`. Slotted charts are laid out in a
  * responsive grid; the group is the shared-axis frame, the children are the
  * individual multiples.
+ *
+ * The data contract is "children supply the marks": there is deliberately no
+ * `multiples[]` attribute. Each child owns its data and its encoding, so the
+ * frame cannot become a second source of truth for either. A child that selects
+ * bubbles `contour:select` through this group, so a page listens once.
  */
 class ContourSmallMultiples extends ContourBase {
     static get observed() { return ["columns", "label"]; }
@@ -3693,8 +3703,9 @@ class ContourStackedBar extends ContourBase {
     static get properties() { return { segments: { attribute: "segments" }, values: { attribute: "values" }, colors: { attribute: "colors" }, src: { attribute: "src" }, max: { attribute: "max" } }; }
     render() {
       this.classList.add("c-stacked-bar");
-      // The bar carries a listbox of selectable segments; role=img would make
-      // every one of them presentational. A named group exposes them.
+      // The segments are selectable marks, not decoration: role=img would make
+      // them presentational, so a named group holds focusable buttons and
+      // `enhance()` emits `contour:select` (same contract as time-series).
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "stacked-bar", "Stacked bar"));
       wireStates(this);
@@ -3733,7 +3744,11 @@ class ContourStackedBar extends ContourBase {
         el.dataset.color = (typeof seg === "object" && seg.color) ? seg.color : el.style.background;
         const label = typeof seg === "object" ? (seg.label || "") : "";
         el.setAttribute("data-title", label + " " + v);
-        el.setAttribute("role", "img");
+        el.dataset.index = String(i);
+        el.dataset.value = String(v);
+        el.dataset.label = label;
+        el.setAttribute("role", "button");
+        el.setAttribute("tabindex", "-1");
         el.setAttribute("aria-label", (label ? label + ": " : "") + v);
         return el;
       };
@@ -3759,8 +3774,48 @@ class ContourStackedBar extends ContourBase {
         this.appendChild(track);
       }
       if (!segments.length) renderEmpty(this, "stacked-bar");
+      // Roving entry point: one tab stop for the stack, arrows move within it.
+      const marks = this.querySelectorAll(".c-stacked-bar__segment");
+      marks.forEach((el, i) => el.setAttribute("tabindex", i === 0 ? "0" : "-1"));
     }
-    enhance() {}
+    enhance() {
+      if (this._wiredStackedBar) return;
+      this._wiredStackedBar = true;
+      const marks = () => Array.from(this.querySelectorAll(".c-stacked-bar__segment"));
+      const emit = (mark) => {
+        this.dispatchEvent(new CustomEvent("contour:select", {
+          bubbles: true,
+          composed: true,
+          detail: {
+            index: Number(mark.dataset.index || "0"),
+            key: mark.dataset.label || String(mark.dataset.index || "0"),
+            label: mark.dataset.label || "",
+            value: Number(mark.dataset.value || "0"),
+          },
+        }));
+      };
+      this.addEventListener("click", (e) => {
+        const mark = e.target && e.target.closest ? e.target.closest(".c-stacked-bar__segment") : null;
+        if (!mark || !this.contains(mark)) return;
+        emit(mark);
+      });
+      this.addEventListener("keydown", (e) => {
+        const mark = e.target && e.target.closest ? e.target.closest(".c-stacked-bar__segment") : null;
+        if (!mark || !this.contains(mark)) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          emit(mark);
+          return;
+        }
+        const all = marks();
+        navKey(e, all, {
+          wrap: false,
+          homeEnd: true,
+          rtl: isRtl(this),
+          onNavigate: (i) => all.forEach((m, j) => m.setAttribute("tabindex", j === i ? "0" : "-1")),
+        });
+      });
+    }
   }
 define("contour-stacked-bar", ContourStackedBar);
 /**
@@ -6966,6 +7021,43 @@ export function paintPurityRing(ctx, {
     ctx.fillStyle = ringColor;
     ctx.fill();
   }
+}
+
+/**
+ * Paint a purity ring into an `ImageData` buffer for sprite atlases.
+ *
+ * A MapLibre `addImage()` / sprite sheet wants pixels, not a live 2D context.
+ * This allocates a canvas (an `OffscreenCanvas` in a worker, else a detached
+ * `<canvas>`), paints the SAME ring `paintPurityRing` draws, and returns its
+ * ImageData. Pass `opts.canvas` to reuse an atlas tile.
+ *
+ * It is the Contour visual, not every visual a consumer may already have: this
+ * ring is a stroked track plus a stroked arc, whereas Libreship's atlas painter
+ * draws a filled wedge. Migrating a wedge atlas therefore still needs that
+ * painter or a deliberate visual change — the entry point removes the context
+ * plumbing, not the design difference (LIBRESHIP.md §9.2).
+ *
+ * @param {object} [opts] same options as `paintPurityRing`, plus `canvas`.
+ * @returns {ImageData}
+ */
+export function paintPurityRingPixels(opts = {}) {
+  const size = Number(opts.size) || 32;
+  let canvas = opts.canvas;
+  if (!canvas) {
+    if (typeof OffscreenCanvas !== "undefined") {
+      canvas = new OffscreenCanvas(size, size);
+    } else if (typeof document !== "undefined") {
+      canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+    } else {
+      throw new Error("paintPurityRingPixels: no OffscreenCanvas or document — pass opts.canvas");
+    }
+  }
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("paintPurityRingPixels: canvas.getContext('2d') returned null");
+  paintPurityRing(ctx, { ...opts, size });
+  return ctx.getImageData(0, 0, size, size);
 }
 
 

@@ -12,8 +12,6 @@ The same blocks as contour-* elements live in §22.
 
 A live MapLibre map on MapLibre demo tiles. The consumer owns this canvas; the system themes the chrome around it.
 
-The compact key that floats over a canvas. Each row carries a shape and a word, so it reads in greyscale and under CVD without asking the reader to match two hues.
-
 The spatial marks moved here from Data display: flow, travel-time and service-area geometry, plus the four tokenised mark glyphs.
 
 The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
@@ -77,4 +75,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e54d538baa4d651d` · last committed 2026-12-03T21:05:11+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `7d5b3e8046d836db` · last committed 2026-12-04T08:23:33+01:00 · no URL: the project is private until v1.0.

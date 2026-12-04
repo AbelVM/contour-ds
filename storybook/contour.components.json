@@ -5,10 +5,10 @@
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
     "blocks": 258,
-    "elements": 968,
-    "variants": 161,
-    "states": 479,
-    "tokens": 3101,
+    "elements": 976,
+    "variants": 166,
+    "states": 482,
+    "tokens": 3112,
     "vars": 16,
     "inputs": 34,
     "tokensIndexed": 214
@@ -6663,14 +6663,24 @@
       "sheets": [
         "components-display.css"
       ],
-      "rules": 7,
+      "rules": 16,
       "elements": [
         "c-data-quality__bar",
+        "c-data-quality__check",
+        "c-data-quality__check-label",
+        "c-data-quality__detail",
         "c-data-quality__label",
+        "c-data-quality__list",
         "c-data-quality__row",
+        "c-data-quality__status",
+        "c-data-quality__status--fail",
+        "c-data-quality__status--pass",
+        "c-data-quality__status--warn",
         "c-data-quality__value"
       ],
-      "variants": [],
+      "variants": [
+        "c-data-quality--checklist"
+      ],
       "states": [
         "::after",
         "[hidden]"
@@ -6679,7 +6689,9 @@
         "label",
         "completeness",
         "freshness",
-        "accuracy"
+        "accuracy",
+        "variant",
+        "checks"
       ],
       "booleanAttributes": [],
       "numberAttributes": [
@@ -6690,9 +6702,11 @@
       "defaultValue": null,
       "controlledProperties": [
         "accuracy",
+        "checks",
         "completeness",
         "freshness",
-        "label"
+        "label",
+        "variant"
       ],
       "propertyMetadata": {
         "label": {
@@ -6726,6 +6740,22 @@
           "null": "clear",
           "collection": "none",
           "json": false
+        },
+        "variant": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "checks": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
         }
       },
       "slots": [],
@@ -6734,16 +6764,24 @@
       "formAssociated": false,
       "keyboard": [],
       "tokens": [
+        "--color-danger-soft",
+        "--color-danger-text",
         "--color-primary",
+        "--color-success-soft",
+        "--color-success-text",
         "--color-surface-3",
         "--color-text",
         "--color-text-muted",
+        "--color-warning-soft",
+        "--color-warning-text",
         "--font-mono",
         "--radius-pill",
         "--space-2xs",
         "--space-sm",
+        "--space-xs",
         "--type-micro",
-        "--type-sm"
+        "--type-sm",
+        "--type-xs"
       ],
       "vars": [],
       "inputs": [
@@ -13835,28 +13873,36 @@
       "sheets": [
         "components-data-maps.css"
       ],
-      "rules": 4,
+      "rules": 10,
       "elements": [
         "c-map-legend__item",
         "c-map-legend__list",
         "c-map-legend__swatch"
       ],
-      "variants": [],
-      "states": [],
+      "variants": [
+        "c-map-legend--interactive"
+      ],
+      "states": [
+        ":focus-visible",
+        "[aria-pressed=\"false\"]"
+      ],
       "attributes": [
         "items",
         "label",
-        "collapsed"
+        "collapsed",
+        "selectable"
       ],
       "booleanAttributes": [
-        "collapsed"
+        "collapsed",
+        "selectable"
       ],
       "numberAttributes": [],
       "defaultValue": null,
       "controlledProperties": [
         "collapsed",
         "items",
-        "label"
+        "label",
+        "selectable"
       ],
       "propertyMetadata": {
         "items": {
@@ -13882,17 +13928,29 @@
           "null": "clear",
           "collection": "none",
           "json": false
+        },
+        "selectable": {
+          "type": "boolean",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
         }
       },
       "slots": [],
       "parts": [],
-      "events": [],
+      "events": [
+        "contour:select"
+      ],
       "formAssociated": false,
       "keyboard": [],
       "tokens": [
         "--color-border",
+        "--color-focus-ring",
         "--color-surface-1",
         "--radius-sm",
+        "--radius-xs",
         "--space-2xs",
         "--space-xs",
         "--type-sm"
@@ -20075,38 +20133,64 @@
     },
     {
       "name": "c-skeleton",
-      "maturity": "scaffold",
+      "maturity": "complete-widget",
       "sheets": [
         "components-misc-feedback.css",
         "utilities.css"
       ],
-      "rules": 7,
+      "rules": 15,
       "elements": [],
       "variants": [
+        "c-skeleton--circle",
+        "c-skeleton--lines",
+        "c-skeleton--rect",
         "c-skeleton--static",
         "c-skeleton--text",
         "c-skeleton--text-short",
         "c-skeleton--title"
       ],
       "states": [
-        "::after"
+        "::after",
+        ":last-child"
       ],
       "attributes": [
         "size",
+        "variant",
+        "lines",
         "shimmer"
       ],
       "booleanAttributes": [
         "shimmer"
       ],
-      "numberAttributes": [],
+      "numberAttributes": [
+        "lines"
+      ],
       "defaultValue": null,
       "controlledProperties": [
+        "lines",
         "shimmer",
-        "size"
+        "size",
+        "variant"
       ],
       "propertyMetadata": {
         "size": {
           "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "variant": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "lines": {
+          "type": "number",
           "reflect": true,
           "controlled": false,
           "null": "clear",
@@ -20137,7 +20221,8 @@
         "--density",
         "--dur-sweep",
         "--ease-in-out",
-        "--radius-xs"
+        "--radius-xs",
+        "--space-2xs"
       ],
       "vars": [],
       "inputs": [],
@@ -21176,7 +21261,9 @@
       "parts": [
         "bar"
       ],
-      "events": [],
+      "events": [
+        "contour:select"
+      ],
       "formAssociated": false,
       "keyboard": [],
       "tokens": [
@@ -25956,6 +26043,7 @@
       "c-badge",
       "c-btn",
       "c-callout",
+      "c-data-quality",
       "c-datamark",
       "c-empty",
       "c-error-boundary",
@@ -25974,6 +26062,7 @@
       "c-chart",
       "c-check",
       "c-color-picker",
+      "c-data-quality",
       "c-date-picker",
       "c-delta",
       "c-destructive-hint",
@@ -26033,6 +26122,7 @@
       "c-drag-handle",
       "c-filter-bar",
       "c-input",
+      "c-map-legend",
       "c-map-slot",
       "c-radio",
       "c-range",
@@ -26293,6 +26383,7 @@
       "c-badge",
       "c-callout",
       "c-compare",
+      "c-data-quality",
       "c-empty",
       "c-pill",
       "c-provenance",
@@ -26305,6 +26396,7 @@
       "c-btn",
       "c-callout",
       "c-compare",
+      "c-data-quality",
       "c-delta",
       "c-diff",
       "c-do-dont",
@@ -26901,6 +26993,7 @@
       "c-alert",
       "c-badge",
       "c-callout",
+      "c-data-quality",
       "c-empty",
       "c-icon-badge",
       "c-pill",
@@ -26913,6 +27006,7 @@
       "c-badge",
       "c-banner",
       "c-callout",
+      "c-data-quality",
       "c-dot",
       "c-empty",
       "c-offline",
@@ -27730,6 +27824,7 @@
       "c-layer-panel",
       "c-layer-switch",
       "c-legend",
+      "c-map-legend",
       "c-prose",
       "c-sheet",
       "c-shortcut",
@@ -27942,6 +28037,7 @@
       "c-shortcut-row",
       "c-showcase",
       "c-sidebar",
+      "c-skeleton",
       "c-skeleton-group",
       "c-sortable-list",
       "c-sparkline",
@@ -28299,6 +28395,7 @@
       "c-coordinate",
       "c-cta",
       "c-data-export",
+      "c-data-quality",
       "c-date-picker",
       "c-dialog",
       "c-divider",
@@ -28705,6 +28802,7 @@
       "c-compare",
       "c-comparison",
       "c-coordinate",
+      "c-data-quality",
       "c-date-picker",
       "c-date-range",
       "c-delta",

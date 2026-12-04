@@ -60,6 +60,8 @@ The KPI tile’s four async states. The light-DOM KPI tiles and readouts live in
 
 The same blocks as elements. Attributes are the canonical wire format; the full catalogue, with every element and its reactivity, is in Web components.
 
+The list form answers "what failed": each row is a pass/warn/fail status word plus the check and its detail, so the result never rides on hue alone.
+
 ## Subsections
 
 - Readouts & KPIs
@@ -123,4 +125,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `e54d538baa4d651d` · last committed 2026-12-03T21:05:11+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `7d5b3e8046d836db` · last committed 2026-12-04T08:23:33+01:00 · no URL: the project is private until v1.0.

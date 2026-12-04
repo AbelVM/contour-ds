@@ -1,6 +1,11 @@
 import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, withBrownout, PROPERTY_FIELDS, normalizeProperty, propertyDescriptor, propertyTypeOf, contourDiagnosticsEnabled, setContourDiagnostics, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, virtualRange, watchViewport, wireStates } from "./contour-wc-core.esm.js";
 
   // ---- Registration: class-only wrappers run last (define() skips claimed names) ----
+  // Layout atoms. Each is the element form of a layout primitive and is inert
+  // by design: no data attribute, no state, no events — the `c-*` class is the
+  // whole contract, and tools/check-layout.mjs pins the closed set. A
+  // `contour-cluster` is not a data component missing a payload; reach for a
+  // mark component (chart, legend, table) when the region carries data.
   define("contour-box", simple(["c-box"]));
   define("contour-cluster", simple(["c-cluster"]));
   define("contour-container", simple(["c-container"]));
@@ -1323,6 +1328,13 @@ class ContourTimeSlider extends ContourBase {
     }
   }
   define("contour-time-slider", ContourTimeSlider);
+/**
+ * Hexbin: a grid of hexagonal value bins for density. Each cell is a square
+ * clipped to a hexagon by `.c-hexbin__cell`; this is a compact density table,
+ * NOT a geographic hex layer — engine-side hex binning reaches the page through
+ * `contour-map-area`. A cell is focusable and a click/Enter emits
+ * `contour:select` (via `wireMapItems`).
+ */
 class ContourHexbin extends ContourBase {
     static get observed() { return ["label", "cells", "width", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, cells: { attribute: "cells" }, width: { attribute: "width" }, src: { attribute: "src" } }; }
@@ -2425,8 +2437,8 @@ class ContourSplitMap extends ContourBase {
 // R31-131: a collapsible map overlay legend. Composes a legend list + a
 // toggle head; the engine owns the layers, the legend only shows their names.
 class ContourMapLegend extends ContourBase {
-    static get observed() { return ["items", "label", "collapsed"]; }
-    static get properties() { return { items: { attribute: "items" }, label: { attribute: "label" }, collapsed: { attribute: "collapsed", type: Boolean } }; }
+    static get observed() { return ["items", "label", "collapsed", "selectable"]; }
+    static get properties() { return { items: { attribute: "items" }, label: { attribute: "label" }, collapsed: { attribute: "collapsed", type: Boolean }, selectable: { attribute: "selectable", type: Boolean } }; }
     render() {
       this.classList.add("c-map-legend");
       const label = this.getAttribute("label") || labelText(this, "legend", "Legend");
@@ -2439,12 +2451,35 @@ class ContourMapLegend extends ContourBase {
       try { const p = JSON.parse(this.getAttribute("items") || "[]"); if (Array.isArray(p)) items = p; } catch (e) { /* empty */ }
       const list = this.ensure(".c-map-legend__list", () => { const l = document.createElement("ul"); l.className = "c-map-legend__list"; return l; });
       setHTML(list, "");
+      // Layer visibility is a selection, not a second data model: `selectable`
+      // turns each row into a toggle that emits `contour:select`, so a page can
+      // show/hide a layer without reading the legend's DOM. A value ramp is not
+      // this component's job — `contour-legend` with `ramp`/`continuous`/
+      // `breaks` draws that and can sit beside this list.
+      const selectable = this.hasAttribute("selectable");
+      this.classList.toggle("c-map-legend--interactive", selectable);
+      // A <ul> whose children are role=button is not a list; switch the list to
+      // a labelled group so the ARIA children stay valid in the toggling form.
+      if (selectable) {
+        list.setAttribute("role", "group");
+        list.setAttribute("aria-label", label);
+      } else {
+        list.removeAttribute("role");
+        list.removeAttribute("aria-label");
+      }
       if (!collapsed) {
         items.forEach((it) => {
           const name = typeof it === "string" ? it : (it.label || it.name || "");
           const color = (typeof it === "object" && it) ? it.color : null;
           const li = document.createElement("li");
           li.className = "c-map-legend__item";
+          if (selectable) {
+            li.setAttribute("role", "button");
+            li.setAttribute("tabindex", "-1");
+            li.dataset.key = name;
+            const off = this._mapLegendHidden && this._mapLegendHidden.has(name);
+            li.setAttribute("aria-pressed", off ? "false" : "true");
+          }
           const shape = (typeof it === "object" && it && it.shape) ? String(it.shape) : "";
           if (color || SHAPES.has(shape)) {
             const sw = document.createElement("span");
@@ -2456,15 +2491,53 @@ class ContourMapLegend extends ContourBase {
           li.appendChild(document.createTextNode(" " + name));
           list.appendChild(li);
         });
+        if (selectable) {
+          const rows = list.querySelectorAll(".c-map-legend__item");
+          rows.forEach((row, i) => row.setAttribute("tabindex", i === 0 ? "0" : "-1"));
+        }
       }
     }
     enhance() {
       if (this._wiredMapLegend) return;
       this._wiredMapLegend = true;
+      const rows = () => Array.from(this.querySelectorAll(".c-map-legend__item"));
+      const toggle = (row) => {
+        const key = row.dataset.key || row.textContent.trim();
+        const hidden = this._mapLegendHidden || (this._mapLegendHidden = new Set());
+        const next = !hidden.has(key);
+        if (next) hidden.add(key);
+        else hidden.delete(key);
+        row.setAttribute("aria-pressed", next ? "false" : "true");
+        this.dispatchEvent(new CustomEvent("contour:select", {
+          bubbles: true,
+          composed: true,
+          detail: { index: rows().indexOf(row), key, label: key, value: !next },
+        }));
+      };
       this.addEventListener("click", (e) => {
         const h = e.target && e.target.closest ? e.target.closest(".c-map-legend__head") : null;
-        if (!h || !this.contains(h)) return;
-        this.toggleAttribute("collapsed");
+        if (h && this.contains(h)) { this.toggleAttribute("collapsed"); return; }
+        if (!this.hasAttribute("selectable")) return;
+        const row = e.target && e.target.closest ? e.target.closest(".c-map-legend__item") : null;
+        if (!row || !this.contains(row)) return;
+        toggle(row);
+      });
+      this.addEventListener("keydown", (e) => {
+        if (!this.hasAttribute("selectable")) return;
+        const row = e.target && e.target.closest ? e.target.closest(".c-map-legend__item") : null;
+        if (!row || !this.contains(row)) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggle(row);
+          return;
+        }
+        const all = rows();
+        navKey(e, all, {
+          wrap: false,
+          homeEnd: true,
+          rtl: isRtl(this),
+          onNavigate: (i) => all.forEach((n, j) => n.setAttribute("tabindex", j === i ? "0" : "-1")),
+        });
       });
     }
   }

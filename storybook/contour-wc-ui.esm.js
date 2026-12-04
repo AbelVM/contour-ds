@@ -1,6 +1,11 @@
 import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, withBrownout, PROPERTY_FIELDS, normalizeProperty, propertyDescriptor, propertyTypeOf, contourDiagnosticsEnabled, setContourDiagnostics, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, virtualRange, watchViewport, wireStates } from "./contour-wc-core.esm.js";
 
   // ---- Registration: class-only wrappers run last (define() skips claimed names) ----
+  // Layout atoms. Each is the element form of a layout primitive and is inert
+  // by design: no data attribute, no state, no events — the `c-*` class is the
+  // whole contract, and tools/check-layout.mjs pins the closed set. A
+  // `contour-cluster` is not a data component missing a payload; reach for a
+  // mark component (chart, legend, table) when the region carries data.
   define("contour-box", simple(["c-box"]));
   define("contour-cluster", simple(["c-cluster"]));
   define("contour-container", simple(["c-container"]));
@@ -852,20 +857,41 @@ class ContourSpinner extends ContourBase {
   define("contour-spinner", ContourSpinner);
 /**
  * Skeleton: a loading placeholder with size and shimmer options. Attributes:
- * `size`, `shimmer`.
+ * `variant` (`text`, `title`, `text-short`, `circle`, `rect`), `lines` (a
+ * multi-line text placeholder) and `shimmer`. `size` is the older alias for
+ * `variant`.
+ *
+ * `lines="3"` renders three stacked bars instead of one; the children are
+ * themselves `.c-skeleton`, so they reuse the bar paint and shimmer and the
+ * host becomes a transparent stack. A skeleton is decorative: the host carries
+ * `aria-hidden`, so a screen reader hears the loading state from its live
+ * region, never a row of empty boxes.
  */
 class ContourSkeleton extends ContourBase {
-    static get observed() { return ["size", "shimmer"]; }
-    static get properties() { return { size: { attribute: "size" }, shimmer: { attribute: "shimmer", type: Boolean } }; }
+    static get observed() { return ["size", "variant", "lines", "shimmer"]; }
+    static get properties() { return { size: { attribute: "size" }, variant: { attribute: "variant" }, lines: { attribute: "lines", type: Number }, shimmer: { attribute: "shimmer", type: Boolean } }; }
     render() {
       this.classList.add("c-skeleton");
       Array.from(this.classList).forEach((c) => { if (c.startsWith("c-skeleton--")) this.classList.remove(c); });
-      const size = this.getAttribute("size");
-      if (size) this.classList.add("c-skeleton--" + size);
+      // `variant` is the semantic name; `size` is the older alias for the same
+      // modifier class, kept so existing markup (size="title") keeps working.
+      const variant = this.getAttribute("variant") || this.getAttribute("size");
+      if (variant) this.classList.add("c-skeleton--" + variant);
       if (!this.hasAttribute("aria-hidden")) this.setAttribute("aria-hidden", "true");
       const shimmer = this.getAttribute("shimmer");
-      if (!flagOn(this, "shimmer") || shimmer === "off") this.classList.add("c-skeleton--static");
-      else this.classList.remove("c-skeleton--static");
+      const isStatic = !flagOn(this, "shimmer") || shimmer === "off";
+      if (isStatic) this.classList.add("c-skeleton--static");
+      const lines = parseInt(this.getAttribute("lines") || "0", 10) || 0;
+      Array.from(this.querySelectorAll(":scope > .c-skeleton")).forEach((n) => n.remove());
+      if (lines > 1) {
+        this.classList.add("c-skeleton--lines");
+        for (let i = 0; i < lines; i++) {
+          const line = document.createElement("div");
+          line.className = "c-skeleton" + (isStatic ? " c-skeleton--static" : "");
+          line.setAttribute("aria-hidden", "true");
+          this.appendChild(line);
+        }
+      }
     }
   }
   define("contour-skeleton", ContourSkeleton);
@@ -6914,15 +6940,62 @@ class ContourTreeGrid extends ContourBase {
  * completeness, freshness and accuracy, each 0–100. Attributes: `label`,
  * `completeness`, `freshness`, `accuracy`. Renders one labelled bar per
  * dimension; a dimension with no value is hidden rather than shown as zero.
+ *
+ * `variant="checklist"` replaces the bars with pass/warn/fail rows read from a
+ * `checks` JSON array (`[{ label, status, detail }]`). The status carries a
+ * word as well as a hue, so the result is readable without colour, and `detail`
+ * is the row's supporting sentence. This is the list-shaped contract a
+ * data-quality panel needs when the question is "what failed", not "how much".
  */
 class ContourDataQuality extends ContourBase {
-    static get observed() { return ["label", "completeness", "freshness", "accuracy"]; }
-    static get properties() { return { label: { attribute: "label" }, completeness: { attribute: "completeness", type: Number }, freshness: { attribute: "freshness", type: Number }, accuracy: { attribute: "accuracy", type: Number } }; }
+    static get observed() { return ["label", "completeness", "freshness", "accuracy", "variant", "checks"]; }
+    static get properties() { return { label: { attribute: "label" }, completeness: { attribute: "completeness", type: Number }, freshness: { attribute: "freshness", type: Number }, accuracy: { attribute: "accuracy", type: Number }, variant: { attribute: "variant" }, checks: { attribute: "checks" } }; }
     render() {
       this.classList.add("c-data-quality");
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
       const label = this.getAttribute("label");
       if (label) this.setAttribute("aria-label", label); else this.removeAttribute("aria-label");
+      const checklist = this.getAttribute("variant") === "checklist";
+      this.classList.toggle("c-data-quality--checklist", checklist);
+      if (checklist) {
+        // The bar rows belong to the percentage form; drop them and any stale
+        // list so switching variant never leaves both shapes in one host.
+        Array.from(this.querySelectorAll(".c-data-quality__row")).forEach((n) => n.remove());
+        const list = this.ensure(".c-data-quality__list", () => {
+          const ul = document.createElement("ul"); ul.className = "c-data-quality__list"; ul.setAttribute("role", "list"); return ul;
+        });
+        setHTML(list, "");
+        let checks = [];
+        try { const p = JSON.parse(this.getAttribute("checks") || "[]"); if (Array.isArray(p)) checks = p; } catch (e) { warnBadJson(this, "checks", e); }
+        if (!checks.length) { list.remove(); renderEmpty(this, "data-quality"); return; }
+        checks.forEach((c) => {
+          const name = typeof c === "string" ? c : (c.label || c.name || "");
+          const raw = (typeof c === "object" && c && c.status) ? String(c.status).toLowerCase() : "pass";
+          const status = raw === "warn" || raw === "fail" ? raw : "pass";
+          const detail = (typeof c === "object" && c && c.detail) ? String(c.detail) : "";
+          const li = document.createElement("li");
+          li.className = "c-data-quality__check";
+          li.dataset.status = status;
+          const badge = document.createElement("span");
+          badge.className = "c-data-quality__status c-data-quality__status--" + status;
+          badge.textContent = status === "fail" ? "Fail" : status === "warn" ? "Warn" : "Pass";
+          const lbl = document.createElement("span");
+          lbl.className = "c-data-quality__check-label";
+          lbl.textContent = name;
+          li.appendChild(badge);
+          li.appendChild(lbl);
+          if (detail) {
+            const d = document.createElement("span");
+            d.className = "c-data-quality__detail";
+            d.textContent = detail;
+            li.appendChild(d);
+          }
+          list.appendChild(li);
+        });
+        return;
+      }
+      const staleList = this.querySelector(".c-data-quality__list");
+      if (staleList) staleList.remove();
       for (const [attr, name] of [["completeness", "Completeness"], ["freshness", "Freshness"], ["accuracy", "Accuracy"]]) {
         const row = this.ensure(".c-data-quality__row[data-dim='" + attr + "']", () => {
           const r = document.createElement("div"); r.className = "c-data-quality__row"; r.dataset.dim = attr;

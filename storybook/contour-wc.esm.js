@@ -2505,6 +2505,43 @@ export function paintPurityRing(ctx, {
   }
 }
 
+/**
+ * Paint a purity ring into an `ImageData` buffer for sprite atlases.
+ *
+ * A MapLibre `addImage()` / sprite sheet wants pixels, not a live 2D context.
+ * This allocates a canvas (an `OffscreenCanvas` in a worker, else a detached
+ * `<canvas>`), paints the SAME ring `paintPurityRing` draws, and returns its
+ * ImageData. Pass `opts.canvas` to reuse an atlas tile.
+ *
+ * It is the Contour visual, not every visual a consumer may already have: this
+ * ring is a stroked track plus a stroked arc, whereas Libreship's atlas painter
+ * draws a filled wedge. Migrating a wedge atlas therefore still needs that
+ * painter or a deliberate visual change — the entry point removes the context
+ * plumbing, not the design difference (LIBRESHIP.md §9.2).
+ *
+ * @param {object} [opts] same options as `paintPurityRing`, plus `canvas`.
+ * @returns {ImageData}
+ */
+export function paintPurityRingPixels(opts = {}) {
+  const size = Number(opts.size) || 32;
+  let canvas = opts.canvas;
+  if (!canvas) {
+    if (typeof OffscreenCanvas !== "undefined") {
+      canvas = new OffscreenCanvas(size, size);
+    } else if (typeof document !== "undefined") {
+      canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+    } else {
+      throw new Error("paintPurityRingPixels: no OffscreenCanvas or document — pass opts.canvas");
+    }
+  }
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("paintPurityRingPixels: canvas.getContext('2d') returned null");
+  paintPurityRing(ctx, { ...opts, size });
+  return ctx.getImageData(0, 0, size, size);
+}
+
 /* ============================================================================
    CONTOUR — shared behaviour
    ----------------------------------------------------------------------------
@@ -8941,6 +8978,11 @@ class ContourReferenceRule extends ContourBase {
  * `columns` (grid column count) and `label`. Slotted charts are laid out in a
  * responsive grid; the group is the shared-axis frame, the children are the
  * individual multiples.
+ *
+ * The data contract is "children supply the marks": there is deliberately no
+ * `multiples[]` attribute. Each child owns its data and its encoding, so the
+ * frame cannot become a second source of truth for either. A child that selects
+ * bubbles `contour:select` through this group, so a page listens once.
  */
 class ContourSmallMultiples extends ContourBase {
     static get observed() { return ["columns", "label"]; }
@@ -9529,8 +9571,9 @@ class ContourStackedBar extends ContourBase {
     static get properties() { return { segments: { attribute: "segments" }, values: { attribute: "values" }, colors: { attribute: "colors" }, src: { attribute: "src" }, max: { attribute: "max" } }; }
     render() {
       this.classList.add("c-stacked-bar");
-      // The bar carries a listbox of selectable segments; role=img would make
-      // every one of them presentational. A named group exposes them.
+      // The segments are selectable marks, not decoration: role=img would make
+      // them presentational, so a named group holds focusable buttons and
+      // `enhance()` emits `contour:select` (same contract as time-series).
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "stacked-bar", "Stacked bar"));
       wireStates(this);
@@ -9569,7 +9612,11 @@ class ContourStackedBar extends ContourBase {
         el.dataset.color = (typeof seg === "object" && seg.color) ? seg.color : el.style.background;
         const label = typeof seg === "object" ? (seg.label || "") : "";
         el.setAttribute("data-title", label + " " + v);
-        el.setAttribute("role", "img");
+        el.dataset.index = String(i);
+        el.dataset.value = String(v);
+        el.dataset.label = label;
+        el.setAttribute("role", "button");
+        el.setAttribute("tabindex", "-1");
         el.setAttribute("aria-label", (label ? label + ": " : "") + v);
         return el;
       };
@@ -9595,8 +9642,48 @@ class ContourStackedBar extends ContourBase {
         this.appendChild(track);
       }
       if (!segments.length) renderEmpty(this, "stacked-bar");
+      // Roving entry point: one tab stop for the stack, arrows move within it.
+      const marks = this.querySelectorAll(".c-stacked-bar__segment");
+      marks.forEach((el, i) => el.setAttribute("tabindex", i === 0 ? "0" : "-1"));
     }
-    enhance() {}
+    enhance() {
+      if (this._wiredStackedBar) return;
+      this._wiredStackedBar = true;
+      const marks = () => Array.from(this.querySelectorAll(".c-stacked-bar__segment"));
+      const emit = (mark) => {
+        this.dispatchEvent(new CustomEvent("contour:select", {
+          bubbles: true,
+          composed: true,
+          detail: {
+            index: Number(mark.dataset.index || "0"),
+            key: mark.dataset.label || String(mark.dataset.index || "0"),
+            label: mark.dataset.label || "",
+            value: Number(mark.dataset.value || "0"),
+          },
+        }));
+      };
+      this.addEventListener("click", (e) => {
+        const mark = e.target && e.target.closest ? e.target.closest(".c-stacked-bar__segment") : null;
+        if (!mark || !this.contains(mark)) return;
+        emit(mark);
+      });
+      this.addEventListener("keydown", (e) => {
+        const mark = e.target && e.target.closest ? e.target.closest(".c-stacked-bar__segment") : null;
+        if (!mark || !this.contains(mark)) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          emit(mark);
+          return;
+        }
+        const all = marks();
+        navKey(e, all, {
+          wrap: false,
+          homeEnd: true,
+          rtl: isRtl(this),
+          onNavigate: (i) => all.forEach((m, j) => m.setAttribute("tabindex", j === i ? "0" : "-1")),
+        });
+      });
+    }
   }
 define("contour-stacked-bar", ContourStackedBar);
 /**
@@ -18075,6 +18162,13 @@ class ContourTimeSlider extends ContourBase {
     }
   }
   define("contour-time-slider", ContourTimeSlider);
+/**
+ * Hexbin: a grid of hexagonal value bins for density. Each cell is a square
+ * clipped to a hexagon by `.c-hexbin__cell`; this is a compact density table,
+ * NOT a geographic hex layer — engine-side hex binning reaches the page through
+ * `contour-map-area`. A cell is focusable and a click/Enter emits
+ * `contour:select` (via `wireMapItems`).
+ */
 class ContourHexbin extends ContourBase {
     static get observed() { return ["label", "cells", "width", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { label: { attribute: "label" }, cells: { attribute: "cells" }, width: { attribute: "width" }, src: { attribute: "src" } }; }
@@ -19177,8 +19271,8 @@ class ContourSplitMap extends ContourBase {
 // R31-131: a collapsible map overlay legend. Composes a legend list + a
 // toggle head; the engine owns the layers, the legend only shows their names.
 class ContourMapLegend extends ContourBase {
-    static get observed() { return ["items", "label", "collapsed"]; }
-    static get properties() { return { items: { attribute: "items" }, label: { attribute: "label" }, collapsed: { attribute: "collapsed", type: Boolean } }; }
+    static get observed() { return ["items", "label", "collapsed", "selectable"]; }
+    static get properties() { return { items: { attribute: "items" }, label: { attribute: "label" }, collapsed: { attribute: "collapsed", type: Boolean }, selectable: { attribute: "selectable", type: Boolean } }; }
     render() {
       this.classList.add("c-map-legend");
       const label = this.getAttribute("label") || labelText(this, "legend", "Legend");
@@ -19191,12 +19285,35 @@ class ContourMapLegend extends ContourBase {
       try { const p = JSON.parse(this.getAttribute("items") || "[]"); if (Array.isArray(p)) items = p; } catch (e) { /* empty */ }
       const list = this.ensure(".c-map-legend__list", () => { const l = document.createElement("ul"); l.className = "c-map-legend__list"; return l; });
       setHTML(list, "");
+      // Layer visibility is a selection, not a second data model: `selectable`
+      // turns each row into a toggle that emits `contour:select`, so a page can
+      // show/hide a layer without reading the legend's DOM. A value ramp is not
+      // this component's job — `contour-legend` with `ramp`/`continuous`/
+      // `breaks` draws that and can sit beside this list.
+      const selectable = this.hasAttribute("selectable");
+      this.classList.toggle("c-map-legend--interactive", selectable);
+      // A <ul> whose children are role=button is not a list; switch the list to
+      // a labelled group so the ARIA children stay valid in the toggling form.
+      if (selectable) {
+        list.setAttribute("role", "group");
+        list.setAttribute("aria-label", label);
+      } else {
+        list.removeAttribute("role");
+        list.removeAttribute("aria-label");
+      }
       if (!collapsed) {
         items.forEach((it) => {
           const name = typeof it === "string" ? it : (it.label || it.name || "");
           const color = (typeof it === "object" && it) ? it.color : null;
           const li = document.createElement("li");
           li.className = "c-map-legend__item";
+          if (selectable) {
+            li.setAttribute("role", "button");
+            li.setAttribute("tabindex", "-1");
+            li.dataset.key = name;
+            const off = this._mapLegendHidden && this._mapLegendHidden.has(name);
+            li.setAttribute("aria-pressed", off ? "false" : "true");
+          }
           const shape = (typeof it === "object" && it && it.shape) ? String(it.shape) : "";
           if (color || SHAPES.has(shape)) {
             const sw = document.createElement("span");
@@ -19208,15 +19325,53 @@ class ContourMapLegend extends ContourBase {
           li.appendChild(document.createTextNode(" " + name));
           list.appendChild(li);
         });
+        if (selectable) {
+          const rows = list.querySelectorAll(".c-map-legend__item");
+          rows.forEach((row, i) => row.setAttribute("tabindex", i === 0 ? "0" : "-1"));
+        }
       }
     }
     enhance() {
       if (this._wiredMapLegend) return;
       this._wiredMapLegend = true;
+      const rows = () => Array.from(this.querySelectorAll(".c-map-legend__item"));
+      const toggle = (row) => {
+        const key = row.dataset.key || row.textContent.trim();
+        const hidden = this._mapLegendHidden || (this._mapLegendHidden = new Set());
+        const next = !hidden.has(key);
+        if (next) hidden.add(key);
+        else hidden.delete(key);
+        row.setAttribute("aria-pressed", next ? "false" : "true");
+        this.dispatchEvent(new CustomEvent("contour:select", {
+          bubbles: true,
+          composed: true,
+          detail: { index: rows().indexOf(row), key, label: key, value: !next },
+        }));
+      };
       this.addEventListener("click", (e) => {
         const h = e.target && e.target.closest ? e.target.closest(".c-map-legend__head") : null;
-        if (!h || !this.contains(h)) return;
-        this.toggleAttribute("collapsed");
+        if (h && this.contains(h)) { this.toggleAttribute("collapsed"); return; }
+        if (!this.hasAttribute("selectable")) return;
+        const row = e.target && e.target.closest ? e.target.closest(".c-map-legend__item") : null;
+        if (!row || !this.contains(row)) return;
+        toggle(row);
+      });
+      this.addEventListener("keydown", (e) => {
+        if (!this.hasAttribute("selectable")) return;
+        const row = e.target && e.target.closest ? e.target.closest(".c-map-legend__item") : null;
+        if (!row || !this.contains(row)) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggle(row);
+          return;
+        }
+        const all = rows();
+        navKey(e, all, {
+          wrap: false,
+          homeEnd: true,
+          rtl: isRtl(this),
+          onNavigate: (i) => all.forEach((n, j) => n.setAttribute("tabindex", j === i ? "0" : "-1")),
+        });
       });
     }
   }
@@ -22160,20 +22315,41 @@ class ContourSpinner extends ContourBase {
   define("contour-spinner", ContourSpinner);
 /**
  * Skeleton: a loading placeholder with size and shimmer options. Attributes:
- * `size`, `shimmer`.
+ * `variant` (`text`, `title`, `text-short`, `circle`, `rect`), `lines` (a
+ * multi-line text placeholder) and `shimmer`. `size` is the older alias for
+ * `variant`.
+ *
+ * `lines="3"` renders three stacked bars instead of one; the children are
+ * themselves `.c-skeleton`, so they reuse the bar paint and shimmer and the
+ * host becomes a transparent stack. A skeleton is decorative: the host carries
+ * `aria-hidden`, so a screen reader hears the loading state from its live
+ * region, never a row of empty boxes.
  */
 class ContourSkeleton extends ContourBase {
-    static get observed() { return ["size", "shimmer"]; }
-    static get properties() { return { size: { attribute: "size" }, shimmer: { attribute: "shimmer", type: Boolean } }; }
+    static get observed() { return ["size", "variant", "lines", "shimmer"]; }
+    static get properties() { return { size: { attribute: "size" }, variant: { attribute: "variant" }, lines: { attribute: "lines", type: Number }, shimmer: { attribute: "shimmer", type: Boolean } }; }
     render() {
       this.classList.add("c-skeleton");
       Array.from(this.classList).forEach((c) => { if (c.startsWith("c-skeleton--")) this.classList.remove(c); });
-      const size = this.getAttribute("size");
-      if (size) this.classList.add("c-skeleton--" + size);
+      // `variant` is the semantic name; `size` is the older alias for the same
+      // modifier class, kept so existing markup (size="title") keeps working.
+      const variant = this.getAttribute("variant") || this.getAttribute("size");
+      if (variant) this.classList.add("c-skeleton--" + variant);
       if (!this.hasAttribute("aria-hidden")) this.setAttribute("aria-hidden", "true");
       const shimmer = this.getAttribute("shimmer");
-      if (!flagOn(this, "shimmer") || shimmer === "off") this.classList.add("c-skeleton--static");
-      else this.classList.remove("c-skeleton--static");
+      const isStatic = !flagOn(this, "shimmer") || shimmer === "off";
+      if (isStatic) this.classList.add("c-skeleton--static");
+      const lines = parseInt(this.getAttribute("lines") || "0", 10) || 0;
+      Array.from(this.querySelectorAll(":scope > .c-skeleton")).forEach((n) => n.remove());
+      if (lines > 1) {
+        this.classList.add("c-skeleton--lines");
+        for (let i = 0; i < lines; i++) {
+          const line = document.createElement("div");
+          line.className = "c-skeleton" + (isStatic ? " c-skeleton--static" : "");
+          line.setAttribute("aria-hidden", "true");
+          this.appendChild(line);
+        }
+      }
     }
   }
   define("contour-skeleton", ContourSkeleton);
@@ -28222,15 +28398,62 @@ class ContourTreeGrid extends ContourBase {
  * completeness, freshness and accuracy, each 0–100. Attributes: `label`,
  * `completeness`, `freshness`, `accuracy`. Renders one labelled bar per
  * dimension; a dimension with no value is hidden rather than shown as zero.
+ *
+ * `variant="checklist"` replaces the bars with pass/warn/fail rows read from a
+ * `checks` JSON array (`[{ label, status, detail }]`). The status carries a
+ * word as well as a hue, so the result is readable without colour, and `detail`
+ * is the row's supporting sentence. This is the list-shaped contract a
+ * data-quality panel needs when the question is "what failed", not "how much".
  */
 class ContourDataQuality extends ContourBase {
-    static get observed() { return ["label", "completeness", "freshness", "accuracy"]; }
-    static get properties() { return { label: { attribute: "label" }, completeness: { attribute: "completeness", type: Number }, freshness: { attribute: "freshness", type: Number }, accuracy: { attribute: "accuracy", type: Number } }; }
+    static get observed() { return ["label", "completeness", "freshness", "accuracy", "variant", "checks"]; }
+    static get properties() { return { label: { attribute: "label" }, completeness: { attribute: "completeness", type: Number }, freshness: { attribute: "freshness", type: Number }, accuracy: { attribute: "accuracy", type: Number }, variant: { attribute: "variant" }, checks: { attribute: "checks" } }; }
     render() {
       this.classList.add("c-data-quality");
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
       const label = this.getAttribute("label");
       if (label) this.setAttribute("aria-label", label); else this.removeAttribute("aria-label");
+      const checklist = this.getAttribute("variant") === "checklist";
+      this.classList.toggle("c-data-quality--checklist", checklist);
+      if (checklist) {
+        // The bar rows belong to the percentage form; drop them and any stale
+        // list so switching variant never leaves both shapes in one host.
+        Array.from(this.querySelectorAll(".c-data-quality__row")).forEach((n) => n.remove());
+        const list = this.ensure(".c-data-quality__list", () => {
+          const ul = document.createElement("ul"); ul.className = "c-data-quality__list"; ul.setAttribute("role", "list"); return ul;
+        });
+        setHTML(list, "");
+        let checks = [];
+        try { const p = JSON.parse(this.getAttribute("checks") || "[]"); if (Array.isArray(p)) checks = p; } catch (e) { warnBadJson(this, "checks", e); }
+        if (!checks.length) { list.remove(); renderEmpty(this, "data-quality"); return; }
+        checks.forEach((c) => {
+          const name = typeof c === "string" ? c : (c.label || c.name || "");
+          const raw = (typeof c === "object" && c && c.status) ? String(c.status).toLowerCase() : "pass";
+          const status = raw === "warn" || raw === "fail" ? raw : "pass";
+          const detail = (typeof c === "object" && c && c.detail) ? String(c.detail) : "";
+          const li = document.createElement("li");
+          li.className = "c-data-quality__check";
+          li.dataset.status = status;
+          const badge = document.createElement("span");
+          badge.className = "c-data-quality__status c-data-quality__status--" + status;
+          badge.textContent = status === "fail" ? "Fail" : status === "warn" ? "Warn" : "Pass";
+          const lbl = document.createElement("span");
+          lbl.className = "c-data-quality__check-label";
+          lbl.textContent = name;
+          li.appendChild(badge);
+          li.appendChild(lbl);
+          if (detail) {
+            const d = document.createElement("span");
+            d.className = "c-data-quality__detail";
+            d.textContent = detail;
+            li.appendChild(d);
+          }
+          list.appendChild(li);
+        });
+        return;
+      }
+      const staleList = this.querySelector(".c-data-quality__list");
+      if (staleList) staleList.remove();
       for (const [attr, name] of [["completeness", "Completeness"], ["freshness", "Freshness"], ["accuracy", "Accuracy"]]) {
         const row = this.ensure(".c-data-quality__row[data-dim='" + attr + "']", () => {
           const r = document.createElement("div"); r.className = "c-data-quality__row"; r.dataset.dim = attr;
@@ -28253,6 +28476,11 @@ class ContourDataQuality extends ContourBase {
 
 
   // ---- Registration: class-only wrappers run last (define() skips claimed names) ----
+  // Layout atoms. Each is the element form of a layout primitive and is inert
+  // by design: no data attribute, no state, no events — the `c-*` class is the
+  // whole contract, and tools/check-layout.mjs pins the closed set. A
+  // `contour-cluster` is not a data component missing a payload; reach for a
+  // mark component (chart, legend, table) when the region carries data.
   define("contour-box", simple(["c-box"]));
   define("contour-cluster", simple(["c-cluster"]));
   define("contour-container", simple(["c-container"]));

@@ -8442,6 +8442,13 @@
               "description": "Attribute for c-data-quality."
             },
             {
+              "name": "checks",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-data-quality."
+            },
+            {
               "name": "completeness",
               "type": {
                 "text": "string"
@@ -8461,6 +8468,13 @@
                 "text": "string"
               },
               "description": "Attribute for c-data-quality."
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-data-quality."
             }
           ],
           "members": [
@@ -8471,6 +8485,14 @@
                 "text": "string | null"
               },
               "attribute": "accuracy"
+            },
+            {
+              "kind": "field",
+              "name": "checks",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "checks"
             },
             {
               "kind": "field",
@@ -8495,6 +8517,14 @@
                 "text": "string | null"
               },
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "variant"
             }
           ]
         },
@@ -17820,6 +17850,13 @@
                 "text": "string"
               },
               "description": "Attribute for c-map-legend."
+            },
+            {
+              "name": "selectable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-map-legend."
             }
           ],
           "members": [
@@ -17846,6 +17883,23 @@
                 "text": "string | null"
               },
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "selectable",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "selectable"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-map-legend."
             }
           ]
         },
@@ -25984,8 +26038,15 @@
           "name": "ContourSkeletonElement",
           "tagName": "contour-skeleton",
           "customElement": true,
-          "description": "Contour component c-skeleton (scaffold).",
+          "description": "Contour component c-skeleton (complete-widget).",
           "attributes": [
+            {
+              "name": "lines",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-skeleton."
+            },
             {
               "name": "shimmer",
               "type": {
@@ -25999,9 +26060,24 @@
                 "text": "string"
               },
               "description": "Attribute for c-skeleton."
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-skeleton."
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "lines",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "lines"
+            },
             {
               "kind": "field",
               "name": "shimmer",
@@ -26017,6 +26093,14 @@
                 "text": "string | null"
               },
               "attribute": "size"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "variant"
             }
           ],
           "slots": [
@@ -27386,6 +27470,15 @@
           "cssParts": [
             {
               "name": "bar"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-stacked-bar."
             }
           ]
         },

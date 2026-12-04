@@ -4033,7 +4033,7 @@
     "body": [
       "<contour-skeleton>$0</contour-skeleton>"
     ],
-    "description": "Contour c-skeleton (scaffold)",
+    "description": "Contour c-skeleton (complete-widget)",
     "scope": "html,vue,jsx,tsx"
   },
   "Contour: contour-skeleton-group": {

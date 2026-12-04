@@ -2606,10 +2606,14 @@
         },
         {
           "name": "contour-data-quality",
-          "description": "Contour component `c-data-quality` (complete-widget). Elements: c-data-quality__bar, c-data-quality__label, c-data-quality__row, c-data-quality__value.",
+          "description": "Contour component `c-data-quality` (complete-widget). Variants: c-data-quality--checklist. Elements: c-data-quality__bar, c-data-quality__check, c-data-quality__check-label, c-data-quality__detail, c-data-quality__label, c-data-quality__list, c-data-quality__row, c-data-quality__status, c-data-quality__status--fail, c-data-quality__status--pass, c-data-quality__status--warn, c-data-quality__value.",
           "attributes": [
             {
               "name": "accuracy",
+              "description": "Attribute for c-data-quality."
+            },
+            {
+              "name": "checks",
               "description": "Attribute for c-data-quality."
             },
             {
@@ -2622,6 +2626,10 @@
             },
             {
               "name": "label",
+              "description": "Attribute for c-data-quality."
+            },
+            {
+              "name": "variant",
               "description": "Attribute for c-data-quality."
             }
           ],
@@ -5470,7 +5478,7 @@
         },
         {
           "name": "contour-map-legend",
-          "description": "Contour component `c-map-legend` (complete-widget). Elements: c-map-legend__item, c-map-legend__list, c-map-legend__swatch.",
+          "description": "Contour component `c-map-legend` (complete-widget). Variants: c-map-legend--interactive. Elements: c-map-legend__item, c-map-legend__list, c-map-legend__swatch.",
           "attributes": [
             {
               "name": "collapsed",
@@ -5483,6 +5491,10 @@
             {
               "name": "label",
               "description": "Attribute for c-map-legend."
+            },
+            {
+              "name": "selectable",
+              "description": "Boolean attribute for c-map-legend."
             }
           ],
           "js": {
@@ -9765,14 +9777,22 @@
         },
         {
           "name": "contour-skeleton",
-          "description": "Contour component `c-skeleton` (scaffold). Variants: c-skeleton--static, c-skeleton--text, c-skeleton--text-short, c-skeleton--title. Parts: skeleton. Slots: (default).",
+          "description": "Contour component `c-skeleton` (complete-widget). Variants: c-skeleton--circle, c-skeleton--lines, c-skeleton--rect, c-skeleton--static, c-skeleton--text, c-skeleton--text-short, c-skeleton--title. Parts: skeleton. Slots: (default).",
           "attributes": [
+            {
+              "name": "lines",
+              "description": "Attribute for c-skeleton."
+            },
             {
               "name": "shimmer",
               "description": "Boolean attribute for c-skeleton."
             },
             {
               "name": "size",
+              "description": "Attribute for c-skeleton."
+            },
+            {
+              "name": "variant",
               "description": "Attribute for c-skeleton."
             }
           ],

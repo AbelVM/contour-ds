@@ -572,8 +572,9 @@ class ContourStackedBar extends ContourBase {
     static get properties() { return { segments: { attribute: "segments" }, values: { attribute: "values" }, colors: { attribute: "colors" }, src: { attribute: "src" }, max: { attribute: "max" } }; }
     render() {
       this.classList.add("c-stacked-bar");
-      // The bar carries a listbox of selectable segments; role=img would make
-      // every one of them presentational. A named group exposes them.
+      // The segments are selectable marks, not decoration: role=img would make
+      // them presentational, so a named group holds focusable buttons and
+      // `enhance()` emits `contour:select` (same contract as time-series).
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "stacked-bar", "Stacked bar"));
       wireStates(this);
@@ -612,7 +613,11 @@ class ContourStackedBar extends ContourBase {
         el.dataset.color = (typeof seg === "object" && seg.color) ? seg.color : el.style.background;
         const label = typeof seg === "object" ? (seg.label || "") : "";
         el.setAttribute("data-title", label + " " + v);
-        el.setAttribute("role", "img");
+        el.dataset.index = String(i);
+        el.dataset.value = String(v);
+        el.dataset.label = label;
+        el.setAttribute("role", "button");
+        el.setAttribute("tabindex", "-1");
         el.setAttribute("aria-label", (label ? label + ": " : "") + v);
         return el;
       };
@@ -638,8 +643,48 @@ class ContourStackedBar extends ContourBase {
         this.appendChild(track);
       }
       if (!segments.length) renderEmpty(this, "stacked-bar");
+      // Roving entry point: one tab stop for the stack, arrows move within it.
+      const marks = this.querySelectorAll(".c-stacked-bar__segment");
+      marks.forEach((el, i) => el.setAttribute("tabindex", i === 0 ? "0" : "-1"));
     }
-    enhance() {}
+    enhance() {
+      if (this._wiredStackedBar) return;
+      this._wiredStackedBar = true;
+      const marks = () => Array.from(this.querySelectorAll(".c-stacked-bar__segment"));
+      const emit = (mark) => {
+        this.dispatchEvent(new CustomEvent("contour:select", {
+          bubbles: true,
+          composed: true,
+          detail: {
+            index: Number(mark.dataset.index || "0"),
+            key: mark.dataset.label || String(mark.dataset.index || "0"),
+            label: mark.dataset.label || "",
+            value: Number(mark.dataset.value || "0"),
+          },
+        }));
+      };
+      this.addEventListener("click", (e) => {
+        const mark = e.target && e.target.closest ? e.target.closest(".c-stacked-bar__segment") : null;
+        if (!mark || !this.contains(mark)) return;
+        emit(mark);
+      });
+      this.addEventListener("keydown", (e) => {
+        const mark = e.target && e.target.closest ? e.target.closest(".c-stacked-bar__segment") : null;
+        if (!mark || !this.contains(mark)) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          emit(mark);
+          return;
+        }
+        const all = marks();
+        navKey(e, all, {
+          wrap: false,
+          homeEnd: true,
+          rtl: isRtl(this),
+          onNavigate: (i) => all.forEach((m, j) => m.setAttribute("tabindex", j === i ? "0" : "-1")),
+        });
+      });
+    }
   }
 define("contour-stacked-bar", ContourStackedBar);
 /**

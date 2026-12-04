@@ -4513,6 +4513,39 @@
     border-radius: inherit;
   }
   .c-data-quality__value { font-family: var(--font-mono); font-size: var(--type-micro); color: var(--color-text); }
+
+  /* Checklist form: pass/warn/fail rows with a word, not just a hue. */
+  .c-data-quality--checklist {
+    gap: var(--space-xs);
+  }
+  .c-data-quality__list {
+    display: grid;
+    gap: var(--space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .c-data-quality__check {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    align-items: baseline;
+    gap: var(--space-2xs) var(--space-sm);
+    font-size: var(--type-sm);
+  }
+  .c-data-quality__status {
+    font-family: var(--font-mono);
+    font-size: var(--type-micro);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0 var(--space-2xs);
+    border-radius: var(--radius-pill);
+    border: 1px solid currentColor;
+  }
+  .c-data-quality__status--pass { color: var(--color-success-text); background: var(--color-success-soft); }
+  .c-data-quality__status--warn { color: var(--color-warning-text); background: var(--color-warning-soft); }
+  .c-data-quality__status--fail { color: var(--color-danger-text); background: var(--color-danger-soft); }
+  .c-data-quality__check-label { color: var(--color-text); }
+  .c-data-quality__detail { grid-column: 2; color: var(--color-text-muted); font-size: var(--type-xs); }
 }
 
 /* CONTOUR — Components: Dialog, Tooltip */
@@ -4773,6 +4806,41 @@
 
   .c-skeleton--text-short {
     inline-size: 40%;
+  }
+
+  /* Variant shapes (contour-skeleton variant="circle|rect"). */
+  .c-skeleton--circle {
+    inline-size: calc(2.5rem * var(--density, 1));
+    block-size: calc(2.5rem * var(--density, 1));
+    border-radius: 50%;
+  }
+
+  .c-skeleton--rect {
+    inline-size: 100%;
+    block-size: calc(4rem * var(--density, 1));
+  }
+
+  /* lines>1: the host is a transparent stack and each child is a bar, so the
+     bar paint and shimmer are defined once (on .c-skeleton). */
+  .c-skeleton--lines {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    block-size: auto;
+    background: none;
+    overflow: visible;
+  }
+
+  .c-skeleton--lines::after {
+    display: none;
+  }
+
+  .c-skeleton--lines > .c-skeleton {
+    inline-size: 100%;
+  }
+
+  .c-skeleton--lines > .c-skeleton:last-child {
+    inline-size: 60%;
   }
 
   .c-skeleton--static::after {
@@ -11506,6 +11574,22 @@
     block-size: 0.7rem;
     border-radius: 2px;
     background: var(--c, var(--color-border));
+  }
+
+  /* selectable: each row toggles a layer's visibility (aria-pressed). */
+  .c-map-legend--interactive .c-map-legend__item {
+    cursor: pointer;
+    border-radius: var(--radius-xs);
+    padding: 1px var(--space-2xs);
+  }
+
+  .c-map-legend--interactive .c-map-legend__item:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .c-map-legend--interactive .c-map-legend__item[aria-pressed="false"] {
+    opacity: 0.55;
   }
 
   /* R31-154: a map layer is a shape first, a colour second. A point/line/
