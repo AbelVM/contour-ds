@@ -1614,15 +1614,62 @@ class ContourTreeGrid extends ContourBase {
  * completeness, freshness and accuracy, each 0–100. Attributes: `label`,
  * `completeness`, `freshness`, `accuracy`. Renders one labelled bar per
  * dimension; a dimension with no value is hidden rather than shown as zero.
+ *
+ * `variant="checklist"` replaces the bars with pass/warn/fail rows read from a
+ * `checks` JSON array (`[{ label, status, detail }]`). The status carries a
+ * word as well as a hue, so the result is readable without colour, and `detail`
+ * is the row's supporting sentence. This is the list-shaped contract a
+ * data-quality panel needs when the question is "what failed", not "how much".
  */
 class ContourDataQuality extends ContourBase {
-    static get observed() { return ["label", "completeness", "freshness", "accuracy"]; }
-    static get properties() { return { label: { attribute: "label" }, completeness: { attribute: "completeness", type: Number }, freshness: { attribute: "freshness", type: Number }, accuracy: { attribute: "accuracy", type: Number } }; }
+    static get observed() { return ["label", "completeness", "freshness", "accuracy", "variant", "checks"]; }
+    static get properties() { return { label: { attribute: "label" }, completeness: { attribute: "completeness", type: Number }, freshness: { attribute: "freshness", type: Number }, accuracy: { attribute: "accuracy", type: Number }, variant: { attribute: "variant" }, checks: { attribute: "checks" } }; }
     render() {
       this.classList.add("c-data-quality");
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
       const label = this.getAttribute("label");
       if (label) this.setAttribute("aria-label", label); else this.removeAttribute("aria-label");
+      const checklist = this.getAttribute("variant") === "checklist";
+      this.classList.toggle("c-data-quality--checklist", checklist);
+      if (checklist) {
+        // The bar rows belong to the percentage form; drop them and any stale
+        // list so switching variant never leaves both shapes in one host.
+        Array.from(this.querySelectorAll(".c-data-quality__row")).forEach((n) => n.remove());
+        const list = this.ensure(".c-data-quality__list", () => {
+          const ul = document.createElement("ul"); ul.className = "c-data-quality__list"; ul.setAttribute("role", "list"); return ul;
+        });
+        setHTML(list, "");
+        let checks = [];
+        try { const p = JSON.parse(this.getAttribute("checks") || "[]"); if (Array.isArray(p)) checks = p; } catch (e) { warnBadJson(this, "checks", e); }
+        if (!checks.length) { list.remove(); renderEmpty(this, "data-quality"); return; }
+        checks.forEach((c) => {
+          const name = typeof c === "string" ? c : (c.label || c.name || "");
+          const raw = (typeof c === "object" && c && c.status) ? String(c.status).toLowerCase() : "pass";
+          const status = raw === "warn" || raw === "fail" ? raw : "pass";
+          const detail = (typeof c === "object" && c && c.detail) ? String(c.detail) : "";
+          const li = document.createElement("li");
+          li.className = "c-data-quality__check";
+          li.dataset.status = status;
+          const badge = document.createElement("span");
+          badge.className = "c-data-quality__status c-data-quality__status--" + status;
+          badge.textContent = status === "fail" ? "Fail" : status === "warn" ? "Warn" : "Pass";
+          const lbl = document.createElement("span");
+          lbl.className = "c-data-quality__check-label";
+          lbl.textContent = name;
+          li.appendChild(badge);
+          li.appendChild(lbl);
+          if (detail) {
+            const d = document.createElement("span");
+            d.className = "c-data-quality__detail";
+            d.textContent = detail;
+            li.appendChild(d);
+          }
+          list.appendChild(li);
+        });
+        return;
+      }
+      const staleList = this.querySelector(".c-data-quality__list");
+      if (staleList) staleList.remove();
       for (const [attr, name] of [["completeness", "Completeness"], ["freshness", "Freshness"], ["accuracy", "Accuracy"]]) {
         const row = this.ensure(".c-data-quality__row[data-dim='" + attr + "']", () => {
           const r = document.createElement("div"); r.className = "c-data-quality__row"; r.dataset.dim = attr;

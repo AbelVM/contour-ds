@@ -59,7 +59,7 @@ function readMapHooks(events) {
   const src = readFileSync(MAP, "utf8");
   const methods = ["attachMap", "detachMap", "getViewport"].filter((name) => new RegExp("\\b" + name + "\\b\\s*[=(]").test(src));
   const mapEvents = Object.keys(events).filter((n) => n.startsWith("contour:map-")).sort();
-  return { host: "contour-map-area", methods, events: mapEvents };
+  return { host: "contour-map-area", hostClass: "c-map-area", methods, events: mapEvents };
 }
 
 export function build() {

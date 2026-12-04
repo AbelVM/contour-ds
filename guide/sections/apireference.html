@@ -962,13 +962,13 @@
             <summary class="c-disclosure__summary"><code>contour-data-quality</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>label</code>: string — The visible label/title text., <code>completeness</code>: string, <code>freshness</code>: string, <code>accuracy</code>: string</dd>
+                <dt>Attributes</dt><dd><code>label</code>: string — The visible label/title text., <code>completeness</code>: string, <code>freshness</code>: string, <code>accuracy</code>: string, <code>variant</code>: string — The visual variant (e.g. primary/secondary/ghost)., <code>checks</code>: string</dd>
                 <dt>Inputs</dt><dd><code>--dq</code></dd>
                 <dt>Vars</dt><dd>—</dd>
-                <dt>Variants</dt><dd>—</dd>
+                <dt>Variants</dt><dd><code>c-data-quality--checklist</code></dd>
                 <dt>Events</dt><dd>—</dd>
-                <dt>Elements</dt><dd>4</dd>
-                <dt>Tokens</dt><dd>10</dd>
+                <dt>Elements</dt><dd>12</dd>
+                <dt>Tokens</dt><dd>18</dd>
               </dl>
             </div>
           </details>
@@ -1956,13 +1956,13 @@
             <summary class="c-disclosure__summary"><code>contour-map-legend</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>items</code>: string — The item list., <code>label</code>: string — The visible label/title text., <code>collapsed</code>: string — The collapsed state (boolean)., <code>collapsed</code>: boolean — The collapsed state (boolean).</dd>
+                <dt>Attributes</dt><dd><code>items</code>: string — The item list., <code>label</code>: string — The visible label/title text., <code>collapsed</code>: string — The collapsed state (boolean)., <code>selectable</code>: string — Allow selection (boolean)., <code>collapsed</code>: boolean — The collapsed state (boolean)., <code>selectable</code>: boolean — Allow selection (boolean).</dd>
                 <dt>Inputs</dt><dd><code>--c</code></dd>
                 <dt>Vars</dt><dd>—</dd>
-                <dt>Variants</dt><dd>—</dd>
-                <dt>Events</dt><dd>—</dd>
+                <dt>Variants</dt><dd><code>c-map-legend--interactive</code></dd>
+                <dt>Events</dt><dd><code>contour:select</code></dd>
                 <dt>Elements</dt><dd>3</dd>
-                <dt>Tokens</dt><dd>6</dd>
+                <dt>Tokens</dt><dd>8</dd>
               </dl>
             </div>
           </details>
@@ -2880,13 +2880,13 @@
             <summary class="c-disclosure__summary"><code>contour-skeleton</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>size</code>: string — The size variant (sm/md/lg)., <code>shimmer</code>: string — Show a shimmer effect (boolean)., <code>shimmer</code>: boolean — Show a shimmer effect (boolean).</dd>
+                <dt>Attributes</dt><dd><code>size</code>: string — The size variant (sm/md/lg)., <code>variant</code>: string — The visual variant (e.g. primary/secondary/ghost)., <code>lines</code>: string, <code>shimmer</code>: string — Show a shimmer effect (boolean)., <code>shimmer</code>: boolean — Show a shimmer effect (boolean).</dd>
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
-                <dt>Variants</dt><dd><code>c-skeleton--static</code>, <code>c-skeleton--text</code>, <code>c-skeleton--text-short</code>, <code>c-skeleton--title</code></dd>
+                <dt>Variants</dt><dd><code>c-skeleton--circle</code>, <code>c-skeleton--lines</code>, <code>c-skeleton--rect</code>, <code>c-skeleton--static</code>, <code>c-skeleton--text</code>, <code>c-skeleton--text-short</code>, <code>c-skeleton--title</code></dd>
                 <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>0</dd>
-                <dt>Tokens</dt><dd>6</dd>
+                <dt>Tokens</dt><dd>7</dd>
               </dl>
             </div>
           </details>

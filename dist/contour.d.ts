@@ -68,7 +68,7 @@ export interface ContourDashToolbarElement extends ContourElement{actions?:S;}
 export interface ContourDashboardGridElement extends ContourElement{cols?:S;gap?:S;}
 export interface ContourDataExportElement extends ContourElement{data?:S;format?:S;filename?:S;label?:S;scope?:S;crs?:S;provenance?:S;selected?:S;}
 export interface ContourDataGridElement extends ContourDataElement{columns?:S;rows?:S;page?:S;filter?:S;"page-size"?:S;resizable?:boolean;virtual?:boolean;"row-height"?:S;loading?:S;error?:S;empty?:S;}
-export interface ContourDataQualityElement extends ContourElement{label?:S;completeness?:number;freshness?:number;accuracy?:number;}
+export interface ContourDataQualityElement extends ContourElement{label?:S;completeness?:number;freshness?:number;accuracy?:number;variant?:S;checks?:S;}
 export interface ContourDataTableElement extends ContourDataElement{columns?:S;rows?:S;page?:number;pageSize?:number;}
 export interface ContourDatamarkElement extends ContourElement{value?:S;unit?:S;label?:S;format?:S;locale?:S;}
 export interface ContourDatePickerElement extends ContourFormElementBase{value?:S;range?:boolean;rangeStart?:S;rangeEnd?:S;label?:S;disabled?:boolean;error?:S;help?:S;time?:boolean;min?:S;max?:S;locale?:S;}
@@ -133,7 +133,7 @@ export interface ContourLiveBadgeElement extends ContourElement{label?:S;state?:
 export interface ContourLoadingElement extends ContourElement{label?:S;}
 export interface ContourMapAreaElement extends ContourElement{attribution?:S;"attribution-mark"?:S;scale?:S;controls?:S;"style-name"?:S;fallback?:S;}
 export interface ContourMapFooterElement extends ContourElement{brand?:S;}
-export interface ContourMapLegendElement extends ContourElement{items?:S;label?:S;collapsed?:boolean;}
+export interface ContourMapLegendElement extends ContourElement{items?:S;label?:S;collapsed?:boolean;selectable?:boolean;}
 export interface ContourMapPanelElement extends ContourElement{}
 export interface ContourMapPopupElement extends ContourElement{content?:S;"cluster-count"?:number;"cluster-expanded"?:boolean;"cluster-items"?:S;}
 export interface ContourMapSlotElement extends ContourElement{attribution?:S;scale?:S;chrome?:S;}
@@ -190,7 +190,7 @@ export interface ContourShortcutRowFullElement extends ContourElement{desc?:S;ke
 export interface ContourShowcaseFullElement extends ContourElement{text?:S;media?:S;reverse?:S;items?:S;src?:S;}
 export interface ContourSideSheetElement extends ContourElement{open?:boolean;side?:S;mode?:S;size?:S;}
 export interface ContourSidebarElement extends ContourElement{items?:S;collapsed?:boolean;}
-export interface ContourSkeletonElement extends ContourElement{size?:S;shimmer?:boolean;}
+export interface ContourSkeletonElement extends ContourElement{size?:S;variant?:S;lines?:number;shimmer?:boolean;}
 export interface ContourSkeletonGroupElement extends ContourElement{count?:number;size?:S;shimmer?:boolean;}
 export interface ContourSkipLinkElement extends ContourElement{href?:S;label?:S;}
 export interface ContourSmallMultiplesElement extends ContourElement{columns?:number;label?:S;}

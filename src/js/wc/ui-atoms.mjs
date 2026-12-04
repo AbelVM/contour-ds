@@ -246,20 +246,41 @@ class ContourSpinner extends ContourBase {
   define("contour-spinner", ContourSpinner);
 /**
  * Skeleton: a loading placeholder with size and shimmer options. Attributes:
- * `size`, `shimmer`.
+ * `variant` (`text`, `title`, `text-short`, `circle`, `rect`), `lines` (a
+ * multi-line text placeholder) and `shimmer`. `size` is the older alias for
+ * `variant`.
+ *
+ * `lines="3"` renders three stacked bars instead of one; the children are
+ * themselves `.c-skeleton`, so they reuse the bar paint and shimmer and the
+ * host becomes a transparent stack. A skeleton is decorative: the host carries
+ * `aria-hidden`, so a screen reader hears the loading state from its live
+ * region, never a row of empty boxes.
  */
 class ContourSkeleton extends ContourBase {
-    static get observed() { return ["size", "shimmer"]; }
-    static get properties() { return { size: { attribute: "size" }, shimmer: { attribute: "shimmer", type: Boolean } }; }
+    static get observed() { return ["size", "variant", "lines", "shimmer"]; }
+    static get properties() { return { size: { attribute: "size" }, variant: { attribute: "variant" }, lines: { attribute: "lines", type: Number }, shimmer: { attribute: "shimmer", type: Boolean } }; }
     render() {
       this.classList.add("c-skeleton");
       Array.from(this.classList).forEach((c) => { if (c.startsWith("c-skeleton--")) this.classList.remove(c); });
-      const size = this.getAttribute("size");
-      if (size) this.classList.add("c-skeleton--" + size);
+      // `variant` is the semantic name; `size` is the older alias for the same
+      // modifier class, kept so existing markup (size="title") keeps working.
+      const variant = this.getAttribute("variant") || this.getAttribute("size");
+      if (variant) this.classList.add("c-skeleton--" + variant);
       if (!this.hasAttribute("aria-hidden")) this.setAttribute("aria-hidden", "true");
       const shimmer = this.getAttribute("shimmer");
-      if (!flagOn(this, "shimmer") || shimmer === "off") this.classList.add("c-skeleton--static");
-      else this.classList.remove("c-skeleton--static");
+      const isStatic = !flagOn(this, "shimmer") || shimmer === "off";
+      if (isStatic) this.classList.add("c-skeleton--static");
+      const lines = parseInt(this.getAttribute("lines") || "0", 10) || 0;
+      Array.from(this.querySelectorAll(":scope > .c-skeleton")).forEach((n) => n.remove());
+      if (lines > 1) {
+        this.classList.add("c-skeleton--lines");
+        for (let i = 0; i < lines; i++) {
+          const line = document.createElement("div");
+          line.className = "c-skeleton" + (isStatic ? " c-skeleton--static" : "");
+          line.setAttribute("aria-hidden", "true");
+          this.appendChild(line);
+        }
+      }
     }
   }
   define("contour-skeleton", ContourSkeleton);

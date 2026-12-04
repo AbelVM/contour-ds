@@ -95,7 +95,7 @@ export function buildComponentsDocument(inv) {
     ]),
     scaffold: new Set([
       "c-brownout", "c-empty", "c-error-boundary", "c-loading",
-      "c-reserved", "c-skeleton", "c-skeleton-group", "c-widget-state",
+      "c-reserved", "c-skeleton-group", "c-widget-state",
     ]),
   };
   const maturityOf = (name) => {

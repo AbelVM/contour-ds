@@ -2465,6 +2465,54 @@
 
 <div class="ds-spec">
             <div class="ds-spec__head">
+              <span class="ds-spec__name">Data quality checklist</span>
+              <span class="ds-spec__token">c-data-quality--checklist</span>
+            </div>
+            <p class="ds-spec__desc">The list form answers "what failed": each row is a pass/warn/fail status word plus the check and its detail, so the result never rides on hue alone.</p>
+            <div class="ds-example" data-generated="wrap"><div class="c-data-quality c-data-quality--checklist" role="group" aria-label="Data checks" data-snippet>
+              <ul class="c-data-quality__list" role="list">
+                <li class="c-data-quality__check" data-status="pass"><span class="c-data-quality__status c-data-quality__status--pass">Pass</span><span class="c-data-quality__check-label">CRS declared</span></li>
+                <li class="c-data-quality__check" data-status="warn"><span class="c-data-quality__status c-data-quality__status--warn">Warn</span><span class="c-data-quality__check-label">Geometry coverage</span><span class="c-data-quality__detail">12 of 480 rows have no geometry and are excluded from the routing graph.</span></li>
+                <li class="c-data-quality__check" data-status="fail"><span class="c-data-quality__status c-data-quality__status--fail">Fail</span><span class="c-data-quality__check-label">Licence</span><span class="c-data-quality__detail">Attribution is missing; the layer must not publish.</span></li>
+              </ul>
+            </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-166" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-166">&lt;div class="c-data-quality c-data-quality--checklist" role="group" aria-label="Data checks"&gt;
+  &lt;ul class="c-data-quality__list" role="list"&gt;
+    &lt;li class="c-data-quality__check" data-status="pass"&gt;
+      &lt;span class="c-data-quality__status c-data-quality__status--pass"&gt;Pass&lt;/span&gt;
+      &lt;span class="c-data-quality__check-label"&gt;CRS declared&lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class="c-data-quality__check" data-status="warn"&gt;
+      &lt;span class="c-data-quality__status c-data-quality__status--warn"&gt;Warn&lt;/span&gt;
+      &lt;span class="c-data-quality__check-label"&gt;Geometry coverage&lt;/span&gt;
+      &lt;span class="c-data-quality__detail"&gt;
+        12 of 480 rows have no geometry and are excluded from the routing graph.
+      &lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class="c-data-quality__check" data-status="fail"&gt;
+      &lt;span class="c-data-quality__status c-data-quality__status--fail"&gt;Fail&lt;/span&gt;
+      &lt;span class="c-data-quality__check-label"&gt;Licence&lt;/span&gt;
+      &lt;span class="c-data-quality__detail"&gt;Attribution is missing; the layer must not publish.&lt;/span&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+          </div>
+
+<div class="ds-spec">
+            <div class="ds-spec__head">
               <span class="ds-spec__name">Offline indicator</span>
               <span class="ds-spec__token">c-offline</span>
             </div>
@@ -2478,13 +2526,13 @@
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-166" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-167" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-166">&lt;span class="c-offline c-offline--offline"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-167">&lt;span class="c-offline c-offline--offline"&gt;
   &lt;span class="c-offline__dot" aria-hidden="true"&gt;&lt;/span&gt;
   &lt;span class="c-offline__text"&gt;Offline — queued 3 edits&lt;/span&gt;
 &lt;/span&gt;</code></pre>
@@ -2509,13 +2557,13 @@
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-167" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-168" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-167">&lt;div class="c-selection-group" role="group" aria-label="Selection"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-168">&lt;div class="c-selection-group" role="group" aria-label="Selection"&gt;
   &lt;button class="c-btn c-btn--sm" type="button" aria-pressed="true"&gt;A&lt;/button&gt;
   &lt;button class="c-btn c-btn--sm" type="button" aria-pressed="false"&gt;B&lt;/button&gt;
 &lt;/div&gt;</code></pre>
@@ -2540,13 +2588,13 @@
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-168" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-169" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-168">&lt;div class="c-small-multiples" style="--sm-cols: 2"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-169">&lt;div class="c-small-multiples" style="--sm-cols: 2"&gt;
   &lt;div class="c-panel"&gt;
     &lt;div class="c-panel__body"&gt;Chart A&lt;/div&gt;
   &lt;/div&gt;

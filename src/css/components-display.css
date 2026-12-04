@@ -956,4 +956,37 @@
     border-radius: inherit;
   }
   .c-data-quality__value { font-family: var(--font-mono); font-size: var(--type-micro); color: var(--color-text); }
+
+  /* Checklist form: pass/warn/fail rows with a word, not just a hue. */
+  .c-data-quality--checklist {
+    gap: var(--space-xs);
+  }
+  .c-data-quality__list {
+    display: grid;
+    gap: var(--space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .c-data-quality__check {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    align-items: baseline;
+    gap: var(--space-2xs) var(--space-sm);
+    font-size: var(--type-sm);
+  }
+  .c-data-quality__status {
+    font-family: var(--font-mono);
+    font-size: var(--type-micro);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0 var(--space-2xs);
+    border-radius: var(--radius-pill);
+    border: 1px solid currentColor;
+  }
+  .c-data-quality__status--pass { color: var(--color-success-text); background: var(--color-success-soft); }
+  .c-data-quality__status--warn { color: var(--color-warning-text); background: var(--color-warning-soft); }
+  .c-data-quality__status--fail { color: var(--color-danger-text); background: var(--color-danger-soft); }
+  .c-data-quality__check-label { color: var(--color-text); }
+  .c-data-quality__detail { grid-column: 2; color: var(--color-text-muted); font-size: var(--type-xs); }
 }

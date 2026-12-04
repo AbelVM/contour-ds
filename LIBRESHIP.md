@@ -70,6 +70,17 @@ import "contour-ds/wc/feedback";
 
 *(Note: extension mapping allows bare family imports like `contour-ds/wc/data` or explicit `.mjs` like `contour-ds/wc/data.mjs`).*
 
+**Import once, and keep to one tree.** Each entry above is a side-effect module:
+importing it registers that family's elements. Every family entry imports the
+shared core (`core.mjs`) exactly once, so two families share one `ContourBase`
+and one registry. Do not also import `contour-wc-core.esm.js` or the all-in
+`contour-wc.esm.js` on the same page — that is a second copy of the core, and
+the second `define()` of an already-registered tag is the mismatch this advice
+exists to avoid. The stable targets are the package specifiers
+(`contour-ds/wc/<family>`), which resolve to `dist/wc/<family>.mjs`; the
+pre-bundled files (`dist/contour-wc-<family>.esm.js`) are the same families for
+a page with no bundler. Choose one form and keep it in one module.
+
 ---
 
 ## 3. Component maturity and stability for Libreship

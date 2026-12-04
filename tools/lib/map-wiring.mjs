@@ -110,7 +110,12 @@ export function buildMapWiring(inv) {
       "How Contour's map chrome attaches to an engine. Contour stops at chrome (LIBRESHIP.md §1): the engine, tile pipeline and projection stay consumer-owned. The seam is contour-map-area.attachMap(instance); after that, chrome listens to the engine's viewport and forwards requests. This file gives, per vendor (MapLibre / Mapbox / Leaflet), the mount call, the engine event that feeds each contour:* event, the chrome blocks to mount and the tokens that theme them. Every event, block and token is validated against CONTOUR_EVENTS, the component contract and the token census at build time. No counts are stated here.",
     source: "tools/lib/map-wiring.mjs",
     seam: {
-      host: "c-map-area",
+      // `host` is the registered element tag, the same string the cross-repo
+      // contract publishes; `hostClass` is the CSS block on that element. A
+      // consumer gate can then compare `host` in both artifacts without
+      // translating a class into a tag.
+      host: "contour-map-area",
+      hostClass: "c-map-area",
       method: "attachMap(mapInstance)",
       notes: [
         "Contour chrome is engine-agnostic: attachMap() is duck-typed, so the same chrome works across MapLibre, Mapbox and Leaflet.",

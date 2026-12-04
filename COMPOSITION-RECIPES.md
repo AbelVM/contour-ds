@@ -303,3 +303,13 @@ chart's mark type and encoding.
 type, domain and encoding — exactly the contracts the child components already
 publish — and would become a second, drifting source of truth. The frame stays a
 layout + shared-axis atom; data lives with the marks.
+
+## Note: inert layout atoms
+
+`contour-box`, `contour-cluster`, `contour-container`, `contour-row`,
+`contour-scrim` and `contour-stack` are the element form of a layout primitive.
+They are inert by design: no data attribute, no state, no events — their `c-*`
+class is the whole contract, and `tools/check-layout.mjs` pins the closed set.
+A name like `contour-cluster` is therefore not a data component that happens to
+lack a payload; when a region carries data, compose a mark component
+(`contour-chart`, `contour-legend`, `contour-table`) inside the atom.

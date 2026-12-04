@@ -202,3 +202,40 @@ export function paintPurityRing(ctx, {
     ctx.fill();
   }
 }
+
+/**
+ * Paint a purity ring into an `ImageData` buffer for sprite atlases.
+ *
+ * A MapLibre `addImage()` / sprite sheet wants pixels, not a live 2D context.
+ * This allocates a canvas (an `OffscreenCanvas` in a worker, else a detached
+ * `<canvas>`), paints the SAME ring `paintPurityRing` draws, and returns its
+ * ImageData. Pass `opts.canvas` to reuse an atlas tile.
+ *
+ * It is the Contour visual, not every visual a consumer may already have: this
+ * ring is a stroked track plus a stroked arc, whereas Libreship's atlas painter
+ * draws a filled wedge. Migrating a wedge atlas therefore still needs that
+ * painter or a deliberate visual change — the entry point removes the context
+ * plumbing, not the design difference (LIBRESHIP.md §9.2).
+ *
+ * @param {object} [opts] same options as `paintPurityRing`, plus `canvas`.
+ * @returns {ImageData}
+ */
+export function paintPurityRingPixels(opts = {}) {
+  const size = Number(opts.size) || 32;
+  let canvas = opts.canvas;
+  if (!canvas) {
+    if (typeof OffscreenCanvas !== "undefined") {
+      canvas = new OffscreenCanvas(size, size);
+    } else if (typeof document !== "undefined") {
+      canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+    } else {
+      throw new Error("paintPurityRingPixels: no OffscreenCanvas or document — pass opts.canvas");
+    }
+  }
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("paintPurityRingPixels: canvas.getContext('2d') returned null");
+  paintPurityRing(ctx, { ...opts, size });
+  return ctx.getImageData(0, 0, size, size);
+}

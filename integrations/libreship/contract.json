@@ -1008,6 +1008,7 @@
   },
   "mapHooks": {
     "host": "contour-map-area",
+    "hostClass": "c-map-area",
     "methods": [
       "attachMap",
       "detachMap",
