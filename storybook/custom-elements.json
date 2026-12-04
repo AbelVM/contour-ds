@@ -8456,6 +8456,13 @@
               "description": "Attribute for c-data-quality."
             },
             {
+              "name": "empty",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-data-quality."
+            },
+            {
               "name": "freshness",
               "type": {
                 "text": "string"
@@ -8501,6 +8508,14 @@
                 "text": "string | null"
               },
               "attribute": "completeness"
+            },
+            {
+              "kind": "field",
+              "name": "empty",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "empty"
             },
             {
               "kind": "field",

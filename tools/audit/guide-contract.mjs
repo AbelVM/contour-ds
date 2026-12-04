@@ -133,11 +133,18 @@ const measure = () => page.evaluate(({ INTENTIONAL, OVERLAYS }) => {
         // even though the example genuinely shows that tag. The snippet is the
         // markup a reader copies, and the durable token↔example contract.
         const snippet = el.querySelector(".ds-code__pre code")?.textContent || "";
+        // A class token is present when it is one token in any class attribute,
+        // not only when it is first: `class="c-data-quality c-data-quality--checklist"`
+        // is the same contract as `class="c-data-quality--checklist"`, and the
+        // old substring test reported the first form absent.
+        const classTokens = new Set(
+          [...snippet.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/).filter(Boolean)),
+        );
         specs.push({
           name, token,
           named: name.length > 0,
           registered: isTag ? !!customElements.get(token) : /^c-[a-z0-9-]+$/.test(token),
-          present: isTag ? snippet.includes("<" + token) : snippet.includes('class="' + token),
+          present: isTag ? snippet.includes("<" + token) : classTokens.has(token),
         });
       }
       return { label: (h.querySelector(".label")?.textContent || "").trim(), specs };

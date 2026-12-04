@@ -6948,8 +6948,8 @@ class ContourTreeGrid extends ContourBase {
  * data-quality panel needs when the question is "what failed", not "how much".
  */
 class ContourDataQuality extends ContourBase {
-    static get observed() { return ["label", "completeness", "freshness", "accuracy", "variant", "checks"]; }
-    static get properties() { return { label: { attribute: "label" }, completeness: { attribute: "completeness", type: Number }, freshness: { attribute: "freshness", type: Number }, accuracy: { attribute: "accuracy", type: Number }, variant: { attribute: "variant" }, checks: { attribute: "checks" } }; }
+    static get observed() { return ["label", "completeness", "freshness", "accuracy", "variant", "checks", "empty"]; }
+    static get properties() { return { label: { attribute: "label" }, completeness: { attribute: "completeness", type: Number }, freshness: { attribute: "freshness", type: Number }, accuracy: { attribute: "accuracy", type: Number }, variant: { attribute: "variant" }, checks: { attribute: "checks" }, empty: { attribute: "empty" } }; }
     render() {
       this.classList.add("c-data-quality");
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");

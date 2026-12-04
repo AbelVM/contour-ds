@@ -1,7 +1,7 @@
 {
-  "version": "1.10.0",
-  "builtAt": "2026-12-04T07:36:57.982Z",
-  "sourceRevision": "5af7e345c7a3295b6fae8652a3d40f182cbc24c9",
+  "version": "1.11.0",
+  "builtAt": "2026-12-04T08:23:49.488Z",
+  "sourceRevision": "c31ad34385efcfcacb0ae9c494b2d34d0997b4c7",
   "sources": {
     "src/css/base.css": {
       "bytes": 14624,
@@ -84,9 +84,9 @@
       "sha256": "75e6afcc2a1f5ad0"
     },
     "src/css/components-misc-feedback.css": {
-      "bytes": 6456,
-      "mtimeMs": 1796369307388.3562,
-      "sha256": "24ba078aa9938e82"
+      "bytes": 6626,
+      "mtimeMs": 1796371534105.3792,
+      "sha256": "eddb070b58e6dacb"
     },
     "src/css/components-misc-inputs.css": {
       "bytes": 8441,
@@ -384,9 +384,9 @@
       "sha256": "2bc69718d1af7a33"
     },
     "src/js/wc/ui-data.mjs": {
-      "bytes": 95594,
-      "mtimeMs": 1796369337030.8655,
-      "sha256": "f6d9f9f0bc757894"
+      "bytes": 95634,
+      "mtimeMs": 1796371634351.3354,
+      "sha256": "6e78d0aba4ce2d38"
     },
     "src/js/wc/ui-feedback.mjs": {
       "bytes": 22617,
@@ -410,8 +410,8 @@
     },
     "src/js/wc/index.mjs": {
       "bytes": 2915,
-      "mtimeMs": 1796327963867.1326,
-      "sha256": "22cec0f3f3d3662a"
+      "mtimeMs": 1796370547546.5706,
+      "sha256": "3c592b9eae00735b"
     },
     "src/js/wc/hydrate.mjs": {
       "bytes": 4726,
@@ -424,26 +424,26 @@
       "sha256": "e3c004dac0dd251e"
     },
     "index.html": {
-      "bytes": 1820324,
-      "mtimeMs": 1796369700276.9788,
-      "sha256": "7d5b3e8046d836db"
+      "bytes": 1820401,
+      "mtimeMs": 1796372360726.4817,
+      "sha256": "709c81445df1cc17"
     }
   },
   "outputs": {
-    "contour.css": 486905,
-    "contour.min.css": 326654,
+    "contour.css": 487075,
+    "contour.min.css": 326609,
     "contour.js": 89404,
     "contour.min.js": 37881,
     "contour.tokens.json": 63893,
     "contour.themes.json": 24190,
-    "contour.components.json": 652410,
+    "contour.components.json": 652728,
     "docs/index.json": 6989,
     "registry/registry.json": 8952,
     "svg/contour-mark.svg": 1727,
-    "surfaces/contour-core.min.css": 222235,
-    "surfaces/contour-data.min.css": 299465,
-    "surfaces/contour-docs.min.css": 240751,
-    "surfaces/contour-landing.min.css": 230889,
+    "surfaces/contour-core.min.css": 222190,
+    "surfaces/contour-data.min.css": 299420,
+    "surfaces/contour-docs.min.css": 240706,
+    "surfaces/contour-landing.min.css": 230844,
     "contour-wc-content.esm.min.js": 65100,
     "contour-wc-core.esm.min.js": 89835,
     "contour-wc-dashboard.esm.min.js": 234827,
@@ -456,7 +456,7 @@
     "contour-wc-map.esm.min.js": 90476,
     "contour-wc-misc.esm.min.js": 37464,
     "contour-wc-navigation.esm.min.js": 95757,
-    "contour-wc-ui.esm.min.js": 230636
+    "contour-wc-ui.esm.min.js": 230670
   },
   "storybookSources": {
     "stories/accordion.stories.js": {
@@ -876,7 +876,7 @@
     },
     "stories/registered-elements.stories.js": {
       "bytes": 32698,
-      "mtimeMs": 1796369799978.627,
+      "mtimeMs": 1796372447713.9888,
       "sha256": "edbd156bb4ee9743"
     },
     "stories/select.stories.js": {

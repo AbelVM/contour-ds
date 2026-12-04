@@ -8,7 +8,7 @@
     "elements": 976,
     "variants": 166,
     "states": 482,
-    "tokens": 3112,
+    "tokens": 3114,
     "vars": 16,
     "inputs": 34,
     "tokensIndexed": 214
@@ -6691,7 +6691,8 @@
         "freshness",
         "accuracy",
         "variant",
-        "checks"
+        "checks",
+        "empty"
       ],
       "booleanAttributes": [],
       "numberAttributes": [
@@ -6704,6 +6705,7 @@
         "accuracy",
         "checks",
         "completeness",
+        "empty",
         "freshness",
         "label",
         "variant"
@@ -6750,6 +6752,14 @@
           "json": false
         },
         "checks": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "empty": {
           "type": "string",
           "reflect": true,
           "controlled": false,
@@ -20222,7 +20232,9 @@
         "--dur-sweep",
         "--ease-in-out",
         "--radius-xs",
-        "--space-2xs"
+        "--space-2xl",
+        "--space-2xs",
+        "--space-xl"
       ],
       "vars": [],
       "inputs": [],
@@ -27932,7 +27944,8 @@
       "c-pager",
       "c-prose",
       "c-recipe",
-      "c-showcase"
+      "c-showcase",
+      "c-skeleton"
     ],
     "--space-2xs": [
       "c-affordance",
@@ -28364,6 +28377,7 @@
       "c-scheme-toggle",
       "c-section-head",
       "c-select",
+      "c-skeleton",
       "c-switch",
       "c-testimonial"
     ],

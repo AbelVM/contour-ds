@@ -49,16 +49,19 @@
     inline-size: 40%;
   }
 
-  /* Variant shapes (contour-skeleton variant="circle|rect"). */
+  /* Variant shapes (contour-skeleton variant="circle|rect"). Sized from the space
+   scale, which the [data-density] scopes already re-declare — so density moves
+   these with the rest of the component and the hand-multiplication ratchet
+   (check-density) stays at its floor. */
   .c-skeleton--circle {
-    inline-size: calc(2.5rem * var(--density, 1));
-    block-size: calc(2.5rem * var(--density, 1));
+    inline-size: var(--space-xl);
+    block-size: var(--space-xl);
     border-radius: 50%;
   }
 
   .c-skeleton--rect {
     inline-size: 100%;
-    block-size: calc(4rem * var(--density, 1));
+    block-size: var(--space-2xl);
   }
 
   /* lines>1: the host is a transparent stack and each child is a bar, so the

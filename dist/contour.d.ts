@@ -68,7 +68,7 @@ export interface ContourDashToolbarElement extends ContourElement{actions?:S;}
 export interface ContourDashboardGridElement extends ContourElement{cols?:S;gap?:S;}
 export interface ContourDataExportElement extends ContourElement{data?:S;format?:S;filename?:S;label?:S;scope?:S;crs?:S;provenance?:S;selected?:S;}
 export interface ContourDataGridElement extends ContourDataElement{columns?:S;rows?:S;page?:S;filter?:S;"page-size"?:S;resizable?:boolean;virtual?:boolean;"row-height"?:S;loading?:S;error?:S;empty?:S;}
-export interface ContourDataQualityElement extends ContourElement{label?:S;completeness?:number;freshness?:number;accuracy?:number;variant?:S;checks?:S;}
+export interface ContourDataQualityElement extends ContourElement{label?:S;completeness?:number;freshness?:number;accuracy?:number;variant?:S;checks?:S;empty?:S;}
 export interface ContourDataTableElement extends ContourDataElement{columns?:S;rows?:S;page?:number;pageSize?:number;}
 export interface ContourDatamarkElement extends ContourElement{value?:S;unit?:S;label?:S;format?:S;locale?:S;}
 export interface ContourDatePickerElement extends ContourFormElementBase{value?:S;range?:boolean;rangeStart?:S;rangeEnd?:S;label?:S;disabled?:boolean;error?:S;help?:S;time?:boolean;min?:S;max?:S;locale?:S;}

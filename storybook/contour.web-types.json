@@ -2621,6 +2621,10 @@
               "description": "Attribute for c-data-quality."
             },
             {
+              "name": "empty",
+              "description": "Attribute for c-data-quality."
+            },
+            {
               "name": "freshness",
               "description": "Attribute for c-data-quality."
             },

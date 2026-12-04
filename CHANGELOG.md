@@ -3,6 +3,30 @@
 Notable changes to Contour, in [Keep a Changelog](https://keepachangelog.com/)
 form. The project follows [Semantic Versioning](https://semver.org/).
 
+## [1.11.0] - 2026-12-04
+
+### Added
+
+- **Stacked-bar selection (U3):** `contour-stacked-bar` segments are selectable marks (`role="button"`, one roving tab stop); click and Enter/Space emit `contour:select` with `{ index, key, label, value }`.
+- **Selectable map legend (U6):** `contour-map-legend selectable` turns each layer row into an `aria-pressed` visibility toggle that emits `contour:select`; a value ramp stays with `contour-legend` (`ramp`/`continuous`/`breaks`).
+- **Skeleton variants (U7):** `contour-skeleton` gains `variant` (`text`, `title`, `text-short`, `circle`, `rect`) and `lines="N"`, and is promoted from `scaffold` to `complete-widget`.
+- **Data-quality checklist (U11):** `contour-data-quality variant="checklist"` renders pass/warn/fail rows from a `checks` JSON array, each with a status word, label and detail.
+- **Pixel-buffer glyph entry (U8):** `paintPurityRingPixels()` returns `ImageData` for sprite atlases, with optional canvas reuse.
+- **Small-multiples recipe (U4):** COMPOSITION-RECIPES documents the "children supply the marks" contract with a `contour-sparkline` example, and the doc is now inside `check-recipes`.
+- **Import-once guidance (U12):** LIBRESHIP.md names the stable per-family entry targets and forbids mixing a second bundled core into the same page.
+
+### Changed
+
+- **Map seam host (U9):** `mapHooks.host` and `seam.host` are `contour-map-area` in both the Libreship contract and `agent-map-wiring.json`, with `hostClass: "c-map-area"` beside them.
+- **Layout atoms (U10):** `contour-box`, `contour-cluster`, `contour-container`, `contour-row`, `contour-scrim` and `contour-stack` are documented as inert by design.
+- **Compatibility range:** the Libreship contract publishes and enforces `>=1.11.0 <2.0.0`.
+
+### Fixed
+
+- **TypeScript declarations (U1):** the generated `contour.d.ts` quotes hyphenated attribute names and no longer redeclares inherited DOM members (`title`, `role`, `after`, `before`); the declaration went from 96 parse errors — with 48 semantic errors hidden behind them — to a clean `tsc --noEmit`, now enforced in `tools/build.mjs`.
+- **Libreship range enforcement (U2):** `check-libreship-contract` parses the documented range, asserts the fixture agrees and that `version` falls inside it, with a comparator self-test.
+- **Hexbin scope (U5):** documented as a hexagonal-bin density grid, not a geographic layer; engine-side binning stays with `contour-map-area`.
+
 ## [1.10.0] - 2026-12-03
 
 ### Added

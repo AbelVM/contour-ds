@@ -1,4 +1,4 @@
-export var CONTOUR_VERSION = "1.10.0";
+export var CONTOUR_VERSION = "1.11.0";
 /* CONTOUR Web Components — two light-DOM layers over ds.css blocks; publishes the frozen `window.ContourElements` registry. */
 "use strict";
 
