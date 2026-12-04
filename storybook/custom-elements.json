@@ -17846,6 +17846,13 @@
           "description": "Contour component c-map-legend (complete-widget).",
           "attributes": [
             {
+              "name": "breaks",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-map-legend."
+            },
+            {
               "name": "collapsed",
               "type": {
                 "text": "boolean"
@@ -17867,6 +17874,13 @@
               "description": "Attribute for c-map-legend."
             },
             {
+              "name": "ramp",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-map-legend."
+            },
+            {
               "name": "selectable",
               "type": {
                 "text": "boolean"
@@ -17875,6 +17889,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "breaks",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "breaks"
+            },
             {
               "kind": "field",
               "name": "collapsed",
@@ -17898,6 +17920,14 @@
                 "text": "string | null"
               },
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "ramp",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "ramp"
             },
             {
               "kind": "field",
@@ -26247,6 +26277,13 @@
                 "text": "string"
               },
               "description": "Attribute for c-small-multiples."
+            },
+            {
+              "name": "multiples",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-small-multiples."
             }
           ],
           "members": [
@@ -26265,6 +26302,23 @@
                 "text": "string | null"
               },
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "multiples",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "multiples"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:select",
+              "type": {
+                "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-small-multiples."
             }
           ]
         },

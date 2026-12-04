@@ -32,7 +32,7 @@ describe("libreship contract fixture (R34-69)", () => {
 
   it("publishes the map-engine seam Libreship wires", () => {
     expect(contract.mapHooks.host).toBe("contour-map-area");
-    expect(contract.mapHooks.methods).toEqual(["attachMap", "detachMap", "getViewport"]);
+    expect(contract.mapHooks.methods).toEqual(["attachMap", "detachMap", "getViewport", "attachChrome", "fitBounds", "flyTo"]);
     expect(contract.mapHooks.events).toContain("contour:map-attach");
     expect(contract.mapHooks.events).toContain("contour:map-viewport");
   });

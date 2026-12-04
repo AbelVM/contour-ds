@@ -3,6 +3,22 @@
 Notable changes to Contour, in [Keep a Changelog](https://keepachangelog.com/)
 form. The project follows [Semantic Versioning](https://semver.org/).
 
+## [1.12.0] - 2026-12-04
+
+### Added
+
+- **Small-multiples data contract (U4):** `contour-small-multiples` accepts a `multiples` JSON array (`[{ label, points, key?, value? }]`); each entry renders a focusable cell (caption + inline sparkline) that emits `contour:select` with `{ index, key, label, value }`. Slotted children remain the alternative for per-cell marks.
+- **Map-legend ramp (U6):** `contour-map-legend` gains `ramp` (a colour/token, or a JSON array of colour stops) and `breaks` (a JSON array or comma list) for a continuous value scale beside the discrete layer list, mirroring `contour-legend`.
+- **Register entry (U12):** a generated `dist/register.js` imports the shared core once and every family bundle, exposed as `contour-ds/register` for a zero-config "register everything" import.
+
+### Changed
+
+- **Compatibility range:** the Libreship contract publishes and enforces `>=1.12.0 <2.0.0`.
+
+### Fixed
+
+- **Map seam method list (U13):** `mapHooks.methods` now lists all six implemented methods — `attachMap`, `detachMap`, `getViewport`, `attachChrome`, `fitBounds`, `flyTo` — so a strict consumer subset check no longer rejects three working methods.
+
 ## [1.11.0] - 2026-12-04
 
 ### Added

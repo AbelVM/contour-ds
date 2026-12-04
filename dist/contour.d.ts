@@ -133,7 +133,7 @@ export interface ContourLiveBadgeElement extends ContourElement{label?:S;state?:
 export interface ContourLoadingElement extends ContourElement{label?:S;}
 export interface ContourMapAreaElement extends ContourElement{attribution?:S;"attribution-mark"?:S;scale?:S;controls?:S;"style-name"?:S;fallback?:S;}
 export interface ContourMapFooterElement extends ContourElement{brand?:S;}
-export interface ContourMapLegendElement extends ContourElement{items?:S;label?:S;collapsed?:boolean;selectable?:boolean;}
+export interface ContourMapLegendElement extends ContourElement{items?:S;label?:S;collapsed?:boolean;selectable?:boolean;ramp?:S;breaks?:S;}
 export interface ContourMapPanelElement extends ContourElement{}
 export interface ContourMapPopupElement extends ContourElement{content?:S;"cluster-count"?:number;"cluster-expanded"?:boolean;"cluster-items"?:S;}
 export interface ContourMapSlotElement extends ContourElement{attribution?:S;scale?:S;chrome?:S;}
@@ -193,7 +193,7 @@ export interface ContourSidebarElement extends ContourElement{items?:S;collapsed
 export interface ContourSkeletonElement extends ContourElement{size?:S;variant?:S;lines?:number;shimmer?:boolean;}
 export interface ContourSkeletonGroupElement extends ContourElement{count?:number;size?:S;shimmer?:boolean;}
 export interface ContourSkipLinkElement extends ContourElement{href?:S;label?:S;}
-export interface ContourSmallMultiplesElement extends ContourElement{columns?:number;label?:S;}
+export interface ContourSmallMultiplesElement extends ContourElement{columns?:number;label?:S;multiples?:S;}
 export interface ContourSortableListElement extends ContourElement{items?:S;order?:S;reveal?:S;}
 export interface ContourSparklineElement extends ContourDataElement{points?:S;src?:S;}
 export interface ContourSparklineGlyphElement extends ContourElement{size?:S;points?:S;color?:S;strokeWidth?:S;bgColor?:S;}

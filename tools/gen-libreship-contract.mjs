@@ -31,7 +31,7 @@ const SCHEMA_VERSION = "1.0.0";
 // The release-tested compatibility range. LIBRESHIP.md carries the same range as
 // prose; check-libreship-contract asserts the two agree and that `version`
 // falls inside it, so the claim is enforced rather than merely published.
-const COMPAT_RANGE = ">=1.11.0 <2.0.0";
+const COMPAT_RANGE = ">=1.12.0 <2.0.0";
 
 /** The `contour:*` event vocabulary with each event's declared payload keys. */
 function readEvents() {
@@ -57,7 +57,14 @@ function readTags() {
 /** The map-engine seam: the methods the chrome exposes and the events it emits. */
 function readMapHooks(events) {
   const src = readFileSync(MAP, "utf8");
-  const methods = ["attachMap", "detachMap", "getViewport"].filter((name) => new RegExp("\\b" + name + "\\b\\s*[=(]").test(src));
+  // Every method the seam actually implements, filtered against the source so a
+  // name that is renamed or removed upstream drops out rather than being
+  // published as a phantom. `attachChrome`/`fitBounds`/`flyTo` were missing here
+  // through 1.11.0 (U13) even though `contour-map-area` has always implemented
+  // them, so a strict consumer subset check rejected three working methods.
+  const methods = ["attachMap", "detachMap", "getViewport", "attachChrome", "fitBounds", "flyTo"].filter((name) =>
+    new RegExp("\\b" + name + "\\b\\s*[=(]").test(src),
+  );
   const mapEvents = Object.keys(events).filter((n) => n.startsWith("contour:map-")).sort();
   return { host: "contour-map-area", hostClass: "c-map-area", methods, events: mapEvents };
 }

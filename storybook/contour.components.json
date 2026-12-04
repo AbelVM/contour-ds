@@ -5,10 +5,10 @@
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
     "blocks": 258,
-    "elements": 976,
+    "elements": 981,
     "variants": 166,
-    "states": 482,
-    "tokens": 3114,
+    "states": 483,
+    "tokens": 3130,
     "vars": 16,
     "inputs": 34,
     "tokensIndexed": 214
@@ -13883,10 +13883,12 @@
       "sheets": [
         "components-data-maps.css"
       ],
-      "rules": 10,
+      "rules": 12,
       "elements": [
+        "c-map-legend__breaks",
         "c-map-legend__item",
         "c-map-legend__list",
+        "c-map-legend__ramp",
         "c-map-legend__swatch"
       ],
       "variants": [
@@ -13900,7 +13902,9 @@
         "items",
         "label",
         "collapsed",
-        "selectable"
+        "selectable",
+        "ramp",
+        "breaks"
       ],
       "booleanAttributes": [
         "collapsed",
@@ -13909,9 +13913,11 @@
       "numberAttributes": [],
       "defaultValue": null,
       "controlledProperties": [
+        "breaks",
         "collapsed",
         "items",
         "label",
+        "ramp",
         "selectable"
       ],
       "propertyMetadata": {
@@ -13946,6 +13952,22 @@
           "null": "clear",
           "collection": "none",
           "json": false
+        },
+        "ramp": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "breaks": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
         }
       },
       "slots": [],
@@ -13956,13 +13978,20 @@
       "formAssociated": false,
       "keyboard": [],
       "tokens": [
+        "--chart-seq-1",
+        "--chart-seq-4",
+        "--chart-seq-7",
         "--color-border",
         "--color-focus-ring",
         "--color-surface-1",
+        "--color-text-subtle",
+        "--font-mono",
+        "--radius-pill",
         "--radius-sm",
         "--radius-xs",
         "--space-2xs",
         "--space-xs",
+        "--type-micro",
         "--type-sm"
       ],
       "vars": [],
@@ -20381,13 +20410,20 @@
       "sheets": [
         "components-misc-contract.css"
       ],
-      "rules": 1,
-      "elements": [],
+      "rules": 6,
+      "elements": [
+        "c-small-multiples__cell",
+        "c-small-multiples__label",
+        "c-small-multiples__mark"
+      ],
       "variants": [],
-      "states": [],
+      "states": [
+        ":focus-visible"
+      ],
       "attributes": [
         "columns",
-        "label"
+        "label",
+        "multiples"
       ],
       "booleanAttributes": [],
       "numberAttributes": [
@@ -20396,7 +20432,8 @@
       "defaultValue": null,
       "controlledProperties": [
         "columns",
-        "label"
+        "label",
+        "multiples"
       ],
       "propertyMetadata": {
         "columns": {
@@ -20414,15 +20451,34 @@
           "null": "clear",
           "collection": "none",
           "json": false
+        },
+        "multiples": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
         }
       },
       "slots": [],
       "parts": [],
-      "events": [],
+      "events": [
+        "contour:select"
+      ],
       "formAssociated": false,
       "keyboard": [],
       "tokens": [
-        "--space-sm"
+        "--chart-1",
+        "--color-border",
+        "--color-focus-ring",
+        "--color-surface-1",
+        "--color-text-muted",
+        "--focus-width",
+        "--radius-sm",
+        "--space-2xs",
+        "--space-sm",
+        "--type-xs"
       ],
       "vars": [],
       "inputs": [
@@ -25590,7 +25646,8 @@
     "--chart-1": [
       "c-chart",
       "c-donut",
-      "c-legend"
+      "c-legend",
+      "c-small-multiples"
     ],
     "--chart-10": [
       "c-legend"
@@ -25709,7 +25766,8 @@
     "--chart-seq-1": [
       "c-chart",
       "c-heatmap",
-      "c-legend"
+      "c-legend",
+      "c-map-legend"
     ],
     "--chart-seq-2": [
       "c-chart",
@@ -25724,7 +25782,8 @@
     "--chart-seq-4": [
       "c-chart",
       "c-heatmap",
-      "c-legend"
+      "c-legend",
+      "c-map-legend"
     ],
     "--chart-seq-5": [
       "c-chart",
@@ -25739,7 +25798,8 @@
     "--chart-seq-7": [
       "c-chart",
       "c-heatmap",
-      "c-legend"
+      "c-legend",
+      "c-map-legend"
     ],
     "--chart-ticks": [
       "c-chart"
@@ -25899,6 +25959,7 @@
       "c-sheet",
       "c-shortcut-panel",
       "c-showcase",
+      "c-small-multiples",
       "c-sortable-list",
       "c-spatial-filter",
       "c-split-button",
@@ -26143,6 +26204,7 @@
       "c-segmented",
       "c-select",
       "c-sidebar",
+      "c-small-multiples",
       "c-spatial-filter",
       "c-switch",
       "c-tabs",
@@ -26504,6 +26566,7 @@
       "c-shortcut-panel",
       "c-showcase",
       "c-side-sheet",
+      "c-small-multiples",
       "c-sortable-list",
       "c-spatial-filter",
       "c-split-map",
@@ -26783,6 +26846,7 @@
       "c-shortcut",
       "c-showcase",
       "c-sidebar",
+      "c-small-multiples",
       "c-sortable-list",
       "c-spatial-filter",
       "c-split-view",
@@ -26927,6 +26991,7 @@
       "c-layer-switch",
       "c-legend",
       "c-logos",
+      "c-map-legend",
       "c-menu",
       "c-meter",
       "c-metrics",
@@ -27447,6 +27512,7 @@
       "c-scheme-toggle",
       "c-segmented",
       "c-sidebar",
+      "c-small-multiples",
       "c-switch"
     ],
     "--font-display": [
@@ -27526,6 +27592,7 @@
       "c-kpi",
       "c-layer-switch",
       "c-legend",
+      "c-map-legend",
       "c-map-slot",
       "c-measure",
       "c-menu",
@@ -27730,6 +27797,7 @@
       "c-kpi",
       "c-legend",
       "c-live-badge",
+      "c-map-legend",
       "c-offline",
       "c-panel",
       "c-pill",
@@ -27792,6 +27860,7 @@
       "c-scale-bar",
       "c-sidebar",
       "c-skip-link",
+      "c-small-multiples",
       "c-spatial-filter",
       "c-stacked-bar",
       "c-swatch",
@@ -28052,6 +28121,7 @@
       "c-sidebar",
       "c-skeleton",
       "c-skeleton-group",
+      "c-small-multiples",
       "c-sortable-list",
       "c-sparkline",
       "c-spatial-filter",
@@ -28678,6 +28748,7 @@
       "c-kpi",
       "c-layer-switch",
       "c-legend",
+      "c-map-legend",
       "c-map-slot",
       "c-menu",
       "c-meter",
@@ -28862,6 +28933,7 @@
       "c-select",
       "c-shortcut",
       "c-showcase",
+      "c-small-multiples",
       "c-sortable-list",
       "c-spatial-filter",
       "c-stat",

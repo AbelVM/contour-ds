@@ -11,6 +11,30 @@ guide; class names are published in `dist/contour.components.json`.
 
 ---
 
+## Recipe: registering the elements (U12)
+
+Import the elements you use as side-effectful family modules, so a bundler can
+tree-shake the rest and a page loads one shared core:
+
+```js
+import "contour-ds/wc/data.mjs";
+import "contour-ds/wc/map.mjs";
+```
+
+When you want the whole system registered in one import — a prototype, a docs
+page, or a consumer that does not need tree-shaking — import the register entry
+instead. It pulls the shared core once and every family, so there is still one
+`ContourBase` and one `contour:ready`:
+
+```js
+import "contour-ds/register";
+```
+
+Both forms register the same tags; the family form is the smaller production
+default, and `contour-ds/register` is the zero-config convenience.
+
+---
+
 ## Recipe: chart data schema and stable series identity (R32-11)
 
 `contour-chart` takes a `series` JSON attribute. Each series is an object; the
@@ -273,13 +297,14 @@ Form-associated controls (`contour-input`, `contour-textarea`, `contour-select`,
 </form>
 ```
 
-## Recipe: small multiples — children supply the marks
+## Recipe: small multiples — children or a data array
 
-`contour-small-multiples` is a **frame**, not a data component: it lays its
-children into a responsive grid and every child owns its own data. There is
-deliberately no `multiples[]` attribute — a data array on the frame would
-duplicate state the children already hold and force the frame to guess each
-chart's mark type and encoding.
+`contour-small-multiples` is a **frame**: it lays its children into a responsive
+grid and every child owns its own data. For the common case where the marks are
+all sparklines it also accepts a `multiples` data array (U4), so a consumer can
+drive the grid from data without hand-authoring a child per multiple. The two
+forms are alternatives — use slotted children when each multiple needs a
+different mark, and `multiples` when they share one.
 
 ```html
 <contour-small-multiples columns="3" label="Pedestrian counts by approach">
@@ -289,20 +314,39 @@ chart's mark type and encoding.
 </contour-small-multiples>
 ```
 
+```html
+<contour-small-multiples
+  columns="3"
+  label="Pedestrian counts by approach"
+  multiples='[
+    { "label": "North", "key": "north", "points": [12,18,15,22,20,26] },
+    { "label": "East",  "key": "east",  "points": [8,9,7,12,11,14] },
+    { "label": "South", "key": "south", "points": [20,17,19,16,18,15] }
+  ]'
+></contour-small-multiples>
+```
+
 - `columns` — grid column count (also settable as `--sm-cols`). Tracks are
   `minmax(0, 1fr)`, so a child's content cannot floor the grid on a narrow
   viewport.
 - `label` — the accessible name of the `role="group"` frame.
-- Each child carries its own `aria-label`. `contour-sparkline` reads a `points`
-  JSON array of finite numbers; non-finite entries are dropped and an empty
-  array renders the component's empty state.
-- The frame adds no selection of its own. A child that selects (a chart's
-  `contour:select`) bubbles through the frame, so a page can listen once.
+- `multiples` — a JSON array of `{ label, points, key?, value? }`. Each entry
+  becomes a focusable cell with a caption and an inline sparkline; `points` is a
+  JSON array of finite numbers (non-finite entries are dropped, and an entry
+  with fewer than two points draws an empty mark). `key` and `value` are carried
+  through to the selection event; `value` defaults to the entry's last finite
+  point.
+- Selection — a `multiples` cell emits `contour:select` with
+  `{ index, key, label, value }`. With slotted children the frame adds no
+  selection of its own: a child that selects (a chart's `contour:select`)
+  bubbles through the frame, so a page listens once either way.
 
-**Why no `multiples[]`.** Such an array would have to describe each child's mark
-type, domain and encoding — exactly the contracts the child components already
-publish — and would become a second, drifting source of truth. The frame stays a
-layout + shared-axis atom; data lives with the marks.
+**Why `multiples` is optional.** A data array only fits when every cell shares a
+mark; the moment one multiple needs a different encoding the array would have to
+describe each child's mark type, domain and encoding — exactly the contracts the
+child components already publish. So the array covers the shared-sparkline case
+and slotted children cover the rest; the frame never becomes the only source of
+truth for a child's data.
 
 ## Note: inert layout atoms
 

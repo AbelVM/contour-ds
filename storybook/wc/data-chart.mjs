@@ -1462,18 +1462,24 @@ class ContourReferenceRule extends ContourBase {
 
 /**
  * Small Multiples (R33-45): a grid of charts that share axes. Attributes:
- * `columns` (grid column count) and `label`. Slotted charts are laid out in a
- * responsive grid; the group is the shared-axis frame, the children are the
- * individual multiples.
+ * `columns` (grid column count), `label` and `multiples`. Slotted charts are
+ * laid out in a responsive grid; the group is the shared-axis frame, the
+ * children are the individual multiples.
  *
- * The data contract is "children supply the marks": there is deliberately no
- * `multiples[]` attribute. Each child owns its data and its encoding, so the
- * frame cannot become a second source of truth for either. A child that selects
- * bubbles `contour:select` through this group, so a page listens once.
+ * Data contract (U4): `multiples` is a JSON array of
+ * `{ label, points, key?, value? }`. When it is present the frame renders one
+ * cell per entry — a caption and an inline sparkline — so a consumer can drive
+ * the grid from data without hand-authoring a child per multiple. Each cell is
+ * a focusable `role="button"` that emits `contour:select` with
+ * `{ index, key, label, value }`, where `value` defaults to the entry's last
+ * finite point. When `multiples` is absent the frame is layout-only and slotted
+ * children supply the marks, so the two forms are alternatives: a child that
+ * selects bubbles its own `contour:select` through the frame, and a page still
+ * listens once.
  */
 class ContourSmallMultiples extends ContourBase {
-    static get observed() { return ["columns", "label"]; }
-    static get properties() { return { columns: { attribute: "columns", type: Number }, label: { attribute: "label" } }; }
+    static get observed() { return ["columns", "label", "multiples"]; }
+    static get properties() { return { columns: { attribute: "columns", type: Number }, label: { attribute: "label" }, multiples: { attribute: "multiples" } }; }
     render() {
       this.classList.add("c-small-multiples");
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
@@ -1481,6 +1487,72 @@ class ContourSmallMultiples extends ContourBase {
       if (label) this.setAttribute("aria-label", label); else this.removeAttribute("aria-label");
       const cols = this.getAttribute("columns");
       if (cols) this.style.setProperty("--sm-cols", cols); else this.style.removeProperty("--sm-cols");
+      this._smEntries = null;
+      const raw = this.getAttribute("multiples");
+      if (!raw) return;
+      let parsed;
+      try { parsed = JSON.parse(raw); } catch (e) { return; } // malformed JSON leaves the frame layout-only
+      if (!Array.isArray(parsed)) return;
+      this._smEntries = parsed;
+      parsed.forEach((entry, i) => this._renderCell(entry, i));
+    }
+    _renderCell(entry, index) {
+      const item = entry && typeof entry === "object" ? entry : {};
+      const points = Array.isArray(item.points) ? item.points.filter(Number.isFinite) : [];
+      const name = item.label != null ? String(item.label) : `Multiple ${index + 1}`;
+      const cell = document.createElement("figure");
+      cell.className = "c-small-multiples__cell";
+      cell.setAttribute("data-sm-index", String(index));
+      cell.setAttribute("role", "button");
+      cell.setAttribute("tabindex", "0");
+      cell.setAttribute("aria-label", name);
+      const cap = document.createElement("figcaption");
+      cap.className = "c-small-multiples__label";
+      cap.textContent = name;
+      cell.appendChild(cap);
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "c-small-multiples__mark");
+      svg.setAttribute("viewBox", "0 0 100 30");
+      svg.setAttribute("preserveAspectRatio", "none");
+      svg.setAttribute("aria-hidden", "true");
+      if (points.length >= 2) {
+        const min = Math.min(...points);
+        const range = (Math.max(...points) - min) || 1;
+        const n = points.length;
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", points.map((p, i) => (i === 0 ? "M" : "L") + " " + (i * 100 / (n - 1)) + " " + (30 - ((p - min) / range) * 30)).join(" "));
+        svg.appendChild(path);
+      }
+      cell.appendChild(svg);
+      this.appendChild(cell);
+    }
+    enhance() {
+      if (this._wiredSmallMultiples) return;
+      this._wiredSmallMultiples = true;
+      // Delegated on the host (rule 12): render() rebuilds the cells on every
+      // attribute change, so a listener bound to a cell would be lost.
+      const select = (e) => {
+        const cell = e.target && e.target.closest ? e.target.closest(".c-small-multiples__cell[data-sm-index]") : null;
+        if (!cell || !this.contains(cell)) return;
+        const index = Number(cell.getAttribute("data-sm-index"));
+        const entry = (this._smEntries || [])[index] || {};
+        const points = Array.isArray(entry.points) ? entry.points.filter(Number.isFinite) : [];
+        const value = entry.value != null ? entry.value : (points.length ? points[points.length - 1] : null);
+        this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: {
+          index,
+          key: entry.key != null ? entry.key : null,
+          label: entry.label != null ? String(entry.label) : "",
+          value,
+        } }));
+      };
+      this.addEventListener("click", select);
+      this.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        const cell = e.target && e.target.closest ? e.target.closest(".c-small-multiples__cell[data-sm-index]") : null;
+        if (!cell || !this.contains(cell)) return;
+        e.preventDefault();
+        select(e);
+      });
     }
   }
   define("contour-small-multiples", ContourSmallMultiples);

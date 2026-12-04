@@ -5482,8 +5482,12 @@
         },
         {
           "name": "contour-map-legend",
-          "description": "Contour component `c-map-legend` (complete-widget). Variants: c-map-legend--interactive. Elements: c-map-legend__item, c-map-legend__list, c-map-legend__swatch.",
+          "description": "Contour component `c-map-legend` (complete-widget). Variants: c-map-legend--interactive. Elements: c-map-legend__breaks, c-map-legend__item, c-map-legend__list, c-map-legend__ramp, c-map-legend__swatch.",
           "attributes": [
+            {
+              "name": "breaks",
+              "description": "Attribute for c-map-legend."
+            },
             {
               "name": "collapsed",
               "description": "Boolean attribute for c-map-legend."
@@ -5494,6 +5498,10 @@
             },
             {
               "name": "label",
+              "description": "Attribute for c-map-legend."
+            },
+            {
+              "name": "ramp",
               "description": "Attribute for c-map-legend."
             },
             {
@@ -9856,7 +9864,7 @@
         },
         {
           "name": "contour-small-multiples",
-          "description": "Contour component `c-small-multiples` (complete-widget).",
+          "description": "Contour component `c-small-multiples` (complete-widget). Elements: c-small-multiples__cell, c-small-multiples__label, c-small-multiples__mark.",
           "attributes": [
             {
               "name": "columns",
@@ -9864,6 +9872,10 @@
             },
             {
               "name": "label",
+              "description": "Attribute for c-small-multiples."
+            },
+            {
+              "name": "multiples",
               "description": "Attribute for c-small-multiples."
             }
           ],

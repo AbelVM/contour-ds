@@ -652,4 +652,36 @@
     gap: var(--space-sm);
     contain: layout;
   }
+
+  /* U4: a data-driven cell — caption + inline sparkline, one per `multiples`
+     entry. The cell is the focusable, selectable unit. */
+  .c-small-multiples__cell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    margin: 0;
+    padding: var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-1);
+    cursor: pointer;
+  }
+  .c-small-multiples__cell:focus-visible {
+    outline: var(--focus-width) solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+  .c-small-multiples__label {
+    font-size: var(--type-xs);
+    color: var(--color-text-muted);
+  }
+  .c-small-multiples__mark {
+    inline-size: 100%;
+    block-size: 2rem;
+  }
+  .c-small-multiples__mark path {
+    fill: none;
+    stroke: var(--chart-1);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
 }

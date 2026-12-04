@@ -500,7 +500,7 @@
         <a class="c-brand" href="#overview">
           <span class="c-mark"><svg aria-hidden="true"><use href="#i-mark" /></svg></span>
           <span class="c-brand__name">Contour</span>
-          <span class="c-brand__tag">DS <!-- ds:version -->1.11.0<!-- /ds:version --></span>
+          <span class="c-brand__tag">DS <!-- ds:version -->1.12.0<!-- /ds:version --></span>
         </a>
 
         <nav class="c-header__nav" id="primary-nav" aria-label="Sections">
@@ -23522,7 +23522,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-map-legend</code></td>
-      <td><code>items</code>, <code>label</code>, <code>collapsed</code>, <code>selectable</code></td>
+      <td><code>items</code>, <code>label</code>, <code>collapsed</code>, <code>selectable</code>, <code>ramp</code>, <code>breaks</code></td>
       <td><code>collapsed</code>, <code>selectable</code></td>
       <td>—</td>
       <td>—</td>
@@ -24018,7 +24018,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-small-multiples</code></td>
-      <td><code>columns</code>, <code>label</code></td>
+      <td><code>columns</code>, <code>label</code>, <code>multiples</code></td>
       <td>—</td>
       <td>—</td>
       <td>—</td>
@@ -27189,13 +27189,13 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
             <summary class="c-disclosure__summary"><code>contour-map-legend</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>items</code>: string — The item list., <code>label</code>: string — The visible label/title text., <code>collapsed</code>: string — The collapsed state (boolean)., <code>selectable</code>: string — Allow selection (boolean)., <code>collapsed</code>: boolean — The collapsed state (boolean)., <code>selectable</code>: boolean — Allow selection (boolean).</dd>
+                <dt>Attributes</dt><dd><code>items</code>: string — The item list., <code>label</code>: string — The visible label/title text., <code>collapsed</code>: string — The collapsed state (boolean)., <code>selectable</code>: string — Allow selection (boolean)., <code>ramp</code>: string — The ramp., <code>breaks</code>: string — The breaks., <code>collapsed</code>: boolean — The collapsed state (boolean)., <code>selectable</code>: boolean — Allow selection (boolean).</dd>
                 <dt>Inputs</dt><dd><code>--c</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-map-legend--interactive</code></dd>
                 <dt>Events</dt><dd><code>contour:select</code></dd>
-                <dt>Elements</dt><dd>3</dd>
-                <dt>Tokens</dt><dd>8</dd>
+                <dt>Elements</dt><dd>5</dd>
+                <dt>Tokens</dt><dd>15</dd>
               </dl>
             </div>
           </details>
@@ -28155,13 +28155,13 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
             <summary class="c-disclosure__summary"><code>contour-small-multiples</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>columns</code>: string — The column definitions/list., <code>label</code>: string — The visible label/title text.</dd>
+                <dt>Attributes</dt><dd><code>columns</code>: string — The column definitions/list., <code>label</code>: string — The visible label/title text., <code>multiples</code>: string</dd>
                 <dt>Inputs</dt><dd><code>--sm-cols</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
-                <dt>Events</dt><dd>—</dd>
-                <dt>Elements</dt><dd>0</dd>
-                <dt>Tokens</dt><dd>1</dd>
+                <dt>Events</dt><dd><code>contour:select</code></dd>
+                <dt>Elements</dt><dd>3</dd>
+                <dt>Tokens</dt><dd>10</dd>
               </dl>
             </div>
           </details>

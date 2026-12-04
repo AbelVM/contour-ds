@@ -1,6 +1,6 @@
 {
   "name": "contour-ds",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "description": "A token-driven design system for spatial interfaces",
   "license": "MIT",
   "type": "module",
@@ -133,6 +133,7 @@
     "./contour.esm.min.js": "./dist/contour.esm.min.js",
     "./contour-wc.esm.js": "./dist/contour-wc.esm.js",
     "./contour-wc.esm.min.js": "./dist/contour-wc.esm.min.js",
+    "./register": "./dist/register.js",
     "./contour-wc-*.esm.js": "./dist/contour-wc-*.esm.js",
     "./contour-wc-*.esm.min.js": "./dist/contour-wc-*.esm.min.js",
     "./wc/*.mjs": "./dist/wc/*.mjs",

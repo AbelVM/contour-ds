@@ -1825,9 +1825,13 @@ class ContourSplitMap extends ContourBase {
   define("contour-split-map", ContourSplitMap);
 // R31-131: a collapsible map overlay legend. Composes a legend list + a
 // toggle head; the engine owns the layers, the legend only shows their names.
+// U6: `ramp` (a colour/token, or a JSON array of colour stops) draws a value
+// ramp above the list, and `breaks` (a JSON array or comma list) labels its
+// axis — the continuous counterpart to the discrete `items`, mirroring
+// `contour-legend`'s `ramp`/`breaks` contract.
 class ContourMapLegend extends ContourBase {
-    static get observed() { return ["items", "label", "collapsed", "selectable"]; }
-    static get properties() { return { items: { attribute: "items" }, label: { attribute: "label" }, collapsed: { attribute: "collapsed", type: Boolean }, selectable: { attribute: "selectable", type: Boolean } }; }
+    static get observed() { return ["items", "label", "collapsed", "selectable", "ramp", "breaks"]; }
+    static get properties() { return { items: { attribute: "items" }, label: { attribute: "label" }, collapsed: { attribute: "collapsed", type: Boolean }, selectable: { attribute: "selectable", type: Boolean }, ramp: { attribute: "ramp" }, breaks: { attribute: "breaks" } }; }
     render() {
       this.classList.add("c-map-legend");
       const label = this.getAttribute("label") || labelText(this, "legend", "Legend");
@@ -1840,11 +1844,40 @@ class ContourMapLegend extends ContourBase {
       try { const p = JSON.parse(this.getAttribute("items") || "[]"); if (Array.isArray(p)) items = p; } catch (e) { /* empty */ }
       const list = this.ensure(".c-map-legend__list", () => { const l = document.createElement("ul"); l.className = "c-map-legend__list"; return l; });
       setHTML(list, "");
+      // U6: a value ramp with break labels is the continuous counterpart to the
+      // discrete item list, so a layer's quantitative scale reads in place. It
+      // mirrors `contour-legend`'s `ramp`/`breaks` contract: `ramp` is a single
+      // colour/token or a JSON array of colour stops (a multi-stop ramp), and
+      // `breaks` is a JSON array (or comma list) of axis labels. The discrete
+      // `items` list and the ramp are independent — use either or both.
+      const rampAttr = this.getAttribute("ramp");
+      const breaksAttr = this.getAttribute("breaks");
+      let rampEl = this.querySelector(".c-map-legend__ramp");
+      let breaksEl = this.querySelector(".c-map-legend__breaks");
+      if (rampAttr) {
+        if (!rampEl) { rampEl = document.createElement("div"); rampEl.className = "c-map-legend__ramp"; this.insertBefore(rampEl, list); }
+        let stops = null;
+        try { const p = JSON.parse(rampAttr); if (Array.isArray(p)) stops = p; } catch (e) { /* single colour */ }
+        if (stops) {
+          const colors = stops.map(safeColor).filter(Boolean);
+          rampEl.style.background = colors.length >= 2 ? "linear-gradient(90deg, " + colors.join(", ") + ")" : (colors[0] || "");
+        } else {
+          rampEl.style.background = safeColor(rampAttr);
+        }
+        if (!breaksEl) { breaksEl = document.createElement("div"); breaksEl.className = "c-map-legend__breaks"; rampEl.after(breaksEl); }
+        setHTML(breaksEl, "");
+        let breaks = null;
+        if (breaksAttr) { try { breaks = JSON.parse(breaksAttr); } catch (e) { breaks = breaksAttr.split(",").map((s) => s.trim()); } }
+        if (Array.isArray(breaks)) {
+          breaks.forEach((b) => { const s = document.createElement("span"); s.textContent = String(b); breaksEl.appendChild(s); });
+        }
+      } else {
+        if (rampEl) rampEl.remove();
+        if (breaksEl) breaksEl.remove();
+      }
       // Layer visibility is a selection, not a second data model: `selectable`
       // turns each row into a toggle that emits `contour:select`, so a page can
-      // show/hide a layer without reading the legend's DOM. A value ramp is not
-      // this component's job — `contour-legend` with `ramp`/`continuous`/
-      // `breaks` draws that and can sit beside this list.
+      // show/hide a layer without reading the legend's DOM.
       const selectable = this.hasAttribute("selectable");
       this.classList.toggle("c-map-legend--interactive", selectable);
       // A <ul> whose children are role=button is not a list; switch the list to
