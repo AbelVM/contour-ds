@@ -3439,8 +3439,41 @@
         },
         {
           "name": "contour-elevation",
-          "description": "Contour component `c-elevation` (complete-widget). Parts: elevation. Slots: (default).",
-          "attributes": [],
+          "description": "Contour component `c-elevation` (complete-widget). Elements: c-elevation__area, c-elevation__axis, c-elevation__empty, c-elevation__line, c-elevation__marker, c-elevation__plot, c-elevation__svg. Parts: elevation. Slots: (default).",
+          "attributes": [
+            {
+              "name": "color",
+              "description": "Attribute for c-elevation."
+            },
+            {
+              "name": "distance-unit",
+              "description": "Attribute for c-elevation."
+            },
+            {
+              "name": "empty",
+              "description": "Attribute for c-elevation."
+            },
+            {
+              "name": "label",
+              "description": "Attribute for c-elevation."
+            },
+            {
+              "name": "points",
+              "description": "Attribute for c-elevation."
+            },
+            {
+              "name": "series",
+              "description": "Attribute for c-elevation."
+            },
+            {
+              "name": "title",
+              "description": "Attribute for c-elevation."
+            },
+            {
+              "name": "unit",
+              "description": "Attribute for c-elevation."
+            }
+          ],
           "js": {
             "properties": [],
             "events": []

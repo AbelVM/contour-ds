@@ -6,6 +6,52 @@
     box-shadow: var(--shadow-md);
   }
 
+  /* U-16: elevation profile — a filled area + line over distance. */
+  .c-elevation__plot {
+    position: relative;
+    block-size: 7.5rem;
+    overflow: hidden;
+  }
+  .c-elevation__svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .c-elevation__area {
+    fill: var(--c, var(--chart-1));
+    fill-opacity: 0.12;
+    stroke: none;
+  }
+  .c-elevation__line {
+    fill: none;
+    stroke: var(--c, var(--chart-1));
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+  .c-elevation__axis {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--type-xs);
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .c-elevation__marker {
+    position: absolute;
+    inset-block: 0;
+    inline-size: 0;
+    border-inline-start: 1px solid var(--color-text-muted);
+    pointer-events: none;
+  }
+  .c-elevation__marker[hidden] {
+    display: none;
+  }
+  .c-elevation__empty {
+    padding: var(--space-sm);
+    font-size: var(--type-sm);
+    color: var(--color-text-muted);
+  }
+
   .c-card {
     /* R35-018: content-visibility is opt-in. A card is a repeated specimen, so
        off-screen skip helps a long feed, but the 200px intrinsic size can

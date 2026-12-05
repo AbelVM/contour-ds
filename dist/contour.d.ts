@@ -90,6 +90,7 @@ export interface ContourDrawerElement extends ContourElement{body?:S;size?:S;mod
 export interface ContourDropIndicatorElement extends ContourElement{label?:S;open?:boolean;}
 export interface ContourDropZoneElement extends ContourElement{label?:S;}
 export interface ContourDropdownElement extends ContourElement{label?:S;items?:S;}
+export interface ContourElevationElement extends ContourElement{points?:S;series?:S;unit?:S;"distance-unit"?:S;label?:S;color?:S;}
 export interface ContourEmptyElement extends ContourElement{state?:S;body?:S;action?:S;icon?:S;illustration?:S;}
 export interface ContourErrorBoundaryElement extends ContourElement{fallback?:S;error?:S;}
 export interface ContourExpandableElement extends ContourElement{summary?:S;}
@@ -328,7 +329,7 @@ declare global { interface HTMLElementTagNameMap {
   "contour-drop-indicator":ContourDropIndicatorElement;
   "contour-drop-zone":ContourDropZoneElement;
   "contour-dropdown":ContourDropdownElement;
-  "contour-elevation":ContourElement;
+  "contour-elevation":ContourElevationElement;
   "contour-empty":ContourEmptyElement;
   "contour-error-boundary":ContourErrorBoundaryElement;
   "contour-expandable":ContourExpandableElement;

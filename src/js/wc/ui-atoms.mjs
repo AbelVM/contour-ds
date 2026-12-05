@@ -333,13 +333,144 @@ class ContourLoading extends ContourBase {
   }
   define("contour-loading", ContourLoading);
 /**
- * Elevation: a single step of the elevation ramp (`.c-elevation` carries
- * `--shadow-md`). Raises the surface it is given. No attributes.
+ * Elevation profile: a filled area + line of elevation over distance, with an
+ * accessible data table and a selection event.
+ *
+ * Contract (U-16) — all inputs are JSON attribute strings:
+ * - `points`: the primary profile — an array of samples. A sample is a number
+ *   (elevation at an even distance index), a `[distance, elevation]` pair, or an
+ *   object `{ d|distance|x, e|elevation|y }`.
+ * - `series`: an array of profiles `{ label?, unit?, points }` for comparison;
+ *   when present it overrides `points`.
+ * - `unit`: elevation unit label (`m`, `ft`, …), default `m`.
+ * - `distance-unit`: distance unit label (`km`, `mi`, …), default `km`.
+ * - `color`: CSS colour for the primary line/area (safeColor-guarded).
+ * Selecting a point (pointer move / click) emits `contour:elevation-select` with
+ * `{ index, distance, elevation, series, unit }` so a host geometry adapter can
+ * read the profile without owning the rendering.
  */
 class ContourElevation extends ContourBase {
+    static get observed() { return ["points", "series", "unit", "distance-unit", "label", "title", "color", "empty"]; }
+    static get properties() { return { points: { attribute: "points" }, series: { attribute: "series" }, unit: { attribute: "unit" }, "distance-unit": { attribute: "distance-unit" }, label: { attribute: "label" }, title: { attribute: "title" }, color: { attribute: "color" } }; }
+    static normalizePoints(raw) {
+      const out = [];
+      (Array.isArray(raw) ? raw : []).forEach((p, i) => {
+        let d, e;
+        if (typeof p === "number") { d = i; e = p; }
+        else if (Array.isArray(p)) { d = Number(p[0]); e = Number(p[1]); }
+        else if (p && typeof p === "object") { d = Number(p.d ?? p.distance ?? p.x ?? i); e = Number(p.e ?? p.elevation ?? p.y); }
+        if (Number.isFinite(d) && Number.isFinite(e)) out.push({ d, e });
+      });
+      return out;
+    }
     render() {
-      // .c-elevation carries --shadow-md (one ramp step); this raises the surface and stops.
+      // .c-elevation carries --shadow-md (one ramp step); this raises the surface.
       this.classList.add("c-elevation");
+      const unit = this.getAttribute("unit") || "m";
+      const dUnit = this.getAttribute("distance-unit") || "km";
+      // Build the profile list: `series` (array) overrides a single `points`.
+      let profiles = [];
+      const rawSeries = this.getAttribute("series");
+      if (rawSeries) { try { const s = JSON.parse(rawSeries); if (Array.isArray(s)) profiles = s; } catch (e) { warnBadJson(this, "series", e); } }
+      if (!profiles.length) {
+        const rawPoints = this.getAttribute("points");
+        let pts = [];
+        if (rawPoints) { try { const p = JSON.parse(rawPoints); pts = ContourElevation.normalizePoints(p); } catch (e) { warnBadJson(this, "points", e); } }
+        if (pts.length) profiles = [{ points: pts }];
+      }
+      profiles = profiles.map((s, i) => ({ label: (s && s.label) || labelText(this, "profile", "Profile") + " " + (i + 1), unit: (s && s.unit) || unit, points: ContourElevation.normalizePoints(s && s.points) })).filter((s) => s.points.length);
+      if (!profiles.length) { renderEmpty(this, "elevation"); return; }
+      // Shared domains across every profile so overlays align.
+      let dMin = Infinity, dMax = -Infinity, eMin = Infinity, eMax = -Infinity;
+      profiles.forEach((s) => s.points.forEach((p) => { if (p.d < dMin) dMin = p.d; if (p.d > dMax) dMax = p.d; if (p.e < eMin) eMin = p.e; if (p.e > eMax) eMax = p.e; }));
+      if (dMax === dMin) dMax = dMin + 1;
+      if (eMax === eMin) { eMax = eMin + 1; eMin = eMin - 1; }
+      const W = 300, H = 120;
+      const x = (d) => ((d - dMin) / (dMax - dMin)) * W;
+      const y = (e) => H - ((e - eMin) / (eMax - eMin)) * H;
+      const primary = this.getAttribute("color") ? safeColor(this.getAttribute("color")) : null;
+      const frag = document.createDocumentFragment();
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svg.setAttribute("preserveAspectRatio", "none");
+      svg.setAttribute("aria-hidden", "true");
+      svg.classList.add("c-elevation__svg");
+      profiles.forEach((s, si) => {
+        const color = si === 0 && primary ? primary : `var(--chart-${(si % 12) + 1})`;
+        const line = s.points.map((p, i) => `${i === 0 ? "M" : "L"}${x(p.d).toFixed(2)} ${y(p.e).toFixed(2)}`).join(" ");
+        if (si === 0) {
+          const area = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          area.setAttribute("class", "c-elevation__area");
+          area.style.setProperty("--c", color);
+          area.setAttribute("d", `${line} L${x(s.points[s.points.length - 1].d).toFixed(2)} ${H} L${x(s.points[0].d).toFixed(2)} ${H} Z`);
+          svg.appendChild(area);
+        }
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("class", "c-elevation__line");
+        path.style.setProperty("--c", color);
+        path.setAttribute("d", line);
+        svg.appendChild(path);
+      });
+      frag.appendChild(svg);
+      const plot = this.ensure(".c-elevation__plot", () => { const el = document.createElement("div"); el.className = "c-elevation__plot"; return el; });
+      this.keepNode(plot);
+      plot.replaceChildren(frag);
+      // Axis readout: distance ends + elevation min/max, with units.
+      const axis = this.ensure(".c-elevation__axis", () => { const el = document.createElement("div"); el.className = "c-elevation__axis"; return el; });
+      axis.innerHTML = "";
+      const mk = (t) => { const s = document.createElement("span"); s.textContent = t; return s; };
+      axis.append(mk(formatValue(dMin) + " " + dUnit), mk(formatValue((dMin + dMax) / 2) + " " + dUnit), mk(formatValue(dMax) + " " + dUnit));
+      // Selection marker (primary profile), positioned by fraction.
+      const marker = this.ensure(".c-elevation__marker", () => { const el = document.createElement("div"); el.className = "c-elevation__marker"; el.setAttribute("aria-hidden", "true"); return el; });
+      marker.hidden = true;
+      // Accessible data table (visually hidden): distance + elevation per profile.
+      let table = this.querySelector(".c-elevation__data-table");
+      if (!table) { table = document.createElement("table"); table.className = "c-elevation__data-table visually-hidden"; this.appendChild(table); }
+      table.innerHTML = "";
+      const cap = document.createElement("caption");
+      cap.textContent = this.getAttribute("title") || this.getAttribute("aria-label") || labelText(this, "elevation-profile", "Elevation profile");
+      table.appendChild(cap);
+      const thead = document.createElement("thead");
+      const hr = document.createElement("tr");
+      const h0 = document.createElement("th"); h0.setAttribute("scope", "col"); h0.textContent = labelText(this, "distance", "Distance") + " (" + dUnit + ")"; hr.appendChild(h0);
+      profiles.forEach((s) => { const h = document.createElement("th"); h.setAttribute("scope", "col"); h.textContent = s.label + " (" + s.unit + ")"; hr.appendChild(h); });
+      thead.appendChild(hr); table.appendChild(thead);
+      const tbody = document.createElement("tbody");
+      const n = Math.max(...profiles.map((s) => s.points.length));
+      for (let i = 0; i < n; i++) {
+        const tr = document.createElement("tr");
+        const td0 = document.createElement("th"); td0.setAttribute("scope", "row");
+        const dp = profiles[0].points[i];
+        td0.textContent = dp ? formatValue(dp.d) : ""; tr.appendChild(td0);
+        profiles.forEach((s) => { const td = document.createElement("td"); const p = s.points[i]; td.textContent = p ? formatValue(p.e) : ""; tr.appendChild(td); });
+        tbody.appendChild(tr);
+      }
+      table.appendChild(tbody);
+      // Store the primary profile for the selection handler.
+      this._elevationPrimary = profiles[0];
+      this._elevationDomain = { dMin, dMax };
+    }
+    enhance() {
+      if (this._wiredElevation) return;
+      this._wiredElevation = true;
+      const select = (clientX) => {
+        const plot = this.querySelector(".c-elevation__plot");
+        const prof = this._elevationPrimary;
+        const dom = this._elevationDomain;
+        if (!plot || !prof || !dom || !prof.points.length) return;
+        const rect = plot.getBoundingClientRect();
+        if (!rect.width) return;
+        const frac = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        const targetD = dom.dMin + frac * (dom.dMax - dom.dMin);
+        let best = 0, bestDiff = Infinity;
+        prof.points.forEach((p, i) => { const diff = Math.abs(p.d - targetD); if (diff < bestDiff) { bestDiff = diff; best = i; } });
+        const p = prof.points[best];
+        const marker = this.querySelector(".c-elevation__marker");
+        if (marker) { marker.hidden = false; marker.style.left = (frac * 100).toFixed(3) + "%"; }
+        this.dispatchEvent(new CustomEvent("contour:elevation-select", { bubbles: true, composed: true, detail: { index: best, distance: p.d, elevation: p.e, series: prof.label, unit: prof.unit } }));
+      };
+      this.addEventListener("pointermove", (e) => select(e.clientX));
+      this.addEventListener("click", (e) => select(e.clientX));
     }
   }
   define("contour-elevation", ContourElevation);

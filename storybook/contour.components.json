@@ -5,12 +5,12 @@
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
     "blocks": 258,
-    "elements": 984,
+    "elements": 991,
     "variants": 166,
-    "states": 483,
-    "tokens": 3135,
+    "states": 484,
+    "tokens": 3140,
     "vars": 16,
-    "inputs": 34,
+    "inputs": 35,
     "tokensIndexed": 218
   },
   "blocks": [
@@ -8957,30 +8957,114 @@
         "components-cards.css",
         "utilities.css"
       ],
-      "rules": 2,
-      "elements": [],
+      "rules": 10,
+      "elements": [
+        "c-elevation__area",
+        "c-elevation__axis",
+        "c-elevation__empty",
+        "c-elevation__line",
+        "c-elevation__marker",
+        "c-elevation__plot",
+        "c-elevation__svg"
+      ],
       "variants": [],
-      "states": [],
-      "attributes": [],
+      "states": [
+        "[hidden]"
+      ],
+      "attributes": [
+        "points",
+        "series",
+        "unit",
+        "distance-unit",
+        "label",
+        "title",
+        "color",
+        "empty"
+      ],
       "booleanAttributes": [],
       "numberAttributes": [],
       "defaultValue": null,
-      "controlledProperties": [],
-      "propertyMetadata": {},
+      "controlledProperties": [
+        "color",
+        "label",
+        "points",
+        "series",
+        "title",
+        "unit"
+      ],
+      "propertyMetadata": {
+        "points": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "series": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "unit": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "label": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "title": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "color": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        }
+      },
       "slots": [
         ""
       ],
       "parts": [
         "elevation"
       ],
-      "events": [],
+      "events": [
+        "contour:elevation-select"
+      ],
       "formAssociated": false,
       "keyboard": [],
       "tokens": [
-        "--shadow-md"
+        "--chart-1",
+        "--color-text-muted",
+        "--shadow-md",
+        "--space-sm",
+        "--type-sm",
+        "--type-xs"
       ],
       "vars": [],
-      "inputs": [],
+      "inputs": [
+        "--c"
+      ],
       "renderedIn": {
         "guide": true,
         "templates": []
@@ -25704,6 +25788,7 @@
     "--chart-1": [
       "c-chart",
       "c-donut",
+      "c-elevation",
       "c-legend",
       "c-small-multiples"
     ],
@@ -26846,6 +26931,7 @@
       "c-docs-nav",
       "c-docs-shell",
       "c-dot",
+      "c-elevation",
       "c-empty",
       "c-error-boundary",
       "c-faq",
@@ -28430,6 +28516,7 @@
       "c-docs-shell",
       "c-drag-handle",
       "c-drawer",
+      "c-elevation",
       "c-empty",
       "c-error-boundary",
       "c-expandable",
@@ -28865,6 +28952,7 @@
       "c-docs-nav",
       "c-donut",
       "c-drop-zone",
+      "c-elevation",
       "c-empty",
       "c-error-boundary",
       "c-faq",
@@ -28955,6 +29043,7 @@
       "c-docs-nav",
       "c-donut",
       "c-drop-indicator",
+      "c-elevation",
       "c-feature-inspector",
       "c-field",
       "c-field-group",

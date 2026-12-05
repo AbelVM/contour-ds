@@ -948,6 +948,15 @@ class ContourPopover extends ContourBase {
  * unwraps `.c-hover-card__body` before dropping generated nodes on re-render (see
  * core.mjs), so authored children survive an attribute change.
  */
+/**
+ * Hover card: a popover card shown while its anchor is hovered or focused.
+ *
+ * Contract (U-17): `title` is the heading, `content` the body (authored children
+ * win over `content`), `anchor` a selector for the trigger element. Open state:
+ * the host gains `is-open` / `:popover-open` on pointer-enter or focus and
+ * closes on pointer-leave, blur, or Escape. Focus moves into the card only when
+ * it holds focusable content, and returns to the anchor on close.
+ */
 class ContourHoverCard extends ContourBase {
     static get observed() { return ["title", "content", "anchor"]; }
     static get properties() { return { title: { attribute: "title" }, content: { attribute: "content" }, anchor: { attribute: "anchor" } }; }
@@ -1081,6 +1090,18 @@ class ContourHoverCard extends ContourBase {
 /**
  * Context Menu: web component wrapper.
  * Attributes: `items`.
+ */
+/**
+ * Context menu: a native popover menu opened at a pointer position.
+ *
+ * Contract (U-17): `items` is a JSON array of labels or `{ label }` objects;
+ * `trigger` is a selector for the element whose right-click (the `contextmenu`
+ * event) opens the menu — a right-click anywhere else is left to the platform.
+ * Open state: the host gains `is-open` / `:popover-open`, is positioned
+ * `fixed` at the pointer (clamped to the viewport), and focuses the first
+ * enabled item. `contour:select` fires with `{ label }` on item activation;
+ * Escape closes and returns focus to the opener (`document.activeElement` at
+ * open time). Without `trigger`, right-click the host element itself to open.
  */
 class ContourContextMenu extends ContourBase {
     static get observed() { return ["items", "trigger"]; }

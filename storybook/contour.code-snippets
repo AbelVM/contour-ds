@@ -973,7 +973,7 @@
       "c-elevation"
     ],
     "body": [
-      "<contour-elevation>$0</contour-elevation>"
+      "<contour-elevation series=\"${1:series}\" label=\"${2:label}\" title=\"${3:title}\">$0</contour-elevation>"
     ],
     "description": "Contour c-elevation (complete-widget)",
     "scope": "html,vue,jsx,tsx"

@@ -4,7 +4,14 @@ import { parseArrayAttr, renderEmpty } from './states.mjs';
 
 /**
  * Tooltip: a popover-triggered tooltip with anchor association, delay, and
- * viewport flip. Attributes: `text`, `anchor`, `delay`, `trigger`.
+ * viewport flip.
+ *
+ * Contract (U-17): `text` is the tooltip content; `anchor` (a selector, `#id`
+ * or CSS) links a trigger element; `trigger` is the event that opens it
+ * (`hover` default, or `focus`/`click`); `delay` is the hover delay in ms.
+ * Open state: the host gains `is-open` and the native `:popover-open` while
+ * shown; it closes on pointer-leave, blur, or Escape. Focus is never moved into
+ * a tooltip (it is non-interactive) and returns to the anchor on close.
  */
 class ContourTooltip extends ContourBase {
     static get observed() { return ["text", "anchor", "delay", "trigger"]; }

@@ -11042,10 +11042,134 @@
         },
         {
           "kind": "class",
-          "name": "ContourElement",
+          "name": "ContourElevationElement",
           "tagName": "contour-elevation",
           "customElement": true,
           "description": "Contour component c-elevation (complete-widget).",
+          "attributes": [
+            {
+              "name": "color",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-elevation."
+            },
+            {
+              "name": "distance-unit",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-elevation."
+            },
+            {
+              "name": "empty",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-elevation."
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-elevation."
+            },
+            {
+              "name": "points",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-elevation."
+            },
+            {
+              "name": "series",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-elevation."
+            },
+            {
+              "name": "title",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-elevation."
+            },
+            {
+              "name": "unit",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-elevation."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "color",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "color"
+            },
+            {
+              "kind": "field",
+              "name": "distanceUnit",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "distance-unit"
+            },
+            {
+              "kind": "field",
+              "name": "empty",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "empty"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "points",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "points"
+            },
+            {
+              "kind": "field",
+              "name": "series",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "series"
+            },
+            {
+              "kind": "field",
+              "name": "title",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "title"
+            },
+            {
+              "kind": "field",
+              "name": "unit",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "unit"
+            }
+          ],
           "slots": [
             {
               "name": "",
@@ -11055,6 +11179,15 @@
           "cssParts": [
             {
               "name": "elevation"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:elevation-select",
+              "type": {
+                "text": "CustomEvent<Record<string, unknown>>"
+              },
+              "description": "Dispatched by contour-elevation."
             }
           ]
         },
@@ -34105,7 +34238,7 @@
           "kind": "custom-element-definition",
           "name": "contour-elevation",
           "declaration": {
-            "name": "ContourElement",
+            "name": "ContourElevationElement",
             "module": "dist/contour-wc.esm.js"
           }
         },

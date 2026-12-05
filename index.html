@@ -19959,6 +19959,7 @@ el.batch(() =&gt; {
  <span class="ds-spec__name">Tooltip</span>
  <span class="ds-spec__token">contour-tooltip</span>
             </div>
+            <p class="ds-spec__desc"><code>text</code> is the content, <code>anchor</code> a selector for the trigger, <code>trigger</code> the open event (<code>hover</code> default, or <code>focus</code>/<code>click</code>), <code>delay</code> the hover delay in ms. Open state: the host gains <code>is-open</code>/<code>:popover-open</code> while shown and closes on pointer-leave, blur or Escape; focus is never moved into a tooltip and returns to the anchor.</p>
             <div class="ds-example" data-generated="wrap"><div data-snippet>
  <contour-tooltip id="tip-wc" text="A hint tooltip." anchor="#tip-trigger-wc"></contour-tooltip>
  <button class="c-btn c-btn--secondary" type="button" id="tip-trigger-wc">Hover me</button>
@@ -19984,6 +19985,35 @@ el.batch(() =&gt; {
 
           <div class="ds-spec">
             <div class="ds-spec__head">
+ <span class="ds-spec__name">Context menu</span>
+ <span class="ds-spec__token">contour-context-menu</span>
+            </div>
+            <p class="ds-spec__desc"><code>items</code> is a JSON array of labels or <code>{ label }</code> objects; <code>trigger</code> is a selector for the element whose right-click opens the menu. Open state: the host gains <code>is-open</code>/<code>:popover-open</code>, is positioned <code>fixed</code> at the pointer (clamped to the viewport) and focuses the first enabled item. <code>contour:select</code> fires with <code>{ label }</code>; Escape closes and returns focus to the opener. Right-click the target below to open it.</p>
+            <div class="ds-example" data-generated="wrap"><div data-snippet>
+ <contour-context-menu id="ctx-wc" trigger="#ctx-trigger-wc" items="[&quot;Copy&quot;,&quot;Paste&quot;,&quot;Delete&quot;]"></contour-context-menu>
+ <button class="c-btn c-btn--secondary" type="button" id="ctx-trigger-wc">Right-click me</button>
+            </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-398" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-398">&lt;div&gt;
+  &lt;contour-context-menu id="ctx-wc" trigger="#ctx-trigger-wc" items="[&amp;quot;Copy&amp;quot;,&amp;quot;Paste&amp;quot;,&amp;quot;Delete&amp;quot;]"&gt;&lt;/contour-context-menu&gt;
+  &lt;button class="c-btn c-btn--secondary" type="button" id="ctx-trigger-wc"&gt;Right-click me&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+          </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
  <span class="ds-spec__name">Shortcut list</span>
  <span class="ds-spec__token">contour-shortcut-list</span>
             </div>
@@ -19997,13 +20027,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-398" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-399" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-398">&lt;contour-shortcut-list title="Shortcuts"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-399">&lt;contour-shortcut-list title="Shortcuts"&gt;
   &lt;contour-shortcut-row key="Ctrl+S" desc="Save"&gt;&lt;/contour-shortcut-row&gt;
   &lt;contour-shortcut-row key="Ctrl+Z" desc="Undo"&gt;&lt;/contour-shortcut-row&gt;
   &lt;contour-shortcut-row key="?" desc="Keyboard help"&gt;&lt;/contour-shortcut-row&gt;
@@ -20023,13 +20053,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-399" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-400" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-399">&lt;contour-shortcut-row key="Ctrl+S" desc="Save"&gt;&lt;/contour-shortcut-row&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-400">&lt;contour-shortcut-row key="Ctrl+S" desc="Save"&gt;&lt;/contour-shortcut-row&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -20048,13 +20078,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-400" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-401" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-400">&lt;contour-shortcut-panel title="Panel"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-401">&lt;contour-shortcut-panel title="Panel"&gt;
   &lt;contour-shortcut-row key="Ctrl+S" desc="Save"&gt;&lt;/contour-shortcut-row&gt;
   &lt;contour-shortcut-row key="Ctrl+Z" desc="Undo"&gt;&lt;/contour-shortcut-row&gt;
 &lt;/contour-shortcut-panel&gt;</code></pre>
@@ -20080,13 +20110,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-401" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-402" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-401">&lt;div&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-402">&lt;div&gt;
   &lt;button class="c-btn" type="button" onclick="document.getElementById('scov-demo').show()"&gt;Open shortcut overlay&lt;/button&gt;
   &lt;contour-shortcut-overlay id="scov-demo" title="Keyboard shortcuts"&gt;
     &lt;contour-shortcut-row key="Ctrl+S" desc="Save"&gt;&lt;/contour-shortcut-row&gt;
@@ -20120,13 +20150,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-402" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-403" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-402">&lt;contour-table columns="[&amp;quot;Name&amp;quot;,{&amp;quot;label&amp;quot;:&amp;quot;Value&amp;quot;,&amp;quot;sort&amp;quot;:true,&amp;quot;sortType&amp;quot;:&amp;quot;number&amp;quot;}]" rows="[[&amp;quot;Alpha&amp;quot;,&amp;quot;1&amp;quot;],[&amp;quot;Beta&amp;quot;,&amp;quot;2&amp;quot;],[&amp;quot;Gamma&amp;quot;,&amp;quot;3&amp;quot;],[&amp;quot;Delta&amp;quot;,&amp;quot;4&amp;quot;]]" page-size="2"&gt;&lt;/contour-table&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-403">&lt;contour-table columns="[&amp;quot;Name&amp;quot;,{&amp;quot;label&amp;quot;:&amp;quot;Value&amp;quot;,&amp;quot;sort&amp;quot;:true,&amp;quot;sortType&amp;quot;:&amp;quot;number&amp;quot;}]" rows="[[&amp;quot;Alpha&amp;quot;,&amp;quot;1&amp;quot;],[&amp;quot;Beta&amp;quot;,&amp;quot;2&amp;quot;],[&amp;quot;Gamma&amp;quot;,&amp;quot;3&amp;quot;],[&amp;quot;Delta&amp;quot;,&amp;quot;4&amp;quot;]]" page-size="2"&gt;&lt;/contour-table&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -20147,13 +20177,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-403" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-404" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-403">&lt;contour-table-wrap&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-404">&lt;contour-table-wrap&gt;
   &lt;table class="c-table"&gt;
     &lt;thead&gt;
       &lt;tr&gt;
@@ -20188,13 +20218,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-404" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-405" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-404">&lt;contour-data-table columns="[&amp;quot;Route&amp;quot;,&amp;quot;Trips&amp;quot;]" rows="[[&amp;quot;North loop&amp;quot;,42],[&amp;quot;South loop&amp;quot;,31]]" page-size="2"&gt;&lt;/contour-data-table&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-405">&lt;contour-data-table columns="[&amp;quot;Route&amp;quot;,&amp;quot;Trips&amp;quot;]" rows="[[&amp;quot;North loop&amp;quot;,42],[&amp;quot;South loop&amp;quot;,31]]" page-size="2"&gt;&lt;/contour-data-table&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -20210,13 +20240,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-405" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-406" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-405">&lt;contour-kpi value="42" label="Rows" delta="3" direction="up"&gt;&lt;/contour-kpi&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-406">&lt;contour-kpi value="42" label="Rows" delta="3" direction="up"&gt;&lt;/contour-kpi&gt;</code></pre>
                       </div>
                     </details></div>
           <div class="ds-example"><button class="c-btn c-btn--sm" type="button" onclick="this.closest('.ds-spec').querySelector('contour-kpi').setAttribute('value', String(Math.round(Math.random()*100)))">Randomise value</button></div>
@@ -20233,13 +20263,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-406" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-407" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-406">&lt;contour-data-quality variant="checklist" label="Data checks" checks="[{&amp;quot;label&amp;quot;:&amp;quot;CRS declared&amp;quot;,&amp;quot;status&amp;quot;:&amp;quot;pass&amp;quot;},{&amp;quot;label&amp;quot;:&amp;quot;Geometry coverage&amp;quot;,&amp;quot;status&amp;quot;:&amp;quot;warn&amp;quot;,&amp;quot;detail&amp;quot;:&amp;quot;12 of 480 rows have no geometry.&amp;quot;},{&amp;quot;label&amp;quot;:&amp;quot;Licence&amp;quot;,&amp;quot;status&amp;quot;:&amp;quot;fail&amp;quot;,&amp;quot;detail&amp;quot;:&amp;quot;Attribution is missing.&amp;quot;}]"&gt;&lt;/contour-data-quality&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-407">&lt;contour-data-quality variant="checklist" label="Data checks" checks="[{&amp;quot;label&amp;quot;:&amp;quot;CRS declared&amp;quot;,&amp;quot;status&amp;quot;:&amp;quot;pass&amp;quot;},{&amp;quot;label&amp;quot;:&amp;quot;Geometry coverage&amp;quot;,&amp;quot;status&amp;quot;:&amp;quot;warn&amp;quot;,&amp;quot;detail&amp;quot;:&amp;quot;12 of 480 rows have no geometry.&amp;quot;},{&amp;quot;label&amp;quot;:&amp;quot;Licence&amp;quot;,&amp;quot;status&amp;quot;:&amp;quot;fail&amp;quot;,&amp;quot;detail&amp;quot;:&amp;quot;Attribution is missing.&amp;quot;}]"&gt;&lt;/contour-data-quality&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -20255,13 +20285,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-407" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-408" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-407">&lt;contour-stat value="42" label="Users"&gt;&lt;/contour-stat&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-408">&lt;contour-stat value="42" label="Users"&gt;&lt;/contour-stat&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -20277,13 +20307,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-408" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-409" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-408">&lt;contour-metrics items="[{&amp;quot;label&amp;quot;:&amp;quot;Routes&amp;quot;,&amp;quot;value&amp;quot;:&amp;quot;128&amp;quot;},{&amp;quot;label&amp;quot;:&amp;quot;Trips&amp;quot;,&amp;quot;value&amp;quot;:&amp;quot;1 024&amp;quot;}]"&gt;&lt;/contour-metrics&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-409">&lt;contour-metrics items="[{&amp;quot;label&amp;quot;:&amp;quot;Routes&amp;quot;,&amp;quot;value&amp;quot;:&amp;quot;128&amp;quot;},{&amp;quot;label&amp;quot;:&amp;quot;Trips&amp;quot;,&amp;quot;value&amp;quot;:&amp;quot;1 024&amp;quot;}]"&gt;&lt;/contour-metrics&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -20301,13 +20331,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-409" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-410" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-409">&lt;div class="c-stack"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-410">&lt;div class="c-stack"&gt;
   &lt;contour-readout src="/data/readout.json"&gt;&lt;/contour-readout&gt;
 &lt;/div&gt;</code></pre>
                       </div>
@@ -20327,13 +20357,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-410" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-411" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-410">&lt;div class="c-stack"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-411">&lt;div class="c-stack"&gt;
   &lt;contour-readout rows="[{&amp;quot;key&amp;quot;:&amp;quot;K&amp;quot;,&amp;quot;value&amp;quot;:&amp;quot;V&amp;quot;}]"&gt;&lt;/contour-readout&gt;
 &lt;/div&gt;</code></pre>
                       </div>
@@ -20351,13 +20381,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-411" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-412" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-411">&lt;contour-instrument rows="[{&amp;quot;key&amp;quot;:&amp;quot;Temp&amp;quot;,&amp;quot;value&amp;quot;:&amp;quot;22°C&amp;quot;}]"&gt;&lt;/contour-instrument&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-412">&lt;contour-instrument rows="[{&amp;quot;key&amp;quot;:&amp;quot;Temp&amp;quot;,&amp;quot;value&amp;quot;:&amp;quot;22°C&amp;quot;}]"&gt;&lt;/contour-instrument&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -20373,13 +20403,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-412" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-413" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-412">&lt;contour-survey date="2026-01-01" instrument="Sensor A"&gt;&lt;/contour-survey&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-413">&lt;contour-survey date="2026-01-01" instrument="Sensor A"&gt;&lt;/contour-survey&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -20395,13 +20425,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-413" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-414" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-413">&lt;contour-timeline items="[{&amp;quot;time&amp;quot;:&amp;quot;09:00&amp;quot;,&amp;quot;title&amp;quot;:&amp;quot;Start&amp;quot;}]"&gt;&lt;/contour-timeline&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-414">&lt;contour-timeline items="[{&amp;quot;time&amp;quot;:&amp;quot;09:00&amp;quot;,&amp;quot;title&amp;quot;:&amp;quot;Start&amp;quot;}]"&gt;&lt;/contour-timeline&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -20417,13 +20447,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-414" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-415" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-414">&lt;contour-activity items="[{&amp;quot;text&amp;quot;:&amp;quot;Event&amp;quot;}]"&gt;&lt;/contour-activity&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-415">&lt;contour-activity items="[{&amp;quot;text&amp;quot;:&amp;quot;Event&amp;quot;}]"&gt;&lt;/contour-activity&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -20439,13 +20469,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-415" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-416" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-415">&lt;contour-activity-feed class="c-activity-feed" items="[&amp;quot;Server rebooted&amp;quot;,&amp;quot;Route recalculated&amp;quot;,&amp;quot;New waypoint added&amp;quot;]" unread-only&gt;&lt;/contour-activity-feed&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-416">&lt;contour-activity-feed class="c-activity-feed" items="[&amp;quot;Server rebooted&amp;quot;,&amp;quot;Route recalculated&amp;quot;,&amp;quot;New waypoint added&amp;quot;]" unread-only&gt;&lt;/contour-activity-feed&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -20461,13 +20491,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-416" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-417" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-416">&lt;contour-chart series="[{&amp;quot;values&amp;quot;:[3,7,2,9,5]}]" axis="Value" brush brush-min="0" brush-max="10" brush-start="2" brush-end="8"&gt;&lt;/contour-chart&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-417">&lt;contour-chart series="[{&amp;quot;values&amp;quot;:[3,7,2,9,5]}]" axis="Value" brush brush-min="0" brush-max="10" brush-start="2" brush-end="8"&gt;&lt;/contour-chart&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -20483,13 +20513,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-417" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-418" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-417">&lt;contour-streaming-chart line="M0,60 L300,60"&gt;&lt;/contour-streaming-chart&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-418">&lt;contour-streaming-chart line="M0,60 L300,60"&gt;&lt;/contour-streaming-chart&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -20505,13 +20535,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-418" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-419" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-418">&lt;contour-sparkline points="[0.2,0.5,0.8,0.4,0.9]"&gt;&lt;/contour-sparkline&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-419">&lt;contour-sparkline points="[0.2,0.5,0.8,0.4,0.9]"&gt;&lt;/contour-sparkline&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -20527,13 +20557,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-419" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-420" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-419">&lt;contour-gauge value="72" min="0" max="100" heading="CPU" thresholds="[{&amp;quot;value&amp;quot;:50,&amp;quot;color&amp;quot;:&amp;quot;var(--color-warning)&amp;quot;},{&amp;quot;value&amp;quot;:80,&amp;quot;color&amp;quot;:&amp;quot;var(--color-danger)&amp;quot;}]"&gt;&lt;/contour-gauge&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-420">&lt;contour-gauge value="72" min="0" max="100" heading="CPU" thresholds="[{&amp;quot;value&amp;quot;:50,&amp;quot;color&amp;quot;:&amp;quot;var(--color-warning)&amp;quot;},{&amp;quot;value&amp;quot;:80,&amp;quot;color&amp;quot;:&amp;quot;var(--color-danger)&amp;quot;}]"&gt;&lt;/contour-gauge&gt;</code></pre>
                       </div>
                     </details></div>
           <div class="ds-example"><button class="c-btn c-btn--sm" type="button" onclick="this.closest('.ds-spec').querySelector('contour-gauge').setAttribute('value', String(Math.round(Math.random()*100)))">Randomise value</button></div>
@@ -20550,13 +20580,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-420" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-421" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-420">&lt;contour-donut items="[{&amp;quot;label&amp;quot;:&amp;quot;Walks&amp;quot;,&amp;quot;value&amp;quot;:40,&amp;quot;color&amp;quot;:&amp;quot;var(--color-primary)&amp;quot;},{&amp;quot;label&amp;quot;:&amp;quot;Rides&amp;quot;,&amp;quot;value&amp;quot;:60,&amp;quot;color&amp;quot;:&amp;quot;var(--color-accent)&amp;quot;}]" value="100"&gt;&lt;/contour-donut&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-421">&lt;contour-donut items="[{&amp;quot;label&amp;quot;:&amp;quot;Walks&amp;quot;,&amp;quot;value&amp;quot;:40,&amp;quot;color&amp;quot;:&amp;quot;var(--color-primary)&amp;quot;},{&amp;quot;label&amp;quot;:&amp;quot;Rides&amp;quot;,&amp;quot;value&amp;quot;:60,&amp;quot;color&amp;quot;:&amp;quot;var(--color-accent)&amp;quot;}]" value="100"&gt;&lt;/contour-donut&gt;</code></pre>
                       </div>
                     </details></div>
           <div class="ds-example"><button class="c-btn c-btn--sm" type="button" onclick="this.closest('.ds-spec').querySelector('contour-donut').setAttribute('items', JSON.stringify([{label:'A',value:Math.round(Math.random()*100)},{label:'B',value:Math.round(Math.random()*100)}]))">Randomise values</button></div>
@@ -20573,13 +20603,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-421" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-422" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-421">&lt;contour-stacked-bar segments="[{&amp;quot;label&amp;quot;:&amp;quot;Walks&amp;quot;,&amp;quot;value&amp;quot;:30,&amp;quot;color&amp;quot;:&amp;quot;var(--color-primary)&amp;quot;},{&amp;quot;label&amp;quot;:&amp;quot;Rides&amp;quot;,&amp;quot;value&amp;quot;:70,&amp;quot;color&amp;quot;:&amp;quot;var(--color-accent)&amp;quot;}]"&gt;&lt;/contour-stacked-bar&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-422">&lt;contour-stacked-bar segments="[{&amp;quot;label&amp;quot;:&amp;quot;Walks&amp;quot;,&amp;quot;value&amp;quot;:30,&amp;quot;color&amp;quot;:&amp;quot;var(--color-primary)&amp;quot;},{&amp;quot;label&amp;quot;:&amp;quot;Rides&amp;quot;,&amp;quot;value&amp;quot;:70,&amp;quot;color&amp;quot;:&amp;quot;var(--color-accent)&amp;quot;}]"&gt;&lt;/contour-stacked-bar&gt;</code></pre>
                       </div>
                     </details></div>
           <div class="ds-example"><button class="c-btn c-btn--sm" type="button" onclick="this.closest('.ds-spec').querySelector('contour-stacked-bar').setAttribute('segments', JSON.stringify([{label:'A',value:Math.round(Math.random()*100)},{label:'B',value:Math.round(Math.random()*100)}]))">Randomise segments</button></div>
@@ -20596,13 +20626,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-422" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-423" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-422">&lt;contour-category items="[{&amp;quot;label&amp;quot;:&amp;quot;A&amp;quot;,&amp;quot;value&amp;quot;:10},{&amp;quot;label&amp;quot;:&amp;quot;B&amp;quot;,&amp;quot;value&amp;quot;:20}]"&gt;&lt;/contour-category&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-423">&lt;contour-category items="[{&amp;quot;label&amp;quot;:&amp;quot;A&amp;quot;,&amp;quot;value&amp;quot;:10},{&amp;quot;label&amp;quot;:&amp;quot;B&amp;quot;,&amp;quot;value&amp;quot;:20}]"&gt;&lt;/contour-category&gt;</code></pre>
                       </div>
                     </details></div>
           <div class="ds-example"><button class="c-btn c-btn--sm" type="button" onclick="this.closest('.ds-spec').querySelector('contour-category').setAttribute('items', JSON.stringify([{label:'X',value:Math.round(Math.random()*50)},{label:'Y',value:Math.round(Math.random()*50)},{label:'Z',value:Math.round(Math.random()*50)}]))">Randomise items</button></div>
@@ -20619,13 +20649,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-423" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-424" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-423">&lt;contour-axis values="[0,25,50,75,100]" orientation="horizontal"&gt;&lt;/contour-axis&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-424">&lt;contour-axis values="[0,25,50,75,100]" orientation="horizontal"&gt;&lt;/contour-axis&gt;</code></pre>
                       </div>
                     </details></div>
           <div class="ds-example"><button class="c-btn c-btn--sm" type="button" onclick="this.closest('.ds-spec').querySelector('contour-axis').setAttribute('values', JSON.stringify([0,Math.round(Math.random()*25),Math.round(Math.random()*50+25),Math.round(Math.random()*25+75),100]))">Randomise ticks</button></div>
@@ -20642,13 +20672,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-424" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-425" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-424">&lt;contour-brush min="0" max="100" start="20" end="80"&gt;&lt;/contour-brush&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-425">&lt;contour-brush min="0" max="100" start="20" end="80"&gt;&lt;/contour-brush&gt;</code></pre>
                       </div>
                     </details></div>
           <div class="ds-example"><button class="c-btn c-btn--sm" type="button" onclick="var b=this.closest('.ds-spec').querySelector('contour-brush'); b.setAttribute('start', String(Math.round(Math.random()*50))); b.setAttribute('end', String(50+Math.round(Math.random()*50)))">Randomise range</button></div>
@@ -20665,13 +20695,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-425" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-426" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-425">&lt;contour-threshold value="80" label="Limit"&gt;&lt;/contour-threshold&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-426">&lt;contour-threshold value="80" label="Limit"&gt;&lt;/contour-threshold&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -20687,13 +20717,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-426" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-427" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-426">&lt;contour-annotation label="Note" x="50%" y="50%"&gt;&lt;/contour-annotation&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-427">&lt;contour-annotation label="Note" x="50%" y="50%"&gt;&lt;/contour-annotation&gt;</code></pre>
                       </div>
                     </details></div>
           <div class="ds-example"><button class="c-btn c-btn--sm" type="button" onclick="var a=this.closest('.ds-spec').querySelector('contour-annotation'); a.setAttribute('x', Math.round(Math.random()*100)+'%'); a.setAttribute('y', Math.round(Math.random()*100)+'%'); a.setAttribute('label', 'Note '+Math.round(Math.random()*9+1))">Randomise position</button></div>
@@ -20710,13 +20740,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-427" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-428" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-427">&lt;contour-legend items="[{&amp;quot;label&amp;quot;:&amp;quot;A&amp;quot;,&amp;quot;color&amp;quot;:&amp;quot;var(--chart-1)&amp;quot;}]" title="Legend"&gt;&lt;/contour-legend&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-428">&lt;contour-legend items="[{&amp;quot;label&amp;quot;:&amp;quot;A&amp;quot;,&amp;quot;color&amp;quot;:&amp;quot;var(--chart-1)&amp;quot;}]" title="Legend"&gt;&lt;/contour-legend&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -20732,13 +20762,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-428" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-429" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-428">&lt;contour-bivariate-legend size="3" axis-x="X" axis-y="Y" colors="[&amp;quot;#e8e8e8&amp;quot;,&amp;quot;#b5c0da&amp;quot;,&amp;quot;#2a5a99&amp;quot;,&amp;quot;#e4acac&amp;quot;,&amp;quot;#b07f99&amp;quot;,&amp;quot;#2d3a6b&amp;quot;,&amp;quot;#c85a5a&amp;quot;,&amp;quot;#994d6e&amp;quot;,&amp;quot;#2a1a30&amp;quot;]"&gt;&lt;/contour-bivariate-legend&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-429">&lt;contour-bivariate-legend size="3" axis-x="X" axis-y="Y" colors="[&amp;quot;#e8e8e8&amp;quot;,&amp;quot;#b5c0da&amp;quot;,&amp;quot;#2a5a99&amp;quot;,&amp;quot;#e4acac&amp;quot;,&amp;quot;#b07f99&amp;quot;,&amp;quot;#2d3a6b&amp;quot;,&amp;quot;#c85a5a&amp;quot;,&amp;quot;#994d6e&amp;quot;,&amp;quot;#2a1a30&amp;quot;]"&gt;&lt;/contour-bivariate-legend&gt;</code></pre>
                       </div>
                     </details></div>
           <div class="ds-example"><button class="c-btn c-btn--sm" type="button" onclick="this.closest('.ds-spec').querySelector('contour-bivariate-legend').setAttribute('size', String(Math.round(Math.random()*3+2)))">Randomise size</button></div>
@@ -20755,13 +20785,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-429" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-430" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-429">&lt;contour-bivariate size="4" axis-x="X" axis-y="Y" colors="[&amp;quot;#e8e8e8&amp;quot;,&amp;quot;#b5c0da&amp;quot;,&amp;quot;#6c83b5&amp;quot;,&amp;quot;#2a5a99&amp;quot;,&amp;quot;#e4acac&amp;quot;,&amp;quot;#b07f99&amp;quot;,&amp;quot;#6c5a8a&amp;quot;,&amp;quot;#2d3a6b&amp;quot;,&amp;quot;#c85a5a&amp;quot;,&amp;quot;#994d6e&amp;quot;,&amp;quot;#6b3a5e&amp;quot;,&amp;quot;#2d2a4e&amp;quot;,&amp;quot;#a02020&amp;quot;,&amp;quot;#7a2848&amp;quot;,&amp;quot;#5a2040&amp;quot;,&amp;quot;#2a1a30&amp;quot;]"&gt;&lt;/contour-bivariate&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-430">&lt;contour-bivariate size="4" axis-x="X" axis-y="Y" colors="[&amp;quot;#e8e8e8&amp;quot;,&amp;quot;#b5c0da&amp;quot;,&amp;quot;#6c83b5&amp;quot;,&amp;quot;#2a5a99&amp;quot;,&amp;quot;#e4acac&amp;quot;,&amp;quot;#b07f99&amp;quot;,&amp;quot;#6c5a8a&amp;quot;,&amp;quot;#2d3a6b&amp;quot;,&amp;quot;#c85a5a&amp;quot;,&amp;quot;#994d6e&amp;quot;,&amp;quot;#6b3a5e&amp;quot;,&amp;quot;#2d2a4e&amp;quot;,&amp;quot;#a02020&amp;quot;,&amp;quot;#7a2848&amp;quot;,&amp;quot;#5a2040&amp;quot;,&amp;quot;#2a1a30&amp;quot;]"&gt;&lt;/contour-bivariate&gt;</code></pre>
                       </div>
                     </details></div>
           <div class="ds-example"><button class="c-btn c-btn--sm" type="button" onclick="this.closest('.ds-spec').querySelector('contour-bivariate').setAttribute('colors', JSON.stringify(Array.from({length:9},()=>'#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0'))))">Randomise colors</button></div>
@@ -20778,13 +20808,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-430" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-431" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-430">&lt;contour-heatmap cells="12"&gt;&lt;/contour-heatmap&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-431">&lt;contour-heatmap cells="12"&gt;&lt;/contour-heatmap&gt;</code></pre>
                       </div>
                     </details></div>
           <div class="ds-example"><button class="c-btn c-btn--sm" type="button" onclick="var v=[];for(var i=0;i<3;i++){v[i]=[];for(var j=0;j<3;j++)v[i][j]=Math.round(Math.random()*9+1);}this.closest('.ds-spec').querySelector('contour-heatmap').setAttribute('values', JSON.stringify(v))">Randomise values</button></div>
@@ -20801,13 +20831,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-431" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-432" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-431">&lt;contour-hexbin label="Hexbin" cells="[1,2,3,4,5,6]"&gt;&lt;/contour-hexbin&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-432">&lt;contour-hexbin label="Hexbin" cells="[1,2,3,4,5,6]"&gt;&lt;/contour-hexbin&gt;</code></pre>
                       </div>
                     </details></div>
           <div class="ds-example"><button class="c-btn c-btn--sm" type="button" onclick="var c=[];for(var i=0;i<7;i++)c.push(Math.round(Math.random()*9+1));this.closest('.ds-spec').querySelector('contour-hexbin').setAttribute('cells', JSON.stringify(c))">Randomise 7 cells</button></div>
@@ -20827,13 +20857,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-432" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-433" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-432">&lt;div style="max-inline-size: 16rem"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-433">&lt;div style="max-inline-size: 16rem"&gt;
   &lt;contour-flow-map label="Flow" nodes="[{&amp;quot;label&amp;quot;:&amp;quot;A&amp;quot;,&amp;quot;source&amp;quot;:true},{&amp;quot;label&amp;quot;:&amp;quot;B&amp;quot;,&amp;quot;target&amp;quot;:true}]"&gt;&lt;/contour-flow-map&gt;
 &lt;/div&gt;</code></pre>
                       </div>
@@ -20855,13 +20885,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-433" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-434" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-433">&lt;div style="max-inline-size: 16rem"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-434">&lt;div style="max-inline-size: 16rem"&gt;
   &lt;contour-catchment label="Catchment" area="10" center="0,0"&gt;&lt;/contour-catchment&gt;
 &lt;/div&gt;</code></pre>
                       </div>
@@ -20882,13 +20912,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-434" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-435" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-434">&lt;div style="max-inline-size: 16rem"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-435">&lt;div style="max-inline-size: 16rem"&gt;
   &lt;contour-isochrone label="Isochrone" center="0,0" rings="[&amp;quot;1km&amp;quot;,&amp;quot;2km&amp;quot;,&amp;quot;3km&amp;quot;]"&gt;&lt;/contour-isochrone&gt;
 &lt;/div&gt;</code></pre>
                       </div>
@@ -20910,13 +20940,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-435" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-436" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-435">&lt;div style="max-inline-size: 16rem"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-436">&lt;div style="max-inline-size: 16rem"&gt;
   &lt;contour-contour-plot axis="X" label="Plot"&gt;&lt;/contour-contour-plot&gt;
 &lt;/div&gt;</code></pre>
                       </div>
@@ -20936,13 +20966,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-436" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-437" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-436">&lt;contour-time-range label="Range" ticks="0, 25, 50, 75, 100"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-437">&lt;contour-time-range label="Range" ticks="0, 25, 50, 75, 100"&gt;
   &lt;input type="range" min="0" max="100" value="50" aria-label="Range" /&gt;
 &lt;/contour-time-range&gt;</code></pre>
                       </div>
@@ -20960,13 +20990,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-437" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-438" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-437">&lt;contour-time-slider label="Time" value="50" speed="2" speeds="[0.5,1,2,5]" show-loop current-time="12:00"&gt;&lt;/contour-time-slider&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-438">&lt;contour-time-slider label="Time" value="50" speed="2" speeds="[0.5,1,2,5]" show-loop current-time="12:00"&gt;&lt;/contour-time-slider&gt;</code></pre>
                       </div>
                     </details></div>
           <div class="ds-example"><button class="c-btn c-btn--sm" type="button" onclick="this.closest('.ds-spec').querySelector('contour-time-slider').setAttribute('speed', String((Math.random()*3+0.5).toFixed(1)))">Randomise speed</button></div>
@@ -20983,13 +21013,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-438" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-439" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-438">&lt;contour-chart-grid title="Charts"&gt;&lt;/contour-chart-grid&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-439">&lt;contour-chart-grid title="Charts"&gt;&lt;/contour-chart-grid&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21005,13 +21035,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-439" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-440" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-439">&lt;contour-pivot rows="North,South" columns="A,B" values="revenue" data="[{&amp;quot;row&amp;quot;:&amp;quot;North&amp;quot;,&amp;quot;col&amp;quot;:&amp;quot;A&amp;quot;,&amp;quot;value&amp;quot;:100},{&amp;quot;row&amp;quot;:&amp;quot;North&amp;quot;,&amp;quot;col&amp;quot;:&amp;quot;B&amp;quot;,&amp;quot;value&amp;quot;:200},{&amp;quot;row&amp;quot;:&amp;quot;South&amp;quot;,&amp;quot;col&amp;quot;:&amp;quot;A&amp;quot;,&amp;quot;value&amp;quot;:150}]"&gt;&lt;/contour-pivot&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-440">&lt;contour-pivot rows="North,South" columns="A,B" values="revenue" data="[{&amp;quot;row&amp;quot;:&amp;quot;North&amp;quot;,&amp;quot;col&amp;quot;:&amp;quot;A&amp;quot;,&amp;quot;value&amp;quot;:100},{&amp;quot;row&amp;quot;:&amp;quot;North&amp;quot;,&amp;quot;col&amp;quot;:&amp;quot;B&amp;quot;,&amp;quot;value&amp;quot;:200},{&amp;quot;row&amp;quot;:&amp;quot;South&amp;quot;,&amp;quot;col&amp;quot;:&amp;quot;A&amp;quot;,&amp;quot;value&amp;quot;:150}]"&gt;&lt;/contour-pivot&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21028,13 +21058,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-440" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-441" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-440">&lt;contour-query-builder fields="[{&amp;quot;value&amp;quot;:&amp;quot;status&amp;quot;,&amp;quot;label&amp;quot;:&amp;quot;Status&amp;quot;,&amp;quot;type&amp;quot;:&amp;quot;enum&amp;quot;,&amp;quot;options&amp;quot;:[&amp;quot;active&amp;quot;,&amp;quot;closed&amp;quot;]},{&amp;quot;value&amp;quot;:&amp;quot;region&amp;quot;,&amp;quot;label&amp;quot;:&amp;quot;Region&amp;quot;}]" query="[{&amp;quot;field&amp;quot;:&amp;quot;status&amp;quot;,&amp;quot;op&amp;quot;:&amp;quot;=&amp;quot;,&amp;quot;value&amp;quot;:&amp;quot;active&amp;quot;}]"&gt;&lt;/contour-query-builder&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-441">&lt;contour-query-builder fields="[{&amp;quot;value&amp;quot;:&amp;quot;status&amp;quot;,&amp;quot;label&amp;quot;:&amp;quot;Status&amp;quot;,&amp;quot;type&amp;quot;:&amp;quot;enum&amp;quot;,&amp;quot;options&amp;quot;:[&amp;quot;active&amp;quot;,&amp;quot;closed&amp;quot;]},{&amp;quot;value&amp;quot;:&amp;quot;region&amp;quot;,&amp;quot;label&amp;quot;:&amp;quot;Region&amp;quot;}]" query="[{&amp;quot;field&amp;quot;:&amp;quot;status&amp;quot;,&amp;quot;op&amp;quot;:&amp;quot;=&amp;quot;,&amp;quot;value&amp;quot;:&amp;quot;active&amp;quot;}]"&gt;&lt;/contour-query-builder&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21051,13 +21081,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-441" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-442" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-441">&lt;contour-column-picker label="Columns" columns="[{&amp;quot;key&amp;quot;:&amp;quot;engine&amp;quot;,&amp;quot;label&amp;quot;:&amp;quot;Engine&amp;quot;},{&amp;quot;key&amp;quot;:&amp;quot;median&amp;quot;,&amp;quot;label&amp;quot;:&amp;quot;Median&amp;quot;},{&amp;quot;key&amp;quot;:&amp;quot;p99&amp;quot;,&amp;quot;label&amp;quot;:&amp;quot;p99&amp;quot;,&amp;quot;checked&amp;quot;:false}]"&gt;&lt;/contour-column-picker&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-442">&lt;contour-column-picker label="Columns" columns="[{&amp;quot;key&amp;quot;:&amp;quot;engine&amp;quot;,&amp;quot;label&amp;quot;:&amp;quot;Engine&amp;quot;},{&amp;quot;key&amp;quot;:&amp;quot;median&amp;quot;,&amp;quot;label&amp;quot;:&amp;quot;Median&amp;quot;},{&amp;quot;key&amp;quot;:&amp;quot;p99&amp;quot;,&amp;quot;label&amp;quot;:&amp;quot;p99&amp;quot;,&amp;quot;checked&amp;quot;:false}]"&gt;&lt;/contour-column-picker&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21086,13 +21116,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-442" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-443" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-442">&lt;div style="aspect-ratio: 16 / 9; max-inline-size: 44rem; display: grid"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-443">&lt;div style="aspect-ratio: 16 / 9; max-inline-size: 44rem; display: grid"&gt;
   &lt;contour-map-area attribution="Map"&gt;&lt;/contour-map-area&gt;
 &lt;/div&gt;</code></pre>
                       </div>
@@ -21112,13 +21142,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-443" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-444" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-443">&lt;div style="aspect-ratio: 16 / 9; max-inline-size: 44rem; display: grid"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-444">&lt;div style="aspect-ratio: 16 / 9; max-inline-size: 44rem; display: grid"&gt;
   &lt;contour-map-slot attribution="Map"&gt;
     &lt;div data-map role="region" aria-label="Map canvas — a live MapLibre map on MapLibre demo tiles (map slot element)"&gt;&lt;/div&gt;
   &lt;/contour-map-slot&gt;
@@ -21138,13 +21168,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-444" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-445" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-444">&lt;contour-map-panel title="Panel"&gt;&lt;/contour-map-panel&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-445">&lt;contour-map-panel title="Panel"&gt;&lt;/contour-map-panel&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21160,13 +21190,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-445" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-446" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-445">&lt;contour-map-footer brand="Contour"&gt;&lt;/contour-map-footer&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-446">&lt;contour-map-footer brand="Contour"&gt;&lt;/contour-map-footer&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21184,13 +21214,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-446" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-447" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-446">&lt;div style="position: relative; block-size: 8rem"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-447">&lt;div style="position: relative; block-size: 8rem"&gt;
   &lt;contour-minimap label="Minimap"&gt;&lt;/contour-minimap&gt;
 &lt;/div&gt;</code></pre>
                       </div>
@@ -21208,13 +21238,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-447" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-448" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-447">&lt;contour-geocoder class="c-geocoder" placeholder="Search places…" results="[{&amp;quot;label&amp;quot;:&amp;quot;Oslo&amp;quot;,&amp;quot;lat&amp;quot;:59.91,&amp;quot;lon&amp;quot;:10.75},{&amp;quot;label&amp;quot;:&amp;quot;Bergen&amp;quot;,&amp;quot;lat&amp;quot;:60.39,&amp;quot;lon&amp;quot;:5.32}]"&gt;&lt;/contour-geocoder&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-448">&lt;contour-geocoder class="c-geocoder" placeholder="Search places…" results="[{&amp;quot;label&amp;quot;:&amp;quot;Oslo&amp;quot;,&amp;quot;lat&amp;quot;:59.91,&amp;quot;lon&amp;quot;:10.75},{&amp;quot;label&amp;quot;:&amp;quot;Bergen&amp;quot;,&amp;quot;lat&amp;quot;:60.39,&amp;quot;lon&amp;quot;:5.32}]"&gt;&lt;/contour-geocoder&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21230,13 +21260,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-448" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-449" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-448">&lt;contour-spatial-filter class="c-spatial-filter" modes="[&amp;quot;rect&amp;quot;,&amp;quot;circle&amp;quot;,&amp;quot;polygon&amp;quot;,&amp;quot;clear&amp;quot;]"&gt;&lt;/contour-spatial-filter&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-449">&lt;contour-spatial-filter class="c-spatial-filter" modes="[&amp;quot;rect&amp;quot;,&amp;quot;circle&amp;quot;,&amp;quot;polygon&amp;quot;,&amp;quot;clear&amp;quot;]"&gt;&lt;/contour-spatial-filter&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21252,13 +21282,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-449" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-450" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-449">&lt;contour-scale-bar value="100" segments="4"&gt;&lt;/contour-scale-bar&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-450">&lt;contour-scale-bar value="100" segments="4"&gt;&lt;/contour-scale-bar&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21276,13 +21306,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-450" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-451" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-450">&lt;div style="position: relative; block-size: 12rem"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-451">&lt;div style="position: relative; block-size: 12rem"&gt;
   &lt;contour-measure label="Distance" value="42 km" line="100px"&gt;&lt;/contour-measure&gt;
 &lt;/div&gt;</code></pre>
                       </div>
@@ -21301,13 +21331,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-451" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-452" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-451">&lt;contour-coordinate value="40.4168,-3.7038" format="dms"&gt;&lt;/contour-coordinate&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-452">&lt;contour-coordinate value="40.4168,-3.7038" format="dms"&gt;&lt;/contour-coordinate&gt;</code></pre>
                       </div>
                     </details></div>
           <div class="ds-example"><button class="c-btn c-btn--sm" type="button" onclick="this.closest('.ds-spec').querySelector('contour-coordinate').setAttribute('value', (Math.random()*180-90).toFixed(4)+','+(Math.random()*360-180).toFixed(4))">Randomise coordinate</button></div>
@@ -21324,13 +21354,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-452" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-453" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-452">&lt;contour-compass label="Compass" needle="45"&gt;&lt;/contour-compass&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-453">&lt;contour-compass label="Compass" needle="45"&gt;&lt;/contour-compass&gt;</code></pre>
                       </div>
                     </details></div>
           <div class="ds-example"><button class="c-btn c-btn--sm" type="button" onclick="this.closest('.ds-spec').querySelector('contour-compass').setAttribute('needle', String(Math.round(Math.random()*360)))">Randomise heading</button></div>
@@ -21347,13 +21377,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-453" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-454" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-453">&lt;contour-layer-panel label="Layers" items="[&amp;quot;L1&amp;quot;]"&gt;&lt;/contour-layer-panel&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-454">&lt;contour-layer-panel label="Layers" items="[&amp;quot;L1&amp;quot;]"&gt;&lt;/contour-layer-panel&gt;</code></pre>
                       </div>
                     </details></div>
           <div class="ds-example"><button class="c-btn c-btn--sm" type="button" onclick="this.closest('.ds-spec').querySelector('contour-layer-panel').setAttribute('items', JSON.stringify(['Layer '+Math.round(Math.random()*9+1),'Layer '+Math.round(Math.random()*9+1)]))">Randomise layers</button></div>
@@ -21370,13 +21400,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-454" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-455" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-454">&lt;contour-layer-switch items="[&amp;quot;A&amp;quot;,&amp;quot;B&amp;quot;]"&gt;&lt;/contour-layer-switch&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-455">&lt;contour-layer-switch items="[&amp;quot;A&amp;quot;,&amp;quot;B&amp;quot;]"&gt;&lt;/contour-layer-switch&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21392,13 +21422,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-455" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-456" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-455">&lt;contour-style-panel title="Style" layers="[{&amp;quot;name&amp;quot;:&amp;quot;Layer 1&amp;quot;,&amp;quot;color&amp;quot;:&amp;quot;#3b82f6&amp;quot;}]"&gt;&lt;/contour-style-panel&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-456">&lt;contour-style-panel title="Style" layers="[{&amp;quot;name&amp;quot;:&amp;quot;Layer 1&amp;quot;,&amp;quot;color&amp;quot;:&amp;quot;#3b82f6&amp;quot;}]"&gt;&lt;/contour-style-panel&gt;</code></pre>
                       </div>
                     </details></div>
           <div class="ds-example"><button class="c-btn c-btn--sm" type="button" onclick="this.closest('.ds-spec').querySelector('contour-style-panel').setAttribute('layers', JSON.stringify([{name:'Layer '+Math.round(Math.random()*9+1),color:'#'+Math.floor(Math.random()*16777215).toString(16)}]))">Randomise layers</button></div>
@@ -21415,13 +21445,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-456" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-457" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-456">&lt;contour-comparison value="50" before="Before" after="After" divider="50%"&gt;&lt;/contour-comparison&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-457">&lt;contour-comparison value="50" before="Before" after="After" divider="50%"&gt;&lt;/contour-comparison&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21437,13 +21467,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-457" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-458" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-457">&lt;contour-advanced title="Advanced"&gt;&lt;/contour-advanced&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-458">&lt;contour-advanced title="Advanced"&gt;&lt;/contour-advanced&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21470,13 +21500,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-458" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-459" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-458">&lt;contour-code&gt;npm install contour-ds&lt;/contour-code&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-459">&lt;contour-code&gt;npm install contour-ds&lt;/contour-code&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21492,13 +21522,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-459" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-460" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-459">&lt;contour-diff before="Before" after="After"&gt;&lt;/contour-diff&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-460">&lt;contour-diff before="Before" after="After"&gt;&lt;/contour-diff&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21514,13 +21544,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-460" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-461" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-460">&lt;contour-do-dont do="Do" dont="Don't"&gt;&lt;/contour-do-dont&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-461">&lt;contour-do-dont do="Do" dont="Don't"&gt;&lt;/contour-do-dont&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21536,13 +21566,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-461" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-462" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-461">&lt;contour-callout title="Heads up" variant="note"&gt;Callout body.&lt;/contour-callout&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-462">&lt;contour-callout title="Heads up" variant="note"&gt;Callout body.&lt;/contour-callout&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21558,13 +21588,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-462" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-463" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-462">&lt;contour-install command="npm install contour-ds"&gt;&lt;/contour-install&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-463">&lt;contour-install command="npm install contour-ds"&gt;&lt;/contour-install&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21580,13 +21610,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-463" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-464" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-463">&lt;contour-version options="[&amp;quot;v1&amp;quot;]"&gt;&lt;/contour-version&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-464">&lt;contour-version options="[&amp;quot;v1&amp;quot;]"&gt;&lt;/contour-version&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21602,13 +21632,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-464" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-465" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-464">&lt;contour-version-banner message="v1.0"&gt;&lt;/contour-version-banner&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-465">&lt;contour-version-banner message="v1.0"&gt;&lt;/contour-version-banner&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21624,13 +21654,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-465" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-466" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-465">&lt;contour-docs-nav title="Nav"&gt;&lt;/contour-docs-nav&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-466">&lt;contour-docs-nav title="Nav"&gt;&lt;/contour-docs-nav&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21646,13 +21676,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-466" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-467" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-466">&lt;contour-pager prev="Prev" next="Next"&gt;&lt;/contour-pager&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-467">&lt;contour-pager prev="Prev" next="Next"&gt;&lt;/contour-pager&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21668,13 +21698,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-467" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-468" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-467">&lt;contour-file-tree items="[{&amp;quot;label&amp;quot;:&amp;quot;src&amp;quot;,&amp;quot;children&amp;quot;:[{&amp;quot;label&amp;quot;:&amp;quot;index.mjs&amp;quot;},{&amp;quot;label&amp;quot;:&amp;quot;core.mjs&amp;quot;}]}]"&gt;&lt;/contour-file-tree&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-468">&lt;contour-file-tree items="[{&amp;quot;label&amp;quot;:&amp;quot;src&amp;quot;,&amp;quot;children&amp;quot;:[{&amp;quot;label&amp;quot;:&amp;quot;index.mjs&amp;quot;},{&amp;quot;label&amp;quot;:&amp;quot;core.mjs&amp;quot;}]}]"&gt;&lt;/contour-file-tree&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21701,13 +21731,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-468" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-469" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-468">&lt;contour-landing-hero title="Build spatial interfaces" text="A token-driven design system." heading="h3" actions="&lt;button class=&amp;quot;c-btn c-btn--primary&amp;quot;&gt;Go&lt;/button&gt;"&gt;&lt;/contour-landing-hero&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-469">&lt;contour-landing-hero title="Build spatial interfaces" text="A token-driven design system." heading="h3" actions="&lt;button class=&amp;quot;c-btn c-btn--primary&amp;quot;&gt;Go&lt;/button&gt;"&gt;&lt;/contour-landing-hero&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21723,13 +21753,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-469" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-470" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-469">&lt;contour-landing-features items="[{&amp;quot;title&amp;quot;:&amp;quot;F1&amp;quot;}]"&gt;&lt;/contour-landing-features&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-470">&lt;contour-landing-features items="[{&amp;quot;title&amp;quot;:&amp;quot;F1&amp;quot;}]"&gt;&lt;/contour-landing-features&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21745,13 +21775,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-470" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-471" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-470">&lt;contour-logos title="Logos"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-471">&lt;contour-logos title="Logos"&gt;
   &lt;span&gt;Logo&lt;/span&gt;
 &lt;/contour-logos&gt;</code></pre>
                       </div>
@@ -21769,13 +21799,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-471" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-472" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-471">&lt;contour-feature title="Feature" body="Description."&gt;&lt;/contour-feature&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-472">&lt;contour-feature title="Feature" body="Description."&gt;&lt;/contour-feature&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21791,13 +21821,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-472" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-473" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-472">&lt;contour-showcase title="Showcase"&gt;&lt;/contour-showcase&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-473">&lt;contour-showcase title="Showcase"&gt;&lt;/contour-showcase&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21813,13 +21843,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-473" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-474" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-473">&lt;contour-price value="99"&gt;&lt;/contour-price&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-474">&lt;contour-price value="99"&gt;&lt;/contour-price&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21835,13 +21865,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-474" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-475" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-474">&lt;contour-pricing&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-475">&lt;contour-pricing&gt;
   &lt;div class="c-price"&gt;
     &lt;span class="c-price__name"&gt;Starter&lt;/span&gt;
     &lt;span class="c-price__amount"&gt;$9&lt;/span&gt;
@@ -21868,13 +21898,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-475" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-476" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-475">&lt;contour-testimonial quote="Great product."&gt;&lt;/contour-testimonial&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-476">&lt;contour-testimonial quote="Great product."&gt;&lt;/contour-testimonial&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21890,13 +21920,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-476" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-477" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-476">&lt;contour-compare yes="Included" no="Not included" text="SSO support"&gt;&lt;/contour-compare&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-477">&lt;contour-compare yes="Included" no="Not included" text="SSO support"&gt;&lt;/contour-compare&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21912,13 +21942,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-477" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-478" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-477">&lt;contour-cta title="Get started"&gt;&lt;/contour-cta&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-478">&lt;contour-cta title="Get started"&gt;&lt;/contour-cta&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21934,13 +21964,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-478" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-479" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-478">&lt;contour-faq question="What is it?" answer="A design system."&gt;&lt;/contour-faq&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-479">&lt;contour-faq question="What is it?" answer="A design system."&gt;&lt;/contour-faq&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21967,13 +21997,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-479" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-480" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-479">&lt;contour-filter-bar label="Filter" items="[&amp;quot;A&amp;quot;]"&gt;&lt;/contour-filter-bar&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-480">&lt;contour-filter-bar label="Filter" items="[&amp;quot;A&amp;quot;]"&gt;&lt;/contour-filter-bar&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -21997,13 +22027,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-480" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-481" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-480">&lt;contour-filter-bar label="Data scope" scope="viewport" clearable count="3"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-481">&lt;contour-filter-bar label="Data scope" scope="viewport" clearable count="3"&gt;
   &lt;span class="c-filter-pill" data-removable&gt;
     &lt;span class="c-filter-pill__key"&gt;Region&lt;/span&gt;
     &lt;span class="c-filter-pill__value"&gt;Madrid&lt;/span&gt;
@@ -22029,13 +22059,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-481" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-482" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-481">&lt;contour-filter-pill active&gt;Active filter&lt;/contour-filter-pill&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-482">&lt;contour-filter-pill active&gt;Active filter&lt;/contour-filter-pill&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -22051,13 +22081,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-482" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-483" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-482">&lt;contour-recipe title="Margherita" head="Pizza" index="01" body="Tomato, mozzarella, basil." tags="italian,vegetarian" url="https://example.com/contour"&gt;&lt;/contour-recipe&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-483">&lt;contour-recipe title="Margherita" head="Pizza" index="01" body="Tomato, mozzarella, basil." tags="italian,vegetarian" url="https://example.com/contour"&gt;&lt;/contour-recipe&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -22084,13 +22114,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-483" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-484" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-483">&lt;contour-affordance&gt;Hint text&lt;/contour-affordance&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-484">&lt;contour-affordance&gt;Hint text&lt;/contour-affordance&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -22106,13 +22136,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-484" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-485" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-484">&lt;contour-affordances name="Affordance"&gt;&lt;/contour-affordances&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-485">&lt;contour-affordances name="Affordance"&gt;&lt;/contour-affordances&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -22128,13 +22158,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-485" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-486" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-485">&lt;contour-draggable&gt;Drag me&lt;/contour-draggable&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-486">&lt;contour-draggable&gt;Drag me&lt;/contour-draggable&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -22150,13 +22180,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-486" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-487" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-486">&lt;contour-drag-handle label="Drag" style="block-size: 2rem; inline-size: 2rem"&gt;&lt;/contour-drag-handle&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-487">&lt;contour-drag-handle label="Drag" style="block-size: 2rem; inline-size: 2rem"&gt;&lt;/contour-drag-handle&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -22172,13 +22202,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-487" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-488" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-487">&lt;contour-drop-zone label="Drop here"&gt;&lt;/contour-drop-zone&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-488">&lt;contour-drop-zone label="Drop here"&gt;&lt;/contour-drop-zone&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -22194,13 +22224,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-488" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-489" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-488">&lt;contour-drop-indicator label="Drop"&gt;&lt;/contour-drop-indicator&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-489">&lt;contour-drop-indicator label="Drop"&gt;&lt;/contour-drop-indicator&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -22229,13 +22259,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-489" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-490" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-489">&lt;div style="max-block-size: 12rem; overflow: hidden"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-490">&lt;div style="max-block-size: 12rem; overflow: hidden"&gt;
   &lt;contour-app title="App" inert&gt;&lt;/contour-app&gt;
 &lt;/div&gt;</code></pre>
                       </div>
@@ -22253,13 +22283,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-490" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-491" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-490">&lt;contour-app-body title="Body" inert&gt;&lt;/contour-app-body&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-491">&lt;contour-app-body title="Body" inert&gt;&lt;/contour-app-body&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -22275,13 +22305,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-491" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-492" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-491">&lt;contour-dash-shell title="Dashboard"&gt;&lt;/contour-dash-shell&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-492">&lt;contour-dash-shell title="Dashboard"&gt;&lt;/contour-dash-shell&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -22297,13 +22327,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-492" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-493" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-492">&lt;contour-dash-toolbar title="Toolbar"&gt;&lt;/contour-dash-toolbar&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-493">&lt;contour-dash-toolbar title="Toolbar"&gt;&lt;/contour-dash-toolbar&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -22319,13 +22349,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-493" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-494" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-493">&lt;contour-dash-freshness label="Freshness" value="Now"&gt;&lt;/contour-dash-freshness&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-494">&lt;contour-dash-freshness label="Freshness" value="Now"&gt;&lt;/contour-dash-freshness&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -22341,13 +22371,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-494" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-495" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-494">&lt;contour-dash-kpi-row title="KPI Row"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-495">&lt;contour-dash-kpi-row title="KPI Row"&gt;
   &lt;span&gt;KPI&lt;/span&gt;
 &lt;/contour-dash-kpi-row&gt;</code></pre>
                       </div>
@@ -22369,13 +22399,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-495" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-496" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-495">&lt;contour-dashboard-grid cols="3" gap="1rem"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-496">&lt;contour-dashboard-grid cols="3" gap="1rem"&gt;
   &lt;contour-card title="Trips"&gt;&lt;/contour-card&gt;
   &lt;contour-card title="Stops"&gt;&lt;/contour-card&gt;
   &lt;contour-card title="Alerts"&gt;&lt;/contour-card&gt;
@@ -22395,13 +22425,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-496" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-497" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-496">&lt;contour-analysis-stack title="Route analysis"&gt;&lt;/contour-analysis-stack&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-497">&lt;contour-analysis-stack title="Route analysis"&gt;&lt;/contour-analysis-stack&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -22417,13 +22447,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-497" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-498" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-497">&lt;contour-docs-shell title="Docs" heading="h3"&gt;&lt;/contour-docs-shell&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-498">&lt;contour-docs-shell title="Docs" heading="h3"&gt;&lt;/contour-docs-shell&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -22439,13 +22469,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-498" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-499" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-498">&lt;contour-split-view class="c-split-view" direction="horizontal" value="40" left-label="Source" right-label="Preview"&gt;&lt;/contour-split-view&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-499">&lt;contour-split-view class="c-split-view" direction="horizontal" value="40" left-label="Source" right-label="Preview"&gt;&lt;/contour-split-view&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -22461,13 +22491,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-499" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-500" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-499">&lt;contour-saved-view class="c-saved-view" name="Morning commute" updated="2 hours ago" source="GPS trace" active&gt;&lt;/contour-saved-view&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-500">&lt;contour-saved-view class="c-saved-view" name="Morning commute" updated="2 hours ago" source="GPS trace" active&gt;&lt;/contour-saved-view&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -22483,13 +22513,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-500" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-501" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-500">&lt;contour-provenance class="c-provenance" source="GPS trace #442" confidence="high" resolution="1.5 m" coverage="98%" methodology="Kalman filter"&gt;&lt;/contour-provenance&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-501">&lt;contour-provenance class="c-provenance" source="GPS trace #442" confidence="high" resolution="1.5 m" coverage="98%" methodology="Kalman filter"&gt;&lt;/contour-provenance&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -22505,13 +22535,13 @@ el.batch(() =&gt; {
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-501" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-502" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-501">&lt;contour-feature-inspector class="c-feature-inspector" title="Route analysis" open data="{&amp;quot;distance&amp;quot;:&amp;quot;16.4 km&amp;quot;,&amp;quot;elevation&amp;quot;:&amp;quot;340 m&amp;quot;}"&gt;&lt;/contour-feature-inspector&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-502">&lt;contour-feature-inspector class="c-feature-inspector" title="Route analysis" open data="{&amp;quot;distance&amp;quot;:&amp;quot;16.4 km&amp;quot;,&amp;quot;elevation&amp;quot;:&amp;quot;340 m&amp;quot;}"&gt;&lt;/contour-feature-inspector&gt;</code></pre>
                       </div>
                     </details></div>
           </div>
@@ -22532,7 +22562,7 @@ el.batch(() =&gt; {
             <div class="c-panel__body">
               <div class="c-table-wrap">
                 <table class="c-table">
-                  <caption>Component attribute reference (230 blocks)</caption>
+                  <caption>Component attribute reference (231 blocks)</caption>
                   <thead>
                     <tr>
                       <th>Block</th>
@@ -23198,6 +23228,14 @@ el.batch(() =&gt; {
       <td>—</td>
       <td>—</td>
       <td>—</td>
+    </tr>
+
+    <tr>
+      <td><code>c-elevation</code></td>
+      <td><code>points</code>, <code>series</code>, <code>unit</code>, <code>distance-unit</code>, <code>label</code>, <code>title</code>, <code>color</code></td>
+      <td>—</td>
+      <td><code>(default)</code></td>
+      <td><code>elevation</code></td>
     </tr>
 
     <tr>
@@ -24389,6 +24427,7 @@ el.batch(() =&gt; {
               </div>
             </div>
           </div>
+
         </section>
 
         <!-- ===================== 23 · MAP ENGINE ===================== -->
@@ -24442,14 +24481,14 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>Adapter</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-502" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-503" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
                         <div class="ds-code__note">Engine adapter — this glue needs a map or data engine (MapLibre/Mapbox or a data source). It is not standalone runtime.</div>
-                        <pre class="ds-code__pre"><code id="ds-code-502">&lt;pre class="hljs"&gt;&lt;code class="language-javascript"&gt;// Plain JS — mount Contour chrome on a live MapLibre instance
+                        <pre class="ds-code__pre"><code id="ds-code-503">&lt;pre class="hljs"&gt;&lt;code class="language-javascript"&gt;// Plain JS — mount Contour chrome on a live MapLibre instance
 const map = new maplibregl.Map({ container: "map", style, center, zoom });
 const area = document.querySelector("contour-map-area");
 area.attachMap(map);                 // store the engine reference
@@ -24477,13 +24516,13 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-503" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-504" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-503">&lt;div class="c-map-popup"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-504">&lt;div class="c-map-popup"&gt;
   &lt;div class="c-map-popup__title"&gt;Route info&lt;/div&gt;
   &lt;div class="c-map-popup__body"&gt;12 min&lt;/div&gt;
 &lt;/div&gt;</code></pre>
@@ -24518,13 +24557,13 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-504" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-505" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-504">&lt;div class="c-table-wrap"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-505">&lt;div class="c-table-wrap"&gt;
   &lt;table class="c-table"&gt;
     &lt;thead&gt;
       &lt;tr&gt;
@@ -24623,13 +24662,13 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-505" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-506" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-505">&lt;contour-table&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-506">&lt;contour-table&gt;
   &lt;tbody&gt;
     &lt;tr data-row="{&amp;quot;lat&amp;quot;:51.5,&amp;quot;lon&amp;quot;:-0.1,&amp;quot;name&amp;quot;:&amp;quot;London&amp;quot;}"&gt;
       &lt;td&gt;London&lt;/td&gt;
@@ -24660,13 +24699,13 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-506" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-507" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-506">&lt;contour-time-series current-time="0" is-playing="false" speeds="[0.5, 1, 2, 4]"&gt;&lt;/contour-time-series&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-507">&lt;contour-time-series current-time="0" is-playing="false" speeds="[0.5, 1, 2, 4]"&gt;&lt;/contour-time-series&gt;</code></pre>
                       </div>
                     </details></div>
               <p class="muted" style="font-size: var(--type-xs)">
@@ -24690,13 +24729,13 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-507" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-508" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-507">&lt;contour-map-area style="aspect-ratio: 16 / 9; max-inline-size: 44rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;&lt;/contour-map-area&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-508">&lt;contour-map-area style="aspect-ratio: 16 / 9; max-inline-size: 44rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;&lt;/contour-map-area&gt;</code></pre>
                       </div>
                     </details></div>
               <p class="muted" style="font-size: var(--type-xs)">
@@ -24721,13 +24760,13 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-508" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-509" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-508">&lt;contour-chart data-table series="[{&amp;quot;label&amp;quot;:&amp;quot;Rivers&amp;quot;,&amp;quot;values&amp;quot;:[10,20,30]}]"&gt;&lt;/contour-chart&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-509">&lt;contour-chart data-table series="[{&amp;quot;label&amp;quot;:&amp;quot;Rivers&amp;quot;,&amp;quot;values&amp;quot;:[10,20,30]}]"&gt;&lt;/contour-chart&gt;</code></pre>
                       </div>
                     </details></div>
               <p class="muted" style="font-size: var(--type-xs)">
@@ -24761,13 +24800,13 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-509" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-510" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-509">&lt;contour-resizable style="min-block-size: 12rem;"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-510">&lt;contour-resizable style="min-block-size: 12rem;"&gt;
   &lt;div class="c-resizable__pane"&gt;
     &lt;contour-map-area style="block-size: 100%; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;&lt;/contour-map-area&gt;
   &lt;/div&gt;
@@ -24806,13 +24845,13 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-510" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-511" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-510">&lt;div class="c-table-wrap"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-511">&lt;div class="c-table-wrap"&gt;
   &lt;table class="c-table"&gt;
     &lt;thead&gt;
       &lt;tr&gt;
@@ -24889,13 +24928,13 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-511" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-512" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-511">&lt;contour-split-map class="c-split-map" style="block-size: 8rem;"&gt;&lt;/contour-split-map&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-512">&lt;contour-split-map class="c-split-map" style="block-size: 8rem;"&gt;&lt;/contour-split-map&gt;</code></pre>
                       </div>
                     </details></div>
 </div>
@@ -24925,13 +24964,13 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-512" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-513" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-512">&lt;div class="c-cluster"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-513">&lt;div class="c-cluster"&gt;
   &lt;button class="c-btn" type="button" popovertarget="map-popup-demo"&gt;Open popup&lt;/button&gt;
   &lt;contour-map-popup id="map-popup-demo" title="Route info" body="12 min"&gt;&lt;/contour-map-popup&gt;
 &lt;/div&gt;</code></pre>
@@ -25110,13 +25149,13 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-513" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-514" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-513">&lt;span class="c-badge c-badge--primary"&gt;Web component&lt;/span&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-514">&lt;span class="c-badge c-badge--primary"&gt;Web component&lt;/span&gt;
 &lt;contour-shadow-card&gt;
   &lt;span slot="title"&gt;Shadow card&lt;/span&gt;
   &lt;p&gt;Slotted content in the shadow root.&lt;/p&gt;
@@ -25151,13 +25190,13 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-514" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-515" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-514">&lt;ol style="font-size: var(--type-sm); line-height: 1.7"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-515">&lt;ol style="font-size: var(--type-sm); line-height: 1.7"&gt;
   &lt;li&gt;
     Add the block to the correct file:
     &lt;code&gt;components-brand.css&lt;/code&gt;

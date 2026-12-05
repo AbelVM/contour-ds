@@ -280,3 +280,49 @@ describe("contour-diff list semantics (U-15)", () => {
     el.remove();
   });
 });
+
+describe("elevation profile data contract (U-16)", () => {
+  beforeEach(async () => { await import("../../src/js/wc/ui-atoms.mjs"); });
+
+  it("renders a line + area and a data table from points", () => {
+    const el = mount("contour-elevation", {
+      points: JSON.stringify([[0, 100], [1, 120], [2, 90]]),
+      unit: "m",
+      "distance-unit": "km",
+    });
+    expect(el.querySelector(".c-elevation__line")).toBeTruthy();
+    expect(el.querySelector(".c-elevation__area")).toBeTruthy();
+    const rows = el.querySelectorAll(".c-elevation__data-table tbody tr");
+    expect(rows.length).toBe(3);
+    el.remove();
+  });
+
+  it("normalizes number / pair / object samples", () => {
+    const Cls = customElements.get("contour-elevation");
+    const norm = Cls.normalizePoints([5, [1, 10], { d: 2, e: 20 }]);
+    expect(norm).toEqual([{ d: 0, e: 5 }, { d: 1, e: 10 }, { d: 2, e: 20 }]);
+  });
+});
+
+describe("overlay contracts (U-17)", () => {
+  beforeEach(async () => { await import("../../src/js/wc/ui-overlays.mjs"); });
+
+  it("context-menu renders items and emits contour:select with the label", () => {
+    const trigger = document.createElement("button");
+    trigger.id = "ctx-trigger-test";
+    document.body.appendChild(trigger);
+    const el = mount("contour-context-menu", {
+      trigger: "#ctx-trigger-test",
+      items: JSON.stringify(["Copy", "Paste"]),
+    });
+    const items = el.querySelectorAll(".c-menu__item");
+    expect(items.length).toBe(2);
+    let detail = null;
+    el.addEventListener("contour:select", (e) => { detail = e.detail; });
+    items[0].click();
+    expect(detail).toBeTruthy();
+    expect(detail.label).toBe("Copy");
+    el.remove();
+    trigger.remove();
+  });
+});

@@ -422,6 +422,10 @@ import { setHTML, define, MODS, contourId, labelText } from './core.mjs';
    // Shadow tabs are a styling shell: panels are authored by the consumer
    shadow("contour-shadow-tabs", `<div class="c-tabs" part="tabs"><div class="c-tabs__list" part="list" role="tablist"><slot name="tabs"></slot></div><div class="c-tabs__panels" role="presentation"><slot></slot></div></div>`);
   shadow("contour-shadow-breadcrumb", `<nav class="c-breadcrumb" part="breadcrumb" aria-label="Breadcrumb"><ol><slot></slot></ol></nav>`);
+  // U-17: contour-shadow-menu is a shadow-styled shell with role="menu"; the
+  // consumer slots `role="menuitem"` children. It has no open/focus state of its
+  // own — pair it with contour-context-menu (which owns open/Escape/focus
+  // return) or drive focus with the standard menu keyboard contract.
   shadow("contour-shadow-menu", `<div class="c-menu" part="menu" role="menu"><slot></slot></div>`);
   shadow("contour-shadow-combobox", `<div class="c-combobox" part="combobox"><input class="c-combobox__input" part="input" type="text" /><ul class="c-combobox__list" part="list" hidden><slot></slot></ul></div>`);
   shadow("contour-shadow-chart", `<div class="c-chart" part="chart"><div class="c-chart__plot" part="plot"><slot></slot></div></div>`);

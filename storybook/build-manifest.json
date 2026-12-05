@@ -1,7 +1,7 @@
 {
   "version": "1.12.0",
-  "builtAt": "2026-12-05T18:43:06.245Z",
-  "sourceRevision": "add5afa69f27fe98b9601bfb02305c7d27248cd9",
+  "builtAt": "2026-12-05T19:04:25.096Z",
+  "sourceRevision": "ddb34fb2809b3d33f7dfb0355c83d471ff0954fc",
   "sources": {
     "src/css/base.css": {
       "bytes": 14624,
@@ -19,9 +19,9 @@
       "sha256": "4d9a97d41a62a3a4"
     },
     "src/css/components-cards.css": {
-      "bytes": 10942,
-      "mtimeMs": 1796327271423.9375,
-      "sha256": "c3725a5796d7c355"
+      "bytes": 12018,
+      "mtimeMs": 1796497337061.19,
+      "sha256": "bd9add04f7a579da"
     },
     "src/css/components-data-charts.css": {
       "bytes": 32429,
@@ -364,9 +364,9 @@
       "sha256": "e564f5b928d1744b"
     },
     "src/js/wc/shadow.mjs": {
-      "bytes": 37735,
-      "mtimeMs": 1795942594877.5708,
-      "sha256": "fc4b1599d33b63ba"
+      "bytes": 38042,
+      "mtimeMs": 1796496735991.0483,
+      "sha256": "9f1763a0b20bfc03"
     },
     "src/js/wc/states.mjs": {
       "bytes": 38058,
@@ -379,9 +379,9 @@
       "sha256": "c61577f905f16c4d"
     },
     "src/js/wc/ui-atoms.mjs": {
-      "bytes": 28890,
-      "mtimeMs": 1796369307353.3557,
-      "sha256": "2bc69718d1af7a33"
+      "bytes": 37767,
+      "mtimeMs": 1796497395534.0803,
+      "sha256": "2c5a345163c2d922"
     },
     "src/js/wc/ui-data.mjs": {
       "bytes": 99162,
@@ -389,9 +389,9 @@
       "sha256": "036289542d57f9e4"
     },
     "src/js/wc/ui-feedback.mjs": {
-      "bytes": 22617,
-      "mtimeMs": 1796299744053.4463,
-      "sha256": "7505a16af773b11d"
+      "bytes": 23029,
+      "mtimeMs": 1796496685119.2761,
+      "sha256": "65422230f9b1c292"
     },
     "src/js/wc/ui-inputs.mjs": {
       "bytes": 90129,
@@ -404,9 +404,9 @@
       "sha256": "b48bf5d3d6231fba"
     },
     "src/js/wc/ui-overlays.mjs": {
-      "bytes": 104034,
-      "mtimeMs": 1796491416168.593,
-      "sha256": "522a1842fe7e0b22"
+      "bytes": 105210,
+      "mtimeMs": 1796496696528.4495,
+      "sha256": "aa155ed2570d1f2f"
     },
     "src/js/wc/index.mjs": {
       "bytes": 2915,
@@ -424,9 +424,9 @@
       "sha256": "e3c004dac0dd251e"
     },
     "index.html": {
-      "bytes": 1824522,
-      "mtimeMs": 1796496147255.1455,
-      "sha256": "c9e894a9b345bfaf"
+      "bytes": 1827580,
+      "mtimeMs": 1796497216205.3499,
+      "sha256": "8f83b94d4001b882"
     }
   },
   "outputs": {},
@@ -848,7 +848,7 @@
     },
     "stories/registered-elements.stories.js": {
       "bytes": 32698,
-      "mtimeMs": 1796496184334.7034,
+      "mtimeMs": 1796497463294.1125,
       "sha256": "edbd156bb4ee9743"
     },
     "stories/select.stories.js": {

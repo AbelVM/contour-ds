@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "source": "index.html",
-  "sourceSha256": "c9e894a9b345bfaf",
-  "lastUpdated": "2026-12-05T19:35:19+01:00",
+  "sourceSha256": "8f83b94d4001b882",
+  "lastUpdated": "2026-12-05T19:45:14+01:00",
   "generatedBy": "tools/build.mjs, from index.html",
   "statement": "Machine-readable copy of the style guide's prose, generated and never hand-edited. Sections are listed in guide order; titles, prose and counts are quoted or counted, not authored. Prose is verbatim: a paragraph here is the guide's own sentence, never a sentence this generator wrote. Contains no URL: the project is private until v1.0.",
   "counts": {
