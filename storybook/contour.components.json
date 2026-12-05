@@ -5,13 +5,13 @@
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
     "blocks": 258,
-    "elements": 981,
+    "elements": 984,
     "variants": 166,
     "states": 483,
-    "tokens": 3130,
+    "tokens": 3135,
     "vars": 16,
     "inputs": 34,
-    "tokensIndexed": 214
+    "tokensIndexed": 218
   },
   "blocks": [
     {
@@ -3504,8 +3504,9 @@
         "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 92,
+      "rules": 96,
       "elements": [
+        "c-chart__annotation",
         "c-chart__axis",
         "c-chart__axis--centered",
         "c-chart__axis--y",
@@ -3531,6 +3532,8 @@
         "c-chart__legend-swatch",
         "c-chart__line",
         "c-chart__loading",
+        "c-chart__marker",
+        "c-chart__marker-label",
         "c-chart__missing",
         "c-chart__note",
         "c-chart__plot",
@@ -3575,6 +3578,7 @@
         "series",
         "axis",
         "color",
+        "colors",
         "label",
         "legend",
         "brownout",
@@ -3592,6 +3596,9 @@
         "brush-start",
         "brush-end",
         "note",
+        "annotations",
+        "mean-marker",
+        "median-marker",
         "bucket-count",
         "limit-values",
         "title",
@@ -3601,14 +3608,18 @@
       ],
       "booleanAttributes": [
         "brush",
+        "mean-marker",
+        "median-marker",
         "zoomable"
       ],
       "numberAttributes": [],
       "defaultValue": null,
       "controlledProperties": [
+        "annotations",
         "axis",
         "brush",
         "color",
+        "colors",
         "label",
         "legend",
         "note",
@@ -3633,6 +3644,14 @@
           "json": false
         },
         "color": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "colors": {
           "type": "string",
           "reflect": true,
           "controlled": false,
@@ -3673,6 +3692,14 @@
           "json": false
         },
         "note": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "annotations": {
           "type": "string",
           "reflect": true,
           "controlled": false,
@@ -3734,6 +3761,7 @@
         "--color-focus-halo",
         "--color-focus-ring",
         "--color-surface-1",
+        "--color-text-muted",
         "--color-text-subtle",
         "--density",
         "--dur-base",
@@ -14100,9 +14128,13 @@
         "cluster-count",
         "cluster-expanded",
         "cluster-items",
-        "anchor"
+        "anchor",
+        "closable",
+        "anchor-x",
+        "anchor-y"
       ],
       "booleanAttributes": [
+        "closable",
         "cluster-expanded"
       ],
       "numberAttributes": [
@@ -14110,6 +14142,7 @@
       ],
       "defaultValue": null,
       "controlledProperties": [
+        "closable",
         "content",
         "title"
       ],
@@ -14124,6 +14157,14 @@
         },
         "content": {
           "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "closable": {
+          "type": "boolean",
           "reflect": true,
           "controlled": false,
           "null": "clear",
@@ -15392,6 +15433,7 @@
       "attributes": [
         "pages",
         "current",
+        "index-base",
         "empty",
         "loading",
         "error",
@@ -23356,6 +23398,10 @@
       "keyboard": [],
       "tokens": [
         "--basalt-1000",
+        "--basalt-50",
+        "--basalt-800",
+        "--basalt-900",
+        "--basalt-950",
         "--brand-200",
         "--brand-300",
         "--brand-400",
@@ -25555,6 +25601,18 @@
     "--basalt-1000": [
       "c-theme-scope"
     ],
+    "--basalt-50": [
+      "c-theme-scope"
+    ],
+    "--basalt-800": [
+      "c-theme-scope"
+    ],
+    "--basalt-900": [
+      "c-theme-scope"
+    ],
+    "--basalt-950": [
+      "c-theme-scope"
+    ],
     "--border-width-thick": [
       "c-accordion",
       "c-affordance",
@@ -26768,6 +26826,7 @@
       "c-carousel",
       "c-category",
       "c-changelog",
+      "c-chart",
       "c-chart-grid",
       "c-code-tabs",
       "c-color-picker",

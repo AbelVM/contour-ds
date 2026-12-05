@@ -311,7 +311,10 @@ class ContourDiff extends ContourBase {
     static get properties() { return { before: { attribute: "before" }, after: { attribute: "after" } }; }
     render() {
       this.classList.add("c-diff");
-      this.setAttribute("role", "group");
+      // U-15: the lines are role="listitem", so the host must be their list
+      // parent (a group is not a valid parent for listitem → axe
+      // aria-required-parent). The host IS the list of diff lines.
+      this.setAttribute("role", "list");
       this.setAttribute("aria-label", labelText(this, "diff", "Diff"));
       // The block is a list of lines, not two panes: each `.c-diff__line` carries
       // a sign, number and text, with `--add`/`--del` as its only states.

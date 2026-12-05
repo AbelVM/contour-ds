@@ -187,6 +187,26 @@ function readRuleValue(row) {
   if (nullBox) return nullBox.checked ? "null" : "";
   return row.querySelector(".c-query-builder__value")?.value || "";
 }
+/**
+ * Query builder: a controlled rule editor. Emits `contour:change` with
+ * `{ query, draft }`.
+ *
+ * Contract (U-13) — all three inputs are JSON **attribute strings**:
+ * - `fields`: an array of column definitions. Each item is a string, or an
+ *   object `{ value?, key?, label?, name?, type?, options? }`. `type` is one of
+ *   `text | number | date | enum | null | range` and selects the value editor;
+ *   `enum` requires `options` (array of strings or `{ value, label }`). A map
+ *   object (`{ "<key>": <meta> }`) is also accepted and normalised to the array
+ *   form. A non-array, non-map value degrades to an empty field list rather than
+ *   throwing (which used to surface as "Component failed to render").
+ * - `query`: an array of rule objects `{ id?, field, op, value, connector?,
+ *   group?, not? }` (`op` ∈ `= != > < contains`; `connector` ∈ `AND OR` on every
+ *   rule after the first; `group` groups consecutive rules; `not` negates). An
+ *   object with a `rules` array is also accepted.
+ * - `draft`: boolean. While present, edits are held locally and announced with
+ *   `draft:true`; removing it (or `commitDraft()`) finalises the draft into
+ *   `query` and announces `draft:false`.
+ */
 class ContourQueryBuilder extends ContourBase {
   static get observed() { return ["query", "fields", "draft"]; }
   static get properties() { return { query: { attribute: "query" }, fields: { attribute: "fields" }, draft: { attribute: "draft", type: Boolean } }; }
@@ -260,16 +280,34 @@ class ContourQueryBuilder extends ContourBase {
   render() {
     this.classList.add("c-query-builder");
     const fields = this.getAttribute("fields");
+    // U-13: accept an array of strings/objects OR a `{ key: meta }` map; never
+    // throw on an unexpected shape (that surfaced as "Component failed to
+    // render"). A field item's key is `value ?? key ?? label ?? name`.
+    const fieldKey = (f) => (typeof f === "string" ? f : (f.value ?? f.key ?? f.label ?? f.name ?? ""));
+    const fieldLabel = (f) => (typeof f === "string" ? f : (f.label ?? f.name ?? f.value ?? f.key ?? ""));
     let fieldList = [];
-    if (fields) { try { fieldList = JSON.parse(fields); } catch (e) { fieldList = []; } }
+    if (fields) {
+      try {
+        const p = JSON.parse(fields);
+        if (Array.isArray(p)) fieldList = p;
+        else if (p && typeof p === "object") fieldList = Object.keys(p).map((k) => (p[k] && typeof p[k] === "object" ? { value: k, ...p[k] } : k));
+      } catch (e) { fieldList = []; }
+    }
     const query = this.getAttribute("query");
     let rules = [];
     // R34-165: in draft mode the rows come from the held draft, not the attr.
     if (this.hasAttribute("draft") && this._draftRows) {
       rules = this._draftRows;
-    } else if (query) { try { rules = JSON.parse(query); } catch (e) { rules = []; } }
+    } else if (query) {
+      try {
+        const p = JSON.parse(query);
+        // U-13: an array of rules, or an object carrying a `rules` array.
+        if (Array.isArray(p)) rules = p;
+        else if (p && Array.isArray(p.rules)) rules = p.rules;
+      } catch (e) { rules = []; }
+    }
     // Field metadata (type/options) drives the value editor (R34-165).
-    const fieldMeta = (name) => fieldList.find((f) => (typeof f === "string" ? f : (f.value || f.label || "")) === name) || {};
+    const fieldMeta = (name) => fieldList.find((f) => fieldKey(f) === name) || {};
     const list = this.ensure(".c-query-builder__list", () => { const el = document.createElement("div"); el.className = "c-query-builder__list"; return el; });
     Array.from(list.querySelectorAll(".c-query-builder__row, .c-query-builder__connector, .c-query-builder__group")).forEach((n) => n.remove());
     let currentGroup = null;
@@ -331,8 +369,8 @@ class ContourQueryBuilder extends ContourBase {
       field.setAttribute("aria-label", labelText(this, "field", "Field") + " " + (i + 1));
       fieldList.forEach((f) => {
         const opt = document.createElement("option");
-        opt.value = typeof f === "string" ? f : (f.value || f.label || "");
-        opt.textContent = typeof f === "string" ? f : (f.label || f.value || "");
+        opt.value = fieldKey(f);
+        opt.textContent = fieldLabel(f);
         if (opt.value === rule.field) opt.selected = true;
         field.appendChild(opt);
       });

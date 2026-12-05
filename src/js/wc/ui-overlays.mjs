@@ -16,8 +16,8 @@ import { parseArrayAttr, renderEmpty } from './states.mjs';
  * re-render (see core.mjs), so authored children survive an attribute change.
  */
 class ContourMapPopup extends ContourBase {
-  static get observed() { return ["title", "content", "cluster-count", "cluster-expanded", "cluster-items", "anchor"]; }
-  static get properties() { return { title: { attribute: "title" }, content: { attribute: "content" }, "cluster-count": { attribute: "cluster-count", type: Number }, "cluster-expanded": { attribute: "cluster-expanded", type: Boolean }, "cluster-items": { attribute: "cluster-items" } }; }
+  static get observed() { return ["title", "content", "cluster-count", "cluster-expanded", "cluster-items", "anchor", "closable", "anchor-x", "anchor-y"]; }
+  static get properties() { return { title: { attribute: "title" }, content: { attribute: "content" }, "cluster-count": { attribute: "cluster-count", type: Number }, "cluster-expanded": { attribute: "cluster-expanded", type: Boolean }, "cluster-items": { attribute: "cluster-items" }, closable: { attribute: "closable", type: Boolean } }; }
     render() {
       this.classList.add("c-map-popup");
       this.setAttribute("role", "dialog");
@@ -30,7 +30,7 @@ class ContourMapPopup extends ContourBase {
       }
       // Default content area: authored children moved to .c-map-popup__body; content attr fills when no children.
       const authored = Array.from(this.childNodes).filter((n) => {
-        if (n.nodeType === 1 && n.classList && (n.classList.contains("c-map-popup__title") || n.classList.contains("c-map-popup__body"))) return false;
+        if (n.nodeType === 1 && n.classList && (n.classList.contains("c-map-popup__title") || n.classList.contains("c-map-popup__body") || n.classList.contains("c-map-popup__close"))) return false;
         if (n.nodeType === 3 && !n.textContent.trim()) return false;
         return true;
       });
@@ -72,23 +72,68 @@ class ContourMapPopup extends ContourBase {
         list.remove();
       }
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", title || "Map popup");
-      // Re-resolve anchor on every render so anchor attr changes re-point popup.
+      // U-7: opt-in close button. The click/escape handler already exists; this
+      // renders the control it looks for. Excluded from authored children above so
+      // it is never folded into the body.
+      if (flagOn(this, "closable")) {
+        const closeBtn = this.ensure(".c-map-popup__close", () => {
+          const b = document.createElement("button");
+          b.className = "c-btn c-btn--icon c-btn--ghost c-map-popup__close";
+          b.type = "button";
+          b.setAttribute("aria-label", labelText(this, "close", "Close"));
+          setHTML(b, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x" /></svg>');
+          return b;
+        });
+        if (this.firstChild !== closeBtn) this.prepend(closeBtn);
+      } else {
+        const closeBtn = this.querySelector(".c-map-popup__close");
+        if (closeBtn) closeBtn.remove();
+      }
+      // U-7: two anchor modes. A CSS-anchor (`anchor` → a target element) is the
+      // default; a pixel/XY mode (`anchor-x`/`anchor-y`) pins the popup with
+      // `position: fixed` at viewport coordinates, for a map click that has a
+      // screen point but no anchor element. XY wins when both are supplied.
       const anchorSel = this.getAttribute("anchor");
+      const axRaw = this.getAttribute("anchor-x");
+      const ayRaw = this.getAttribute("anchor-y");
+      const ax = axRaw != null && axRaw !== "" ? Number(axRaw) : NaN;
+      const ay = ayRaw != null && ayRaw !== "" ? Number(ayRaw) : NaN;
+      const xyMode = Number.isFinite(ax) && Number.isFinite(ay);
       let anchorEl = null;
-      if (anchorSel) {
+      if (!xyMode && anchorSel) {
         anchorEl = anchorSel.startsWith("#") ? document.getElementById(anchorSel.slice(1)) : document.querySelector(anchorSel);
       }
       this._mapPopupAnchorEl = anchorEl;
+      this._mapPopupXY = xyMode ? { x: ax, y: ay } : null;
       const anchorName = "--map-popup-" + this.id;
-      if (anchorEl) {
-        anchorEl.style.setProperty("anchor-name", anchorName);
-        this.style.setProperty("position-anchor", anchorName);
+      if (xyMode) {
+        // Pixel anchor: fixed positioning at the viewport point, no CSS anchor.
+        this.style.removeProperty("position-anchor");
+        this.style.setProperty("position", "fixed");
+        this.style.setProperty("left", ax + "px");
+        this.style.setProperty("top", ay + "px");
+      } else {
+        this.style.removeProperty("left");
+        this.style.removeProperty("top");
+        if (anchorEl) {
+          anchorEl.style.setProperty("anchor-name", anchorName);
+          this.style.setProperty("position-anchor", anchorName);
+        } else {
+          this.style.removeProperty("position-anchor");
+        }
       }
     }
     enhance() {
       if (this._wiredMapPopup) return;
       this._wiredMapPopup = true;
-      const close = () => { try { this.hidePopover(); } catch (e) {} this.classList.remove("is-open"); this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true })); };
+      const close = () => {
+        try { this.hidePopover(); } catch (e) {}
+        this.classList.remove("is-open");
+        this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true }));
+        // U-7: restore focus to whatever opened the popup (the map, a marker).
+        const last = this._mapPopupLastFocus;
+        if (last && typeof last.focus === "function") { try { last.focus(); } catch (e) {} }
+      };
       const keyHandler = (e) => { if (e.key === "Escape" && (this.classList.contains("is-open") || this.matches(":popover-open"))) { e.preventDefault(); close(); } };
       document.addEventListener("keydown", keyHandler);
       onDispose(this, () => document.removeEventListener("keydown", keyHandler));
@@ -105,6 +150,7 @@ class ContourMapPopup extends ContourBase {
       // Anchor + collision handling.
       const anchorName = "--map-popup-" + this.id;
       const applyAnchor = () => {
+        if (this._mapPopupXY) return; // U-7: pixel anchor mode, no CSS anchor.
         const anchorEl = this._mapPopupAnchorEl;
         if (anchorEl) {
           anchorEl.style.setProperty("anchor-name", anchorName);
@@ -130,6 +176,7 @@ class ContourMapPopup extends ContourBase {
       };
       this.addEventListener("toggle", (e) => {
         if (e.newState === "open") {
+          this._mapPopupLastFocus = document.activeElement; // U-7: remember opener.
           requestAnimationFrame(() => { applyAnchor(); flipIfNeeded(); });
         }
       });

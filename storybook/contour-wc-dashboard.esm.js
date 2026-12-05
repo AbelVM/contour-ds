@@ -1609,6 +1609,11 @@ class ContourDataTable extends ContourTable {
 class ContourColumnPicker extends ContourBase {
     static get observed() { return ["columns", "label"]; }
     static get properties() { return { columns: { attribute: "columns" }, label: { attribute: "label" } }; }
+    // Contract (U-13): `columns` is a JSON array. Each item is either a string
+    // (the column key) or an object `{ key?, value?, name?, label?, checked? }`.
+    // The checkbox `data-column` (and the `contour:column-toggle` detail) always
+    // carries a STRING key — `key ?? value ?? name ?? label` — never the object
+    // stringified to "[object Object]". `checked`/`visible` default to true.
     render() {
       this.classList.add("c-column-picker");
       const btn = this.ensure(".c-column-picker__trigger", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--sm c-column-picker__trigger"; return b; });
@@ -1619,16 +1624,19 @@ class ContourColumnPicker extends ContourBase {
       try { const p = JSON.parse(this.getAttribute("columns") || "[]"); if (Array.isArray(p)) cols = p; } catch (e) { /* empty */ }
       panel.innerHTML = "";
       cols.forEach((c) => {
-        const name = typeof c === "string" ? c : (c.label || c.name || c);
-        const val = typeof c === "string" ? c : (c.value || c.name || c);
+        const isStr = typeof c === "string";
+        const name = isStr ? c : (c.label || c.name || c.key || c.value || "");
+        // U-13: a string key, never "[object Object]".
+        let key = isStr ? c : (c.key != null ? c.key : (c.value != null ? c.value : (c.name != null ? c.name : name)));
+        key = String(key);
         const item = document.createElement("label");
         item.className = "c-column-picker__item";
         const cb = document.createElement("input");
         cb.type = "checkbox";
-        cb.checked = true;
-        cb.dataset.column = val;
+        cb.checked = isStr ? true : (c.checked != null ? !!c.checked : (c.visible != null ? !!c.visible : true));
+        cb.dataset.column = key;
         item.appendChild(cb);
-        item.appendChild(document.createTextNode(" " + name));
+        item.appendChild(document.createTextNode(" " + (name || key)));
         panel.appendChild(item);
       });
     }
@@ -1638,7 +1646,7 @@ class ContourColumnPicker extends ContourBase {
       this.addEventListener("change", (e) => {
         const cb = e.target && e.target.closest ? e.target.closest(".c-column-picker__item input") : null;
         if (!cb || !this.contains(cb)) return;
-        this.dispatchEvent(new CustomEvent("contour:column-toggle", { bubbles: true, composed: true, detail: { column: cb.dataset.column, visible: cb.checked } }));
+        this.dispatchEvent(new CustomEvent("contour:column-toggle", { bubbles: true, composed: true, detail: { column: cb.dataset.column, key: cb.dataset.column, visible: cb.checked } }));
       });
     }
   }
@@ -1706,6 +1714,10 @@ const normalizeChartBin = (bin) => {
   const out = { x0, x1, count };
   const normalized = Number(bin.normalized);
   if (Number.isFinite(normalized)) out.normalized = normalized;
+  // U-1: a bin may carry its own colour (a value-range ramp). safeColor guards
+  // injection; an invalid colour is dropped rather than rendered as a raw string.
+  const color = safeColor(bin.color);
+  if (color) out.color = color;
   return out;
 };
 
@@ -1726,8 +1738,15 @@ const normalizeChartBin = (bin) => {
  */
 class ContourChart extends ContourBase {
     static get updateMode() { return "keyed"; }
-  static get observed() { return ["series", "axis", "color", "label", "legend", "brownout", "brownout-level", "empty", "loading", "error", "retry", "skeleton", "zoomable", "data-table", "brush", "brush-min", "brush-max", "brush-start", "brush-end", "note", "bucket-count", "limit-values", "title", "cache-key", "dir", "src"]; }
-  static get properties() { return { series: { attribute: "series" }, axis: { attribute: "axis" }, color: { attribute: "color" }, label: { attribute: "label" }, legend: { attribute: "legend" }, zoomable: { attribute: "zoomable", type: Boolean }, brush: { attribute: "brush", type: Boolean }, note: { attribute: "note" }, "bucket-count": { attribute: "bucket-count" }, "limit-values": { attribute: "limit-values" } }; }
+  static get observed() { return ["series", "axis", "color", "colors", "label", "legend", "brownout", "brownout-level", "empty", "loading", "error", "retry", "skeleton", "zoomable", "data-table", "brush", "brush-min", "brush-max", "brush-start", "brush-end", "note", "annotations", "mean-marker", "median-marker", "bucket-count", "limit-values", "title", "cache-key", "dir", "src"]; }
+  static get properties() { return { series: { attribute: "series" }, axis: { attribute: "axis" }, color: { attribute: "color" }, colors: { attribute: "colors" }, label: { attribute: "label" }, legend: { attribute: "legend" }, zoomable: { attribute: "zoomable", type: Boolean }, brush: { attribute: "brush", type: Boolean }, note: { attribute: "note" }, annotations: { attribute: "annotations" }, "mean-marker": { attribute: "mean-marker", type: Boolean }, "median-marker": { attribute: "median-marker", type: Boolean }, "bucket-count": { attribute: "bucket-count" }, "limit-values": { attribute: "limit-values" } }; }
+  // U-4: JS formatters. The `axis` attribute is JSON, so a consumer cannot pass a
+  // function through it. These properties accept a function directly: `format`
+  // formats a value-axis tick, `tooltipFormat` builds a mark's tooltip text.
+  set format(fn) { this._jsFormat = typeof fn === "function" ? fn : null; this.requestRender(); }
+  get format() { return this._jsFormat || null; }
+  set tooltipFormat(fn) { this._jsTooltipFormat = typeof fn === "function" ? fn : null; this.requestRender(); }
+  get tooltipFormat() { return this._jsTooltipFormat || null; }
 // Bindable histogram contract (R18-68): consumer drives via bins/backgroundData/range (JS props, not attrs); push re-renders, read returns drawn bins.
   get bins() {
     const pushed = this._pushedBins;
@@ -1862,6 +1881,31 @@ class ContourChart extends ContourBase {
         return Number.isFinite(min) && Number.isFinite(max) ? [min, max] : null;
       } catch (e) { return null; }
     }
+    // U-2/U-3: paint mean/median reference markers and value annotations as
+    // absolutely-positioned overlays on the plot. `frac` is the 0..1 position
+    // across the plot's x-domain. The marks are decorative (aria-hidden): the
+    // authoritative values live in the chart's data table.
+    _renderChartMarkers(markers) {
+      const plot = this._plot || this.querySelector(".c-chart__plot");
+      if (!plot) return;
+      Array.from(plot.querySelectorAll(".c-chart__marker, .c-chart__annotation")).forEach((n) => n.remove());
+      if (!Array.isArray(markers) || !markers.length) return;
+      markers.forEach((m) => {
+        if (!m || !Number.isFinite(m.frac)) return;
+        const el = document.createElement("div");
+        el.className = m.kind === "annotation" ? "c-chart__annotation" : "c-chart__marker";
+        el.style.left = (Math.max(0, Math.min(1, m.frac)) * 100).toFixed(3) + "%";
+        if (m.kind && m.kind !== "annotation") el.dataset.kind = m.kind;
+        if (m.label) {
+          const lab = document.createElement("span");
+          lab.className = "c-chart__marker-label";
+          lab.textContent = m.label;
+          el.appendChild(lab);
+        }
+        el.setAttribute("aria-hidden", "true");
+        plot.appendChild(el);
+      });
+    }
     _renderValueAxis() {
       const ax = this.querySelector(".c-chart__axis");
       if (!ax) return;
@@ -1879,7 +1923,7 @@ class ContourChart extends ContourBase {
       this.classList.add("c-chart--value-axis");
       ax.className = "c-chart__axis c-chart__axis--y";
       const ticks = (y && y.ticks) || niceTicks(domain[0], domain[1], 5);
-      const format = (y && y.format) || ((v) => String(v));
+        const format = this._jsFormat || (y && y.format) || ((v) => String(v));
       ax.textContent = "";
       // Per-axis titles: y.label titles value axis; category label (top-level
       // or x.label) rides its own row under the plot.
@@ -2035,12 +2079,23 @@ class ContourChart extends ContourBase {
         series = JSON.stringify([{ type: "histogram", bins: this._pushedBins }]);
       }
          if (series) {
-           const parsed = parseArrayAttr(this, "series", warnBadJson);
-           if (parsed.length === 0) { renderEmpty(this, "chart"); return; }
+            // U-6: parse the LOCAL `series` (attribute or the bins-alone fallback
+            // built above), not the attribute again — re-reading the attribute made
+            // a pushed-bins histogram inert because there is no `series` attribute.
+            let parsed;
+            try { parsed = JSON.parse(series); } catch (e) { warnBadJson(this, "series", e); parsed = []; }
+            if (!Array.isArray(parsed)) parsed = [];
+            if (parsed.length === 0) { renderEmpty(this, "chart"); return; }
+            // U-4: keep the drawn series so a JS tooltipFormat can read a mark's datum.
+            this._chartSeries = parsed;
            const plot = this.ensure(".c-chart__plot", () => { const el = document.createElement("div"); el.className = "c-chart__plot"; return el; });
            // R24-88: keep the plot alive across renders so patchChildren can reuse its marks instead of the base dropping and rebuilding them.
            this.keepNode(plot);
-           const frag = document.createDocumentFragment();
+            const frag = document.createDocumentFragment();
+            // U-2/U-3: mean/median reference markers and value annotations are
+            // collected while the histogram renders, then painted over the plot
+            // after patchChildren (which only manages the SVG marks in `frag`).
+            const pendingMarkers = [];
             // Structured series: an item may carry `values` plus a `type` ("donut" | "histogram" | "line") instead of a pre-computed `d` path, or carry pre-binned `bins` instead of raw `values`. The helpers in svg.mjs turn those into geometry so a consumer does not have to hand-compute arc or bar math.
             const hasStructured = parsed.some((s) => s && (Array.isArray(s.values) || Array.isArray(s.bins)));
             if (hasStructured) {
@@ -2124,6 +2179,14 @@ svg.setAttribute("role", "group");
                     bins = buckets.map((count, bi) => ({ x0: min + bi * width, x1: min + (bi + 1) * width, count }));
                   }
                   if (bins) plotVals = bins.map((b) => b.count);
+                  // U-1: a histogram may colour by value range. A `colors` array
+                  // (chart-level, or per-series `s.colors`) aligns to bins; a bin's
+                  // own `color` wins over the array. Each entry is safeColor-guarded.
+                  let binColorList = null;
+                  const colorsAttr = this.getAttribute("colors");
+                  const rawColors = colorsAttr ? (() => { try { return JSON.parse(colorsAttr); } catch (e) { return null; } })()
+                    : (Array.isArray(s.colors) ? s.colors : null);
+                  if (Array.isArray(rawColors)) binColorList = rawColors.map((c) => safeColor(c)).filter(Boolean);
                   // Raw values with no bucket count have no boundaries to publish: those bars are counts at index positions, not a distribution over a domain, so `bins` stays empty and the consumer is told there is nothing to map a range onto.
                   this._renderedBins = bins ? bins.slice() : [];
                   const pushedBackground = this._pushedBackground && this._pushedBackground.length ? this._pushedBackground : null;
@@ -2159,7 +2222,10 @@ svg.setAttribute("role", "group");
                     const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
                     rect.setAttribute("class", "c-chart__bar");
                     rect.setAttribute("data-series", String(i + 1));
-                    rect.style.setProperty("--c", color);
+                    // U-1: per-bin colour — bin.color, then the aligned colors
+                    // array, then the series colour.
+                    const binColor = (bins && bins[ri] && bins[ri].color) || (binColorList && binColorList[ri]) || color;
+                    rect.style.setProperty("--c", binColor);
                     rect.setAttribute("x", r.x);
                     rect.setAttribute("y", r.y);
                     rect.setAttribute("width", r.width);
@@ -2173,7 +2239,40 @@ svg.setAttribute("role", "group");
                     svg.appendChild(rect);
                   });
                   frag.appendChild(svg);
-               } else if (s.type === "scatter") {
+                  // U-2/U-3: position mean/median markers and annotations on the
+                  // histogram's own x-domain (bins[0].x0 .. bins[last].x1), which
+                  // is the same domain the bars are laid out over.
+                  if (bins && bins.length) {
+                    const dMin = Number(bins[0].x0);
+                    const dMax = Number(bins[bins.length - 1].x1);
+                    const dSpan = (dMax - dMin) || 1;
+                    const toFrac = (v) => (v - dMin) / dSpan;
+                    const totalCount = bins.reduce((a, b) => a + (Number(b.count) || 0), 0);
+                    if (flagOn(this, "mean-marker") && totalCount > 0) {
+                      let sum = 0;
+                      bins.forEach((b) => { const mid = (Number(b.x0) + Number(b.x1)) / 2; sum += mid * (Number(b.count) || 0); });
+                      const mean = sum / totalCount;
+                      pendingMarkers.push({ frac: toFrac(mean), label: labelText(this, "mean", "mean") + " " + formatValue(mean), kind: "mean" });
+                    }
+                    if (flagOn(this, "median-marker") && totalCount > 0) {
+                      let acc = 0, median = dMin;
+                      const half = totalCount / 2;
+                      for (const b of bins) { acc += (Number(b.count) || 0); if (acc >= half) { median = (Number(b.x0) + Number(b.x1)) / 2; break; } }
+                      pendingMarkers.push({ frac: toFrac(median), label: labelText(this, "median", "median") + " " + formatValue(median), kind: "median" });
+                    }
+                    let anns = Array.isArray(s.annotations) ? s.annotations : null;
+                    const annAttr = this.getAttribute("annotations");
+                    if (!anns && annAttr) { try { const p = JSON.parse(annAttr); if (Array.isArray(p)) anns = p; } catch (e) {} }
+                    if (Array.isArray(anns)) {
+                      anns.forEach((a) => {
+                        const v = Number(a && a.value != null ? a.value : a);
+                        if (!Number.isFinite(v)) return;
+                        const label = a && typeof a === "object" ? (a.label != null ? String(a.label) : formatValue(v)) : formatValue(v);
+                        pendingMarkers.push({ frac: toFrac(v), label, kind: "annotation" });
+                      });
+                    }
+                  }
+                } else if (s.type === "scatter") {
                  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
                  svg.setAttribute("viewBox", "0 0 300 120");
                  svg.setAttribute("preserveAspectRatio", "none");
@@ -2286,6 +2385,8 @@ svg.setAttribute("role", "group");
               frag.appendChild(svg);
             }
           patchChildren(plot, frag);
+          // U-2/U-3: paint mean/median markers and annotations over the plot.
+          this._renderChartMarkers(pendingMarkers);
 // Styled tooltip element (positioned via --chart-tip-*). R25-03: shed at level ≥2. The hover/focus handlers re-query the tip per event and no-op when absent, so removing it is safe.
           if (this.shed("tooltip", 2)) {
             const oldTip = this.querySelector(".c-chart__tooltip");
@@ -2301,7 +2402,12 @@ svg.setAttribute("role", "group");
           const dataTableRaw = (this.getAttribute("data-table") || "").trim().toLowerCase();
           const dataTableOff = dataTableRaw === "none" || dataTableRaw === "off" || dataTableRaw === "false" || dataTableRaw === "0";
           const hasTabularValues = parsed.some((s) => Array.isArray(s && s.values) && s.values.length);
-          if (!dataTableOff && hasTabularValues) {
+          // U-5: a bins-driven histogram has no series `values`, but its drawn
+          // distribution is still tabular data — render it as a range/count table
+          // so the accessible fallback exists for a pushed-bins chart too.
+          const drawnBins = this._renderedBins || [];
+          const hasBinsTable = !hasTabularValues && drawnBins.length > 0;
+          if (!dataTableOff && (hasTabularValues || hasBinsTable)) {
             let table = this.querySelector(".c-chart__data-table");
             if (!table) {
               table = document.createElement("table");
@@ -2314,6 +2420,33 @@ svg.setAttribute("role", "group");
             const cap = document.createElement("caption");
             cap.textContent = title;
             table.appendChild(cap);
+            if (hasBinsTable) {
+              const bThead = document.createElement("thead");
+              const bhr = document.createElement("tr");
+              const bh1 = document.createElement("th");
+              bh1.setAttribute("scope", "col");
+              bh1.textContent = labelText(this, "range", "Range");
+              bhr.appendChild(bh1);
+              const bh2 = document.createElement("th");
+              bh2.setAttribute("scope", "col");
+              bh2.textContent = labelText(this, "count", "Count");
+              bhr.appendChild(bh2);
+              bThead.appendChild(bhr);
+              table.appendChild(bThead);
+              const bBody = document.createElement("tbody");
+              drawnBins.forEach((b) => {
+                const tr = document.createElement("tr");
+                const td0 = document.createElement("th");
+                td0.setAttribute("scope", "row");
+                td0.textContent = formatValue(b.x0) + "–" + formatValue(b.x1);
+                tr.appendChild(td0);
+                const td1 = document.createElement("td");
+                td1.textContent = isMissing(b.count) ? "" : String(b.count);
+                tr.appendChild(td1);
+                bBody.appendChild(tr);
+              });
+              table.appendChild(bBody);
+            } else {
             const thead = document.createElement("thead");
             const hr = document.createElement("tr");
             const h = document.createElement("th");
@@ -2346,6 +2479,7 @@ svg.setAttribute("role", "group");
               tbody.appendChild(tr);
             });
             table.appendChild(tbody);
+            }
           } else {
             const old = this.querySelector(".c-chart__data-table");
             if (old) old.remove();
@@ -2564,7 +2698,16 @@ svg.setAttribute("role", "group");
         const mark = e.target && e.target.closest ? e.target.closest(".c-chart__bar, .c-chart__point, .c-chart__line, .c-donut__slice") : null;
         if (!mark || !plot.contains(mark)) { tip.setAttribute("hidden", ""); return; }
         const title = mark.getAttribute("data-title") || mark.getAttribute("title");
-        if (title) tip.textContent = title;
+        // U-4: a JS `tooltipFormat` builds the tip text from the mark's datum.
+        if (this._jsTooltipFormat) {
+          try {
+            const idx = mark.getAttribute("data-index");
+            const seriesObj = this._chartSeries ? this._chartSeries[(Number(mark.getAttribute("data-series")) || 1) - 1] : null;
+            const value = seriesObj && Array.isArray(seriesObj.values) && idx !== null && idx !== undefined ? seriesObj.values[Number(idx)] : title;
+            const out = this._jsTooltipFormat({ series: mark.getAttribute("data-series"), index: idx != null ? Number(idx) : null, value, title });
+            if (title || out != null) tip.textContent = out == null ? title : String(out);
+          } catch (e) { if (title) tip.textContent = title; }
+        } else if (title) tip.textContent = title;
         if (!plotRectCache) {
           plotRectCache = plot.getBoundingClientRect();
           if (!plotRectObserver && typeof ResizeObserver === "function") {
@@ -4400,8 +4543,63 @@ class ContourPivot extends ContourBase {
       if (n === "max") return (vals) => vals.length ? Math.max(...vals) : 0;
       return (vals) => vals.reduce((a,b)=>a+b,0);
     }
+    // U-10: focus snapshot/restore. The pivot rebuilds its whole table (and
+    // toolbar) on every render, which drops focus to <body>; capture the focused
+    // cell (or the filter input) and restore it to the same place afterwards.
+    _pivotCaptureFocus() {
+      // The base drops the focused node before render() runs; use the last cell
+      // (or the filter input) the user focused, recorded by focusin in enhance().
+      if (this._pivotFocus) return this._pivotFocus;
+      const el = document.activeElement;
+      if (!el || !this.contains(el)) return null;
+      if (el.classList && el.classList.contains("c-pivot__filter")) return { kind: "filter" };
+      const cell = el.closest ? el.closest("th, td") : null;
+      if (!cell || !this.contains(cell)) return null;
+      const tr = cell.parentElement;
+      if (!tr) return null;
+      const rowHeader = tr.querySelector ? tr.querySelector("th[role='rowheader']") : null;
+      return {
+        kind: "cell",
+        row: rowHeader ? rowHeader.textContent : (tr.dataset ? tr.dataset.row : undefined),
+        col: Array.from(tr.children).indexOf(cell),
+        isHeader: !!(cell.closest && cell.closest("thead")),
+      };
+    }
+    _pivotRestoreFocus(snap) {
+      if (!snap) return;
+      // Deferred so it runs after the base class's generic focus preservation
+      // (U-10): the pivot rebuilds its whole table, so the base would otherwise
+      // land focus on whatever focusable sits at the old index.
+      queueMicrotask(() => {
+        if (!this.isConnected) return;
+        const active = document.activeElement;
+        if (active && active !== this && active !== document.body && !this.contains(active)) return;
+        if (snap.kind === "filter") {
+          const f = this.querySelector(".c-pivot__filter");
+          if (f) { try { f.focus(); } catch (e) {} }
+          return;
+        }
+        const table = this.querySelector("table");
+        if (!table) return;
+        let cell = null;
+        if (snap.isHeader) {
+          const hr = table.querySelector("thead tr");
+          if (hr) cell = hr.children[snap.col] || null;
+        } else {
+          const rowHeader = snap.row != null ? Array.from(table.querySelectorAll("th[role='rowheader']")).find((th) => th.textContent === snap.row) : null;
+          const tr = rowHeader ? rowHeader.parentElement : null;
+          if (tr && tr.children[snap.col]) cell = tr.children[snap.col];
+        }
+        if (cell) {
+          table.querySelectorAll('[tabindex="0"]').forEach((c) => c.setAttribute("tabindex", "-1"));
+          cell.setAttribute("tabindex", "0");
+          try { cell.focus(); } catch (e) {}
+        }
+      });
+    }
     render() {
       this.classList.add("c-pivot");
+      const focusSnap = this._pivotCaptureFocus();
       wireStates(this);
       loadRemote(this, ["data"]);
       if (renderStates(this, "pivot")) return;
@@ -4523,10 +4721,29 @@ class ContourPivot extends ContourBase {
       table.appendChild(tbody);
       wrap.appendChild(table);
       this.appendChild(wrap);
+      // U-10: restore focus to the same cell (or the filter input) after rebuild.
+      this._pivotRestoreFocus(focusSnap);
     }
     enhance() {
       if (this._wiredPivot) return;
       this._wiredPivot = true;
+      // U-10: remember the last focused cell / filter input across a re-render.
+      this.addEventListener("focusin", (e) => {
+        const t = e.target;
+        if (!t || !this.contains(t)) return;
+        if (t.classList && t.classList.contains("c-pivot__filter")) { this._pivotFocus = { kind: "filter" }; return; }
+        const cell = t.closest ? t.closest("th, td") : null;
+        if (!cell || !this.contains(cell)) return;
+        const tr = cell.parentElement;
+        if (!tr) return;
+        const rowHeader = tr.querySelector ? tr.querySelector("th[role='rowheader']") : null;
+        this._pivotFocus = {
+          kind: "cell",
+          row: rowHeader ? rowHeader.textContent : (tr.dataset ? tr.dataset.row : undefined),
+          col: Array.from(tr.children).indexOf(cell),
+          isHeader: !!(cell.closest && cell.closest("thead")),
+        };
+      });
       this.addEventListener("click", (e) => {
         const th = e.target && e.target.closest ? e.target.closest("th") : null;
         const td = e.target && e.target.closest ? e.target.closest("td") : null;
@@ -6433,6 +6650,26 @@ function readRuleValue(row) {
   if (nullBox) return nullBox.checked ? "null" : "";
   return row.querySelector(".c-query-builder__value")?.value || "";
 }
+/**
+ * Query builder: a controlled rule editor. Emits `contour:change` with
+ * `{ query, draft }`.
+ *
+ * Contract (U-13) — all three inputs are JSON **attribute strings**:
+ * - `fields`: an array of column definitions. Each item is a string, or an
+ *   object `{ value?, key?, label?, name?, type?, options? }`. `type` is one of
+ *   `text | number | date | enum | null | range` and selects the value editor;
+ *   `enum` requires `options` (array of strings or `{ value, label }`). A map
+ *   object (`{ "<key>": <meta> }`) is also accepted and normalised to the array
+ *   form. A non-array, non-map value degrades to an empty field list rather than
+ *   throwing (which used to surface as "Component failed to render").
+ * - `query`: an array of rule objects `{ id?, field, op, value, connector?,
+ *   group?, not? }` (`op` ∈ `= != > < contains`; `connector` ∈ `AND OR` on every
+ *   rule after the first; `group` groups consecutive rules; `not` negates). An
+ *   object with a `rules` array is also accepted.
+ * - `draft`: boolean. While present, edits are held locally and announced with
+ *   `draft:true`; removing it (or `commitDraft()`) finalises the draft into
+ *   `query` and announces `draft:false`.
+ */
 class ContourQueryBuilder extends ContourBase {
   static get observed() { return ["query", "fields", "draft"]; }
   static get properties() { return { query: { attribute: "query" }, fields: { attribute: "fields" }, draft: { attribute: "draft", type: Boolean } }; }
@@ -6506,16 +6743,34 @@ class ContourQueryBuilder extends ContourBase {
   render() {
     this.classList.add("c-query-builder");
     const fields = this.getAttribute("fields");
+    // U-13: accept an array of strings/objects OR a `{ key: meta }` map; never
+    // throw on an unexpected shape (that surfaced as "Component failed to
+    // render"). A field item's key is `value ?? key ?? label ?? name`.
+    const fieldKey = (f) => (typeof f === "string" ? f : (f.value ?? f.key ?? f.label ?? f.name ?? ""));
+    const fieldLabel = (f) => (typeof f === "string" ? f : (f.label ?? f.name ?? f.value ?? f.key ?? ""));
     let fieldList = [];
-    if (fields) { try { fieldList = JSON.parse(fields); } catch (e) { fieldList = []; } }
+    if (fields) {
+      try {
+        const p = JSON.parse(fields);
+        if (Array.isArray(p)) fieldList = p;
+        else if (p && typeof p === "object") fieldList = Object.keys(p).map((k) => (p[k] && typeof p[k] === "object" ? { value: k, ...p[k] } : k));
+      } catch (e) { fieldList = []; }
+    }
     const query = this.getAttribute("query");
     let rules = [];
     // R34-165: in draft mode the rows come from the held draft, not the attr.
     if (this.hasAttribute("draft") && this._draftRows) {
       rules = this._draftRows;
-    } else if (query) { try { rules = JSON.parse(query); } catch (e) { rules = []; } }
+    } else if (query) {
+      try {
+        const p = JSON.parse(query);
+        // U-13: an array of rules, or an object carrying a `rules` array.
+        if (Array.isArray(p)) rules = p;
+        else if (p && Array.isArray(p.rules)) rules = p.rules;
+      } catch (e) { rules = []; }
+    }
     // Field metadata (type/options) drives the value editor (R34-165).
-    const fieldMeta = (name) => fieldList.find((f) => (typeof f === "string" ? f : (f.value || f.label || "")) === name) || {};
+    const fieldMeta = (name) => fieldList.find((f) => fieldKey(f) === name) || {};
     const list = this.ensure(".c-query-builder__list", () => { const el = document.createElement("div"); el.className = "c-query-builder__list"; return el; });
     Array.from(list.querySelectorAll(".c-query-builder__row, .c-query-builder__connector, .c-query-builder__group")).forEach((n) => n.remove());
     let currentGroup = null;
@@ -6577,8 +6832,8 @@ class ContourQueryBuilder extends ContourBase {
       field.setAttribute("aria-label", labelText(this, "field", "Field") + " " + (i + 1));
       fieldList.forEach((f) => {
         const opt = document.createElement("option");
-        opt.value = typeof f === "string" ? f : (f.value || f.label || "");
-        opt.textContent = typeof f === "string" ? f : (f.label || f.value || "");
+        opt.value = fieldKey(f);
+        opt.textContent = fieldLabel(f);
         if (opt.value === rule.field) opt.selected = true;
         field.appendChild(opt);
       });

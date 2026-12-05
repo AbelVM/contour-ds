@@ -136,6 +136,32 @@
     );
   }
 
+  /* U-2/U-3: mean/median reference markers and value annotations. Absolutely
+     positioned over the plot at a fraction of its width; the label rides the
+     top edge. Decorative (aria-hidden) — the data table carries the values. */
+  .c-chart__marker,
+  .c-chart__annotation {
+    position: absolute;
+    inset-block: 0;
+    inline-size: 0;
+    border-inline-start: 1px dashed var(--color-text-muted);
+    pointer-events: none;
+  }
+  .c-chart__annotation {
+    border-inline-start-style: solid;
+  }
+  .c-chart__marker-label {
+    position: absolute;
+    inset-block-start: var(--space-2xs);
+    inset-inline-start: var(--space-2xs);
+    padding: 0 var(--space-2xs);
+    font-size: var(--type-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
+    background: var(--color-surface-1);
+    white-space: nowrap;
+  }
+
   /* R34-52: a zoomable plot owns horizontal pan and pinch but never traps the
      page — `pan-y` keeps native vertical scroll. The grab cursor is the honest
      affordance for a surface that drags; the global :focus-visible ring covers

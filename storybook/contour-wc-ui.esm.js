@@ -2007,8 +2007,8 @@ class ContourSplitButton extends ContourBase {
  * re-render (see core.mjs), so authored children survive an attribute change.
  */
 class ContourMapPopup extends ContourBase {
-  static get observed() { return ["title", "content", "cluster-count", "cluster-expanded", "cluster-items", "anchor"]; }
-  static get properties() { return { title: { attribute: "title" }, content: { attribute: "content" }, "cluster-count": { attribute: "cluster-count", type: Number }, "cluster-expanded": { attribute: "cluster-expanded", type: Boolean }, "cluster-items": { attribute: "cluster-items" } }; }
+  static get observed() { return ["title", "content", "cluster-count", "cluster-expanded", "cluster-items", "anchor", "closable", "anchor-x", "anchor-y"]; }
+  static get properties() { return { title: { attribute: "title" }, content: { attribute: "content" }, "cluster-count": { attribute: "cluster-count", type: Number }, "cluster-expanded": { attribute: "cluster-expanded", type: Boolean }, "cluster-items": { attribute: "cluster-items" }, closable: { attribute: "closable", type: Boolean } }; }
     render() {
       this.classList.add("c-map-popup");
       this.setAttribute("role", "dialog");
@@ -2021,7 +2021,7 @@ class ContourMapPopup extends ContourBase {
       }
       // Default content area: authored children moved to .c-map-popup__body; content attr fills when no children.
       const authored = Array.from(this.childNodes).filter((n) => {
-        if (n.nodeType === 1 && n.classList && (n.classList.contains("c-map-popup__title") || n.classList.contains("c-map-popup__body"))) return false;
+        if (n.nodeType === 1 && n.classList && (n.classList.contains("c-map-popup__title") || n.classList.contains("c-map-popup__body") || n.classList.contains("c-map-popup__close"))) return false;
         if (n.nodeType === 3 && !n.textContent.trim()) return false;
         return true;
       });
@@ -2063,23 +2063,68 @@ class ContourMapPopup extends ContourBase {
         list.remove();
       }
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", title || "Map popup");
-      // Re-resolve anchor on every render so anchor attr changes re-point popup.
+      // U-7: opt-in close button. The click/escape handler already exists; this
+      // renders the control it looks for. Excluded from authored children above so
+      // it is never folded into the body.
+      if (flagOn(this, "closable")) {
+        const closeBtn = this.ensure(".c-map-popup__close", () => {
+          const b = document.createElement("button");
+          b.className = "c-btn c-btn--icon c-btn--ghost c-map-popup__close";
+          b.type = "button";
+          b.setAttribute("aria-label", labelText(this, "close", "Close"));
+          setHTML(b, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x" /></svg>');
+          return b;
+        });
+        if (this.firstChild !== closeBtn) this.prepend(closeBtn);
+      } else {
+        const closeBtn = this.querySelector(".c-map-popup__close");
+        if (closeBtn) closeBtn.remove();
+      }
+      // U-7: two anchor modes. A CSS-anchor (`anchor` → a target element) is the
+      // default; a pixel/XY mode (`anchor-x`/`anchor-y`) pins the popup with
+      // `position: fixed` at viewport coordinates, for a map click that has a
+      // screen point but no anchor element. XY wins when both are supplied.
       const anchorSel = this.getAttribute("anchor");
+      const axRaw = this.getAttribute("anchor-x");
+      const ayRaw = this.getAttribute("anchor-y");
+      const ax = axRaw != null && axRaw !== "" ? Number(axRaw) : NaN;
+      const ay = ayRaw != null && ayRaw !== "" ? Number(ayRaw) : NaN;
+      const xyMode = Number.isFinite(ax) && Number.isFinite(ay);
       let anchorEl = null;
-      if (anchorSel) {
+      if (!xyMode && anchorSel) {
         anchorEl = anchorSel.startsWith("#") ? document.getElementById(anchorSel.slice(1)) : document.querySelector(anchorSel);
       }
       this._mapPopupAnchorEl = anchorEl;
+      this._mapPopupXY = xyMode ? { x: ax, y: ay } : null;
       const anchorName = "--map-popup-" + this.id;
-      if (anchorEl) {
-        anchorEl.style.setProperty("anchor-name", anchorName);
-        this.style.setProperty("position-anchor", anchorName);
+      if (xyMode) {
+        // Pixel anchor: fixed positioning at the viewport point, no CSS anchor.
+        this.style.removeProperty("position-anchor");
+        this.style.setProperty("position", "fixed");
+        this.style.setProperty("left", ax + "px");
+        this.style.setProperty("top", ay + "px");
+      } else {
+        this.style.removeProperty("left");
+        this.style.removeProperty("top");
+        if (anchorEl) {
+          anchorEl.style.setProperty("anchor-name", anchorName);
+          this.style.setProperty("position-anchor", anchorName);
+        } else {
+          this.style.removeProperty("position-anchor");
+        }
       }
     }
     enhance() {
       if (this._wiredMapPopup) return;
       this._wiredMapPopup = true;
-      const close = () => { try { this.hidePopover(); } catch (e) {} this.classList.remove("is-open"); this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true })); };
+      const close = () => {
+        try { this.hidePopover(); } catch (e) {}
+        this.classList.remove("is-open");
+        this.dispatchEvent(new CustomEvent("contour:close", { bubbles: true, composed: true }));
+        // U-7: restore focus to whatever opened the popup (the map, a marker).
+        const last = this._mapPopupLastFocus;
+        if (last && typeof last.focus === "function") { try { last.focus(); } catch (e) {} }
+      };
       const keyHandler = (e) => { if (e.key === "Escape" && (this.classList.contains("is-open") || this.matches(":popover-open"))) { e.preventDefault(); close(); } };
       document.addEventListener("keydown", keyHandler);
       onDispose(this, () => document.removeEventListener("keydown", keyHandler));
@@ -2096,6 +2141,7 @@ class ContourMapPopup extends ContourBase {
       // Anchor + collision handling.
       const anchorName = "--map-popup-" + this.id;
       const applyAnchor = () => {
+        if (this._mapPopupXY) return; // U-7: pixel anchor mode, no CSS anchor.
         const anchorEl = this._mapPopupAnchorEl;
         if (anchorEl) {
           anchorEl.style.setProperty("anchor-name", anchorName);
@@ -2121,6 +2167,7 @@ class ContourMapPopup extends ContourBase {
       };
       this.addEventListener("toggle", (e) => {
         if (e.newState === "open") {
+          this._mapPopupLastFocus = document.activeElement; // U-7: remember opener.
           requestAnimationFrame(() => { applyAnchor(); flipIfNeeded(); });
         }
       });
@@ -6397,8 +6444,59 @@ class ContourDataGrid extends ContourBase {
         tr.setAttribute("aria-selected", String(keys.has(tr.dataset.rowKey)));
       });
     }
+    // U-10: focus snapshot/restore. A full re-render (page/filter/rows change)
+    // rebuilds the cells and drops focus to <body>; these capture the focused
+    // cell's column + row key and restore focus to the same cell afterwards.
+    _dgCaptureFocus() {
+      // The base class drops the focused (generated) cell before render() runs,
+      // so document.activeElement is already <body> here. Use the last cell the
+      // user focused, recorded by the delegated focusin listener in enhance().
+      if (this._dgFocus) return this._dgFocus;
+      const el = document.activeElement;
+      if (!el || !this.contains(el)) return null;
+      const cell = el.closest ? el.closest("[role='gridcell'], [role='columnheader']") : null;
+      if (!cell || !this.contains(cell)) return null;
+      const tr = cell.parentElement;
+      if (!tr) return null;
+      return {
+        rowKey: tr.dataset ? tr.dataset.rowKey : undefined,
+        index: tr.dataset ? tr.dataset.index : undefined,
+        col: Array.from(tr.children).indexOf(cell),
+        isHeader: cell.getAttribute("role") === "columnheader",
+      };
+    }
+    _dgRestoreFocus(snap) {
+      if (!snap) return;
+      // Deferred to a microtask so it runs AFTER the base class's generic
+      // (index-based) focus preservation, which would otherwise land focus on
+      // whatever focusable sits at the old index — often a columnheader, not the
+      // same column's cell. The rowKey + column restore is the U-10 contract.
+      queueMicrotask(() => {
+        if (!this.isConnected) return;
+        const active = document.activeElement;
+        // A different control outside the grid now owns focus — do not steal it.
+        if (active && active !== this && active !== document.body && !this.contains(active)) return;
+        const table = this.querySelector(".c-data-grid__table");
+        if (!table) return;
+        let cell = null;
+        if (snap.isHeader) {
+          cell = table.querySelectorAll("thead th")[snap.col] || null;
+        } else {
+          let tr = null;
+          if (snap.rowKey !== undefined) tr = Array.from(table.querySelectorAll("tbody tr[data-row-key]")).find((r) => r.dataset.rowKey === snap.rowKey) || null;
+          if (!tr && snap.index != null) tr = table.querySelector('tr[data-index="' + snap.index + '"]');
+          if (tr && tr.children[snap.col]) cell = tr.children[snap.col];
+        }
+        if (cell) {
+          table.querySelectorAll('[tabindex="0"]').forEach((c) => c.setAttribute("tabindex", "-1"));
+          cell.setAttribute("tabindex", "0");
+          try { cell.focus(); } catch (e) {}
+        }
+      });
+    }
     render() {
       this.classList.add("c-data-grid");
+      const focusSnap = this._dgCaptureFocus();
       if (this.hasAttribute("loading") || this.hasAttribute("error") || this.hasAttribute("empty")) {
         const table = this.ensure(".c-data-grid__table", () => { const el = document.createElement("table"); el.className = "c-table c-data-grid__table"; el.setAttribute("role", "grid"); return el; });
         const tbody = this.ensure("tbody", () => { const el = document.createElement("tbody"); return el; });
@@ -6522,6 +6620,8 @@ class ContourDataGrid extends ContourBase {
         const first = table.querySelector("tbody td, thead th");
         if (first) first.setAttribute("tabindex", "0");
       }
+      // U-10: restore focus to the same cell after the rebuild.
+      this._dgRestoreFocus(focusSnap);
     }
     _rowHeight() {
       const h = Number(this.getAttribute("row-height"));
@@ -6601,6 +6701,20 @@ class ContourDataGrid extends ContourBase {
     enhance() {
       if (this._wiredDataGrid) return;
       this._wiredDataGrid = true;
+      // U-10: remember the last focused cell so a re-render can restore focus to
+      // the same row/column (the base drops the focused node before render runs).
+      this.addEventListener("focusin", (e) => {
+        const cell = e.target && e.target.closest ? e.target.closest("[role='gridcell'], [role='columnheader']") : null;
+        if (!cell || !this.contains(cell)) return;
+        const tr = cell.parentElement;
+        if (!tr) return;
+        this._dgFocus = {
+          rowKey: tr.dataset ? tr.dataset.rowKey : undefined,
+          index: tr.dataset ? tr.dataset.index : undefined,
+          col: Array.from(tr.children).indexOf(cell),
+          isHeader: cell.getAttribute("role") === "columnheader",
+        };
+      });
       const wrap = () => this.querySelector(".c-data-grid__wrap");
       const onScroll = () => {
         const w = wrap();

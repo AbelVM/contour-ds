@@ -43,7 +43,7 @@ export interface ContourCarouselElement extends ContourElement{items?:S;index?:S
 export interface ContourCatchmentElement extends ContourDataElement{label?:S;area?:S;center?:S;src?:S;}
 export interface ContourCategoryElement extends ContourDataElement{items?:S;src?:S;note?:S;limit?:S;sort?:S;format?:S;locale?:S;unit?:S;}
 export interface ContourChangelogElement extends ContourElement{src?:S;max?:number;}
-export interface ContourChartElement extends ContourDataElement{series?:S;axis?:S;color?:S;label?:S;legend?:S;zoomable?:boolean;brush?:boolean;note?:S;"bucket-count"?:S;"limit-values"?:S;}
+export interface ContourChartElement extends ContourDataElement{series?:S;axis?:S;color?:S;colors?:S;label?:S;legend?:S;zoomable?:boolean;brush?:boolean;note?:S;annotations?:S;"mean-marker"?:boolean;"median-marker"?:boolean;"bucket-count"?:S;"limit-values"?:S;}
 export interface ContourChartGridElement extends ContourElement{series?:S;src?:S;}
 export interface ContourCheckElement extends ContourFormElementBase{label?:S;name?:S;value?:S;required?:boolean;type?:S;checked?:boolean;indeterminate?:boolean;disabled?:boolean;error?:S;help?:S;}
 export interface ContourCheckboxGroupElement extends ContourElement{legend?:S;name?:S;options?:S;items?:S;value?:S;required?:boolean;disabled?:boolean;}
@@ -135,7 +135,7 @@ export interface ContourMapAreaElement extends ContourElement{attribution?:S;"at
 export interface ContourMapFooterElement extends ContourElement{brand?:S;}
 export interface ContourMapLegendElement extends ContourElement{items?:S;label?:S;collapsed?:boolean;selectable?:boolean;ramp?:S;breaks?:S;}
 export interface ContourMapPanelElement extends ContourElement{}
-export interface ContourMapPopupElement extends ContourElement{content?:S;"cluster-count"?:number;"cluster-expanded"?:boolean;"cluster-items"?:S;}
+export interface ContourMapPopupElement extends ContourElement{content?:S;"cluster-count"?:number;"cluster-expanded"?:boolean;"cluster-items"?:S;closable?:boolean;}
 export interface ContourMapSlotElement extends ContourElement{attribution?:S;scale?:S;chrome?:S;}
 export interface ContourMarkElement extends ContourElement{src?:S;icon?:S;label?:S;}
 export interface ContourMeasureElement extends ContourDataElement{label?:S;value?:S;point?:S;line?:S;unit?:S;src?:S;}

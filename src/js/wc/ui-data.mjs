@@ -1071,8 +1071,59 @@ class ContourDataGrid extends ContourBase {
         tr.setAttribute("aria-selected", String(keys.has(tr.dataset.rowKey)));
       });
     }
+    // U-10: focus snapshot/restore. A full re-render (page/filter/rows change)
+    // rebuilds the cells and drops focus to <body>; these capture the focused
+    // cell's column + row key and restore focus to the same cell afterwards.
+    _dgCaptureFocus() {
+      // The base class drops the focused (generated) cell before render() runs,
+      // so document.activeElement is already <body> here. Use the last cell the
+      // user focused, recorded by the delegated focusin listener in enhance().
+      if (this._dgFocus) return this._dgFocus;
+      const el = document.activeElement;
+      if (!el || !this.contains(el)) return null;
+      const cell = el.closest ? el.closest("[role='gridcell'], [role='columnheader']") : null;
+      if (!cell || !this.contains(cell)) return null;
+      const tr = cell.parentElement;
+      if (!tr) return null;
+      return {
+        rowKey: tr.dataset ? tr.dataset.rowKey : undefined,
+        index: tr.dataset ? tr.dataset.index : undefined,
+        col: Array.from(tr.children).indexOf(cell),
+        isHeader: cell.getAttribute("role") === "columnheader",
+      };
+    }
+    _dgRestoreFocus(snap) {
+      if (!snap) return;
+      // Deferred to a microtask so it runs AFTER the base class's generic
+      // (index-based) focus preservation, which would otherwise land focus on
+      // whatever focusable sits at the old index — often a columnheader, not the
+      // same column's cell. The rowKey + column restore is the U-10 contract.
+      queueMicrotask(() => {
+        if (!this.isConnected) return;
+        const active = document.activeElement;
+        // A different control outside the grid now owns focus — do not steal it.
+        if (active && active !== this && active !== document.body && !this.contains(active)) return;
+        const table = this.querySelector(".c-data-grid__table");
+        if (!table) return;
+        let cell = null;
+        if (snap.isHeader) {
+          cell = table.querySelectorAll("thead th")[snap.col] || null;
+        } else {
+          let tr = null;
+          if (snap.rowKey !== undefined) tr = Array.from(table.querySelectorAll("tbody tr[data-row-key]")).find((r) => r.dataset.rowKey === snap.rowKey) || null;
+          if (!tr && snap.index != null) tr = table.querySelector('tr[data-index="' + snap.index + '"]');
+          if (tr && tr.children[snap.col]) cell = tr.children[snap.col];
+        }
+        if (cell) {
+          table.querySelectorAll('[tabindex="0"]').forEach((c) => c.setAttribute("tabindex", "-1"));
+          cell.setAttribute("tabindex", "0");
+          try { cell.focus(); } catch (e) {}
+        }
+      });
+    }
     render() {
       this.classList.add("c-data-grid");
+      const focusSnap = this._dgCaptureFocus();
       if (this.hasAttribute("loading") || this.hasAttribute("error") || this.hasAttribute("empty")) {
         const table = this.ensure(".c-data-grid__table", () => { const el = document.createElement("table"); el.className = "c-table c-data-grid__table"; el.setAttribute("role", "grid"); return el; });
         const tbody = this.ensure("tbody", () => { const el = document.createElement("tbody"); return el; });
@@ -1196,6 +1247,8 @@ class ContourDataGrid extends ContourBase {
         const first = table.querySelector("tbody td, thead th");
         if (first) first.setAttribute("tabindex", "0");
       }
+      // U-10: restore focus to the same cell after the rebuild.
+      this._dgRestoreFocus(focusSnap);
     }
     _rowHeight() {
       const h = Number(this.getAttribute("row-height"));
@@ -1275,6 +1328,20 @@ class ContourDataGrid extends ContourBase {
     enhance() {
       if (this._wiredDataGrid) return;
       this._wiredDataGrid = true;
+      // U-10: remember the last focused cell so a re-render can restore focus to
+      // the same row/column (the base drops the focused node before render runs).
+      this.addEventListener("focusin", (e) => {
+        const cell = e.target && e.target.closest ? e.target.closest("[role='gridcell'], [role='columnheader']") : null;
+        if (!cell || !this.contains(cell)) return;
+        const tr = cell.parentElement;
+        if (!tr) return;
+        this._dgFocus = {
+          rowKey: tr.dataset ? tr.dataset.rowKey : undefined,
+          index: tr.dataset ? tr.dataset.index : undefined,
+          col: Array.from(tr.children).indexOf(cell),
+          isHeader: cell.getAttribute("role") === "columnheader",
+        };
+      });
       const wrap = () => this.querySelector(".c-data-grid__wrap");
       const onScroll = () => {
         const w = wrap();

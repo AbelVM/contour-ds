@@ -744,6 +744,11 @@ class ContourDataTable extends ContourTable {
 class ContourColumnPicker extends ContourBase {
     static get observed() { return ["columns", "label"]; }
     static get properties() { return { columns: { attribute: "columns" }, label: { attribute: "label" } }; }
+    // Contract (U-13): `columns` is a JSON array. Each item is either a string
+    // (the column key) or an object `{ key?, value?, name?, label?, checked? }`.
+    // The checkbox `data-column` (and the `contour:column-toggle` detail) always
+    // carries a STRING key — `key ?? value ?? name ?? label` — never the object
+    // stringified to "[object Object]". `checked`/`visible` default to true.
     render() {
       this.classList.add("c-column-picker");
       const btn = this.ensure(".c-column-picker__trigger", () => { const b = document.createElement("button"); b.type = "button"; b.className = "c-btn c-btn--sm c-column-picker__trigger"; return b; });
@@ -754,16 +759,19 @@ class ContourColumnPicker extends ContourBase {
       try { const p = JSON.parse(this.getAttribute("columns") || "[]"); if (Array.isArray(p)) cols = p; } catch (e) { /* empty */ }
       panel.innerHTML = "";
       cols.forEach((c) => {
-        const name = typeof c === "string" ? c : (c.label || c.name || c);
-        const val = typeof c === "string" ? c : (c.value || c.name || c);
+        const isStr = typeof c === "string";
+        const name = isStr ? c : (c.label || c.name || c.key || c.value || "");
+        // U-13: a string key, never "[object Object]".
+        let key = isStr ? c : (c.key != null ? c.key : (c.value != null ? c.value : (c.name != null ? c.name : name)));
+        key = String(key);
         const item = document.createElement("label");
         item.className = "c-column-picker__item";
         const cb = document.createElement("input");
         cb.type = "checkbox";
-        cb.checked = true;
-        cb.dataset.column = val;
+        cb.checked = isStr ? true : (c.checked != null ? !!c.checked : (c.visible != null ? !!c.visible : true));
+        cb.dataset.column = key;
         item.appendChild(cb);
-        item.appendChild(document.createTextNode(" " + name));
+        item.appendChild(document.createTextNode(" " + (name || key)));
         panel.appendChild(item);
       });
     }
@@ -773,7 +781,7 @@ class ContourColumnPicker extends ContourBase {
       this.addEventListener("change", (e) => {
         const cb = e.target && e.target.closest ? e.target.closest(".c-column-picker__item input") : null;
         if (!cb || !this.contains(cb)) return;
-        this.dispatchEvent(new CustomEvent("contour:column-toggle", { bubbles: true, composed: true, detail: { column: cb.dataset.column, visible: cb.checked } }));
+        this.dispatchEvent(new CustomEvent("contour:column-toggle", { bubbles: true, composed: true, detail: { column: cb.dataset.column, key: cb.dataset.column, visible: cb.checked } }));
       });
     }
   }

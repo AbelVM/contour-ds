@@ -538,6 +538,29 @@
     --color-selection: light-dark(oklch(92% 0.04 var(--brand-hue)), oklch(28% 0.05 var(--brand-hue)));
     --color-link: light-dark(var(--brand-700), var(--brand-300));
     --color-link-hover: light-dark(var(--brand-800), var(--brand-200));
+
+    /* U-14: a custom property is substituted eagerly at the element that
+       declares it, so the surface/text/border tokens inherited from `:root`
+       keep their root `light-dark()` resolution inside a nested scope. Re-declare
+       them here (identical expressions) so a `.c-theme-scope` that sets
+       `color-scheme: dark` re-resolves its own surfaces, text and borders to the
+       dark branch instead of inheriting the light ones. */
+    --color-canvas: light-dark(oklch(98.2% 0.004 230), var(--basalt-1000));
+    --color-canvas-sunken: light-dark(oklch(95% 0.007 230), oklch(9% 0.014 230));
+    --color-surface-1: light-dark(oklch(100% 0 0), var(--basalt-950));
+    --color-surface-2: light-dark(oklch(96.6% 0.005 230), var(--basalt-900));
+    --color-surface-3: light-dark(oklch(93.5% 0.008 230), var(--basalt-800));
+    --color-surface-raised: light-dark(oklch(100% 0 0), var(--basalt-900));
+    --color-scrim: light-dark(oklch(30% 0.02 230 / 0.42), oklch(6% 0.014 230 / 0.7));
+    --color-text-strong: light-dark(oklch(23% 0.02 230), var(--basalt-50));
+    --color-text: light-dark(oklch(33% 0.02 230), oklch(92% 0.008 230));
+    --color-text-muted: light-dark(oklch(47% 0.018 230), oklch(72% 0.014 230));
+    --color-text-subtle: light-dark(oklch(44% 0.018 230), oklch(70% 0.016 230));
+    --color-border-subtle: light-dark(oklch(88% 0.008 230), oklch(27% 0.018 230));
+    --color-border: light-dark(oklch(85% 0.01 230), oklch(33% 0.02 230));
+    --color-border-strong: light-dark(oklch(72% 0.014 230), oklch(46% 0.022 230));
+    --color-control-edge: light-dark(oklch(61% 0.016 230), oklch(58% 0.022 230));
+    --color-control-edge-hover: light-dark(oklch(50% 0.018 230), oklch(68% 0.024 230));
   }
 
   /* R31-010: density scopes. The space scale is re-declared per density so a

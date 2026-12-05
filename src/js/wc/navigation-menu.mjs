@@ -520,8 +520,8 @@ class ContourBreadcrumb extends ContourBase {
   }
 define("contour-breadcrumb", ContourBreadcrumb);
 class ContourPagination extends ContourBase {
-    static get observed() { return ["pages", "current", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "persist", "cache-key", "no-cache"]; }
-    static get properties() { return { pages: { attribute: "pages" }, current: { attribute: "current" }, src: { attribute: "src" } }; }
+  static get observed() { return ["pages", "current", "index-base", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "persist", "cache-key", "no-cache"]; }
+  static get properties() { return { pages: { attribute: "pages" }, current: { attribute: "current" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-pagination");
       // Pagination is a navigation landmark: APG names it; screen reader's landmark list is where readers look for "page N of M".
@@ -533,7 +533,12 @@ class ContourPagination extends ContourBase {
       const pages = remoteData(this, "pages");
       // Drop previously generated links so a re-render cannot stack a second set.
       Array.from(this.querySelectorAll(".c-pagination__link")).forEach((n) => n.remove());
-      let currentAttr = this.getAttribute("current") || "1";
+      // U-8: controlled 0-based mode. `index-base="0"` makes `current`, the
+      // emitted `page`, and the button labels 0-based (0 .. pages-1), so a
+      // consumer with a 0-based in-memory model drives the pager directly. The
+      // default stays 1-based.
+      const base = this.getAttribute("index-base") === "0" ? 0 : 1;
+      let currentAttr = this.getAttribute("current") || String(base);
       if (this.getAttribute("persist") === "storage" && this.id) {
         try { const stored = localStorage.getItem("contour-pagination:" + this.id); if (stored !== null) currentAttr = stored; } catch (e) {}
       } else if (this.getAttribute("persist") === "url") {
@@ -541,7 +546,7 @@ class ContourPagination extends ContourBase {
         // `c-pagination` parameter.
         try { const key = this.id ? "c-pagination-" + this.id : "c-pagination"; const v = new URLSearchParams(window.location.search).get(key); if (v !== null) currentAttr = v; } catch (e) {}
       }
-      const current = parseInt(currentAttr, "10") || 1;
+      const current = parseInt(currentAttr, "10") || base;
       // Publish current page as `page` attribute so state is readable without a click (activate handler sets it on navigation).
       this.setAttribute("page", String(current));
       if (pages) {
@@ -549,6 +554,7 @@ class ContourPagination extends ContourBase {
         if (!Number.isFinite(count) || count < 1) {
           try { const p = JSON.parse(pages); if (Array.isArray(p)) count = p.length; } catch (e) {}
         }
+        const last = base + count - 1;
         // Prev button.
         const prev = document.createElement("button");
         prev.type = "button";
@@ -556,17 +562,17 @@ class ContourPagination extends ContourBase {
         prev.setAttribute("data-action", "prev");
         setHTML(prev, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-left" /></svg>');
         prev.setAttribute("aria-label", labelText(this, "prev", "Previous page"));
-        // Disable prev at page 1.
-        if (current <= 1) prev.setAttribute("disabled", "");
+        // Disable prev at the first page.
+        if (current <= base) prev.setAttribute("disabled", "");
         this.appendChild(prev);
         // Ellipsis windowing: show first, last, current±1, with ellipsis for gaps. Keeps button count bounded for large page counts (60 pages → ~7 buttons).
-        const window = new Set([1, count, current]);
-        if (current > 1) window.add(current - 1);
-        if (current < count) window.add(current + 1);
-        const sorted = [...window].filter(p => p >= 1 && p <= count).sort((a, b) => a - b);
-        let prevPage = 0;
+        const window = new Set([base, last, current]);
+        if (current > base) window.add(current - 1);
+        if (current < last) window.add(current + 1);
+        const sorted = [...window].filter(p => p >= base && p <= last).sort((a, b) => a - b);
+        let prevPage = base - 1;
         for (const i of sorted) {
-          if (prevPage && i - prevPage > 1) {
+          if (prevPage >= base && i - prevPage > 1) {
             const gap = document.createElement("span");
             gap.className = "c-pagination__ellipsis";
             gap.textContent = "…";
@@ -590,8 +596,8 @@ class ContourPagination extends ContourBase {
         next.setAttribute("data-action", "next");
         setHTML(next, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right" /></svg>');
         next.setAttribute("aria-label", labelText(this, "next", "Next page"));
-        // Disable next on last page.
-        if (current >= count) next.setAttribute("disabled", "");
+        // Disable next on the last page.
+        if (current >= last) next.setAttribute("disabled", "");
         this.appendChild(next);
       } else {
         renderEmpty(this, "pagination");

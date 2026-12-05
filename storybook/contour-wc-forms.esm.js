@@ -2011,6 +2011,13 @@ class ContourTextarea extends ContourBase {
 /**
  * Input: an `<input>` wrapper with type, placeholder, required, value, disabled,
  * error and help states. Form associated; emits `contour:input` / `contour:change`.
+ *
+ * The help/error message (`.c-input__message`) carries a per-instance `id` and is
+ * linked to the generated `<input>` with `aria-describedby`; `error` also sets
+ * `aria-invalid="true"`. The CSS `:user-valid` / `:user-invalid` de-emphasis is
+ * the visual half of that state — it activates only after the user has edited and
+ * blurred the control (the browser's `:user-*` heuristic), so a pristine field is
+ * never marked invalid before the user types.
  */
 class ContourInputFull extends ContourBase {
     static get observed() { return ["type", "placeholder", "required", "value", "disabled", "error", "help", "label", "name"]; }
@@ -2044,10 +2051,17 @@ class ContourInputFull extends ContourBase {
       let msg = this.querySelector(".c-input__message");
       if (err || help) {
         if (!msg) { msg = document.createElement("div"); msg.className = "c-input__message"; this.appendChild(msg); }
+        // U-11: a stable per-instance id links the message to the control via
+        // aria-describedby, so a screen reader reads help/error on focus.
+        if (!msg.id) msg.id = contourId("input-message");
         msg.textContent = err || help || "";
         msg.classList.toggle("c-input__message--error", !!err);
-      } else if (msg) { msg.remove(); }
-      if (err) this.classList.add("is-error"); else this.classList.remove("is-error");
+        input.setAttribute("aria-describedby", msg.id);
+      } else if (msg) { msg.remove(); input.removeAttribute("aria-describedby"); }
+      // U-11: `aria-invalid` reflects the error state to AT (the CSS :user-invalid
+      // de-emphasis is the visual half; this is the semantic half).
+      if (err) { this.classList.add("is-error"); input.setAttribute("aria-invalid", "true"); }
+      else { this.classList.remove("is-error"); input.removeAttribute("aria-invalid"); }
     }
     enhance() {
       const input = this.querySelector("input");

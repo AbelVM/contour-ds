@@ -16,7 +16,7 @@
    is deferred to `var(--x)` substitution, which makes the real declaration
    invalid at computed-value time and drops it to its initial value.
 
-   123 two-theme token(s) and 5 composition(s) rewritten, from tokens.css, utilities.css.
+   139 two-theme token(s) and 5 composition(s) rewritten, from tokens.css, utilities.css.
 
    A composition is substituted, not split: `0 1px 2px light-dark(A, B)` is not
    a colour a tool can publish as two themes, but replacing the call with one
@@ -163,6 +163,22 @@
       --color-selection: oklch(92% 0.04 var(--brand-hue));
       --color-link: var(--brand-700);
       --color-link-hover: var(--brand-800);
+      --color-canvas: oklch(98.2% 0.004 230);
+      --color-canvas-sunken: oklch(95% 0.007 230);
+      --color-surface-1: oklch(100% 0 0);
+      --color-surface-2: oklch(96.6% 0.005 230);
+      --color-surface-3: oklch(93.5% 0.008 230);
+      --color-surface-raised: oklch(100% 0 0);
+      --color-scrim: oklch(30% 0.02 230 / 0.42);
+      --color-text-strong: oklch(23% 0.02 230);
+      --color-text: oklch(33% 0.02 230);
+      --color-text-muted: oklch(47% 0.018 230);
+      --color-text-subtle: oklch(44% 0.018 230);
+      --color-border-subtle: oklch(88% 0.008 230);
+      --color-border: oklch(85% 0.01 230);
+      --color-border-strong: oklch(72% 0.014 230);
+      --color-control-edge: oklch(61% 0.016 230);
+      --color-control-edge-hover: oklch(50% 0.018 230);
     }
 
     /* OS preference — the same switch light-dark() consults. */
@@ -296,6 +312,22 @@
         --color-selection: oklch(28% 0.05 var(--brand-hue));
         --color-link: var(--brand-300);
         --color-link-hover: var(--brand-200);
+        --color-canvas: var(--basalt-1000);
+        --color-canvas-sunken: oklch(9% 0.014 230);
+        --color-surface-1: var(--basalt-950);
+        --color-surface-2: var(--basalt-900);
+        --color-surface-3: var(--basalt-800);
+        --color-surface-raised: var(--basalt-900);
+        --color-scrim: oklch(6% 0.014 230 / 0.7);
+        --color-text-strong: var(--basalt-50);
+        --color-text: oklch(92% 0.008 230);
+        --color-text-muted: oklch(72% 0.014 230);
+        --color-text-subtle: oklch(70% 0.016 230);
+        --color-border-subtle: oklch(27% 0.018 230);
+        --color-border: oklch(33% 0.02 230);
+        --color-border-strong: oklch(46% 0.022 230);
+        --color-control-edge: oklch(58% 0.022 230);
+        --color-control-edge-hover: oklch(68% 0.024 230);
       }
     }
 
@@ -433,6 +465,22 @@
       --color-selection: oklch(28% 0.05 var(--brand-hue));
       --color-link: var(--brand-300);
       --color-link-hover: var(--brand-200);
+      --color-canvas: var(--basalt-1000);
+      --color-canvas-sunken: oklch(9% 0.014 230);
+      --color-surface-1: var(--basalt-950);
+      --color-surface-2: var(--basalt-900);
+      --color-surface-3: var(--basalt-800);
+      --color-surface-raised: var(--basalt-900);
+      --color-scrim: oklch(6% 0.014 230 / 0.7);
+      --color-text-strong: var(--basalt-50);
+      --color-text: oklch(92% 0.008 230);
+      --color-text-muted: oklch(72% 0.014 230);
+      --color-text-subtle: oklch(70% 0.016 230);
+      --color-border-subtle: oklch(27% 0.018 230);
+      --color-border: oklch(33% 0.02 230);
+      --color-border-strong: oklch(46% 0.022 230);
+      --color-control-edge: oklch(58% 0.022 230);
+      --color-control-edge-hover: oklch(68% 0.024 230);
     }
 
     :root:has(> head > meta[name="color-scheme"][content="light"]) {
@@ -564,6 +612,22 @@
       --color-selection: oklch(92% 0.04 var(--brand-hue));
       --color-link: var(--brand-700);
       --color-link-hover: var(--brand-800);
+      --color-canvas: oklch(98.2% 0.004 230);
+      --color-canvas-sunken: oklch(95% 0.007 230);
+      --color-surface-1: oklch(100% 0 0);
+      --color-surface-2: oklch(96.6% 0.005 230);
+      --color-surface-3: oklch(93.5% 0.008 230);
+      --color-surface-raised: oklch(100% 0 0);
+      --color-scrim: oklch(30% 0.02 230 / 0.42);
+      --color-text-strong: oklch(23% 0.02 230);
+      --color-text: oklch(33% 0.02 230);
+      --color-text-muted: oklch(47% 0.018 230);
+      --color-text-subtle: oklch(44% 0.018 230);
+      --color-border-subtle: oklch(88% 0.008 230);
+      --color-border: oklch(85% 0.01 230);
+      --color-border-strong: oklch(72% 0.014 230);
+      --color-control-edge: oklch(61% 0.016 230);
+      --color-control-edge-hover: oklch(50% 0.018 230);
     }
   }
 }

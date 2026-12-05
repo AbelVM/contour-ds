@@ -1388,8 +1388,12 @@
         },
         {
           "name": "contour-chart",
-          "description": "Contour component `c-chart` (complete-widget). Variants: c-chart--donut, c-chart--histogram, c-chart--value-axis. Elements: c-chart__axis, c-chart__axis--centered, c-chart__axis--y, c-chart__axis-x, c-chart__band, c-chart__band--div-mid, c-chart__band--div-neg, c-chart__band--div-pos, c-chart__band--seq-1, c-chart__band--seq-2, c-chart__band--seq-3, c-chart__band--seq-4, c-chart__band--seq-5, c-chart__band--seq-6, c-chart__band--seq-7, c-chart__bar, c-chart__control, c-chart__data-table, c-chart__empty, c-chart__error, c-chart__legend, c-chart__legend-item, c-chart__legend-swatch, c-chart__line, c-chart__loading, c-chart__missing, c-chart__note, c-chart__plot, c-chart__plot--zoomable, c-chart__point, c-chart__tick, c-chart__tooltip, c-chart__zero. Parts: chart, plot. Slots: (default).",
+          "description": "Contour component `c-chart` (complete-widget). Variants: c-chart--donut, c-chart--histogram, c-chart--value-axis. Elements: c-chart__annotation, c-chart__axis, c-chart__axis--centered, c-chart__axis--y, c-chart__axis-x, c-chart__band, c-chart__band--div-mid, c-chart__band--div-neg, c-chart__band--div-pos, c-chart__band--seq-1, c-chart__band--seq-2, c-chart__band--seq-3, c-chart__band--seq-4, c-chart__band--seq-5, c-chart__band--seq-6, c-chart__band--seq-7, c-chart__bar, c-chart__control, c-chart__data-table, c-chart__empty, c-chart__error, c-chart__legend, c-chart__legend-item, c-chart__legend-swatch, c-chart__line, c-chart__loading, c-chart__marker, c-chart__marker-label, c-chart__missing, c-chart__note, c-chart__plot, c-chart__plot--zoomable, c-chart__point, c-chart__tick, c-chart__tooltip, c-chart__zero. Parts: chart, plot. Slots: (default).",
           "attributes": [
+            {
+              "name": "annotations",
+              "description": "Attribute for c-chart."
+            },
             {
               "name": "axis",
               "description": "Attribute for c-chart."
@@ -1435,6 +1439,10 @@
               "description": "Attribute for c-chart."
             },
             {
+              "name": "colors",
+              "description": "Attribute for c-chart."
+            },
+            {
               "name": "data-table",
               "description": "Attribute for c-chart."
             },
@@ -1465,6 +1473,14 @@
             {
               "name": "loading",
               "description": "Attribute for c-chart."
+            },
+            {
+              "name": "mean-marker",
+              "description": "Boolean attribute for c-chart."
+            },
+            {
+              "name": "median-marker",
+              "description": "Boolean attribute for c-chart."
             },
             {
               "name": "note",
@@ -5543,6 +5559,18 @@
               "description": "Attribute for c-map-popup."
             },
             {
+              "name": "anchor-x",
+              "description": "Attribute for c-map-popup."
+            },
+            {
+              "name": "anchor-y",
+              "description": "Attribute for c-map-popup."
+            },
+            {
+              "name": "closable",
+              "description": "Boolean attribute for c-map-popup."
+            },
+            {
               "name": "cluster-count",
               "description": "Attribute for c-map-popup."
             },
@@ -6104,6 +6132,10 @@
             },
             {
               "name": "error",
+              "description": "Attribute for c-pagination."
+            },
+            {
+              "name": "index-base",
               "description": "Attribute for c-pagination."
             },
             {

@@ -958,15 +958,17 @@ export function wirePagination(host) {
      e.preventDefault();
      const action = btn.getAttribute("data-action");
      if (action === "prev" || action === "next") {
+       // U-8: honour a 0-based pager's bounds (index-base="0").
+       const base = host.getAttribute("index-base") === "0" ? 0 : 1;
        const links = wcAll(host, ".c-pagination__link").filter((b) => !b.getAttribute("data-action"));
        const cur = links.find((b) => b.getAttribute("aria-current") === "page");
-       const curPage = cur ? (parseInt(cur.textContent, 10) || 1) : 1;
-       const page = action === "prev" ? Math.max(1, curPage - 1) : Math.min(links.length, curPage + 1);
+       const curPage = cur ? (parseInt(cur.textContent, 10) || base) : base;
+       const page = action === "prev" ? Math.max(base, curPage - 1) : Math.min(base + links.length - 1, curPage + 1);
        const target = links.find((b) => parseInt(b.textContent, 10) === page);
        if (target) { activate(target); return; }
      }
       activate(btn);
-    });
+     });
   wcListen(host, "keydown", (e) => {
     const btn = wcClosest(host, e.target, ".c-pagination__link");
     if (!btn) return;

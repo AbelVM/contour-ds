@@ -366,8 +366,63 @@ class ContourPivot extends ContourBase {
       if (n === "max") return (vals) => vals.length ? Math.max(...vals) : 0;
       return (vals) => vals.reduce((a,b)=>a+b,0);
     }
+    // U-10: focus snapshot/restore. The pivot rebuilds its whole table (and
+    // toolbar) on every render, which drops focus to <body>; capture the focused
+    // cell (or the filter input) and restore it to the same place afterwards.
+    _pivotCaptureFocus() {
+      // The base drops the focused node before render() runs; use the last cell
+      // (or the filter input) the user focused, recorded by focusin in enhance().
+      if (this._pivotFocus) return this._pivotFocus;
+      const el = document.activeElement;
+      if (!el || !this.contains(el)) return null;
+      if (el.classList && el.classList.contains("c-pivot__filter")) return { kind: "filter" };
+      const cell = el.closest ? el.closest("th, td") : null;
+      if (!cell || !this.contains(cell)) return null;
+      const tr = cell.parentElement;
+      if (!tr) return null;
+      const rowHeader = tr.querySelector ? tr.querySelector("th[role='rowheader']") : null;
+      return {
+        kind: "cell",
+        row: rowHeader ? rowHeader.textContent : (tr.dataset ? tr.dataset.row : undefined),
+        col: Array.from(tr.children).indexOf(cell),
+        isHeader: !!(cell.closest && cell.closest("thead")),
+      };
+    }
+    _pivotRestoreFocus(snap) {
+      if (!snap) return;
+      // Deferred so it runs after the base class's generic focus preservation
+      // (U-10): the pivot rebuilds its whole table, so the base would otherwise
+      // land focus on whatever focusable sits at the old index.
+      queueMicrotask(() => {
+        if (!this.isConnected) return;
+        const active = document.activeElement;
+        if (active && active !== this && active !== document.body && !this.contains(active)) return;
+        if (snap.kind === "filter") {
+          const f = this.querySelector(".c-pivot__filter");
+          if (f) { try { f.focus(); } catch (e) {} }
+          return;
+        }
+        const table = this.querySelector("table");
+        if (!table) return;
+        let cell = null;
+        if (snap.isHeader) {
+          const hr = table.querySelector("thead tr");
+          if (hr) cell = hr.children[snap.col] || null;
+        } else {
+          const rowHeader = snap.row != null ? Array.from(table.querySelectorAll("th[role='rowheader']")).find((th) => th.textContent === snap.row) : null;
+          const tr = rowHeader ? rowHeader.parentElement : null;
+          if (tr && tr.children[snap.col]) cell = tr.children[snap.col];
+        }
+        if (cell) {
+          table.querySelectorAll('[tabindex="0"]').forEach((c) => c.setAttribute("tabindex", "-1"));
+          cell.setAttribute("tabindex", "0");
+          try { cell.focus(); } catch (e) {}
+        }
+      });
+    }
     render() {
       this.classList.add("c-pivot");
+      const focusSnap = this._pivotCaptureFocus();
       wireStates(this);
       loadRemote(this, ["data"]);
       if (renderStates(this, "pivot")) return;
@@ -489,10 +544,29 @@ class ContourPivot extends ContourBase {
       table.appendChild(tbody);
       wrap.appendChild(table);
       this.appendChild(wrap);
+      // U-10: restore focus to the same cell (or the filter input) after rebuild.
+      this._pivotRestoreFocus(focusSnap);
     }
     enhance() {
       if (this._wiredPivot) return;
       this._wiredPivot = true;
+      // U-10: remember the last focused cell / filter input across a re-render.
+      this.addEventListener("focusin", (e) => {
+        const t = e.target;
+        if (!t || !this.contains(t)) return;
+        if (t.classList && t.classList.contains("c-pivot__filter")) { this._pivotFocus = { kind: "filter" }; return; }
+        const cell = t.closest ? t.closest("th, td") : null;
+        if (!cell || !this.contains(cell)) return;
+        const tr = cell.parentElement;
+        if (!tr) return;
+        const rowHeader = tr.querySelector ? tr.querySelector("th[role='rowheader']") : null;
+        this._pivotFocus = {
+          kind: "cell",
+          row: rowHeader ? rowHeader.textContent : (tr.dataset ? tr.dataset.row : undefined),
+          col: Array.from(tr.children).indexOf(cell),
+          isHeader: !!(cell.closest && cell.closest("thead")),
+        };
+      });
       this.addEventListener("click", (e) => {
         const th = e.target && e.target.closest ? e.target.closest("th") : null;
         const td = e.target && e.target.closest ? e.target.closest("td") : null;

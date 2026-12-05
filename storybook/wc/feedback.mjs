@@ -7,6 +7,33 @@ import { wireRemovable, modalContain } from './behaviours.mjs';
 function overlayIsModal(host) {
   return host.getAttribute("mode") !== "inline";
 }
+// U-12: a shared open-overlay stack. Nested overlays (a dialog inside a drawer,
+// a sheet inside a dialog) must close only the topmost on Escape — without this a
+// single Escape bubbled to every ancestor overlay and closed them all. Each
+// overlay pushes on open and pops on close; the Escape handler acts only when it
+// is the top of the stack, and stops the event so an ancestor handler never runs.
+const overlayStack = [];
+function overlayPush(host) {
+  const i = overlayStack.indexOf(host);
+  if (i >= 0) overlayStack.splice(i, 1);
+  overlayStack.push(host);
+}
+function overlayPop(host) {
+  const i = overlayStack.indexOf(host);
+  if (i >= 0) overlayStack.splice(i, 1);
+}
+function overlayIsTop(host) {
+  return overlayStack[overlayStack.length - 1] === host;
+}
+// U-12: the Escape branch shared by dialog/drawer/sheet. Returns true when the
+// event was consumed (so the caller can `return`).
+function overlayHandleEscape(host, e) {
+  if (e.key !== "Escape") return false;
+  if (!overlayIsTop(host)) return true; // a higher overlay owns this Escape
+  e.stopPropagation();
+  host.close();
+  return true;
+}
 // R31-12: an authored `open` at load displays the modal (CSS [open]) but never
 // ran show(), so it was not actually modal — no aria-modal, no inert siblings,
 // no focus inside. Engage the modal for an initial open without re-entering
@@ -15,6 +42,7 @@ function engageInitialModal(host) {
   if (!host.hasAttribute("open") || host._modalEngaged) return;
   host._modalEngaged = true;
   host._overlayOpen = true;
+  overlayPush(host); // U-12: an initially-open overlay joins the stack.
   host.classList.add("is-open");
   if (overlayIsModal(host)) {
     host.setAttribute("aria-modal", "true");
@@ -112,12 +140,14 @@ class ContourDialog extends ContourBase {
       };
       onDispose(this, () => {
         if (this.hasAttribute("open")) modalContain(this, false);
+        overlayPop(this); // U-12
         this._removeScrim();
       });
 // open attribute is written, never observed — no render re-entry.
       this.show = () => {
         if (this.hasAttribute("open")) return;
         this._overlayOpen = true;
+        overlayPush(this); // U-12
         this._dialogLastFocus = document.activeElement;
         // Guard our own `open` write: syncDeclarativeOpen would otherwise see the
         // attribute change (aria-modal is not set yet) and re-enter show(), firing
@@ -141,6 +171,7 @@ class ContourDialog extends ContourBase {
         // a lower stacked dialog stays inert.
         const wasOpen = this.hasAttribute("open") || this.hasAttribute("aria-modal") || this._overlayOpen;
         this._overlayOpen = false;
+        overlayPop(this); // U-12
         const dlg = this.querySelector("dialog") || (this.tagName === "DIALOG" ? this : null);
         if (dlg && typeof dlg.close === "function") dlg.close();
         // Guard our own `open` removal so syncDeclarativeOpen does not re-enter
@@ -169,9 +200,9 @@ class ContourDialog extends ContourBase {
         // Backdrop click: clicking the host surface (not its content) closes.
         if (e.target === this) this.close();
       });
-// Escape closes only while open; unconditional event is a claim it can't back.
+// Escape closes only while open; a nested overlay closes only the topmost (U-12).
       this.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && this.hasAttribute("open")) this.close();
+        if (e.key === "Escape" && this.hasAttribute("open")) overlayHandleEscape(this, e);
       });
       engageInitialModal(this);
     }
@@ -222,14 +253,25 @@ class ContourAlert extends ContourBase {
         const t = this.querySelector(".c-alert__title");
         if (t) t.remove();
       }
-// Authored children move into .c-alert__body (default slot); `body` attribute fills when no children.
+      // Authored children move into .c-alert__body (default slot); `body` attribute fills when no children.
       const body = this.getAttribute("body");
       const authored = Array.from(this.childNodes).filter((n) => {
-        if (n.nodeType === 1 && n.classList && (n.classList.contains("c-alert__icon") || n.classList.contains("c-alert__title") || n.classList.contains("c-alert__body"))) return false;
+        // U-9: generated controls (action/close) are NOT authored children. Before
+        // this they were folded into the body on re-render, which wiped a changed
+        // `body` attribute in place (authored.length was truthy, so the body branch
+        // never ran). Excluding them keeps `body` authoritative across re-renders.
+        if (n.nodeType === 1 && n.classList && (n.classList.contains("c-alert__icon") || n.classList.contains("c-alert__title") || n.classList.contains("c-alert__body") || n.classList.contains("c-alert__action") || n.classList.contains("c-alert__close"))) return false;
         if (n.nodeType === 3 && !n.textContent.trim()) return false;
         return true;
       });
-      if (authored.length) {
+      // U-9: the `body` attribute is authoritative across re-renders. The base
+      // class unwraps the previous `.c-alert__body` content back to the host
+      // before re-rendering, so the old body text returns as an "authored" text
+      // node; drop those lifted text nodes so a changed `body` value wins.
+      if (body) {
+        for (const n of authored) { if (n.nodeType === 3 && n.parentNode === this) n.remove(); }
+      }
+      if (authored.length && !body) {
         const b = this.ensure(".c-alert__body", () => { const el = document.createElement("div"); el.className = "c-alert__body"; return el; });
         b.textContent = "";
         for (const n of authored) b.appendChild(n);
@@ -782,11 +824,13 @@ class ContourDrawer extends ContourBase {
       };
       onDispose(this, () => {
         if (this.hasAttribute("open") || this._overlayOpen) modalContain(this, false);
+        overlayPop(this); // U-12
         this._removeScrim();
       });
       this.show = () => {
         if (this.hasAttribute("open")) return;
         this._overlayOpen = true;
+        overlayPush(this); // U-12
         this._drawerLastFocus = document.activeElement;
         // Guard our own `open` write (see ContourDialog.show): re-entry doubles
         // contour:open and leaks a modalContain depth.
@@ -811,6 +855,7 @@ class ContourDrawer extends ContourBase {
         // (or an open inline panel) must still release its state.
         if (!this.hasAttribute("open") && !this._overlayOpen) return;
         this._overlayOpen = false;
+        overlayPop(this); // U-12
         // Guard our own `open` removal (see ContourDialog.close): re-entry
         // doubles the close event and the modalContain release.
         this._declarativeOpen = true;
@@ -831,7 +876,7 @@ class ContourDrawer extends ContourBase {
         if (e.target === this) this.close();
       });
       this.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && this.hasAttribute("open")) this.close();
+        if (e.key === "Escape" && this.hasAttribute("open")) overlayHandleEscape(this, e);
       });
       // Swipe-to-close (deferred P3): horizontal swipe past threshold closes.
       let touchStartX = 0, touchStartY = 0;
@@ -938,11 +983,13 @@ class ContourSheet extends ContourBase {
       };
       onDispose(this, () => {
         if (this.hasAttribute("open") || this._overlayOpen) modalContain(this, false);
+        overlayPop(this); // U-12
         this._removeScrim();
       });
       this.show = () => {
         if (this.hasAttribute("open")) return;
         this._overlayOpen = true;
+        overlayPush(this); // U-12
         this._sheetLastFocus = document.activeElement;
         // Guard our own `open` write (see ContourDialog.show): re-entry doubles
         // contour:open and leaks a modalContain depth.
@@ -965,6 +1012,7 @@ class ContourSheet extends ContourBase {
         // (or an open inline panel) must still release its state.
         if (!this.hasAttribute("open") && !this._overlayOpen) return;
         this._overlayOpen = false;
+        overlayPop(this); // U-12
         // Guard our own `open` removal (see ContourDialog.close): re-entry
         // doubles the close event and the modalContain release.
         this._declarativeOpen = true;
@@ -985,7 +1033,7 @@ class ContourSheet extends ContourBase {
         if (e.target === this) this.close();
       });
       this.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && this.hasAttribute("open")) this.close();
+        if (e.key === "Escape" && this.hasAttribute("open")) overlayHandleEscape(this, e);
       });
       // Swipe-to-close (deferred P3): vertical swipe down past threshold closes.
       let touchStartY = 0, touchStartX = 0;
