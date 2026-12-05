@@ -3,6 +3,39 @@
 Notable changes to Contour, in [Keep a Changelog](https://keepachangelog.com/)
 form. The project follows [Semantic Versioning](https://semver.org/).
 
+## [1.13.0] - 2026-12-05
+
+Closes the upstream change requests (U-1…U-17) filed while migrating Libreship
+onto Contour 1.12.0. Each item ships the attribute, property or contract a
+downstream host asked for, wired and tested in
+`tests/unit/upstream-change-requests.test.mjs`.
+
+### Added
+
+- **Histogram colour by value (U-1):** `contour-chart` accepts a `colors` JSON array (chart-level, or per-series `s.colors`) aligned to bins, plus `bins[].color`, so a histogram can colour by value range instead of one hue per series.
+- **Histogram reference markers (U-2):** `mean-marker` / `median-marker` (boolean) paint chart-owned reference lines positioned on the bins' x-domain.
+- **Chart annotations (U-3):** `annotations` accepts a JSON array of `{ value, label }` (chart-level or per-series) rendered as chart-owned vertical marks.
+- **Accessible chart data table (U-5):** `data-table` makes `contour-chart` render its own accessible table (values, and a range/count table for histogram bins), so a host no longer carries a parallel table.
+- **Controlled pagination (U-8):** `contour-pagination` supports `index-base="0"` for a controlled, 0-based in-memory pager (`current`/`pages`, no `src`), emitting the page without owning fetch state.
+- **Map popup affordances (U-7):** `contour-map-popup` gains `closable` (a close button), focus restore on close, and `anchor-x` / `anchor-y` for a fixed pixel anchor alongside the CSS-anchor top-layer mode.
+- **Elevation data contract (U-16):** `contour-elevation` accepts `points` / `series` (number, `[distance, elevation]` or object samples) plus `unit` / `distance-unit`, renders an area+line profile with an accessible data table, and emits `contour:elevation-select` with `{ index, distance, elevation, series, unit }`.
+- **Overlay open-state contracts (U-17):** `contour-context-menu`, `contour-tooltip`, `contour-hover-card` and `contour-shadow-menu` document their open state (`is-open` / `popover-open`), pointer and keyboard triggers, and focus-return target, with a minimal right-click context-menu example.
+- **Column-picker / query-builder contracts (U-13):** `contour-column-picker` `columns` object items yield a string key (`data-column`) instead of `[object Object]`; `contour-query-builder` accepts an array or `{ rules }` query and an array or `{ key: meta }` fields shape without crashing. Both contracts and examples are published in the guide.
+
+### Changed
+
+- **Compatibility range:** the Libreship contract publishes and enforces `>=1.13.0 <2.0.0`.
+- **Dark-scope token re-resolution (U-14):** `.c-theme-scope` re-declares the surface, text, border and control `light-dark()` tokens, so a `color-scheme: dark` subtree re-resolves inherited tokens instead of keeping the `:root` (light) resolution. The `light-dark()` fallback is regenerated.
+
+### Fixed
+
+- **Bins-only rendering (U-6):** `contour-chart` `render()` falls back to the pushed `bins` when no `series` attribute is present, so a bins-only instance renders instead of going inert.
+- **Alert body across re-renders (U-9):** the `body` attribute stays authoritative on re-render; generated action/close controls are no longer folded into `.c-alert__body`, and lifted body text is dropped.
+- **Grid and pivot focus / a11y (U-10):** `contour-data-grid` and `contour-pivot` restore focus to the same row/column after a re-render via a `focusin`-tracked key; empty cells carry an `aria-label`.
+- **Input help/error association (U-11):** `contour-input` gives the message element a stable per-instance `id` linked with `aria-describedby`, and sets `aria-invalid` from `error`; the interaction state that activates `:user-valid` / `:user-invalid` is documented.
+- **Nested overlay Escape order (U-12):** a shared open-overlay stack closes only the topmost overlay on Escape, restoring focus to the opener inside the parent overlay and then to the outer trigger.
+- **Diff list semantics (U-15):** `contour-diff`'s host is now `role="list"`, so its `role="listitem"` lines have a valid list parent across the shadow boundary.
+
 ## [1.12.0] - 2026-12-04
 
 ### Added

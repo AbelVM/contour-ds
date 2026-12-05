@@ -781,7 +781,7 @@ class ContourColumnPicker extends ContourBase {
       this.addEventListener("change", (e) => {
         const cb = e.target && e.target.closest ? e.target.closest(".c-column-picker__item input") : null;
         if (!cb || !this.contains(cb)) return;
-        this.dispatchEvent(new CustomEvent("contour:column-toggle", { bubbles: true, composed: true, detail: { column: cb.dataset.column, key: cb.dataset.column, visible: cb.checked } }));
+        this.dispatchEvent(new CustomEvent("contour:column-toggle", { bubbles: true, composed: true, detail: { column: cb.dataset.column, visible: cb.checked } }));
       });
     }
   }

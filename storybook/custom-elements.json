@@ -11185,7 +11185,7 @@
             {
               "name": "contour:elevation-select",
               "type": {
-                "text": "CustomEvent<Record<string, unknown>>"
+                "text": "CustomEvent<{ index, distance, elevation, series, unit }>"
               },
               "description": "Dispatched by contour-elevation."
             }
@@ -37153,6 +37153,16 @@
       "keys": [
         "value",
         "label"
+      ]
+    },
+    {
+      "name": "contour:elevation-select",
+      "keys": [
+        "index",
+        "distance",
+        "elevation",
+        "series",
+        "unit"
       ]
     },
     {

@@ -1,4 +1,4 @@
-export var CONTOUR_VERSION = "1.12.0";
+export var CONTOUR_VERSION = "1.13.0";
 /* CONTOUR Web Components — two light-DOM layers over ds.css blocks; publishes the frozen `window.ContourElements` registry. */
 "use strict";
 
@@ -204,6 +204,7 @@ export var CONTOUR_VERSION = "1.12.0";
     "contour:dragend": { payload: ["value"], composed: true },
     "contour:dragstart": { payload: ["value"], composed: true },
     "contour:drop": { payload: ["value", "label"], composed: true },
+    "contour:elevation-select": { payload: ["index", "distance", "elevation", "series", "unit"], composed: true },
     "contour:empty-action": { payload: ["state"], composed: true },
     "contour:filter": { payload: ["query"], composed: true },
     "contour:filter-change": { payload: ["source", "filter"], composed: true },

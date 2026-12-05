@@ -203,6 +203,7 @@
     "contour:dragend": { payload: ["value"], composed: true },
     "contour:dragstart": { payload: ["value"], composed: true },
     "contour:drop": { payload: ["value", "label"], composed: true },
+    "contour:elevation-select": { payload: ["index", "distance", "elevation", "series", "unit"], composed: true },
     "contour:empty-action": { payload: ["state"], composed: true },
     "contour:filter": { payload: ["query"], composed: true },
     "contour:filter-change": { payload: ["source", "filter"], composed: true },

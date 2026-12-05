@@ -1,4 +1,4 @@
-export var CONTOUR_VERSION = "1.12.0";
+export var CONTOUR_VERSION = "1.13.0";
 /* CONTOUR Web Components — two light-DOM layers over ds.css blocks; publishes the frozen `window.ContourElements` registry. */
 "use strict";
 
@@ -204,6 +204,7 @@ export var CONTOUR_VERSION = "1.12.0";
     "contour:dragend": { payload: ["value"], composed: true },
     "contour:dragstart": { payload: ["value"], composed: true },
     "contour:drop": { payload: ["value", "label"], composed: true },
+    "contour:elevation-select": { payload: ["index", "distance", "elevation", "series", "unit"], composed: true },
     "contour:empty-action": { payload: ["state"], composed: true },
     "contour:filter": { payload: ["query"], composed: true },
     "contour:filter-change": { payload: ["source", "filter"], composed: true },
@@ -7523,7 +7524,7 @@ class ContourColumnPicker extends ContourBase {
       this.addEventListener("change", (e) => {
         const cb = e.target && e.target.closest ? e.target.closest(".c-column-picker__item input") : null;
         if (!cb || !this.contains(cb)) return;
-        this.dispatchEvent(new CustomEvent("contour:column-toggle", { bubbles: true, composed: true, detail: { column: cb.dataset.column, key: cb.dataset.column, visible: cb.checked } }));
+        this.dispatchEvent(new CustomEvent("contour:column-toggle", { bubbles: true, composed: true, detail: { column: cb.dataset.column, visible: cb.checked } }));
       });
     }
   }

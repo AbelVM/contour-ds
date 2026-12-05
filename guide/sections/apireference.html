@@ -514,13 +514,13 @@
             <summary class="c-disclosure__summary"><code>contour-chart</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>series</code>: string — The data series., <code>axis</code>: string — The axis., <code>color</code>: string — The color., <code>label</code>: string — The visible label/title text., <code>legend</code>: string — The legend text (e.g. for a fieldset)., <code>brownout</code>: string — Enables the brownout (reduced-capacity) state., <code>brownout-level</code>: string — The brownout severity level., <code>empty</code>: string — The empty-state message., <code>loading</code>: string — Puts the component in its loading state (skeleton/spinner)., <code>error</code>: string — An error message; when set, the component renders its error state., <code>retry</code>: string — A retry action shown with an error/empty state., <code>skeleton</code>: string — Renders skeleton placeholders instead of content while loading., <code>zoomable</code>: string — Allow zooming (boolean)., <code>data-table</code>: string — The data-table source., <code>brush</code>: string — Enable brushing (boolean)., <code>brush-min</code>: string — The brush min., <code>brush-max</code>: string — The brush max., <code>brush-start</code>: string — The brush start., <code>brush-end</code>: string — The brush end., <code>note</code>: string — A note/caption below the main content., <code>bucket-count</code>: string — The bucket count., <code>limit-values</code>: string — Limit the values., <code>title</code>: string — The title/heading text., <code>cache-key</code>: string — The cache key., <code>dir</code>: string, <code>src</code>: string — A remote data source URL the component loads from., <code>brush</code>: boolean — Enable brushing (boolean)., <code>zoomable</code>: boolean — Allow zooming (boolean).</dd>
+                <dt>Attributes</dt><dd><code>series</code>: string — The data series., <code>axis</code>: string — The axis., <code>color</code>: string — The color., <code>colors</code>: string — The colors., <code>label</code>: string — The visible label/title text., <code>legend</code>: string — The legend text (e.g. for a fieldset)., <code>brownout</code>: string — Enables the brownout (reduced-capacity) state., <code>brownout-level</code>: string — The brownout severity level., <code>empty</code>: string — The empty-state message., <code>loading</code>: string — Puts the component in its loading state (skeleton/spinner)., <code>error</code>: string — An error message; when set, the component renders its error state., <code>retry</code>: string — A retry action shown with an error/empty state., <code>skeleton</code>: string — Renders skeleton placeholders instead of content while loading., <code>zoomable</code>: string — Allow zooming (boolean)., <code>data-table</code>: string — The data-table source., <code>brush</code>: string — Enable brushing (boolean)., <code>brush-min</code>: string — The brush min., <code>brush-max</code>: string — The brush max., <code>brush-start</code>: string — The brush start., <code>brush-end</code>: string — The brush end., <code>note</code>: string — A note/caption below the main content., <code>annotations</code>: string, <code>mean-marker</code>: string, <code>median-marker</code>: string, <code>bucket-count</code>: string — The bucket count., <code>limit-values</code>: string — Limit the values., <code>title</code>: string — The title/heading text., <code>cache-key</code>: string — The cache key., <code>dir</code>: string, <code>src</code>: string — A remote data source URL the component loads from., <code>brush</code>: boolean — Enable brushing (boolean)., <code>mean-marker</code>: boolean, <code>median-marker</code>: boolean, <code>zoomable</code>: boolean — Allow zooming (boolean).</dd>
                 <dt>Inputs</dt><dd><code>--c</code>, <code>--h</code>, <code>--w</code>, <code>--x</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-chart--donut</code>, <code>c-chart--histogram</code>, <code>c-chart--value-axis</code></dd>
                 <dt>Events</dt><dd><code>contour:cap</code>, <code>contour:chart-zoom</code>, <code>contour:filter-change</code>, <code>contour:select</code></dd>
-                <dt>Elements</dt><dd>33</dd>
-                <dt>Tokens</dt><dd>54</dd>
+                <dt>Elements</dt><dd>36</dd>
+                <dt>Tokens</dt><dd>55</dd>
               </dl>
             </div>
           </details>
@@ -1298,13 +1298,13 @@
             <summary class="c-disclosure__summary"><code>contour-elevation</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd>—</dd>
-                <dt>Inputs</dt><dd>—</dd>
+                <dt>Attributes</dt><dd><code>points</code>: string — The points., <code>series</code>: string — The data series., <code>unit</code>: string — The unit label., <code>distance-unit</code>: string, <code>label</code>: string — The visible label/title text., <code>title</code>: string — The title/heading text., <code>color</code>: string — The color., <code>empty</code>: string — The empty-state message.</dd>
+                <dt>Inputs</dt><dd><code>--c</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
-                <dt>Events</dt><dd>—</dd>
-                <dt>Elements</dt><dd>0</dd>
-                <dt>Tokens</dt><dd>1</dd>
+                <dt>Events</dt><dd><code>contour:elevation-select</code></dd>
+                <dt>Elements</dt><dd>7</dd>
+                <dt>Tokens</dt><dd>6</dd>
               </dl>
             </div>
           </details>
@@ -1984,7 +1984,7 @@
             <summary class="c-disclosure__summary"><code>contour-map-popup</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>title</code>: string — The title/heading text., <code>content</code>: string — The content markup/value., <code>cluster-count</code>: string — The cluster count., <code>cluster-expanded</code>: string — The cluster is expanded (boolean)., <code>cluster-items</code>: string — The cluster items., <code>anchor</code>: string — The anchor/origin point., <code>cluster-expanded</code>: boolean — The cluster is expanded (boolean).</dd>
+                <dt>Attributes</dt><dd><code>title</code>: string — The title/heading text., <code>content</code>: string — The content markup/value., <code>cluster-count</code>: string — The cluster count., <code>cluster-expanded</code>: string — The cluster is expanded (boolean)., <code>cluster-items</code>: string — The cluster items., <code>anchor</code>: string — The anchor/origin point., <code>closable</code>: string — Show a close button (boolean)., <code>anchor-x</code>: string, <code>anchor-y</code>: string, <code>closable</code>: boolean — Show a close button (boolean)., <code>cluster-expanded</code>: boolean — The cluster is expanded (boolean).</dd>
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-map-popup--flip-both</code>, <code>c-map-popup--flip-x</code>, <code>c-map-popup--flip-y</code></dd>
@@ -2152,7 +2152,7 @@
             <summary class="c-disclosure__summary"><code>contour-pagination</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>pages</code>: string — The total pages., <code>current</code>: string — The current item., <code>empty</code>: string — The empty-state message., <code>loading</code>: string — Puts the component in its loading state (skeleton/spinner)., <code>error</code>: string — An error message; when set, the component renders its error state., <code>retry</code>: string — A retry action shown with an error/empty state., <code>src</code>: string — A remote data source URL the component loads from., <code>lazy</code>: string — Defer rendering/loading until the component is near the viewport., <code>refresh</code>: string — A refresh interval (ms) or token that triggers a refetch., <code>timeout</code>: string — A request timeout (ms) for the remote-data layer., <code>skeleton</code>: string — Renders skeleton placeholders instead of content while loading., <code>persist</code>: string — Persist state to storage (boolean)., <code>cache-key</code>: string — The cache key., <code>no-cache</code>: string — Bypass the cache (boolean).</dd>
+                <dt>Attributes</dt><dd><code>pages</code>: string — The total pages., <code>current</code>: string — The current item., <code>index-base</code>: string, <code>empty</code>: string — The empty-state message., <code>loading</code>: string — Puts the component in its loading state (skeleton/spinner)., <code>error</code>: string — An error message; when set, the component renders its error state., <code>retry</code>: string — A retry action shown with an error/empty state., <code>src</code>: string — A remote data source URL the component loads from., <code>lazy</code>: string — Defer rendering/loading until the component is near the viewport., <code>refresh</code>: string — A refresh interval (ms) or token that triggers a refetch., <code>timeout</code>: string — A request timeout (ms) for the remote-data layer., <code>skeleton</code>: string — Renders skeleton placeholders instead of content while loading., <code>persist</code>: string — Persist state to storage (boolean)., <code>cache-key</code>: string — The cache key., <code>no-cache</code>: string — Bypass the cache (boolean).</dd>
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
@@ -3348,7 +3348,7 @@
                 <dt>Variants</dt><dd>—</dd>
                 <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>1</dd>
-                <dt>Tokens</dt><dd>14</dd>
+                <dt>Tokens</dt><dd>18</dd>
               </dl>
             </div>
           </details>

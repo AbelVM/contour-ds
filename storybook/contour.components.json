@@ -29594,6 +29594,17 @@
       "composed": true
     },
     {
+      "name": "contour:elevation-select",
+      "payload": [
+        "index",
+        "distance",
+        "elevation",
+        "series",
+        "unit"
+      ],
+      "composed": true
+    },
+    {
       "name": "contour:empty-action",
       "payload": [
         "state"
