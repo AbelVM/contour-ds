@@ -2702,9 +2702,13 @@ function wireTabs(host) {
       host.dispatchEvent(new CustomEvent("contour:tab-change", { bubbles: true, composed: true, detail: { index: tabs.indexOf(tab), label: name } }));
     };
     // Same-document View Transitions (BY-24). A tab swap runs inside
-    const runActivation = (tab, focus) => {
+    const runActivation = (tab, focus, trusted) => {
       // Keyboard activation must update aria-selected synchronously so assistive
-      const can = !focus && typeof document.startViewTransition === "function"
+      // technology is not read a stale tab. A programmatic (untrusted) click is
+      // the same case: a `.click()` from a test or a consumer must swap
+      // synchronously, not wait on a rendering frame a headless engine may never
+      // produce (a webkit flake). Only a real pointer activation animates.
+      const can = !focus && trusted !== false && typeof document.startViewTransition === "function"
         && !(typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches);
       if (can) {
         try {
@@ -2724,7 +2728,7 @@ function wireTabs(host) {
         // target: activating the tab underneath it would be a surprise.
         const inner = e.target && e.target.closest ? e.target.closest("button") : null;
         if (inner && inner !== tab && tab.contains(inner)) return;
-        runActivation(tab, false);
+        runActivation(tab, false, e.isTrusted);
       }
     });
     wcListen(host, "keydown", (e) => {
@@ -2745,7 +2749,7 @@ function wireTabs(host) {
       if (!(e.key in move)) return;
       e.preventDefault();
       const next = tabs[(move[e.key] + tabs.length) % tabs.length];
-      if (next) runActivation(next, true);
+      if (next) runActivation(next, true, e.isTrusted);
     });
     // Respect an author-marked selected tab; fall back to the first. With
     const tabs = tabsOf();

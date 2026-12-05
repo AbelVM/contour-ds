@@ -1,7 +1,7 @@
 {
   "version": "1.12.0",
-  "builtAt": "2026-12-05T18:31:34.423Z",
-  "sourceRevision": "b0633f8e98279a1f86ff4252dbb59502782dffff",
+  "builtAt": "2026-12-05T18:43:06.245Z",
+  "sourceRevision": "add5afa69f27fe98b9601bfb02305c7d27248cd9",
   "sources": {
     "src/css/base.css": {
       "bytes": 14624,
@@ -209,9 +209,9 @@
       "sha256": "1193c026884b391f"
     },
     "src/js/wc/behaviours.mjs": {
-      "bytes": 55321,
-      "mtimeMs": 1796491482108.6665,
-      "sha256": "457d67c1fa9e24cf"
+      "bytes": 55689,
+      "mtimeMs": 1796496129680.8813,
+      "sha256": "6efce6c7dc846b06"
     },
     "src/js/wc/content.mjs": {
       "bytes": 64678,
@@ -424,9 +424,9 @@
       "sha256": "e3c004dac0dd251e"
     },
     "index.html": {
-      "bytes": 1824546,
-      "mtimeMs": 1796495007462.6677,
-      "sha256": "df77617284de6b35"
+      "bytes": 1824522,
+      "mtimeMs": 1796496147255.1455,
+      "sha256": "c9e894a9b345bfaf"
     }
   },
   "outputs": {},
@@ -848,7 +848,7 @@
     },
     "stories/registered-elements.stories.js": {
       "bytes": 32698,
-      "mtimeMs": 1796495492094.4385,
+      "mtimeMs": 1796496184334.7034,
       "sha256": "edbd156bb4ee9743"
     },
     "stories/select.stories.js": {
