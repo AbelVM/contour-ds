@@ -164,6 +164,7 @@ const SERIAL = new Set(["check-consumer-install", "check-starters"]);
 // the `contract` job, which installs a driver on purpose.
 const BROWSER_GATES = new Set([
   "calm-motion",
+  "at-a11y-tree",
   "check-bundles",
   "css-paint-parity",
   "component-inventory",
@@ -173,6 +174,7 @@ const BROWSER_GATES = new Set([
   "csp-fixture",
   "docs-behaviours",
   "forced-colors-marks",
+  "ime-autofill",
   "release-matrix",
   "glass-budget",
   "paint-budget",

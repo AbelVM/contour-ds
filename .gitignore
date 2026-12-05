@@ -15,6 +15,10 @@ __pycache__/
 *.pyc
 # Generated native token output
 build/
+# …except the native token fixtures, which are committed so a fresh checkout can
+# run `gen-native-tokens --check` offline (the README calls them the source of truth).
+!integrations/native/build/
+!integrations/native/build/**
 test-results/
 
 *storybook.log

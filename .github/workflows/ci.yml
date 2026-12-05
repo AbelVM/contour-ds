@@ -449,6 +449,17 @@ jobs:
       # detach the previous engine's listeners (R31-134, decision §6.8).
       - name: Stub-engine map contract (attach/ready/resize/viewport)
         run: node tools/audit/map-contract.mjs
+      # IME composition and autofill are real-browser behaviours jsdom cannot
+      # exercise; the audit drives the shipped input/select in Chromium. It
+      # imports tools/audit/lib/browser.mjs, so it runs here (a driver is
+      # installed), not in the browserless `validate` job.
+      - name: IME composition and autofill reach the inner control
+        run: node tools/audit/ime-autofill.mjs
+      # Screen readers consume the AX tree; this walks tabs/combobox/dialog/
+      # menu/switch in the browser and asserts the roles, names and states they
+      # expose. It imports tools/audit/lib/browser.mjs, so it belongs here.
+      - name: Accessibility tree roles, names and states
+        run: node tools/audit/at-a11y-tree.mjs
 
   test:
     runs-on: ubuntu-latest
