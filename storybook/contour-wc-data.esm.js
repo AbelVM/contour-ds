@@ -1934,6 +1934,25 @@ class ContourChart extends ContourBase {
         plot.appendChild(el);
       });
     }
+    // U-38: resolve `axis.x.values` (explicit labels) or `axis.x.ticks`
+    // (count or label array) into a label list for the x axis.
+    _xAxisValues(x) {
+      if (!x || typeof x !== "object") return null;
+      if (Array.isArray(x.values) && x.values.length) return x.values;
+      if (Array.isArray(x.ticks) && x.ticks.length) return x.ticks;
+      if (typeof x.ticks === "number" && x.ticks > 1) {
+        const n = Math.max(2, Math.min(20, Math.floor(x.ticks)));
+        let min = 0, max = n - 1;
+        try {
+          const parsed = JSON.parse(this.getAttribute("series") || "[]");
+          const hist = Array.isArray(parsed) ? parsed.find((s) => s && s.type === "histogram" && Array.isArray(s.bins) && s.bins.length) : null;
+          if (hist) { min = Number(hist.bins[0].x0); max = Number(hist.bins[hist.bins.length - 1].x1); }
+          else if (Array.isArray(parsed) && parsed[0] && Array.isArray(parsed[0].values)) max = Math.max(1, parsed[0].values.length - 1);
+        } catch (e) {}
+        return Array.from({ length: n }, (_, i) => min + ((max - min) * i) / (n - 1));
+      }
+      return null;
+    }
     _renderValueAxis() {
       const ax = this.querySelector(".c-chart__axis");
       if (!ax) return;
@@ -1971,10 +1990,36 @@ class ContourChart extends ContourBase {
       });
       if (y && typeof y === "object" && (y.label || y.title || y.name)) ax.appendChild(title(y.label || y.title || y.name, "y"));
       const catLabel = this._axisLabel();
+      const xCfg = cfg && cfg.x;
+      const xValues = this._xAxisValues(xCfg);
       let xax = oldX;
-      if (catLabel) {
+      if (catLabel || xValues) {
         if (!xax) { xax = document.createElement("div"); xax.className = "c-chart__axis-x"; this.appendChild(xax); }
-        xax.textContent = catLabel;
+        xax.textContent = "";
+        if (catLabel) {
+          const xTitle = document.createElement("span");
+          xTitle.className = "c-chart__axis-x-title";
+          xTitle.textContent = catLabel;
+          xax.appendChild(xTitle);
+        }
+        // U-38: explicit x tick/values labels, with optional padding inset.
+        if (xValues) {
+          const row = document.createElement("div");
+          row.className = "c-chart__x-ticks";
+          const pad = xCfg.padding;
+          let padL = 0, padR = 0;
+          if (typeof pad === "number") { padL = padR = pad; }
+          else if (Array.isArray(pad)) { padL = Number(pad[0]) || 0; padR = Number(pad[1]) || 0; }
+          row.style.setProperty("--chart-x-pad-left", (Math.max(0, Math.min(0.45, padL)) * 100) + "%");
+          row.style.setProperty("--chart-x-pad-right", (Math.max(0, Math.min(0.45, padR)) * 100) + "%");
+          xValues.forEach((v) => {
+            const s = document.createElement("span");
+            s.className = "c-chart__x-tick";
+            s.textContent = String(v);
+            row.appendChild(s);
+          });
+          xax.appendChild(row);
+        }
       } else if (xax) {
         xax.remove();
       }
@@ -4107,8 +4152,28 @@ class ContourCategory extends ContourBase {
     static get properties() { return { items: { attribute: "items" }, selected: { attribute: "selected" }, src: { attribute: "src" }, note: { attribute: "note" }, limit: { attribute: "limit" }, sort: { attribute: "sort" }, format: { attribute: "format" }, locale: { attribute: "locale" }, unit: { attribute: "unit" } }; }
     render() {
       this.classList.add("c-category");
-      this.setAttribute("role", "listbox");
+      const searchAttr = this.getAttribute("search");
+      // U-35: a search field may not be a child of role="listbox" (only options
+      // are allowed), so with `search` the host becomes a group and the options
+      // move into a named inner listbox beside the field.
+      this.setAttribute("role", searchAttr !== null ? "group" : "listbox");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "category", "Category"));
+      this._categoryListEl = null;
+      if (searchAttr !== null) {
+        const s = this.ensure(".c-category__search", () => { const el = document.createElement("input"); el.type = "search"; el.className = "c-input c-category__search"; return el; });
+        s.setAttribute("aria-label", labelText(this, "search-categories", "Search categories"));
+        s.placeholder = (searchAttr && !/^(true|on|1)$/i.test(searchAttr)) ? searchAttr : labelText(this, "search", "Search…");
+        if (this._categoryQuery && document.activeElement !== s) s.value = this._categoryQuery;
+        const listEl = this.ensure(".c-category__list", () => { const el = document.createElement("div"); el.className = "c-category__list"; el.setAttribute("role", "listbox"); return el; });
+        listEl.setAttribute("role", "listbox");
+        listEl.setAttribute("aria-label", this.getAttribute("aria-label") || labelText(this, "category", "Category"));
+        this._categoryListEl = listEl;
+      } else {
+        const s = this.querySelector(".c-category__search");
+        if (s) s.remove();
+        const listEl = this.querySelector(".c-category__list");
+        if (listEl) listEl.remove();
+      }
       wireStates(this);
       loadRemote(this, ["items"]);
       if (renderStates(this, "category")) return;
@@ -4182,9 +4247,17 @@ class ContourCategory extends ContourBase {
         item.appendChild(lbl);
         item.appendChild(barWrap);
         item.appendChild(val);
-        this.appendChild(item);
+        (this._categoryListEl || this).appendChild(item);
       });
       if (!items.length) renderEmpty(this, "category");
+      // U-35: re-apply the search filter after a re-render.
+      if (this._categoryQuery) {
+        const q = this._categoryQuery.toLowerCase().trim();
+        this.querySelectorAll(".c-category__item").forEach((it) => {
+          const lbl = (it.querySelector(".c-category__label") ? it.querySelector(".c-category__label").textContent : it.textContent) || "";
+          it.hidden = q !== "" && !lbl.toLowerCase().includes(q);
+        });
+      }
       const note = this.getAttribute("note");
       let noteEl = this.querySelector(".c-category__note");
       if (note) {
@@ -4199,6 +4272,18 @@ class ContourCategory extends ContourBase {
       this._wiredCategory = true;
       const items = () => Array.from(this.querySelectorAll(".c-category__item"));
       const showTip = (e) => {};
+      // U-35: filter the list as the search field is typed.
+      this.addEventListener("input", (e) => {
+        const s = e.target && e.target.closest ? e.target.closest(".c-category__search") : null;
+        if (!s || !this.contains(s)) return;
+        this._categoryQuery = s.value;
+        const q = s.value.toLowerCase().trim();
+        items().forEach((it) => {
+          const lbl = (it.querySelector(".c-category__label") ? it.querySelector(".c-category__label").textContent : it.textContent) || "";
+          it.hidden = q !== "" && !lbl.toLowerCase().includes(q);
+        });
+        this.dispatchEvent(new CustomEvent("contour:filter", { bubbles: true, composed: true, detail: { query: s.value } }));
+      });
       this.addEventListener("click", (e) => {
         const item = e.target && e.target.closest ? e.target.closest(".c-category__item") : null;
         if (!item || !this.contains(item)) return;
@@ -6077,10 +6162,15 @@ class ContourHeatmap extends ContourBase {
         // Wrap authored cells in rows so gridcells have a required row parent
         let row = null;
         let col = 0;
-        const newRow = () => { row = document.createElement("div"); row.setAttribute("role", "row"); this.appendChild(row); col = 0; };
+        let rowIndex = 0;
+        // U-36: generated rows and cells carry accessible names (row/column/
+        // value); bare role="row"/"gridcell" with only data-title left every
+        // one of them unnamed to the a11y_names gate.
+        const newRow = () => { rowIndex++; row = document.createElement("div"); row.setAttribute("role", "row"); row.setAttribute("aria-label", "Row " + rowIndex); this.appendChild(row); col = 0; };
         newRow();
         authoredCells.forEach((cell) => {
           cell.setAttribute("role", "gridcell");
+          if (!cell.hasAttribute("aria-label")) cell.setAttribute("aria-label", cell.getAttribute("data-title") || cell.textContent.trim() || ("Row " + rowIndex + ", column " + (col + 1)));
           row.appendChild(cell);
           col++;
           if (col === cols) newRow();
@@ -6115,12 +6205,14 @@ class ContourHeatmap extends ContourBase {
          };
          let row = null;
          let col = 0;
-         const newRow = () => { row = document.createElement("div"); row.setAttribute("role", "row"); this.appendChild(row); col = 0; };
+         let rowIndex = 0;
+         const newRow = () => { rowIndex++; row = document.createElement("div"); row.setAttribute("role", "row"); row.setAttribute("aria-label", "Row " + rowIndex); this.appendChild(row); col = 0; };
          newRow();
            for (let i = 0; i < count; i++) {
             const cell = document.createElement("div");
             cell.className = "c-heatmap__cell";
             cell.setAttribute("role", "gridcell");
+            cell.setAttribute("aria-label", "Row " + rowIndex + ", column " + (col + 1) + (values[i] !== undefined ? ": " + values[i] : ""));
             cell.setAttribute("tabindex", i === 0 ? "0" : "-1");
             cell.dataset.index = String(i);
             const band = bandFor(nums[i]);

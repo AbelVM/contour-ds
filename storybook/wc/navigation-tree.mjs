@@ -365,8 +365,8 @@ setHTML(toggle, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevr
   }
   define("contour-tree", ContourTree);
 class ContourFilterBar extends ContourBase {
-    static get observed() { return ["label", "input-label", "toolbar-label", "divider", "items", "input", "placeholder", "mode", "modes", "scope", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "count", "clearable", "cache-key", "no-cache"]; }
-    static get properties() { return { label: { attribute: "label" }, "input-label": { attribute: "input-label" }, "toolbar-label": { attribute: "toolbar-label" }, divider: { attribute: "divider" }, items: { attribute: "items" }, src: { attribute: "src" }, count: { attribute: "count" }, clearable: { attribute: "clearable" }, scope: { attribute: "scope" } }; }
+    static get observed() { return ["label", "input-label", "toolbar-label", "value", "divider", "items", "input", "placeholder", "mode", "modes", "scope", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "count", "clearable", "cache-key", "no-cache"]; }
+    static get properties() { return { label: { attribute: "label" }, "input-label": { attribute: "input-label" }, "toolbar-label": { attribute: "toolbar-label" }, value: { attribute: "value" }, divider: { attribute: "divider" }, items: { attribute: "items" }, src: { attribute: "src" }, count: { attribute: "count" }, clearable: { attribute: "clearable" }, scope: { attribute: "scope" } }; }
     render() {
       this.classList.add("c-filter-bar");
       wireStates(this);
@@ -392,6 +392,10 @@ class ContourFilterBar extends ContourBase {
          if (!inp) { inp = document.createElement("input"); inp.type = "search"; inp.className = "c-filter-bar__input"; this.appendChild(inp); }
          // U-29: the filter input accepts an explicit accessible name.
          inp.setAttribute("aria-label", this.getAttribute("input-label") || this.getAttribute("label") || labelText(this, "filter", "Filter"));
+         // U-37: a controlled `value` is reflected onto the generated input, so
+         // a host drives the field instead of querying the internal node.
+         const controlledValue = this.getAttribute("value");
+         if (controlledValue != null && document.activeElement !== inp) inp.value = controlledValue;
          const ph = this.getAttribute("placeholder");
          if (ph) inp.setAttribute("placeholder", ph);
        } else {

@@ -4441,6 +4441,13 @@
           ],
           "events": [
             {
+              "name": "contour:filter",
+              "type": {
+                "text": "CustomEvent<{ query }>"
+              },
+              "description": "Dispatched by contour-category."
+            },
+            {
               "name": "contour:filter-change",
               "type": {
                 "text": "CustomEvent<{ source, filter }>"
@@ -6159,6 +6166,13 @@
           "description": "Contour component c-combobox (complete-widget).",
           "attributes": [
             {
+              "name": "autocomplete",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-combobox."
+            },
+            {
               "name": "cache-key",
               "type": {
                 "text": "string"
@@ -6202,6 +6216,13 @@
             },
             {
               "name": "lazy",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-combobox."
+            },
+            {
+              "name": "list-label",
               "type": {
                 "text": "string"
               },
@@ -6309,6 +6330,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "autocomplete",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "autocomplete"
+            },
+            {
+              "kind": "field",
               "name": "cacheKey",
               "type": {
                 "text": "string | null"
@@ -6362,6 +6391,14 @@
                 "text": "string | null"
               },
               "attribute": "lazy"
+            },
+            {
+              "kind": "field",
+              "name": "listLabel",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "list-label"
             },
             {
               "kind": "field",
@@ -6772,6 +6809,13 @@
               "description": "Boolean attribute for c-command-palette."
             },
             {
+              "name": "presentation",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-command-palette."
+            },
+            {
               "name": "query",
               "type": {
                 "text": "string"
@@ -6795,6 +6839,14 @@
                 "text": "boolean"
               },
               "attribute": "open"
+            },
+            {
+              "kind": "field",
+              "name": "presentation",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "presentation"
             },
             {
               "kind": "field",
@@ -12759,6 +12811,13 @@
                 "text": "string"
               },
               "description": "Attribute for c-filter-bar."
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-filter-bar."
             }
           ],
           "members": [
@@ -12945,6 +13004,14 @@
                 "text": "string | null"
               },
               "attribute": "toolbar-label"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "value"
             }
           ],
           "slots": [
@@ -18574,6 +18641,12 @@
                 "text": "string | null"
               },
               "attribute": "title"
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Default slot"
             }
           ],
           "events": [
@@ -27818,6 +27891,14 @@
               "attribute": "value"
             }
           ],
+          "slots": [
+            {
+              "name": "left"
+            },
+            {
+              "name": "right"
+            }
+          ],
           "events": [
             {
               "name": "contour:split-change",
@@ -32821,6 +32902,20 @@
               "description": "Attribute for c-tooltip."
             },
             {
+              "name": "placement",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-tooltip."
+            },
+            {
+              "name": "position",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-tooltip."
+            },
+            {
               "name": "text",
               "type": {
                 "text": "string"
@@ -32851,6 +32946,22 @@
                 "text": "string | null"
               },
               "attribute": "delay"
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "placement"
+            },
+            {
+              "kind": "field",
+              "name": "position",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "position"
             },
             {
               "kind": "field",

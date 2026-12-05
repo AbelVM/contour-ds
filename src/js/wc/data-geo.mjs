@@ -187,10 +187,15 @@ class ContourHeatmap extends ContourBase {
         // Wrap authored cells in rows so gridcells have a required row parent
         let row = null;
         let col = 0;
-        const newRow = () => { row = document.createElement("div"); row.setAttribute("role", "row"); this.appendChild(row); col = 0; };
+        let rowIndex = 0;
+        // U-36: generated rows and cells carry accessible names (row/column/
+        // value); bare role="row"/"gridcell" with only data-title left every
+        // one of them unnamed to the a11y_names gate.
+        const newRow = () => { rowIndex++; row = document.createElement("div"); row.setAttribute("role", "row"); row.setAttribute("aria-label", "Row " + rowIndex); this.appendChild(row); col = 0; };
         newRow();
         authoredCells.forEach((cell) => {
           cell.setAttribute("role", "gridcell");
+          if (!cell.hasAttribute("aria-label")) cell.setAttribute("aria-label", cell.getAttribute("data-title") || cell.textContent.trim() || ("Row " + rowIndex + ", column " + (col + 1)));
           row.appendChild(cell);
           col++;
           if (col === cols) newRow();
@@ -225,12 +230,14 @@ class ContourHeatmap extends ContourBase {
          };
          let row = null;
          let col = 0;
-         const newRow = () => { row = document.createElement("div"); row.setAttribute("role", "row"); this.appendChild(row); col = 0; };
+         let rowIndex = 0;
+         const newRow = () => { rowIndex++; row = document.createElement("div"); row.setAttribute("role", "row"); row.setAttribute("aria-label", "Row " + rowIndex); this.appendChild(row); col = 0; };
          newRow();
            for (let i = 0; i < count; i++) {
             const cell = document.createElement("div");
             cell.className = "c-heatmap__cell";
             cell.setAttribute("role", "gridcell");
+            cell.setAttribute("aria-label", "Row " + rowIndex + ", column " + (col + 1) + (values[i] !== undefined ? ": " + values[i] : ""));
             cell.setAttribute("tabindex", i === 0 ? "0" : "-1");
             cell.dataset.index = String(i);
             const band = bandFor(nums[i]);

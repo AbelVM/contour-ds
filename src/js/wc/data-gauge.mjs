@@ -699,8 +699,28 @@ class ContourCategory extends ContourBase {
     static get properties() { return { items: { attribute: "items" }, selected: { attribute: "selected" }, src: { attribute: "src" }, note: { attribute: "note" }, limit: { attribute: "limit" }, sort: { attribute: "sort" }, format: { attribute: "format" }, locale: { attribute: "locale" }, unit: { attribute: "unit" } }; }
     render() {
       this.classList.add("c-category");
-      this.setAttribute("role", "listbox");
+      const searchAttr = this.getAttribute("search");
+      // U-35: a search field may not be a child of role="listbox" (only options
+      // are allowed), so with `search` the host becomes a group and the options
+      // move into a named inner listbox beside the field.
+      this.setAttribute("role", searchAttr !== null ? "group" : "listbox");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "category", "Category"));
+      this._categoryListEl = null;
+      if (searchAttr !== null) {
+        const s = this.ensure(".c-category__search", () => { const el = document.createElement("input"); el.type = "search"; el.className = "c-input c-category__search"; return el; });
+        s.setAttribute("aria-label", labelText(this, "search-categories", "Search categories"));
+        s.placeholder = (searchAttr && !/^(true|on|1)$/i.test(searchAttr)) ? searchAttr : labelText(this, "search", "Search…");
+        if (this._categoryQuery && document.activeElement !== s) s.value = this._categoryQuery;
+        const listEl = this.ensure(".c-category__list", () => { const el = document.createElement("div"); el.className = "c-category__list"; el.setAttribute("role", "listbox"); return el; });
+        listEl.setAttribute("role", "listbox");
+        listEl.setAttribute("aria-label", this.getAttribute("aria-label") || labelText(this, "category", "Category"));
+        this._categoryListEl = listEl;
+      } else {
+        const s = this.querySelector(".c-category__search");
+        if (s) s.remove();
+        const listEl = this.querySelector(".c-category__list");
+        if (listEl) listEl.remove();
+      }
       wireStates(this);
       loadRemote(this, ["items"]);
       if (renderStates(this, "category")) return;
@@ -774,9 +794,17 @@ class ContourCategory extends ContourBase {
         item.appendChild(lbl);
         item.appendChild(barWrap);
         item.appendChild(val);
-        this.appendChild(item);
+        (this._categoryListEl || this).appendChild(item);
       });
       if (!items.length) renderEmpty(this, "category");
+      // U-35: re-apply the search filter after a re-render.
+      if (this._categoryQuery) {
+        const q = this._categoryQuery.toLowerCase().trim();
+        this.querySelectorAll(".c-category__item").forEach((it) => {
+          const lbl = (it.querySelector(".c-category__label") ? it.querySelector(".c-category__label").textContent : it.textContent) || "";
+          it.hidden = q !== "" && !lbl.toLowerCase().includes(q);
+        });
+      }
       const note = this.getAttribute("note");
       let noteEl = this.querySelector(".c-category__note");
       if (note) {
@@ -791,6 +819,18 @@ class ContourCategory extends ContourBase {
       this._wiredCategory = true;
       const items = () => Array.from(this.querySelectorAll(".c-category__item"));
       const showTip = (e) => {};
+      // U-35: filter the list as the search field is typed.
+      this.addEventListener("input", (e) => {
+        const s = e.target && e.target.closest ? e.target.closest(".c-category__search") : null;
+        if (!s || !this.contains(s)) return;
+        this._categoryQuery = s.value;
+        const q = s.value.toLowerCase().trim();
+        items().forEach((it) => {
+          const lbl = (it.querySelector(".c-category__label") ? it.querySelector(".c-category__label").textContent : it.textContent) || "";
+          it.hidden = q !== "" && !lbl.toLowerCase().includes(q);
+        });
+        this.dispatchEvent(new CustomEvent("contour:filter", { bubbles: true, composed: true, detail: { query: s.value } }));
+      });
       this.addEventListener("click", (e) => {
         const item = e.target && e.target.closest ? e.target.closest(".c-category__item") : null;
         if (!item || !this.contains(item)) return;

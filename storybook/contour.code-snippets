@@ -1116,7 +1116,7 @@
       "c-filter-bar"
     ],
     "body": [
-      "<contour-filter-bar label=\"${1:label}\" items=\"${2:items}\" placeholder=\"${3:placeholder}\">$0</contour-filter-bar>"
+      "<contour-filter-bar label=\"${1:label}\" value=\"${2:value}\" items=\"${3:items}\">$0</contour-filter-bar>"
     ],
     "description": "Contour c-filter-bar (complete-widget)",
     "scope": "html,vue,jsx,tsx"

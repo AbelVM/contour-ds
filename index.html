@@ -500,7 +500,7 @@
         <a class="c-brand" href="#overview">
           <span class="c-mark"><svg aria-hidden="true"><use href="#i-mark" /></svg></span>
           <span class="c-brand__name">Contour</span>
-          <span class="c-brand__tag">DS <!-- ds:version -->1.14.0<!-- /ds:version --></span>
+          <span class="c-brand__tag">DS <!-- ds:version -->1.15.0<!-- /ds:version --></span>
         </a>
 
         <nav class="c-header__nav" id="primary-nav" aria-label="Sections">
@@ -22931,7 +22931,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-combobox</code></td>
-      <td><code>options</code>, <code>items</code>, <code>placeholder</code>, <code>label</code>, <code>value</code>, <code>multiple</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>empty</code>, <code>skeleton</code>, <code>virtual</code>, <code>disabled</code>, <code>required</code>, <code>name</code>, <code>cache-key</code>, <code>no-cache</code></td>
+      <td><code>options</code>, <code>items</code>, <code>placeholder</code>, <code>label</code>, <code>list-label</code>, <code>autocomplete</code>, <code>value</code>, <code>multiple</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>empty</code>, <code>skeleton</code>, <code>virtual</code>, <code>disabled</code>, <code>required</code>, <code>name</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td><code>disabled</code>, <code>multiple</code>, <code>required</code>, <code>virtual</code></td>
       <td><code>(default)</code></td>
       <td><code>combobox</code>, <code>input</code>, <code>list</code></td>
@@ -22947,7 +22947,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-command-palette</code></td>
-      <td><code>open</code>, <code>items</code>, <code>query</code></td>
+      <td><code>open</code>, <code>items</code>, <code>query</code>, <code>presentation</code></td>
       <td><code>open</code></td>
       <td>—</td>
       <td>—</td>
@@ -23339,7 +23339,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-filter-bar</code></td>
-      <td><code>label</code>, <code>input-label</code>, <code>toolbar-label</code>, <code>divider</code>, <code>items</code>, <code>input</code>, <code>placeholder</code>, <code>mode</code>, <code>modes</code>, <code>scope</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>count</code>, <code>clearable</code>, <code>cache-key</code>, <code>no-cache</code></td>
+      <td><code>label</code>, <code>input-label</code>, <code>toolbar-label</code>, <code>value</code>, <code>divider</code>, <code>items</code>, <code>input</code>, <code>placeholder</code>, <code>mode</code>, <code>modes</code>, <code>scope</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>count</code>, <code>clearable</code>, <code>cache-key</code>, <code>no-cache</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>filter-bar</code></td>
@@ -23605,7 +23605,7 @@ el.batch(() =&gt; {
       <td><code>c-map-popup</code></td>
       <td><code>title</code>, <code>content</code>, <code>image</code>, <code>image-alt</code>, <code>cluster-count</code>, <code>cluster-expanded</code>, <code>cluster-items</code>, <code>anchor</code>, <code>closable</code>, <code>anchor-x</code>, <code>anchor-y</code></td>
       <td><code>closable</code>, <code>cluster-expanded</code></td>
-      <td>—</td>
+      <td><code>(default)</code></td>
       <td>—</td>
     </tr>
 
@@ -24141,7 +24141,7 @@ el.batch(() =&gt; {
       <td><code>c-split-view</code></td>
       <td><code>direction</code>, <code>value</code>, <code>left-label</code>, <code>right-label</code></td>
       <td>—</td>
-      <td>—</td>
+      <td><code>left</code>, <code>right</code></td>
       <td>—</td>
     </tr>
 
@@ -24363,7 +24363,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-tooltip</code></td>
-      <td><code>text</code>, <code>anchor</code>, <code>delay</code>, <code>trigger</code></td>
+      <td><code>text</code>, <code>anchor</code>, <code>delay</code>, <code>trigger</code>, <code>position</code>, <code>placement</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>tooltip</code></td>
@@ -24430,6 +24430,7 @@ el.batch(() =&gt; {
               </div>
             </div>
           </div>
+
         </section>
 
         <!-- ===================== 23 · MAP ENGINE ===================== -->
@@ -25787,7 +25788,7 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
-                <dt>Events</dt><dd><code>contour:filter-change</code>, <code>contour:select</code></dd>
+                <dt>Events</dt><dd><code>contour:filter</code>, <code>contour:filter-change</code>, <code>contour:select</code></dd>
                 <dt>Elements</dt><dd>5</dd>
                 <dt>Tokens</dt><dd>13</dd>
               </dl>
@@ -25812,11 +25813,11 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
             <div class="c-disclosure__body">
               <dl class="c-stack">
                 <dt>Attributes</dt><dd><code>series</code>: string — The data series., <code>axis</code>: string — The axis., <code>color</code>: string — The color., <code>colors</code>: string — The colors., <code>label</code>: string — The visible label/title text., <code>legend</code>: string — The legend text (e.g. for a fieldset)., <code>brownout</code>: string — Enables the brownout (reduced-capacity) state., <code>brownout-level</code>: string — The brownout severity level., <code>empty</code>: string — The empty-state message., <code>loading</code>: string — Puts the component in its loading state (skeleton/spinner)., <code>error</code>: string — An error message; when set, the component renders its error state., <code>retry</code>: string — A retry action shown with an error/empty state., <code>skeleton</code>: string — Renders skeleton placeholders instead of content while loading., <code>zoomable</code>: string — Allow zooming (boolean)., <code>data-table</code>: string — The data-table source., <code>brush</code>: string — Enable brushing (boolean)., <code>brush-min</code>: string — The brush min., <code>brush-max</code>: string — The brush max., <code>brush-start</code>: string — The brush start., <code>brush-end</code>: string — The brush end., <code>note</code>: string — A note/caption below the main content., <code>annotations</code>: string, <code>mean-marker</code>: string, <code>median-marker</code>: string, <code>bin-labels</code>: string, <code>bucket-count</code>: string — The bucket count., <code>limit-values</code>: string — Limit the values., <code>title</code>: string — The title/heading text., <code>cache-key</code>: string — The cache key., <code>dir</code>: string, <code>src</code>: string — A remote data source URL the component loads from., <code>brush</code>: boolean — Enable brushing (boolean)., <code>mean-marker</code>: boolean, <code>median-marker</code>: boolean, <code>zoomable</code>: boolean — Allow zooming (boolean).</dd>
-                <dt>Inputs</dt><dd><code>--c</code>, <code>--h</code>, <code>--w</code>, <code>--x</code></dd>
+                <dt>Inputs</dt><dd><code>--c</code>, <code>--chart-x-pad-left</code>, <code>--chart-x-pad-right</code>, <code>--h</code>, <code>--w</code>, <code>--x</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-chart--donut</code>, <code>c-chart--histogram</code>, <code>c-chart--value-axis</code></dd>
                 <dt>Events</dt><dd><code>contour:bin-hover</code>, <code>contour:cap</code>, <code>contour:chart-zoom</code>, <code>contour:filter-change</code>, <code>contour:select</code></dd>
-                <dt>Elements</dt><dd>37</dd>
+                <dt>Elements</dt><dd>39</dd>
                 <dt>Tokens</dt><dd>55</dd>
               </dl>
             </div>
@@ -25965,7 +25966,7 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
             <summary class="c-disclosure__summary"><code>contour-combobox</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>options</code>: string — The option list., <code>items</code>: string — The item list., <code>placeholder</code>: string — The placeholder text for an input., <code>label</code>: string — The visible label/title text., <code>value</code>: string — The current value., <code>multiple</code>: string — Allow multiple selections (boolean)., <code>loading</code>: string — Puts the component in its loading state (skeleton/spinner)., <code>error</code>: string — An error message; when set, the component renders its error state., <code>retry</code>: string — A retry action shown with an error/empty state., <code>src</code>: string — A remote data source URL the component loads from., <code>lazy</code>: string — Defer rendering/loading until the component is near the viewport., <code>refresh</code>: string — A refresh interval (ms) or token that triggers a refetch., <code>timeout</code>: string — A request timeout (ms) for the remote-data layer., <code>empty</code>: string — The empty-state message., <code>skeleton</code>: string — Renders skeleton placeholders instead of content while loading., <code>virtual</code>: string — Use virtual scrolling (boolean)., <code>disabled</code>: string — Disables the control (boolean)., <code>required</code>: string — Marks the control as required (boolean)., <code>name</code>: string — The name., <code>cache-key</code>: string — The cache key., <code>no-cache</code>: string — Bypass the cache (boolean)., <code>disabled</code>: boolean — Disables the control (boolean)., <code>multiple</code>: boolean — Allow multiple selections (boolean)., <code>required</code>: boolean — Marks the control as required (boolean)., <code>virtual</code>: boolean — Use virtual scrolling (boolean).</dd>
+                <dt>Attributes</dt><dd><code>options</code>: string — The option list., <code>items</code>: string — The item list., <code>placeholder</code>: string — The placeholder text for an input., <code>label</code>: string — The visible label/title text., <code>list-label</code>: string, <code>autocomplete</code>: string, <code>value</code>: string — The current value., <code>multiple</code>: string — Allow multiple selections (boolean)., <code>loading</code>: string — Puts the component in its loading state (skeleton/spinner)., <code>error</code>: string — An error message; when set, the component renders its error state., <code>retry</code>: string — A retry action shown with an error/empty state., <code>src</code>: string — A remote data source URL the component loads from., <code>lazy</code>: string — Defer rendering/loading until the component is near the viewport., <code>refresh</code>: string — A refresh interval (ms) or token that triggers a refetch., <code>timeout</code>: string — A request timeout (ms) for the remote-data layer., <code>empty</code>: string — The empty-state message., <code>skeleton</code>: string — Renders skeleton placeholders instead of content while loading., <code>virtual</code>: string — Use virtual scrolling (boolean)., <code>disabled</code>: string — Disables the control (boolean)., <code>required</code>: string — Marks the control as required (boolean)., <code>name</code>: string — The name., <code>cache-key</code>: string — The cache key., <code>no-cache</code>: string — Bypass the cache (boolean)., <code>disabled</code>: boolean — Disables the control (boolean)., <code>multiple</code>: boolean — Allow multiple selections (boolean)., <code>required</code>: boolean — Marks the control as required (boolean)., <code>virtual</code>: boolean — Use virtual scrolling (boolean).</dd>
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
@@ -26035,13 +26036,13 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
             <summary class="c-disclosure__summary"><code>contour-command-palette</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>open</code>: string — The open/expanded state (boolean)., <code>items</code>: string — The item list., <code>query</code>: string — The query., <code>open</code>: boolean — The open/expanded state (boolean).</dd>
+                <dt>Attributes</dt><dd><code>open</code>: string — The open/expanded state (boolean)., <code>items</code>: string — The item list., <code>query</code>: string — The query., <code>presentation</code>: string, <code>open</code>: boolean — The open/expanded state (boolean).</dd>
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
                 <dt>Events</dt><dd><code>contour:close</code>, <code>contour:filter</code>, <code>contour:open</code>, <code>contour:select</code></dd>
-                <dt>Elements</dt><dd>4</dd>
-                <dt>Tokens</dt><dd>16</dd>
+                <dt>Elements</dt><dd>7</dd>
+                <dt>Tokens</dt><dd>18</dd>
               </dl>
             </div>
           </details>
@@ -26791,7 +26792,7 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
             <summary class="c-disclosure__summary"><code>contour-filter-bar</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>label</code>: string — The visible label/title text., <code>input-label</code>: string, <code>toolbar-label</code>: string, <code>divider</code>: string, <code>items</code>: string — The item list., <code>input</code>: string, <code>placeholder</code>: string — The placeholder text for an input., <code>mode</code>: string — The mode., <code>modes</code>: string — The modes., <code>scope</code>: string — The scope., <code>empty</code>: string — The empty-state message., <code>loading</code>: string — Puts the component in its loading state (skeleton/spinner)., <code>error</code>: string — An error message; when set, the component renders its error state., <code>retry</code>: string — A retry action shown with an error/empty state., <code>src</code>: string — A remote data source URL the component loads from., <code>lazy</code>: string — Defer rendering/loading until the component is near the viewport., <code>refresh</code>: string — A refresh interval (ms) or token that triggers a refetch., <code>timeout</code>: string — A request timeout (ms) for the remote-data layer., <code>skeleton</code>: string — Renders skeleton placeholders instead of content while loading., <code>count</code>: string — A count/badge value., <code>clearable</code>: string — Show a clear button (boolean)., <code>cache-key</code>: string — The cache key., <code>no-cache</code>: string — Bypass the cache (boolean).</dd>
+                <dt>Attributes</dt><dd><code>label</code>: string — The visible label/title text., <code>input-label</code>: string, <code>toolbar-label</code>: string, <code>value</code>: string — The current value., <code>divider</code>: string, <code>items</code>: string — The item list., <code>input</code>: string, <code>placeholder</code>: string — The placeholder text for an input., <code>mode</code>: string — The mode., <code>modes</code>: string — The modes., <code>scope</code>: string — The scope., <code>empty</code>: string — The empty-state message., <code>loading</code>: string — Puts the component in its loading state (skeleton/spinner)., <code>error</code>: string — An error message; when set, the component renders its error state., <code>retry</code>: string — A retry action shown with an error/empty state., <code>src</code>: string — A remote data source URL the component loads from., <code>lazy</code>: string — Defer rendering/loading until the component is near the viewport., <code>refresh</code>: string — A refresh interval (ms) or token that triggers a refetch., <code>timeout</code>: string — A request timeout (ms) for the remote-data layer., <code>skeleton</code>: string — Renders skeleton placeholders instead of content while loading., <code>count</code>: string — A count/badge value., <code>clearable</code>: string — Show a clear button (boolean)., <code>cache-key</code>: string — The cache key., <code>no-cache</code>: string — Bypass the cache (boolean).</dd>
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
@@ -28793,7 +28794,7 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
             <summary class="c-disclosure__summary"><code>contour-tooltip</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>text</code>: string — The main text content., <code>anchor</code>: string — The anchor/origin point., <code>delay</code>: string — The delay., <code>trigger</code>: string — The trigger.</dd>
+                <dt>Attributes</dt><dd><code>text</code>: string — The main text content., <code>anchor</code>: string — The anchor/origin point., <code>delay</code>: string — The delay., <code>trigger</code>: string — The trigger., <code>position</code>: string, <code>placement</code>: string</dd>
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-tooltip--flip-x</code>, <code>c-tooltip--flip-y</code></dd>

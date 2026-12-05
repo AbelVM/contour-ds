@@ -96,6 +96,9 @@ const HOOK_LEDGER = new Set([
   // U-32: KPI value colour/typography are host-set inputs read by
   // .c-kpi__value with a token fallback, not declared tokens.
   "--kpi-value-color", "--kpi-value-size", "--kpi-value-line-height",
+  // U-38: chart x-axis padding is set inline by _renderValueAxis and read by
+  // .c-chart__x-ticks as a percentage inset (host/JS-set hook).
+  "--chart-x-pad-left", "--chart-x-pad-right",
 ]);
 
 const escapeRe = (s) => s.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&");

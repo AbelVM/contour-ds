@@ -5,12 +5,12 @@
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
     "blocks": 258,
-    "elements": 994,
+    "elements": 999,
     "variants": 166,
     "states": 485,
-    "tokens": 3141,
+    "tokens": 3143,
     "vars": 16,
-    "inputs": 38,
+    "inputs": 40,
     "tokensIndexed": 218
   },
   "blocks": [
@@ -3394,6 +3394,7 @@
         "category"
       ],
       "events": [
+        "contour:filter",
         "contour:filter-change",
         "contour:select"
       ],
@@ -3517,13 +3518,14 @@
         "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 97,
+      "rules": 99,
       "elements": [
         "c-chart__annotation",
         "c-chart__axis",
         "c-chart__axis--centered",
         "c-chart__axis--y",
         "c-chart__axis-x",
+        "c-chart__axis-x-title",
         "c-chart__band",
         "c-chart__band--div-mid",
         "c-chart__band--div-neg",
@@ -3555,6 +3557,7 @@
         "c-chart__point",
         "c-chart__tick",
         "c-chart__tooltip",
+        "c-chart__x-ticks",
         "c-chart__zero"
       ],
       "variants": [
@@ -3799,6 +3802,8 @@
       "vars": [],
       "inputs": [
         "--c",
+        "--chart-x-pad-left",
+        "--chart-x-pad-right",
         "--h",
         "--w",
         "--x"
@@ -4825,6 +4830,8 @@
         "items",
         "placeholder",
         "label",
+        "list-label",
+        "autocomplete",
         "value",
         "multiple",
         "loading",
@@ -4852,6 +4859,7 @@
       "numberAttributes": [],
       "defaultValue": null,
       "controlledProperties": [
+        "autocomplete",
         "disabled",
         "items",
         "label",
@@ -4890,6 +4898,14 @@
           "json": false
         },
         "label": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "autocomplete": {
           "type": "string",
           "reflect": true,
           "controlled": false,
@@ -5269,12 +5285,15 @@
         "components-misc-widgets.css",
         "utilities.css"
       ],
-      "rules": 13,
+      "rules": 16,
       "elements": [
+        "c-command-palette__desc",
         "c-command-palette__empty",
         "c-command-palette__group",
         "c-command-palette__item",
-        "c-command-palette__list"
+        "c-command-palette__label",
+        "c-command-palette__list",
+        "c-command-palette__shortcut"
       ],
       "variants": [],
       "states": [
@@ -5286,7 +5305,8 @@
       "attributes": [
         "open",
         "items",
-        "query"
+        "query",
+        "presentation"
       ],
       "booleanAttributes": [
         "open"
@@ -5296,6 +5316,7 @@
       "controlledProperties": [
         "items",
         "open",
+        "presentation",
         "query"
       ],
       "propertyMetadata": {
@@ -5316,6 +5337,14 @@
           "json": false
         },
         "query": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "presentation": {
           "type": "string",
           "reflect": true,
           "controlled": false,
@@ -5343,7 +5372,9 @@
         "--color-text-muted",
         "--color-text-subtle",
         "--density",
+        "--font-mono",
         "--radius-md",
+        "--radius-xs",
         "--shadow-md",
         "--space-2xs",
         "--space-3xs",
@@ -10450,6 +10481,7 @@
         "label",
         "input-label",
         "toolbar-label",
+        "value",
         "divider",
         "items",
         "input",
@@ -10481,10 +10513,19 @@
         "items",
         "label",
         "scope",
-        "src"
+        "src",
+        "value"
       ],
       "propertyMetadata": {
         "label": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "value": {
           "type": "string",
           "reflect": true,
           "controlled": false,
@@ -14356,7 +14397,9 @@
           "json": false
         }
       },
-      "slots": [],
+      "slots": [
+        ""
+      ],
       "parts": [],
       "events": [
         "contour:close",
@@ -21408,7 +21451,10 @@
           "json": false
         }
       },
-      "slots": [],
+      "slots": [
+        "left",
+        "right"
+      ],
       "parts": [],
       "events": [
         "contour:split-change"
@@ -24963,7 +25009,9 @@
         "text",
         "anchor",
         "delay",
-        "trigger"
+        "trigger",
+        "position",
+        "placement"
       ],
       "booleanAttributes": [],
       "numberAttributes": [
@@ -24973,6 +25021,8 @@
       "controlledProperties": [
         "anchor",
         "delay",
+        "placement",
+        "position",
         "text",
         "trigger"
       ],
@@ -25002,6 +25052,22 @@
           "json": false
         },
         "trigger": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "position": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "placement": {
           "type": "string",
           "reflect": true,
           "controlled": false,
@@ -27838,6 +27904,7 @@
       "c-code",
       "c-code-tabs",
       "c-command",
+      "c-command-palette",
       "c-compass",
       "c-coordinate",
       "c-dash-freshness",
@@ -28161,6 +28228,7 @@
       "c-color-picker",
       "c-combobox",
       "c-command",
+      "c-command-palette",
       "c-compass",
       "c-dialog",
       "c-donut",

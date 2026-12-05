@@ -3,6 +3,33 @@
 Notable changes to Contour, in [Keep a Changelog](https://keepachangelog.com/)
 form. The project follows [Semantic Versioning](https://semver.org/).
 
+## [1.15.0] - 2026-12-05
+
+Closes upstream change requests U-33…U-43 against Contour 1.14.0. Each item
+ships the attribute, property or contract a downstream host asked for, wired
+and tested in `tests/unit/upstream-change-requests.test.mjs`.
+
+### Added
+
+- **Combobox list name and autocomplete (U-33):** `contour-combobox` accepts `list-label` (defaulting to `label`) as the `role="listbox"` name and forwards `autocomplete` to the generated search input (default `off`), removing the consumer's post-render patch on the internal nodes.
+- **Popup inline images (U-34):** `contour-map-popup` `image` accepts `data:image/*` in addition to the link schemes `safeHref` allows, so inline thumbnails render instead of being rewritten to `#`.
+- **Category search (U-35):** `contour-category` renders a search field when `search` is present and filters the rendered items, emitting `contour:filter`.
+- **Filter-bar controlled value (U-37):** `contour-filter-bar` accepts `value`, reflected onto the generated input so a host drives the field without querying the internal node.
+- **Chart x-axis values/ticks/padding (U-38):** `contour-chart` `axis.x` accepts `values` (explicit labels), `ticks` (count or label array) and `padding` (number or `[left,right]`), rendered as an x-axis label row.
+- **Command palette item metadata (U-40):** `contour-command-palette` item objects render `description` and `shortcut` beside the label (and `group` as headers).
+- **Tooltip placement (U-42):** `contour-tooltip` accepts `position`/`placement` (`top`/`bottom`/`left`/`right`), mapped to `position-area` with an axis-appropriate flip fallback.
+- **Command palette inline presentation (U-43):** `contour-command-palette` `presentation="inline"` embeds the palette as a `region` without the popover top layer or modal containment, for an in-panel list.
+
+### Changed
+
+- **Compatibility range:** the Libreship contract publishes and enforces `>=1.15.0 <2.0.0`.
+
+### Fixed
+
+- **Heatmap grid names (U-36):** `contour-heatmap` generated rows and cells carry `aria-label` row/column/value names instead of relying on `data-title` alone.
+- **Pixel-anchor viewport clamp (U-39):** `contour-map-popup` clamps an `anchor-x`/`anchor-y` pixel position into the viewport and reports the adjustment via `contour:map-popup-reposition`.
+- **Published authored slots (U-41):** `custom-elements.json` now declares `contour-split-view` `left`/`right` and `contour-map-popup`'s default (authored body) slot, so contract consumers and generators see the slots the runtime projects.
+
 ## [1.14.0] - 2026-12-05
 
 Closes the remaining upstream change requests (U-18…U-32) against Contour

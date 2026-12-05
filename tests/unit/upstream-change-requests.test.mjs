@@ -12,6 +12,8 @@ async function loadOverlays() { await import("../../src/js/wc/ui-overlays.mjs");
 async function loadNav() { await import("../../src/js/wc/navigation-menu.mjs"); }
 async function loadFeedback() { await import("../../src/js/wc/feedback.mjs"); }
 async function loadForms() { await import("../../src/js/wc/forms-input.mjs"); }
+async function loadCombobox() { await import("../../src/js/wc/forms-field.mjs"); }
+async function loadTooltip() { await import("../../src/js/wc/ui-feedback.mjs"); }
 async function loadGrid() { await import("../../src/js/wc/ui-data.mjs"); }
 async function loadExport() { await import("../../src/js/wc/data-export.mjs"); }
 async function loadTable() { await import("../../src/js/wc/data-table.mjs"); }
@@ -644,6 +646,148 @@ describe("tabs controlled active state (U-31)", () => {
     expect(b2.tabIndex).toBe(0);
     expect(p2.hidden).toBe(false);
     expect(p1.hidden).toBe(true);
+    el.remove();
+  });
+});
+
+describe("combobox list name + autocomplete (U-33)", () => {
+  beforeEach(async () => { await loadCombobox(); });
+
+  it("names the listbox and forwards autocomplete to the input", () => {
+    const el = mount("contour-combobox", {
+      options: JSON.stringify([{ label: "A", value: "a" }]),
+      label: "Search categories",
+      autocomplete: "off",
+    });
+    expect(el.querySelector(".c-combobox__list").getAttribute("aria-label")).toBe("Search categories");
+    expect(el.querySelector(".c-combobox__input").getAttribute("autocomplete")).toBe("off");
+    el.remove();
+  });
+
+  it("list-label overrides label for the listbox name", () => {
+    const el = mount("contour-combobox", {
+      options: JSON.stringify(["A", "B"]),
+      label: "Cat",
+      "list-label": "Search categories",
+    });
+    expect(el.querySelector(".c-combobox__list").getAttribute("aria-label")).toBe("Search categories");
+    el.remove();
+  });
+});
+
+describe("popup data:image source (U-34)", () => {
+  beforeEach(async () => { await loadOverlays(); });
+
+  it("keeps a data:image source instead of rewriting it to #", () => {
+    const el = mount("contour-map-popup", { image: "data:image/png;base64,AAAA", "image-alt": "Inline" });
+    expect(el.querySelector(".c-map-popup__image").getAttribute("src")).toBe("data:image/png;base64,AAAA");
+    el.remove();
+  });
+});
+
+describe("category search (U-35)", () => {
+  beforeEach(async () => { await loadGauge(); });
+
+  it("renders a search field that filters the items", () => {
+    const el = mount("contour-category", {
+      items: JSON.stringify([{ label: "Alpha", value: 2 }, { label: "Beta", value: 1 }]),
+      search: "Filter",
+      sort: "alpha-asc",
+    });
+    const s = el.querySelector(".c-category__search");
+    expect(s).toBeTruthy();
+    s.value = "alp";
+    s.dispatchEvent(new Event("input", { bubbles: true }));
+    const visible = Array.from(el.querySelectorAll(".c-category__item")).filter((i) => !i.hidden);
+    expect(visible.length).toBe(1);
+    expect(visible[0].textContent).toContain("Alpha");
+    el.remove();
+  });
+});
+
+describe("heatmap grid names (U-36)", () => {
+  beforeEach(async () => { await loadGeo(); });
+
+  it("gives rows and cells accessible names", () => {
+    const el = mount("contour-heatmap", { values: JSON.stringify([1, 2, 3, 4]), columns: "2" });
+    const rows = Array.from(el.querySelectorAll('[role="row"]'));
+    const cells = Array.from(el.querySelectorAll('[role="gridcell"]'));
+    expect(rows.length).toBe(2);
+    rows.forEach((r) => expect(r.getAttribute("aria-label")).toBeTruthy());
+    cells.forEach((c) => expect(c.getAttribute("aria-label")).toBeTruthy());
+    el.remove();
+  });
+});
+
+describe("filter-bar controlled value (U-37)", () => {
+  beforeEach(async () => { await loadTree(); });
+
+  it("reflects value onto the generated input", () => {
+    const el = mount("contour-filter-bar", { input: "", value: "roads" });
+    expect(el.querySelector(".c-filter-bar__input").value).toBe("roads");
+    el.remove();
+  });
+});
+
+describe("chart x-axis values (U-38)", () => {
+  beforeEach(async () => { await loadChart(); });
+
+  it("renders axis.x.values as tick labels", () => {
+    const el = mount("contour-chart", {
+      series: JSON.stringify([{ type: "bar", values: [1, 2, 3] }]),
+      axis: JSON.stringify({ y: { domain: [0, 3] }, x: { values: ["A", "B", "C"], padding: 0.05 } }),
+    });
+    const ticks = el.querySelectorAll(".c-chart__x-tick");
+    expect(ticks.length).toBe(3);
+    expect(ticks[0].textContent).toBe("A");
+    el.remove();
+  });
+});
+
+describe("command palette item metadata (U-40)", () => {
+  beforeEach(async () => { await loadOverlays(); });
+
+  it("renders description and shortcut", () => {
+    const el = mount("contour-command-palette", {
+      items: JSON.stringify([{ label: "Zoom in", description: "Enlarge the view", shortcut: "Ctrl++" }]),
+    });
+    expect(el.querySelector(".c-command-palette__desc").textContent).toBe("Enlarge the view");
+    expect(el.querySelector(".c-command-palette__shortcut").textContent).toBe("Ctrl++");
+    el.remove();
+  });
+});
+
+describe("tooltip placement (U-42)", () => {
+  beforeEach(async () => { await loadTooltip(); });
+
+  it("maps position/placement onto position-area", () => {
+    const anchor = document.createElement("button");
+    anchor.id = "tt-anchor";
+    document.body.appendChild(anchor);
+    const el = document.createElement("contour-tooltip");
+    el.setAttribute("anchor", "#tt-anchor");
+    el.setAttribute("text", "Tip");
+    el.setAttribute("position", "bottom");
+    document.body.appendChild(el);
+    expect(el.style.getPropertyValue("position-area")).toBe("block-end");
+    el.remove();
+    anchor.remove();
+  });
+});
+
+describe("command palette inline presentation (U-43)", () => {
+  beforeEach(async () => { await loadOverlays(); });
+
+  it("skips the popover top layer when presentation=inline", () => {
+    const el = mount("contour-command-palette", {
+      items: JSON.stringify(["Alpha"]),
+      presentation: "inline",
+    });
+    expect(el.hasAttribute("popover")).toBe(false);
+    expect(el.getAttribute("role")).toBe("region");
+    expect(el.hasAttribute("aria-modal")).toBe(false);
+    el.show();
+    expect(el.classList.contains("is-open")).toBe(true);
     el.remove();
   });
 });

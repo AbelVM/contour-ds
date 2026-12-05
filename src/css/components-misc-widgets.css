@@ -106,7 +106,11 @@
     .c-command-palette[popover].is-open { display: block; }
   }
   .c-command-palette__list {     max-block-size: calc(16rem * var(--density, 1)); overflow: auto; scrollbar-gutter: stable; display: flex; flex-direction: column; gap: var(--space-3xs); }
-  .c-command-palette__item { padding: var(--space-2xs) var(--space-xs); cursor: pointer; font-size: var(--type-sm); }
+  .c-command-palette__item { padding: var(--space-2xs) var(--space-xs); cursor: pointer; font-size: var(--type-sm); display: flex; align-items: baseline; gap: var(--space-2xs); }
+  /* U-40: item metadata — label leads, description recedes, shortcut is a key cap. */
+  .c-command-palette__label { flex: 1 1 auto; min-inline-size: 0; }
+  .c-command-palette__desc { color: var(--color-text-muted); font-size: var(--type-xs); flex: 0 1 auto; }
+  .c-command-palette__shortcut { font-family: var(--font-mono); font-size: var(--type-xs); color: var(--color-text-muted); border: 1px solid var(--color-border); border-radius: var(--radius-xs); padding-inline: var(--space-3xs); }
   .c-command-palette__item.is-active { background: var(--color-primary-soft); color: var(--color-primary-text); }
   .c-command-palette__group { padding: var(--space-2xs) var(--space-xs); font-size: var(--type-xs); font-weight: var(--weight-semibold, 600); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
   .c-command-palette__empty { padding: var(--space-xs); font-size: var(--type-sm); color: var(--color-text-subtle); }

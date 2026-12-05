@@ -608,6 +608,17 @@ export function inventory() {
     }
   }
 
+  // U-41: light-DOM elements publish authored slots too. Declare the slots the
+  // runtime actually projects (split-view panes, the map-popup authored body)
+  // so custom-elements.json and the generated API docs can describe them.
+  const LIGHT_SLOTS = {
+    "c-split-view": ["left", "right"],
+    "c-map-popup": [""],
+  };
+  for (const [block, slots] of Object.entries(LIGHT_SLOTS)) {
+    if (!wcSlots[block] || !wcSlots[block].length) wcSlots[block] = [...slots];
+  }
+
   return {
     root: ROOT,
     components: {

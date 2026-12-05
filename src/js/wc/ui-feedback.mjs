@@ -14,8 +14,8 @@ import { parseArrayAttr, renderEmpty } from './states.mjs';
  * a tooltip (it is non-interactive) and returns to the anchor on close.
  */
 class ContourTooltip extends ContourBase {
-    static get observed() { return ["text", "anchor", "delay", "trigger"]; }
-    static get properties() { return { text: { attribute: "text" }, anchor: { attribute: "anchor" }, delay: { attribute: "delay", type: Number }, trigger: { attribute: "trigger" } }; }
+    static get observed() { return ["text", "anchor", "delay", "trigger", "position", "placement"]; }
+    static get properties() { return { text: { attribute: "text" }, anchor: { attribute: "anchor" }, delay: { attribute: "delay", type: Number }, trigger: { attribute: "trigger" }, position: { attribute: "position" }, placement: { attribute: "placement" } }; }
     render() {
       this.classList.add("c-tooltip");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "tooltip", "Tooltip"));
@@ -56,7 +56,17 @@ class ContourTooltip extends ContourBase {
         if (anchorEl) {
           anchorEl.style.setProperty("anchor-name", anchorName);
           this.style.setProperty("position-anchor", anchorName);
-          this.style.setProperty("position-area", "top");
+          // U-42: placement → position-area. `top`/`bottom` flip on the block
+          // axis, `left`/`right` on the inline axis; unset keeps the default.
+          const raw = (this.getAttribute("position") || this.getAttribute("placement") || "").toLowerCase();
+          const placeMap = { top: "block-start", bottom: "block-end", left: "inline-start", right: "inline-end" };
+          if (placeMap[raw]) {
+            this.style.setProperty("position-area", placeMap[raw]);
+            this.style.setProperty("position-try-fallbacks", raw === "top" || raw === "bottom" ? "flip-block" : "flip-inline");
+          } else {
+            this.style.removeProperty("position-area");
+            this.style.removeProperty("position-try-fallbacks");
+          }
         }
       };
       applyAnchor();

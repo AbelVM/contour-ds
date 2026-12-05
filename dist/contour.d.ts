@@ -52,8 +52,8 @@ export interface ContourCodeElement extends ContourElement{copyable?:boolean;num
 export interface ContourCodeTabsElement extends ContourElement{tabs?:S;src?:S;}
 export interface ContourColorPickerElement extends ContourFormElementBase{value?:S;label?:S;disabled?:boolean;required?:boolean;error?:S;help?:S;alpha?:boolean;presets?:S;}
 export interface ContourColumnPickerElement extends ContourElement{columns?:S;label?:S;}
-export interface ContourComboboxElement extends ContourFormElementBase{options?:S;items?:S;placeholder?:S;label?:S;value?:S;multiple?:boolean;virtual?:boolean;src?:S;disabled?:boolean;required?:boolean;name?:S;}
-export interface ContourCommandPaletteElement extends ContourElement{open?:boolean;items?:S;query?:S;}
+export interface ContourComboboxElement extends ContourFormElementBase{options?:S;items?:S;placeholder?:S;label?:S;"list-label"?:S;autocomplete?:S;value?:S;multiple?:boolean;virtual?:boolean;src?:S;disabled?:boolean;required?:boolean;name?:S;}
+export interface ContourCommandPaletteElement extends ContourElement{open?:boolean;items?:S;query?:S;presentation?:S;}
 export interface ContourCompareElement extends ContourElement{no?:S;text?:S;yes?:S;src?:S;}
 export interface ContourComparisonElement extends ContourElement{divider?:S;value?:S;beforeSrc?:S;afterSrc?:S;}
 export interface ContourCompassFullElement extends ContourElement{label?:S;needle?:S;src?:S;}
@@ -103,7 +103,7 @@ export interface ContourFieldGroupElement extends ContourElement{label?:S;hint?:
 export interface ContourFieldsetElement extends ContourElement{legend?:S;disabled?:boolean;}
 export interface ContourFileTreeElement extends ContourElement{items?:S;}
 export interface ContourFileUploadElement extends ContourFormElementBase{label?:S;accept?:S;multiple?:boolean;progress?:S;name?:S;}
-export interface ContourFilterBarElement extends ContourElement{label?:S;"input-label"?:S;"toolbar-label"?:S;divider?:S;items?:S;src?:S;count?:S;clearable?:S;scope?:S;}
+export interface ContourFilterBarElement extends ContourElement{label?:S;"input-label"?:S;"toolbar-label"?:S;value?:S;divider?:S;items?:S;src?:S;count?:S;clearable?:S;scope?:S;}
 export interface ContourFilterPillElement extends ContourElement{key?:S;value?:S;removable?:boolean;}
 export interface ContourFlagElement extends ContourElement{variant?:S;label?:S;}
 export interface ContourFlowMapElement extends ContourDataElement{label?:S;nodes?:S;flows?:S;edges?:S;src?:S;}
@@ -228,7 +228,7 @@ export interface ContourTimelineElement extends ContourDataElement{items?:S;src?
 export interface ContourToastElement extends ContourElement{message?:S;variant?:S;duration?:number;action?:S;}
 export interface ContourTocFullElement extends ContourElement{items?:S;src?:S;}
 export interface ContourToolbarElement extends ContourElement{actions?:S;overflow?:number;}
-export interface ContourTooltipElement extends ContourElement{text?:S;anchor?:S;delay?:number;trigger?:S;}
+export interface ContourTooltipElement extends ContourElement{text?:S;anchor?:S;delay?:number;trigger?:S;position?:S;placement?:S;}
 export interface ContourTourElement extends ContourElement{steps?:S;current?:S;open?:boolean;persist?:boolean;}
 export interface ContourTreeElement extends ContourElement{items?:S;src?:S;"item-height"?:S;}
 export interface ContourTreeGridElement extends ContourElement{items?:S;rows?:S;expanded?:S;loading?:S;error?:S;empty?:S;}

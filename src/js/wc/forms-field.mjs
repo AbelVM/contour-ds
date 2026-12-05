@@ -9,11 +9,14 @@ import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from '.
  * (`src`, `loading`, `error`, `retry`, `empty`, `skeleton`), a clear button and
  * form association. Emits `contour:select` on commit and `contour:input` on
  * filter. ArrowUp/Down/Home/End rove the cursor; Enter commits; Escape closes.
+ * `list-label` names the generated `role="listbox"` (falling back to `label`),
+ * and `autocomplete` is forwarded to the generated search input (default
+ * `off`), so a host needs no post-render patch on the internal nodes.
  */
 class ContourCombobox extends ContourBase {
-  static get observed() { return ["options", "items", "placeholder", "label", "value", "multiple", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "empty", "skeleton", "virtual", "disabled", "required", "name", "cache-key", "no-cache"]; }
+  static get observed() { return ["options", "items", "placeholder", "label", "list-label", "autocomplete", "value", "multiple", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "empty", "skeleton", "virtual", "disabled", "required", "name", "cache-key", "no-cache"]; }
     static get formAssociated() { return true; }
-    static get properties() { return { options: { attribute: "options" }, items: { attribute: "items" }, placeholder: { attribute: "placeholder" }, label: { attribute: "label" }, value: { attribute: "value" }, multiple: { attribute: "multiple", type: Boolean }, virtual: { attribute: "virtual", type: Boolean }, src: { attribute: "src" }, disabled: { attribute: "disabled", type: Boolean }, required: { attribute: "required", type: Boolean }, name: { attribute: "name" } }; }
+    static get properties() { return { options: { attribute: "options" }, items: { attribute: "items" }, placeholder: { attribute: "placeholder" }, label: { attribute: "label" }, "list-label": { attribute: "list-label" }, autocomplete: { attribute: "autocomplete" }, value: { attribute: "value" }, multiple: { attribute: "multiple", type: Boolean }, virtual: { attribute: "virtual", type: Boolean }, src: { attribute: "src" }, disabled: { attribute: "disabled", type: Boolean }, required: { attribute: "required", type: Boolean }, name: { attribute: "name" } }; }
     render() {
       this.classList.add("c-combobox");
 // Authored default captured before commit; form reset restores this.
@@ -22,6 +25,11 @@ class ContourCombobox extends ContourBase {
       loadRemote(this, "options");
       if (renderStates(this, "combobox")) return;
       const options = remoteData(this, "options") || this.getAttribute("options") || this.getAttribute("items");
+      // U-33: the generated listbox needs its own accessible name, and the
+      // generated search input must be able to opt out of browser autofill.
+      // `list-label` falls back to `label`, then a generic "Suggestions".
+      const listLabel = this.getAttribute("list-label") || this.getAttribute("label") || labelText(this, "suggestions", "Suggestions");
+      const autocomplete = this.getAttribute("autocomplete") || "off";
       // Slot composition: authored <li> wins over JSON attribute.
       const authored = Array.from(this.children).filter((n) => !n.classList || (!n.classList.contains("c-combobox__input") && !n.classList.contains("c-combobox__list")));
       if ((options) && !authored.length) {
@@ -32,6 +40,7 @@ class ContourCombobox extends ContourBase {
           input.type = "text";
           input.placeholder = this.getAttribute("placeholder") || labelText(this, "search", "Search…");
           input.setAttribute("aria-label", this.getAttribute("label") || labelText(this, "search", "Search"));
+        input.setAttribute("autocomplete", autocomplete);
 // Reflect native constraints so platform validates and FormData sees name.
           if (this.hasAttribute("disabled")) { input.setAttribute("disabled", ""); this.classList.add("is-disabled"); }
           else { input.removeAttribute("disabled"); this.classList.remove("is-disabled"); }
@@ -58,6 +67,7 @@ class ContourCombobox extends ContourBase {
             }
           }
           const list = this.ensure(".c-combobox__list", () => { const el = document.createElement("ul"); el.className = "c-combobox__list"; el.setAttribute("hidden", ""); return el; });
+          list.setAttribute("aria-label", listLabel);
           list.innerHTML = "";
           list.setAttribute("hidden", "");
           this._comboboxVirtual = this.hasAttribute("virtual") && parsed.length > 100;
@@ -83,10 +93,12 @@ class ContourCombobox extends ContourBase {
         input.type = "text";
         input.placeholder = this.getAttribute("placeholder") || labelText(this, "search", "Search…");
         input.setAttribute("aria-label", this.getAttribute("label") || labelText(this, "search", "Search"));
+        input.setAttribute("autocomplete", autocomplete);
         if (this.hasAttribute("required")) { input.setAttribute("required", ""); input.setAttribute("aria-required", "true"); }
         else { input.removeAttribute("required"); input.removeAttribute("aria-required"); }
         if (this.hasAttribute("name")) input.setAttribute("name", this.getAttribute("name"));
         const list = this.ensure(".c-combobox__list", () => { const el = document.createElement("ul"); el.className = "c-combobox__list"; el.setAttribute("hidden", ""); return el; });
+          list.setAttribute("aria-label", listLabel);
         for (const li of authored) {
           if (li.tagName === "LI") { list.appendChild(li); li.setAttribute("role", "option"); }
         }

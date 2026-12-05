@@ -272,6 +272,25 @@ class ContourChart extends ContourBase {
         plot.appendChild(el);
       });
     }
+    // U-38: resolve `axis.x.values` (explicit labels) or `axis.x.ticks`
+    // (count or label array) into a label list for the x axis.
+    _xAxisValues(x) {
+      if (!x || typeof x !== "object") return null;
+      if (Array.isArray(x.values) && x.values.length) return x.values;
+      if (Array.isArray(x.ticks) && x.ticks.length) return x.ticks;
+      if (typeof x.ticks === "number" && x.ticks > 1) {
+        const n = Math.max(2, Math.min(20, Math.floor(x.ticks)));
+        let min = 0, max = n - 1;
+        try {
+          const parsed = JSON.parse(this.getAttribute("series") || "[]");
+          const hist = Array.isArray(parsed) ? parsed.find((s) => s && s.type === "histogram" && Array.isArray(s.bins) && s.bins.length) : null;
+          if (hist) { min = Number(hist.bins[0].x0); max = Number(hist.bins[hist.bins.length - 1].x1); }
+          else if (Array.isArray(parsed) && parsed[0] && Array.isArray(parsed[0].values)) max = Math.max(1, parsed[0].values.length - 1);
+        } catch (e) {}
+        return Array.from({ length: n }, (_, i) => min + ((max - min) * i) / (n - 1));
+      }
+      return null;
+    }
     _renderValueAxis() {
       const ax = this.querySelector(".c-chart__axis");
       if (!ax) return;
@@ -309,10 +328,36 @@ class ContourChart extends ContourBase {
       });
       if (y && typeof y === "object" && (y.label || y.title || y.name)) ax.appendChild(title(y.label || y.title || y.name, "y"));
       const catLabel = this._axisLabel();
+      const xCfg = cfg && cfg.x;
+      const xValues = this._xAxisValues(xCfg);
       let xax = oldX;
-      if (catLabel) {
+      if (catLabel || xValues) {
         if (!xax) { xax = document.createElement("div"); xax.className = "c-chart__axis-x"; this.appendChild(xax); }
-        xax.textContent = catLabel;
+        xax.textContent = "";
+        if (catLabel) {
+          const xTitle = document.createElement("span");
+          xTitle.className = "c-chart__axis-x-title";
+          xTitle.textContent = catLabel;
+          xax.appendChild(xTitle);
+        }
+        // U-38: explicit x tick/values labels, with optional padding inset.
+        if (xValues) {
+          const row = document.createElement("div");
+          row.className = "c-chart__x-ticks";
+          const pad = xCfg.padding;
+          let padL = 0, padR = 0;
+          if (typeof pad === "number") { padL = padR = pad; }
+          else if (Array.isArray(pad)) { padL = Number(pad[0]) || 0; padR = Number(pad[1]) || 0; }
+          row.style.setProperty("--chart-x-pad-left", (Math.max(0, Math.min(0.45, padL)) * 100) + "%");
+          row.style.setProperty("--chart-x-pad-right", (Math.max(0, Math.min(0.45, padR)) * 100) + "%");
+          xValues.forEach((v) => {
+            const s = document.createElement("span");
+            s.className = "c-chart__x-tick";
+            s.textContent = String(v);
+            row.appendChild(s);
+          });
+          xax.appendChild(row);
+        }
       } else if (xax) {
         xax.remove();
       }

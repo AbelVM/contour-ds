@@ -1400,7 +1400,7 @@
         },
         {
           "name": "contour-chart",
-          "description": "Contour component `c-chart` (complete-widget). Variants: c-chart--donut, c-chart--histogram, c-chart--value-axis. Elements: c-chart__annotation, c-chart__axis, c-chart__axis--centered, c-chart__axis--y, c-chart__axis-x, c-chart__band, c-chart__band--div-mid, c-chart__band--div-neg, c-chart__band--div-pos, c-chart__band--seq-1, c-chart__band--seq-2, c-chart__band--seq-3, c-chart__band--seq-4, c-chart__band--seq-5, c-chart__band--seq-6, c-chart__band--seq-7, c-chart__bar, c-chart__bin-label, c-chart__control, c-chart__data-table, c-chart__empty, c-chart__error, c-chart__legend, c-chart__legend-item, c-chart__legend-swatch, c-chart__line, c-chart__loading, c-chart__marker, c-chart__marker-label, c-chart__missing, c-chart__note, c-chart__plot, c-chart__plot--zoomable, c-chart__point, c-chart__tick, c-chart__tooltip, c-chart__zero. Parts: chart, plot. Slots: (default).",
+          "description": "Contour component `c-chart` (complete-widget). Variants: c-chart--donut, c-chart--histogram, c-chart--value-axis. Elements: c-chart__annotation, c-chart__axis, c-chart__axis--centered, c-chart__axis--y, c-chart__axis-x, c-chart__axis-x-title, c-chart__band, c-chart__band--div-mid, c-chart__band--div-neg, c-chart__band--div-pos, c-chart__band--seq-1, c-chart__band--seq-2, c-chart__band--seq-3, c-chart__band--seq-4, c-chart__band--seq-5, c-chart__band--seq-6, c-chart__band--seq-7, c-chart__bar, c-chart__bin-label, c-chart__control, c-chart__data-table, c-chart__empty, c-chart__error, c-chart__legend, c-chart__legend-item, c-chart__legend-swatch, c-chart__line, c-chart__loading, c-chart__marker, c-chart__marker-label, c-chart__missing, c-chart__note, c-chart__plot, c-chart__plot--zoomable, c-chart__point, c-chart__tick, c-chart__tooltip, c-chart__x-ticks, c-chart__zero. Parts: chart, plot. Slots: (default).",
           "attributes": [
             {
               "name": "annotations",
@@ -1896,6 +1896,10 @@
           "description": "Contour component `c-combobox` (complete-widget). Elements: c-combobox__clear, c-combobox__empty, c-combobox__input, c-combobox__list, c-combobox__list--virtual, c-combobox__match, c-combobox__option, c-combobox__option--active, c-combobox__option--selected. Parts: combobox, input, list. Slots: (default).",
           "attributes": [
             {
+              "name": "autocomplete",
+              "description": "Attribute for c-combobox."
+            },
+            {
               "name": "cache-key",
               "description": "Attribute for c-combobox."
             },
@@ -1921,6 +1925,10 @@
             },
             {
               "name": "lazy",
+              "description": "Attribute for c-combobox."
+            },
+            {
+              "name": "list-label",
               "description": "Attribute for c-combobox."
             },
             {
@@ -2063,7 +2071,7 @@
         },
         {
           "name": "contour-command-palette",
-          "description": "Contour component `c-command-palette` (complete-widget). Elements: c-command-palette__empty, c-command-palette__group, c-command-palette__item, c-command-palette__list.",
+          "description": "Contour component `c-command-palette` (complete-widget). Elements: c-command-palette__desc, c-command-palette__empty, c-command-palette__group, c-command-palette__item, c-command-palette__label, c-command-palette__list, c-command-palette__shortcut.",
           "attributes": [
             {
               "name": "items",
@@ -2072,6 +2080,10 @@
             {
               "name": "open",
               "description": "Boolean attribute for c-command-palette."
+            },
+            {
+              "name": "presentation",
+              "description": "Attribute for c-command-palette."
             },
             {
               "name": "query",
@@ -4017,6 +4029,10 @@
             {
               "name": "toolbar-label",
               "description": "Attribute for c-filter-bar."
+            },
+            {
+              "name": "value",
+              "description": "Attribute for c-filter-bar."
             }
           ],
           "js": {
@@ -5637,7 +5653,7 @@
         },
         {
           "name": "contour-map-popup",
-          "description": "Contour component `c-map-popup` (complete-widget). Variants: c-map-popup--flip-both, c-map-popup--flip-x, c-map-popup--flip-y. Elements: c-map-popup__body, c-map-popup__cluster, c-map-popup__cluster-item, c-map-popup__cluster-list, c-map-popup__image, c-map-popup__media, c-map-popup__title.",
+          "description": "Contour component `c-map-popup` (complete-widget). Variants: c-map-popup--flip-both, c-map-popup--flip-x, c-map-popup--flip-y. Elements: c-map-popup__body, c-map-popup__cluster, c-map-popup__cluster-item, c-map-popup__cluster-list, c-map-popup__image, c-map-popup__media, c-map-popup__title. Slots: (default).",
           "attributes": [
             {
               "name": "anchor",
@@ -10300,7 +10316,7 @@
         },
         {
           "name": "contour-split-view",
-          "description": "Contour component `c-split-view` (complete-widget). Variants: c-split-view--horizontal, c-split-view--vertical. Elements: c-split-view__divider, c-split-view__divider--dragging, c-split-view__pane, c-split-view__pane--left, c-split-view__pane--right.",
+          "description": "Contour component `c-split-view` (complete-widget). Variants: c-split-view--horizontal, c-split-view--vertical. Elements: c-split-view__divider, c-split-view__divider--dragging, c-split-view__pane, c-split-view__pane--left, c-split-view__pane--right. Slots: left, right.",
           "attributes": [
             {
               "name": "direction",
@@ -11788,6 +11804,14 @@
             },
             {
               "name": "delay",
+              "description": "Attribute for c-tooltip."
+            },
+            {
+              "name": "placement",
+              "description": "Attribute for c-tooltip."
+            },
+            {
+              "name": "position",
               "description": "Attribute for c-tooltip."
             },
             {

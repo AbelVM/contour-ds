@@ -2,6 +2,14 @@ import { setHTML, ContourBase, define, contourId, onDispose, navKey, safeColor, 
 import { wireRemovable, modalContain } from './behaviours.mjs';
 import { parseArrayAttr, renderEmpty } from './states.mjs';
 
+// U-34: image sources may be data:image/* (inline thumbnails) in addition to the
+// schemes safeHref allows for links — safeHref rewrites a data: URI to "#".
+function safeImageSrc(u) {
+  const v = String(u == null ? "" : u).trim();
+  if (/^data:image\/(png|jpe?g|gif|webp|avif|bmp|svg\+xml)[;,]/i.test(v)) return v;
+  return safeHref(v);
+}
+
 /**
  * MapPopup: a map popup dialog with title, content, optional media, and optional
  * cluster badge (cluster-count / cluster-expanded). Attributes: `title`,
@@ -53,7 +61,7 @@ class ContourMapPopup extends ContourBase {
         const media = this.ensure(".c-map-popup__media", () => { const el = document.createElement("div"); el.className = "c-map-popup__media"; return el; });
         let img = media.querySelector("img.c-map-popup__image");
         if (!img) { img = document.createElement("img"); img.className = "c-map-popup__image"; media.appendChild(img); }
-        img.setAttribute("src", safeHref(image));
+        img.setAttribute("src", safeImageSrc(image));
         img.setAttribute("alt", this.getAttribute("image-alt") || title || "");
         // Keep the media directly above the body (or after the title when no body).
         const nextBody = this.querySelector(".c-map-popup__body");
@@ -179,6 +187,32 @@ class ContourMapPopup extends ContourBase {
       };
       const flipIfNeeded = () => {
         try {
+          // U-39: pixel anchoring must clamp into the viewport; flip classes
+          // alone cannot stop a near-edge popup from overhanging.
+          if (this._mapPopupXY) {
+            const p = this._mapPopupXY;
+            const r = this.getBoundingClientRect();
+            let x = p.x;
+            let y = p.y;
+            if (r.width && x + r.width > window.innerWidth) x = Math.max(0, window.innerWidth - r.width);
+            if (r.height && y + r.height > window.innerHeight) y = Math.max(0, window.innerHeight - r.height);
+            x = Math.max(0, x);
+            y = Math.max(0, y);
+            const clampedX = x !== p.x;
+            const clampedY = y !== p.y;
+            if (clampedX) this.style.setProperty("left", x + "px");
+            if (clampedY) this.style.setProperty("top", y + "px");
+            this.classList.toggle("c-map-popup--flip-x", clampedX);
+            this.classList.toggle("c-map-popup--flip-y", clampedY);
+            this.classList.toggle("c-map-popup--flip-both", clampedX && clampedY);
+            if (clampedX || clampedY) {
+              this.dispatchEvent(new CustomEvent("contour:map-popup-reposition", {
+                bubbles: true, composed: true,
+                detail: { anchor: this.getAttribute("anchor") || "", flippedX: clampedX, flippedY: clampedY, left: Math.round(x), top: Math.round(y) }
+              }));
+            }
+            return;
+          }
           const r = this.getBoundingClientRect();
           const flipX = r.right > window.innerWidth || r.left < 0;
           const flipY = r.bottom > window.innerHeight || r.top < 0;
@@ -1256,8 +1290,8 @@ class ContourFab extends ContourBase {
  * Attributes: `open`, `items`.
  */
 class ContourCommandPalette extends ContourBase {
-    static get observed() { return ["open", "items", "query"]; }
-    static get properties() { return { open: { attribute: "open", type: Boolean }, items: { attribute: "items" }, query: { attribute: "query" } }; }
+    static get observed() { return ["open", "items", "query", "presentation"]; }
+    static get properties() { return { open: { attribute: "open", type: Boolean }, items: { attribute: "items" }, query: { attribute: "query" }, presentation: { attribute: "presentation" } }; }
     // U-22: a controlled query (attribute) plus an optional custom filter
     // predicate for hosts that match by synonyms rather than label substring.
     // Keyboard ownership lives on the search field: ArrowUp/Down/Home/End move
@@ -1298,25 +1332,54 @@ class ContourCommandPalette extends ContourBase {
         localStorage.setItem(this._recentsKey(), JSON.stringify(r.slice(0, 5)));
       } catch (e) { /* storage is best-effort */ }
     }
-    _cmdRow(label, index, recent) {
+    _cmdRow(label, index, recent, meta) {
       const row = document.createElement("div");
       row.className = "c-command-palette__item";
       row.setAttribute("role", "option");
       row.id = this.id + "-opt-" + (recent ? "r" : "") + index;
-      row.textContent = label;
       row.dataset.index = String(index);
       row.dataset.label = label;
+      // U-40: render the item's metadata — description and shortcut — beside
+      // the label; group headers are emitted separately by render().
+      const name = document.createElement("span");
+      name.className = "c-command-palette__label";
+      name.textContent = label;
+      row.appendChild(name);
+      if (meta && typeof meta === "object") {
+        if (meta.description) {
+          const desc = document.createElement("span");
+          desc.className = "c-command-palette__desc";
+          desc.textContent = String(meta.description);
+          row.appendChild(desc);
+        }
+        if (meta.shortcut) {
+          const kbd = document.createElement("kbd");
+          kbd.className = "c-command-palette__shortcut";
+          kbd.textContent = String(meta.shortcut);
+          row.appendChild(kbd);
+        }
+      }
       if (recent) row.dataset.recent = "true";
       return row;
     }
     render() {
       this.classList.add("c-command-palette");
-      if (!this.hasAttribute("role")) this.setAttribute("role", "dialog");
-      if (!this.hasAttribute("aria-modal")) this.setAttribute("aria-modal", "true");
+      // U-43: inline presentation embeds the palette (no dialog role, no top
+      // layer, no modal containment); popover remains the default.
+      const cmdInline = (this.getAttribute("presentation") || "").toLowerCase() === "inline";
+      this._cmdInline = cmdInline;
+      if (cmdInline) {
+        if (!this.hasAttribute("role") || this.getAttribute("role") === "dialog") this.setAttribute("role", "region");
+        this.removeAttribute("aria-modal");
+        this.removeAttribute("popover");
+      } else {
+        if (!this.hasAttribute("role") || this.getAttribute("role") === "region") this.setAttribute("role", "dialog");
+        if (!this.hasAttribute("aria-modal")) this.setAttribute("aria-modal", "true");
+        if (!this.hasAttribute("popover")) this.setAttribute("popover", "auto");
+      }
       if (!this.hasAttribute("aria-label") && !this.hasAttribute("aria-labelledby")) {
         this.setAttribute("aria-label", labelText(this, "command-palette", "Command palette"));
       }
-      if (!this.hasAttribute("popover")) this.setAttribute("popover", "auto");
       if (!this.id) this.id = contourId("cmd-palette");
       // R24-38: use div.c-command__input > input.c-command__field structure
       // so the CSS border/bg/focus-ring applies.
@@ -1348,7 +1411,10 @@ class ContourCommandPalette extends ContourBase {
         g.setAttribute("role", "presentation");
         g.textContent = labelText(this, "recent", "Recent");
         list.appendChild(g);
-        recents.forEach((label) => list.appendChild(this._cmdRow(label, parsed.findIndex((it) => labelOf(it) === label), true)));
+        recents.forEach((label) => {
+          const idx = parsed.findIndex((it) => labelOf(it) === label);
+          list.appendChild(this._cmdRow(label, idx, true, parsed[idx]));
+        });
       }
       // Group headers for items that carry {group}; presentation rows, not
       // options, so the cursor and the filter skip them.
@@ -1363,7 +1429,7 @@ class ContourCommandPalette extends ContourBase {
           list.appendChild(h);
           lastGroup = g;
         }
-        list.appendChild(this._cmdRow(labelOf(it), i, false));
+        list.appendChild(this._cmdRow(labelOf(it), i, false, it));
       });
       // The query survives re-render: the search node is rebuilt, the host
       // remembers what was typed and re-applies the filter.
@@ -1372,23 +1438,25 @@ class ContourCommandPalette extends ContourBase {
       else if (this._cmdSetActive) this._cmdSetActive(this._cmdCursor || 0);
     }
     show() {
+      const inline = this._cmdInline === true || (this.getAttribute("presentation") || "").toLowerCase() === "inline";
       if (this.classList.contains("is-open") || this.matches(":popover-open")) {
         if (!this.hasAttribute("open")) this.setAttribute("open", "");
         return;
       }
-      if (typeof this.showPopover === "function") { try { this.showPopover(); } catch (e) {} }
+      if (!inline && typeof this.showPopover === "function") { try { this.showPopover(); } catch (e) {} }
       this.classList.add("is-open");
-      modalContain(this, true);
+      if (!inline) modalContain(this, true);
       const s = this.querySelector(".c-command__field");
       if (s) { s.setAttribute("aria-expanded", "true"); try { s.focus(); } catch (e) {} }
       if (!this.hasAttribute("open")) this.setAttribute("open", "");
     }
     hide() {
+      const inline = this._cmdInline === true || (this.getAttribute("presentation") || "").toLowerCase() === "inline";
       const isOpen = this.classList.contains("is-open") || this.matches(":popover-open");
       if (!isOpen) { if (this.hasAttribute("open")) this.removeAttribute("open"); return; }
-      if (typeof this.hidePopover === "function") { try { this.hidePopover(); } catch (e) {} }
+      if (!inline && typeof this.hidePopover === "function") { try { this.hidePopover(); } catch (e) {} }
       this.classList.remove("is-open");
-      modalContain(this, false);
+      if (!inline) modalContain(this, false);
       const s = this.querySelector(".c-command__field");
       if (s) s.setAttribute("aria-expanded", "false");
       if (this.hasAttribute("open")) this.removeAttribute("open");
