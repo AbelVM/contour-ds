@@ -10026,8 +10026,8 @@ define("contour-stacked-bar", ContourStackedBar);
  * it is not a reflected property.
  */
 class ContourCategory extends ContourBase {
-    static get observed() { return ["items", "search", "selected", "aria-label", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "note", "limit", "sort", "format", "locale", "unit", "cache-key", "no-cache"]; }
-    static get properties() { return { items: { attribute: "items" }, selected: { attribute: "selected" }, src: { attribute: "src" }, note: { attribute: "note" }, limit: { attribute: "limit" }, sort: { attribute: "sort" }, format: { attribute: "format" }, locale: { attribute: "locale" }, unit: { attribute: "unit" } }; }
+    static get observed() { return ["items", "search", "selected", "label", "list-label", "aria-label", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "note", "limit", "sort", "format", "locale", "unit", "cache-key", "no-cache"]; }
+    static get properties() { return { items: { attribute: "items" }, selected: { attribute: "selected" }, label: { attribute: "label" }, "list-label": { attribute: "list-label" }, src: { attribute: "src" }, note: { attribute: "note" }, limit: { attribute: "limit" }, sort: { attribute: "sort" }, format: { attribute: "format" }, locale: { attribute: "locale" }, unit: { attribute: "unit" } }; }
     render() {
       this.classList.add("c-category");
       const searchAttr = this.getAttribute("search");
@@ -10035,7 +10035,7 @@ class ContourCategory extends ContourBase {
       // are allowed), so with `search` the host becomes a group and the options
       // move into a named inner listbox beside the field.
       this.setAttribute("role", searchAttr !== null ? "group" : "listbox");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "category", "Category"));
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("list-label") || this.getAttribute("label") || labelText(this, "category", "Category"));
       this._categoryListEl = null;
       if (searchAttr !== null) {
         const s = this.ensure(".c-category__search", () => { const el = document.createElement("input"); el.type = "search"; el.className = "c-input c-category__search"; return el; });
@@ -10044,7 +10044,7 @@ class ContourCategory extends ContourBase {
         if (this._categoryQuery && document.activeElement !== s) s.value = this._categoryQuery;
         const listEl = this.ensure(".c-category__list", () => { const el = document.createElement("div"); el.className = "c-category__list"; el.setAttribute("role", "listbox"); return el; });
         listEl.setAttribute("role", "listbox");
-        listEl.setAttribute("aria-label", this.getAttribute("aria-label") || labelText(this, "category", "Category"));
+        listEl.setAttribute("aria-label", this.getAttribute("list-label") || this.getAttribute("label") || this.getAttribute("aria-label") || labelText(this, "category", "Category"));
         this._categoryListEl = listEl;
       } else {
         const s = this.querySelector(".c-category__search");
@@ -10055,78 +10055,100 @@ class ContourCategory extends ContourBase {
       wireStates(this);
       loadRemote(this, ["items"]);
       if (renderStates(this, "category")) return;
-      Array.from(this.querySelectorAll(".c-category__item")).forEach((n) => n.remove());
-      // Slotted content support: authored .c-category__item children take
-      // precedence over the JSON `items` attribute.
-      const authoredItems = Array.from(this.querySelectorAll(":scope > .c-category__item"));
+      // U-24: remove only generated items; authored .c-category__item children are
+      // adopted in place (they used to be deleted before they were read, so the
+      // authored path never worked).
+      Array.from(this.querySelectorAll('.c-category__item[data-generated="true"]')).forEach((n) => n.remove());
+      const authoredItems = Array.from(this.querySelectorAll(".c-category__item"));
+      const usingAuthored = authoredItems.length > 0;
       let items = [];
-      if (authoredItems.length) {
-        authoredItems.forEach((el) => {
+      if (usingAuthored) {
+        items = authoredItems.map((el) => {
           const lbl = el.querySelector(".c-category__label");
-          items.push({ label: lbl ? lbl.textContent : el.textContent, value: 0 });
+          const valEl = el.querySelector(".c-category__value");
+          const numeric = valEl ? Number(String(valEl.textContent).replace(/[^\d.-]/g, "")) : 0;
+          return { label: (lbl ? lbl.textContent : el.textContent).trim(), value: Number.isFinite(numeric) ? numeric : 0 };
         });
-        authoredItems.forEach((el) => el.remove());
       } else {
         const iAttr = this.getAttribute("items");
         if (iAttr) { items = parseArrayAttr(this, "items", warnBadJson); }
+        // Top-N + sort (CARTO-inspired) for JSON items only; authored order is the author's.
+        const sort = this.getAttribute("sort") || "value-desc";
+        items.sort((a, b) => {
+          const va = (typeof a === "object") ? (a.value || 0) : (Number(a) || 0);
+          const vb = (typeof b === "object") ? (b.value || 0) : (Number(b) || 0);
+          const la = (typeof a === "object") ? (a.label || a.name || "") : String(a);
+          const lb = (typeof b === "object") ? (b.label || b.name || "") : String(b);
+          if (sort === "value-asc") return va - vb;
+          if (sort === "alpha-asc") return String(la).localeCompare(String(lb));
+          if (sort === "alpha-desc") return String(lb).localeCompare(String(la));
+          return vb - va; // value-desc (default)
+        });
+        const limit = parseInt(this.getAttribute("limit") || "0", 10);
+        if (limit > 0) items = items.slice(0, limit);
       }
-      // Top-N + sort (CARTO-inspired): optional limit and sort attributes (value-desc/asc, alpha-asc/desc).
-      const sort = this.getAttribute("sort") || "value-desc";
-      items.sort((a, b) => {
-        const va = (typeof a === "object") ? (a.value || 0) : (Number(a) || 0);
-        const vb = (typeof b === "object") ? (b.value || 0) : (Number(b) || 0);
-        const la = (typeof a === "object") ? (a.label || a.name || "") : String(a);
-        const lb = (typeof b === "object") ? (b.label || b.name || "") : String(b);
-        if (sort === "value-asc") return va - vb;
-        if (sort === "alpha-asc") return String(la).localeCompare(String(lb));
-        if (sort === "alpha-desc") return String(lb).localeCompare(String(la));
-        return vb - va; // value-desc (default)
-      });
-      const limit = parseInt(this.getAttribute("limit") || "0", 10);
-      if (limit > 0) items = items.slice(0, limit);
       // R31-60: scale bars against the largest MAGNITUDE, so a negative value
       // produces a positive-width bar (a negative inline-size is invalid CSS
       // and rendered nothing) and the sign is carried by the formatted value.
       const max = items.reduce((m, it) => Math.max(m, Math.abs(typeof it === "object" ? (it.value || 0) : Number(it) || 0)), 0) || 1;
       // U-24: controlled selected values (JSON array or comma list), matched by
-      // label or value. The host owns selection; a click still emits contour:select.
+      // label, key or value. The host owns selection; a click still emits contour:select.
       const selectedRaw = this.getAttribute("selected");
       let selectedSet = new Set();
       if (selectedRaw) {
         try { const p = JSON.parse(selectedRaw); selectedSet = new Set((Array.isArray(p) ? p : [selectedRaw]).map(String)); }
         catch (e) { selectedSet = new Set(selectedRaw.split(",").map((s) => s.trim()).filter(Boolean)); }
       }
-      items.forEach((it, idx) => {
-        const value = (typeof it === "object") ? (it.value || 0) : (Number(it) || 0);
-        const label = (typeof it === "object") ? (it.label || it.name || "") : String(it);
-        const item = document.createElement("div");
-        item.className = "c-category__item";
-        item.setAttribute("role", "option");
-        const itemKey = typeof it === "object" ? String(it.key != null ? it.key : (it.label || it.name || "")) : String(it);
-        const isSelected = selectedSet.has(itemKey) || selectedSet.has(String(value)) || selectedSet.has(String(label));
-        item.setAttribute("aria-selected", isSelected ? "true" : "false");
-        if (isSelected) item.classList.add("is-selected");
-        // U-24: the option's accessible name carries the label and its value,
-        // so a screen reader hears "Road: 1,204" rather than a bare bar.
-        item.setAttribute("aria-label", String(label) + ": " + formatValue(value, this.getAttribute("format"), this.getAttribute("locale"), this.getAttribute("unit")));
-        item.setAttribute("tabindex", idx === 0 ? "0" : "-1");
-        const lbl = document.createElement("span");
-        lbl.className = "c-category__label";
-        lbl.textContent = label;
-        const barWrap = document.createElement("div");
-        barWrap.style.flex = "1";
-        const bar = document.createElement("div");
-        bar.className = "c-category__bar";
-        bar.style.inlineSize = ((Math.abs(value) / max) * 100) + "%";
-        barWrap.appendChild(bar);
-        const val = document.createElement("span");
-        val.className = "c-category__value";
-        val.textContent = formatValue(value, this.getAttribute("format"), this.getAttribute("locale"), this.getAttribute("unit"));
-        item.appendChild(lbl);
-        item.appendChild(barWrap);
-        item.appendChild(val);
-        (this._categoryListEl || this).appendChild(item);
-      });
+      const entryValue = (it) => (typeof it === "object") ? (it.value || 0) : (Number(it) || 0);
+      const entryLabel = (it) => (typeof it === "object") ? (it.label || it.name || "") : String(it);
+      const entryKey = (it) => typeof it === "object" ? String(it.key != null ? it.key : (it.label || it.name || "")) : String(it);
+      const isSelectedEntry = (it) => selectedSet.has(entryKey(it)) || selectedSet.has(String(entryValue(it))) || selectedSet.has(String(entryLabel(it)));
+      const decorate = (el, it, idx, keepAuthorLabel) => {
+        const value = entryValue(it);
+        const label = entryLabel(it);
+        el.setAttribute("role", "option");
+        const sel = isSelectedEntry(it);
+        el.setAttribute("aria-selected", sel ? "true" : "false");
+        el.classList.toggle("is-selected", sel);
+        // U-24: the option's accessible name carries label + value unless the
+        // author already named the authored element.
+        if (!keepAuthorLabel || !el.hasAttribute("aria-label")) {
+          el.setAttribute("aria-label", String(label) + ": " + formatValue(value, this.getAttribute("format"), this.getAttribute("locale"), this.getAttribute("unit")));
+        }
+        el.setAttribute("tabindex", idx === 0 ? "0" : "-1");
+      };
+      if (usingAuthored) {
+        const mount = this._categoryListEl || this;
+        authoredItems.forEach((el, idx) => {
+          decorate(el, items[idx], idx, true);
+          if (el.parentNode !== mount) mount.appendChild(el);
+        });
+      } else {
+        items.forEach((it, idx) => {
+          const value = entryValue(it);
+          const label = entryLabel(it);
+          const item = document.createElement("div");
+          item.className = "c-category__item";
+          item.dataset.generated = "true";
+          decorate(item, it, idx, false);
+          const lbl = document.createElement("span");
+          lbl.className = "c-category__label";
+          lbl.textContent = label;
+          const barWrap = document.createElement("div");
+          barWrap.style.flex = "1";
+          const bar = document.createElement("div");
+          bar.className = "c-category__bar";
+          bar.style.inlineSize = ((Math.abs(value) / max) * 100) + "%";
+          barWrap.appendChild(bar);
+          const val = document.createElement("span");
+          val.className = "c-category__value";
+          val.textContent = formatValue(value, this.getAttribute("format"), this.getAttribute("locale"), this.getAttribute("unit"));
+          item.appendChild(lbl);
+          item.appendChild(barWrap);
+          item.appendChild(val);
+          (this._categoryListEl || this).appendChild(item);
+        });
+      }
       if (!items.length) renderEmpty(this, "category");
       // U-35: re-apply the search filter after a re-render.
       if (this._categoryQuery) {
@@ -10167,7 +10189,7 @@ class ContourCategory extends ContourBase {
         if (!item || !this.contains(item)) return;
         const all = items();
         const idx = all.indexOf(item);
-        all.forEach((o, i) => o.setAttribute("aria-selected", i === idx ? "true" : "false"));
+        all.forEach((o, i) => { o.setAttribute("aria-selected", i === idx ? "true" : "false"); o.classList.toggle("is-selected", i === idx); });
         this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { index: idx, label: item.querySelector(".c-category__label") ? item.querySelector(".c-category__label").textContent : item.textContent.trim() } }));
       });
       this.addEventListener("keydown", (e) => {
@@ -10177,7 +10199,7 @@ class ContourCategory extends ContourBase {
         const idx = all.indexOf(item);
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          all.forEach((o, i) => o.setAttribute("aria-selected", i === idx ? "true" : "false"));
+          all.forEach((o, i) => { o.setAttribute("aria-selected", i === idx ? "true" : "false"); o.classList.toggle("is-selected", i === idx); });
           this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { index: idx, label: item.querySelector(".c-category__label") ? item.querySelector(".c-category__label").textContent : item.textContent.trim() } }));
           return;
         }
@@ -10189,7 +10211,7 @@ class ContourCategory extends ContourBase {
           onKey: () => {
             if (e.key === "Enter" || e.key === " ") {
               const idx2 = all.indexOf(document.activeElement);
-              all.forEach((o, j) => o.setAttribute("aria-selected", j === idx2 ? "true" : "false"));
+              all.forEach((o, j) => { o.setAttribute("aria-selected", j === idx2 ? "true" : "false"); o.classList.toggle("is-selected", j === idx2); });
               this.dispatchEvent(new CustomEvent("contour:select", {
                 bubbles: true,
                 composed: true,

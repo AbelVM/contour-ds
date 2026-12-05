@@ -379,7 +379,7 @@
       "c-category"
     ],
     "body": [
-      "<contour-category items=\"${1:items}\" src=\"${2:src}\">$0</contour-category>"
+      "<contour-category items=\"${1:items}\" label=\"${2:label}\" src=\"${3:src}\">$0</contour-category>"
     ],
     "description": "Contour c-category (complete-widget)",
     "scope": "html,vue,jsx,tsx"

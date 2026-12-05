@@ -1,7 +1,7 @@
 {
   "version": "1.15.0",
-  "builtAt": "2026-12-05T22:49:58.050Z",
-  "sourceRevision": "66b7bc504e07c776e68e18c7d02a93cad1afa2d0",
+  "builtAt": "2026-12-05T23:24:09.696Z",
+  "sourceRevision": "b100d2b98bbba9d2441993df424c03596449dcdc",
   "sources": {
     "src/css/base.css": {
       "bytes": 14624,
@@ -239,9 +239,9 @@
       "sha256": "045d73d92023f29f"
     },
     "src/js/wc/data-gauge.mjs": {
-      "bytes": 51436,
-      "mtimeMs": 1796509981545.742,
-      "sha256": "64179c98b1acd5e9"
+      "bytes": 52877,
+      "mtimeMs": 1796512835624.9172,
+      "sha256": "cf2b57bdaf1d631e"
     },
     "src/js/wc/data-geo.mjs": {
       "bytes": 39117,
@@ -424,9 +424,9 @@
       "sha256": "e3c004dac0dd251e"
     },
     "index.html": {
-      "bytes": 1831276,
-      "mtimeMs": 1796510760161.1157,
-      "sha256": "e2e8abdc7f497851"
+      "bytes": 1831340,
+      "mtimeMs": 1796512895293.873,
+      "sha256": "90b8a44864c41ed3"
     }
   },
   "outputs": {
@@ -436,7 +436,7 @@
     "contour.min.js": 37881,
     "contour.tokens.json": 63893,
     "contour.themes.json": 24190,
-    "contour.components.json": 662994,
+    "contour.components.json": 663265,
     "docs/index.json": 6989,
     "registry/registry.json": 8952,
     "svg/contour-mark.svg": 1727,
@@ -446,8 +446,8 @@
     "surfaces/contour-landing.min.css": 236477,
     "contour-wc-content.esm.min.js": 65099,
     "contour-wc-core.esm.min.js": 90156,
-    "contour-wc-dashboard.esm.min.js": 250727,
-    "contour-wc-data.esm.min.js": 233115,
+    "contour-wc-dashboard.esm.min.js": 251451,
+    "contour-wc-data.esm.min.js": 233839,
     "contour-wc-docs.esm.min.js": 35329,
     "contour-wc-feedback.esm.min.js": 67966,
     "contour-wc-forms.esm.min.js": 88684,
@@ -876,7 +876,7 @@
     },
     "stories/registered-elements.stories.js": {
       "bytes": 32698,
-      "mtimeMs": 1796510893312.112,
+      "mtimeMs": 1796512926574.3743,
       "sha256": "edbd156bb4ee9743"
     },
     "stories/select.stories.js": {

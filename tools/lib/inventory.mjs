@@ -613,7 +613,7 @@ export function inventory() {
   // so custom-elements.json and the generated API docs can describe them.
   const LIGHT_SLOTS = {
     "c-split-view": ["left", "right"],
-    "c-map-popup": [""],
+    "c-map-popup": ["", "body"],
   };
   for (const [block, slots] of Object.entries(LIGHT_SLOTS)) {
     if (!wcSlots[block] || !wcSlots[block].length) wcSlots[block] = [...slots];

@@ -523,6 +523,29 @@ describe("category controlled selection (U-24)", () => {
     expect(opts[0].getAttribute("aria-label")).toContain("A");
     el.remove();
   });
+
+  it("adopts authored items in place instead of deleting them", () => {
+    const el = document.createElement("contour-category");
+    const a = document.createElement("div");
+    a.className = "c-category__item";
+    a.textContent = "Alpha";
+    const b = document.createElement("div");
+    b.className = "c-category__item";
+    b.textContent = "Beta";
+    el.appendChild(a);
+    el.appendChild(b);
+    document.body.appendChild(el);
+    expect(el.contains(a)).toBe(true);
+    expect(a.getAttribute("role")).toBe("option");
+    expect(a.getAttribute("aria-label")).toContain("Alpha");
+    el.remove();
+  });
+
+  it("list-label names the listbox", () => {
+    const el = mount("contour-category", { items: JSON.stringify(["A"]), "list-label": "Regions" });
+    expect(el.getAttribute("aria-label")).toBe("Regions");
+    el.remove();
+  });
 });
 
 describe("breadcrumb step event (U-25)", () => {

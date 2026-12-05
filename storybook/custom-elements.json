@@ -4153,6 +4153,13 @@
               "description": "Attribute for c-category."
             },
             {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-category."
+            },
+            {
               "name": "lazy",
               "type": {
                 "text": "string"
@@ -4161,6 +4168,13 @@
             },
             {
               "name": "limit",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-category."
+            },
+            {
+              "name": "list-label",
               "type": {
                 "text": "string"
               },
@@ -4309,6 +4323,14 @@
             },
             {
               "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
               "name": "lazy",
               "type": {
                 "text": "string | null"
@@ -4322,6 +4344,14 @@
                 "text": "string | null"
               },
               "attribute": "limit"
+            },
+            {
+              "kind": "field",
+              "name": "listLabel",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "list-label"
             },
             {
               "kind": "field",
@@ -18647,6 +18677,9 @@
             {
               "name": "",
               "description": "Default slot"
+            },
+            {
+              "name": "body"
             }
           ],
           "events": [

@@ -28,7 +28,7 @@ and tested in `tests/unit/upstream-change-requests.test.mjs`.
 
 - **Heatmap grid names (U-36):** `contour-heatmap` generated rows and cells carry `aria-label` row/column/value names instead of relying on `data-title` alone.
 - **Pixel-anchor viewport clamp (U-39):** `contour-map-popup` clamps an `anchor-x`/`anchor-y` pixel position into the viewport and reports the adjustment via `contour:map-popup-reposition`.
-- **Published authored slots (U-41):** `custom-elements.json` now declares `contour-split-view` `left`/`right` and `contour-map-popup`'s default (authored body) slot, so contract consumers and generators see the slots the runtime projects.
+- **Published authored slots (U-41):** `custom-elements.json` and `contour.components.json` now declare `contour-split-view` `left`/`right` and `contour-map-popup`'s default plus named `body` slot, so contract consumers and generators see the slots the runtime projects.
 
 ## [1.14.0] - 2026-12-05
 
@@ -43,7 +43,7 @@ asked for, wired and tested in `tests/unit/upstream-change-requests.test.mjs`.
 - **Heatmap geometry and budget (U-21):** `contour-heatmap` `columns` sets an arbitrary row width, `values` defines the cell count, and a documented 200-cell budget samples and emits `contour:cap` with `{ series, total, shown }`.
 - **Command palette control (U-22):** `contour-command-palette` gains a controlled `query`, a custom `filter` predicate, an `execute(index|label)` method, and a `contour:filter` event; keyboard ownership (arrows/Home/End/Enter/Escape) is documented.
 - **Legend selection and collapse (U-23):** `contour-legend` gains a controlled `selected` highlight, `collapsible`/`collapsed` toggle, an accessible name on the list and ramp, and decorative swatches (`aria-hidden`).
-- **Category controlled selection (U-24):** `contour-category` accepts a controlled `selected` set and gives each option an `aria-label` of "label: value".
+- **Category controlled selection and authored items (U-24):** `contour-category` accepts a controlled `selected` set, adopts authored `.c-category__item` children in place (previously deleted before they were read), names its listbox via `list-label`/`label`, and gives each option an `aria-label` of "label: value".
 - **Breadcrumb step event (U-25):** `contour-breadcrumb` emits `contour:step-select` with `{ index, label, href }` and accepts `label` as the nav's accessible name.
 - **Range numeric input (U-26):** `contour-range` `show-inputs` renders numeric mirror(s) bound to the slider value(s).
 - **Grid / pivot table name (U-27):** `contour-data-grid` and `contour-pivot` accept `label`, applied to the generated table as its `aria-label`.

@@ -1301,11 +1301,19 @@
               "description": "Attribute for c-category."
             },
             {
+              "name": "label",
+              "description": "Attribute for c-category."
+            },
+            {
               "name": "lazy",
               "description": "Attribute for c-category."
             },
             {
               "name": "limit",
+              "description": "Attribute for c-category."
+            },
+            {
+              "name": "list-label",
               "description": "Attribute for c-category."
             },
             {
@@ -5653,7 +5661,7 @@
         },
         {
           "name": "contour-map-popup",
-          "description": "Contour component `c-map-popup` (complete-widget). Variants: c-map-popup--flip-both, c-map-popup--flip-x, c-map-popup--flip-y. Elements: c-map-popup__body, c-map-popup__cluster, c-map-popup__cluster-item, c-map-popup__cluster-list, c-map-popup__image, c-map-popup__media, c-map-popup__title. Slots: (default).",
+          "description": "Contour component `c-map-popup` (complete-widget). Variants: c-map-popup--flip-both, c-map-popup--flip-x, c-map-popup--flip-y. Elements: c-map-popup__body, c-map-popup__cluster, c-map-popup__cluster-item, c-map-popup__cluster-list, c-map-popup__image, c-map-popup__media, c-map-popup__title. Slots: (default), body.",
           "attributes": [
             {
               "name": "anchor",

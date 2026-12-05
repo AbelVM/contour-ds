@@ -3280,6 +3280,8 @@
         "items",
         "search",
         "selected",
+        "label",
+        "list-label",
         "aria-label",
         "empty",
         "loading",
@@ -3305,6 +3307,7 @@
       "controlledProperties": [
         "format",
         "items",
+        "label",
         "limit",
         "locale",
         "note",
@@ -3323,6 +3326,14 @@
           "json": false
         },
         "selected": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "label": {
           "type": "string",
           "reflect": true,
           "controlled": false,
@@ -14398,7 +14409,8 @@
         }
       },
       "slots": [
-        ""
+        "",
+        "body"
       ],
       "parts": [],
       "events": [
