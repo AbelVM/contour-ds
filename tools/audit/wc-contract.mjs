@@ -1421,6 +1421,13 @@ try {
         `the render-all arm mounted ${out.renderAllChecked}/${out.registry} tags (${out.renderAllEmpty} empty fixtures), ` +
         `and the orphan sweep compared ${out.orphanChecked} generated class names`
     );
+    // The render-all arm left all 416 tags mounted — carousels, charts with rAF
+    // loops, spinners, progress — each with its own live timer/observer. Left
+    // open, that page is a perpetual CPU sink that starves the timing-sensitive
+    // arms below (the carousel autoplay tick among them) on a contended CI
+    // runner, which is why "autoplay did not advance" flaked there and not here.
+    // Close it now its assertions are done.
+    await page_.close();
   }
 
   // ---- the minified twin must agree about what exists ---------------------
