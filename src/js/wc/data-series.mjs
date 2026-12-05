@@ -356,8 +356,8 @@ define("contour-time-series", ContourTimeSeries);
  * Attributes: `rows`, `columns`, `values`, `data`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourPivot extends ContourBase {
-    static get observed() { return ["rows", "columns", "values", "data", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "filter", "aggregate", "cache-key", "no-cache"]; }
-    static get properties() { return { rows: { attribute: "rows" }, columns: { attribute: "columns" }, values: { attribute: "values" }, data: { attribute: "data" }, src: { attribute: "src" }, filter: { attribute: "filter" }, aggregate: { attribute: "aggregate" } }; }
+    static get observed() { return ["rows", "columns", "values", "data", "label", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "filter", "aggregate", "cache-key", "no-cache"]; }
+    static get properties() { return { rows: { attribute: "rows" }, columns: { attribute: "columns" }, values: { attribute: "values" }, data: { attribute: "data" }, label: { attribute: "label" }, src: { attribute: "src" }, filter: { attribute: "filter" }, aggregate: { attribute: "aggregate" } }; }
     _aggregateFn(name) {
       const n = (name || "sum").toLowerCase();
       if (n === "avg" || n === "average" || n === "mean") return (vals) => vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : 0;
@@ -490,6 +490,8 @@ class ContourPivot extends ContourBase {
       const table = document.createElement("table");
       table.className = "c-table c-pivot__table";
       table.setAttribute("role", "grid");
+      // U-27: the generated table region carries an accessible name.
+      table.setAttribute("aria-label", this.getAttribute("label") || labelText(this, "pivot", "Pivot table"));
       table.setAttribute("aria-rowcount", String(visibleRows.length + 1));
       table.setAttribute("aria-colcount", String(visibleCols.length + 1));
       const thead = document.createElement("thead");

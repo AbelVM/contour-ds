@@ -8,8 +8,8 @@ import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.m
  * Attributes: `title`, `ramp`, `scale`, `items`, `method`, `norm`, `selectable`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `glyphs`, `thresholds`, `breaks`, `no-data-color`, `size`, `table`, `classification`, `audit`, `continuous`, `ends`, `caption`.
  */
 class ContourLegend extends ContourBase {
-    static get observed() { return ["title", "ramp", "scale", "items", "method", "norm", "selectable", "brownout", "brownout-level", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "glyphs", "thresholds", "breaks", "no-data-color", "no-data-label", "size", "table", "classification", "audit", "continuous", "ends", "caption", "graduated", "cache-key", "no-cache", "domain", "reverse"]; }
-    static get properties() { return { title: { attribute: "title" }, ramp: { attribute: "ramp" }, scale: { attribute: "scale" }, items: { attribute: "items" }, method: { attribute: "method" }, norm: { attribute: "norm" }, selectable: { attribute: "selectable", type: Boolean }, src: { attribute: "src" }, graduated: { attribute: "graduated", type: Boolean }, domain: { attribute: "domain" }, reverse: { attribute: "reverse", type: Boolean } }; }
+    static get observed() { return ["title", "ramp", "scale", "items", "method", "norm", "selectable", "selected", "collapsible", "collapsed", "brownout", "brownout-level", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "glyphs", "thresholds", "breaks", "no-data-color", "no-data-label", "size", "table", "classification", "audit", "continuous", "ends", "caption", "graduated", "cache-key", "no-cache", "domain", "reverse"]; }
+    static get properties() { return { title: { attribute: "title" }, ramp: { attribute: "ramp" }, scale: { attribute: "scale" }, items: { attribute: "items" }, method: { attribute: "method" }, norm: { attribute: "norm" }, selectable: { attribute: "selectable", type: Boolean }, selected: { attribute: "selected" }, collapsible: { attribute: "collapsible", type: Boolean }, collapsed: { attribute: "collapsed", type: Boolean }, src: { attribute: "src" }, graduated: { attribute: "graduated", type: Boolean }, domain: { attribute: "domain" }, reverse: { attribute: "reverse", type: Boolean } }; }
     render() {
       this.classList.add("c-legend");
       const graduated = this.hasAttribute("graduated");
@@ -55,18 +55,31 @@ class ContourLegend extends ContourBase {
           const list = this.ensure(".c-legend__items", () => { const el = document.createElement("div"); el.className = "c-legend__items"; return el; });
           if (this.hasAttribute("selectable")) {
             list.setAttribute("role", "group");
+            list.setAttribute("aria-label", this.getAttribute("aria-label") || title || labelText(this, "legend-items", "Legend items"));
           } else {
-            // Host already has role="list"; inner container should be generic
+            // Host already has role="list"; the inner container must stay generic.
+            // Naming it would make it an accessible child that is not a listitem
+            // (axe aria-required-children), so the name belongs on the host list.
             list.removeAttribute("role");
+            list.removeAttribute("aria-label");
+            if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", title || labelText(this, "legend-items", "Legend items"));
           }
-          if (title) list.setAttribute("aria-label", title);
           list.innerHTML = "";
+          // U-23: controlled selected keys (JSON array or comma list) highlight
+          // matching items via `is-selected` + aria-current.
+          const selectedRaw = this.getAttribute("selected");
+          let selectedSet = new Set();
+          if (selectedRaw) {
+            try { const p = JSON.parse(selectedRaw); selectedSet = new Set((Array.isArray(p) ? p : [selectedRaw]).map(String)); }
+            catch (e) { selectedSet = new Set(selectedRaw.split(",").map((s) => s.trim()).filter(Boolean)); }
+          }
           parsed.forEach((it) => {
             const label = typeof it === "string" ? it : (it.label || String(it));
             const key = typeof it === "string" ? it : (it.key || it.label || String(it));
             const item = document.createElement("div");
             item.className = "c-legend__item";
             item.setAttribute("tabindex", "-1");
+            if (selectedSet.has(String(key))) { item.classList.add("is-selected"); item.setAttribute("aria-current", "true"); }
             if (selectable) {
               item.setAttribute("role", "button");
 // Restore pressed state from host's set so re-render doesn't reset items to pressed=true; set tracks UNPRESSED keys.
@@ -78,6 +91,8 @@ class ContourLegend extends ContourBase {
               // aria-selected is not valid on role="listitem"; omit for non-selectable legends
             }
             const sw = document.createElement("span");
+            // U-23: the swatch is decorative; the item's label is its name.
+            sw.setAttribute("aria-hidden", "true");
             if (graduated) {
               sw.className = "c-legend__swatch c-legend__swatch--graduated";
               const gSize = it && it.size != null ? it.size : (it && it.value != null ? it.value : 1);
@@ -133,6 +148,22 @@ class ContourLegend extends ContourBase {
              }
             list.appendChild(item);
           });
+          // U-23: collapsible contract — a toggle button controls the list; the
+          // `collapsed` attribute is the controlled state, so the host owns it.
+          if (this.hasAttribute("collapsible")) {
+            if (!list.id) list.id = contourId("legend-items");
+            const toggle = this.ensure(".c-legend__toggle", () => { const el = document.createElement("button"); el.className = "c-btn c-btn--sm c-legend__toggle"; el.type = "button"; return el; });
+            const collapsed = this._legendCollapsed != null ? this._legendCollapsed : this.hasAttribute("collapsed");
+            toggle.textContent = collapsed ? labelText(this, "show-legend", "Show legend") : labelText(this, "hide-legend", "Hide legend");
+            toggle.setAttribute("aria-expanded", String(!collapsed));
+            toggle.setAttribute("aria-controls", list.id);
+            list.hidden = collapsed;
+            if (toggle.parentNode !== this) this.insertBefore(toggle, list);
+          } else {
+            const toggle = this.querySelector(".c-legend__toggle");
+            if (toggle) toggle.remove();
+            list.hidden = false;
+          }
         } catch (e) { warnBadJson(this, "attribute", e); }
       } else {
         const list = this.querySelector(".c-legend__items");
@@ -292,6 +323,9 @@ class ContourLegend extends ContourBase {
        const ramp = this.getAttribute("ramp");
        if (ramp) {
          const r = this.ensure(".c-legend__ramp", () => { const el = document.createElement("div"); el.className = "c-legend__ramp"; return el; });
+         // U-23: the ramp is a named scale, not an unlabelled div.
+         r.setAttribute("role", "group");
+         r.setAttribute("aria-label", this.getAttribute("aria-label") || this.getAttribute("title") || labelText(this, "legend-ramp", "Legend scale"));
          r.style.background = safeColor(ramp);
          // ramp routing: equal-width segments with break labels
          const breaksAttr = this.getAttribute("breaks");
@@ -340,6 +374,17 @@ class ContourLegend extends ContourBase {
       if (this._wiredLegend) return;
       this._wiredLegend = true;
       this.addEventListener("click", (e) => {
+        // U-23: the collapsible toggle owns the `collapsed` attribute.
+        const toggleBtn = e.target && e.target.closest ? e.target.closest(".c-legend__toggle") : null;
+        if (toggleBtn && this.contains(toggleBtn)) {
+          e.preventDefault();
+          // U-23: toggle internal state and re-render. Writing the observed
+          // `collapsed` attribute here would re-enter the render (wc-contract).
+          const now = this._legendCollapsed != null ? this._legendCollapsed : this.hasAttribute("collapsed");
+          this._legendCollapsed = !now;
+          this.requestRender();
+          return;
+        }
 // Read selectable PER-CLICK (not captured in enhance): handler uses current value if attribute added/removed later (LS-5 behavioral break).
         if (!this.hasAttribute("selectable")) return;
         const btn = e.target && e.target.closest ? e.target.closest(".c-legend__item") : null;

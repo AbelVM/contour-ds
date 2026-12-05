@@ -695,8 +695,8 @@ define("contour-stacked-bar", ContourStackedBar);
  * it is not a reflected property.
  */
 class ContourCategory extends ContourBase {
-    static get observed() { return ["items", "search", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "note", "limit", "sort", "format", "locale", "unit", "cache-key", "no-cache"]; }
-    static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" }, note: { attribute: "note" }, limit: { attribute: "limit" }, sort: { attribute: "sort" }, format: { attribute: "format" }, locale: { attribute: "locale" }, unit: { attribute: "unit" } }; }
+    static get observed() { return ["items", "search", "selected", "aria-label", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "note", "limit", "sort", "format", "locale", "unit", "cache-key", "no-cache"]; }
+    static get properties() { return { items: { attribute: "items" }, selected: { attribute: "selected" }, src: { attribute: "src" }, note: { attribute: "note" }, limit: { attribute: "limit" }, sort: { attribute: "sort" }, format: { attribute: "format" }, locale: { attribute: "locale" }, unit: { attribute: "unit" } }; }
     render() {
       this.classList.add("c-category");
       this.setAttribute("role", "listbox");
@@ -737,13 +737,27 @@ class ContourCategory extends ContourBase {
       // produces a positive-width bar (a negative inline-size is invalid CSS
       // and rendered nothing) and the sign is carried by the formatted value.
       const max = items.reduce((m, it) => Math.max(m, Math.abs(typeof it === "object" ? (it.value || 0) : Number(it) || 0)), 0) || 1;
+      // U-24: controlled selected values (JSON array or comma list), matched by
+      // label or value. The host owns selection; a click still emits contour:select.
+      const selectedRaw = this.getAttribute("selected");
+      let selectedSet = new Set();
+      if (selectedRaw) {
+        try { const p = JSON.parse(selectedRaw); selectedSet = new Set((Array.isArray(p) ? p : [selectedRaw]).map(String)); }
+        catch (e) { selectedSet = new Set(selectedRaw.split(",").map((s) => s.trim()).filter(Boolean)); }
+      }
       items.forEach((it, idx) => {
         const value = (typeof it === "object") ? (it.value || 0) : (Number(it) || 0);
         const label = (typeof it === "object") ? (it.label || it.name || "") : String(it);
         const item = document.createElement("div");
         item.className = "c-category__item";
         item.setAttribute("role", "option");
-        item.setAttribute("aria-selected", "false");
+        const itemKey = typeof it === "object" ? String(it.key != null ? it.key : (it.label || it.name || "")) : String(it);
+        const isSelected = selectedSet.has(itemKey) || selectedSet.has(String(value)) || selectedSet.has(String(label));
+        item.setAttribute("aria-selected", isSelected ? "true" : "false");
+        if (isSelected) item.classList.add("is-selected");
+        // U-24: the option's accessible name carries the label and its value,
+        // so a screen reader hears "Road: 1,204" rather than a bare bar.
+        item.setAttribute("aria-label", String(label) + ": " + formatValue(value, this.getAttribute("format"), this.getAttribute("locale"), this.getAttribute("unit")));
         item.setAttribute("tabindex", idx === 0 ? "0" : "-1");
         const lbl = document.createElement("span");
         lbl.className = "c-category__label";

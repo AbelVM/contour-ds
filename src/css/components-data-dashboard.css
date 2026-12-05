@@ -87,16 +87,19 @@
     color: var(--color-text-subtle);
   }
 
+  /* U-32: value colour/typography contract. A host retunes the KPI's headline
+     value through three custom properties instead of patching the wrapper:
+     --kpi-value-color, --kpi-value-size and --kpi-value-line-height. */
   .c-kpi__value {
     display: flex;
     align-items: baseline;
     gap: calc(var(--space-2xs) * var(--density, 1));
     font-family: var(--font-display);
-    font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
+    font-size: var(--kpi-value-size, clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem));
     font-weight: var(--weight-bold);
     letter-spacing: -0.03em;
-    line-height: 1.05;
-    color: var(--color-text-strong);
+    line-height: var(--kpi-value-line-height, 1.05);
+    color: var(--kpi-value-color, var(--color-text-strong));
     font-variant-numeric: tabular-nums slashed-zero;
   }
   /* R33-102: value cross-fade on change (reduced-motion-safe). */

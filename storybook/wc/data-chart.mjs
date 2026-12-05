@@ -85,7 +85,7 @@ const normalizeChartBin = (bin) => {
  */
 class ContourChart extends ContourBase {
     static get updateMode() { return "keyed"; }
-  static get observed() { return ["series", "axis", "color", "colors", "label", "legend", "brownout", "brownout-level", "empty", "loading", "error", "retry", "skeleton", "zoomable", "data-table", "brush", "brush-min", "brush-max", "brush-start", "brush-end", "note", "annotations", "mean-marker", "median-marker", "bucket-count", "limit-values", "title", "cache-key", "dir", "src"]; }
+  static get observed() { return ["series", "axis", "color", "colors", "label", "legend", "brownout", "brownout-level", "empty", "loading", "error", "retry", "skeleton", "zoomable", "data-table", "brush", "brush-min", "brush-max", "brush-start", "brush-end", "note", "annotations", "mean-marker", "median-marker", "bin-labels", "bucket-count", "limit-values", "title", "cache-key", "dir", "src"]; }
   static get properties() { return { series: { attribute: "series" }, axis: { attribute: "axis" }, color: { attribute: "color" }, colors: { attribute: "colors" }, label: { attribute: "label" }, legend: { attribute: "legend" }, zoomable: { attribute: "zoomable", type: Boolean }, brush: { attribute: "brush", type: Boolean }, note: { attribute: "note" }, annotations: { attribute: "annotations" }, "mean-marker": { attribute: "mean-marker", type: Boolean }, "median-marker": { attribute: "median-marker", type: Boolean }, "bucket-count": { attribute: "bucket-count" }, "limit-values": { attribute: "limit-values" } }; }
   // U-4: JS formatters. The `axis` attribute is JSON, so a consumer cannot pass a
   // function through it. These properties accept a function directly: `format`
@@ -249,6 +249,25 @@ class ContourChart extends ContourBase {
           lab.textContent = m.label;
           el.appendChild(lab);
         }
+        el.setAttribute("aria-hidden", "true");
+        plot.appendChild(el);
+      });
+    }
+    // U-19: direct per-bin labels. Positioned like the reference markers (a
+    // fraction of the plot's width/height), decorative for AT because the data
+    // table carries the authoritative values.
+    _renderBinLabels(labels) {
+      const plot = this._plot || this.querySelector(".c-chart__plot");
+      if (!plot) return;
+      Array.from(plot.querySelectorAll(".c-chart__bin-label")).forEach((n) => n.remove());
+      if (!Array.isArray(labels) || !labels.length) return;
+      labels.forEach((l) => {
+        if (!l || !Number.isFinite(l.x) || !Number.isFinite(l.y)) return;
+        const el = document.createElement("span");
+        el.className = "c-chart__bin-label";
+        el.style.left = (Math.max(0, Math.min(1, l.x)) * 100).toFixed(3) + "%";
+        el.style.top = (Math.max(0, Math.min(1, l.y)) * 100).toFixed(3) + "%";
+        el.textContent = l.text;
         el.setAttribute("aria-hidden", "true");
         plot.appendChild(el);
       });
@@ -443,6 +462,9 @@ class ContourChart extends ContourBase {
             // collected while the histogram renders, then painted over the plot
             // after patchChildren (which only manages the SVG marks in `frag`).
             const pendingMarkers = [];
+            // U-19: direct per-bin labels for a histogram, rendered as positioned
+            // overlays after the plot is patched (like the reference markers).
+            const pendingBinLabels = [];
             // Structured series: an item may carry `values` plus a `type` ("donut" | "histogram" | "line") instead of a pre-computed `d` path, or carry pre-binned `bins` instead of raw `values`. The helpers in svg.mjs turn those into geometry so a consumer does not have to hand-compute arc or bar math.
             const hasStructured = parsed.some((s) => s && (Array.isArray(s.values) || Array.isArray(s.bins)));
             if (hasStructured) {
@@ -564,7 +586,8 @@ svg.setAttribute("role", "group");
                       svg.appendChild(rect);
                     });
                   }
-                  barRects(plotVals, backgroundVals.length ? { max: sharedMax } : undefined).forEach((r, ri) => {
+                  const foregroundRects = barRects(plotVals, backgroundVals.length ? { max: sharedMax } : undefined);
+                  foregroundRects.forEach((r, ri) => {
                     if (r.missing) return; // R31-50: missing is not a zero bar
                     const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
                     rect.setAttribute("class", "c-chart__bar");
@@ -585,6 +608,15 @@ svg.setAttribute("role", "group");
                     rect.dataset.index = String(ri);
                     svg.appendChild(rect);
                   });
+                  // U-19: direct per-bin labels — the count rides above each bar.
+                  if (flagOn(this, "bin-labels")) {
+                    foregroundRects.forEach((r, ri) => {
+                      if (r.missing) return;
+                      const val = bins ? bins[ri].count : (Array.isArray(s.values) ? s.values[ri] : ri);
+                      if (isMissing(val)) return;
+                      pendingBinLabels.push({ x: (r.x + r.width / 2) / 300, y: r.y / 120, text: formatValue(val) });
+                    });
+                  }
                   frag.appendChild(svg);
                   // U-2/U-3: position mean/median markers and annotations on the
                   // histogram's own x-domain (bins[0].x0 .. bins[last].x1), which
@@ -734,6 +766,8 @@ svg.setAttribute("role", "group");
           patchChildren(plot, frag);
           // U-2/U-3: paint mean/median markers and annotations over the plot.
           this._renderChartMarkers(pendingMarkers);
+          // U-19: paint the histogram's direct per-bin labels over the bars.
+          this._renderBinLabels(pendingBinLabels);
 // Styled tooltip element (positioned via --chart-tip-*). R25-03: shed at level ≥2. The hover/focus handlers re-query the tip per event and no-op when absent, so removing it is safe.
           if (this.shed("tooltip", 2)) {
             const oldTip = this.querySelector(".c-chart__tooltip");
@@ -1043,8 +1077,23 @@ svg.setAttribute("role", "group");
         const tip = this.querySelector(".c-chart__tooltip");
         if (!plot || !tip) return;
         const mark = e.target && e.target.closest ? e.target.closest(".c-chart__bar, .c-chart__point, .c-chart__line, .c-donut__slice") : null;
-        if (!mark || !plot.contains(mark)) { tip.setAttribute("hidden", ""); return; }
+        if (!mark || !plot.contains(mark)) { tip.setAttribute("hidden", ""); this._lastHoverKey = null; return; }
         const title = mark.getAttribute("data-title") || mark.getAttribute("title");
+        // U-19: emit a bin-hover detail event when the hovered bar changes, so a
+        // consumer can mirror a histogram highlight/tooltip without scraping the
+        // light DOM on every pointer move. Bars only (points/lines/donut skip it).
+        if (mark.classList.contains("c-chart__bar")) {
+          const idxAttr = mark.getAttribute("data-index");
+          const idx = idxAttr != null ? Number(idxAttr) : null;
+          const si = Number(mark.getAttribute("data-series")) || 1;
+          const hkey = si + ":" + (idxAttr != null ? idxAttr : "");
+          if (this._lastHoverKey !== hkey) {
+            this._lastHoverKey = hkey;
+            const bin = idx != null && this._renderedBins ? (this._renderedBins[idx] || null) : null;
+            const val = bin ? bin.count : (title != null ? title : null);
+            this.dispatchEvent(new CustomEvent("contour:bin-hover", { bubbles: true, composed: true, detail: { index: idx, series: si, value: val, bin } }));
+          }
+        }
         // U-4: a JS `tooltipFormat` builds the tip text from the mark's datum.
         if (this._jsTooltipFormat) {
           try {
@@ -1073,6 +1122,10 @@ svg.setAttribute("role", "group");
       const hideTip = () => {
         const tip = this.querySelector(".c-chart__tooltip");
         if (tip) tip.setAttribute("hidden", "");
+        if (this._lastHoverKey != null) {
+          this._lastHoverKey = null;
+          this.dispatchEvent(new CustomEvent("contour:bin-hover", { bubbles: true, composed: true, detail: { index: null, series: null, value: null, bin: null } }));
+        }
       };
       // Host-delegated so the handlers survive re-renders (rule 12).
       this.addEventListener("mousemove", showTip);

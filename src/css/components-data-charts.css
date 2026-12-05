@@ -161,6 +161,18 @@
     background: var(--color-surface-1);
     white-space: nowrap;
   }
+  /* U-19: direct per-bin labels for a histogram — the count sits above its bar,
+     centred on the bar top. Decorative; the data table carries the values. */
+  .c-chart__bin-label {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    padding-block-end: var(--space-3xs);
+    font-size: var(--type-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    pointer-events: none;
+  }
 
   /* R34-52: a zoomable plot owns horizontal pan and pinch but never traps the
      page — `pan-y` keeps native vertical scroll. The grab cursor is the honest

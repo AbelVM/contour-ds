@@ -579,6 +579,10 @@ class ContourResizable extends ContourBase {
 // resizer; `contour-split-map` (map before/after) and `contour-comparison`
 // (chart A/B) are specialized compositions of it, not separate primitives. A
 // new split need must extend this, not add a fourth.
+// U-30: named slots — an authored child with `slot="left"` / `slot="right"` is
+// projected into the matching pane, so a host supplies content without touching
+// private pane classes. Pane content is sized to fill its pane (width/height
+// 100%) and clipped, so a nested map or canvas never overflows the split.
 class ContourSplitView extends ContourBase {
     static get observed() { return ["direction", "value", "left-label", "right-label"]; }
     static get properties() { return { direction: { attribute: "direction" }, value: { attribute: "value" }, "left-label": { attribute: "left-label" }, "right-label": { attribute: "right-label" } }; }
@@ -616,6 +620,11 @@ class ContourSplitView extends ContourBase {
         this.appendChild(divider);
         this.appendChild(p2);
       }
+// U-30: project authored named-slot children into their pane.
+      const slotLeftPane = this.querySelector(".c-split-view__pane--left");
+      const slotRightPane = this.querySelector(".c-split-view__pane--right");
+      if (slotLeftPane) Array.from(this.querySelectorAll(':scope > [slot="left"]')).forEach((n) => { if (n.parentNode !== slotLeftPane) slotLeftPane.appendChild(n); });
+      if (slotRightPane) Array.from(this.querySelectorAll(':scope > [slot="right"]')).forEach((n) => { if (n.parentNode !== slotRightPane) slotRightPane.appendChild(n); });
 // Divider created independently of pane guard; author panes still need it.
       if (!this.querySelector(".c-split-view__divider")) {
         const divider = document.createElement("div");

@@ -5,12 +5,12 @@
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
     "blocks": 258,
-    "elements": 991,
+    "elements": 994,
     "variants": 166,
-    "states": 484,
-    "tokens": 3140,
+    "states": 485,
+    "tokens": 3141,
     "vars": 16,
-    "inputs": 35,
+    "inputs": 38,
     "tokensIndexed": 218
   },
   "blocks": [
@@ -2219,6 +2219,7 @@
         "items",
         "separator",
         "max",
+        "label",
         "empty",
         "loading",
         "error",
@@ -2243,7 +2244,8 @@
         "breadcrumb"
       ],
       "events": [
-        "contour:select"
+        "contour:select",
+        "contour:step-select"
       ],
       "formAssociated": false,
       "keyboard": [],
@@ -3277,6 +3279,8 @@
       "attributes": [
         "items",
         "search",
+        "selected",
+        "aria-label",
         "empty",
         "loading",
         "error",
@@ -3304,12 +3308,21 @@
         "limit",
         "locale",
         "note",
+        "selected",
         "sort",
         "src",
         "unit"
       ],
       "propertyMetadata": {
         "items": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "selected": {
           "type": "string",
           "reflect": true,
           "controlled": false,
@@ -3504,7 +3517,7 @@
         "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 96,
+      "rules": 97,
       "elements": [
         "c-chart__annotation",
         "c-chart__axis",
@@ -3523,6 +3536,7 @@
         "c-chart__band--seq-6",
         "c-chart__band--seq-7",
         "c-chart__bar",
+        "c-chart__bin-label",
         "c-chart__control",
         "c-chart__data-table",
         "c-chart__empty",
@@ -3599,6 +3613,7 @@
         "annotations",
         "mean-marker",
         "median-marker",
+        "bin-labels",
         "bucket-count",
         "limit-values",
         "title",
@@ -3716,6 +3731,7 @@
         "plot"
       ],
       "events": [
+        "contour:bin-hover",
         "contour:cap",
         "contour:chart-zoom",
         "contour:filter-change",
@@ -5269,7 +5285,8 @@
       ],
       "attributes": [
         "open",
-        "items"
+        "items",
+        "query"
       ],
       "booleanAttributes": [
         "open"
@@ -5278,7 +5295,8 @@
       "defaultValue": null,
       "controlledProperties": [
         "items",
-        "open"
+        "open",
+        "query"
       ],
       "propertyMetadata": {
         "open": {
@@ -5296,12 +5314,21 @@
           "null": "clear",
           "collection": "none",
           "json": false
+        },
+        "query": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
         }
       },
       "slots": [],
       "parts": [],
       "events": [
         "contour:close",
+        "contour:filter",
         "contour:open",
         "contour:select"
       ],
@@ -6571,6 +6598,7 @@
         "virtual",
         "row-height",
         "selected",
+        "label",
         "loading",
         "error",
         "empty"
@@ -6586,6 +6614,7 @@
         "empty",
         "error",
         "filter",
+        "label",
         "loading",
         "page",
         "resizable",
@@ -6635,6 +6664,14 @@
         },
         "virtual": {
           "type": "boolean",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "label": {
+          "type": "string",
           "reflect": true,
           "controlled": false,
           "null": "clear",
@@ -10411,6 +10448,8 @@
       ],
       "attributes": [
         "label",
+        "input-label",
+        "toolbar-label",
         "divider",
         "items",
         "input",
@@ -11506,6 +11545,7 @@
       "attributes": [
         "cells",
         "count",
+        "columns",
         "legend",
         "brownout",
         "brownout-level",
@@ -11528,6 +11568,7 @@
       "defaultValue": null,
       "controlledProperties": [
         "cells",
+        "columns",
         "count",
         "legend",
         "src"
@@ -11542,6 +11583,14 @@
           "json": false
         },
         "count": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "columns": {
           "type": "string",
           "reflect": true,
           "controlled": false,
@@ -11573,6 +11622,7 @@
         "heatmap"
       ],
       "events": [
+        "contour:cap",
         "contour:select"
       ],
       "formAssociated": false,
@@ -12642,6 +12692,7 @@
         "threshold",
         "sparkline",
         "polarity",
+        "delta-tone",
         "cache-key",
         "no-cache"
       ],
@@ -12812,7 +12863,11 @@
         "--weight-medium"
       ],
       "vars": [],
-      "inputs": [],
+      "inputs": [
+        "--kpi-value-color",
+        "--kpi-value-line-height",
+        "--kpi-value-size"
+      ],
       "renderedIn": {
         "guide": true,
         "templates": [
@@ -13332,6 +13387,9 @@
         "method",
         "norm",
         "selectable",
+        "selected",
+        "collapsible",
+        "collapsed",
         "brownout",
         "brownout-level",
         "empty",
@@ -13362,6 +13420,8 @@
         "reverse"
       ],
       "booleanAttributes": [
+        "collapsed",
+        "collapsible",
         "graduated",
         "reverse",
         "selectable"
@@ -13369,6 +13429,8 @@
       "numberAttributes": [],
       "defaultValue": null,
       "controlledProperties": [
+        "collapsed",
+        "collapsible",
         "domain",
         "graduated",
         "items",
@@ -13378,6 +13440,7 @@
         "reverse",
         "scale",
         "selectable",
+        "selected",
         "src",
         "title"
       ],
@@ -13431,6 +13494,30 @@
           "json": false
         },
         "selectable": {
+          "type": "boolean",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "selected": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "collapsible": {
+          "type": "boolean",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "collapsed": {
           "type": "boolean",
           "reflect": true,
           "controlled": false,
@@ -14190,12 +14277,14 @@
         "components-misc-overlays.css",
         "utilities.css"
       ],
-      "rules": 15,
+      "rules": 17,
       "elements": [
         "c-map-popup__body",
         "c-map-popup__cluster",
         "c-map-popup__cluster-item",
         "c-map-popup__cluster-list",
+        "c-map-popup__image",
+        "c-map-popup__media",
         "c-map-popup__title"
       ],
       "variants": [
@@ -14209,6 +14298,8 @@
       "attributes": [
         "title",
         "content",
+        "image",
+        "image-alt",
         "cluster-count",
         "cluster-expanded",
         "cluster-items",
@@ -14228,6 +14319,7 @@
       "controlledProperties": [
         "closable",
         "content",
+        "image",
         "title"
       ],
       "propertyMetadata": {
@@ -14240,6 +14332,14 @@
           "json": false
         },
         "content": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "image": {
           "type": "string",
           "reflect": true,
           "controlled": false,
@@ -14273,6 +14373,7 @@
         "--color-text-muted",
         "--density",
         "--radius-md",
+        "--radius-sm",
         "--shadow-md",
         "--space-2xs",
         "--space-3xs",
@@ -14499,6 +14600,7 @@
       "states": [],
       "attributes": [
         "label",
+        "unit-label",
         "value",
         "point",
         "line",
@@ -15942,6 +16044,7 @@
         "columns",
         "values",
         "data",
+        "label",
         "empty",
         "loading",
         "error",
@@ -15964,6 +16067,7 @@
         "columns",
         "data",
         "filter",
+        "label",
         "rows",
         "src",
         "values"
@@ -15994,6 +16098,14 @@
           "json": false
         },
         "data": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "label": {
           "type": "string",
           "reflect": true,
           "controlled": false,
@@ -17337,7 +17449,8 @@
         "error",
         "help",
         "name",
-        "step"
+        "step",
+        "show-inputs"
       ],
       "booleanAttributes": [
         "disabled"
@@ -21245,7 +21358,7 @@
         "components-data-maps.css",
         "components-misc-contract.css"
       ],
-      "rules": 31,
+      "rules": 33,
       "elements": [
         "c-split-view__divider",
         "c-split-view__divider--dragging",
@@ -21261,7 +21374,8 @@
         "::after",
         ":focus-visible",
         ":hover",
-        ":not(.c-split-view--vertical)"
+        ":not(.c-split-view--vertical)",
+        ":not(.c-split-view__divider)"
       ],
       "attributes": [
         "direction",
@@ -22785,6 +22899,7 @@
       "attributes": [
         "tabs",
         "items",
+        "active",
         "autoplay",
         "pause",
         "empty",
@@ -22811,6 +22926,7 @@
       ],
       "defaultValue": null,
       "controlledProperties": [
+        "active",
         "autoplay",
         "closable",
         "orientation",
@@ -22820,6 +22936,14 @@
       ],
       "propertyMetadata": {
         "tabs": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "active": {
           "type": "string",
           "reflect": true,
           "controlled": false,
@@ -27992,6 +28116,7 @@
       "c-layer-switch",
       "c-legend",
       "c-map-legend",
+      "c-map-popup",
       "c-map-slot",
       "c-mark",
       "c-measure",
@@ -29382,6 +29507,16 @@
       "composed": true
     },
     {
+      "name": "contour:bin-hover",
+      "payload": [
+        "index",
+        "series",
+        "value",
+        "bin"
+      ],
+      "composed": true
+    },
+    {
       "name": "contour:btn-group-change",
       "payload": [
         "index",
@@ -30113,6 +30248,15 @@
       "payload": [
         "index",
         "title"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:step-select",
+      "payload": [
+        "index",
+        "label",
+        "href"
       ],
       "composed": true
     },

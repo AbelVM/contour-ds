@@ -253,8 +253,16 @@ class ContourAlert extends ContourBase {
         const t = this.querySelector(".c-alert__title");
         if (t) t.remove();
       }
-      // Authored children move into .c-alert__body (default slot); `body` attribute fills when no children.
-      const body = this.getAttribute("body");
+      // Authored children move into .c-alert__body (default slot); the `body`
+      // attribute is authoritative when present.
+      const bodyAttr = this.getAttribute("body");
+      const bodyPresent = bodyAttr !== null;
+      // U-18: an absent or empty `body` is an explicit clear. The base class lifts
+      // the previous `.c-alert__body` text back onto the host before re-render, so
+      // that lifted node must not be mistaken for authored content when the `body`
+      // attribute is present-but-empty or has been removed. `_alertHadBody` keeps
+      // a removed attribute distinguishable from a component that never set one.
+      const bodyAuthoritative = bodyPresent || this._alertHadBody === true;
       const authored = Array.from(this.childNodes).filter((n) => {
         // U-9: generated controls (action/close) are NOT authored children. Before
         // this they were folded into the body on re-render, which wiped a changed
@@ -262,26 +270,23 @@ class ContourAlert extends ContourBase {
         // never ran). Excluding them keeps `body` authoritative across re-renders.
         if (n.nodeType === 1 && n.classList && (n.classList.contains("c-alert__icon") || n.classList.contains("c-alert__title") || n.classList.contains("c-alert__body") || n.classList.contains("c-alert__action") || n.classList.contains("c-alert__close"))) return false;
         if (n.nodeType === 3 && !n.textContent.trim()) return false;
+        // U-18: the lifted body text belongs to the `body` attribute, not the slot.
+        if (bodyAuthoritative && n.nodeType === 3) return false;
         return true;
       });
-      // U-9: the `body` attribute is authoritative across re-renders. The base
-      // class unwraps the previous `.c-alert__body` content back to the host
-      // before re-rendering, so the old body text returns as an "authored" text
-      // node; drop those lifted text nodes so a changed `body` value wins.
-      if (body) {
-        for (const n of authored) { if (n.nodeType === 3 && n.parentNode === this) n.remove(); }
-      }
-      if (authored.length && !body) {
+      if (bodyAuthoritative) {
+        const b = this.ensure(".c-alert__body", () => { const el = document.createElement("div"); el.className = "c-alert__body"; return el; });
+        // Present-but-empty clears to ""; a removed attribute also clears.
+        b.textContent = bodyPresent ? bodyAttr : "";
+      } else if (authored.length) {
         const b = this.ensure(".c-alert__body", () => { const el = document.createElement("div"); el.className = "c-alert__body"; return el; });
         b.textContent = "";
         for (const n of authored) b.appendChild(n);
-      } else if (body) {
-        const b = this.ensure(".c-alert__body", () => { const el = document.createElement("div"); el.className = "c-alert__body"; return el; });
-        b.textContent = body;
       } else {
         const b = this.querySelector(".c-alert__body");
         if (b) b.remove();
       }
+      this._alertHadBody = bodyPresent;
 // Remove stale action buttons on re-render.
       Array.from(this.querySelectorAll(".c-alert__action")).forEach((n) => n.remove());
       const actionsAttr = this.getAttribute("actions");
@@ -313,7 +318,7 @@ class ContourAlert extends ContourBase {
         const btn = this.querySelector(".c-alert__close");
         if (btn) btn.remove();
       }
-      if (!title && !body && !icon && !authored.length) {
+      if (!title && !bodyAttr && !icon && !authored.length) {
         renderEmpty(this, "alert");
       }
     }

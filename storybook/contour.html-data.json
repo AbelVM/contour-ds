@@ -923,6 +923,10 @@
           "description": "Attribute for c-breadcrumb."
         },
         {
+          "name": "label",
+          "description": "Attribute for c-breadcrumb."
+        },
+        {
           "name": "lazy",
           "description": "Attribute for c-breadcrumb."
         },
@@ -1337,6 +1341,10 @@
       },
       "attributes": [
         {
+          "name": "aria-label",
+          "description": "Attribute for c-category."
+        },
+        {
           "name": "cache-key",
           "description": "Attribute for c-category."
         },
@@ -1390,6 +1398,10 @@
         },
         {
           "name": "search",
+          "description": "Attribute for c-category."
+        },
+        {
+          "name": "selected",
           "description": "Attribute for c-category."
         },
         {
@@ -1455,7 +1467,7 @@
       "name": "contour-chart",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-chart` (complete-widget). Variants: c-chart--donut, c-chart--histogram, c-chart--value-axis. Elements: c-chart__annotation, c-chart__axis, c-chart__axis--centered, c-chart__axis--y, c-chart__axis-x, c-chart__band, c-chart__band--div-mid, c-chart__band--div-neg, c-chart__band--div-pos, c-chart__band--seq-1, c-chart__band--seq-2, c-chart__band--seq-3, c-chart__band--seq-4, c-chart__band--seq-5, c-chart__band--seq-6, c-chart__band--seq-7, c-chart__bar, c-chart__control, c-chart__data-table, c-chart__empty, c-chart__error, c-chart__legend, c-chart__legend-item, c-chart__legend-swatch, c-chart__line, c-chart__loading, c-chart__marker, c-chart__marker-label, c-chart__missing, c-chart__note, c-chart__plot, c-chart__plot--zoomable, c-chart__point, c-chart__tick, c-chart__tooltip, c-chart__zero. Parts: chart, plot. Slots: (default)."
+        "value": "Contour component `c-chart` (complete-widget). Variants: c-chart--donut, c-chart--histogram, c-chart--value-axis. Elements: c-chart__annotation, c-chart__axis, c-chart__axis--centered, c-chart__axis--y, c-chart__axis-x, c-chart__band, c-chart__band--div-mid, c-chart__band--div-neg, c-chart__band--div-pos, c-chart__band--seq-1, c-chart__band--seq-2, c-chart__band--seq-3, c-chart__band--seq-4, c-chart__band--seq-5, c-chart__band--seq-6, c-chart__band--seq-7, c-chart__bar, c-chart__bin-label, c-chart__control, c-chart__data-table, c-chart__empty, c-chart__error, c-chart__legend, c-chart__legend-item, c-chart__legend-swatch, c-chart__line, c-chart__loading, c-chart__marker, c-chart__marker-label, c-chart__missing, c-chart__note, c-chart__plot, c-chart__plot--zoomable, c-chart__point, c-chart__tick, c-chart__tooltip, c-chart__zero. Parts: chart, plot. Slots: (default)."
       },
       "attributes": [
         {
@@ -1464,6 +1476,10 @@
         },
         {
           "name": "axis",
+          "description": "Attribute for c-chart."
+        },
+        {
+          "name": "bin-labels",
           "description": "Attribute for c-chart."
         },
         {
@@ -2147,6 +2163,10 @@
         {
           "name": "open",
           "description": "Boolean attribute for c-command-palette."
+        },
+        {
+          "name": "query",
+          "description": "Attribute for c-command-palette."
         }
       ],
       "references": [
@@ -2697,6 +2717,10 @@
         },
         {
           "name": "filter",
+          "description": "Attribute for c-data-grid."
+        },
+        {
+          "name": "label",
           "description": "Attribute for c-data-grid."
         },
         {
@@ -4124,6 +4148,10 @@
           "description": "Attribute for c-filter-bar."
         },
         {
+          "name": "input-label",
+          "description": "Attribute for c-filter-bar."
+        },
+        {
           "name": "items",
           "description": "Attribute for c-filter-bar."
         },
@@ -4177,6 +4205,10 @@
         },
         {
           "name": "timeout",
+          "description": "Attribute for c-filter-bar."
+        },
+        {
+          "name": "toolbar-label",
           "description": "Attribute for c-filter-bar."
         }
       ],
@@ -4612,6 +4644,10 @@
         },
         {
           "name": "cells",
+          "description": "Attribute for c-heatmap."
+        },
+        {
+          "name": "columns",
           "description": "Attribute for c-heatmap."
         },
         {
@@ -5116,6 +5152,10 @@
           "description": "Attribute for c-kpi."
         },
         {
+          "name": "delta-tone",
+          "description": "Attribute for c-kpi."
+        },
+        {
           "name": "direction",
           "description": "Attribute for c-kpi."
         },
@@ -5503,6 +5543,14 @@
           "description": "Attribute for c-legend."
         },
         {
+          "name": "collapsed",
+          "description": "Boolean attribute for c-legend."
+        },
+        {
+          "name": "collapsible",
+          "description": "Boolean attribute for c-legend."
+        },
+        {
           "name": "continuous",
           "description": "Attribute for c-legend."
         },
@@ -5585,6 +5633,10 @@
         {
           "name": "selectable",
           "description": "Boolean attribute for c-legend."
+        },
+        {
+          "name": "selected",
+          "description": "Attribute for c-legend."
         },
         {
           "name": "size",
@@ -5845,7 +5897,7 @@
       "name": "contour-map-popup",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-map-popup` (complete-widget). Variants: c-map-popup--flip-both, c-map-popup--flip-x, c-map-popup--flip-y. Elements: c-map-popup__body, c-map-popup__cluster, c-map-popup__cluster-item, c-map-popup__cluster-list, c-map-popup__title."
+        "value": "Contour component `c-map-popup` (complete-widget). Variants: c-map-popup--flip-both, c-map-popup--flip-x, c-map-popup--flip-y. Elements: c-map-popup__body, c-map-popup__cluster, c-map-popup__cluster-item, c-map-popup__cluster-list, c-map-popup__image, c-map-popup__media, c-map-popup__title."
       },
       "attributes": [
         {
@@ -5878,6 +5930,14 @@
         },
         {
           "name": "content",
+          "description": "Attribute for c-map-popup."
+        },
+        {
+          "name": "image",
+          "description": "Attribute for c-map-popup."
+        },
+        {
+          "name": "image-alt",
           "description": "Attribute for c-map-popup."
         },
         {
@@ -6011,6 +6071,10 @@
         },
         {
           "name": "unit",
+          "description": "Attribute for c-measure."
+        },
+        {
+          "name": "unit-label",
           "description": "Attribute for c-measure."
         },
         {
@@ -6629,6 +6693,10 @@
           "description": "Attribute for c-pivot."
         },
         {
+          "name": "label",
+          "description": "Attribute for c-pivot."
+        },
+        {
           "name": "lazy",
           "description": "Attribute for c-pivot."
         },
@@ -7193,6 +7261,10 @@
         },
         {
           "name": "range",
+          "description": "Attribute for c-range."
+        },
+        {
+          "name": "show-inputs",
           "description": "Attribute for c-range."
         },
         {
@@ -10544,6 +10616,10 @@
         "value": "Contour component `c-tabs` (complete-widget). Variants: c-tabs--vertical. Elements: c-tabs__close, c-tabs__empty, c-tabs__error, c-tabs__item, c-tabs__list, c-tabs__loading, c-tabs__panel, c-tabs__panels, c-tabs__tab. Parts: tabs, list. Slots: tabs, (default)."
       },
       "attributes": [
+        {
+          "name": "active",
+          "description": "Attribute for c-tabs."
+        },
         {
           "name": "autoplay",
           "description": "Attribute for c-tabs."

@@ -3,6 +3,37 @@
 Notable changes to Contour, in [Keep a Changelog](https://keepachangelog.com/)
 form. The project follows [Semantic Versioning](https://semver.org/).
 
+## [1.14.0] - 2026-12-05
+
+Closes the remaining upstream change requests (U-18…U-32) against Contour
+1.13.0. Each item ships the attribute, property or contract a downstream host
+asked for, wired and tested in `tests/unit/upstream-change-requests.test.mjs`.
+
+### Added
+
+- **Histogram delegation (U-19):** `contour-chart` exposes bindable `backgroundData` (context bars), a `bin-labels` attribute for direct per-bar counts, and a `contour:bin-hover` event carrying `{ index, series, value, bin }`.
+- **Map popup media (U-20):** `contour-map-popup` keeps its authored body slot and adds `image` / `image-alt` for a safeHref-guarded `<img class="c-map-popup__image">` above the body.
+- **Heatmap geometry and budget (U-21):** `contour-heatmap` `columns` sets an arbitrary row width, `values` defines the cell count, and a documented 200-cell budget samples and emits `contour:cap` with `{ series, total, shown }`.
+- **Command palette control (U-22):** `contour-command-palette` gains a controlled `query`, a custom `filter` predicate, an `execute(index|label)` method, and a `contour:filter` event; keyboard ownership (arrows/Home/End/Enter/Escape) is documented.
+- **Legend selection and collapse (U-23):** `contour-legend` gains a controlled `selected` highlight, `collapsible`/`collapsed` toggle, an accessible name on the list and ramp, and decorative swatches (`aria-hidden`).
+- **Category controlled selection (U-24):** `contour-category` accepts a controlled `selected` set and gives each option an `aria-label` of "label: value".
+- **Breadcrumb step event (U-25):** `contour-breadcrumb` emits `contour:step-select` with `{ index, label, href }` and accepts `label` as the nav's accessible name.
+- **Range numeric input (U-26):** `contour-range` `show-inputs` renders numeric mirror(s) bound to the slider value(s).
+- **Grid / pivot table name (U-27):** `contour-data-grid` and `contour-pivot` accept `label`, applied to the generated table as its `aria-label`.
+- **KPI delta tone (U-28):** `contour-kpi` accepts `delta-tone` (`good`/`bad`/`neutral`) as an explicit override of the `polarity`-derived tone.
+- **Generated control names (U-29):** `contour-filter-bar` accepts `input-label`/`toolbar-label`; `contour-measure` accepts `unit-label` for its unit select.
+- **Split-view named slots (U-30):** `contour-split-view` projects `slot="left"` / `slot="right"` children into their panes and sizes pane content to fill and clip.
+- **Tabs controlled active (U-31):** `contour-tabs` accepts `active` (index, id or label) and owns `aria-selected`/`tabindex`/panel visibility for authored tabs.
+- **KPI value tokens (U-32):** `.c-kpi__value` colour and typography are retunable via `--kpi-value-color`, `--kpi-value-size` and `--kpi-value-line-height`.
+
+### Changed
+
+- **Compatibility range:** the Libreship contract publishes and enforces `>=1.14.0 <2.0.0`.
+
+### Fixed
+
+- **Alert body clearing (U-18):** an absent or empty `body` now clears the previous text instead of letting the lifted body node resurface as authored content.
+
 ## [1.13.0] - 2026-12-05
 
 Closes the upstream change requests (U-1…U-17) filed while migrating Libreship

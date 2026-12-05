@@ -365,8 +365,8 @@ setHTML(toggle, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevr
   }
   define("contour-tree", ContourTree);
 class ContourFilterBar extends ContourBase {
-    static get observed() { return ["label", "divider", "items", "input", "placeholder", "mode", "modes", "scope", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "count", "clearable", "cache-key", "no-cache"]; }
-    static get properties() { return { label: { attribute: "label" }, divider: { attribute: "divider" }, items: { attribute: "items" }, src: { attribute: "src" }, count: { attribute: "count" }, clearable: { attribute: "clearable" }, scope: { attribute: "scope" } }; }
+    static get observed() { return ["label", "input-label", "toolbar-label", "divider", "items", "input", "placeholder", "mode", "modes", "scope", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "count", "clearable", "cache-key", "no-cache"]; }
+    static get properties() { return { label: { attribute: "label" }, "input-label": { attribute: "input-label" }, "toolbar-label": { attribute: "toolbar-label" }, divider: { attribute: "divider" }, items: { attribute: "items" }, src: { attribute: "src" }, count: { attribute: "count" }, clearable: { attribute: "clearable" }, scope: { attribute: "scope" } }; }
     render() {
       this.classList.add("c-filter-bar");
       wireStates(this);
@@ -390,6 +390,8 @@ class ContourFilterBar extends ContourBase {
        if (this.hasAttribute("input") || this.hasAttribute("placeholder")) {
          let inp = this.querySelector(".c-filter-bar__input");
          if (!inp) { inp = document.createElement("input"); inp.type = "search"; inp.className = "c-filter-bar__input"; this.appendChild(inp); }
+         // U-29: the filter input accepts an explicit accessible name.
+         inp.setAttribute("aria-label", this.getAttribute("input-label") || this.getAttribute("label") || labelText(this, "filter", "Filter"));
          const ph = this.getAttribute("placeholder");
          if (ph) inp.setAttribute("placeholder", ph);
        } else {
@@ -402,7 +404,7 @@ class ContourFilterBar extends ContourBase {
        if (modesAttr) { try { modes = JSON.parse(modesAttr); } catch (e) { modes = modesAttr.split(",").map((s) => s.trim()); } }
        if (modes || this.hasAttribute("mode")) {
          let bar = this.querySelector(".c-filter-bar__modes");
-         if (!bar) { bar = document.createElement("div"); bar.className = "c-filter-bar__modes"; bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", label || "Filter modes"); this.appendChild(bar); }
+         if (!bar) { bar = document.createElement("div"); bar.className = "c-filter-bar__modes"; bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", this.getAttribute("toolbar-label") || label || labelText(this, "filter-modes", "Filter modes")); this.appendChild(bar); }
          setHTML(bar, "");
          const current = this.getAttribute("mode");
          const list = Array.isArray(modes) ? modes : ["draw", "erase", "select"];

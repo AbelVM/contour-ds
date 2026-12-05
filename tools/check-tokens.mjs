@@ -93,6 +93,9 @@ const HOOK_LEDGER = new Set([
   // Tree-grid depth (R24): contour-tree-grid writes each cell's nesting depth as
   // a unitless count; read by .c-tree-grid__table td[role="gridcell"] to indent.
   "--tree-depth",
+  // U-32: KPI value colour/typography are host-set inputs read by
+  // .c-kpi__value with a token fallback, not declared tokens.
+  "--kpi-value-color", "--kpi-value-size", "--kpi-value-line-height",
 ]);
 
 const escapeRe = (s) => s.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&");

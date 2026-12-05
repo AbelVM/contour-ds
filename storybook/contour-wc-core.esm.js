@@ -1,4 +1,4 @@
-export var CONTOUR_VERSION = "1.13.0";
+export var CONTOUR_VERSION = "1.14.0";
 /* CONTOUR Web Components — two light-DOM layers over ds.css blocks; publishes the frozen `window.ContourElements` registry. */
 "use strict";
 
@@ -179,6 +179,7 @@ export var CONTOUR_VERSION = "1.13.0";
     "contour:affordance-activate": { payload: ["name"], composed: true },
     "contour:aggregate": { payload: ["aggregate"], composed: true },
     "contour:bearing": { payload: ["direction", "degrees"], composed: true },
+    "contour:bin-hover": { payload: ["index", "series", "value", "bin"], composed: true },
     "contour:btn-group-change": { payload: ["index", "label"], composed: true },
     "contour:brush-start": { payload: ["end", "range", "start", "value"], composed: true },
     "contour:brush-end": { payload: ["end", "range", "start", "value"], composed: true },
@@ -268,6 +269,7 @@ export var CONTOUR_VERSION = "1.13.0";
     "contour:speed-change": { payload: ["speed"], composed: true },
     "contour:showcase-activate": { payload: ["title"], composed: true },
     "contour:step-activate": { payload: ["index", "title"], composed: true },
+    "contour:step-select": { payload: ["index", "label", "href"], composed: true },
     "contour:step-change": { payload: ["direction", "index", "title"], composed: true },
     "contour:show": { payload: [], composed: true, deprecated: "use contour:open instead" },
     "contour:sort": { payload: ["column", "direction"], composed: true },

@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "generatedFrom": "contour-ds",
-  "version": "1.13.0",
-  "compatibility": ">=1.13.0 <2.0.0",
+  "version": "1.14.0",
+  "compatibility": ">=1.14.0 <2.0.0",
   "components": [
     "contour-accordion",
     "contour-activity",
@@ -578,6 +578,12 @@
       "direction",
       "degrees"
     ],
+    "contour:bin-hover": [
+      "index",
+      "series",
+      "value",
+      "bin"
+    ],
     "contour:btn-group-change": [
       "index",
       "label"
@@ -956,6 +962,11 @@
     "contour:step-activate": [
       "index",
       "title"
+    ],
+    "contour:step-select": [
+      "index",
+      "label",
+      "href"
     ],
     "contour:step-change": [
       "direction",

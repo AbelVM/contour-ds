@@ -1225,7 +1225,7 @@ class ContourForm extends ContourBase {
  * filled track.
  */
 class ContourRange extends ContourBase {
-    static get observed() { return ["min", "max", "value", "low", "high", "range", "sparkline", "label", "disabled", "error", "help", "name", "step"]; }
+    static get observed() { return ["min", "max", "value", "low", "high", "range", "sparkline", "label", "disabled", "error", "help", "name", "step", "show-inputs"]; }
     static get formAssociated() { return true; }
     static get properties() { return { min: { attribute: "min" }, max: { attribute: "max" }, value: { attribute: "value" }, label: { attribute: "label" }, disabled: { attribute: "disabled", type: Boolean }, error: { attribute: "error" }, help: { attribute: "help" }, name: { attribute: "name" }, step: { attribute: "step" } }; }
      render() {
@@ -1312,6 +1312,30 @@ class ContourRange extends ContourBase {
             input.addEventListener("input", updateFill);
           }
         }
+        // U-26: optional numeric input(s) mirror the slider value(s); the host
+        // can omit them entirely (default) for the bare slider.
+        if (this.hasAttribute("show-inputs")) {
+          const single = this.querySelector("input.c-range:not(.c-range__low):not(.c-range__high)");
+          const lowInput = this.querySelector("input.c-range__low");
+          const highInput = this.querySelector("input.c-range__high");
+          const mkNum = (cls, srcInput, name) => {
+            let n = this.querySelector("input." + cls);
+            if (!n) { n = document.createElement("input"); n.type = "number"; n.className = "c-range__number " + cls; n.setAttribute("part", "number"); this.appendChild(n); }
+            n.min = srcInput.min; n.max = srcInput.max;
+            if (srcInput.step) n.step = srcInput.step;
+            if (document.activeElement !== n) n.value = srcInput.value;
+            n.dataset.rangeFor = srcInput.classList.contains("c-range__low") ? "low" : (srcInput.classList.contains("c-range__high") ? "high" : "single");
+            n.setAttribute("aria-label", name);
+          };
+          if (lowInput && highInput) {
+            mkNum("c-range__number--low", lowInput, (this.getAttribute("label") || labelText(this, "range", "Range")) + " low");
+            mkNum("c-range__number--high", highInput, (this.getAttribute("label") || labelText(this, "range", "Range")) + " high");
+          } else if (single) {
+            mkNum("c-range__number--single", single, this.getAttribute("label") || labelText(this, "range", "Range"));
+          }
+        } else {
+          Array.from(this.querySelectorAll(".c-range__number")).forEach((n) => n.remove());
+        }
       }
       // R31-67: paint the sparkline series onto the canvas. The canvas has no
       // box until it is laid out, so the first draw waits a frame; a 0-width
@@ -1357,7 +1381,9 @@ class ContourRange extends ContourBase {
    };
 // Form value (R20 T-08): single submits handle value; dual submits two entries via FormData.
    ContourRange.prototype._syncFormValue = function() {
-     if (!this._internals) return;
+     // jsdom does not implement ElementInternals.setFormValue; a missing API is
+     // not a value — skip the sync rather than throw during enhance.
+     if (!this._internals || typeof this._internals.setFormValue !== "function") return;
      const low = this.querySelector("input.c-range__low");
      const high = this.querySelector("input.c-range__high");
      if (low && high) {
@@ -1408,6 +1434,16 @@ class ContourRange extends ContourBase {
       this._syncFormValue();
       const sync = () => { this._syncFormValue(); };
       this.addEventListener("input", (e) => {
+       // U-26: a numeric mirror drives its slider (which re-emits through this handler).
+       const num = e.target && e.target.classList && e.target.classList.contains("c-range__number") ? e.target : null;
+       if (num) {
+         const which = num.dataset.rangeFor;
+         const slider = which === "low" ? this.querySelector("input.c-range__low")
+           : which === "high" ? this.querySelector("input.c-range__high")
+           : this.querySelector("input.c-range:not(.c-range__low):not(.c-range__high)");
+         if (slider) { slider.value = num.value; slider.dispatchEvent(new Event("input", { bubbles: true })); }
+         return;
+       }
        const low = this.querySelector("input.c-range__low");
        const high = this.querySelector("input.c-range__high");
        const single = this.querySelector("input.c-range:not(.c-range__low):not(.c-range__high)");

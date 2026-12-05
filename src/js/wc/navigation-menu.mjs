@@ -153,8 +153,8 @@ class ContourMenu extends ContourBase {
   }
 define("contour-menu", ContourMenu);
 class ContourTabs extends ContourBase {
-    static get observed() { return ["tabs", "items", "autoplay", "pause", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "persist", "orientation", "closable", "cache-key", "no-cache"]; }
-    static get properties() { return { tabs: { attribute: "tabs" }, autoplay: { attribute: "autoplay", type: Number }, pause: { attribute: "pause", type: Boolean }, src: { attribute: "src" }, orientation: { attribute: "orientation" }, closable: { attribute: "closable", type: Boolean } }; }
+    static get observed() { return ["tabs", "items", "active", "autoplay", "pause", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "persist", "orientation", "closable", "cache-key", "no-cache"]; }
+    static get properties() { return { tabs: { attribute: "tabs" }, active: { attribute: "active" }, autoplay: { attribute: "autoplay", type: Number }, pause: { attribute: "pause", type: Boolean }, src: { attribute: "src" }, orientation: { attribute: "orientation" }, closable: { attribute: "closable", type: Boolean } }; }
     // R34-98: reveal the selected tab inside the horizontal scroller (native
     // scroll, `scrollIntoView` with block:"nearest" so the page never moves),
     // and restore focus to it when a tab was focused before the rebuild — the
@@ -205,7 +205,17 @@ class ContourTabs extends ContourBase {
         if (authoredList) authoredList.setAttribute("aria-orientation", orientation);
         if (orientation === "vertical") this.classList.add("c-tabs--vertical"); else this.classList.remove("c-tabs--vertical");
 
-        const authoredIndex = authoredTabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
+        const authoredIndexRaw = authoredTabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
+        // U-31: a controlled `active` (index, tab id or label) owns the selected
+        // tab for authored content, so the host no longer sets aria-selected /
+        // tabindex / panel.hidden itself.
+        const activeAttr = this.getAttribute("active");
+        let authoredIndex = -1;
+        if (activeAttr != null) {
+          const asNum = parseInt(activeAttr, 10);
+          authoredIndex = Number.isFinite(asNum) ? asNum : authoredTabs.findIndex((t) => t.id === activeAttr || t.textContent.trim() === activeAttr);
+        }
+        if (authoredIndex < 0) authoredIndex = authoredIndexRaw;
         authoredTabs.forEach((tab, i) => {
           if (!tab.classList.contains("c-tabs__tab")) tab.classList.add("c-tabs__tab");
           if (!tab.getAttribute("role")) tab.setAttribute("role", "tab");
@@ -252,7 +262,12 @@ class ContourTabs extends ContourBase {
              // pre-drop selection before clearing, then re-apply it.
              const _prevTabs = Array.from(list.querySelectorAll("[role='tab']"));
              const _prevSel = _prevTabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
-             const _keepIdx = _prevSel >= 0 ? _prevSel : 0;
+             // U-31: controlled `active` overrides the previous selection.
+             const _activeAttr = this.getAttribute("active");
+             const _activeNum = _activeAttr != null ? parseInt(_activeAttr, 10) : NaN;
+             const _keepIdx = Number.isFinite(_activeNum)
+               ? Math.max(0, Math.min(_activeNum, parsed.length - 1))
+               : (_prevSel >= 0 ? _prevSel : 0);
              list.innerHTML = "";
              // Remove any previously generated panels so re-render doesn't stack.
              Array.from(this.querySelectorAll(".c-tabs__panel")).forEach((n) => n.remove());
@@ -440,12 +455,12 @@ class ContourCodeTabs extends ContourBase {
   }
 define("contour-code-tabs", ContourCodeTabs);
 class ContourBreadcrumb extends ContourBase {
-    static get observed() { return ["items", "separator", "max", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
-    static get properties() { return { items: { attribute: "items" }, separator: { attribute: "separator" }, max: { attribute: "max", type: Number }, src: { attribute: "src" } } };
+    static get observed() { return ["items", "separator", "max", "label", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
+    static get properties() { return { items: { attribute: "items" }, separator: { attribute: "separator" }, max: { attribute: "max", type: Number }, label: { attribute: "label" }, src: { attribute: "src" } } };
     render() {
       this.classList.add("c-breadcrumb");
       if (!this.hasAttribute("role")) this.setAttribute("role", "navigation");
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "breadcrumb", "Breadcrumb"));
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", this.getAttribute("label") || labelText(this, "breadcrumb", "Breadcrumb"));
       wireStates(this);
       loadRemote(this, "items");
       if (renderStates(this, "breadcrumb")) return;
@@ -457,8 +472,8 @@ class ContourBreadcrumb extends ContourBase {
       if (items && !authored.length) {
         try {
           const parsed = JSON.parse(items);
-          const n = this.ensure("nav", () => { const el = document.createElement("nav"); el.setAttribute("aria-label", labelText(this, "breadcrumb", "Breadcrumb")); return el; });
-          n.setAttribute("aria-label", labelText(this, "breadcrumb", "Breadcrumb"));
+          const n = this.ensure("nav", () => { const el = document.createElement("nav"); el.setAttribute("aria-label", this.getAttribute("label") || labelText(this, "breadcrumb", "Breadcrumb")); return el; });
+          n.setAttribute("aria-label", this.getAttribute("label") || labelText(this, "breadcrumb", "Breadcrumb"));
           // A unique id per instance: two breadcrumbs on a page must not share
           // one, and the overflow button points at this one through aria-controls.
           if (!n.id) n.id = contourId("contour-breadcrumb-list");
@@ -496,6 +511,13 @@ class ContourBreadcrumb extends ContourBase {
               const a = document.createElement("a");
               a.href = safeHref(item.href || "#");
               a.textContent = item.label || item;
+              // U-25: a step link emits the step it chooses, with its absolute
+              // index (accounting for overflow), label and href.
+              const absIndex = parsed.length - shown.length + i;
+              a.dataset.stepIndex = String(absIndex);
+              a.addEventListener("click", () => {
+                this.dispatchEvent(new CustomEvent("contour:step-select", { bubbles: true, composed: true, detail: { index: absIndex, label: a.textContent, href: a.getAttribute("href") } }));
+              });
               li.appendChild(a);
               const s = document.createElement("span");
               s.className = "c-breadcrumb__sep";

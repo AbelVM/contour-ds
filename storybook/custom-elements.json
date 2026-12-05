@@ -2731,6 +2731,13 @@
               "description": "Attribute for c-breadcrumb."
             },
             {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-breadcrumb."
+            },
+            {
               "name": "lazy",
               "type": {
                 "text": "string"
@@ -2836,6 +2843,14 @@
             },
             {
               "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
               "name": "lazy",
               "type": {
                 "text": "string | null"
@@ -2931,6 +2946,13 @@
               "name": "contour:select",
               "type": {
                 "text": "CustomEvent<{ area, col, expanded, href, index, key, label, labels, level, path, range, result, row, rows, series, value }>"
+              },
+              "description": "Dispatched by contour-breadcrumb."
+            },
+            {
+              "name": "contour:step-select",
+              "type": {
+                "text": "CustomEvent<{ index, label, href }>"
               },
               "description": "Dispatched by contour-breadcrumb."
             }
@@ -4089,6 +4111,13 @@
           "description": "Contour component c-category (complete-widget).",
           "attributes": [
             {
+              "name": "aria-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-category."
+            },
+            {
               "name": "cache-key",
               "type": {
                 "text": "string"
@@ -4187,6 +4216,13 @@
               "description": "Attribute for c-category."
             },
             {
+              "name": "selected",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-category."
+            },
+            {
               "name": "skeleton",
               "type": {
                 "text": "string"
@@ -4223,6 +4259,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "ariaLabel",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "aria-label"
+            },
             {
               "kind": "field",
               "name": "cacheKey",
@@ -4334,6 +4378,14 @@
                 "text": "string | null"
               },
               "attribute": "search"
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "selected"
             },
             {
               "kind": "field",
@@ -4491,6 +4543,13 @@
             },
             {
               "name": "axis",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-chart."
+            },
+            {
+              "name": "bin-labels",
               "type": {
                 "text": "string"
               },
@@ -4709,6 +4768,14 @@
                 "text": "string | null"
               },
               "attribute": "axis"
+            },
+            {
+              "kind": "field",
+              "name": "binLabels",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "bin-labels"
             },
             {
               "kind": "field",
@@ -4950,6 +5017,13 @@
             }
           ],
           "events": [
+            {
+              "name": "contour:bin-hover",
+              "type": {
+                "text": "CustomEvent<{ index, series, value, bin }>"
+              },
+              "description": "Dispatched by contour-chart."
+            },
             {
               "name": "contour:cap",
               "type": {
@@ -6696,6 +6770,13 @@
                 "text": "boolean"
               },
               "description": "Boolean attribute for c-command-palette."
+            },
+            {
+              "name": "query",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-command-palette."
             }
           ],
           "members": [
@@ -6714,6 +6795,14 @@
                 "text": "boolean"
               },
               "attribute": "open"
+            },
+            {
+              "kind": "field",
+              "name": "query",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "query"
             }
           ],
           "events": [
@@ -6721,6 +6810,13 @@
               "name": "contour:close",
               "type": {
                 "text": "CustomEvent<{ count, index, label, message, open, value }>"
+              },
+              "description": "Dispatched by contour-command-palette."
+            },
+            {
+              "name": "contour:filter",
+              "type": {
+                "text": "CustomEvent<{ query }>"
               },
               "description": "Dispatched by contour-command-palette."
             },
@@ -8309,6 +8405,13 @@
               "description": "Attribute for c-data-grid."
             },
             {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-data-grid."
+            },
+            {
               "name": "loading",
               "type": {
                 "text": "string"
@@ -8397,6 +8500,14 @@
                 "text": "string | null"
               },
               "attribute": "filter"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "label"
             },
             {
               "kind": "field",
@@ -12538,6 +12649,13 @@
               "description": "Attribute for c-filter-bar."
             },
             {
+              "name": "input-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-filter-bar."
+            },
+            {
               "name": "items",
               "type": {
                 "text": "string"
@@ -12634,6 +12752,13 @@
                 "text": "string"
               },
               "description": "Attribute for c-filter-bar."
+            },
+            {
+              "name": "toolbar-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-filter-bar."
             }
           ],
           "members": [
@@ -12692,6 +12817,14 @@
                 "text": "string | null"
               },
               "attribute": "input"
+            },
+            {
+              "kind": "field",
+              "name": "inputLabel",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "input-label"
             },
             {
               "kind": "field",
@@ -12804,6 +12937,14 @@
                 "text": "string | null"
               },
               "attribute": "timeout"
+            },
+            {
+              "kind": "field",
+              "name": "toolbarLabel",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "toolbar-label"
             }
           ],
           "slots": [
@@ -14211,6 +14352,13 @@
               "description": "Attribute for c-heatmap."
             },
             {
+              "name": "columns",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-heatmap."
+            },
+            {
               "name": "count",
               "type": {
                 "text": "string"
@@ -14344,6 +14492,14 @@
             },
             {
               "kind": "field",
+              "name": "columns",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "columns"
+            },
+            {
+              "kind": "field",
               "name": "count",
               "type": {
                 "text": "string | null"
@@ -14467,6 +14623,13 @@
             }
           ],
           "events": [
+            {
+              "name": "contour:cap",
+              "type": {
+                "text": "CustomEvent<{ series, total, shown }>"
+              },
+              "description": "Dispatched by contour-heatmap."
+            },
             {
               "name": "contour:select",
               "type": {
@@ -15741,6 +15904,13 @@
               "description": "Attribute for c-kpi."
             },
             {
+              "name": "delta-tone",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-kpi."
+            },
+            {
               "name": "direction",
               "type": {
                 "text": "string"
@@ -15911,6 +16081,14 @@
                 "text": "string | null"
               },
               "attribute": "delta"
+            },
+            {
+              "kind": "field",
+              "name": "deltaTone",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "delta-tone"
             },
             {
               "kind": "field",
@@ -17065,6 +17243,20 @@
               "description": "Attribute for c-legend."
             },
             {
+              "name": "collapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-legend."
+            },
+            {
+              "name": "collapsible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-legend."
+            },
+            {
               "name": "continuous",
               "type": {
                 "text": "string"
@@ -17212,6 +17404,13 @@
               "description": "Boolean attribute for c-legend."
             },
             {
+              "name": "selected",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-legend."
+            },
+            {
               "name": "size",
               "type": {
                 "text": "string"
@@ -17317,6 +17516,22 @@
                 "text": "string | null"
               },
               "attribute": "classification"
+            },
+            {
+              "kind": "field",
+              "name": "collapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "collapsed"
+            },
+            {
+              "kind": "field",
+              "name": "collapsible",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "collapsible"
             },
             {
               "kind": "field",
@@ -17485,6 +17700,14 @@
                 "text": "boolean"
               },
               "attribute": "selectable"
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "selected"
             },
             {
               "kind": "field",
@@ -18242,6 +18465,20 @@
               "description": "Attribute for c-map-popup."
             },
             {
+              "name": "image",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-map-popup."
+            },
+            {
+              "name": "image-alt",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-map-popup."
+            },
+            {
               "name": "title",
               "type": {
                 "text": "string"
@@ -18313,6 +18550,22 @@
                 "text": "string | null"
               },
               "attribute": "content"
+            },
+            {
+              "kind": "field",
+              "name": "image",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "image"
+            },
+            {
+              "kind": "field",
+              "name": "imageAlt",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "image-alt"
             },
             {
               "kind": "field",
@@ -18594,6 +18847,13 @@
               "description": "Attribute for c-measure."
             },
             {
+              "name": "unit-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-measure."
+            },
+            {
               "name": "value",
               "type": {
                 "text": "string"
@@ -18721,6 +18981,14 @@
                 "text": "string | null"
               },
               "attribute": "unit"
+            },
+            {
+              "kind": "field",
+              "name": "unitLabel",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "unit-label"
             },
             {
               "kind": "field",
@@ -20561,6 +20829,13 @@
               "description": "Attribute for c-pivot."
             },
             {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-pivot."
+            },
+            {
               "name": "lazy",
               "type": {
                 "text": "string"
@@ -20687,6 +20962,14 @@
                 "text": "string | null"
               },
               "attribute": "filter"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "label"
             },
             {
               "kind": "field",
@@ -22192,6 +22475,13 @@
               "description": "Attribute for c-range."
             },
             {
+              "name": "show-inputs",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-range."
+            },
+            {
               "name": "sparkline",
               "type": {
                 "text": "string"
@@ -22293,6 +22583,14 @@
                 "text": "string | null"
               },
               "attribute": "range"
+            },
+            {
+              "kind": "field",
+              "name": "showInputs",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "show-inputs"
             },
             {
               "kind": "field",
@@ -29841,6 +30139,13 @@
           "description": "Contour component c-tabs (complete-widget).",
           "attributes": [
             {
+              "name": "active",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-tabs."
+            },
+            {
               "name": "autoplay",
               "type": {
                 "text": "string"
@@ -29968,6 +30273,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "active",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "active"
+            },
             {
               "kind": "field",
               "name": "autoplay",
@@ -36969,6 +37282,15 @@
       ]
     },
     {
+      "name": "contour:bin-hover",
+      "keys": [
+        "index",
+        "series",
+        "value",
+        "bin"
+      ]
+    },
+    {
       "name": "contour:btn-group-change",
       "keys": [
         "index",
@@ -37612,6 +37934,14 @@
       "keys": [
         "index",
         "title"
+      ]
+    },
+    {
+      "name": "contour:step-select",
+      "keys": [
+        "index",
+        "label",
+        "href"
       ]
     },
     {

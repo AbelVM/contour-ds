@@ -269,7 +269,7 @@
       "c-breadcrumb"
     ],
     "body": [
-      "<contour-breadcrumb items=\"${1:items}\" src=\"${2:src}\">$0</contour-breadcrumb>"
+      "<contour-breadcrumb items=\"${1:items}\" label=\"${2:label}\" src=\"${3:src}\">$0</contour-breadcrumb>"
     ],
     "description": "Contour c-breadcrumb (complete-widget)",
     "scope": "html,vue,jsx,tsx"
@@ -698,7 +698,7 @@
       "c-data-grid"
     ],
     "body": [
-      "<contour-data-grid columns=\"${1:columns}\" rows=\"${2:rows}\">$0</contour-data-grid>"
+      "<contour-data-grid columns=\"${1:columns}\" rows=\"${2:rows}\" label=\"${3:label}\">$0</contour-data-grid>"
     ],
     "description": "Contour c-data-grid (complete-widget)",
     "scope": "html,vue,jsx,tsx"
@@ -1215,7 +1215,7 @@
       "c-heatmap"
     ],
     "body": [
-      "<contour-heatmap src=\"${1:src}\">$0</contour-heatmap>"
+      "<contour-heatmap columns=\"${1:columns}\" src=\"${2:src}\">$0</contour-heatmap>"
     ],
     "description": "Contour c-heatmap (complete-widget)",
     "scope": "html,vue,jsx,tsx"

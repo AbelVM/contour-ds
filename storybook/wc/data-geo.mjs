@@ -8,8 +8,8 @@ import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.m
  * Attributes: `label`, `value`, `point`, `line`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourMeasure extends ContourBase {
-    static get observed() { return ["label", "value", "point", "line", "unit", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
-    static get properties() { return { label: { attribute: "label" }, value: { attribute: "value" }, point: { attribute: "point" }, line: { attribute: "line" }, unit: { attribute: "unit" }, src: { attribute: "src" } }; }
+    static get observed() { return ["label", "unit-label", "value", "point", "line", "unit", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
+    static get properties() { return { label: { attribute: "label" }, "unit-label": { attribute: "unit-label" }, value: { attribute: "value" }, point: { attribute: "point" }, line: { attribute: "line" }, unit: { attribute: "unit" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-measure");
       this.setAttribute("role", "group");
@@ -41,7 +41,9 @@ class ContourMeasure extends ContourBase {
       }
       // unit selector
       let sel = this.querySelector(".c-measure__unit-select");
-      if (!sel) { sel = document.createElement("select"); sel.className = "c-select c-measure__unit-select"; sel.setAttribute("aria-label", labelText(this, "unit", "Unit")); sel.setAttribute("data-contour-label", "true"); this.appendChild(sel); }
+      if (!sel) { sel = document.createElement("select"); sel.className = "c-select c-measure__unit-select"; sel.setAttribute("data-contour-label", "true"); this.appendChild(sel); }
+      // U-29: the unit select accepts an explicit accessible name.
+      sel.setAttribute("aria-label", this.getAttribute("unit-label") || labelText(this, "unit", "Unit"));
       ["m","km","mi","ft"].forEach((u) => {
         if (!sel.querySelector('option[value="' + u + '"]')) { const o = document.createElement("option"); o.value = u; o.textContent = u; sel.appendChild(o); }
       });
@@ -155,11 +157,19 @@ class ContourTimeline extends ContourBase {
 define("contour-timeline", ContourTimeline);
 /**
  * Heatmap: web component wrapper.
- * Attributes: `cells`, `count`, `legend`, `empty`, `loading`, `values`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
+ * Attributes: `cells`, `count`, `columns`, `values`, `legend`, `empty`,
+ * `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
+ *
+ * Cell geometry is arbitrary: `columns` sets the row width (rows = ceil(cells /
+ * columns)); without it the grid is as square as possible. `cells`/`count`
+ * defaults to the length of `values`, so a flat value list defines the shape.
+ * Large data is bounded by a documented **cell budget of 200**: beyond it the
+ * render is sampled to the first 200 cells and `contour:cap` reports
+ * `{ series: 1, total, shown }` so a consumer knows the grid was truncated.
  */
 class ContourHeatmap extends ContourBase {
-    static get observed() { return ["cells", "count", "legend", "brownout", "brownout-level", "empty", "loading", "values", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "dir", "no-cache"]; }
-    static get properties() { return { cells: { attribute: "cells" }, count: { attribute: "count" }, legend: { attribute: "legend" }, src: { attribute: "src" } }; }
+    static get observed() { return ["cells", "count", "columns", "legend", "brownout", "brownout-level", "empty", "loading", "values", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "dir", "no-cache"]; }
+    static get properties() { return { cells: { attribute: "cells" }, count: { attribute: "count" }, columns: { attribute: "columns" }, legend: { attribute: "legend" }, src: { attribute: "src" } }; }
     render() {
       this.classList.add("c-heatmap");
       if (!this.hasAttribute("role")) this.setAttribute("role", "grid");
@@ -171,7 +181,7 @@ class ContourHeatmap extends ContourBase {
       // precedence over the generated grid.
       const authoredCells = Array.from(this.querySelectorAll(":scope > .c-heatmap__cell"));
       if (authoredCells.length) {
-        const cols = Math.ceil(Math.sqrt(authoredCells.length));
+        const cols = Math.max(1, parseInt(this.getAttribute("columns") || "0", 10) || Math.ceil(Math.sqrt(authoredCells.length)));
         this.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
         this.style.inlineSize = "16rem";
         // Wrap authored cells in rows so gridcells have a required row parent
@@ -187,13 +197,18 @@ class ContourHeatmap extends ContourBase {
         });
       } else {
         Array.from(this.querySelectorAll(".c-heatmap__cell")).forEach((n) => n.remove());
-        const count = Math.min(200, Math.max(0, parseInt(this.getAttribute("cells") || this.getAttribute("count") || "0", 10) || 0));
-        const cols = count > 0 ? Math.ceil(Math.sqrt(count)) : 1;
+        let values = [];
+        try { values = JSON.parse(this.getAttribute("values") || "[]"); } catch (e) { values = []; }
+        if (!Array.isArray(values)) values = [];
+        const HEATMAP_CELL_CAP = 200;
+        const declaredCount = parseInt(this.getAttribute("cells") || this.getAttribute("count") || "0", 10) || 0;
+        const requested = declaredCount > 0 ? declaredCount : values.length;
+        const count = Math.min(HEATMAP_CELL_CAP, Math.max(0, requested));
+        const cols = count > 0 ? Math.max(1, parseInt(this.getAttribute("columns") || "0", 10) || Math.ceil(Math.sqrt(count))) : 1;
         this.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
         this.style.inlineSize = "16rem";
+        if (requested > HEATMAP_CELL_CAP) this.dispatchEvent(new CustomEvent("contour:cap", { bubbles: true, composed: true, detail: { series: 1, total: requested, shown: HEATMAP_CELL_CAP } }));
         if (count > 0) {
-         let values = [];
-         try { values = JSON.parse(this.getAttribute("values") || "[]"); } catch (e) { values = []; }
 // Value→colour (DC-2): cells were all `--color-surface-1` (white boxes); now normalised to --chart-seq-1..7 ramp via --c; non-numeric falls back to empty surface.
          const nums = values.map((v) => {
            const n = Number(v);

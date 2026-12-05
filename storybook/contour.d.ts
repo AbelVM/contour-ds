@@ -31,7 +31,7 @@ export interface ContourBasemapSwitcherElement extends ContourElement{items?:S;v
 export interface ContourBivariateElement extends ContourDataElement{size?:S;axisX?:S;axisY?:S;colors?:S;selected?:S;}
 export interface ContourBivariateLegendElement extends ContourElement{size?:S;axisX?:S;axisY?:S;colors?:S;selected?:S;}
 export interface ContourBrandElement extends ContourElement{name?:S;tag?:S;}
-export interface ContourBreadcrumbElement extends ContourElement{items?:S;separator?:S;max?:number;src?:S;}
+export interface ContourBreadcrumbElement extends ContourElement{items?:S;separator?:S;max?:number;label?:S;src?:S;}
 export interface ContourBrownoutElement extends ContourElement{level?:S;}
 export interface ContourBrushElement extends ContourDataElement{start?:S;end?:S;min?:S;max?:S;src?:S;}
 export interface ContourBtnElement extends ContourElement{variant?:S;size?:S;color?:S;label?:S;disabled?:boolean;}
@@ -41,7 +41,7 @@ export interface ContourCalloutElement extends ContourElement{variant?:S;icon?:S
 export interface ContourCardElement extends ContourElement{variant?:S;}
 export interface ContourCarouselElement extends ContourElement{items?:S;index?:S;autoplay?:S;paused?:boolean;}
 export interface ContourCatchmentElement extends ContourDataElement{label?:S;area?:S;center?:S;src?:S;}
-export interface ContourCategoryElement extends ContourDataElement{items?:S;src?:S;note?:S;limit?:S;sort?:S;format?:S;locale?:S;unit?:S;}
+export interface ContourCategoryElement extends ContourDataElement{items?:S;selected?:S;src?:S;note?:S;limit?:S;sort?:S;format?:S;locale?:S;unit?:S;}
 export interface ContourChangelogElement extends ContourElement{src?:S;max?:number;}
 export interface ContourChartElement extends ContourDataElement{series?:S;axis?:S;color?:S;colors?:S;label?:S;legend?:S;zoomable?:boolean;brush?:boolean;note?:S;annotations?:S;"mean-marker"?:boolean;"median-marker"?:boolean;"bucket-count"?:S;"limit-values"?:S;}
 export interface ContourChartGridElement extends ContourElement{series?:S;src?:S;}
@@ -53,7 +53,7 @@ export interface ContourCodeTabsElement extends ContourElement{tabs?:S;src?:S;}
 export interface ContourColorPickerElement extends ContourFormElementBase{value?:S;label?:S;disabled?:boolean;required?:boolean;error?:S;help?:S;alpha?:boolean;presets?:S;}
 export interface ContourColumnPickerElement extends ContourElement{columns?:S;label?:S;}
 export interface ContourComboboxElement extends ContourFormElementBase{options?:S;items?:S;placeholder?:S;label?:S;value?:S;multiple?:boolean;virtual?:boolean;src?:S;disabled?:boolean;required?:boolean;name?:S;}
-export interface ContourCommandPaletteElement extends ContourElement{open?:boolean;items?:S;}
+export interface ContourCommandPaletteElement extends ContourElement{open?:boolean;items?:S;query?:S;}
 export interface ContourCompareElement extends ContourElement{no?:S;text?:S;yes?:S;src?:S;}
 export interface ContourComparisonElement extends ContourElement{divider?:S;value?:S;beforeSrc?:S;afterSrc?:S;}
 export interface ContourCompassFullElement extends ContourElement{label?:S;needle?:S;src?:S;}
@@ -67,7 +67,7 @@ export interface ContourDashShellElement extends ContourElement{}
 export interface ContourDashToolbarElement extends ContourElement{actions?:S;}
 export interface ContourDashboardGridElement extends ContourElement{cols?:S;gap?:S;}
 export interface ContourDataExportElement extends ContourElement{data?:S;format?:S;filename?:S;label?:S;scope?:S;crs?:S;provenance?:S;selected?:S;}
-export interface ContourDataGridElement extends ContourDataElement{columns?:S;rows?:S;page?:S;filter?:S;"page-size"?:S;resizable?:boolean;virtual?:boolean;"row-height"?:S;loading?:S;error?:S;empty?:S;}
+export interface ContourDataGridElement extends ContourDataElement{columns?:S;rows?:S;page?:S;filter?:S;"page-size"?:S;resizable?:boolean;virtual?:boolean;"row-height"?:S;label?:S;loading?:S;error?:S;empty?:S;}
 export interface ContourDataQualityElement extends ContourElement{label?:S;completeness?:number;freshness?:number;accuracy?:number;variant?:S;checks?:S;empty?:S;}
 export interface ContourDataTableElement extends ContourDataElement{columns?:S;rows?:S;page?:number;pageSize?:number;}
 export interface ContourDatamarkElement extends ContourElement{value?:S;unit?:S;label?:S;format?:S;locale?:S;}
@@ -103,7 +103,7 @@ export interface ContourFieldGroupElement extends ContourElement{label?:S;hint?:
 export interface ContourFieldsetElement extends ContourElement{legend?:S;disabled?:boolean;}
 export interface ContourFileTreeElement extends ContourElement{items?:S;}
 export interface ContourFileUploadElement extends ContourFormElementBase{label?:S;accept?:S;multiple?:boolean;progress?:S;name?:S;}
-export interface ContourFilterBarElement extends ContourElement{label?:S;divider?:S;items?:S;src?:S;count?:S;clearable?:S;scope?:S;}
+export interface ContourFilterBarElement extends ContourElement{label?:S;"input-label"?:S;"toolbar-label"?:S;divider?:S;items?:S;src?:S;count?:S;clearable?:S;scope?:S;}
 export interface ContourFilterPillElement extends ContourElement{key?:S;value?:S;removable?:boolean;}
 export interface ContourFlagElement extends ContourElement{variant?:S;label?:S;}
 export interface ContourFlowMapElement extends ContourDataElement{label?:S;nodes?:S;flows?:S;edges?:S;src?:S;}
@@ -112,7 +112,7 @@ export interface ContourFormElement extends ContourElement{submitting?:boolean;e
 export interface ContourGaugeElement extends ContourDataElement{value?:S;min?:S;max?:S;heading?:S;thresholds?:S;format?:S;locale?:S;unit?:S;src?:S;brownout?:S;}
 export interface ContourGeocoderElement extends ContourElement{placeholder?:S;value?:S;results?:S;src?:S;}
 export interface ContourHeaderElement extends ContourElement{brand?:S;"brand-href"?:S;links?:S;}
-export interface ContourHeatmapElement extends ContourDataElement{cells?:S;count?:S;legend?:S;src?:S;}
+export interface ContourHeatmapElement extends ContourDataElement{cells?:S;count?:S;columns?:S;legend?:S;src?:S;}
 export interface ContourHexbinElement extends ContourDataElement{label?:S;cells?:S;width?:S;src?:S;}
 export interface ContourHoverCardElement extends ContourElement{content?:S;anchor?:S;}
 export interface ContourIconElement extends ContourElement{name?:S;size?:S;label?:S;}
@@ -123,12 +123,12 @@ export interface ContourInstallFullElement extends ContourElement{command?:S;pro
 export interface ContourInstrumentElement extends ContourDataElement{rows?:S;src?:S;}
 export interface ContourIsochroneElement extends ContourDataElement{label?:S;center?:S;rings?:S;src?:S;}
 export interface ContourKbdElement extends ContourElement{key?:S;}
-export interface ContourKpiElement extends ContourDataElement{value?:S;label?:S;delta?:S;direction?:S;note?:S;variant?:S;unit?:S;format?:S;locale?:S;thresholds?:S;threshold?:S;sparkline?:S;polarity?:S;}
+export interface ContourKpiElement extends ContourDataElement{value?:S;label?:S;delta?:S;direction?:S;note?:S;variant?:S;unit?:S;format?:S;locale?:S;thresholds?:S;threshold?:S;sparkline?:S;polarity?:S;"delta-tone"?:S;}
 export interface ContourLandingFeaturesFullElement extends ContourElement{items?:S;src?:S;}
 export interface ContourLandingHeroFullElement extends ContourElement{actions?:S;text?:S;preview?:S;}
 export interface ContourLayerPanelElement extends ContourElement{label?:S;items?:S;src?:S;}
 export interface ContourLayerSwitchElement extends ContourElement{items?:S;src?:S;}
-export interface ContourLegendElement extends ContourDataElement{ramp?:S;scale?:S;items?:S;method?:S;norm?:S;selectable?:boolean;src?:S;graduated?:boolean;domain?:S;reverse?:boolean;}
+export interface ContourLegendElement extends ContourDataElement{ramp?:S;scale?:S;items?:S;method?:S;norm?:S;selectable?:boolean;selected?:S;collapsible?:boolean;collapsed?:boolean;src?:S;graduated?:boolean;domain?:S;reverse?:boolean;}
 export interface ContourLinkElement extends ContourElement{href?:S;label?:S;}
 export interface ContourLiveBadgeElement extends ContourElement{label?:S;state?:S;live?:boolean;}
 export interface ContourLoadingElement extends ContourElement{label?:S;}
@@ -136,10 +136,10 @@ export interface ContourMapAreaElement extends ContourElement{attribution?:S;"at
 export interface ContourMapFooterElement extends ContourElement{brand?:S;}
 export interface ContourMapLegendElement extends ContourElement{items?:S;label?:S;collapsed?:boolean;selectable?:boolean;ramp?:S;breaks?:S;}
 export interface ContourMapPanelElement extends ContourElement{}
-export interface ContourMapPopupElement extends ContourElement{content?:S;"cluster-count"?:number;"cluster-expanded"?:boolean;"cluster-items"?:S;closable?:boolean;}
+export interface ContourMapPopupElement extends ContourElement{content?:S;image?:S;"image-alt"?:S;"cluster-count"?:number;"cluster-expanded"?:boolean;"cluster-items"?:S;closable?:boolean;}
 export interface ContourMapSlotElement extends ContourElement{attribution?:S;scale?:S;chrome?:S;}
 export interface ContourMarkElement extends ContourElement{src?:S;icon?:S;label?:S;}
-export interface ContourMeasureElement extends ContourDataElement{label?:S;value?:S;point?:S;line?:S;unit?:S;src?:S;}
+export interface ContourMeasureElement extends ContourDataElement{label?:S;"unit-label"?:S;value?:S;point?:S;line?:S;unit?:S;src?:S;}
 export interface ContourMenuElement extends ContourElement{items?:S;src?:S;}
 export interface ContourMeterElement extends ContourElement{value?:S;label?:S;variant?:S;min?:S;max?:S;low?:S;high?:S;optimum?:S;src?:S;}
 export interface ContourMetricsFullElement extends ContourDataElement{items?:S;src?:S;}
@@ -152,7 +152,7 @@ export interface ContourPaginationElement extends ContourElement{pages?:S;curren
 export interface ContourPaletteEditorElement extends ContourElement{colors?:S;}
 export interface ContourPanelElement extends ContourElement{subtitle?:S;status?:S;collapsible?:boolean;collapsed?:boolean;flush?:boolean;}
 export interface ContourPillElement extends ContourElement{label?:S;live?:boolean;variant?:S;}
-export interface ContourPivotElement extends ContourDataElement{rows?:S;columns?:S;values?:S;data?:S;src?:S;filter?:S;aggregate?:S;}
+export interface ContourPivotElement extends ContourDataElement{rows?:S;columns?:S;values?:S;data?:S;label?:S;src?:S;filter?:S;aggregate?:S;}
 export interface ContourPopoverElement extends ContourElement{content?:S;}
 export interface ContourPressableFullElement extends ContourElement{disabled?:boolean;}
 export interface ContourPriceFullElement extends ContourElement{value?:S;format?:S;locale?:S;}
@@ -214,7 +214,7 @@ export interface ContourSurveyElement extends ContourElement{date?:S;instrument?
 export interface ContourSwatchElement extends ContourElement{color?:S;selected?:boolean;label?:S;}
 export interface ContourSwitchElement extends ContourFormElementBase{label?:S;required?:boolean;checked?:boolean;disabled?:boolean;error?:S;help?:S;}
 export interface ContourTableElement extends ContourDataElement{columns?:S;rows?:S;page?:number;pageSize?:number;}
-export interface ContourTabsElement extends ContourElement{tabs?:S;autoplay?:number;pause?:boolean;src?:S;orientation?:S;closable?:boolean;}
+export interface ContourTabsElement extends ContourElement{tabs?:S;active?:S;autoplay?:number;pause?:boolean;src?:S;orientation?:S;closable?:boolean;}
 export interface ContourTagElement extends ContourElement{label?:S;removable?:boolean;variant?:S;live?:boolean;}
 export interface ContourTagsInputElement extends ContourFormElementBase{value?:S;placeholder?:S;disabled?:boolean;error?:S;help?:S;required?:boolean;max?:S;}
 export interface ContourTestimonialFullElement extends ContourElement{quote?:S;name?:S;}
@@ -660,7 +660,7 @@ declare global { interface HTMLElementTagNameMap {
   }
 interface Window { Contour: ContourAPI; ContourShadowTemplates: ContourShadowMarkup; ContourShadowParts: Record<string, string[]>; ContourEvents: Record<string, { payload: string[]; composed: boolean }>; } }
 
-export type ContourEventName = "contour:activate" | "contour:add" | "contour:annotation-action" | "contour:activity-clear" | "contour:activity-filter" | "contour:activity-select" | "contour:rendered" | "contour:cap" | "contour:action" | "contour:break-change" | "contour:style-resolved" | "contour:advanced-toggle" | "contour:affordance-activate" | "contour:aggregate" | "contour:bearing" | "contour:btn-group-change" | "contour:brush-start" | "contour:brush-end" | "contour:brush" | "contour:change" | "contour:collapse" | "contour:cluster-toggle" | "contour:clear" | "contour:clear-all" | "contour:close" | "contour:copy" | "contour:default" | "contour:duplicate" | "contour:apply" | "contour:dash-action" | "contour:diff-activate" | "contour:dismiss" | "contour:toast-action" | "contour:draw-start" | "contour:drag" | "contour:do-dont-activate" | "contour:docs-nav-select" | "contour:dragend" | "contour:dragstart" | "contour:drop" | "contour:elevation-select" | "contour:empty-action" | "contour:filter" | "contour:filter-change" | "contour:error" | "contour:export" | "contour:refresh" | "contour:hide" | "contour:hover" | "contour:input" | "contour:invalid" | "contour:inspect-action" | "contour:layer-opacity" | "contour:layer-rename" | "contour:layer-duplicate" | "contour:layer-zoom" | "contour:zoom" | "contour:layer-projection" | "contour:layer-remove" | "contour:layer-reorder" | "contour:layer-toggle" | "contour:layer-visibility" | "contour:legend-toggle" | "contour:leave" | "contour:load" | "contour:map-control" | "contour:map-style" | "contour:map-attach" | "contour:map-ready" | "contour:map-detach" | "contour:map-popup-reposition" | "contour:map-viewport" | "contour:mode-change" | "contour:scope-change" | "contour:move" | "contour:open" | "contour:page" | "contour:ready" | "contour:read" | "contour:remove" | "contour:rename" | "contour:share" | "contour:reorder" | "contour:row-action" | "contour:range-change" | "contour:resize" | "contour:retry" | "contour:chart-zoom" | "contour:brownout" | "contour:offline" | "contour:online" | "contour:parse-error" | "contour:loop-change" | "contour:pause" | "contour:play" | "contour:seek" | "contour:select" | "contour:selection" | "contour:search" | "contour:spatial-filter" | "contour:split-change" | "contour:speed-change" | "contour:showcase-activate" | "contour:step-activate" | "contour:step-change" | "contour:show" | "contour:sort" | "contour:column-toggle" | "contour:submit" | "contour:stream-state" | "contour:tab-change" | "contour:theme-change" | "contour:tick" | "contour:time-change" | "contour:time-range-change" | "contour:toggle" | "contour:view-enter" | "contour:view-leave";
+export type ContourEventName = "contour:activate" | "contour:add" | "contour:annotation-action" | "contour:activity-clear" | "contour:activity-filter" | "contour:activity-select" | "contour:rendered" | "contour:cap" | "contour:action" | "contour:break-change" | "contour:style-resolved" | "contour:advanced-toggle" | "contour:affordance-activate" | "contour:aggregate" | "contour:bearing" | "contour:bin-hover" | "contour:btn-group-change" | "contour:brush-start" | "contour:brush-end" | "contour:brush" | "contour:change" | "contour:collapse" | "contour:cluster-toggle" | "contour:clear" | "contour:clear-all" | "contour:close" | "contour:copy" | "contour:default" | "contour:duplicate" | "contour:apply" | "contour:dash-action" | "contour:diff-activate" | "contour:dismiss" | "contour:toast-action" | "contour:draw-start" | "contour:drag" | "contour:do-dont-activate" | "contour:docs-nav-select" | "contour:dragend" | "contour:dragstart" | "contour:drop" | "contour:elevation-select" | "contour:empty-action" | "contour:filter" | "contour:filter-change" | "contour:error" | "contour:export" | "contour:refresh" | "contour:hide" | "contour:hover" | "contour:input" | "contour:invalid" | "contour:inspect-action" | "contour:layer-opacity" | "contour:layer-rename" | "contour:layer-duplicate" | "contour:layer-zoom" | "contour:zoom" | "contour:layer-projection" | "contour:layer-remove" | "contour:layer-reorder" | "contour:layer-toggle" | "contour:layer-visibility" | "contour:legend-toggle" | "contour:leave" | "contour:load" | "contour:map-control" | "contour:map-style" | "contour:map-attach" | "contour:map-ready" | "contour:map-detach" | "contour:map-popup-reposition" | "contour:map-viewport" | "contour:mode-change" | "contour:scope-change" | "contour:move" | "contour:open" | "contour:page" | "contour:ready" | "contour:read" | "contour:remove" | "contour:rename" | "contour:share" | "contour:reorder" | "contour:row-action" | "contour:range-change" | "contour:resize" | "contour:retry" | "contour:chart-zoom" | "contour:brownout" | "contour:offline" | "contour:online" | "contour:parse-error" | "contour:loop-change" | "contour:pause" | "contour:play" | "contour:seek" | "contour:select" | "contour:selection" | "contour:search" | "contour:spatial-filter" | "contour:split-change" | "contour:speed-change" | "contour:showcase-activate" | "contour:step-activate" | "contour:step-select" | "contour:step-change" | "contour:show" | "contour:sort" | "contour:column-toggle" | "contour:submit" | "contour:stream-state" | "contour:tab-change" | "contour:theme-change" | "contour:tick" | "contour:time-change" | "contour:time-range-change" | "contour:toggle" | "contour:view-enter" | "contour:view-leave";
 export interface ContourEventMap {
   "contour:activate": { files: unknown; label: unknown; row: unknown; value: unknown };
   "contour:add": { value: unknown };
@@ -677,6 +677,7 @@ export interface ContourEventMap {
   "contour:affordance-activate": { name: unknown };
   "contour:aggregate": { aggregate: unknown };
   "contour:bearing": { direction: unknown; degrees: unknown };
+  "contour:bin-hover": { index: unknown; series: unknown; value: unknown; bin: unknown };
   "contour:btn-group-change": { index: unknown; label: unknown };
   "contour:brush-start": { end: unknown; range: unknown; start: unknown; value: unknown };
   "contour:brush-end": { end: unknown; range: unknown; start: unknown; value: unknown };
@@ -766,6 +767,7 @@ export interface ContourEventMap {
   "contour:speed-change": { speed: unknown };
   "contour:showcase-activate": { title: unknown };
   "contour:step-activate": { index: unknown; title: unknown };
+  "contour:step-select": { index: unknown; label: unknown; href: unknown };
   "contour:step-change": { direction: unknown; index: unknown; title: unknown };
   "contour:show": Record<string, unknown>;
   "contour:sort": { column: unknown; direction: unknown };

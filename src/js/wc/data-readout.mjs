@@ -59,9 +59,9 @@ define("contour-readout", ContourReadout);
  * Attributes: `value`, `label`, `delta`, `direction`, `note`, `variant`, `unit`, `format`, `locale`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `thresholds`, `threshold`, `sparkline`, `polarity`.
  */
 class ContourKpi extends ContourBase {
-    static get observed() { return ["value", "label", "delta", "direction", "note", "variant", "unit", "format", "locale", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "thresholds", "threshold", "sparkline", "polarity", "cache-key", "no-cache"]; }
+    static get observed() { return ["value", "label", "delta", "direction", "note", "variant", "unit", "format", "locale", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "thresholds", "threshold", "sparkline", "polarity", "delta-tone", "cache-key", "no-cache"]; }
     static get properties() {
-      return { value: { attribute: "value" }, label: { attribute: "label" }, delta: { attribute: "delta" }, direction: { attribute: "direction" }, note: { attribute: "note" }, variant: { attribute: "variant" }, unit: { attribute: "unit" }, format: { attribute: "format" }, locale: { attribute: "locale" }, thresholds: { attribute: "thresholds" }, threshold: { attribute: "threshold" }, sparkline: { attribute: "sparkline" }, polarity: { attribute: "polarity" } };
+      return { value: { attribute: "value" }, label: { attribute: "label" }, delta: { attribute: "delta" }, direction: { attribute: "direction" }, note: { attribute: "note" }, variant: { attribute: "variant" }, unit: { attribute: "unit" }, format: { attribute: "format" }, locale: { attribute: "locale" }, thresholds: { attribute: "thresholds" }, threshold: { attribute: "threshold" }, sparkline: { attribute: "sparkline" }, polarity: { attribute: "polarity" }, "delta-tone": { attribute: "delta-tone" } };
     }
     render() {
       this.classList.add("c-kpi");
@@ -108,8 +108,13 @@ class ContourKpi extends ContourBase {
          if (!d.parentNode) f.insertBefore(d, f.firstChild);
          const dir = this.getAttribute("direction") || "up";
          const polarity = this.getAttribute("polarity") || "neutral";
+         // U-28: `delta-tone` is an explicit override (good/bad/neutral); with
+         // out it, `polarity` derives the tone from the direction.
+         const explicitTone = (this.getAttribute("delta-tone") || "").toLowerCase();
          let tone = "neutral";
-         if (polarity === "good" || polarity === "up-good" || polarity === "auto") {
+         if (explicitTone === "good" || explicitTone === "bad" || explicitTone === "neutral") {
+           tone = explicitTone;
+         } else if (polarity === "good" || polarity === "up-good" || polarity === "auto") {
            tone = (dir === "up") ? "good" : (dir === "down" ? "bad" : "neutral");
          } else if (polarity === "bad" || polarity === "down-good") {
            tone = (dir === "up") ? "bad" : (dir === "down" ? "good" : "neutral");

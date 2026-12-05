@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * Upstream (contour-ds) change requests U-1..U-11 from review_10.md. Each test
+ * Upstream (contour-ds) change requests U-1..U-20 from review_10.md. Each test
  * pins one requested capability so a later refactor cannot silently drop it.
  */
 import { describe, it, expect, beforeEach } from "vitest";
@@ -15,6 +15,14 @@ async function loadForms() { await import("../../src/js/wc/forms-input.mjs"); }
 async function loadGrid() { await import("../../src/js/wc/ui-data.mjs"); }
 async function loadExport() { await import("../../src/js/wc/data-export.mjs"); }
 async function loadTable() { await import("../../src/js/wc/data-table.mjs"); }
+async function loadRange() { await import("../../src/js/wc/forms-controls.mjs"); }
+async function loadLegend() { await import("../../src/js/wc/data-legend.mjs"); }
+async function loadGeo() { await import("../../src/js/wc/data-geo.mjs"); }
+async function loadGauge() { await import("../../src/js/wc/data-gauge.mjs"); }
+async function loadSeries() { await import("../../src/js/wc/data-series.mjs"); }
+async function loadReadout() { await import("../../src/js/wc/data-readout.mjs"); }
+async function loadTree() { await import("../../src/js/wc/navigation-tree.mjs"); }
+async function loadInteraction() { await import("../../src/js/wc/interaction.mjs"); }
 
 const mount = (tag, attrs = {}) => {
   const el = document.createElement(tag);
@@ -324,5 +332,318 @@ describe("overlay contracts (U-17)", () => {
     expect(detail.label).toBe("Copy");
     el.remove();
     trigger.remove();
+  });
+});
+
+describe("alert body clearing (U-18)", () => {
+  beforeEach(async () => { await loadFeedback(); });
+
+  it("removing the body attribute clears the previous text", async () => {
+    const el = mount("contour-alert", { title: "T", body: "hello" });
+    expect(el.querySelector(".c-alert__body").textContent).toBe("hello");
+    el.removeAttribute("body");
+    await Promise.resolve();
+    const b = el.querySelector(".c-alert__body");
+    expect(b ? b.textContent : "").toBe("");
+    el.remove();
+  });
+
+  it("setting body to empty clears the previous text", async () => {
+    const el = mount("contour-alert", { title: "T", body: "hello" });
+    el.setAttribute("body", "");
+    await Promise.resolve();
+    const b = el.querySelector(".c-alert__body");
+    expect(b ? b.textContent : "").toBe("");
+    el.remove();
+  });
+});
+
+describe("chart histogram delegation gaps (U-19)", () => {
+  beforeEach(async () => { await loadChart(); });
+  const hist = {
+    series: JSON.stringify([{ type: "histogram", bins: [
+      { x0: 0, x1: 10, count: 3 }, { x0: 10, x1: 20, count: 7 },
+    ] }]),
+  };
+
+  it("bin-labels renders a direct label above each bar", () => {
+    const el = mount("contour-chart", { ...hist, "bin-labels": "" });
+    const labels = el.querySelectorAll(".c-chart__bin-label");
+    expect(labels.length).toBe(2);
+    expect(Array.from(labels).map((l) => l.textContent)).toEqual(["3", "7"]);
+    el.remove();
+  });
+
+  it("backgroundData renders bindable context bars", async () => {
+    const el = mount("contour-chart", hist);
+    el.backgroundData = [{ x0: 0, x1: 10, count: 5 }, { x0: 10, x1: 20, count: 2 }];
+    await Promise.resolve();
+    const ctx = el.querySelectorAll(".c-chart__bar[data-context]");
+    expect(ctx.length).toBe(2);
+    el.remove();
+  });
+
+  it("emits contour:bin-hover with the hovered bin", () => {
+    const el = mount("contour-chart", hist);
+    let detail = null;
+    el.addEventListener("contour:bin-hover", (e) => { if (e.detail && e.detail.bin) detail = e.detail; });
+    const bar = el.querySelector(".c-chart__bar[data-series]");
+    bar.dispatchEvent(new MouseEvent("mousemove", { bubbles: true }));
+    expect(detail).toBeTruthy();
+    expect(detail.index).toBe(0);
+    expect(detail.bin.count).toBe(3);
+    el.remove();
+  });
+});
+
+describe("map popup authored/image content (U-20)", () => {
+  beforeEach(async () => { await loadOverlays(); });
+
+  it("renders an image adapter from image/image-alt", () => {
+    const el = mount("contour-map-popup", { title: "P", image: "https://example.com/a.png", "image-alt": "Photo" });
+    const img = el.querySelector(".c-map-popup__image");
+    expect(img).toBeTruthy();
+    expect(img.getAttribute("src")).toBe("https://example.com/a.png");
+    expect(img.getAttribute("alt")).toBe("Photo");
+    el.remove();
+  });
+
+  it("rejects an unsafe image URL to #", () => {
+    const el = mount("contour-map-popup", { image: "javascript:alert(1)" });
+    expect(el.querySelector(".c-map-popup__image").getAttribute("src")).toBe("#");
+    el.remove();
+  });
+
+  it("keeps authored child content in the body across a re-render", async () => {
+    const el = document.createElement("contour-map-popup");
+    el.setAttribute("title", "P");
+    const para = document.createElement("p");
+    para.textContent = "authored";
+    el.appendChild(para);
+    document.body.appendChild(el);
+    expect(el.querySelector(".c-map-popup__body").textContent).toContain("authored");
+    el.setAttribute("content", "changed");
+    await Promise.resolve();
+    // Authored children win over the content attribute and survive the rebuild.
+    expect(el.querySelector(".c-map-popup__body").textContent).toContain("authored");
+    el.remove();
+  });
+});
+
+describe("heatmap shape and cell budget (U-21)", () => {
+  beforeEach(async () => { await loadGeo(); });
+
+  it("columns sets the grid width and values define the shape", () => {
+    const el = mount("contour-heatmap", { values: JSON.stringify([1, 2, 3, 4, 5, 6]), columns: "3" });
+    expect(el.style.gridTemplateColumns).toContain("3");
+    expect(el.querySelectorAll(".c-heatmap__cell").length).toBe(6);
+    el.remove();
+  });
+
+  it("emits contour:cap past the 200-cell budget", () => {
+    const vals = Array.from({ length: 250 }, (_, i) => i);
+    const el = document.createElement("contour-heatmap");
+    el.setAttribute("values", JSON.stringify(vals));
+    let cap = null;
+    el.addEventListener("contour:cap", (e) => { cap = e.detail; });
+    document.body.appendChild(el);
+    expect(cap).toBeTruthy();
+    expect(cap.total).toBe(250);
+    expect(cap.shown).toBe(200);
+    expect(el.querySelectorAll(".c-heatmap__cell").length).toBe(200);
+    el.remove();
+  });
+});
+
+describe("command palette control (U-22)", () => {
+  beforeEach(async () => { await loadOverlays(); });
+
+  it("the query attribute filters the visible items", () => {
+    const el = mount("contour-command-palette", {
+      items: JSON.stringify(["Zoom in", "Zoom out", "Reset"]),
+      query: "zoom",
+    });
+    const visible = Array.from(el.querySelectorAll(".c-command-palette__item")).filter((it) => !it.hidden);
+    expect(visible.length).toBe(2);
+    el.remove();
+  });
+
+  it("execute(label) emits contour:select", () => {
+    const el = mount("contour-command-palette", { items: JSON.stringify(["Alpha", "Beta"]) });
+    let detail = null;
+    el.addEventListener("contour:select", (e) => { detail = e.detail; });
+    expect(el.execute("Beta")).toBe(true);
+    expect(detail.label).toBe("Beta");
+    el.remove();
+  });
+});
+
+describe("legend selected/collapsible/aria (U-23)", () => {
+  beforeEach(async () => { await loadLegend(); });
+
+  it("selected highlights matching items and the list is named", () => {
+    const el = mount("contour-legend", {
+      items: JSON.stringify([{ label: "A", color: "#ff0000" }, { label: "B", color: "#0000ff" }]),
+      selected: JSON.stringify(["A"]),
+    });
+    const sel = el.querySelector(".c-legend__item.is-selected");
+    expect(sel).toBeTruthy();
+    expect(sel.getAttribute("aria-current")).toBe("true");
+    // The name belongs on the role="list" host, not on the inner wrapper.
+    expect(el.getAttribute("aria-label")).toBeTruthy();
+    el.remove();
+  });
+
+  it("collapsible renders a toggle that controls the list", async () => {
+    const el = mount("contour-legend", { items: JSON.stringify(["A", "B"]), collapsible: "" });
+    const toggle = el.querySelector(".c-legend__toggle");
+    expect(toggle).toBeTruthy();
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    toggle.click();
+    await Promise.resolve();
+    expect(el.querySelector(".c-legend__items").hidden).toBe(true);
+    expect(el.querySelector(".c-legend__toggle").getAttribute("aria-expanded")).toBe("false");
+    el.remove();
+  });
+});
+
+describe("category controlled selection (U-24)", () => {
+  beforeEach(async () => { await loadGauge(); });
+
+  it("selected marks the option and each option carries a name", () => {
+    const el = mount("contour-category", {
+      items: JSON.stringify([{ label: "A", value: 1 }, { label: "B", value: 2 }]),
+      selected: JSON.stringify(["B"]),
+      sort: "alpha-asc",
+    });
+    const opts = el.querySelectorAll(".c-category__item");
+    expect(opts[1].getAttribute("aria-selected")).toBe("true");
+    expect(opts[0].getAttribute("aria-label")).toContain("A");
+    el.remove();
+  });
+});
+
+describe("breadcrumb step event (U-25)", () => {
+  beforeEach(async () => { await loadNav(); });
+
+  it("a step link emits contour:step-select with index/label/href", () => {
+    const el = mount("contour-breadcrumb", {
+      label: "Trail",
+      items: JSON.stringify([
+        { label: "Home", href: "/" }, { label: "Maps", href: "/maps" }, { label: "Now" },
+      ]),
+    });
+    let detail = null;
+    el.addEventListener("contour:step-select", (e) => { detail = e.detail; });
+    el.querySelector("nav a").click();
+    expect(detail.index).toBe(0);
+    expect(detail.label).toBe("Home");
+    expect(el.querySelector("nav").getAttribute("aria-label")).toBe("Trail");
+    el.remove();
+  });
+});
+
+describe("range numeric input (U-26)", () => {
+  beforeEach(async () => { await loadRange(); });
+
+  it("show-inputs renders a numeric mirror of the slider value", () => {
+    const el = mount("contour-range", { min: "0", max: "100", value: "40", "show-inputs": "" });
+    const num = el.querySelector("input.c-range__number");
+    expect(num).toBeTruthy();
+    expect(num.value).toBe("40");
+    el.remove();
+  });
+});
+
+describe("grid/pivot table name (U-27)", () => {
+  beforeEach(async () => { await loadGrid(); await loadSeries(); });
+
+  it("data-grid table carries the label as its accessible name", () => {
+    const el = mount("contour-data-grid", {
+      label: "People",
+      columns: JSON.stringify([{ key: "a", label: "A" }]),
+      rows: JSON.stringify([{ a: 1 }]),
+    });
+    expect(el.querySelector("table.c-data-grid__table").getAttribute("aria-label")).toBe("People");
+    el.remove();
+  });
+
+  it("pivot table carries the label as its accessible name", () => {
+    const el = mount("contour-pivot", {
+      label: "Pivot",
+      data: JSON.stringify([{ row: "r1", col: "c1", value: 1 }]),
+    });
+    const table = el.querySelector("table.c-pivot__table");
+    expect(table).toBeTruthy();
+    expect(table.getAttribute("aria-label")).toBe("Pivot");
+    el.remove();
+  });
+});
+
+describe("KPI delta tone (U-28)", () => {
+  beforeEach(async () => { await loadReadout(); });
+
+  it("delta-tone overrides the polarity-derived tone", () => {
+    const el = mount("contour-kpi", {
+      value: "10", delta: "+5%", direction: "up", polarity: "good", "delta-tone": "bad",
+    });
+    expect(el.querySelector(".c-delta").className).toContain("c-delta--bad");
+    el.remove();
+  });
+});
+
+describe("generated control names (U-29)", () => {
+  beforeEach(async () => { await loadTree(); await loadGeo(); });
+
+  it("filter-bar input and toolbar accept labels", () => {
+    const el = mount("contour-filter-bar", {
+      input: "", modes: JSON.stringify(["draw", "erase"]),
+      "input-label": "Search filters", "toolbar-label": "Draw modes",
+    });
+    expect(el.querySelector(".c-filter-bar__input").getAttribute("aria-label")).toBe("Search filters");
+    expect(el.querySelector(".c-filter-bar__modes").getAttribute("aria-label")).toBe("Draw modes");
+    el.remove();
+  });
+
+  it("measure unit select accepts a label", () => {
+    const el = mount("contour-measure", { label: "Distance", value: "1", "unit-label": "Distance unit" });
+    expect(el.querySelector(".c-measure__unit-select").getAttribute("aria-label")).toBe("Distance unit");
+    el.remove();
+  });
+});
+
+describe("split-view named slots (U-30)", () => {
+  beforeEach(async () => { await loadInteraction(); });
+
+  it("slot=left/right children are projected into their panes", () => {
+    const el = document.createElement("contour-split-view");
+    const left = document.createElement("div"); left.setAttribute("slot", "left"); left.textContent = "L";
+    const right = document.createElement("div"); right.setAttribute("slot", "right"); right.textContent = "R";
+    el.appendChild(left); el.appendChild(right);
+    document.body.appendChild(el);
+    expect(el.querySelector(".c-split-view__pane--left").contains(left)).toBe(true);
+    expect(el.querySelector(".c-split-view__pane--right").contains(right)).toBe(true);
+    el.remove();
+  });
+});
+
+describe("tabs controlled active state (U-31)", () => {
+  beforeEach(async () => { await loadNav(); });
+
+  it("active selects an authored tab and hides the other panel", async () => {
+    const el = document.createElement("contour-tabs");
+    const b1 = document.createElement("button"); b1.setAttribute("role", "tab"); b1.textContent = "A";
+    const b2 = document.createElement("button"); b2.setAttribute("role", "tab"); b2.textContent = "B";
+    const p1 = document.createElement("div"); p1.className = "c-tabs__panel"; p1.textContent = "PA";
+    const p2 = document.createElement("div"); p2.className = "c-tabs__panel"; p2.textContent = "PB";
+    el.append(b1, b2, p1, p2);
+    el.setAttribute("active", "1");
+    document.body.appendChild(el);
+    await Promise.resolve();
+    expect(b2.getAttribute("aria-selected")).toBe("true");
+    expect(b2.tabIndex).toBe(0);
+    expect(p2.hidden).toBe(false);
+    expect(p1.hidden).toBe(true);
+    el.remove();
   });
 });

@@ -6429,6 +6429,15 @@
     font-weight: var(--weight-semibold);
     margin-block-end: var(--space-2xs);
   }
+  /* U-20: media adapter — an image above the body keeps its aspect ratio and
+     never overflows the popup's 16rem cap. */
+  .c-map-popup__media { margin-block-end: var(--space-2xs); }
+  .c-map-popup__image {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: var(--radius-sm);
+  }
   .c-map-popup__body {
     font-size: var(--type-sm);
     color: var(--color-text-muted);
@@ -8467,16 +8476,19 @@
     color: var(--color-text-subtle);
   }
 
+  /* U-32: value colour/typography contract. A host retunes the KPI's headline
+     value through three custom properties instead of patching the wrapper:
+     --kpi-value-color, --kpi-value-size and --kpi-value-line-height. */
   .c-kpi__value {
     display: flex;
     align-items: baseline;
     gap: calc(var(--space-2xs) * var(--density, 1));
     font-family: var(--font-display);
-    font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
+    font-size: var(--kpi-value-size, clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem));
     font-weight: var(--weight-bold);
     letter-spacing: -0.03em;
-    line-height: 1.05;
-    color: var(--color-text-strong);
+    line-height: var(--kpi-value-line-height, 1.05);
+    color: var(--kpi-value-color, var(--color-text-strong));
     font-variant-numeric: tabular-nums slashed-zero;
   }
   /* R33-102: value cross-fade on change (reduced-motion-safe). */
@@ -9036,6 +9048,18 @@
     color: var(--color-text-muted);
     background: var(--color-surface-1);
     white-space: nowrap;
+  }
+  /* U-19: direct per-bin labels for a histogram — the count sits above its bar,
+     centred on the bar top. Decorative; the data table carries the values. */
+  .c-chart__bin-label {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    padding-block-end: var(--space-3xs);
+    font-size: var(--type-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    pointer-events: none;
   }
 
   /* R34-52: a zoomable plot owns horizontal pan and pinch but never traps the
@@ -11921,6 +11945,15 @@
   }
   .c-split-view__pane--right {
     border-inline-start: 1px solid var(--color-border);
+  }
+  /* U-30: named-slot content fills its pane and is clipped, so a projected map
+     or canvas never overflows the split. */
+  .c-split-view__pane > :not(.c-split-view__divider) {
+    inline-size: 100%;
+    block-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow: clip;
   }
   .c-split-view__divider {
     /* R24-63: 24px grab band (WCAG 2.5.8 AA floor), not 4px. The visible */

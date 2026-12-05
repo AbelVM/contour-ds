@@ -2136,21 +2136,24 @@ class ContourSplitButton extends ContourBase {
 
 
 /**
- * MapPopup: a map popup dialog with title, content, and optional cluster
- * badge (cluster-count / cluster-expanded). Attributes: `title`, `content`,
- * `cluster-count`, `cluster-expanded`.
+ * MapPopup: a map popup dialog with title, content, optional media, and optional
+ * cluster badge (cluster-count / cluster-expanded). Attributes: `title`,
+ * `content`, `image`, `image-alt`, `cluster-count`, `cluster-expanded`.
  *
  * Default content area (the light-DOM equivalent of a default `<slot>`): the
  * author's own child nodes are moved into `.c-map-popup__body`, so a map
  * infowindow can host an image, a table or a nested component rather than a
  * single `content` string. The `content` attribute still fills the body when the
- * author supplies no children; authored children win when both exist. The base
- * class unwraps `.c-map-popup__body` before dropping generated nodes on
- * re-render (see core.mjs), so authored children survive an attribute change.
+ * author supplies no children; authored children win when both exist. For the
+ * common case, `image` (a URL, safeHref-guarded) and `image-alt` render an
+ * `<img class="c-map-popup__image">` above the body without authoring markup — a
+ * documented content adapter beside the authored slot. The base class unwraps
+ * `.c-map-popup__body` before dropping generated nodes on re-render (see
+ * core.mjs), so authored children survive an attribute change.
  */
 class ContourMapPopup extends ContourBase {
-  static get observed() { return ["title", "content", "cluster-count", "cluster-expanded", "cluster-items", "anchor", "closable", "anchor-x", "anchor-y"]; }
-  static get properties() { return { title: { attribute: "title" }, content: { attribute: "content" }, "cluster-count": { attribute: "cluster-count", type: Number }, "cluster-expanded": { attribute: "cluster-expanded", type: Boolean }, "cluster-items": { attribute: "cluster-items" }, closable: { attribute: "closable", type: Boolean } }; }
+  static get observed() { return ["title", "content", "image", "image-alt", "cluster-count", "cluster-expanded", "cluster-items", "anchor", "closable", "anchor-x", "anchor-y"]; }
+  static get properties() { return { title: { attribute: "title" }, content: { attribute: "content" }, image: { attribute: "image" }, "image-alt": { attribute: "image-alt" }, "cluster-count": { attribute: "cluster-count", type: Number }, "cluster-expanded": { attribute: "cluster-expanded", type: Boolean }, "cluster-items": { attribute: "cluster-items" }, closable: { attribute: "closable", type: Boolean } }; }
     render() {
       this.classList.add("c-map-popup");
       this.setAttribute("role", "dialog");
@@ -2163,7 +2166,7 @@ class ContourMapPopup extends ContourBase {
       }
       // Default content area: authored children moved to .c-map-popup__body; content attr fills when no children.
       const authored = Array.from(this.childNodes).filter((n) => {
-        if (n.nodeType === 1 && n.classList && (n.classList.contains("c-map-popup__title") || n.classList.contains("c-map-popup__body") || n.classList.contains("c-map-popup__close"))) return false;
+        if (n.nodeType === 1 && n.classList && (n.classList.contains("c-map-popup__title") || n.classList.contains("c-map-popup__body") || n.classList.contains("c-map-popup__media") || n.classList.contains("c-map-popup__image") || n.classList.contains("c-map-popup__close"))) return false;
         if (n.nodeType === 3 && !n.textContent.trim()) return false;
         return true;
       });
@@ -2174,6 +2177,23 @@ class ContourMapPopup extends ContourBase {
       } else if (content) {
         const c = this.ensure(".c-map-popup__body", () => { const el = document.createElement("div"); el.className = "c-map-popup__body"; return el; });
         c.textContent = content;
+      }
+      // U-20: media content adapter. `image` renders a safeHref-guarded <img>
+      // above the body; authored children still own the body slot, so an
+      // infowindow can mix a photo with a table or a nested component.
+      const image = this.getAttribute("image");
+      if (image) {
+        const media = this.ensure(".c-map-popup__media", () => { const el = document.createElement("div"); el.className = "c-map-popup__media"; return el; });
+        let img = media.querySelector("img.c-map-popup__image");
+        if (!img) { img = document.createElement("img"); img.className = "c-map-popup__image"; media.appendChild(img); }
+        img.setAttribute("src", safeHref(image));
+        img.setAttribute("alt", this.getAttribute("image-alt") || title || "");
+        // Keep the media directly above the body (or after the title when no body).
+        const nextBody = this.querySelector(".c-map-popup__body");
+        if (media.parentNode !== this || media.nextSibling !== nextBody) this.insertBefore(media, nextBody);
+      } else {
+        const media = this.querySelector(".c-map-popup__media");
+        if (media) media.remove();
       }
       const clusterCount = Number(this.getAttribute("cluster-count"));
       if (Number.isFinite(clusterCount) && clusterCount > 1) {
@@ -3369,8 +3389,29 @@ class ContourFab extends ContourBase {
  * Attributes: `open`, `items`.
  */
 class ContourCommandPalette extends ContourBase {
-    static get observed() { return ["open", "items"]; }
-    static get properties() { return { open: { attribute: "open", type: Boolean }, items: { attribute: "items" } }; }
+    static get observed() { return ["open", "items", "query"]; }
+    static get properties() { return { open: { attribute: "open", type: Boolean }, items: { attribute: "items" }, query: { attribute: "query" } }; }
+    // U-22: a controlled query (attribute) plus an optional custom filter
+    // predicate for hosts that match by synonyms rather than label substring.
+    // Keyboard ownership lives on the search field: ArrowUp/Down/Home/End move
+    // the cursor, Enter executes the active option, Escape closes.
+    get filter() { return this._cmdCustomFilter || null; }
+    set filter(fn) {
+      this._cmdCustomFilter = typeof fn === "function" ? fn : null;
+      if (this._cmdFilter) this._cmdFilter(this._cmdQuery || "");
+    }
+    /** Programmatically execute the visible option at `index` (number) or `label`. */
+    execute(index) {
+      const vis = Array.from(this.querySelectorAll(".c-command-palette__item")).filter((it) => !it.hidden);
+      const it = typeof index === "number" ? vis[index] : vis.find((n) => (n.dataset.label || n.textContent) === index);
+      if (!it) return false;
+      const detail = { index: Number(it.dataset.index), label: it.dataset.label || it.textContent };
+      this.value = detail;
+      this._remember(detail.label);
+      this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail }));
+      this.hide();
+      return true;
+    }
     attributeChangedCallback(name, oldValue, newValue) {
       super.attributeChangedCallback(name, oldValue, newValue);
       // The open attribute is a first-class input (R20 T-18): setting it opens
@@ -3430,6 +3471,8 @@ class ContourCommandPalette extends ContourBase {
       const labelOf = (it) => typeof it === "string" ? it : (it.label || it.title || "");
       setHTML(list, "");
       // Recents: the last committed labels, shown while the query is empty.
+      const queryAttr = this.getAttribute("query");
+      if (queryAttr != null) this._cmdQuery = queryAttr;
       const q = (this._cmdQuery || "").toLowerCase().trim();
       const recents = q ? [] : this._recents().filter((l) => parsed.some((it) => labelOf(it) === l));
       if (recents.length) {
@@ -3507,9 +3550,12 @@ class ContourCommandPalette extends ContourBase {
       };
       const filter = (q) => {
         const needle = (q || "").toLowerCase().trim();
+        const custom = this._cmdCustomFilter;
         items().forEach((it) => {
-          const label = (it.dataset.label || it.textContent || "").toLowerCase();
-          it.hidden = needle !== "" && !label.includes(needle);
+          const raw = it.dataset.label || it.textContent || "";
+          const label = raw.toLowerCase();
+          const match = custom ? !!custom(raw, needle, it) : label.includes(needle);
+          it.hidden = needle !== "" && !match;
         });
         // A group header stays only while it has a visible item before the
         // next header.
@@ -3549,6 +3595,9 @@ class ContourCommandPalette extends ContourBase {
         if (!s || e.target !== s) return;
         this._cmdQuery = s.value;
         filter(s.value);
+        // U-22: the query is a controlled input — announce it so a host can
+        // own the filter (and optionally set the `query` attribute back).
+        this.dispatchEvent(new CustomEvent("contour:filter", { bubbles: true, composed: true, detail: { query: s.value } }));
       });
       this.addEventListener("keydown", (e) => {
         const s = search();
@@ -3583,6 +3632,8 @@ class ContourCommandPalette extends ContourBase {
       });
       // R24-112: release containment if the palette is removed while open.
       onDispose(this, () => { if (this.classList.contains("is-open") || this.matches(":popover-open")) modalContain(this, false); });
+      // U-22: apply a controlled query on first render (before any input event).
+      if (this._cmdQuery) filter(this._cmdQuery);
       setActive(0);
     }
   }
@@ -6564,8 +6615,8 @@ class ContourCarousel extends ContourBase {
  */
 class ContourDataGrid extends ContourBase {
     static get updateMode() { return "keyed"; }
-  static get observed() { return ["columns", "rows", "page", "filter", "page-size", "resizable", "virtual", "row-height", "selected", "loading", "error", "empty"]; }
-  static get properties() { return { columns: { attribute: "columns" }, rows: { attribute: "rows" }, page: { attribute: "page" }, filter: { attribute: "filter" }, "page-size": { attribute: "page-size" }, resizable: { attribute: "resizable", type: Boolean }, virtual: { attribute: "virtual", type: Boolean }, "row-height": { attribute: "row-height" }, loading: { attribute: "loading" }, error: { attribute: "error" }, empty: { attribute: "empty" } }; }
+  static get observed() { return ["columns", "rows", "page", "filter", "page-size", "resizable", "virtual", "row-height", "selected", "label", "loading", "error", "empty"]; }
+  static get properties() { return { columns: { attribute: "columns" }, rows: { attribute: "rows" }, page: { attribute: "page" }, filter: { attribute: "filter" }, "page-size": { attribute: "page-size" }, resizable: { attribute: "resizable", type: Boolean }, virtual: { attribute: "virtual", type: Boolean }, "row-height": { attribute: "row-height" }, label: { attribute: "label" }, loading: { attribute: "loading" }, error: { attribute: "error" }, empty: { attribute: "empty" } }; }
     get selected() { return Array.from(this._dgSelectedKeys || []); }
     set selected(value) {
       this._dgPushedSelection = Array.isArray(value) ? value.map(String) : [];
@@ -6661,7 +6712,7 @@ class ContourDataGrid extends ContourBase {
       this.classList.add("c-data-grid");
       const focusSnap = this._dgCaptureFocus();
       if (this.hasAttribute("loading") || this.hasAttribute("error") || this.hasAttribute("empty")) {
-        const table = this.ensure(".c-data-grid__table", () => { const el = document.createElement("table"); el.className = "c-table c-data-grid__table"; el.setAttribute("role", "grid"); return el; });
+        const table = this.ensure(".c-data-grid__table", () => { const el = document.createElement("table"); el.className = "c-table c-data-grid__table"; el.setAttribute("role", "grid"); el.setAttribute("aria-label", this.getAttribute("label") || labelText(this, "data-grid", "Data grid")); return el; });
         const tbody = this.ensure("tbody", () => { const el = document.createElement("tbody"); return el; });
         if (tbody.parentNode !== table) table.appendChild(tbody);
         setHTML(tbody, "");
@@ -6682,7 +6733,7 @@ class ContourDataGrid extends ContourBase {
       if (wrap.parentNode !== this) this.appendChild(wrap);
         return;
       }
-      const table = this.ensure(".c-data-grid__table", () => { const el = document.createElement("table"); el.className = "c-table c-data-grid__table"; el.setAttribute("role", "grid"); return el; });
+      const table = this.ensure(".c-data-grid__table", () => { const el = document.createElement("table"); el.className = "c-table c-data-grid__table"; el.setAttribute("role", "grid"); el.setAttribute("aria-label", this.getAttribute("label") || labelText(this, "data-grid", "Data grid")); return el; });
       const thead = this.ensure("thead", () => { const el = document.createElement("thead"); return el; });
       const tbody = this.ensure("tbody", () => { const el = document.createElement("tbody"); return el; });
       if (thead.parentNode !== table) table.appendChild(thead);

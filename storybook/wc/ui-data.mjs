@@ -1028,8 +1028,8 @@ class ContourCarousel extends ContourBase {
  */
 class ContourDataGrid extends ContourBase {
     static get updateMode() { return "keyed"; }
-  static get observed() { return ["columns", "rows", "page", "filter", "page-size", "resizable", "virtual", "row-height", "selected", "loading", "error", "empty"]; }
-  static get properties() { return { columns: { attribute: "columns" }, rows: { attribute: "rows" }, page: { attribute: "page" }, filter: { attribute: "filter" }, "page-size": { attribute: "page-size" }, resizable: { attribute: "resizable", type: Boolean }, virtual: { attribute: "virtual", type: Boolean }, "row-height": { attribute: "row-height" }, loading: { attribute: "loading" }, error: { attribute: "error" }, empty: { attribute: "empty" } }; }
+  static get observed() { return ["columns", "rows", "page", "filter", "page-size", "resizable", "virtual", "row-height", "selected", "label", "loading", "error", "empty"]; }
+  static get properties() { return { columns: { attribute: "columns" }, rows: { attribute: "rows" }, page: { attribute: "page" }, filter: { attribute: "filter" }, "page-size": { attribute: "page-size" }, resizable: { attribute: "resizable", type: Boolean }, virtual: { attribute: "virtual", type: Boolean }, "row-height": { attribute: "row-height" }, label: { attribute: "label" }, loading: { attribute: "loading" }, error: { attribute: "error" }, empty: { attribute: "empty" } }; }
     get selected() { return Array.from(this._dgSelectedKeys || []); }
     set selected(value) {
       this._dgPushedSelection = Array.isArray(value) ? value.map(String) : [];
@@ -1125,7 +1125,7 @@ class ContourDataGrid extends ContourBase {
       this.classList.add("c-data-grid");
       const focusSnap = this._dgCaptureFocus();
       if (this.hasAttribute("loading") || this.hasAttribute("error") || this.hasAttribute("empty")) {
-        const table = this.ensure(".c-data-grid__table", () => { const el = document.createElement("table"); el.className = "c-table c-data-grid__table"; el.setAttribute("role", "grid"); return el; });
+        const table = this.ensure(".c-data-grid__table", () => { const el = document.createElement("table"); el.className = "c-table c-data-grid__table"; el.setAttribute("role", "grid"); el.setAttribute("aria-label", this.getAttribute("label") || labelText(this, "data-grid", "Data grid")); return el; });
         const tbody = this.ensure("tbody", () => { const el = document.createElement("tbody"); return el; });
         if (tbody.parentNode !== table) table.appendChild(tbody);
         setHTML(tbody, "");
@@ -1146,7 +1146,7 @@ class ContourDataGrid extends ContourBase {
       if (wrap.parentNode !== this) this.appendChild(wrap);
         return;
       }
-      const table = this.ensure(".c-data-grid__table", () => { const el = document.createElement("table"); el.className = "c-table c-data-grid__table"; el.setAttribute("role", "grid"); return el; });
+      const table = this.ensure(".c-data-grid__table", () => { const el = document.createElement("table"); el.className = "c-table c-data-grid__table"; el.setAttribute("role", "grid"); el.setAttribute("aria-label", this.getAttribute("label") || labelText(this, "data-grid", "Data grid")); return el; });
       const thead = this.ensure("thead", () => { const el = document.createElement("thead"); return el; });
       const tbody = this.ensure("tbody", () => { const el = document.createElement("tbody"); return el; });
       if (thead.parentNode !== table) table.appendChild(thead);
