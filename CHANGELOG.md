@@ -5,7 +5,7 @@ form. The project follows [Semantic Versioning](https://semver.org/).
 
 ## [1.15.0] - 2026-12-05
 
-Closes upstream change requests U-33…U-43 against Contour 1.14.0. Each item
+Closes upstream change requests U-33…U-44 against Contour 1.14.0. Each item
 ships the attribute, property or contract a downstream host asked for, wired
 and tested in `tests/unit/upstream-change-requests.test.mjs`.
 
@@ -29,6 +29,7 @@ and tested in `tests/unit/upstream-change-requests.test.mjs`.
 - **Heatmap grid names (U-36):** `contour-heatmap` generated rows and cells carry `aria-label` row/column/value names instead of relying on `data-title` alone.
 - **Pixel-anchor viewport clamp (U-39):** `contour-map-popup` clamps an `anchor-x`/`anchor-y` pixel position into the viewport and reports the adjustment via `contour:map-popup-reposition`.
 - **Published authored slots (U-41):** `custom-elements.json` and `contour.components.json` now declare `contour-split-view` `left`/`right` and `contour-map-popup`'s default plus named `body` slot, so contract consumers and generators see the slots the runtime projects.
+- **KPI value box under text-spacing (U-44):** verified the `.c-kpi__value` box grows with its content (no `calc-size`/fixed `block-size`; the cross-fade stays opacity/transform), and added `tests/unit/kpi-value-box.test.mjs` so a future fixed-height or `calc-size` transition cannot reintroduce clipping.
 
 ## [1.14.0] - 2026-12-05
 
