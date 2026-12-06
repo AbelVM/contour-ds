@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-var CONTOUR_VERSION = "1.15.0";
+var CONTOUR_VERSION = "1.16.0";
 /* CONTOUR Web Components — two light-DOM layers over ds.css blocks; publishes the frozen `window.ContourElements` registry. */
 "use strict";
 
@@ -187,8 +187,10 @@ const CONTOUR_EVENTS = Object.freeze({
     "contour:brush-end": { payload: ["end", "range", "start", "value"], composed: true },
     "contour:brush": { payload: ["end", "range", "start", "value"], composed: true },
     "contour:change": { payload: ["checked", "color", "direction", "draft", "end", "files", "high", "index", "low", "month", "name", "paused", "query", "speed", "start", "unit", "value", "values", "year"], composed: true },
+    "contour:state-change": { payload: ["state", "src"], composed: true },
     "contour:collapse": { payload: ["collapsed"], composed: true },
       "contour:cluster-toggle": { payload: ["count", "expanded"], composed: true },
+      "contour:cluster-select": { payload: ["id", "index", "label"], composed: true },
     "contour:clear": { payload: [], composed: true },
     "contour:clear-all": { payload: [], composed: true },
     "contour:close": { payload: ["count", "index", "label", "message", "open", "value"], composed: true },
@@ -266,7 +268,7 @@ const CONTOUR_EVENTS = Object.freeze({
     "contour:select": { payload: ["area", "col", "expanded", "href", "index", "key", "label", "labels", "level", "path", "range", "result", "row", "rows", "series", "value"], composed: true },
     "contour:selection": { payload: ["mode", "value"], composed: true },
     "contour:search": { payload: ["query"], composed: true },
-    "contour:spatial-filter": { payload: ["action", "count", "crs", "mode", "operator"], composed: true },
+    "contour:spatial-filter": { payload: ["action", "count", "crs", "mode", "operator", "validation"], composed: true },
     "contour:split-change": { payload: ["value", "width", "height"], composed: true },
     "contour:speed-change": { payload: ["speed"], composed: true },
     "contour:showcase-activate": { payload: ["title"], composed: true },
@@ -10878,12 +10880,33 @@ define("contour-pivot", ContourPivot);
  * Attributes: `loading`, `error`, `empty`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourWidgetState extends ContourBase {
-    static get observed() { return ["loading", "error", "empty", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache", "analysis-state"]; }
-    static get properties() { return { loading: { attribute: "loading" }, error: { attribute: "error" }, empty: { attribute: "empty" }, retry: { attribute: "retry" }, src: { attribute: "src" }, "analysis-state": { attribute: "analysis-state" } }; }
+    static get observed() { return ["loading", "error", "empty", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache", "analysis-state", "state"]; }
+    static get properties() { return { loading: { attribute: "loading" }, error: { attribute: "error" }, empty: { attribute: "empty" }, retry: { attribute: "retry" }, src: { attribute: "src" }, "analysis-state": { attribute: "analysis-state" }, state: { attribute: "state" } }; }
+    // U-75: a stable controlled state machine. The host sets `state` to one
+    // canonical value (ready/loading/error/empty/offline/partial); when absent
+    // it is derived from the load flags so a widget that only sets
+    // loading/error/empty still reports one vocabulary. Reflected as
+    // data-state and announced via contour:state-change on change.
+    _effectiveState() {
+      const explicit = (this.getAttribute("state") || "").trim();
+      if (explicit) return explicit;
+      if (this.hasAttribute("error")) return "error";
+      if (this.hasAttribute("loading")) return "loading";
+      if (this.hasAttribute("empty")) return "empty";
+      const as = (this.getAttribute("analysis-state") || "").trim();
+      if (as === "partial" || as === "stale") return "partial";
+      return "ready";
+    }
     render() {
       this.classList.add("c-widget-state");
       wireStates(this);
       loadRemote(this, []);
+      const state = this._effectiveState();
+      if (state) this.setAttribute("data-state", state); else this.removeAttribute("data-state");
+      if (this._widgetStateKey !== state) {
+        this._widgetStateKey = state;
+        this.dispatchEvent(new CustomEvent("contour:state-change", { bubbles: true, composed: true, detail: { state, src: this.getAttribute("src") || "" } }));
+      }
       if (renderStates(this, "widget-state")) return;
       // R34-162: reflect the shared analysis state (loading/stale/partial/
       // filtered/selected/locked/pinned) as data-analysis-state + a label so a
@@ -19988,8 +20011,8 @@ class ContourSplitMap extends ContourBase {
 // axis — the continuous counterpart to the discrete `items`, mirroring
 // `contour-legend`'s `ramp`/`breaks` contract.
 class ContourMapLegend extends ContourBase {
-    static get observed() { return ["items", "label", "collapsed", "selectable", "ramp", "breaks"]; }
-    static get properties() { return { items: { attribute: "items" }, label: { attribute: "label" }, collapsed: { attribute: "collapsed", type: Boolean }, selectable: { attribute: "selectable", type: Boolean }, ramp: { attribute: "ramp" }, breaks: { attribute: "breaks" } }; }
+    static get observed() { return ["items", "label", "collapsed", "selectable", "ramp", "breaks", "placed", "candidate", "dropped"]; }
+    static get properties() { return { items: { attribute: "items" }, label: { attribute: "label" }, collapsed: { attribute: "collapsed", type: Boolean }, selectable: { attribute: "selectable", type: Boolean }, ramp: { attribute: "ramp" }, breaks: { attribute: "breaks" }, placed: { attribute: "placed", type: Number }, candidate: { attribute: "candidate", type: Number }, dropped: { attribute: "dropped", type: Number } }; }
     render() {
       this.classList.add("c-map-legend");
       const label = this.getAttribute("label") || labelText(this, "legend", "Legend");
@@ -20075,6 +20098,27 @@ class ContourMapLegend extends ContourBase {
           const rows = list.querySelectorAll(".c-map-legend__item");
           rows.forEach((row, i) => row.setAttribute("tabindex", i === 0 ? "0" : "-1"));
         }
+      }
+      // U-81: label-collision/capacity accounting. A dense map drops labels that
+      // would overlap; the legend reports placed/candidate/dropped counts and an
+      // accessible sentence so the reader knows the map is not showing every
+      // label. Rendered only when the host supplies the counts.
+      const placed = Number(this.getAttribute("placed"));
+      const candidate = Number(this.getAttribute("candidate"));
+      const dropped = Number(this.getAttribute("dropped"));
+      const hasCollision = [placed, candidate, dropped].some((n) => Number.isFinite(n) && n > 0);
+      let collisionEl = this.querySelector(".c-map-legend__collision");
+      if (hasCollision) {
+        if (!collisionEl) { collisionEl = document.createElement("div"); collisionEl.className = "c-map-legend__collision"; this.appendChild(collisionEl); }
+        collisionEl.setAttribute("role", "status");
+        collisionEl.setAttribute("aria-live", "polite");
+        const parts = [];
+        if (Number.isFinite(placed)) parts.push(labelText(this, "placed", "{n} placed").replace("{n}", String(placed)));
+        if (Number.isFinite(candidate)) parts.push(labelText(this, "candidate", "{n} candidates").replace("{n}", String(candidate)));
+        if (Number.isFinite(dropped)) parts.push(labelText(this, "dropped", "{n} dropped").replace("{n}", String(dropped)));
+        collisionEl.textContent = parts.join(", ");
+      } else if (collisionEl) {
+        collisionEl.remove();
       }
     }
     enhance() {
@@ -21641,13 +21685,28 @@ class ContourSidebar extends ContourBase {
   }
   define("contour-sidebar", ContourSidebar);
 class ContourToolbar extends ContourBase {
-    static get observed() { return ["title", "actions", "overflow"]; }
-    static get properties() { return { title: { attribute: "title" }, actions: { attribute: "actions" }, overflow: { attribute: "overflow", type: Number } }; }
+    static get observed() { return ["title", "actions", "overflow", "scope", "disabled", "loading", "form", "name"]; }
+    static get properties() { return { title: { attribute: "title" }, actions: { attribute: "actions" }, overflow: { attribute: "overflow", type: Number }, scope: { attribute: "scope" }, disabled: { attribute: "disabled", type: Boolean }, loading: { attribute: "loading", type: Boolean }, form: { attribute: "form" }, name: { attribute: "name" } }; }
     render() {
       this.classList.add("c-toolbar");
       const title = this.getAttribute("title");
       this.setAttribute("role", "toolbar");
       if (title) this.setAttribute("aria-label", title);
+      // U-86: app-level scope owner + form association + disabled/loading. The
+      // toolbar names the scope it acts within, can be tied to a <form>, and a
+      // host-level disabled/loading disables the whole bar (per-action object
+      // flags extend this below).
+      const scope = this.getAttribute("scope");
+      if (scope) this.setAttribute("data-scope", scope); else this.removeAttribute("data-scope");
+      const hostDisabled = this.hasAttribute("disabled");
+      const hostLoading = this.hasAttribute("loading");
+      if (hostLoading) this.setAttribute("aria-busy", "true"); else this.removeAttribute("aria-busy");
+      const formId = this.getAttribute("form");
+      const name = this.getAttribute("name");
+      const applyForm = (btn) => {
+        if (formId) btn.setAttribute("form", formId);
+        if (name) btn.setAttribute("name", name);
+      };
       const actions = this.getAttribute("actions");
       if (actions) {
         try {
@@ -21663,6 +21722,12 @@ class ContourToolbar extends ContourBase {
             btn.textContent = typeof a === "string" ? a : (a.label || a);
             // R24-41: text actions size to content; icon-only keep the fixed square.
             if (typeof a === "string" || (a && a.label)) btn.classList.add("c-toolbar__btn--text");
+            applyForm(btn);
+            // U-86: per-action disabled/loading; host-level flags disable all.
+            const actDisabled = hostDisabled || hostLoading || (a && a.disabled);
+            const actLoading = hostLoading || (a && a.loading);
+            if (actDisabled) btn.disabled = true;
+            if (actLoading) { btn.setAttribute("aria-busy", "true"); btn.classList.add("is-loading"); }
             this.appendChild(btn);
           });
           if (excess.length) {
@@ -21694,6 +21759,11 @@ class ContourToolbar extends ContourBase {
               mbtn.type = "button";
               mbtn.setAttribute("role", "menuitem");
               mbtn.textContent = typeof a === "string" ? a : (a.label || a);
+              applyForm(mbtn);
+              const actDisabled = hostDisabled || hostLoading || (a && a.disabled);
+              const actLoading = hostLoading || (a && a.loading);
+              if (actDisabled) mbtn.disabled = true;
+              if (actLoading) { mbtn.setAttribute("aria-busy", "true"); mbtn.classList.add("is-loading"); }
               menu.appendChild(mbtn);
             });
             wrap.appendChild(menu);
@@ -22751,6 +22821,10 @@ class ContourSpatialFilter extends ContourBase {
       } else if (preview) { preview.remove(); }
       // R34-166: validation message is a live, assertive error (shape+word).
       const validation = this.getAttribute("validation");
+      // U-84: reflect the validation state as data-validation so a host reads
+      // one vocabulary (valid/invalid/self-intersecting/empty) without parsing
+      // the message, and style the geometry frame off it.
+      if (validation) this.setAttribute("data-validation", validation); else this.removeAttribute("data-validation");
       let err = this.querySelector(".c-spatial-filter__validation");
       if (validation) {
         if (!err) { err = document.createElement("div"); err.className = "c-spatial-filter__validation"; err.setAttribute("role", "alert"); this.appendChild(err); }
@@ -22788,7 +22862,7 @@ class ContourSpatialFilter extends ContourBase {
         // R34-166: apply commits the draft; cancel discards it.
         if (btn.hasAttribute("data-spatial-apply")) {
           this._spatialDraft = false;
-          this.dispatchEvent(new CustomEvent("contour:spatial-filter", { bubbles: true, composed: true, detail: { action: "commit", crs: this.getAttribute("crs") || "", count: this.getAttribute("count") || "" } }));
+          this.dispatchEvent(new CustomEvent("contour:spatial-filter", { bubbles: true, composed: true, detail: { action: "commit", crs: this.getAttribute("crs") || "", count: this.getAttribute("count") || "", validation: this.getAttribute("validation") || "" } }));
           this.render();
           return;
         }
@@ -23768,6 +23842,14 @@ class ContourTooltip extends ContourBase {
           wcEmitOverlay(this, open ? "contour:open" : "contour:close", { open });
         }
       });
+      // U-87: Escape dismisses the non-popover fallback. A popover:auto
+      // tooltip already light-dismisses on Escape natively; the position:fixed
+      // fallback does not, so close it here.
+      this.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        if (hasPopover) return; // native light-dismiss handles it
+        if (this.classList.contains("is-open")) { hideTooltip(); wcEmitOverlay(this, "contour:close", { open: false }); }
+      });
       // Canonical contour:open/close emitted from post-flip toggle; beforetoggle would double-fire.
     }
   }
@@ -24404,8 +24486,8 @@ function safeImageSrc(u) {
  * core.mjs), so authored children survive an attribute change.
  */
 class ContourMapPopup extends ContourBase {
-  static get observed() { return ["title", "content", "image", "image-alt", "cluster-count", "cluster-expanded", "cluster-items", "anchor", "closable", "anchor-x", "anchor-y"]; }
-  static get properties() { return { title: { attribute: "title" }, content: { attribute: "content" }, image: { attribute: "image" }, "image-alt": { attribute: "image-alt" }, "cluster-count": { attribute: "cluster-count", type: Number }, "cluster-expanded": { attribute: "cluster-expanded", type: Boolean }, "cluster-items": { attribute: "cluster-items" }, closable: { attribute: "closable", type: Boolean } }; }
+  static get observed() { return ["title", "content", "image", "image-alt", "cluster-count", "cluster-expanded", "cluster-items", "cluster-selected", "anchor", "closable", "anchor-x", "anchor-y"]; }
+  static get properties() { return { title: { attribute: "title" }, content: { attribute: "content" }, image: { attribute: "image" }, "image-alt": { attribute: "image-alt" }, "cluster-count": { attribute: "cluster-count", type: Number }, "cluster-expanded": { attribute: "cluster-expanded", type: Boolean }, "cluster-items": { attribute: "cluster-items" }, "cluster-selected": { attribute: "cluster-selected" }, closable: { attribute: "closable", type: Boolean } }; }
     render() {
       this.classList.add("c-map-popup");
       this.setAttribute("role", "dialog");
@@ -24459,16 +24541,30 @@ class ContourMapPopup extends ContourBase {
         if (badge) badge.remove();
       }
       // Spatial clustering (R14-28): render clustered locations when expanded.
+      // U-77: the list is a first-class selection surface — each item is an
+      // option with a stable id, the host tracks a controlled `cluster-selected`
+      // id, and picking one emits contour:cluster-select. Keyboard roves the
+      // options; the popup keeps only the cluster navigation residual.
       const expanded = this.hasAttribute("cluster-expanded");
       let items = parseArrayAttr(this, "cluster-items", warnBadJson);
       const list = this.querySelector(".c-map-popup__cluster-list");
       if (expanded && Array.isArray(items) && items.length) {
         const ul = list || document.createElement("ul");
         ul.className = "c-map-popup__cluster-list";
+        ul.setAttribute("role", "listbox");
+        if (!ul.hasAttribute("aria-label")) ul.setAttribute("aria-label", labelText(this, "cluster-list", "Clustered locations"));
+        const selectedId = this.getAttribute("cluster-selected");
         setHTML(ul, "");
-        items.forEach((it) => {
+        items.forEach((it, i) => {
+          const id = it && it.id != null ? String(it.id) : String(i);
           const li = document.createElement("li");
           li.className = "c-map-popup__cluster-item";
+          li.setAttribute("role", "option");
+          li.dataset.clusterId = id;
+          li.dataset.index = String(i);
+          li.id = ul.id ? ul.id + "-" + id : "c-cluster-opt-" + id;
+          li.setAttribute("aria-selected", String(selectedId != null && selectedId === id));
+          li.tabIndex = (selectedId != null ? selectedId === id : i === 0) ? 0 : -1;
           li.textContent = typeof it === "string" ? it : (it.label || it.name || JSON.stringify(it));
           ul.appendChild(li);
         });
@@ -24528,6 +24624,19 @@ class ContourMapPopup extends ContourBase {
         }
       }
     }
+    // U-77: controlled cluster selection. Reflects the id onto
+    // `cluster-selected`, marks the option, and emits contour:cluster-select.
+    _selectCluster(opt) {
+      const id = opt.dataset.clusterId;
+      const list = opt.closest(".c-map-popup__cluster-list");
+      if (list) Array.from(list.querySelectorAll(".c-map-popup__cluster-item")).forEach((o) => {
+        const on = o === opt;
+        o.setAttribute("aria-selected", String(on));
+        o.tabIndex = on ? 0 : -1;
+      });
+      this.setAttribute("cluster-selected", id);
+      this.dispatchEvent(new CustomEvent("contour:cluster-select", { bubbles: true, composed: true, detail: { id, index: Number(opt.dataset.index), label: opt.textContent } }));
+    }
     enhance() {
       if (this._wiredMapPopup) return;
       this._wiredMapPopup = true;
@@ -24551,6 +24660,27 @@ class ContourMapPopup extends ContourBase {
           this.toggleAttribute("cluster-expanded", expanded);
           this.dispatchEvent(new CustomEvent("contour:cluster-toggle", { bubbles: true, composed: true, detail: { count: Number(this.getAttribute("cluster-count")), expanded } }));
         }
+        // U-77: pick a clustered location.
+        const opt = e.target && e.target.closest ? e.target.closest(".c-map-popup__cluster-item") : null;
+        if (opt && this.contains(opt)) this._selectCluster(opt);
+      });
+      // U-77: roving keyboard over the cluster options.
+      this.addEventListener("keydown", (e) => {
+        const list = this.querySelector(".c-map-popup__cluster-list");
+        if (!list) return;
+        const opts = Array.from(list.querySelectorAll(".c-map-popup__cluster-item"));
+        if (!opts.length) return;
+        navKey(e, opts, {
+          wrap: false,
+          homeEnd: true,
+          onNavigate: (i) => opts.forEach((o, j) => o.tabIndex = j === i ? 0 : -1),
+          onKey: (k) => {
+            if (k === "Enter" || k === " ") {
+              const o = document.activeElement;
+              if (o && o.classList.contains("c-map-popup__cluster-item")) { e.preventDefault(); this._selectCluster(o); }
+            }
+          },
+        });
       });
       // Anchor + collision handling.
       const anchorName = "--map-popup-" + this.id;
@@ -28217,13 +28347,21 @@ class ContourStepper extends ContourBase {
  */
 class ContourVirtualList extends ContourBase {
     static get updateMode() { return "keyed"; }
-    static get observed() { return ["items", "item-height", "orientation", "sticky"]; }
-    static get properties() { return { items: { attribute: "items" }, "item-height": { attribute: "item-height" }, orientation: { attribute: "orientation" }, sticky: { attribute: "sticky", type: Boolean } }; }
+    static get observed() { return ["items", "item-height", "orientation", "sticky", "capacity"]; }
+    static get properties() { return { items: { attribute: "items" }, "item-height": { attribute: "item-height" }, orientation: { attribute: "orientation" }, sticky: { attribute: "sticky", type: Boolean }, capacity: { attribute: "capacity", type: Number } }; }
     _items() {
       const items = this.getAttribute("items");
       let parsed = [];
       try { parsed = items ? JSON.parse(items) : []; } catch (e) { warnBadJson(this, "items", e); parsed = []; }
       return Array.isArray(parsed) ? parsed : [];
+    }
+    // U-11: a hard cap on the data set (distinct from the render window). Past
+    // the cap the list shows the first `capacity` rows and a status line, so a
+    // consumer drops its ad hoc "showing N of M" label. Emits contour:cap once
+    // per cap change.
+    _capacity() {
+      const c = Number(this.getAttribute("capacity"));
+      return Number.isFinite(c) && c > 0 ? Math.floor(c) : 0;
     }
     _itemHeight() {
       const h = Number(this.getAttribute("item-height"));
@@ -28244,6 +28382,28 @@ class ContourVirtualList extends ContourBase {
       scroller.style.overflowY = horizontal ? "hidden" : "auto";
       const inner = this.ensure(".c-virtual-list__inner", () => { const el = document.createElement("div"); el.className = "c-virtual-list__inner"; el.style.position = "relative"; return el; });
       if (inner.parentNode !== scroller) scroller.appendChild(inner);
+      // U-11: a capacity status line, a sibling of the scroller so it stays
+      // visible while the list scrolls. Present only past the cap.
+      const cap = this._capacity();
+      const all = this._items();
+      const status = this.querySelector(".c-virtual-list__capacity");
+      if (cap > 0 && all.length > cap) {
+        const line = status || document.createElement("div");
+        line.className = "c-virtual-list__capacity";
+        line.setAttribute("role", "status");
+        line.setAttribute("aria-live", "polite");
+        line.textContent = labelText(this, "capacity", "Showing {shown} of {total}")
+          .replace("{shown}", String(cap)).replace("{total}", String(all.length));
+        if (!status) this.appendChild(line);
+        // Announce the cap once per change, not on every scroll re-render.
+        if (this._vlCapKey !== cap + ":" + all.length) {
+          this._vlCapKey = cap + ":" + all.length;
+          this.dispatchEvent(new CustomEvent("contour:cap", { bubbles: true, composed: true, detail: { shown: cap, total: all.length } }));
+        }
+      } else if (status) {
+        status.remove();
+        this._vlCapKey = null;
+      }
       this._renderWindow(scroller, inner, horizontal ? (scroller.scrollLeft || 0) : (scroller.scrollTop || 0));
     }
     _measureHeights(inner, horizontal) {
@@ -28251,7 +28411,10 @@ class ContourVirtualList extends ContourBase {
       return rows.map((r) => horizontal ? (r.getBoundingClientRect().width || this._itemHeight()) : (r.getBoundingClientRect().height || this._itemHeight()));
     }
     _renderWindow(scroller, inner, scrollTop) {
-      const items = this._items();
+      const all = this._items();
+      const cap = this._capacity();
+      const capped = cap > 0 && all.length > cap;
+      const items = capped ? all.slice(0, cap) : all;
       const ih = this._itemHeight();
       const horizontal = this.getAttribute("orientation") === "horizontal";
       const autoHeight = this._autoHeight();

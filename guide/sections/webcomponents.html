@@ -755,6 +755,7 @@ el.batch(() =&gt; {
           <tr><td><code>contour:chart-zoom</code></td><td><code>zoom</code>, <code>panX</code>, <code>panY</code></td><td>true</td></tr>
          <tr><td><code>contour:collapse</code></td><td><code>collapsed</code></td><td>true</td></tr>
          <tr><td><code>contour:cluster-toggle</code></td><td><code>count</code>, <code>expanded</code></td><td>true</td></tr>
+        <tr><td><code>contour:cluster-select</code></td><td><code>id</code>, <code>index</code>, <code>label</code></td><td>true</td></tr>
          <tr><td><code>contour:clear</code></td><td>—</td><td>true</td></tr>
          <tr><td><code>contour:clear-all</code></td><td>—</td><td>true</td></tr>
          <tr><td><code>contour:close</code></td><td><code>count</code>, <code>index</code>, <code>label</code>, <code>message</code>, <code>open</code>, <code>value</code></td><td>true</td></tr>
@@ -826,10 +827,11 @@ el.batch(() =&gt; {
          <tr><td><code>contour:retry</code></td><td><code>src</code></td><td>true</td></tr>
          <tr><td><code>contour:seek</code></td><td><code>progress</code>, <code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:select</code></td><td><code>area</code>, <code>col</code>, <code>expanded</code>, <code>href</code>, <code>index</code>, <code>key</code>, <code>label</code>, <code>labels</code>, <code>level</code>, <code>path</code>, <code>range</code>, <code>result</code>, <code>row</code>, <code>rows</code>, <code>series</code>, <code>value</code></td><td>true</td></tr>
+        <tr><td><code>contour:state-change</code></td><td><code>state</code>, <code>src</code></td><td>true</td></tr>
          <tr><td><code>contour:selection</code></td><td><code>mode</code>, <code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:share</code></td><td><code>name</code></td><td>true</td></tr>
          <tr><td><code>contour:search</code></td><td><code>query</code></td><td>true</td></tr>
-         <tr><td><code>contour:spatial-filter</code></td><td><code>action</code>, <code>count</code>, <code>crs</code>, <code>mode</code>, <code>operator</code></td><td>true</td></tr>
+         <tr><td><code>contour:spatial-filter</code></td><td><code>action</code>, <code>count</code>, <code>crs</code>, <code>mode</code>, <code>operator</code>, <code>validation</code></td><td>true</td></tr>
          <tr><td><code>contour:split-change</code></td><td><code>value</code>, <code>width</code>, <code>height</code></td><td>true</td></tr>
          <tr><td><code>contour:show</code></td><td>—</td><td>true</td></tr>
          <tr><td><code>contour:showcase-activate</code></td><td><code>title</code></td><td>true</td></tr>
@@ -7343,7 +7345,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-map-legend</code></td>
-      <td><code>items</code>, <code>label</code>, <code>collapsed</code>, <code>selectable</code>, <code>ramp</code>, <code>breaks</code></td>
+      <td><code>items</code>, <code>label</code>, <code>collapsed</code>, <code>selectable</code>, <code>ramp</code>, <code>breaks</code>, <code>placed</code>, <code>candidate</code>, <code>dropped</code></td>
       <td><code>collapsed</code>, <code>selectable</code></td>
       <td>—</td>
       <td>—</td>
@@ -7359,7 +7361,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-map-popup</code></td>
-      <td><code>title</code>, <code>content</code>, <code>image</code>, <code>image-alt</code>, <code>cluster-count</code>, <code>cluster-expanded</code>, <code>cluster-items</code>, <code>anchor</code>, <code>closable</code>, <code>anchor-x</code>, <code>anchor-y</code></td>
+      <td><code>title</code>, <code>content</code>, <code>image</code>, <code>image-alt</code>, <code>cluster-count</code>, <code>cluster-expanded</code>, <code>cluster-items</code>, <code>cluster-selected</code>, <code>anchor</code>, <code>closable</code>, <code>anchor-x</code>, <code>anchor-y</code></td>
       <td><code>closable</code>, <code>cluster-expanded</code></td>
       <td><code>(default)</code>, <code>body</code></td>
       <td>—</td>
@@ -8111,8 +8113,8 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-toolbar</code></td>
-      <td><code>title</code>, <code>actions</code>, <code>overflow</code></td>
-      <td>—</td>
+      <td><code>title</code>, <code>actions</code>, <code>overflow</code>, <code>scope</code>, <code>disabled</code>, <code>loading</code>, <code>form</code>, <code>name</code></td>
+      <td><code>disabled</code>, <code>loading</code></td>
       <td><code>(default)</code></td>
       <td><code>toolbar</code></td>
     </tr>
@@ -8167,7 +8169,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-virtual-list</code></td>
-      <td><code>items</code>, <code>item-height</code>, <code>orientation</code>, <code>sticky</code></td>
+      <td><code>items</code>, <code>item-height</code>, <code>orientation</code>, <code>sticky</code>, <code>capacity</code></td>
       <td><code>sticky</code></td>
       <td>—</td>
       <td>—</td>
@@ -8175,7 +8177,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-widget-state</code></td>
-      <td><code>loading</code>, <code>error</code>, <code>empty</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code>, <code>analysis-state</code></td>
+      <td><code>loading</code>, <code>error</code>, <code>empty</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>cache-key</code>, <code>no-cache</code>, <code>analysis-state</code>, <code>state</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>widget-state</code></td>

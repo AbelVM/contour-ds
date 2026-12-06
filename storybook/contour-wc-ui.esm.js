@@ -1534,6 +1534,14 @@ class ContourTooltip extends ContourBase {
           wcEmitOverlay(this, open ? "contour:open" : "contour:close", { open });
         }
       });
+      // U-87: Escape dismisses the non-popover fallback. A popover:auto
+      // tooltip already light-dismisses on Escape natively; the position:fixed
+      // fallback does not, so close it here.
+      this.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        if (hasPopover) return; // native light-dismiss handles it
+        if (this.classList.contains("is-open")) { hideTooltip(); wcEmitOverlay(this, "contour:close", { open: false }); }
+      });
       // Canonical contour:open/close emitted from post-flip toggle; beforetoggle would double-fire.
     }
   }
@@ -2170,8 +2178,8 @@ function safeImageSrc(u) {
  * core.mjs), so authored children survive an attribute change.
  */
 class ContourMapPopup extends ContourBase {
-  static get observed() { return ["title", "content", "image", "image-alt", "cluster-count", "cluster-expanded", "cluster-items", "anchor", "closable", "anchor-x", "anchor-y"]; }
-  static get properties() { return { title: { attribute: "title" }, content: { attribute: "content" }, image: { attribute: "image" }, "image-alt": { attribute: "image-alt" }, "cluster-count": { attribute: "cluster-count", type: Number }, "cluster-expanded": { attribute: "cluster-expanded", type: Boolean }, "cluster-items": { attribute: "cluster-items" }, closable: { attribute: "closable", type: Boolean } }; }
+  static get observed() { return ["title", "content", "image", "image-alt", "cluster-count", "cluster-expanded", "cluster-items", "cluster-selected", "anchor", "closable", "anchor-x", "anchor-y"]; }
+  static get properties() { return { title: { attribute: "title" }, content: { attribute: "content" }, image: { attribute: "image" }, "image-alt": { attribute: "image-alt" }, "cluster-count": { attribute: "cluster-count", type: Number }, "cluster-expanded": { attribute: "cluster-expanded", type: Boolean }, "cluster-items": { attribute: "cluster-items" }, "cluster-selected": { attribute: "cluster-selected" }, closable: { attribute: "closable", type: Boolean } }; }
     render() {
       this.classList.add("c-map-popup");
       this.setAttribute("role", "dialog");
@@ -2225,16 +2233,30 @@ class ContourMapPopup extends ContourBase {
         if (badge) badge.remove();
       }
       // Spatial clustering (R14-28): render clustered locations when expanded.
+      // U-77: the list is a first-class selection surface — each item is an
+      // option with a stable id, the host tracks a controlled `cluster-selected`
+      // id, and picking one emits contour:cluster-select. Keyboard roves the
+      // options; the popup keeps only the cluster navigation residual.
       const expanded = this.hasAttribute("cluster-expanded");
       let items = parseArrayAttr(this, "cluster-items", warnBadJson);
       const list = this.querySelector(".c-map-popup__cluster-list");
       if (expanded && Array.isArray(items) && items.length) {
         const ul = list || document.createElement("ul");
         ul.className = "c-map-popup__cluster-list";
+        ul.setAttribute("role", "listbox");
+        if (!ul.hasAttribute("aria-label")) ul.setAttribute("aria-label", labelText(this, "cluster-list", "Clustered locations"));
+        const selectedId = this.getAttribute("cluster-selected");
         setHTML(ul, "");
-        items.forEach((it) => {
+        items.forEach((it, i) => {
+          const id = it && it.id != null ? String(it.id) : String(i);
           const li = document.createElement("li");
           li.className = "c-map-popup__cluster-item";
+          li.setAttribute("role", "option");
+          li.dataset.clusterId = id;
+          li.dataset.index = String(i);
+          li.id = ul.id ? ul.id + "-" + id : "c-cluster-opt-" + id;
+          li.setAttribute("aria-selected", String(selectedId != null && selectedId === id));
+          li.tabIndex = (selectedId != null ? selectedId === id : i === 0) ? 0 : -1;
           li.textContent = typeof it === "string" ? it : (it.label || it.name || JSON.stringify(it));
           ul.appendChild(li);
         });
@@ -2294,6 +2316,19 @@ class ContourMapPopup extends ContourBase {
         }
       }
     }
+    // U-77: controlled cluster selection. Reflects the id onto
+    // `cluster-selected`, marks the option, and emits contour:cluster-select.
+    _selectCluster(opt) {
+      const id = opt.dataset.clusterId;
+      const list = opt.closest(".c-map-popup__cluster-list");
+      if (list) Array.from(list.querySelectorAll(".c-map-popup__cluster-item")).forEach((o) => {
+        const on = o === opt;
+        o.setAttribute("aria-selected", String(on));
+        o.tabIndex = on ? 0 : -1;
+      });
+      this.setAttribute("cluster-selected", id);
+      this.dispatchEvent(new CustomEvent("contour:cluster-select", { bubbles: true, composed: true, detail: { id, index: Number(opt.dataset.index), label: opt.textContent } }));
+    }
     enhance() {
       if (this._wiredMapPopup) return;
       this._wiredMapPopup = true;
@@ -2317,6 +2352,27 @@ class ContourMapPopup extends ContourBase {
           this.toggleAttribute("cluster-expanded", expanded);
           this.dispatchEvent(new CustomEvent("contour:cluster-toggle", { bubbles: true, composed: true, detail: { count: Number(this.getAttribute("cluster-count")), expanded } }));
         }
+        // U-77: pick a clustered location.
+        const opt = e.target && e.target.closest ? e.target.closest(".c-map-popup__cluster-item") : null;
+        if (opt && this.contains(opt)) this._selectCluster(opt);
+      });
+      // U-77: roving keyboard over the cluster options.
+      this.addEventListener("keydown", (e) => {
+        const list = this.querySelector(".c-map-popup__cluster-list");
+        if (!list) return;
+        const opts = Array.from(list.querySelectorAll(".c-map-popup__cluster-item"));
+        if (!opts.length) return;
+        navKey(e, opts, {
+          wrap: false,
+          homeEnd: true,
+          onNavigate: (i) => opts.forEach((o, j) => o.tabIndex = j === i ? 0 : -1),
+          onKey: (k) => {
+            if (k === "Enter" || k === " ") {
+              const o = document.activeElement;
+              if (o && o.classList.contains("c-map-popup__cluster-item")) { e.preventDefault(); this._selectCluster(o); }
+            }
+          },
+        });
       });
       // Anchor + collision handling.
       const anchorName = "--map-popup-" + this.id;
@@ -5983,13 +6039,21 @@ class ContourStepper extends ContourBase {
  */
 class ContourVirtualList extends ContourBase {
     static get updateMode() { return "keyed"; }
-    static get observed() { return ["items", "item-height", "orientation", "sticky"]; }
-    static get properties() { return { items: { attribute: "items" }, "item-height": { attribute: "item-height" }, orientation: { attribute: "orientation" }, sticky: { attribute: "sticky", type: Boolean } }; }
+    static get observed() { return ["items", "item-height", "orientation", "sticky", "capacity"]; }
+    static get properties() { return { items: { attribute: "items" }, "item-height": { attribute: "item-height" }, orientation: { attribute: "orientation" }, sticky: { attribute: "sticky", type: Boolean }, capacity: { attribute: "capacity", type: Number } }; }
     _items() {
       const items = this.getAttribute("items");
       let parsed = [];
       try { parsed = items ? JSON.parse(items) : []; } catch (e) { warnBadJson(this, "items", e); parsed = []; }
       return Array.isArray(parsed) ? parsed : [];
+    }
+    // U-11: a hard cap on the data set (distinct from the render window). Past
+    // the cap the list shows the first `capacity` rows and a status line, so a
+    // consumer drops its ad hoc "showing N of M" label. Emits contour:cap once
+    // per cap change.
+    _capacity() {
+      const c = Number(this.getAttribute("capacity"));
+      return Number.isFinite(c) && c > 0 ? Math.floor(c) : 0;
     }
     _itemHeight() {
       const h = Number(this.getAttribute("item-height"));
@@ -6010,6 +6074,28 @@ class ContourVirtualList extends ContourBase {
       scroller.style.overflowY = horizontal ? "hidden" : "auto";
       const inner = this.ensure(".c-virtual-list__inner", () => { const el = document.createElement("div"); el.className = "c-virtual-list__inner"; el.style.position = "relative"; return el; });
       if (inner.parentNode !== scroller) scroller.appendChild(inner);
+      // U-11: a capacity status line, a sibling of the scroller so it stays
+      // visible while the list scrolls. Present only past the cap.
+      const cap = this._capacity();
+      const all = this._items();
+      const status = this.querySelector(".c-virtual-list__capacity");
+      if (cap > 0 && all.length > cap) {
+        const line = status || document.createElement("div");
+        line.className = "c-virtual-list__capacity";
+        line.setAttribute("role", "status");
+        line.setAttribute("aria-live", "polite");
+        line.textContent = labelText(this, "capacity", "Showing {shown} of {total}")
+          .replace("{shown}", String(cap)).replace("{total}", String(all.length));
+        if (!status) this.appendChild(line);
+        // Announce the cap once per change, not on every scroll re-render.
+        if (this._vlCapKey !== cap + ":" + all.length) {
+          this._vlCapKey = cap + ":" + all.length;
+          this.dispatchEvent(new CustomEvent("contour:cap", { bubbles: true, composed: true, detail: { shown: cap, total: all.length } }));
+        }
+      } else if (status) {
+        status.remove();
+        this._vlCapKey = null;
+      }
       this._renderWindow(scroller, inner, horizontal ? (scroller.scrollLeft || 0) : (scroller.scrollTop || 0));
     }
     _measureHeights(inner, horizontal) {
@@ -6017,7 +6103,10 @@ class ContourVirtualList extends ContourBase {
       return rows.map((r) => horizontal ? (r.getBoundingClientRect().width || this._itemHeight()) : (r.getBoundingClientRect().height || this._itemHeight()));
     }
     _renderWindow(scroller, inner, scrollTop) {
-      const items = this._items();
+      const all = this._items();
+      const cap = this._capacity();
+      const capped = cap > 0 && all.length > cap;
+      const items = capped ? all.slice(0, cap) : all;
       const ih = this._itemHeight();
       const horizontal = this.getAttribute("orientation") === "horizontal";
       const autoHeight = this._autoHeight();

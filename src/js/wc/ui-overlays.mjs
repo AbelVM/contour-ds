@@ -27,8 +27,8 @@ function safeImageSrc(u) {
  * core.mjs), so authored children survive an attribute change.
  */
 class ContourMapPopup extends ContourBase {
-  static get observed() { return ["title", "content", "image", "image-alt", "cluster-count", "cluster-expanded", "cluster-items", "anchor", "closable", "anchor-x", "anchor-y"]; }
-  static get properties() { return { title: { attribute: "title" }, content: { attribute: "content" }, image: { attribute: "image" }, "image-alt": { attribute: "image-alt" }, "cluster-count": { attribute: "cluster-count", type: Number }, "cluster-expanded": { attribute: "cluster-expanded", type: Boolean }, "cluster-items": { attribute: "cluster-items" }, closable: { attribute: "closable", type: Boolean } }; }
+  static get observed() { return ["title", "content", "image", "image-alt", "cluster-count", "cluster-expanded", "cluster-items", "cluster-selected", "anchor", "closable", "anchor-x", "anchor-y"]; }
+  static get properties() { return { title: { attribute: "title" }, content: { attribute: "content" }, image: { attribute: "image" }, "image-alt": { attribute: "image-alt" }, "cluster-count": { attribute: "cluster-count", type: Number }, "cluster-expanded": { attribute: "cluster-expanded", type: Boolean }, "cluster-items": { attribute: "cluster-items" }, "cluster-selected": { attribute: "cluster-selected" }, closable: { attribute: "closable", type: Boolean } }; }
     render() {
       this.classList.add("c-map-popup");
       this.setAttribute("role", "dialog");
@@ -82,16 +82,30 @@ class ContourMapPopup extends ContourBase {
         if (badge) badge.remove();
       }
       // Spatial clustering (R14-28): render clustered locations when expanded.
+      // U-77: the list is a first-class selection surface — each item is an
+      // option with a stable id, the host tracks a controlled `cluster-selected`
+      // id, and picking one emits contour:cluster-select. Keyboard roves the
+      // options; the popup keeps only the cluster navigation residual.
       const expanded = this.hasAttribute("cluster-expanded");
       let items = parseArrayAttr(this, "cluster-items", warnBadJson);
       const list = this.querySelector(".c-map-popup__cluster-list");
       if (expanded && Array.isArray(items) && items.length) {
         const ul = list || document.createElement("ul");
         ul.className = "c-map-popup__cluster-list";
+        ul.setAttribute("role", "listbox");
+        if (!ul.hasAttribute("aria-label")) ul.setAttribute("aria-label", labelText(this, "cluster-list", "Clustered locations"));
+        const selectedId = this.getAttribute("cluster-selected");
         setHTML(ul, "");
-        items.forEach((it) => {
+        items.forEach((it, i) => {
+          const id = it && it.id != null ? String(it.id) : String(i);
           const li = document.createElement("li");
           li.className = "c-map-popup__cluster-item";
+          li.setAttribute("role", "option");
+          li.dataset.clusterId = id;
+          li.dataset.index = String(i);
+          li.id = ul.id ? ul.id + "-" + id : "c-cluster-opt-" + id;
+          li.setAttribute("aria-selected", String(selectedId != null && selectedId === id));
+          li.tabIndex = (selectedId != null ? selectedId === id : i === 0) ? 0 : -1;
           li.textContent = typeof it === "string" ? it : (it.label || it.name || JSON.stringify(it));
           ul.appendChild(li);
         });
@@ -151,6 +165,19 @@ class ContourMapPopup extends ContourBase {
         }
       }
     }
+    // U-77: controlled cluster selection. Reflects the id onto
+    // `cluster-selected`, marks the option, and emits contour:cluster-select.
+    _selectCluster(opt) {
+      const id = opt.dataset.clusterId;
+      const list = opt.closest(".c-map-popup__cluster-list");
+      if (list) Array.from(list.querySelectorAll(".c-map-popup__cluster-item")).forEach((o) => {
+        const on = o === opt;
+        o.setAttribute("aria-selected", String(on));
+        o.tabIndex = on ? 0 : -1;
+      });
+      this.setAttribute("cluster-selected", id);
+      this.dispatchEvent(new CustomEvent("contour:cluster-select", { bubbles: true, composed: true, detail: { id, index: Number(opt.dataset.index), label: opt.textContent } }));
+    }
     enhance() {
       if (this._wiredMapPopup) return;
       this._wiredMapPopup = true;
@@ -174,6 +201,27 @@ class ContourMapPopup extends ContourBase {
           this.toggleAttribute("cluster-expanded", expanded);
           this.dispatchEvent(new CustomEvent("contour:cluster-toggle", { bubbles: true, composed: true, detail: { count: Number(this.getAttribute("cluster-count")), expanded } }));
         }
+        // U-77: pick a clustered location.
+        const opt = e.target && e.target.closest ? e.target.closest(".c-map-popup__cluster-item") : null;
+        if (opt && this.contains(opt)) this._selectCluster(opt);
+      });
+      // U-77: roving keyboard over the cluster options.
+      this.addEventListener("keydown", (e) => {
+        const list = this.querySelector(".c-map-popup__cluster-list");
+        if (!list) return;
+        const opts = Array.from(list.querySelectorAll(".c-map-popup__cluster-item"));
+        if (!opts.length) return;
+        navKey(e, opts, {
+          wrap: false,
+          homeEnd: true,
+          onNavigate: (i) => opts.forEach((o, j) => o.tabIndex = j === i ? 0 : -1),
+          onKey: (k) => {
+            if (k === "Enter" || k === " ") {
+              const o = document.activeElement;
+              if (o && o.classList.contains("c-map-popup__cluster-item")) { e.preventDefault(); this._selectCluster(o); }
+            }
+          },
+        });
       });
       // Anchor + collision handling.
       const anchorName = "--map-popup-" + this.id;

@@ -318,13 +318,21 @@ class ContourStepper extends ContourBase {
  */
 class ContourVirtualList extends ContourBase {
     static get updateMode() { return "keyed"; }
-    static get observed() { return ["items", "item-height", "orientation", "sticky"]; }
-    static get properties() { return { items: { attribute: "items" }, "item-height": { attribute: "item-height" }, orientation: { attribute: "orientation" }, sticky: { attribute: "sticky", type: Boolean } }; }
+    static get observed() { return ["items", "item-height", "orientation", "sticky", "capacity"]; }
+    static get properties() { return { items: { attribute: "items" }, "item-height": { attribute: "item-height" }, orientation: { attribute: "orientation" }, sticky: { attribute: "sticky", type: Boolean }, capacity: { attribute: "capacity", type: Number } }; }
     _items() {
       const items = this.getAttribute("items");
       let parsed = [];
       try { parsed = items ? JSON.parse(items) : []; } catch (e) { warnBadJson(this, "items", e); parsed = []; }
       return Array.isArray(parsed) ? parsed : [];
+    }
+    // U-11: a hard cap on the data set (distinct from the render window). Past
+    // the cap the list shows the first `capacity` rows and a status line, so a
+    // consumer drops its ad hoc "showing N of M" label. Emits contour:cap once
+    // per cap change.
+    _capacity() {
+      const c = Number(this.getAttribute("capacity"));
+      return Number.isFinite(c) && c > 0 ? Math.floor(c) : 0;
     }
     _itemHeight() {
       const h = Number(this.getAttribute("item-height"));
@@ -345,6 +353,28 @@ class ContourVirtualList extends ContourBase {
       scroller.style.overflowY = horizontal ? "hidden" : "auto";
       const inner = this.ensure(".c-virtual-list__inner", () => { const el = document.createElement("div"); el.className = "c-virtual-list__inner"; el.style.position = "relative"; return el; });
       if (inner.parentNode !== scroller) scroller.appendChild(inner);
+      // U-11: a capacity status line, a sibling of the scroller so it stays
+      // visible while the list scrolls. Present only past the cap.
+      const cap = this._capacity();
+      const all = this._items();
+      const status = this.querySelector(".c-virtual-list__capacity");
+      if (cap > 0 && all.length > cap) {
+        const line = status || document.createElement("div");
+        line.className = "c-virtual-list__capacity";
+        line.setAttribute("role", "status");
+        line.setAttribute("aria-live", "polite");
+        line.textContent = labelText(this, "capacity", "Showing {shown} of {total}")
+          .replace("{shown}", String(cap)).replace("{total}", String(all.length));
+        if (!status) this.appendChild(line);
+        // Announce the cap once per change, not on every scroll re-render.
+        if (this._vlCapKey !== cap + ":" + all.length) {
+          this._vlCapKey = cap + ":" + all.length;
+          this.dispatchEvent(new CustomEvent("contour:cap", { bubbles: true, composed: true, detail: { shown: cap, total: all.length } }));
+        }
+      } else if (status) {
+        status.remove();
+        this._vlCapKey = null;
+      }
       this._renderWindow(scroller, inner, horizontal ? (scroller.scrollLeft || 0) : (scroller.scrollTop || 0));
     }
     _measureHeights(inner, horizontal) {
@@ -352,7 +382,10 @@ class ContourVirtualList extends ContourBase {
       return rows.map((r) => horizontal ? (r.getBoundingClientRect().width || this._itemHeight()) : (r.getBoundingClientRect().height || this._itemHeight()));
     }
     _renderWindow(scroller, inner, scrollTop) {
-      const items = this._items();
+      const all = this._items();
+      const cap = this._capacity();
+      const capped = cap > 0 && all.length > cap;
+      const items = capped ? all.slice(0, cap) : all;
       const ih = this._itemHeight();
       const horizontal = this.getAttribute("orientation") === "horizontal";
       const autoHeight = this._autoHeight();

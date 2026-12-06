@@ -1,4 +1,4 @@
-export var CONTOUR_VERSION = "1.15.0";
+export var CONTOUR_VERSION = "1.16.0";
 /* CONTOUR Web Components — two light-DOM layers over ds.css blocks; publishes the frozen `window.ContourElements` registry. */
 "use strict";
 
@@ -185,8 +185,10 @@ export var CONTOUR_VERSION = "1.15.0";
     "contour:brush-end": { payload: ["end", "range", "start", "value"], composed: true },
     "contour:brush": { payload: ["end", "range", "start", "value"], composed: true },
     "contour:change": { payload: ["checked", "color", "direction", "draft", "end", "files", "high", "index", "low", "month", "name", "paused", "query", "speed", "start", "unit", "value", "values", "year"], composed: true },
+    "contour:state-change": { payload: ["state", "src"], composed: true },
     "contour:collapse": { payload: ["collapsed"], composed: true },
       "contour:cluster-toggle": { payload: ["count", "expanded"], composed: true },
+      "contour:cluster-select": { payload: ["id", "index", "label"], composed: true },
     "contour:clear": { payload: [], composed: true },
     "contour:clear-all": { payload: [], composed: true },
     "contour:close": { payload: ["count", "index", "label", "message", "open", "value"], composed: true },
@@ -264,7 +266,7 @@ export var CONTOUR_VERSION = "1.15.0";
     "contour:select": { payload: ["area", "col", "expanded", "href", "index", "key", "label", "labels", "level", "path", "range", "result", "row", "rows", "series", "value"], composed: true },
     "contour:selection": { payload: ["mode", "value"], composed: true },
     "contour:search": { payload: ["query"], composed: true },
-    "contour:spatial-filter": { payload: ["action", "count", "crs", "mode", "operator"], composed: true },
+    "contour:spatial-filter": { payload: ["action", "count", "crs", "mode", "operator", "validation"], composed: true },
     "contour:split-change": { payload: ["value", "width", "height"], composed: true },
     "contour:speed-change": { payload: ["speed"], composed: true },
     "contour:showcase-activate": { payload: ["title"], composed: true },

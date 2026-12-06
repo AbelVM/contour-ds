@@ -952,6 +952,10 @@ class ContourSpatialFilter extends ContourBase {
       } else if (preview) { preview.remove(); }
       // R34-166: validation message is a live, assertive error (shape+word).
       const validation = this.getAttribute("validation");
+      // U-84: reflect the validation state as data-validation so a host reads
+      // one vocabulary (valid/invalid/self-intersecting/empty) without parsing
+      // the message, and style the geometry frame off it.
+      if (validation) this.setAttribute("data-validation", validation); else this.removeAttribute("data-validation");
       let err = this.querySelector(".c-spatial-filter__validation");
       if (validation) {
         if (!err) { err = document.createElement("div"); err.className = "c-spatial-filter__validation"; err.setAttribute("role", "alert"); this.appendChild(err); }
@@ -989,7 +993,7 @@ class ContourSpatialFilter extends ContourBase {
         // R34-166: apply commits the draft; cancel discards it.
         if (btn.hasAttribute("data-spatial-apply")) {
           this._spatialDraft = false;
-          this.dispatchEvent(new CustomEvent("contour:spatial-filter", { bubbles: true, composed: true, detail: { action: "commit", crs: this.getAttribute("crs") || "", count: this.getAttribute("count") || "" } }));
+          this.dispatchEvent(new CustomEvent("contour:spatial-filter", { bubbles: true, composed: true, detail: { action: "commit", crs: this.getAttribute("crs") || "", count: this.getAttribute("count") || "", validation: this.getAttribute("validation") || "" } }));
           this.render();
           return;
         }

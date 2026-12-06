@@ -486,7 +486,7 @@
             <summary class="c-disclosure__summary"><code>contour-category</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>items</code>: string — The item list., <code>search</code>: string — The search term., <code>selected</code>: string — The selected state (boolean)., <code>aria-label</code>: string, <code>empty</code>: string — The empty-state message., <code>loading</code>: string — Puts the component in its loading state (skeleton/spinner)., <code>error</code>: string — An error message; when set, the component renders its error state., <code>retry</code>: string — A retry action shown with an error/empty state., <code>src</code>: string — A remote data source URL the component loads from., <code>lazy</code>: string — Defer rendering/loading until the component is near the viewport., <code>refresh</code>: string — A refresh interval (ms) or token that triggers a refetch., <code>timeout</code>: string — A request timeout (ms) for the remote-data layer., <code>skeleton</code>: string — Renders skeleton placeholders instead of content while loading., <code>note</code>: string — A note/caption below the main content., <code>limit</code>: string — A result limit., <code>sort</code>: string — The sort key., <code>format</code>: string — The number/date format., <code>locale</code>: string — The locale (e.g. en-US)., <code>unit</code>: string — The unit label., <code>cache-key</code>: string — The cache key., <code>no-cache</code>: string — Bypass the cache (boolean).</dd>
+                <dt>Attributes</dt><dd><code>items</code>: string — The item list., <code>search</code>: string — The search term., <code>selected</code>: string — The selected state (boolean)., <code>label</code>: string — The visible label/title text., <code>list-label</code>: string, <code>aria-label</code>: string, <code>empty</code>: string — The empty-state message., <code>loading</code>: string — Puts the component in its loading state (skeleton/spinner)., <code>error</code>: string — An error message; when set, the component renders its error state., <code>retry</code>: string — A retry action shown with an error/empty state., <code>src</code>: string — A remote data source URL the component loads from., <code>lazy</code>: string — Defer rendering/loading until the component is near the viewport., <code>refresh</code>: string — A refresh interval (ms) or token that triggers a refetch., <code>timeout</code>: string — A request timeout (ms) for the remote-data layer., <code>skeleton</code>: string — Renders skeleton placeholders instead of content while loading., <code>note</code>: string — A note/caption below the main content., <code>limit</code>: string — A result limit., <code>sort</code>: string — The sort key., <code>format</code>: string — The number/date format., <code>locale</code>: string — The locale (e.g. en-US)., <code>unit</code>: string — The unit label., <code>cache-key</code>: string — The cache key., <code>no-cache</code>: string — Bypass the cache (boolean).</dd>
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
@@ -1956,12 +1956,12 @@
             <summary class="c-disclosure__summary"><code>contour-map-legend</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>items</code>: string — The item list., <code>label</code>: string — The visible label/title text., <code>collapsed</code>: string — The collapsed state (boolean)., <code>selectable</code>: string — Allow selection (boolean)., <code>ramp</code>: string — The ramp., <code>breaks</code>: string — The breaks., <code>collapsed</code>: boolean — The collapsed state (boolean)., <code>selectable</code>: boolean — Allow selection (boolean).</dd>
+                <dt>Attributes</dt><dd><code>items</code>: string — The item list., <code>label</code>: string — The visible label/title text., <code>collapsed</code>: string — The collapsed state (boolean)., <code>selectable</code>: string — Allow selection (boolean)., <code>ramp</code>: string — The ramp., <code>breaks</code>: string — The breaks., <code>placed</code>: string, <code>candidate</code>: string, <code>dropped</code>: string, <code>collapsed</code>: boolean — The collapsed state (boolean)., <code>selectable</code>: boolean — Allow selection (boolean).</dd>
                 <dt>Inputs</dt><dd><code>--c</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-map-legend--interactive</code></dd>
                 <dt>Events</dt><dd><code>contour:select</code></dd>
-                <dt>Elements</dt><dd>5</dd>
+                <dt>Elements</dt><dd>6</dd>
                 <dt>Tokens</dt><dd>15</dd>
               </dl>
             </div>
@@ -1984,13 +1984,13 @@
             <summary class="c-disclosure__summary"><code>contour-map-popup</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>title</code>: string — The title/heading text., <code>content</code>: string — The content markup/value., <code>image</code>: string, <code>image-alt</code>: string, <code>cluster-count</code>: string — The cluster count., <code>cluster-expanded</code>: string — The cluster is expanded (boolean)., <code>cluster-items</code>: string — The cluster items., <code>anchor</code>: string — The anchor/origin point., <code>closable</code>: string — Show a close button (boolean)., <code>anchor-x</code>: string, <code>anchor-y</code>: string, <code>closable</code>: boolean — Show a close button (boolean)., <code>cluster-expanded</code>: boolean — The cluster is expanded (boolean).</dd>
+                <dt>Attributes</dt><dd><code>title</code>: string — The title/heading text., <code>content</code>: string — The content markup/value., <code>image</code>: string, <code>image-alt</code>: string, <code>cluster-count</code>: string — The cluster count., <code>cluster-expanded</code>: string — The cluster is expanded (boolean)., <code>cluster-items</code>: string — The cluster items., <code>cluster-selected</code>: string, <code>anchor</code>: string — The anchor/origin point., <code>closable</code>: string — Show a close button (boolean)., <code>anchor-x</code>: string, <code>anchor-y</code>: string, <code>closable</code>: boolean — Show a close button (boolean)., <code>cluster-expanded</code>: boolean — The cluster is expanded (boolean).</dd>
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-map-popup--flip-both</code>, <code>c-map-popup--flip-x</code>, <code>c-map-popup--flip-y</code></dd>
-                <dt>Events</dt><dd><code>contour:close</code>, <code>contour:cluster-toggle</code>, <code>contour:map-popup-reposition</code></dd>
+                <dt>Events</dt><dd><code>contour:close</code>, <code>contour:cluster-select</code>, <code>contour:cluster-toggle</code>, <code>contour:map-popup-reposition</code></dd>
                 <dt>Elements</dt><dd>7</dd>
-                <dt>Tokens</dt><dd>15</dd>
+                <dt>Tokens</dt><dd>16</dd>
               </dl>
             </div>
           </details>
@@ -3482,7 +3482,7 @@
             <summary class="c-disclosure__summary"><code>contour-toolbar</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>title</code>: string — The title/heading text., <code>actions</code>: string — A list of actions (e.g. for a menu or toolbar)., <code>overflow</code>: string</dd>
+                <dt>Attributes</dt><dd><code>title</code>: string — The title/heading text., <code>actions</code>: string — A list of actions (e.g. for a menu or toolbar)., <code>overflow</code>: string, <code>scope</code>: string — The scope., <code>disabled</code>: string — Disables the control (boolean)., <code>loading</code>: string — Puts the component in its loading state (skeleton/spinner)., <code>form</code>: string, <code>name</code>: string — The name., <code>disabled</code>: boolean — Disables the control (boolean)., <code>loading</code>: boolean — Puts the component in its loading state (skeleton/spinner).</dd>
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
@@ -3580,13 +3580,13 @@
             <summary class="c-disclosure__summary"><code>contour-virtual-list</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>items</code>: string — The item list., <code>item-height</code>: string — The item height., <code>orientation</code>: string — The orientation (horizontal/vertical)., <code>sticky</code>: string — Stick to the top (boolean)., <code>sticky</code>: boolean — Stick to the top (boolean).</dd>
+                <dt>Attributes</dt><dd><code>items</code>: string — The item list., <code>item-height</code>: string — The item height., <code>orientation</code>: string — The orientation (horizontal/vertical)., <code>sticky</code>: string — Stick to the top (boolean)., <code>capacity</code>: string, <code>sticky</code>: boolean — Stick to the top (boolean).</dd>
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
-                <dt>Events</dt><dd><code>contour:select</code></dd>
-                <dt>Elements</dt><dd>6</dd>
-                <dt>Tokens</dt><dd>6</dd>
+                <dt>Events</dt><dd><code>contour:cap</code>, <code>contour:select</code></dd>
+                <dt>Elements</dt><dd>7</dd>
+                <dt>Tokens</dt><dd>7</dd>
               </dl>
             </div>
           </details>
@@ -3594,11 +3594,11 @@
             <summary class="c-disclosure__summary"><code>contour-widget-state</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>loading</code>: string — Puts the component in its loading state (skeleton/spinner)., <code>error</code>: string — An error message; when set, the component renders its error state., <code>empty</code>: string — The empty-state message., <code>retry</code>: string — A retry action shown with an error/empty state., <code>src</code>: string — A remote data source URL the component loads from., <code>lazy</code>: string — Defer rendering/loading until the component is near the viewport., <code>refresh</code>: string — A refresh interval (ms) or token that triggers a refetch., <code>timeout</code>: string — A request timeout (ms) for the remote-data layer., <code>skeleton</code>: string — Renders skeleton placeholders instead of content while loading., <code>cache-key</code>: string — The cache key., <code>no-cache</code>: string — Bypass the cache (boolean)., <code>analysis-state</code>: string</dd>
+                <dt>Attributes</dt><dd><code>loading</code>: string — Puts the component in its loading state (skeleton/spinner)., <code>error</code>: string — An error message; when set, the component renders its error state., <code>empty</code>: string — The empty-state message., <code>retry</code>: string — A retry action shown with an error/empty state., <code>src</code>: string — A remote data source URL the component loads from., <code>lazy</code>: string — Defer rendering/loading until the component is near the viewport., <code>refresh</code>: string — A refresh interval (ms) or token that triggers a refetch., <code>timeout</code>: string — A request timeout (ms) for the remote-data layer., <code>skeleton</code>: string — Renders skeleton placeholders instead of content while loading., <code>cache-key</code>: string — The cache key., <code>no-cache</code>: string — Bypass the cache (boolean)., <code>analysis-state</code>: string, <code>state</code>: string — The current state value (e.g. for a state machine).</dd>
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
-                <dt>Events</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:state-change</code></dd>
                 <dt>Elements</dt><dd>4</dd>
                 <dt>Tokens</dt><dd>4</dd>
               </dl>

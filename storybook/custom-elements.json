@@ -18366,11 +18366,25 @@
               "description": "Attribute for c-map-legend."
             },
             {
+              "name": "candidate",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-map-legend."
+            },
+            {
               "name": "collapsed",
               "type": {
                 "text": "boolean"
               },
               "description": "Boolean attribute for c-map-legend."
+            },
+            {
+              "name": "dropped",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-map-legend."
             },
             {
               "name": "items",
@@ -18381,6 +18395,13 @@
             },
             {
               "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-map-legend."
+            },
+            {
+              "name": "placed",
               "type": {
                 "text": "string"
               },
@@ -18412,11 +18433,27 @@
             },
             {
               "kind": "field",
+              "name": "candidate",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "candidate"
+            },
+            {
+              "kind": "field",
               "name": "collapsed",
               "type": {
                 "text": "boolean"
               },
               "attribute": "collapsed"
+            },
+            {
+              "kind": "field",
+              "name": "dropped",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "dropped"
             },
             {
               "kind": "field",
@@ -18433,6 +18470,14 @@
                 "text": "string | null"
               },
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "placed",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "placed"
             },
             {
               "kind": "field",
@@ -18555,6 +18600,13 @@
               "description": "Attribute for c-map-popup."
             },
             {
+              "name": "cluster-selected",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-map-popup."
+            },
+            {
               "name": "content",
               "type": {
                 "text": "string"
@@ -18642,6 +18694,14 @@
             },
             {
               "kind": "field",
+              "name": "clusterSelected",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "cluster-selected"
+            },
+            {
+              "kind": "field",
               "name": "content",
               "type": {
                 "text": "string | null"
@@ -18687,6 +18747,13 @@
               "name": "contour:close",
               "type": {
                 "text": "CustomEvent<{ count, index, label, message, open, value }>"
+              },
+              "description": "Dispatched by contour-map-popup."
+            },
+            {
+              "name": "contour:cluster-select",
+              "type": {
+                "text": "CustomEvent<{ id, index, label }>"
               },
               "description": "Dispatched by contour-map-popup."
             },
@@ -27731,7 +27798,7 @@
             {
               "name": "contour:spatial-filter",
               "type": {
-                "text": "CustomEvent<{ action, count, crs, mode, operator }>"
+                "text": "CustomEvent<{ action, count, crs, mode, operator, validation }>"
               },
               "description": "Dispatched by contour-spatial-filter."
             }
@@ -32852,7 +32919,42 @@
               "description": "Attribute for c-toolbar."
             },
             {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-toolbar."
+            },
+            {
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-toolbar."
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-toolbar."
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-toolbar."
+            },
+            {
               "name": "overflow",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-toolbar."
+            },
+            {
+              "name": "scope",
               "type": {
                 "text": "string"
               },
@@ -32877,11 +32979,51 @@
             },
             {
               "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "disabled"
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "form"
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
               "name": "overflow",
               "type": {
                 "text": "string | null"
               },
               "attribute": "overflow"
+            },
+            {
+              "kind": "field",
+              "name": "scope",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "scope"
             },
             {
               "kind": "field",
@@ -33711,6 +33853,13 @@
           "description": "Contour component c-virtual-list (complete-widget).",
           "attributes": [
             {
+              "name": "capacity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-virtual-list."
+            },
+            {
               "name": "item-height",
               "type": {
                 "text": "string"
@@ -33740,6 +33889,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "capacity",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "capacity"
+            },
             {
               "kind": "field",
               "name": "itemHeight",
@@ -33774,6 +33931,13 @@
             }
           ],
           "events": [
+            {
+              "name": "contour:cap",
+              "type": {
+                "text": "CustomEvent<{ series, total, shown }>"
+              },
+              "description": "Dispatched by contour-virtual-list."
+            },
             {
               "name": "contour:select",
               "type": {
@@ -33862,6 +34026,13 @@
             },
             {
               "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-widget-state."
+            },
+            {
+              "name": "state",
               "type": {
                 "text": "string"
               },
@@ -33966,6 +34137,14 @@
             },
             {
               "kind": "field",
+              "name": "state",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "state"
+            },
+            {
+              "kind": "field",
               "name": "timeout",
               "type": {
                 "text": "string | null"
@@ -33982,6 +34161,15 @@
           "cssParts": [
             {
               "name": "widget-state"
+            }
+          ],
+          "events": [
+            {
+              "name": "contour:state-change",
+              "type": {
+                "text": "CustomEvent<{ state, src }>"
+              },
+              "description": "Dispatched by contour-widget-state."
             }
           ]
         }
@@ -37493,6 +37681,13 @@
       ]
     },
     {
+      "name": "contour:state-change",
+      "keys": [
+        "state",
+        "src"
+      ]
+    },
+    {
       "name": "contour:collapse",
       "keys": [
         "collapsed"
@@ -37503,6 +37698,14 @@
       "keys": [
         "count",
         "expanded"
+      ]
+    },
+    {
+      "name": "contour:cluster-select",
+      "keys": [
+        "id",
+        "index",
+        "label"
       ]
     },
     {
@@ -38050,7 +38253,8 @@
         "count",
         "crs",
         "mode",
-        "operator"
+        "operator",
+        "validation"
       ]
     },
     {

@@ -159,6 +159,14 @@ class ContourTooltip extends ContourBase {
           wcEmitOverlay(this, open ? "contour:open" : "contour:close", { open });
         }
       });
+      // U-87: Escape dismisses the non-popover fallback. A popover:auto
+      // tooltip already light-dismisses on Escape natively; the position:fixed
+      // fallback does not, so close it here.
+      this.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        if (hasPopover) return; // native light-dismiss handles it
+        if (this.classList.contains("is-open")) { hideTooltip(); wcEmitOverlay(this, "contour:close", { open: false }); }
+      });
       // Canonical contour:open/close emitted from post-flip toggle; beforetoggle would double-fire.
     }
   }

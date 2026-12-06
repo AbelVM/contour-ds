@@ -4482,7 +4482,7 @@
       "c-toolbar"
     ],
     "body": [
-      "<contour-toolbar title=\"${1:title}\">$0</contour-toolbar>"
+      "<contour-toolbar title=\"${1:title}\" name=\"${2:name}\">$0</contour-toolbar>"
     ],
     "description": "Contour c-toolbar (complete-widget)",
     "scope": "html,vue,jsx,tsx"

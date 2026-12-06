@@ -394,7 +394,9 @@
 
   .c-map-footer__brand { font-weight: var(--weight-medium); color: var(--color-text-muted); }
   .c-map-popup__cluster { display: grid; gap: calc(var(--space-3xs) * var(--density, 1)); }
-  .c-map-popup__cluster-item { font-size: var(--type-sm); }
+  /* U-77: cluster list is a listbox of selectable options. */
+  .c-map-popup__cluster-item { font-size: var(--type-sm); padding: var(--space-3xs) var(--space-2xs); border-radius: var(--radius-sm); cursor: pointer; }
+  .c-map-popup__cluster-item[aria-selected="true"] { background: var(--color-surface-2); }
   .c-map-popup__cluster-list { margin: 0; padding: 0; list-style: none; }
 
   .c-measure__unit-select { font-size: var(--type-sm); pointer-events: auto; }

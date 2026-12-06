@@ -370,13 +370,28 @@ class ContourSidebar extends ContourBase {
   }
   define("contour-sidebar", ContourSidebar);
 class ContourToolbar extends ContourBase {
-    static get observed() { return ["title", "actions", "overflow"]; }
-    static get properties() { return { title: { attribute: "title" }, actions: { attribute: "actions" }, overflow: { attribute: "overflow", type: Number } }; }
+    static get observed() { return ["title", "actions", "overflow", "scope", "disabled", "loading", "form", "name"]; }
+    static get properties() { return { title: { attribute: "title" }, actions: { attribute: "actions" }, overflow: { attribute: "overflow", type: Number }, scope: { attribute: "scope" }, disabled: { attribute: "disabled", type: Boolean }, loading: { attribute: "loading", type: Boolean }, form: { attribute: "form" }, name: { attribute: "name" } }; }
     render() {
       this.classList.add("c-toolbar");
       const title = this.getAttribute("title");
       this.setAttribute("role", "toolbar");
       if (title) this.setAttribute("aria-label", title);
+      // U-86: app-level scope owner + form association + disabled/loading. The
+      // toolbar names the scope it acts within, can be tied to a <form>, and a
+      // host-level disabled/loading disables the whole bar (per-action object
+      // flags extend this below).
+      const scope = this.getAttribute("scope");
+      if (scope) this.setAttribute("data-scope", scope); else this.removeAttribute("data-scope");
+      const hostDisabled = this.hasAttribute("disabled");
+      const hostLoading = this.hasAttribute("loading");
+      if (hostLoading) this.setAttribute("aria-busy", "true"); else this.removeAttribute("aria-busy");
+      const formId = this.getAttribute("form");
+      const name = this.getAttribute("name");
+      const applyForm = (btn) => {
+        if (formId) btn.setAttribute("form", formId);
+        if (name) btn.setAttribute("name", name);
+      };
       const actions = this.getAttribute("actions");
       if (actions) {
         try {
@@ -392,6 +407,12 @@ class ContourToolbar extends ContourBase {
             btn.textContent = typeof a === "string" ? a : (a.label || a);
             // R24-41: text actions size to content; icon-only keep the fixed square.
             if (typeof a === "string" || (a && a.label)) btn.classList.add("c-toolbar__btn--text");
+            applyForm(btn);
+            // U-86: per-action disabled/loading; host-level flags disable all.
+            const actDisabled = hostDisabled || hostLoading || (a && a.disabled);
+            const actLoading = hostLoading || (a && a.loading);
+            if (actDisabled) btn.disabled = true;
+            if (actLoading) { btn.setAttribute("aria-busy", "true"); btn.classList.add("is-loading"); }
             this.appendChild(btn);
           });
           if (excess.length) {
@@ -423,6 +444,11 @@ class ContourToolbar extends ContourBase {
               mbtn.type = "button";
               mbtn.setAttribute("role", "menuitem");
               mbtn.textContent = typeof a === "string" ? a : (a.label || a);
+              applyForm(mbtn);
+              const actDisabled = hostDisabled || hostLoading || (a && a.disabled);
+              const actLoading = hostLoading || (a && a.loading);
+              if (actDisabled) mbtn.disabled = true;
+              if (actLoading) { mbtn.setAttribute("aria-busy", "true"); mbtn.classList.add("is-loading"); }
               menu.appendChild(mbtn);
             });
             wrap.appendChild(menu);

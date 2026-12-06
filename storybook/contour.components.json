@@ -5,10 +5,10 @@
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
     "blocks": 258,
-    "elements": 999,
+    "elements": 1001,
     "variants": 166,
-    "states": 485,
-    "tokens": 3143,
+    "states": 489,
+    "tokens": 3145,
     "vars": 16,
     "inputs": 40,
     "tokensIndexed": 218
@@ -14134,9 +14134,10 @@
       "sheets": [
         "components-data-maps.css"
       ],
-      "rules": 12,
+      "rules": 13,
       "elements": [
         "c-map-legend__breaks",
+        "c-map-legend__collision",
         "c-map-legend__item",
         "c-map-legend__list",
         "c-map-legend__ramp",
@@ -14155,19 +14156,29 @@
         "collapsed",
         "selectable",
         "ramp",
-        "breaks"
+        "breaks",
+        "placed",
+        "candidate",
+        "dropped"
       ],
       "booleanAttributes": [
         "collapsed",
         "selectable"
       ],
-      "numberAttributes": [],
+      "numberAttributes": [
+        "candidate",
+        "dropped",
+        "placed"
+      ],
       "defaultValue": null,
       "controlledProperties": [
         "breaks",
+        "candidate",
         "collapsed",
+        "dropped",
         "items",
         "label",
+        "placed",
         "ramp",
         "selectable"
       ],
@@ -14214,6 +14225,30 @@
         },
         "breaks": {
           "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "placed": {
+          "type": "number",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "candidate": {
+          "type": "number",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "dropped": {
+          "type": "number",
           "reflect": true,
           "controlled": false,
           "null": "clear",
@@ -14329,7 +14364,7 @@
         "components-misc-overlays.css",
         "utilities.css"
       ],
-      "rules": 17,
+      "rules": 18,
       "elements": [
         "c-map-popup__body",
         "c-map-popup__cluster",
@@ -14345,7 +14380,8 @@
         "c-map-popup--flip-y"
       ],
       "states": [
-        "[anchor]"
+        "[anchor]",
+        "[aria-selected=\"true\"]"
       ],
       "attributes": [
         "title",
@@ -14355,6 +14391,7 @@
         "cluster-count",
         "cluster-expanded",
         "cluster-items",
+        "cluster-selected",
         "anchor",
         "closable",
         "anchor-x",
@@ -14415,6 +14452,7 @@
       "parts": [],
       "events": [
         "contour:close",
+        "contour:cluster-select",
         "contour:cluster-toggle",
         "contour:map-popup-reposition"
       ],
@@ -14424,6 +14462,7 @@
         "--border-width-thick",
         "--color-border",
         "--color-surface-1",
+        "--color-surface-2",
         "--color-text",
         "--color-text-muted",
         "--density",
@@ -24897,7 +24936,7 @@
         "components-misc-shell.css",
         "utilities.css"
       ],
-      "rules": 22,
+      "rules": 25,
       "elements": [
         "c-toolbar__btn",
         "c-toolbar__btn--text",
@@ -24908,24 +24947,40 @@
       ],
       "variants": [],
       "states": [
+        ".is-loading",
+        ":disabled",
         ":first-child",
         ":hover",
         ":last-child",
+        "[aria-disabled=\"true\"]",
         "[aria-pressed=\"true\"]"
       ],
       "attributes": [
         "title",
         "actions",
-        "overflow"
+        "overflow",
+        "scope",
+        "disabled",
+        "loading",
+        "form",
+        "name"
       ],
-      "booleanAttributes": [],
+      "booleanAttributes": [
+        "disabled",
+        "loading"
+      ],
       "numberAttributes": [
         "overflow"
       ],
       "defaultValue": null,
       "controlledProperties": [
         "actions",
+        "disabled",
+        "form",
+        "loading",
+        "name",
         "overflow",
+        "scope",
         "title"
       ],
       "propertyMetadata": {
@@ -24947,6 +25002,46 @@
         },
         "overflow": {
           "type": "number",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "scope": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "disabled": {
+          "type": "boolean",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "loading": {
+          "type": "boolean",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "form": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "name": {
+          "type": "string",
           "reflect": true,
           "controlled": false,
           "null": "clear",
@@ -25645,8 +25740,9 @@
       "sheets": [
         "components-misc-widgets.css"
       ],
-      "rules": 9,
+      "rules": 10,
       "elements": [
+        "c-virtual-list__capacity",
         "c-virtual-list__inner",
         "c-virtual-list__item",
         "c-virtual-list__scroller",
@@ -25663,14 +25759,18 @@
         "items",
         "item-height",
         "orientation",
-        "sticky"
+        "sticky",
+        "capacity"
       ],
       "booleanAttributes": [
         "sticky"
       ],
-      "numberAttributes": [],
+      "numberAttributes": [
+        "capacity"
+      ],
       "defaultValue": null,
       "controlledProperties": [
+        "capacity",
         "items",
         "orientation",
         "sticky"
@@ -25699,17 +25799,27 @@
           "null": "clear",
           "collection": "none",
           "json": false
+        },
+        "capacity": {
+          "type": "number",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
         }
       },
       "slots": [],
       "parts": [],
       "events": [
+        "contour:cap",
         "contour:select"
       ],
       "formAssociated": false,
       "keyboard": [],
       "tokens": [
         "--color-border",
+        "--color-text-muted",
         "--density",
         "--radius-md",
         "--space-2xs",
@@ -25750,7 +25860,8 @@
         "skeleton",
         "cache-key",
         "no-cache",
-        "analysis-state"
+        "analysis-state",
+        "state"
       ],
       "booleanAttributes": [],
       "numberAttributes": [],
@@ -25760,7 +25871,8 @@
         "error",
         "loading",
         "retry",
-        "src"
+        "src",
+        "state"
       ],
       "propertyMetadata": {
         "loading": {
@@ -25802,6 +25914,14 @@
           "null": "clear",
           "collection": "none",
           "json": false
+        },
+        "state": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
         }
       },
       "slots": [
@@ -25810,7 +25930,9 @@
       "parts": [
         "widget-state"
       ],
-      "events": [],
+      "events": [
+        "contour:state-change"
+      ],
       "formAssociated": false,
       "keyboard": [],
       "tokens": [
@@ -26962,6 +27084,7 @@
       "c-layer-panel",
       "c-layer-switch",
       "c-legend",
+      "c-map-popup",
       "c-menu",
       "c-notification-center",
       "c-pager",
@@ -27214,6 +27337,7 @@
       "c-toolbar",
       "c-tour",
       "c-tree",
+      "c-virtual-list",
       "c-widget-state"
     ],
     "--color-text-strong": [
@@ -29660,6 +29784,14 @@
       "composed": true
     },
     {
+      "name": "contour:state-change",
+      "payload": [
+        "state",
+        "src"
+      ],
+      "composed": true
+    },
+    {
       "name": "contour:collapse",
       "payload": [
         "collapsed"
@@ -29671,6 +29803,15 @@
       "payload": [
         "count",
         "expanded"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:cluster-select",
+      "payload": [
+        "id",
+        "index",
+        "label"
       ],
       "composed": true
     },
@@ -30296,7 +30437,8 @@
         "count",
         "crs",
         "mode",
-        "operator"
+        "operator",
+        "validation"
       ],
       "composed": true
     },

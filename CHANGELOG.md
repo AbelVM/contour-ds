@@ -3,6 +3,27 @@
 Notable changes to Contour, in [Keep a Changelog](https://keepachangelog.com/)
 form. The project follows [Semantic Versioning](https://semver.org/).
 
+## [1.16.0] - 2026-12-06
+
+Closes the remaining Contour-DS upstream gaps from Libreship review_11 section
+10 that 1.15.0 did not already ship. Each item is wired and tested in
+`tests/unit/upstream-11.test.mjs`; the rest of the section 10 ledger is either
+already present in 1.15.0 or is a Libreship-side (non-Contour) concern.
+
+### Added
+
+- **Large-list capacity indicator (U-11):** `contour-virtual-list` accepts `capacity` — a hard cap on the data set distinct from the render window. Past the cap it shows the first `capacity` rows and a `role="status"` line ("Showing {shown} of {total}"), and emits `contour:cap` once per change, so a consumer drops its ad hoc capped label.
+- **Cluster list/detail contract (U-77):** the `contour-map-popup` cluster list is a `role="listbox"` of selectable options with stable `data-cluster-id`, a controlled `cluster-selected` id, roving keyboard, and a `contour:cluster-select` event (`id`, `index`, `label`).
+- **Toolbar scope / form / disabled / loading (U-86):** `contour-toolbar` accepts `scope` (reflected as `data-scope`), `form`/`name` (associated onto generated buttons), and host-level `disabled`/`loading` (plus per-action `disabled`/`loading` object flags), with `aria-busy` while loading.
+- **Controlled widget state machine (U-75):** `contour-widget-state` accepts a canonical `state` (`ready`/`loading`/`error`/`empty`/`offline`/`partial`), derives it from the load flags when absent, reflects `data-state`, and emits `contour:state-change`.
+- **Map-legend collision accounting (U-81):** `contour-map-legend` accepts `placed`/`candidate`/`dropped` and renders a `role="status"` collision line so a reader knows a dense map dropped overlapping labels.
+- **Spatial-filter validation state (U-84):** `contour-spatial-filter` reflects `data-validation` and includes `validation` in the `contour:spatial-filter` commit payload.
+- **Tooltip Escape fallback (U-87):** `contour-tooltip` closes the non-popover `position:fixed` fallback on Escape (a `popover:auto` tooltip already light-dismisses natively).
+
+### Changed
+
+- **Compatibility range:** the Libreship contract publishes and enforces `>=1.16.0 <2.0.0`.
+
 ## [1.15.0] - 2026-12-05
 
 Closes upstream change requests U-33…U-44 against Contour 1.14.0. Each item

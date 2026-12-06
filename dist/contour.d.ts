@@ -134,9 +134,9 @@ export interface ContourLiveBadgeElement extends ContourElement{label?:S;state?:
 export interface ContourLoadingElement extends ContourElement{label?:S;}
 export interface ContourMapAreaElement extends ContourElement{attribution?:S;"attribution-mark"?:S;scale?:S;controls?:S;"style-name"?:S;fallback?:S;}
 export interface ContourMapFooterElement extends ContourElement{brand?:S;}
-export interface ContourMapLegendElement extends ContourElement{items?:S;label?:S;collapsed?:boolean;selectable?:boolean;ramp?:S;breaks?:S;}
+export interface ContourMapLegendElement extends ContourElement{items?:S;label?:S;collapsed?:boolean;selectable?:boolean;ramp?:S;breaks?:S;placed?:number;candidate?:number;dropped?:number;}
 export interface ContourMapPanelElement extends ContourElement{}
-export interface ContourMapPopupElement extends ContourElement{content?:S;image?:S;"image-alt"?:S;"cluster-count"?:number;"cluster-expanded"?:boolean;"cluster-items"?:S;closable?:boolean;}
+export interface ContourMapPopupElement extends ContourElement{content?:S;image?:S;"image-alt"?:S;"cluster-count"?:number;"cluster-expanded"?:boolean;"cluster-items"?:S;"cluster-selected"?:S;closable?:boolean;}
 export interface ContourMapSlotElement extends ContourElement{attribution?:S;scale?:S;chrome?:S;}
 export interface ContourMarkElement extends ContourElement{src?:S;icon?:S;label?:S;}
 export interface ContourMeasureElement extends ContourDataElement{label?:S;"unit-label"?:S;value?:S;point?:S;line?:S;unit?:S;src?:S;}
@@ -227,15 +227,15 @@ export interface ContourTimeSliderElement extends ContourElement{label?:S;value?
 export interface ContourTimelineElement extends ContourDataElement{items?:S;src?:S;}
 export interface ContourToastElement extends ContourElement{message?:S;variant?:S;duration?:number;action?:S;}
 export interface ContourTocFullElement extends ContourElement{items?:S;src?:S;}
-export interface ContourToolbarElement extends ContourElement{actions?:S;overflow?:number;}
+export interface ContourToolbarElement extends ContourElement{actions?:S;overflow?:number;scope?:S;disabled?:boolean;loading?:boolean;form?:S;name?:S;}
 export interface ContourTooltipElement extends ContourElement{text?:S;anchor?:S;delay?:number;trigger?:S;position?:S;placement?:S;}
 export interface ContourTourElement extends ContourElement{steps?:S;current?:S;open?:boolean;persist?:boolean;}
 export interface ContourTreeElement extends ContourElement{items?:S;src?:S;"item-height"?:S;}
 export interface ContourTreeGridElement extends ContourElement{items?:S;rows?:S;expanded?:S;loading?:S;error?:S;empty?:S;}
 export interface ContourVersionControlElement extends ContourFormElementBase{options?:S;items?:S;value?:S;name?:S;}
 export interface ContourVersionBannerFullElement extends ContourElement{message?:S;link?:S;href?:S;dismissible?:boolean;}
-export interface ContourVirtualListElement extends ContourElement{items?:S;"item-height"?:S;orientation?:S;sticky?:boolean;}
-export interface ContourWidgetStateElement extends ContourElement{loading?:S;error?:S;empty?:S;retry?:S;src?:S;"analysis-state"?:S;}
+export interface ContourVirtualListElement extends ContourElement{items?:S;"item-height"?:S;orientation?:S;sticky?:boolean;capacity?:number;}
+export interface ContourWidgetStateElement extends ContourElement{loading?:S;error?:S;empty?:S;retry?:S;src?:S;"analysis-state"?:S;state?:S;}
 export type ContourShadowMarkup = Record<string, string>;
 export declare function renderShadowDSD(tag: string, attrs?: string, light?: string): string | null;
 export declare const SHADOW_MARKUP: ContourShadowMarkup;
@@ -660,7 +660,7 @@ declare global { interface HTMLElementTagNameMap {
   }
 interface Window { Contour: ContourAPI; ContourShadowTemplates: ContourShadowMarkup; ContourShadowParts: Record<string, string[]>; ContourEvents: Record<string, { payload: string[]; composed: boolean }>; } }
 
-export type ContourEventName = "contour:activate" | "contour:add" | "contour:annotation-action" | "contour:activity-clear" | "contour:activity-filter" | "contour:activity-select" | "contour:rendered" | "contour:cap" | "contour:action" | "contour:break-change" | "contour:style-resolved" | "contour:advanced-toggle" | "contour:affordance-activate" | "contour:aggregate" | "contour:bearing" | "contour:bin-hover" | "contour:btn-group-change" | "contour:brush-start" | "contour:brush-end" | "contour:brush" | "contour:change" | "contour:collapse" | "contour:cluster-toggle" | "contour:clear" | "contour:clear-all" | "contour:close" | "contour:copy" | "contour:default" | "contour:duplicate" | "contour:apply" | "contour:dash-action" | "contour:diff-activate" | "contour:dismiss" | "contour:toast-action" | "contour:draw-start" | "contour:drag" | "contour:do-dont-activate" | "contour:docs-nav-select" | "contour:dragend" | "contour:dragstart" | "contour:drop" | "contour:elevation-select" | "contour:empty-action" | "contour:filter" | "contour:filter-change" | "contour:error" | "contour:export" | "contour:refresh" | "contour:hide" | "contour:hover" | "contour:input" | "contour:invalid" | "contour:inspect-action" | "contour:layer-opacity" | "contour:layer-rename" | "contour:layer-duplicate" | "contour:layer-zoom" | "contour:zoom" | "contour:layer-projection" | "contour:layer-remove" | "contour:layer-reorder" | "contour:layer-toggle" | "contour:layer-visibility" | "contour:legend-toggle" | "contour:leave" | "contour:load" | "contour:map-control" | "contour:map-style" | "contour:map-attach" | "contour:map-ready" | "contour:map-detach" | "contour:map-popup-reposition" | "contour:map-viewport" | "contour:mode-change" | "contour:scope-change" | "contour:move" | "contour:open" | "contour:page" | "contour:ready" | "contour:read" | "contour:remove" | "contour:rename" | "contour:share" | "contour:reorder" | "contour:row-action" | "contour:range-change" | "contour:resize" | "contour:retry" | "contour:chart-zoom" | "contour:brownout" | "contour:offline" | "contour:online" | "contour:parse-error" | "contour:loop-change" | "contour:pause" | "contour:play" | "contour:seek" | "contour:select" | "contour:selection" | "contour:search" | "contour:spatial-filter" | "contour:split-change" | "contour:speed-change" | "contour:showcase-activate" | "contour:step-activate" | "contour:step-select" | "contour:step-change" | "contour:show" | "contour:sort" | "contour:column-toggle" | "contour:submit" | "contour:stream-state" | "contour:tab-change" | "contour:theme-change" | "contour:tick" | "contour:time-change" | "contour:time-range-change" | "contour:toggle" | "contour:view-enter" | "contour:view-leave";
+export type ContourEventName = "contour:activate" | "contour:add" | "contour:annotation-action" | "contour:activity-clear" | "contour:activity-filter" | "contour:activity-select" | "contour:rendered" | "contour:cap" | "contour:action" | "contour:break-change" | "contour:style-resolved" | "contour:advanced-toggle" | "contour:affordance-activate" | "contour:aggregate" | "contour:bearing" | "contour:bin-hover" | "contour:btn-group-change" | "contour:brush-start" | "contour:brush-end" | "contour:brush" | "contour:change" | "contour:state-change" | "contour:collapse" | "contour:cluster-toggle" | "contour:cluster-select" | "contour:clear" | "contour:clear-all" | "contour:close" | "contour:copy" | "contour:default" | "contour:duplicate" | "contour:apply" | "contour:dash-action" | "contour:diff-activate" | "contour:dismiss" | "contour:toast-action" | "contour:draw-start" | "contour:drag" | "contour:do-dont-activate" | "contour:docs-nav-select" | "contour:dragend" | "contour:dragstart" | "contour:drop" | "contour:elevation-select" | "contour:empty-action" | "contour:filter" | "contour:filter-change" | "contour:error" | "contour:export" | "contour:refresh" | "contour:hide" | "contour:hover" | "contour:input" | "contour:invalid" | "contour:inspect-action" | "contour:layer-opacity" | "contour:layer-rename" | "contour:layer-duplicate" | "contour:layer-zoom" | "contour:zoom" | "contour:layer-projection" | "contour:layer-remove" | "contour:layer-reorder" | "contour:layer-toggle" | "contour:layer-visibility" | "contour:legend-toggle" | "contour:leave" | "contour:load" | "contour:map-control" | "contour:map-style" | "contour:map-attach" | "contour:map-ready" | "contour:map-detach" | "contour:map-popup-reposition" | "contour:map-viewport" | "contour:mode-change" | "contour:scope-change" | "contour:move" | "contour:open" | "contour:page" | "contour:ready" | "contour:read" | "contour:remove" | "contour:rename" | "contour:share" | "contour:reorder" | "contour:row-action" | "contour:range-change" | "contour:resize" | "contour:retry" | "contour:chart-zoom" | "contour:brownout" | "contour:offline" | "contour:online" | "contour:parse-error" | "contour:loop-change" | "contour:pause" | "contour:play" | "contour:seek" | "contour:select" | "contour:selection" | "contour:search" | "contour:spatial-filter" | "contour:split-change" | "contour:speed-change" | "contour:showcase-activate" | "contour:step-activate" | "contour:step-select" | "contour:step-change" | "contour:show" | "contour:sort" | "contour:column-toggle" | "contour:submit" | "contour:stream-state" | "contour:tab-change" | "contour:theme-change" | "contour:tick" | "contour:time-change" | "contour:time-range-change" | "contour:toggle" | "contour:view-enter" | "contour:view-leave";
 export interface ContourEventMap {
   "contour:activate": { files: unknown; label: unknown; row: unknown; value: unknown };
   "contour:add": { value: unknown };
@@ -683,8 +683,10 @@ export interface ContourEventMap {
   "contour:brush-end": { end: unknown; range: unknown; start: unknown; value: unknown };
   "contour:brush": { end: unknown; range: unknown; start: unknown; value: unknown };
   "contour:change": { checked: unknown; color: unknown; direction: unknown; draft: unknown; end: unknown; files: unknown; high: unknown; index: unknown; low: unknown; month: unknown; name: unknown; paused: unknown; query: unknown; speed: unknown; start: unknown; unit: unknown; value: unknown; values: unknown; year: unknown };
+  "contour:state-change": { state: unknown; src: unknown };
   "contour:collapse": { collapsed: unknown };
   "contour:cluster-toggle": { count: unknown; expanded: unknown };
+  "contour:cluster-select": { id: unknown; index: unknown; label: unknown };
   "contour:clear": Record<string, unknown>;
   "contour:clear-all": Record<string, unknown>;
   "contour:close": { count: unknown; index: unknown; label: unknown; message: unknown; open: unknown; value: unknown };
@@ -762,7 +764,7 @@ export interface ContourEventMap {
   "contour:select": { area: unknown; col: unknown; expanded: unknown; href: unknown; index: unknown; key: unknown; label: unknown; labels: unknown; level: unknown; path: unknown; range: unknown; result: unknown; row: unknown; rows: unknown; series: unknown; value: unknown };
   "contour:selection": { mode: unknown; value: unknown };
   "contour:search": { query: unknown };
-  "contour:spatial-filter": { action: unknown; count: unknown; crs: unknown; mode: unknown; operator: unknown };
+  "contour:spatial-filter": { action: unknown; count: unknown; crs: unknown; mode: unknown; operator: unknown; validation: unknown };
   "contour:split-change": { value: unknown; width: unknown; height: unknown };
   "contour:speed-change": { speed: unknown };
   "contour:showcase-activate": { title: unknown };

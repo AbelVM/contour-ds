@@ -5425,6 +5425,16 @@
     color: var(--color-on-primary);
   }
 
+  /* U-86: disabled and loading action states. */
+  .c-toolbar__btn:disabled,
+  .c-toolbar__btn[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .c-toolbar__btn.is-loading {
+    color: var(--color-text-muted);
+  }
+
 /* 25. SHEET / PANEL (map side panel) */
   .c-sheet {
     display: none;
@@ -6609,6 +6619,8 @@
      corner over the rounded rim. */
   .c-virtual-list__item:first-child { border-start-start-radius: var(--radius-md); border-start-end-radius: var(--radius-md); }
   .c-virtual-list__item:last-child { border-end-start-radius: var(--radius-md); border-end-end-radius: var(--radius-md); border-block-end: none; }
+  /* U-11: capacity status line — a capped large list says how much it shows. */
+  .c-virtual-list__capacity { padding: var(--space-2xs) var(--space-sm); border-block-start: 1px solid var(--color-border); font-size: var(--type-sm); color: var(--color-text-muted); }
   /* -- Command palette --------------------------------------------------- */
   .c-command-palette {
     border: 1px solid var(--color-border);
@@ -7417,7 +7429,9 @@
 
   .c-map-footer__brand { font-weight: var(--weight-medium); color: var(--color-text-muted); }
   .c-map-popup__cluster { display: grid; gap: calc(var(--space-3xs) * var(--density, 1)); }
-  .c-map-popup__cluster-item { font-size: var(--type-sm); }
+  /* U-77: cluster list is a listbox of selectable options. */
+  .c-map-popup__cluster-item { font-size: var(--type-sm); padding: var(--space-3xs) var(--space-2xs); border-radius: var(--radius-sm); cursor: pointer; }
+  .c-map-popup__cluster-item[aria-selected="true"] { background: var(--color-surface-2); }
   .c-map-popup__cluster-list { margin: 0; padding: 0; list-style: none; }
 
   .c-measure__unit-select { font-size: var(--type-sm); pointer-events: auto; }
@@ -11754,6 +11768,11 @@
     display: flex;
     justify-content: space-between;
     font-family: var(--font-mono);
+    font-size: var(--type-micro);
+    color: var(--color-text-subtle);
+  }
+  /* U-81: collision/capacity accounting line. */
+  .c-map-legend__collision {
     font-size: var(--type-micro);
     color: var(--color-text-subtle);
   }

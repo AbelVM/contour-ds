@@ -120,6 +120,16 @@
     color: var(--color-on-primary);
   }
 
+  /* U-86: disabled and loading action states. */
+  .c-toolbar__btn:disabled,
+  .c-toolbar__btn[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .c-toolbar__btn.is-loading {
+    color: var(--color-text-muted);
+  }
+
 /* 25. SHEET / PANEL (map side panel) */
   .c-sheet {
     display: none;

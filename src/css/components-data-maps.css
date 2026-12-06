@@ -1352,6 +1352,11 @@
     font-size: var(--type-micro);
     color: var(--color-text-subtle);
   }
+  /* U-81: collision/capacity accounting line. */
+  .c-map-legend__collision {
+    font-size: var(--type-micro);
+    color: var(--color-text-subtle);
+  }
 
   /* selectable: each row toggles a layer's visibility (aria-pressed). */
   .c-map-legend--interactive .c-map-legend__item {

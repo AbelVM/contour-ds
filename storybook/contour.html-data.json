@@ -5863,7 +5863,7 @@
       "name": "contour-map-legend",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-map-legend` (complete-widget). Variants: c-map-legend--interactive. Elements: c-map-legend__breaks, c-map-legend__item, c-map-legend__list, c-map-legend__ramp, c-map-legend__swatch."
+        "value": "Contour component `c-map-legend` (complete-widget). Variants: c-map-legend--interactive. Elements: c-map-legend__breaks, c-map-legend__collision, c-map-legend__item, c-map-legend__list, c-map-legend__ramp, c-map-legend__swatch."
       },
       "attributes": [
         {
@@ -5871,8 +5871,16 @@
           "description": "Attribute for c-map-legend."
         },
         {
+          "name": "candidate",
+          "description": "Attribute for c-map-legend."
+        },
+        {
           "name": "collapsed",
           "description": "Boolean attribute for c-map-legend."
+        },
+        {
+          "name": "dropped",
+          "description": "Attribute for c-map-legend."
         },
         {
           "name": "items",
@@ -5880,6 +5888,10 @@
         },
         {
           "name": "label",
+          "description": "Attribute for c-map-legend."
+        },
+        {
+          "name": "placed",
           "description": "Attribute for c-map-legend."
         },
         {
@@ -5950,6 +5962,10 @@
         },
         {
           "name": "cluster-items",
+          "description": "Attribute for c-map-popup."
+        },
+        {
+          "name": "cluster-selected",
           "description": "Attribute for c-map-popup."
         },
         {
@@ -11416,7 +11432,27 @@
           "description": "Attribute for c-toolbar."
         },
         {
+          "name": "disabled",
+          "description": "Boolean attribute for c-toolbar."
+        },
+        {
+          "name": "form",
+          "description": "Attribute for c-toolbar."
+        },
+        {
+          "name": "loading",
+          "description": "Boolean attribute for c-toolbar."
+        },
+        {
+          "name": "name",
+          "description": "Attribute for c-toolbar."
+        },
+        {
           "name": "overflow",
+          "description": "Attribute for c-toolbar."
+        },
+        {
+          "name": "scope",
           "description": "Attribute for c-toolbar."
         },
         {
@@ -11693,9 +11729,13 @@
       "name": "contour-virtual-list",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-virtual-list` (complete-widget). Elements: c-virtual-list__inner, c-virtual-list__item, c-virtual-list__scroller, c-virtual-list__spacer, c-virtual-list__spacer--bottom, c-virtual-list__spacer--top."
+        "value": "Contour component `c-virtual-list` (complete-widget). Elements: c-virtual-list__capacity, c-virtual-list__inner, c-virtual-list__item, c-virtual-list__scroller, c-virtual-list__spacer, c-virtual-list__spacer--bottom, c-virtual-list__spacer--top."
       },
       "attributes": [
+        {
+          "name": "capacity",
+          "description": "Attribute for c-virtual-list."
+        },
         {
           "name": "item-height",
           "description": "Attribute for c-virtual-list."
@@ -11769,6 +11809,10 @@
         },
         {
           "name": "src",
+          "description": "Attribute for c-widget-state."
+        },
+        {
+          "name": "state",
           "description": "Attribute for c-widget-state."
         },
         {

@@ -5000,12 +5000,33 @@ define("contour-pivot", ContourPivot);
  * Attributes: `loading`, `error`, `empty`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`.
  */
 class ContourWidgetState extends ContourBase {
-    static get observed() { return ["loading", "error", "empty", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache", "analysis-state"]; }
-    static get properties() { return { loading: { attribute: "loading" }, error: { attribute: "error" }, empty: { attribute: "empty" }, retry: { attribute: "retry" }, src: { attribute: "src" }, "analysis-state": { attribute: "analysis-state" } }; }
+    static get observed() { return ["loading", "error", "empty", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache", "analysis-state", "state"]; }
+    static get properties() { return { loading: { attribute: "loading" }, error: { attribute: "error" }, empty: { attribute: "empty" }, retry: { attribute: "retry" }, src: { attribute: "src" }, "analysis-state": { attribute: "analysis-state" }, state: { attribute: "state" } }; }
+    // U-75: a stable controlled state machine. The host sets `state` to one
+    // canonical value (ready/loading/error/empty/offline/partial); when absent
+    // it is derived from the load flags so a widget that only sets
+    // loading/error/empty still reports one vocabulary. Reflected as
+    // data-state and announced via contour:state-change on change.
+    _effectiveState() {
+      const explicit = (this.getAttribute("state") || "").trim();
+      if (explicit) return explicit;
+      if (this.hasAttribute("error")) return "error";
+      if (this.hasAttribute("loading")) return "loading";
+      if (this.hasAttribute("empty")) return "empty";
+      const as = (this.getAttribute("analysis-state") || "").trim();
+      if (as === "partial" || as === "stale") return "partial";
+      return "ready";
+    }
     render() {
       this.classList.add("c-widget-state");
       wireStates(this);
       loadRemote(this, []);
+      const state = this._effectiveState();
+      if (state) this.setAttribute("data-state", state); else this.removeAttribute("data-state");
+      if (this._widgetStateKey !== state) {
+        this._widgetStateKey = state;
+        this.dispatchEvent(new CustomEvent("contour:state-change", { bubbles: true, composed: true, detail: { state, src: this.getAttribute("src") || "" } }));
+      }
       if (renderStates(this, "widget-state")) return;
       // R34-162: reflect the shared analysis state (loading/stale/partial/
       // filtered/selected/locked/pinned) as data-analysis-state + a label so a

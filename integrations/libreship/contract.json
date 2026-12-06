@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "generatedFrom": "contour-ds",
-  "version": "1.15.0",
-  "compatibility": ">=1.15.0 <2.0.0",
+  "version": "1.16.0",
+  "compatibility": ">=1.16.0 <2.0.0",
   "components": [
     "contour-accordion",
     "contour-activity",
@@ -627,12 +627,21 @@
       "values",
       "year"
     ],
+    "contour:state-change": [
+      "state",
+      "src"
+    ],
     "contour:collapse": [
       "collapsed"
     ],
     "contour:cluster-toggle": [
       "count",
       "expanded"
+    ],
+    "contour:cluster-select": [
+      "id",
+      "index",
+      "label"
     ],
     "contour:clear": [],
     "contour:clear-all": [],
@@ -946,7 +955,8 @@
       "count",
       "crs",
       "mode",
-      "operator"
+      "operator",
+      "validation"
     ],
     "contour:split-change": [
       "value",

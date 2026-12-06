@@ -2445,8 +2445,8 @@ class ContourSplitMap extends ContourBase {
 // axis — the continuous counterpart to the discrete `items`, mirroring
 // `contour-legend`'s `ramp`/`breaks` contract.
 class ContourMapLegend extends ContourBase {
-    static get observed() { return ["items", "label", "collapsed", "selectable", "ramp", "breaks"]; }
-    static get properties() { return { items: { attribute: "items" }, label: { attribute: "label" }, collapsed: { attribute: "collapsed", type: Boolean }, selectable: { attribute: "selectable", type: Boolean }, ramp: { attribute: "ramp" }, breaks: { attribute: "breaks" } }; }
+    static get observed() { return ["items", "label", "collapsed", "selectable", "ramp", "breaks", "placed", "candidate", "dropped"]; }
+    static get properties() { return { items: { attribute: "items" }, label: { attribute: "label" }, collapsed: { attribute: "collapsed", type: Boolean }, selectable: { attribute: "selectable", type: Boolean }, ramp: { attribute: "ramp" }, breaks: { attribute: "breaks" }, placed: { attribute: "placed", type: Number }, candidate: { attribute: "candidate", type: Number }, dropped: { attribute: "dropped", type: Number } }; }
     render() {
       this.classList.add("c-map-legend");
       const label = this.getAttribute("label") || labelText(this, "legend", "Legend");
@@ -2532,6 +2532,27 @@ class ContourMapLegend extends ContourBase {
           const rows = list.querySelectorAll(".c-map-legend__item");
           rows.forEach((row, i) => row.setAttribute("tabindex", i === 0 ? "0" : "-1"));
         }
+      }
+      // U-81: label-collision/capacity accounting. A dense map drops labels that
+      // would overlap; the legend reports placed/candidate/dropped counts and an
+      // accessible sentence so the reader knows the map is not showing every
+      // label. Rendered only when the host supplies the counts.
+      const placed = Number(this.getAttribute("placed"));
+      const candidate = Number(this.getAttribute("candidate"));
+      const dropped = Number(this.getAttribute("dropped"));
+      const hasCollision = [placed, candidate, dropped].some((n) => Number.isFinite(n) && n > 0);
+      let collisionEl = this.querySelector(".c-map-legend__collision");
+      if (hasCollision) {
+        if (!collisionEl) { collisionEl = document.createElement("div"); collisionEl.className = "c-map-legend__collision"; this.appendChild(collisionEl); }
+        collisionEl.setAttribute("role", "status");
+        collisionEl.setAttribute("aria-live", "polite");
+        const parts = [];
+        if (Number.isFinite(placed)) parts.push(labelText(this, "placed", "{n} placed").replace("{n}", String(placed)));
+        if (Number.isFinite(candidate)) parts.push(labelText(this, "candidate", "{n} candidates").replace("{n}", String(candidate)));
+        if (Number.isFinite(dropped)) parts.push(labelText(this, "dropped", "{n} dropped").replace("{n}", String(dropped)));
+        collisionEl.textContent = parts.join(", ");
+      } else if (collisionEl) {
+        collisionEl.remove();
       }
     }
     enhance() {
