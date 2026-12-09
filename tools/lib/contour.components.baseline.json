@@ -8,7 +8,7 @@
     "elements": 1001,
     "variants": 168,
     "states": 491,
-    "tokens": 3127,
+    "tokens": 3125,
     "vars": 16,
     "inputs": 40,
     "tokensIndexed": 219
@@ -20376,8 +20376,6 @@
         "--border-width-thick",
         "--color-surface-1",
         "--dur-base",
-        "--dur-fast",
-        "--ease-spring",
         "--ease-standard",
         "--shadow-lg",
         "--space-md",
@@ -27758,7 +27756,6 @@
       "c-segmented",
       "c-select",
       "c-sheet",
-      "c-side-sheet",
       "c-skip-link",
       "c-sortable-list",
       "c-split-view",
@@ -27837,7 +27834,6 @@
     ],
     "--ease-spring": [
       "c-alert",
-      "c-side-sheet",
       "c-toast"
     ],
     "--ease-standard": [

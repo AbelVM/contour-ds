@@ -1,7 +1,7 @@
 {
   "version": "1.16.0",
-  "builtAt": "2026-12-09T10:10:52.244Z",
-  "sourceRevision": "2e6b3ae1ee03b5c346379ea849220a8ba0118f1d",
+  "builtAt": "2026-12-09T10:13:37.461Z",
+  "sourceRevision": "e90b6403366d0780acecb1e5026200a0b61a39fe",
   "sources": {
     "src/css/base.css": {
       "bytes": 14891,
@@ -104,9 +104,9 @@
       "sha256": "d8ab9cab9e4c2ff0"
     },
     "src/css/components-misc-widgets.css": {
-      "bytes": 26290,
-      "mtimeMs": 1796810822888.4497,
-      "sha256": "8138c75689e828ce"
+      "bytes": 26284,
+      "mtimeMs": 1796811105604.9219,
+      "sha256": "afb7e2be38873b96"
     },
     "src/css/components-navigation.css": {
       "bytes": 15128,
@@ -424,26 +424,26 @@
       "sha256": "e3c004dac0dd251e"
     },
     "index.html": {
-      "bytes": 1832826,
-      "mtimeMs": 1796810727795.0159,
-      "sha256": "4d9f4c09760eaaa9"
+      "bytes": 1832824,
+      "mtimeMs": 1796811154224.1836,
+      "sha256": "e09894cf9c0d25c9"
     }
   },
   "outputs": {
-    "contour.css": 496496,
-    "contour.min.css": 330955,
+    "contour.css": 496490,
+    "contour.min.css": 330950,
     "contour.js": 89404,
     "contour.min.js": 37881,
     "contour.tokens.json": 63924,
     "contour.themes.json": 24190,
-    "contour.components.json": 666145,
+    "contour.components.json": 666054,
     "docs/index.json": 6989,
     "registry/registry.json": 8952,
     "svg/contour-mark.svg": 1727,
-    "surfaces/contour-core.min.css": 226737,
-    "surfaces/contour-data.min.css": 304896,
-    "surfaces/contour-docs.min.css": 244323,
-    "surfaces/contour-landing.min.css": 235191,
+    "surfaces/contour-core.min.css": 226732,
+    "surfaces/contour-data.min.css": 304891,
+    "surfaces/contour-docs.min.css": 244318,
+    "surfaces/contour-landing.min.css": 235186,
     "contour-wc-content.esm.min.js": 65074,
     "contour-wc-core.esm.min.js": 90519,
     "contour-wc-dashboard.esm.min.js": 252072,
@@ -876,7 +876,7 @@
     },
     "stories/registered-elements.stories.js": {
       "bytes": 32698,
-      "mtimeMs": 1796810729674.053,
+      "mtimeMs": 1796811156082.2185,
       "sha256": "edbd156bb4ee9743"
     },
     "stories/select.stories.js": {

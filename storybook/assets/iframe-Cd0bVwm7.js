@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-BSYnia28.js";e();

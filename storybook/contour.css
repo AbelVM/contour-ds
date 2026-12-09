@@ -2601,7 +2601,7 @@
   }
 
   @container (inline-size < 24rem) {
-    .c-tabs__list { gap: calc(var(--space-3xs) * 0.2 * var(--density, 1)); }
+    .c-tabs__list { gap: calc(var(--space-3xs) * 0.2); }
     .c-tabs__tab { padding-inline: var(--space-xs); font-size: var(--type-xs); }
   }
 
@@ -3016,9 +3016,9 @@
     display: inline-grid;
     place-items: center;
     grid-auto-flow: column;
-    gap: calc(var(--space-3xs) * 0.5 * var(--density, 1));
-    inline-size: calc((var(--space-sm) + var(--space-2xs)) * var(--density, 1));
-    block-size: calc((var(--space-sm) + var(--space-2xs)) * var(--density, 1));
+    gap: calc(var(--space-3xs) * 0.5);
+    inline-size: calc(var(--space-sm) + var(--space-2xs));
+    block-size: calc(var(--space-sm) + var(--space-2xs));
   }
   .c-scheme-toggle__sun,
   .c-scheme-toggle__moon,
@@ -3383,7 +3383,7 @@
     appearance: none;
     inline-size: var(--space-md);
     block-size: var(--space-md);
-    margin-block-start: calc(var(--space-2xs) * -1 * var(--density, 1));
+    margin-block-start: calc(var(--space-2xs) * -1);
     border-radius: 50%;
     background: var(--color-surface-1);
     border: var(--border-width-thick) solid var(--color-primary);
@@ -3430,7 +3430,7 @@
     font-family: var(--font-mono);
     font-size: var(--type-micro);
     color: var(--color-text-subtle);
-    margin-block-start: calc(var(--space-3xs) * -1 * var(--density, 1));
+    margin-block-start: calc(var(--space-3xs) * -1);
 /* Ticks are position: absolute, so the host needs a containing block or they position against BODY; class rule covers the upgraded host, element selector covers the pre-upgrade custom element. */
     position: relative;
   }
@@ -6234,7 +6234,7 @@
     overflow-wrap: anywhere;
   }
   .c-shortcut__key {
-    padding: calc(var(--space-3xs) * 0.4 * var(--density, 1)) var(--space-2xs);
+    padding: calc(var(--space-3xs) * 0.4) var(--space-2xs);
     border-radius: var(--radius-xs);
     background: var(--color-surface-3);
     font-family: var(--font-mono);
@@ -6343,7 +6343,7 @@
     align-items: center;
   }
   .c-avatar-group .c-avatar {
-    margin-inline-start: calc(var(--space-2xs) * -1 * var(--density, 1));
+    margin-inline-start: calc(var(--space-2xs) * -1);
     border: 2px solid var(--color-surface-1);
   }
   .c-avatar-group .c-avatar:first-child {
@@ -6616,8 +6616,8 @@
   }
   .c-notification-center__panel:not([hidden]) { opacity: 1; translate: 0 0; @starting-style { opacity: 0; translate: 0 calc(var(--reveal-distance) * 0.2); } }
   .c-notification-center__item { padding: var(--space-2xs) var(--space-xs); font-size: var(--type-sm); }
-  .c-notification-center__badge { position: absolute;     inset-block-start: calc(var(--space-3xs) * -1 * var(--density, 1));
-    inset-inline-end: calc(var(--space-3xs) * -1 * var(--density, 1));
+  .c-notification-center__badge { position: absolute;     inset-block-start: calc(var(--space-3xs) * -1);
+    inset-inline-end: calc(var(--space-3xs) * -1);
     z-index: var(--z-raised); }
   /* -- Stepper (form) ---------------------------------------------------- */
   .c-stepper { display: block; }
@@ -6711,14 +6711,14 @@
      anchored to; the live gesture is the `transform` offset. Using one property
      per concern means RTL needs no mirror — `translate` is already logical —
      and a swipe + restore can never double-apply. */
-  .c-side-sheet { position: fixed; inset-block: 0; inline-size: min(24rem, 90vw); z-index: var(--z-drawer); background: var(--color-surface-1); box-shadow: var(--shadow-lg); padding: var(--space-md); translate: 100% 0; transform: translate(var(--sheet-swipe-x, 0), 0); transition: translate var(--dur-base) var(--ease-standard), transform var(--dur-fast) var(--ease-spring); overflow-y: auto; scrollbar-gutter: stable; touch-action: pan-y; }
+  .c-side-sheet { position: fixed; inset-block: 0; inline-size: min(24rem, 90vw); z-index: var(--z-drawer); background: var(--color-surface-1); box-shadow: var(--shadow-lg); padding: var(--space-md); transform: translateX(100%); transition: transform var(--dur-base) var(--ease-standard); overflow-y: auto; scrollbar-gutter: stable; touch-action: pan-y; }
   /* R33-110: swipe-to-close drag (transform composes with the open/close translate). */
-  .c-side-sheet.is-swiping { transition: none; }
-  .c-side-sheet.is-open { translate: 0 0; }
+  .c-side-sheet.is-swiping { transform: translateX(var(--sheet-swipe-x, 0px)); transition: none; }
+  .c-side-sheet.is-open { transform: translateX(0); }
 /* Side and size contract (R20 T-19): sheet anchors to named edge and slides off toward it. */
   .c-side-sheet--end { inset-inline-end: 0; }
-  .c-side-sheet--start { inset-inline-start: 0; translate: -100% 0; }
-  .c-side-sheet--start.is-open { translate: 0 0; }
+  .c-side-sheet--start { inset-inline-start: 0; transform: translateX(-100%); }
+  .c-side-sheet--start.is-open { transform: translateX(0); }
   .c-side-sheet--sm { inline-size: min(18rem, 90vw); }
   .c-side-sheet--md { inline-size: min(24rem, 90vw); }
   .c-side-sheet--lg { inline-size: min(32rem, 90vw); }
@@ -6968,8 +6968,8 @@
   }
   .c-notification-center__badge {
     position: absolute;
-    inset-block-start: calc(var(--space-3xs) * -1 * var(--density, 1));
-    inset-inline-end: calc(var(--space-3xs) * -1 * var(--density, 1));
+    inset-block-start: calc(var(--space-3xs) * -1);
+    inset-inline-end: calc(var(--space-3xs) * -1);
     z-index: var(--z-raised);
   }
   .c-stepper__prev, .c-stepper__next { /* inherits c-btn */ }
