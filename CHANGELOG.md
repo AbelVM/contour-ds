@@ -3,6 +3,62 @@
 Notable changes to Contour, in [Keep a Changelog](https://keepachangelog.com/)
 form. The project follows [Semantic Versioning](https://semver.org/).
 
+## [1.17.0] - 2026-12-09
+
+Closes review_36 (118 findings) across five batches: guide stability and
+performance budgets, scroller/focus operability gates, a shared
+control-height/icon/focus-shadow token layer, template recipes replacing
+inline styles, WC error-state and i18n seams, and honest Storybook
+evidence (a11y scoping, visual baselines 37 → 62 elements, published
+bundle economics). Two shipped bugs were caught by the new composition
+arms and fixed (combobox Escape throw; field submit focus).
+
+### Added
+
+- **Shared control heights (R36-091):** `--control-height` (3rem), `--control-height-sm` (2.125rem) and `--control-height-lg` (3.25rem), re-derived per density scope; buttons, inputs, selects and segmented controls derive their height from the one token per size step so mixed rows align by construction.
+- **Icon scale (R36-099):** `--icon-xs` … `--icon-xl` (0.75–1.5rem); 44 raw rem svg sizes swept onto the scale.
+- **Focus shadow token (R36-094):** `--shadow-focus` (2px ring + 4px halo) shared by inputs, range thumbs, spatial filter and map chrome; the chart 3px halo remains the one documented plot-edge exception.
+- **Visited links (R36-107):** `--color-link-visited` and an `a:visited` rule stepping toward muted text for wayfinding.
+- **In-flow FAB (R36-009):** `.c-fab--flow` — static placement with a documented ≥4px clearance contract; the fixed `.c-fab` stays viewport-edge only.
+- **Template recipes (R36-014/R36-115):** dashboard/map/landing/documentation layout that lived in template `<style>` blocks and inline styles now ships as recipe classes in `patterns.css` (`c-dash-*`, `c-map-shell`, `c-landing-field`, `c-docs-nav__pager-arrow`) plus a `u-mis-auto` utility. Chart-colour host vars stay inline by design.
+- **Guide workflow specimen (R36-021):** a worked route-planning composition (map + layer panel + readout + KPI + compute + provenance) in the recipes section.
+- **Gate arms:** scroller-operability and focus-in-clip arms in `check-reflow` (planted self-tests); fragment JS-off overflow, load-CLS and longtask budgets in `guide-hydration`; flush-shell clearance in `press-feedback`; density-floor lint in `check-density`; sighted category-label arm in `chart-names`; clipped-root fixtures in `contrast-mode`; behaviour-composition arms in `wc-contract`.
+- **Visual baselines (R36-020):** 22 + 15 priority-family stories added to `check-visual` (overlays, map chrome, data charts/tables, everyday controls); 408 baseline PNGs covering 62/250 elements with a generated element × theme × viewport matrix.
+- **Bundle economics (R36-024/R36-035):** per-surface CSS/WC weights and canonical mixed loads (landing ≈83 kB, docs ≈105 kB, map dashboard ≈191 kB gzipped) published in the README; mixed-surface cold-load budget gated in `check-size`.
+
+### Changed
+
+- **Onboarding reveal (R36-016/R36-037):** the guide banner reveals pre-paint (no layout shift) and its column-direction height bug is fixed (502px → 206px at 390px settled).
+- **Install command (R36-051):** wraps below 30rem instead of scrolling behind an invisible edge.
+- **Hydration (R36-073):** element definitions are chunked across frames (8ms budget); longtask max on guide load 361ms → 207ms.
+- **Deferral hook (R36-034):** namespaced to `window.ContourDefineDefer` (the legacy `__contourDefineDefer` name is still read for compatibility).
+- **Density (R36-064/R36-092):** toggles are discrete by design (documented at the `@property` registration); `--density-type` is table-only by design (documented at the token).
+- **Retune traps (R36-061):** `--radius-scale` (root-only) and `--color-primary` (not subtree-retunable) documented at their tokens.
+- **Field errors (R36-067):** error-slot push-down decided explicitly as accepted behaviour (documented at `.c-field__error`).
+- **Storybook size (R36-022):** the committed site (~29 MB) is kept by explicit decision for no-build GitHub Pages serving; maplibre/axe verified as separate lazy chunks; total-size budget (32 MB) added to `check-size`.
+- **Storybook a11y reporting (R36-019):** coverage now scopes honestly — focused files are error-gated (96), catalogue stubs are ledgered separately as todo (3 files, 274 stories) instead of reading as 96 defects.
+- **Compatibility range:** the Libreship contract publishes and enforces `>=1.17.0 <2.0.0`.
+
+### Fixed
+
+- **Combobox Escape threw** `getList is not defined` (renamed helper), so Escape in any combobox failed to close the listbox and leaked to enclosing dialogs (R36-071).
+- **Field submit focus never fired:** validation dispatches `invalid` on the form-associated host, but the handler only accepted the inner input (R36-071).
+- **Guide CLS:** load CLS 0.485 → 0.0001 at 390px (pre-paint onboarding reveal); scroll CLS 9.24 → 0.32 fast-scroll / 0.018 slow-scroll (guide `.ds-example` content-visibility removed; pre-upgrade tabs/dashboard-grid layout rules).
+- **Element count (R36-108):** the stamp counter now counts `define()` + `shadow()` literals + the `SHADOW_SLOTS` loop — 416 elements (250 light + 166 shadow), replacing the stale 251.
+- **Malformed JSON (R36-078):** bad `items`/`series`/`values` attributes now render the block’s `__error` state instead of a silent empty region (all 9 `warnBadJson` sites).
+- **Validation i18n (R36-084):** field error messages route through the `labels` seam (`validation-required/-type/-pattern/-length/-range/-step`) with the native message as fallback.
+- **Ellipsis full values (R36-011):** `title` attributes at every WC-generated truncation site; header-nav and `.u-truncate` documented as the authored-markup exceptions.
+- **Empty states (R36-033):** the 11 ledgered `__empty` classes now carry real `__empty/__loading/__error` rules in their home sheets.
+- **Brand header container step (R36-059):** the `@container` gap step targeted the container itself and never fired; container-type moved to `.c-header`.
+- **Landing hero (R36-086/R36-027):** the hero now carries the contour motif via the shipped `.c-plate--contour` treatment instead of empty quadrants.
+- **Starters (R36-118):** KPI label/value order corrected; “Compute route” marked as a demo placeholder.
+- **Spatial chart fixture (R36-040):** category labels added via `axis.x.values`; `chart-names` gained the sighted-label arm.
+
+### Removed
+
+- **`.c-card--feed` content-visibility (R36-018):** variable-height cards no longer carry `content-visibility: auto` (the 200px estimate caused scroll-anchor jumps); CV is restricted to fixed-geometry surfaces. Consumers with fixed-height card grids may opt in locally.
+- **Map template `<style>` block (R36-014):** moved to `patterns.css` as `.c-map-shell` recipes (panel background corrected from the undefined `--color-surface` to `--color-surface-1`).
+
 ## [1.16.0] - 2026-12-06
 
 Closes the remaining Contour-DS upstream gaps from Libreship review_11 section

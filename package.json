@@ -1,6 +1,6 @@
 {
   "name": "contour-ds",
-  "version": "1.16.0",
+  "version": "1.17.0",
   "description": "A token-driven design system for spatial interfaces",
   "license": "MIT",
   "type": "module",
@@ -210,7 +210,7 @@
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
   },
-  "author": "Abel Vázquez Montoro",
+  "author": "Abel V\u00e1zquez Montoro",
   "repository": {
     "type": "git",
     "url": "https://github.com/AbelVM/contour-ds.git"

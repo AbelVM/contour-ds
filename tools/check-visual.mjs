@@ -109,6 +109,22 @@ const STORIES = [
   "contour-elements--breadcrumb",
   "contour-elements--install",
   "contour-elements--code",
+  // R36-020 tranche 2: everyday interactive controls (forms/navigation/
+  // feedback families) — the highest-traffic surfaces after tranche 1.
+  "contour-forms-radio-list--default",
+  "contour-forms-switch--default",
+  "contour-forms-calendar--default",
+  "contour-content-carousel--default",
+  "contour-navigation-pagination--default",
+  "contour-overlays-tooltip--default",
+  "contour-ui-badge--default",
+  "contour-feedback-alert--default",
+  "contour-feedback-banner--default",
+  "contour-ui-chip--default",
+  "contour-feedback-accordion--default",
+  "contour-navigation-stepper--default",
+  "contour-map-timeslider--default",
+  "contour-map-layerswitch--default",
 ];
 
 const THEMES = ["light", "dark"];
