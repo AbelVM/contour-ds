@@ -464,11 +464,13 @@
   /* A live indicator that says when the data was last refreshed. */
   .c-dash-freshness {
     display: inline-flex;
+    flex: 0 0 auto;
     align-items: center;
     gap: var(--space-2xs);
     font-family: var(--font-mono);
     font-size: var(--type-micro);
     color: var(--color-text-subtle);
+    white-space: nowrap;
   }
 
 /* RECIPE FRAME — complete screen rendered in a device frame for in-context judgment. */
@@ -532,6 +534,12 @@
     background: var(--color-canvas);
     overflow: clip;
     container-type: inline-size;
+  }
+
+  /* R36-010: the frame clips at its radius (overflow: clip); controls at
+     its edges lose an outward focus ring. Draw rings inside the frame. */
+  .c-recipe__frame :focus-visible {
+    outline-offset: -2px;
   }
 
   .c-recipe__frame-bar {

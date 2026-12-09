@@ -99,9 +99,18 @@ const browser = await chromium.launch();
 const fails = [];
 const seen = {};
 
-const newPage = async (js = true) => {
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: js });
+const newPage = async (js = true, opts = {}) => {
+  const ctx = await browser.newContext({ viewport: { width: opts.width || 1440, height: opts.height || 900 }, javaScriptEnabled: js });
   const page = await ctx.newPage();
+  if (opts.instrument) {
+    // R36-037: layout-shift + longtask observers installed before any page
+    // script runs, so load-time shifts and tasks are captured from t=0.
+    await page.addInitScript(() => {
+      window.__cls = 0; window.__long = [];
+      try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: "layout-shift", buffered: true }); } catch {}
+      try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__long.push(Math.round(e.duration)); }).observe({ type: "longtask", buffered: true }); } catch {}
+    });
+  }
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e).slice(0, 160)));
   // Off-origin loads (maplibre/highlight CDNs) are not part of the hydration
@@ -171,7 +180,7 @@ await Promise.all(
       ui += 1;
       if (k >= units.length) return;
       const unit = units[k];
-      const { ctx, page, errors } = await newPage(true);
+      const { ctx, page, errors } = await newPage(true, { instrument: true });
       await page.goto(`${base}/frag-${k}`, { waitUntil: "load" });
       await page.waitForTimeout(800);
       let y = 0;
@@ -198,8 +207,19 @@ await Promise.all(
       if (r.undefinedTags.length) probs.push(`undefined tags: ${r.undefinedTags.join(", ")}`);
       if (r.upgraded !== r.instances) probs.push(`${r.instances - r.upgraded} of ${r.instances} un-upgraded: ${JSON.stringify(r.strays)}`);
       if (errors.length) probs.push(`page errors: ${errors.slice(0, 2).join(" | ")}`);
+      // R36-037: scroll-hydration CLS per unit. Hydration changes some
+      // specimens' heights (authored fallback vs generated scaffolding);
+      // a unit whose own scroll shifts badly is a regression even if the
+      // full-page total stays under budget.
+      const unitCls = await page.evaluate(() => Math.round((window.__cls || 0) * 10000) / 10000).catch(() => 0);
+      // Budget is a ratchet from measurement (R36-037): worst unit measured
+      // 0.43 at this gate's fast scroll step (70ms/1500px, run-to-run
+      // variance ±0.08); the same page scrolled at reading speed measures
+      // 0.018 total. 0.5 catches gross regressions (pre-fix full-page
+      // fast-scroll CLS was 9.24) without flaking on hydration timing.
+      if (unitCls > 0.5) probs.push(`scroll CLS ${unitCls} > 0.5 budget`);
       // A unit with no web components has nothing to hydrate; that is a pass.
-      unitResults[k] = { label: unit.label, ok: probs.length === 0, instances: r.instances, probs };
+      unitResults[k] = { label: unit.label, ok: probs.length === 0, instances: r.instances, cls: unitCls, probs };
       await ctx.close();
     }
   }),
@@ -227,9 +247,66 @@ for (const r of unitResults) if (!r.ok) fails.push(`unit ${r.label}: ${r.probs.j
   await ctx.close();
 }
 
+// 5. R36-039: every fragment unit reflows CSS-only (JS off) at 390px — the
+// per-fragment harness. A fragment that overflows on its own page is a
+// layout break the assembled page's clause 1 cannot attribute.
+{
+  let fi = 0;
+  const fragFails = [];
+  await Promise.all(
+    Array.from({ length: Math.min(jobs, units.length) }, async () => {
+      for (;;) {
+        const k = fi;
+        fi += 1;
+        if (k >= units.length) return;
+        const { ctx, page } = await newPage(false, { width: 390, height: 844 });
+        await page.goto(`${base}/frag-${k}`, { waitUntil: "load" });
+        const r = await page.evaluate(() => ({
+          sw: document.documentElement.scrollWidth,
+          cw: document.documentElement.clientWidth,
+        }));
+        if (r.sw > r.cw + 1) fragFails.push(`unit ${units[k].label}: scrollWidth ${r.sw} > clientWidth ${r.cw} at 390px (JS off)`);
+        await ctx.close();
+      }
+    }),
+  );
+  seen.fragmentOverflow = fragFails;
+  for (const f of fragFails) fails.push(f);
+}
+
+// 6. R36-037/R36-073: load CLS and longtask budgets on the full page @390.
+// Load CLS budget 0.1 (measured 0.0001 after the pre-paint onboarding
+// reveal); longtask max 300ms / total 1500ms (measured max 207ms after
+// chunked hydration defines; pre-fix max was 361ms).
+{
+  const { ctx, page, errors } = await newPage(true, { width: 390, height: 844, instrument: true });
+  await page.goto(`${base}/index.html`, { waitUntil: "load" });
+  await page.waitForTimeout(6000);
+  // Observer callbacks are async; under load they can lag the evaluate.
+  // Poll briefly until the longtask buffer has been delivered at least once
+  // (a zero count after a full guide load is a delivery failure, not data).
+  for (let i = 0; i < 20; i++) {
+    const n = await page.evaluate(() => (window.__long || []).length).catch(() => 0);
+    if (n > 0) break;
+    await page.waitForTimeout(250);
+  }
+  const r = await page.evaluate(() => ({
+    cls: Math.round((window.__cls || 0) * 10000) / 10000,
+    longMax: Math.max(0, ...(window.__long || [])),
+    longTotal: (window.__long || []).reduce((a, b) => a + b, 0),
+    longCount: (window.__long || []).length,
+  }));
+  seen.loadPerf = r;
+  if (r.cls > 0.1) fails.push(`load CLS ${r.cls} > 0.1 budget @390px`);
+  if (r.longMax > 300) fails.push(`longtask max ${r.longMax}ms > 300ms budget @390px load`);
+  if (r.longTotal > 1500) fails.push(`longtask total ${r.longTotal}ms > 1500ms budget @390px load`);
+  if (errors.length) fails.push(`page errors during perf clause: ${errors.slice(0, 2).join(" | ")}`);
+  await ctx.close();
+}
+
 await browser.close();
 server.close();
-const brief = { jsOff: seen.jsOff, onLoad: { ...seen.onLoad, pending: seen.onLoad.pending?.length }, units: seen.units, deepLink: seen.deepLink };
+const brief = { jsOff: seen.jsOff, onLoad: { ...seen.onLoad, pending: seen.onLoad.pending?.length }, units: seen.units, deepLink: seen.deepLink, fragmentOverflow: seen.fragmentOverflow?.length ?? null, loadPerf: seen.loadPerf, unitClsMax: Math.max(0, ...unitResults.map((r) => r.cls || 0)) };
 console.log("guide-hydration:", JSON.stringify(brief));
 if (fails.length) { console.error(`FAIL (${fails.length}):\n  ` + fails.join("\n  ")); process.exit(1); }
 console.log(`PASS — JS-off renders all 27 sections; deferral is real; a full scroll hydrates every instance across ${units.length} unit(s) from ${fragments.length} fragments; a deep link arrives hydrated`);

@@ -363,7 +363,7 @@
                 A single command with a copy button — the most-used component on any
                 documentation site.
               </p>
-              <div class="c-install">
+              <div class="c-install" role="group" aria-label="Install command">
                 <span class="c-install__prompt" aria-hidden="true">$</span>
                 <code class="c-install__command" id="ds-install-cmd">npm install omt-router</code>
                 <button class="c-btn c-btn--ghost c-btn--icon c-btn--sm c-install__copy" type="button" data-copy="#ds-install-cmd" aria-label="Copy install command">
@@ -415,23 +415,23 @@
               For changelogs and migration guides. The removed line and its replacement sit on
               adjacent rows, so the eye can compare them without counting.
             </p>
-            <div class="c-diff">
-              <div class="c-diff__line">
+            <div class="c-diff" role="list" aria-label="Diff" tabindex="0">
+              <div class="c-diff__line" role="listitem">
                 <span class="c-diff__sign"></span>
                 <span class="c-diff__sign">9</span>
                 <span>const tiles = await loadTiles(url);</span>
               </div>
-              <div class="c-diff__line c-diff__line--del">
+              <div class="c-diff__line c-diff__line--del" role="listitem">
                 <span class="c-diff__sign">−</span>
                 <span class="c-diff__sign">10</span>
                 <span>const r = await route(source, destination);</span>
               </div>
-              <div class="c-diff__line c-diff__line--add">
+              <div class="c-diff__line c-diff__line--add" role="listitem">
                 <span class="c-diff__sign">+</span>
                 <span class="c-diff__sign">10</span>
                 <span>const r = await route(source, destination, profile);</span>
               </div>
-              <div class="c-diff__line">
+              <div class="c-diff__line" role="listitem">
                 <span class="c-diff__sign"></span>
                 <span class="c-diff__sign">11</span>
                 <span></span>
@@ -762,7 +762,7 @@
                     Copy
                   </button>
                 </div>
-                <pre id="ds-code-numbered"><code><span class="c-code__line"><span class="c-code__line-number" aria-hidden="true">1</span>npm install contour-ds</span><span class="c-code__line"><span class="c-code__line-number" aria-hidden="true">2</span>pnpm add contour-ds</span><span class="c-code__line"><span class="c-code__line-number" aria-hidden="true">3</span>yarn add contour-ds</span></code></pre>
+                <pre id="ds-code-numbered" tabindex="0" role="region" aria-label="Code sample"><code><span class="c-code__line"><span class="c-code__line-number" aria-hidden="true">1</span>npm install contour-ds</span><span class="c-code__line"><span class="c-code__line-number" aria-hidden="true">2</span>pnpm add contour-ds</span><span class="c-code__line"><span class="c-code__line-number" aria-hidden="true">3</span>yarn add contour-ds</span></code></pre>
             </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">

@@ -511,6 +511,24 @@
     }
   }
 
+  /* R36-051: below 30rem the command wraps instead of scrolling behind an
+     invisible edge — the install instruction is the primary content on a
+     phone and must be fully readable without hunting for a scroller. Kept as
+     a sibling rule (not nested bare declarations) so the minifier flattens
+     it to valid flat CSS. */
+  @media (width < 30rem) {
+    .c-install {
+      flex-wrap: wrap;
+    }
+
+    /* Specificity matches the nested base rule (.c-install .c-install__command). */
+    .c-install .c-install__command {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      flex: 1 1 auto;
+    }
+  }
+
 /* DIFF — for changelogs and migration guides. */
   .c-diff {
     border: 1px solid var(--color-border);

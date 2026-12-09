@@ -455,6 +455,11 @@ class ContourInstallFull extends ContourBase {
     static get properties() { return { command: { attribute: "command" }, prompt: { attribute: "prompt" }, copyable: { attribute: "copyable" } }; }
     render() {
       this.classList.add("c-install");
+      // R36-050: the install block scrolls horizontally when the command is
+      // wider than its container, so it is a named group; the copy button
+      // inside is a tab stop that scrolls it into view.
+      if (!this.hasAttribute("role")) this.setAttribute("role", "group");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "install-command", "Install command"));
       const prompt = this.getAttribute("prompt") || "$";
       const command = this.getAttribute("command") || "";
       if (command) {
@@ -1056,6 +1061,12 @@ class ContourCode extends ContourBase {
       }
       // Wrap authored code text in a pre so it picks up padding.
       const pre = this.ensure("pre", () => { const el = document.createElement("pre"); return el; });
+      // R36-050: the pre is the code block's horizontal scroller; name it
+      // and make it keyboard-focusable (the .c-code pre:focus-visible rule
+      // already insets its ring inside the overflow:hidden root).
+      if (!pre.hasAttribute("tabindex")) pre.setAttribute("tabindex", "0");
+      if (!pre.hasAttribute("role")) pre.setAttribute("role", "region");
+      if (!pre.hasAttribute("aria-label")) pre.setAttribute("aria-label", labelText(this, "code-sample", "Code sample"));
       Array.from(this.childNodes).forEach((n) => {
         if (n === pre || (n.nodeType === 1 && (n.classList.contains("c-code__head") || n.classList.contains("c-code__copy")))) return;
         pre.appendChild(n);

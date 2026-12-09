@@ -42,6 +42,18 @@
   }
 
   /* ---------------------------------------------------------------------
+     Code-sample scrollers (guide-only, R36-050)
+     ---------------------------------------------------------------------
+     Every snippet <pre> scrolls horizontally at narrow widths. Make each
+     one a named, keyboard-focusable scroll region so its content is
+     reachable without a pointer. Guide chrome only — the snippet markup
+     consumers copy is the specimen's, not this generated disclosure. */
+  $$(".ds-code__pre").forEach((pre) => {
+    if (!pre.hasAttribute("tabindex")) pre.setAttribute("tabindex", "0");
+    if (!pre.hasAttribute("aria-label")) pre.setAttribute("aria-label", "Code sample");
+  });
+
+  /* ---------------------------------------------------------------------
      First-visit onboarding (guide-only)
      ---------------------------------------------------------------------
      A dismissable welcome banner that appears once per browser. Tracks
@@ -131,6 +143,12 @@
 
       updateSteps();
       onboard.dataset.visible = "true";
+      // R36-037: the shell prefix reveals the banner pre-paint with
+      // data-instant (no transition, no layout shift). Remove the flag now
+      // that the first paint is done so dismissal animates normally.
+      if (onboard.dataset.instant) {
+        requestAnimationFrame(() => onboard.removeAttribute("data-instant"));
+      }
       // R34-79: announce the first-visit tips once, politely. The banner is a
       // visual affordance; a screen-reader user is told it exists without the
       // page shifting, taking focus, or modalizing the first-run experience.

@@ -16,7 +16,7 @@ The [style guide](index.html) is the specification and the test suite.
 - **Dark/light themes** via `light-dark()` and `color-scheme`
 - **258 components** across 14 stylesheets (landing, docs, dashboard, data)
 - **323 design tokens** — colours, typography, space, shape, motion, density
-- **Web components** — 251 custom elements (`<contour-*>`, `<contour-shadow-*>`) with attribute reactivity
+- **Web components** — 416 custom elements (`<contour-*>`, `<contour-shadow-*>`) with attribute reactivity
 - **DTCG 2025.10** token export (Format + Resolver documents) and a **shadcn registry**
 - **WCAG 2.2 AA** — contrast, focus, reflow, reduced motion, forced colours
 - **Self-hosted fonts** — IBM Plex (Sans, Mono, Condensed), subsetted, OFL 1.1

@@ -64,7 +64,7 @@ const VIEWS = [
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const MEASURE = () => {
+const MEASURE = (focusArm = true) => {
   const de = document.documentElement;
   const vw = de.clientWidth;
   const clippedBy = (el) => {
@@ -181,7 +181,116 @@ const MEASURE = () => {
     }
   }
 
+  // Scroller-operability arm (R36-050): a horizontal scroller whose content
+  // overflows must be named and keyboard-reachable — focusable itself or
+  // containing focusable descendants — or its overflowed content is
+  // unreachable without a pointer.
+  const badScrollers = [];
+  for (const el of document.querySelectorAll("body *")) {
+    const cs = getComputedStyle(el);
+    if (!/(auto|scroll)/.test(cs.overflowX)) continue;
+    if (cs.display === "none" || cs.visibility === "hidden") continue;
+    if (el.scrollWidth <= el.clientWidth + 1) continue;
+    const named = !!((el.getAttribute("aria-label") || "").trim() || (el.getAttribute("aria-labelledby") || "").trim());
+    const ti = el.getAttribute("tabindex");
+    const selfFocusable = ti !== null && ti !== "-1";
+    const kids = el.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+    if (!named || (!selfFocusable && kids.length === 0)) {
+      const who = el.tagName.toLowerCase() + (typeof el.className === "string" && el.className.trim() ? "." + el.className.trim().split(/\s+/)[0] : "");
+      badScrollers.push({ who, named, selfFocusable, kids: kids.length, sw: el.scrollWidth, cw: el.clientWidth });
+    }
+  }
+
+  // Focus-in-clip arm (R36-010): a focus ring (positive outline-offset or an
+  // outward box-shadow) drawn inside a non-scrollable clipped ancestor is
+  // cut off at the clip edge. Extent comes from the focused element's
+  // computed style plus a CSSOM scan of :focus/:focus-visible rules (the
+  // latter because programmatic focus does not reliably match
+  // :focus-visible). Scrollable ancestors are exempt: focus scrolls the
+  // ring into view there.
+  const clippedRings = [];
+  if (focusArm) {
+    const shadowExtent = (bs) => {
+      if (!bs || bs === "none") return 0;
+      let max = 0;
+      for (const part of bs.split(/,(?![^()]*\))/)) {
+        const lens = part.match(/-?\d+(?:\.\d+)?px/g) || [];
+        // box-shadow lengths: offset-x offset-y blur spread
+        const spread = parseFloat(lens[3] || "0");
+        const blur = parseFloat(lens[2] || "0");
+        max = Math.max(max, spread + blur);
+      }
+      return max;
+    };
+    const ringRules = [];
+    const walkRules = (rules) => {
+      for (const rule of rules || []) {
+        if (rule.cssRules) walkRules(rule.cssRules);
+        const sel = rule.selectorText;
+        if (!sel || !/:focus/.test(sel)) continue;
+        const st = rule.style;
+        const off = parseFloat(st.outlineOffset || "0") || 0;
+        const ow = parseFloat(st.outlineWidth || "0") || 0;
+        const extent = Math.max(shadowExtent(st.boxShadow), st.outlineStyle && st.outlineStyle !== "none" ? off + ow : 0);
+        if (extent > 0) ringRules.push({ sel: sel.replace(/:focus-visible|:focus-within|:focus/g, ""), extent });
+      }
+    };
+    for (const sheet of document.styleSheets) {
+      try { walkRules(sheet.cssRules); } catch { /* cross-origin sheet: skip */ }
+    }
+    // Freeze transitions so computed outline-offset reads the settled value,
+    // not a mid-transition frame (the base :focus-visible rule transitions
+    // outline-offset, which otherwise reports a phantom extent).
+    const freeze = document.createElement("style");
+    freeze.textContent = "*, *::before, *::after { transition: none !important; animation: none !important; }";
+    document.head.appendChild(freeze);
+    const focusables = document.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+    for (const el of focusables) {
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      const cs0 = getComputedStyle(el);
+      if (cs0.display === "none" || cs0.visibility === "hidden") continue;
+      let extent = 0;
+      for (const rr of ringRules) {
+        try { if (el.matches(rr.sel)) extent = Math.max(extent, rr.extent); } catch { /* selector list with pseudo we stripped imperfectly */ }
+      }
+      try { el.focus({ preventScroll: true }); } catch { continue; }
+      const cs = getComputedStyle(el);
+      const ow = parseFloat(cs.outlineWidth || "0") || 0;
+      const off = parseFloat(cs.outlineOffset || "0") || 0;
+      if (cs.outlineStyle && cs.outlineStyle !== "none") extent = Math.max(extent, off + ow);
+      // NOTE: computed box-shadow is deliberately NOT counted here — a
+      // button's resting elevation shadow (0 6px 18px) is not a focus ring.
+      // Shadow rings enter extent only via the CSSOM :focus-rule scan above.
+      if (el.blur) el.blur();
+      if (extent <= 0) continue;
+      for (let p = el.parentElement; p; p = p.parentElement) {
+        const pcs = getComputedStyle(p);
+        const clipX = /(hidden|clip)/.test(pcs.overflowX);
+        const clipY = /(hidden|clip)/.test(pcs.overflowY);
+        if (!clipX && !clipY) continue;
+        const pr = p.getBoundingClientRect();
+        const bl = parseFloat(pcs.borderLeftWidth || "0") || 0;
+        const br = parseFloat(pcs.borderRightWidth || "0") || 0;
+        const bt = parseFloat(pcs.borderTopWidth || "0") || 0;
+        const bb = parseFloat(pcs.borderBottomWidth || "0") || 0;
+        const hit =
+          (clipX && (r.left - (pr.left + bl) < extent || (pr.right - br) - r.right < extent)) ||
+          (clipY && (r.top - (pr.top + bt) < extent || (pr.bottom - bb) - r.bottom < extent));
+        if (hit) {
+          const who = el.tagName.toLowerCase() + (typeof el.className === "string" && el.className.trim() ? "." + el.className.trim().split(/\s+/)[0] : "");
+          const clipWho = p.tagName.toLowerCase() + (typeof p.className === "string" && p.className.trim() ? "." + p.className.trim().split(/\s+/)[0] : "");
+          clippedRings.push({ who, clip: clipWho, extent: Math.round(extent) });
+          break;
+        }
+      }
+    }
+    freeze.remove();
+  }
+
   return {
+    badScrollers: badScrollers.slice(0, 5),
+    clippedRings: clippedRings.slice(0, 5),
     overflow: de.scrollWidth - vw,
     scrollW: de.scrollWidth,
     clientW: vw,
@@ -232,7 +341,7 @@ try {
         // counted as bare, and a late reflow was missed.
         await page.waitForFunction(() => !!window.Contour, { timeout: 8000 }).catch(() => {});
         await page.waitForTimeout(250);
-        const r = await page.evaluate(MEASURE).catch(() => null);
+        const r = await page.evaluate(MEASURE, view.contract).catch(() => null);
         compared++;
         if (!r) { failures.push(`${page_path} ${theme} ${view.label}: page did not load`); continue; }
         tablesSeen += r.tableCount;
@@ -256,6 +365,12 @@ try {
         }
         for (const s of r.squished || []) {
           failures.push(`${page_path} ${theme} ${view.label}: squished control ${s.who} ("${s.text}") width=${s.width}px height=${s.height}px`);
+        }
+        for (const s of r.badScrollers || []) {
+          failures.push(`${page_path} ${theme} ${view.label}: inoperable scroller ${s.who} (named=${s.named} selfFocusable=${s.selfFocusable} focusableKids=${s.kids}; scrollW ${s.sw} vs clientW ${s.cw})`);
+        }
+        for (const s of r.clippedRings || []) {
+          failures.push(`${page_path} ${theme} ${view.label}: focus ring of ${s.who} clipped by ${s.clip} (extent ${s.extent}px)`);
         }
       }
       await ctx.close();
@@ -290,6 +405,31 @@ try {
     failures.push("check-reflow self-test: squish detector failed to catch planted crushed segmented option");
   } else {
     proofs.push(`squish self-test caught planted crush (${selfRes.squished[0].who} "${selfRes.squished[0].text}" width=${selfRes.squished[0].width}px height=${selfRes.squished[0].height}px)`);
+  }
+
+  // Self-test arms (R36-050/R36-010): a planted unnamed, unfocusable scroller
+  // and a planted focus ring clipped by an overflow:hidden ancestor must
+  // both be caught before the sweep's silence means anything.
+  const selfCtx2 = await browser.newContext({ viewport: { width: 320, height: 844 } });
+  const selfPage2 = await selfCtx2.newPage();
+  await selfPage2.setContent(`<!doctype html><html><head><style>
+    .clip { overflow: hidden; width: 120px; height: 60px; }
+    .ring:focus { outline: 2px solid #000; outline-offset: 4px; }
+  </style></head><body>
+    <div style="overflow-x:auto;width:80px"><div style="width:300px">wide content</div></div>
+    <div class="clip"><button class="ring" style="margin:2px">B</button></div>
+  </body></html>`);
+  const selfRes2 = await selfPage2.evaluate(MEASURE, true);
+  await selfCtx2.close();
+  if (!selfRes2.badScrollers || !selfRes2.badScrollers.length) {
+    failures.push("check-reflow self-test: scroller arm failed to catch planted unnamed unfocusable scroller");
+  } else {
+    proofs.push(`scroller self-test caught planted inoperable scroller (${selfRes2.badScrollers[0].who})`);
+  }
+  if (!selfRes2.clippedRings || !selfRes2.clippedRings.length) {
+    failures.push("check-reflow self-test: focus-in-clip arm failed to catch planted clipped ring");
+  } else {
+    proofs.push(`focus-in-clip self-test caught planted clipped ring (${selfRes2.clippedRings[0].who} in ${selfRes2.clippedRings[0].clip})`);
   }
 
   const ctxNoJs = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });

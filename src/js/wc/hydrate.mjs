@@ -21,7 +21,7 @@ const visited = new Set();
 
 const defineNow = (name, cls) => {
   // R31-42: this is deliberately NOT core's define() — core's define consults
-  // window.__contourDefineDefer, which would re-defer the very element we are
+  // the ContourDefineDefer hook, which would re-defer the very element we are
   // defining (an infinite loop). It is the one place that must bypass the hook,
   // so it registers directly. Keep it in lockstep with core's define().
   if (customElements.get(name)) { PENDING.delete(name); return; }
@@ -57,15 +57,32 @@ const tick = () => {
     if (sec.getBoundingClientRect().top > bottom) continue;
     visited.add(sec);
   }
+  const eligible = [];
   for (const [name, cls] of [...PENDING]) {
-    for (const sec of visited) if (sec.querySelector(name)) { defineNow(name, cls); break; }
+    for (const sec of visited) if (sec.querySelector(name)) { eligible.push([name, cls]); break; }
   }
   // Chrome outside any section (header, footer, overlays) hydrates at once.
   for (const [name, cls] of [...PENDING]) {
-    const inst = typeof document === "undefined" ? null : document.querySelector(name);
-    if (inst && !inst.closest("section[id]")) defineNow(name, cls);
+    const inst = document.querySelector(name);
+    if (inst && !inst.closest("section[id]")) eligible.push([name, cls]);
   }
-  if (!PENDING.size && listener && typeof window !== "undefined") { window.removeEventListener("scroll", listener); window.removeEventListener("resize", listener); window.removeEventListener("hashchange", jump); listener = null; }
+  // R36-073: defining every eligible element synchronously upgrades and
+  // renders all their instances in one task (measured 311ms longtasks on
+  // guide load). Spread the defines across frames with a small time budget
+  // so hydration yields to input and paint; defineNow is idempotent, so
+  // overlapping ticks cannot double-define.
+  let i = 0;
+  const step = () => {
+    const deadline = performance.now() + 8;
+    while (i < eligible.length && performance.now() < deadline) {
+      const [name, cls] = eligible[i];
+      i += 1;
+      if (PENDING.has(name)) defineNow(name, cls);
+    }
+    if (i < eligible.length) { requestAnimationFrame(step); return; }
+    if (!PENDING.size && listener && typeof window !== "undefined") { window.removeEventListener("scroll", listener); window.removeEventListener("resize", listener); window.removeEventListener("hashchange", jump); listener = null; }
+  };
+  step();
 };
 
 let queued = false;
@@ -84,7 +101,9 @@ const isLazyDocument = () => {
 };
 
 if (isLazyDocument()) {
-  window.__contourDefineDefer = (name, cls) => {
+  // R36-034: namespaced hook (core reads ContourDefineDefer first, legacy
+  // __contourDefineDefer as fallback for external consumers).
+  window.ContourDefineDefer = (name, cls) => {
     if (HYDRATE_ALL || customElements.get(name)) return false;
     PENDING.set(name, cls);
     if (!listener) {

@@ -619,14 +619,18 @@ export function inventory() {
     if (!wcSlots[block] || !wcSlots[block].length) wcSlots[block] = [...slots];
   }
 
+  const registered = registeredElements();
+
   return {
     root: ROOT,
     components: {
       count: components.length,
       names: components,
       // The number of custom elements actually registered by the build,
-      // counted from `customElements.define` calls rather than by hand.
-      elements: registeredElements(),
+      // counted from the registration calls rather than by hand (R36-108).
+      elements: registered.total,
+      elementsLight: registered.light,
+      elementsShadow: registered.shadow,
       // must match, or a gate cannot tell a real change from a Set ordering.
       rules: Object.fromEntries(
         [...byComponent].map(([k, v]) => [
@@ -725,21 +729,38 @@ export function toJson(inv = inventory()) {
 
 /**
  * The number of custom elements the build registers, counted from the
- * `customElements.define(...)` calls in `src/js/wc/`. The published "365
- * custom elements" figure in README was hand-typed and went stale while every
- * gate was green; this counts it instead.
+ * registration calls in `src/js/wc/`. The published "365 custom elements"
+ * figure in README was hand-typed and went stale while every gate was green;
+ * this counts it instead.
  *
- * Light-DSD and shadow-DSD wrappers both call `define()`, so the count is the
- * number of distinct names handed to it — not the number of call sites.
+ * Three registration shapes exist and all three must be counted (R36-108):
+ * `define("name", …)` literals, `shadow("name", …)` literals (the helper
+ * calls define internally), and the SHADOW_SLOTS loop in shadow.mjs, which
+ * registers one `contour-shadow-<block>` wrapper per listed block with no
+ * literal name at the call site. Counting only define() literals reported
+ * 251 while the runtime registers 416.
  */
 function registeredElements() {
   const names = new Set();
   const dir = join(ROOT, "src/js/wc");
-  if (!existsSync(dir)) return 0;
+  if (!existsSync(dir)) return { total: 0, light: 0, shadow: 0 };
   for (const f of readdirSync(dir)) {
     if (!f.endsWith(".mjs")) continue;
     const text = readFileSync(join(dir, f), "utf8");
     for (const m of text.matchAll(/define\(\s*["']([a-z][a-z0-9-]*)["']/g)) names.add(m[1]);
+    for (const m of text.matchAll(/shadow\(\s*["']([a-z][a-z0-9-]*)["']/g)) names.add(m[1]);
+    if (f === "shadow.mjs") {
+      const start = text.indexOf("const SHADOW_SLOTS");
+      if (start >= 0) {
+        const end = text.indexOf("\n  };", start);
+        const region = text.slice(start, end > start ? end : undefined);
+        const tags = new Set(["div", "button", "span", "a", "kbd", "label", "nav"]);
+        for (const m of region.matchAll(/"([a-z0-9-]+)"/g)) {
+          if (!tags.has(m[1])) names.add("contour-shadow-" + m[1]);
+        }
+      }
+    }
   }
-  return names.size;
+  const shadowCount = [...names].filter((n) => n.startsWith("contour-shadow-")).length;
+  return { total: names.size, light: names.size - shadowCount, shadow: shadowCount };
 }

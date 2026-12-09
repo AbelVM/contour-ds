@@ -69,7 +69,7 @@
       <!-- ===================== TOOLBAR ===================== -->
       <div class="c-dash-toolbar">
         <h1 class="c-dash-toolbar__title">Routing analytics</h1>
-        <div class="c-dash-toolbar__actions">
+        <div class="c-dash-toolbar__actions" role="group" aria-label="Toolbar actions">
           <div class="c-instrument">
             <span class="c-instrument__item">EPSG:4326<span class="c-instrument__value">WGS84</span></span>
             <span class="c-instrument__item">zoom<span class="c-instrument__value">0.0</span></span>
@@ -221,7 +221,7 @@
                     <button class="c-map-slot__control" type="button" aria-label="Zoom in">+</button>
                     <button class="c-map-slot__control" type="button" aria-label="Zoom out">−</button>
                   </div>
-                  <div class="c-map-panel c-map-panel--top c-map-panel--left">
+                  <div class="c-map-panel c-map-panel--top c-map-panel--left" role="group" aria-label="Map layers">
                     <div class="c-layer-switch">
                       <div class="c-layer-switch__item">
                         <span class="c-layer-switch__swatch c-swatch--line" style="color: var(--color-primary)"></span>
@@ -267,7 +267,7 @@
                   </div>
                 </div>
               </div>
-              <div class="c-map-footer">
+              <div class="c-map-footer" role="region" aria-label="Map footer" tabindex="0">
                 <div class="c-legend" data-classification="quantile">
                   <span class="c-legend__title">Walks per km²</span>
                   <div class="c-legend__ramp" role="none"></div>
@@ -359,7 +359,7 @@
             </div>
           </div>
           <div class="c-panel__body c-panel__body--flush">
-            <div class="c-table-wrap" style="border: 0; border-radius: 0">
+            <div class="c-table-wrap" role="region" aria-label="Table" tabindex="0" style="border: 0; border-radius: 0">
               <table class="c-table c-table--dense" data-sortable>
                 <caption class="visually-hidden">Recent routing computations</caption>
                 <thead>

@@ -203,7 +203,7 @@
             <div>
               <p class="u-mono u-subtle ds-primitive-label">.c-map-footer — bottom bar for charts and tables</p>
 
-          <div class="ds-example" data-generated="wrap"><div class="c-map-footer" data-snippet style="min-block-size: 4rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)">
+          <div class="ds-example" data-generated="wrap"><div class="c-map-footer" data-snippet role="region" aria-label="Map footer" tabindex="0" style="min-block-size: 4rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)">
             <div class="c-box">
               <p style="font-size: var(--type-sm)">Cell 1</p>
             </div>
@@ -468,7 +468,7 @@
                       </a>
                       <a class="c-btn c-btn--outline" href="#recipe-docs">Read the docs</a>
                     </div>
-                    <div class="c-install" style="margin-block-start: var(--space-md)">
+                    <div class="c-install" role="group" aria-label="Install command" style="margin-block-start: var(--space-md)">
                       <span class="c-install__prompt" aria-hidden="true">$</span>
                       <span class="c-install__command">npm install omt-router</span>
                       <button class="c-btn c-btn--ghost c-btn--icon c-btn--sm c-install__copy" type="button" data-copy="#recipe-landing" aria-label="Copy install command">
@@ -774,7 +774,7 @@
                             Copy
                           </button>
                         </div>
-                        <pre id="docs-code-1"><code><span class="t-keyword">import</span> <span class="t-punct">{</span> route <span class="t-punct">}</span> <span class="t-keyword">from</span> <span class="t-string">'omt-router'</span><span class="t-punct">;</span>
+                        <pre id="docs-code-1" tabindex="0" role="region" aria-label="Code sample"><code><span class="t-keyword">import</span> <span class="t-punct">{</span> route <span class="t-punct">}</span> <span class="t-keyword">from</span> <span class="t-string">'omt-router'</span><span class="t-punct">;</span>
 
 <span class="t-keyword">const</span> url = <span class="t-string">'https://tiles.openfreemap.org/planet'</span><span class="t-punct">;</span>
 <span class="t-keyword">const</span> r = <span class="t-keyword">await</span> <span class="t-function">route</span>(<span class="t-punct">[</span><span class="t-number">-3.7038</span><span class="t-punct">,</span> <span class="t-number">40.4168</span><span class="t-punct">]</span><span class="t-punct">,</span> <span class="t-punct">[</span><span class="t-number">-3.6937</span><span class="t-punct">,</span> <span class="t-number">40.4101</span><span class="t-punct">]</span><span class="t-punct">,</span> <span class="t-string">'car'</span><span class="t-punct">,</span> url<span class="t-punct">);</span>
@@ -800,7 +800,7 @@
                         <a class="c-anchor" href="#docs-options" aria-label="Link to Options"><svg aria-hidden="true"><use href="#i-link" /></svg></a>
                       </h2>
 
-                      <div class="c-table-wrap">
+                      <div class="c-table-wrap" role="region" aria-label="Table" tabindex="0">
                         <table class="c-table c-table--compact">
                           <caption class="visually-hidden">Route options</caption>
                           <thead>
@@ -969,7 +969,7 @@
                       <button class="c-segmented__option" type="button" aria-pressed="false">30d</button>
                       <button class="c-segmented__option" type="button" aria-pressed="false">All</button>
                     </div>
-                    <div class="c-dash-toolbar__actions">
+                    <div class="c-dash-toolbar__actions" role="group" aria-label="Toolbar actions">
                       <span class="c-dash-freshness">
                         <span class="c-dot c-dot--live c-dot--accent"></span>
                         Updated 3s ago
@@ -1166,7 +1166,7 @@
                         </div>
                       </div>
                       <div class="c-panel__body c-panel__body--flush">
-                        <div class="c-table-wrap" style="border: 0; border-radius: 0">
+                        <div class="c-table-wrap" role="region" aria-label="Table" tabindex="0" style="border: 0; border-radius: 0">
                           <table class="c-table c-table--dense" data-sortable>
                             <caption class="visually-hidden">Recent routing computations</caption>
                             <thead>

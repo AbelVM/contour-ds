@@ -52,6 +52,8 @@ const FIGURES = {
   specCount: String(inv.components.specCount),
   noSpecimen: String(inv.components.noSpecimen.length),
   elements: String(inv.components.elements),
+  "elements-light": String(inv.components.elementsLight),
+  "elements-shadow": String(inv.components.elementsShadow),
   "components-line": `${inv.components.count} components, ${inv.tokens.unique} design tokens`,
   // Counted from AGENTS.md itself, because "contains ten rules" was already
   // stale there by one: the file had grown an eleventh rule.
@@ -183,8 +185,11 @@ const REWRITES = [
     // the index is pinned to the same figure README publishes.
     file: "llms.txt",
     label: "web component count",
-    re: /Defines \d+\+? custom elements/,
-    to: () => `Defines ${FIGURES.elements} custom elements`,
+    // R36-108: the parenthetical split is derived too — the old text read
+    // "251 custom elements (251 light-DOM + 166 shadow-DOM)", which was
+    // wrong in both numbers (250 + 166 = 416).
+    re: /Defines \d+\+? custom elements \(\d+ light-DOM \+ \d+ shadow-DOM/,
+    to: () => `Defines ${FIGURES.elements} custom elements (${FIGURES["elements-light"]} light-DOM + ${FIGURES["elements-shadow"]} shadow-DOM`,
   },
   {
     // The Storybook overview is a published prose surface, and it was the one

@@ -187,7 +187,7 @@
       <p class="ds-panel__prose">
         the shadow wrappers can emit Declarative Shadow DOM, so a server-rendered page arrives with its shadow trees already attached and needs no JavaScript to look right. <code class="c-kbd">renderShadowDSD(tag, attrs, body)</code> (exported from the web-component entry) returns the markup string, or <code class="c-kbd">null</code> for a tag it does not know; <code class="c-kbd">SHADOW_MARKUP</code> is the full tag → markup record, frozen and mirrored on <code class="c-kbd">globalThis.ContourShadowTemplates</code>. The markup is recorded wherever the module runs, including Node with no <code class="c-kbd">document</code>. The light-DOM <code class="c-kbd">contour-*</code> elements need no server help — they are plain custom elements that upgrade on the client; DSD buys the shadow wrappers, which would otherwise render empty until upgrade.
       </p>
-      <div class="c-table-wrap">
+      <div class="c-table-wrap" role="region" aria-label="Table" tabindex="0">
         <table class="c-table">
           <caption>Shadow wrapper behaviour parity</caption>
           <thead>
@@ -258,7 +258,7 @@
         <strong>Complete widget</strong>
         (autonomous interactive controls with full keyboard navigation, roving tabindex, ARIA roles, form association, and event dispatch, such as combobox, table, dialog, time-slider, and sortable-list). A component that merely renders its HTML markup is not a complete control until it fulfills its interaction, keyboard, form-value and ARIA contracts.
       </p>
-      <div class="c-table-wrap">
+      <div class="c-table-wrap" role="region" aria-label="Table" tabindex="0">
         <table class="c-table">
           <caption>Component completeness and maturity levels</caption>
           <thead>
@@ -328,7 +328,7 @@
         <code class="c-kbd">:root</code>
         ; the system publishes only the Contour names.
       </p>
-      <div class="c-table-wrap">
+      <div class="c-table-wrap" role="region" aria-label="Table" tabindex="0">
         <table class="c-table">
           <caption>Contour / Libreship ownership boundary</caption>
           <thead>
@@ -582,7 +582,7 @@
      <button class="c-btn c-btn--ghost c-btn--sm" type="button" data-wc-demo-batch>Three writes, one batch</button>
      <span class="u-mono" role="status" data-wc-demo-count></span>
    </div>
-   <pre class="c-code"><code>// three writes, three renders
+   <pre class="c-code" tabindex="0" role="region" aria-label="Code sample"><code>// three writes, three renders
 el.setAttribute("value", "129");
 el.setAttribute("delta", "+1");
 el.setAttribute("direction", "down");
@@ -728,7 +728,7 @@ el.batch(() =&gt; {
      another author's shadow root still surfaces its events to the document, and a
      consumer reads the same frozen list from <code class="c-kbd">window.ContourEvents</code>.
    </p>
-   <div class="c-table-wrap">
+   <div class="c-table-wrap" role="region" aria-label="Table" tabindex="0">
      <table class="c-table">
        <thead><tr><th>Event</th><th>Payload keys</th><th>Composed</th></tr></thead>
        <tbody>
@@ -6321,7 +6321,7 @@ el.batch(() =&gt; {
               </div>
             </div>
             <div class="c-panel__body">
-              <div class="c-table-wrap">
+              <div class="c-table-wrap" role="region" aria-label="Table" tabindex="0">
                 <table class="c-table">
                   <caption>Component attribute reference (231 blocks)</caption>
                   <thead>

@@ -520,7 +520,6 @@
     /* Size to the container, not the viewport: 100vw overflowed a padded
        parent by the padding amount at 390px (R28-18 / GC-04 / RT-01). */
     inline-size: min(34rem, 100%);
-    block-size: min(40rem, 100vh);
     block-size: min(40rem, 100dvh);
     contain: layout;
   }

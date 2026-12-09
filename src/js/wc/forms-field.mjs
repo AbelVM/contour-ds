@@ -420,7 +420,11 @@ class ContourField extends ContourBase {
     // and focuses the first invalid control in the form instead of dropping focus to body.
     this.addEventListener("invalid", (e) => {
       const input = this.querySelector("input, textarea, select");
-      if (!input || e.target !== input) return;
+      // R36-071: the form-associated host is itself a listed element (its
+      // ElementInternals validity mirrors required-missing), so validation
+      // fires `invalid` on the HOST as well as on the inner input. Accept
+      // both targets or the host event returns early and focus never moves.
+      if (!input || (e.target !== input && e.target !== this)) return;
       // Do not call reflectValidity() here: setting aria-invalid on the input
       // can re-trigger validation in some engines and recurse. The browser
       // already knows the control is invalid; just focus it.

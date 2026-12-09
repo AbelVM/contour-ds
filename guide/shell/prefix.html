@@ -568,6 +568,19 @@
         </button>
       </div>
     </aside>
+    <!-- R36-037: reveal the banner before first paint (parser-blocking, right
+         after the aside) so its height is reserved from the first frame and
+         contributes no layout shift. guide.js removes data-instant after
+         load so dismissal still animates. No JS / dismissed: stays hidden. -->
+    <script>
+      try {
+        var s = JSON.parse(localStorage.getItem("contour-onboard") || "null");
+        if (!s || !s.dismissed) {
+          var b = document.querySelector("[data-onboard]");
+          if (b) { b.dataset.visible = "true"; b.dataset.instant = "true"; }
+        }
+      } catch (e) {}
+    </script>
 
     <!-- In-page nav at 390px: a section list within the content, visible only
        on narrow viewports where the rail is hidden. Works without JS. -->

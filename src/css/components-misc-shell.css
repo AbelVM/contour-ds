@@ -45,6 +45,7 @@
 
   .c-footer__col a {
     display: block;
+    min-block-size: var(--target-option);
     font-size: var(--type-sm);
     color: var(--color-text-muted);
     text-decoration: none;

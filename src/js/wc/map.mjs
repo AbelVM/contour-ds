@@ -1719,6 +1719,12 @@ class ContourMapFooter extends ContourBase {
      render() {
       this.classList.add("c-map-footer");
       if (!this.hasAttribute("role")) this.setAttribute("role", "contentinfo");
+      // R36-050: the footer is a horizontal scroller (overflow-x: auto) whose
+      // cells may contain no focusable descendants, so the scroller itself
+      // must be named and keyboard-focusable or its facts are unreachable
+      // by keyboard at narrow widths.
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "map-footer", "Map footer"));
+      if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
       const brand = this.getAttribute("brand");
       // The footer's own rule is `.c-map-footer > *`, which reaches any direct
       // child, so the brand is a plain span: visible, and inventing no name.

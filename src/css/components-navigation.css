@@ -109,6 +109,14 @@
   .c-tabs__panel[hidden] {
     display: none;
   }
+  /* R36-037: pre-upgrade, authored slotted panels all render stacked (the
+     WC hides inactive panels only after it defines). Show only the first
+     panel until contour-tabs is defined, so hydration does not collapse
+     the specimen by the stacked panels' height. Scoped to :not(:defined)
+     so upgraded tab switching is unaffected. */
+  contour-tabs:not(:defined) .c-tabs__panel ~ .c-tabs__panel {
+    display: none;
+  }
   .c-tabs__panel:not([hidden]) {
     opacity: 1;
     @starting-style {

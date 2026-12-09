@@ -1307,12 +1307,15 @@
       off-screen sections to their 800px intrinsic size and made the estimated
       position of a later section (e.g. #webcomponents) land far above its real
       top, so rail clicks stopped short. Removed so anchor navigation and the
-      section spy use real layout. Re-applied here on `.ds-example` (a contained
-      wrapper, not the section) so off-screen specimens skip layout/paint without
-      breaking anchor navigation (BY3-J). */
+      section spy use real layout. It was re-applied on `.ds-example` (BY3-J),
+      but R36-037 measured the cost: specimens are variable-height (100–1000px)
+      against a 200px intrinsic estimate, so during a fast scroll each example
+      jumps by the estimate error as it enters the viewport (scroll CLS 9.24
+      in the R36 probe). Removed: the guide pays full layout for off-screen
+      specimens and keeps real heights everywhere — anchor navigation, the
+      section spy and scroll position all stay exact. */
    .ds-example {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 200px;
+    content-visibility: visible;
   }
 
   .section--sunken,
@@ -1329,6 +1332,17 @@
      the component, so it is corrected here and never in the copied markup. */
   .ds-example > :is(.c-basemap-switcher, .c-map-legend, .c-column-picker) {
     justify-self: start;
+  }
+
+  /* R36-037: pre-upgrade, contour-dashboard-grid's cards stack in normal
+     flow (~300px taller than the 3-column grid the WC generates), so
+     hydration collapses the specimen and shifts everything below. Lay the
+     unupgraded host out as the grid it will become; :not(:defined) scopes
+     this to the pre-upgrade window only. */
+  contour-dashboard-grid:not(:defined) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-md);
   }
 
 }
@@ -1821,6 +1835,9 @@
 }
 
 .ds-onboard__inner {
+  /* R36-016: min-height: 0 is required by the 0fr -> 1fr grid reveal; without
+     it the item's min-content height defeats the collapsed row. */
+  min-height: 0;
   overflow: hidden;
   padding: var(--space-md) var(--space-lg);
   display: flex;
@@ -1905,10 +1922,24 @@
   margin-inline-start: auto;
 }
 
+/* R36-016/R36-037: revealed pre-paint by the inline script in the shell
+   prefix, so the banner is at full height on first paint and contributes no
+   layout shift. guide.js removes data-instant after load so the dismiss
+   transition animates normally. */
+.ds-onboard[data-instant="true"] {
+  transition: none;
+}
+
 @media (width < 48rem) {
   .ds-onboard__inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+  /* R36-016: in column direction the text's flex-basis (20rem, an inline-size
+     in row direction) becomes a block-size, stretching the banner to ~500px
+     at 390px. Basis auto restores content height. */
+  .ds-onboard__text {
+    flex: 0 1 auto;
   }
   .ds-onboard__dismiss {
     margin-inline-start: 0;

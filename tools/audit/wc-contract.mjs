@@ -1815,6 +1815,146 @@ try {
       sw2.remove();
       results.parity = parity;
 
+      // ---- Behavior composition (R36-071) ----------------------------------
+      // Components nested inside other components must compose: an inner
+      // popup's Escape closes only the popup, exclusive accordions scope to
+      // their own host, a failed submit lands focus on the invalid field,
+      // and shadow slotted content stays focusable in light-DOM order.
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const esc = (target) => target.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+
+      // dialog × combobox: Escape closes the listbox first (stopPropagation),
+      // dialog stays open; a second Escape (list already closed) reaches the
+      // dialog and closes it.
+      {
+        const dlg = document.createElement("contour-dialog");
+        dlg.setAttribute("title", "Compose");
+        const cb = document.createElement("contour-combobox");
+        cb.setAttribute("label", "City");
+        cb.setAttribute("options", '["Alpha","Beta"]');
+        dlg.appendChild(cb);
+        document.body.appendChild(dlg);
+        await wait(40);
+        dlg.show();
+        await wait(20);
+        const input = cb.querySelector(".c-combobox__input");
+        const list = cb.querySelector(".c-combobox__list");
+        input.focus();
+        await wait(30);
+        const listOpen = list && !list.hasAttribute("hidden");
+        esc(input);
+        await wait(20);
+        const afterFirst = { listHidden: list.hasAttribute("hidden"), dialogOpen: dlg.hasAttribute("open") };
+        esc(input);
+        await wait(20);
+        const afterSecond = { dialogOpen: dlg.hasAttribute("open") };
+        results.composeDialogCombobox = { listOpen, afterFirst, afterSecond };
+        dlg.remove();
+      }
+
+      // dialog × split-button menu: Escape closes the menu only.
+      {
+        const dlg = document.createElement("contour-dialog");
+        dlg.setAttribute("title", "Compose menu");
+        const sb = document.createElement("contour-split-button");
+        sb.setAttribute("label", "Save");
+        sb.setAttribute("menu", '["Save as","Duplicate"]');
+        dlg.appendChild(sb);
+        document.body.appendChild(dlg);
+        await wait(40);
+        dlg.show();
+        await wait(20);
+        sb.querySelector(".c-split-button__toggle").click();
+        await wait(30);
+        const menu = sb.querySelector(".c-split-button__menu");
+        const menuOpen = menu && !menu.hidden;
+        esc(document.activeElement);
+        await wait(20);
+        results.composeDialogMenu = { menuOpen, menuHiddenAfterEsc: menu.hidden, dialogOpen: dlg.hasAttribute("open"), focusBackOnToggle: document.activeElement === sb.querySelector(".c-split-button__toggle") };
+        dlg.remove();
+      }
+
+      // accordion × accordion: exclusive on the outer host closes the outer
+      // sibling but must not close the inner accordion's open item.
+      {
+        const outer = document.createElement("contour-accordion");
+        outer.setAttribute("exclusive", "");
+        outer.setAttribute("aria-label", "Outer");
+        const mkDetails = (label) => {
+          const d = document.createElement("details");
+          d.className = "c-disclosure";
+          const s = document.createElement("summary");
+          s.className = "c-disclosure__summary";
+          s.textContent = label;
+          d.appendChild(s);
+          return d;
+        };
+        const d1 = mkDetails("Outer one");
+        const d2 = mkDetails("Outer two");
+        const inner = document.createElement("contour-accordion");
+        inner.setAttribute("aria-label", "Inner");
+        const i1 = mkDetails("Inner one");
+        const i2 = mkDetails("Inner two");
+        inner.append(i1, i2);
+        const innerBody = document.createElement("div");
+        innerBody.className = "c-disclosure__body";
+        innerBody.appendChild(inner);
+        d1.appendChild(innerBody);
+        outer.append(d1, d2);
+        document.body.appendChild(outer);
+        await wait(40);
+        i1.open = true;
+        d1.open = true;
+        await wait(30);
+        d2.open = true;
+        await wait(30);
+        results.composeAccordions = { outer1Open: d1.open, outer2Open: d2.open, inner1Open: i1.open, inner2Open: i2.open };
+        outer.remove();
+      }
+
+      // field submit focus: an invalid submit moves focus to the field's
+      // native input (R36-079) instead of dropping it to <body>.
+      {
+        const form = document.createElement("form");
+        const field = document.createElement("contour-field");
+        field.setAttribute("label", "Name");
+        field.setAttribute("name", "compose-name");
+        field.setAttribute("required", "");
+        const btn = document.createElement("button");
+        btn.type = "submit";
+        btn.textContent = "Send";
+        form.append(field, btn);
+        document.body.appendChild(form);
+        await wait(40);
+        const input = field.querySelector("input");
+        btn.focus();
+        form.requestSubmit();
+        await wait(30);
+        results.composeFieldSubmit = { hasInput: !!input, focused: document.activeElement === input, invalid: input ? input.getAttribute("aria-invalid") : null };
+        form.remove();
+      }
+
+      // shadow slotted focus: show() focuses inside the shadow; slotted
+      // light-DOM content stays focusable and reports itself as the active
+      // element (no retargeting to the host).
+      {
+        const sw = document.createElement("contour-shadow-dialog");
+        sw.innerHTML = "<span slot=title>T</span><button id=slotted-act>Act</button>";
+        document.body.appendChild(sw);
+        await wait(40);
+        sw.show();
+        await wait(20);
+        const shadowFocus = sw.shadowRoot && sw.shadowRoot.activeElement ? sw.shadowRoot.activeElement.className : null;
+        const slotted = sw.querySelector("#slotted-act");
+        slotted.focus();
+        await wait(10);
+        const slotEl = sw.shadowRoot && sw.shadowRoot.querySelector("slot:not([name])");
+        const assigned = slotEl ? slotEl.assignedNodes().map((n) => n.id || n.tagName) : [];
+        results.composeShadowSlot = { shadowFocus, slottedIsActive: document.activeElement === slotted, assigned };
+        sw.close();
+        sw.remove();
+      }
+
       return results;
     });
     const bad = [];
@@ -1848,6 +1988,23 @@ try {
     if (q.swReturn !== "picked") bad.push(`shadow returnValue read back ${JSON.stringify(q.swReturn)}`);
     if (!q.swAfterClose.open || q.swAfterClose.events !== 1 || q.swAfterClose.returnValue !== "picked")
       bad.push(`shadow open=false / returnValue persistence: ${JSON.stringify(q.swAfterClose)}`);
+    // R36-071 composition assertions.
+    const cc = out.composeDialogCombobox;
+    if (!cc?.listOpen) bad.push(`dialog×combobox: listbox did not open on focus: ${JSON.stringify(cc)}`);
+    if (!cc?.afterFirst.listHidden || !cc?.afterFirst.dialogOpen) bad.push(`dialog×combobox: first Escape must close only the listbox: ${JSON.stringify(cc?.afterFirst)}`);
+    if (cc?.afterSecond.dialogOpen) bad.push(`dialog×combobox: second Escape (list closed) must reach the dialog: ${JSON.stringify(cc?.afterSecond)}`);
+    const cm = out.composeDialogMenu;
+    if (!cm?.menuOpen || !cm?.menuHiddenAfterEsc || !cm?.dialogOpen) bad.push(`dialog×menu: Escape must close only the menu: ${JSON.stringify(cm)}`);
+    if (!cm?.focusBackOnToggle) bad.push(`dialog×menu: Escape must return focus to the split toggle: ${JSON.stringify(cm)}`);
+    const ca = out.composeAccordions;
+    if (!ca || ca.outer1Open || !ca.outer2Open) bad.push(`accordion×accordion: exclusive outer must close outer sibling: ${JSON.stringify(ca)}`);
+    if (!ca?.inner1Open || ca?.inner2Open) bad.push(`accordion×accordion: inner open item must survive outer exclusivity: ${JSON.stringify(ca)}`);
+    const cf = out.composeFieldSubmit;
+    if (!cf?.hasInput || !cf?.focused) bad.push(`field submit: invalid submit must focus the field input: ${JSON.stringify(cf)}`);
+    const cs = out.composeShadowSlot;
+    if (!cs?.shadowFocus) bad.push(`shadow slot: show() must focus inside the shadow root: ${JSON.stringify(cs)}`);
+    if (!cs?.slottedIsActive) bad.push(`shadow slot: slotted button must become document.activeElement: ${JSON.stringify(cs)}`);
+    if (!cs?.assigned?.includes("slotted-act")) bad.push(`shadow slot: default slot must assign the authored button: ${JSON.stringify(cs)}`);
     if (errs.length) bad.push(`page errors: ${errs.slice(0, 2).join(" | ")}`);
     compared += 37;
     if (bad.length)

@@ -122,7 +122,7 @@
                 <div class="c-map-slot" style="aspect-ratio: 16 / 9;">
                       <div data-map role="region" aria-label="Map canvas — a live MapLibre map on MapLibre demo tiles (field workspace); the consumer owns this element"></div>
                       <div class="c-map-slot__chrome">
-                        <div class="c-map-panel c-map-panel--top c-map-panel--left">
+                        <div class="c-map-panel c-map-panel--top c-map-panel--left" role="group" aria-label="Map layers">
                           <div class="c-segmented" data-theme-set role="group" aria-label="Theme set">
                             <button type="button" data-theme-value>Default</button>
                             <button type="button" data-theme-value="daylight">Daylight</button>
@@ -164,7 +164,7 @@
                         </div>
                       </div>
                     </div>
-                    <div class="c-map-footer">
+                    <div class="c-map-footer" role="region" aria-label="Map footer" tabindex="0">
                       <div class="c-survey">
                         <span class="c-survey__value">184,320</span>
                         <span class="c-survey__sep">·</span>
@@ -1307,7 +1307,7 @@
               this table fails the build rather than shipping a confident wrong number. A degree of
               <em>longitude</em> shrinks by the cosine of the latitude, so at Madrid it is ≈84.7 km,
               not 111.32. Six decimals is the value §11.2 quotes as “about 10 centimetres”.</p>
-        <div class="ds-example" data-generated="wrap"><div class="c-table-wrap" data-snippet>
+        <div class="ds-example" data-generated="wrap"><div class="c-table-wrap" role="region" aria-label="Table" tabindex="0" data-snippet>
                 <table class="c-table c-table--dense" data-ladder>
                   <caption>Decimal places against ground resolution, latitude direction</caption>
                   <thead>

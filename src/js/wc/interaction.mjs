@@ -730,6 +730,11 @@ class ContourTableWrap extends ContourBase {
     static get properties() { return {}; }
     render() {
       this.classList.add("c-table-wrap");
+      // R36-050: the wrap is a horizontal scroller; name it and make it
+      // keyboard-focusable (same treatment as the data-table wrap, R24-04).
+      if (!this.hasAttribute("role")) this.setAttribute("role", "region");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "table-data", "Table data"));
+      if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
       Array.from(this.childNodes).forEach((n) => { if (n.nodeType === Node.TEXT_NODE) n.remove(); else if (n.nodeType === Node.ELEMENT_NODE && n.tagName === "SPAN") n.remove(); });
 // Author supplies the <table>; component doesn't invent one (old code rendered A/B/1/2).
     }
