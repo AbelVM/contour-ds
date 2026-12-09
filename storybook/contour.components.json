@@ -4,14 +4,14 @@
   "generatedBy": "tools/build.mjs, from tools/lib/inventory.mjs",
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
-    "blocks": 258,
-    "elements": 1001,
-    "variants": 166,
-    "states": 489,
-    "tokens": 3145,
+    "blocks": 259,
+    "elements": 1002,
+    "variants": 168,
+    "states": 491,
+    "tokens": 3133,
     "vars": 16,
     "inputs": 40,
-    "tokensIndexed": 218
+    "tokensIndexed": 219
   },
   "blocks": [
     {
@@ -1506,7 +1506,7 @@
         "components-misc-widgets.css",
         "utilities.css"
       ],
-      "rules": 14,
+      "rules": 15,
       "elements": [
         "c-badge__remove"
       ],
@@ -1515,6 +1515,7 @@
         "c-badge--danger",
         "c-badge--data",
         "c-badge--dot",
+        "c-badge--info",
         "c-badge--outline",
         "c-badge--primary",
         "c-badge--success",
@@ -1593,6 +1594,8 @@
         "--color-danger-text",
         "--color-data-soft",
         "--color-data-text",
+        "--color-info-soft",
+        "--color-info-text",
         "--color-primary-soft",
         "--color-primary-text",
         "--color-success-soft",
@@ -1602,13 +1605,13 @@
         "--color-text-strong",
         "--color-warning-soft",
         "--color-warning-text",
-        "--density",
         "--dur-fast",
         "--ease-standard",
         "--font-mono",
         "--radius-xs",
         "--space-2xs",
         "--space-3xs",
+        "--tracking-caps",
         "--type-micro",
         "--weight-medium"
       ],
@@ -1833,7 +1836,8 @@
         "--radius-sm",
         "--space-2xs",
         "--space-sm",
-        "--target-control"
+        "--target-control",
+        "--weight-semibold"
       ],
       "vars": [],
       "inputs": [],
@@ -2253,11 +2257,11 @@
         "--color-text-muted",
         "--color-text-strong",
         "--color-text-subtle",
-        "--density",
         "--dur-fast",
         "--ease-standard",
         "--space-3xs",
         "--space-md",
+        "--target-option",
         "--type-xs"
       ],
       "vars": [],
@@ -2453,7 +2457,7 @@
         "components-shell.css",
         "utilities.css"
       ],
-      "rules": 53,
+      "rules": 55,
       "elements": [],
       "variants": [
         "c-btn--accent",
@@ -2800,7 +2804,8 @@
         "--target-control",
         "--target-option",
         "--type-sm",
-        "--type-xs"
+        "--type-xs",
+        "--weight-semibold"
       ],
       "vars": [],
       "inputs": [],
@@ -2922,7 +2927,6 @@
         "--color-warning",
         "--color-warning-soft",
         "--color-warning-text",
-        "--density",
         "--leading-relaxed",
         "--radius-md",
         "--radius-xs",
@@ -2949,7 +2953,7 @@
         "components-cards.css",
         "utilities.css"
       ],
-      "rules": 30,
+      "rules": 29,
       "elements": [
         "c-card__body",
         "c-card__foot",
@@ -3027,7 +3031,6 @@
         "--radius-lg",
         "--space-2xs",
         "--space-lg",
-        "--space-md",
         "--space-sm",
         "--type-body",
         "--type-h4",
@@ -3415,7 +3418,6 @@
         "--color-primary",
         "--color-text-muted",
         "--color-text-subtle",
-        "--density",
         "--font-mono",
         "--radius-pill",
         "--radius-sm",
@@ -4357,7 +4359,9 @@
       "inputs": [],
       "renderedIn": {
         "guide": true,
-        "templates": []
+        "templates": [
+          "dashboard"
+        ]
       }
     },
     {
@@ -4366,7 +4370,7 @@
       "sheets": [
         "components-display.css"
       ],
-      "rules": 13,
+      "rules": 14,
       "elements": [
         "c-code__copy",
         "c-code__head",
@@ -4546,7 +4550,6 @@
         "--color-text-muted",
         "--color-text-strong",
         "--color-text-subtle",
-        "--density",
         "--dur-fast",
         "--ease-standard",
         "--font-mono",
@@ -4556,6 +4559,7 @@
         "--space-3xs",
         "--space-md",
         "--space-xs",
+        "--tracking-caps",
         "--type-micro"
       ],
       "vars": [],
@@ -5080,7 +5084,6 @@
       "formAssociated": false,
       "keyboard": [],
       "tokens": [
-        "--density",
         "--space-2xs",
         "--space-xs"
       ],
@@ -5390,6 +5393,7 @@
         "--space-2xs",
         "--space-3xs",
         "--space-xs",
+        "--tracking-caps",
         "--type-sm",
         "--type-xs",
         "--weight-semibold"
@@ -5634,7 +5638,8 @@
         "--space-sm",
         "--space-xs",
         "--type-micro",
-        "--type-xs"
+        "--type-xs",
+        "--z-raised"
       ],
       "vars": [],
       "inputs": [
@@ -6153,7 +6158,6 @@
         "--color-surface-1",
         "--color-text-muted",
         "--color-text-strong",
-        "--density",
         "--font-display",
         "--gutter",
         "--leading-relaxed",
@@ -6367,13 +6371,15 @@
         "patterns.css",
         "utilities.css"
       ],
-      "rules": 6,
+      "rules": 10,
       "elements": [
         "c-dash-toolbar__actions",
         "c-dash-toolbar__title"
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        "::-webkit-scrollbar"
+      ],
       "attributes": [
         "title",
         "actions"
@@ -6896,6 +6902,7 @@
         "--space-2xs",
         "--space-sm",
         "--space-xs",
+        "--tracking-caps",
         "--type-micro",
         "--type-sm",
         "--type-xs"
@@ -7778,7 +7785,6 @@
         "--color-success",
         "--color-success-text",
         "--color-text-subtle",
-        "--density",
         "--font-mono",
         "--radius-md",
         "--space-2xs"
@@ -7863,7 +7869,6 @@
         "--color-primary-text",
         "--color-text-muted",
         "--color-text-strong",
-        "--density",
         "--dur-base",
         "--dur-fast",
         "--ease-out-expo",
@@ -7939,7 +7944,6 @@
         "--color-border",
         "--color-surface-1",
         "--color-text-subtle",
-        "--density",
         "--space-sm",
         "--space-xs",
         "--type-xs"
@@ -8018,7 +8022,6 @@
         "--color-success",
         "--color-success-text",
         "--color-surface-1",
-        "--density",
         "--font-mono",
         "--radius-md",
         "--space-3xs",
@@ -8131,7 +8134,6 @@
         "--color-text-muted",
         "--color-text-strong",
         "--color-text-subtle",
-        "--density",
         "--dur-base",
         "--dur-fast",
         "--ease-out-expo",
@@ -8143,6 +8145,7 @@
         "--space-lg",
         "--space-md",
         "--space-sm",
+        "--tracking-caps",
         "--tracking-label",
         "--type-micro",
         "--type-sm",
@@ -8236,7 +8239,6 @@
         "--color-surface-1",
         "--color-text-muted",
         "--color-text-strong",
-        "--density",
         "--font-display",
         "--header-height",
         "--leading-normal",
@@ -8524,11 +8526,12 @@
       "sheets": [
         "components-display.css"
       ],
-      "rules": 7,
+      "rules": 8,
       "elements": [],
       "variants": [
         "c-dot--accent",
         "c-dot--danger",
+        "c-dot--info",
         "c-dot--live",
         "c-dot--primary",
         "c-dot--success",
@@ -8580,6 +8583,8 @@
         "--color-accent-text",
         "--color-danger",
         "--color-danger-text",
+        "--color-info",
+        "--color-info-text",
         "--color-primary",
         "--color-primary-text",
         "--color-success",
@@ -9429,7 +9434,6 @@
       "tokens": [
         "--border-width-thick",
         "--color-text-strong",
-        "--density",
         "--font-display",
         "--space-sm",
         "--type-h4",
@@ -10108,7 +10112,6 @@
         "--color-danger-text",
         "--color-text-muted",
         "--color-text-subtle",
-        "--density",
         "--dur-fast",
         "--ease-out-expo",
         "--ease-standard",
@@ -10208,7 +10211,6 @@
         "--color-surface-1",
         "--color-text-muted",
         "--color-text-subtle",
-        "--density",
         "--font-mono",
         "--radius-md",
         "--space-2xs",
@@ -10330,7 +10332,6 @@
         "--color-primary-text",
         "--color-text-muted",
         "--color-text-strong",
-        "--density",
         "--font-mono",
         "--space-3xs",
         "--space-sm"
@@ -10725,7 +10726,6 @@
         "--color-text",
         "--color-text-strong",
         "--color-text-subtle",
-        "--density",
         "--dur-fast",
         "--ease-standard",
         "--font-mono",
@@ -11553,6 +11553,7 @@
         "--space-sm",
         "--space-xs",
         "--target-control",
+        "--target-option",
         "--type-xs",
         "--weight-medium",
         "--z-header"
@@ -11712,6 +11713,39 @@
       ],
       "renderedIn": {
         "guide": true,
+        "templates": []
+      }
+    },
+    {
+      "name": "c-hero",
+      "maturity": "complete-widget",
+      "sheets": [
+        "base.css"
+      ],
+      "rules": 1,
+      "elements": [
+        "c-hero__title"
+      ],
+      "variants": [],
+      "states": [],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [
+        "--type-display-1"
+      ],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
         "templates": []
       }
     },
@@ -12194,7 +12228,6 @@
         "--color-surface-2",
         "--color-text",
         "--color-text-subtle",
-        "--density",
         "--dur-fast",
         "--ease-standard",
         "--radius-md",
@@ -12337,7 +12370,6 @@
         "--border-width-thick",
         "--color-surface-1",
         "--color-text-subtle",
-        "--density",
         "--space-xl",
         "--space-xs"
       ],
@@ -12419,7 +12451,6 @@
         "--color-code-bg",
         "--color-primary-text",
         "--color-text",
-        "--density",
         "--font-mono",
         "--radius-md",
         "--space-2xs",
@@ -12678,7 +12709,6 @@
         "--color-border",
         "--color-surface-2",
         "--color-text-muted",
-        "--density",
         "--font-mono",
         "--radius-xs",
         "--space-2xs",
@@ -12703,7 +12733,7 @@
         "components-data-maps.css",
         "utilities.css"
       ],
-      "rules": 26,
+      "rules": 25,
       "elements": [
         "c-kpi__empty",
         "c-kpi__error",
@@ -12906,7 +12936,6 @@
         "--space-3xs",
         "--space-lg",
         "--space-md",
-        "--space-sm",
         "--space-xs",
         "--tracking-label",
         "--type-micro",
@@ -14922,7 +14951,8 @@
         "--tracking-label",
         "--type-micro",
         "--type-xs",
-        "--weight-semibold"
+        "--weight-semibold",
+        "--z-raised"
       ],
       "vars": [],
       "inputs": [],
@@ -15177,7 +15207,6 @@
         "--color-border",
         "--color-text-strong",
         "--color-text-subtle",
-        "--density",
         "--font-display",
         "--font-mono",
         "--space-3xs",
@@ -15387,6 +15416,9 @@
         "--space-xs",
         "--target-option",
         "--type-sm",
+        "--weight-regular",
+        "--weight-semibold",
+        "--z-raised",
         "--z-tooltip"
       ],
       "vars": [],
@@ -15661,7 +15693,6 @@
         "--color-surface-2",
         "--color-text-strong",
         "--color-text-subtle",
-        "--density",
         "--dur-fast",
         "--ease-standard",
         "--font-display",
@@ -15695,7 +15726,7 @@
         "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 12,
+      "rules": 13,
       "elements": [
         "c-pagination__ellipsis",
         "c-pagination__empty",
@@ -15861,11 +15892,12 @@
       "sheets": [
         "base.css",
         "components-data-dashboard.css",
+        "components-display.css",
         "components-misc-contract.css",
         "components-shell.css",
         "utilities.css"
       ],
-      "rules": 35,
+      "rules": 36,
       "elements": [
         "c-panel__actions",
         "c-panel__body",
@@ -16522,7 +16554,6 @@
         "--color-text-muted",
         "--color-text-strong",
         "--color-text-subtle",
-        "--density",
         "--font-display",
         "--font-mono",
         "--leading-normal",
@@ -17013,7 +17044,6 @@
         "--color-primary",
         "--color-text-strong",
         "--color-text-subtle",
-        "--density",
         "--font-display",
         "--font-mono",
         "--space-lg",
@@ -17220,7 +17250,8 @@
         "--color-text-muted",
         "--radius-sm",
         "--space-xs",
-        "--type-sm"
+        "--type-sm",
+        "--weight-semibold"
       ],
       "vars": [],
       "inputs": [],
@@ -18275,7 +18306,6 @@
       "keyboard": [],
       "tokens": [
         "--color-text",
-        "--density",
         "--space-md",
         "--type-sm",
         "--weight-semibold"
@@ -19310,12 +19340,13 @@
         "components-navigation.css",
         "utilities.css"
       ],
-      "rules": 19,
+      "rules": 22,
       "elements": [
         "c-segmented__option"
       ],
       "variants": [],
       "states": [
+        "::-webkit-scrollbar",
         ":active",
         ":has(> input[type=\"radio\"])",
         ":has(> input[type=\"radio\"]:checked)",
@@ -19406,7 +19437,6 @@
         "--color-surface-1",
         "--color-text-muted",
         "--color-text-strong",
-        "--density",
         "--dur-fast",
         "--ease-standard",
         "--focus-width",
@@ -20263,7 +20293,6 @@
         "--color-text-muted",
         "--color-text-strong",
         "--color-text-subtle",
-        "--density",
         "--font-display",
         "--leading-relaxed",
         "--radius-xl",
@@ -20391,6 +20420,7 @@
         "--space-md",
         "--space-sm",
         "--type-h4",
+        "--weight-semibold",
         "--z-drawer"
       ],
       "vars": [],
@@ -21890,7 +21920,6 @@
         "--color-text-muted",
         "--color-text-subtle",
         "--color-warning",
-        "--density",
         "--space-2xs",
         "--type-sm",
         "--type-xs"
@@ -21971,7 +22000,8 @@
         "--space-sm",
         "--space-xs",
         "--type-sm",
-        "--type-xs"
+        "--type-xs",
+        "--weight-semibold"
       ],
       "vars": [],
       "inputs": [],
@@ -22211,7 +22241,8 @@
         "--ease-standard",
         "--radius-md",
         "--space-2xs",
-        "--space-md"
+        "--space-md",
+        "--z-raised"
       ],
       "vars": [],
       "inputs": [],
@@ -23480,7 +23511,6 @@
         "--color-surface-1",
         "--color-text-strong",
         "--color-text-subtle",
-        "--density",
         "--font-display",
         "--font-mono",
         "--radius-xl",
@@ -24098,6 +24128,7 @@
         "--font-mono",
         "--space-2xs",
         "--target-option",
+        "--tracking-caps",
         "--type-micro",
         "--type-xs"
       ],
@@ -24616,12 +24647,12 @@
         "--color-text-muted",
         "--color-text-strong",
         "--color-text-subtle",
-        "--density",
         "--font-mono",
         "--space-2xs",
         "--space-3xs",
         "--space-lg",
         "--space-md",
+        "--tracking-caps",
         "--type-micro",
         "--type-sm",
         "--type-xs",
@@ -25083,7 +25114,8 @@
         "--space-3xs",
         "--space-sm",
         "--space-xs",
-        "--target-control"
+        "--target-control",
+        "--z-raised"
       ],
       "vars": [],
       "inputs": [],
@@ -25413,7 +25445,6 @@
         "--color-text",
         "--color-text-muted",
         "--color-text-subtle",
-        "--density",
         "--dur-base",
         "--dur-fast",
         "--ease-out-expo",
@@ -25624,7 +25655,6 @@
         "--color-primary",
         "--color-surface-1",
         "--color-text",
-        "--density",
         "--dur-fast",
         "--ease-standard",
         "--font-mono",
@@ -25721,7 +25751,6 @@
         "--color-primary-text",
         "--color-warning-soft",
         "--color-warning-text",
-        "--density",
         "--radius-md",
         "--space-sm",
         "--space-xs",
@@ -25985,7 +26014,6 @@
         "--color-scrim",
         "--color-surface-1",
         "--color-text-strong",
-        "--density",
         "--header-height",
         "--radius-lg",
         "--radius-pill",
@@ -26682,20 +26710,24 @@
       "c-alert",
       "c-banner",
       "c-callout",
+      "c-dot",
       "c-empty",
       "c-status-light",
       "c-toast"
     ],
     "--color-info-soft": [
       "c-alert",
+      "c-badge",
       "c-callout",
       "c-empty",
       "c-toast"
     ],
     "--color-info-text": [
       "c-alert",
+      "c-badge",
       "c-banner",
       "c-callout",
+      "c-dot",
       "c-empty",
       "c-toast"
     ],
@@ -27574,40 +27606,27 @@
       "c-avatar",
       "c-avatar-group",
       "c-axis",
-      "c-badge",
       "c-bivariate",
       "c-bivariate-legend",
       "c-brand",
-      "c-breadcrumb",
       "c-brush",
       "c-btn",
-      "c-callout",
       "c-carousel",
       "c-catchment",
-      "c-category",
       "c-chart",
       "c-check",
       "c-code",
-      "c-code-tabs",
       "c-color-picker",
       "c-combobox",
-      "c-combobox-option",
       "c-command",
       "c-command-palette",
       "c-comparison",
       "c-compass",
       "c-context-menu",
       "c-coordinate",
-      "c-cta",
       "c-data-table",
       "c-date-picker",
       "c-dialog",
-      "c-diff",
-      "c-disclosure",
-      "c-divider",
-      "c-do-dont",
-      "c-docs-nav",
-      "c-docs-shell",
       "c-donut",
       "c-dot",
       "c-drag-handle",
@@ -27615,15 +27634,10 @@
       "c-drop-zone",
       "c-dropdown",
       "c-empty",
-      "c-expandable",
       "c-fab",
-      "c-field",
-      "c-field-group",
       "c-fieldset",
-      "c-file-tree",
       "c-file-upload",
       "c-filter-bar",
-      "c-filter-pill",
       "c-flag",
       "c-footer",
       "c-gauge",
@@ -27632,11 +27646,7 @@
       "c-heatmap",
       "c-hover-card",
       "c-icon-badge",
-      "c-input",
-      "c-input-group",
-      "c-install",
       "c-instrument",
-      "c-kbd",
       "c-kpi",
       "c-layer-panel",
       "c-legend",
@@ -27649,24 +27659,19 @@
       "c-measure",
       "c-menu",
       "c-meter",
-      "c-metrics",
       "c-minimap",
       "c-notification-center",
-      "c-pager",
       "c-pagination",
       "c-palette-editor",
       "c-panel",
       "c-pivot",
       "c-plate",
       "c-popover",
-      "c-price",
       "c-pull-to-refresh",
-      "c-pullquote",
       "c-range",
       "c-range-scale",
       "c-rating",
       "c-readout",
-      "c-reserved",
       "c-resizable",
       "c-resize-handle",
       "c-resize-observer",
@@ -27674,12 +27679,10 @@
       "c-scheme-toggle",
       "c-search-trigger",
       "c-section-head",
-      "c-segmented",
       "c-select",
       "c-sheet",
       "c-shortcut",
       "c-shortcut-panel",
-      "c-showcase",
       "c-sidebar",
       "c-skeleton",
       "c-sparkline",
@@ -27689,7 +27692,6 @@
       "c-split-view",
       "c-stacked-bar",
       "c-stat",
-      "c-status-light",
       "c-stepper",
       "c-streaming-chart",
       "c-style-panel",
@@ -27699,22 +27701,16 @@
       "c-table-wrap",
       "c-tabs",
       "c-tags-input",
-      "c-testimonial",
       "c-textarea",
       "c-time-range",
       "c-time-series",
       "c-time-slider",
-      "c-timeline",
       "c-toast",
       "c-toc",
       "c-toolbar",
       "c-tooltip",
       "c-tour",
-      "c-tree",
-      "c-version",
-      "c-version-banner",
-      "c-virtual-list",
-      "c-workspace-shell"
+      "c-virtual-list"
     ],
     "--density-row": [
       "c-table"
@@ -28743,7 +28739,6 @@
       "c-breadcrumb",
       "c-btn",
       "c-callout",
-      "c-card",
       "c-changelog",
       "c-chart",
       "c-chart-grid",
@@ -28858,7 +28853,6 @@
       "c-hover-card",
       "c-input",
       "c-install",
-      "c-kpi",
       "c-landing-hero",
       "c-layer-switch",
       "c-legend",
@@ -29058,9 +29052,11 @@
     ],
     "--target-option": [
       "c-alert",
+      "c-breadcrumb",
       "c-calendar",
       "c-chip",
       "c-filter-pill",
+      "c-header",
       "c-legend",
       "c-menu",
       "c-notification-center",
@@ -29076,6 +29072,15 @@
     ],
     "--tracking-body": [
       "c-survey"
+    ],
+    "--tracking-caps": [
+      "c-badge",
+      "c-code-tabs",
+      "c-command-palette",
+      "c-data-quality",
+      "c-docs-nav",
+      "c-time-range",
+      "c-timeline"
     ],
     "--tracking-display": [
       "c-cta",
@@ -29133,6 +29138,7 @@
       "c-survey"
     ],
     "--type-display-1": [
+      "c-hero",
       "c-landing-hero"
     ],
     "--type-display-2": [
@@ -29478,6 +29484,7 @@
     ],
     "--weight-regular": [
       "c-anchor",
+      "c-notification-center",
       "c-price"
     ],
     "--weight-semibold": [
@@ -29488,7 +29495,9 @@
       "c-analysis-stack",
       "c-app",
       "c-avatar",
+      "c-basemap-switcher",
       "c-btn",
+      "c-calendar",
       "c-callout",
       "c-card",
       "c-changelog",
@@ -29516,12 +29525,14 @@
       "c-logos",
       "c-map-popup",
       "c-menu",
+      "c-notification-center",
       "c-pager",
       "c-panel",
       "c-popover",
       "c-price",
       "c-prose",
       "c-provenance",
+      "c-query-builder",
       "c-recipe",
       "c-reserved",
       "c-saved-view",
@@ -29529,8 +29540,10 @@
       "c-segmented",
       "c-sheet",
       "c-shortcut-list",
+      "c-side-sheet",
       "c-sidebar",
       "c-skip-link",
+      "c-stepper",
       "c-steps",
       "c-style-panel",
       "c-survey",
@@ -29553,13 +29566,18 @@
     ],
     "--z-raised": [
       "c-brush",
+      "c-comparison",
       "c-docs-shell",
       "c-map-panel",
       "c-map-slot",
       "c-measure",
+      "c-menu",
       "c-meter",
       "c-minimap",
-      "c-table"
+      "c-notification-center",
+      "c-streaming-chart",
+      "c-table",
+      "c-toolbar"
     ],
     "--z-sticky": [
       "c-combobox",

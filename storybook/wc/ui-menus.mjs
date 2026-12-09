@@ -143,7 +143,7 @@ class ContourDropdown extends ContourBase {
       onDispose(this, () => disarmMenuReposition(this));
        const keyHandler = (e) => {
         const m = menu(); const b = btn();
-        if (e.key === "Escape" && m && !m.hidden) { e.preventDefault(); setMenuOpen(this, m, btn, false, false); if (b) { b.setAttribute("aria-expanded", "false"); try { b.focus(); } catch (err) {} } return; }
+        if (e.key === "Escape" && m && !m.hidden) { e.preventDefault(); e.stopPropagation(); setMenuOpen(this, m, btn, false, false); if (b) { b.setAttribute("aria-expanded", "false"); try { b.focus(); } catch (err) {} } return; }
         // ArrowDown on trigger opens the menu.
         if (e.key === "ArrowDown" && e.target === b && m && m.hidden) { e.preventDefault(); setMenuOpen(this, m, btn, true, false); b.setAttribute("aria-expanded", "true"); if (!m.id) m.id = (this.id || contourId("dd")) + "-menu"; b.setAttribute("aria-controls", m.id); const first = m.querySelector(".c-menu__item"); if (first) try { first.focus(); } catch (err) {} return; }
         if (!m || m.hidden) return;
@@ -272,10 +272,10 @@ class ContourSplitButton extends ContourBase {
           else if (e.key === "ArrowUp") { e.preventDefault(); list[(idx - 1 + list.length) % list.length]?.focus(); }
           else if (e.key === "Home") { e.preventDefault(); list[0]?.focus(); }
           else if (e.key === "End") { e.preventDefault(); list[list.length - 1]?.focus(); }
-          else if (e.key === "Escape") { e.preventDefault(); setOpen(false, false); try { t?.focus(); } catch (err) {} }
+          else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); setOpen(false, false); try { t?.focus(); } catch (err) {} }
           // Enter/Space on menuitem is native button's own click.
         } else if (e.key === "Escape" && m && !m.hidden) {
-          setOpen(false, false); try { t?.focus(); } catch (err) {}
+          e.preventDefault(); e.stopPropagation(); setOpen(false, false); try { t?.focus(); } catch (err) {}
         }
         // Typeahead: filter items as user types.
         if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {

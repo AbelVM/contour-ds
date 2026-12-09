@@ -1,7 +1,7 @@
 {
   "version": "1.16.0",
-  "builtAt": "2026-12-09T09:39:35.447Z",
-  "sourceRevision": "158bbdd1cc6caad29d8ed1d5e26e7faf5c3b7552",
+  "builtAt": "2026-12-09T09:48:25.701Z",
+  "sourceRevision": "ce59ba342139038e3135f11b7e60ae3b8e22a730",
   "sources": {
     "src/css/base.css": {
       "bytes": 14907,
@@ -294,9 +294,9 @@
       "sha256": "c7d6a1374b89df27"
     },
     "src/js/wc/forms-field.mjs": {
-      "bytes": 34177,
-      "mtimeMs": 1796806478333.0022,
-      "sha256": "31f114689b22938a"
+      "bytes": 34369,
+      "mtimeMs": 1796809670752.1057,
+      "sha256": "c8901ddf6adbaaf6"
     },
     "src/js/wc/forms-groups.mjs": {
       "bytes": 20670,
@@ -425,39 +425,11 @@
     },
     "index.html": {
       "bytes": 1832774,
-      "mtimeMs": 1796807020719.255,
-      "sha256": "6a302572929a2199"
+      "mtimeMs": 1796809290409.0264,
+      "sha256": "3ec621b64245df5f"
     }
   },
-  "outputs": {
-    "contour.css": 496756,
-    "contour.min.css": 331202,
-    "contour.js": 89404,
-    "contour.min.js": 37881,
-    "contour.tokens.json": 63924,
-    "contour.themes.json": 24190,
-    "contour.components.json": 667065,
-    "docs/index.json": 7005,
-    "registry/registry.json": 8952,
-    "svg/contour-mark.svg": 1727,
-    "surfaces/contour-core.min.css": 226984,
-    "surfaces/contour-data.min.css": 305143,
-    "surfaces/contour-docs.min.css": 244570,
-    "surfaces/contour-landing.min.css": 235438,
-    "contour-wc-content.esm.min.js": 65074,
-    "contour-wc-core.esm.min.js": 90519,
-    "contour-wc-dashboard.esm.min.js": 252072,
-    "contour-wc-data.esm.min.js": 234460,
-    "contour-wc-docs.esm.min.js": 35304,
-    "contour-wc-feedback.esm.min.js": 68208,
-    "contour-wc-forms.esm.min.js": 88964,
-    "contour-wc-interaction.esm.min.js": 54401,
-    "contour-wc-layout.esm.min.js": 34903,
-    "contour-wc-map.esm.min.js": 92222,
-    "contour-wc-misc.esm.min.js": 37439,
-    "contour-wc-navigation.esm.min.js": 97887,
-    "contour-wc-ui.esm.min.js": 245538
-  },
+  "outputs": {},
   "storybookSources": {
     "stories/accordion.stories.js": {
       "bytes": 3437,
@@ -731,8 +703,8 @@
     },
     "stories/foundations.mdx": {
       "bytes": 375,
-      "mtimeMs": 1796807020697.2546,
-      "sha256": "35076a0ed9bf325d"
+      "mtimeMs": 1796809290387.0261,
+      "sha256": "3cae6182c28e4398"
     },
     "stories/gauge.stories.js": {
       "bytes": 4223,
@@ -876,7 +848,7 @@
     },
     "stories/registered-elements.stories.js": {
       "bytes": 32698,
-      "mtimeMs": 1796568276051.0203,
+      "mtimeMs": 1796809703876.2295,
       "sha256": "edbd156bb4ee9743"
     },
     "stories/select.stories.js": {

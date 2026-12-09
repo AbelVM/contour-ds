@@ -57,6 +57,7 @@
   /** Return a unique, document-safe id with the supplied prefix. */
   export const contourId = (prefix) => prefix + "-" + (++_contourIdCounter).toString(36);
 
+  let _publishQueued = false;
   /** Define a custom element once, while remaining safe in SSR runtimes. */
   export const define = (name, cls) => {
     // No-op when the Custom Elements registry is unavailable (SSR-safe); the tag
@@ -67,9 +68,14 @@
     if (typeof window !== "undefined" && typeof window.__contourDefineDefer === "function" && window.__contourDefineDefer(name, cls)) return;
     customElements.define(name, cls);
     REGISTERED.push(name);
-    // Publish on every registration: raw-fragment imports never load shadow.mjs, so each slice is frozen and current.
-    if (typeof window !== "undefined") {
-      window.ContourElements = Object.freeze(REGISTERED.slice());
+    // R36-031: batch ContourElements freeze/publish in a microtask so 416
+    // registrations do not copy and freeze the array 416 times (O(n^2)).
+    if (typeof window !== "undefined" && !_publishQueued) {
+      _publishQueued = true;
+      queueMicrotask(() => {
+        _publishQueued = false;
+        window.ContourElements = Object.freeze(REGISTERED.slice());
+      });
     }
   };
 

@@ -58,6 +58,7 @@ export var CONTOUR_VERSION = "1.16.0";
   /** Return a unique, document-safe id with the supplied prefix. */
   export const contourId = (prefix) => prefix + "-" + (++_contourIdCounter).toString(36);
 
+  let _publishQueued = false;
   /** Define a custom element once, while remaining safe in SSR runtimes. */
   export const define = (name, cls) => {
     // No-op when the Custom Elements registry is unavailable (SSR-safe); the tag
@@ -68,9 +69,14 @@ export var CONTOUR_VERSION = "1.16.0";
     if (typeof window !== "undefined" && typeof window.__contourDefineDefer === "function" && window.__contourDefineDefer(name, cls)) return;
     customElements.define(name, cls);
     REGISTERED.push(name);
-    // Publish on every registration: raw-fragment imports never load shadow.mjs, so each slice is frozen and current.
-    if (typeof window !== "undefined") {
-      window.ContourElements = Object.freeze(REGISTERED.slice());
+    // R36-031: batch ContourElements freeze/publish in a microtask so 416
+    // registrations do not copy and freeze the array 416 times (O(n^2)).
+    if (typeof window !== "undefined" && !_publishQueued) {
+      _publishQueued = true;
+      queueMicrotask(() => {
+        _publishQueued = false;
+        window.ContourElements = Object.freeze(REGISTERED.slice());
+      });
     }
   };
 
@@ -2797,7 +2803,11 @@ export function wireCombobox(host) {
     else if (e.key === "Home") { e.preventDefault(); cursor = 0; mark(visible); }
     else if (e.key === "End") { e.preventDefault(); cursor = Math.max(0, visible.length - 1); mark(visible); }
     else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (cursor >= 0 && visible[cursor]) commit(visible[cursor]); }
-    else if (e.key === "Escape") close();
+    else if (e.key === "Escape") {
+      const list = getList();
+      if (list && !list.hasAttribute("hidden")) { e.preventDefault(); e.stopPropagation(); }
+      close();
+    }
   });
   wcListen(host, "click", (e) => {
     const opt = wcClosest(host, e.target, ".c-combobox__option");

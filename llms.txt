@@ -1,6 +1,6 @@
 # Contour
 
-> A token-driven design system for spatial interfaces — routing engines, pedestrian simulators, map tooling and geospatial dashboards. Dark and light themes, 259 components, 322 design tokens (314 read in CSS/JS/guide, 8 unread), zero runtime dependencies, no build step.
+> A token-driven design system for spatial interfaces — routing engines, pedestrian simulators, map tooling and geospatial dashboards. Dark and light themes, 259 components, 323 design tokens (315 read, 8 unread), zero runtime dependencies, no build step.
 
 Contour makes no network requests and ships no telemetry: routing, isolines and map geometry are computed entirely client-side, and no data leaves the device. The only optional external load is the self-hosted font set, which is bundled.
 
@@ -34,7 +34,7 @@ Landing: logo wall, feature showcase, metrics band, testimonial, pricing, compar
 
 ## Web components
 
-Optional progressive-enhancement layer: `src/js/wc/index.mjs` (also `dist/contour-wc.js` / `dist/contour-wc.min.js`). Defines 416 custom elements (251 light-DOM + 166 shadow-DOM `<contour-shadow-*>`) that generate scaffolding from attributes and slotted content.
+Optional progressive-enhancement layer: `src/js/wc/index.mjs` (also `dist/contour-wc.js` / `dist/contour-wc.min.js`). Defines 251 custom elements (251 light-DOM + 166 shadow-DOM `<contour-shadow-*>`) that generate scaffolding from attributes and slotted content.
 
 - Light DOM (`<contour-*>`): add CSS classes and generate structure from attributes; use the cascade directly. Interactive blocks (tabs, code-tabs, combobox, tree, segmented) wire their own keyboard and activation, so they work standalone without `ds.js`.
 - Shadow DOM (`<contour-shadow-*>`): named slots and adopted stylesheets for encapsulation; reflect `variant`, `size`, `color` onto the root and re-render on change; mirror the same interactive wiring inside the shadow root.
@@ -136,7 +136,7 @@ An agent cannot see the rendered page, so check the markup before shipping it:
 
 ## Tokens
 
-- 322 custom properties in the token layer, in four layers: primitives, semantic, component, utility.
+- 323 custom properties in the token layer, in four layers: primitives, semantic, component, utility.
 - Primitives never change between themes; only the semantic layer does, so a theme swap is a one-line change.
 - Two values retheme and reshape everything: `--brand-hue` and `--radius-scale`.
 - `.c-theme-scope` re-derives the whole brand layer for a subtree, because a custom property containing `var()` is resolved eagerly.

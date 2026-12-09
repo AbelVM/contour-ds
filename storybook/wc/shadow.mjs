@@ -11,25 +11,15 @@ import { setHTML, define, MODS, contourId, labelText } from './core.mjs';
   // ---- Shadow DOM wrappers (opt-in) ------------------------------------
   let ADOPTED = null;
   let ADOPTED_KEY = "";
-  const _hashCss = (str) => {
-    let h = 2166136261;
-    for (let i = 0; i < str.length; i++) {
-      h ^= str.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
-    return (h >>> 0).toString(36);
-  };
+  const _isComponentSheet = (href) => !!href && /(?:^|\/)(?:ds|contour(?:\.single)?(?:\.min)?)\.css(?:$|\?)/.test(href);
   export const adoptedSheets = () => {
+    // R36-029: key on sheet count + href + rule count without hashing full
+    // cssText on every shadow element construction.
     let key = document.styleSheets.length + ":";
     for (const sheet of document.styleSheets) {
-      let sig = "-1";
-      try {
-        const rules = sheet.cssRules;
-        let text = "";
-        for (let i = 0; i < rules.length; i++) text += rules[i].cssText + "\n";
-        sig = rules.length + ":" + _hashCss(text);
-      } catch (e) { /* cross-origin: unreadable */ }
-      key += (sheet.href || "inline") + "~" + sig + "|";
+      let len = -1;
+      try { len = sheet.cssRules.length; } catch (e) { /* cross-origin: unreadable */ }
+      key += (sheet.href || "inline") + "~" + len + "|";
     }
     if (ADOPTED && key === ADOPTED_KEY) return ADOPTED;
     ADOPTED_KEY = key;
@@ -47,7 +37,14 @@ import { setHTML, define, MODS, contourId, labelText } from './core.mjs';
         }
       }
     };
-    for (const sheet of document.styleSheets) {
+    // R36-030: enforce component-first, theme-second adoption order (R31-26)
+    // regardless of <link> order in the host document.
+    const ordered = Array.from(document.styleSheets).sort((a, b) => {
+      const ac = _isComponentSheet(a.href) ? 0 : 1;
+      const bc = _isComponentSheet(b.href) ? 0 : 1;
+      return ac - bc;
+    });
+    for (const sheet of ordered) {
       try {
         // Include same-origin linked sheets AND same-origin inline <style> sheets (!sheet.href).
         if (!sheet.href || new URL(sheet.href).origin === location.origin) {

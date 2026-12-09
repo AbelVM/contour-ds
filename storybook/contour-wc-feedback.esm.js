@@ -27,25 +27,15 @@ import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERV
   // ---- Shadow DOM wrappers (opt-in) ------------------------------------
   let ADOPTED = null;
   let ADOPTED_KEY = "";
-  const _hashCss = (str) => {
-    let h = 2166136261;
-    for (let i = 0; i < str.length; i++) {
-      h ^= str.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
-    return (h >>> 0).toString(36);
-  };
+  const _isComponentSheet = (href) => !!href && /(?:^|\/)(?:ds|contour(?:\.single)?(?:\.min)?)\.css(?:$|\?)/.test(href);
   export const adoptedSheets = () => {
+    // R36-029: key on sheet count + href + rule count without hashing full
+    // cssText on every shadow element construction.
     let key = document.styleSheets.length + ":";
     for (const sheet of document.styleSheets) {
-      let sig = "-1";
-      try {
-        const rules = sheet.cssRules;
-        let text = "";
-        for (let i = 0; i < rules.length; i++) text += rules[i].cssText + "\n";
-        sig = rules.length + ":" + _hashCss(text);
-      } catch (e) { /* cross-origin: unreadable */ }
-      key += (sheet.href || "inline") + "~" + sig + "|";
+      let len = -1;
+      try { len = sheet.cssRules.length; } catch (e) { /* cross-origin: unreadable */ }
+      key += (sheet.href || "inline") + "~" + len + "|";
     }
     if (ADOPTED && key === ADOPTED_KEY) return ADOPTED;
     ADOPTED_KEY = key;
@@ -63,7 +53,14 @@ import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERV
         }
       }
     };
-    for (const sheet of document.styleSheets) {
+    // R36-030: enforce component-first, theme-second adoption order (R31-26)
+    // regardless of <link> order in the host document.
+    const ordered = Array.from(document.styleSheets).sort((a, b) => {
+      const ac = _isComponentSheet(a.href) ? 0 : 1;
+      const bc = _isComponentSheet(b.href) ? 0 : 1;
+      return ac - bc;
+    });
+    for (const sheet of ordered) {
       try {
         // Include same-origin linked sheets AND same-origin inline <style> sheets (!sheet.href).
         if (!sheet.href || new URL(sheet.href).origin === location.origin) {
@@ -666,6 +663,10 @@ function engageInitialModal(host) {
   }
   const focusable = host.querySelector("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
   if (focusable) { try { focusable.focus(); } catch (e) {} }
+  else {
+    if (!host.hasAttribute("tabindex")) host.setAttribute("tabindex", "-1");
+    try { host.focus(); } catch (e) {}
+  }
 }
 /** R31-34: a later `open` attribute write is the same contract as the property. */
 function syncDeclarativeOpen(host, name, newValue, wired) {
@@ -775,9 +776,13 @@ class ContourDialog extends ContourBase {
         if (dlg && typeof dlg.showModal === "function") { try { dlg.showModal(); } catch (e) {} }
         modalContain(this, true);
         this._ensureScrim();
-        // Focus the close button or the first focusable, like the shadow twin.
+        // Focus the close button or the first focusable, or the dialog itself.
         const focusable = this.querySelector("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
         if (focusable) { try { focusable.focus(); } catch (e) {} }
+        else {
+          if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "-1");
+          try { this.focus(); } catch (e) {}
+        }
         this.dispatchEvent(new CustomEvent("contour:open", { bubbles: true, composed: true }));
       };
       this.close = () => {
@@ -1331,9 +1336,9 @@ class ContourAccordion extends ContourBase {
        this.addEventListener("toggle", (e) => {
          const t = e.target;
          if (t && t.tagName === "DETAILS") {
-           if (t.open && this.hasAttribute("exclusive")) {
+           if (t.open && this.hasAttribute("exclusive") && t.closest("contour-accordion") === this) {
              Array.from(this.querySelectorAll("details.c-disclosure")).forEach((d) => {
-               if (d !== t) d.open = false;
+               if (d !== t && d.closest("contour-accordion") === this) d.open = false;
              });
            }
            this.dispatchEvent(new CustomEvent("contour:toggle", { detail: { open: t.open }, bubbles: true, composed: true }));

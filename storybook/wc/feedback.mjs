@@ -50,6 +50,10 @@ function engageInitialModal(host) {
   }
   const focusable = host.querySelector("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
   if (focusable) { try { focusable.focus(); } catch (e) {} }
+  else {
+    if (!host.hasAttribute("tabindex")) host.setAttribute("tabindex", "-1");
+    try { host.focus(); } catch (e) {}
+  }
 }
 /** R31-34: a later `open` attribute write is the same contract as the property. */
 function syncDeclarativeOpen(host, name, newValue, wired) {
@@ -159,9 +163,13 @@ class ContourDialog extends ContourBase {
         if (dlg && typeof dlg.showModal === "function") { try { dlg.showModal(); } catch (e) {} }
         modalContain(this, true);
         this._ensureScrim();
-        // Focus the close button or the first focusable, like the shadow twin.
+        // Focus the close button or the first focusable, or the dialog itself.
         const focusable = this.querySelector("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
         if (focusable) { try { focusable.focus(); } catch (e) {} }
+        else {
+          if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "-1");
+          try { this.focus(); } catch (e) {}
+        }
         this.dispatchEvent(new CustomEvent("contour:open", { bubbles: true, composed: true }));
       };
       this.close = () => {
@@ -715,9 +723,9 @@ class ContourAccordion extends ContourBase {
        this.addEventListener("toggle", (e) => {
          const t = e.target;
          if (t && t.tagName === "DETAILS") {
-           if (t.open && this.hasAttribute("exclusive")) {
+           if (t.open && this.hasAttribute("exclusive") && t.closest("contour-accordion") === this) {
              Array.from(this.querySelectorAll("details.c-disclosure")).forEach((d) => {
-               if (d !== t) d.open = false;
+               if (d !== t && d.closest("contour-accordion") === this) d.open = false;
              });
            }
            this.dispatchEvent(new CustomEvent("contour:toggle", { detail: { open: t.open }, bubbles: true, composed: true }));

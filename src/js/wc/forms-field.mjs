@@ -421,7 +421,9 @@ class ContourField extends ContourBase {
     this.addEventListener("invalid", (e) => {
       const input = this.querySelector("input, textarea, select");
       if (!input || e.target !== input) return;
-      reflectValidity();
+      // Do not call reflectValidity() here: setting aria-invalid on the input
+      // can re-trigger validation in some engines and recurse. The browser
+      // already knows the control is invalid; just focus it.
       const form = input.form || this.closest("form");
       if (form && !_invalidSweepForms.has(form)) {
         _invalidSweepForms.add(form);

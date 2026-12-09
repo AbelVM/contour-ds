@@ -27,25 +27,15 @@ import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERV
   // ---- Shadow DOM wrappers (opt-in) ------------------------------------
   let ADOPTED = null;
   let ADOPTED_KEY = "";
-  const _hashCss = (str) => {
-    let h = 2166136261;
-    for (let i = 0; i < str.length; i++) {
-      h ^= str.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
-    return (h >>> 0).toString(36);
-  };
+  const _isComponentSheet = (href) => !!href && /(?:^|\/)(?:ds|contour(?:\.single)?(?:\.min)?)\.css(?:$|\?)/.test(href);
   export const adoptedSheets = () => {
+    // R36-029: key on sheet count + href + rule count without hashing full
+    // cssText on every shadow element construction.
     let key = document.styleSheets.length + ":";
     for (const sheet of document.styleSheets) {
-      let sig = "-1";
-      try {
-        const rules = sheet.cssRules;
-        let text = "";
-        for (let i = 0; i < rules.length; i++) text += rules[i].cssText + "\n";
-        sig = rules.length + ":" + _hashCss(text);
-      } catch (e) { /* cross-origin: unreadable */ }
-      key += (sheet.href || "inline") + "~" + sig + "|";
+      let len = -1;
+      try { len = sheet.cssRules.length; } catch (e) { /* cross-origin: unreadable */ }
+      key += (sheet.href || "inline") + "~" + len + "|";
     }
     if (ADOPTED && key === ADOPTED_KEY) return ADOPTED;
     ADOPTED_KEY = key;
@@ -63,7 +53,14 @@ import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERV
         }
       }
     };
-    for (const sheet of document.styleSheets) {
+    // R36-030: enforce component-first, theme-second adoption order (R31-26)
+    // regardless of <link> order in the host document.
+    const ordered = Array.from(document.styleSheets).sort((a, b) => {
+      const ac = _isComponentSheet(a.href) ? 0 : 1;
+      const bc = _isComponentSheet(b.href) ? 0 : 1;
+      return ac - bc;
+    });
+    for (const sheet of ordered) {
       try {
         // Include same-origin linked sheets AND same-origin inline <style> sheets (!sheet.href).
         if (!sheet.href || new URL(sheet.href).origin === location.origin) {
@@ -1586,8 +1583,10 @@ class ContourProgress extends ContourBase {
         // A quiet acknowledgement at full: the bar gets a one-shot settle
         // pulse (CSS), a "needle reaching the mark" rather than confetti.
         this.classList.toggle("c-progress--complete", pct >= 100);
-        // aria-valuenow in control's units (min..max), not percentage.
-        const ariaNow = Number.isFinite(num) ? Math.max(minV, Math.min(maxV, num)) : minV;
+        // R36-072: normalize fraction form (<=1 with decimal, default 0..100 scale)
+        // so aria-valuenow agrees with aria-valuemax="100" and --progress.
+        const isFraction = Number.isFinite(num) && num <= 1 && value.includes(".") && min === null && max === null;
+        const ariaNow = !Number.isFinite(num) ? minV : (isFraction ? Math.round(pct) : Math.max(minV, Math.min(maxV, num)));
         const prevVal = this._progressAriaValue;
         if (!this.hasAttribute("aria-valuenow") || this.getAttribute("aria-valuenow") === prevVal) {
           this.setAttribute("aria-valuenow", String(ariaNow));
@@ -1987,7 +1986,7 @@ class ContourDropdown extends ContourBase {
       onDispose(this, () => disarmMenuReposition(this));
        const keyHandler = (e) => {
         const m = menu(); const b = btn();
-        if (e.key === "Escape" && m && !m.hidden) { e.preventDefault(); setMenuOpen(this, m, btn, false, false); if (b) { b.setAttribute("aria-expanded", "false"); try { b.focus(); } catch (err) {} } return; }
+        if (e.key === "Escape" && m && !m.hidden) { e.preventDefault(); e.stopPropagation(); setMenuOpen(this, m, btn, false, false); if (b) { b.setAttribute("aria-expanded", "false"); try { b.focus(); } catch (err) {} } return; }
         // ArrowDown on trigger opens the menu.
         if (e.key === "ArrowDown" && e.target === b && m && m.hidden) { e.preventDefault(); setMenuOpen(this, m, btn, true, false); b.setAttribute("aria-expanded", "true"); if (!m.id) m.id = (this.id || contourId("dd")) + "-menu"; b.setAttribute("aria-controls", m.id); const first = m.querySelector(".c-menu__item"); if (first) try { first.focus(); } catch (err) {} return; }
         if (!m || m.hidden) return;
@@ -2116,10 +2115,10 @@ class ContourSplitButton extends ContourBase {
           else if (e.key === "ArrowUp") { e.preventDefault(); list[(idx - 1 + list.length) % list.length]?.focus(); }
           else if (e.key === "Home") { e.preventDefault(); list[0]?.focus(); }
           else if (e.key === "End") { e.preventDefault(); list[list.length - 1]?.focus(); }
-          else if (e.key === "Escape") { e.preventDefault(); setOpen(false, false); try { t?.focus(); } catch (err) {} }
+          else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); setOpen(false, false); try { t?.focus(); } catch (err) {} }
           // Enter/Space on menuitem is native button's own click.
         } else if (e.key === "Escape" && m && !m.hidden) {
-          setOpen(false, false); try { t?.focus(); } catch (err) {}
+          e.preventDefault(); e.stopPropagation(); setOpen(false, false); try { t?.focus(); } catch (err) {}
         }
         // Typeahead: filter items as user types.
         if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {

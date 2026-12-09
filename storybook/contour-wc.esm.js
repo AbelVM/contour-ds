@@ -58,6 +58,7 @@ export var CONTOUR_VERSION = "1.16.0";
   /** Return a unique, document-safe id with the supplied prefix. */
   export const contourId = (prefix) => prefix + "-" + (++_contourIdCounter).toString(36);
 
+  let _publishQueued = false;
   /** Define a custom element once, while remaining safe in SSR runtimes. */
   export const define = (name, cls) => {
     // No-op when the Custom Elements registry is unavailable (SSR-safe); the tag
@@ -68,9 +69,14 @@ export var CONTOUR_VERSION = "1.16.0";
     if (typeof window !== "undefined" && typeof window.__contourDefineDefer === "function" && window.__contourDefineDefer(name, cls)) return;
     customElements.define(name, cls);
     REGISTERED.push(name);
-    // Publish on every registration: raw-fragment imports never load shadow.mjs, so each slice is frozen and current.
-    if (typeof window !== "undefined") {
-      window.ContourElements = Object.freeze(REGISTERED.slice());
+    // R36-031: batch ContourElements freeze/publish in a microtask so 416
+    // registrations do not copy and freeze the array 416 times (O(n^2)).
+    if (typeof window !== "undefined" && !_publishQueued) {
+      _publishQueued = true;
+      queueMicrotask(() => {
+        _publishQueued = false;
+        window.ContourElements = Object.freeze(REGISTERED.slice());
+      });
     }
   };
 
@@ -3039,7 +3045,11 @@ export function wireCombobox(host) {
     else if (e.key === "Home") { e.preventDefault(); cursor = 0; mark(visible); }
     else if (e.key === "End") { e.preventDefault(); cursor = Math.max(0, visible.length - 1); mark(visible); }
     else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (cursor >= 0 && visible[cursor]) commit(visible[cursor]); }
-    else if (e.key === "Escape") close();
+    else if (e.key === "Escape") {
+      const list = getList();
+      if (list && !list.hasAttribute("hidden")) { e.preventDefault(); e.stopPropagation(); }
+      close();
+    }
   });
   wcListen(host, "click", (e) => {
     const opt = wcClosest(host, e.target, ".c-combobox__option");
@@ -13718,6 +13728,10 @@ function engageInitialModal(host) {
   }
   const focusable = host.querySelector("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
   if (focusable) { try { focusable.focus(); } catch (e) {} }
+  else {
+    if (!host.hasAttribute("tabindex")) host.setAttribute("tabindex", "-1");
+    try { host.focus(); } catch (e) {}
+  }
 }
 /** R31-34: a later `open` attribute write is the same contract as the property. */
 function syncDeclarativeOpen(host, name, newValue, wired) {
@@ -13827,9 +13841,13 @@ class ContourDialog extends ContourBase {
         if (dlg && typeof dlg.showModal === "function") { try { dlg.showModal(); } catch (e) {} }
         modalContain(this, true);
         this._ensureScrim();
-        // Focus the close button or the first focusable, like the shadow twin.
+        // Focus the close button or the first focusable, or the dialog itself.
         const focusable = this.querySelector("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
         if (focusable) { try { focusable.focus(); } catch (e) {} }
+        else {
+          if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "-1");
+          try { this.focus(); } catch (e) {}
+        }
         this.dispatchEvent(new CustomEvent("contour:open", { bubbles: true, composed: true }));
       };
       this.close = () => {
@@ -14383,9 +14401,9 @@ class ContourAccordion extends ContourBase {
        this.addEventListener("toggle", (e) => {
          const t = e.target;
          if (t && t.tagName === "DETAILS") {
-           if (t.open && this.hasAttribute("exclusive")) {
+           if (t.open && this.hasAttribute("exclusive") && t.closest("contour-accordion") === this) {
              Array.from(this.querySelectorAll("details.c-disclosure")).forEach((d) => {
-               if (d !== t) d.open = false;
+               if (d !== t && d.closest("contour-accordion") === this) d.open = false;
              });
            }
            this.dispatchEvent(new CustomEvent("contour:toggle", { detail: { open: t.open }, bubbles: true, composed: true }));
@@ -15443,6 +15461,7 @@ class ContourField extends ContourBase {
       } // end if (input)
     }
   }
+  const _invalidSweepForms = new WeakSet();
   ContourField.prototype.enhance = function() {
     if (this._wiredField) return;
     this._wiredField = true;
@@ -15453,22 +15472,9 @@ class ContourField extends ContourBase {
       // Mirror required-missing into form association (not just ARIA) so checkValidity fails.
       this._syncValidity(this.hasAttribute("required") && !input.value);
     };
-    this.addEventListener("input", (e) => {
+    const reflectValidity = () => {
       const input = this.querySelector("input, textarea, select");
-      if (!input || e.target !== input) return;
-      sync();
-      this._emitForm("contour:input");
-    });
-    this.addEventListener("change", (e) => {
-      const input = this.querySelector("input, textarea, select");
-      if (!input || e.target !== input) return;
-      sync();
-      this._emitForm("contour:change");
-    });
-// Inline validation on blur: reflect validity via aria-invalid; focusout bubbles, blur doesn't.
-    this.addEventListener("focusout", (e) => {
-      const input = this.querySelector("input, textarea, select");
-      if (!input || e.target !== input) return;
+      if (!input) return true;
       const valid = input.checkValidity();
       if (valid) {
         input.setAttribute("aria-invalid", "false");
@@ -15512,6 +15518,40 @@ class ContourField extends ContourBase {
         }
       }
       sync();
+      return valid;
+    };
+    this.addEventListener("input", (e) => {
+      const input = this.querySelector("input, textarea, select");
+      if (!input || e.target !== input) return;
+      sync();
+      this._emitForm("contour:input");
+    });
+    this.addEventListener("change", (e) => {
+      const input = this.querySelector("input, textarea, select");
+      if (!input || e.target !== input) return;
+      sync();
+      this._emitForm("contour:change");
+    });
+    // R36-079: submit-attempt invalid event on native input reflects aria-invalid/describedby
+    // and focuses the first invalid control in the form instead of dropping focus to body.
+    this.addEventListener("invalid", (e) => {
+      const input = this.querySelector("input, textarea, select");
+      if (!input || e.target !== input) return;
+      // Do not call reflectValidity() here: setting aria-invalid on the input
+      // can re-trigger validation in some engines and recurse. The browser
+      // already knows the control is invalid; just focus it.
+      const form = input.form || this.closest("form");
+      if (form && !_invalidSweepForms.has(form)) {
+        _invalidSweepForms.add(form);
+        queueMicrotask(() => _invalidSweepForms.delete(form));
+        try { input.focus(); } catch (err) {}
+      }
+    }, true);
+// Inline validation on blur: reflect validity via aria-invalid; focusout bubbles, blur doesn't.
+    this.addEventListener("focusout", (e) => {
+      const input = this.querySelector("input, textarea, select");
+      if (!input || e.target !== input) return;
+      reflectValidity();
     }, true);
     sync();
   };
@@ -15876,13 +15916,13 @@ class ContourRange extends ContourBase {
          const fd = new FormData();
          fd.append(name, low.value);
          fd.append(name, high.value);
-         this._internals.setFormValue(fd);
+         this._setFormValue(fd);
        } else {
-         this._internals.setFormValue(null);
+         this._setFormValue(null);
        }
      } else {
        const single = this.querySelector("input.c-range:not(.c-range__low):not(.c-range__high)");
-       if (single) this._internals.setFormValue(single.value);
+       if (single) this._setFormValue(single.value);
      }
    };
    ContourRange.prototype.formResetCallback = function() {
@@ -16024,7 +16064,7 @@ class ContourSwitch extends ContourBase {
       if (input && this._internals) {
         input.setAttribute("aria-checked", String(input.checked));
         this._setCustomState("data-checked", input.checked);
-        this._internals.setFormValue(input.checked ? (input.value || "on") : null);
+        this._setFormValue(input.checked ? (input.value || "on") : null);
         this._syncValidity(this.hasAttribute("required") && !input.checked);
       }
       if (this._wiredSwitch) return;
@@ -16045,7 +16085,7 @@ class ContourSwitch extends ContourBase {
         this._setCustomState("data-indeterminate", false);
         this.removeAttribute("indeterminate");
         this.toggleAttribute("checked", inp.checked);
-        this._internals.setFormValue(inp.checked ? (inp.value || "on") : null);
+        this._setFormValue(inp.checked ? (inp.value || "on") : null);
         this._emitForm("contour:change");
         this._syncValidity(this.hasAttribute("required") && !inp.checked);
       });
@@ -16108,7 +16148,7 @@ class ContourCheck extends ContourBase {
       if (input && this._internals) {
         this._setCustomState("data-checked", input.checked);
         this._setCustomState("data-indeterminate", input.indeterminate);
-        this._internals.setFormValue(input.checked ? (input.value || "on") : null);
+        this._setFormValue(input.checked ? (input.value || "on") : null);
         this._syncValidity(this.hasAttribute("required") && !input.checked);
       }
       if (this._wiredCheck) return;
@@ -16128,7 +16168,7 @@ class ContourCheck extends ContourBase {
         this._setCustomState("data-indeterminate", false);
         this.removeAttribute("indeterminate");
         this.toggleAttribute("checked", inp.checked);
-        this._internals.setFormValue(inp.checked ? (inp.value || "on") : null);
+        this._setFormValue(inp.checked ? (inp.value || "on") : null);
         this._emitForm("contour:change");
         this._syncValidity(this.hasAttribute("required") && !inp.checked);
       });
@@ -16186,7 +16226,7 @@ class ContourRadio extends ContourBase {
       if (input && this._internals) {
         this._setCustomState("data-checked", input.checked);
         this._setCustomState("data-indeterminate", input.indeterminate);
-        this._internals.setFormValue(input.checked ? (input.value || "on") : null);
+        this._setFormValue(input.checked ? (input.value || "on") : null);
         this._syncValidity(this.hasAttribute("required") && !input.checked);
       }
       if (this._wiredRadio) return;
@@ -16204,7 +16244,7 @@ class ContourRadio extends ContourBase {
         if (!inp || e.target !== inp || !this._internals) return;
         // Unchecking (group movement) must clear stale FormData entry.
         this._setCustomState("data-checked", inp.checked);
-        this._internals.setFormValue(inp.checked ? (inp.value || "on") : null);
+        this._setFormValue(inp.checked ? (inp.value || "on") : null);
         this._emitForm("contour:change");
         this._syncValidity(this.hasAttribute("required") && !inp.checked);
       });
@@ -16350,13 +16390,13 @@ class ContourSelect extends ContourBase {
         if (name && chosen.length) {
           const fd = new FormData();
           for (const v of chosen) fd.append(name, v);
-          this._internals.setFormValue(fd);
+          this._setFormValue(fd);
         } else {
-          this._internals.setFormValue(null);
+          this._setFormValue(null);
         }
         this._syncValidity(this.hasAttribute("required") && !chosen.length);
       } else {
-        this._internals.setFormValue(sel.value);
+        this._setFormValue(sel.value);
         this._syncValidity(this.hasAttribute("required") && !sel.value);
       }
     }
@@ -23892,8 +23932,10 @@ class ContourProgress extends ContourBase {
         // A quiet acknowledgement at full: the bar gets a one-shot settle
         // pulse (CSS), a "needle reaching the mark" rather than confetti.
         this.classList.toggle("c-progress--complete", pct >= 100);
-        // aria-valuenow in control's units (min..max), not percentage.
-        const ariaNow = Number.isFinite(num) ? Math.max(minV, Math.min(maxV, num)) : minV;
+        // R36-072: normalize fraction form (<=1 with decimal, default 0..100 scale)
+        // so aria-valuenow agrees with aria-valuemax="100" and --progress.
+        const isFraction = Number.isFinite(num) && num <= 1 && value.includes(".") && min === null && max === null;
+        const ariaNow = !Number.isFinite(num) ? minV : (isFraction ? Math.round(pct) : Math.max(minV, Math.min(maxV, num)));
         const prevVal = this._progressAriaValue;
         if (!this.hasAttribute("aria-valuenow") || this.getAttribute("aria-valuenow") === prevVal) {
           this.setAttribute("aria-valuenow", String(ariaNow));
@@ -24293,7 +24335,7 @@ class ContourDropdown extends ContourBase {
       onDispose(this, () => disarmMenuReposition(this));
        const keyHandler = (e) => {
         const m = menu(); const b = btn();
-        if (e.key === "Escape" && m && !m.hidden) { e.preventDefault(); setMenuOpen(this, m, btn, false, false); if (b) { b.setAttribute("aria-expanded", "false"); try { b.focus(); } catch (err) {} } return; }
+        if (e.key === "Escape" && m && !m.hidden) { e.preventDefault(); e.stopPropagation(); setMenuOpen(this, m, btn, false, false); if (b) { b.setAttribute("aria-expanded", "false"); try { b.focus(); } catch (err) {} } return; }
         // ArrowDown on trigger opens the menu.
         if (e.key === "ArrowDown" && e.target === b && m && m.hidden) { e.preventDefault(); setMenuOpen(this, m, btn, true, false); b.setAttribute("aria-expanded", "true"); if (!m.id) m.id = (this.id || contourId("dd")) + "-menu"; b.setAttribute("aria-controls", m.id); const first = m.querySelector(".c-menu__item"); if (first) try { first.focus(); } catch (err) {} return; }
         if (!m || m.hidden) return;
@@ -24422,10 +24464,10 @@ class ContourSplitButton extends ContourBase {
           else if (e.key === "ArrowUp") { e.preventDefault(); list[(idx - 1 + list.length) % list.length]?.focus(); }
           else if (e.key === "Home") { e.preventDefault(); list[0]?.focus(); }
           else if (e.key === "End") { e.preventDefault(); list[list.length - 1]?.focus(); }
-          else if (e.key === "Escape") { e.preventDefault(); setOpen(false, false); try { t?.focus(); } catch (err) {} }
+          else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); setOpen(false, false); try { t?.focus(); } catch (err) {} }
           // Enter/Space on menuitem is native button's own click.
         } else if (e.key === "Escape" && m && !m.hidden) {
-          setOpen(false, false); try { t?.focus(); } catch (err) {}
+          e.preventDefault(); e.stopPropagation(); setOpen(false, false); try { t?.focus(); } catch (err) {}
         }
         // Typeahead: filter items as user types.
         if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -29845,25 +29887,15 @@ class ContourDataQuality extends ContourBase {
   // ---- Shadow DOM wrappers (opt-in) ------------------------------------
   let ADOPTED = null;
   let ADOPTED_KEY = "";
-  const _hashCss = (str) => {
-    let h = 2166136261;
-    for (let i = 0; i < str.length; i++) {
-      h ^= str.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
-    return (h >>> 0).toString(36);
-  };
+  const _isComponentSheet = (href) => !!href && /(?:^|\/)(?:ds|contour(?:\.single)?(?:\.min)?)\.css(?:$|\?)/.test(href);
   export const adoptedSheets = () => {
+    // R36-029: key on sheet count + href + rule count without hashing full
+    // cssText on every shadow element construction.
     let key = document.styleSheets.length + ":";
     for (const sheet of document.styleSheets) {
-      let sig = "-1";
-      try {
-        const rules = sheet.cssRules;
-        let text = "";
-        for (let i = 0; i < rules.length; i++) text += rules[i].cssText + "\n";
-        sig = rules.length + ":" + _hashCss(text);
-      } catch (e) { /* cross-origin: unreadable */ }
-      key += (sheet.href || "inline") + "~" + sig + "|";
+      let len = -1;
+      try { len = sheet.cssRules.length; } catch (e) { /* cross-origin: unreadable */ }
+      key += (sheet.href || "inline") + "~" + len + "|";
     }
     if (ADOPTED && key === ADOPTED_KEY) return ADOPTED;
     ADOPTED_KEY = key;
@@ -29881,7 +29913,14 @@ class ContourDataQuality extends ContourBase {
         }
       }
     };
-    for (const sheet of document.styleSheets) {
+    // R36-030: enforce component-first, theme-second adoption order (R31-26)
+    // regardless of <link> order in the host document.
+    const ordered = Array.from(document.styleSheets).sort((a, b) => {
+      const ac = _isComponentSheet(a.href) ? 0 : 1;
+      const bc = _isComponentSheet(b.href) ? 0 : 1;
+      return ac - bc;
+    });
+    for (const sheet of ordered) {
       try {
         // Include same-origin linked sheets AND same-origin inline <style> sheets (!sheet.href).
         if (!sheet.href || new URL(sheet.href).origin === location.origin) {

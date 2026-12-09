@@ -693,7 +693,7 @@
       "name": "contour-badge",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-badge` (complete-widget). Variants: c-badge--accent, c-badge--danger, c-badge--data, c-badge--dot, c-badge--outline, c-badge--primary, c-badge--success, c-badge--warning. Elements: c-badge__remove. Parts: badge. Slots: (default)."
+        "value": "Contour component `c-badge` (complete-widget). Variants: c-badge--accent, c-badge--danger, c-badge--data, c-badge--dot, c-badge--info, c-badge--outline, c-badge--primary, c-badge--success, c-badge--warning. Elements: c-badge__remove. Parts: badge. Slots: (default)."
       },
       "attributes": [
         {
@@ -3496,7 +3496,7 @@
       "name": "contour-dot",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-dot` (complete-widget). Variants: c-dot--accent, c-dot--danger, c-dot--live, c-dot--primary, c-dot--success, c-dot--warning. Parts: dot. Slots: (default)."
+        "value": "Contour component `c-dot` (complete-widget). Variants: c-dot--accent, c-dot--danger, c-dot--info, c-dot--live, c-dot--primary, c-dot--success, c-dot--warning. Parts: dot. Slots: (default)."
       },
       "attributes": [
         {

@@ -27,25 +27,15 @@ import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERV
   // ---- Shadow DOM wrappers (opt-in) ------------------------------------
   let ADOPTED = null;
   let ADOPTED_KEY = "";
-  const _hashCss = (str) => {
-    let h = 2166136261;
-    for (let i = 0; i < str.length; i++) {
-      h ^= str.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
-    return (h >>> 0).toString(36);
-  };
+  const _isComponentSheet = (href) => !!href && /(?:^|\/)(?:ds|contour(?:\.single)?(?:\.min)?)\.css(?:$|\?)/.test(href);
   export const adoptedSheets = () => {
+    // R36-029: key on sheet count + href + rule count without hashing full
+    // cssText on every shadow element construction.
     let key = document.styleSheets.length + ":";
     for (const sheet of document.styleSheets) {
-      let sig = "-1";
-      try {
-        const rules = sheet.cssRules;
-        let text = "";
-        for (let i = 0; i < rules.length; i++) text += rules[i].cssText + "\n";
-        sig = rules.length + ":" + _hashCss(text);
-      } catch (e) { /* cross-origin: unreadable */ }
-      key += (sheet.href || "inline") + "~" + sig + "|";
+      let len = -1;
+      try { len = sheet.cssRules.length; } catch (e) { /* cross-origin: unreadable */ }
+      key += (sheet.href || "inline") + "~" + len + "|";
     }
     if (ADOPTED && key === ADOPTED_KEY) return ADOPTED;
     ADOPTED_KEY = key;
@@ -63,7 +53,14 @@ import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERV
         }
       }
     };
-    for (const sheet of document.styleSheets) {
+    // R36-030: enforce component-first, theme-second adoption order (R31-26)
+    // regardless of <link> order in the host document.
+    const ordered = Array.from(document.styleSheets).sort((a, b) => {
+      const ac = _isComponentSheet(a.href) ? 0 : 1;
+      const bc = _isComponentSheet(b.href) ? 0 : 1;
+      return ac - bc;
+    });
+    for (const sheet of ordered) {
       try {
         // Include same-origin linked sheets AND same-origin inline <style> sheets (!sheet.href).
         if (!sheet.href || new URL(sheet.href).origin === location.origin) {
@@ -971,6 +968,7 @@ class ContourField extends ContourBase {
       } // end if (input)
     }
   }
+  const _invalidSweepForms = new WeakSet();
   ContourField.prototype.enhance = function() {
     if (this._wiredField) return;
     this._wiredField = true;
@@ -981,22 +979,9 @@ class ContourField extends ContourBase {
       // Mirror required-missing into form association (not just ARIA) so checkValidity fails.
       this._syncValidity(this.hasAttribute("required") && !input.value);
     };
-    this.addEventListener("input", (e) => {
+    const reflectValidity = () => {
       const input = this.querySelector("input, textarea, select");
-      if (!input || e.target !== input) return;
-      sync();
-      this._emitForm("contour:input");
-    });
-    this.addEventListener("change", (e) => {
-      const input = this.querySelector("input, textarea, select");
-      if (!input || e.target !== input) return;
-      sync();
-      this._emitForm("contour:change");
-    });
-// Inline validation on blur: reflect validity via aria-invalid; focusout bubbles, blur doesn't.
-    this.addEventListener("focusout", (e) => {
-      const input = this.querySelector("input, textarea, select");
-      if (!input || e.target !== input) return;
+      if (!input) return true;
       const valid = input.checkValidity();
       if (valid) {
         input.setAttribute("aria-invalid", "false");
@@ -1040,6 +1025,40 @@ class ContourField extends ContourBase {
         }
       }
       sync();
+      return valid;
+    };
+    this.addEventListener("input", (e) => {
+      const input = this.querySelector("input, textarea, select");
+      if (!input || e.target !== input) return;
+      sync();
+      this._emitForm("contour:input");
+    });
+    this.addEventListener("change", (e) => {
+      const input = this.querySelector("input, textarea, select");
+      if (!input || e.target !== input) return;
+      sync();
+      this._emitForm("contour:change");
+    });
+    // R36-079: submit-attempt invalid event on native input reflects aria-invalid/describedby
+    // and focuses the first invalid control in the form instead of dropping focus to body.
+    this.addEventListener("invalid", (e) => {
+      const input = this.querySelector("input, textarea, select");
+      if (!input || e.target !== input) return;
+      // Do not call reflectValidity() here: setting aria-invalid on the input
+      // can re-trigger validation in some engines and recurse. The browser
+      // already knows the control is invalid; just focus it.
+      const form = input.form || this.closest("form");
+      if (form && !_invalidSweepForms.has(form)) {
+        _invalidSweepForms.add(form);
+        queueMicrotask(() => _invalidSweepForms.delete(form));
+        try { input.focus(); } catch (err) {}
+      }
+    }, true);
+// Inline validation on blur: reflect validity via aria-invalid; focusout bubbles, blur doesn't.
+    this.addEventListener("focusout", (e) => {
+      const input = this.querySelector("input, textarea, select");
+      if (!input || e.target !== input) return;
+      reflectValidity();
     }, true);
     sync();
   };
@@ -1404,13 +1423,13 @@ class ContourRange extends ContourBase {
          const fd = new FormData();
          fd.append(name, low.value);
          fd.append(name, high.value);
-         this._internals.setFormValue(fd);
+         this._setFormValue(fd);
        } else {
-         this._internals.setFormValue(null);
+         this._setFormValue(null);
        }
      } else {
        const single = this.querySelector("input.c-range:not(.c-range__low):not(.c-range__high)");
-       if (single) this._internals.setFormValue(single.value);
+       if (single) this._setFormValue(single.value);
      }
    };
    ContourRange.prototype.formResetCallback = function() {
@@ -1552,7 +1571,7 @@ class ContourSwitch extends ContourBase {
       if (input && this._internals) {
         input.setAttribute("aria-checked", String(input.checked));
         this._setCustomState("data-checked", input.checked);
-        this._internals.setFormValue(input.checked ? (input.value || "on") : null);
+        this._setFormValue(input.checked ? (input.value || "on") : null);
         this._syncValidity(this.hasAttribute("required") && !input.checked);
       }
       if (this._wiredSwitch) return;
@@ -1573,7 +1592,7 @@ class ContourSwitch extends ContourBase {
         this._setCustomState("data-indeterminate", false);
         this.removeAttribute("indeterminate");
         this.toggleAttribute("checked", inp.checked);
-        this._internals.setFormValue(inp.checked ? (inp.value || "on") : null);
+        this._setFormValue(inp.checked ? (inp.value || "on") : null);
         this._emitForm("contour:change");
         this._syncValidity(this.hasAttribute("required") && !inp.checked);
       });
@@ -1636,7 +1655,7 @@ class ContourCheck extends ContourBase {
       if (input && this._internals) {
         this._setCustomState("data-checked", input.checked);
         this._setCustomState("data-indeterminate", input.indeterminate);
-        this._internals.setFormValue(input.checked ? (input.value || "on") : null);
+        this._setFormValue(input.checked ? (input.value || "on") : null);
         this._syncValidity(this.hasAttribute("required") && !input.checked);
       }
       if (this._wiredCheck) return;
@@ -1656,7 +1675,7 @@ class ContourCheck extends ContourBase {
         this._setCustomState("data-indeterminate", false);
         this.removeAttribute("indeterminate");
         this.toggleAttribute("checked", inp.checked);
-        this._internals.setFormValue(inp.checked ? (inp.value || "on") : null);
+        this._setFormValue(inp.checked ? (inp.value || "on") : null);
         this._emitForm("contour:change");
         this._syncValidity(this.hasAttribute("required") && !inp.checked);
       });
@@ -1714,7 +1733,7 @@ class ContourRadio extends ContourBase {
       if (input && this._internals) {
         this._setCustomState("data-checked", input.checked);
         this._setCustomState("data-indeterminate", input.indeterminate);
-        this._internals.setFormValue(input.checked ? (input.value || "on") : null);
+        this._setFormValue(input.checked ? (input.value || "on") : null);
         this._syncValidity(this.hasAttribute("required") && !input.checked);
       }
       if (this._wiredRadio) return;
@@ -1732,7 +1751,7 @@ class ContourRadio extends ContourBase {
         if (!inp || e.target !== inp || !this._internals) return;
         // Unchecking (group movement) must clear stale FormData entry.
         this._setCustomState("data-checked", inp.checked);
-        this._internals.setFormValue(inp.checked ? (inp.value || "on") : null);
+        this._setFormValue(inp.checked ? (inp.value || "on") : null);
         this._emitForm("contour:change");
         this._syncValidity(this.hasAttribute("required") && !inp.checked);
       });
@@ -1878,13 +1897,13 @@ class ContourSelect extends ContourBase {
         if (name && chosen.length) {
           const fd = new FormData();
           for (const v of chosen) fd.append(name, v);
-          this._internals.setFormValue(fd);
+          this._setFormValue(fd);
         } else {
-          this._internals.setFormValue(null);
+          this._setFormValue(null);
         }
         this._syncValidity(this.hasAttribute("required") && !chosen.length);
       } else {
-        this._internals.setFormValue(sel.value);
+        this._setFormValue(sel.value);
         this._syncValidity(this.hasAttribute("required") && !sel.value);
       }
     }
