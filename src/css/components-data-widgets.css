@@ -526,6 +526,11 @@
   .c-feature-inspector:not([open]) {
     display: none;
   }
+  /* R36-078: malformed-JSON error state (renderJsonError). */
+  .c-feature-inspector__error {
+    color: var(--color-danger-text);
+    padding: var(--space-md);
+  }
   .c-feature-inspector__head {
     display: flex;
     align-items: center;

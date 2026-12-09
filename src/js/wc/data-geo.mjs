@@ -28,6 +28,7 @@ class ContourMeasure extends ContourBase {
       if (rLabel) {
         const l = this.ensure(".c-measure__label", () => { const el = document.createElement("span"); el.className = "c-measure__label"; return el; });
         l.textContent = rLabel;
+        l.title = rLabel;
       } else {
         const l = this.querySelector(".c-measure__label");
         if (l) l.remove();

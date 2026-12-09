@@ -356,6 +356,23 @@ class ContourField extends ContourBase {
       // Mirror required-missing into form association (not just ARIA) so checkValidity fails.
       this._syncValidity(this.hasAttribute("required") && !input.value);
     };
+    // R36-084: validation copy routes through the labels i18n seam
+    // (validation-required/-type/-pattern/-length/-range/-step) with the
+    // native message as fallback, so a localized page does not mix
+    // localized chrome with browser-locale field errors.
+    const validationText = (input) => {
+      const native = input.validationMessage || "Invalid value";
+      const v = input.validity;
+      if (!v) return native;
+      const key = v.valueMissing ? "validation-required"
+        : v.typeMismatch ? "validation-type"
+        : v.patternMismatch ? "validation-pattern"
+        : (v.tooShort || v.tooLong) ? "validation-length"
+        : (v.rangeUnderflow || v.rangeOverflow) ? "validation-range"
+        : v.stepMismatch ? "validation-step"
+        : null;
+      return key ? labelText(this, key, native) : native;
+    };
     const reflectValidity = () => {
       const input = this.querySelector("input, textarea, select");
       if (!input) return true;
@@ -382,13 +399,13 @@ class ContourField extends ContourBase {
           bubbles: true,
           composed: true,
           cancelable: true,
-          detail: { field: this, input, message: input.validationMessage || "Invalid value" },
+          detail: { field: this, input, message: validationText(input) },
         });
         const notCancelled = this.dispatchEvent(invalidEvent);
         if (notCancelled) {
           // Surface browser validation message when no explicit error/custom-error attr.
           if (!this.getAttribute("error") && !this.getAttribute("custom-error")) {
-            const msg = input.validationMessage || "Invalid value";
+            const msg = validationText(input);
             let errEl = this.querySelector(".c-field__error");
             if (!errEl) {
               errEl = document.createElement("span");

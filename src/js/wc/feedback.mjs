@@ -1422,6 +1422,7 @@ class ContourOffline extends ContourBase {
       this.ensure(".c-offline__dot", () => { const d = document.createElement("span"); d.className = "c-offline__dot"; d.setAttribute("aria-hidden", "true"); return d; });
       const text = this.ensure(".c-offline__text", () => { const t = document.createElement("span"); t.className = "c-offline__text"; return t; });
       text.textContent = label;
+      text.title = label;
     }
   }
   define("contour-offline", ContourOffline);

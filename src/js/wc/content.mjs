@@ -1,5 +1,5 @@
 import { setHTML, ContourBase, define, sanitizeHtml, headingTag, formatValue, navKey, isRtl, safeHref , warnBadJson, labelText, contourId } from './core.mjs';
-import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
+import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, renderJsonError, clearJsonError } from './states.mjs';
 import { wireCopy } from './behaviours.mjs';
 
 /* Line numbers are real elements, not a CSS counter: a counter cannot be left
@@ -132,6 +132,7 @@ class ContourSteps extends ContourBase {
     static get observed() { return ["steps", "current", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "heading", "cache-key", "no-cache"]; }
     static get properties() { return { steps: { attribute: "steps" }, current: { attribute: "current", type: Number }, src: { attribute: "src" } }; }
     render() {
+      clearJsonError(this);
       this.classList.add("c-steps");
       // Native list semantics: an <ol> numbers itself and <li> are list items.
       let list = this.querySelector(".c-steps__list");
@@ -173,7 +174,7 @@ class ContourSteps extends ContourBase {
             }
             list.appendChild(item);
           });
-        } catch (e) { warnBadJson(this, "attribute", e); }
+        } catch (e) { warnBadJson(this, "attribute", e); renderJsonError(this, "steps", "steps"); }
       } else if (!steps && !authored.length) {
         renderEmpty(this, "steps");
       }
@@ -527,6 +528,7 @@ class ContourShowcaseFull extends ContourBase {
     static get observed() { return ["title", "text", "media", "reverse", "items", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "heading", "cache-key", "no-cache"]; }
     static get properties() { return { title: { attribute: "title" }, text: { attribute: "text" }, media: { attribute: "media" }, reverse: { attribute: "reverse" }, items: { attribute: "items" }, src: { attribute: "src" } }; }
     render() {
+      clearJsonError(this);
       this.classList.add("c-showcase");
       this.setAttribute("role", "list");
       if (this.hasAttribute("reverse")) this.classList.add("c-showcase--reverse"); else this.classList.remove("c-showcase--reverse");
@@ -586,7 +588,7 @@ class ContourShowcaseFull extends ContourBase {
             li.textContent = typeof it === "string" ? it : (it.label || it.title || "");
             l.appendChild(li);
           });
-        } catch (e) { warnBadJson(this, "attribute", e); }
+        } catch (e) { warnBadJson(this, "attribute", e); renderJsonError(this, "showcase", "items"); }
       } else if (!items && !authored.length && !title && !text && !media) {
         renderEmpty(this, "showcase");
       } else if (!items && ul) {
@@ -731,6 +733,7 @@ class ContourLandingFeaturesFull extends ContourBase {
     static get observed() { return ["items", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" } }; }
     render() {
+      clearJsonError(this);
       this.classList.add("c-landing-features");
       wireStates(this);
       loadRemote(this, "items");
@@ -769,7 +772,7 @@ class ContourLandingFeaturesFull extends ContourBase {
             }
             this.appendChild(item);
           });
-        } catch (e) { warnBadJson(this, "attribute", e); }
+        } catch (e) { warnBadJson(this, "attribute", e); renderJsonError(this, "landing-features", "items"); }
       } else if (!items && !authored.length) {
         this.querySelectorAll(".c-landing-features__item").forEach((el) => el.remove());
         renderEmpty(this, "landing-features");
@@ -978,6 +981,7 @@ class ContourCta extends ContourBase {
     static get observed() { return ["title", "text", "actions", "heading"]; }
     static get properties() { return { title: { attribute: "title" }, text: { attribute: "text" }, actions: { attribute: "actions" } }; }
     render() {
+      clearJsonError(this);
       this.classList.add("c-cta");
       const title = this.getAttribute("title");
       const text = this.getAttribute("text");
@@ -1021,7 +1025,7 @@ class ContourCta extends ContourBase {
             wrap.appendChild(btn);
           });
           this.appendChild(wrap);
-        } catch (e) { warnBadJson(this, "attribute", e); }
+        } catch (e) { warnBadJson(this, "attribute", e); renderJsonError(this, "cta", "actions"); }
       }
     }
   }

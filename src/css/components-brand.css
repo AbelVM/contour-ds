@@ -143,6 +143,10 @@
     color: var(--color-text-muted);
     text-decoration: none;
     white-space: nowrap;
+    /* R36-011 exception: header nav labels ellipsize only when the header
+       is squeezed, and the full label set is always available in the
+       mobile drawer nav on the same surface — ellipsis reserved for
+       values reachable elsewhere, per the R36-011 rule. */
     text-overflow: ellipsis;
     overflow: hidden;
     max-inline-size: calc(12rem * var(--density, 1));

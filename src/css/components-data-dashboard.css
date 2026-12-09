@@ -241,6 +241,12 @@
     opacity: 0.55;
   }
 
+/* R36-033: empty/loading/error state nodes (renderEmpty/stateNode). */
+  .c-sparkline__empty, .c-sparkline__loading, .c-sparkline__error {
+    color: var(--color-text-muted);
+    padding: var(--space-md);
+  }
+
 /* SPARKLINE — a trend without axes, always paired with a number. */
   .c-sparkline {
     display: block;

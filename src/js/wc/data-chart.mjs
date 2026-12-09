@@ -1,5 +1,5 @@
 import { setHTML, ContourBase, define, onDispose, formatValue, contourId, navKey, isRtl, cssLength , safeColor, warnBadJson, labelText, flagOn } from './core.mjs';
-import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, stateLabel } from './states.mjs';
+import { loadRemote, remoteData, renderStates, renderEmpty, wireStates, remoteInvalidate, watchViewport, stateLabel, renderJsonError, clearJsonError } from './states.mjs';
 import { donutSlices, barRects, smoothPath, polylinePoints, contourPaths, niceTicks, isMissing, decimateMinMax } from './svg.mjs';
 import { paintDonutGlyph, paintSparklineGlyph, paintPurityRing } from './glyph.mjs';
 
@@ -393,6 +393,7 @@ class ContourChart extends ContourBase {
       } catch (e) { /* ignore */ }
     }
     render() {
+      clearJsonError(this);
       this.classList.add("c-chart");
       // A chart with brush handles has focusable descendants, which role="img" forbids (an img is a leaf). A named group exposes the marks and keeps the controls reachable; the data table remains the alternative.
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
@@ -494,9 +495,9 @@ class ContourChart extends ContourBase {
             // built above), not the attribute again — re-reading the attribute made
             // a pushed-bins histogram inert because there is no `series` attribute.
             let parsed;
-            try { parsed = JSON.parse(series); } catch (e) { warnBadJson(this, "series", e); parsed = []; }
+            try { parsed = JSON.parse(series); } catch (e) { warnBadJson(this, "series", e); renderJsonError(this, "chart", "series"); parsed = []; }
             if (!Array.isArray(parsed)) parsed = [];
-            if (parsed.length === 0) { renderEmpty(this, "chart"); return; }
+            if (parsed.length === 0) { if (!this.querySelector("[data-json-error]")) renderEmpty(this, "chart"); return; }
             // U-4: keep the drawn series so a JS tooltipFormat can read a mark's datum.
             this._chartSeries = parsed;
            const plot = this.ensure(".c-chart__plot", () => { const el = document.createElement("div"); el.className = "c-chart__plot"; return el; });
@@ -1487,6 +1488,7 @@ class ContourStreamingChart extends ContourBase {
       this.requestRender();
     }
     render() {
+      clearJsonError(this);
       this.classList.add("c-streaming-chart");
       // R24-31: role=group (not img) since the chart has an interactive
       // pause/play button.
@@ -1521,8 +1523,8 @@ class ContourStreamingChart extends ContourBase {
           try {
             const p = JSON.parse(raw);
             if (Array.isArray(p)) nums = p;
-            else warnBadJson(this, "values", new Error("not an array"));
-          } catch (e) { warnBadJson(this, "values", e); }
+            else { warnBadJson(this, "values", new Error("not an array")); renderJsonError(this, "streaming-chart", "values"); }
+          } catch (e) { warnBadJson(this, "values", e); renderJsonError(this, "streaming-chart", "values"); }
         }
       }
       nums = capBuffer((nums || []).map(Number).filter(Number.isFinite));

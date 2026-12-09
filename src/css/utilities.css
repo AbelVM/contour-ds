@@ -43,6 +43,9 @@
   }
 
   /* -- Text */
+  /* R36-011: consumer-applied truncation. The consumer owns the full
+     value, so pair this with a title attribute (or tooltip) wherever the
+     full text is not available elsewhere on the surface. */
   .u-truncate {
     overflow: hidden;
     text-overflow: ellipsis;

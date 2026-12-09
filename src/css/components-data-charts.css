@@ -2,6 +2,19 @@
 
 @layer components {
 
+  /* R36-033: empty/loading/error state nodes for the chart blocks below
+     (renderEmpty/stateNode emit these classes; they now carry a rule
+     instead of a ledgered orphan pass). */
+  .c-heatmap__empty, .c-heatmap__loading, .c-heatmap__error,
+  .c-category__empty, .c-category__loading, .c-category__error,
+  .c-donut__empty, .c-donut__loading, .c-donut__error,
+  .c-stacked-bar__empty, .c-stacked-bar__loading, .c-stacked-bar__error,
+  .c-time-series__empty, .c-time-series__loading, .c-time-series__error,
+  .c-pivot__empty, .c-pivot__loading, .c-pivot__error {
+    color: var(--color-text-muted);
+    padding: var(--space-md);
+  }
+
   /* 4a. HEATMAP */
   .c-heatmap {
     display: grid;
@@ -665,6 +678,10 @@
     color: var(--color-text-muted);
     padding: var(--space-md);
   }
+
+  /* R36-078: malformed-series error state (renderJsonError) uses
+     .c-chart__error, whose rule lives in components-misc-contract.css
+     with the chart loading state — one definition, no collision. */
 
   .c-streaming-chart svg {
     inline-size: 100%;

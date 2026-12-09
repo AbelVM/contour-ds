@@ -1,4 +1,5 @@
 import { ContourBase, define, formatValue, navKey , warnBadJson, labelText, applyLabel } from './core.mjs';
+import { renderJsonError, clearJsonError } from './states.mjs';
 
 /**
  * Dashboard state machine (R13-06).
@@ -73,6 +74,7 @@ class ContourDashToolbar extends ContourBase {
     static get observed() { return ["title", "actions"]; }
     static get properties() { return { title: { attribute: "title" }, actions: { attribute: "actions" } }; }
     render() {
+      clearJsonError(this);
       this.classList.add("c-dash-toolbar");
       this.setAttribute("role", "toolbar");
       const title = this.getAttribute("title");
@@ -97,7 +99,7 @@ class ContourDashToolbar extends ContourBase {
             btn.textContent = typeof a === "string" ? a : (a.label || a);
             wrap.appendChild(btn);
           });
-        } catch (e) { warnBadJson(this, "attribute", e); }
+        } catch (e) { warnBadJson(this, "attribute", e); renderJsonError(this, "dash-toolbar", "actions"); }
       } else {
         const w = this.querySelector(".c-dash-toolbar__actions");
         if (w) w.remove();
@@ -457,6 +459,7 @@ class ContourFeatureInspector extends ContourBase {
     static get observed() { return ["title", "open", "data", "actions", "units", "types", "confidence"]; }
     static get properties() { return { title: { attribute: "title" }, open: { attribute: "open", type: Boolean }, data: { attribute: "data" }, units: { attribute: "units" }, types: { attribute: "types" }, confidence: { attribute: "confidence" } }; }
     render() {
+      clearJsonError(this);
       this.classList.add("c-feature-inspector");
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
       if (this.getAttribute("title")) this.setAttribute("aria-label", this.getAttribute("title"));
@@ -485,7 +488,7 @@ class ContourFeatureInspector extends ContourBase {
             const conf = parseJsonMap(this.getAttribute("confidence"));
             addInspectorFields(body, parsed, { units, types, conf }, 0);
           }
-        } catch (e) { warnBadJson(this, "attribute", e); }
+        } catch (e) { warnBadJson(this, "attribute", e); renderJsonError(this, "feature-inspector", "data"); }
       }
       const actions = this.ensure(".c-feature-inspector__actions", () => { const el = document.createElement("div"); el.className = "c-feature-inspector__actions"; return el; });
 // Empty actions strip could never fire contour:inspect-action; `actions` fills it.
@@ -505,7 +508,7 @@ class ContourFeatureInspector extends ContourBase {
               actions.appendChild(btn);
             });
           }
-        } catch (e) { warnBadJson(this, "attribute", e); }
+        } catch (e) { warnBadJson(this, "attribute", e); renderJsonError(this, "feature-inspector", "actions"); }
       }
 // hide strip when empty; authored buttons stay (generated nodes only).
       actions.style.display = actions.hasChildNodes() ? "" : "none";

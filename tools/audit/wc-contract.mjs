@@ -585,19 +585,10 @@ const ORPHAN_LEDGER = {
   // rules; struck off with the --start/--end/size rules that landed, R20 T-19.)
   // (c-status-light--neutral struck off with the variant rules that landed, R24-53.)
 
-  // Chart empty-state scaffolding: the host styles these via data-state hooks,
-  // no dedicated __empty rule exists yet (tracked under D-07).
-  "c-catchment__empty": "empty-state placeholder styled by the host data-state hook",
-  "c-category__empty": "empty-state placeholder styled by the host data-state hook",
-  "c-donut__empty": "empty-state placeholder styled by the host data-state hook",
-  "c-heatmap__empty": "empty-state placeholder styled by the host data-state hook",
-  "c-isochrone__empty": "empty-state placeholder styled by the host data-state hook",
-  "c-pivot__empty": "empty-state placeholder styled by the host data-state hook",
-  "c-sparkline__empty": "empty-state placeholder styled by the host data-state hook",
-  "c-stacked-bar__empty": "empty-state placeholder styled by the host data-state hook",
-  "c-table__empty": "empty-state placeholder styled by the host data-state hook",
-  "c-time-series__empty": "empty-state placeholder styled by the host data-state hook",
-  "c-timeline__empty": "empty-state placeholder styled by the host data-state hook",
+  // (The eleven __empty state classes — catchment, category, donut, heatmap,
+  // isochrone, pivot, sparkline, stacked-bar, table, time-series, timeline —
+  // were ledgered here while no rule styled them. R36-033 gave each a real
+  // __empty/__loading/__error rule in its home sheet; struck off.)
 
   // Extra hook classes the JS adds beside a real styling class: the annotation
   // buttons carry c-btn (the rule), the color-picker/table empty + selection

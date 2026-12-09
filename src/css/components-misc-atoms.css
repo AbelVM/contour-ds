@@ -154,6 +154,12 @@
     color: var(--color-text-muted);
   }
 
+  /* R36-033: empty/loading/error state nodes (renderEmpty/stateNode). */
+  .c-timeline__empty, .c-timeline__loading, .c-timeline__error {
+    color: var(--color-text-muted);
+    padding: var(--space-md);
+  }
+
   /* Timeline — an elevation profile of events */
   .c-timeline {
     display: grid;

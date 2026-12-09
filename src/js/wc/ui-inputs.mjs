@@ -1123,6 +1123,7 @@ class ContourFileUpload extends ContourBase {
             const name = document.createElement("span");
             name.className = "c-file-upload__preview-name";
             name.textContent = f.name;
+            name.title = f.name;
             item.appendChild(name);
           }
           preview.appendChild(item);

@@ -323,6 +323,7 @@ class ContourLayerPanel extends ContourBase {
             const nm = document.createElement("span");
             nm.className = "c-layer-panel__name";
             nm.textContent = name;
+            nm.title = name;
             item.appendChild(nm);
             if (caption) {
               const cap = document.createElement("span");
@@ -592,6 +593,7 @@ class ContourTimeSlider extends ContourBase {
       if (showLoop) {
         const loopBtn = this.ensure(".c-time-slider__loop", () => { const el = document.createElement("button"); el.className = "c-time-slider__loop"; el.type = "button"; el.setAttribute("aria-label", this.getAttribute("loop-label") || "Loop"); return el; });
         loopBtn.setAttribute("aria-pressed", this.hasAttribute("loop") ? "true" : "false");
+        loopBtn.title = loopBtn.getAttribute("aria-label") || "";
         // R31-137: icon-only loop toggle; the name stays on aria-label.
         setHTML(loopBtn, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-refresh" /></svg>');
       } else {
@@ -1215,6 +1217,7 @@ class ContourLayerSwitch extends ContourBase {
             const name = document.createElement("span");
             name.className = "c-layer-switch__name";
             name.textContent = typeof it === "string" ? it : (it.name || it.label || "");
+            name.title = name.textContent;
             item.appendChild(name);
             if (it.count != null) {
               const c = document.createElement("span");
@@ -1777,6 +1780,7 @@ class ContourScaleBar extends ContourBase {
       if (label) {
         const l = this.ensure(".c-scale-bar__label", () => { const el = document.createElement("span"); el.className = "c-scale-bar__label"; return el; });
         l.textContent = label;
+        l.title = label;
       } else {
         const l = this.querySelector(".c-scale-bar__label");
         if (l) l.remove();

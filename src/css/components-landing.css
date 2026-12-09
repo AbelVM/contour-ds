@@ -143,6 +143,12 @@
       var(--color-surface-1);
   }
 
+  /* R36-078: malformed-JSON error state (renderJsonError). */
+  .c-cta__error {
+    color: var(--color-danger-text);
+    padding: var(--space-md);
+  }
+
   .c-cta__title {
     font-family: var(--font-display);
     font-size: var(--type-display-2);

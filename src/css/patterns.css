@@ -405,6 +405,12 @@
     backdrop-filter: blur(14px);
   }
 
+  /* R36-078: malformed-JSON error state (renderJsonError). */
+  .c-dash-toolbar__error {
+    color: var(--color-danger-text);
+    padding: var(--space-md);
+  }
+
   .c-dash-toolbar__title {
     min-inline-size: 0;
     overflow-wrap: anywhere;

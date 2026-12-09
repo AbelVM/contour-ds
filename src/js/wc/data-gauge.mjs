@@ -373,6 +373,7 @@ class ContourAxis extends ContourBase {
           const label = document.createElement("span");
           label.className = "c-axis__label";
           label.textContent = formatValue(String(v), this.getAttribute("format"), this.getAttribute("locale"));
+          label.title = label.textContent;
           tick.appendChild(label);
           // R24-34: `--tick-pos` is the value's share of the range, in percent.
           // The sheet's `.c-axis__tick` rule reads it to place the tick.

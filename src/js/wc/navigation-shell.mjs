@@ -343,6 +343,7 @@ class ContourSidebar extends ContourBase {
             a.className = "c-sidebar__link";
             a.href = safeHref((it && it.href) || "#");
             a.textContent = (it && (it.label || it)) || "";
+            a.title = a.textContent;
             a.tabIndex = i === 0 ? 0 : -1;
             nav.appendChild(a);
           });

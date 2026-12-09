@@ -185,6 +185,12 @@
     }
   }
 
+  /* R36-033: empty/loading/error state nodes (renderEmpty/stateNode). */
+  .c-table__empty, .c-table__loading, .c-table__error {
+    color: var(--color-text-muted);
+    padding: var(--space-md);
+  }
+
   .c-table {
     inline-size: 100%;
     border-collapse: collapse;

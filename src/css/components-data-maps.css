@@ -687,6 +687,13 @@
      color: var(--color-text-muted);
    }
 
+  /* R36-033: empty/loading/error state nodes (renderEmpty/stateNode). */
+  .c-catchment__empty, .c-catchment__loading, .c-catchment__error,
+  .c-isochrone__empty, .c-isochrone__loading, .c-isochrone__error {
+    color: var(--color-text-muted);
+    padding: var(--space-md);
+  }
+
   /* 8j. ISOCHRONE — travel-time polygons */
   .c-isochrone {
     position: relative;
