@@ -133,6 +133,7 @@
 
   .c-header__nav a {
     padding: var(--space-xs) var(--space-2xs);
+    min-block-size: var(--target-option);
     border-radius: var(--radius-sm);
     font-size: var(--type-xs);
     font-weight: var(--weight-medium);

@@ -38,6 +38,7 @@
 
   body {
     min-block-size: 100svh;
+    overflow-wrap: break-word;
     font-family: var(--font-sans);
     font-size: var(--type-body);
     font-weight: var(--weight-regular);

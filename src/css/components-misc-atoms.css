@@ -196,7 +196,7 @@
   .c-timeline__time {
     font-family: var(--font-mono);
     font-size: var(--type-micro);
-    letter-spacing: 0.04em;
+    letter-spacing: var(--tracking-caps);
     color: var(--color-text-subtle);
   }
 

@@ -180,6 +180,7 @@
 .mapboxgl-ctrl-attrib a {
   color: var(--color-link);
   display: inline-block;
+  min-block-size: var(--target-option);
   line-height: var(--target-option);
 }
 

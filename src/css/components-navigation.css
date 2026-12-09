@@ -64,9 +64,8 @@
     color: var(--color-text-subtle);
     cursor: pointer;
     white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
-    max-inline-size: calc(12rem * var(--density, 1));
+    /* R36-038: content-sized tabs — no truncation; the list scrolls horizontally. */
+    max-inline-size: none;
     transition: color var(--dur-fast) var(--ease-standard);
   }
 
