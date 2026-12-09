@@ -4,11 +4,11 @@
   "generatedBy": "tools/build.mjs, from tools/lib/inventory.mjs",
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
-    "blocks": 259,
-    "elements": 1002,
+    "blocks": 258,
+    "elements": 1001,
     "variants": 168,
     "states": 491,
-    "tokens": 3133,
+    "tokens": 3132,
     "vars": 16,
     "inputs": 40,
     "tokensIndexed": 219
@@ -11713,39 +11713,6 @@
       ],
       "renderedIn": {
         "guide": true,
-        "templates": []
-      }
-    },
-    {
-      "name": "c-hero",
-      "maturity": "complete-widget",
-      "sheets": [
-        "base.css"
-      ],
-      "rules": 1,
-      "elements": [
-        "c-hero__title"
-      ],
-      "variants": [],
-      "states": [],
-      "attributes": [],
-      "booleanAttributes": [],
-      "numberAttributes": [],
-      "defaultValue": null,
-      "controlledProperties": [],
-      "propertyMetadata": {},
-      "slots": [],
-      "parts": [],
-      "events": [],
-      "formAssociated": false,
-      "keyboard": [],
-      "tokens": [
-        "--type-display-1"
-      ],
-      "vars": [],
-      "inputs": [],
-      "renderedIn": {
-        "guide": false,
         "templates": []
       }
     },
@@ -29138,7 +29105,6 @@
       "c-survey"
     ],
     "--type-display-1": [
-      "c-hero",
       "c-landing-hero"
     ],
     "--type-display-2": [

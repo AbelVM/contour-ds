@@ -1,7 +1,7 @@
 {
   "version": "1.16.0",
-  "builtAt": "2026-12-09T09:56:41.713Z",
-  "sourceRevision": "9ddd8a425c50f60e7ff9e3d487e62588d6eb0457",
+  "builtAt": "2026-12-09T10:02:09.822Z",
+  "sourceRevision": "93704e2c58dd4b04c72058297f34b297b54cbc22",
   "sources": {
     "src/css/base.css": {
       "bytes": 14891,
@@ -424,9 +424,9 @@
       "sha256": "e3c004dac0dd251e"
     },
     "index.html": {
-      "bytes": 1833445,
-      "mtimeMs": 1796809876584.1033,
-      "sha256": "f76a9bde8a0c0dda"
+      "bytes": 1832826,
+      "mtimeMs": 1796810462326.6597,
+      "sha256": "4d9f4c09760eaaa9"
     }
   },
   "outputs": {
@@ -731,8 +731,8 @@
     },
     "stories/foundations.mdx": {
       "bytes": 375,
-      "mtimeMs": 1796809290387.0261,
-      "sha256": "3cae6182c28e4398"
+      "mtimeMs": 1796810222071.4878,
+      "sha256": "3d75ce0b7ab2ed72"
     },
     "stories/gauge.stories.js": {
       "bytes": 4223,
@@ -876,7 +876,7 @@
     },
     "stories/registered-elements.stories.js": {
       "bytes": 32698,
-      "mtimeMs": 1796809774760.3022,
+      "mtimeMs": 1796810462435.6619,
       "sha256": "edbd156bb4ee9743"
     },
     "stories/select.stories.js": {

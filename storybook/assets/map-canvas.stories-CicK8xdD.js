@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import"./iframe-BUmaKQHD.js";import{n as t,t as n}from"./runtime-BBPpYFU7.js";import{t as r}from"./map-BuO6kmNr.js";import{i,n as a,r as o}from"./maplibre-Dl0Z-glo.js";var s,c,l,u,d,f,p,m,h;function g(){return(g=e((()=>{n(),i(),r(),t(),{expect:s}=__STORYBOOK_MODULE_TEST__,c=`https://demotiles.maplibre.org/style.json`,l=[-3.70379,40.416775],u=()=>`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import"./iframe-CTVOHT-H.js";import{n as t,t as n}from"./runtime-BBPpYFU7.js";import{t as r}from"./map-BuO6kmNr.js";import{i,n as a,r as o}from"./maplibre-Dl0Z-glo.js";var s,c,l,u,d,f,p,m,h;function g(){return(g=e((()=>{n(),i(),r(),t(),{expect:s}=__STORYBOOK_MODULE_TEST__,c=`https://demotiles.maplibre.org/style.json`,l=[-3.70379,40.416775],u=()=>`
   <contour-map-area
     controls='[{"label":"+"},{"label":"−"}]'
     attribution="engine"
