@@ -16,7 +16,7 @@
  * Scope (82 mappings): maps semantic colour, surface, border, text, status,
  * spacing, radius, shadow, font-family and type-scale tokens into utilities.
  * Intentionally omitted: primitive colour ramps (use semantic tokens),
- * chart-series palettes (use `var(--chart-*)`), density/motion multipliers
+ * chart-series palettes (use `--chart-*`), density/motion multipliers
  * (scoped via `[data-density]`/`[data-motion]`), and map-chrome tokens.
  *
  * Usage:
