@@ -1151,7 +1151,7 @@
         },
         {
           "name": "contour-card",
-          "description": "Contour component `c-card` (complete-widget). Variants: c-card--feed, c-card--link, c-card--selectable. Elements: c-card__body, c-card__foot, c-card__title. Parts: card, head, body, foot. Slots: title, (default), foot.",
+          "description": "Contour component `c-card` (complete-widget). Variants: c-card--link, c-card--selectable. Elements: c-card__body, c-card__foot, c-card__title. Parts: card, head, body, foot. Slots: title, (default), foot.",
           "attributes": [
             {
               "name": "heading",
@@ -1205,7 +1205,7 @@
         },
         {
           "name": "contour-catchment",
-          "description": "Contour component `c-catchment` (complete-widget). Elements: c-catchment__area, c-catchment__center, c-catchment__label, c-catchment__tooltip. Parts: catchment. Slots: (default).",
+          "description": "Contour component `c-catchment` (complete-widget). Elements: c-catchment__area, c-catchment__center, c-catchment__empty, c-catchment__error, c-catchment__label, c-catchment__loading, c-catchment__tooltip. Parts: catchment. Slots: (default).",
           "attributes": [
             {
               "name": "area",
@@ -1274,7 +1274,7 @@
         },
         {
           "name": "contour-category",
-          "description": "Contour component `c-category` (complete-widget). Elements: c-category__bar, c-category__item, c-category__label, c-category__note, c-category__value. Parts: category. Slots: (default).",
+          "description": "Contour component `c-category` (complete-widget). Elements: c-category__bar, c-category__empty, c-category__error, c-category__item, c-category__label, c-category__loading, c-category__note, c-category__value. Parts: category. Slots: (default).",
           "attributes": [
             {
               "name": "aria-label",
@@ -2418,7 +2418,7 @@
         },
         {
           "name": "contour-cta",
-          "description": "Contour component `c-cta` (complete-widget). Elements: c-cta__actions, c-cta__text, c-cta__title. Parts: cta. Slots: (default).",
+          "description": "Contour component `c-cta` (complete-widget). Elements: c-cta__actions, c-cta__error, c-cta__text, c-cta__title. Parts: cta. Slots: (default).",
           "attributes": [
             {
               "name": "actions",
@@ -2514,7 +2514,7 @@
         },
         {
           "name": "contour-dash-toolbar",
-          "description": "Contour component `c-dash-toolbar` (composition). Elements: c-dash-toolbar__actions, c-dash-toolbar__title. Parts: dash-toolbar. Slots: (default).",
+          "description": "Contour component `c-dash-toolbar` (composition). Elements: c-dash-toolbar__actions, c-dash-toolbar__error, c-dash-toolbar__title. Parts: dash-toolbar. Slots: (default).",
           "attributes": [
             {
               "name": "actions",
@@ -3188,7 +3188,7 @@
         },
         {
           "name": "contour-donut",
-          "description": "Contour component `c-donut` (complete-widget). Elements: c-donut__center, c-donut__item, c-donut__list, c-donut__note, c-donut__ring, c-donut__slice, c-donut__swatch, c-donut__value. Parts: donut, ring, center, list. Slots: value, (default).",
+          "description": "Contour component `c-donut` (complete-widget). Elements: c-donut__center, c-donut__empty, c-donut__error, c-donut__item, c-donut__list, c-donut__loading, c-donut__note, c-donut__ring, c-donut__slice, c-donut__swatch, c-donut__value. Parts: donut, ring, center, list. Slots: value, (default).",
           "attributes": [
             {
               "name": "brownout",
@@ -3607,7 +3607,7 @@
         },
         {
           "name": "contour-fab",
-          "description": "Contour component `c-fab` (complete-widget).",
+          "description": "Contour component `c-fab` (complete-widget). Variants: c-fab--flow.",
           "attributes": [
             {
               "name": "icon",
@@ -3726,7 +3726,7 @@
         },
         {
           "name": "contour-feature-inspector",
-          "description": "Contour component `c-feature-inspector` (complete-widget). Elements: c-feature-inspector__action, c-feature-inspector__actions, c-feature-inspector__body, c-feature-inspector__field, c-feature-inspector__head, c-feature-inspector__label, c-feature-inspector__title, c-feature-inspector__value.",
+          "description": "Contour component `c-feature-inspector` (complete-widget). Elements: c-feature-inspector__action, c-feature-inspector__actions, c-feature-inspector__body, c-feature-inspector__error, c-feature-inspector__field, c-feature-inspector__head, c-feature-inspector__label, c-feature-inspector__title, c-feature-inspector__value.",
           "attributes": [
             {
               "name": "actions",
@@ -4441,7 +4441,7 @@
         },
         {
           "name": "contour-heatmap",
-          "description": "Contour component `c-heatmap` (complete-widget). Elements: c-heatmap__cell, c-heatmap__legend, c-heatmap__legend-bar, c-heatmap__tooltip. Parts: heatmap. Slots: (default).",
+          "description": "Contour component `c-heatmap` (complete-widget). Elements: c-heatmap__cell, c-heatmap__empty, c-heatmap__error, c-heatmap__legend, c-heatmap__legend-bar, c-heatmap__loading, c-heatmap__tooltip. Parts: heatmap. Slots: (default).",
           "attributes": [
             {
               "name": "brownout",
@@ -4846,7 +4846,7 @@
         },
         {
           "name": "contour-isochrone",
-          "description": "Contour component `c-isochrone` (complete-widget). Elements: c-isochrone__center, c-isochrone__label, c-isochrone__ring, c-isochrone__ring--10min, c-isochrone__ring--15min, c-isochrone__ring--5min, c-isochrone__tooltip. Parts: isochrone. Slots: (default).",
+          "description": "Contour component `c-isochrone` (complete-widget). Elements: c-isochrone__center, c-isochrone__empty, c-isochrone__error, c-isochrone__label, c-isochrone__loading, c-isochrone__ring, c-isochrone__ring--10min, c-isochrone__ring--15min, c-isochrone__ring--5min, c-isochrone__tooltip. Parts: isochrone. Slots: (default).",
           "attributes": [
             {
               "name": "cache-key",
@@ -6409,7 +6409,7 @@
         },
         {
           "name": "contour-pivot",
-          "description": "Contour component `c-pivot` (complete-widget). Elements: c-pivot__aggregate, c-pivot__filter, c-pivot__toolbar.",
+          "description": "Contour component `c-pivot` (complete-widget). Elements: c-pivot__aggregate, c-pivot__empty, c-pivot__error, c-pivot__filter, c-pivot__loading, c-pivot__toolbar.",
           "attributes": [
             {
               "name": "aggregate",
@@ -10091,7 +10091,7 @@
         },
         {
           "name": "contour-sparkline",
-          "description": "Contour component `c-sparkline` (complete-widget). Elements: c-sparkline__area, c-sparkline__dot, c-sparkline__line, c-sparkline__tooltip. Parts: sparkline. Slots: (default).",
+          "description": "Contour component `c-sparkline` (complete-widget). Elements: c-sparkline__area, c-sparkline__dot, c-sparkline__empty, c-sparkline__error, c-sparkline__line, c-sparkline__loading, c-sparkline__tooltip. Parts: sparkline. Slots: (default).",
           "attributes": [
             {
               "name": "cache-key",
@@ -10381,7 +10381,7 @@
         },
         {
           "name": "contour-stacked-bar",
-          "description": "Contour component `c-stacked-bar` (complete-widget). Variants: c-stacked-bar--diverging. Elements: c-stacked-bar__segment, c-stacked-bar__segment--zero, c-stacked-bar__track, c-stacked-bar__track--neg. Parts: bar. Slots: (default).",
+          "description": "Contour component `c-stacked-bar` (complete-widget). Variants: c-stacked-bar--diverging. Elements: c-stacked-bar__empty, c-stacked-bar__error, c-stacked-bar__loading, c-stacked-bar__segment, c-stacked-bar__segment--zero, c-stacked-bar__track, c-stacked-bar__track--neg. Parts: bar. Slots: (default).",
           "attributes": [
             {
               "name": "cache-key",
@@ -10936,7 +10936,7 @@
         },
         {
           "name": "contour-table",
-          "description": "Contour component `c-table` (complete-widget). Variants: c-table--compact, c-table--dense, c-table--virtual. Elements: c-table__actions, c-table__filter-input, c-table__number, c-table__pagination, c-table__pinned, c-table__row-select, c-table__select, c-table__select-all, c-table__sort.",
+          "description": "Contour component `c-table` (complete-widget). Variants: c-table--compact, c-table--dense, c-table--virtual. Elements: c-table__actions, c-table__empty, c-table__error, c-table__filter-input, c-table__loading, c-table__number, c-table__pagination, c-table__pinned, c-table__row-select, c-table__select, c-table__select-all, c-table__sort.",
           "attributes": [
             {
               "name": "cache-key",
@@ -11458,7 +11458,7 @@
         },
         {
           "name": "contour-time-series",
-          "description": "Contour component `c-time-series` (complete-widget). Elements: c-time-series__axis, c-time-series__bar, c-time-series__line, c-time-series__note, c-time-series__plot, c-time-series__point, c-time-series__tooltip.",
+          "description": "Contour component `c-time-series` (complete-widget). Elements: c-time-series__axis, c-time-series__bar, c-time-series__empty, c-time-series__error, c-time-series__line, c-time-series__loading, c-time-series__note, c-time-series__plot, c-time-series__point, c-time-series__tooltip.",
           "attributes": [
             {
               "name": "brownout",
@@ -11624,7 +11624,7 @@
         },
         {
           "name": "contour-timeline",
-          "description": "Contour component `c-timeline` (complete-widget). Elements: c-timeline__item, c-timeline__list, c-timeline__text, c-timeline__time, c-timeline__title. Parts: timeline. Slots: (default).",
+          "description": "Contour component `c-timeline` (complete-widget). Elements: c-timeline__empty, c-timeline__error, c-timeline__item, c-timeline__list, c-timeline__loading, c-timeline__text, c-timeline__time, c-timeline__title. Parts: timeline. Slots: (default).",
           "attributes": [
             {
               "name": "cache-key",

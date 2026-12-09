@@ -694,6 +694,7 @@ class ContourStylePanel extends ContourBase {
          const clsSel = document.createElement("select"); clsSel.id = policyId; clsSel.className = "c-style-panel__classification c-input"; clsSel.setAttribute("aria-label", labelText(this, "classification-method", "Classification method"));
          ["equal","quantile","jenks","manual"].forEach((m) => { const o = document.createElement("option"); o.value = m; o.textContent = m; clsSel.appendChild(o); });
          const cls = this.getAttribute("classification"); if (cls) clsSel.value = cls;
+         clsSel.title = (clsSel.options[clsSel.selectedIndex] && clsSel.options[clsSel.selectedIndex].textContent) || "";
          body.appendChild(clsSel);
          // palette picker
          const palLabel = document.createElement("label"); palLabel.textContent = labelText(this, "palette", "Palette"); palLabel.setAttribute("for", paletteId); body.appendChild(palLabel);

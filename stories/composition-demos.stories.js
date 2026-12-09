@@ -35,7 +35,7 @@ export const SpatialDashboardDemo = {
           <contour-kpi label="Active alerts" value="3"></contour-kpi>
           <contour-kpi label="3DEP coverage" value="96%"></contour-kpi>
         </div>
-        <contour-chart axis="Evac traffic · Mill Valley" series='[{"label":"Volume","type":"bar","values":[12,18,15,23,28]}]' note="Caltrans PeMS · 5-min bins"></contour-chart>
+        <contour-chart axis='{"label":"Evac traffic · Mill Valley","x":{"values":["08:00","08:05","08:10","08:15","08:20"]}}' series='[{"label":"Volume","type":"bar","values":[12,18,15,23,28]}]' note="Caltrans PeMS · 5-min bins"></contour-chart>
         <div class="c-table-wrap"><contour-table columns='["Route","Corridor","Volume","Status"]' rows='[["101","Mill Valley–Sausalito","842","Open"],["1","Stinson Beach","617","Review"],["37","Novato–Napa","233","Closed"]]'></contour-table></div>
         <div class="c-readout" data-precision="5">
           <div class="c-readout__row"><span class="c-readout__key">Cursor</span><span class="c-readout__value c-readout__value--coord">37.82720, -122.49970</span></div>

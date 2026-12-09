@@ -96,6 +96,7 @@ class ContourActivity extends ContourBase {
               const time = document.createElement("span");
               time.className = "c-activity__time";
               time.textContent = it.time;
+              time.title = String(it.time);
               item.appendChild(time);
             }
             this.appendChild(item);
@@ -184,6 +185,7 @@ class ContourActivityFeed extends ContourBase {
               time.className = "c-activity-feed__time";
               if (it.time) time.setAttribute("datetime", String(it.time));
               time.textContent = it.time || "";
+              time.title = String(it.time || "");
               item.appendChild(time);
               const sev = document.createElement("span");
               sev.className = "c-activity-feed__severity";

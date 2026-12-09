@@ -225,7 +225,11 @@
     --safe-area-left: env(safe-area-inset-left, 0px); /* left notch, landscape */
     --safe-area-right: env(safe-area-inset-right, 0px); /* right notch, landscape */
 
-/* 9. RADIUS — generously round, driven by --radius-scale so product can tighten/soften from one value. */
+/* 9. RADIUS — generously round, driven by --radius-scale so product can tighten/soften from one value.
+   R36-061: --radius-scale is a ROOT-ONLY knob. The --radius-* steps are
+   calc()s resolved where declared (:root, scale 1); setting --radius-scale
+   on a subtree silently no-ops (eager var() substitution, AGENTS §3).
+   Retune radius at :root or not at all. */
     --radius-scale: 1;
     --radius-xs: calc(6px * var(--radius-scale));
     --radius-sm: calc(10px * var(--radius-scale));
@@ -242,12 +246,25 @@
     --ring-3: 3rem;
     --radius-pill: 999px;
 
+    /* Icon glyph sizes (R36-099): the scale components actually use, named
+       so icon sizing retunes globally instead of per-component rem guesses.
+       Control icons sit at --icon-md (1rem, the old --space-sm). */
+    --icon-xs: 0.75rem;
+    --icon-sm: 0.875rem;
+    --icon-md: 1rem;
+    --icon-lg: 1.25rem;
+    --icon-xl: 1.5rem;
+
 /* 10. ELEVATION — shadow is black on light and dark surfaces, but must be stronger on dark: same strength disappears. Dark values near-black/opaque so elevation reads in both themes. */
     --shadow-xs: 0 1px 2px light-dark(oklch(10% 0.02 230 / 0.24), oklch(0% 0 0 / 0.45));
     --shadow-sm: 0 2px 6px light-dark(oklch(10% 0.02 230 / 0.26), oklch(0% 0 0 / 0.5));
     --shadow-md: 0 8px 24px light-dark(oklch(10% 0.02 230 / 0.3), oklch(0% 0 0 / 0.55));
     --shadow-lg: 0 20px 50px light-dark(oklch(10% 0.02 230 / 0.36), oklch(0% 0 0 / 0.6));
     --shadow-xl: 0 36px 90px light-dark(oklch(10% 0.02 230 / 0.42), oklch(0% 0 0 / 0.68));
+    /* R36-094: the one focus-ring shadow geometry (2px ring + 4px halo),
+       shared by inputs, spatial filter, map chrome and chart marks so
+       focus appearance is identical everywhere (WCAG 2.4.13). */
+    --shadow-focus: 0 0 0 2px var(--color-focus-ring), 0 0 0 4px var(--color-focus-halo);
     --shadow-color-highlight: oklch(100% 0 0 / 0.22);
     --shadow-color-primary: oklch(20% 0.04 var(--brand-hue) / 0.22);
     --shadow-color-accent: oklch(20% 0.06 356 / 0.24);
@@ -300,6 +317,14 @@
     --target-option: 1.5rem;
     --target-chart: 1.5rem;
     --target-mark: 0; /* a data mark is not a target */
+    /* R36-091: one shared control height per size step, so a button beside
+       an input beside a segmented control aligns by construction instead
+       of each deriving height from its own padding. Re-derived per density
+       scope below (compact/roomy scale with --density). Icon-only buttons
+       keep their square --space-xl scale and are exempt. */
+    --control-height: 3rem;
+    --control-height-sm: 2.125rem;
+    --control-height-lg: 3.25rem;
     --hairline: var(--border-width) solid var(--color-border);
   }
 
@@ -316,6 +341,11 @@
     --brand-800: oklch(41% 0.082 var(--brand-hue));
 
     /* -- Surfaces --------------------------------------------------- */
+    /* R36-103: flat nesting is the intended language — canvas, panel, card
+       and KPI intentionally share lightness steps (surface-1), so nested
+       elevation is carried by border, not by a lightness step. Consumers
+       must not invent their own step for a card-in-panel; use
+       --color-surface-raised only for genuinely floating layers. */
     --color-canvas: light-dark(oklch(98.2% 0.004 230), var(--basalt-1000));
     --color-canvas-sunken: light-dark(oklch(95% 0.007 230), oklch(9% 0.014 230));
     --color-surface-1: light-dark(oklch(100% 0 0), var(--basalt-950));
@@ -333,6 +363,10 @@
     /* -- Borders ---------------------------------------------------- */
     --color-border-subtle: light-dark(oklch(88% 0.008 230), oklch(27% 0.018 230));
     --color-border: light-dark(oklch(85% 0.01 230), oklch(33% 0.02 230));
+    /* Decorative separator edge (R36-026): deliberately below the 3:1
+       control-edge floor on surface-3 (~2.7) because it never draws a
+       control's edge — controls use --color-control-edge. Do not "fix"
+       this token to 3:1; the pair is annotated in contrast-and-aria. */
     --color-border-strong: light-dark(oklch(72% 0.014 230), oklch(46% 0.022 230));
 /* Control edge: border of input/select/textarea/secondary button. Must clear 3:1 against all surfaces (WCAG 1.4.11). Binding surface is --color-surface-3; 61%/58% measures 3.14/3.09 — smallest change clearing 3:1 with margin. */
     --color-control-edge: light-dark(oklch(61% 0.016 230), oklch(58% 0.022 230));
@@ -344,11 +378,20 @@
     --density: 1;
     --density-compact: 0.72;
    --density-roomy: 1.28;
+    /* R36-092: --density-type is TABLE-ONLY by design — it scales table
+       header/body type (components-display.css) and nothing else. Setting
+       compact density does not shrink general type; that is deliberate
+       (density compresses padding/gaps/marks, not reading size). */
     --density-type: 1;
     --density-type-compact: 0.875;
     --density-row: calc(var(--space-2xs) * 2);
 
     /* -- Primary (Tidal) --------------------------------------------- */
+    /* R36-061: --color-primary is NOT subtree-retunable. The derived family
+       (--color-primary-hover/-active/-text, --color-link*) resolves from
+       --brand-* at :root; overriding --color-primary on a subtree flips
+       only the base while hover/active/focus stay in the old hue. Retune
+       via --brand-hue (subtree-safe through .c-theme-scope) or at :root. */
     --color-primary: light-dark(var(--brand-600), var(--brand-400));
     --color-primary-hover: light-dark(var(--brand-800), var(--brand-300));
     --color-primary-active: light-dark(var(--brand-800), var(--brand-500));
@@ -413,6 +456,9 @@
     /* -- Links -------------------------------------------------------- */
     --color-link: light-dark(var(--brand-700), var(--brand-300));
     --color-link-hover: light-dark(var(--brand-800), var(--brand-200));
+    /* R36-107: visited links step toward muted text so wayfinding survives
+       in documentation contexts; still brand-derived, still ≥4.5:1. */
+    --color-link-visited: light-dark(var(--brand-500), var(--brand-400));
 
     /* -- Composite surfaces ------------------------------------------ */
     --color-code-bg: light-dark(oklch(96% 0.008 230), oklch(14% 0.018 230));
@@ -615,6 +661,7 @@
     --color-selection: light-dark(oklch(92% 0.04 var(--brand-hue)), oklch(28% 0.05 var(--brand-hue)));
     --color-link: light-dark(var(--brand-700), var(--brand-300));
     --color-link-hover: light-dark(var(--brand-800), var(--brand-200));
+    --color-link-visited: light-dark(var(--brand-500), var(--brand-400));
 
     /* U-14: a custom property is substituted eagerly at the element that
        declares it, so the surface/text/border tokens inherited from `:root`
@@ -662,6 +709,9 @@
     --density: 1;
     --density-type: 1;
     --density-row: calc(var(--space-2xs) * 2);
+    --control-height: 3rem;
+    --control-height-sm: 2.125rem;
+    --control-height-lg: 3.25rem;
     --map-attribution-padding-inline: var(--space-2xs);
     --map-attribution-gap: var(--space-2xs);
   }
@@ -678,6 +728,9 @@
     --density: var(--density-compact);
     --density-type: var(--density-type-compact);
     --density-row: calc(var(--space-2xs) * 2);
+    --control-height: calc(3rem * var(--density));
+    --control-height-sm: calc(2.125rem * var(--density));
+    --control-height-lg: calc(3.25rem * var(--density));
     /* R33-06: derived tokens that read var(--space-*) re-declare here too. */
     --map-attribution-padding-inline: var(--space-2xs);
     --map-attribution-gap: var(--space-2xs);
@@ -695,6 +748,9 @@
     --density: var(--density-roomy);
     --density-type: 1.08;
     --density-row: calc(var(--space-2xs) * 2);
+    --control-height: calc(3rem * var(--density));
+    --control-height-sm: calc(2.125rem * var(--density));
+    --control-height-lg: calc(3.25rem * var(--density));
     /* R33-06: derived tokens that read var(--space-*) re-declare here too. */
     --map-attribution-padding-inline: var(--space-2xs);
     --map-attribution-gap: var(--space-2xs);
@@ -714,6 +770,11 @@
     inherits: true;
     initial-value: 1;
   }
+  /* R36-064: registration makes --density typed (calc-safe, no invalid-at-
+     computed-value surprises); it does NOT animate density toggles. No
+     transition is declared on --density or on the paddings it feeds, so
+     density changes are discrete by design — registration alone buys no
+     motion and none is promised. */
   @property --density {
     syntax: "<number>";
     inherits: true;
@@ -880,6 +941,13 @@
 
   a:hover {
     color: var(--color-link-hover);
+  }
+
+  /* R36-107: visited links step toward muted text so wayfinding survives
+     in documentation contexts (rail, footer, prose). Hover still wins by
+     source order at equal specificity. */
+  a:visited {
+    color: var(--color-link-visited);
   }
 
   hr {
@@ -1380,8 +1448,8 @@
   }
 
   .c-mark svg {
-    inline-size: 1.35rem;
-    block-size: 1.35rem;
+    inline-size: var(--icon-lg);
+    block-size: var(--icon-lg);
   }
 
   /* R34-110: one production lockup contract, not ad hoc .c-mark sizing.
@@ -1403,8 +1471,8 @@
   }
 
   .c-mark--sm svg {
-    inline-size: 1.1rem;
-    block-size: 1.1rem;
+    inline-size: var(--icon-md);
+    block-size: var(--icon-md);
   }
 
   .c-mark--mono {
@@ -1452,6 +1520,10 @@
 
 /* 2. SITE HEADER */
   .c-header {
+    /* R36-059: the container lives on the header, not __inner — @container
+       reaches descendants only, so a query on __inner could never restyle
+       __inner itself (its gap step was dead). Inner/nav are descendants. */
+    container-type: inline-size;
     position: sticky;
     inset-block-start: 0;
     z-index: var(--z-header);
@@ -1468,7 +1540,6 @@
   }
 
   .c-header__inner {
-    container-type: inline-size;
     display: flex;
     align-items: center;
     gap: var(--space-md);
@@ -1505,6 +1576,10 @@
     color: var(--color-text-muted);
     text-decoration: none;
     white-space: nowrap;
+    /* R36-011 exception: header nav labels ellipsize only when the header
+       is squeezed, and the full label set is always available in the
+       mobile drawer nav on the same surface — ellipsis reserved for
+       values reachable elsewhere, per the R36-011 rule. */
     text-overflow: ellipsis;
     overflow: hidden;
     max-inline-size: calc(12rem * var(--density, 1));
@@ -1600,8 +1675,8 @@
     }
 
     .c-header__toggle svg {
-    inline-size: 1.5rem;
-    block-size: 1.5rem;
+    inline-size: var(--icon-xl);
+    block-size: var(--icon-xl);
     }
   }
 }
@@ -1621,8 +1696,11 @@
     align-items: center;
     justify-content: center;
     gap: var(--space-2xs);
-    padding: var(--space-sm) var(--space-md);
-    min-block-size: var(--target-control);
+    /* R36-091: block padding trimmed so the natural height sits under the
+       shared --control-height floor and the token binds — button, input
+       and segmented rows align by construction. */
+    padding: calc(var(--space-sm) * 0.875) var(--space-md);
+    min-block-size: var(--control-height);
     border: 1px solid var(--btn-border);
     border-radius: var(--radius-pill);
     background: var(--btn-bg);
@@ -1766,14 +1844,14 @@
   .c-btn--sm {
     padding: var(--space-2xs) var(--space-xs);
     /* WCAG 2.5.8 floor: never below 24px, even at compact density. */
-    min-block-size: max(24px, calc(2rem * var(--density, 1)));
+    min-block-size: max(24px, var(--control-height-sm));
     font-size: var(--type-micro);
     letter-spacing: 0.01em;
   }
 
   .c-btn--lg {
     padding: var(--space-sm) var(--space-md);
-    min-block-size: calc(3.25rem * var(--density, 1));
+    min-block-size: max(24px, var(--control-height-lg));
     font-size: var(--type-body);
   }
 
@@ -2206,8 +2284,9 @@
     /* R35-018: content-visibility is opt-in. A card is a repeated specimen, so
        off-screen skip helps a long feed, but the 200px intrinsic size can
        distort a variable-height card and cause scroll/anchor detours. A
-       consumer adds `.c-card--feed` to a known-height card grid; a static card
-       keeps its measured height. */
+       consumer opts a known-height card grid in locally; a static card
+       keeps its measured height. (R36-018: the shipped feed variant no
+       longer carries it — see the note at the feed variant below.) */
     container-type: inline-size;
     position: relative;
     display: flex;
@@ -2306,12 +2385,13 @@
     outline-offset: 2px;
   }
 
-  /* R35-018: a known-height feed grid opts into off-screen skip. */
-  .c-card--feed {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 200px;
-  }
-  /* c-card--feed is a consumer-applied variant (no guide specimen); ledgered. */
+  /* R36-018: content-visibility is restricted to fixed-geometry surfaces
+     (tables, virtual lists) where the intrinsic-size estimate is honest.
+     Cards are variable-height, so the 200px estimate caused scroll-anchor
+     jumps when off-screen cards rendered at real height — the feed variant
+     therefore carries NO content-visibility. Consumers with fixed-height
+     card grids may opt in locally with an honest contain-intrinsic-size. */
+  /* The feed variant is consumer-applied (no guide specimen); ledgered. */
 
   .c-card--selectable {
     cursor: pointer;
@@ -2396,8 +2476,8 @@
   }
 
   .c-icon-badge svg {
-    inline-size: 1.35rem;
-    block-size: 1.35rem;
+    inline-size: var(--icon-lg);
+    block-size: var(--icon-lg);
   }
 
   .c-icon-badge--accent {
@@ -2686,6 +2766,14 @@
   .c-tabs__panel[hidden] {
     display: none;
   }
+  /* R36-037: pre-upgrade, authored slotted panels all render stacked (the
+     WC hides inactive panels only after it defines). Show only the first
+     panel until contour-tabs is defined, so hydration does not collapse
+     the specimen by the stacked panels' height. Scoped to :not(:defined)
+     so upgraded tab switching is unaffected. */
+  contour-tabs:not(:defined) .c-tabs__panel ~ .c-tabs__panel {
+    display: none;
+  }
   .c-tabs__panel:not([hidden]) {
     opacity: 1;
     @starting-style {
@@ -2774,6 +2862,9 @@
   .c-segmented {
     display: inline-flex;
     flex: 0 0 auto;
+    /* R36-091: shared control height so segmented rows align with
+       buttons/inputs beside them; options stretch to fill. */
+    min-block-size: var(--control-height);
     max-inline-size: 100%;
     overflow-x: auto;
     scrollbar-width: none;
@@ -2820,6 +2911,11 @@
     color: var(--color-text-strong);
   }
 
+  .c-segmented__option:disabled {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+  }
+
   .c-segmented__option[aria-pressed="true"],
   .c-segmented__option[aria-checked="true"] {
     background: var(--color-primary);
@@ -2854,8 +2950,8 @@
   }
 
   .c-segmented__option svg {
-    inline-size: 0.9rem;
-    block-size: 0.9rem;
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
     flex: none;
   }
 
@@ -2945,8 +3041,8 @@
   }
 
   .c-disclosure__icon svg {
-    inline-size: 0.9rem;
-    block-size: 0.9rem;
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
   }
 
   .c-disclosure[open] .c-disclosure__icon {
@@ -3118,6 +3214,12 @@
     color: var(--color-text-subtle);
   }
 
+  /* R36-067 decision: error-slot push-down is ACCEPTED behaviour, decided
+     explicitly. The slot renders only when an error exists, so the first
+     invalid field grows ~29px and content below shifts — at validation
+     time, when attention is already on that field. Reserving blank space
+     in every field taxes all forms for a transient state; the growth is
+     informative, not accidental. Do not "fix" by reserving min-height. */
   .c-field__error {
     display: flex;
     align-items: center;
@@ -3215,8 +3317,18 @@
   }
 
   .c-form.is-submitting .c-form__submit {
-    opacity: 0.6;
+    opacity: var(--opacity-disabled);
     pointer-events: none;
+  }
+
+  /* R36-095: one disabled language — the shared opacity token across
+     buttons, inputs and grouped controls (previously inputs relied on
+     border/background change alone at opacity 1). */
+  .c-input:disabled,
+  .c-select:disabled,
+  .c-textarea:disabled {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
   }
 
   .c-input,
@@ -3226,7 +3338,8 @@
     inline-size: 100%;
     min-inline-size: 0;
     max-inline-size: 100%;
-    min-block-size: var(--target-control);
+    /* R36-091: shared control height (see --control-height in tokens.css). */
+    min-block-size: var(--control-height);
     padding: var(--space-xs) var(--space-sm);
     border: 1px solid var(--color-control-edge);
     border-radius: var(--radius-md);
@@ -3269,8 +3382,7 @@
   .c-textarea:focus-visible {
     outline: none;
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 2px var(--color-focus-ring),
-      0 0 0 4px var(--color-focus-halo);
+    box-shadow: var(--shadow-focus);
   }
 
   .c-input[aria-invalid="true"],
@@ -3333,8 +3445,8 @@
   .c-input-group svg {
     position: absolute;
     inset-inline-start: var(--space-xs);
-    inline-size: 1rem;
-    block-size: 1rem;
+    inline-size: var(--icon-md);
+    block-size: var(--icon-md);
     color: var(--color-text-subtle);
     pointer-events: none;
   }
@@ -3410,17 +3522,11 @@
   }
 
   .c-range:focus-visible::-webkit-slider-thumb {
-    box-shadow:
-      0 0 0 2px var(--color-focus-ring),
-      0 0 0 4px var(--color-focus-halo),
-      0 2px 8px var(--shadow-color-range);
+    box-shadow: var(--shadow-focus), 0 2px 8px var(--shadow-color-range);
   }
 
   .c-range:focus-visible::-moz-range-thumb {
-    box-shadow:
-      0 0 0 2px var(--color-focus-ring),
-      0 0 0 4px var(--color-focus-halo),
-      0 2px 8px var(--shadow-color-range);
+    box-shadow: var(--shadow-focus), 0 2px 8px var(--shadow-color-range);
   }
 
   .c-range-scale {
@@ -3452,7 +3558,8 @@
       appearance: none;
       position: relative;
      inline-size: var(--space-xl);
-    block-size: calc(1.4rem * var(--density, 1));
+    /* R36-017: density-scaled size carries the 24px floor. */
+    block-size: max(24px, calc(1.4rem * var(--density, 1)));
       margin: 0;
       border-radius: var(--radius-pill);
       background: var(--color-border-strong);
@@ -3528,8 +3635,9 @@
     appearance: none;
     position: relative;
     flex: none;
-    inline-size: calc(1.15rem * var(--density, 1));
-    block-size: calc(1.15rem * var(--density, 1));
+    /* R36-017: density-scaled size carries the 24px floor. */
+    inline-size: max(24px, calc(1.15rem * var(--density, 1)));
+    block-size: max(24px, calc(1.15rem * var(--density, 1)));
     margin: calc(0.15rem * var(--density, 1)) 0 0;
     border: 1px solid var(--color-control-edge);
     border-radius: var(--radius-xs);
@@ -3857,6 +3965,12 @@
     }
   }
 
+  /* R36-033: empty/loading/error state nodes (renderEmpty/stateNode). */
+  .c-table__empty, .c-table__loading, .c-table__error {
+    color: var(--color-text-muted);
+    padding: var(--space-md);
+  }
+
   .c-table {
     inline-size: 100%;
     border-collapse: collapse;
@@ -4157,7 +4271,11 @@
     padding: var(--space-md);
   }
 
-  /* Container query: reduce padding when the legend is narrow. */
+  /* Container query: reduce padding when the legend is narrow. R36-059:
+     .c-legend is itself a container, so this step can only fire via a
+     nearer ANCESTOR container (e.g. .c-chart) — standalone legends keep
+     base padding. Documented behaviour, not a dead rule to "fix" by
+     moving container-type (the legend's own container serves its items). */
   @container (inline-size < 16rem) {
     .c-legend {
       padding: var(--space-sm);
@@ -5278,6 +5396,12 @@
     color: var(--color-text-muted);
   }
 
+  /* R36-033: empty/loading/error state nodes (renderEmpty/stateNode). */
+  .c-timeline__empty, .c-timeline__loading, .c-timeline__error {
+    color: var(--color-text-muted);
+    padding: var(--space-md);
+  }
+
   /* Timeline — an elevation profile of events */
   .c-timeline {
     display: grid;
@@ -5407,6 +5531,7 @@
 
   .c-footer__col a {
     display: block;
+    min-block-size: var(--target-option);
     font-size: var(--type-sm);
     color: var(--color-text-muted);
     text-decoration: none;
@@ -5419,7 +5544,12 @@
 
 /* 24. TOOLBAR (map-style floating control bar) */
 .c-toolbar {
- /* No container-type: inline-size containment on shrink-to-fit inline-flex collapses children below WCAG 2.5.8 floor. Container must be wrapper. */
+ /* No container-type: inline-size containment on shrink-to-fit inline-flex collapses children below WCAG 2.5.8 floor. Container must be wrapper.
+    R36-059 contract: the @container step below targets .c-toolbar itself,
+    which @container can never reach — it fires only when a consumer wraps
+    the toolbar in an element with container-type: inline-size. Unwrapped
+    toolbars keep base gap/padding at every width (by design, not a bug);
+    the button-size step likewise needs the wrapper. */
     display: inline-flex;
     align-items: center;
     gap: var(--space-2xs);
@@ -5435,8 +5565,9 @@
   .c-toolbar__btn {
     display: grid;
     place-items: center;
-    inline-size: calc(var(--target-control) * var(--density, 1));
-    block-size: calc(var(--target-control) * var(--density, 1));
+    /* R36-017: density-scaled size carries the 24px floor. */
+    inline-size: max(24px, calc(var(--target-control) * var(--density, 1)));
+    block-size: max(24px, calc(var(--target-control) * var(--density, 1)));
     border-radius: var(--radius-pill);
     color: var(--color-text-muted);
     cursor: pointer;
@@ -5458,7 +5589,7 @@
 
   @container (inline-size < 16rem) {
     .c-toolbar { gap: var(--space-3xs); padding: var(--space-3xs); }
-    .c-toolbar__btn { inline-size: calc(var(--target-control) * var(--density, 1)); block-size: calc(var(--target-control) * var(--density, 1)); }
+    .c-toolbar__btn { inline-size: max(24px, calc(var(--target-control) * var(--density, 1))); block-size: max(24px, calc(var(--target-control) * var(--density, 1))); }
     .c-toolbar__btn--text { inline-size: auto; block-size: auto; }
   }
 
@@ -5748,7 +5879,7 @@
   .c-banner--info { border-inline-start-color: var(--color-info); }
 /* R31-148: shape plus hue. The icon is a sprite node, not a ::before font glyph. */
   .c-banner__icon { display: inline-flex; flex: none; }
-  .c-banner__icon svg { inline-size: 1rem; block-size: 1rem; }
+  .c-banner__icon svg { inline-size: var(--icon-md); block-size: var(--icon-md); }
   .c-banner--success { border-inline-start-color: var(--color-success); }
   .c-banner--success .c-banner__icon { color: var(--color-success-text); }
   .c-banner--warning { border-inline-start-color: var(--color-warning); }
@@ -5820,8 +5951,9 @@
     position: fixed;
     inset-block-end: var(--space-lg);
     inset-inline-end: var(--space-lg);
-    inline-size: calc(3.5rem * var(--density, 1));
-    block-size: calc(3.5rem * var(--density, 1));
+    /* R36-017: density-scaled size carries the 24px floor. */
+    inline-size: max(24px, calc(3.5rem * var(--density, 1)));
+    block-size: max(24px, calc(3.5rem * var(--density, 1)));
     border-radius: 50%;
     background: var(--color-primary);
     color: var(--color-on-primary);
@@ -5844,7 +5976,20 @@
     transform: translateY(1px);
     box-shadow: var(--shadow-md);
   }
-  .c-fab svg { inline-size: 1.5rem; block-size: 1.5rem; }
+  /* R36-009: in-flow placement. The fixed FAB is safe at the viewport edge
+     (--space-lg inset exceeds the 1px hover/active travel), but dropping
+     it into a clipped toolbar clips its shadow and active edge. This
+     variant removes fixed positioning; the consumer MUST reserve ≥4px
+     clearance on all sides in the anchor cell (hover/active travel plus
+     shadow spread). Never place a .c-fab flush in an overflow:hidden
+     ancestor without that clearance. */
+  .c-fab--flow {
+    position: static;
+    inset: auto;
+    z-index: auto;
+    flex: none;
+  }
+  .c-fab svg { inline-size: var(--icon-xl); block-size: var(--icon-xl); }
 }
 
 /* CONTOUR — Components: Context Menu, Hover Card, Pickers, Popover, Sidebar & Layout */
@@ -5985,8 +6130,9 @@
     color: var(--color-text-muted);
   }
   .c-color-picker__input {
-    inline-size: calc(2rem * var(--density, 1));
-    block-size: calc(1.5rem * var(--density, 1));
+    /* R36-017: density-scaled size carries the 24px floor. */
+    inline-size: max(24px, calc(2rem * var(--density, 1)));
+    block-size: max(24px, calc(1.5rem * var(--density, 1)));
     border: 1px solid var(--color-border);
     border-radius: var(--radius-xs);
     cursor: pointer;
@@ -6519,7 +6665,7 @@
   .c-menu__item:disabled,
   .c-layer-switch__toggle:disabled,
   .c-legend__item:disabled {
-    opacity: 0.5;
+    opacity: var(--opacity-disabled);
     cursor: not-allowed;
   }
 
@@ -6567,8 +6713,9 @@
   .c-sidebar__toggle {
     display: grid;
     place-items: center;
-    inline-size: calc(2.4rem * var(--density, 1));
-    block-size: calc(2.4rem * var(--density, 1));
+    /* R36-017: density-scaled size carries the 24px floor. */
+    inline-size: max(24px, calc(2.4rem * var(--density, 1)));
+    block-size: max(24px, calc(2.4rem * var(--density, 1)));
     border: none;
     background: none;
     color: var(--color-text);
@@ -6596,8 +6743,8 @@
   .c-file-upload__progress { inline-size: 100%; margin-block-start: var(--space-xs); }
   .c-file-upload__preview { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-block-start: var(--space-xs); }
   .c-file-upload__preview-item { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs); padding: var(--space-2xs); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface-raised); }
-  .c-file-upload__preview-thumb {     inline-size: calc(2.5rem * var(--density, 1));
-    block-size: calc(2.5rem * var(--density, 1));
+  .c-file-upload__preview-thumb {     inline-size: max(24px, calc(2.5rem * var(--density, 1)));
+    block-size: max(24px, calc(2.5rem * var(--density, 1)));
     object-fit: cover; border-radius: var(--radius-xs); }
   .c-file-upload__preview-name { font-size: var(--type-xs); color: var(--color-text-muted);     max-inline-size: calc(8rem * var(--density, 1)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   /* -- Notification center ----------------------------------------------- */
@@ -6656,7 +6803,7 @@
   }
   .c-stepper__step.is-current .c-stepper__marker { border-color: var(--color-primary); }
   .c-stepper__step.is-done .c-stepper__marker { background: var(--color-success); border-color: var(--color-success); color: var(--color-on-primary); }
-  .c-stepper__marker svg { inline-size: 0.8rem; block-size: 0.8rem; }
+  .c-stepper__marker svg { inline-size: var(--icon-sm); block-size: var(--icon-sm); }
   .c-stepper__label { min-inline-size: 0; }
   .c-stepper__nav { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
   .c-stepper__nav > * {
@@ -6923,8 +7070,8 @@
     transform: rotate(90deg);
   }
   .c-tree__toggle svg {
-    inline-size: 1rem;
-    block-size: 1rem;
+    inline-size: var(--icon-md);
+    block-size: var(--icon-md);
     transition: transform var(--dur-fast) var(--ease-out-expo);
   }
   .c-tree__children {
@@ -8618,8 +8765,8 @@
   }
 
   .c-delta svg {
-    inline-size: 0.8rem;
-    block-size: 0.8rem;
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
   }
 
   .c-delta--up {
@@ -8703,6 +8850,12 @@
     inline-size: 1px;
     background: var(--color-text-strong);
     opacity: 0.55;
+  }
+
+/* R36-033: empty/loading/error state nodes (renderEmpty/stateNode). */
+  .c-sparkline__empty, .c-sparkline__loading, .c-sparkline__error {
+    color: var(--color-text-muted);
+    padding: var(--space-md);
   }
 
 /* SPARKLINE — a trend without axes, always paired with a number. */
@@ -8864,8 +9017,8 @@
   }
 
   .c-panel__status svg {
-    inline-size: 1.25rem;
-    block-size: 1.25rem;
+    inline-size: var(--icon-lg);
+    block-size: var(--icon-lg);
     opacity: 0.7;
   }
 
@@ -8964,6 +9117,19 @@
 /* CONTOUR — Data & dashboard components (charts, gauges, axes, marks) */
 
 @layer components {
+
+  /* R36-033: empty/loading/error state nodes for the chart blocks below
+     (renderEmpty/stateNode emit these classes; they now carry a rule
+     instead of a ledgered orphan pass). */
+  .c-heatmap__empty, .c-heatmap__loading, .c-heatmap__error,
+  .c-category__empty, .c-category__loading, .c-category__error,
+  .c-donut__empty, .c-donut__loading, .c-donut__error,
+  .c-stacked-bar__empty, .c-stacked-bar__loading, .c-stacked-bar__error,
+  .c-time-series__empty, .c-time-series__loading, .c-time-series__error,
+  .c-pivot__empty, .c-pivot__loading, .c-pivot__error {
+    color: var(--color-text-muted);
+    padding: var(--space-md);
+  }
 
   /* 4a. HEATMAP */
   .c-heatmap {
@@ -9436,7 +9602,9 @@
      --chart-hover surface token made the mark vanish into the plot).
      R35-082: the ring is drawn as an inset box-shadow rather than an outline +
      offset, so a mark against the `overflow: hidden` plot edge keeps its full
-     3px ring instead of being clipped. */
+     3px ring instead of being clipped. R36-094: this 3px halo is the one
+     deliberate exception to --shadow-focus (4px) — chart marks sit at the
+     plot edge where the extra pixel clips. */
   .c-chart__bar:hover,
   .c-chart__point:hover,
   .c-chart__band:hover {
@@ -9626,6 +9794,10 @@
     color: var(--color-text-muted);
     padding: var(--space-md);
   }
+
+  /* R36-078: malformed-series error state (renderJsonError) uses
+     .c-chart__error, whose rule lives in components-misc-contract.css
+     with the chart loading state — one definition, no collision. */
 
   .c-streaming-chart svg {
     inline-size: 100%;
@@ -10136,8 +10308,8 @@
   }
 
   .c-filter-pill__remove svg {
-    inline-size: 0.7rem;
-    block-size: 0.7rem;
+    inline-size: var(--icon-xs);
+    block-size: var(--icon-xs);
   }
 
   /* Scope / mode toggle buttons — CARTO-inspired viewport/global scope. */
@@ -10203,8 +10375,8 @@
   }
 
   .c-table__sort svg {
-    inline-size: 0.8rem;
-    block-size: 0.8rem;
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
     opacity: 0.35;
     transition: opacity var(--dur-fast) var(--ease-standard);
   }
@@ -10243,7 +10415,8 @@
   }
 
   .c-table__select {
-    inline-size: calc(2.5rem * var(--density, 1));
+    /* R36-017: density-scaled size carries the 24px floor. */
+    inline-size: max(24px, calc(2.5rem * var(--density, 1)));
     text-align: center;
   }
 
@@ -11018,6 +11191,13 @@
     text-align: center;
   }
 
+  /* R36-010: the divider spans the comparison's full block size inside an
+     overflow: hidden root; an outward ring is clipped top and bottom.
+     Draw it inside the divider's own box. */
+  .c-comparison__divider:focus-visible {
+    outline-offset: -2px;
+  }
+
   .c-comparison__label--before { inset-inline-start: var(--space-xs); }
   .c-comparison__label--after { inset-inline-end: var(--space-xs); }
 
@@ -11155,6 +11335,13 @@
    .c-flow-map__error {
      color: var(--color-text-muted);
    }
+
+  /* R36-033: empty/loading/error state nodes (renderEmpty/stateNode). */
+  .c-catchment__empty, .c-catchment__loading, .c-catchment__error,
+  .c-isochrone__empty, .c-isochrone__loading, .c-isochrone__error {
+    color: var(--color-text-muted);
+    padding: var(--space-md);
+  }
 
   /* 8j. ISOCHRONE — travel-time polygons */
   .c-isochrone {
@@ -11343,8 +11530,8 @@
   /* The glyph is the system sprite, sized to the control rather than inherited
      from the font. */
   .c-map-slot__control svg {
-    inline-size: 1rem;
-    block-size: 1rem;
+    inline-size: var(--icon-md);
+    block-size: var(--icon-md);
   }
 
   .c-map-slot__scale {
@@ -11385,6 +11572,11 @@
   }
 
   .c-map-slot__attribution a {
+    /* R36-045: attribution links are standalone targets; floor them at the
+       24px WCAG 2.5.8 minimum like every other text link. */
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target-option);
     color: inherit;
     text-decoration: underline;
     text-underline-offset: 2px;
@@ -11454,6 +11646,12 @@
     overflow-y: hidden;
     border-block-start: 1px solid var(--color-border);
     background: var(--color-surface-1);
+  }
+
+  /* R36-010: the footer sits flush at the map-area's bottom edge, where
+     overflow: hidden clips an outward focus ring. Draw the ring inside. */
+  .c-map-footer:focus-visible {
+    outline-offset: -2px;
   }
 
   .c-map-footer > * {
@@ -11676,12 +11874,13 @@
 
   .c-instrument__item {
     display: inline-flex;
+    flex: 0 0 auto;
     align-items: center;
     gap: calc(0.3rem * var(--density, 1));
+    white-space: nowrap;
   }
   .c-instrument__item > * {
     min-inline-size: 0;
-    overflow-wrap: anywhere;
   }
 
   .c-instrument__item::before {
@@ -11962,8 +12161,8 @@
   }
 
   .c-layer-switch__toggle svg {
-    inline-size: 0.75rem;
-    block-size: 0.75rem;
+    inline-size: var(--icon-xs);
+    block-size: var(--icon-xs);
   }
 
   .c-layer-switch__toggle:hover {
@@ -12457,8 +12656,7 @@
   /* The select is borderless inside a bordered group, so the focus ring is */
   .c-spatial-filter__operator:focus-within {
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 2px var(--color-focus-ring),
-      0 0 0 4px var(--color-focus-halo);
+    box-shadow: var(--shadow-focus);
   }
   .c-spatial-filter__operator select:focus-visible {
     outline: none;
@@ -12651,13 +12849,17 @@
     /* Size to the container, not the viewport: 100vw overflowed a padded
        parent by the padding amount at 390px (R28-18 / GC-04 / RT-01). */
     inline-size: min(34rem, 100%);
-    block-size: min(40rem, 100vh);
     block-size: min(40rem, 100dvh);
     contain: layout;
   }
   /* The component mirrors `open` onto the host but nothing read it, so the */
   .c-feature-inspector:not([open]) {
     display: none;
+  }
+  /* R36-078: malformed-JSON error state (renderJsonError). */
+  .c-feature-inspector__error {
+    color: var(--color-danger-text);
+    padding: var(--space-md);
   }
   .c-feature-inspector__head {
     display: flex;
@@ -13213,6 +13415,24 @@
     }
   }
 
+  /* R36-051: below 30rem the command wraps instead of scrolling behind an
+     invisible edge — the install instruction is the primary content on a
+     phone and must be fully readable without hunting for a scroller. Kept as
+     a sibling rule (not nested bare declarations) so the minifier flattens
+     it to valid flat CSS. */
+  @media (width < 30rem) {
+    .c-install {
+      flex-wrap: wrap;
+    }
+
+    /* Specificity matches the nested base rule (.c-install .c-install__command). */
+    .c-install .c-install__command {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      flex: 1 1 auto;
+    }
+  }
+
 /* DIFF — for changelogs and migration guides. */
   .c-diff {
     border: 1px solid var(--color-border);
@@ -13675,8 +13895,8 @@
   }
 
   .c-compare__yes svg {
-    inline-size: 0.8rem;
-    block-size: 0.8rem;
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
   }
 
   .c-compare__no {
@@ -13753,6 +13973,12 @@
         transparent 70%
       ),
       var(--color-surface-1);
+  }
+
+  /* R36-078: malformed-JSON error state (renderJsonError). */
+  .c-cta__error {
+    color: var(--color-danger-text);
+    padding: var(--space-md);
   }
 
   .c-cta__title {
@@ -13872,8 +14098,8 @@
   }
 
   .c-price__features svg {
-    inline-size: 0.9rem;
-    block-size: 0.9rem;
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
     margin-block-start: var(--space-3xs);
     color: var(--color-primary-text);
   }
@@ -13973,8 +14199,8 @@
   }
 
   .c-showcase__list svg {
-    inline-size: 1rem;
-    block-size: 1rem;
+    inline-size: var(--icon-md);
+    block-size: var(--icon-md);
     margin-block-start: var(--space-3xs);
     color: var(--color-primary-text);
     flex: none;
@@ -14065,8 +14291,8 @@
   }
 
   .c-faq__sign svg {
-    inline-size: 0.8rem;
-    block-size: 0.8rem;
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
   }
 
   .c-faq__item[open] .c-faq__sign {
@@ -14228,8 +14454,8 @@
   }
 
   .c-landing-features__icon svg {
-    inline-size: 1.2rem;
-    block-size: 1.2rem;
+    inline-size: var(--icon-lg);
+    block-size: var(--icon-lg);
   }
 
   .c-landing-features__title {
@@ -14498,6 +14724,12 @@
     backdrop-filter: blur(14px);
   }
 
+  /* R36-078: malformed-JSON error state (renderJsonError). */
+  .c-dash-toolbar__error {
+    color: var(--color-danger-text);
+    padding: var(--space-md);
+  }
+
   .c-dash-toolbar__title {
     min-inline-size: 0;
     overflow-wrap: anywhere;
@@ -14557,11 +14789,13 @@
   /* A live indicator that says when the data was last refreshed. */
   .c-dash-freshness {
     display: inline-flex;
+    flex: 0 0 auto;
     align-items: center;
     gap: var(--space-2xs);
     font-family: var(--font-mono);
     font-size: var(--type-micro);
     color: var(--color-text-subtle);
+    white-space: nowrap;
   }
 
 /* RECIPE FRAME — complete screen rendered in a device frame for in-context judgment. */
@@ -14625,6 +14859,12 @@
     background: var(--color-canvas);
     overflow: clip;
     container-type: inline-size;
+  }
+
+  /* R36-010: the frame clips at its radius (overflow: clip); controls at
+     its edges lose an outward focus ring. Draw rings inside the frame. */
+  .c-recipe__frame :focus-visible {
+    outline-offset: -2px;
   }
 
   .c-recipe__frame-bar {
@@ -14712,6 +14952,122 @@
     color: var(--color-text);
     font-weight: var(--weight-semibold);
   }
+
+  /* ---- Template recipes (R36-014/R36-115) --------------------------------
+     Layout that used to live in template <style> blocks and inline style
+     attributes now ships as documented recipe classes, so copying template
+     markup without its inline styles keeps the layout. Chart-colour host
+     vars (--c, --x, --h, --w, --value, --target) stay inline by design. */
+
+  /* Dashboard template */
+  .c-dash-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    padding-block: var(--space-lg) var(--space-2xl);
+  }
+  .c-dash-threshold {
+    flex: 1;
+    min-inline-size: 4rem;
+  }
+  .c-dash-map {
+    min-block-size: 22rem;
+  }
+  .c-dash-scale-line {
+    inline-size: 4rem;
+  }
+  .c-dash-chart-svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .c-dash-chart-plot {
+    aspect-ratio: 4 / 5;
+  }
+  .c-dash-table-wrap {
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* Map template workspace: map beside a scrolling control panel, stacking
+     below 40rem (R35-054/055/057). */
+  .c-map-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(10rem, 38%, 22.5rem);
+    /* Dynamic viewport with a 100vh fallback for older engines. */
+    block-size: 100vh;
+    block-size: 100dvh;
+  }
+  .c-map-shell > .c-map-area {
+    min-inline-size: 0;
+  }
+  .c-map-shell__panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border-inline-start: 1px solid var(--color-border);
+    background: var(--color-surface-1);
+    padding: var(--space-md);
+  }
+  @media (width < 40rem) {
+    .c-map-shell {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) minmax(0, 46%);
+    }
+    .c-map-shell__panel {
+      border-inline-start: none;
+      border-block-start: 1px solid var(--color-border);
+    }
+  }
+  .c-map-shell__panel .c-readout__row,
+  .c-map-shell__panel .c-readout__value {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .c-map-shell__panel .c-dash-kpi-row {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  }
+
+  /* Landing template */
+  .c-landing-steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .c-landing-field {
+    position: relative;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    min-block-size: 20rem;
+    background: var(--color-surface-2);
+  }
+  .c-landing-field > svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .c-landing-field__readout {
+    position: absolute;
+    inset-block-end: var(--space-sm);
+    inset-inline-start: var(--space-sm);
+    background: var(--color-surface-1);
+    padding: var(--space-2xs) var(--space-sm);
+    border-radius: var(--radius-md);
+  }
+
+  /* Documentation template pager arrows */
+  .c-docs-pager__arrow {
+    inline-size: 0.85rem;
+    block-size: 0.85rem;
+  }
+  .c-docs-pager__arrow--flip {
+    transform: rotate(180deg);
+  }
 }
 
 /* CONTOUR — Utilities: single-purpose helpers */
@@ -14759,6 +15115,9 @@
   }
 
   /* -- Text */
+  /* R36-011: consumer-applied truncation. The consumer owns the full
+     value, so pair this with a title attribute (or tooltip) wherever the
+     full text is not available elsewhere on the surface. */
   .u-truncate {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -15514,6 +15873,7 @@
   }
   /* Retry button spacing (replaces inline styles). */
   .u-ms-sm { margin-inline-start: var(--space-sm); }
+  .u-mis-auto { margin-inline-start: auto; }
   .u-mbs-sm { margin-block-start: var(--space-sm); }
   .u-mbe-2xs { margin-block-end: var(--space-2xs); }
 
@@ -15552,7 +15912,7 @@
    is deferred to `var(--x)` substitution, which makes the real declaration
    invalid at computed-value time and drops it to its initial value.
 
-   139 two-theme token(s) and 5 composition(s) rewritten, from tokens.css, utilities.css.
+   141 two-theme token(s) and 5 composition(s) rewritten, from tokens.css, utilities.css.
 
    A composition is substituted, not split: `0 1px 2px light-dark(A, B)` is not
    a colour a tool can publish as two themes, but replacing the call with one
@@ -15630,6 +15990,7 @@
       --color-tooltip-fg: oklch(97% 0.004 230);
       --color-link: var(--brand-700);
       --color-link-hover: var(--brand-800);
+      --color-link-visited: var(--brand-500);
       --color-code-bg: oklch(96% 0.008 230);
       --color-code-header-bg: oklch(93% 0.01 230);
       --color-track: oklch(90% 0.01 230);
@@ -15699,6 +16060,7 @@
       --color-selection: oklch(92% 0.04 var(--brand-hue));
       --color-link: var(--brand-700);
       --color-link-hover: var(--brand-800);
+      --color-link-visited: var(--brand-500);
       --color-canvas: oklch(98.2% 0.004 230);
       --color-canvas-sunken: oklch(95% 0.007 230);
       --color-surface-1: oklch(100% 0 0);
@@ -15779,6 +16141,7 @@
         --color-tooltip-fg: oklch(20% 0.018 230);
         --color-link: var(--brand-300);
         --color-link-hover: var(--brand-200);
+        --color-link-visited: var(--brand-400);
         --color-code-bg: oklch(14% 0.018 230);
         --color-code-header-bg: oklch(18% 0.018 230);
         --color-track: oklch(26% 0.018 230);
@@ -15848,6 +16211,7 @@
         --color-selection: oklch(28% 0.05 var(--brand-hue));
         --color-link: var(--brand-300);
         --color-link-hover: var(--brand-200);
+        --color-link-visited: var(--brand-400);
         --color-canvas: var(--basalt-1000);
         --color-canvas-sunken: oklch(9% 0.014 230);
         --color-surface-1: var(--basalt-950);
@@ -15932,6 +16296,7 @@
       --color-tooltip-fg: oklch(20% 0.018 230);
       --color-link: var(--brand-300);
       --color-link-hover: var(--brand-200);
+      --color-link-visited: var(--brand-400);
       --color-code-bg: oklch(14% 0.018 230);
       --color-code-header-bg: oklch(18% 0.018 230);
       --color-track: oklch(26% 0.018 230);
@@ -16001,6 +16366,7 @@
       --color-selection: oklch(28% 0.05 var(--brand-hue));
       --color-link: var(--brand-300);
       --color-link-hover: var(--brand-200);
+      --color-link-visited: var(--brand-400);
       --color-canvas: var(--basalt-1000);
       --color-canvas-sunken: oklch(9% 0.014 230);
       --color-surface-1: var(--basalt-950);
@@ -16079,6 +16445,7 @@
       --color-tooltip-fg: oklch(97% 0.004 230);
       --color-link: var(--brand-700);
       --color-link-hover: var(--brand-800);
+      --color-link-visited: var(--brand-500);
       --color-code-bg: oklch(96% 0.008 230);
       --color-code-header-bg: oklch(93% 0.01 230);
       --color-track: oklch(90% 0.01 230);
@@ -16148,6 +16515,7 @@
       --color-selection: oklch(92% 0.04 var(--brand-hue));
       --color-link: var(--brand-700);
       --color-link-hover: var(--brand-800);
+      --color-link-visited: var(--brand-500);
       --color-canvas: oklch(98.2% 0.004 230);
       --color-canvas-sunken: oklch(95% 0.007 230);
       --color-surface-1: oklch(100% 0 0);

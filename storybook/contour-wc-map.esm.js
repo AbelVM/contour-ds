@@ -425,7 +425,7 @@ import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERV
   shadow("contour-shadow-do-dont", `<div class="c-do-dont" part="do-dont"><div class="c-do-dont__item c-do-dont__item--do" part="do"><slot name="do"></slot></div><div class="c-do-dont__item c-do-dont__item--dont" part="dont"><slot name="dont"></slot></div></div>`);
   shadow("contour-shadow-threshold", `<div class="c-threshold" part="threshold"><span class="c-threshold__fill" part="value"></span><span class="c-threshold__target" part="target"></span></div>`);
   shadow("contour-shadow-coordinate", `<div class="c-coordinate" part="coordinate"><span class="c-coordinate__value" part="value"><slot name="value"></slot></span></div>`);
-  shadow("contour-shadow-install", `<div class="c-install" part="install"><span class="c-install__prompt" part="prompt"><slot name="prompt"></slot></span><span class="c-install__command" part="command"><slot name="command"></slot></span><button class="c-btn c-btn--ghost c-btn--sm c-install__copy" part="copy" type="button" aria-label="Copy command">Copy</button></div>`);
+  shadow("contour-shadow-install", `<div class="c-install" part="install" role="group" aria-label="Install command"><span class="c-install__prompt" part="prompt"><slot name="prompt"></slot></span><span class="c-install__command" part="command"><slot name="command"></slot></span><button class="c-btn c-btn--ghost c-btn--sm c-install__copy" part="copy" type="button" aria-label="Copy command">Copy</button></div>`);
   shadow("contour-shadow-toc", `<div class="c-toc" part="toc"><div class="c-toc__title" part="title"><slot name="title"></slot></div><nav class="c-toc__list" part="list"><slot></slot></nav></div>`);
   shadow("contour-shadow-testimonial", `<div class="c-testimonial" part="testimonial"><blockquote class="c-testimonial__quote" part="quote"><slot name="quote"></slot></blockquote><div class="c-testimonial__byline" part="byline"><span class="c-testimonial__name" part="name"><slot name="name"></slot></span><span class="c-testimonial__role" part="role"><slot name="role"></slot></span></div></div>`);
   shadow("contour-shadow-search-trigger", `<button class="c-search-trigger" part="trigger"><span><slot name="label"></slot></span><kbd class="c-search-trigger__kbd"><slot name="shortcut"></slot></kbd></button>`);
@@ -935,6 +935,7 @@ class ContourLayerPanel extends ContourBase {
             const nm = document.createElement("span");
             nm.className = "c-layer-panel__name";
             nm.textContent = name;
+            nm.title = name;
             item.appendChild(nm);
             if (caption) {
               const cap = document.createElement("span");
@@ -1204,6 +1205,7 @@ class ContourTimeSlider extends ContourBase {
       if (showLoop) {
         const loopBtn = this.ensure(".c-time-slider__loop", () => { const el = document.createElement("button"); el.className = "c-time-slider__loop"; el.type = "button"; el.setAttribute("aria-label", this.getAttribute("loop-label") || "Loop"); return el; });
         loopBtn.setAttribute("aria-pressed", this.hasAttribute("loop") ? "true" : "false");
+        loopBtn.title = loopBtn.getAttribute("aria-label") || "";
         // R31-137: icon-only loop toggle; the name stays on aria-label.
         setHTML(loopBtn, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-refresh" /></svg>');
       } else {
@@ -1827,6 +1829,7 @@ class ContourLayerSwitch extends ContourBase {
             const name = document.createElement("span");
             name.className = "c-layer-switch__name";
             name.textContent = typeof it === "string" ? it : (it.name || it.label || "");
+            name.title = name.textContent;
             item.appendChild(name);
             if (it.count != null) {
               const c = document.createElement("span");
@@ -2331,6 +2334,12 @@ class ContourMapFooter extends ContourBase {
      render() {
       this.classList.add("c-map-footer");
       if (!this.hasAttribute("role")) this.setAttribute("role", "contentinfo");
+      // R36-050: the footer is a horizontal scroller (overflow-x: auto) whose
+      // cells may contain no focusable descendants, so the scroller itself
+      // must be named and keyboard-focusable or its facts are unreachable
+      // by keyboard at narrow widths.
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "map-footer", "Map footer"));
+      if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
       const brand = this.getAttribute("brand");
       // The footer's own rule is `.c-map-footer > *`, which reaches any direct
       // child, so the brand is a plain span: visible, and inventing no name.
@@ -2383,6 +2392,7 @@ class ContourScaleBar extends ContourBase {
       if (label) {
         const l = this.ensure(".c-scale-bar__label", () => { const el = document.createElement("span"); el.className = "c-scale-bar__label"; return el; });
         l.textContent = label;
+        l.title = label;
       } else {
         const l = this.querySelector(".c-scale-bar__label");
         if (l) l.remove();

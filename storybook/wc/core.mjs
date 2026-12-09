@@ -65,7 +65,13 @@
     if (typeof customElements === "undefined" || !customElements || typeof customElements.define !== "function") return;
     if (customElements.get(name)) return;
     // Opt-in lazy hydration (data-hydrate="lazy"): definitions defer until near viewport; REGISTERED names only handed elements.
-    if (typeof window !== "undefined" && typeof window.__contourDefineDefer === "function" && window.__contourDefineDefer(name, cls)) return;
+    // R36-034: the hook lives in the Contour* namespace (ContourDefineDefer,
+    // alongside ContourElements/ContourHydrate); the legacy __contourDefineDefer
+    // name is still read so a consumer who copied the old pattern keeps working.
+    if (typeof window !== "undefined") {
+      const defer = window.ContourDefineDefer || window.__contourDefineDefer;
+      if (typeof defer === "function" && defer(name, cls)) return;
+    }
     customElements.define(name, cls);
     REGISTERED.push(name);
     // R36-031: batch ContourElements freeze/publish in a microtask so 416

@@ -410,9 +410,13 @@ class ContourCodeTabs extends ContourBase {
              panel.id = panelId;
              panel.setAttribute("role", "tabpanel");
              if (typeof t === "object" && t !== null && t.content !== undefined) {
-               // Use <pre><code> for code panels.
-               const pre = document.createElement("pre");
-               const code = document.createElement("code");
+                // Use <pre><code> for code panels.
+                const pre = document.createElement("pre");
+                // R36-050: the pre is the panel's horizontal scroller.
+                pre.setAttribute("tabindex", "0");
+                pre.setAttribute("role", "region");
+                pre.setAttribute("aria-label", labelText(this, "code-sample", "Code sample"));
+                const code = document.createElement("code");
                code.textContent = String(t.content);
                pre.appendChild(code);
                panel.appendChild(pre);

@@ -86,8 +86,7 @@
 .mapboxgl-ctrl-group button:focus-visible {
   position: relative;
   z-index: var(--z-raised);
-  box-shadow: 0 0 0 2px var(--color-focus-ring),
-              0 0 0 4px var(--color-focus-halo);
+  box-shadow: var(--shadow-focus);
   outline: none;
 }
 

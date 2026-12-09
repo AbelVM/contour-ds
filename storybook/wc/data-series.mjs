@@ -487,6 +487,11 @@ class ContourPivot extends ContourBase {
       }
       const wrap = document.createElement("div");
       wrap.className = "c-table-wrap c-pivot__wrap";
+      // R36-050: the pivot wrap is a horizontal scroller; name it and make
+      // it keyboard-focusable (same treatment as the data-table wrap).
+      wrap.setAttribute("tabindex", "0");
+      wrap.setAttribute("role", "region");
+      wrap.setAttribute("aria-label", labelText(this, "pivot-table", "Pivot table data"));
       const table = document.createElement("table");
       table.className = "c-table c-pivot__table";
       table.setAttribute("role", "grid");

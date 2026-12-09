@@ -132,6 +132,7 @@ class ContourLegend extends ContourBase {
 // Bare item label addressable two ways: class for parser, data-label for toggle handler (glyph/break/caption never pollute identity).
              lbl.className = "c-legend__label";
              lbl.textContent = label;
+             lbl.title = label;
              item.dataset.label = label;
              item.appendChild(lbl);
              // caption (source-and-method line)

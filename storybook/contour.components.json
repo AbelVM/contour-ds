@@ -4,14 +4,14 @@
   "generatedBy": "tools/build.mjs, from tools/lib/inventory.mjs",
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
-    "blocks": 258,
-    "elements": 1001,
+    "blocks": 269,
+    "elements": 1041,
     "variants": 168,
-    "states": 491,
-    "tokens": 3125,
+    "states": 496,
+    "tokens": 3194,
     "vars": 16,
     "inputs": 40,
-    "tokensIndexed": 219
+    "tokensIndexed": 229
   },
   "blocks": [
     {
@@ -1749,6 +1749,7 @@
         "--color-text",
         "--color-warning",
         "--color-warning-text",
+        "--icon-md",
         "--radius-sm",
         "--space-md",
         "--space-sm",
@@ -2584,6 +2585,9 @@
         "--color-text",
         "--color-text-muted",
         "--color-text-strong",
+        "--control-height",
+        "--control-height-lg",
+        "--control-height-sm",
         "--density",
         "--dur-copy-tick",
         "--dur-fast",
@@ -2952,14 +2956,13 @@
         "components-cards.css",
         "utilities.css"
       ],
-      "rules": 29,
+      "rules": 28,
       "elements": [
         "c-card__body",
         "c-card__foot",
         "c-card__title"
       ],
       "variants": [
-        "c-card--feed",
         "c-card--link",
         "c-card--selectable"
       ],
@@ -3158,11 +3161,14 @@
       "sheets": [
         "components-data-maps.css"
       ],
-      "rules": 6,
+      "rules": 9,
       "elements": [
         "c-catchment__area",
         "c-catchment__center",
+        "c-catchment__empty",
+        "c-catchment__error",
         "c-catchment__label",
+        "c-catchment__loading",
         "c-catchment__tooltip"
       ],
       "variants": [],
@@ -3243,12 +3249,14 @@
         "--color-surface-1",
         "--color-surface-3",
         "--color-text",
+        "--color-text-muted",
         "--color-text-subtle",
         "--density",
         "--font-mono",
         "--radius-md",
         "--radius-xs",
         "--space-2xs",
+        "--space-md",
         "--space-xs",
         "--type-micro",
         "--z-tooltip"
@@ -3268,11 +3276,14 @@
         "components-data-dashboard.css",
         "utilities.css"
       ],
-      "rules": 7,
+      "rules": 10,
       "elements": [
         "c-category__bar",
+        "c-category__empty",
+        "c-category__error",
         "c-category__item",
         "c-category__label",
+        "c-category__loading",
         "c-category__note",
         "c-category__value"
       ],
@@ -3423,6 +3434,7 @@
         "--space-2xl",
         "--space-2xs",
         "--space-3xs",
+        "--space-md",
         "--space-xs",
         "--type-sm",
         "--type-xs"
@@ -4091,6 +4103,7 @@
         "--ease-out-expo",
         "--ease-standard",
         "--focus-width",
+        "--opacity-disabled",
         "--radius-xs",
         "--type-sm",
         "--type-xs"
@@ -5503,6 +5516,7 @@
         "--color-text-strong",
         "--color-text-subtle",
         "--font-display",
+        "--icon-sm",
         "--space-md",
         "--space-sm",
         "--type-h4",
@@ -5526,7 +5540,7 @@
       "sheets": [
         "components-data-maps.css"
       ],
-      "rules": 19,
+      "rules": 20,
       "elements": [
         "c-comparison__divider",
         "c-comparison__label",
@@ -5540,6 +5554,7 @@
       "states": [
         "::after",
         "::before",
+        ":focus-visible",
         ":not(.c-comparison__pane--before)",
         "[dir=\"rtl\"]"
       ],
@@ -6093,9 +6108,10 @@
       "sheets": [
         "components-landing.css"
       ],
-      "rules": 6,
+      "rules": 7,
       "elements": [
         "c-cta__actions",
+        "c-cta__error",
         "c-cta__text",
         "c-cta__title"
       ],
@@ -6153,6 +6169,7 @@
       "formAssociated": false,
       "keyboard": [],
       "tokens": [
+        "--color-danger-text",
         "--color-primary",
         "--color-surface-1",
         "--color-text-muted",
@@ -6175,6 +6192,68 @@
         "guide": true,
         "templates": [
           "landing"
+        ]
+      }
+    },
+    {
+      "name": "c-dash-chart-plot",
+      "maturity": "complete-widget",
+      "sheets": [
+        "patterns.css"
+      ],
+      "rules": 1,
+      "elements": [],
+      "variants": [],
+      "states": [],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": [
+          "dashboard"
+        ]
+      }
+    },
+    {
+      "name": "c-dash-chart-svg",
+      "maturity": "complete-widget",
+      "sheets": [
+        "patterns.css"
+      ],
+      "rules": 1,
+      "elements": [],
+      "variants": [],
+      "states": [],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": [
+          "dashboard"
         ]
       }
     },
@@ -6267,7 +6346,7 @@
       "sheets": [
         "patterns.css"
       ],
-      "rules": 1,
+      "rules": 2,
       "elements": [],
       "variants": [],
       "states": [],
@@ -6312,6 +6391,102 @@
         "templates": [
           "dashboard",
           "map"
+        ]
+      }
+    },
+    {
+      "name": "c-dash-main",
+      "maturity": "complete-widget",
+      "sheets": [
+        "patterns.css"
+      ],
+      "rules": 1,
+      "elements": [],
+      "variants": [],
+      "states": [],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [
+        "--space-2xl",
+        "--space-lg"
+      ],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": [
+          "dashboard"
+        ]
+      }
+    },
+    {
+      "name": "c-dash-map",
+      "maturity": "complete-widget",
+      "sheets": [
+        "patterns.css"
+      ],
+      "rules": 1,
+      "elements": [],
+      "variants": [],
+      "states": [],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": [
+          "dashboard"
+        ]
+      }
+    },
+    {
+      "name": "c-dash-scale-line",
+      "maturity": "complete-widget",
+      "sheets": [
+        "patterns.css"
+      ],
+      "rules": 1,
+      "elements": [],
+      "variants": [],
+      "states": [],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": [
+          "dashboard"
         ]
       }
     },
@@ -6364,15 +6539,78 @@
       }
     },
     {
+      "name": "c-dash-table-wrap",
+      "maturity": "complete-widget",
+      "sheets": [
+        "patterns.css"
+      ],
+      "rules": 1,
+      "elements": [],
+      "variants": [],
+      "states": [],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": [
+          "dashboard"
+        ]
+      }
+    },
+    {
+      "name": "c-dash-threshold",
+      "maturity": "complete-widget",
+      "sheets": [
+        "patterns.css"
+      ],
+      "rules": 1,
+      "elements": [],
+      "variants": [],
+      "states": [],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": [
+          "dashboard"
+        ]
+      }
+    },
+    {
       "name": "c-dash-toolbar",
       "maturity": "composition",
       "sheets": [
         "patterns.css",
         "utilities.css"
       ],
-      "rules": 10,
+      "rules": 11,
       "elements": [
         "c-dash-toolbar__actions",
+        "c-dash-toolbar__error",
         "c-dash-toolbar__title"
       ],
       "variants": [],
@@ -6423,6 +6661,7 @@
         "--border-width-thick",
         "--color-border",
         "--color-canvas",
+        "--color-danger-text",
         "--color-surface-1",
         "--color-text-strong",
         "--font-display",
@@ -7490,6 +7729,7 @@
         "--color-text-muted",
         "--color-text-subtle",
         "--font-mono",
+        "--icon-sm",
         "--space-3xs",
         "--type-xs"
       ],
@@ -7873,6 +8113,7 @@
         "--ease-out-expo",
         "--ease-standard",
         "--font-display",
+        "--icon-sm",
         "--leading-relaxed",
         "--measure-prose",
         "--space-lg",
@@ -8162,6 +8403,38 @@
       }
     },
     {
+      "name": "c-docs-pager",
+      "maturity": "complete-widget",
+      "sheets": [
+        "patterns.css"
+      ],
+      "rules": 2,
+      "elements": [
+        "c-docs-pager__arrow",
+        "c-docs-pager__arrow--flip"
+      ],
+      "variants": [],
+      "states": [],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": []
+      }
+    },
+    {
       "name": "c-docs-shell",
       "maturity": "composition",
       "sheets": [
@@ -8274,11 +8547,14 @@
         "components-data-dashboard.css",
         "utilities.css"
       ],
-      "rules": 16,
+      "rules": 19,
       "elements": [
         "c-donut__center",
+        "c-donut__empty",
+        "c-donut__error",
         "c-donut__item",
         "c-donut__list",
+        "c-donut__loading",
         "c-donut__note",
         "c-donut__ring",
         "c-donut__slice",
@@ -8399,6 +8675,7 @@
       "tokens": [
         "--chart-1",
         "--color-surface-1",
+        "--color-text-muted",
         "--color-text-subtle",
         "--density",
         "--dur-base",
@@ -8409,6 +8686,7 @@
         "--radius-xs",
         "--space-2xs",
         "--space-3xs",
+        "--space-md",
         "--space-xs",
         "--type-h3",
         "--type-lg",
@@ -9495,9 +9773,11 @@
         "components-misc-inputs.css",
         "utilities.css"
       ],
-      "rules": 6,
+      "rules": 7,
       "elements": [],
-      "variants": [],
+      "variants": [
+        "c-fab--flow"
+      ],
       "states": [
         ":active",
         ":hover"
@@ -9544,6 +9824,7 @@
         "--density",
         "--dur-fast",
         "--ease-standard",
+        "--icon-xl",
         "--shadow-lg",
         "--shadow-md",
         "--shadow-xl",
@@ -9665,6 +9946,7 @@
         "--ease-out-expo",
         "--ease-standard",
         "--font-display",
+        "--icon-sm",
         "--leading-relaxed",
         "--radius-md",
         "--space-2xs",
@@ -9782,11 +10064,12 @@
       "sheets": [
         "components-data-widgets.css"
       ],
-      "rules": 10,
+      "rules": 11,
       "elements": [
         "c-feature-inspector__action",
         "c-feature-inspector__actions",
         "c-feature-inspector__body",
+        "c-feature-inspector__error",
         "c-feature-inspector__field",
         "c-feature-inspector__head",
         "c-feature-inspector__label",
@@ -9879,6 +10162,7 @@
       "tokens": [
         "--color-border",
         "--color-border-subtle",
+        "--color-danger-text",
         "--color-surface-1",
         "--color-text",
         "--color-text-muted",
@@ -10728,6 +11012,7 @@
         "--dur-fast",
         "--ease-standard",
         "--font-mono",
+        "--icon-xs",
         "--radius-lg",
         "--radius-pill",
         "--space-2xs",
@@ -11044,6 +11329,7 @@
         "--space-lg",
         "--space-xl",
         "--space-xs",
+        "--target-option",
         "--tracking-label",
         "--type-micro",
         "--type-sm",
@@ -11152,6 +11438,7 @@
         "--color-danger-soft",
         "--color-danger-text",
         "--color-text",
+        "--opacity-disabled",
         "--radius-md",
         "--space-md",
         "--space-sm",
@@ -11543,6 +11830,7 @@
         "--ease-out-expo",
         "--ease-standard",
         "--header-height",
+        "--icon-xl",
         "--radius-sm",
         "--safe-area-top",
         "--shadow-sm",
@@ -11575,11 +11863,14 @@
         "components-data-charts.css",
         "utilities.css"
       ],
-      "rules": 16,
+      "rules": 19,
       "elements": [
         "c-heatmap__cell",
+        "c-heatmap__empty",
+        "c-heatmap__error",
         "c-heatmap__legend",
         "c-heatmap__legend-bar",
+        "c-heatmap__loading",
         "c-heatmap__tooltip"
       ],
       "variants": [],
@@ -11693,6 +11984,7 @@
         "--color-surface-1",
         "--color-surface-3",
         "--color-text",
+        "--color-text-muted",
         "--color-text-subtle",
         "--density",
         "--dur-fast",
@@ -11701,6 +11993,7 @@
         "--radius-pill",
         "--radius-xs",
         "--space-2xs",
+        "--space-md",
         "--space-xs",
         "--type-micro",
         "--type-xs",
@@ -12038,6 +12331,7 @@
         "--color-warning",
         "--color-warning-soft",
         "--density",
+        "--icon-lg",
         "--radius-md"
       ],
       "vars": [],
@@ -12055,7 +12349,7 @@
         "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 16,
+      "rules": 17,
       "elements": [
         "c-input__message",
         "c-input__message--error"
@@ -12186,21 +12480,21 @@
         "--color-control-edge-hover",
         "--color-danger",
         "--color-danger-text",
-        "--color-focus-halo",
-        "--color-focus-ring",
         "--color-primary",
         "--color-success",
         "--color-surface-1",
         "--color-surface-2",
         "--color-text",
         "--color-text-subtle",
+        "--control-height",
         "--dur-fast",
         "--ease-standard",
+        "--opacity-disabled",
         "--radius-md",
+        "--shadow-focus",
         "--space-sm",
         "--space-xl",
         "--space-xs",
-        "--target-control",
         "--type-sm",
         "--type-xs"
       ],
@@ -12336,6 +12630,7 @@
         "--border-width-thick",
         "--color-surface-1",
         "--color-text-subtle",
+        "--icon-md",
         "--space-xl",
         "--space-xs"
       ],
@@ -12352,7 +12647,7 @@
       "sheets": [
         "components-docs.css"
       ],
-      "rules": 7,
+      "rules": 10,
       "elements": [
         "c-install__command",
         "c-install__copy",
@@ -12527,10 +12822,13 @@
       "sheets": [
         "components-data-maps.css"
       ],
-      "rules": 9,
+      "rules": 12,
       "elements": [
         "c-isochrone__center",
+        "c-isochrone__empty",
+        "c-isochrone__error",
         "c-isochrone__label",
+        "c-isochrone__loading",
         "c-isochrone__ring",
         "c-isochrone__ring--10min",
         "c-isochrone__ring--15min",
@@ -12616,10 +12914,12 @@
         "--color-surface-1",
         "--color-surface-3",
         "--color-text",
+        "--color-text-muted",
         "--color-text-subtle",
         "--radius-md",
         "--radius-xs",
         "--space-2xs",
+        "--space-md",
         "--space-xs",
         "--type-micro",
         "--type-xs",
@@ -12994,6 +13294,7 @@
         "--color-text-muted",
         "--color-text-strong",
         "--font-display",
+        "--icon-lg",
         "--leading-relaxed",
         "--radius-md",
         "--space-2xs",
@@ -13009,6 +13310,48 @@
       "renderedIn": {
         "guide": true,
         "templates": []
+      }
+    },
+    {
+      "name": "c-landing-field",
+      "maturity": "complete-widget",
+      "sheets": [
+        "patterns.css"
+      ],
+      "rules": 3,
+      "elements": [
+        "c-landing-field__readout"
+      ],
+      "variants": [],
+      "states": [],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [
+        "--border-width",
+        "--color-border",
+        "--color-surface-1",
+        "--color-surface-2",
+        "--radius-lg",
+        "--radius-md",
+        "--space-2xs",
+        "--space-sm"
+      ],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": [
+          "landing"
+        ]
       }
     },
     {
@@ -13121,6 +13464,37 @@
       "renderedIn": {
         "guide": true,
         "templates": []
+      }
+    },
+    {
+      "name": "c-landing-steps",
+      "maturity": "complete-widget",
+      "sheets": [
+        "patterns.css"
+      ],
+      "rules": 1,
+      "elements": [],
+      "variants": [],
+      "states": [],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": [
+          "landing"
+        ]
       }
     },
     {
@@ -13338,6 +13712,8 @@
         "--dur-fast",
         "--ease-standard",
         "--font-mono",
+        "--icon-xs",
+        "--opacity-disabled",
         "--radius-lg",
         "--radius-sm",
         "--radius-xs",
@@ -13654,6 +14030,7 @@
         "--dur-fast",
         "--ease-standard",
         "--font-mono",
+        "--opacity-disabled",
         "--radius-lg",
         "--radius-md",
         "--radius-pill",
@@ -13973,9 +14350,10 @@
       "name": "c-map-area",
       "maturity": "complete-widget",
       "sheets": [
-        "components-data-maps.css"
+        "components-data-maps.css",
+        "patterns.css"
       ],
-      "rules": 3,
+      "rules": 4,
       "elements": [],
       "variants": [],
       "states": [
@@ -14071,12 +14449,14 @@
         "components-data-maps.css",
         "components-misc-contract.css"
       ],
-      "rules": 6,
+      "rules": 7,
       "elements": [
         "c-map-footer__brand"
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        ":focus-visible"
+      ],
       "attributes": [
         "brand"
       ],
@@ -14479,6 +14859,43 @@
       }
     },
     {
+      "name": "c-map-shell",
+      "maturity": "complete-widget",
+      "sheets": [
+        "patterns.css"
+      ],
+      "rules": 8,
+      "elements": [
+        "c-map-shell__panel"
+      ],
+      "variants": [],
+      "states": [],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [
+        "--color-border",
+        "--color-surface-1",
+        "--space-md"
+      ],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": [
+          "map"
+        ]
+      }
+    },
+    {
       "name": "c-map-slot",
       "maturity": "complete-widget",
       "sheets": [
@@ -14557,6 +14974,7 @@
         "--density",
         "--focus-width",
         "--font-mono",
+        "--icon-md",
         "--map-attribution-gap",
         "--map-attribution-inset-block",
         "--map-attribution-inset-inline",
@@ -14568,6 +14986,7 @@
         "--space-3xs",
         "--space-md",
         "--space-sm",
+        "--target-option",
         "--type-micro",
         "--type-sm",
         "--z-raised"
@@ -14653,6 +15072,8 @@
         "--color-primary",
         "--color-primary-soft",
         "--density",
+        "--icon-lg",
+        "--icon-md",
         "--radius-md",
         "--radius-sm"
       ],
@@ -14904,6 +15325,7 @@
         "--dur-fast",
         "--ease-standard",
         "--font-mono",
+        "--opacity-disabled",
         "--radius-md",
         "--radius-sm",
         "--reveal-distance",
@@ -15989,6 +16411,7 @@
         "--ease-standard",
         "--font-display",
         "--font-mono",
+        "--icon-lg",
         "--radius-lg",
         "--radius-pill",
         "--space-2xs",
@@ -16123,10 +16546,13 @@
         "components-data-charts.css",
         "utilities.css"
       ],
-      "rules": 11,
+      "rules": 14,
       "elements": [
         "c-pivot__aggregate",
+        "c-pivot__empty",
+        "c-pivot__error",
         "c-pivot__filter",
+        "c-pivot__loading",
         "c-pivot__toolbar"
       ],
       "variants": [],
@@ -16246,10 +16672,12 @@
         "--color-border",
         "--color-surface-1",
         "--color-surface-2",
+        "--color-text-muted",
         "--density",
         "--font-mono",
         "--space-2xs",
         "--space-3xs",
+        "--space-md",
         "--type-micro",
         "--type-sm"
       ],
@@ -16522,6 +16950,7 @@
         "--color-text-subtle",
         "--font-display",
         "--font-mono",
+        "--icon-sm",
         "--leading-normal",
         "--radius-xl",
         "--space-2xs",
@@ -17369,6 +17798,7 @@
         "--dur-fast",
         "--ease-standard",
         "--focus-width",
+        "--opacity-disabled",
         "--space-2xs",
         "--space-3xs",
         "--target-option",
@@ -17650,8 +18080,6 @@
       ],
       "tokens": [
         "--border-width-thick",
-        "--color-focus-halo",
-        "--color-focus-ring",
         "--color-primary",
         "--color-primary-solid",
         "--color-surface-1",
@@ -17659,8 +18087,10 @@
         "--density",
         "--dur-fast",
         "--ease-standard",
+        "--opacity-disabled",
         "--radius-pill",
         "--shadow-color-range",
+        "--shadow-focus",
         "--space-2xs",
         "--space-md"
       ],
@@ -17863,9 +18293,10 @@
       "name": "c-readout",
       "maturity": "complete-widget",
       "sheets": [
-        "components-cards.css"
+        "components-cards.css",
+        "patterns.css"
       ],
-      "rules": 25,
+      "rules": 27,
       "elements": [
         "c-readout__empty",
         "c-readout__error",
@@ -18001,7 +18432,7 @@
       "sheets": [
         "patterns.css"
       ],
-      "rules": 14,
+      "rules": 15,
       "elements": [
         "c-recipe__canvas",
         "c-recipe__desc",
@@ -18015,7 +18446,9 @@
         "c-recipe__title"
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        ":focus-visible"
+      ],
       "attributes": [
         "title",
         "body",
@@ -19304,7 +19737,7 @@
         "components-navigation.css",
         "utilities.css"
       ],
-      "rules": 22,
+      "rules": 23,
       "elements": [
         "c-segmented__option"
       ],
@@ -19312,6 +19745,7 @@
       "states": [
         "::-webkit-scrollbar",
         ":active",
+        ":disabled",
         ":has(> input[type=\"radio\"])",
         ":has(> input[type=\"radio\"]:checked)",
         ":has(> input[type=\"radio\"]:focus-visible)",
@@ -19401,9 +19835,12 @@
         "--color-surface-1",
         "--color-text-muted",
         "--color-text-strong",
+        "--control-height",
         "--dur-fast",
         "--ease-standard",
         "--focus-width",
+        "--icon-sm",
+        "--opacity-disabled",
         "--radius-pill",
         "--space-2xs",
         "--space-3xs",
@@ -19431,7 +19868,7 @@
         "components-misc-inputs.css",
         "utilities.css"
       ],
-      "rules": 17,
+      "rules": 18,
       "elements": [
         "c-select__label",
         "c-select__message",
@@ -19595,8 +20032,6 @@
         "--color-control-edge-hover",
         "--color-danger",
         "--color-danger-text",
-        "--color-focus-halo",
-        "--color-focus-ring",
         "--color-primary",
         "--color-success",
         "--color-surface-1",
@@ -19604,10 +20039,13 @@
         "--color-text",
         "--color-text-muted",
         "--color-text-subtle",
+        "--control-height",
         "--density",
         "--dur-fast",
         "--ease-standard",
+        "--opacity-disabled",
         "--radius-md",
+        "--shadow-focus",
         "--space-sm",
         "--space-xl",
         "--space-xs",
@@ -20257,6 +20695,7 @@
         "--color-text-strong",
         "--color-text-subtle",
         "--font-display",
+        "--icon-md",
         "--leading-relaxed",
         "--radius-xl",
         "--space-2xl",
@@ -20917,11 +21356,14 @@
       "sheets": [
         "components-data-dashboard.css"
       ],
-      "rules": 5,
+      "rules": 8,
       "elements": [
         "c-sparkline__area",
         "c-sparkline__dot",
+        "c-sparkline__empty",
+        "c-sparkline__error",
         "c-sparkline__line",
+        "c-sparkline__loading",
         "c-sparkline__tooltip"
       ],
       "variants": [],
@@ -20982,9 +21424,11 @@
         "--color-primary",
         "--color-surface-3",
         "--color-text",
+        "--color-text-muted",
         "--density",
         "--radius-xs",
         "--space-2xs",
+        "--space-md",
         "--space-xs",
         "--type-micro",
         "--z-tooltip"
@@ -21220,8 +21664,6 @@
       "tokens": [
         "--color-accent",
         "--color-border",
-        "--color-focus-halo",
-        "--color-focus-ring",
         "--color-primary",
         "--color-surface-1",
         "--color-surface-2",
@@ -21229,6 +21671,7 @@
         "--color-text-muted",
         "--font-mono",
         "--radius-sm",
+        "--shadow-focus",
         "--space-2xs",
         "--space-xs",
         "--type-sm",
@@ -21569,8 +22012,11 @@
       "sheets": [
         "components-data-charts.css"
       ],
-      "rules": 7,
+      "rules": 10,
       "elements": [
+        "c-stacked-bar__empty",
+        "c-stacked-bar__error",
+        "c-stacked-bar__loading",
         "c-stacked-bar__segment",
         "c-stacked-bar__segment--zero",
         "c-stacked-bar__track",
@@ -21663,10 +22109,12 @@
       "formAssociated": false,
       "keyboard": [],
       "tokens": [
+        "--color-text-muted",
         "--color-text-subtle",
         "--color-track",
         "--density",
-        "--radius-sm"
+        "--radius-sm",
+        "--space-md"
       ],
       "vars": [],
       "inputs": [],
@@ -21957,6 +22405,7 @@
         "--density",
         "--dur-fast",
         "--ease-standard",
+        "--icon-sm",
         "--space-2xs",
         "--space-sm",
         "--space-xs",
@@ -22715,6 +23164,7 @@
         "--ease-out-expo",
         "--ease-standard",
         "--focus-width",
+        "--opacity-disabled",
         "--radius-pill",
         "--shadow-xs",
         "--space-sm",
@@ -22741,10 +23191,13 @@
         "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 61,
+      "rules": 64,
       "elements": [
         "c-table__actions",
+        "c-table__empty",
+        "c-table__error",
         "c-table__filter-input",
+        "c-table__loading",
         "c-table__number",
         "c-table__pagination",
         "c-table__pinned",
@@ -22881,6 +23334,7 @@
         "--dur-fast",
         "--ease-standard",
         "--font-mono",
+        "--icon-sm",
         "--radius-sm",
         "--space-3xs",
         "--space-lg",
@@ -22958,7 +23412,7 @@
         "components-navigation.css",
         "utilities.css"
       ],
-      "rules": 42,
+      "rules": 44,
       "elements": [
         "c-tabs__close",
         "c-tabs__empty",
@@ -22981,6 +23435,7 @@
         ":disabled",
         ":focus-visible",
         ":hover",
+        ":not(:defined)",
         ":not([hidden])",
         "[aria-selected=\"true\"]",
         "[hidden]"
@@ -23111,6 +23566,7 @@
         "--dur-fast",
         "--ease-out-expo",
         "--ease-standard",
+        "--opacity-disabled",
         "--space-2xs",
         "--space-3xs",
         "--space-lg",
@@ -23499,7 +23955,7 @@
         "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 16,
+      "rules": 17,
       "elements": [
         "c-textarea__message",
         "c-textarea__message--error"
@@ -23620,21 +24076,21 @@
         "--color-control-edge-hover",
         "--color-danger",
         "--color-danger-text",
-        "--color-focus-halo",
-        "--color-focus-ring",
         "--color-primary",
         "--color-success",
         "--color-surface-1",
         "--color-surface-2",
         "--color-text",
         "--color-text-subtle",
+        "--control-height",
         "--density",
         "--dur-fast",
         "--ease-standard",
+        "--opacity-disabled",
         "--radius-md",
+        "--shadow-focus",
         "--space-sm",
         "--space-xs",
-        "--target-control",
         "--type-sm",
         "--type-xs"
       ],
@@ -24108,11 +24564,14 @@
         "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 22,
+      "rules": 25,
       "elements": [
         "c-time-series__axis",
         "c-time-series__bar",
+        "c-time-series__empty",
+        "c-time-series__error",
         "c-time-series__line",
+        "c-time-series__loading",
         "c-time-series__note",
         "c-time-series__plot",
         "c-time-series__point",
@@ -24238,6 +24697,7 @@
         "--font-mono",
         "--radius-xs",
         "--space-2xs",
+        "--space-md",
         "--space-xs",
         "--type-micro",
         "--type-xs",
@@ -24535,10 +24995,13 @@
         "components-misc-atoms.css",
         "components-misc-contract.css"
       ],
-      "rules": 9,
+      "rules": 12,
       "elements": [
+        "c-timeline__empty",
+        "c-timeline__error",
         "c-timeline__item",
         "c-timeline__list",
+        "c-timeline__loading",
         "c-timeline__text",
         "c-timeline__time",
         "c-timeline__title"
@@ -25409,6 +25872,7 @@
         "--dur-fast",
         "--ease-out-expo",
         "--ease-standard",
+        "--icon-md",
         "--leading-tight",
         "--radius-sm",
         "--space-2xs",
@@ -26009,6 +26473,9 @@
     "--basalt-950": [
       "c-theme-scope"
     ],
+    "--border-width": [
+      "c-landing-field"
+    ],
     "--border-width-thick": [
       "c-accordion",
       "c-affordance",
@@ -26382,6 +26849,7 @@
       "c-isochrone",
       "c-kbd",
       "c-kpi",
+      "c-landing-field",
       "c-landing-hero",
       "c-layer-panel",
       "c-layer-switch",
@@ -26390,6 +26858,7 @@
       "c-map-legend",
       "c-map-panel",
       "c-map-popup",
+      "c-map-shell",
       "c-map-slot",
       "c-measure",
       "c-metrics",
@@ -26590,6 +27059,8 @@
       "c-chart",
       "c-check",
       "c-color-picker",
+      "c-cta",
+      "c-dash-toolbar",
       "c-data-quality",
       "c-date-picker",
       "c-delta",
@@ -26599,6 +27070,7 @@
       "c-dot",
       "c-empty",
       "c-error-boundary",
+      "c-feature-inspector",
       "c-field",
       "c-field-group",
       "c-filter-pill",
@@ -26631,12 +27103,7 @@
       "c-badge"
     ],
     "--color-focus-halo": [
-      "c-chart",
-      "c-input",
-      "c-range",
-      "c-select",
-      "c-spatial-filter",
-      "c-textarea"
+      "c-chart"
     ],
     "--color-focus-ring": [
       "c-basemap-switcher",
@@ -26649,21 +27116,16 @@
       "c-command",
       "c-drag-handle",
       "c-filter-bar",
-      "c-input",
       "c-map-legend",
       "c-map-slot",
       "c-radio",
-      "c-range",
       "c-scale-bar",
       "c-scheme-toggle",
       "c-segmented",
-      "c-select",
       "c-sidebar",
       "c-small-multiples",
-      "c-spatial-filter",
       "c-switch",
       "c-tabs",
-      "c-textarea",
       "c-version"
     ],
     "--color-info": [
@@ -26993,6 +27455,7 @@
       "c-input-group",
       "c-isochrone",
       "c-kpi",
+      "c-landing-field",
       "c-landing-hero",
       "c-layer-panel",
       "c-layer-switch",
@@ -27002,6 +27465,7 @@
       "c-map-legend",
       "c-map-panel",
       "c-map-popup",
+      "c-map-shell",
       "c-map-slot",
       "c-measure",
       "c-menu",
@@ -27072,6 +27536,7 @@
       "c-input",
       "c-kbd",
       "c-kpi",
+      "c-landing-field",
       "c-landing-hero",
       "c-layer-panel",
       "c-layer-switch",
@@ -27226,6 +27691,7 @@
       "c-callout",
       "c-card",
       "c-carousel",
+      "c-catchment",
       "c-category",
       "c-changelog",
       "c-chart",
@@ -27247,6 +27713,7 @@
       "c-disclosure",
       "c-docs-nav",
       "c-docs-shell",
+      "c-donut",
       "c-dot",
       "c-elevation",
       "c-empty",
@@ -27265,9 +27732,11 @@
       "c-gauge",
       "c-geocoder",
       "c-header",
+      "c-heatmap",
       "c-hexbin",
       "c-hover-card",
       "c-instrument",
+      "c-isochrone",
       "c-kbd",
       "c-kpi",
       "c-landing-features",
@@ -27289,6 +27758,7 @@
       "c-palette-editor",
       "c-panel",
       "c-pill",
+      "c-pivot",
       "c-popover",
       "c-price",
       "c-prose",
@@ -27310,8 +27780,10 @@
       "c-sidebar",
       "c-small-multiples",
       "c-sortable-list",
+      "c-sparkline",
       "c-spatial-filter",
       "c-split-view",
+      "c-stacked-bar",
       "c-stat",
       "c-status-light",
       "c-stepper",
@@ -27554,6 +28026,19 @@
       "c-provenance",
       "c-toast",
       "c-version-banner"
+    ],
+    "--control-height": [
+      "c-btn",
+      "c-input",
+      "c-segmented",
+      "c-select",
+      "c-textarea"
+    ],
+    "--control-height-lg": [
+      "c-btn"
+    ],
+    "--control-height-sm": [
+      "c-btn"
     ],
     "--data-grid-max-height": [
       "c-data-grid",
@@ -28064,6 +28549,38 @@
       "c-prose",
       "c-workspace-shell"
     ],
+    "--icon-lg": [
+      "c-icon-badge",
+      "c-landing-features",
+      "c-mark",
+      "c-panel"
+    ],
+    "--icon-md": [
+      "c-banner",
+      "c-input-group",
+      "c-map-slot",
+      "c-mark",
+      "c-showcase",
+      "c-tree"
+    ],
+    "--icon-sm": [
+      "c-compare",
+      "c-delta",
+      "c-disclosure",
+      "c-faq",
+      "c-price",
+      "c-segmented",
+      "c-stepper",
+      "c-table"
+    ],
+    "--icon-xl": [
+      "c-fab",
+      "c-header"
+    ],
+    "--icon-xs": [
+      "c-filter-pill",
+      "c-layer-switch"
+    ],
     "--leading-normal": [
       "c-affordance",
       "c-alert",
@@ -28121,7 +28638,20 @@
       "c-section-head"
     ],
     "--opacity-disabled": [
-      "c-btn"
+      "c-btn",
+      "c-check",
+      "c-form",
+      "c-input",
+      "c-layer-switch",
+      "c-legend",
+      "c-menu",
+      "c-radio",
+      "c-range",
+      "c-segmented",
+      "c-select",
+      "c-switch",
+      "c-tabs",
+      "c-textarea"
     ],
     "--radius-2xl": [
       "c-landing-hero",
@@ -28139,6 +28669,7 @@
       "c-filter-pill",
       "c-gauge",
       "c-kpi",
+      "c-landing-field",
       "c-layer-switch",
       "c-legend",
       "c-panel",
@@ -28178,6 +28709,7 @@
       "c-install",
       "c-isochrone",
       "c-landing-features",
+      "c-landing-field",
       "c-layer-panel",
       "c-legend",
       "c-map-panel",
@@ -28384,6 +28916,13 @@
     "--shadow-color-range": [
       "c-range"
     ],
+    "--shadow-focus": [
+      "c-input",
+      "c-range",
+      "c-select",
+      "c-spatial-filter",
+      "c-textarea"
+    ],
     "--shadow-lg": [
       "c-docs-shell",
       "c-fab",
@@ -28430,6 +28969,7 @@
     ],
     "--space-2xl": [
       "c-category",
+      "c-dash-main",
       "c-docs-shell",
       "c-footer",
       "c-landing-hero",
@@ -28503,6 +29043,7 @@
       "c-kbd",
       "c-kpi",
       "c-landing-features",
+      "c-landing-field",
       "c-landing-hero",
       "c-layer-panel",
       "c-layer-switch",
@@ -28647,6 +29188,7 @@
       "c-changelog",
       "c-chart",
       "c-command",
+      "c-dash-main",
       "c-dialog",
       "c-disclosure",
       "c-docs-nav",
@@ -28692,6 +29234,8 @@
       "c-breadcrumb",
       "c-btn",
       "c-callout",
+      "c-catchment",
+      "c-category",
       "c-changelog",
       "c-chart",
       "c-chart-grid",
@@ -28708,6 +29252,7 @@
       "c-do-dont",
       "c-docs-nav",
       "c-docs-shell",
+      "c-donut",
       "c-drawer",
       "c-empty",
       "c-error-boundary",
@@ -28717,8 +29262,10 @@
       "c-form",
       "c-gauge",
       "c-header",
+      "c-heatmap",
       "c-hover-card",
       "c-instrument",
+      "c-isochrone",
       "c-kpi",
       "c-landing-features",
       "c-landing-hero",
@@ -28726,6 +29273,7 @@
       "c-layer-switch",
       "c-legend",
       "c-map-popup",
+      "c-map-shell",
       "c-map-slot",
       "c-measure",
       "c-menu",
@@ -28733,6 +29281,7 @@
       "c-pager",
       "c-pagination",
       "c-panel",
+      "c-pivot",
       "c-popover",
       "c-price",
       "c-pricing",
@@ -28748,6 +29297,8 @@
       "c-shortcut-row",
       "c-showcase",
       "c-side-sheet",
+      "c-sparkline",
+      "c-stacked-bar",
       "c-stat",
       "c-steps",
       "c-streaming-chart",
@@ -28756,6 +29307,7 @@
       "c-tabs",
       "c-testimonial",
       "c-threshold",
+      "c-time-series",
       "c-timeline",
       "c-toast",
       "c-toast-host",
@@ -28806,6 +29358,7 @@
       "c-hover-card",
       "c-input",
       "c-install",
+      "c-landing-field",
       "c-landing-hero",
       "c-layer-switch",
       "c-legend",
@@ -28988,7 +29541,6 @@
       "c-empty",
       "c-filter-pill",
       "c-header",
-      "c-input",
       "c-pagination",
       "c-select",
       "c-sheet",
@@ -28996,7 +29548,6 @@
       "c-split-view",
       "c-tabs",
       "c-tag",
-      "c-textarea",
       "c-toolbar",
       "c-workspace-shell"
     ],
@@ -29009,8 +29560,10 @@
       "c-calendar",
       "c-chip",
       "c-filter-pill",
+      "c-footer",
       "c-header",
       "c-legend",
+      "c-map-slot",
       "c-menu",
       "c-notification-center",
       "c-pill",

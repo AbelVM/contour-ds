@@ -632,7 +632,7 @@
           230
         ]
       },
-      "$description": "The page background — the surface behind every band and section."
+      "$description": "R36-103: flat nesting is the intended language — canvas, panel, card and KPI intentionally share lightness steps (surface-1), so nested elevation is carried by border, not by a lightness step. Consumers must not invent their own step for a card-in-panel; use --color-surface-raised only for genuinely floating layers."
     },
     "canvas-sunken": {
       "$type": "color",
@@ -789,7 +789,7 @@
           230
         ]
       },
-      "$description": "A high-contrast border for emphasis and focus-adjacent edges."
+      "$description": "Decorative separator edge (R36-026): deliberately below the 3:1 control-edge floor on surface-3 (~2.7) because it never draws a control's edge — controls use --color-control-edge. Do not \"fix\" this token to 3:1; the pair is annotated in contrast-and-aria."
     },
     "control-edge": {
       "$type": "color",
@@ -817,7 +817,7 @@
     },
     "primary": {
       "$value": "{brand.600}",
-      "$description": "The brand teal — primary actions, active state and links."
+      "$description": "R36-061: --color-primary is NOT subtree-retunable. The derived family (--color-primary-hover/-active/-text, --color-link*) resolves from --brand-* at :root; overriding --color-primary on a subtree flips only the base while hover/active/focus stay in the old hue. Retune via --brand-hue (subtree-safe through .c-theme-scope) or at :root."
     },
     "primary-hover": {
       "$value": "{brand.800}",
@@ -1127,6 +1127,10 @@
     "link-hover": {
       "$value": "{brand.800}",
       "$description": "The link color on hover."
+    },
+    "link-visited": {
+      "$value": "{brand.500}",
+      "$description": "R36-107: visited links step toward muted text so wayfinding survives in documentation contexts; still brand-derived, still ≥4.5:1."
     },
     "code-bg": {
       "$type": "color",
@@ -1488,7 +1492,7 @@
     "scale": {
       "$type": "number",
       "$value": 1,
-      "$description": "The base radius unit the scale derives from."
+      "$description": "9. RADIUS — generously round, driven by --radius-scale so product can tighten/soften from one value. R36-061: --radius-scale is a ROOT-ONLY knob. The --radius-* steps are calc()s resolved where declared (:root, scale 1); setting --radius-scale on a subtree silently no-ops (eager var() substitution, AGENTS §3). Retune radius at :root or not at all."
     },
     "xs": {
       "$type": "dimension",
@@ -1635,6 +1639,49 @@
         "unit": "px"
       },
       "$description": "The ring stroke weight."
+    },
+    "$description": "Ring geometry (one pitch for every circle in the system)"
+  },
+  "icon": {
+    "xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      },
+      "$description": "Icon glyph sizes (R36-099): the scale components actually use, named so icon sizing retunes globally instead of per-component rem guesses. Control icons sit at --icon-md (1rem, the old --space-sm)."
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.875,
+        "unit": "rem"
+      },
+      "$description": "A small icon glyph size — secondary inline marks."
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$description": "The standard control icon size (16px) — buttons, menus, close affordances."
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.25,
+        "unit": "rem"
+      },
+      "$description": "A large icon glyph size — feature and empty-state marks."
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      },
+      "$description": "The largest icon glyph size — FABs and header toggles."
     },
     "$description": "Ring geometry (one pitch for every circle in the system)"
   },
@@ -1973,6 +2020,33 @@
     },
     "$description": "BORDERS"
   },
+  "control": {
+    "height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 3,
+        "unit": "rem"
+      },
+      "$description": "R36-091: one shared control height per size step, so a button beside an input beside a segmented control aligns by construction instead of each deriving height from its own padding. Re-derived per density scope below (compact/roomy scale with --density). Icon-only buttons keep their square --space-xl scale and are exempt."
+    },
+    "height-sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2.125,
+        "unit": "rem"
+      },
+      "$description": "The shared small control height (small buttons and compact rows)."
+    },
+    "height-lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 3.25,
+        "unit": "rem"
+      },
+      "$description": "The shared large control height (large buttons and hero actions)."
+    },
+    "$description": "BORDERS"
+  },
   "hairline": {
     "hairline": {
       "$type": "border",
@@ -2152,7 +2226,7 @@
     "type": {
       "$type": "number",
       "$value": 1,
-      "$description": "The type-scale density multiplier."
+      "$description": "R36-092: --density-type is TABLE-ONLY by design — it scales table header/body type (components-display.css) and nothing else. Setting compact density does not shrink general type; that is deliberate (density compresses padding/gaps/marks, not reading size)."
     },
     "type-compact": {
       "$type": "number",
@@ -2691,7 +2765,7 @@
     "com.contour.dtcg": {
       "source": "src/css/tokens.css",
       "statement": "Generated by tools/build.mjs; src/css stays the source of truth. The tokens named here are declared CSS the Format Module cannot represent, so a consumer must read the stylesheet for them — they are listed rather than dropped, and tools/check-export.mjs fails unless exported plus refused equals the census. Note what this document CANNOT say: a knob-resolved colour is published at the value :root declares, so the JSON describes the default theme only. Re-pointing --brand-hue works from :root and not from a subtree — that is why .c-theme-scope re-derives the whole brand layer rather than overriding one value — and a Resolver set carries themes, not an arbitrary hue. Read src/css for the mechanism.",
-      "refusedCount": 53,
+      "refusedCount": 54,
       "reasons": {
         "fluid-value": {
           "count": 6,
@@ -2765,6 +2839,17 @@
           ],
           "because": "a computed expression over other tokens, or a multi-part value (a shadow list, a length with a style), that is not one typed value"
         },
+        "composite-value (expression over var())": {
+          "count": 5,
+          "tokens": [
+            "--shadow-focus",
+            "--density-row",
+            "--data-grid-row-height",
+            "--combobox-row-height",
+            "--virtual-list-item-height"
+          ],
+          "because": "a computed expression over other tokens, or a multi-part value (a shadow list, a length with a style), that is not one typed value"
+        },
         "value-not-classified (linear)": {
           "count": 1,
           "tokens": [
@@ -2785,16 +2870,6 @@
             "--container-gutter"
           ],
           "because": "the token it aliases is itself refused, so a reference would dangle"
-        },
-        "composite-value (expression over var())": {
-          "count": 4,
-          "tokens": [
-            "--density-row",
-            "--data-grid-row-height",
-            "--combobox-row-height",
-            "--virtual-list-item-height"
-          ],
-          "because": "a computed expression over other tokens, or a multi-part value (a shadow list, a length with a style), that is not one typed value"
         },
         "dash-list": {
           "count": 12,

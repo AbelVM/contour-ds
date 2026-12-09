@@ -66,7 +66,13 @@ export var CONTOUR_VERSION = "1.16.0";
     if (typeof customElements === "undefined" || !customElements || typeof customElements.define !== "function") return;
     if (customElements.get(name)) return;
     // Opt-in lazy hydration (data-hydrate="lazy"): definitions defer until near viewport; REGISTERED names only handed elements.
-    if (typeof window !== "undefined" && typeof window.__contourDefineDefer === "function" && window.__contourDefineDefer(name, cls)) return;
+    // R36-034: the hook lives in the Contour* namespace (ContourDefineDefer,
+    // alongside ContourElements/ContourHydrate); the legacy __contourDefineDefer
+    // name is still read so a consumer who copied the old pattern keeps working.
+    if (typeof window !== "undefined") {
+      const defer = window.ContourDefineDefer || window.__contourDefineDefer;
+      if (typeof defer === "function" && defer(name, cls)) return;
+    }
     customElements.define(name, cls);
     REGISTERED.push(name);
     // R36-031: batch ContourElements freeze/publish in a microtask so 416
@@ -2804,7 +2810,7 @@ export function wireCombobox(host) {
     else if (e.key === "End") { e.preventDefault(); cursor = Math.max(0, visible.length - 1); mark(visible); }
     else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (cursor >= 0 && visible[cursor]) commit(visible[cursor]); }
     else if (e.key === "Escape") {
-      const list = getList();
+      const list = liveList();
       if (list && !list.hasAttribute("hidden")) { e.preventDefault(); e.stopPropagation(); }
       close();
     }
@@ -3563,6 +3569,7 @@ export const STATE_FALLBACK = {
   dropdown: "No options",
   loading: "Loading…",
   error: "Could not load.",
+  invalid: "Invalid data.",
 };
 
 /**
@@ -4216,6 +4223,27 @@ export function renderStates(host, block, opts) {
 /** Render the empty state for a block. */
 export function renderEmpty(host, block) {
   host.appendChild(stateNode(block, "empty", host.getAttribute("empty") || stateLabel(host, "empty")));
+}
+
+/**
+ * R36-078: paint the error state for a malformed JSON attribute. A console
+ * warning alone leaves an empty labelled region indistinguishable from
+ * "no items"; the rendered error node (the block's __error class, styled
+ * like every other state node) makes the authoring mistake visible in the
+ * page during development. Cleared at the top of the next render via
+ * clearJsonError so fixing the attribute removes the notice.
+ */
+export function renderJsonError(host, block, attrLabel) {
+  clearJsonError(host);
+  const node = stateNode(block, "error", `${stateLabel(host, "invalid")} (${attrLabel || "attribute"})`);
+  node.dataset.jsonError = "";
+  host.appendChild(node);
+}
+
+/** Remove any JSON-error notice a previous render painted. */
+export function clearJsonError(host) {
+  if (!host || !host.querySelectorAll) return;
+  host.querySelectorAll("[data-json-error]").forEach((n) => n.remove());
 }
 
 /**

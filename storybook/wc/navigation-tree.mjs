@@ -603,6 +603,7 @@ class ContourFilterBar extends ContourBase {
                 const t = document.createElement("div");
                 t.className = "c-command__item-title";
                 t.textContent = typeof it === "string" ? it : (it.title || it.label || "");
+                t.title = t.textContent;
                 body.appendChild(t);
                 item.appendChild(body);
                 group.appendChild(item);
@@ -633,12 +634,14 @@ class ContourFilterBar extends ContourBase {
                 const t = document.createElement("div");
                 t.className = "c-command__item-title";
                 t.textContent = it.title || it.label;
+                t.title = t.textContent;
                 body.appendChild(t);
               }
               if (it.hint) {
                 const h = document.createElement("span");
                 h.className = "c-command__item-hint";
                 h.textContent = it.hint;
+                h.title = it.hint;
                 body.appendChild(h);
               }
               if (it.shortcut) {
@@ -666,12 +669,14 @@ class ContourFilterBar extends ContourBase {
                 const t = document.createElement("div");
                 t.className = "c-command__item-title";
                 t.textContent = it.title || it.label;
+                t.title = t.textContent;
                 body.appendChild(t);
               }
               if (it.hint) {
                 const h = document.createElement("span");
                 h.className = "c-command__item-hint";
                 h.textContent = it.hint;
+                h.title = it.hint;
                 body.appendChild(h);
               }
               if (it.shortcut) {

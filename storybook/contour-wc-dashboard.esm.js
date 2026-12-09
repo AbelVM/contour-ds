@@ -425,7 +425,7 @@ import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERV
   shadow("contour-shadow-do-dont", `<div class="c-do-dont" part="do-dont"><div class="c-do-dont__item c-do-dont__item--do" part="do"><slot name="do"></slot></div><div class="c-do-dont__item c-do-dont__item--dont" part="dont"><slot name="dont"></slot></div></div>`);
   shadow("contour-shadow-threshold", `<div class="c-threshold" part="threshold"><span class="c-threshold__fill" part="value"></span><span class="c-threshold__target" part="target"></span></div>`);
   shadow("contour-shadow-coordinate", `<div class="c-coordinate" part="coordinate"><span class="c-coordinate__value" part="value"><slot name="value"></slot></span></div>`);
-  shadow("contour-shadow-install", `<div class="c-install" part="install"><span class="c-install__prompt" part="prompt"><slot name="prompt"></slot></span><span class="c-install__command" part="command"><slot name="command"></slot></span><button class="c-btn c-btn--ghost c-btn--sm c-install__copy" part="copy" type="button" aria-label="Copy command">Copy</button></div>`);
+  shadow("contour-shadow-install", `<div class="c-install" part="install" role="group" aria-label="Install command"><span class="c-install__prompt" part="prompt"><slot name="prompt"></slot></span><span class="c-install__command" part="command"><slot name="command"></slot></span><button class="c-btn c-btn--ghost c-btn--sm c-install__copy" part="copy" type="button" aria-label="Copy command">Copy</button></div>`);
   shadow("contour-shadow-toc", `<div class="c-toc" part="toc"><div class="c-toc__title" part="title"><slot name="title"></slot></div><nav class="c-toc__list" part="list"><slot></slot></nav></div>`);
   shadow("contour-shadow-testimonial", `<div class="c-testimonial" part="testimonial"><blockquote class="c-testimonial__quote" part="quote"><slot name="quote"></slot></blockquote><div class="c-testimonial__byline" part="byline"><span class="c-testimonial__name" part="name"><slot name="name"></slot></span><span class="c-testimonial__role" part="role"><slot name="role"></slot></span></div></div>`);
   shadow("contour-shadow-search-trigger", `<button class="c-search-trigger" part="trigger"><span><slot name="label"></slot></span><kbd class="c-search-trigger__kbd"><slot name="shortcut"></slot></kbd></button>`);
@@ -2052,6 +2052,7 @@ class ContourChart extends ContourBase {
       } catch (e) { /* ignore */ }
     }
     render() {
+      clearJsonError(this);
       this.classList.add("c-chart");
       // A chart with brush handles has focusable descendants, which role="img" forbids (an img is a leaf). A named group exposes the marks and keeps the controls reachable; the data table remains the alternative.
       if (!this.hasAttribute("role")) this.setAttribute("role", "group");
@@ -2153,9 +2154,9 @@ class ContourChart extends ContourBase {
             // built above), not the attribute again — re-reading the attribute made
             // a pushed-bins histogram inert because there is no `series` attribute.
             let parsed;
-            try { parsed = JSON.parse(series); } catch (e) { warnBadJson(this, "series", e); parsed = []; }
+            try { parsed = JSON.parse(series); } catch (e) { warnBadJson(this, "series", e); renderJsonError(this, "chart", "series"); parsed = []; }
             if (!Array.isArray(parsed)) parsed = [];
-            if (parsed.length === 0) { renderEmpty(this, "chart"); return; }
+            if (parsed.length === 0) { if (!this.querySelector("[data-json-error]")) renderEmpty(this, "chart"); return; }
             // U-4: keep the drawn series so a JS tooltipFormat can read a mark's datum.
             this._chartSeries = parsed;
            const plot = this.ensure(".c-chart__plot", () => { const el = document.createElement("div"); el.className = "c-chart__plot"; return el; });
@@ -3146,6 +3147,7 @@ class ContourStreamingChart extends ContourBase {
       this.requestRender();
     }
     render() {
+      clearJsonError(this);
       this.classList.add("c-streaming-chart");
       // R24-31: role=group (not img) since the chart has an interactive
       // pause/play button.
@@ -3180,8 +3182,8 @@ class ContourStreamingChart extends ContourBase {
           try {
             const p = JSON.parse(raw);
             if (Array.isArray(p)) nums = p;
-            else warnBadJson(this, "values", new Error("not an array"));
-          } catch (e) { warnBadJson(this, "values", e); }
+            else { warnBadJson(this, "values", new Error("not an array")); renderJsonError(this, "streaming-chart", "values"); }
+          } catch (e) { warnBadJson(this, "values", e); renderJsonError(this, "streaming-chart", "values"); }
         }
       }
       nums = capBuffer((nums || []).map(Number).filter(Number.isFinite));
@@ -3823,6 +3825,7 @@ class ContourAxis extends ContourBase {
           const label = document.createElement("span");
           label.className = "c-axis__label";
           label.textContent = formatValue(String(v), this.getAttribute("format"), this.getAttribute("locale"));
+          label.title = label.textContent;
           tick.appendChild(label);
           // R24-34: `--tick-pos` is the value's share of the range, in percent.
           // The sheet's `.c-axis__tick` rule reads it to place the tick.
@@ -4844,6 +4847,11 @@ class ContourPivot extends ContourBase {
       }
       const wrap = document.createElement("div");
       wrap.className = "c-table-wrap c-pivot__wrap";
+      // R36-050: the pivot wrap is a horizontal scroller; name it and make
+      // it keyboard-focusable (same treatment as the data-table wrap).
+      wrap.setAttribute("tabindex", "0");
+      wrap.setAttribute("role", "region");
+      wrap.setAttribute("aria-label", labelText(this, "pivot-table", "Pivot table data"));
       const table = document.createElement("table");
       table.className = "c-table c-pivot__table";
       table.setAttribute("role", "grid");
@@ -5658,6 +5666,7 @@ class ContourLegend extends ContourBase {
 // Bare item label addressable two ways: class for parser, data-label for toggle handler (glyph/break/caption never pollute identity).
              lbl.className = "c-legend__label";
              lbl.textContent = label;
+             lbl.title = label;
              item.dataset.label = label;
              item.appendChild(lbl);
              // caption (source-and-method line)
@@ -6043,6 +6052,7 @@ class ContourMeasure extends ContourBase {
       if (rLabel) {
         const l = this.ensure(".c-measure__label", () => { const el = document.createElement("span"); el.className = "c-measure__label"; return el; });
         l.textContent = rLabel;
+        l.title = rLabel;
       } else {
         const l = this.querySelector(".c-measure__label");
         if (l) l.remove();
@@ -7658,6 +7668,7 @@ export function paintPurityRingPixels(opts = {}) {
 }
 
 
+
 /**
  * Dashboard state machine (R13-06).
  *
@@ -7731,6 +7742,7 @@ class ContourDashToolbar extends ContourBase {
     static get observed() { return ["title", "actions"]; }
     static get properties() { return { title: { attribute: "title" }, actions: { attribute: "actions" } }; }
     render() {
+      clearJsonError(this);
       this.classList.add("c-dash-toolbar");
       this.setAttribute("role", "toolbar");
       const title = this.getAttribute("title");
@@ -7755,7 +7767,7 @@ class ContourDashToolbar extends ContourBase {
             btn.textContent = typeof a === "string" ? a : (a.label || a);
             wrap.appendChild(btn);
           });
-        } catch (e) { warnBadJson(this, "attribute", e); }
+        } catch (e) { warnBadJson(this, "attribute", e); renderJsonError(this, "dash-toolbar", "actions"); }
       } else {
         const w = this.querySelector(".c-dash-toolbar__actions");
         if (w) w.remove();
@@ -8115,6 +8127,7 @@ class ContourFeatureInspector extends ContourBase {
     static get observed() { return ["title", "open", "data", "actions", "units", "types", "confidence"]; }
     static get properties() { return { title: { attribute: "title" }, open: { attribute: "open", type: Boolean }, data: { attribute: "data" }, units: { attribute: "units" }, types: { attribute: "types" }, confidence: { attribute: "confidence" } }; }
     render() {
+      clearJsonError(this);
       this.classList.add("c-feature-inspector");
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
       if (this.getAttribute("title")) this.setAttribute("aria-label", this.getAttribute("title"));
@@ -8143,7 +8156,7 @@ class ContourFeatureInspector extends ContourBase {
             const conf = parseJsonMap(this.getAttribute("confidence"));
             addInspectorFields(body, parsed, { units, types, conf }, 0);
           }
-        } catch (e) { warnBadJson(this, "attribute", e); }
+        } catch (e) { warnBadJson(this, "attribute", e); renderJsonError(this, "feature-inspector", "data"); }
       }
       const actions = this.ensure(".c-feature-inspector__actions", () => { const el = document.createElement("div"); el.className = "c-feature-inspector__actions"; return el; });
 // Empty actions strip could never fire contour:inspect-action; `actions` fills it.
@@ -8163,7 +8176,7 @@ class ContourFeatureInspector extends ContourBase {
               actions.appendChild(btn);
             });
           }
-        } catch (e) { warnBadJson(this, "attribute", e); }
+        } catch (e) { warnBadJson(this, "attribute", e); renderJsonError(this, "feature-inspector", "actions"); }
       }
 // hide strip when empty; authored buttons stay (generated nodes only).
       actions.style.display = actions.hasChildNodes() ? "" : "none";

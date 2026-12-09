@@ -425,7 +425,7 @@ import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERV
   shadow("contour-shadow-do-dont", `<div class="c-do-dont" part="do-dont"><div class="c-do-dont__item c-do-dont__item--do" part="do"><slot name="do"></slot></div><div class="c-do-dont__item c-do-dont__item--dont" part="dont"><slot name="dont"></slot></div></div>`);
   shadow("contour-shadow-threshold", `<div class="c-threshold" part="threshold"><span class="c-threshold__fill" part="value"></span><span class="c-threshold__target" part="target"></span></div>`);
   shadow("contour-shadow-coordinate", `<div class="c-coordinate" part="coordinate"><span class="c-coordinate__value" part="value"><slot name="value"></slot></span></div>`);
-  shadow("contour-shadow-install", `<div class="c-install" part="install"><span class="c-install__prompt" part="prompt"><slot name="prompt"></slot></span><span class="c-install__command" part="command"><slot name="command"></slot></span><button class="c-btn c-btn--ghost c-btn--sm c-install__copy" part="copy" type="button" aria-label="Copy command">Copy</button></div>`);
+  shadow("contour-shadow-install", `<div class="c-install" part="install" role="group" aria-label="Install command"><span class="c-install__prompt" part="prompt"><slot name="prompt"></slot></span><span class="c-install__command" part="command"><slot name="command"></slot></span><button class="c-btn c-btn--ghost c-btn--sm c-install__copy" part="copy" type="button" aria-label="Copy command">Copy</button></div>`);
   shadow("contour-shadow-toc", `<div class="c-toc" part="toc"><div class="c-toc__title" part="title"><slot name="title"></slot></div><nav class="c-toc__list" part="list"><slot></slot></nav></div>`);
   shadow("contour-shadow-testimonial", `<div class="c-testimonial" part="testimonial"><blockquote class="c-testimonial__quote" part="quote"><slot name="quote"></slot></blockquote><div class="c-testimonial__byline" part="byline"><span class="c-testimonial__name" part="name"><slot name="name"></slot></span><span class="c-testimonial__role" part="role"><slot name="role"></slot></span></div></div>`);
   shadow("contour-shadow-search-trigger", `<button class="c-search-trigger" part="trigger"><span><slot name="label"></slot></span><kbd class="c-search-trigger__kbd"><slot name="shortcut"></slot></kbd></button>`);
@@ -979,6 +979,23 @@ class ContourField extends ContourBase {
       // Mirror required-missing into form association (not just ARIA) so checkValidity fails.
       this._syncValidity(this.hasAttribute("required") && !input.value);
     };
+    // R36-084: validation copy routes through the labels i18n seam
+    // (validation-required/-type/-pattern/-length/-range/-step) with the
+    // native message as fallback, so a localized page does not mix
+    // localized chrome with browser-locale field errors.
+    const validationText = (input) => {
+      const native = input.validationMessage || "Invalid value";
+      const v = input.validity;
+      if (!v) return native;
+      const key = v.valueMissing ? "validation-required"
+        : v.typeMismatch ? "validation-type"
+        : v.patternMismatch ? "validation-pattern"
+        : (v.tooShort || v.tooLong) ? "validation-length"
+        : (v.rangeUnderflow || v.rangeOverflow) ? "validation-range"
+        : v.stepMismatch ? "validation-step"
+        : null;
+      return key ? labelText(this, key, native) : native;
+    };
     const reflectValidity = () => {
       const input = this.querySelector("input, textarea, select");
       if (!input) return true;
@@ -1005,13 +1022,13 @@ class ContourField extends ContourBase {
           bubbles: true,
           composed: true,
           cancelable: true,
-          detail: { field: this, input, message: input.validationMessage || "Invalid value" },
+          detail: { field: this, input, message: validationText(input) },
         });
         const notCancelled = this.dispatchEvent(invalidEvent);
         if (notCancelled) {
           // Surface browser validation message when no explicit error/custom-error attr.
           if (!this.getAttribute("error") && !this.getAttribute("custom-error")) {
-            const msg = input.validationMessage || "Invalid value";
+            const msg = validationText(input);
             let errEl = this.querySelector(".c-field__error");
             if (!errEl) {
               errEl = document.createElement("span");
@@ -1043,7 +1060,11 @@ class ContourField extends ContourBase {
     // and focuses the first invalid control in the form instead of dropping focus to body.
     this.addEventListener("invalid", (e) => {
       const input = this.querySelector("input, textarea, select");
-      if (!input || e.target !== input) return;
+      // R36-071: the form-associated host is itself a listed element (its
+      // ElementInternals validity mirrors required-missing), so validation
+      // fires `invalid` on the HOST as well as on the inner input. Accept
+      // both targets or the host event returns early and focus never moves.
+      if (!input || (e.target !== input && e.target !== this)) return;
       // Do not call reflectValidity() here: setting aria-invalid on the input
       // can re-trigger validation in some engines and recurse. The browser
       // already knows the control is invalid; just focus it.
@@ -1840,6 +1861,8 @@ class ContourSelect extends ContourBase {
             sel.value = val;
           }
         }
+        // R36-011: the closed select ellipsizes its value; title carries the full text.
+        sel.title = Array.from(sel.options).filter((o) => o.selected).map((o) => o.textContent).join(", ");
       }
       // Label (applies to both JSON and authored options).
       const label = this.getAttribute("label");

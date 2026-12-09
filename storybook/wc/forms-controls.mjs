@@ -595,6 +595,8 @@ class ContourSelect extends ContourBase {
             sel.value = val;
           }
         }
+        // R36-011: the closed select ellipsizes its value; title carries the full text.
+        sel.title = Array.from(sel.options).filter((o) => o.selected).map((o) => o.textContent).join(", ");
       }
       // Label (applies to both JSON and authored options).
       const label = this.getAttribute("label");

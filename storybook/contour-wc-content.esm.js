@@ -425,7 +425,7 @@ import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERV
   shadow("contour-shadow-do-dont", `<div class="c-do-dont" part="do-dont"><div class="c-do-dont__item c-do-dont__item--do" part="do"><slot name="do"></slot></div><div class="c-do-dont__item c-do-dont__item--dont" part="dont"><slot name="dont"></slot></div></div>`);
   shadow("contour-shadow-threshold", `<div class="c-threshold" part="threshold"><span class="c-threshold__fill" part="value"></span><span class="c-threshold__target" part="target"></span></div>`);
   shadow("contour-shadow-coordinate", `<div class="c-coordinate" part="coordinate"><span class="c-coordinate__value" part="value"><slot name="value"></slot></span></div>`);
-  shadow("contour-shadow-install", `<div class="c-install" part="install"><span class="c-install__prompt" part="prompt"><slot name="prompt"></slot></span><span class="c-install__command" part="command"><slot name="command"></slot></span><button class="c-btn c-btn--ghost c-btn--sm c-install__copy" part="copy" type="button" aria-label="Copy command">Copy</button></div>`);
+  shadow("contour-shadow-install", `<div class="c-install" part="install" role="group" aria-label="Install command"><span class="c-install__prompt" part="prompt"><slot name="prompt"></slot></span><span class="c-install__command" part="command"><slot name="command"></slot></span><button class="c-btn c-btn--ghost c-btn--sm c-install__copy" part="copy" type="button" aria-label="Copy command">Copy</button></div>`);
   shadow("contour-shadow-toc", `<div class="c-toc" part="toc"><div class="c-toc__title" part="title"><slot name="title"></slot></div><nav class="c-toc__list" part="list"><slot></slot></nav></div>`);
   shadow("contour-shadow-testimonial", `<div class="c-testimonial" part="testimonial"><blockquote class="c-testimonial__quote" part="quote"><slot name="quote"></slot></blockquote><div class="c-testimonial__byline" part="byline"><span class="c-testimonial__name" part="name"><slot name="name"></slot></span><span class="c-testimonial__role" part="role"><slot name="role"></slot></span></div></div>`);
   shadow("contour-shadow-search-trigger", `<button class="c-search-trigger" part="trigger"><span><slot name="label"></slot></span><kbd class="c-search-trigger__kbd"><slot name="shortcut"></slot></kbd></button>`);
@@ -744,6 +744,7 @@ class ContourSteps extends ContourBase {
     static get observed() { return ["steps", "current", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "heading", "cache-key", "no-cache"]; }
     static get properties() { return { steps: { attribute: "steps" }, current: { attribute: "current", type: Number }, src: { attribute: "src" } }; }
     render() {
+      clearJsonError(this);
       this.classList.add("c-steps");
       // Native list semantics: an <ol> numbers itself and <li> are list items.
       let list = this.querySelector(".c-steps__list");
@@ -785,7 +786,7 @@ class ContourSteps extends ContourBase {
             }
             list.appendChild(item);
           });
-        } catch (e) { warnBadJson(this, "attribute", e); }
+        } catch (e) { warnBadJson(this, "attribute", e); renderJsonError(this, "steps", "steps"); }
       } else if (!steps && !authored.length) {
         renderEmpty(this, "steps");
       }
@@ -1067,6 +1068,11 @@ class ContourInstallFull extends ContourBase {
     static get properties() { return { command: { attribute: "command" }, prompt: { attribute: "prompt" }, copyable: { attribute: "copyable" } }; }
     render() {
       this.classList.add("c-install");
+      // R36-050: the install block scrolls horizontally when the command is
+      // wider than its container, so it is a named group; the copy button
+      // inside is a tab stop that scrolls it into view.
+      if (!this.hasAttribute("role")) this.setAttribute("role", "group");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "install-command", "Install command"));
       const prompt = this.getAttribute("prompt") || "$";
       const command = this.getAttribute("command") || "";
       if (command) {
@@ -1134,6 +1140,7 @@ class ContourShowcaseFull extends ContourBase {
     static get observed() { return ["title", "text", "media", "reverse", "items", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "heading", "cache-key", "no-cache"]; }
     static get properties() { return { title: { attribute: "title" }, text: { attribute: "text" }, media: { attribute: "media" }, reverse: { attribute: "reverse" }, items: { attribute: "items" }, src: { attribute: "src" } }; }
     render() {
+      clearJsonError(this);
       this.classList.add("c-showcase");
       this.setAttribute("role", "list");
       if (this.hasAttribute("reverse")) this.classList.add("c-showcase--reverse"); else this.classList.remove("c-showcase--reverse");
@@ -1193,7 +1200,7 @@ class ContourShowcaseFull extends ContourBase {
             li.textContent = typeof it === "string" ? it : (it.label || it.title || "");
             l.appendChild(li);
           });
-        } catch (e) { warnBadJson(this, "attribute", e); }
+        } catch (e) { warnBadJson(this, "attribute", e); renderJsonError(this, "showcase", "items"); }
       } else if (!items && !authored.length && !title && !text && !media) {
         renderEmpty(this, "showcase");
       } else if (!items && ul) {
@@ -1338,6 +1345,7 @@ class ContourLandingFeaturesFull extends ContourBase {
     static get observed() { return ["items", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
     static get properties() { return { items: { attribute: "items" }, src: { attribute: "src" } }; }
     render() {
+      clearJsonError(this);
       this.classList.add("c-landing-features");
       wireStates(this);
       loadRemote(this, "items");
@@ -1376,7 +1384,7 @@ class ContourLandingFeaturesFull extends ContourBase {
             }
             this.appendChild(item);
           });
-        } catch (e) { warnBadJson(this, "attribute", e); }
+        } catch (e) { warnBadJson(this, "attribute", e); renderJsonError(this, "landing-features", "items"); }
       } else if (!items && !authored.length) {
         this.querySelectorAll(".c-landing-features__item").forEach((el) => el.remove());
         renderEmpty(this, "landing-features");
@@ -1585,6 +1593,7 @@ class ContourCta extends ContourBase {
     static get observed() { return ["title", "text", "actions", "heading"]; }
     static get properties() { return { title: { attribute: "title" }, text: { attribute: "text" }, actions: { attribute: "actions" } }; }
     render() {
+      clearJsonError(this);
       this.classList.add("c-cta");
       const title = this.getAttribute("title");
       const text = this.getAttribute("text");
@@ -1628,7 +1637,7 @@ class ContourCta extends ContourBase {
             wrap.appendChild(btn);
           });
           this.appendChild(wrap);
-        } catch (e) { warnBadJson(this, "attribute", e); }
+        } catch (e) { warnBadJson(this, "attribute", e); renderJsonError(this, "cta", "actions"); }
       }
     }
   }
@@ -1668,6 +1677,12 @@ class ContourCode extends ContourBase {
       }
       // Wrap authored code text in a pre so it picks up padding.
       const pre = this.ensure("pre", () => { const el = document.createElement("pre"); return el; });
+      // R36-050: the pre is the code block's horizontal scroller; name it
+      // and make it keyboard-focusable (the .c-code pre:focus-visible rule
+      // already insets its ring inside the overflow:hidden root).
+      if (!pre.hasAttribute("tabindex")) pre.setAttribute("tabindex", "0");
+      if (!pre.hasAttribute("role")) pre.setAttribute("role", "region");
+      if (!pre.hasAttribute("aria-label")) pre.setAttribute("aria-label", labelText(this, "code-sample", "Code sample"));
       Array.from(this.childNodes).forEach((n) => {
         if (n === pre || (n.nodeType === 1 && (n.classList.contains("c-code__head") || n.classList.contains("c-code__copy")))) return;
         pre.appendChild(n);

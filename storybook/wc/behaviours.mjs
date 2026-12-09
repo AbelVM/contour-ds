@@ -492,7 +492,7 @@ export function wireCombobox(host) {
     else if (e.key === "End") { e.preventDefault(); cursor = Math.max(0, visible.length - 1); mark(visible); }
     else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (cursor >= 0 && visible[cursor]) commit(visible[cursor]); }
     else if (e.key === "Escape") {
-      const list = getList();
+      const list = liveList();
       if (list && !list.hasAttribute("hidden")) { e.preventDefault(); e.stopPropagation(); }
       close();
     }

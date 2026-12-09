@@ -54,6 +54,7 @@ export const STATE_FALLBACK = {
   dropdown: "No options",
   loading: "Loading…",
   error: "Could not load.",
+  invalid: "Invalid data.",
 };
 
 /**
@@ -707,6 +708,27 @@ export function renderStates(host, block, opts) {
 /** Render the empty state for a block. */
 export function renderEmpty(host, block) {
   host.appendChild(stateNode(block, "empty", host.getAttribute("empty") || stateLabel(host, "empty")));
+}
+
+/**
+ * R36-078: paint the error state for a malformed JSON attribute. A console
+ * warning alone leaves an empty labelled region indistinguishable from
+ * "no items"; the rendered error node (the block's __error class, styled
+ * like every other state node) makes the authoring mistake visible in the
+ * page during development. Cleared at the top of the next render via
+ * clearJsonError so fixing the attribute removes the notice.
+ */
+export function renderJsonError(host, block, attrLabel) {
+  clearJsonError(host);
+  const node = stateNode(block, "error", `${stateLabel(host, "invalid")} (${attrLabel || "attribute"})`);
+  node.dataset.jsonError = "";
+  host.appendChild(node);
+}
+
+/** Remove any JSON-error notice a previous render painted. */
+export function clearJsonError(host) {
+  if (!host || !host.querySelectorAll) return;
+  host.querySelectorAll("[data-json-error]").forEach((n) => n.remove());
 }
 
 /**
