@@ -56,8 +56,9 @@
     /* R35-018: content-visibility is opt-in. A card is a repeated specimen, so
        off-screen skip helps a long feed, but the 200px intrinsic size can
        distort a variable-height card and cause scroll/anchor detours. A
-       consumer adds `.c-card--feed` to a known-height card grid; a static card
-       keeps its measured height. */
+       consumer opts a known-height card grid in locally; a static card
+       keeps its measured height. (R36-018: the shipped feed variant no
+       longer carries it — see the note at the feed variant below.) */
     container-type: inline-size;
     position: relative;
     display: flex;
@@ -156,12 +157,13 @@
     outline-offset: 2px;
   }
 
-  /* R35-018: a known-height feed grid opts into off-screen skip. */
-  .c-card--feed {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 200px;
-  }
-  /* c-card--feed is a consumer-applied variant (no guide specimen); ledgered. */
+  /* R36-018: content-visibility is restricted to fixed-geometry surfaces
+     (tables, virtual lists) where the intrinsic-size estimate is honest.
+     Cards are variable-height, so the 200px estimate caused scroll-anchor
+     jumps when off-screen cards rendered at real height — the feed variant
+     therefore carries NO content-visibility. Consumers with fixed-height
+     card grids may opt in locally with an honest contain-intrinsic-size. */
+  /* The feed variant is consumer-applied (no guide specimen); ledgered. */
 
   .c-card--selectable {
     cursor: pointer;
@@ -246,8 +248,8 @@
   }
 
   .c-icon-badge svg {
-    inline-size: 1.35rem;
-    block-size: 1.35rem;
+    inline-size: var(--icon-lg);
+    block-size: var(--icon-lg);
   }
 
   .c-icon-badge--accent {

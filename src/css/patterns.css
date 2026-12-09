@@ -135,8 +135,8 @@
   }
 
   .c-landing-features__icon svg {
-    inline-size: 1.2rem;
-    block-size: 1.2rem;
+    inline-size: var(--icon-lg);
+    block-size: var(--icon-lg);
   }
 
   .c-landing-features__title {

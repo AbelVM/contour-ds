@@ -136,8 +136,9 @@
     color: var(--color-text-muted);
   }
   .c-color-picker__input {
-    inline-size: calc(2rem * var(--density, 1));
-    block-size: calc(1.5rem * var(--density, 1));
+    /* R36-017: density-scaled size carries the 24px floor. */
+    inline-size: max(24px, calc(2rem * var(--density, 1)));
+    block-size: max(24px, calc(1.5rem * var(--density, 1)));
     border: 1px solid var(--color-border);
     border-radius: var(--radius-xs);
     cursor: pointer;
@@ -670,7 +671,7 @@
   .c-menu__item:disabled,
   .c-layer-switch__toggle:disabled,
   .c-legend__item:disabled {
-    opacity: 0.5;
+    opacity: var(--opacity-disabled);
     cursor: not-allowed;
   }
 
@@ -718,8 +719,9 @@
   .c-sidebar__toggle {
     display: grid;
     place-items: center;
-    inline-size: calc(2.4rem * var(--density, 1));
-    block-size: calc(2.4rem * var(--density, 1));
+    /* R36-017: density-scaled size carries the 24px floor. */
+    inline-size: max(24px, calc(2.4rem * var(--density, 1)));
+    block-size: max(24px, calc(2.4rem * var(--density, 1)));
     border: none;
     background: none;
     color: var(--color-text);

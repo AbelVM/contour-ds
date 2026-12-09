@@ -73,6 +73,67 @@ for (const el of targets) {
 }
 if (checked < 4) fail(`pressed only ${checked} controls — the fixture did not render the set`);
 
+// R36-008: hover lift (-1px) must never clip inside a shipped clipped
+// shell. The shells the system ships (code head, sheet/dialog heads, the
+// onboarding banner) reserve clearance; assert ≥2px from each contained
+// button's top to its nearest overflow:hidden/clip ancestor's top edge.
+// A planted flush button proves the detector can see a violation.
+{
+  const guidePage = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await guidePage.goto(`http://127.0.0.1:${PORT}/index.html`, { waitUntil: "load" });
+  await guidePage.waitForTimeout(2500);
+  const clearance = await guidePage.evaluate(() => {
+    const measure = (btn) => {
+      const r = btn.getBoundingClientRect();
+      for (let p = btn.parentElement; p; p = p.parentElement) {
+        const cs = getComputedStyle(p);
+        if (/(hidden|clip)/.test(cs.overflowX) || /(hidden|clip)/.test(cs.overflowY)) {
+          const pr = p.getBoundingClientRect();
+          const bt = parseFloat(cs.borderTopWidth || "0") || 0;
+          return Math.round((r.top - (pr.top + bt)) * 10) / 10;
+        }
+      }
+      return null;
+    };
+    const shells = document.createElement("div");
+    shells.innerHTML = `<div style="overflow:hidden"><button class="c-btn" id="flush-btn">Flush</button></div>`;
+    document.body.appendChild(shells);
+    const planted = measure(shells.querySelector("#flush-btn"));
+    shells.remove();
+    const found = [];
+    for (const sel of [".c-code__head .c-btn", ".c-sheet__head .c-btn", ".c-dialog__head .c-btn", ".ds-onboard .c-btn"]) {
+      for (const btn of document.querySelectorAll(sel)) {
+        const c = measure(btn);
+        if (c !== null) found.push({ sel, clearance: c });
+      }
+    }
+    return { planted, found };
+  });
+  if (clearance.planted === null || clearance.planted >= 2) {
+    fail(`R36-008 self-test: planted flush button clearance ${clearance.planted}px, expected < 2px`);
+  }
+  for (const f of clearance.found) {
+    if (f.clearance < 2) fail(`R36-008: ${f.sel} sits ${f.clearance}px from its clipped shell's top edge — hover lift (-1px) clips it; reserve ≥2px in the shell`);
+  }
+  if (clearance.found.length === 0) fail("R36-008: no shipped-shell buttons found on the guide page — the clearance arm measured nothing");
+  await guidePage.close();
+  console.log(`press-feedback: R36-008 flush-shell clearance measured on ${clearance.found.length} shipped-shell button(s), planted flush = ${clearance.planted}px`);
+}
+
+// R36-009: the in-flow FAB variant must actually be in flow (static), so
+// consumers cannot mistake the fixed FAB for a toolbar-safe placement.
+{
+  const fab = await page.evaluate(() => {
+    const el = document.createElement("button");
+    el.className = "c-fab c-fab--flow";
+    document.body.appendChild(el);
+    const pos = getComputedStyle(el).position;
+    el.remove();
+    return pos;
+  });
+  if (fab !== "static") fail(`R36-009: .c-fab--flow computed position is "${fab}", expected "static"`);
+}
+
 await browser.close();
 await new Promise((r) => server.close(r));
 

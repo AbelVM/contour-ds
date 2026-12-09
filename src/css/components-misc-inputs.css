@@ -155,7 +155,7 @@
   .c-banner--info { border-inline-start-color: var(--color-info); }
 /* R31-148: shape plus hue. The icon is a sprite node, not a ::before font glyph. */
   .c-banner__icon { display: inline-flex; flex: none; }
-  .c-banner__icon svg { inline-size: 1rem; block-size: 1rem; }
+  .c-banner__icon svg { inline-size: var(--icon-md); block-size: var(--icon-md); }
   .c-banner--success { border-inline-start-color: var(--color-success); }
   .c-banner--success .c-banner__icon { color: var(--color-success-text); }
   .c-banner--warning { border-inline-start-color: var(--color-warning); }
@@ -227,8 +227,9 @@
     position: fixed;
     inset-block-end: var(--space-lg);
     inset-inline-end: var(--space-lg);
-    inline-size: calc(3.5rem * var(--density, 1));
-    block-size: calc(3.5rem * var(--density, 1));
+    /* R36-017: density-scaled size carries the 24px floor. */
+    inline-size: max(24px, calc(3.5rem * var(--density, 1)));
+    block-size: max(24px, calc(3.5rem * var(--density, 1)));
     border-radius: 50%;
     background: var(--color-primary);
     color: var(--color-on-primary);
@@ -251,5 +252,18 @@
     transform: translateY(1px);
     box-shadow: var(--shadow-md);
   }
-  .c-fab svg { inline-size: 1.5rem; block-size: 1.5rem; }
+  /* R36-009: in-flow placement. The fixed FAB is safe at the viewport edge
+     (--space-lg inset exceeds the 1px hover/active travel), but dropping
+     it into a clipped toolbar clips its shadow and active edge. This
+     variant removes fixed positioning; the consumer MUST reserve ≥4px
+     clearance on all sides in the anchor cell (hover/active travel plus
+     shadow spread). Never place a .c-fab flush in an overflow:hidden
+     ancestor without that clearance. */
+  .c-fab--flow {
+    position: static;
+    inset: auto;
+    z-index: auto;
+    flex: none;
+  }
+  .c-fab svg { inline-size: var(--icon-xl); block-size: var(--icon-xl); }
 }

@@ -21,6 +21,12 @@
     color: var(--color-text-subtle);
   }
 
+  /* R36-067 decision: error-slot push-down is ACCEPTED behaviour, decided
+     explicitly. The slot renders only when an error exists, so the first
+     invalid field grows ~29px and content below shifts — at validation
+     time, when attention is already on that field. Reserving blank space
+     in every field taxes all forms for a transient state; the growth is
+     informative, not accidental. Do not "fix" by reserving min-height. */
   .c-field__error {
     display: flex;
     align-items: center;
@@ -118,8 +124,18 @@
   }
 
   .c-form.is-submitting .c-form__submit {
-    opacity: 0.6;
+    opacity: var(--opacity-disabled);
     pointer-events: none;
+  }
+
+  /* R36-095: one disabled language — the shared opacity token across
+     buttons, inputs and grouped controls (previously inputs relied on
+     border/background change alone at opacity 1). */
+  .c-input:disabled,
+  .c-select:disabled,
+  .c-textarea:disabled {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
   }
 
   .c-input,
@@ -129,7 +145,8 @@
     inline-size: 100%;
     min-inline-size: 0;
     max-inline-size: 100%;
-    min-block-size: var(--target-control);
+    /* R36-091: shared control height (see --control-height in tokens.css). */
+    min-block-size: var(--control-height);
     padding: var(--space-xs) var(--space-sm);
     border: 1px solid var(--color-control-edge);
     border-radius: var(--radius-md);
@@ -172,8 +189,7 @@
   .c-textarea:focus-visible {
     outline: none;
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 2px var(--color-focus-ring),
-      0 0 0 4px var(--color-focus-halo);
+    box-shadow: var(--shadow-focus);
   }
 
   .c-input[aria-invalid="true"],
@@ -236,8 +252,8 @@
   .c-input-group svg {
     position: absolute;
     inset-inline-start: var(--space-xs);
-    inline-size: 1rem;
-    block-size: 1rem;
+    inline-size: var(--icon-md);
+    block-size: var(--icon-md);
     color: var(--color-text-subtle);
     pointer-events: none;
   }
@@ -313,17 +329,11 @@
   }
 
   .c-range:focus-visible::-webkit-slider-thumb {
-    box-shadow:
-      0 0 0 2px var(--color-focus-ring),
-      0 0 0 4px var(--color-focus-halo),
-      0 2px 8px var(--shadow-color-range);
+    box-shadow: var(--shadow-focus), 0 2px 8px var(--shadow-color-range);
   }
 
   .c-range:focus-visible::-moz-range-thumb {
-    box-shadow:
-      0 0 0 2px var(--color-focus-ring),
-      0 0 0 4px var(--color-focus-halo),
-      0 2px 8px var(--shadow-color-range);
+    box-shadow: var(--shadow-focus), 0 2px 8px var(--shadow-color-range);
   }
 
   .c-range-scale {
@@ -355,7 +365,8 @@
       appearance: none;
       position: relative;
      inline-size: var(--space-xl);
-    block-size: calc(1.4rem * var(--density, 1));
+    /* R36-017: density-scaled size carries the 24px floor. */
+    block-size: max(24px, calc(1.4rem * var(--density, 1)));
       margin: 0;
       border-radius: var(--radius-pill);
       background: var(--color-border-strong);
@@ -431,8 +442,9 @@
     appearance: none;
     position: relative;
     flex: none;
-    inline-size: calc(1.15rem * var(--density, 1));
-    block-size: calc(1.15rem * var(--density, 1));
+    /* R36-017: density-scaled size carries the 24px floor. */
+    inline-size: max(24px, calc(1.15rem * var(--density, 1)));
+    block-size: max(24px, calc(1.15rem * var(--density, 1)));
     margin: calc(0.15rem * var(--density, 1)) 0 0;
     border: 1px solid var(--color-control-edge);
     border-radius: var(--radius-xs);

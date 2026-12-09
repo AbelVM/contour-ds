@@ -58,7 +58,12 @@
 
 /* 24. TOOLBAR (map-style floating control bar) */
 .c-toolbar {
- /* No container-type: inline-size containment on shrink-to-fit inline-flex collapses children below WCAG 2.5.8 floor. Container must be wrapper. */
+ /* No container-type: inline-size containment on shrink-to-fit inline-flex collapses children below WCAG 2.5.8 floor. Container must be wrapper.
+    R36-059 contract: the @container step below targets .c-toolbar itself,
+    which @container can never reach — it fires only when a consumer wraps
+    the toolbar in an element with container-type: inline-size. Unwrapped
+    toolbars keep base gap/padding at every width (by design, not a bug);
+    the button-size step likewise needs the wrapper. */
     display: inline-flex;
     align-items: center;
     gap: var(--space-2xs);
@@ -74,8 +79,9 @@
   .c-toolbar__btn {
     display: grid;
     place-items: center;
-    inline-size: calc(var(--target-control) * var(--density, 1));
-    block-size: calc(var(--target-control) * var(--density, 1));
+    /* R36-017: density-scaled size carries the 24px floor. */
+    inline-size: max(24px, calc(var(--target-control) * var(--density, 1)));
+    block-size: max(24px, calc(var(--target-control) * var(--density, 1)));
     border-radius: var(--radius-pill);
     color: var(--color-text-muted);
     cursor: pointer;
@@ -97,7 +103,7 @@
 
   @container (inline-size < 16rem) {
     .c-toolbar { gap: var(--space-3xs); padding: var(--space-3xs); }
-    .c-toolbar__btn { inline-size: calc(var(--target-control) * var(--density, 1)); block-size: calc(var(--target-control) * var(--density, 1)); }
+    .c-toolbar__btn { inline-size: max(24px, calc(var(--target-control) * var(--density, 1))); block-size: max(24px, calc(var(--target-control) * var(--density, 1))); }
     .c-toolbar__btn--text { inline-size: auto; block-size: auto; }
   }
 

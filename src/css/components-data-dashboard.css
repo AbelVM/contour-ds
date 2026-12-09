@@ -154,8 +154,8 @@
   }
 
   .c-delta svg {
-    inline-size: 0.8rem;
-    block-size: 0.8rem;
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
   }
 
   .c-delta--up {
@@ -400,8 +400,8 @@
   }
 
   .c-panel__status svg {
-    inline-size: 1.25rem;
-    block-size: 1.25rem;
+    inline-size: var(--icon-lg);
+    block-size: var(--icon-lg);
     opacity: 0.7;
   }
 

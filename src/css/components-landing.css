@@ -63,8 +63,8 @@
   }
 
   .c-compare__yes svg {
-    inline-size: 0.8rem;
-    block-size: 0.8rem;
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
   }
 
   .c-compare__no {
@@ -260,8 +260,8 @@
   }
 
   .c-price__features svg {
-    inline-size: 0.9rem;
-    block-size: 0.9rem;
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
     margin-block-start: var(--space-3xs);
     color: var(--color-primary-text);
   }
@@ -361,8 +361,8 @@
   }
 
   .c-showcase__list svg {
-    inline-size: 1rem;
-    block-size: 1rem;
+    inline-size: var(--icon-md);
+    block-size: var(--icon-md);
     margin-block-start: var(--space-3xs);
     color: var(--color-primary-text);
     flex: none;
@@ -453,8 +453,8 @@
   }
 
   .c-faq__sign svg {
-    inline-size: 0.8rem;
-    block-size: 0.8rem;
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
   }
 
   .c-faq__item[open] .c-faq__sign {

@@ -326,8 +326,7 @@
   /* The select is borderless inside a bordered group, so the focus ring is */
   .c-spatial-filter__operator:focus-within {
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 2px var(--color-focus-ring),
-      0 0 0 4px var(--color-focus-halo);
+    box-shadow: var(--shadow-focus);
   }
   .c-spatial-filter__operator select:focus-visible {
     outline: none;

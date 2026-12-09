@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Contour — a design system for spatial interfaces</title>
-    <meta name="description" content="Contour is a token-driven design system for spatial interfaces. Dark and light themes, 258 components, 323 design tokens, zero runtime dependencies." />
+    <meta name="description" content="Contour is a token-driven design system for spatial interfaces. Dark and light themes, 258 components, 333 design tokens, zero runtime dependencies." />
     <!-- One sentence, two readers: stamp.mjs generates BOTH descriptions from
          the same computed string, so the crawler copy can never fall a whole
          component count behind the search copy. `twitter:description` is
@@ -15,7 +15,7 @@
          that resolves — a card pointing at a dead image is a claim, not a
          fallback. -->
     <meta property="og:title" content="Contour — a design system for spatial interfaces" />
-    <meta property="og:description" content="Contour is a token-driven design system for spatial interfaces. Dark and light themes, 258 components, 323 design tokens, zero runtime dependencies." />
+    <meta property="og:description" content="Contour is a token-driven design system for spatial interfaces. Dark and light themes, 258 components, 333 design tokens, zero runtime dependencies." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Contour — a design system for spatial interfaces" />
@@ -27,7 +27,7 @@
         "name": "Contour",
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Web",
-        "description": "A token-driven design system for spatial interfaces — routing engines, pedestrian simulators, map tooling and geospatial dashboards. Dark and light themes, 258 components, 323 design tokens, zero runtime dependencies, no build step.",
+        "description": "A token-driven design system for spatial interfaces — routing engines, pedestrian simulators, map tooling and geospatial dashboards. Dark and light themes, 258 components, 333 design tokens, zero runtime dependencies, no build step.",
         "author": { "@type": "Person", "name": "Abel Vázquez Montoro" },
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       }
@@ -678,7 +678,7 @@
               </div>
 
               <div class="ds-hero__readout" role="group" aria-label="System parameters">
-                <span><!-- ds:tokens -->323<!-- /ds:tokens --> tokens</span>
+                <span><!-- ds:tokens -->333<!-- /ds:tokens --> tokens</span>
                 <span>3 surfaces</span>
                 <span>0 runtime deps</span>
                 <span>2 + system themes</span>
@@ -2324,6 +2324,9 @@ means obvious.
                </div>
                <div class="ds-example" data-generated="wrap"><div class="ds-panel">
                  <button class="c-fab c-btn" type="button" aria-label="Add">+</button>
+                 <div style="display:flex;justify-content:flex-end">
+                   <button class="c-fab c-fab--flow c-btn" type="button" aria-label="Add (in flow)">+</button>
+                 </div>
                </div><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
@@ -4981,6 +4984,11 @@ means obvious.
               <span class="ds-spec__token">.c-segmented / .c-toolbar</span>
             </div>
             <div class="ds-example" data-generated="wrap"><div class="ds-panel">
+              <p class="muted ds-panel__prose">
+                The toolbar's compact step is a container query: wrap the toolbar in an element
+                with <code>container-type: inline-size</code> to enable it. Unwrapped, the toolbar
+                keeps its base spacing at every width — the toolbar itself is never the container.
+              </p>
               <div class="c-cluster">
                 <div class="c-segmented" data-scheme-segmented role="radiogroup" aria-label="Theme">
                   <label class="c-segmented__option">

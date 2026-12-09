@@ -15,8 +15,8 @@
   }
 
   .c-mark svg {
-    inline-size: 1.35rem;
-    block-size: 1.35rem;
+    inline-size: var(--icon-lg);
+    block-size: var(--icon-lg);
   }
 
   /* R34-110: one production lockup contract, not ad hoc .c-mark sizing.
@@ -38,8 +38,8 @@
   }
 
   .c-mark--sm svg {
-    inline-size: 1.1rem;
-    block-size: 1.1rem;
+    inline-size: var(--icon-md);
+    block-size: var(--icon-md);
   }
 
   .c-mark--mono {
@@ -87,6 +87,10 @@
 
 /* 2. SITE HEADER */
   .c-header {
+    /* R36-059: the container lives on the header, not __inner — @container
+       reaches descendants only, so a query on __inner could never restyle
+       __inner itself (its gap step was dead). Inner/nav are descendants. */
+    container-type: inline-size;
     position: sticky;
     inset-block-start: 0;
     z-index: var(--z-header);
@@ -103,7 +107,6 @@
   }
 
   .c-header__inner {
-    container-type: inline-size;
     display: flex;
     align-items: center;
     gap: var(--space-md);
@@ -235,8 +238,8 @@
     }
 
     .c-header__toggle svg {
-    inline-size: 1.5rem;
-    block-size: 1.5rem;
+    inline-size: var(--icon-xl);
+    block-size: var(--icon-xl);
     }
   }
 }

@@ -76,8 +76,8 @@
   }
 
   .c-filter-pill__remove svg {
-    inline-size: 0.7rem;
-    block-size: 0.7rem;
+    inline-size: var(--icon-xs);
+    block-size: var(--icon-xs);
   }
 
   /* Scope / mode toggle buttons — CARTO-inspired viewport/global scope. */
@@ -143,8 +143,8 @@
   }
 
   .c-table__sort svg {
-    inline-size: 0.8rem;
-    block-size: 0.8rem;
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
     opacity: 0.35;
     transition: opacity var(--dur-fast) var(--ease-standard);
   }
@@ -183,7 +183,8 @@
   }
 
   .c-table__select {
-    inline-size: calc(2.5rem * var(--density, 1));
+    /* R36-017: density-scaled size carries the 24px floor. */
+    inline-size: max(24px, calc(2.5rem * var(--density, 1)));
     text-align: center;
   }
 

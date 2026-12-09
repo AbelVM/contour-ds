@@ -874,8 +874,8 @@
   /* The glyph is the system sprite, sized to the control rather than inherited
      from the font. */
   .c-map-slot__control svg {
-    inline-size: 1rem;
-    block-size: 1rem;
+    inline-size: var(--icon-md);
+    block-size: var(--icon-md);
   }
 
   .c-map-slot__scale {
@@ -1505,8 +1505,8 @@
   }
 
   .c-layer-switch__toggle svg {
-    inline-size: 0.75rem;
-    block-size: 0.75rem;
+    inline-size: var(--icon-xs);
+    block-size: var(--icon-xs);
   }
 
   .c-layer-switch__toggle:hover {

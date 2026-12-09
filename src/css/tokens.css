@@ -149,7 +149,11 @@
     --safe-area-left: env(safe-area-inset-left, 0px); /* left notch, landscape */
     --safe-area-right: env(safe-area-inset-right, 0px); /* right notch, landscape */
 
-/* 9. RADIUS — generously round, driven by --radius-scale so product can tighten/soften from one value. */
+/* 9. RADIUS — generously round, driven by --radius-scale so product can tighten/soften from one value.
+   R36-061: --radius-scale is a ROOT-ONLY knob. The --radius-* steps are
+   calc()s resolved where declared (:root, scale 1); setting --radius-scale
+   on a subtree silently no-ops (eager var() substitution, AGENTS §3).
+   Retune radius at :root or not at all. */
     --radius-scale: 1;
     --radius-xs: calc(6px * var(--radius-scale));
     --radius-sm: calc(10px * var(--radius-scale));
@@ -166,12 +170,25 @@
     --ring-3: 3rem;
     --radius-pill: 999px;
 
+    /* Icon glyph sizes (R36-099): the scale components actually use, named
+       so icon sizing retunes globally instead of per-component rem guesses.
+       Control icons sit at --icon-md (1rem, the old --space-sm). */
+    --icon-xs: 0.75rem;
+    --icon-sm: 0.875rem;
+    --icon-md: 1rem;
+    --icon-lg: 1.25rem;
+    --icon-xl: 1.5rem;
+
 /* 10. ELEVATION — shadow is black on light and dark surfaces, but must be stronger on dark: same strength disappears. Dark values near-black/opaque so elevation reads in both themes. */
     --shadow-xs: 0 1px 2px light-dark(oklch(10% 0.02 230 / 0.24), oklch(0% 0 0 / 0.45));
     --shadow-sm: 0 2px 6px light-dark(oklch(10% 0.02 230 / 0.26), oklch(0% 0 0 / 0.5));
     --shadow-md: 0 8px 24px light-dark(oklch(10% 0.02 230 / 0.3), oklch(0% 0 0 / 0.55));
     --shadow-lg: 0 20px 50px light-dark(oklch(10% 0.02 230 / 0.36), oklch(0% 0 0 / 0.6));
     --shadow-xl: 0 36px 90px light-dark(oklch(10% 0.02 230 / 0.42), oklch(0% 0 0 / 0.68));
+    /* R36-094: the one focus-ring shadow geometry (2px ring + 4px halo),
+       shared by inputs, spatial filter, map chrome and chart marks so
+       focus appearance is identical everywhere (WCAG 2.4.13). */
+    --shadow-focus: 0 0 0 2px var(--color-focus-ring), 0 0 0 4px var(--color-focus-halo);
     --shadow-color-highlight: oklch(100% 0 0 / 0.22);
     --shadow-color-primary: oklch(20% 0.04 var(--brand-hue) / 0.22);
     --shadow-color-accent: oklch(20% 0.06 356 / 0.24);
@@ -224,6 +241,14 @@
     --target-option: 1.5rem;
     --target-chart: 1.5rem;
     --target-mark: 0; /* a data mark is not a target */
+    /* R36-091: one shared control height per size step, so a button beside
+       an input beside a segmented control aligns by construction instead
+       of each deriving height from its own padding. Re-derived per density
+       scope below (compact/roomy scale with --density). Icon-only buttons
+       keep their square --space-xl scale and are exempt. */
+    --control-height: 3rem;
+    --control-height-sm: 2.125rem;
+    --control-height-lg: 3.25rem;
     --hairline: var(--border-width) solid var(--color-border);
   }
 
@@ -240,6 +265,11 @@
     --brand-800: oklch(41% 0.082 var(--brand-hue));
 
     /* -- Surfaces --------------------------------------------------- */
+    /* R36-103: flat nesting is the intended language — canvas, panel, card
+       and KPI intentionally share lightness steps (surface-1), so nested
+       elevation is carried by border, not by a lightness step. Consumers
+       must not invent their own step for a card-in-panel; use
+       --color-surface-raised only for genuinely floating layers. */
     --color-canvas: light-dark(oklch(98.2% 0.004 230), var(--basalt-1000));
     --color-canvas-sunken: light-dark(oklch(95% 0.007 230), oklch(9% 0.014 230));
     --color-surface-1: light-dark(oklch(100% 0 0), var(--basalt-950));
@@ -257,6 +287,10 @@
     /* -- Borders ---------------------------------------------------- */
     --color-border-subtle: light-dark(oklch(88% 0.008 230), oklch(27% 0.018 230));
     --color-border: light-dark(oklch(85% 0.01 230), oklch(33% 0.02 230));
+    /* Decorative separator edge (R36-026): deliberately below the 3:1
+       control-edge floor on surface-3 (~2.7) because it never draws a
+       control's edge — controls use --color-control-edge. Do not "fix"
+       this token to 3:1; the pair is annotated in contrast-and-aria. */
     --color-border-strong: light-dark(oklch(72% 0.014 230), oklch(46% 0.022 230));
 /* Control edge: border of input/select/textarea/secondary button. Must clear 3:1 against all surfaces (WCAG 1.4.11). Binding surface is --color-surface-3; 61%/58% measures 3.14/3.09 — smallest change clearing 3:1 with margin. */
     --color-control-edge: light-dark(oklch(61% 0.016 230), oklch(58% 0.022 230));
@@ -268,11 +302,20 @@
     --density: 1;
     --density-compact: 0.72;
    --density-roomy: 1.28;
+    /* R36-092: --density-type is TABLE-ONLY by design — it scales table
+       header/body type (components-display.css) and nothing else. Setting
+       compact density does not shrink general type; that is deliberate
+       (density compresses padding/gaps/marks, not reading size). */
     --density-type: 1;
     --density-type-compact: 0.875;
     --density-row: calc(var(--space-2xs) * 2);
 
     /* -- Primary (Tidal) --------------------------------------------- */
+    /* R36-061: --color-primary is NOT subtree-retunable. The derived family
+       (--color-primary-hover/-active/-text, --color-link*) resolves from
+       --brand-* at :root; overriding --color-primary on a subtree flips
+       only the base while hover/active/focus stay in the old hue. Retune
+       via --brand-hue (subtree-safe through .c-theme-scope) or at :root. */
     --color-primary: light-dark(var(--brand-600), var(--brand-400));
     --color-primary-hover: light-dark(var(--brand-800), var(--brand-300));
     --color-primary-active: light-dark(var(--brand-800), var(--brand-500));
@@ -337,6 +380,9 @@
     /* -- Links -------------------------------------------------------- */
     --color-link: light-dark(var(--brand-700), var(--brand-300));
     --color-link-hover: light-dark(var(--brand-800), var(--brand-200));
+    /* R36-107: visited links step toward muted text so wayfinding survives
+       in documentation contexts; still brand-derived, still ≥4.5:1. */
+    --color-link-visited: light-dark(var(--brand-500), var(--brand-400));
 
     /* -- Composite surfaces ------------------------------------------ */
     --color-code-bg: light-dark(oklch(96% 0.008 230), oklch(14% 0.018 230));
@@ -539,6 +585,7 @@
     --color-selection: light-dark(oklch(92% 0.04 var(--brand-hue)), oklch(28% 0.05 var(--brand-hue)));
     --color-link: light-dark(var(--brand-700), var(--brand-300));
     --color-link-hover: light-dark(var(--brand-800), var(--brand-200));
+    --color-link-visited: light-dark(var(--brand-500), var(--brand-400));
 
     /* U-14: a custom property is substituted eagerly at the element that
        declares it, so the surface/text/border tokens inherited from `:root`
@@ -586,6 +633,9 @@
     --density: 1;
     --density-type: 1;
     --density-row: calc(var(--space-2xs) * 2);
+    --control-height: 3rem;
+    --control-height-sm: 2.125rem;
+    --control-height-lg: 3.25rem;
     --map-attribution-padding-inline: var(--space-2xs);
     --map-attribution-gap: var(--space-2xs);
   }
@@ -602,6 +652,9 @@
     --density: var(--density-compact);
     --density-type: var(--density-type-compact);
     --density-row: calc(var(--space-2xs) * 2);
+    --control-height: calc(3rem * var(--density));
+    --control-height-sm: calc(2.125rem * var(--density));
+    --control-height-lg: calc(3.25rem * var(--density));
     /* R33-06: derived tokens that read var(--space-*) re-declare here too. */
     --map-attribution-padding-inline: var(--space-2xs);
     --map-attribution-gap: var(--space-2xs);
@@ -619,6 +672,9 @@
     --density: var(--density-roomy);
     --density-type: 1.08;
     --density-row: calc(var(--space-2xs) * 2);
+    --control-height: calc(3rem * var(--density));
+    --control-height-sm: calc(2.125rem * var(--density));
+    --control-height-lg: calc(3.25rem * var(--density));
     /* R33-06: derived tokens that read var(--space-*) re-declare here too. */
     --map-attribution-padding-inline: var(--space-2xs);
     --map-attribution-gap: var(--space-2xs);
@@ -638,6 +694,11 @@
     inherits: true;
     initial-value: 1;
   }
+  /* R36-064: registration makes --density typed (calc-safe, no invalid-at-
+     computed-value surprises); it does NOT animate density toggles. No
+     transition is declared on --density or on the paddings it feeds, so
+     density changes are discrete by design — registration alone buys no
+     motion and none is promised. */
   @property --density {
     syntax: "<number>";
     inherits: true;

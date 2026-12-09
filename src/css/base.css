@@ -106,6 +106,13 @@
     color: var(--color-link-hover);
   }
 
+  /* R36-107: visited links step toward muted text so wayfinding survives
+     in documentation contexts (rail, footer, prose). Hover still wins by
+     source order at equal specificity. */
+  a:visited {
+    color: var(--color-link-visited);
+  }
+
   hr {
     border: none;
     border-block-start: var(--hairline);

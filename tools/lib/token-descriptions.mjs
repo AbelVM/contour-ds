@@ -229,6 +229,16 @@ export const TOKEN_DESCRIPTIONS = {
   "header-height": "The site header height.",
   "hairline": "The hairline border width.",
   "opacity-disabled": "The disabled-state opacity.",
+  "shadow-focus": "The one focus-ring shadow geometry (2px ring + 4px halo) shared by every focusable surface.",
+  "control-height": "The shared default height for buttons, inputs, selects and segmented controls, so mixed rows align.",
+  "control-height-sm": "The shared small control height (small buttons and compact rows).",
+  "control-height-lg": "The shared large control height (large buttons and hero actions).",
+  "icon-xs": "The smallest icon glyph size — dense inline marks.",
+  "icon-sm": "A small icon glyph size — secondary inline marks.",
+  "icon-md": "The standard control icon size (16px) — buttons, menus, close affordances.",
+  "icon-lg": "A large icon glyph size — feature and empty-state marks.",
+  "icon-xl": "The largest icon glyph size — FABs and header toggles.",
+  "color-link-visited": "Visited-link color — one step toward muted text for wayfinding in documentation.",
   "reveal-distance": "The scroll-reveal translate distance.",
 
   // -- chart (categorical, sequential, diverging, misc) --

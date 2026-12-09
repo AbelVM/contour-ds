@@ -154,6 +154,13 @@ const SURFACES = [
   "--color-surface-raised",
 ];
 
+// R36-026: --color-border-strong is enumerated for visibility but is a
+// decorative separator edge, deliberately NOT gated at 3:1 (see THE
+// CONTRACT below). Its surface-3 pair measures ~2.7 — verified not a
+// control-edge context: no control draws its edge in border-strong on
+// surface-3 (control edges use --color-control-edge, gated above; overlay
+// borders in border-strong sit against the page canvas, measured in
+// edgesLight). The check loop below skips border-strong pairs by regex.
 const overSurfaces = () =>
   page.evaluate((surfaces) => {
     const out = {};
@@ -811,6 +818,7 @@ if (!p.listHasLabel) failures.push("palette: listbox has no accessible name");
 
 if (results.errors.length) failures.push(`page errors: ${results.errors.join(" | ")}`);
 
+console.log("contrast-and-aria: --color-border-strong pairs are decorative separators, deliberately not gated at 3:1 (R36-026) — control edges are --color-control-edge/--color-focus-ring only.");
 console.log(JSON.stringify(results, null, 2));
 await browser.close();
 

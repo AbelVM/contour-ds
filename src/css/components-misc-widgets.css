@@ -9,8 +9,8 @@
   .c-file-upload__progress { inline-size: 100%; margin-block-start: var(--space-xs); }
   .c-file-upload__preview { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-block-start: var(--space-xs); }
   .c-file-upload__preview-item { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs); padding: var(--space-2xs); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface-raised); }
-  .c-file-upload__preview-thumb {     inline-size: calc(2.5rem * var(--density, 1));
-    block-size: calc(2.5rem * var(--density, 1));
+  .c-file-upload__preview-thumb {     inline-size: max(24px, calc(2.5rem * var(--density, 1)));
+    block-size: max(24px, calc(2.5rem * var(--density, 1)));
     object-fit: cover; border-radius: var(--radius-xs); }
   .c-file-upload__preview-name { font-size: var(--type-xs); color: var(--color-text-muted);     max-inline-size: calc(8rem * var(--density, 1)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   /* -- Notification center ----------------------------------------------- */
@@ -69,7 +69,7 @@
   }
   .c-stepper__step.is-current .c-stepper__marker { border-color: var(--color-primary); }
   .c-stepper__step.is-done .c-stepper__marker { background: var(--color-success); border-color: var(--color-success); color: var(--color-on-primary); }
-  .c-stepper__marker svg { inline-size: 0.8rem; block-size: 0.8rem; }
+  .c-stepper__marker svg { inline-size: var(--icon-sm); block-size: var(--icon-sm); }
   .c-stepper__label { min-inline-size: 0; }
   .c-stepper__nav { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
   .c-stepper__nav > * {
@@ -336,8 +336,8 @@
     transform: rotate(90deg);
   }
   .c-tree__toggle svg {
-    inline-size: 1rem;
-    block-size: 1rem;
+    inline-size: var(--icon-md);
+    block-size: var(--icon-md);
     transition: transform var(--dur-fast) var(--ease-out-expo);
   }
   .c-tree__children {

@@ -205,6 +205,9 @@
   .c-segmented {
     display: inline-flex;
     flex: 0 0 auto;
+    /* R36-091: shared control height so segmented rows align with
+       buttons/inputs beside them; options stretch to fill. */
+    min-block-size: var(--control-height);
     max-inline-size: 100%;
     overflow-x: auto;
     scrollbar-width: none;
@@ -251,6 +254,11 @@
     color: var(--color-text-strong);
   }
 
+  .c-segmented__option:disabled {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+  }
+
   .c-segmented__option[aria-pressed="true"],
   .c-segmented__option[aria-checked="true"] {
     background: var(--color-primary);
@@ -285,8 +293,8 @@
   }
 
   .c-segmented__option svg {
-    inline-size: 0.9rem;
-    block-size: 0.9rem;
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
     flex: none;
   }
 
@@ -376,8 +384,8 @@
   }
 
   .c-disclosure__icon svg {
-    inline-size: 0.9rem;
-    block-size: 0.9rem;
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
   }
 
   .c-disclosure[open] .c-disclosure__icon {

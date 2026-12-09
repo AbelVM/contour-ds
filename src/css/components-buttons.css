@@ -13,8 +13,11 @@
     align-items: center;
     justify-content: center;
     gap: var(--space-2xs);
-    padding: var(--space-sm) var(--space-md);
-    min-block-size: var(--target-control);
+    /* R36-091: block padding trimmed so the natural height sits under the
+       shared --control-height floor and the token binds — button, input
+       and segmented rows align by construction. */
+    padding: calc(var(--space-sm) * 0.875) var(--space-md);
+    min-block-size: var(--control-height);
     border: 1px solid var(--btn-border);
     border-radius: var(--radius-pill);
     background: var(--btn-bg);
@@ -158,14 +161,14 @@
   .c-btn--sm {
     padding: var(--space-2xs) var(--space-xs);
     /* WCAG 2.5.8 floor: never below 24px, even at compact density. */
-    min-block-size: max(24px, calc(2rem * var(--density, 1)));
+    min-block-size: max(24px, var(--control-height-sm));
     font-size: var(--type-micro);
     letter-spacing: 0.01em;
   }
 
   .c-btn--lg {
     padding: var(--space-sm) var(--space-md);
-    min-block-size: calc(3.25rem * var(--density, 1));
+    min-block-size: max(24px, var(--control-height-lg));
     font-size: var(--type-body);
   }
 

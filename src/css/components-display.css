@@ -485,7 +485,11 @@
     padding: var(--space-md);
   }
 
-  /* Container query: reduce padding when the legend is narrow. */
+  /* Container query: reduce padding when the legend is narrow. R36-059:
+     .c-legend is itself a container, so this step can only fire via a
+     nearer ANCESTOR container (e.g. .c-chart) — standalone legends keep
+     base padding. Documented behaviour, not a dead rule to "fix" by
+     moving container-type (the legend's own container serves its items). */
   @container (inline-size < 16rem) {
     .c-legend {
       padding: var(--space-sm);
