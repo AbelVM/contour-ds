@@ -494,6 +494,11 @@
       font-size: 10pt;
     }
 
+    /* R36-104: fluid vw display tokens max out on paper; cap print headings. */
+    h1, .c-hero__title { font-size: min(24pt, var(--type-display)); }
+    h2 { font-size: min(18pt, var(--type-h2)); }
+    h3 { font-size: min(14pt, var(--type-h3)); }
+
     /* Strip navigation, headers, footers, interactive chrome and every overlay:
        a printed page shows the document, not the layer that was open over it. */
     .c-header,

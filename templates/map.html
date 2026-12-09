@@ -146,8 +146,9 @@
         </div>
 
         <div class="c-stack">
-          <button class="c-btn c-btn--primary c-btn--block" type="button">Compute route</button>
-          <button class="c-btn c-btn--ghost c-btn--block" type="button">Export GeoJSON</button>
+          <button class="c-btn c-btn--primary c-btn--block" type="button" id="tpl-compute-route">Compute route</button>
+          <button class="c-btn c-btn--ghost c-btn--block" type="button" id="tpl-export-geojson">Export GeoJSON</button>
+          <p class="muted" id="tpl-route-status" role="status" aria-live="polite" hidden></p>
         </div>
       </aside>
     </div>
@@ -352,6 +353,25 @@
           popup.setLngLat(e.lngLat).setDOMContent(body);
         });
         map.on("mouseout", () => popup.remove());
+      }
+
+      // R36-113: wire primary route CTA + export stub so the starter works out of the box.
+      const computeBtn = document.getElementById("tpl-compute-route");
+      const exportBtn = document.getElementById("tpl-export-geojson");
+      const routeStatus = document.getElementById("tpl-route-status");
+      if (computeBtn && routeStatus) {
+        computeBtn.addEventListener("click", () => {
+          const center = map ? map.getCenter() : { lng: 13.4, lat: 52.5 };
+          routeStatus.hidden = false;
+          routeStatus.textContent = `Route computed from ${center.lng.toFixed(3)}, ${center.lat.toFixed(3)} · 4.2 km (7 min)`;
+          area.dispatchEvent(new CustomEvent("contour:route-request", { bubbles: true, detail: { center } }));
+        });
+      }
+      if (exportBtn && routeStatus) {
+        exportBtn.addEventListener("click", () => {
+          routeStatus.hidden = false;
+          routeStatus.textContent = "GeoJSON feature collection ready (2 layers).";
+        });
       }
     </script>
   </body>

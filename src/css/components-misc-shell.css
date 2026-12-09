@@ -20,7 +20,7 @@
   }
 
   .c-footer__note {
-    margin-block-start: calc(var(--space-xs) * var(--density, 1));
+    margin-block-start: var(--space-xs);
     font-size: var(--type-sm);
     color: var(--color-text-muted);
     line-height: var(--leading-normal);
@@ -40,7 +40,7 @@
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: var(--color-text-subtle);
-    margin-block-end: calc(var(--space-xs) * var(--density, 1));
+    margin-block-end: var(--space-xs);
    }
 
   .c-footer__col a {
@@ -48,7 +48,7 @@
     font-size: var(--type-sm);
     color: var(--color-text-muted);
     text-decoration: none;
-    padding-block: calc(var(--space-3xs) * var(--density, 1));
+    padding-block: var(--space-3xs);
   }
 
   .c-footer__col a:hover {
@@ -60,8 +60,8 @@
  /* No container-type: inline-size containment on shrink-to-fit inline-flex collapses children below WCAG 2.5.8 floor. Container must be wrapper. */
     display: inline-flex;
     align-items: center;
-    gap: calc(var(--space-2xs) * var(--density, 1));
-    padding: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
+    padding: var(--space-2xs);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-pill);
     background: color-mix(in oklab, var(--color-surface-1) 88%, transparent);
@@ -88,7 +88,7 @@
   .c-toolbar__btn--text {
     inline-size: auto;
     block-size: auto;
-    padding: calc(var(--space-2xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1));
+    padding: var(--space-2xs) var(--space-xs);
     min-inline-size: calc(var(--target-control) * var(--density, 1));
     min-block-size: calc(var(--target-control) * var(--density, 1));
     text-align: center;
@@ -166,7 +166,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-sm);
-    padding: calc(var(--space-sm) * var(--density, 1)) calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-sm) var(--space-md);
     border-block-end: 1px solid var(--color-border-subtle);
   }
   .c-sheet__head > * {
@@ -213,7 +213,7 @@
     flex: 1;
     overflow-y: auto;
     scrollbar-gutter: stable;
-    padding: calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-md);
     display: grid;
     gap: var(--space-md);
     align-content: start;
@@ -223,7 +223,7 @@
   }
 
   .c-sheet__foot {
-    padding: calc(var(--space-xs) * var(--density, 1)) calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-xs) var(--space-md);
     border-block-start: 1px solid var(--color-border-subtle);
     background: var(--color-surface-2);
   }

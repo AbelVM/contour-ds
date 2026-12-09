@@ -178,13 +178,13 @@ class ContourRange extends ContourBase {
          const fd = new FormData();
          fd.append(name, low.value);
          fd.append(name, high.value);
-         this._internals.setFormValue(fd);
+         this._setFormValue(fd);
        } else {
-         this._internals.setFormValue(null);
+         this._setFormValue(null);
        }
      } else {
        const single = this.querySelector("input.c-range:not(.c-range__low):not(.c-range__high)");
-       if (single) this._internals.setFormValue(single.value);
+       if (single) this._setFormValue(single.value);
      }
    };
    ContourRange.prototype.formResetCallback = function() {
@@ -326,7 +326,7 @@ class ContourSwitch extends ContourBase {
       if (input && this._internals) {
         input.setAttribute("aria-checked", String(input.checked));
         this._setCustomState("data-checked", input.checked);
-        this._internals.setFormValue(input.checked ? (input.value || "on") : null);
+        this._setFormValue(input.checked ? (input.value || "on") : null);
         this._syncValidity(this.hasAttribute("required") && !input.checked);
       }
       if (this._wiredSwitch) return;
@@ -347,7 +347,7 @@ class ContourSwitch extends ContourBase {
         this._setCustomState("data-indeterminate", false);
         this.removeAttribute("indeterminate");
         this.toggleAttribute("checked", inp.checked);
-        this._internals.setFormValue(inp.checked ? (inp.value || "on") : null);
+        this._setFormValue(inp.checked ? (inp.value || "on") : null);
         this._emitForm("contour:change");
         this._syncValidity(this.hasAttribute("required") && !inp.checked);
       });
@@ -410,7 +410,7 @@ class ContourCheck extends ContourBase {
       if (input && this._internals) {
         this._setCustomState("data-checked", input.checked);
         this._setCustomState("data-indeterminate", input.indeterminate);
-        this._internals.setFormValue(input.checked ? (input.value || "on") : null);
+        this._setFormValue(input.checked ? (input.value || "on") : null);
         this._syncValidity(this.hasAttribute("required") && !input.checked);
       }
       if (this._wiredCheck) return;
@@ -430,7 +430,7 @@ class ContourCheck extends ContourBase {
         this._setCustomState("data-indeterminate", false);
         this.removeAttribute("indeterminate");
         this.toggleAttribute("checked", inp.checked);
-        this._internals.setFormValue(inp.checked ? (inp.value || "on") : null);
+        this._setFormValue(inp.checked ? (inp.value || "on") : null);
         this._emitForm("contour:change");
         this._syncValidity(this.hasAttribute("required") && !inp.checked);
       });
@@ -488,7 +488,7 @@ class ContourRadio extends ContourBase {
       if (input && this._internals) {
         this._setCustomState("data-checked", input.checked);
         this._setCustomState("data-indeterminate", input.indeterminate);
-        this._internals.setFormValue(input.checked ? (input.value || "on") : null);
+        this._setFormValue(input.checked ? (input.value || "on") : null);
         this._syncValidity(this.hasAttribute("required") && !input.checked);
       }
       if (this._wiredRadio) return;
@@ -506,7 +506,7 @@ class ContourRadio extends ContourBase {
         if (!inp || e.target !== inp || !this._internals) return;
         // Unchecking (group movement) must clear stale FormData entry.
         this._setCustomState("data-checked", inp.checked);
-        this._internals.setFormValue(inp.checked ? (inp.value || "on") : null);
+        this._setFormValue(inp.checked ? (inp.value || "on") : null);
         this._emitForm("contour:change");
         this._syncValidity(this.hasAttribute("required") && !inp.checked);
       });
@@ -652,13 +652,13 @@ class ContourSelect extends ContourBase {
         if (name && chosen.length) {
           const fd = new FormData();
           for (const v of chosen) fd.append(name, v);
-          this._internals.setFormValue(fd);
+          this._setFormValue(fd);
         } else {
-          this._internals.setFormValue(null);
+          this._setFormValue(null);
         }
         this._syncValidity(this.hasAttribute("required") && !chosen.length);
       } else {
-        this._internals.setFormValue(sel.value);
+        this._setFormValue(sel.value);
         this._syncValidity(this.hasAttribute("required") && !sel.value);
       }
     }

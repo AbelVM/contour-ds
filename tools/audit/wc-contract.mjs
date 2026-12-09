@@ -1507,7 +1507,7 @@ try {
     const lost = [];
     if (!out.bar) lost.push("no .c-progress__bar");
     if (out.role !== "progressbar") lost.push(`role ${JSON.stringify(out.role)}`);
-    if (!out.now) lost.push(`aria-valuenow ${JSON.stringify(out.now)}`);
+    if (!out.now || out.now !== "60") lost.push(`aria-valuenow ${JSON.stringify(out.now)} (expected "60")`);
     if (!out.min) lost.push("no aria-valuemin");
     if (!out.max) lost.push("no aria-valuemax");
     if (!out.fill) lost.push("--progress unset");

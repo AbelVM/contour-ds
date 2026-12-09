@@ -99,7 +99,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(var(--space-xs) * var(--density, 1));
+    gap: var(--space-xs);
   }
   .c-testimonial__byline > * {
     min-inline-size: 0;
@@ -164,9 +164,9 @@
   .c-cta__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: calc(var(--space-xs) * var(--density, 1));
+    gap: var(--space-xs);
     justify-content: center;
-    margin-block-start: calc(var(--space-2xs) * var(--density, 1));
+    margin-block-start: var(--space-2xs);
   }
   .c-cta__actions > * {
     min-inline-size: 0;
@@ -215,7 +215,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: calc(var(--space-3xs) * var(--density, 1));
+    gap: var(--space-3xs);
     font-family: var(--font-display);
     font-size: 2.5rem;
     font-weight: var(--weight-bold);
@@ -247,7 +247,7 @@
 
   .c-price__features {
     display: grid;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     font-size: var(--type-sm);
     color: var(--color-text-muted);
   }
@@ -345,7 +345,7 @@
 
   .c-showcase__list {
     display: grid;
-    gap: calc(var(--space-xs) * var(--density, 1));
+    gap: var(--space-xs);
     margin-block-start: var(--space-md);
     content-visibility: auto;
     contain-intrinsic-size: auto 200px;
@@ -354,7 +354,7 @@
   .c-showcase__list li {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    gap: calc(var(--space-xs) * var(--density, 1));
+    gap: var(--space-xs);
     align-items: start;
     font-size: var(--type-sm);
     color: var(--color-text);
@@ -379,7 +379,7 @@
 
   .c-metrics__item {
     display: grid;
-    gap: calc(var(--space-3xs) * var(--density, 1));
+    gap: var(--space-3xs);
   }
 
   .c-metrics__value {

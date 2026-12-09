@@ -211,8 +211,10 @@ class ContourProgress extends ContourBase {
         // A quiet acknowledgement at full: the bar gets a one-shot settle
         // pulse (CSS), a "needle reaching the mark" rather than confetti.
         this.classList.toggle("c-progress--complete", pct >= 100);
-        // aria-valuenow in control's units (min..max), not percentage.
-        const ariaNow = Number.isFinite(num) ? Math.max(minV, Math.min(maxV, num)) : minV;
+        // R36-072: normalize fraction form (<=1 with decimal, default 0..100 scale)
+        // so aria-valuenow agrees with aria-valuemax="100" and --progress.
+        const isFraction = Number.isFinite(num) && num <= 1 && value.includes(".") && min === null && max === null;
+        const ariaNow = !Number.isFinite(num) ? minV : (isFraction ? Math.round(pct) : Math.max(minV, Math.min(maxV, num)));
         const prevVal = this._progressAriaValue;
         if (!this.hasAttribute("aria-valuenow") || this.getAttribute("aria-valuenow") === prevVal) {
           this.setAttribute("aria-valuenow", String(ariaNow));

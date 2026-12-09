@@ -20,6 +20,26 @@
 .maplibregl-ctrl-group,
 .mapboxgl-ctrl-group {
   border-radius: var(--radius-md);
+  /* R36-005: keep overflow visible so the outward focus halo on group buttons
+     is not clipped at the group boundary; corner radius is owned by first/last buttons. */
+  overflow: visible;
+}
+
+.maplibregl-ctrl-group > button:first-child,
+.mapboxgl-ctrl-group > button:first-child {
+  border-start-start-radius: var(--radius-md);
+  border-start-end-radius: var(--radius-md);
+}
+
+.maplibregl-ctrl-group > button:last-child,
+.mapboxgl-ctrl-group > button:last-child {
+  border-end-start-radius: var(--radius-md);
+  border-end-end-radius: var(--radius-md);
+}
+
+.maplibregl-ctrl-group > button:only-child,
+.mapboxgl-ctrl-group > button:only-child {
+  border-radius: var(--radius-md);
 }
 
 .maplibregl-ctrl-group:not(:empty),
@@ -64,6 +84,8 @@
 .maplibregl-ctrl-group button:focus-visible,
 .mapboxgl-ctrl-attrib-button:focus-visible,
 .mapboxgl-ctrl-group button:focus-visible {
+  position: relative;
+  z-index: var(--z-raised);
   box-shadow: 0 0 0 2px var(--color-focus-ring),
               0 0 0 4px var(--color-focus-halo);
   outline: none;
@@ -87,7 +109,7 @@
   width: 0;
   height: 0;
   border: 10px solid transparent;
-  z-index: 1;
+  z-index: var(--z-raised);
 }
 
 /* Popup tip — only the side facing the popup is coloured, so it stays a
@@ -157,6 +179,8 @@
 .maplibregl-ctrl-attrib a,
 .mapboxgl-ctrl-attrib a {
   color: var(--color-link);
+  display: inline-block;
+  line-height: var(--target-option);
 }
 
 .maplibregl-ctrl-attrib a:hover,

@@ -137,6 +137,7 @@ const gates = [
   ["sticky-stress", "node", ["tools/audit/sticky-stress.mjs"]],
   ["third-party-css", "node", ["tools/audit/third-party-css.mjs"]],
   ["template-fonts", "node", ["tools/audit/template-fonts.mjs"]],
+  ["validate-markup", "node", ["integrations/validate-markup.mjs", "templates/"]],
   ["print-pagination", "node", ["tools/audit/print-pagination.mjs"]],
   ["reduced-transparency", "node", ["tools/audit/reduced-transparency.mjs"]],
   ["contrast-mode", "node", ["tools/audit/contrast-mode.mjs"]],

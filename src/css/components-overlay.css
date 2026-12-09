@@ -66,7 +66,7 @@
     flex-wrap: wrap;
     align-items: flex-start;
     gap: var(--space-sm);
-    padding: calc(var(--space-md) * var(--density, 1)) calc(var(--space-lg) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1));
+    padding: var(--space-md) var(--space-lg) var(--space-xs);
   }
   .c-dialog__head > * {
     min-inline-size: 0;
@@ -81,7 +81,7 @@
   }
 
   .c-dialog__body {
-    padding: 0 calc(var(--space-lg) * var(--density, 1)) calc(var(--space-2xs) * var(--density, 1));
+    padding: 0 var(--space-lg) var(--space-2xs);
     font-size: var(--type-sm);
     color: var(--color-text-muted);
     line-height: var(--leading-relaxed);
@@ -94,7 +94,7 @@
     gap: var(--space-2xs);
     /* The head and body carry padding; without it the foot buttons touch the
        dialog border. */
-    padding: calc(var(--space-xs) * var(--density, 1)) calc(var(--space-lg) * var(--density, 1)) calc(var(--space-md) * var(--density, 1));
+    padding: var(--space-xs) var(--space-lg) var(--space-md);
   }
   .c-dialog__foot > * {
     min-inline-size: 0;
@@ -109,8 +109,8 @@
     border-radius: var(--radius-xs);
     /* Fixed small hit area: without a size the button grows to the SVG's
        default 300×150 and the close X renders huge. */
-    inline-size: calc(var(--space-lg) * var(--density, 1));
-    block-size: calc(var(--space-lg) * var(--density, 1));
+    inline-size: var(--space-lg);
+    block-size: var(--space-lg);
     display: inline-grid;
     place-items: center;
     flex: none;
@@ -161,7 +161,7 @@
     position: fixed;
     margin: 0;
     max-inline-size: calc(17rem * var(--density, 1));
-    padding: var(--space-2xs) calc(var(--space-xs) * var(--density, 1));
+    padding: var(--space-2xs) var(--space-xs);
     border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-sm);
     background: var(--color-tooltip-bg);

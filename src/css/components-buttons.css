@@ -172,10 +172,10 @@
   .c-btn--icon {
     /* R32-28: never below the 24px WCAG 2.5.8 AA floor, even at compact
        density where --space-xl * --density would shrink to ~21px. */
-    inline-size: max(24px, calc(var(--space-xl) * var(--density, 1)));
-    min-inline-size: max(24px, calc(var(--space-xl) * var(--density, 1)));
-    block-size: max(24px, calc(var(--space-xl) * var(--density, 1)));
-    min-block-size: max(24px, calc(var(--space-xl) * var(--density, 1)));
+    inline-size: max(24px, var(--space-xl));
+    min-inline-size: max(24px, var(--space-xl));
+    block-size: max(24px, var(--space-xl));
+    min-block-size: max(24px, var(--space-xl));
     padding: 0;
     aspect-ratio: 1;
   }
@@ -185,6 +185,13 @@
     min-inline-size: max(24px, calc(2rem * var(--density, 1)));
     block-size: max(24px, calc(2rem * var(--density, 1)));
     min-block-size: max(24px, calc(2rem * var(--density, 1)));
+  }
+
+  .c-btn--icon.c-btn--lg {
+    inline-size: max(24px, calc(3.25rem * var(--density, 1)));
+    min-inline-size: max(24px, calc(3.25rem * var(--density, 1)));
+    block-size: max(24px, calc(3.25rem * var(--density, 1)));
+    min-block-size: max(24px, calc(3.25rem * var(--density, 1)));
   }
 
   /* R34-117: on a coarse pointer an icon-only control is a primary target, so it
@@ -343,6 +350,11 @@
   .c-badge--danger {
     background: var(--color-danger-soft);
     color: var(--color-danger-text);
+  }
+
+  .c-badge--info {
+    background: var(--color-info-soft);
+    color: var(--color-info-text);
   }
 
   .c-badge--outline {

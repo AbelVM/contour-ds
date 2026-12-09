@@ -42,7 +42,7 @@
 .c-kpi {
     container-type: inline-size;
     display: grid;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     align-content: start;
     padding: var(--space-md);
     border: 1px solid var(--color-border);
@@ -66,16 +66,11 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
   }
   .c-kpi__head > * {
     min-inline-size: 0;
     overflow-wrap: anywhere;
-  }
-
-  @container (inline-size < 12rem) {
-    .c-kpi { padding: var(--space-sm); gap: var(--space-2xs); }
-    .c-kpi__value { font-size: 1.4rem; }
   }
 
   .c-kpi__label {
@@ -93,7 +88,7 @@
   .c-kpi__value {
     display: flex;
     align-items: baseline;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     font-family: var(--font-display);
     font-size: var(--kpi-value-size, clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem));
     font-weight: var(--weight-bold);
@@ -111,9 +106,14 @@
   @media (prefers-reduced-motion: reduce) {
     .c-kpi__value.is-updating { animation: none; }
   }
+  /* R36-055: placed after base .c-kpi__value so container step wins on own width. */
+  @container (inline-size < 12rem) {
+    .c-kpi__value { font-size: var(--kpi-value-size, 1.4rem); }
+  }
   .c-kpi__value > * {
     min-inline-size: 0;
-    overflow-wrap: anywhere;
+    /* R36-085: headline numerals must not wrap mid-number (e.g. "184, / 320"). */
+    white-space: nowrap;
   }
 
   .c-kpi__unit {
@@ -128,7 +128,7 @@
     align-items: center;
     gap: var(--space-2xs);
     flex-wrap: wrap;
-    margin-block-start: calc(var(--space-3xs) * var(--density, 1));
+    margin-block-start: var(--space-3xs);
   }
   .c-kpi__foot > * {
     min-inline-size: 0;
@@ -336,14 +336,14 @@
     font-family: var(--font-mono);
     font-size: var(--type-micro);
     color: var(--color-text-subtle);
-    margin-block-start: calc(var(--space-3xs) * var(--density, 1));
+    margin-block-start: var(--space-3xs);
   }
 
   .c-panel__actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     margin-inline-start: auto;
   }
   .c-panel__actions > * {
@@ -367,7 +367,7 @@
   }
 
   .c-panel__foot {
-    padding: calc(var(--space-2xs) * var(--density, 1)) var(--space-md);
+    padding: var(--space-2xs) var(--space-md);
     border-block-start: 1px solid var(--color-border-subtle);
     background: var(--color-surface-2);
     font-family: var(--font-mono);
@@ -392,7 +392,7 @@
   .c-panel__status {
     display: grid;
     justify-items: center;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     padding: var(--space-xl) var(--space-md);
     text-align: center;
     color: var(--color-text-subtle);
@@ -484,7 +484,7 @@
   .c-kpi__threshold-badge {
     display: inline-flex;
     align-items: center;
-    padding: calc(var(--space-3xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1));
+    padding: var(--space-3xs) var(--space-xs);
     border-radius: var(--radius-pill);
     font-family: var(--font-mono);
     font-size: var(--type-micro);

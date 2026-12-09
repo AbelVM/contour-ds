@@ -13,11 +13,11 @@
   .c-tabs__list {
     display: flex;
     align-items: center;
-    gap: calc(var(--space-3xs) * var(--density, 1));
+    gap: var(--space-3xs);
     border-block-end: 1px solid var(--color-border);
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    scroll-padding-inline: calc(var(--space-2xs) * var(--density, 1));
+    scroll-padding-inline: var(--space-2xs);
     scroll-snap-type: x mandatory;
     min-inline-size: 0;
     scrollbar-width: none;
@@ -53,9 +53,10 @@
     scroll-snap-align: start;
  /* Closable tab uses div (button can't contain close control); inline-flex matches button layout. */
     display: inline-flex;
+    flex: 0 0 auto;
     align-items: center;
     min-block-size: var(--target-control);
-    padding: calc(var(--space-xs) * var(--density, 1)) calc(var(--space-sm) * var(--density, 1));
+    padding: var(--space-xs) var(--space-sm);
     background: none;
     border: none;
     font-size: var(--type-xs);
@@ -79,7 +80,7 @@
     content: "";
     position: absolute;
     inset-block-end: -1px;
-    inset-inline: calc(var(--space-xs) * var(--density, 1));
+    inset-inline: var(--space-xs);
     block-size: 2px;
     background: var(--color-primary);
     transform: scaleX(0);
@@ -134,7 +135,7 @@
     inset-block-end: auto;
     inset-inline-end: -1px;
     inset-inline-start: auto;
-    inset-block: calc(var(--space-xs) * var(--density, 1));
+    inset-block: var(--space-xs);
     inline-size: 2px;
     block-size: auto;
     transform: scaleY(0);
@@ -191,21 +192,29 @@
   }
 
   /* Segmented control — pill-shaped radio group */
+  /* R36-002: segmented options never crush below content width; when constrained
+     by a narrow parent the group scrolls horizontally instead of wrapping
+     labels into 1-character columns, and never shrinks as a flex item. */
   .c-segmented {
     display: inline-flex;
-    min-inline-size: 0;
+    flex: 0 0 auto;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
     padding: calc(var(--space-3xs) * 0.75);
     gap: calc(var(--space-3xs) * 0.5);
     border-radius: var(--radius-pill);
     border: 1px solid var(--color-border);
     background: var(--color-surface-1);
   }
+  .c-segmented::-webkit-scrollbar {
+    display: none;
+  }
 
-/* Shrink rule targets bare <button>/<label> (colour-vision toggle) so group doesn't overflow on wide labels. */
   .c-segmented > button,
   .c-segmented > label {
-    min-width: 0;
-    overflow-wrap: anywhere;
+    flex: 0 0 auto;
+    white-space: nowrap;
   }
 
   .c-segmented__option {
@@ -213,10 +222,10 @@
        fill stays inside the pill rim at a 1px border and small width. */
     border-radius: calc(var(--radius-pill) - var(--space-3xs) * 0.75);
     display: inline-flex;
+    flex: 0 0 auto;
     align-items: center;
-    gap: calc(var(--space-2xs) * var(--density, 1));
-    padding: calc(var(--space-2xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1));
-    min-width: 0;
+    gap: var(--space-2xs);
+    padding: var(--space-2xs) var(--space-xs);
     min-block-size: var(--target-option);
     border: none;
     background: transparent;
@@ -224,8 +233,8 @@
     font-size: var(--type-micro);
     font-weight: var(--weight-semibold);
     letter-spacing: 0.03em;
+    white-space: nowrap;
     cursor: pointer;
-    overflow-wrap: anywhere;
     transition:
       background-color var(--dur-fast) var(--ease-standard),
       color var(--dur-fast) var(--ease-standard);
@@ -295,7 +304,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-sm);
-    padding-block: calc(var(--space-sm) * var(--density, 1));
+    padding-block: var(--space-sm);
     cursor: pointer;
     list-style: none;
     font-family: var(--font-display);
@@ -313,7 +322,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-sm);
-    padding-block: calc(var(--space-sm) * var(--density, 1));
+    padding-block: var(--space-sm);
     cursor: pointer;
     list-style: none;
     font-family: var(--font-display);
@@ -349,8 +358,8 @@
     margin-inline-start: auto;
     display: grid;
     place-items: center;
-    inline-size: calc(var(--space-lg) * var(--density, 1));
-    block-size: calc(var(--space-lg) * var(--density, 1));
+    inline-size: var(--space-lg);
+    block-size: var(--space-lg);
     border-radius: 50%;
     border: 1px solid var(--color-border);
     color: var(--color-text-muted);
@@ -372,7 +381,7 @@
   }
 
 .c-disclosure__body {
-    padding-block-end: calc(var(--space-md) * var(--density, 1));
+    padding-block-end: var(--space-md);
     color: var(--color-text-muted);
     font-size: var(--type-sm);
     line-height: var(--leading-relaxed);
@@ -395,8 +404,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: calc(var(--space-xl) * var(--density, 1));
-    block-size: calc(var(--space-xl) * var(--density, 1));
+    inline-size: var(--space-xl);
+    block-size: var(--space-xl);
     border-radius: 50%;
     border: 1px solid var(--color-control-edge);
     background: var(--color-surface-1);

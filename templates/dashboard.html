@@ -37,39 +37,6 @@
         /* storage blocked */
       }
     </script>
-    <style>
-      /* R35-027/056: at narrow widths the flat wrapping toolbar grew to ~217px
-         before the KPIs. Collapse it to a title over a single-row horizontal
-         action strip so primary controls stay reachable and the block stays
-         bounded; the operator scrolls the strip rather than the page. */
-      @media (width < 40rem) {
-        .c-dash-toolbar {
-          flex-direction: column;
-          align-items: stretch;
-          min-inline-size: 0;
-        }
-        .c-dash-toolbar__actions {
-          flex-wrap: nowrap;
-          overflow-x: auto;
-          overscroll-behavior-x: contain;
-          scrollbar-width: none;
-          padding-block-end: var(--space-2xs);
-          /* R35-056: allow the strip to shrink to the container and scroll
-             internally instead of forcing the page wide. */
-          min-inline-size: 0;
-          max-inline-size: 100%;
-        }
-        .c-dash-toolbar__actions::-webkit-scrollbar {
-          display: none;
-        }
-      }
-      /* R35-066: coordinate readouts must not escape a narrow map panel. */
-      .c-readout__row,
-      .c-readout__value {
-        min-inline-size: 0;
-        overflow-wrap: anywhere;
-      }
-    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -447,7 +414,7 @@
           </div>
         </div>
       </div>
-      <section class="c-dash-quality" aria-label="Data quality">
+      <section class="c-cluster" aria-label="Data quality">
         <contour-offline class="c-offline" status="online" label="Connection"></contour-offline>
         <contour-data-quality class="c-data-quality" label="Completeness" completeness="98.2" freshness="2m" accuracy="high"></contour-data-quality>
         <contour-selection-group class="c-selection-group" mode="single">

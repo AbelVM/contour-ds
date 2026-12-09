@@ -171,7 +171,7 @@
   }
   .c-color-picker__eyedropper {
     font-size: var(--type-xs);
-    padding: calc(var(--space-3xs) * var(--density, 1)) calc(var(--space-xs) * var(--density, 1));
+    padding: var(--space-3xs) var(--space-xs);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-xs);
     background: var(--color-surface-1);
@@ -385,7 +385,7 @@
     overflow-wrap: anywhere;
   }
   .c-shortcut__key {
-    padding: calc(var(--space-3xs) * 0.4 * var(--density, 1)) calc(var(--space-2xs) * var(--density, 1));
+    padding: calc(var(--space-3xs) * 0.4 * var(--density, 1)) var(--space-2xs);
     border-radius: var(--radius-xs);
     background: var(--color-surface-3);
     font-family: var(--font-mono);
@@ -458,8 +458,8 @@
   }
   .c-status-light::before {
     content: "";
-    inline-size: calc(var(--space-2xs) * var(--density, 1));
-    block-size: calc(var(--space-2xs) * var(--density, 1));
+    inline-size: var(--space-2xs);
+    block-size: var(--space-2xs);
     border-radius: 50%;
     background: var(--color-text-subtle);
   }

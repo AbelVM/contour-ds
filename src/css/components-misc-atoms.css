@@ -31,13 +31,17 @@
   .c-breadcrumb {
     display: flex;
     align-items: center;
-    gap: calc(var(--space-3xs) * var(--density, 1));
+    gap: var(--space-3xs);
     font-size: var(--type-xs);
     color: var(--color-text-subtle);
     flex-wrap: wrap;
   }
 
   .c-breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target-option);
+    padding-block: var(--space-3xs);
     color: var(--color-text-muted);
     text-decoration: none;
     transition: color var(--dur-fast) var(--ease-standard);
@@ -47,7 +51,7 @@
   .c-breadcrumb__list {
     display: flex;
     align-items: center;
-    gap: calc(var(--space-3xs) * var(--density, 1));
+    gap: var(--space-3xs);
     flex-wrap: wrap;
     list-style: none;
     margin: 0;
@@ -57,7 +61,7 @@
   .c-breadcrumb__list > li {
     display: inline-flex;
     align-items: center;
-    gap: calc(var(--space-3xs) * var(--density, 1));
+    gap: var(--space-3xs);
   }
 
   .c-breadcrumb a:hover {
@@ -117,7 +121,7 @@
     place-items: center;
     min-inline-size: calc(var(--target-control) * var(--density, 1));
     block-size: calc(var(--target-control) * var(--density, 1));
-    padding-inline: calc(var(--space-2xs) * var(--density, 1));
+    padding-inline: var(--space-2xs);
     border-radius: var(--radius-sm);
     font-family: var(--font-mono);
     font-size: var(--type-xs);
@@ -139,7 +143,7 @@
   .c-kbd {
     display: inline-block;
     vertical-align: baseline;
-    padding: var(--kbd-padding, calc(var(--space-3xs) * var(--density, 1)) calc(var(--space-2xs) * var(--density, 1)));
+    padding: var(--kbd-padding, var(--space-3xs) var(--space-2xs));
     border: 1px solid var(--color-border);
     border-block-end-width: var(--border-width-thick);
     border-radius: var(--radius-xs);
@@ -160,17 +164,17 @@
 
   .c-timeline__item {
     position: relative;
-    padding-inline-start: calc(var(--space-lg) * var(--density, 1));
-    padding-block-end: calc(var(--space-md) * var(--density, 1));
+    padding-inline-start: var(--space-lg);
+    padding-block-end: var(--space-md);
   }
 
   .c-timeline__item::before {
     content: "";
     position: absolute;
-    inset-inline-start: calc(var(--space-3xs) * var(--density, 1));
-    inset-block-start: calc(var(--space-2xs) * var(--density, 1));
-    inline-size: calc(var(--space-2xs) * var(--density, 1));
-    block-size: calc(var(--space-2xs) * var(--density, 1));
+    inset-inline-start: var(--space-3xs);
+    inset-block-start: var(--space-2xs);
+    inline-size: var(--space-2xs);
+    block-size: var(--space-2xs);
     border-radius: 50%;
     background: var(--color-surface-1);
     border: var(--border-width-thick) solid var(--color-primary);
@@ -179,8 +183,8 @@
   .c-timeline__item::after {
     content: "";
     position: absolute;
-    inset-inline-start: calc(var(--space-2xs) * var(--density, 1));
-    inset-block: calc(var(--space-md) * var(--density, 1)) 0;
+    inset-inline-start: var(--space-2xs);
+    inset-block: var(--space-md) 0;
     inline-size: 1px;
     background: var(--color-border);
   }
@@ -210,7 +214,7 @@
   /* Quote / callout */
   .c-pullquote {
     position: relative;
-    padding-inline-start: calc(var(--space-lg) * var(--density, 1));
+    padding-inline-start: var(--space-lg);
     border-inline-start: var(--border-width-thick) solid var(--color-primary);
     font-family: var(--font-display);
     font-size: var(--type-h3);
@@ -222,7 +226,7 @@
 
   .c-pullquote cite {
     display: block;
-    margin-block-start: calc(var(--space-xs) * var(--density, 1));
+    margin-block-start: var(--space-xs);
     font-family: var(--font-mono);
     font-size: var(--type-micro);
     font-style: normal;

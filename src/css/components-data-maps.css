@@ -485,7 +485,7 @@
       background: transparent;
       cursor: col-resize;
       touch-action: none;
-      z-index: 1;
+      z-index: var(--z-raised);
       pointer-events: auto;
     }
    .c-comparison__divider::after {
@@ -532,7 +532,7 @@
     border-radius: var(--radius-sm);
     font-size: var(--type-xs);
     color: var(--color-text);
-    z-index: 2;
+    z-index: calc(var(--z-raised) + 1);
   }
   .c-comparison__divider {
     font-size: var(--type-micro);
@@ -974,7 +974,7 @@
     max-block-size: calc(16rem * var(--density, 1));
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    scroll-padding-inline: calc(var(--space-2xs) * var(--density, 1));
+    scroll-padding-inline: var(--space-2xs);
     overflow-y: hidden;
     border-block-start: 1px solid var(--color-border);
     background: var(--color-surface-1);
@@ -1303,7 +1303,7 @@
   .c-basemap-switcher__item.is-active {
     border-color: var(--color-primary);
     color: var(--color-primary-text);
-    font-weight: 600;
+    font-weight: var(--weight-semibold);
   }
 
   /* R31-131: collapsible map overlay legend. */

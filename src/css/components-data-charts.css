@@ -57,7 +57,7 @@
 
   .c-heatmap__legend-bar {
     inline-size: calc(6rem * var(--density, 1));
-    block-size: calc(var(--space-2xs) * var(--density, 1));
+    block-size: var(--space-2xs);
     border-radius: var(--radius-pill);
     /* R31-45: the bar is the same 7-step --chart-seq ramp the cells use, so a
        reader can map a cell colour back to the legend by eye. */
@@ -334,7 +334,7 @@
   .c-chart__legend-item {
     display: inline-flex;
     align-items: center;
-    gap: calc(var(--space-3xs) * var(--density, 1));
+    gap: var(--space-3xs);
   }
 
   .c-chart__legend-swatch {
@@ -383,7 +383,7 @@
      that patches new marks in later never replays it; reduced-motion collapses
      the animation (global reset). */
   @keyframes c-chart-reveal {
-    from { opacity: 0; transform: translateY(calc(var(--space-2xs) * var(--density, 1))); }
+    from { opacity: 0; transform: translateY(var(--space-2xs)); }
     to { opacity: 1; transform: none; }
   }
   .c-chart__plot.is-revealing :is(.c-chart__bar, .c-chart__line, .c-chart__point, .c-donut__slice) {
@@ -597,7 +597,7 @@
   .c-legend--interactive .c-legend__item {
     cursor: pointer;
     border-radius: var(--radius-xs);
-    padding: var(--space-3xs) calc(var(--space-2xs) * var(--density, 1));
+    padding: var(--space-3xs) var(--space-2xs);
     min-block-size: calc(1.5rem * var(--density, 1));
     transition:
       opacity var(--dur-fast) var(--ease-standard),
@@ -654,7 +654,7 @@
     position: absolute;
     inset-block-start: var(--space-2xs);
     inset-inline-end: var(--space-2xs);
-    z-index: 1;
+    z-index: var(--z-raised);
   }
 
   .c-streaming-chart__empty,
@@ -892,7 +892,7 @@
     grid-template-columns: minmax(var(--space-2xl), auto) 1fr auto;
     align-items: center;
     gap: var(--space-2xs);
-    padding: var(--space-3xs) calc(var(--space-2xs) * var(--density, 1));
+    padding: var(--space-3xs) var(--space-2xs);
     border-radius: var(--radius-sm);
   }
   .c-category__bar {

@@ -345,6 +345,7 @@ class ContourField extends ContourBase {
       } // end if (input)
     }
   }
+  const _invalidSweepForms = new WeakSet();
   ContourField.prototype.enhance = function() {
     if (this._wiredField) return;
     this._wiredField = true;
@@ -355,22 +356,9 @@ class ContourField extends ContourBase {
       // Mirror required-missing into form association (not just ARIA) so checkValidity fails.
       this._syncValidity(this.hasAttribute("required") && !input.value);
     };
-    this.addEventListener("input", (e) => {
+    const reflectValidity = () => {
       const input = this.querySelector("input, textarea, select");
-      if (!input || e.target !== input) return;
-      sync();
-      this._emitForm("contour:input");
-    });
-    this.addEventListener("change", (e) => {
-      const input = this.querySelector("input, textarea, select");
-      if (!input || e.target !== input) return;
-      sync();
-      this._emitForm("contour:change");
-    });
-// Inline validation on blur: reflect validity via aria-invalid; focusout bubbles, blur doesn't.
-    this.addEventListener("focusout", (e) => {
-      const input = this.querySelector("input, textarea, select");
-      if (!input || e.target !== input) return;
+      if (!input) return true;
       const valid = input.checkValidity();
       if (valid) {
         input.setAttribute("aria-invalid", "false");
@@ -414,6 +402,38 @@ class ContourField extends ContourBase {
         }
       }
       sync();
+      return valid;
+    };
+    this.addEventListener("input", (e) => {
+      const input = this.querySelector("input, textarea, select");
+      if (!input || e.target !== input) return;
+      sync();
+      this._emitForm("contour:input");
+    });
+    this.addEventListener("change", (e) => {
+      const input = this.querySelector("input, textarea, select");
+      if (!input || e.target !== input) return;
+      sync();
+      this._emitForm("contour:change");
+    });
+    // R36-079: submit-attempt invalid event on native input reflects aria-invalid/describedby
+    // and focuses the first invalid control in the form instead of dropping focus to body.
+    this.addEventListener("invalid", (e) => {
+      const input = this.querySelector("input, textarea, select");
+      if (!input || e.target !== input) return;
+      reflectValidity();
+      const form = input.form || this.closest("form");
+      if (form && !_invalidSweepForms.has(form)) {
+        _invalidSweepForms.add(form);
+        queueMicrotask(() => _invalidSweepForms.delete(form));
+        try { input.focus(); } catch (err) {}
+      }
+    }, true);
+// Inline validation on blur: reflect validity via aria-invalid; focusout bubbles, blur doesn't.
+    this.addEventListener("focusout", (e) => {
+      const input = this.querySelector("input, textarea, select");
+      if (!input || e.target !== input) return;
+      reflectValidity();
     }, true);
     sync();
   };

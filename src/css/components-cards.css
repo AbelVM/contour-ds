@@ -84,13 +84,6 @@
     }
   }
 
-  /* Container query: reduce padding when the card is narrow. */
-  @container (inline-size < 16rem) {
-    .c-card {
-      padding: var(--space-md);
-    }
-  }
-
   @supports (font-size: 1cqi) {
     .c-card__title {
       font-size: clamp(var(--type-body), 4cqi, var(--type-h4));
@@ -213,6 +206,8 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-xs);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
     padding-block-start: var(--space-lg);
     border-block-start: 1px solid var(--color-border);
   }
@@ -286,7 +281,7 @@
     font-weight: var(--weight-bold);
     letter-spacing: var(--tracking-heading);
     color: var(--color-text-strong);
-    margin-block: calc(var(--space-2xs) * var(--density, 1)) 0;
+    margin-block: var(--space-2xs) 0;
   }
 
   .c-section-head__desc {
@@ -322,7 +317,8 @@
     grid-template-columns: minmax(calc(6rem * var(--density, 1)), auto) minmax(0, 1fr);
     gap: var(--space-sm);
     align-items: baseline;
-    padding-block: calc(var(--space-2xs) * var(--density, 1));
+    min-inline-size: 0;
+    padding-block: var(--space-2xs);
     border-block-end: 1px dashed var(--color-border-subtle);
   }
 
@@ -339,6 +335,8 @@
     color: var(--color-text-strong);
     font-variant-numeric: tabular-nums slashed-zero;
     text-align: end;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
   }
 
   .c-readout__value--accent {
@@ -376,7 +374,7 @@
 /* 8. STAT / METRIC */
   .c-stat {
     display: grid;
-    gap: calc(var(--space-3xs) * var(--density, 1));
+    gap: var(--space-3xs);
     align-content: start;
   }
 
@@ -416,7 +414,7 @@
   .c-stat__delta {
     display: inline-flex;
     align-items: center;
-    gap: calc(var(--space-3xs) * var(--density, 1));
+    gap: var(--space-3xs);
     font-family: var(--font-mono);
     font-size: var(--type-xs);
     color: var(--color-success-text);

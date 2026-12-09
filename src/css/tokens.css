@@ -570,6 +570,24 @@
      re-declared here too, because a custom property is substituted eagerly at
      the element that declares it — `--density-row` inherited from `:root`
      would otherwise keep the root spacing inside a nested density scope. */
+  /* R36-054: comfortable scope re-declares the default scale so a comfortable
+     island nested inside a compact/roomy region resets --density and --space-*. */
+  [data-density="comfortable"] {
+    --space-3xs: 0.25rem;
+    --space-2xs: 0.5rem;
+    --space-xs: 0.75rem;
+    --space-sm: 1rem;
+    --space-md: 1.25rem;
+    --space-lg: 1.75rem;
+    --space-xl: 2.5rem;
+    --space-2xl: 3.5rem;
+    --space-3xl: 5rem;
+    --density: 1;
+    --density-type: 1;
+    --density-row: calc(var(--space-2xs) * 2);
+    --map-attribution-padding-inline: var(--space-2xs);
+    --map-attribution-gap: var(--space-2xs);
+  }
   [data-density="compact"] {
     --space-3xs: 0.18rem;
     --space-2xs: 0.36rem;

@@ -145,7 +145,7 @@
     border-radius: var(--radius-md);
     background: var(--color-primary-soft);
     color: var(--color-primary);
-    margin-block-end: calc(var(--space-3xs) * var(--density, 1));
+    margin-block-end: var(--space-3xs);
     /* A quiet arrival: the chip settles into place once, like a marker
        dropped on a chart. Opacity + transform only; the global
        prefers-reduced-motion reset collapses it. */

@@ -419,10 +419,10 @@
   .c-saved-view__thumb {
     inline-size: 100%;
     block-size: 9rem;
-    /* R35-100: nested radius arithmetic — parent radius = thumb radius + card
-       padding, so the thumb never extends past the card edge with a mismatched
-       corner. */
-    border-radius: calc(var(--radius-md) - var(--space-sm));
+    /* R35-100 / R36-057: nested radius arithmetic — parent radius minus card
+       padding, clamped explicitly to 0 so inset >= radius never relies on
+       negative-value invalidation. */
+    border-radius: max(0px, calc(var(--radius-md) - var(--space-sm)));
     background: var(--color-surface-2);
     overflow: clip;
   }
@@ -521,6 +521,7 @@
        parent by the padding amount at 390px (R28-18 / GC-04 / RT-01). */
     inline-size: min(34rem, 100%);
     block-size: min(40rem, 100vh);
+    block-size: min(40rem, 100dvh);
     contain: layout;
   }
   /* The component mirrors `open` onto the host but nothing read it, so the */

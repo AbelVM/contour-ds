@@ -1469,17 +1469,17 @@ No naming or ownership boundary change is recommended. The fix should be increme
 | R35-027 | ✅ landed (batch 5) | Re-order dashboard toolbar for narrow screens | P1 | High | Medium | M | Column title + single-row scroll strip below 40rem. |
 | R35-028 | ✅ landed (batch 5) | Replace 38% map panel split with mobile drawer/stack | P1 | High | Medium | M | Stacked map over bounded panel below 40rem. |
 | R35-029 | ✅ landed (batch 5) | Replace template `100vh` with dynamic viewport | P1 | High | Low | S | 100dvh after 100vh fallback. |
-| R35-030 | ✅ landed (batch 7 sweep) | Convert guide-like inline starter styles to recipes | P2 | Medium | Low | M | Keep runtime values only inline. |
+| R35-030 | 🟡 partial (templates retain inline `<style>`; carried to R36-014) | Convert guide-like inline starter styles to recipes | P2 | Medium | Low | M | Keep runtime values only inline. |
 | R35-031 | ✅ landed (batch 2) | Replace stale Storybook overview counts | P1 | Very high | Medium | S | 258/322 or derived text. |
-| R35-032 | ✅ landed (batch 8) | Remediate 96 Storybook a11y-error files | P1 | Very high | High | XL | Triage by violation and component. |
-| R35-033 | ✅ landed (batch 7 sweep) | Raise visual baseline coverage from 37/250 | P1 | Very high | Medium | L | Add per-element matrix. |
+| R35-032 | ⬜ open (96 error / 4 todo unchanged; carried to R36-019) | Remediate 96 Storybook a11y-error files | P1 | Very high | High | XL | Triage by violation and component. |
+| R35-033 | 🟡 partial (37/250 baselines unchanged; carried to R36-020) | Raise visual baseline coverage from 37/250 | P1 | Very high | Medium | L | Add per-element matrix. |
 | R35-034 | ✅ landed (batch 2) | Derive every count from inventory across artifacts | P1 | High | Medium | M | Stamp all guide/Storybook/docs surfaces. |
 | R35-035 | ✅ landed (batch 7 sweep) | Add a visual editorial rhythm to dense guide sections | P2 | Medium | Low | M | Break repeated specimen grids intentionally. |
 | R35-036 | ✅ landed (R35 batch 6 sweep) | Split Storybook large map and axe chunks | P2 | Medium | Medium | M | Improve workshop cold load. |
 | R35-037 | ✅ landed (batch 2) | Add a Storybook count/stamp CI gate | P1 | Very high | Medium | S | Fail on stale count claims. |
 | R35-038 | ✅ landed (batch 1) | Remove or correctly classify 8 stale CSS ledger entries | P1 | High | Medium | S | Restore green `check-dead-css`. |
 | R35-039 | ✅ landed (batch 1) | Prove clean fixed-point build in CI | P1 | Very high | Medium | M | Build twice, diff zero. |
-| R35-040 | ✅ landed (batch 7 sweep) | Add mixed-surface bundle cold-load budget | P2 | Medium | Medium | M | Sum and isolate 4 surface bundles. |
+| R35-040 | 🟡 partial (per-bundle budgets pass; mixed budget carried to R36-024) | Add mixed-surface bundle cold-load budget | P2 | Medium | Medium | M | Sum and isolate 4 surface bundles. |
 | R35-041 | ✅ landed and measured this pass | Preserve clean-tarball/starter checks | P1 | Very high | Low | S | 7/7 starters passed. |
 | R35-042 | ✅ landed and measured this pass | Preserve reflow/responsive gate | P1 | Very high | Low | S | 48/48 measurements passed. |
 | R35-043 | ✅ landed and measured this pass | Preserve popover/data/map/overlay stress gates | P1 | Very high | Low | M | Passed in R35. |

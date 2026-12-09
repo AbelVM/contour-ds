@@ -4,7 +4,7 @@
 /* 11. FORM CONTROLS */
   .c-field {
     display: grid;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
   }
 
   .c-field__label {
@@ -24,7 +24,7 @@
   .c-field__error {
     display: flex;
     align-items: center;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     font-size: var(--type-xs);
     color: var(--color-danger-text);
     opacity: 1;
@@ -44,7 +44,7 @@
 
   .c-field-group {
     display: grid;
-    gap: calc(var(--space-xs) * var(--density, 1));
+    gap: var(--space-xs);
     padding: var(--space-xs);
     border: 1px solid var(--color-control-edge);
     border-radius: var(--radius-md);
@@ -75,7 +75,7 @@
   .c-field-group__error {
     display: flex;
     align-items: center;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     font-size: var(--type-xs);
     color: var(--color-danger-text);
   }
@@ -130,7 +130,7 @@
     min-inline-size: 0;
     max-inline-size: 100%;
     min-block-size: var(--target-control);
-    padding: calc(var(--space-xs) * var(--density, 1)) calc(var(--space-sm) * var(--density, 1));
+    padding: var(--space-xs) var(--space-sm);
     border: 1px solid var(--color-control-edge);
     border-radius: var(--radius-md);
     background: var(--color-surface-1);
@@ -207,7 +207,7 @@
     appearance: none;
     overflow: hidden;
     min-block-size: var(--target-control);
-    padding-inline-end: calc(var(--space-xl) * var(--density, 1));
+    padding-inline-end: var(--space-xl);
     text-overflow: ellipsis;
     white-space: nowrap;
     background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
@@ -235,7 +235,7 @@
 
   .c-input-group svg {
     position: absolute;
-    inset-inline-start: calc(var(--space-xs) * var(--density, 1));
+    inset-inline-start: var(--space-xs);
     inline-size: 1rem;
     block-size: 1rem;
     color: var(--color-text-subtle);
@@ -243,14 +243,16 @@
   }
 
   .c-input-group .c-input {
-    padding-inline-start: calc(var(--space-xl) * var(--density, 1));
+    padding-inline-start: var(--space-xl);
   }
 
   /* -- Range --------------------------------------------------------- */
-  /* R35-083: the block reserves the thumb's 1.12 hover-scale envelope so the
-     thumb never crosses the control's own edge at compact density. */
+  /* R35-083 / R36-006: block-size reserves the vertical 1.12 hover-scale
+     envelope; padding-inline reserves the horizontal 6% overhang at track
+     extremes so the thumb never paints past the input's inline edge. */
   .c-range {
     inline-size: 100%;
+    padding-inline: 2px;
     appearance: none;
     /* R35-071: floor the range hit area at 24px (was 1.5rem×density = 20px). */
     block-size: max(24px, calc(1.75rem * var(--density, 1)));
@@ -282,8 +284,8 @@
 
   .c-range::-webkit-slider-thumb {
     appearance: none;
-    inline-size: calc(var(--space-md) * var(--density, 1));
-    block-size: calc(var(--space-md) * var(--density, 1));
+    inline-size: var(--space-md);
+    block-size: var(--space-md);
     margin-block-start: calc(var(--space-2xs) * -1 * var(--density, 1));
     border-radius: 50%;
     background: var(--color-surface-1);
@@ -293,8 +295,8 @@
   }
 
   .c-range::-moz-range-thumb {
-    inline-size: calc(var(--space-md) * var(--density, 1));
-    block-size: calc(var(--space-md) * var(--density, 1));
+    inline-size: var(--space-md);
+    block-size: var(--space-md);
     border-radius: 50%;
     background: var(--color-surface-1);
     border: var(--border-width-thick) solid var(--color-primary);
@@ -343,7 +345,7 @@
   .c-switch {
     display: inline-flex;
     align-items: center;
-    gap: calc(var(--space-xs) * var(--density, 1));
+    gap: var(--space-xs);
     cursor: pointer;
     font-size: var(--type-sm);
     color: var(--color-text);
@@ -352,7 +354,7 @@
 .c-switch__input {
       appearance: none;
       position: relative;
-     inline-size: calc(var(--space-xl) * var(--density, 1));
+     inline-size: var(--space-xl);
     block-size: calc(1.4rem * var(--density, 1));
       margin: 0;
       border-radius: var(--radius-pill);
@@ -378,8 +380,8 @@
     position: absolute;
     inset-block-start: 50%;
     inset-inline-start: 2px;
-    inline-size: calc(var(--space-sm) * var(--density, 1));
-    block-size: calc(var(--space-sm) * var(--density, 1));
+    inline-size: var(--space-sm);
+    block-size: var(--space-sm);
     border-radius: 50%;
     background: var(--color-surface-1);
     box-shadow: var(--shadow-xs);
@@ -393,7 +395,7 @@
   }
 
   .c-switch__input:checked::after {
-    transform: translateY(-50%) translateX(calc(var(--space-sm) * var(--density, 1)));
+    transform: translateY(-50%) translateX(var(--space-sm));
     background: var(--color-on-primary-solid);
   }
 

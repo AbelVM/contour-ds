@@ -166,7 +166,7 @@
   .c-workspace-shell__inspector-toggle {
     display: none;
     align-items: center;
-    gap: calc(var(--space-2xs) * var(--density, 1));
+    gap: var(--space-2xs);
     min-block-size: var(--target-control);
     padding-inline: var(--space-sm);
     border: 1px solid var(--color-border);
@@ -258,6 +258,7 @@
 
   .c-docs-shell__article {
     min-inline-size: 0;
+    overflow-wrap: anywhere;
   }
 
   .c-docs-shell__header {
@@ -405,6 +406,8 @@
   }
 
   .c-dash-toolbar__title {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
     font-family: var(--font-display);
     font-size: var(--type-h3);
     font-weight: var(--weight-semibold);
@@ -420,6 +423,32 @@
   }
   .c-dash-toolbar__actions > * {
     min-inline-size: 0;
+  }
+  /* R36-001/046: at narrow widths the flat wrapping toolbar grew before the KPIs.
+     Collapse it to a title over a single-row horizontal action strip; children
+     must not shrink below content width so the strip scrolls instead of crushing. */
+  @media (width < 40rem) {
+    .c-dash-toolbar {
+      flex-direction: column;
+      align-items: stretch;
+      min-inline-size: 0;
+    }
+    .c-dash-toolbar__actions {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      margin-inline-start: 0;
+      padding-block-end: var(--space-2xs);
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+    .c-dash-toolbar__actions::-webkit-scrollbar {
+      display: none;
+    }
+    .c-dash-toolbar__actions > * {
+      flex: 0 0 auto;
+    }
   }
 
   .c-dash-kpi-row {

@@ -18,13 +18,13 @@ const VITE = join(ROOT, "node_modules", ".bin", "vite");
 const failures = [];
 const fail = (m) => { failures.push(m); console.error("FAIL:", m); };
 
-// Dev-only: needs `npm install --no-save tailwindcss @tailwindcss/vite`. If the
-// plugin is absent, SKIP with a clear message (not a silent pass).
+// Dev-only: needs `npm install --no-save tailwindcss @tailwindcss/vite`. Exit
+// non-zero when absent so a skipped check cannot read as passing.
 try {
   readFileSync(join(ROOT, "node_modules", "@tailwindcss", "vite", "package.json"));
 } catch {
-  console.log("tailwind-build: SKIP — install with `npm install --no-save tailwindcss @tailwindcss/vite`");
-  process.exit(0);
+  console.error("tailwind-build: FAIL — tailwindcss / @tailwindcss/vite not installed (install with `npm install --no-save tailwindcss @tailwindcss/vite`)");
+  process.exit(1);
 }
 
 // Build inside the repo's tmp/ so the repo's node_modules resolves the plugin.

@@ -142,6 +142,45 @@ const MEASURE = () => {
     unclippedWraps.push(wrap.getBoundingClientRect().right);
   }
 
+  // Squish arm (R36-003/R36-053): detect flex/control items crushed below their
+  // longest-word width (e.g. "Comfortable" wrapped into a 1-char vertical column
+  // by `min-inline-size: 0; overflow-wrap: anywhere`, which leaves scrollWidth == clientWidth).
+  // Measure each word's rendered line boxes in place via Range.getClientRects():
+  // if any single non-whitespace word splits across >1 line box, it is crushed.
+  const squished = [];
+  const candidates = document.querySelectorAll(
+    ".c-segmented__option, .c-segmented > button, .c-segmented > label, .c-dash-freshness, .c-instrument__item, .c-dash-toolbar__actions > *, .c-tabs__tab"
+  );
+  const range = document.createRange();
+  for (const el of candidates) {
+    if (el.closest(".visually-hidden")) continue;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    const cs = getComputedStyle(el);
+    if (cs.display === "none" || cs.visibility === "hidden") continue;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let node;
+    let crushedWord = null;
+    while ((node = walker.nextNode())) {
+      const val = node.nodeValue || "";
+      const re = /\S{3,}/g;
+      let m;
+      while ((m = re.exec(val)) !== null) {
+        range.setStart(node, m.index);
+        range.setEnd(node, m.index + m[0].length);
+        if (range.getClientRects().length > 1) {
+          crushedWord = m[0];
+          break;
+        }
+      }
+      if (crushedWord) break;
+    }
+    if (crushedWord) {
+      const who = el.tagName.toLowerCase() + (typeof el.className === "string" && el.className.trim() ? "." + el.className.trim().split(/\s+/)[0] : "");
+      squished.push({ who, text: crushedWord.slice(0, 24), width: Math.round(r.width), height: Math.round(r.height) });
+    }
+  }
+
   return {
     overflow: de.scrollWidth - vw,
     scrollW: de.scrollWidth,
@@ -152,6 +191,7 @@ const MEASURE = () => {
     mask: getComputedStyle(document.body).overflowX,
     overflowingComponents: [...new Set(overflowingComponents)],
     unclippedWraps,
+    squished: squished.slice(0, 5),
     bodyBg: getComputedStyle(document.body).backgroundColor,
   };
 };
@@ -214,6 +254,9 @@ try {
         for (const v of r.unclippedWraps || []) {
           failures.push(`${page_path} ${theme} ${view.label}: standalone .c-table-wrap does not clip its table (wrap right edge ${v}px vs clientW ${r.clientW}px)`);
         }
+        for (const s of r.squished || []) {
+          failures.push(`${page_path} ${theme} ${view.label}: squished control ${s.who} ("${s.text}") width=${s.width}px height=${s.height}px`);
+        }
       }
       await ctx.close();
     }
@@ -230,6 +273,23 @@ try {
   }
   if (themeStyles["index.html"] && themeStyles["index.html"].light !== themeStyles["index.html"].dark) {
     proofs.push(`theme axis moves a computed style on index.html: ${themeStyles["index.html"].light} -> ${themeStyles["index.html"].dark}`);
+  }
+
+  // Self-test arm (R36-003): verify the squish detector catches a planted
+  // 1-char vertical crush before trusting the sweep.
+  const selfCtx = await browser.newContext({ viewport: { width: 320, height: 844 } });
+  const selfPage = await selfCtx.newPage();
+  await selfPage.setContent(`<!doctype html><html><body>
+    <div style="display:flex;width:40px">
+      <button class="c-segmented__option" style="min-width:0;overflow-wrap:anywhere;padding:4px">Comfortable</button>
+    </div>
+  </body></html>`);
+  const selfRes = await selfPage.evaluate(MEASURE);
+  await selfCtx.close();
+  if (!selfRes.squished || !selfRes.squished.length) {
+    failures.push("check-reflow self-test: squish detector failed to catch planted crushed segmented option");
+  } else {
+    proofs.push(`squish self-test caught planted crush (${selfRes.squished[0].who} "${selfRes.squished[0].text}" width=${selfRes.squished[0].width}px height=${selfRes.squished[0].height}px)`);
   }
 
   const ctxNoJs = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });

@@ -411,7 +411,7 @@
     inset-inline-start: 100%;
     margin-inline-start: var(--space-3xs);
     display: none;
-    z-index: 10;
+    z-index: var(--z-raised);
   }
   .c-menu__item[aria-haspopup="menu"][aria-expanded="true"] > .c-menu,
   li[aria-haspopup="menu"][aria-expanded="true"] > .c-menu {
@@ -665,7 +665,7 @@
   /* Loading states reserve the space they will occupy, so nothing jumps
      when the data lands. */
   .c-reserved {
-    min-block-size: calc(var(--space-md) * var(--density, 1));
+    min-block-size: var(--space-md);
   }
 
   /* Destructive actions are named as such, never disguised. */

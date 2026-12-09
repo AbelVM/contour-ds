@@ -346,9 +346,20 @@
     .c-range::-moz-range-thumb {
       background: Highlight;
     }
-    .c-segmented__option[aria-checked="true"] {
+    .c-segmented__option[aria-checked="true"],
+    .c-segmented__option[aria-pressed="true"],
+    .c-segmented__option:has(> input[type="radio"]:checked) {
       background: Highlight;
       color: HighlightText;
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+      forced-color-adjust: none;
+    }
+    .c-pagination__link[aria-current="page"] {
+      background: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+      forced-color-adjust: none;
     }
     .c-tabs__tab[aria-selected="true"] {
       border-color: Highlight;

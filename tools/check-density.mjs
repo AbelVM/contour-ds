@@ -26,6 +26,11 @@ for (const f of files) {
   const css = readFileSync(`${CSS_DIR}/${f}`, "utf8");
   const m = (css.match(/var\(--density/g) || []).length;
   const s = (css.match(/var\(--space-/g) || []).length;
+  const doubleScale = css.match(/calc\(\s*var\(--space-[a-z0-9-]+\)\s*\*\s*var\(--density/g);
+  if (doubleScale && doubleScale.length) {
+    console.error(`check-density: ${f} has ${doubleScale.length} double-scaled calc(var(--space-*) * var(--density)) expression(s) — --space-* already scales in [data-density] scopes.`);
+    process.exit(1);
+  }
   handMult += m;
   spaceUses += s;
   if (m) perFile[f] = m;
@@ -34,7 +39,7 @@ for (const f of files) {
 // The floor: the hand-multiplication count when the gate landed. It may only
 // fall. A rise means a new hand multiplication was added instead of using the
 // scale (or a ledgered exemption).
-const FLOOR = 505;
+const FLOOR = 295;
 
 if (handMult > FLOOR) {
   console.error(`check-density: hand multiplications rose to ${handMult} (floor ${FLOOR}) — a new calc(var(--space-*) * var(--density)) was added; use the scale or ledger it`);
