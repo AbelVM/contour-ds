@@ -37,10 +37,10 @@ const colourHits = noData.match(colourRe);
 if (colourHits && colourHits.length) errors.push(`raw colour values found: ${colourHits.length} (${colourHits.slice(0,5).join(", ")})`);
 
 // Geometry rules (allow the popup-tip triangle)
-const geomProps = /\b(width|height|padding(?:-[a-z]+)?|margin(?:-[a-z]+)?|top|left|right|bottom|transform|inset)\s*:/g;
+const geomProps = /(?<!line-)(?<!font-)(?<!border-)\b(width|height|padding(?:-[a-z]+)?|margin(?:-[a-z]+)?|top|left|right|bottom|transform|inset)\s*:/g;
 const geomHits = [];
 let m;
-const geomRe = /\b(width|height|padding(?:-[a-z]+)?|margin(?:-[a-z]+)?|top|left|right|bottom|transform|inset)\s*:/g;
+const geomRe = /(?<!line-)(?<!font-)(?<!border-)\b(width|height|padding(?:-[a-z]+)?|margin(?:-[a-z]+)?|top|left|right|bottom|transform|inset)\s*:/g;
 // Walk rule by rule
 const ruleRe = /([^{}]+)\{([^{}]*)\}/g;
 let ruleCount = 0;
