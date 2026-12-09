@@ -3090,7 +3090,7 @@
         },
         {
           "name": "contour-docs-nav",
-          "description": "Contour component `c-docs-nav` (composition). Elements: c-docs-nav__badge, c-docs-nav__chevron, c-docs-nav__empty, c-docs-nav__error, c-docs-nav__group, c-docs-nav__group-title, c-docs-nav__link, c-docs-nav__link--nested, c-docs-nav__list, c-docs-nav__list--nested, c-docs-nav__loading. Parts: docs-nav. Slots: (default).",
+          "description": "Contour component `c-docs-nav` (composition). Elements: c-docs-nav__badge, c-docs-nav__chevron, c-docs-nav__empty, c-docs-nav__error, c-docs-nav__group, c-docs-nav__group-title, c-docs-nav__link, c-docs-nav__link--nested, c-docs-nav__list, c-docs-nav__list--nested, c-docs-nav__loading, c-docs-nav__pager-arrow, c-docs-nav__pager-arrow--flip. Parts: docs-nav. Slots: (default).",
           "attributes": [
             {
               "name": "cache-key",

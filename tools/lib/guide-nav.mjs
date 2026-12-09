@@ -23,10 +23,13 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 /** Replace the three link lists with markers, returning the data they carried. */
 export function liftNav(prefix, suffix) {
   const nav = {};
-  const cut = (src, openTag, open, close, key) => {
-    const at = src.indexOf(openTag);
-    if (at < 0) throw new Error(`guide-nav: ${openTag} not found`);
-    const start = at + openTag.length;
+  const cut = (src, openRe, open, close, key) => {
+    // Regex open-tag match: the shell may carry extra attributes (e.g.
+    // tabindex on the in-page nav) without breaking extraction.
+    const m = src.match(openRe);
+    if (!m) throw new Error(`guide-nav: ${openRe} not found`);
+    const openTag = m[0];
+    const start = m.index + openTag.length;
     // the list ends at the matching close of the element that opened it
     const end = src.indexOf(`</${openTag.match(/^<(\w+)/)[1]}>`, start);
     if (end < 0) throw new Error(`guide-nav: no close for ${openTag}`);
@@ -44,8 +47,8 @@ export function liftNav(prefix, suffix) {
     });
     return src.slice(0, start) + `\n${open}\n${close}\n        ` + src.slice(end);
   };
-  let p = cut(prefix, '<nav class="ds-rail__list" data-spy data-command-nav aria-label="Design system contents">', RAIL_OPEN, RAIL_CLOSE, "rail");
-  p = cut(p, '<nav class="ds-inpage-nav" aria-label="In-page sections">', MOBILE_OPEN, MOBILE_CLOSE, "mobile");
+  let p = cut(prefix, /<nav class="ds-rail__list"[^>]*>/, RAIL_OPEN, RAIL_CLOSE, "rail");
+  p = cut(p, /<nav class="ds-inpage-nav"[^>]*>/, MOBILE_OPEN, MOBILE_CLOSE, "mobile");
   // the footer is columns of links, so it needs its own shape
   const fAt = suffix.indexOf('<div class="c-footer__links">');
   if (fAt < 0) throw new Error("guide-nav: footer links not found");

@@ -225,7 +225,7 @@
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-265">&lt;div class="c-map-footer" style="min-block-size: 4rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-265">&lt;div class="c-map-footer" role="region" aria-label="Map footer" tabindex="0" style="min-block-size: 4rem; border: 1px solid var(--color-border); border-radius: var(--radius-md)"&gt;
   &lt;div class="c-box"&gt;
     &lt;p style="font-size: var(--type-sm)"&gt;Cell 1&lt;/p&gt;
   &lt;/div&gt;
@@ -1365,7 +1365,7 @@
 
 
 
-          <div class="ds-panel ds-panel--spaced">
+          <div class="ds-example" data-generated="wrap"><div class="ds-panel ds-panel--spaced">
             <h3 class="ds-panel__title">Worked workflow: route planning</h3>
             <p class="muted ds-panel__prose ds-panel__prose--loose">
               One spatial task end to end, composed from shipped blocks: choose layers on the
@@ -1377,7 +1377,7 @@
             <div class="grid grid--2">
               <div class="c-map-area c-dash-map">
                 <div class="c-map-panel c-map-panel--top c-map-panel--left" role="group" aria-label="Map layers">
-                  <contour-layer-panel items='[{"name":"Evac routes","visible":true},{"name":"Hazard zones","visible":false}]'></contour-layer-panel>
+                  <contour-layer-panel items="[{&quot;name&quot;:&quot;Evac routes&quot;,&quot;visible&quot;:true},{&quot;name&quot;:&quot;Hazard zones&quot;,&quot;visible&quot;:false}]"></contour-layer-panel>
                 </div>
                 <div class="c-map-panel c-map-panel--bottom c-map-panel--left" role="group" aria-label="Cursor readout" tabindex="0">
                   <div class="c-readout" data-precision="5">
@@ -1401,7 +1401,63 @@
                 <p class="muted u-type-xs">Provenance: USGS 3DEP · 2024-11-02 · Caltrans PeMS 5-min bins</p>
               </div>
             </div>
-          </div>
+          </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-271" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-271">&lt;div class="grid grid--2"&gt;
+  &lt;div class="c-map-area c-dash-map"&gt;
+    &lt;div class="c-map-panel c-map-panel--top c-map-panel--left" role="group" aria-label="Map layers"&gt;
+      &lt;contour-layer-panel items="[{&amp;quot;name&amp;quot;:&amp;quot;Evac routes&amp;quot;,&amp;quot;visible&amp;quot;:true},{&amp;quot;name&amp;quot;:&amp;quot;Hazard zones&amp;quot;,&amp;quot;visible&amp;quot;:false}]"&gt;&lt;/contour-layer-panel&gt;
+    &lt;/div&gt;
+    &lt;div class="c-map-panel c-map-panel--bottom c-map-panel--left" role="group" aria-label="Cursor readout" tabindex="0"&gt;
+      &lt;div class="c-readout" data-precision="5"&gt;
+        &lt;div class="c-readout__row"&gt;
+          &lt;span class="c-readout__key"&gt;Cursor&lt;/span&gt;
+          &lt;span class="c-readout__value c-readout__value--coord"&gt;37.82720, -122.49970&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="c-readout__row"&gt;
+          &lt;span class="c-readout__key"&gt;Field&lt;/span&gt;
+          &lt;span class="c-readout__value"&gt;312 m · 3DEP&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;span class="c-readout__order"&gt;lon, lat&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="c-stack"&gt;
+    &lt;div class="c-kpi"&gt;
+      &lt;div class="c-kpi__head"&gt;
+        &lt;span class="c-kpi__label"&gt;Open routes&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;span class="c-kpi__value"&gt;842&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;button class="c-btn c-btn--primary c-btn--block" type="button"&gt;Compute route&lt;/button&gt;
+    &lt;ol class="c-stack c-landing-steps"&gt;
+      &lt;li class="c-row"&gt;
+        &lt;span class="c-eyebrow"&gt;1 · Graph&lt;/span&gt;
+        &lt;span class="muted u-type-sm"&gt;OpenFreeMap tiles → routable profile&lt;/span&gt;
+      &lt;/li&gt;
+      &lt;li class="c-row"&gt;
+        &lt;span class="c-eyebrow"&gt;2 · Cost&lt;/span&gt;
+        &lt;span class="muted u-type-sm"&gt;Every edge carries its weight&lt;/span&gt;
+      &lt;/li&gt;
+      &lt;li class="c-row"&gt;
+        &lt;span class="c-eyebrow"&gt;3 · Path&lt;/span&gt;
+        &lt;span class="muted u-type-sm"&gt;Lowest-cost sequence, with the breakdown&lt;/span&gt;
+      &lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
 
 
 
@@ -1444,13 +1500,13 @@
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-271" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-272" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-271">&lt;contour-code language="js" code="const x = 1;"&gt;&lt;/contour-code&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-272">&lt;contour-code language="js" code="const x = 1;"&gt;&lt;/contour-code&gt;</code></pre>
                       </div>
                     </details></div>
 

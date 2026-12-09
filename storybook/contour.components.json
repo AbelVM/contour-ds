@@ -4,7 +4,7 @@
   "generatedBy": "tools/build.mjs, from tools/lib/inventory.mjs",
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
-    "blocks": 269,
+    "blocks": 268,
     "elements": 1041,
     "variants": 168,
     "states": 496,
@@ -6453,7 +6453,7 @@
       "vars": [],
       "inputs": [],
       "renderedIn": {
-        "guide": false,
+        "guide": true,
         "templates": [
           "dashboard"
         ]
@@ -8283,9 +8283,10 @@
       "maturity": "composition",
       "sheets": [
         "components-docs.css",
-        "components-misc-contract.css"
+        "components-misc-contract.css",
+        "patterns.css"
       ],
-      "rules": 37,
+      "rules": 39,
       "elements": [
         "c-docs-nav__badge",
         "c-docs-nav__chevron",
@@ -8297,7 +8298,9 @@
         "c-docs-nav__link--nested",
         "c-docs-nav__list",
         "c-docs-nav__list--nested",
-        "c-docs-nav__loading"
+        "c-docs-nav__loading",
+        "c-docs-nav__pager-arrow",
+        "c-docs-nav__pager-arrow--flip"
       ],
       "variants": [],
       "states": [
@@ -8400,38 +8403,6 @@
         "templates": [
           "documentation"
         ]
-      }
-    },
-    {
-      "name": "c-docs-pager",
-      "maturity": "complete-widget",
-      "sheets": [
-        "patterns.css"
-      ],
-      "rules": 2,
-      "elements": [
-        "c-docs-pager__arrow",
-        "c-docs-pager__arrow--flip"
-      ],
-      "variants": [],
-      "states": [],
-      "attributes": [],
-      "booleanAttributes": [],
-      "numberAttributes": [],
-      "defaultValue": null,
-      "controlledProperties": [],
-      "propertyMetadata": {},
-      "slots": [],
-      "parts": [],
-      "events": [],
-      "formAssociated": false,
-      "keyboard": [],
-      "tokens": [],
-      "vars": [],
-      "inputs": [],
-      "renderedIn": {
-        "guide": false,
-        "templates": []
       }
     },
     {
@@ -13491,7 +13462,7 @@
       "vars": [],
       "inputs": [],
       "renderedIn": {
-        "guide": false,
+        "guide": true,
         "templates": [
           "landing"
         ]
@@ -16729,7 +16700,9 @@
       "inputs": [],
       "renderedIn": {
         "guide": true,
-        "templates": []
+        "templates": [
+          "landing"
+        ]
       }
     },
     {

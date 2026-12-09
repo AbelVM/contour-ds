@@ -201,7 +201,7 @@
   &lt;div class="c-map-slot" style="aspect-ratio: 16 / 9;"&gt;
     &lt;div data-map role="region" aria-label="Map canvas — a live MapLibre map on MapLibre demo tiles (field workspace); the consumer owns this element"&gt;&lt;/div&gt;
     &lt;div class="c-map-slot__chrome"&gt;
-      &lt;div class="c-map-panel c-map-panel--top c-map-panel--left"&gt;
+      &lt;div class="c-map-panel c-map-panel--top c-map-panel--left" role="group" aria-label="Map layers"&gt;
         &lt;div class="c-segmented" data-theme-set role="group" aria-label="Theme set"&gt;
           &lt;button type="button" data-theme-value&gt;Default&lt;/button&gt;
           &lt;button type="button" data-theme-value="daylight"&gt;Daylight&lt;/button&gt;
@@ -249,7 +249,7 @@
       &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
-  &lt;div class="c-map-footer"&gt;
+  &lt;div class="c-map-footer" role="region" aria-label="Map footer" tabindex="0"&gt;
     &lt;div class="c-survey"&gt;
       &lt;span class="c-survey__value"&gt;184,320&lt;/span&gt;
       &lt;span class="c-survey__sep"&gt;·&lt;/span&gt;
@@ -1337,7 +1337,7 @@
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-195">&lt;div class="c-table-wrap"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-195">&lt;div class="c-table-wrap" role="region" aria-label="Table" tabindex="0"&gt;
   &lt;table class="c-table c-table--dense" data-ladder&gt;
     &lt;caption&gt;
       Decimal places against ground resolution, latitude direction

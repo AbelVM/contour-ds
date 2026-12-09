@@ -3973,6 +3973,12 @@
 
   .c-table {
     inline-size: 100%;
+    /* R36-001 family: with table-layout:fixed + width:100% the wrap never
+       scrolls and columns crush at narrow widths (sort labels squeezed to
+       15px at 320px). A min-inline-size floor makes .c-table-wrap the
+       scroller it exists to be. Tables are wrap-mandatory (check-reflow
+       refuses a bare table.c-table), so the floor cannot overflow a page. */
+    min-inline-size: 34rem;
     border-collapse: collapse;
     font-size: var(--type-sm);
     table-layout: fixed;
@@ -15061,11 +15067,11 @@
   }
 
   /* Documentation template pager arrows */
-  .c-docs-pager__arrow {
+  .c-docs-nav__pager-arrow {
     inline-size: 0.85rem;
     block-size: 0.85rem;
   }
-  .c-docs-pager__arrow--flip {
+  .c-docs-nav__pager-arrow--flip {
     transform: rotate(180deg);
   }
 }

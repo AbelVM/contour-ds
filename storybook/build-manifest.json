@@ -1,7 +1,7 @@
 {
   "version": "1.17.0",
-  "builtAt": "2026-12-09T19:22:23.128Z",
-  "sourceRevision": "50b837d9a1ecab66156f1400b4085d7430f26c97",
+  "builtAt": "2026-12-09T19:58:26.439Z",
+  "sourceRevision": "e99728d5877516b640dfeb60a456ec2f31120cfa",
   "sources": {
     "src/css/base.css": {
       "bytes": 15139,
@@ -54,9 +54,9 @@
       "sha256": "98121087e73e2c9e"
     },
     "src/css/components-display.css": {
-      "bytes": 30572,
-      "mtimeMs": 1796833643013.488,
-      "sha256": "5b228cf3978a35e8"
+      "bytes": 30972,
+      "mtimeMs": 1796845107502.3328,
+      "sha256": "8f4f6b714a515ac8"
     },
     "src/css/components-docs.css": {
       "bytes": 25413,
@@ -424,14 +424,14 @@
       "sha256": "e3c004dac0dd251e"
     },
     "index.html": {
-      "bytes": 1838145,
-      "mtimeMs": 1796843991489.792,
-      "sha256": "eab87e55093473ca"
+      "bytes": 1849259,
+      "mtimeMs": 1796846206366.942,
+      "sha256": "46f4f57692a771df"
     }
   },
   "outputs": {
-    "contour.css": 512833,
-    "contour.min.css": 336193,
+    "contour.css": 513233,
+    "contour.min.css": 336215,
     "contour.js": 89404,
     "contour.min.js": 37881,
     "contour.tokens.json": 67634,
@@ -440,10 +440,10 @@
     "docs/index.json": 7189,
     "registry/registry.json": 8952,
     "svg/contour-mark.svg": 1727,
-    "surfaces/contour-core.min.css": 230700,
-    "surfaces/contour-data.min.css": 309863,
-    "surfaces/contour-docs.min.css": 248420,
-    "surfaces/contour-landing.min.css": 239291,
+    "surfaces/contour-core.min.css": 230722,
+    "surfaces/contour-data.min.css": 309885,
+    "surfaces/contour-docs.min.css": 248442,
+    "surfaces/contour-landing.min.css": 239313,
     "contour-wc-content.esm.min.js": 65762,
     "contour-wc-core.esm.min.js": 90856,
     "contour-wc-dashboard.esm.min.js": 252720,
@@ -876,7 +876,7 @@
     },
     "stories/registered-elements.stories.js": {
       "bytes": 32698,
-      "mtimeMs": 1796838224058.0974,
+      "mtimeMs": 1796846208220.9739,
       "sha256": "edbd156bb4ee9743"
     },
     "stories/select.stories.js": {
