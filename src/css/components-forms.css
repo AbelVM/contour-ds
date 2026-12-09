@@ -286,7 +286,7 @@
     appearance: none;
     inline-size: var(--space-md);
     block-size: var(--space-md);
-    margin-block-start: calc(var(--space-2xs) * -1 * var(--density, 1));
+    margin-block-start: calc(var(--space-2xs) * -1);
     border-radius: 50%;
     background: var(--color-surface-1);
     border: var(--border-width-thick) solid var(--color-primary);
@@ -333,7 +333,7 @@
     font-family: var(--font-mono);
     font-size: var(--type-micro);
     color: var(--color-text-subtle);
-    margin-block-start: calc(var(--space-3xs) * -1 * var(--density, 1));
+    margin-block-start: calc(var(--space-3xs) * -1);
 /* Ticks are position: absolute, so the host needs a containing block or they position against BODY; class rule covers the upgraded host, element selector covers the pre-upgrade custom element. */
     position: relative;
   }

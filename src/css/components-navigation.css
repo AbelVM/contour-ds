@@ -24,7 +24,7 @@
   }
 
   @container (inline-size < 24rem) {
-    .c-tabs__list { gap: calc(var(--space-3xs) * 0.2 * var(--density, 1)); }
+    .c-tabs__list { gap: calc(var(--space-3xs) * 0.2); }
     .c-tabs__tab { padding-inline: var(--space-xs); font-size: var(--type-xs); }
   }
 
@@ -439,9 +439,9 @@
     display: inline-grid;
     place-items: center;
     grid-auto-flow: column;
-    gap: calc(var(--space-3xs) * 0.5 * var(--density, 1));
-    inline-size: calc((var(--space-sm) + var(--space-2xs)) * var(--density, 1));
-    block-size: calc((var(--space-sm) + var(--space-2xs)) * var(--density, 1));
+    gap: calc(var(--space-3xs) * 0.5);
+    inline-size: calc(var(--space-sm) + var(--space-2xs));
+    block-size: calc(var(--space-sm) + var(--space-2xs));
   }
   .c-scheme-toggle__sun,
   .c-scheme-toggle__moon,

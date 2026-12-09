@@ -385,7 +385,7 @@
     overflow-wrap: anywhere;
   }
   .c-shortcut__key {
-    padding: calc(var(--space-3xs) * 0.4 * var(--density, 1)) var(--space-2xs);
+    padding: calc(var(--space-3xs) * 0.4) var(--space-2xs);
     border-radius: var(--radius-xs);
     background: var(--color-surface-3);
     font-family: var(--font-mono);
@@ -494,7 +494,7 @@
     align-items: center;
   }
   .c-avatar-group .c-avatar {
-    margin-inline-start: calc(var(--space-2xs) * -1 * var(--density, 1));
+    margin-inline-start: calc(var(--space-2xs) * -1);
     border: 2px solid var(--color-surface-1);
   }
   .c-avatar-group .c-avatar:first-child {
