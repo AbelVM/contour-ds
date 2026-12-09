@@ -742,11 +742,11 @@
   }
 
   /* Documentation template pager arrows */
-  .c-docs-pager__arrow {
+  .c-docs-nav__pager-arrow {
     inline-size: 0.85rem;
     block-size: 0.85rem;
   }
-  .c-docs-pager__arrow--flip {
+  .c-docs-nav__pager-arrow--flip {
     transform: rotate(180deg);
   }
 }

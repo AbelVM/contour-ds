@@ -1,6 +1,6 @@
 # Contour
 
-> A token-driven design system for spatial interfaces — routing engines, pedestrian simulators, map tooling and geospatial dashboards. Dark and light themes, 269 components, 333 design tokens (325 read, 8 unread), zero runtime dependencies, no build step.
+> A token-driven design system for spatial interfaces — routing engines, pedestrian simulators, map tooling and geospatial dashboards. Dark and light themes, 268 components, 333 design tokens (325 read, 8 unread), zero runtime dependencies, no build step.
 
 Contour makes no network requests and ships no telemetry: routing, isolines and map geometry are computed entirely client-side, and no data leaves the device. The only optional external load is the self-hosted font set, which is bundled.
 
@@ -19,7 +19,7 @@ Contour covers three kinds of page: a **landing page** that has to persuade, a *
 - Technical dashboard (index.html#data): KPI tiles, panels, chart frame, interactive legend, filter bar, dense sortable table, activity feed, drawer.
 - Recipes (index.html#recipes): all three surfaces composed live.
 
-## Components (269 blocks in src/css/)
+## Components (268 blocks in src/css/)
 
 Actions: button (primary, secondary, outline, ghost, accent, danger, quiet-danger), sizes, icon, block, groups, loading, text link.
 Forms: field, input, select, textarea, search group, range, switch, checkbox, radio.

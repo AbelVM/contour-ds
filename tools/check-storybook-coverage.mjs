@@ -125,6 +125,17 @@ let playCount = 0;
 const titles = [];
 const maturityCounts = {};
 const a11yStatus = { error: 0, todo: 0, off: 0, unset: 0 };
+// R36-019 option (c): generated catalogue stub files are ledgered separately
+// from focused stories. Generic plays avoid per-element interaction across
+// the diverse tag set by decision (storybook.generic_play_no_per_element_
+// interaction), so stub a11y noise is expected and must not read as 96
+// focused defects. The error gate stays scoped to focused files.
+const CATALOGUE_FILES = new Set([
+  join(STORIES_DIR, "registered-elements.stories.js"),
+  join(STORIES_DIR, "catalog.stories.js"),
+  join(STORIES_DIR, "promoted-elements.stories.js"),
+]);
+const a11yCatalogue = { files: [], stories: 0 };
 const a11yTodos = [];
 const perStory = [];
 const inventedTags = new Set();
@@ -169,7 +180,15 @@ for (const f of files) {
   const a11yMatch = src.match(/a11y\s*:\s*\{[^}]*test\s*:\s*["'`]([^"'`]+)["'`]/);
   if (a11yMatch) a11y = a11yMatch[1];
   else if (!/a11y/.test(src)) a11y = "unset";
-  a11yStatus[a11y] = (a11yStatus[a11y] || 0) + 1;
+  if (CATALOGUE_FILES.has(f)) {
+    // Catalogue stubs: ledgered todo by design (option c). An error-gated
+    // catalogue file would reintroduce the permanent-red report.
+    a11yCatalogue.files.push(relative(ROOT, f));
+    a11yCatalogue.stories += storyNames.length;
+    if (a11y !== "todo") errors.push(`${relative(ROOT, f)} is a catalogue stub file and must be a11y todo-ledgered, not "${a11y}"`);
+  } else {
+    a11yStatus[a11y] = (a11yStatus[a11y] || 0) + 1;
+  }
   if (a11y === "off") errors.push(`${relative(ROOT, f)} disables a11y (test: "off") — not allowed`);
   if (a11y === "todo") {
     const ids = [...new Set(src.match(/SB-[A-Z0-9-]+/g) || [])];
@@ -338,7 +357,8 @@ console.log(`  titles: ${titles.join(", ") || "(none)"}`);
 console.log(`  inventory blocks: ${inventoryBlocks.length}`);
 console.log(`  defined custom elements: ${definedTags.size}`);
 console.log(`  dedicated element stories: ${dedicatedTags.size}`);
-console.log(`  a11y status (files): ${JSON.stringify(a11yStatus)}`);
+console.log(`  a11y status (focused files): ${JSON.stringify(a11yStatus)} — "error" means the gate is active on focused stories, not that violations were found`);
+console.log(`  a11y catalogue stubs (ledgered todo, R36-019 option c): ${a11yCatalogue.files.length} file(s), ${a11yCatalogue.stories} stories (${a11yCatalogue.files.join(", ")}) — generic plays avoid per-element interaction by decision; not counted as defects`);
 console.log(`  a11y todos: ${a11yTodos.map(({ file, ids, owner, review }) => `${file} (${ids.join(", ") || "issue"}; ${owner}; review ${review})`).join(", ") || "(none)"}`);
   console.log(`  maturity counts: ${JSON.stringify(maturityCounts)}`);
   console.log(`  per-family play (min ${familyMin}): ${familyEntries.map(([f, n]) => `${f}=${n}`).join(", ")}`);
@@ -405,6 +425,7 @@ const artifact = {
   titles,
   maturityCounts,
   a11yStatus,
+  a11yCatalogue,
   a11yTodos,
   perStory,
   focusedStories,

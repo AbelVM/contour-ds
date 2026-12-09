@@ -327,6 +327,10 @@ const PERF_GATES = new Set([
   // them in the concurrency-2 perf lane.
   "wc-contract",
   "touch-targets",
+  // R36: contrast-cross-browser launches six browser contexts and measures
+  // rendered contrast in each; in the fast pool it timed out under parallel
+  // load (passed standalone repeatedly). Same remedy: perf lane.
+  "contrast-cross-browser",
 ]);
 const cpus = availableParallelism?.() ?? 1;
 const half = Math.max(1, Math.floor(cpus / 2));

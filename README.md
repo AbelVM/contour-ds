@@ -6,7 +6,7 @@
 A token-driven design system for **spatial interfaces** — routing engines, pedestrian
 simulators, map tooling and geospatial dashboards.
 
-<!-- ds:components-line -->269 components, 333 design tokens<!-- /ds:components-line -->, dark and light themes, zero runtime dependencies, no build step.
+<!-- ds:components-line -->268 components, 333 design tokens<!-- /ds:components-line -->, dark and light themes, zero runtime dependencies, no build step.
 
 The [style guide](index.html) is the specification and the test suite.
 
@@ -14,7 +14,7 @@ The [style guide](index.html) is the specification and the test suite.
 
 - **Zero runtime dependencies** — pure CSS + optional JS enhancement
 - **Dark/light themes** via `light-dark()` and `color-scheme`
-- **269 components** across 14 stylesheets (landing, docs, dashboard, data)
+- **268 components** across 14 stylesheets (landing, docs, dashboard, data)
 - **333 design tokens** — colours, typography, space, shape, motion, density
 - **Web components** — 416 custom elements (`<contour-*>`, `<contour-shadow-*>`) with attribute reactivity
 - **DTCG 2025.10** token export (Format + Resolver documents) and a **shadcn registry**
@@ -85,6 +85,27 @@ downloading the other three. `node tools/check-size.mjs` prints each weight agai
 budget. The CSS bundles pull the self-hosted fonts from `dist/fonts/` beside them — take the
 two together. `node tools/build.mjs --single` additionally writes `contour.single.min.css`
 with those fonts inlined as data URIs, for a consumer that must ship exactly one file.
+
+#### Bundle economics (measured 2026-12-09, gzipped)
+
+`node tools/check-size.mjs` budgets every artifact below; these are the current
+measured weights it enforces against.
+
+| Layer | min | gzip |
+|---|---|---|
+| Full CSS (`contour.min.css`) | 328.3 kB | 46.7 kB |
+| CSS surfaces: core / docs / data / landing | 225–303 kB each | 33.0 / 35.8 / 44.0 / 34.5 kB |
+| WC core (shared by every family) | 88.7 kB | 25.4 kB |
+| WC monolith (`contour-wc.esm.min.js`) | 894.4 kB | 178.5 kB |
+| WC families (each, gzip) | — | docs 9.4 · layout 8.8 · misc 9.0 · interaction 11.4 · content 13.9 · feedback 13.8 · forms 17.3 · map 19.6 · navigation 20.4 · data 49.6 · ui 50.1 · dashboard 52.6 kB |
+
+Canonical mixed loads (one CSS surface + WC core + the families that surface
+uses, cold, gzipped): **landing ≈ 83 kB** (landing CSS + core + content +
+layout), **docs ≈ 105 kB** (docs CSS + core + docs + content + navigation),
+**map dashboard ≈ 191 kB** (data CSS + core + dashboard + data + map). Loading
+all four CSS surfaces at once is budgeted at ≤1010 kB minified in
+`check-size.mjs` (the mixed-surface cold-load budget, R36-024); each surface
+carries core in full, so prefer one surface per page.
 
 ### What ships
 

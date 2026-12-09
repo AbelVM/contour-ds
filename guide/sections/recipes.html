@@ -1365,6 +1365,46 @@
 
 
 
+          <div class="ds-panel ds-panel--spaced">
+            <h3 class="ds-panel__title">Worked workflow: route planning</h3>
+            <p class="muted ds-panel__prose ds-panel__prose--loose">
+              One spatial task end to end, composed from shipped blocks: choose layers on the
+              map, read the cursor field, compute the route, and carry the provenance into the
+              report. The host owns selection state; the blocks emit <code>contour:*</code>
+              intent and reflect it back — the same contract the dashboard recipe runs at
+              full-page scale, at specimen scale.
+            </p>
+            <div class="grid grid--2">
+              <div class="c-map-area c-dash-map">
+                <div class="c-map-panel c-map-panel--top c-map-panel--left" role="group" aria-label="Map layers">
+                  <contour-layer-panel items='[{"name":"Evac routes","visible":true},{"name":"Hazard zones","visible":false}]'></contour-layer-panel>
+                </div>
+                <div class="c-map-panel c-map-panel--bottom c-map-panel--left" role="group" aria-label="Cursor readout">
+                  <div class="c-readout" data-precision="5">
+                    <div class="c-readout__row"><span class="c-readout__key">Cursor</span><span class="c-readout__value c-readout__value--coord">37.82720, -122.49970</span></div>
+                    <div class="c-readout__row"><span class="c-readout__key">Field</span><span class="c-readout__value">312 m · 3DEP</span></div>
+                    <span class="c-readout__order">lon, lat</span>
+                  </div>
+                </div>
+              </div>
+              <div class="c-stack">
+                <div class="c-kpi">
+                  <div class="c-kpi__head"><span class="c-kpi__label">Open routes</span></div>
+                  <span class="c-kpi__value">842</span>
+                </div>
+                <button class="c-btn c-btn--primary c-btn--block" type="button">Compute route</button>
+                <ol class="c-stack c-landing-steps">
+                  <li class="c-row"><span class="c-eyebrow">1 · Graph</span><span class="muted u-type-sm">OpenFreeMap tiles → routable profile</span></li>
+                  <li class="c-row"><span class="c-eyebrow">2 · Cost</span><span class="muted u-type-sm">Every edge carries its weight</span></li>
+                  <li class="c-row"><span class="c-eyebrow">3 · Path</span><span class="muted u-type-sm">Lowest-cost sequence, with the breakdown</span></li>
+                </ol>
+                <p class="muted u-type-xs">Provenance: USGS 3DEP · 2024-11-02 · Caltrans PeMS 5-min bins</p>
+              </div>
+            </div>
+          </div>
+
+
+
           <div class="ds-panel ds-panel--spaced" id="density-profiles">
             <h3 class="ds-panel__title">Density profiles</h3>
             <p class="muted ds-panel__prose ds-panel__prose--loose">

@@ -85,6 +85,30 @@ const STORIES = [
   "contour-compositions-realworlddemos--comparison-workspace-demo",
   "contour-compositions-workspaceshell--dock-workspace-shell",
   "contour-compositions-docsbehaviors--docs-nav-drawer-contract",
+  // R36-020 priority families: overlays, map chrome, data tables/charts and
+  // the components R36 touched (segmented, breadcrumb, install, code).
+  "contour-overlays-popover--default",
+  "contour-overlays-sidesheet--default",
+  "contour-overlays-drawer--default",
+  "contour-navigation-menu--default",
+  "contour-navigation-command--default",
+  "contour-data-map-overlays--basemap-switcher",
+  "contour-data-map-overlays--map-legend",
+  "contour-compositions-mapdashboard--map-first",
+  "contour-data-gauge--default",
+  "contour-data-sparkline--default",
+  "contour-data-pivot--default",
+  "contour-elements--heatmap",
+  "contour-elements--donut",
+  "contour-elements--category",
+  "contour-elements--stacked-bar",
+  "contour-elements--timeline",
+  "contour-elements--catchment",
+  "contour-elements--isochrone",
+  "contour-elements--segmented",
+  "contour-elements--breadcrumb",
+  "contour-elements--install",
+  "contour-elements--code",
 ];
 
 const THEMES = ["light", "dark"];

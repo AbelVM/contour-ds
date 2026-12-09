@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Contour — a design system for spatial interfaces</title>
-    <meta name="description" content="Contour is a token-driven design system for spatial interfaces. Dark and light themes, 269 components, 333 design tokens, zero runtime dependencies." />
+    <meta name="description" content="Contour is a token-driven design system for spatial interfaces. Dark and light themes, 268 components, 333 design tokens, zero runtime dependencies." />
     <!-- One sentence, two readers: stamp.mjs generates BOTH descriptions from
          the same computed string, so the crawler copy can never fall a whole
          component count behind the search copy. `twitter:description` is
@@ -15,7 +15,7 @@
          that resolves — a card pointing at a dead image is a claim, not a
          fallback. -->
     <meta property="og:title" content="Contour — a design system for spatial interfaces" />
-    <meta property="og:description" content="Contour is a token-driven design system for spatial interfaces. Dark and light themes, 269 components, 333 design tokens, zero runtime dependencies." />
+    <meta property="og:description" content="Contour is a token-driven design system for spatial interfaces. Dark and light themes, 268 components, 333 design tokens, zero runtime dependencies." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Contour — a design system for spatial interfaces" />
@@ -27,7 +27,7 @@
         "name": "Contour",
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Web",
-        "description": "A token-driven design system for spatial interfaces — routing engines, pedestrian simulators, map tooling and geospatial dashboards. Dark and light themes, 269 components, 333 design tokens, zero runtime dependencies, no build step.",
+        "description": "A token-driven design system for spatial interfaces — routing engines, pedestrian simulators, map tooling and geospatial dashboards. Dark and light themes, 268 components, 333 design tokens, zero runtime dependencies, no build step.",
         "author": { "@type": "Person", "name": "Abel Vázquez Montoro" },
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       }
@@ -712,7 +712,7 @@
         </svg>
 
               <div class="ds-instrument__core">
-                <span class="ds-instrument__value"><!-- ds:components -->269<!-- /ds:components --></span>
+                <span class="ds-instrument__value"><!-- ds:components -->268<!-- /ds:components --></span>
                 <span class="ds-instrument__label">Components, one system</span>
               </div>
 
@@ -15627,6 +15627,46 @@ means obvious.
             </ul>
           </div>
 
+
+
+
+          <div class="ds-panel ds-panel--spaced">
+            <h3 class="ds-panel__title">Worked workflow: route planning</h3>
+            <p class="muted ds-panel__prose ds-panel__prose--loose">
+              One spatial task end to end, composed from shipped blocks: choose layers on the
+              map, read the cursor field, compute the route, and carry the provenance into the
+              report. The host owns selection state; the blocks emit <code>contour:*</code>
+              intent and reflect it back — the same contract the dashboard recipe runs at
+              full-page scale, at specimen scale.
+            </p>
+            <div class="grid grid--2">
+              <div class="c-map-area c-dash-map">
+                <div class="c-map-panel c-map-panel--top c-map-panel--left" role="group" aria-label="Map layers">
+                  <contour-layer-panel items='[{"name":"Evac routes","visible":true},{"name":"Hazard zones","visible":false}]'></contour-layer-panel>
+                </div>
+                <div class="c-map-panel c-map-panel--bottom c-map-panel--left" role="group" aria-label="Cursor readout">
+                  <div class="c-readout" data-precision="5">
+                    <div class="c-readout__row"><span class="c-readout__key">Cursor</span><span class="c-readout__value c-readout__value--coord">37.82720, -122.49970</span></div>
+                    <div class="c-readout__row"><span class="c-readout__key">Field</span><span class="c-readout__value">312 m · 3DEP</span></div>
+                    <span class="c-readout__order">lon, lat</span>
+                  </div>
+                </div>
+              </div>
+              <div class="c-stack">
+                <div class="c-kpi">
+                  <div class="c-kpi__head"><span class="c-kpi__label">Open routes</span></div>
+                  <span class="c-kpi__value">842</span>
+                </div>
+                <button class="c-btn c-btn--primary c-btn--block" type="button">Compute route</button>
+                <ol class="c-stack c-landing-steps">
+                  <li class="c-row"><span class="c-eyebrow">1 · Graph</span><span class="muted u-type-sm">OpenFreeMap tiles → routable profile</span></li>
+                  <li class="c-row"><span class="c-eyebrow">2 · Cost</span><span class="muted u-type-sm">Every edge carries its weight</span></li>
+                  <li class="c-row"><span class="c-eyebrow">3 · Path</span><span class="muted u-type-sm">Lowest-cost sequence, with the breakdown</span></li>
+                </ol>
+                <p class="muted u-type-xs">Provenance: USGS 3DEP · 2024-11-02 · Caltrans PeMS 5-min bins</p>
+              </div>
+            </div>
+          </div>
 
 
 

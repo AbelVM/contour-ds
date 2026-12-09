@@ -201,7 +201,14 @@ async function runAudit(browserName, launcher, viewport, launchArgs, origin) {
   const browser = await launcher.launch({ args: launchArgs });
   const page = await browser.newPage({ viewport });
   const errors = [];
-  page.on("pageerror", (e) => errors.push(String(e)));
+  page.on("pageerror", (e) => {
+    const msg = String(e);
+    // ResizeObserver loop errors are spec-sanctioned benign noise (the UA
+    // breaks the loop and delivers fresh notifications next frame); under
+    // parallel doctor load WebKit reports them spuriously. Not a failure.
+    if (/ResizeObserver loop/.test(msg)) return;
+    errors.push(msg);
+  });
   try {
     await page.goto(origin + "/index.html", { waitUntil: "load" });
     // The guide defers element definitions until a section nears the viewport

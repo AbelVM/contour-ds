@@ -14,7 +14,7 @@ engines, pedestrian simulators, geospatial dashboards). It ships three
 surfaces: a **landing page**, a **documentation site** and a **technical
 dashboard**.
 
-- Dark and light themes, <!-- ds:components -->269<!-- /ds:components --> components, <!-- ds:tokens -->333<!-- /ds:tokens --> design tokens.
+- Dark and light themes, <!-- ds:components -->268<!-- /ds:components --> components, <!-- ds:tokens -->333<!-- /ds:tokens --> design tokens.
 - **Zero runtime dependencies, no build step.** `src/css/ds.css` is the whole
   system and can be linked straight off a disk.
 - The style guide (`index.html`) is the documentation *and* the test suite.
@@ -79,7 +79,7 @@ leak.
 | `node tools/doctor.mjs` | Dispatches the node gates in one sweep for a human or an agent, and prints what it skipped: a gate absent from the artifact is reported as absent, and a sweep that dispatched nothing exits non-zero rather than going green on an empty run. `--node-only` leaves out the browser-driver gates and **names them**, because `tools/audit/lib/browser.mjs` exits 1 at import time when it cannot resolve one — a job with no browser would otherwise report import failures instead of measurements. The browser gates run in the `contract` job |
 | `npm run build` | Full build: `dist/` (`build:core`), the guide (`build:guide`), the story index (`build:stories`) and the static Storybook site (`build:storybook`) |
 | `npm run storybook` | Dev-only Storybook workshop (Web Components + Vite); not a consumer deliverable |
-| `npm run build:storybook` | Builds the static Storybook site into `storybook/` (committed, so a checkout has a browsable site without a build). Run `npm run build:core` first |
+| `npm run build:storybook` | Builds the static Storybook site into `storybook/` (committed, so a checkout has a browsable site without a build). Run `npm run build:core` first. The committed site is ~29 MB by explicit decision (R36-022): GitHub Pages serves it with no build step, the maplibre (1.0 MB) and axe (0.6 MB) runtimes are separate lazy chunks, and `check-size.mjs` budgets the total at 32 MB so clone weight cannot grow silently |
 | `npm run test:storybook` | Builds `dist/` and the static site, serves it on loopback, runs the interaction/a11y suite and the coverage check |
 | `node tools/check-storybook-stale.mjs` | Fails when the committed `storybook/` is behind `src/`. `storybook/` is committed so GitHub Pages can serve it with no build step, which makes it a derived artifact with nothing between a source edit and a deploy — so the gate re-hashes every source the build manifest names and fails if one is newer, missing, or uncovered. It does not rebuild: a gate that fixed what it measures would pass on a tree nobody reviewed |
 | `node tools/gen-guide.mjs` | `extract` splits `index.html` into `guide/contents.json` + `guide/sections/<id>.html` + `guide/shell/*`; `generate` assembles a complete static `index.html` from them; `prove` extracts, regenerates and compares canonically. The manifest owns every section's chrome, the rail, the mobile nav and the footer; band rhythm and sub-group letters are computed from position. It refuses a fragment whose tags do not balance or that contains a section or a stray head |

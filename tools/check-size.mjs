@@ -381,11 +381,34 @@ if (over) {
     );
     // R35-040: a mixed-surface cold-load budget. A consumer loading all four
     // surfaces ships the sum; pin a ceiling so it cannot grow silently.
-    const MIXED_BUDGET = 1000 * 1024; // raised 2026-12-09: R36 __empty/__error state rules carried by all four surfaces; measured 996.7 kB  // raised 2026-12-06: U-11/U-77 CSS carried by all four surfaces; measured 995.2 kB  // raised 2026-12-05: U-34..U-41 CSS carried by all four surfaces; measured 993.3 kB
+    const MIXED_BUDGET = 1010 * 1024; // raised 2026-12-09: R36 template recipe CSS carried by all four surfaces; measured 1004.1 kB  // raised 2026-12-09: R36 __empty/__error state rules carried by all four surfaces; measured 996.7 kB  // raised 2026-12-06: U-11/U-77 CSS carried by all four surfaces; measured 995.2 kB  // raised 2026-12-05: U-34..U-41 CSS carried by all four surfaces; measured 993.3 kB
     if (sum > MIXED_BUDGET) {
       fail([`surfaces summed ${kB(sum)} > mixed-surface cold-load budget ${kB(MIXED_BUDGET)} — a consumer loading all four surfaces ships too much CSS`]);
     } else {
       console.log(`mixed-surface cold-load: ${kB(sum)} <= ${kB(MIXED_BUDGET)} budget. OK`);
+    }
+  }
+  // R36-022: the committed Storybook site (GitHub Pages serves it with no
+  // build step — the explicit decision is to keep committing it) carries a
+  // total-size budget so clone/deploy weight cannot grow silently. The
+  // maplibre (1.0 MB) and axe (0.6 MB) runtimes are separate lazy chunks,
+  // verified 2026-12-09; the rest is the dist copy staticDirs mirrors.
+  const sbDir = join(ROOT, "storybook");
+  if (existsSync(sbDir)) {
+    let sbBytes = 0;
+    const walk = (d) => {
+      for (const e of readdirSync(d, { withFileTypes: true })) {
+        const p = join(d, e.name);
+        if (e.isDirectory()) walk(p);
+        else if (e.isFile()) sbBytes += statSync(p).size;
+      }
+    };
+    walk(sbDir);
+    const SB_BUDGET = 32 * 1024 * 1024; // measured 30.0 MB at adoption (2026-12-09)
+    if (sbBytes > SB_BUDGET) {
+      fail([`storybook/ committed site is ${kB(sbBytes)} > ${kB(SB_BUDGET)} budget — trim the staticDirs dist copy or raise the budget with a dated measured comment`]);
+    } else {
+      console.log(`storybook/ committed site: ${kB(sbBytes)} <= ${kB(SB_BUDGET)} budget. OK`);
     }
   }
 }

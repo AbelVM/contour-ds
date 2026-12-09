@@ -417,7 +417,7 @@ The report needs an a11y exception ledger by file and violation. Four todo files
 
 **Priority:** P1  
 **Risk:** High  
-**Status:** ✅ landed (R35 batch 8)
+**Status:** ⬜ open (restamped by R36-004: the batch-8 stamp overstated completion — coverage still reads 96 error / 4 todo; carried to R36-019)
 
 ### R35-033 — Visual baseline coverage is only 37/250 elements
 
@@ -427,7 +427,7 @@ Do not publish "complete visual coverage" based on story and interaction counts.
 
 **Priority:** P1  
 **Risk:** Medium  
-**Status:** ✅ landed (R35 batch 7 sweep)
+**Status:** 🟡 partial (restamped by R36-004: the batch-7 stamp overstated completion — baselines still cover 37/250 elements; carried to R36-020)
 
 ### R35-034 — Guide claims are strong but count claims depend on stamp tooling
 

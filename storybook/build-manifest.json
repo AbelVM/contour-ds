@@ -1,7 +1,7 @@
 {
   "version": "1.16.0",
-  "builtAt": "2026-12-09T17:43:45.872Z",
-  "sourceRevision": "021c6a84921823dc288bab9415b4b6653594b9a6",
+  "builtAt": "2026-12-09T18:59:09.201Z",
+  "sourceRevision": "ebf42932841bd12b6529537d4a00b85cd1a6fb1e",
   "sources": {
     "src/css/base.css": {
       "bytes": 15139,
@@ -154,9 +154,9 @@
       "sha256": "dba0e5389fcb58a9"
     },
     "src/css/patterns.css": {
-      "bytes": 20431,
-      "mtimeMs": 1796835210197.9565,
-      "sha256": "36b1e6d3aae11fbf"
+      "bytes": 20439,
+      "mtimeMs": 1796840590810.123,
+      "sha256": "3f8bd031e3c926be"
     },
     "src/css/tokens.css": {
       "bytes": 38146,
@@ -424,12 +424,40 @@
       "sha256": "e3c004dac0dd251e"
     },
     "index.html": {
-      "bytes": 1835429,
-      "mtimeMs": 1796836105473.0593,
-      "sha256": "c8a4b56d5aa3eeae"
+      "bytes": 1838145,
+      "mtimeMs": 1796841055167.7883,
+      "sha256": "d93741609aaa57de"
     }
   },
-  "outputs": {},
+  "outputs": {
+    "contour.css": 512833,
+    "contour.min.css": 336193,
+    "contour.js": 89404,
+    "contour.min.js": 37881,
+    "contour.tokens.json": 67634,
+    "contour.themes.json": 24279,
+    "contour.components.json": 677597,
+    "docs/index.json": 7189,
+    "registry/registry.json": 8952,
+    "svg/contour-mark.svg": 1727,
+    "surfaces/contour-core.min.css": 230700,
+    "surfaces/contour-data.min.css": 309863,
+    "surfaces/contour-docs.min.css": 248420,
+    "surfaces/contour-landing.min.css": 239291,
+    "contour-wc-content.esm.min.js": 65762,
+    "contour-wc-core.esm.min.js": 90856,
+    "contour-wc-dashboard.esm.min.js": 252720,
+    "contour-wc-data.esm.min.js": 234918,
+    "contour-wc-docs.esm.min.js": 35346,
+    "contour-wc-feedback.esm.min.js": 68270,
+    "contour-wc-forms.esm.min.js": 89401,
+    "contour-wc-interaction.esm.min.js": 54677,
+    "contour-wc-layout.esm.min.js": 34945,
+    "contour-wc-map.esm.min.js": 92529,
+    "contour-wc-misc.esm.min.js": 37531,
+    "contour-wc-navigation.esm.min.js": 98189,
+    "contour-wc-ui.esm.min.js": 245674
+  },
   "storybookSources": {
     "stories/accordion.stories.js": {
       "bytes": 3437,
@@ -703,8 +731,8 @@
     },
     "stories/foundations.mdx": {
       "bytes": 375,
-      "mtimeMs": 1796836105962.0674,
-      "sha256": "0382c14d245ac777"
+      "mtimeMs": 1796841055825.8008,
+      "sha256": "bb36f4cd997c93d3"
     },
     "stories/gauge.stories.js": {
       "bytes": 4223,
