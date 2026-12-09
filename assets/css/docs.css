@@ -267,15 +267,21 @@
     display: none;
   }
   @media (width < 24.375rem) {
+    /* Horizontal scroll strip. (Was repeat(auto-fill, minmax(0, 1fr)) —
+       minmax(0,…) lets every track collapse to ~16px, crushing all 27
+       links into one unreadable row at 320px. Links keep natural width
+       and the strip scrolls; the branded thin scrollbar is the affordance.) */
     .ds-inpage-nav {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(0, 1fr));
+      display: flex;
       gap: 0.25rem;
+      overflow-x: auto;
       padding: 0.5rem 1rem;
       border-block-end: 1px solid var(--color-border);
       background: var(--color-surface-1);
     }
     .ds-inpage-nav a {
+      flex: none;
+      white-space: nowrap;
       padding: 0.35rem 0.5rem;
       border-radius: var(--radius-sm);
       font-family: var(--font-mono);

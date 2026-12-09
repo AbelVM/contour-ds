@@ -181,6 +181,37 @@ const MEASURE = (focusArm = true) => {
     }
   }
 
+  // Crushed-text arm: a text-bearing box narrower than its longest word
+  // (measured on canvas with the element's own font) is being squeezed by
+  // its layout container — the signature of repeat(auto-fill, minmax(0, 1fr))
+  // collapsing every track (guide in-page nav at 320px rendered 27 links in
+  // 16px columns). No overflow is produced, so the width arms above miss it.
+  const crushedText = [];
+  {
+    const measCtx = document.createElement("canvas").getContext("2d");
+    for (const el of document.querySelectorAll("body *")) {
+      let text = "";
+      for (const n of el.childNodes) if (n.nodeType === 3) text += n.textContent;
+      text = text.trim();
+      if (text.length < 4) continue;
+      const r = el.getBoundingClientRect();
+      if (!r.width || r.width >= 24) continue;
+      const cs = getComputedStyle(el);
+      if (cs.display === "none" || cs.visibility === "hidden") continue;
+      if (cs.writingMode && cs.writingMode.startsWith("vertical")) continue;
+      // Visually-hidden text is 1px by design (clipped, not crushed).
+      if ((typeof el.className === "string" && el.className.includes("visually-hidden")) || cs.clipPath !== "none" || (el.clientWidth <= 2 && el.clientHeight <= 2)) continue;
+      const longest = text.split(/\s+/).reduce((a, w) => (w.length > a.length ? w : a), "");
+      measCtx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const wordW = measCtx.measureText(longest).width;
+      const avail = el.clientWidth - (parseFloat(cs.paddingLeft || "0") || 0) - (parseFloat(cs.paddingRight || "0") || 0);
+      if (wordW > avail + 2) {
+        const who = el.tagName.toLowerCase() + (typeof el.className === "string" && el.className.trim() ? "." + el.className.trim().split(/\s+/)[0] : "");
+        crushedText.push({ who, text: text.slice(0, 30), width: Math.round(r.width), wordW: Math.round(wordW) });
+      }
+    }
+  }
+
   // Scroller-operability arm (R36-050): a horizontal scroller whose content
   // overflows must be named and keyboard-reachable — focusable itself or
   // containing focusable descendants — or its overflowed content is
@@ -289,6 +320,7 @@ const MEASURE = (focusArm = true) => {
   }
 
   return {
+    crushedText: crushedText.slice(0, 5),
     badScrollers: badScrollers.slice(0, 5),
     clippedRings: clippedRings.slice(0, 5),
     overflow: de.scrollWidth - vw,
@@ -366,6 +398,9 @@ try {
         for (const s of r.squished || []) {
           failures.push(`${page_path} ${theme} ${view.label}: squished control ${s.who} ("${s.text}") width=${s.width}px height=${s.height}px`);
         }
+        for (const s of r.crushedText || []) {
+          failures.push(`${page_path} ${theme} ${view.label}: crushed text in ${s.who} ("${s.text}") width=${s.width}px longest-word=${s.wordW}px`);
+        }
         for (const s of r.badScrollers || []) {
           failures.push(`${page_path} ${theme} ${view.label}: inoperable scroller ${s.who} (named=${s.named} selfFocusable=${s.selfFocusable} focusableKids=${s.kids}; scrollW ${s.sw} vs clientW ${s.cw})`);
         }
@@ -418,6 +453,7 @@ try {
   </style></head><body>
     <div style="overflow-x:auto;width:80px"><div style="width:300px">wide content</div></div>
     <div class="clip"><button class="ring" style="margin:2px">B</button></div>
+    <a href="#" style="display:block;width:16px">Typography</a>
   </body></html>`);
   const selfRes2 = await selfPage2.evaluate(MEASURE, true);
   await selfCtx2.close();
@@ -430,6 +466,11 @@ try {
     failures.push("check-reflow self-test: focus-in-clip arm failed to catch planted clipped ring");
   } else {
     proofs.push(`focus-in-clip self-test caught planted clipped ring (${selfRes2.clippedRings[0].who} in ${selfRes2.clippedRings[0].clip})`);
+  }
+  if (!selfRes2.crushedText || !selfRes2.crushedText.length) {
+    failures.push("check-reflow self-test: crushed-text arm failed to catch planted 16px-wide link");
+  } else {
+    proofs.push(`crushed-text self-test caught planted squeeze (${selfRes2.crushedText[0].who} "${selfRes2.crushedText[0].text}" width=${selfRes2.crushedText[0].width}px)`);
   }
 
   const ctxNoJs = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
