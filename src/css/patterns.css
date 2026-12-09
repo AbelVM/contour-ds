@@ -633,4 +633,120 @@
     color: var(--color-text);
     font-weight: var(--weight-semibold);
   }
+
+  /* ---- Template recipes (R36-014/R36-115) --------------------------------
+     Layout that used to live in template <style> blocks and inline style
+     attributes now ships as documented recipe classes, so copying template
+     markup without its inline styles keeps the layout. Chart-colour host
+     vars (--c, --x, --h, --w, --value, --target) stay inline by design. */
+
+  /* Dashboard template */
+  .c-dash-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    padding-block: var(--space-lg) var(--space-2xl);
+  }
+  .c-dash-threshold {
+    flex: 1;
+    min-inline-size: 4rem;
+  }
+  .c-dash-map {
+    min-block-size: 22rem;
+  }
+  .c-dash-scale-line {
+    inline-size: 4rem;
+  }
+  .c-dash-chart-svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .c-dash-chart-plot {
+    aspect-ratio: 4 / 5;
+  }
+  .c-dash-table-wrap {
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* Map template workspace: map beside a scrolling control panel, stacking
+     below 40rem (R35-054/055/057). */
+  .c-map-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(10rem, 38%, 22.5rem);
+    /* Dynamic viewport with a 100vh fallback for older engines. */
+    block-size: 100vh;
+    block-size: 100dvh;
+  }
+  .c-map-shell > .c-map-area {
+    min-inline-size: 0;
+  }
+  .c-map-shell__panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border-inline-start: 1px solid var(--color-border);
+    background: var(--color-surface-1);
+    padding: var(--space-md);
+  }
+  @media (width < 40rem) {
+    .c-map-shell {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) minmax(0, 46%);
+    }
+    .c-map-shell__panel {
+      border-inline-start: none;
+      border-block-start: 1px solid var(--color-border);
+    }
+  }
+  .c-map-shell__panel .c-readout__row,
+  .c-map-shell__panel .c-readout__value {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .c-map-shell__panel .c-dash-kpi-row {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  }
+
+  /* Landing template */
+  .c-landing-steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .c-landing-field {
+    position: relative;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    min-block-size: 20rem;
+    background: var(--color-surface-2);
+  }
+  .c-landing-field > svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .c-landing-field__readout {
+    position: absolute;
+    inset-block-end: var(--space-sm);
+    inset-inline-start: var(--space-sm);
+    background: var(--color-surface-1);
+    padding: var(--space-2xs) var(--space-sm);
+    border-radius: var(--radius-md);
+  }
+
+  /* Documentation template pager arrows */
+  .c-docs-pager__arrow {
+    inline-size: 0.85rem;
+    block-size: 0.85rem;
+  }
+  .c-docs-pager__arrow--flip {
+    transform: rotate(180deg);
+  }
 }

@@ -65,7 +65,7 @@
       </div>
     </header>
 
-    <main id="main" class="container" style="display: flex; flex-direction: column; gap: var(--space-lg); padding-block: var(--space-lg) var(--space-2xl)">
+    <main id="main" class="container c-dash-main">
       <!-- ===================== TOOLBAR ===================== -->
       <div class="c-dash-toolbar">
         <h1 class="c-dash-toolbar__title">Routing analytics</h1>
@@ -174,7 +174,7 @@
           </div>
           <span class="c-kpi__value">94.2<span class="c-kpi__unit">%</span></span>
           <div class="c-kpi__foot">
-            <div class="c-threshold" data-state="warning" style="flex: 1; min-inline-size: 4rem">
+            <div class="c-threshold c-dash-threshold" data-state="warning">
               <span class="c-threshold__fill" style="--value: 94%"></span>
               <span class="c-threshold__target" style="--target: 98%"></span>
             </div>
@@ -213,7 +213,7 @@
             </div>
           </div>
           <div class="c-panel__body c-panel__body--flush">
-            <div class="c-map-area" style="min-block-size: 22rem">
+            <div class="c-map-area c-dash-map">
               <div class="c-map-slot">
                 <div data-map role="region" aria-label="Map canvas — a live MapLibre map on OpenFreeMap tiles"></div>
                 <div class="c-map-slot__chrome">
@@ -252,7 +252,7 @@
                   </div>
                   <div class="c-map-slot__scale">
                     <div class="c-scale-bar">
-                      <span class="c-scale-bar__line" style="inline-size: 4rem"></span>
+                      <span class="c-scale-bar__line c-dash-scale-line"></span>
                       <span class="c-scale-bar__label">1 km</span>
                     </div>
                   </div>
@@ -295,7 +295,7 @@
           <div class="c-panel__body">
             <div class="c-chart" role="img" aria-label="Walks per weekday for three routes, Monday to Sunday" aria-describedby="tpl-week-data">
               <div class="c-chart__plot">
-                <svg viewBox="0 0 300 120" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%">
+                <svg class="c-dash-chart-svg" viewBox="0 0 300 120" preserveAspectRatio="none">
                   <path class="c-chart__line" data-series="1" style="--c: var(--chart-1)" d="M0 88 50 70 100 78 150 48 200 55 250 30 300 36" />
                   <path class="c-chart__line" data-series="2" style="--c: var(--chart-2)" d="M0 104 50 96 100 100 150 86 200 90 250 74 300 78" />
                   <path class="c-chart__line" data-series="3" style="--c: var(--chart-4)" d="M0 114 50 110 100 112 150 106 200 108 250 100 300 102" />
@@ -335,7 +335,7 @@
           </div>
           <div class="c-panel__body">
             <div class="c-chart" role="img" aria-label="Route volume by region, five regions, descending" aria-describedby="tpl-region-data">
-              <div class="c-chart__plot" style="aspect-ratio: 4 / 5">
+              <div class="c-chart__plot c-dash-chart-plot">
                 <span class="c-chart__bar" style="--x: 2.5%; --h: 92%; --w: 15%; --c: var(--chart-1)"></span>
                 <span class="c-chart__bar" style="--x: 22.5%; --h: 74%; --w: 15%; --c: var(--chart-1)"></span>
                 <span class="c-chart__bar" style="--x: 42.5%; --h: 61%; --w: 15%; --c: var(--chart-1)"></span>
@@ -359,7 +359,7 @@
             </div>
           </div>
           <div class="c-panel__body c-panel__body--flush">
-            <div class="c-table-wrap" role="region" aria-label="Table" tabindex="0" style="border: 0; border-radius: 0">
+            <div class="c-table-wrap c-dash-table-wrap" role="region" aria-label="Table" tabindex="0">
               <table class="c-table c-table--dense" data-sortable>
                 <caption class="visually-hidden">Recent routing computations</caption>
                 <thead>

@@ -22,61 +22,9 @@
         /* storage blocked */
       }
     </script>
-    <style>
-      /* The workspace is a two-track grid: the map yields a fluid floor to the
-         panel as the viewport narrows, so both columns reflow instead of clip
-         (R28-24). The panel keeps a usable 10rem floor and its 22.5rem desktop
-         width; the map takes the rest. */
-      .map-shell {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) clamp(10rem, 38%, 22.5rem);
-        /* R35-055: dynamic viewport with a 100vh fallback for older engines. */
-        block-size: 100vh;
-        block-size: 100dvh;
-      }
-      .map-shell > .c-map-area {
-        /* The map-area is the grid child; the engine fills its [data-map] seam. */
-        min-inline-size: 0;
-      }
-      .map-panel {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-md);
-        overflow: auto;
-        overscroll-behavior: contain;
-        border-inline-start: 1px solid var(--color-border);
-        background: var(--color-surface);
-        padding: var(--space-md);
-      }
-      /* R35-054: below 40rem the fixed two-column split starves both tracks
-         (a 320px viewport became two 160px columns that clipped the sliders and
-         readout). Stack the map over a bounded, scrollable panel instead. */
-      @media (width < 40rem) {
-        .map-shell {
-          grid-template-columns: minmax(0, 1fr);
-          grid-template-rows: minmax(0, 1fr) minmax(0, 46%);
-        }
-        .map-panel {
-          border-inline-start: none;
-          border-block-start: 1px solid var(--color-border);
-        }
-      }
-      /* R35-057/066: the coordinate readout and layer sliders must not escape a
-         narrow panel — wrap and shrink rather than hold a fixed precision width. */
-      .map-panel .c-readout__row,
-      .map-panel .c-readout__value {
-        min-inline-size: 0;
-        overflow-wrap: anywhere;
-      }
-      /* The density readout strip: a compact instrument line that itself reflows
-         with density, so the toggle's effect is visible in the panel chrome. */
-      .map-panel .c-dash-kpi-row {
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
-      }
-    </style>
   </head>
   <body>
-    <div class="map-shell" id="map-shell">
+    <div class="c-map-shell" id="map-shell">
       <contour-map-area
         id="map"
         attribution="engine"
@@ -86,18 +34,17 @@
         <div data-map></div>
       </contour-map-area>
 
-      <aside class="map-panel" aria-label="Map layers and readouts">
+      <aside class="c-map-shell__panel" aria-label="Map layers and readouts">
         <div class="c-section-head">
           <div>
             <span class="c-eyebrow">Layers</span>
             <h1 class="c-section-head__title">Contour chrome</h1>
           </div>
           <button
-            class="c-btn c-btn--icon c-btn--secondary c-scheme-toggle"
+            class="c-btn c-btn--icon c-btn--secondary c-scheme-toggle u-mis-auto"
             type="button"
             data-scheme-toggle
             aria-label="Switch to dark theme"
-            style="margin-inline-start: auto"
           >
             <span class="c-scheme-toggle__icons" aria-hidden="true">
               <svg class="c-scheme-toggle__sun"><use href="#i-sun" /></svg>
