@@ -496,7 +496,7 @@
     }
 
     /* R36-104: fluid vw display tokens max out on paper; cap print headings. */
-    h1, .c-hero__title { font-size: min(24pt, var(--type-display-1)); }
+    h1 { font-size: min(24pt, var(--type-display-1)); }
     h2 { font-size: min(18pt, var(--type-h2)); }
     h3 { font-size: min(14pt, var(--type-h3)); }
 
