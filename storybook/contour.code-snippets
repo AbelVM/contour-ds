@@ -450,6 +450,17 @@
     "description": "Contour c-chip (complete-widget)",
     "scope": "html,vue,jsx,tsx"
   },
+  "Contour: contour-choropleth-legend": {
+    "prefix": [
+      "contour-choropleth-legend",
+      "c-choropleth-legend"
+    ],
+    "body": [
+      "<contour-choropleth-legend label=\"${1:label}\">$0</contour-choropleth-legend>"
+    ],
+    "description": "Contour c-choropleth-legend (complete-widget)",
+    "scope": "html,vue,jsx,tsx"
+  },
   "Contour: contour-cluster": {
     "prefix": [
       "contour-cluster",
@@ -1319,6 +1330,17 @@
     "description": "Contour c-isochrone (complete-widget)",
     "scope": "html,vue,jsx,tsx"
   },
+  "Contour: contour-isoline-field": {
+    "prefix": [
+      "contour-isoline-field",
+      "c-isoline-field"
+    ],
+    "body": [
+      "<contour-isoline-field>$0</contour-isoline-field>"
+    ],
+    "description": "Contour c-isoline-field (complete-widget)",
+    "scope": "html,vue,jsx,tsx"
+  },
   "Contour: contour-kbd": {
     "prefix": [
       "contour-kbd",
@@ -1955,6 +1977,17 @@
       "<contour-responsive-content>$0</contour-responsive-content>"
     ],
     "description": "Contour c-responsive-content (complete-widget)",
+    "scope": "html,vue,jsx,tsx"
+  },
+  "Contour: contour-route-panel": {
+    "prefix": [
+      "contour-route-panel",
+      "c-route-panel"
+    ],
+    "body": [
+      "<contour-route-panel label=\"${1:label}\">$0</contour-route-panel>"
+    ],
+    "description": "Contour c-route-panel (complete-widget)",
     "scope": "html,vue,jsx,tsx"
   },
   "Contour: contour-row": {

@@ -125,6 +125,35 @@ const STORIES = [
   "contour-navigation-stepper--default",
   "contour-map-timeslider--default",
   "contour-map-layerswitch--default",
+  // R36-020 tranche 3 (R37 Batch D): dedicated/focused stories for uncovered
+  // elements with focused coverage (bivariate, brownout, card, forms, map
+  // popup, layout primitives, compositions) — target ≥100/250 elements.
+  "contour-data-bivariate--legend",
+  "contour-data-brownout--default",
+  "contour-content-card--default",
+  "contour-forms-checkbox-group--default",
+  "contour-data-comparison--default",
+  "contour-data-querybuilder--default",
+  "contour-forms-form--default",
+  "contour-navigation-contextmenu--default",
+  "contour-data-datagrid--default",
+  "contour-forms-datepicker--calendar-toggle",
+  "contour-docs-navigation--breadcrumb",
+  "contour-forms-fieldgroup--default",
+  "contour-docs-filetree--default",
+  "contour-data-filter--bar",
+  "contour-overlays-hovercard--default",
+  "contour-content-landinghero--default",
+  "contour-layout-primitives--box",
+  "contour-map-mappopup--default",
+  "contour-compositions-commandpalette--keyboard-only-palette",
+  "contour-compositions-alertworkflow--acknowledge-and-toast",
+  "contour-compositions-bulkactions--select-and-act",
+  "contour-compositions-livemonitor--monitor-empty-and-error",
+  "contour-compositions-mapstatus--map-with-status",
+  "contour-compositions-onboarding--gated-wizard",
+  "contour-compositions-workflows--edit-settings-and-save",
+  "contour-compositions-filterbuilder--empty-result-has-a-way-out",
 ];
 
 const THEMES = ["light", "dark"];

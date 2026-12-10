@@ -757,4 +757,35 @@
   [data-theme="light"] { color-scheme: light; }
   [data-theme="dark"] { color-scheme: dark; }
 
+  /* R37-046: high-contrast branch. Same light-dark() resolution (works under
+     either scheme); text pushed to ≥7:1 territory and edges/focus to ≥3:1
+     with margin, asserted by contrast-and-aria's HC clause. Opt-in via
+     data-theme="contrast-more" on any subtree root. */
+  [data-theme="contrast-more"] {
+    --color-text: light-dark(oklch(13% 0.02 230), oklch(96% 0.008 230));
+    --color-text-strong: light-dark(oklch(7% 0.02 230), oklch(99% 0.004 230));
+    --color-text-subtle: light-dark(oklch(27% 0.018 230), oklch(86% 0.014 230));
+    --color-text-muted: light-dark(oklch(32% 0.018 230), oklch(82% 0.014 230));
+    --color-border: light-dark(oklch(52% 0.014 230), oklch(68% 0.018 230));
+    --color-border-strong: light-dark(oklch(38% 0.018 230), oklch(78% 0.02 230));
+    --color-control-edge: light-dark(oklch(32% 0.018 230), oklch(80% 0.02 230));
+  }
+
+  /* R37-046: colourblind-safe categorical chart branch (Okabe–Ito palette,
+     light-dark() pairs). Opt-in via data-chart-theme="cvd" on any subtree
+     root. Dash patterns remain the primary series channel; this branch
+     removes hue-only ambiguity under deuteranopia/protanopia. The sequential
+     ramp is already lightness-monotonic and needs no branch. */
+  [data-chart-theme="cvd"] {
+    /* Lightness steps are spread so every pair separates by luminance alone
+       (gate floor 1.1 pairwise); hues follow Okabe–Ito. */
+    --chart-1: light-dark(oklch(44% 0.11 240), oklch(64% 0.12 240));
+    --chart-2: light-dark(oklch(66% 0.15 75), oklch(86% 0.15 75));
+    --chart-3: light-dark(oklch(50% 0.12 165), oklch(66% 0.13 165));
+    --chart-4: light-dark(oklch(58% 0.17 45), oklch(76% 0.17 45));
+    --chart-5: light-dark(oklch(62% 0.11 340), oklch(60% 0.11 340));
+    --chart-6: light-dark(oklch(70% 0.11 225), oklch(80% 0.11 225));
+    --chart-7: light-dark(oklch(48% 0.16 105), oklch(90% 0.16 105));
+  }
+
 }

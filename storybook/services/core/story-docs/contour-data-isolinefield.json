@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-data-isolinefield": {
+      "id": "contour-data-isolinefield",
+      "name": "IsolineField",
+      "path": "./stories/isoline-field.stories.js",
+      "stories": {
+        "contour-data-isolinefield--default": {
+          "id": "contour-data-isolinefield--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-isolinefield--another-seed": {
+          "id": "contour-data-isolinefield--another-seed",
+          "name": "Another Seed",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

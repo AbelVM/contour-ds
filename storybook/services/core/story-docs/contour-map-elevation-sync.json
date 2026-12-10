@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-map-elevation-sync": {
+      "id": "contour-map-elevation-sync",
+      "name": "Elevation Sync",
+      "path": "./stories/elevation-sync.stories.js",
+      "stories": {
+        "contour-map-elevation-sync--default": {
+          "id": "contour-map-elevation-sync--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-map-elevation-sync--pitch-on": {
+          "id": "contour-map-elevation-sync--pitch-on",
+          "name": "Pitch On",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-map-elevation-sync--pitch-off": {
+          "id": "contour-map-elevation-sync--pitch-off",
+          "name": "Pitch Off",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

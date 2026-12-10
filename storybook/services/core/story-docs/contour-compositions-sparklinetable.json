@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-compositions-sparklinetable": {
+      "id": "contour-compositions-sparklinetable",
+      "name": "SparklineTable",
+      "path": "./stories/composition-sparkline-table.stories.js",
+      "stories": {
+        "contour-compositions-sparklinetable--sparkline-in-table": {
+          "id": "contour-compositions-sparklinetable--sparkline-in-table",
+          "name": "Sparkline In Table",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-sparklinetable--sparkline-in-table-with-sort": {
+          "id": "contour-compositions-sparklinetable--sparkline-in-table-with-sort",
+          "name": "Sparkline In Table With Sort",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

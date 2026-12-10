@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-data-routepanel": {
+      "id": "contour-data-routepanel",
+      "name": "RoutePanel",
+      "path": "./stories/route-panel.stories.js",
+      "stories": {
+        "contour-data-routepanel--default": {
+          "id": "contour-data-routepanel--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-routepanel--no-steps": {
+          "id": "contour-data-routepanel--no-steps",
+          "name": "No Steps",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

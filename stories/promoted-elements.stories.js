@@ -51,7 +51,7 @@ export default {
       owner: "Contour maintainers",
       rootCause: "generated fixture spans an incomplete context",
       mitigation: "promote mature elements to focused stories",
-      review: "2026-12-01",
+      review: "2027-01-09",
     },
   },
 };

@@ -3,6 +3,13 @@
   "generatedFrom": "contour-ds",
   "version": "1.17.0",
   "compatibility": ">=1.17.0 <2.0.0",
+  "compatibilityMatrix": [
+    {
+      "contour": ">=1.17.0 <2.0.0",
+      "libreship": ">=0.1.0-alpha <1.0.0",
+      "schemaVersion": "1.0.0"
+    }
+  ],
   "components": [
     "contour-accordion",
     "contour-activity",
@@ -45,6 +52,7 @@
     "contour-check",
     "contour-checkbox-group",
     "contour-chip",
+    "contour-choropleth-legend",
     "contour-cluster",
     "contour-code",
     "contour-code-tabs",
@@ -124,6 +132,7 @@
     "contour-install",
     "contour-instrument",
     "contour-isochrone",
+    "contour-isoline-field",
     "contour-kbd",
     "contour-kpi",
     "contour-landing-features",
@@ -182,6 +191,7 @@
     "contour-resize-handle",
     "contour-resize-observer",
     "contour-responsive-content",
+    "contour-route-panel",
     "contour-row",
     "contour-row-action",
     "contour-saved-view",
@@ -298,6 +308,7 @@
     "c-check",
     "c-checkbox-group",
     "c-chip",
+    "c-choropleth-legend",
     "c-cluster",
     "c-code",
     "c-code-tabs",
@@ -389,6 +400,7 @@
     "c-install",
     "c-instrument",
     "c-isochrone",
+    "c-isoline-field",
     "c-kbd",
     "c-kpi",
     "c-landing-features",
@@ -450,6 +462,7 @@
     "c-resize-handle",
     "c-resize-observer",
     "c-responsive-content",
+    "c-route-panel",
     "c-row",
     "c-row-action",
     "c-saved-view",
@@ -562,7 +575,10 @@
     ],
     "contour:break-change": [
       "layer",
-      "value"
+      "value",
+      "breaks",
+      "index",
+      "method"
     ],
     "contour:style-resolved": [
       "applied",
@@ -720,7 +736,13 @@
       "distance",
       "elevation",
       "series",
-      "unit"
+      "unit",
+      "lat",
+      "lng"
+    ],
+    "contour:elevation-marker": [
+      "lat",
+      "lng"
     ],
     "contour:empty-action": [
       "state"
@@ -801,6 +823,10 @@
     "contour:layer-reorder": [
       "layerIds"
     ],
+    "contour:layer-time": [
+      "key",
+      "inRange"
+    ],
     "contour:layer-toggle": [
       "layerId",
       "name",
@@ -823,13 +849,16 @@
       "count"
     ],
     "contour:map-control": [
-      "control"
+      "control",
+      "value"
     ],
     "contour:map-style": [
       "style",
       "name"
     ],
-    "contour:map-attach": [],
+    "contour:map-attach": [
+      "capabilities"
+    ],
     "contour:map-ready": [],
     "contour:map-detach": [],
     "contour:map-popup-reposition": [
@@ -902,6 +931,11 @@
       "height",
       "value",
       "width"
+    ],
+    "contour:route-select": [
+      "index",
+      "mode",
+      "label"
     ],
     "contour:retry": [
       "src"
@@ -1051,6 +1085,7 @@
       "attachMap",
       "detachMap",
       "getViewport",
+      "getCapabilities",
       "attachChrome",
       "fitBounds",
       "flyTo"

@@ -40,6 +40,22 @@
             <span class="c-eyebrow">Layers</span>
             <h1 class="c-section-head__title">Contour chrome</h1>
           </div>
+        </div>
+
+        <!-- Density showcase: scoping the whole workspace means one toggle
+             re-spaces the panel, the KPI tiles and the layer rows together.
+             R37-012: the scheme toggle groups with the density control row
+             instead of floating alone in the panel head. -->
+        <div class="c-row">
+          <div
+            class="c-segmented"
+            role="group"
+            aria-label="Workspace density"
+            data-density-toggle="#map-shell"
+          >
+            <button class="c-segmented__option" type="button" data-value="comfortable" aria-pressed="true">Comfortable</button>
+            <button class="c-segmented__option" type="button" data-value="compact" aria-pressed="false">Compact</button>
+          </div>
           <button
             class="c-btn c-btn--icon c-btn--secondary c-scheme-toggle u-mis-auto"
             type="button"
@@ -51,18 +67,6 @@
               <svg class="c-scheme-toggle__moon"><use href="#i-moon" /></svg>
             </span>
           </button>
-        </div>
-
-        <!-- Density showcase: scoping the whole workspace means one toggle
-             re-spaces the panel, the KPI tiles and the layer rows together. -->
-        <div
-          class="c-segmented"
-          role="group"
-          aria-label="Workspace density"
-          data-density-toggle="#map-shell"
-        >
-          <button class="c-segmented__option" type="button" data-value="comfortable" aria-pressed="true">Comfortable</button>
-          <button class="c-segmented__option" type="button" data-value="compact" aria-pressed="false">Compact</button>
         </div>
 
         <contour-layer-panel

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Contour — a design system for spatial interfaces</title>
-    <meta name="description" content="Contour is a token-driven design system for spatial interfaces. Dark and light themes, 268 components, 333 design tokens, zero runtime dependencies." />
+    <meta name="description" content="Contour is a token-driven design system for spatial interfaces. Dark and light themes, 271 components, 333 design tokens, zero runtime dependencies." />
     <!-- One sentence, two readers: stamp.mjs generates BOTH descriptions from
          the same computed string, so the crawler copy can never fall a whole
          component count behind the search copy. `twitter:description` is
@@ -15,7 +15,7 @@
          that resolves — a card pointing at a dead image is a claim, not a
          fallback. -->
     <meta property="og:title" content="Contour — a design system for spatial interfaces" />
-    <meta property="og:description" content="Contour is a token-driven design system for spatial interfaces. Dark and light themes, 268 components, 333 design tokens, zero runtime dependencies." />
+    <meta property="og:description" content="Contour is a token-driven design system for spatial interfaces. Dark and light themes, 271 components, 333 design tokens, zero runtime dependencies." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Contour — a design system for spatial interfaces" />
@@ -27,7 +27,7 @@
         "name": "Contour",
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Web",
-        "description": "A token-driven design system for spatial interfaces — routing engines, pedestrian simulators, map tooling and geospatial dashboards. Dark and light themes, 268 components, 333 design tokens, zero runtime dependencies, no build step.",
+        "description": "A token-driven design system for spatial interfaces — routing engines, pedestrian simulators, map tooling and geospatial dashboards. Dark and light themes, 271 components, 333 design tokens, zero runtime dependencies, no build step.",
         "author": { "@type": "Person", "name": "Abel Vázquez Montoro" },
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       }
@@ -460,6 +460,41 @@
             <circle cx="5" cy="16" r="2" />
           </g>
         </symbol>
+        <symbol id="i-footprints" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z" />
+            <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z" />
+            <path d="M16 17h4" />
+            <path d="M4 13h4" />
+          </g>
+        </symbol>
+        <symbol id="i-bike" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18.5" cy="17.5" r="3.5" />
+            <circle cx="5.5" cy="17.5" r="3.5" />
+            <circle cx="15" cy="5" r="1" />
+            <path d="M12 17.5V14l-3-3 4-3 2 3h2" />
+          </g>
+        </symbol>
+        <symbol id="i-car" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" />
+            <circle cx="7" cy="17" r="2" />
+            <path d="M9 17h6" />
+            <circle cx="17" cy="17" r="2" />
+          </g>
+        </symbol>
+        <symbol id="i-bus" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 6v6" />
+            <path d="M15 6v6" />
+            <path d="M2 12h19.6" />
+            <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" />
+            <circle cx="7" cy="18" r="2" />
+            <path d="M9 18h5" />
+            <circle cx="16" cy="18" r="2" />
+          </g>
+        </symbol>
         <!-- Colour-vision preview filters (Machado 2009, severity 1.0).
              The matrices are duplicated in src/svg/cvd-filters.svg, which is
              the sprite a consumer page includes. They live inline here
@@ -557,7 +592,7 @@
           <strong>Welcome to Contour.</strong>
           Three steps to get started:
         </p>
-        <ol class="ds-onboard__steps">
+        <ol class="ds-onboard__steps" aria-label="Quick start steps">
           <li><a class="ds-onboard__step" data-onboard-step="install" href="#install">Install</a></li>
           <li><a class="ds-onboard__step" data-onboard-step="explore" href="#actions">Browse components</a></li>
           <li><a class="ds-onboard__step" data-onboard-step="playground" href="#playground">Try the playground</a></li>
@@ -712,7 +747,7 @@
         </svg>
 
               <div class="ds-instrument__core">
-                <span class="ds-instrument__value"><!-- ds:components -->268<!-- /ds:components --></span>
+                <span class="ds-instrument__value"><!-- ds:components -->271<!-- /ds:components --></span>
                 <span class="ds-instrument__label">Components, one system</span>
               </div>
 
@@ -5889,15 +5924,15 @@ means obvious.
               <span class="ds-spec__name">Dialog</span>
               <span class="ds-spec__token">.c-dialog</span>
             </div>
-            <p class="ds-spec__desc">A modal decision. The trigger calls <code class="c-kbd">showModal()</code>; the platform owns the focus trap, Esc and the backdrop. <code class="c-kbd">margin: auto</code> centres it — the reset would otherwise steal it.</p>
+            <p class="ds-spec__desc">A modal decision. The trigger calls <code class="c-kbd">showModal()</code>; the platform owns the focus trap, Esc and the backdrop. <code class="c-kbd">margin: auto</code> centres it — the reset would otherwise steal it. The trigger also carries invoker commands (<code class="c-kbd">commandfor</code>/<code class="c-kbd">command="show-modal"</code>, R37-017): Chromium opens the dialog natively with JS off, and the <code class="c-kbd">data-dialog-open</code> handler remains the fallback elsewhere (opening an already-open dialog is a no-op on both paths).</p>
             <div class="ds-example" data-generated="wrap"><div class="c-cluster" data-snippet>
-              <button class="c-btn c-btn--primary" type="button" data-dialog-open="dialog-spec-demo">Open dialog</button>
+              <button class="c-btn c-btn--primary" type="button" data-dialog-open="dialog-spec-demo" commandfor="dialog-spec-demo" command="show-modal">Open dialog</button>
               <dialog class="c-dialog" id="dialog-spec-demo" aria-labelledby="dialog-spec-demo-title">
                 <div class="c-dialog__head">
                   <div>
                     <h2 class="c-dialog__title" id="dialog-spec-demo-title">Export GeoJSON</h2>
                   </div>
-                  <button class="c-dialog__close" type="button" data-dialog-close aria-label="Close">
+                  <button class="c-dialog__close" type="button" data-dialog-close commandfor="dialog-spec-demo" command="close" aria-label="Close">
                     <svg aria-hidden="true"><use href="#i-x" /></svg>
                   </button>
                 </div>
@@ -6441,10 +6476,10 @@ means obvious.
                 </div>
                 <div class="c-command__list" role="listbox" aria-label="Results">
                   <button class="c-command__item" type="button" role="option" aria-selected="true" tabindex="-1">
-                    <span class="c-command__item-title">Go to route</span>
+                    <span class="c-command__item-title" title="Go to route">Go to route</span>
                   </button>
                   <button class="c-command__item" type="button" role="option" aria-selected="false" tabindex="-1">
-                    <span class="c-command__item-title">Export GeoJSON</span>
+                    <span class="c-command__item-title" title="Export GeoJSON">Export GeoJSON</span>
                   </button>
                 </div>
                 <div class="c-command__foot">
@@ -6958,22 +6993,22 @@ means obvious.
                 <div class="c-activity__item">
                   <span class="c-activity__dot c-activity__dot--primary"></span>
                   <span class="c-activity__text">Graph rebuilt for the Madrid extract</span>
-                  <span class="c-activity__time">12s</span>
+                  <span class="c-activity__time" title="12s">12s</span>
                 </div>
                 <div class="c-activity__item">
                   <span class="c-activity__dot"></span>
                   <span class="c-activity__text">Tile cache warmed for 4 tiles</span>
-                  <span class="c-activity__time">1m</span>
+                  <span class="c-activity__time" title="1m">1m</span>
                 </div>
                 <div class="c-activity__item">
                   <span class="c-activity__dot c-activity__dot--accent"></span>
                   <span class="c-activity__text">Delta-stepping promoted to default</span>
-                  <span class="c-activity__time">4m</span>
+                  <span class="c-activity__time" title="4m">4m</span>
                 </div>
                 <div class="c-activity__item">
                   <span class="c-activity__dot c-activity__dot--danger"></span>
                   <span class="c-activity__text">Upstream tile source timed out</span>
-                  <span class="c-activity__time">9m</span>
+                  <span class="c-activity__time" title="9m">9m</span>
                 </div>
               </div>
             </div><details class="ds-code" data-generated="code">
@@ -7484,15 +7519,15 @@ means obvious.
             </div>
             <div id="chart-week-data" class="visually-hidden">Mon is the lowest day for all three series and Saturday the highest. Series 1 stays above series 2, which stays above series 3. Ranking of series 1 across the week: <table class="c-table"><caption>Walks per weekday, series 1</caption><thead><tr><th scope="col">Day</th><th scope="col">Series 1 rank</th></tr></thead><tbody><tr><td>Mon</td><td>lowest</td></tr><tr><td>Tue</td><td>low</td></tr><tr><td>Wed</td><td>low-mid</td></tr><tr><td>Thu</td><td>high-mid</td></tr><tr><td>Fri</td><td>high</td></tr><tr><td>Sat</td><td>highest</td></tr><tr><td>Sun</td><td>second-highest</td></tr></tbody></table></div>
             <div class="c-legend c-legend--inline">
-              <span class="c-legend__item">
+              <span class="c-legend__item" title="Series 1 · solid">
                 <span class="c-legend__swatch c-legend__swatch--line" data-series="1" style="--c: var(--chart-1)"></span>
                 Series 1 · solid
               </span>
-              <span class="c-legend__item">
+              <span class="c-legend__item" title="Series 2 · long dash">
                 <span class="c-legend__swatch c-legend__swatch--line" data-series="2" style="--c: var(--chart-2)"></span>
                 Series 2 · long dash
               </span>
-              <span class="c-legend__item">
+              <span class="c-legend__item" title="Series 3 · dotted">
                 <span class="c-legend__swatch c-legend__swatch--line" data-series="3" style="--c: var(--chart-3)"></span>
                 Series 3 · dotted
               </span>
@@ -8375,19 +8410,19 @@ means obvious.
               <div class="c-legend" style="border: 0">
                 <p class="c-legend__title">Walking resistance</p>
                 <div class="c-legend__items">
-                  <div class="c-legend__item">
+                  <div class="c-legend__item" title="Barrier — can't cross">
                     <span class="c-legend__swatch" style="background: var(--clay-500)"></span>
                     Barrier — can't cross
                   </div>
-                  <div class="c-legend__item">
+                  <div class="c-legend__item" title="Dense planting">
                     <span class="c-legend__swatch" style="background: var(--tidal-600)"></span>
                     Dense planting
                   </div>
-                  <div class="c-legend__item">
+                  <div class="c-legend__item" title="Lawn / soft">
                     <span class="c-legend__swatch" style="background: var(--sol-400)"></span>
                     Lawn / soft
                   </div>
-                  <div class="c-legend__item">
+                  <div class="c-legend__item" title="Pavement / easy walking">
                     <span class="c-legend__swatch" style="background: var(--lumen-500)"></span>
                     Pavement / easy walking
                   </div>
@@ -9275,7 +9310,7 @@ means obvious.
 
         <div class="ds-example" data-generated="wrap"><span class="c-offline c-offline--offline" data-snippet>
             <span class="c-offline__dot" aria-hidden="true"></span>
-            <span class="c-offline__text">Offline — queued 3 edits</span>
+            <span class="c-offline__text" title="Offline — queued 3 edits">Offline — queued 3 edits</span>
           </span><details class="ds-code" data-generated="code">
                       <summary class="ds-code__summary">
                         <span class="ds-code__chevron">
@@ -9511,21 +9546,21 @@ means obvious.
                           <div class="c-layer-switch">
                             <div class="c-layer-switch__item">
                               <span class="c-layer-switch__swatch c-swatch--line" style="color: var(--color-primary)"></span>
-                              <span class="c-layer-switch__name">Routing graph</span>
+                              <span class="c-layer-switch__name" title="Routing graph">Routing graph</span>
                               <button class="c-layer-switch__toggle" type="button" aria-pressed="true" aria-label="Toggle routing graph">
                                 <svg aria-hidden="true"><use href="#i-check" /></svg>
                               </button>
                             </div>
                             <div class="c-layer-switch__item">
                               <span class="c-layer-switch__swatch c-swatch--polygon" style="color: var(--color-accent)"></span>
-                              <span class="c-layer-switch__name">Contour lines</span>
+                              <span class="c-layer-switch__name" title="Contour lines">Contour lines</span>
                               <button class="c-layer-switch__toggle" type="button" aria-pressed="false" aria-label="Toggle contour lines">
                                 <svg aria-hidden="true"><use href="#i-minus" /></svg>
                               </button>
                             </div>
                             <div class="c-layer-switch__item">
                               <span class="c-layer-switch__swatch c-swatch--point" style="color: var(--color-primary)"></span>
-                              <span class="c-layer-switch__name">Stations</span>
+                              <span class="c-layer-switch__name" title="Stations">Stations</span>
                               <button class="c-layer-switch__toggle" type="button" aria-pressed="true" aria-label="Toggle stations">
                                 <svg aria-hidden="true"><use href="#i-check" /></svg>
                               </button>
@@ -9949,6 +9984,33 @@ means obvious.
                       </div>
                     </details></div>
           </div>
+
+<div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Route panel</span>
+              <span class="ds-spec__token">.c-route-panel</span>
+            </div>
+            <p class="ds-spec__desc">Itinerary chrome for a computed route: legs with a mode chip, instruction, distance and duration, expandable steps, and a summary footer. The engine computes the route — Libreship's omt-router adapter is the reference consumer — and this panel renders it, emitting <code>contour:route-select</code> when a leg is chosen. Legs arrive as JSON: <code>{mode, label, distance, duration, steps?}</code>.</p>
+            <div data-snippet><contour-route-panel class="c-route-panel" label="Route to Museum Quarter" summary="4.5 km · 25 min · 1 transfer" legs='[{"mode":"walk","label":"Walk to Central Station","distance":"850 m","duration":"11 min"},{"mode":"transit","label":"Metro M2 · 4 stops","distance":"3.2 km","duration":"9 min","steps":[{"instruction":"Board at Central Station","distance":"0 m"},{"instruction":"Ride 4 stops toward Northgate","distance":"3.2 km"},{"instruction":"Exit at Museum Quarter","distance":"0 m"}]},{"mode":"walk","label":"Walk to destination","distance":"400 m","duration":"5 min"}]'></contour-route-panel></div>
+          </div>
+
+<div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Isoline field</span>
+              <span class="ds-spec__token">.c-isoline-field</span>
+            </div>
+            <p class="ds-spec__desc">The signature contour texture, generated: a seeded field traced with marching squares, so lines of one field never cross. Deterministic per <code>seed</code> (screenshot-stable), decorative (<code>aria-hidden</code>), and sized by its host — <code>position:absolute; inset:0</code> inside a plate is the common case. <code>levels</code> sets the line count.</p>
+            <div data-snippet><div style="block-size: 10rem"><contour-isoline-field class="c-isoline-field" seed="7" levels="7"></contour-isoline-field></div></div>
+          </div>
+
+<div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Choropleth legend</span>
+              <span class="ds-spec__token">.c-choropleth-legend</span>
+            </div>
+            <p class="ds-spec__desc">The discrete-class counterpart to the map legend's continuous ramp: class swatches with counts, a histogram, one handle per interior break, and the classification method switch. Handles emit <code>contour:break-change</code> and never write their own <code>breaks</code> — the consumer recomputes classes and writes the new edges back (controlled).</p>
+            <div data-snippet><contour-choropleth-legend class="c-choropleth-legend" label="Population density" method="quantile" min="0" max="100" breaks='[0,25,50,100]' classes='[{"label":"Low","color":"var(--chart-seq-2)","count":140},{"label":"Moderate","color":"var(--chart-seq-4)","count":96},{"label":"High","color":"var(--chart-seq-6)","count":41}]' histogram='[{"from":0,"to":25,"count":140},{"from":25,"to":50,"count":96},{"from":50,"to":100,"count":41}]'></contour-choropleth-legend></div>
+          </div>
               <span class="c-eyebrow">Marks · 14c</span>
               <h3 class="c-section-head__title">Marks &amp; overlays</h3>
               <p class="c-section-head__desc">The spatial marks moved here from Data display: flow, travel-time and service-area geometry, plus the four tokenised mark glyphs.</p>
@@ -10318,7 +10380,7 @@ means obvious.
               <div class="c-layer-switch">
                 <div class="c-layer-switch__item">
                   <span class="c-layer-switch__swatch" style="background: var(--color-primary)"></span>
-                  <span class="c-layer-switch__name">Routing graph</span>
+                  <span class="c-layer-switch__name" title="Routing graph">Routing graph</span>
                   <span class="c-layer-switch__count">1.2 M</span>
                   <button class="c-layer-switch__toggle" type="button" aria-pressed="true" aria-label="Toggle routing graph">
                     <svg aria-hidden="true"><use href="#i-check" /></svg>
@@ -10326,7 +10388,7 @@ means obvious.
                 </div>
                 <div class="c-layer-switch__item">
                   <span class="c-layer-switch__swatch" style="background: var(--color-accent)"></span>
-                  <span class="c-layer-switch__name">Contour lines</span>
+                  <span class="c-layer-switch__name" title="Contour lines">Contour lines</span>
                   <span class="c-layer-switch__count">14 k</span>
                   <button class="c-layer-switch__toggle" type="button" aria-pressed="false" aria-label="Toggle contour lines">
                     <svg aria-hidden="true"><use href="#i-minus" /></svg>
@@ -10383,7 +10445,7 @@ means obvious.
                      <span></span><span></span><span></span><span></span><span></span><span></span>
                    </button>
                    <input class="c-layer-panel__toggle" type="checkbox" checked aria-label="Toggle layer" />
-                    <span class="c-layer-panel__name">Roads</span>
+                    <span class="c-layer-panel__name" title="Roads">Roads</span>
                     <input class="c-layer-panel__opacity" type="range" min="0" max="100" value="80" aria-label="Layer opacity" />
                    <button class="c-layer-panel__rename" type="button" aria-label="Rename Roads">Rename</button>
                    <button class="c-layer-panel__duplicate" type="button" aria-label="Duplicate Roads">Duplicate</button>
@@ -10401,7 +10463,7 @@ means obvious.
                      <span></span><span></span><span></span><span></span><span></span><span></span>
                    </button>
                    <input class="c-layer-panel__toggle" type="checkbox" checked aria-label="Toggle layer" />
-                   <span class="c-layer-panel__name">Buildings</span>
+                   <span class="c-layer-panel__name" title="Buildings">Buildings</span>
                    <input class="c-layer-panel__opacity" type="range" min="0" max="100" value="60" aria-label="Layer opacity" />
                    <button class="c-layer-panel__rename" type="button" aria-label="Rename Buildings">Rename</button>
                    <button class="c-layer-panel__duplicate" type="button" aria-label="Duplicate Buildings">Duplicate</button>
@@ -10419,7 +10481,7 @@ means obvious.
                      <span></span><span></span><span></span><span></span><span></span><span></span>
                    </button>
                    <input class="c-layer-panel__toggle" type="checkbox" aria-label="Toggle layer" />
-                   <span class="c-layer-panel__name">Water</span>
+                   <span class="c-layer-panel__name" title="Water">Water</span>
                    <input class="c-layer-panel__opacity" type="range" min="0" max="100" value="40" aria-label="Layer opacity" />
                    <button class="c-layer-panel__rename" type="button" aria-label="Rename Water">Rename</button>
                    <button class="c-layer-panel__duplicate" type="button" aria-label="Duplicate Water">Duplicate</button>
@@ -15377,15 +15439,15 @@ means obvious.
                       </div>
                       <div class="c-panel__foot">
                         <div class="c-legend c-legend--inline c-legend--interactive">
-                          <button class="c-legend__item" type="button" aria-pressed="true">
+                          <button class="c-legend__item" type="button" aria-pressed="true" title="UltraDijkstra">
                             <span class="c-legend__swatch c-legend__swatch--line" data-series="1" style="--c: var(--chart-1)"></span>
                             UltraDijkstra
                           </button>
-                          <button class="c-legend__item" type="button" aria-pressed="true">
+                          <button class="c-legend__item" type="button" aria-pressed="true" title="A* Bidirectional">
                             <span class="c-legend__swatch c-legend__swatch--line" data-series="2" style="--c: var(--chart-2)"></span>
                             A* Bidirectional
                           </button>
-                          <button class="c-legend__item" type="button" aria-pressed="true">
+                          <button class="c-legend__item" type="button" aria-pressed="true" title="Delta-stepping">
                             <span class="c-legend__swatch c-legend__swatch--line" data-series="3" style="--c: var(--chart-4)"></span>
                             Delta-stepping
                           </button>
@@ -15825,6 +15887,15 @@ means obvious.
                 </span>
               </div>
 
+              <div class="c-field">
+                <span class="c-field__label" id="pg-density-label">Density</span>
+                <div class="c-segmented" role="group" aria-labelledby="pg-density-label" data-playground-density>
+                  <button class="c-segmented__option" type="button" data-value="comfortable" aria-pressed="true">Comfortable</button>
+                  <button class="c-segmented__option" type="button" data-value="compact" aria-pressed="false">Compact</button>
+                  <button class="c-segmented__option" type="button" data-value="roomy" aria-pressed="false">Roomy</button>
+                </div>
+              </div>
+
               <button class="c-btn c-btn--ghost c-btn--sm" type="button" data-playground-reset>
                 Reset to defaults
               </button>
@@ -15855,6 +15926,19 @@ means obvious.
                 </span>
                 <span class="c-badge c-badge--data">--radius-lg</span>
               </div>
+            </div>
+
+            <div class="ds-playground__export">
+              <div class="c-row">
+                <span class="c-field__label" id="pg-export-label">Export tokens</span>
+                <div class="c-segmented" role="group" aria-labelledby="pg-export-label">
+                  <button class="c-segmented__option" type="button" data-playground-format="css" aria-pressed="true">CSS</button>
+                  <button class="c-segmented__option" type="button" data-playground-format="json" aria-pressed="false">DTCG JSON</button>
+                  <button class="c-segmented__option" type="button" data-playground-format="tailwind" aria-pressed="false">Tailwind</button>
+                </div>
+                <button class="c-btn c-btn--secondary c-btn--sm" type="button" data-playground-copy>Copy</button>
+              </div>
+              <pre class="ds-playground__export-out" data-playground-export tabindex="0" aria-label="Exported token values"></pre>
             </div>
           </div>
 
@@ -17108,7 +17192,7 @@ el.batch(() =&gt; {
          <tr><td><code>contour:aggregate</code></td><td><code>aggregate</code></td><td>true</td></tr>
          <tr><td><code>contour:bearing</code></td><td><code>direction</code>, <code>degrees</code></td><td>true</td></tr>
          <tr><td><code>contour:bin-hover</code></td><td><code>index</code>, <code>series</code>, <code>value</code>, <code>bin</code></td><td>true</td></tr>
-          <tr><td><code>contour:break-change</code></td><td><code>layer</code>, <code>value</code></td><td>true</td></tr>
+          <tr><td><code>contour:break-change</code></td><td><code>layer</code>, <code>value</code>, <code>breaks</code>, <code>index</code>, <code>method</code></td><td>true</td></tr>
           <tr><td><code>contour:brownout</code></td><td><code>level</code>, <code>reason</code>, <code>shed</code>, <code>recovery</code></td><td>true</td></tr>
          <tr><td><code>contour:brush-end</code></td><td><code>end</code>, <code>range</code>, <code>start</code>, <code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:brush</code></td><td><code>end</code>, <code>range</code>, <code>start</code>, <code>value</code></td><td>true</td></tr>
@@ -17135,7 +17219,8 @@ el.batch(() =&gt; {
          <tr><td><code>contour:dragend</code></td><td><code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:dragstart</code></td><td><code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:drop</code></td><td><code>value</code>, <code>label</code></td><td>true</td></tr>
-         <tr><td><code>contour:elevation-select</code></td><td><code>index</code>, <code>distance</code>, <code>elevation</code>, <code>series</code>, <code>unit</code></td><td>true</td></tr>
+         <tr><td><code>contour:elevation-select</code></td><td><code>index</code>, <code>distance</code>, <code>elevation</code>, <code>series</code>, <code>unit</code>, <code>lat</code>, <code>lng</code></td><td>true</td></tr>
+         <tr><td><code>contour:elevation-marker</code></td><td><code>lat</code>, <code>lng</code></td><td>true</td></tr>
          <tr><td><code>contour:duplicate</code></td><td><code>name</code></td><td>true</td></tr>
          <tr><td><code>contour:action</code></td><td><code>label</code></td><td>true</td></tr>
          <tr><td><code>contour:empty-action</code></td><td><code>state</code></td><td>true</td></tr>
@@ -17155,6 +17240,7 @@ el.batch(() =&gt; {
          <tr><td><code>contour:layer-remove</code></td><td><code>layerId</code>, <code>name</code></td><td>true</td></tr>
          <tr><td><code>contour:layer-rename</code></td><td><code>layerId</code>, <code>name</code>, <code>newName</code></td><td>true</td></tr>
          <tr><td><code>contour:layer-reorder</code></td><td><code>layerIds</code></td><td>true</td></tr>
+         <tr><td><code>contour:layer-time</code></td><td><code>key</code>, <code>inRange</code></td><td>true</td></tr>
          <tr><td><code>contour:layer-toggle</code></td><td><code>layerId</code>, <code>name</code>, <code>visible</code></td><td>true</td></tr>
          <tr><td><code>contour:layer-visibility</code></td><td><code>layerId</code>, <code>name</code>, <code>visible</code></td><td>true</td></tr>
          <tr><td><code>contour:layer-zoom</code></td><td><code>layerId</code>, <code>name</code></td><td>true</td></tr>
@@ -17162,9 +17248,9 @@ el.batch(() =&gt; {
          <tr><td><code>contour:leave</code></td><td>—</td><td>true</td></tr>
          <tr><td><code>contour:load</code></td><td><code>src</code>, <code>count</code></td><td>true</td></tr>
          <tr><td><code>contour:loop-change</code></td><td><code>loop</code></td><td>true</td></tr>
-         <tr><td><code>contour:map-attach</code></td><td>—</td><td>true</td></tr>
+         <tr><td><code>contour:map-attach</code></td><td><code>capabilities</code></td><td>true</td></tr>
          <tr><td><code>contour:map-ready</code></td><td>—</td><td>true</td></tr>
-         <tr><td><code>contour:map-control</code></td><td><code>control</code></td><td>true</td></tr>
+         <tr><td><code>contour:map-control</code></td><td><code>control</code>, <code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:map-detach</code></td><td>—</td><td>true</td></tr>
           <tr><td><code>contour:map-popup-reposition</code></td><td><code>anchor</code>, <code>flippedX</code>, <code>flippedY</code>, <code>left</code>, <code>top</code></td><td>true</td></tr>
           <tr><td><code>contour:map-style</code></td><td><code>style</code>, <code>name</code></td><td>true</td></tr>
@@ -17181,6 +17267,7 @@ el.batch(() =&gt; {
          <tr><td><code>contour:play</code></td><td>—</td><td>true</td></tr>
          <tr><td><code>contour:range-change</code></td><td><code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:resize</code></td><td><code>column</code>, <code>delta</code>, <code>height</code>, <code>value</code>, <code>width</code></td><td>true</td></tr>
+         <tr><td><code>contour:route-select</code></td><td><code>index</code>, <code>mode</code>, <code>label</code></td><td>true</td></tr>
          <tr><td><code>contour:ready</code></td><td><code>version</code>, <code>count</code></td><td>true</td></tr>
          <tr><td><code>contour:read</code></td><td><code>label</code></td><td>true</td></tr>
          <tr><td><code>contour:rendered</code></td><td><code>renderCount</code></td><td>true</td></tr>
@@ -22685,9 +22772,9 @@ el.batch(() =&gt; {
               </div>
             </div>
             <div class="c-panel__body">
-              <div class="c-table-wrap" role="region" aria-label="Table" tabindex="0">
+              <div class="c-table-wrap">
                 <table class="c-table">
-                  <caption>Component attribute reference (231 blocks)</caption>
+                  <caption>Component attribute reference (234 blocks)</caption>
                   <thead>
                     <tr>
                       <th>Block</th>
@@ -23017,6 +23104,14 @@ el.batch(() =&gt; {
       <td><code>live</code></td>
       <td><code>(default)</code></td>
       <td><code>chip</code></td>
+    </tr>
+
+    <tr>
+      <td><code>c-choropleth-legend</code></td>
+      <td><code>breaks</code>, <code>classes</code>, <code>method</code>, <code>label</code>, <code>histogram</code>, <code>min</code>, <code>max</code></td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
     </tr>
 
     <tr>
@@ -23357,7 +23452,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-elevation</code></td>
-      <td><code>points</code>, <code>series</code>, <code>unit</code>, <code>distance-unit</code>, <code>label</code>, <code>title</code>, <code>color</code>, <code>empty</code></td>
+      <td><code>points</code>, <code>series</code>, <code>unit</code>, <code>distance-unit</code>, <code>label</code>, <code>title</code>, <code>color</code>, <code>empty</code>, <code>path</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>elevation</code></td>
@@ -23609,6 +23704,14 @@ el.batch(() =&gt; {
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>isochrone</code></td>
+    </tr>
+
+    <tr>
+      <td><code>c-isoline-field</code></td>
+      <td><code>seed</code>, <code>levels</code></td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
     </tr>
 
     <tr>
@@ -24028,6 +24131,14 @@ el.batch(() =&gt; {
     </tr>
 
     <tr>
+      <td><code>c-route-panel</code></td>
+      <td><code>legs</code>, <code>label</code>, <code>summary</code></td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+    </tr>
+
+    <tr>
       <td><code>c-row-action</code></td>
       <td><code>label</code>, <code>disabled</code></td>
       <td><code>disabled</code></td>
@@ -24317,8 +24428,8 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-style-panel</code></td>
-      <td><code>title</code>, <code>layers</code>, <code>layer</code>, <code>single</code>, <code>classification</code>, <code>palette</code>, <code>breaks</code>, <code>opacity</code>, <code>n</code>, <code>colors</code>, <code>property</code></td>
-      <td>—</td>
+      <td><code>title</code>, <code>layers</code>, <code>layer</code>, <code>single</code>, <code>classification</code>, <code>palette</code>, <code>breaks</code>, <code>opacity</code>, <code>n</code>, <code>colors</code>, <code>property</code>, <code>pitch</code>, <code>terrain</code></td>
+      <td><code>terrain</code></td>
       <td>—</td>
       <td>—</td>
     </tr>
@@ -24365,7 +24476,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-tabs</code></td>
-      <td><code>tabs</code>, <code>items</code>, <code>active</code>, <code>autoplay</code>, <code>pause</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>persist</code>, <code>orientation</code>, <code>closable</code>, <code>cache-key</code>, <code>no-cache</code></td>
+      <td><code>tabs</code>, <code>items</code>, <code>active</code>, <code>autoplay</code>, <code>pause</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>persist</code>, <code>orientation</code>, <code>closable</code>, <code>cache-key</code>, <code>no-cache</code>, <code>data-url-state</code></td>
       <td><code>closable</code>, <code>pause</code></td>
       <td><code>tabs</code>, <code>(default)</code></td>
       <td><code>tabs</code>, <code>list</code></td>
@@ -24552,6 +24663,7 @@ el.batch(() =&gt; {
               </div>
             </div>
           </div>
+
         </section>
 
         <!-- ===================== 23 · MAP ENGINE ===================== -->

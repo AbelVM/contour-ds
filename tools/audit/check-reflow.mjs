@@ -181,6 +181,36 @@ const MEASURE = (focusArm = true) => {
     }
   }
 
+  // Wordmark arm (R37-001): the brand name is one word and must never break
+  // mid-word under header pressure ("CONTOU/R" at 390px shipped because
+  // `overflow-wrap: anywhere` on blanket parent rules made every character a
+  // break opportunity while page scroll width stayed clean). Same Range
+  // technique as the squish arm, scoped to .c-brand__name.
+  const wrappedWordmarks = [];
+  for (const el of document.querySelectorAll(".c-brand__name")) {
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    const cs = getComputedStyle(el);
+    if (cs.display === "none" || cs.visibility === "hidden") continue;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let node;
+    let splitWord = null;
+    while ((node = walker.nextNode())) {
+      const val = node.nodeValue || "";
+      const re = /\S+/g;
+      let m;
+      while ((m = re.exec(val)) !== null) {
+        range.setStart(node, m.index);
+        range.setEnd(node, m.index + m[0].length);
+        if (range.getClientRects().length > 1) { splitWord = m[0]; break; }
+      }
+      if (splitWord) break;
+    }
+    if (splitWord) {
+      wrappedWordmarks.push({ text: splitWord.slice(0, 24), width: Math.round(r.width), height: Math.round(r.height) });
+    }
+  }
+
   // Crushed-text arm: a text-bearing box narrower than its longest word
   // (measured on canvas with the element's own font) is being squeezed by
   // its layout container — the signature of repeat(auto-fill, minmax(0, 1fr))
@@ -333,6 +363,7 @@ const MEASURE = (focusArm = true) => {
     overflowingComponents: [...new Set(overflowingComponents)],
     unclippedWraps,
     squished: squished.slice(0, 5),
+    wrappedWordmarks: wrappedWordmarks.slice(0, 5),
     bodyBg: getComputedStyle(document.body).backgroundColor,
   };
 };
@@ -398,6 +429,9 @@ try {
         for (const s of r.squished || []) {
           failures.push(`${page_path} ${theme} ${view.label}: squished control ${s.who} ("${s.text}") width=${s.width}px height=${s.height}px`);
         }
+        for (const s of r.wrappedWordmarks || []) {
+          failures.push(`${page_path} ${theme} ${view.label}: brand wordmark breaks mid-word ("${s.text}") width=${s.width}px height=${s.height}px`);
+        }
         for (const s of r.crushedText || []) {
           failures.push(`${page_path} ${theme} ${view.label}: crushed text in ${s.who} ("${s.text}") width=${s.width}px longest-word=${s.wordW}px`);
         }
@@ -454,6 +488,7 @@ try {
     <div style="overflow-x:auto;width:80px"><div style="width:300px">wide content</div></div>
     <div class="clip"><button class="ring" style="margin:2px">B</button></div>
     <a href="#" style="display:block;width:16px">Typography</a>
+    <span class="c-brand__name" style="display:block;width:30px;overflow-wrap:anywhere">Contour</span>
   </body></html>`);
   const selfRes2 = await selfPage2.evaluate(MEASURE, true);
   await selfCtx2.close();
@@ -471,6 +506,11 @@ try {
     failures.push("check-reflow self-test: crushed-text arm failed to catch planted 16px-wide link");
   } else {
     proofs.push(`crushed-text self-test caught planted squeeze (${selfRes2.crushedText[0].who} "${selfRes2.crushedText[0].text}" width=${selfRes2.crushedText[0].width}px)`);
+  }
+  if (!selfRes2.wrappedWordmarks || !selfRes2.wrappedWordmarks.length) {
+    failures.push("check-reflow self-test: wordmark arm failed to catch planted mid-word brand break");
+  } else {
+    proofs.push(`wordmark self-test caught planted break ("${selfRes2.wrappedWordmarks[0].text}" width=${selfRes2.wrappedWordmarks[0].width}px height=${selfRes2.wrappedWordmarks[0].height}px)`);
   }
 
   const ctxNoJs = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });

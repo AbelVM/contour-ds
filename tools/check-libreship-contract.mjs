@@ -98,6 +98,15 @@ function main() {
     );
     return 1;
   }
+  // R37-088: the compatibility matrix must mirror the single-source range and
+  // schemaVersion — a matrix row that disagrees is drift, not documentation.
+  const matrix = doc.compatibilityMatrix;
+  if (!Array.isArray(matrix) || !matrix.length || matrix[0].contour !== range.text || matrix[0].schemaVersion !== doc.schemaVersion) {
+    console.error(
+      "check-libreship-contract: compatibilityMatrix[0] must mirror the documented range and schemaVersion — regenerate with `node tools/gen-libreship-contract.mjs`.",
+    );
+    return 1;
+  }
 
   console.log(
     `check-libreship-contract: v${doc.version} in ${range.text}, ${doc.components.length} components, ${doc.cssBlocks.length} CSS blocks, ` +

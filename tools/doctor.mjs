@@ -120,6 +120,8 @@ const gates = [
    ["check-api-compat", "node", ["tools/check-api-compat.mjs"]],
   ["check-libreship", "node", ["tools/check-libreship.mjs"]],
   ["check-libreship-contract", "node", ["tools/check-libreship-contract.mjs"]],
+  ["check-aliases", "node", ["tools/gen-aliases.mjs", "--check"]],
+  ["check-messages", "node", ["tools/gen-messages.mjs", "--check"]],
   ["guide-contract", "node", ["tools/audit/guide-contract.mjs"]],
   ["guide-hydration", "node", ["tools/audit/guide-hydration.mjs"]],
   ["command-palette", "node", ["tools/audit/command-palette.mjs"]],

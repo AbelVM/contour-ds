@@ -16,7 +16,7 @@
    is deferred to `var(--x)` substitution, which makes the real declaration
    invalid at computed-value time and drops it to its initial value.
 
-   141 two-theme token(s) and 5 composition(s) rewritten, from tokens.css, utilities.css.
+   155 two-theme token(s) and 5 composition(s) rewritten, from tokens.css, utilities.css.
 
    A composition is substituted, not split: `0 1px 2px light-dark(A, B)` is not
    a colour a tool can publish as two themes, but replacing the call with one
@@ -183,6 +183,26 @@
       --color-control-edge-hover: oklch(50% 0.018 230);
     }
 
+    [data-theme="contrast-more"] {
+      --color-text: oklch(13% 0.02 230);
+      --color-text-strong: oklch(7% 0.02 230);
+      --color-text-subtle: oklch(27% 0.018 230);
+      --color-text-muted: oklch(32% 0.018 230);
+      --color-border: oklch(52% 0.014 230);
+      --color-border-strong: oklch(38% 0.018 230);
+      --color-control-edge: oklch(32% 0.018 230);
+    }
+
+    [data-chart-theme="cvd"] {
+      --chart-1: oklch(44% 0.11 240);
+      --chart-2: oklch(66% 0.15 75);
+      --chart-3: oklch(50% 0.12 165);
+      --chart-4: oklch(58% 0.17 45);
+      --chart-5: oklch(62% 0.11 340);
+      --chart-6: oklch(70% 0.11 225);
+      --chart-7: oklch(48% 0.16 105);
+    }
+
     /* OS preference — the same switch light-dark() consults. */
     @media (prefers-color-scheme: dark) {
       :root {
@@ -332,6 +352,26 @@
         --color-border-strong: oklch(46% 0.022 230);
         --color-control-edge: oklch(58% 0.022 230);
         --color-control-edge-hover: oklch(68% 0.024 230);
+      }
+
+      [data-theme="contrast-more"] {
+        --color-text: oklch(96% 0.008 230);
+        --color-text-strong: oklch(99% 0.004 230);
+        --color-text-subtle: oklch(86% 0.014 230);
+        --color-text-muted: oklch(82% 0.014 230);
+        --color-border: oklch(68% 0.018 230);
+        --color-border-strong: oklch(78% 0.02 230);
+        --color-control-edge: oklch(80% 0.02 230);
+      }
+
+      [data-chart-theme="cvd"] {
+        --chart-1: oklch(64% 0.12 240);
+        --chart-2: oklch(86% 0.15 75);
+        --chart-3: oklch(66% 0.13 165);
+        --chart-4: oklch(76% 0.17 45);
+        --chart-5: oklch(60% 0.11 340);
+        --chart-6: oklch(80% 0.11 225);
+        --chart-7: oklch(90% 0.16 105);
       }
     }
 
@@ -489,6 +529,26 @@
       --color-control-edge-hover: oklch(68% 0.024 230);
     }
 
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) [data-theme="contrast-more"] {
+      --color-text: oklch(96% 0.008 230);
+      --color-text-strong: oklch(99% 0.004 230);
+      --color-text-subtle: oklch(86% 0.014 230);
+      --color-text-muted: oklch(82% 0.014 230);
+      --color-border: oklch(68% 0.018 230);
+      --color-border-strong: oklch(78% 0.02 230);
+      --color-control-edge: oklch(80% 0.02 230);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) [data-chart-theme="cvd"] {
+      --chart-1: oklch(64% 0.12 240);
+      --chart-2: oklch(86% 0.15 75);
+      --chart-3: oklch(66% 0.13 165);
+      --chart-4: oklch(76% 0.17 45);
+      --chart-5: oklch(60% 0.11 340);
+      --chart-6: oklch(80% 0.11 225);
+      --chart-7: oklch(90% 0.16 105);
+    }
+
     :root:has(> head > meta[name="color-scheme"][content="light"]) {
       --shadow-xs: 0 1px 2px oklch(10% 0.02 230 / 0.24);
       --shadow-sm: 0 2px 6px oklch(10% 0.02 230 / 0.26);
@@ -636,6 +696,26 @@
       --color-border-strong: oklch(72% 0.014 230);
       --color-control-edge: oklch(61% 0.016 230);
       --color-control-edge-hover: oklch(50% 0.018 230);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) [data-theme="contrast-more"] {
+      --color-text: oklch(13% 0.02 230);
+      --color-text-strong: oklch(7% 0.02 230);
+      --color-text-subtle: oklch(27% 0.018 230);
+      --color-text-muted: oklch(32% 0.018 230);
+      --color-border: oklch(52% 0.014 230);
+      --color-border-strong: oklch(38% 0.018 230);
+      --color-control-edge: oklch(32% 0.018 230);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) [data-chart-theme="cvd"] {
+      --chart-1: oklch(44% 0.11 240);
+      --chart-2: oklch(66% 0.15 75);
+      --chart-3: oklch(50% 0.12 165);
+      --chart-4: oklch(58% 0.17 45);
+      --chart-5: oklch(62% 0.11 340);
+      --chart-6: oklch(70% 0.11 225);
+      --chart-7: oklch(48% 0.16 105);
     }
   }
 }

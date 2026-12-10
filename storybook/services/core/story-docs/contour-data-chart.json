@@ -35,6 +35,11 @@
           "name": "Reactivity",
           "warning": "No static snippet: `meta.component` is not set."
         },
+        "contour-data-chart--uncertainty-band": {
+          "id": "contour-data-chart--uncertainty-band",
+          "name": "Uncertainty Band",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
         "contour-data-chart--series-matrix": {
           "id": "contour-data-chart--series-matrix",
           "name": "Series Matrix",

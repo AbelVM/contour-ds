@@ -350,8 +350,8 @@ class ContourLoading extends ContourBase {
  * read the profile without owning the rendering.
  */
 class ContourElevation extends ContourBase {
-    static get observed() { return ["points", "series", "unit", "distance-unit", "label", "title", "color", "empty"]; }
-    static get properties() { return { points: { attribute: "points" }, series: { attribute: "series" }, unit: { attribute: "unit" }, "distance-unit": { attribute: "distance-unit" }, label: { attribute: "label" }, title: { attribute: "title" }, color: { attribute: "color" } }; }
+    static get observed() { return ["points", "series", "unit", "distance-unit", "label", "title", "color", "empty", "path"]; }
+    static get properties() { return { points: { attribute: "points" }, series: { attribute: "series" }, unit: { attribute: "unit" }, "distance-unit": { attribute: "distance-unit" }, label: { attribute: "label" }, title: { attribute: "title" }, color: { attribute: "color" }, path: { attribute: "path" } }; }
     static normalizePoints(raw) {
       const out = [];
       (Array.isArray(raw) ? raw : []).forEach((p, i) => {
@@ -362,6 +362,37 @@ class ContourElevation extends ContourBase {
         if (Number.isFinite(d) && Number.isFinite(e)) out.push({ d, e });
       });
       return out;
+    }
+    // R37-028: the optional `path` attribute carries the geographic samples the
+    // elevation profile was sampled from, one shape only:
+    //   [{ distance, lat, lng }, ...]   (distance in the same units as `points`)
+    // It lets a host geometry adapter lift a profile selection to a map
+    // coordinate. `d`/`lat`/`lng` aliases are not accepted — one documented
+    // shape keeps the consumer contract explicit.
+    static parsePath(raw) {
+      if (!raw) return null;
+      let arr = null;
+      try { arr = JSON.parse(raw); } catch (e) { warnBadJson(this, "path", e); return null; }
+      if (!Array.isArray(arr)) return null;
+      const out = arr.map((p) => ({ distance: Number(p.distance), lat: Number(p.lat), lng: Number(p.lng) })).filter((p) => Number.isFinite(p.distance) && Number.isFinite(p.lat) && Number.isFinite(p.lng));
+      return out.length ? out : null;
+    }
+    // Linear-interpolate lat/lng along the path at a given distance; clamps to
+    // the nearest endpoint outside the path's distance range.
+    static interpPath(path, d) {
+      if (!path || !path.length) return null;
+      if (d <= path[0].distance) return { lat: path[0].lat, lng: path[0].lng };
+      const last = path[path.length - 1];
+      if (d >= last.distance) return { lat: last.lat, lng: last.lng };
+      for (let i = 0; i < path.length - 1; i++) {
+        const a = path[i], b = path[i + 1];
+        if (d >= a.distance && d <= b.distance) {
+          const span = b.distance - a.distance;
+          const t = span > 0 ? (d - a.distance) / span : 0;
+          return { lat: a.lat + t * (b.lat - a.lat), lng: a.lng + t * (b.lng - a.lng) };
+        }
+      }
+      return null;
     }
     render() {
       // .c-elevation carries --shadow-md (one ramp step); this raises the surface.
@@ -449,6 +480,7 @@ class ContourElevation extends ContourBase {
       // Store the primary profile for the selection handler.
       this._elevationPrimary = profiles[0];
       this._elevationDomain = { dMin, dMax };
+      this._elevationPath = ContourElevation.parsePath(this.getAttribute("path"));
     }
     enhance() {
       if (this._wiredElevation) return;
@@ -467,7 +499,11 @@ class ContourElevation extends ContourBase {
         const p = prof.points[best];
         const marker = this.querySelector(".c-elevation__marker");
         if (marker) { marker.hidden = false; marker.style.left = (frac * 100).toFixed(3) + "%"; }
-        this.dispatchEvent(new CustomEvent("contour:elevation-select", { bubbles: true, composed: true, detail: { index: best, distance: p.d, elevation: p.e, series: prof.label, unit: prof.unit } }));
+        // R37-028: lift the profile selection to a map coordinate when a `path`
+        // is authored. `lat`/`lng` are additive detail keys — consumers that
+        // only read index/distance/elevation are unaffected.
+        const latLng = this._elevationPath ? ContourElevation.interpPath(this._elevationPath, p.d) : null;
+        this.dispatchEvent(new CustomEvent("contour:elevation-select", { bubbles: true, composed: true, detail: { index: best, distance: p.d, elevation: p.e, series: prof.label, unit: prof.unit, ...(latLng ? { lat: latLng.lat, lng: latLng.lng } : {}) } }));
       };
       this.addEventListener("pointermove", (e) => select(e.clientX));
       this.addEventListener("click", (e) => select(e.clientX));

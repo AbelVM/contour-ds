@@ -1,10 +1,58 @@
 ---
 import Base from "../layouts/Base.astro";
+import { renderShadowDSD } from "contour-ds/wc/shadow.mjs";
+
+const dsdCard = renderShadowDSD(
+  "contour-shadow-card",
+  "",
+  `<slot name="title">Route summary</slot>
+   <slot>Distance: 12.4 km · Duration: 28 min</slot>
+   <slot name="foot"><contour-btn variant="ghost" size="sm">View details</contour-btn></slot>`
+);
+
+const dsdField = renderShadowDSD(
+  "contour-shadow-field",
+  "",
+  `<slot name="label">Origin</slot>
+   <slot name="input"><input type="text" placeholder="Enter address" /></slot>
+   <slot name="hint">Start point for routing</slot>`
+);
+
+const dsdDialog = renderShadowDSD(
+  "contour-shadow-dialog",
+  ' open',
+  `<slot name="title">Route computed</slot>
+   <slot>The optimal route has been calculated.</slot>
+   <slot name="foot"><contour-btn variant="primary">Start navigation</contour-btn></slot>`
+);
 ---
 <Base>
   <main class="container" style="padding-block: var(--space-xl);">
     <h1 class="c-section-head__title">Contour · Astro starter</h1>
     <p class="muted">A minimal Astro site wired to Contour.</p>
+
+    <section aria-labelledby="dsd-heading" style="margin-block-start: var(--space-2xl);">
+      <h2 id="dsd-heading" class="c-section-head__title" style="font-size: var(--text-xl);">Server-rendered Shadow DOM (Declarative)</h2>
+      <p class="muted" style="max-width: 60ch;">These components are rendered on the server using <code>renderShadowDSD</code>. The shadow markup ships in the initial HTML — no upgrade shift, no CLS from hydration.</p>
+
+      <div style="display: grid; gap: var(--space-lg); margin-block-start: var(--space-xl);">
+        <article>
+          <h3 class="c-section-head__title" style="font-size: var(--text-lg);">contour-shadow-card</h3>
+          <div set:html={dsdCard} />
+        </article>
+
+        <article>
+          <h3 class="c-section-head__title" style="font-size: var(--text-lg);">contour-shadow-field</h3>
+          <div set:html={dsdField} />
+        </article>
+
+        <article>
+          <h3 class="c-section-head__title" style="font-size: var(--text-lg);">contour-shadow-dialog</h3>
+          <div set:html={dsdDialog} />
+        </article>
+      </div>
+    </section>
+
     <!-- Demo placeholder: wire your routing engine here. -->
     <button class="c-btn c-btn--primary" data-demo="true" title="Demo placeholder — wire your routing engine here" style="margin-block-start: var(--space-cluster);">
       Compute route

@@ -44,6 +44,7 @@ declare global {
       "contour-check": Partial<ContourCheckElement> & Record<string, any>;
       "contour-checkbox-group": Partial<ContourCheckboxGroupElement> & Record<string, any>;
       "contour-chip": Partial<ContourChipFullElement> & Record<string, any>;
+      "contour-choropleth-legend": Partial<ContourElement> & Record<string, any>;
       "contour-cluster": Partial<ContourElement> & Record<string, any>;
       "contour-code": Partial<ContourCodeElement> & Record<string, any>;
       "contour-code-tabs": Partial<ContourCodeTabsElement> & Record<string, any>;
@@ -123,6 +124,7 @@ declare global {
       "contour-install": Partial<ContourInstallFullElement> & Record<string, any>;
       "contour-instrument": Partial<ContourInstrumentElement> & Record<string, any>;
       "contour-isochrone": Partial<ContourIsochroneElement> & Record<string, any>;
+      "contour-isoline-field": Partial<ContourElement> & Record<string, any>;
       "contour-kbd": Partial<ContourKbdElement> & Record<string, any>;
       "contour-kpi": Partial<ContourKpiElement> & Record<string, any>;
       "contour-landing-features": Partial<ContourLandingFeaturesFullElement> & Record<string, any>;
@@ -181,6 +183,7 @@ declare global {
       "contour-resize-handle": Partial<ContourElement> & Record<string, any>;
       "contour-resize-observer": Partial<ContourResizeObserverElement> & Record<string, any>;
       "contour-responsive-content": Partial<ContourResponsiveContentElement> & Record<string, any>;
+      "contour-route-panel": Partial<ContourElement> & Record<string, any>;
       "contour-row": Partial<ContourElement> & Record<string, any>;
       "contour-row-action": Partial<ContourRowActionFullElement> & Record<string, any>;
       "contour-saved-view": Partial<ContourSavedViewElement> & Record<string, any>;

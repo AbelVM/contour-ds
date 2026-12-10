@@ -658,8 +658,8 @@ class ContourStyleSwitcher extends ContourBase {
  * Attributes: `title`, `layers`, `layer`, `single`, `classification`, `palette`, `breaks`, `opacity`, `n`, `colors`, `property`.
  */
 class ContourStylePanel extends ContourBase {
-    static get observed() { return ["title", "layers", "layer", "single", "classification", "palette", "breaks", "opacity", "n", "colors", "property"]; }
-    static get properties() { return { title: { attribute: "title" }, layers: { attribute: "layers" }, classification: { attribute: "classification" }, palette: { attribute: "palette" }, breaks: { attribute: "breaks" }, opacity: { attribute: "opacity" } }; }
+    static get observed() { return ["title", "layers", "layer", "single", "classification", "palette", "breaks", "opacity", "n", "colors", "property", "pitch", "terrain"]; }
+    static get properties() { return { title: { attribute: "title" }, layers: { attribute: "layers" }, classification: { attribute: "classification" }, palette: { attribute: "palette" }, breaks: { attribute: "breaks" }, opacity: { attribute: "opacity" }, pitch: { attribute: "pitch" }, terrain: { attribute: "terrain", type: Boolean } }; }
     render() {
       this.classList.add("c-style-panel");
       // Authored defaults captured once; Revert restores these, not last rendered state.
@@ -707,10 +707,28 @@ class ContourStylePanel extends ContourBase {
          const nv = this.getAttribute("n"); if (nv) nIn.value = nv; else nIn.value = "5";
          body.appendChild(nIn);
          // opacity slider
-         const op = document.createElement("input"); op.type = "range"; op.className = "c-style-panel__opacity"; op.setAttribute("aria-label", labelText(this, "opacity", "Opacity")); op.min = "0"; op.max = "100";
-         const ov = this.getAttribute("opacity"); op.value = ov != null ? ov : "100";
-         body.appendChild(op);
-         // breaks as .break elements per class
+          const op = document.createElement("input"); op.type = "range"; op.className = "c-style-panel__opacity"; op.setAttribute("aria-label", labelText(this, "opacity", "Opacity")); op.min = "0"; op.max = "100";
+          const ov = this.getAttribute("opacity"); op.value = ov != null ? ov : "100";
+          body.appendChild(op);
+          // R37-030: pitch + terrain camera controls. Gated by the nearest
+          // contour-map-area's negotiated capabilities (R37-089): hidden when
+          // there is no host map-area, no engine attached, or the capability is
+          // false. Values drive the engine (setPitch/setTerrain) and report
+          // contour:map-control {control, value}.
+          const hostMap = this.closest("contour-map-area");
+          const caps = hostMap ? hostMap.getCapabilities() : {};
+          const mapEngine = hostMap ? hostMap.map : null;
+          const hasPitch = Boolean(mapEngine && caps.pitch);
+          const hasTerrain = Boolean(mapEngine && caps.terrain);
+          if (hasPitch) {
+            const pl = document.createElement("label"); pl.textContent = labelText(this, "pitch", "Pitch"); body.appendChild(pl);
+            const pi = document.createElement("input"); pi.type = "range"; pi.className = "c-style-panel__pitch"; pi.min = "0"; pi.max = "60"; pi.value = this.getAttribute("pitch") || "0"; pi.setAttribute("aria-label", labelText(this, "pitch", "Pitch")); body.appendChild(pi);
+          }
+          if (hasTerrain) {
+            const tl = document.createElement("label"); tl.textContent = labelText(this, "terrain", "Terrain"); body.appendChild(tl);
+            const tb = document.createElement("button"); tb.type = "button"; tb.className = "c-style-panel__terrain"; tb.setAttribute("aria-pressed", this.hasAttribute("terrain") ? "true" : "false"); tb.setAttribute("aria-label", labelText(this, "terrain", "Terrain")); tb.textContent = "Terrain"; body.appendChild(tb);
+          }
+          // breaks as .break elements per class
          const breaksAttr = this.getAttribute("breaks");
          let breaksArr = null;
          if (breaksAttr) { try { breaksArr = JSON.parse(breaksAttr); } catch (e) { breaksArr = breaksAttr.split(",").map((s) => s.trim()); } }
@@ -884,6 +902,27 @@ class ContourStylePanel extends ContourBase {
           }
           this.dispatchEvent(new CustomEvent("contour:style-resolved", { detail: { applied: false }, bubbles: true, composed: true }));
         }
+      });
+      // R37-030: pitch slider drives the engine live and reports the control;
+      // terrain toggle flips aria-pressed, drives setTerrain, and reports it.
+      // Controls only exist in the DOM when the host map-area has the
+      // capability (render()), so these handlers fire only when supported.
+      this.listen(this, "input", (e) => {
+        const t = e.target;
+        if (!t || !t.classList || !t.classList.contains("c-style-panel__pitch")) return;
+        const value = Number(t.value);
+        const map = this.closest("contour-map-area")?.map;
+        if (map && typeof map.setPitch === "function") map.setPitch(value);
+        this.dispatchEvent(new CustomEvent("contour:map-control", { bubbles: true, composed: true, detail: { control: "pitch", value } }));
+      });
+      this.listen(this, "click", (e) => {
+        const t = e.target && e.target.closest ? e.target.closest(".c-style-panel__terrain") : null;
+        if (!t || !this.contains(t)) return;
+        const pressed = t.getAttribute("aria-pressed") !== "true";
+        t.setAttribute("aria-pressed", String(pressed));
+        const map = this.closest("contour-map-area")?.map;
+        if (map && typeof map.setTerrain === "function") map.setTerrain(pressed);
+        this.dispatchEvent(new CustomEvent("contour:map-control", { bubbles: true, composed: true, detail: { control: "terrain", value: pressed } }));
       });
     }
   }

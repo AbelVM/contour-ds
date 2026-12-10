@@ -294,6 +294,49 @@ results.lightSeries = await seriesOverSurfaces();
 results.chart = await chartContract();
 results.legendKeys = await legendKeysFor();
 
+/* ---- R37-046: high-contrast + colourblind-safe theme branches ---- */
+results.hc = await page.evaluate(() => {
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const prevTheme = root.getAttribute("data-theme");
+  const prevScheme = meta ? meta.content : null;
+  const measure = (scheme) => {
+    if (meta) meta.content = scheme;
+    root.dataset.theme = "contrast-more";
+    void getComputedStyle(root).color;
+    return {
+      "text vs surface-1": window.__ratio(window.__tokOver("--color-text", "--color-surface-1"), window.__tok("--color-surface-1")),
+      "text vs surface-3": window.__ratio(window.__tokOver("--color-text", "--color-surface-3"), window.__tok("--color-surface-3")),
+      "text-strong vs surface-1": window.__ratio(window.__tokOver("--color-text-strong", "--color-surface-1"), window.__tok("--color-surface-1")),
+      "text-subtle vs surface-1": window.__ratio(window.__tokOver("--color-text-subtle", "--color-surface-1"), window.__tok("--color-surface-1")),
+      "control-edge vs surface-1": window.__ratio(window.__tokOver("--color-control-edge", "--color-surface-1"), window.__tok("--color-surface-1")),
+      "focus-ring vs canvas": window.__ratio(window.__tokOver("--color-focus-ring", "--color-canvas"), window.__tok("--color-canvas")),
+    };
+  };
+  const out = { light: measure("light"), dark: measure("dark") };
+  if (prevTheme) root.dataset.theme = prevTheme; else root.removeAttribute("data-theme");
+  if (meta && prevScheme) meta.content = prevScheme;
+  return out;
+});
+results.cvd = await page.evaluate(() => {
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const prev = root.getAttribute("data-chart-theme");
+  const prevScheme = meta ? meta.content : null;
+  const measure = (scheme) => {
+    if (meta) meta.content = scheme;
+    root.dataset.chartTheme = "cvd";
+    void getComputedStyle(root).color;
+    const lums = [];
+    for (let i = 1; i <= 7; i++) lums.push(+window.__lum(window.__tok(`--chart-${i}`)).toFixed(4));
+    return lums;
+  };
+  const out = { light: measure("light"), dark: measure("dark") };
+  if (prev) root.dataset.chartTheme = prev; else root.removeAttribute("data-chart-theme");
+  if (meta && prevScheme) meta.content = prevScheme;
+  return out;
+});
+
 /* ---- scrollbar + border edges ---- */
 results.edgesLight = await page.evaluate(() => ({
   "border-strong vs canvas": window.__ratio(window.__tokOver("--color-border-strong", "--color-canvas"), window.__tok("--color-canvas")),
@@ -695,6 +738,30 @@ const monotonic = (ramp, dir, label) => {
 monotonic(results.lightSeq, -1, "light --chart-seq");
 monotonic(results.darkSeq, 1, "dark --chart-seq");
 
+// R37-046: the contrast-more branch must actually be more contrasty — text
+// pairs at AAA 7:1, edges/focus at 3:1, in both schemes. The cvd branch must
+// separate every categorical pair by luminance alone (floor 1.1; dash coding
+// remains the primary channel, this catches a palette that collapses to
+// hue-only differences).
+for (const [scheme, pairs] of Object.entries(results.hc || {})) {
+  for (const [pair, value] of Object.entries(pairs)) {
+    check(`contrast-more ${scheme}: ${pair}`, value, pair.startsWith("text") ? 7 : 3, "R37-046 HC branch");
+  }
+}
+for (const [scheme, lums] of Object.entries(results.cvd || {})) {
+  if (!Array.isArray(lums) || lums.length !== 7) {
+    failures.push(`cvd ${scheme}: measured ${Array.isArray(lums) ? lums.length : 0} chart luminances, expected 7`);
+    continue;
+  }
+  let minRatio = Infinity;
+  for (let i = 0; i < 7; i++) for (let j = i + 1; j < 7; j++) {
+    const hi = Math.max(lums[i], lums[j]) + 0.05;
+    const lo = Math.min(lums[i], lums[j]) + 0.05;
+    minRatio = Math.min(minRatio, hi / lo);
+  }
+  if (minRatio < 1.1) failures.push(`cvd ${scheme}: min pairwise luminance ratio ${minRatio.toFixed(3)} < 1.1 — series rely on hue alone`);
+}
+
 // The document itself. These are exact counts, not floors — a second <h1> is a
 // failure and it is not smaller than one, so the minimum check could not catch
 // it and the explicit equality tests below are what actually gate this.
@@ -819,6 +886,16 @@ if (!p.listHasLabel) failures.push("palette: listbox has no accessible name");
 if (results.errors.length) failures.push(`page errors: ${results.errors.join(" | ")}`);
 
 console.log("contrast-and-aria: --color-border-strong pairs are decorative separators, deliberately not gated at 3:1 (R36-026) — control edges are --color-control-edge/--color-focus-ring only.");
+// R37-008: annotate every printed sub-3:1 pair that is NOT gated, per pair, so
+// the JSON dump cannot be misread as a silent failure (or a silent pass).
+for (const key of ["controlLight", "controlDark"]) {
+  for (const [pair, value] of Object.entries(results[key] || {})) {
+    if (/^--color-(control-edge|focus-ring) over /.test(pair)) continue;
+    if (typeof value === "number" && value < 3) {
+      console.log(`contrast-and-aria: NOT GATED ${key} ${pair} = ${value} — decorative separator, not a control edge (R36-026)`);
+    }
+  }
+}
 console.log(JSON.stringify(results, null, 2));
 await browser.close();
 

@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-compositions-undochrome": {
+      "id": "contour-compositions-undochrome",
+      "name": "UndoChrome",
+      "path": "./stories/undo-chrome.stories.js",
+      "stories": {
+        "contour-compositions-undochrome--undo-redo-buttons-and-keyboard": {
+          "id": "contour-compositions-undochrome--undo-redo-buttons-and-keyboard",
+          "name": "Undo Redo Buttons And Keyboard",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-undochrome--contour-undo-chrome-rebind": {
+          "id": "contour-compositions-undochrome--contour-undo-chrome-rebind",
+          "name": "Contour Undo Chrome Rebind",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

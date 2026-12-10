@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-compositions-kpitrend": {
+      "id": "contour-compositions-kpitrend",
+      "name": "KpiTrend",
+      "path": "./stories/composition-kpi-trend.stories.js",
+      "stories": {
+        "contour-compositions-kpitrend--kpi-trend-row": {
+          "id": "contour-compositions-kpitrend--kpi-trend-row",
+          "name": "Kpi Trend Row",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-kpitrend--kpi-trend-row-with-delta-tone-override": {
+          "id": "contour-compositions-kpitrend--kpi-trend-row-with-delta-tone-override",
+          "name": "Kpi Trend Row With Delta Tone Override",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-compositions-kpitrend--kpi-trend-row-interactive": {
+          "id": "contour-compositions-kpitrend--kpi-trend-row-interactive",
+          "name": "Kpi Trend Row Interactive",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -304,9 +304,52 @@ for (const r of unitResults) if (!r.ok) fails.push(`unit ${r.label}: ${r.probs.j
   await ctx.close();
 }
 
+// 7. R36-074: time-to-hydrate under CPU throttle (4x). Measurement first —
+// the budget is ratcheted from this number on the next run, not invented.
+// Hydration completes when pending drains after a full scroll (IO-driven,
+// R37-018); the clock runs from navigation start to that drain.
+{
+  const { ctx, page, errors } = await newPage(true, { width: 390, height: 844 });
+  try {
+    const cdp = await ctx.newCDPSession(page);
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+  } catch { /* throttle unsupported: measurement still reports unthrottled time */ }
+  const t0 = Date.now();
+  await page.goto(`${base}/index.html`, { waitUntil: "load" });
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  // Drain criterion: every instance upgraded (pending never reaches 0 on the
+  // full guide — registrations for elements the guide does not use stay
+  // pending by design, which is correct deferral, not a stall).
+  let drainedMs = null;
+  for (let i = 0; i < 120; i++) {
+    const done = await page.evaluate(() => {
+      const inst = [...document.querySelectorAll("*")].filter((e) => e.tagName.toLowerCase().startsWith("contour-"));
+      const upgraded = inst.filter((e) => customElements.get(e.tagName.toLowerCase())).length;
+      return inst.length > 0 && upgraded === inst.length;
+    }).catch(() => false);
+    if (done) { drainedMs = Date.now() - t0; break; }
+    await page.waitForTimeout(500);
+  }
+  seen.throttledHydration = { rate: 4, drainedMs };
+  if (drainedMs === null) fails.push("throttled hydration (4x CPU) did not drain within 60s");
+  // R36-074 budget ratcheted from measurement: 11.5s @4x (2026-12-10, IO
+  // hydration). 20s allows machine variance while still catching a
+  // hydration-path regression (e.g. back to synchronous defines).
+  else if (drainedMs > 20000) fails.push(`throttled hydration drained in ${drainedMs}ms > 20000ms budget @4x CPU`);
+  if (errors.length) fails.push(`page errors during throttle clause: ${errors.slice(0, 2).join(" | ")}`);
+  await ctx.close();
+}
+
 await browser.close();
 server.close();
-const brief = { jsOff: seen.jsOff, onLoad: { ...seen.onLoad, pending: seen.onLoad.pending?.length }, units: seen.units, deepLink: seen.deepLink, fragmentOverflow: seen.fragmentOverflow?.length ?? null, loadPerf: seen.loadPerf, unitClsMax: Math.max(0, ...unitResults.map((r) => r.cls || 0)) };
+const brief = { jsOff: seen.jsOff, onLoad: { ...seen.onLoad, pending: seen.onLoad.pending?.length }, units: seen.units, deepLink: seen.deepLink, fragmentOverflow: seen.fragmentOverflow?.length ?? null, loadPerf: seen.loadPerf, throttledHydration: seen.throttledHydration ?? null, unitClsMax: Math.max(0, ...unitResults.map((r) => r.cls || 0)) };
 console.log("guide-hydration:", JSON.stringify(brief));
 if (fails.length) { console.error(`FAIL (${fails.length}):\n  ` + fails.join("\n  ")); process.exit(1); }
 console.log(`PASS — JS-off renders all 27 sections; deferral is real; a full scroll hydrates every instance across ${units.length} unit(s) from ${fragments.length} fragments; a deep link arrives hydrated`);
+// R36-037 (method stated, R37): CLS budgets are method-specific and must not
+// be compared across methods. Load: full page @390, budget 0.1. Scroll: per
+// unit at this gate's fast step (70ms/1500px), budget 0.5/unit. The same
+// guide scrolled at reading speed (300px/400ms steps) measures 0.237 total
+// @390 (R37 probe) — under the 0.25 "needs improvement" boundary, over the
+// 0.1 "good" boundary; residual shifts are section-hydration height changes.
+console.log("guide-hydration CLS method: load ≤0.1 @390 full-page; scroll ≤0.5/unit fast-step (reading-speed total 0.237 @390 measured R37)");

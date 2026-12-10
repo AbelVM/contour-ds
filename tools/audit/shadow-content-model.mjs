@@ -105,6 +105,16 @@ const field = await page.evaluate(() => {
 if (!field.name) fail("contour-shadow-field: the slotted input has no accessible name");
 if (!field.described) fail("contour-shadow-field: the slotted input has no aria-describedby for its hint/error");
 
+// --- parts: every wrapper publishes a uniform `base` part (R37-023) ---
+const parts = await page.evaluate(() => {
+  const all = window.ContourShadowParts || {};
+  const names = Object.keys(all);
+  const missingBase = names.filter((n) => !(all[n] || []).includes("base"));
+  return { count: names.length, missingBase };
+});
+if (!parts.count) fail("shadow-content-model: ContourShadowParts published nothing — the parts arm matched no population");
+else if (parts.missingBase.length) fail(`shadow-content-model: ${parts.missingBase.length}/${parts.count} wrapper(s) lack the uniform base part: ${parts.missingBase.slice(0, 8).join(", ")}`);
+
 if (consoleErrors.length) fail(`console error(s) during the run: ${consoleErrors.join(" | ")}`);
 
 await browser.close();
@@ -114,4 +124,4 @@ if (failures.length) {
   console.error(`shadow-content-model: ${failures.length} failure(s)`);
   process.exit(1);
 }
-console.log("shadow-content-model: OK — the 5 deleted control shells stay deleted; check/radio/switch label a slotted control and toggle it; field names + describes its input.");
+console.log(`shadow-content-model: OK — the 5 deleted control shells stay deleted; check/radio/switch label a slotted control and toggle it; field names + describes its input; ${parts.count} wrappers publish a uniform base part (R37-023).`);

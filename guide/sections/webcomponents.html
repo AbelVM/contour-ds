@@ -744,7 +744,7 @@ el.batch(() =&gt; {
          <tr><td><code>contour:aggregate</code></td><td><code>aggregate</code></td><td>true</td></tr>
          <tr><td><code>contour:bearing</code></td><td><code>direction</code>, <code>degrees</code></td><td>true</td></tr>
          <tr><td><code>contour:bin-hover</code></td><td><code>index</code>, <code>series</code>, <code>value</code>, <code>bin</code></td><td>true</td></tr>
-          <tr><td><code>contour:break-change</code></td><td><code>layer</code>, <code>value</code></td><td>true</td></tr>
+          <tr><td><code>contour:break-change</code></td><td><code>layer</code>, <code>value</code>, <code>breaks</code>, <code>index</code>, <code>method</code></td><td>true</td></tr>
           <tr><td><code>contour:brownout</code></td><td><code>level</code>, <code>reason</code>, <code>shed</code>, <code>recovery</code></td><td>true</td></tr>
          <tr><td><code>contour:brush-end</code></td><td><code>end</code>, <code>range</code>, <code>start</code>, <code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:brush</code></td><td><code>end</code>, <code>range</code>, <code>start</code>, <code>value</code></td><td>true</td></tr>
@@ -771,7 +771,8 @@ el.batch(() =&gt; {
          <tr><td><code>contour:dragend</code></td><td><code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:dragstart</code></td><td><code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:drop</code></td><td><code>value</code>, <code>label</code></td><td>true</td></tr>
-         <tr><td><code>contour:elevation-select</code></td><td><code>index</code>, <code>distance</code>, <code>elevation</code>, <code>series</code>, <code>unit</code></td><td>true</td></tr>
+         <tr><td><code>contour:elevation-select</code></td><td><code>index</code>, <code>distance</code>, <code>elevation</code>, <code>series</code>, <code>unit</code>, <code>lat</code>, <code>lng</code></td><td>true</td></tr>
+         <tr><td><code>contour:elevation-marker</code></td><td><code>lat</code>, <code>lng</code></td><td>true</td></tr>
          <tr><td><code>contour:duplicate</code></td><td><code>name</code></td><td>true</td></tr>
          <tr><td><code>contour:action</code></td><td><code>label</code></td><td>true</td></tr>
          <tr><td><code>contour:empty-action</code></td><td><code>state</code></td><td>true</td></tr>
@@ -791,6 +792,7 @@ el.batch(() =&gt; {
          <tr><td><code>contour:layer-remove</code></td><td><code>layerId</code>, <code>name</code></td><td>true</td></tr>
          <tr><td><code>contour:layer-rename</code></td><td><code>layerId</code>, <code>name</code>, <code>newName</code></td><td>true</td></tr>
          <tr><td><code>contour:layer-reorder</code></td><td><code>layerIds</code></td><td>true</td></tr>
+         <tr><td><code>contour:layer-time</code></td><td><code>key</code>, <code>inRange</code></td><td>true</td></tr>
          <tr><td><code>contour:layer-toggle</code></td><td><code>layerId</code>, <code>name</code>, <code>visible</code></td><td>true</td></tr>
          <tr><td><code>contour:layer-visibility</code></td><td><code>layerId</code>, <code>name</code>, <code>visible</code></td><td>true</td></tr>
          <tr><td><code>contour:layer-zoom</code></td><td><code>layerId</code>, <code>name</code></td><td>true</td></tr>
@@ -798,9 +800,9 @@ el.batch(() =&gt; {
          <tr><td><code>contour:leave</code></td><td>—</td><td>true</td></tr>
          <tr><td><code>contour:load</code></td><td><code>src</code>, <code>count</code></td><td>true</td></tr>
          <tr><td><code>contour:loop-change</code></td><td><code>loop</code></td><td>true</td></tr>
-         <tr><td><code>contour:map-attach</code></td><td>—</td><td>true</td></tr>
+         <tr><td><code>contour:map-attach</code></td><td><code>capabilities</code></td><td>true</td></tr>
          <tr><td><code>contour:map-ready</code></td><td>—</td><td>true</td></tr>
-         <tr><td><code>contour:map-control</code></td><td><code>control</code></td><td>true</td></tr>
+         <tr><td><code>contour:map-control</code></td><td><code>control</code>, <code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:map-detach</code></td><td>—</td><td>true</td></tr>
           <tr><td><code>contour:map-popup-reposition</code></td><td><code>anchor</code>, <code>flippedX</code>, <code>flippedY</code>, <code>left</code>, <code>top</code></td><td>true</td></tr>
           <tr><td><code>contour:map-style</code></td><td><code>style</code>, <code>name</code></td><td>true</td></tr>
@@ -817,6 +819,7 @@ el.batch(() =&gt; {
          <tr><td><code>contour:play</code></td><td>—</td><td>true</td></tr>
          <tr><td><code>contour:range-change</code></td><td><code>value</code></td><td>true</td></tr>
          <tr><td><code>contour:resize</code></td><td><code>column</code>, <code>delta</code>, <code>height</code>, <code>value</code>, <code>width</code></td><td>true</td></tr>
+         <tr><td><code>contour:route-select</code></td><td><code>index</code>, <code>mode</code>, <code>label</code></td><td>true</td></tr>
          <tr><td><code>contour:ready</code></td><td><code>version</code>, <code>count</code></td><td>true</td></tr>
          <tr><td><code>contour:read</code></td><td><code>label</code></td><td>true</td></tr>
          <tr><td><code>contour:rendered</code></td><td><code>renderCount</code></td><td>true</td></tr>
@@ -6321,9 +6324,9 @@ el.batch(() =&gt; {
               </div>
             </div>
             <div class="c-panel__body">
-              <div class="c-table-wrap" role="region" aria-label="Table" tabindex="0">
+              <div class="c-table-wrap">
                 <table class="c-table">
-                  <caption>Component attribute reference (231 blocks)</caption>
+                  <caption>Component attribute reference (234 blocks)</caption>
                   <thead>
                     <tr>
                       <th>Block</th>
@@ -6653,6 +6656,14 @@ el.batch(() =&gt; {
       <td><code>live</code></td>
       <td><code>(default)</code></td>
       <td><code>chip</code></td>
+    </tr>
+
+    <tr>
+      <td><code>c-choropleth-legend</code></td>
+      <td><code>breaks</code>, <code>classes</code>, <code>method</code>, <code>label</code>, <code>histogram</code>, <code>min</code>, <code>max</code></td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
     </tr>
 
     <tr>
@@ -6993,7 +7004,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-elevation</code></td>
-      <td><code>points</code>, <code>series</code>, <code>unit</code>, <code>distance-unit</code>, <code>label</code>, <code>title</code>, <code>color</code>, <code>empty</code></td>
+      <td><code>points</code>, <code>series</code>, <code>unit</code>, <code>distance-unit</code>, <code>label</code>, <code>title</code>, <code>color</code>, <code>empty</code>, <code>path</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>elevation</code></td>
@@ -7245,6 +7256,14 @@ el.batch(() =&gt; {
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>isochrone</code></td>
+    </tr>
+
+    <tr>
+      <td><code>c-isoline-field</code></td>
+      <td><code>seed</code>, <code>levels</code></td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
     </tr>
 
     <tr>
@@ -7664,6 +7683,14 @@ el.batch(() =&gt; {
     </tr>
 
     <tr>
+      <td><code>c-route-panel</code></td>
+      <td><code>legs</code>, <code>label</code>, <code>summary</code></td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+    </tr>
+
+    <tr>
       <td><code>c-row-action</code></td>
       <td><code>label</code>, <code>disabled</code></td>
       <td><code>disabled</code></td>
@@ -7953,8 +7980,8 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-style-panel</code></td>
-      <td><code>title</code>, <code>layers</code>, <code>layer</code>, <code>single</code>, <code>classification</code>, <code>palette</code>, <code>breaks</code>, <code>opacity</code>, <code>n</code>, <code>colors</code>, <code>property</code></td>
-      <td>—</td>
+      <td><code>title</code>, <code>layers</code>, <code>layer</code>, <code>single</code>, <code>classification</code>, <code>palette</code>, <code>breaks</code>, <code>opacity</code>, <code>n</code>, <code>colors</code>, <code>property</code>, <code>pitch</code>, <code>terrain</code></td>
+      <td><code>terrain</code></td>
       <td>—</td>
       <td>—</td>
     </tr>
@@ -8001,7 +8028,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-tabs</code></td>
-      <td><code>tabs</code>, <code>items</code>, <code>active</code>, <code>autoplay</code>, <code>pause</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>persist</code>, <code>orientation</code>, <code>closable</code>, <code>cache-key</code>, <code>no-cache</code></td>
+      <td><code>tabs</code>, <code>items</code>, <code>active</code>, <code>autoplay</code>, <code>pause</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>persist</code>, <code>orientation</code>, <code>closable</code>, <code>cache-key</code>, <code>no-cache</code>, <code>data-url-state</code></td>
       <td><code>closable</code>, <code>pause</code></td>
       <td><code>tabs</code>, <code>(default)</code></td>
       <td><code>tabs</code>, <code>list</code></td>

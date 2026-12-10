@@ -54,10 +54,12 @@
     gap: var(--space-xs);
     text-decoration: none;
     color: var(--color-text-strong);
+    /* R37-001: the wordmark never shrinks — header pressure yields via the
+       nav (which wraps/hides), never by breaking the brand mid-word. */
+    flex: none;
   }
   .c-brand > * {
     min-inline-size: 0;
-    overflow-wrap: anywhere;
   }
 
   .c-brand__name {
@@ -66,6 +68,11 @@
     font-size: calc(1.05rem * var(--density, 1));
     letter-spacing: 0.01em;
     text-transform: uppercase;
+    /* R37-001: `overflow-wrap: anywhere` on the blanket parent rule let
+       flex shrink the name below content width and break it mid-word
+       ("CONTOU/R" at 390px). The name is one word: nowrap, always. */
+    white-space: nowrap;
+    overflow-wrap: normal;
   }
 
   .c-brand__tag {
@@ -81,6 +88,19 @@
 /* On narrow screens, version tag hides first — wordmark carries identity. */
   @media (width < 30rem) {
     .c-brand__tag {
+      display: none;
+    }
+  }
+
+  /* R37-001: header text CTAs yield when the HEADER ITSELF is narrow
+     (container query, not viewport — a header in a 320px shell on a wide
+     viewport must yield too, and the header stories assert exactly that).
+     Icon actions stay; the wordmark never shrinks or wraps. */
+  .c-header {
+    container-type: inline-size;
+  }
+  @container (inline-size < 30rem) {
+    .c-header__actions .c-btn:not(.c-btn--icon) {
       display: none;
     }
   }
@@ -114,12 +134,31 @@
   }
   .c-header__inner > * {
     min-inline-size: 0;
-    overflow-wrap: anywhere;
+    /* R37-001: no blanket `overflow-wrap: anywhere` — it inherits into the
+       brand wordmark and buttons, breaking short labels mid-word under
+       header pressure. Children own their wrapping (name: nowrap,
+       nav links: nowrap+ellipsis, buttons: break-word). */
   }
 
   @container (inline-size < 32rem) {
-    .c-header__inner { gap: var(--space-sm); }
-    .c-header__nav a { padding: var(--space-xs) var(--space-2xs); font-size: var(--type-xs); }
+    .c-header__inner { gap: var(--space-2xs); }
+    .c-header__nav a { padding: var(--space-xs) var(--space-3xs); font-size: var(--type-xs); }
+    /* R37-001 follow-up: .container's viewport-relative gutter (up to 2.5rem
+       a side) starves a narrow header shell — brand (flex:none) + nav +
+       icon actions overflowed by ~25px at 320px (header stories). Tighten
+       the gutter inside the header only; page containers keep theirs. */
+    .c-header__inner { inline-size: min(100% - (var(--space-sm) * 2), var(--container-xl)); }
+    /* Long localized wordmarks ellipsize instead of overflowing (normal
+       names fit and never reach this); the full name stays in the
+       accessibility tree and the link's href context. */
+    .c-brand { flex: 0 1 auto; }
+    .c-brand__name { overflow: hidden; text-overflow: ellipsis; }
+    /* Icon actions never shrink below their target size — pressure goes to
+       the ellipsizable brand/nav instead (a shrunk 31px icon button was the
+       last 9px of overflow at 320px). The container is pinned too, or it
+       shrinks around the pinned button and the button overflows it. */
+    .c-header__actions { flex: none; }
+    .c-header__actions > * { flex: none; }
   }
 
   .c-header__nav {
@@ -131,7 +170,6 @@
   }
   .c-header__nav > * {
     min-inline-size: 0;
-    overflow-wrap: anywhere;
   }
 
   .c-header__nav a {
@@ -174,7 +212,6 @@
   }
   .c-header__actions > * {
     min-inline-size: 0;
-    overflow-wrap: anywhere;
   }
 
   .c-header__nav + .c-header__actions {

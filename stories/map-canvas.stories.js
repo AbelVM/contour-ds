@@ -105,7 +105,7 @@ export default {
       owner: "Contour maintainers",
       rootCause: "a live WebGL canvas needs a runtime label; the host is labelled, the canvas is labelled on mount",
       mitigation: "promote to a focused a11y story once the canvas label is asserted",
-      review: "2026-12-01",
+      review: "2027-01-09",
     },
   },
 };

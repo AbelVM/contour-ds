@@ -218,5 +218,21 @@
   {
     "id": "i-lasso",
     "lucide": "lasso"
+  },
+  {
+    "id": "i-footprints",
+    "lucide": "footprints"
+  },
+  {
+    "id": "i-bike",
+    "lucide": "bike"
+  },
+  {
+    "id": "i-car",
+    "lucide": "car"
+  },
+  {
+    "id": "i-bus",
+    "lucide": "bus"
   }
 ]

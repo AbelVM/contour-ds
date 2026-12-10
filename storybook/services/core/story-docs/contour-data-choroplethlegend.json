@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-data-choroplethlegend": {
+      "id": "contour-data-choroplethlegend",
+      "name": "ChoroplethLegend",
+      "path": "./stories/choropleth-legend.stories.js",
+      "stories": {
+        "contour-data-choroplethlegend--default": {
+          "id": "contour-data-choroplethlegend--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-choroplethlegend--method-switch": {
+          "id": "contour-data-choroplethlegend--method-switch",
+          "name": "Method Switch",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

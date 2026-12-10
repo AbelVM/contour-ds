@@ -187,7 +187,7 @@ const CONTOUR_EVENTS = Object.freeze({
     "contour:rendered": { payload: ["renderCount"], composed: true },
     "contour:cap": { payload: ["series", "total", "shown"], composed: true },
     "contour:action": { payload: ["label"], composed: true },
-    "contour:break-change": { payload: ["layer", "value"], composed: true },
+    "contour:break-change": { payload: ["layer", "value", "breaks", "index", "method"], composed: true },
     "contour:style-resolved": { payload: ["applied", "classification", "colors", "items", "layer", "n", "palette", "property", "value"], composed: true },
     "contour:advanced-toggle": { payload: ["title"], composed: true },
     "contour:affordance-activate": { payload: ["name"], composed: true },
@@ -221,7 +221,8 @@ const CONTOUR_EVENTS = Object.freeze({
     "contour:dragend": { payload: ["value"], composed: true },
     "contour:dragstart": { payload: ["value"], composed: true },
     "contour:drop": { payload: ["value", "label"], composed: true },
-    "contour:elevation-select": { payload: ["index", "distance", "elevation", "series", "unit"], composed: true },
+    "contour:elevation-select": { payload: ["index", "distance", "elevation", "series", "unit", "lat", "lng"], composed: true },
+    "contour:elevation-marker": { payload: ["lat", "lng"], composed: true },
     "contour:empty-action": { payload: ["state"], composed: true },
     "contour:filter": { payload: ["query"], composed: true },
     "contour:filter-change": { payload: ["source", "filter"], composed: true },
@@ -241,14 +242,15 @@ const CONTOUR_EVENTS = Object.freeze({
     "contour:layer-projection": { payload: ["layerId", "name", "projection"], composed: true },
     "contour:layer-remove": { payload: ["layerId", "name"], composed: true },
     "contour:layer-reorder": { payload: ["layerIds"], composed: true },
+    "contour:layer-time": { payload: ["key", "inRange"], composed: true },
     "contour:layer-toggle": { payload: ["layerId", "name", "visible"], composed: true },
     "contour:layer-visibility": { payload: ["layerId", "name", "visible"], composed: true },
     "contour:legend-toggle": { payload: ["index", "key", "label", "pressed"], composed: true },
     "contour:leave": { payload: [], composed: true },
     "contour:load": { payload: ["src", "count"], composed: true },
-    "contour:map-control": { payload: ["control"], composed: true },
+    "contour:map-control": { payload: ["control", "value"], composed: true },
     "contour:map-style": { payload: ["style", "name"], composed: true },
-    "contour:map-attach": { payload: [], composed: true },
+    "contour:map-attach": { payload: ["capabilities"], composed: true },
     "contour:map-ready": { payload: [], composed: true },
     "contour:map-detach": { payload: [], composed: true },
     "contour:map-popup-reposition": { payload: ["anchor", "flippedX", "flippedY", "left", "top"], composed: true },
@@ -267,6 +269,7 @@ const CONTOUR_EVENTS = Object.freeze({
     "contour:row-action": { payload: ["index", "item", "label"], composed: true },
     "contour:range-change": { payload: ["value"], composed: true },
     "contour:resize": { payload: ["column", "delta", "height", "value", "width"], composed: true },
+    "contour:route-select": { payload: ["index", "mode", "label"], composed: true },
     "contour:retry": { payload: ["src"], composed: true },
     "contour:chart-zoom": { payload: ["zoom", "panX", "panY"], composed: true },
     "contour:brownout": { payload: ["level", "reason", "shed", "recovery"], composed: true },
@@ -591,6 +594,235 @@ function wcEmitOverlay(host, type, detail) {
     }
     host.dispatchEvent(new CustomEvent(alias, { detail, bubbles: true, composed: true }));
   }
+const CONTOUR_MESSAGES = Object.freeze({
+  "accordion": "Accordion",
+  "action": "Action",
+  "add-color": "Add color",
+  "add-group": "Add group",
+  "add-rule": "Add rule",
+  "add-tag": "Add tag",
+  "affordance": "Affordance",
+  "aggregation": "Aggregation",
+  "alpha": "Alpha",
+  "animation-controls": "Animation controls",
+  "animation-controls-loop": "Animation controls, loop",
+  "apply": "Apply",
+  "archive": "Archive notification",
+  "axis": "Axis",
+  "back": "Back",
+  "basemap": "Basemap",
+  "breadcrumb": "Breadcrumb",
+  "brush-selection": "Brush selection",
+  "calendar": "Calendar",
+  "candidate": "{n} candidates",
+  "capacity": "Showing {shown} of {total}",
+  "category": "Category",
+  "cell": "Cell",
+  "chart": "Chart",
+  "chart-data": "Chart data",
+  "checkbox": "Checkbox",
+  "class-breaks": "Class breaks",
+  "class-count": "Class count",
+  "classes": "Classes",
+  "classification": "Classification",
+  "classification-method": "Classification method",
+  "class-lower-bound": "Class lower bound",
+  "clear-all": "Clear all",
+  "clear": "Clear",
+  "close": "Close",
+  "cluster-list": "Clustered locations",
+  "code-sample": "Code sample",
+  "collapse": "Toggle panel",
+  "color-picker": "Color picker",
+  "colour-field": "Colour field",
+  "colour-for-class": "Colour for class",
+  "colour-for": "Colour for",
+  "columns": "Columns",
+  "command": "Command",
+  "command-palette": "Command palette",
+  "commands": "Commands",
+  "comparison-divider": "Comparison divider",
+  "complete": "Complete",
+  "conflict": "Conflict",
+  "connector": "Connector",
+  "context-menu": "Context menu",
+  "copied": "Copied!",
+  "copy-code": "Copy code",
+  "copy-command": "Copy command",
+  "copy-coordinate": "Copy coordinate",
+  "copy": "Copy",
+  "count": "Count",
+  "data-export": "Data export",
+  "data-grid": "Data grid",
+  "data-scope": "Data scope",
+  "data-table": "Data table",
+  "date-picker": "Date picker",
+  "default": "Default",
+  "delete": "Delete",
+  "demo": "Demo",
+  "diff": "Diff",
+  "dirty": "Unsaved",
+  "dismiss": "Dismiss",
+  "distance": "Distance",
+  "do-and-dont": "Do and don't",
+  "documentation-navigation": "Documentation navigation",
+  "domain": "Domain",
+  "done": "Done",
+  "donut-chart": "Donut chart",
+  "donut-glyph": "Donut glyph",
+  "down": "down",
+  "dropdown": "Dropdown",
+  "dropped": "{n} dropped",
+  "duplicate": "Duplicate",
+  "edit": "Edit",
+  "elevation-profile": "Elevation profile",
+  "empty": "Empty",
+  "error": "Could not load notifications",
+  "export": "Export",
+  "features": "features",
+  "field": "Field",
+  "file-rejected": "No files match the accepted types",
+  "filter": "Filter",
+  "filter-modes": "Filter modes",
+  "filter-pivot": "Filter pivot",
+  "flow-summary": "Flow summary",
+  "go-to-slide": "Go to slide",
+  "heatmap": "Heatmap",
+  "hide-legend": "Hide legend",
+  "hover-card": "Hover card",
+  "input": "Input",
+  "install-command": "Install command",
+  "invalid-fields": "invalid fields",
+  "is-null": "Is null",
+  "label": "Pull to refresh",
+  "layer": "layer",
+  "layer-panel": "Layer panel",
+  "layer-switch": "Layer switch",
+  "legend-items": "Legend items",
+  "legend": "Legend",
+  "legend-ramp": "Legend scale",
+  "level": "Level",
+  "live": "Live",
+  "load-error": "Failed to load changelog",
+  "loading": "Loading",
+  "loop": "Loop",
+  "main": "Main",
+  "map-area": "Map area",
+  "map-footer": "Map footer",
+  "map-scale": "Map scale",
+  "mean": "mean",
+  "measure": "Measure",
+  "median": "median",
+  "more-options": "More options",
+  "more": "Show more",
+  "move-rule": "Move rule",
+  "negate": "Negate",
+  "next-month": "Next month",
+  "next": "Next",
+  "next-slide": "Next slide",
+  "no-color": "No colour",
+  "no-matches": "No matches",
+  "notifications": "Notifications",
+  "of": "of",
+  "opacity-of": "Opacity of",
+  "opacity": "Opacity",
+  "open-calendar": "Open calendar",
+  "operator": "Operator",
+  "page": "Page",
+  "pagination": "Pagination",
+  "palette-editor": "Palette editor",
+  "palette": "Palette",
+  "pause": "Pause",
+  "pause-slides": "Pause automatic slides",
+  "pause-stream": "Pause stream",
+  "pick-color": "Pick color from screen",
+  "pick": "Pick",
+  "pivot": "Pivot table",
+  "pivot-table": "Pivot table data",
+  "placed": "{n} placed",
+  "playback-speed": "Playback speed",
+  "playhead": "Playhead",
+  "play": "Play",
+  "play-slides": "Play slides automatically",
+  "play-stream": "Play stream",
+  "popover": "Popover",
+  "preset": "Preset",
+  "prev": "Back",
+  "preview": "Preview",
+  "previous": "← Previous",
+  "previous-month": "Previous month",
+  "previous-slide": "Previous slide",
+  "profile": "Profile",
+  "projection-of": "Projection of",
+  "provenance": "Data provenance",
+  "purity-ring": "Purity ring",
+  "radio": "Radio",
+  "range": "Range",
+  "rating": "Rating",
+  "recent": "Recent",
+  "refreshing": "Refreshing…",
+  "refresh": "Refresh",
+  "remove-filter": "Remove filter",
+  "remove-group": "Remove group",
+  "remove": "Remove",
+  "remove-rule": "Remove rule",
+  "rename-layer": "Rename layer",
+  "rename": "Rename",
+  "render-error": "Component failed to render.",
+  "reorder": "Reorder",
+  "resize-handle": "Resize handle",
+  "resize-panels": "Resize panels",
+  "revert": "Revert",
+  "route": "Route",
+  "row": "Row",
+  "search-categories": "Search categories",
+  "search-commands": "Search commands",
+  "search": "Search",
+  "select-all-rows": "Select all rows",
+  "select-row": "Select row",
+  "select": "Select",
+  "select-visible-rows": "Select visible rows",
+  "series": "Series",
+  "show-legend": "Show legend",
+  "slide-controls": "Slide controls",
+  "source": "Source",
+  "sparkline-glyph": "Sparkline glyph",
+  "sparkline": "Sparkline",
+  "spatial-filter-modes": "Spatial filter modes",
+  "spatial-filter": "Spatial filter",
+  "split-divider": "Split divider",
+  "stacked-bar": "Stacked bar",
+  "stepper": "Stepper",
+  "step": "Step",
+  "streaming-chart": "Streaming chart",
+  "style-panel": "Style panel",
+  "style-switcher": "Style switcher",
+  "submit": "Submit",
+  "suggestions": "Suggestions",
+  "switch": "Switch",
+  "table-data": "Table data",
+  "tags-input": "Tags input",
+  "target": "target",
+  "textarea": "Textarea",
+  "time-picker": "Time picker",
+  "title": "Activity feed",
+  "toast-host": "Toast host",
+  "toggle-navigation": "Toggle navigation",
+  "toggle": "Toggle",
+  "tooltip": "Tooltip",
+  "tour": "Tour",
+  "tree-grid": "Tree grid",
+  "unit": "Unit",
+  "unnamed": "Saved view",
+  "unread": "Unread only",
+  "up": "up",
+  "validation-summary": "Please fix",
+  "value": "Value",
+  "version": "Version",
+  "virtual-list": "Virtual list",
+  "zoom-to": "Zoom to",
+  "zoom": "Zoom",
+});
 
   /**
    * Resolve a localised label for a host (R18-63). A consumer supplies a
@@ -601,13 +833,21 @@ function wcEmitOverlay(host, type, detail) {
    */
 function labelText(host, key, fallback) {
     const def = fallback !== undefined ? fallback : key;
+    const catVal = (CONTOUR_MESSAGES && CONTOUR_MESSAGES[key]) ? CONTOUR_MESSAGES[key] : null;
+    // R37-038 precedence: labels attr > explicit call-site fallback > catalog
+    // > key. Nine keys carry intentionally distinct per-component fallbacks
+    // (e.g. `empty` → "No notifications" vs "Empty"); catalog-first would
+    // flatten that copy, so the catalog is the registry/default for
+    // fallback-less calls and the gen-messages completeness check — rendered
+    // copy is byte-identical to before the catalog landed.
+    const base = fallback !== undefined ? def : (catVal || def);
     const raw = host && host.getAttribute ? host.getAttribute("labels") : null;
-    if (!raw) return def;
+    if (!raw) return base;
     try {
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === "object" && typeof parsed[key] === "string" && parsed[key]) return parsed[key];
     } catch (e) { /* a malformed labels attribute is ignored, not fatal */ }
-    return def;
+    return base;
   }
 
   /**
@@ -704,9 +944,24 @@ class ContourBase extends _ContourBaseParent {
     render() {}
     constructor() {
       super();
+      this._ac = null;
       if (this.constructor.formAssociated && typeof this.attachInternals === "function") {
         this._internals = this.attachInternals();
       }
+    }
+    // R37-019: AbortController-backed listener registration. One controller
+    // per mount: disconnectedCallback aborts it (every listen() registration
+    // dies together), and reconnect re-creates it lazily because connected-
+    // Callback resets _wired* flags and re-runs enhance(). Prefer this over
+    // raw addEventListener in enhance() for host/document/window listeners;
+    // generated-node listeners still delegate on the host (AGENTS rule 12).
+    listen(target, type, fn, options) {
+      if (!target || typeof target.addEventListener !== "function") return this;
+      if (typeof AbortController === "undefined") { target.addEventListener(type, fn, options); return this; }
+      if (!this._ac) this._ac = new AbortController();
+      try { target.addEventListener(type, fn, { ...(options || {}), signal: this._ac.signal }); }
+      catch (e) { target.addEventListener(type, fn, options); }
+      return this;
     }
     // Per-component observed attributes. Subclasses override `static get observed()` with only the attributes they read; th...
     static get observed() {
@@ -1221,6 +1476,8 @@ class ContourBase extends _ContourBaseParent {
     }
 
     disconnectedCallback() {
+      // R37-019: abort every listen() registration from this mount.
+      if (this._ac) { try { this._ac.abort(); } catch (e) { /* already aborted */ } this._ac = null; }
       this._pendingRerender = false;
       this._ensureCache = null;
       this._batchDepth = 0;
@@ -1866,6 +2123,40 @@ function mercatorResolution(lat, zoom) {
   // Event vocabulary is static, so publish once here (frozen) rather than per-registration; any import path reaching core.mjs exposes it.
   if (typeof window !== "undefined") {
     window.ContourEvents = Object.freeze(CONTOUR_EVENTS);
+    window.ContourMessages = Object.freeze(CONTOUR_MESSAGES);
+  }
+
+  /** R37-127: read URL hash state into a plain object. */
+function readUrlState() {
+    const out = {};
+    try {
+      if (typeof location === "undefined" || !location.hash) return out;
+      const hash = String(location.hash).replace(/^#/, "");
+      if (!hash || !hash.includes("=")) return out;
+      const params = new URLSearchParams(hash);
+      for (const [k, v] of params) out[k] = v;
+    } catch (e) { /* no location / malformed */ }
+    return out;
+  }
+
+  /** R37-127: merge patch into URL hash params via replaceState. */
+function writeUrlState(patch) {
+    try {
+      if (typeof location === "undefined" || typeof history === "undefined" || typeof history.replaceState !== "function") return;
+      const hash = String(location.hash || "").replace(/^#/, "");
+      if (hash && !hash.includes("=")) return; // anchor links win
+      const params = new URLSearchParams(hash.includes("=") ? hash : "");
+      if (patch && typeof patch === "object") {
+        for (const k of Object.keys(patch)) {
+          const v = patch[k];
+          if (v === null || v === undefined) params.delete(k);
+          else params.set(k, String(v));
+        }
+      }
+      const newHash = params.toString();
+      const url = (location.pathname || "") + (location.search || "") + (newHash ? "#" + newHash : "");
+      history.replaceState(null, "", url);
+    } catch (e) { /* no history API */ }
   }
 
 /* CONTOUR — SVG geometry helpers: pure path generators, zero dependencies. */
@@ -2771,6 +3062,9 @@ function wireTabs(host) {
     // Respect an author-marked selected tab; fall back to the first. With
     const tabs = tabsOf();
     const persist = host.getAttribute("persist");
+    const urlStateAttr = host.getAttribute("data-url-state");
+    const urlStateEnabled = urlStateAttr !== null;
+    const urlStateParam = urlStateEnabled ? (String(urlStateAttr).trim() === "" ? "tab" : String(urlStateAttr).trim()) : null;
     let restored = null;
     if (persist === "storage" && host.id) {
       try { restored = localStorage.getItem("contour-tabs:" + host.id); } catch (e) { restored = null; }
@@ -2786,6 +3080,16 @@ function wireTabs(host) {
     }
     const marked = tabs.find((t) => t.getAttribute("aria-selected") === "true");
     let first = marked || tabs[0];
+    if (urlStateEnabled) {
+      try {
+        const st = readUrlState();
+        const v = st && st[urlStateParam];
+        if (v !== undefined && v !== null) {
+          const idx = parseInt(v, 10);
+          if (Number.isFinite(idx) && tabs[idx]) restored = String(idx);
+        }
+      } catch (e) { /* no location */ }
+    }
     if (restored !== null) {
       const idx = parseInt(restored, 10);
       if (Number.isFinite(idx) && tabs[idx]) first = tabs[idx];
@@ -2804,6 +3108,11 @@ function wireTabs(host) {
           url.searchParams.set(urlKey, String(e.detail && e.detail.index));
           window.history.replaceState(null, "", url.toString());
         } catch (err) { /* no history API */ }
+      });
+    }
+    if (urlStateEnabled) {
+      wcTrack(host, host, "contour:tab-change", (e) => {
+        try { writeUrlState({ [urlStateParam]: e.detail && e.detail.index }); } catch (err) { /* no history API */ }
       });
     }
   }
@@ -7818,6 +8127,12 @@ class ContourChart extends ContourBase {
             const n = Number(v);
             if (Number.isFinite(n)) { if (n < min) min = n; if (n > max) max = n; }
           });
+          if (s && s.type === "band") {
+            const lower = Array.isArray(s.lower) ? s.lower : [];
+            const upper = Array.isArray(s.upper) ? s.upper : [];
+            lower.forEach((v) => { const n = Number(v); if (Number.isFinite(n)) { if (n < min) min = n; if (n > max) max = n; } });
+            upper.forEach((v) => { const n = Number(v); if (Number.isFinite(n)) { if (n < min) min = n; if (n > max) max = n; } });
+          }
         });
         if (zeroBaseline && Number.isFinite(min) && Number.isFinite(max)) {
           min = Math.min(0, min);
@@ -8295,6 +8610,104 @@ svg.setAttribute("role", "group");
                       });
                     }
                   }
+                } else if (s.type === "band") {
+                  const lower = Array.isArray(s.lower) ? s.lower : [];
+                  const upper = Array.isArray(s.upper) ? s.upper : [];
+                  const len = Math.max(lower.length, upper.length);
+                  if (len === 0) return;
+                  const finiteLower = lower.filter((v) => !isMissing(v)).map(Number).filter((v) => Number.isFinite(v));
+                  const finiteUpper = upper.filter((v) => !isMissing(v)).map(Number).filter((v) => Number.isFinite(v));
+                  const allFinite = finiteLower.concat(finiteUpper);
+                  const max = allFinite.length ? Math.max.apply(null, allFinite) : 1;
+                  const min = allFinite.length ? Math.min.apply(null, allFinite) : 0;
+                  const range = (max - min) || 1;
+                  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+                  svg.setAttribute("viewBox", "0 0 300 120");
+                  svg.setAttribute("preserveAspectRatio", "none");
+                  svg.style.cssText = "position: absolute; inset: 0; width: 100%; height: 100%";
+                  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                  path.setAttribute("class", "c-chart__band");
+                  path.setAttribute("data-series", String(i + 1));
+                  path.style.setProperty("--c", color);
+                  let d = "";
+                  for (let pi = 0; pi < len; pi++) {
+                    const x = (pi / Math.max(1, len - 1)) * 300;
+                    const lowVal = lower[pi];
+                    const upVal = upper[pi];
+                    const hasLow = !isMissing(lowVal) && Number.isFinite(Number(lowVal));
+                    const hasUp = !isMissing(upVal) && Number.isFinite(Number(upVal));
+                    if (pi === 0) {
+                      if (hasLow) {
+                        const y = 120 - ((Number(lowVal) - min) / range) * 120;
+                        d += `M ${x.toFixed(2)} ${y.toFixed(2)}`;
+                      } else if (hasUp) {
+                        const y = 120 - ((Number(upVal) - min) / range) * 120;
+                        d += `M ${x.toFixed(2)} ${y.toFixed(2)}`;
+                      }
+                    } else {
+                      if (hasLow) {
+                        const y = 120 - ((Number(lowVal) - min) / range) * 120;
+                        d += ` L ${x.toFixed(2)} ${y.toFixed(2)}`;
+                      }
+                    }
+                  }
+                  for (let pi = len - 1; pi >= 0; pi--) {
+                    const x = (pi / Math.max(1, len - 1)) * 300;
+                    const upVal = upper[pi];
+                    const hasUp = !isMissing(upVal) && Number.isFinite(Number(upVal));
+                    if (hasUp) {
+                      const y = 120 - ((Number(upVal) - min) / range) * 120;
+                      d += ` L ${x.toFixed(2)} ${y.toFixed(2)}`;
+                    }
+                  }
+                  d += " Z";
+                  path.setAttribute("d", d);
+                  svg.appendChild(path);
+                  const centreVals = [];
+                  for (let pi = 0; pi < len; pi++) {
+                    const lowVal = lower[pi];
+                    const upVal = upper[pi];
+                    const hasLow = !isMissing(lowVal) && Number.isFinite(Number(lowVal));
+                    const hasUp = !isMissing(upVal) && Number.isFinite(Number(upVal));
+                    if (hasLow && hasUp) {
+                      centreVals.push((Number(lowVal) + Number(upVal)) / 2);
+                    } else if (hasLow) {
+                      centreVals.push(Number(lowVal));
+                    } else if (hasUp) {
+                      centreVals.push(Number(upVal));
+                    } else {
+                      centreVals.push(null);
+                    }
+                  }
+                  let firstMark = true;
+                  centreVals.forEach((v, pi) => {
+                    if (v == null || !Number.isFinite(v)) return;
+                    const cx = (pi / Math.max(1, len - 1)) * 300;
+                    const cy = 120 - ((v - min) / range) * 120;
+                    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    circle.setAttribute("class", "c-chart__point c-chart__band-centre");
+                    circle.setAttribute("data-series", String(i + 1));
+                    circle.setAttribute("data-index", String(pi));
+                    circle.style.setProperty("--c", color);
+                    circle.setAttribute("cx", String(cx.toFixed(2)));
+                    circle.setAttribute("cy", String(cy.toFixed(2)));
+                    circle.setAttribute("r", "3");
+                    circle.setAttribute("tabindex", firstMark ? "0" : "-1");
+                    firstMark = false;
+                    circle.setAttribute("role", "button");
+                    const lowVal = lower[pi];
+                    const upVal = upper[pi];
+                    const hasLow = !isMissing(lowVal) && Number.isFinite(Number(lowVal));
+                    const hasUp = !isMissing(upVal) && Number.isFinite(Number(upVal));
+                    let title = String(v);
+                    if (hasLow && hasUp) title += ` (${lowVal}–${upVal})`;
+                    else if (hasLow) title += ` (lower: ${lowVal})`;
+                    else if (hasUp) title += ` (upper: ${upVal})`;
+                    circle.setAttribute("data-title", title);
+                    circle.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + title);
+                    svg.appendChild(circle);
+                  });
+                  frag.appendChild(svg);
                 } else if (s.type === "scatter") {
                  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
                  svg.setAttribute("viewBox", "0 0 300 120");
@@ -8427,12 +8840,13 @@ svg.setAttribute("role", "group");
           const dataTableRaw = (this.getAttribute("data-table") || "").trim().toLowerCase();
           const dataTableOff = dataTableRaw === "none" || dataTableRaw === "off" || dataTableRaw === "false" || dataTableRaw === "0";
           const hasTabularValues = parsed.some((s) => Array.isArray(s && s.values) && s.values.length);
+          const hasBandSeries = parsed.some((s) => s && s.type === "band" && (Array.isArray(s.lower) || Array.isArray(s.upper)));
           // U-5: a bins-driven histogram has no series `values`, but its drawn
           // distribution is still tabular data — render it as a range/count table
           // so the accessible fallback exists for a pushed-bins chart too.
           const drawnBins = this._renderedBins || [];
-          const hasBinsTable = !hasTabularValues && drawnBins.length > 0;
-          if (!dataTableOff && (hasTabularValues || hasBinsTable)) {
+          const hasBinsTable = !hasTabularValues && !hasBandSeries && drawnBins.length > 0;
+          if (!dataTableOff && (hasTabularValues || hasBinsTable || hasBandSeries)) {
             let table = this.querySelector(".c-chart__data-table");
             if (!table) {
               table = document.createElement("table");
@@ -8471,39 +8885,95 @@ svg.setAttribute("role", "group");
                 bBody.appendChild(tr);
               });
               table.appendChild(bBody);
-            } else {
-            const thead = document.createElement("thead");
-            const hr = document.createElement("tr");
-            const h = document.createElement("th");
-            h.setAttribute("scope", "col");
-            h.textContent = labelText(this, "series", "Series");
-            hr.appendChild(h);
-            const maxLen = parsed.reduce((m, s) => Math.max(m, Array.isArray(s.values) ? s.values.length : (Array.isArray(s) ? s.length : 0)), 0);
-            for (let i = 0; i < maxLen; i++) {
-              const th = document.createElement("th");
-              th.setAttribute("scope", "col");
-              th.textContent = labelText(this, "value", "Value") + " " + (i + 1);
-              hr.appendChild(th);
-            }
-            thead.appendChild(hr);
-            table.appendChild(thead);
-            const tbody = document.createElement("tbody");
-            parsed.forEach((s, si) => {
-              const vals = Array.isArray(s.values) ? s.values : (Array.isArray(s) ? s : []);
-              const tr = document.createElement("tr");
-              const td0 = document.createElement("th");
-              td0.setAttribute("scope", "row");
-              td0.textContent = s.label || ("Series " + (si + 1));
-              tr.appendChild(td0);
+            } else if (hasBandSeries) {
+              const thead = document.createElement("thead");
+              const hr = document.createElement("tr");
+              const h = document.createElement("th");
+              h.setAttribute("scope", "col");
+              h.textContent = labelText(this, "series", "Series");
+              hr.appendChild(h);
+              const maxLen = parsed.reduce((m, s) => Math.max(m, Array.isArray(s.values) ? s.values.length : (Array.isArray(s.lower) ? s.lower.length : Array.isArray(s.upper) ? s.upper.length : 0)), 0);
               for (let i = 0; i < maxLen; i++) {
-                const td = document.createElement("td");
-                // R31-50: a missing value is an empty cell, not "0"/"NaN".
-                td.textContent = isMissing(vals[i]) ? "" : String(vals[i]);
-                tr.appendChild(td);
+                const thLower = document.createElement("th");
+                thLower.setAttribute("scope", "col");
+                thLower.textContent = labelText(this, "lower", "Lower") + " " + (i + 1);
+                hr.appendChild(thLower);
+                const thUpper = document.createElement("th");
+                thUpper.setAttribute("scope", "col");
+                thUpper.textContent = labelText(this, "upper", "Upper") + " " + (i + 1);
+                hr.appendChild(thUpper);
               }
-              tbody.appendChild(tr);
-            });
-            table.appendChild(tbody);
+              thead.appendChild(hr);
+              table.appendChild(thead);
+              const tbody = document.createElement("tbody");
+              parsed.forEach((s, si) => {
+                if (s.type === "band") {
+                  const lower = Array.isArray(s.lower) ? s.lower : [];
+                  const upper = Array.isArray(s.upper) ? s.upper : [];
+                  const len = Math.max(lower.length, upper.length);
+                  const tr = document.createElement("tr");
+                  const td0 = document.createElement("th");
+                  td0.setAttribute("scope", "row");
+                  td0.textContent = s.label || ("Series " + (si + 1));
+                  tr.appendChild(td0);
+                  for (let i = 0; i < maxLen; i++) {
+                    const tdLower = document.createElement("td");
+                    tdLower.textContent = isMissing(lower[i]) ? "" : String(lower[i]);
+                    tr.appendChild(tdLower);
+                    const tdUpper = document.createElement("td");
+                    tdUpper.textContent = isMissing(upper[i]) ? "" : String(upper[i]);
+                    tr.appendChild(tdUpper);
+                  }
+                  tbody.appendChild(tr);
+                } else {
+                  const vals = Array.isArray(s.values) ? s.values : (Array.isArray(s) ? s : []);
+                  const tr = document.createElement("tr");
+                  const td0 = document.createElement("th");
+                  td0.setAttribute("scope", "row");
+                  td0.textContent = s.label || ("Series " + (si + 1));
+                  tr.appendChild(td0);
+                  for (let i = 0; i < maxLen; i++) {
+                    const td = document.createElement("td");
+                    td.textContent = isMissing(vals[i]) ? "" : String(vals[i]);
+                    tr.appendChild(td);
+                  }
+                  tbody.appendChild(tr);
+                }
+              });
+              table.appendChild(tbody);
+            } else {
+              const thead = document.createElement("thead");
+              const hr = document.createElement("tr");
+              const h = document.createElement("th");
+              h.setAttribute("scope", "col");
+              h.textContent = labelText(this, "series", "Series");
+              hr.appendChild(h);
+              const maxLen = parsed.reduce((m, s) => Math.max(m, Array.isArray(s.values) ? s.values.length : (Array.isArray(s) ? s.length : 0)), 0);
+              for (let i = 0; i < maxLen; i++) {
+                const th = document.createElement("th");
+                th.setAttribute("scope", "col");
+                th.textContent = labelText(this, "value", "Value") + " " + (i + 1);
+                hr.appendChild(th);
+              }
+              thead.appendChild(hr);
+              table.appendChild(thead);
+              const tbody = document.createElement("tbody");
+              parsed.forEach((s, si) => {
+                const vals = Array.isArray(s.values) ? s.values : (Array.isArray(s) ? s : []);
+                const tr = document.createElement("tr");
+                const td0 = document.createElement("th");
+                td0.setAttribute("scope", "row");
+                td0.textContent = s.label || ("Series " + (si + 1));
+                tr.appendChild(td0);
+                for (let i = 0; i < maxLen; i++) {
+                  const td = document.createElement("td");
+                  // R31-50: a missing value is an empty cell, not "0"/"NaN".
+                  td.textContent = isMissing(vals[i]) ? "" : String(vals[i]);
+                  tr.appendChild(td);
+                }
+                tbody.appendChild(tr);
+              });
+              table.appendChild(tbody);
             }
           } else {
             const old = this.querySelector(".c-chart__data-table");
@@ -18566,7 +19036,7 @@ class ContourLayerPanel extends ContourBase {
            const tg = el.querySelector(".c-layer-panel__toggle");
            const visible = tg ? (tg.hasAttribute("aria-pressed") ? tg.getAttribute("aria-pressed") === "true" : !!tg.checked) : true;
            const cap = el.querySelector(".c-layer-panel__caption");
-           return { name: nm ? nm.textContent : "", visible, caption: cap ? cap.textContent : (el.dataset.caption || undefined) };
+           return { name: nm ? nm.textContent : "", visible, caption: cap ? cap.textContent : (el.dataset.caption || undefined), timeFrom: el.dataset.timeFrom, timeTo: el.dataset.timeTo };
          });
         authoredLayerItems.forEach((el) => el.remove());
       } else if (items) {
@@ -18605,6 +19075,11 @@ class ContourLayerPanel extends ContourBase {
            const item = document.createElement("div");
            item.className = "c-layer-panel__item" + (it.dragging ? " c-layer-panel__item--dragging" : "");
            item.dataset.layerId = layerId;
+           if (typeof it === "object" && it && it.timeFrom != null) item.dataset.timeFrom = String(it.timeFrom);
+           if (typeof it === "object" && it && it.timeTo != null) item.dataset.timeTo = String(it.timeTo);
+           // support JSON keys time-from/time-to too
+           if (typeof it === "object" && it && it["time-from"] != null) item.dataset.timeFrom = String(it["time-from"]);
+           if (typeof it === "object" && it && it["time-to"] != null) item.dataset.timeTo = String(it["time-to"]);
              // Drag handle: focusable grip for keyboard reorder (CDS-049).
              // R31-89: gated by allow-reorder (default on), like the other
              // per-layer controls, so a consumer can drop it.
@@ -18823,8 +19298,36 @@ class ContourLayerPanel extends ContourBase {
              this.dispatchEvent(new CustomEvent("contour:layer-reorder", { bubbles: true, composed: true, detail: { layerIds } }));
            }
          });
+      // R37-029: time-aware layer panel
+      const hasSlider = () => !!document.querySelector("contour-time-slider");
+      const parseTime = (v) => { if (v == null) return NaN; const n = Number(v); if (!Number.isNaN(n) && String(v).trim() !== "") return n; const d = Date.parse(v); return Number.isNaN(d) ? NaN : d; };
+      const applyTime = (raw) => {
+        if (!hasSlider()) return;
+        const cur = parseTime(raw);
+        this.querySelectorAll(".c-layer-panel__item").forEach((item) => {
+          const from = item.dataset.timeFrom;
+          const to = item.dataset.timeTo;
+          if (from == null && to == null) return;
+          const f = from != null ? parseTime(from) : -Infinity;
+          const t = to != null ? parseTime(to) : Infinity;
+          const inRange = Number.isNaN(cur) ? true : (cur >= f && cur <= t);
+          if (item._timeInRange === inRange) return;
+          item._timeInRange = inRange;
+          item.classList.toggle("is-out-of-range", !inRange);
+          const tg = item.querySelector(".c-layer-panel__toggle");
+          if (tg) tg.setAttribute("aria-disabled", String(!inRange));
+          const layerId = item.dataset.layerId || "";
+          const name = item.querySelector(".c-layer-panel__name")?.textContent || "";
+          this.dispatchEvent(new CustomEvent("contour:layer-time", { bubbles: true, composed: true, detail: { key: layerId || name, inRange } }));
+        });
+      };
+      this._timeHandler = (e) => { if (!hasSlider()) return; applyTime(e?.detail?.value); };
+      // R37-019 pattern: AbortController-backed — disconnect aborts, so the
+      // document listener never outlives the panel (leak-gate clean).
+      this.listen(document, "contour:time-change", this._timeHandler);
      }
   }
+
 define("contour-layer-panel", ContourLayerPanel);
 class ContourTimeSlider extends ContourBase {
     static get observed() { return ["label", "value", "min", "max", "loop", "speed", "speeds", "show-loop", "loop-label", "current-time", "time-format", "is-playing", "play-label", "pause-label", "time-label", "speed-label"]; }
@@ -19803,6 +20306,20 @@ class ContourMapArea extends ContourBase {
         this._detachEngine();
         this._map = map || null;
         this._mapReadySent = false;
+        // R37-089: capability negotiation. The engine declares booleans over
+        // the contract keys (pitch/terrain/keyboardNav/featureState/threeD/
+        // bearing) on the instance; undeclared means unsupported. Merged over
+        // all-false defaults, exposed via getCapabilities() and the
+        // data-capabilities attribute (space-separated true keys) for CSS.
+        {
+          const declared = (map && (map.__contourCapabilities || map.contourCapabilities)) || {};
+          const caps = { pitch: false, terrain: false, keyboardNav: false, featureState: false, threeD: false, bearing: false };
+          for (const k of Object.keys(caps)) if (typeof declared[k] === "boolean") caps[k] = declared[k];
+          this._capabilities = caps;
+          const on = Object.keys(caps).filter((k) => caps[k]);
+          if (on.length) this.setAttribute("data-capabilities", on.join(" "));
+          else this.removeAttribute("data-capabilities");
+        }
         // R31-84: the `data-map` hook is the engine container the seam fills
         // (`.c-map-slot > [data-map]`). If it has zero size at attach time the
         // engine cannot render — usually a hidden tab or a display:none
@@ -19845,7 +20362,7 @@ class ContourMapArea extends ContourBase {
             this._mapRO.observe(this);
           } catch (e) { this._mapRO = null; }
         }
-        this.dispatchEvent(new CustomEvent("contour:map-attach", { bubbles: true, composed: true }));
+        this.dispatchEvent(new CustomEvent("contour:map-attach", { bubbles: true, composed: true, detail: { capabilities: { ...(this._capabilities || {}) } } }));
         this._emitViewport();
         // R34-160: WebGL context-loss recovery. A lost context is recoverable —
         // the engine restores itself and keeps its viewport/data — so the seam
@@ -19882,6 +20399,8 @@ class ContourMapArea extends ContourBase {
       this.detachMap = () => {
         this._detachEngine();
         this._map = null;
+        this._capabilities = null;
+        this.removeAttribute("data-capabilities");
         this.dispatchEvent(new CustomEvent("contour:map-detach", { bubbles: true, composed: true }));
       };
       if (!this.hasOwnProperty("map")) {
@@ -19901,6 +20420,8 @@ class ContourMapArea extends ContourBase {
         if (!m || typeof m.flyTo !== "function") return;
         try { m.flyTo(options); } catch (e) { /* engine API mismatch */ }
       };
+      // R37-089: negotiated capabilities (all-false before attach / after detach).
+      this.getCapabilities = () => ({ pitch: false, terrain: false, keyboardNav: false, featureState: false, threeD: false, bearing: false, ...(this._capabilities || {}) });
       // Chrome wiring (the documented recipe): attachMap(map) then
       // attachChrome(map) and the authored zoom buttons, readout and compass
       // drive the live engine. Engine-agnostic — it only uses the map-like
@@ -19993,13 +20514,28 @@ class ContourMapArea extends ContourBase {
           draw();
         }
       };
-      this.addEventListener("click", (e) => {
-        const btn = e.target && e.target.closest ? e.target.closest(".c-map-slot__control") : null;
-        if (!btn || !this.contains(btn)) return;
-        this.dispatchEvent(new CustomEvent("contour:map-control", { bubbles: true, composed: true, detail: { control: btn.textContent } }));
-      });
+        this.addEventListener("click", (e) => {
+          const btn = e.target && e.target.closest ? e.target.closest(".c-map-slot__control") : null;
+          if (!btn || !this.contains(btn)) return;
+          this.dispatchEvent(new CustomEvent("contour:map-control", { bubbles: true, composed: true, detail: { control: btn.textContent } }));
+        });
+        // R37-028: elevation-to-map crosshair. A contour-elevation sharing the
+        // page dispatches contour:elevation-select {distance, elevation, lat,
+        // lng} while its profile is scrubbed. The seam has no marker API pattern
+        // (grep: none in map.mjs), so it reports the interpolated coordinate as
+        // contour:elevation-marker for the consumer/engine to render; an engine
+        // that does expose setMarker/marker can handle the event instead.
+        // Listen on the document, not the host: the profile is typically a
+        // sibling (docked beside the map), so the event never passes through
+        // this element. AbortController-backed via listen() — disconnect
+        // removes it. The lat/lng guard below ignores unrelated selects.
+        this.listen(this.ownerDocument || document, "contour:elevation-select", (e) => {
+          const d = e && e.detail ? e.detail : {};
+          if (d.lat == null || d.lng == null) return;
+          this.dispatchEvent(new CustomEvent("contour:elevation-marker", { bubbles: true, composed: true, detail: { lat: d.lat, lng: d.lng } }));
+        });
+      }
     }
-  }
   define("contour-map-area", ContourMapArea);
 class ContourMapPanel extends ContourBase {
     static get observed() { return ["title"]; }
@@ -20273,7 +20809,7 @@ class ContourMapLegend extends ContourBase {
           detail: { index: rows().indexOf(row), key, label: key, value: !next },
         }));
       };
-      this.addEventListener("click", (e) => {
+      this.listen(this, "click", (e) => {
         const h = e.target && e.target.closest ? e.target.closest(".c-map-legend__head") : null;
         if (h && this.contains(h)) { this.toggleAttribute("collapsed"); return; }
         if (!this.hasAttribute("selectable")) return;
@@ -20281,7 +20817,7 @@ class ContourMapLegend extends ContourBase {
         if (!row || !this.contains(row)) return;
         toggle(row);
       });
-      this.addEventListener("keydown", (e) => {
+      this.listen(this, "keydown", (e) => {
         if (!this.hasAttribute("selectable")) return;
         const row = e.target && e.target.closest ? e.target.closest(".c-map-legend__item") : null;
         if (!row || !this.contains(row)) return;
@@ -20301,6 +20837,485 @@ class ContourMapLegend extends ContourBase {
     }
   }
   define("contour-map-legend", ContourMapLegend);
+
+  // R37-027: choropleth breaks legend — the breaks editor ContourMapLegend's
+  // ramp lacks. Renders class rows (swatch + label + count) from `classes`, a
+  // histogram from `histogram` ([{from, to, count}], skipped when absent), one
+  // range handle per interior break (`breaks` is the full edge list, endpoints
+  // included, so the handles are breaks.slice(1, -1)), and the classification
+  // method switch (`method`: quantile | equal | natural). A handle change
+  // emits contour:break-change {breaks, value, index} with the updated full
+  // edge list; a method switch emits contour:break-change {method, breaks}
+  // and updates pressed state in place (method is controlled, like breaks);
+  // toggling a class row emits
+  // contour:select {index, key, label, value}. `breaks` is controlled — the
+  // consumer owns the array (and recomputes classes on a method switch) and
+  // writes it back; this element never writes its own `breaks`.
+  const CHOROPLETH_METHODS = [
+    { value: "quantile", label: "Quantile" },
+    { value: "equal", label: "Equal interval" },
+    { value: "natural", label: "Natural breaks" },
+  ];
+  const choroplethMethod = (host) => {
+    const raw = String(host.getAttribute("method") || "quantile").toLowerCase();
+    return CHOROPLETH_METHODS.some((m) => m.value === raw) ? raw : "quantile";
+  };
+  const parseChoroplethBreaks = (host) => {
+    const raw = host.getAttribute("breaks");
+    if (!raw) return [];
+    let nums = [];
+    try {
+      const p = JSON.parse(raw);
+      if (Array.isArray(p)) nums = p.map(Number).filter(Number.isFinite);
+      else warnBadJson(host, "breaks", new Error("expected an array"));
+    } catch (e) {
+      nums = raw.split(",").map((s) => Number(s.trim())).filter(Number.isFinite);
+      if (!nums.length) warnBadJson(host, "breaks", e);
+    }
+    return [...new Set(nums)].sort((a, b) => a - b);
+  };
+  const parseChoroplethArray = (host, name) => {
+    const raw = host.getAttribute(name);
+    if (!raw) return [];
+    try {
+      const p = JSON.parse(raw);
+      if (Array.isArray(p)) return p;
+      warnBadJson(host, name, new Error("expected an array"));
+      return [];
+    } catch (e) {
+      warnBadJson(host, name, e);
+      return [];
+    }
+  };
+  class ContourChoroplethLegend extends ContourBase {
+    static get observed() { return ["breaks", "classes", "method", "label", "histogram", "min", "max"]; }
+    static get properties() { return { breaks: { attribute: "breaks" }, classes: { attribute: "classes" }, method: { attribute: "method" }, label: { attribute: "label" }, histogram: { attribute: "histogram" }, min: { attribute: "min", type: Number }, max: { attribute: "max", type: Number } }; }
+    render() {
+      this.classList.add("c-choropleth-legend");
+      const label = this.getAttribute("label") || labelText(this, "choropleth-legend", "Choropleth breaks");
+      const head = this.ensure(".c-choropleth-legend__head", () => { const h = document.createElement("div"); h.className = "c-choropleth-legend__head"; return h; });
+      const title = this.ensure(".c-choropleth-legend__title", () => { const s = document.createElement("span"); s.className = "c-choropleth-legend__title"; return s; });
+      title.textContent = label;
+      if (!head.contains(title)) head.appendChild(title);
+      const breaks = parseChoroplethBreaks(this);
+      const classes = parseChoroplethArray(this, "classes").filter((c) => c && typeof c === "object");
+      const method = choroplethMethod(this);
+      const methods = this.ensure(".c-choropleth-legend__methods", () => { const g = document.createElement("div"); g.className = "c-segmented c-choropleth-legend__methods"; return g; });
+      methods.setAttribute("role", "group");
+      methods.setAttribute("aria-label", labelText(this, "classification-method", "Classification method"));
+      setHTML(methods, "");
+      CHOROPLETH_METHODS.forEach((m) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "c-segmented__option c-choropleth-legend__method";
+        btn.dataset.method = m.value;
+        btn.setAttribute("aria-pressed", m.value === method ? "true" : "false");
+        btn.textContent = m.label;
+        methods.appendChild(btn);
+      });
+      const numAttr = (name) => {
+        const raw = this.getAttribute(name);
+        return raw === null || raw === "" ? NaN : Number(raw);
+      };
+      const minAttr = numAttr("min");
+      const maxAttr = numAttr("max");
+      const histogram = parseChoroplethArray(this, "histogram")
+        .map((b) => (b && typeof b === "object" ? { from: Number(b.from), to: Number(b.to), count: Number(b.count) } : null))
+        .filter((b) => b && Number.isFinite(b.from) && Number.isFinite(b.to) && b.to > b.from && Number.isFinite(b.count) && b.count >= 0);
+      let histEl = this.querySelector(".c-choropleth-legend__histogram");
+      if (histogram.length) {
+        if (!histEl) {
+          histEl = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          histEl.classList.add("c-choropleth-legend__histogram");
+          this.appendChild(histEl);
+        }
+        const dataMin = Number.isFinite(minAttr) ? minAttr : Math.min(...histogram.map((b) => b.from), ...(breaks.length ? [breaks[0]] : []));
+        const dataMax = Number.isFinite(maxAttr) ? maxAttr : Math.max(...histogram.map((b) => b.to), ...(breaks.length ? [breaks[breaks.length - 1]] : []));
+        if (Number.isFinite(dataMin) && Number.isFinite(dataMax) && dataMax > dataMin) {
+          histEl.setAttribute("viewBox", "0 0 100 40");
+          histEl.setAttribute("preserveAspectRatio", "none");
+          histEl.setAttribute("aria-hidden", "true");
+          histEl.setAttribute("focusable", "false");
+          setHTML(histEl, "");
+          const maxCount = Math.max(...histogram.map((b) => b.count), 1);
+          const px = (v) => String(Math.round((((v - dataMin) / (dataMax - dataMin)) * 100) * 100) / 100);
+          histogram.forEach((b) => {
+            const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+            const h = (b.count / maxCount) * 40;
+            rect.setAttribute("x", px(b.from));
+            rect.setAttribute("y", String(Math.round((40 - h) * 100) / 100));
+            rect.setAttribute("width", px(b.to) - px(b.from) > 0 ? String(Math.round((px(b.to) - px(b.from)) * 100) / 100) : "0");
+            rect.setAttribute("height", String(Math.round(h * 100) / 100));
+            histEl.appendChild(rect);
+          });
+          breaks.slice(1, -1).forEach((v) => {
+            if (v <= dataMin || v >= dataMax) return;
+            const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            line.classList.add("c-choropleth-legend__histogram-break");
+            line.setAttribute("x1", px(v));
+            line.setAttribute("x2", px(v));
+            line.setAttribute("y1", "0");
+            line.setAttribute("y2", "40");
+            histEl.appendChild(line);
+          });
+        } else if (histEl) {
+          histEl.remove();
+          histEl = null;
+        }
+      } else if (histEl) {
+        histEl.remove();
+      }
+      const classLabel = (i) => {
+        const c = classes[i];
+        return c ? String(c.label || c.name || `Class ${i + 1}`) : `Class ${i + 1}`;
+      };
+      const interior = breaks.slice(1, -1);
+      let breaksBox = this.querySelector(".c-choropleth-legend__breaks");
+      if (interior.length) {
+        if (!breaksBox) { breaksBox = document.createElement("div"); breaksBox.className = "c-choropleth-legend__breaks"; this.appendChild(breaksBox); }
+        setHTML(breaksBox, "");
+        const rangeMin = Number.isFinite(minAttr) ? minAttr : breaks[0];
+        const rangeMax = Number.isFinite(maxAttr) ? maxAttr : breaks[breaks.length - 1];
+        if (!this._choroplethId) this._choroplethId = contourId("contour-choropleth-legend");
+        interior.forEach((v, i) => {
+          const breakIndex = i + 1;
+          const id = `${this._choroplethId}-break-${breakIndex}`;
+          const row = document.createElement("div");
+          row.className = "c-choropleth-legend__break";
+          const breakHead = document.createElement("div");
+          breakHead.className = "c-choropleth-legend__break-head";
+          const lab = document.createElement("label");
+          lab.className = "c-choropleth-legend__break-label";
+          lab.htmlFor = id;
+          lab.textContent = `Break ${breakIndex}`;
+          const out = document.createElement("span");
+          out.className = "c-choropleth-legend__break-value";
+          out.textContent = String(v);
+          breakHead.append(lab, out);
+          const input = document.createElement("input");
+          input.type = "range";
+          input.className = "c-choropleth-legend__break-input";
+          input.id = id;
+          input.dataset.index = String(breakIndex);
+          input.min = String(rangeMin);
+          input.max = String(rangeMax);
+          input.step = "any";
+          input.value = String(v);
+          input.setAttribute("aria-label", `Break between ${classLabel(breakIndex - 1)} and ${classLabel(breakIndex)}`);
+          row.append(breakHead, input);
+          breaksBox.appendChild(row);
+        });
+      } else if (breaksBox) {
+        breaksBox.remove();
+      }
+      let list = this.querySelector(".c-choropleth-legend__classes");
+      if (classes.length) {
+        if (!list) { list = document.createElement("ul"); list.className = "c-choropleth-legend__classes"; this.appendChild(list); }
+        // No role="group" on the <ul>: it would strip list semantics and
+        // orphan the <li> children (axe listitem). The title above names the
+        // list in reading order.
+        setHTML(list, "");
+        const hidden = this._choroplethHidden;
+        classes.forEach((c, i) => {
+          const name = String(c.label || c.name || `Class ${i + 1}`);
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "c-choropleth-legend__class";
+          btn.dataset.index = String(i);
+          btn.dataset.key = name;
+          btn.setAttribute("aria-pressed", hidden && hidden.has(name) ? "false" : "true");
+          const sw = document.createElement("span");
+          sw.className = "c-choropleth-legend__swatch";
+          sw.setAttribute("aria-hidden", "true");
+          sw.style.setProperty("--c", safeColor(c.color) || `var(--chart-seq-${(i % 7) + 1})`);
+          const labEl = document.createElement("span");
+          labEl.className = "c-choropleth-legend__class-label";
+          labEl.textContent = name;
+          btn.appendChild(sw);
+          btn.appendChild(labEl);
+          if (c.count !== undefined && c.count !== null && String(c.count) !== "") {
+            const cnt = document.createElement("span");
+            cnt.className = "c-choropleth-legend__class-count";
+            cnt.textContent = String(c.count);
+            btn.appendChild(cnt);
+          }
+          li.appendChild(btn);
+          list.appendChild(li);
+        });
+      } else if (list) {
+        list.remove();
+      }
+    }
+    enhance() {
+      if (this._wiredChoroplethLegend) return;
+      this._wiredChoroplethLegend = true;
+      // Delegated on the host (AGENTS rule 12): re-renders rebuild the
+      // buttons/inputs, so every listener lives here and looks nodes up
+      // per event.
+      this.listen(this, "click", (e) => {
+        const methodBtn = e.target && e.target.closest ? e.target.closest(".c-choropleth-legend__method") : null;
+        if (methodBtn && this.contains(methodBtn)) {
+          const method = String(methodBtn.dataset.method || "");
+          if (CHOROPLETH_METHODS.some((m) => m.value === method) && method !== choroplethMethod(this)) {
+            this.dispatchEvent(new CustomEvent("contour:break-change", {
+              bubbles: true,
+              composed: true,
+              detail: { method, breaks: parseChoroplethBreaks(this) },
+            }));
+            // Controlled (like breaks): never write our own observed `method`
+            // attribute — that re-enters render via attributeChangedCallback
+            // (wc-contract re-entrancy arm). Pressed state updates in place;
+            // the consumer owns the attribute and writes it back.
+            this.querySelectorAll(".c-choropleth-legend__method").forEach((b) => {
+              b.setAttribute("aria-pressed", String(b.dataset.method === method));
+            });
+          }
+          return;
+        }
+        const row = e.target && e.target.closest ? e.target.closest(".c-choropleth-legend__class") : null;
+        if (!row || !this.contains(row)) return;
+        const key = row.dataset.key || row.textContent.trim();
+        const hidden = this._choroplethHidden || (this._choroplethHidden = new Set());
+        const pressed = row.getAttribute("aria-pressed") !== "true";
+        if (pressed) hidden.delete(key);
+        else hidden.add(key);
+        row.setAttribute("aria-pressed", String(pressed));
+        this.dispatchEvent(new CustomEvent("contour:select", {
+          bubbles: true,
+          composed: true,
+          detail: { index: Number(row.dataset.index || 0), key, label: key, value: pressed },
+        }));
+      });
+      this.listen(this, "change", (e) => {
+        const input = e.target;
+        if (!input || !input.classList || !input.classList.contains("c-choropleth-legend__break-input") || !this.contains(input)) return;
+        const index = Number(input.dataset.index);
+        if (!Number.isFinite(index)) return;
+        const breaks = parseChoroplethBreaks(this);
+        if (index < 1 || index > breaks.length - 2) return;
+        let value = Number(input.value);
+        if (!Number.isFinite(value)) return;
+        const prev = breaks[index - 1];
+        const next = breaks[index + 1];
+        if (Number.isFinite(prev)) value = Math.max(value, prev);
+        if (Number.isFinite(next)) value = Math.min(value, next);
+        if (String(value) !== input.value) input.value = String(value);
+        breaks[index] = value;
+        const row = input.closest(".c-choropleth-legend__break");
+        const out = row ? row.querySelector(".c-choropleth-legend__break-value") : null;
+        if (out) out.textContent = String(value);
+        this.dispatchEvent(new CustomEvent("contour:break-change", {
+          bubbles: true,
+          composed: true,
+          detail: { breaks, value, index },
+        }));
+      });
+    }
+  }
+  define("contour-choropleth-legend", ContourChoroplethLegend);
+
+  // R37-026: route panel — itinerary chrome for a computed route. The engine
+  // computes legs (Libreship's omt-router adapter); this element renders them
+  // from a `legs` JSON array ({mode, label/instruction, distance, duration,
+  // steps?: [{instruction, distance}]}) and emits contour:route-select
+  // {index, mode, label} when a leg is chosen. Steps expand in place.
+  const ROUTE_MODE_ICONS = { walk: "i-footprints", bike: "i-bike", drive: "i-car", transit: "i-bus" };
+  class ContourRoutePanel extends ContourBase {
+    static get observed() { return ["legs", "label", "summary"]; }
+    static get properties() { return { legs: { attribute: "legs" }, label: { attribute: "label" }, summary: { attribute: "summary" } }; }
+    render() {
+      this.classList.add("c-route-panel");
+      const label = this.getAttribute("label") || labelText(this, "route", "Route");
+      const head = this.ensure(".c-route-panel__head", () => { const h = document.createElement("div"); h.className = "c-route-panel__head"; return h; });
+      const title = this.ensure(".c-route-panel__title", () => { const s = document.createElement("span"); s.className = "c-route-panel__title"; return s; });
+      title.textContent = label;
+      if (!head.contains(title)) head.appendChild(title);
+      let legs = [];
+      try { const p = JSON.parse(this.getAttribute("legs") || "[]"); if (Array.isArray(p)) legs = p; } catch (e) { warnBadJson(this, "legs"); }
+      const list = this.ensure(".c-route-panel__legs", () => { const l = document.createElement("ul"); l.className = "c-route-panel__legs"; return l; });
+      setHTML(list, "");
+      const active = typeof this._routeActive === "number" ? this._routeActive : -1;
+      legs.forEach((leg, i) => {
+        if (!leg || typeof leg !== "object") return;
+        const mode = String(leg.mode || "");
+        const legLabel = String(leg.label || leg.instruction || mode || `Leg ${i + 1}`);
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "c-route-panel__leg" + (i === active ? " is-active" : "");
+        btn.dataset.index = String(i);
+        btn.setAttribute("aria-pressed", i === active ? "true" : "false");
+        const steps = Array.isArray(leg.steps) ? leg.steps : null;
+        if (steps && steps.length) {
+          btn.setAttribute("aria-expanded", i === active ? "true" : "false");
+          if (!this._routeId) this._routeId = contourId("contour-route-panel");
+          btn.setAttribute("aria-controls", `${this._routeId}-steps-${i}`);
+        }
+        const modeEl = document.createElement("span");
+        modeEl.className = "c-route-panel__mode";
+        const icon = ROUTE_MODE_ICONS[mode.toLowerCase()];
+        if (icon) {
+          setHTML(modeEl, `<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#${icon}" /></svg>`);
+        } else {
+          modeEl.textContent = mode || "route";
+        }
+        const main = document.createElement("span");
+        main.className = "c-route-panel__leg-main";
+        const lab = document.createElement("span");
+        lab.className = "c-route-panel__leg-label";
+        lab.textContent = legLabel;
+        main.appendChild(lab);
+        const metaParts = [leg.distance, leg.duration].filter((v) => v !== undefined && v !== null && String(v) !== "");
+        if (metaParts.length) {
+          const meta = document.createElement("span");
+          meta.className = "c-route-panel__leg-meta";
+          meta.textContent = metaParts.map(String).join(" · ");
+          main.appendChild(meta);
+        }
+        btn.append(modeEl, main);
+        li.appendChild(btn);
+        if (steps && steps.length) {
+          const ol = document.createElement("ol");
+          ol.className = "c-route-panel__steps";
+          ol.id = `${this._routeId}-steps-${i}`;
+          if (i !== active) ol.hidden = true;
+          steps.forEach((st) => {
+            if (!st || typeof st !== "object") return;
+            const sli = document.createElement("li");
+            sli.className = "c-route-panel__step";
+            const ins = document.createElement("span");
+            ins.textContent = String(st.instruction || st.label || "");
+            sli.appendChild(ins);
+            if (st.distance !== undefined && st.distance !== null && String(st.distance) !== "") {
+              const d = document.createElement("span");
+              d.className = "c-route-panel__step-distance";
+              d.textContent = String(st.distance);
+              sli.appendChild(d);
+            }
+            ol.appendChild(sli);
+          });
+          li.appendChild(ol);
+        }
+        list.appendChild(li);
+      });
+      const summaryText = this.getAttribute("summary");
+      let summaryEl = this.querySelector(".c-route-panel__summary");
+      if (summaryText) {
+        if (!summaryEl) { summaryEl = document.createElement("div"); summaryEl.className = "c-route-panel__summary"; this.appendChild(summaryEl); }
+        summaryEl.textContent = summaryText;
+      } else if (summaryEl) {
+        summaryEl.remove();
+      }
+    }
+    enhance() {
+      if (this._wiredRoutePanel) return;
+      this._wiredRoutePanel = true;
+      // Delegated on the host (AGENTS rule 12): re-renders rebuild the leg
+      // buttons, so the listener lives here and looks nodes up per click.
+      // Selection updates in place — no re-render — so focus stays put.
+      this.listen(this, "click", (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest(".c-route-panel__leg") : null;
+        if (!btn || !this.contains(btn)) return;
+        const index = Number(btn.dataset.index || 0);
+        this._routeActive = index;
+        this.querySelectorAll(".c-route-panel__leg").forEach((b) => {
+          const on = Number(b.dataset.index || 0) === index;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          if (b.hasAttribute("aria-expanded")) b.setAttribute("aria-expanded", on ? "true" : "false");
+        });
+        this.querySelectorAll(".c-route-panel__steps").forEach((ol) => {
+          ol.hidden = !ol.id.endsWith(`-steps-${index}`);
+        });
+        let legs = [];
+        try { const p = JSON.parse(this.getAttribute("legs") || "[]"); if (Array.isArray(p)) legs = p; } catch (e) { /* empty */ }
+        const leg = legs[index] || {};
+        this.dispatchEvent(new CustomEvent("contour:route-select", {
+          bubbles: true,
+          composed: true,
+          detail: { index, mode: String(leg.mode || ""), label: String(leg.label || leg.instruction || "") },
+        }));
+      });
+    }
+  }
+  define("contour-route-panel", ContourRoutePanel);
+
+  // R37-025: isoline field — the signature contour texture as a shipped
+  // component. A seeded periodic field is sampled on a grid and its level
+  // sets are traced with marching squares (the same construction as
+  // tools/contour-gen.py, so lines of one field never cross). Decorative:
+  // aria-hidden SVG, deterministic per seed (screenshot-stable), capped
+  // resolution. Consumers size the host (e.g. position:absolute; inset:0
+  // inside a plate); the SVG slices to fill.
+  const isolineField = (seed, levels, w = 400, h = 300, nx = 48, ny = 36) => {
+    let s = (seed >>> 0) || 1;
+    const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+    const p1 = rnd() * 6.283, p2 = rnd() * 6.283, p3 = rnd() * 6.283, p4 = rnd() * 6.283;
+    const a = 1.6 + rnd() * 0.8, b = 1.4 + rnd() * 0.8, c = 0.9 + rnd() * 0.6, d = 1.1 + rnd() * 0.7;
+    const field = (x, y) => Math.sin(x * a + p1) * Math.cos(y * b + p2) + 0.6 * Math.sin((x + y) * c + p3) + 0.4 * Math.cos(x * d - y * c + p4);
+    const dx = (Math.PI * 4) / nx, dy = (Math.PI * 3) / ny;
+    const grid = [];
+    let mn = Infinity, mx = -Infinity;
+    for (let j = 0; j <= ny; j++) {
+      const row = [];
+      for (let i = 0; i <= nx; i++) {
+        const v = field(i * dx, j * dy);
+        row.push(v);
+        if (v < mn) mn = v;
+        if (v > mx) mx = v;
+      }
+      grid.push(row);
+    }
+    const sx = w / nx, sy = h / ny;
+    const paths = [];
+    for (let L = 1; L <= levels; L++) {
+      const t = mn + ((mx - mn) * L) / (levels + 1);
+      let d = "";
+      for (let j = 0; j < ny; j++) {
+        for (let i = 0; i < nx; i++) {
+          const tl = grid[j][i], tr = grid[j][i + 1], br = grid[j + 1][i + 1], bl = grid[j + 1][i];
+          let idx = 0;
+          if (tl > t) idx |= 8;
+          if (tr > t) idx |= 4;
+          if (br > t) idx |= 2;
+          if (bl > t) idx |= 1;
+          if (idx === 0 || idx === 15) continue;
+          const x0 = i * sx, y0 = j * sy;
+          const top = () => { const f = (t - tl) / (tr - tl || 1e-9); return [x0 + sx * f, y0]; };
+          const right = () => { const f = (t - tr) / (br - tr || 1e-9); return [x0 + sx, y0 + sy * f]; };
+          const bottom = () => { const f = (t - bl) / (br - bl || 1e-9); return [x0 + sx * f, y0 + sy]; };
+          const left = () => { const f = (t - tl) / (bl - tl || 1e-9); return [x0, y0 + sy * f]; };
+          const seg = (p, q) => { d += `M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}`; };
+          switch (idx) {
+            case 1: case 14: seg(left(), bottom()); break;
+            case 2: case 13: seg(bottom(), right()); break;
+            case 3: case 12: seg(left(), right()); break;
+            case 4: case 11: seg(top(), right()); break;
+            case 5: seg(left(), top()); seg(bottom(), right()); break;
+            case 6: case 9: seg(top(), bottom()); break;
+            case 7: case 8: seg(left(), top()); break;
+            case 10: seg(top(), right()); seg(left(), bottom()); break;
+          }
+        }
+      }
+      if (d) paths.push(d);
+    }
+    return paths;
+  };
+  class ContourIsolineField extends ContourBase {
+    static get observed() { return ["seed", "levels"]; }
+    static get properties() { return { seed: { attribute: "seed", type: Number }, levels: { attribute: "levels", type: Number } }; }
+    render() {
+      this.classList.add("c-isoline-field");
+      const seed = Number.parseInt(this.getAttribute("seed") || "7", 10) || 7;
+      const levels = Math.min(12, Math.max(1, Number.parseInt(this.getAttribute("levels") || "7", 10) || 7));
+      const paths = isolineField(seed, levels);
+      const body = paths.map((d) => `<path d="${d}"/>`).join("");
+      setHTML(this, `<svg class="c-isoline-field__svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${body}</svg>`);
+    }
+  }
+  define("contour-isoline-field", ContourIsolineField);
 
 class ContourResizeObserver extends ContourBase {
     static get observed() { return ["debounce"]; }
@@ -20808,7 +21823,7 @@ class ContourMenu extends ContourBase {
   }
 define("contour-menu", ContourMenu);
 class ContourTabs extends ContourBase {
-    static get observed() { return ["tabs", "items", "active", "autoplay", "pause", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "persist", "orientation", "closable", "cache-key", "no-cache"]; }
+    static get observed() { return ["tabs", "items", "active", "autoplay", "pause", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "persist", "orientation", "closable", "cache-key", "no-cache", "data-url-state"]; }
     static get properties() { return { tabs: { attribute: "tabs" }, active: { attribute: "active" }, autoplay: { attribute: "autoplay", type: Number }, pause: { attribute: "pause", type: Boolean }, src: { attribute: "src" }, orientation: { attribute: "orientation" }, closable: { attribute: "closable", type: Boolean } }; }
     // R34-98: reveal the selected tab inside the horizontal scroller (native
     // scroll, `scrollIntoView` with block:"nearest" so the page never moves),
@@ -23420,8 +24435,8 @@ class ContourLoading extends ContourBase {
  * read the profile without owning the rendering.
  */
 class ContourElevation extends ContourBase {
-    static get observed() { return ["points", "series", "unit", "distance-unit", "label", "title", "color", "empty"]; }
-    static get properties() { return { points: { attribute: "points" }, series: { attribute: "series" }, unit: { attribute: "unit" }, "distance-unit": { attribute: "distance-unit" }, label: { attribute: "label" }, title: { attribute: "title" }, color: { attribute: "color" } }; }
+    static get observed() { return ["points", "series", "unit", "distance-unit", "label", "title", "color", "empty", "path"]; }
+    static get properties() { return { points: { attribute: "points" }, series: { attribute: "series" }, unit: { attribute: "unit" }, "distance-unit": { attribute: "distance-unit" }, label: { attribute: "label" }, title: { attribute: "title" }, color: { attribute: "color" }, path: { attribute: "path" } }; }
     static normalizePoints(raw) {
       const out = [];
       (Array.isArray(raw) ? raw : []).forEach((p, i) => {
@@ -23432,6 +24447,37 @@ class ContourElevation extends ContourBase {
         if (Number.isFinite(d) && Number.isFinite(e)) out.push({ d, e });
       });
       return out;
+    }
+    // R37-028: the optional `path` attribute carries the geographic samples the
+    // elevation profile was sampled from, one shape only:
+    //   [{ distance, lat, lng }, ...]   (distance in the same units as `points`)
+    // It lets a host geometry adapter lift a profile selection to a map
+    // coordinate. `d`/`lat`/`lng` aliases are not accepted — one documented
+    // shape keeps the consumer contract explicit.
+    static parsePath(raw) {
+      if (!raw) return null;
+      let arr = null;
+      try { arr = JSON.parse(raw); } catch (e) { warnBadJson(this, "path", e); return null; }
+      if (!Array.isArray(arr)) return null;
+      const out = arr.map((p) => ({ distance: Number(p.distance), lat: Number(p.lat), lng: Number(p.lng) })).filter((p) => Number.isFinite(p.distance) && Number.isFinite(p.lat) && Number.isFinite(p.lng));
+      return out.length ? out : null;
+    }
+    // Linear-interpolate lat/lng along the path at a given distance; clamps to
+    // the nearest endpoint outside the path's distance range.
+    static interpPath(path, d) {
+      if (!path || !path.length) return null;
+      if (d <= path[0].distance) return { lat: path[0].lat, lng: path[0].lng };
+      const last = path[path.length - 1];
+      if (d >= last.distance) return { lat: last.lat, lng: last.lng };
+      for (let i = 0; i < path.length - 1; i++) {
+        const a = path[i], b = path[i + 1];
+        if (d >= a.distance && d <= b.distance) {
+          const span = b.distance - a.distance;
+          const t = span > 0 ? (d - a.distance) / span : 0;
+          return { lat: a.lat + t * (b.lat - a.lat), lng: a.lng + t * (b.lng - a.lng) };
+        }
+      }
+      return null;
     }
     render() {
       // .c-elevation carries --shadow-md (one ramp step); this raises the surface.
@@ -23519,6 +24565,7 @@ class ContourElevation extends ContourBase {
       // Store the primary profile for the selection handler.
       this._elevationPrimary = profiles[0];
       this._elevationDomain = { dMin, dMax };
+      this._elevationPath = ContourElevation.parsePath(this.getAttribute("path"));
     }
     enhance() {
       if (this._wiredElevation) return;
@@ -23537,7 +24584,11 @@ class ContourElevation extends ContourBase {
         const p = prof.points[best];
         const marker = this.querySelector(".c-elevation__marker");
         if (marker) { marker.hidden = false; marker.style.left = (frac * 100).toFixed(3) + "%"; }
-        this.dispatchEvent(new CustomEvent("contour:elevation-select", { bubbles: true, composed: true, detail: { index: best, distance: p.d, elevation: p.e, series: prof.label, unit: prof.unit } }));
+        // R37-028: lift the profile selection to a map coordinate when a `path`
+        // is authored. `lat`/`lng` are additive detail keys — consumers that
+        // only read index/distance/elevation are unaffected.
+        const latLng = this._elevationPath ? ContourElevation.interpPath(this._elevationPath, p.d) : null;
+        this.dispatchEvent(new CustomEvent("contour:elevation-select", { bubbles: true, composed: true, detail: { index: best, distance: p.d, elevation: p.e, series: prof.label, unit: prof.unit, ...(latLng ? { lat: latLng.lat, lng: latLng.lng } : {}) } }));
       };
       this.addEventListener("pointermove", (e) => select(e.clientX));
       this.addEventListener("click", (e) => select(e.clientX));
@@ -25266,8 +26317,8 @@ class ContourStyleSwitcher extends ContourBase {
  * Attributes: `title`, `layers`, `layer`, `single`, `classification`, `palette`, `breaks`, `opacity`, `n`, `colors`, `property`.
  */
 class ContourStylePanel extends ContourBase {
-    static get observed() { return ["title", "layers", "layer", "single", "classification", "palette", "breaks", "opacity", "n", "colors", "property"]; }
-    static get properties() { return { title: { attribute: "title" }, layers: { attribute: "layers" }, classification: { attribute: "classification" }, palette: { attribute: "palette" }, breaks: { attribute: "breaks" }, opacity: { attribute: "opacity" } }; }
+    static get observed() { return ["title", "layers", "layer", "single", "classification", "palette", "breaks", "opacity", "n", "colors", "property", "pitch", "terrain"]; }
+    static get properties() { return { title: { attribute: "title" }, layers: { attribute: "layers" }, classification: { attribute: "classification" }, palette: { attribute: "palette" }, breaks: { attribute: "breaks" }, opacity: { attribute: "opacity" }, pitch: { attribute: "pitch" }, terrain: { attribute: "terrain", type: Boolean } }; }
     render() {
       this.classList.add("c-style-panel");
       // Authored defaults captured once; Revert restores these, not last rendered state.
@@ -25315,10 +26366,28 @@ class ContourStylePanel extends ContourBase {
          const nv = this.getAttribute("n"); if (nv) nIn.value = nv; else nIn.value = "5";
          body.appendChild(nIn);
          // opacity slider
-         const op = document.createElement("input"); op.type = "range"; op.className = "c-style-panel__opacity"; op.setAttribute("aria-label", labelText(this, "opacity", "Opacity")); op.min = "0"; op.max = "100";
-         const ov = this.getAttribute("opacity"); op.value = ov != null ? ov : "100";
-         body.appendChild(op);
-         // breaks as .break elements per class
+          const op = document.createElement("input"); op.type = "range"; op.className = "c-style-panel__opacity"; op.setAttribute("aria-label", labelText(this, "opacity", "Opacity")); op.min = "0"; op.max = "100";
+          const ov = this.getAttribute("opacity"); op.value = ov != null ? ov : "100";
+          body.appendChild(op);
+          // R37-030: pitch + terrain camera controls. Gated by the nearest
+          // contour-map-area's negotiated capabilities (R37-089): hidden when
+          // there is no host map-area, no engine attached, or the capability is
+          // false. Values drive the engine (setPitch/setTerrain) and report
+          // contour:map-control {control, value}.
+          const hostMap = this.closest("contour-map-area");
+          const caps = hostMap ? hostMap.getCapabilities() : {};
+          const mapEngine = hostMap ? hostMap.map : null;
+          const hasPitch = Boolean(mapEngine && caps.pitch);
+          const hasTerrain = Boolean(mapEngine && caps.terrain);
+          if (hasPitch) {
+            const pl = document.createElement("label"); pl.textContent = labelText(this, "pitch", "Pitch"); body.appendChild(pl);
+            const pi = document.createElement("input"); pi.type = "range"; pi.className = "c-style-panel__pitch"; pi.min = "0"; pi.max = "60"; pi.value = this.getAttribute("pitch") || "0"; pi.setAttribute("aria-label", labelText(this, "pitch", "Pitch")); body.appendChild(pi);
+          }
+          if (hasTerrain) {
+            const tl = document.createElement("label"); tl.textContent = labelText(this, "terrain", "Terrain"); body.appendChild(tl);
+            const tb = document.createElement("button"); tb.type = "button"; tb.className = "c-style-panel__terrain"; tb.setAttribute("aria-pressed", this.hasAttribute("terrain") ? "true" : "false"); tb.setAttribute("aria-label", labelText(this, "terrain", "Terrain")); tb.textContent = "Terrain"; body.appendChild(tb);
+          }
+          // breaks as .break elements per class
          const breaksAttr = this.getAttribute("breaks");
          let breaksArr = null;
          if (breaksAttr) { try { breaksArr = JSON.parse(breaksAttr); } catch (e) { breaksArr = breaksAttr.split(",").map((s) => s.trim()); } }
@@ -25492,6 +26561,27 @@ class ContourStylePanel extends ContourBase {
           }
           this.dispatchEvent(new CustomEvent("contour:style-resolved", { detail: { applied: false }, bubbles: true, composed: true }));
         }
+      });
+      // R37-030: pitch slider drives the engine live and reports the control;
+      // terrain toggle flips aria-pressed, drives setTerrain, and reports it.
+      // Controls only exist in the DOM when the host map-area has the
+      // capability (render()), so these handlers fire only when supported.
+      this.listen(this, "input", (e) => {
+        const t = e.target;
+        if (!t || !t.classList || !t.classList.contains("c-style-panel__pitch")) return;
+        const value = Number(t.value);
+        const map = this.closest("contour-map-area")?.map;
+        if (map && typeof map.setPitch === "function") map.setPitch(value);
+        this.dispatchEvent(new CustomEvent("contour:map-control", { bubbles: true, composed: true, detail: { control: "pitch", value } }));
+      });
+      this.listen(this, "click", (e) => {
+        const t = e.target && e.target.closest ? e.target.closest(".c-style-panel__terrain") : null;
+        if (!t || !this.contains(t)) return;
+        const pressed = t.getAttribute("aria-pressed") !== "true";
+        t.setAttribute("aria-pressed", String(pressed));
+        const map = this.closest("contour-map-area")?.map;
+        if (map && typeof map.setTerrain === "function") map.setTerrain(pressed);
+        this.dispatchEvent(new CustomEvent("contour:map-control", { bubbles: true, composed: true, detail: { control: "terrain", value: pressed } }));
       });
     }
   }
@@ -26976,12 +28066,20 @@ class ContourDatePicker extends ContourBase {
       const input = this.querySelector(".c-date-picker__input");
       // R31-72: a date-only string parsed by `new Date()` is UTC midnight, which
       // renders the previous day west of Greenwich. Build the local calendar day.
+      // R37-021: prefer Temporal.PlainDate when available (timezone-free).
+      const hasTemporal = typeof Temporal !== "undefined" && !!Temporal.PlainDate;
       const localDate = (s) => {
         const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || "");
-        return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date();
+        if (m) {
+          if (hasTemporal) return Temporal.PlainDate.from(`${m[1]}-${m[2]}-${m[3]}`);
+          return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+        }
+        return hasTemporal ? Temporal.Now.plainDateISO() : new Date();
       };
-      const base = (input && input.value) ? localDate(input.value) : new Date();
-      const month = this._calMonth || new Date(base.getFullYear(), base.getMonth(), 1);
+      const base = (input && input.value) ? localDate(input.value) : (hasTemporal ? Temporal.Now.plainDateISO() : new Date());
+      const baseYear = (typeof base.getFullYear === "function") ? base.getFullYear() : base.year;
+      const baseMonth = (typeof base.getMonth === "function") ? base.getMonth() : (base.month - 1);
+      const month = this._calMonth || new Date(baseYear, baseMonth, 1);
       this._calMonth = month;
       const y = month.getFullYear();
       const m = month.getMonth();
@@ -26989,7 +28087,7 @@ class ContourDatePicker extends ContourBase {
       const firstDow = this._datePickerFirstDayOfWeek(locale);
       const first = new Date(y, m, 1);
       const startDay = (first.getDay() - firstDow + 7) % 7;
-      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const daysInMonth = hasTemporal ? Temporal.PlainDate.from({ year: y, month: m + 1, day: 1 }).daysInMonth : new Date(y, m + 1, 0).getDate();
       setHTML(cal, "");
       const header = document.createElement("div");
       header.className = "c-date-picker__calendar-header";
@@ -28153,9 +29251,25 @@ class ContourCalendar extends ContourBase {
         const [y, m, d] = cell.dataset.value.split("-").map(Number);
         const cur = new Date(y, m - 1, d);
         const { year, month } = this._ym();
-        const daysInMonth = new Date(year, month + 1, 0).getDate();
-        const isoOf = (dt) => dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+        const hasTemporal = typeof Temporal !== "undefined" && !!Temporal.PlainDate;
+        const daysInMonth = hasTemporal ? Temporal.PlainDate.from({ year, month: month + 1, day: 1 }).daysInMonth : new Date(year, month + 1, 0).getDate();
+        const isoOf = (dt) => {
+          if (hasTemporal && dt && !(dt instanceof Date)) return dt.toString();
+          return dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+        };
         let target = null;
+        if (hasTemporal) {
+          const pd = Temporal.PlainDate.from(cell.dataset.value);
+          if (e.key === "ArrowRight") target = pd.add({ days: 1 });
+          else if (e.key === "ArrowLeft") target = pd.add({ days: -1 });
+          else if (e.key === "ArrowDown") target = pd.add({ days: 7 });
+          else if (e.key === "ArrowUp") target = pd.add({ days: -7 });
+          else if (e.key === "PageUp") target = e.shiftKey ? pd.add({ years: -1 }) : pd.add({ months: -1 });
+          else if (e.key === "PageDown") target = e.shiftKey ? pd.add({ years: 1 }) : pd.add({ months: 1 });
+          else if (e.key === "Home") target = Temporal.PlainDate.from({ year, month: month + 1, day: 1 });
+          else if (e.key === "End") target = Temporal.PlainDate.from({ year, month: month + 1, day: daysInMonth });
+          else return;
+        } else {
         if (e.key === "ArrowRight") target = new Date(y, m - 1, d + 1);
         else if (e.key === "ArrowLeft") target = new Date(y, m - 1, d - 1);
         else if (e.key === "ArrowDown") target = new Date(y, m - 1, d + 7);
@@ -28164,14 +29278,17 @@ class ContourCalendar extends ContourBase {
         else if (e.key === "PageDown") target = e.shiftKey ? new Date(y + 1, m - 1, Math.min(d, new Date(y + 1, m, 0).getDate())) : new Date(y, m, Math.min(d, new Date(y, m + 1, 0).getDate()));
         else if (e.key === "Home") target = new Date(year, month, 1);
         else if (e.key === "End") target = new Date(year, month, daysInMonth);
-        else return; // Enter/Space are the native button's own click
+        else return;
+        }
         e.preventDefault();
         const iso = isoOf(target);
-        if (target.getFullYear() === year && target.getMonth() === month) {
+        const tYear = (target instanceof Date) ? target.getFullYear() : target.year;
+        const tMonth = (target instanceof Date) ? target.getMonth() : (target.month - 1);
+        if (tYear === year && tMonth === month) {
           focusIso(iso);
         } else {
           // Cross the month boundary, then land on the target day.
-          navigate(target.getMonth(), target.getFullYear());
+          navigate(tMonth, tYear);
           focusIso(iso);
         }
       });
@@ -30312,12 +31429,23 @@ const adoptedSheets = () => {
       .flatMap((m) => m[1].split(/\s+/))
       .filter(Boolean);
   };
+  // R37-023: every wrapper's root carries the uniform `base` part token
+  // (alongside its block-named part, e.g. part="card base"), so consumers can
+  // style any wrapper's root via ::part(base) without learning 166 names.
+  // Injected centrally at registration — templates stay as authored.
+  const withBasePart = (markup) => markup.replace(/<([a-z][\w-]*)((?:\s[^>]*)?)>/i, (m, tag, attrs) => {
+    if (/\bpart\s*=/.test(attrs)) {
+      return `<${tag}${attrs.replace(/part="([^"]*)"/, (mm, v) => (/\bbase\b/.test(v) ? mm : `part="${v} base"`))}>`;
+    }
+    return `<${tag}${attrs} part="base">`;
+  });
   const shadow = (name, markup) => {
-    SHADOW_MARKUP[name] = markup;
-    recordParts(name, markup);
+    const marked = withBasePart(markup);
+    SHADOW_MARKUP[name] = marked;
+    recordParts(name, marked);
     if (typeof document === "undefined") return;
     const tpl = document.createElement("template");
-    setHTML(tpl, markup);
+    setHTML(tpl, marked);
     const cls = class extends ContourShadow {};
     cls.contourTemplate = tpl;
     define(name, cls);
@@ -30442,7 +31570,7 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
 
   // The dialog is the one wrapper with behaviour, because a close button that
   // does not close is a control the reader cannot use.
-  const DIALOG_MARKUP = "<dialog class=\"c-dialog\" part=\"dialog\"> <div class=\"c-dialog__head\" part=\"head\"> <slot name=\"title\"></slot> <button class=\"c-btn c-btn--icon c-btn--ghost\" part=\"close\" type=\"button\" aria-label=\"Close\"> <svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m18 6-12 12M6 6l12 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"/></svg> </button> </div> <div class=\"c-dialog__body\" part=\"body\"><slot></slot></div> <div class=\"c-dialog__foot\" part=\"foot\"><slot name=\"foot\"></slot></div> </dialog>";
+  const DIALOG_MARKUP = withBasePart("<dialog class=\"c-dialog\" part=\"dialog\"> <div class=\"c-dialog__head\" part=\"head\"> <slot name=\"title\"></slot> <button class=\"c-btn c-btn--icon c-btn--ghost\" part=\"close\" type=\"button\" aria-label=\"Close\"> <svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m18 6-12 12M6 6l12 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"/></svg> </button> </div> <div class=\"c-dialog__body\" part=\"body\"><slot></slot></div> <div class=\"c-dialog__foot\" part=\"foot\"><slot name=\"foot\"></slot></div> </dialog>");
   SHADOW_MARKUP["contour-shadow-dialog"] = DIALOG_MARKUP;
   recordParts("contour-shadow-dialog", DIALOG_MARKUP);
   class ContourShadowDialog extends ContourShadow {

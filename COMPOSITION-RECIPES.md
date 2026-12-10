@@ -357,3 +357,165 @@ class is the whole contract, and `tools/check-layout.mjs` pins the closed set.
 A name like `contour-cluster` is therefore not a data component that happens to
 lack a payload; when a region carries data, compose a mark component
 (`contour-chart`, `contour-legend`, `contour-table`) inside the atom.
+
+---
+
+## Recipe: Server-rendered shadow content (Declarative Shadow DOM) (R37-024)
+
+Shadow wrappers (`contour-shadow-card`, `contour-shadow-field`,
+`contour-shadow-dialog`, …) can be rendered on the server using
+`renderShadowDSD(tag, attrs, light)` so the shadow markup ships in the initial
+HTML. The browser adopts the declarative shadow root during parsing — no
+client-side upgrade, no layout shift, no CLS from hydration.
+
+```js
+import { renderShadowDSD } from "contour-ds/wc/shadow.mjs";
+
+const dsdCard = renderShadowDSD(
+  "contour-shadow-card",
+  "",
+  `<slot name="title">Route summary</slot>
+   <slot>Distance: 12.4 km · Duration: 28 min</slot>
+   <slot name="foot"><contour-btn variant="ghost" size="sm">View details</contour-btn></slot>`
+);
+```
+
+Emit the returned string as raw HTML (Astro: `<div set:html={dsdCard} />`).
+
+**When to use.** Any page that renders shadow wrappers on first paint —
+dashboards, landing pages, documentation — benefits from DSD. The guide's
+hydration budget (`tools/audit/guide-hydration.mjs`) measures load CLS at
+0.0122 (budget 0.1); DSD eliminates the upgrade shift that would otherwise
+contribute to that budget.
+
+**Hydration behaviour.** The server markup is adopted as-is. When the
+corresponding `contour-shadow-*` element upgrades, it reuses the existing
+shadow root — `enhance()` runs against the already-parsed tree, so interactive
+behaviour (dialog close, copy button, etc.) activates without re-rendering the
+shadow content.
+
+**API.** `renderShadowDSD(tag, attrs = "", light = "")` returns a string or
+`null` for unknown tags. `attrs` is a space-prefixed attribute string (e.g.
+`' open'` for `<contour-shadow-dialog open>`). `light` is the light-DOM children
+that fill the wrapper's slots.
+
+**Caveat.** Only the shadow vocabulary (`contour-shadow-*`) is supported.
+Light-DOM components (`contour-card`, `contour-input`, …) do not have a DSD
+form — they upgrade normally. If a surface mixes both, render the shadow
+wrappers with DSD and let the light components hydrate client-side.
+
+---
+
+## Recipe: Sparkline-in-table (R37-033)
+
+A data table where one column renders an inline sparkline per row. The sparkline
+is decorative SVG; its wrapper carries an `aria-label` summary so screen readers
+get the trend without reading the glyph.
+
+```html
+<contour-table id="metrics-table"
+  columns='["Region","Volume","Trend","Change"]'
+  rows='[["North","842","","+12%"],["South","617","","+5%"]]'>
+</contour-table>
+<script>
+  const table = document.getElementById("metrics-table");
+  const REGIONS = [
+    { region: "North", trend: [12,15,14,18,22,20,24], delta: "+12%" },
+    { region: "South", trend: [8,9,7,10,11,12,11], delta: "+5%" },
+  ];
+  const enhance = () => {
+    table.querySelectorAll("tbody tr").forEach((tr, i) => {
+      const cell = tr.cells[2]; // Trend column
+      const r = REGIONS[i];
+      if (!cell.querySelector("contour-sparkline")) {
+        const spark = document.createElement("contour-sparkline");
+        spark.setAttribute("points", JSON.stringify(r.trend));
+        spark.setAttribute("aria-label", `Trend up, ${r.delta} over 7 days`);
+        spark.style.inlineSize = "8rem";
+        spark.style.blockSize = "2rem";
+        cell.appendChild(spark);
+      }
+    });
+  };
+  table.addEventListener("contour:sort", enhance);
+  table.addEventListener("contour:page", enhance);
+  table.addEventListener("contour:filter-change", enhance);
+  setTimeout(enhance, 0);
+</script>
+```
+
+- **Elements:** `contour-table` + `contour-sparkline` (from `wc/data.mjs`).
+- **Attributes that carry state:** `points` (JSON array of numbers) on each `contour-sparkline`; `aria-label` on the sparkline wrapper for the trend summary.
+- **Events:** The table emits `contour:sort`, `contour:page`, `contour:filter-change`; the composition re-enhances the Trend column after each.
+- **A11y:** The sparkline SVG is decorative (`role="img"` with `aria-label` on the host). The `aria-label` must convey the *direction* and *magnitude* (e.g. "Trend up, 12% over 7 days"), not just "Sparkline". The table caption (visually hidden) names the table.
+- **When to use.** Any data table where a per-row trend adds context without a separate chart — KPI detail grids, fleet dashboards, regional summaries. Do not use when the trend needs interaction (hover tooltip, selection); for that, use `contour-small-multiples` with `contour-sparkline` children.
+
+## Recipe: KPI trend row (R37-033)
+
+A horizontal row of KPIs, each showing a value, a delta with direction arrow, an optional note, and an inline sparkline. The delta is never colour-alone — it renders an arrow glyph (shape) plus the signed value. The sparkline is canvas-based and decorative (`aria-hidden`).
+
+```html
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-sm)">
+  <contour-kpi label="Sessions" value="8,401" delta="+2.1%" direction="up"
+    note="vs last week" sparkline='[120,135,128,142,155,148,162]' polarity="good"></contour-kpi>
+  <contour-kpi label="Avg trip" value="14m" delta="-0.5%" direction="down"
+    note="vs last week" sparkline='[15,14,14,13,14,13,14]' polarity="bad"></contour-kpi>
+  <contour-kpi label="Revenue" value="$42.3k" delta="+8%" direction="up"
+    note="vs last week" sparkline='[38,40,39,41,43,42,44]' polarity="good"></contour-kpi>
+  <contour-kpi label="Cancellations" value="12" delta="-15%" direction="down"
+    note="vs last week" sparkline='[18,16,17,14,13,12,11]' polarity="bad"></contour-kpi>
+</div>
+```
+
+- **Elements:** `contour-kpi` (from `wc/data-readout.mjs`, barrel `wc/data.mjs`). The delta arrow comes from `contour-delta` geometry (icon + text) rendered inside the KPI's foot.
+- **Attributes that carry state:** `value`, `label`, `delta` (signed string), `direction` (`up|down|flat`), `note`, `sparkline` (JSON array of numbers), `polarity` (`good|bad|neutral|up-good|down-good|auto`) — `polarity` derives the delta tone (colour) from direction unless `delta-tone` overrides it explicitly.
+- **A11y:** The KPI value has `aria-live="polite"`. The delta renders an arrow SVG (`aria-hidden="true"`) *plus* the signed text, so direction is conveyed by shape, not colour alone. The sparkline canvas has `aria-hidden="true"` and `part="sparkline-canvas"`; its trend is summarised in the `note` or a separate live region if needed. `polarity="good"` means up=good (green), down=bad (red); `polarity="bad"` inverts; `delta-tone="good|bad|neutral"` forces the tone regardless of direction.
+- **When to use.** Dashboard headers, map-first dashboard rails (see Recipe: map-first dashboard), any surface that needs a quick health scan. Use `contour-dash-kpi-row` when the row is driven from a data array (`items` attribute) rather than authored children.
+
+---
+
+## Recipe: Crossfilter wiring (brush → filter → views) (R37-063)
+
+A brushed bar/histogram chart narrows a data table and a KPI: the chart and its brush own the range, the page owns the filter state, and `contour:*` events carry the intent. That is the Libreship split — FilterBus is the production filter engine and lives with the consumer; Contour owns the chrome and the events, and this recipe is the Contour-side wiring.
+
+```html
+<contour-chart
+  label="Volume by region"
+  axis="Volume"
+  brush
+  brush-min="0"
+  brush-max="1000"
+  series='[{"label":"Volume","type":"bar","values":[842,617,423,291,156]}]'>
+</contour-chart>
+<contour-kpi label="Matching volume" value="2,329"></contour-kpi>
+<contour-table
+  columns='["Region","Volume","Status"]'
+  rows='[["North","842","Open"],["South","617","Review"],["East","423","Closed"],["West","291","Open"],["Central","156","Pending"]]'>
+</contour-table>
+<button type="button">Clear all</button>
+```
+
+```js
+const applyRange = ([lo, hi]) => { /* filter table rows + KPI value, announce count */ };
+
+chart.addEventListener("contour:brush-end", (e) => {
+  if (!e.detail || !Array.isArray(e.detail.range)) return;
+  applyRange(e.detail.range);
+});
+clear.addEventListener("click", () => {
+  chart.dispatchEvent(new CustomEvent("contour:clear-all", { bubbles: true, composed: true }));
+});
+// On contour:filter-change { source: "chart", filter: { brush: null } }
+// re-open the window (restore all rows).
+```
+
+- **Elements:** `contour-chart` (with its `contour-brush` child once `brush` is set), `contour-table`, `contour-kpi` — all from `wc/data.mjs`. Story: `stories/composition-crossfilter.stories.js` (`Contour/Compositions/Crossfilter`).
+- **Attributes that carry state:** `brush`, `brush-min`, `brush-max` on the chart; `start`/`end` on `contour-brush`; `rows`/`value` on the views.
+- **Events (verbatim from `src/js/wc/core.mjs` `CONTOUR_EVENTS`, `src/js/wc/data-gauge.mjs`, `src/js/wc/data-chart.mjs`):**
+  - `contour:brush-start`, `contour:brush`, `contour:brush-end` — `composed: true`, payload `["end", "range", "start", "value"]`; detail `{ start: number|null, end: number|null, value: number|null, range: [number, number] | null }` in track units (`value` mirrors `end`).
+  - `contour:clear-all` — `composed: true`, no payload; the chart removes `brush` and re-publishes `contour:filter-change { source: "chart", filter: { brush: null } }`; the brush clears `start`/`end` and publishes `{ source: "brush", filter: { start: null, end: null } }`.
+  - `contour:filter-change` — `composed: true`, payload `["source", "filter"]`.
+- **Clear-all contract (R16-16):** `contour:clear-all` resets every filter-holding component (chart brush, pivot filter, threshold norm/target…). Each component resets its own state and re-publishes `contour:filter-change`; the composition re-opens the window when it sees `filter.brush === null`.
+- **Libreship note:** FilterBus is the production engine (filter state, intersection across views); it lives with the consumer. Contour ships no filter engine — this recipe documents the Contour-side wiring: brush events → filter state → other components update.
+- **A11y:** `contour-brush` handles are focusable sliders (`role="slider"`); arrow keys step a handle in track units, Home/End jump to bounds, Enter/Space commits one `brush-start → brush → brush-end` transaction with the same numeric detail as the pointer path — the keyboard alternative to dragging. Chart series stepping (arrow keys move the active series; Enter fires `contour:select { series }`) is a different intent (series selection, not a range) and does not substitute for a brush range. State is never colour alone: the filtered table and KPI carry the result in words and numbers.
+- **When to use.** Any multi-view surface where one chart's selection must narrow siblings — histogram/bar + table + KPI, map + table, regional dashboards. Do not use when a single view suffices.

@@ -19,6 +19,19 @@ let HYDRATE_ALL = false;
 let listener = null;
 const visited = new Set();
 
+// R37-013: batch the ContourElements freeze/publish in a microtask, mirroring
+// core's define() (R36-031) — per-define republication copied the registry
+// array on every hydration step.
+let _publishQueued = false;
+const publishRegistered = () => {
+  if (typeof window === "undefined" || _publishQueued) return;
+  _publishQueued = true;
+  queueMicrotask(() => {
+    _publishQueued = false;
+    window.ContourElements = Object.freeze(REGISTERED.slice());
+  });
+};
+
 const defineNow = (name, cls) => {
   // R31-42: this is deliberately NOT core's define() — core's define consults
   // the ContourDefineDefer hook, which would re-defer the very element we are
@@ -28,7 +41,7 @@ const defineNow = (name, cls) => {
   customElements.define(name, cls);
   PENDING.delete(name);
   REGISTERED.push(name);
-  if (typeof window !== "undefined") window.ContourElements = Object.freeze(REGISTERED.slice());
+  publishRegistered();
 };
 
 const hydrateRoot = (root) => {
@@ -39,7 +52,21 @@ const hydrateRoot = (root) => {
 const hydrateAll = () => {
   HYDRATE_ALL = true;
   for (const [name, cls] of [...PENDING]) defineNow(name, cls);
-  if (listener && typeof window !== "undefined") { window.removeEventListener("scroll", listener); window.removeEventListener("resize", listener); window.removeEventListener("hashchange", jump); listener = null; }
+  teardown();
+};
+
+// R37-018: IntersectionObserver replaces the scroll/resize listeners and the
+// per-tick getBoundingClientRect scan over every section. A section becomes
+// eligible when it enters a rootMargin of 200% of viewport height below the
+// fold (the old `rect.top > innerHeight * 3` threshold), and stays eligible
+// once reached — including sections scrolled past quickly, which IO still
+// reports as crossing. Chrome outside sections hydrates on the first pass.
+let io = null;
+const observedSections = new Set();
+const teardown = () => {
+  if (io) { io.disconnect(); io = null; }
+  observedSections.clear();
+  if (listener && typeof window !== "undefined") { window.removeEventListener("hashchange", jump); listener = null; }
 };
 
 const sections = () => {
@@ -47,15 +74,43 @@ const sections = () => {
   return [...document.querySelectorAll("main section[id], section[id]")];
 };
 
+const observeSections = () => {
+  if (typeof IntersectionObserver === "undefined") return;
+  if (!io) {
+    io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        // R37-018 fix: an instant jump to the bottom (deep link, End key,
+        // programmatic scroll) passes sections without them ever intersecting
+        // — their entry reports not-intersecting with the rect above the
+        // root. The old rect scan treated passed sections as eligible
+        // ("reached OR passed"); keep that semantics here.
+        const passed = e.boundingClientRect && e.boundingClientRect.bottom < 0;
+        if (!e.isIntersecting && !passed) continue;
+        visited.add(e.target);
+        io.unobserve(e.target);
+        observedSections.delete(e.target);
+      }
+      schedule();
+    }, { rootMargin: "0px 0px 200% 0px" });
+  }
+  // Idempotent: sections parsed after the first defer (script in head, or a
+  // unit page whose fragment lands late) are picked up on the next pass.
+  for (const sec of sections()) {
+    if (!observedSections.has(sec) && !visited.has(sec)) { io.observe(sec); observedSections.add(sec); }
+  }
+};
+
 const tick = () => {
   if (typeof window === "undefined" || typeof document === "undefined") return;
   if (HYDRATE_ALL || !PENDING.size) return;
-  const bottom = (window.innerHeight || 900) * 3;
+  observeSections();
+  // R37-018 fix: an instant jump (End key, deep link, programmatic scroll)
+  // teleports past sections without any IO entry (intersection 0 -> 0), so
+  // sweep passed sections (rect above the viewport) into visited here. This
+  // runs on IO/defer ticks only — never per scroll event — so the rect reads
+  // stay off the scroll path the observer replaced.
   for (const sec of sections()) {
-    // Reached OR passed: a section scrolled past before a child rendered must
-    // stay eligible, or that child is never defined.
-    if (sec.getBoundingClientRect().top > bottom) continue;
-    visited.add(sec);
+    if (!visited.has(sec) && sec.getBoundingClientRect().bottom < 0) visited.add(sec);
   }
   const eligible = [];
   for (const [name, cls] of [...PENDING]) {
@@ -80,7 +135,7 @@ const tick = () => {
       if (PENDING.has(name)) defineNow(name, cls);
     }
     if (i < eligible.length) { requestAnimationFrame(step); return; }
-    if (!PENDING.size && listener && typeof window !== "undefined") { window.removeEventListener("scroll", listener); window.removeEventListener("resize", listener); window.removeEventListener("hashchange", jump); listener = null; }
+    if (!PENDING.size) teardown();
   };
   step();
 };
@@ -106,12 +161,22 @@ if (isLazyDocument()) {
   window.ContourDefineDefer = (name, cls) => {
     if (HYDRATE_ALL || customElements.get(name)) return false;
     PENDING.set(name, cls);
+    // R37-018: every defer schedules a tick (RAF-coalesced). IO handles
+    // section eligibility; the tick also picks up chrome elements and any
+    // registrations that streamed in after the first pass — the job the old
+    // scroll listener did implicitly. Without this, a document with no
+    // section[id] (fragment units) never re-ticks and nothing hydrates.
+    if (listener) { observeSections(); schedule(); }
     if (!listener) {
       listener = schedule;
-      window.addEventListener("scroll", schedule, { passive: true });
-      window.addEventListener("resize", schedule, { passive: true });
       window.addEventListener("hashchange", jump);
-      const start = () => { tick(); schedule(); };
+      if (typeof IntersectionObserver === "undefined") {
+        // No IO (very old engine): defining everything now is correct, just
+        // eager — the deferral is an optimisation, never a requirement.
+        hydrateAll();
+        return true;
+      }
+      const start = () => { observeSections(); tick(); };
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
       else start();
       jump();

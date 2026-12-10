@@ -220,6 +220,12 @@ class ContourChart extends ContourBase {
             const n = Number(v);
             if (Number.isFinite(n)) { if (n < min) min = n; if (n > max) max = n; }
           });
+          if (s && s.type === "band") {
+            const lower = Array.isArray(s.lower) ? s.lower : [];
+            const upper = Array.isArray(s.upper) ? s.upper : [];
+            lower.forEach((v) => { const n = Number(v); if (Number.isFinite(n)) { if (n < min) min = n; if (n > max) max = n; } });
+            upper.forEach((v) => { const n = Number(v); if (Number.isFinite(n)) { if (n < min) min = n; if (n > max) max = n; } });
+          }
         });
         if (zeroBaseline && Number.isFinite(min) && Number.isFinite(max)) {
           min = Math.min(0, min);
@@ -697,6 +703,104 @@ svg.setAttribute("role", "group");
                       });
                     }
                   }
+                } else if (s.type === "band") {
+                  const lower = Array.isArray(s.lower) ? s.lower : [];
+                  const upper = Array.isArray(s.upper) ? s.upper : [];
+                  const len = Math.max(lower.length, upper.length);
+                  if (len === 0) return;
+                  const finiteLower = lower.filter((v) => !isMissing(v)).map(Number).filter((v) => Number.isFinite(v));
+                  const finiteUpper = upper.filter((v) => !isMissing(v)).map(Number).filter((v) => Number.isFinite(v));
+                  const allFinite = finiteLower.concat(finiteUpper);
+                  const max = allFinite.length ? Math.max.apply(null, allFinite) : 1;
+                  const min = allFinite.length ? Math.min.apply(null, allFinite) : 0;
+                  const range = (max - min) || 1;
+                  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+                  svg.setAttribute("viewBox", "0 0 300 120");
+                  svg.setAttribute("preserveAspectRatio", "none");
+                  svg.style.cssText = "position: absolute; inset: 0; width: 100%; height: 100%";
+                  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                  path.setAttribute("class", "c-chart__band");
+                  path.setAttribute("data-series", String(i + 1));
+                  path.style.setProperty("--c", color);
+                  let d = "";
+                  for (let pi = 0; pi < len; pi++) {
+                    const x = (pi / Math.max(1, len - 1)) * 300;
+                    const lowVal = lower[pi];
+                    const upVal = upper[pi];
+                    const hasLow = !isMissing(lowVal) && Number.isFinite(Number(lowVal));
+                    const hasUp = !isMissing(upVal) && Number.isFinite(Number(upVal));
+                    if (pi === 0) {
+                      if (hasLow) {
+                        const y = 120 - ((Number(lowVal) - min) / range) * 120;
+                        d += `M ${x.toFixed(2)} ${y.toFixed(2)}`;
+                      } else if (hasUp) {
+                        const y = 120 - ((Number(upVal) - min) / range) * 120;
+                        d += `M ${x.toFixed(2)} ${y.toFixed(2)}`;
+                      }
+                    } else {
+                      if (hasLow) {
+                        const y = 120 - ((Number(lowVal) - min) / range) * 120;
+                        d += ` L ${x.toFixed(2)} ${y.toFixed(2)}`;
+                      }
+                    }
+                  }
+                  for (let pi = len - 1; pi >= 0; pi--) {
+                    const x = (pi / Math.max(1, len - 1)) * 300;
+                    const upVal = upper[pi];
+                    const hasUp = !isMissing(upVal) && Number.isFinite(Number(upVal));
+                    if (hasUp) {
+                      const y = 120 - ((Number(upVal) - min) / range) * 120;
+                      d += ` L ${x.toFixed(2)} ${y.toFixed(2)}`;
+                    }
+                  }
+                  d += " Z";
+                  path.setAttribute("d", d);
+                  svg.appendChild(path);
+                  const centreVals = [];
+                  for (let pi = 0; pi < len; pi++) {
+                    const lowVal = lower[pi];
+                    const upVal = upper[pi];
+                    const hasLow = !isMissing(lowVal) && Number.isFinite(Number(lowVal));
+                    const hasUp = !isMissing(upVal) && Number.isFinite(Number(upVal));
+                    if (hasLow && hasUp) {
+                      centreVals.push((Number(lowVal) + Number(upVal)) / 2);
+                    } else if (hasLow) {
+                      centreVals.push(Number(lowVal));
+                    } else if (hasUp) {
+                      centreVals.push(Number(upVal));
+                    } else {
+                      centreVals.push(null);
+                    }
+                  }
+                  let firstMark = true;
+                  centreVals.forEach((v, pi) => {
+                    if (v == null || !Number.isFinite(v)) return;
+                    const cx = (pi / Math.max(1, len - 1)) * 300;
+                    const cy = 120 - ((v - min) / range) * 120;
+                    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    circle.setAttribute("class", "c-chart__point c-chart__band-centre");
+                    circle.setAttribute("data-series", String(i + 1));
+                    circle.setAttribute("data-index", String(pi));
+                    circle.style.setProperty("--c", color);
+                    circle.setAttribute("cx", String(cx.toFixed(2)));
+                    circle.setAttribute("cy", String(cy.toFixed(2)));
+                    circle.setAttribute("r", "3");
+                    circle.setAttribute("tabindex", firstMark ? "0" : "-1");
+                    firstMark = false;
+                    circle.setAttribute("role", "button");
+                    const lowVal = lower[pi];
+                    const upVal = upper[pi];
+                    const hasLow = !isMissing(lowVal) && Number.isFinite(Number(lowVal));
+                    const hasUp = !isMissing(upVal) && Number.isFinite(Number(upVal));
+                    let title = String(v);
+                    if (hasLow && hasUp) title += ` (${lowVal}–${upVal})`;
+                    else if (hasLow) title += ` (lower: ${lowVal})`;
+                    else if (hasUp) title += ` (upper: ${upVal})`;
+                    circle.setAttribute("data-title", title);
+                    circle.setAttribute("aria-label", labelText(this, "series", "Series") + " " + (i + 1) + ": " + title);
+                    svg.appendChild(circle);
+                  });
+                  frag.appendChild(svg);
                 } else if (s.type === "scatter") {
                  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
                  svg.setAttribute("viewBox", "0 0 300 120");
@@ -829,12 +933,13 @@ svg.setAttribute("role", "group");
           const dataTableRaw = (this.getAttribute("data-table") || "").trim().toLowerCase();
           const dataTableOff = dataTableRaw === "none" || dataTableRaw === "off" || dataTableRaw === "false" || dataTableRaw === "0";
           const hasTabularValues = parsed.some((s) => Array.isArray(s && s.values) && s.values.length);
+          const hasBandSeries = parsed.some((s) => s && s.type === "band" && (Array.isArray(s.lower) || Array.isArray(s.upper)));
           // U-5: a bins-driven histogram has no series `values`, but its drawn
           // distribution is still tabular data — render it as a range/count table
           // so the accessible fallback exists for a pushed-bins chart too.
           const drawnBins = this._renderedBins || [];
-          const hasBinsTable = !hasTabularValues && drawnBins.length > 0;
-          if (!dataTableOff && (hasTabularValues || hasBinsTable)) {
+          const hasBinsTable = !hasTabularValues && !hasBandSeries && drawnBins.length > 0;
+          if (!dataTableOff && (hasTabularValues || hasBinsTable || hasBandSeries)) {
             let table = this.querySelector(".c-chart__data-table");
             if (!table) {
               table = document.createElement("table");
@@ -873,39 +978,95 @@ svg.setAttribute("role", "group");
                 bBody.appendChild(tr);
               });
               table.appendChild(bBody);
-            } else {
-            const thead = document.createElement("thead");
-            const hr = document.createElement("tr");
-            const h = document.createElement("th");
-            h.setAttribute("scope", "col");
-            h.textContent = labelText(this, "series", "Series");
-            hr.appendChild(h);
-            const maxLen = parsed.reduce((m, s) => Math.max(m, Array.isArray(s.values) ? s.values.length : (Array.isArray(s) ? s.length : 0)), 0);
-            for (let i = 0; i < maxLen; i++) {
-              const th = document.createElement("th");
-              th.setAttribute("scope", "col");
-              th.textContent = labelText(this, "value", "Value") + " " + (i + 1);
-              hr.appendChild(th);
-            }
-            thead.appendChild(hr);
-            table.appendChild(thead);
-            const tbody = document.createElement("tbody");
-            parsed.forEach((s, si) => {
-              const vals = Array.isArray(s.values) ? s.values : (Array.isArray(s) ? s : []);
-              const tr = document.createElement("tr");
-              const td0 = document.createElement("th");
-              td0.setAttribute("scope", "row");
-              td0.textContent = s.label || ("Series " + (si + 1));
-              tr.appendChild(td0);
+            } else if (hasBandSeries) {
+              const thead = document.createElement("thead");
+              const hr = document.createElement("tr");
+              const h = document.createElement("th");
+              h.setAttribute("scope", "col");
+              h.textContent = labelText(this, "series", "Series");
+              hr.appendChild(h);
+              const maxLen = parsed.reduce((m, s) => Math.max(m, Array.isArray(s.values) ? s.values.length : (Array.isArray(s.lower) ? s.lower.length : Array.isArray(s.upper) ? s.upper.length : 0)), 0);
               for (let i = 0; i < maxLen; i++) {
-                const td = document.createElement("td");
-                // R31-50: a missing value is an empty cell, not "0"/"NaN".
-                td.textContent = isMissing(vals[i]) ? "" : String(vals[i]);
-                tr.appendChild(td);
+                const thLower = document.createElement("th");
+                thLower.setAttribute("scope", "col");
+                thLower.textContent = labelText(this, "lower", "Lower") + " " + (i + 1);
+                hr.appendChild(thLower);
+                const thUpper = document.createElement("th");
+                thUpper.setAttribute("scope", "col");
+                thUpper.textContent = labelText(this, "upper", "Upper") + " " + (i + 1);
+                hr.appendChild(thUpper);
               }
-              tbody.appendChild(tr);
-            });
-            table.appendChild(tbody);
+              thead.appendChild(hr);
+              table.appendChild(thead);
+              const tbody = document.createElement("tbody");
+              parsed.forEach((s, si) => {
+                if (s.type === "band") {
+                  const lower = Array.isArray(s.lower) ? s.lower : [];
+                  const upper = Array.isArray(s.upper) ? s.upper : [];
+                  const len = Math.max(lower.length, upper.length);
+                  const tr = document.createElement("tr");
+                  const td0 = document.createElement("th");
+                  td0.setAttribute("scope", "row");
+                  td0.textContent = s.label || ("Series " + (si + 1));
+                  tr.appendChild(td0);
+                  for (let i = 0; i < maxLen; i++) {
+                    const tdLower = document.createElement("td");
+                    tdLower.textContent = isMissing(lower[i]) ? "" : String(lower[i]);
+                    tr.appendChild(tdLower);
+                    const tdUpper = document.createElement("td");
+                    tdUpper.textContent = isMissing(upper[i]) ? "" : String(upper[i]);
+                    tr.appendChild(tdUpper);
+                  }
+                  tbody.appendChild(tr);
+                } else {
+                  const vals = Array.isArray(s.values) ? s.values : (Array.isArray(s) ? s : []);
+                  const tr = document.createElement("tr");
+                  const td0 = document.createElement("th");
+                  td0.setAttribute("scope", "row");
+                  td0.textContent = s.label || ("Series " + (si + 1));
+                  tr.appendChild(td0);
+                  for (let i = 0; i < maxLen; i++) {
+                    const td = document.createElement("td");
+                    td.textContent = isMissing(vals[i]) ? "" : String(vals[i]);
+                    tr.appendChild(td);
+                  }
+                  tbody.appendChild(tr);
+                }
+              });
+              table.appendChild(tbody);
+            } else {
+              const thead = document.createElement("thead");
+              const hr = document.createElement("tr");
+              const h = document.createElement("th");
+              h.setAttribute("scope", "col");
+              h.textContent = labelText(this, "series", "Series");
+              hr.appendChild(h);
+              const maxLen = parsed.reduce((m, s) => Math.max(m, Array.isArray(s.values) ? s.values.length : (Array.isArray(s) ? s.length : 0)), 0);
+              for (let i = 0; i < maxLen; i++) {
+                const th = document.createElement("th");
+                th.setAttribute("scope", "col");
+                th.textContent = labelText(this, "value", "Value") + " " + (i + 1);
+                hr.appendChild(th);
+              }
+              thead.appendChild(hr);
+              table.appendChild(thead);
+              const tbody = document.createElement("tbody");
+              parsed.forEach((s, si) => {
+                const vals = Array.isArray(s.values) ? s.values : (Array.isArray(s) ? s : []);
+                const tr = document.createElement("tr");
+                const td0 = document.createElement("th");
+                td0.setAttribute("scope", "row");
+                td0.textContent = s.label || ("Series " + (si + 1));
+                tr.appendChild(td0);
+                for (let i = 0; i < maxLen; i++) {
+                  const td = document.createElement("td");
+                  // R31-50: a missing value is an empty cell, not "0"/"NaN".
+                  td.textContent = isMissing(vals[i]) ? "" : String(vals[i]);
+                  tr.appendChild(td);
+                }
+                tbody.appendChild(tr);
+              });
+              table.appendChild(tbody);
             }
           } else {
             const old = this.querySelector(".c-chart__data-table");

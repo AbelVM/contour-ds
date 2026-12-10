@@ -51,6 +51,14 @@
     min-inline-size: 0;
  /* .c-kpi is a size container (intrinsic 0); give cluster children flex: 1 1 0 so they take their share instead of collapsing to padding. */
   }
+  /* R36-055 (padding half, resolved R37): a container query cannot restyle
+     the container itself, and cqi units on .c-kpi resolve against the nearest
+     ANCESTOR container (or viewport fallback) — never the KPI's own width.
+     A self-padding step is therefore not expressible in pure CSS; the dead
+     @container self-rule was deleted rather than left documenting behaviour
+     that does not occur. Consumers needing the step wrap the KPI in a
+     container (e.g. .c-panel) and step padding there, or set padding locally.
+     The value step below works because it targets a descendant. */
   .c-cluster > .c-kpi {
     flex: 1 1 0;
   }

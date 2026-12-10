@@ -302,6 +302,70 @@
   if (window.customElements?.get("contour-alert")) wcPlayground();
   else window.addEventListener("contour:ready", wcPlayground, { once: true });
 
+  // R37-039: playground density scope + token export (CSS / DTCG JSON /
+  // Tailwind @theme). Guide-only behaviour lives here, not in ds.js; the
+  // knob inputs themselves are wired by ds.js's playground section, and this
+  // listens to the same input events bubbling from them.
+  const playgroundExport = () => {
+    const panel = $("[data-playground]");
+    if (!panel) return;
+    const scope = $("[data-playground-scope]", panel);
+    const out = $("[data-playground-export]", panel);
+    if (!scope || !out) return;
+    let format = "css";
+    const state = () => {
+      const radius = $('[data-playground-input="--radius-lg"]', panel);
+      const hue = $('[data-playground-input="--brand-hue"]', panel);
+      const scale = $('[data-playground-input="--radius-scale"]', panel);
+      return {
+        radiusLg: radius ? `${radius.value}px` : "14px",
+        brandHue: hue ? hue.value : "182.5",
+        radiusScale: scale ? String(Number(scale.value) / 100) : "1",
+        density: scope.getAttribute("data-density") || "comfortable",
+      };
+    };
+    const render = () => {
+      const s = state();
+      if (format === "json") {
+        out.textContent = JSON.stringify({
+          brand: { hue: { $value: Number(s.brandHue), $type: "number" } },
+          radius: { lg: { $value: s.radiusLg, $type: "dimension" }, scale: { $value: Number(s.radiusScale), $type: "number" } },
+          density: { $value: s.density, $type: "string" },
+        }, null, 2);
+      } else if (format === "tailwind") {
+        out.textContent = `@theme {\n  --brand-hue: ${s.brandHue};\n  --radius-lg: ${s.radiusLg};\n  --radius-scale: ${s.radiusScale};\n}\n\n/* density scope: [data-density="${s.density}"] */`;
+      } else {
+        out.textContent = `:root {\n  --brand-hue: ${s.brandHue};\n  --radius-lg: ${s.radiusLg};\n  --radius-scale: ${s.radiusScale};\n}\n\n/* density scope: [data-density="${s.density}"] */`;
+      }
+    };
+    panel.addEventListener("input", render);
+    $$("[data-playground-format]", panel).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        format = btn.dataset.playgroundFormat || "css";
+        $$("[data-playground-format]", panel).forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        render();
+      });
+    });
+    $$("[data-playground-density] button", panel).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        scope.setAttribute("data-density", btn.dataset.value || "comfortable");
+        $$("[data-playground-density] button", panel).forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        render();
+      });
+    });
+    const copyBtn = $("[data-playground-copy]", panel);
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(out.textContent); } catch (e) { /* clipboard unavailable */ }
+        const prev = copyBtn.textContent;
+        copyBtn.textContent = "Copied";
+        setTimeout(() => { copyBtn.textContent = prev; }, 1600);
+      });
+    }
+    render();
+  };
+  playgroundExport();
+
   const wcFormDemo = () => {
     const panel = $("[data-wc-formdemo]");
     if (!panel) return;

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-compositions-crossfilter": {
+      "id": "contour-compositions-crossfilter",
+      "name": "Crossfilter",
+      "path": "./stories/composition-crossfilter.stories.js",
+      "stories": {
+        "contour-compositions-crossfilter--crossfilter-brush-table-kpi": {
+          "id": "contour-compositions-crossfilter--crossfilter-brush-table-kpi",
+          "name": "Crossfilter Brush Table Kpi",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

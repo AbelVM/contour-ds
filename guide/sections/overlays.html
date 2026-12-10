@@ -16,15 +16,15 @@
               <span class="ds-spec__name">Dialog</span>
               <span class="ds-spec__token">.c-dialog</span>
             </div>
-            <p class="ds-spec__desc">A modal decision. The trigger calls <code class="c-kbd">showModal()</code>; the platform owns the focus trap, Esc and the backdrop. <code class="c-kbd">margin: auto</code> centres it — the reset would otherwise steal it.</p>
+            <p class="ds-spec__desc">A modal decision. The trigger calls <code class="c-kbd">showModal()</code>; the platform owns the focus trap, Esc and the backdrop. <code class="c-kbd">margin: auto</code> centres it — the reset would otherwise steal it. The trigger also carries invoker commands (<code class="c-kbd">commandfor</code>/<code class="c-kbd">command="show-modal"</code>, R37-017): Chromium opens the dialog natively with JS off, and the <code class="c-kbd">data-dialog-open</code> handler remains the fallback elsewhere (opening an already-open dialog is a no-op on both paths).</p>
             <div class="ds-example" data-generated="wrap"><div class="c-cluster" data-snippet>
-              <button class="c-btn c-btn--primary" type="button" data-dialog-open="dialog-spec-demo">Open dialog</button>
+              <button class="c-btn c-btn--primary" type="button" data-dialog-open="dialog-spec-demo" commandfor="dialog-spec-demo" command="show-modal">Open dialog</button>
               <dialog class="c-dialog" id="dialog-spec-demo" aria-labelledby="dialog-spec-demo-title">
                 <div class="c-dialog__head">
                   <div>
                     <h2 class="c-dialog__title" id="dialog-spec-demo-title">Export GeoJSON</h2>
                   </div>
-                  <button class="c-dialog__close" type="button" data-dialog-close aria-label="Close">
+                  <button class="c-dialog__close" type="button" data-dialog-close commandfor="dialog-spec-demo" command="close" aria-label="Close">
                     <svg aria-hidden="true"><use href="#i-x" /></svg>
                   </button>
                 </div>
@@ -568,10 +568,10 @@
                 </div>
                 <div class="c-command__list" role="listbox" aria-label="Results">
                   <button class="c-command__item" type="button" role="option" aria-selected="true" tabindex="-1">
-                    <span class="c-command__item-title">Go to route</span>
+                    <span class="c-command__item-title" title="Go to route">Go to route</span>
                   </button>
                   <button class="c-command__item" type="button" role="option" aria-selected="false" tabindex="-1">
-                    <span class="c-command__item-title">Export GeoJSON</span>
+                    <span class="c-command__item-title" title="Export GeoJSON">Export GeoJSON</span>
                   </button>
                 </div>
                 <div class="c-command__foot">

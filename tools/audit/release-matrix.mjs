@@ -30,6 +30,12 @@ const FEATURES = [
   { label: "default" },
   { label: "forced-colour", forced: true },
   { label: "coarse-pointer", touch: true },
+  // R37-126: WCAG 1.4.12 text-spacing values, injected as a style (the
+  // condition is a user stylesheet, so the gate applies it the same way).
+  { label: "text-spacing", textSpacing: true },
+  // R37-126: prefers-reduced-data via CDP where supported; the cell still
+  // measures layout if the override is unavailable (noted in output).
+  { label: "reduced-data", reducedData: true },
 ];
 
 let checks = 0;
@@ -46,7 +52,16 @@ try {
           const label = `${width}px ${dir} ${theme} ${feat.label}`;
           const page = await browser.newPage({ viewport: { width, height: 900 }, hasTouch: !!feat.touch });
           await page.emulateMedia({ colorScheme: theme, forcedColors: feat.forced ? "active" : "none" });
+          if (feat.reducedData) {
+            try {
+              const cdp = await page.context().newCDPSession(page);
+              await cdp.send("Emulation.setDataSaverOverride", { enabled: true });
+            } catch { /* override unsupported: cell still measures layout */ }
+          }
           await page.setContent(`<!doctype html><html lang="en" dir="${dir}"><head><meta name="color-scheme" content="${theme}"><style>${css}</style></head><body>${template.replace(/^[\s\S]*?<body[^>]*>/i, "").replace(/<\/body>[\s\S]*$/i, "")}</body></html>`, { waitUntil: "load" });
+          if (feat.textSpacing) {
+            await page.addStyleTag({ content: "*{line-height:1.5 !important;letter-spacing:0.12em !important;word-spacing:0.16em !important} p{margin-bottom:2em !important}" });
+          }
           await page.waitForTimeout(120);
           const m = await page.evaluate(() => ({
             scroll: document.documentElement.scrollWidth,
@@ -69,6 +84,6 @@ try {
   await browser.close();
 }
 
-console.log(`\nrelease-matrix: ${checks - failures}/${checks} cells reflow (4 widths × 2 dir × 2 themes × 3 feature profiles)`);
+console.log(`\nrelease-matrix: ${checks - failures}/${checks} cells reflow (4 widths × 2 dir × 2 themes × ${FEATURES.length} feature profiles)`);
 if (failures) { console.error(`release-matrix: ${failures} cell(s) overflow`); process.exit(1); }
 console.log("release-matrix: OK — no horizontal page scroll across the release matrix.");

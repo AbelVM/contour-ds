@@ -26,6 +26,15 @@
                 </span>
               </div>
 
+              <div class="c-field">
+                <span class="c-field__label" id="pg-density-label">Density</span>
+                <div class="c-segmented" role="group" aria-labelledby="pg-density-label" data-playground-density>
+                  <button class="c-segmented__option" type="button" data-value="comfortable" aria-pressed="true">Comfortable</button>
+                  <button class="c-segmented__option" type="button" data-value="compact" aria-pressed="false">Compact</button>
+                  <button class="c-segmented__option" type="button" data-value="roomy" aria-pressed="false">Roomy</button>
+                </div>
+              </div>
+
               <button class="c-btn c-btn--ghost c-btn--sm" type="button" data-playground-reset>
                 Reset to defaults
               </button>
@@ -56,6 +65,19 @@
                 </span>
                 <span class="c-badge c-badge--data">--radius-lg</span>
               </div>
+            </div>
+
+            <div class="ds-playground__export">
+              <div class="c-row">
+                <span class="c-field__label" id="pg-export-label">Export tokens</span>
+                <div class="c-segmented" role="group" aria-labelledby="pg-export-label">
+                  <button class="c-segmented__option" type="button" data-playground-format="css" aria-pressed="true">CSS</button>
+                  <button class="c-segmented__option" type="button" data-playground-format="json" aria-pressed="false">DTCG JSON</button>
+                  <button class="c-segmented__option" type="button" data-playground-format="tailwind" aria-pressed="false">Tailwind</button>
+                </div>
+                <button class="c-btn c-btn--secondary c-btn--sm" type="button" data-playground-copy>Copy</button>
+              </div>
+              <pre class="ds-playground__export-out" data-playground-export tabindex="0" aria-label="Exported token values"></pre>
             </div>
           </div>
 

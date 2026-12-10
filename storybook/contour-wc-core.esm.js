@@ -185,7 +185,7 @@ export var CONTOUR_VERSION = "1.17.0";
     "contour:rendered": { payload: ["renderCount"], composed: true },
     "contour:cap": { payload: ["series", "total", "shown"], composed: true },
     "contour:action": { payload: ["label"], composed: true },
-    "contour:break-change": { payload: ["layer", "value"], composed: true },
+    "contour:break-change": { payload: ["layer", "value", "breaks", "index", "method"], composed: true },
     "contour:style-resolved": { payload: ["applied", "classification", "colors", "items", "layer", "n", "palette", "property", "value"], composed: true },
     "contour:advanced-toggle": { payload: ["title"], composed: true },
     "contour:affordance-activate": { payload: ["name"], composed: true },
@@ -219,7 +219,8 @@ export var CONTOUR_VERSION = "1.17.0";
     "contour:dragend": { payload: ["value"], composed: true },
     "contour:dragstart": { payload: ["value"], composed: true },
     "contour:drop": { payload: ["value", "label"], composed: true },
-    "contour:elevation-select": { payload: ["index", "distance", "elevation", "series", "unit"], composed: true },
+    "contour:elevation-select": { payload: ["index", "distance", "elevation", "series", "unit", "lat", "lng"], composed: true },
+    "contour:elevation-marker": { payload: ["lat", "lng"], composed: true },
     "contour:empty-action": { payload: ["state"], composed: true },
     "contour:filter": { payload: ["query"], composed: true },
     "contour:filter-change": { payload: ["source", "filter"], composed: true },
@@ -239,14 +240,15 @@ export var CONTOUR_VERSION = "1.17.0";
     "contour:layer-projection": { payload: ["layerId", "name", "projection"], composed: true },
     "contour:layer-remove": { payload: ["layerId", "name"], composed: true },
     "contour:layer-reorder": { payload: ["layerIds"], composed: true },
+    "contour:layer-time": { payload: ["key", "inRange"], composed: true },
     "contour:layer-toggle": { payload: ["layerId", "name", "visible"], composed: true },
     "contour:layer-visibility": { payload: ["layerId", "name", "visible"], composed: true },
     "contour:legend-toggle": { payload: ["index", "key", "label", "pressed"], composed: true },
     "contour:leave": { payload: [], composed: true },
     "contour:load": { payload: ["src", "count"], composed: true },
-    "contour:map-control": { payload: ["control"], composed: true },
+    "contour:map-control": { payload: ["control", "value"], composed: true },
     "contour:map-style": { payload: ["style", "name"], composed: true },
-    "contour:map-attach": { payload: [], composed: true },
+    "contour:map-attach": { payload: ["capabilities"], composed: true },
     "contour:map-ready": { payload: [], composed: true },
     "contour:map-detach": { payload: [], composed: true },
     "contour:map-popup-reposition": { payload: ["anchor", "flippedX", "flippedY", "left", "top"], composed: true },
@@ -265,6 +267,7 @@ export var CONTOUR_VERSION = "1.17.0";
     "contour:row-action": { payload: ["index", "item", "label"], composed: true },
     "contour:range-change": { payload: ["value"], composed: true },
     "contour:resize": { payload: ["column", "delta", "height", "value", "width"], composed: true },
+    "contour:route-select": { payload: ["index", "mode", "label"], composed: true },
     "contour:retry": { payload: ["src"], composed: true },
     "contour:chart-zoom": { payload: ["zoom", "panX", "panY"], composed: true },
     "contour:brownout": { payload: ["level", "reason", "shed", "recovery"], composed: true },
@@ -590,6 +593,236 @@ export var CONTOUR_VERSION = "1.17.0";
     host.dispatchEvent(new CustomEvent(alias, { detail, bubbles: true, composed: true }));
   }
 
+export const CONTOUR_MESSAGES = Object.freeze({
+  "accordion": "Accordion",
+  "action": "Action",
+  "add-color": "Add color",
+  "add-group": "Add group",
+  "add-rule": "Add rule",
+  "add-tag": "Add tag",
+  "affordance": "Affordance",
+  "aggregation": "Aggregation",
+  "alpha": "Alpha",
+  "animation-controls": "Animation controls",
+  "animation-controls-loop": "Animation controls, loop",
+  "apply": "Apply",
+  "archive": "Archive notification",
+  "axis": "Axis",
+  "back": "Back",
+  "basemap": "Basemap",
+  "breadcrumb": "Breadcrumb",
+  "brush-selection": "Brush selection",
+  "calendar": "Calendar",
+  "candidate": "{n} candidates",
+  "capacity": "Showing {shown} of {total}",
+  "category": "Category",
+  "cell": "Cell",
+  "chart": "Chart",
+  "chart-data": "Chart data",
+  "checkbox": "Checkbox",
+  "class-breaks": "Class breaks",
+  "class-count": "Class count",
+  "classes": "Classes",
+  "classification": "Classification",
+  "classification-method": "Classification method",
+  "class-lower-bound": "Class lower bound",
+  "clear-all": "Clear all",
+  "clear": "Clear",
+  "close": "Close",
+  "cluster-list": "Clustered locations",
+  "code-sample": "Code sample",
+  "collapse": "Toggle panel",
+  "color-picker": "Color picker",
+  "colour-field": "Colour field",
+  "colour-for-class": "Colour for class",
+  "colour-for": "Colour for",
+  "columns": "Columns",
+  "command": "Command",
+  "command-palette": "Command palette",
+  "commands": "Commands",
+  "comparison-divider": "Comparison divider",
+  "complete": "Complete",
+  "conflict": "Conflict",
+  "connector": "Connector",
+  "context-menu": "Context menu",
+  "copied": "Copied!",
+  "copy-code": "Copy code",
+  "copy-command": "Copy command",
+  "copy-coordinate": "Copy coordinate",
+  "copy": "Copy",
+  "count": "Count",
+  "data-export": "Data export",
+  "data-grid": "Data grid",
+  "data-scope": "Data scope",
+  "data-table": "Data table",
+  "date-picker": "Date picker",
+  "default": "Default",
+  "delete": "Delete",
+  "demo": "Demo",
+  "diff": "Diff",
+  "dirty": "Unsaved",
+  "dismiss": "Dismiss",
+  "distance": "Distance",
+  "do-and-dont": "Do and don't",
+  "documentation-navigation": "Documentation navigation",
+  "domain": "Domain",
+  "done": "Done",
+  "donut-chart": "Donut chart",
+  "donut-glyph": "Donut glyph",
+  "down": "down",
+  "dropdown": "Dropdown",
+  "dropped": "{n} dropped",
+  "duplicate": "Duplicate",
+  "edit": "Edit",
+  "elevation-profile": "Elevation profile",
+  "empty": "Empty",
+  "error": "Could not load notifications",
+  "export": "Export",
+  "features": "features",
+  "field": "Field",
+  "file-rejected": "No files match the accepted types",
+  "filter": "Filter",
+  "filter-modes": "Filter modes",
+  "filter-pivot": "Filter pivot",
+  "flow-summary": "Flow summary",
+  "go-to-slide": "Go to slide",
+  "heatmap": "Heatmap",
+  "hide-legend": "Hide legend",
+  "hover-card": "Hover card",
+  "input": "Input",
+  "install-command": "Install command",
+  "invalid-fields": "invalid fields",
+  "is-null": "Is null",
+  "label": "Pull to refresh",
+  "layer": "layer",
+  "layer-panel": "Layer panel",
+  "layer-switch": "Layer switch",
+  "legend-items": "Legend items",
+  "legend": "Legend",
+  "legend-ramp": "Legend scale",
+  "level": "Level",
+  "live": "Live",
+  "load-error": "Failed to load changelog",
+  "loading": "Loading",
+  "loop": "Loop",
+  "main": "Main",
+  "map-area": "Map area",
+  "map-footer": "Map footer",
+  "map-scale": "Map scale",
+  "mean": "mean",
+  "measure": "Measure",
+  "median": "median",
+  "more-options": "More options",
+  "more": "Show more",
+  "move-rule": "Move rule",
+  "negate": "Negate",
+  "next-month": "Next month",
+  "next": "Next",
+  "next-slide": "Next slide",
+  "no-color": "No colour",
+  "no-matches": "No matches",
+  "notifications": "Notifications",
+  "of": "of",
+  "opacity-of": "Opacity of",
+  "opacity": "Opacity",
+  "open-calendar": "Open calendar",
+  "operator": "Operator",
+  "page": "Page",
+  "pagination": "Pagination",
+  "palette-editor": "Palette editor",
+  "palette": "Palette",
+  "pause": "Pause",
+  "pause-slides": "Pause automatic slides",
+  "pause-stream": "Pause stream",
+  "pick-color": "Pick color from screen",
+  "pick": "Pick",
+  "pivot": "Pivot table",
+  "pivot-table": "Pivot table data",
+  "placed": "{n} placed",
+  "playback-speed": "Playback speed",
+  "playhead": "Playhead",
+  "play": "Play",
+  "play-slides": "Play slides automatically",
+  "play-stream": "Play stream",
+  "popover": "Popover",
+  "preset": "Preset",
+  "prev": "Back",
+  "preview": "Preview",
+  "previous": "← Previous",
+  "previous-month": "Previous month",
+  "previous-slide": "Previous slide",
+  "profile": "Profile",
+  "projection-of": "Projection of",
+  "provenance": "Data provenance",
+  "purity-ring": "Purity ring",
+  "radio": "Radio",
+  "range": "Range",
+  "rating": "Rating",
+  "recent": "Recent",
+  "refreshing": "Refreshing…",
+  "refresh": "Refresh",
+  "remove-filter": "Remove filter",
+  "remove-group": "Remove group",
+  "remove": "Remove",
+  "remove-rule": "Remove rule",
+  "rename-layer": "Rename layer",
+  "rename": "Rename",
+  "render-error": "Component failed to render.",
+  "reorder": "Reorder",
+  "resize-handle": "Resize handle",
+  "resize-panels": "Resize panels",
+  "revert": "Revert",
+  "route": "Route",
+  "row": "Row",
+  "search-categories": "Search categories",
+  "search-commands": "Search commands",
+  "search": "Search",
+  "select-all-rows": "Select all rows",
+  "select-row": "Select row",
+  "select": "Select",
+  "select-visible-rows": "Select visible rows",
+  "series": "Series",
+  "show-legend": "Show legend",
+  "slide-controls": "Slide controls",
+  "source": "Source",
+  "sparkline-glyph": "Sparkline glyph",
+  "sparkline": "Sparkline",
+  "spatial-filter-modes": "Spatial filter modes",
+  "spatial-filter": "Spatial filter",
+  "split-divider": "Split divider",
+  "stacked-bar": "Stacked bar",
+  "stepper": "Stepper",
+  "step": "Step",
+  "streaming-chart": "Streaming chart",
+  "style-panel": "Style panel",
+  "style-switcher": "Style switcher",
+  "submit": "Submit",
+  "suggestions": "Suggestions",
+  "switch": "Switch",
+  "table-data": "Table data",
+  "tags-input": "Tags input",
+  "target": "target",
+  "textarea": "Textarea",
+  "time-picker": "Time picker",
+  "title": "Activity feed",
+  "toast-host": "Toast host",
+  "toggle-navigation": "Toggle navigation",
+  "toggle": "Toggle",
+  "tooltip": "Tooltip",
+  "tour": "Tour",
+  "tree-grid": "Tree grid",
+  "unit": "Unit",
+  "unnamed": "Saved view",
+  "unread": "Unread only",
+  "up": "up",
+  "validation-summary": "Please fix",
+  "value": "Value",
+  "version": "Version",
+  "virtual-list": "Virtual list",
+  "zoom-to": "Zoom to",
+  "zoom": "Zoom",
+});
+
   /**
    * Resolve a localised label for a host (R18-63). A consumer supplies a
    * `labels` JSON attribute (e.g. `labels='{"clear":"Effacer"}'`); it is merged
@@ -599,13 +832,21 @@ export var CONTOUR_VERSION = "1.17.0";
    */
   export function labelText(host, key, fallback) {
     const def = fallback !== undefined ? fallback : key;
+    const catVal = (CONTOUR_MESSAGES && CONTOUR_MESSAGES[key]) ? CONTOUR_MESSAGES[key] : null;
+    // R37-038 precedence: labels attr > explicit call-site fallback > catalog
+    // > key. Nine keys carry intentionally distinct per-component fallbacks
+    // (e.g. `empty` → "No notifications" vs "Empty"); catalog-first would
+    // flatten that copy, so the catalog is the registry/default for
+    // fallback-less calls and the gen-messages completeness check — rendered
+    // copy is byte-identical to before the catalog landed.
+    const base = fallback !== undefined ? def : (catVal || def);
     const raw = host && host.getAttribute ? host.getAttribute("labels") : null;
-    if (!raw) return def;
+    if (!raw) return base;
     try {
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === "object" && typeof parsed[key] === "string" && parsed[key]) return parsed[key];
     } catch (e) { /* a malformed labels attribute is ignored, not fatal */ }
-    return def;
+    return base;
   }
 
   /**
@@ -702,9 +943,24 @@ export var CONTOUR_VERSION = "1.17.0";
     render() {}
     constructor() {
       super();
+      this._ac = null;
       if (this.constructor.formAssociated && typeof this.attachInternals === "function") {
         this._internals = this.attachInternals();
       }
+    }
+    // R37-019: AbortController-backed listener registration. One controller
+    // per mount: disconnectedCallback aborts it (every listen() registration
+    // dies together), and reconnect re-creates it lazily because connected-
+    // Callback resets _wired* flags and re-runs enhance(). Prefer this over
+    // raw addEventListener in enhance() for host/document/window listeners;
+    // generated-node listeners still delegate on the host (AGENTS rule 12).
+    listen(target, type, fn, options) {
+      if (!target || typeof target.addEventListener !== "function") return this;
+      if (typeof AbortController === "undefined") { target.addEventListener(type, fn, options); return this; }
+      if (!this._ac) this._ac = new AbortController();
+      try { target.addEventListener(type, fn, { ...(options || {}), signal: this._ac.signal }); }
+      catch (e) { target.addEventListener(type, fn, options); }
+      return this;
     }
     // Per-component observed attributes. Subclasses override `static get observed()` with only the attributes they read; th...
     static get observed() {
@@ -1219,6 +1475,8 @@ export var CONTOUR_VERSION = "1.17.0";
     }
 
     disconnectedCallback() {
+      // R37-019: abort every listen() registration from this mount.
+      if (this._ac) { try { this._ac.abort(); } catch (e) { /* already aborted */ } this._ac = null; }
       this._pendingRerender = false;
       this._ensureCache = null;
       this._batchDepth = 0;
@@ -1864,6 +2122,40 @@ export var CONTOUR_VERSION = "1.17.0";
   // Event vocabulary is static, so publish once here (frozen) rather than per-registration; any import path reaching core.mjs exposes it.
   if (typeof window !== "undefined") {
     window.ContourEvents = Object.freeze(CONTOUR_EVENTS);
+    window.ContourMessages = Object.freeze(CONTOUR_MESSAGES);
+  }
+
+  /** R37-127: read URL hash state into a plain object. */
+  export function readUrlState() {
+    const out = {};
+    try {
+      if (typeof location === "undefined" || !location.hash) return out;
+      const hash = String(location.hash).replace(/^#/, "");
+      if (!hash || !hash.includes("=")) return out;
+      const params = new URLSearchParams(hash);
+      for (const [k, v] of params) out[k] = v;
+    } catch (e) { /* no location / malformed */ }
+    return out;
+  }
+
+  /** R37-127: merge patch into URL hash params via replaceState. */
+  export function writeUrlState(patch) {
+    try {
+      if (typeof location === "undefined" || typeof history === "undefined" || typeof history.replaceState !== "function") return;
+      const hash = String(location.hash || "").replace(/^#/, "");
+      if (hash && !hash.includes("=")) return; // anchor links win
+      const params = new URLSearchParams(hash.includes("=") ? hash : "");
+      if (patch && typeof patch === "object") {
+        for (const k of Object.keys(patch)) {
+          const v = patch[k];
+          if (v === null || v === undefined) params.delete(k);
+          else params.set(k, String(v));
+        }
+      }
+      const newHash = params.toString();
+      const url = (location.pathname || "") + (location.search || "") + (newHash ? "#" + newHash : "");
+      history.replaceState(null, "", url);
+    } catch (e) { /* no history API */ }
   }
 
 /* CONTOUR — SVG geometry helpers: pure path generators, zero dependencies. */
@@ -2527,6 +2819,9 @@ export function wireTabs(host) {
     // Respect an author-marked selected tab; fall back to the first. With
     const tabs = tabsOf();
     const persist = host.getAttribute("persist");
+    const urlStateAttr = host.getAttribute("data-url-state");
+    const urlStateEnabled = urlStateAttr !== null;
+    const urlStateParam = urlStateEnabled ? (String(urlStateAttr).trim() === "" ? "tab" : String(urlStateAttr).trim()) : null;
     let restored = null;
     if (persist === "storage" && host.id) {
       try { restored = localStorage.getItem("contour-tabs:" + host.id); } catch (e) { restored = null; }
@@ -2542,6 +2837,16 @@ export function wireTabs(host) {
     }
     const marked = tabs.find((t) => t.getAttribute("aria-selected") === "true");
     let first = marked || tabs[0];
+    if (urlStateEnabled) {
+      try {
+        const st = readUrlState();
+        const v = st && st[urlStateParam];
+        if (v !== undefined && v !== null) {
+          const idx = parseInt(v, 10);
+          if (Number.isFinite(idx) && tabs[idx]) restored = String(idx);
+        }
+      } catch (e) { /* no location */ }
+    }
     if (restored !== null) {
       const idx = parseInt(restored, 10);
       if (Number.isFinite(idx) && tabs[idx]) first = tabs[idx];
@@ -2560,6 +2865,11 @@ export function wireTabs(host) {
           url.searchParams.set(urlKey, String(e.detail && e.detail.index));
           window.history.replaceState(null, "", url.toString());
         } catch (err) { /* no history API */ }
+      });
+    }
+    if (urlStateEnabled) {
+      wcTrack(host, host, "contour:tab-change", (e) => {
+        try { writeUrlState({ [urlStateParam]: e.detail && e.detail.index }); } catch (err) { /* no history API */ }
       });
     }
   }

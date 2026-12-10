@@ -130,21 +130,21 @@
                           <div class="c-layer-switch">
                             <div class="c-layer-switch__item">
                               <span class="c-layer-switch__swatch c-swatch--line" style="color: var(--color-primary)"></span>
-                              <span class="c-layer-switch__name">Routing graph</span>
+                              <span class="c-layer-switch__name" title="Routing graph">Routing graph</span>
                               <button class="c-layer-switch__toggle" type="button" aria-pressed="true" aria-label="Toggle routing graph">
                                 <svg aria-hidden="true"><use href="#i-check" /></svg>
                               </button>
                             </div>
                             <div class="c-layer-switch__item">
                               <span class="c-layer-switch__swatch c-swatch--polygon" style="color: var(--color-accent)"></span>
-                              <span class="c-layer-switch__name">Contour lines</span>
+                              <span class="c-layer-switch__name" title="Contour lines">Contour lines</span>
                               <button class="c-layer-switch__toggle" type="button" aria-pressed="false" aria-label="Toggle contour lines">
                                 <svg aria-hidden="true"><use href="#i-minus" /></svg>
                               </button>
                             </div>
                             <div class="c-layer-switch__item">
                               <span class="c-layer-switch__swatch c-swatch--point" style="color: var(--color-primary)"></span>
-                              <span class="c-layer-switch__name">Stations</span>
+                              <span class="c-layer-switch__name" title="Stations">Stations</span>
                               <button class="c-layer-switch__toggle" type="button" aria-pressed="true" aria-label="Toggle stations">
                                 <svg aria-hidden="true"><use href="#i-check" /></svg>
                               </button>
@@ -568,6 +568,33 @@
                       </div>
                     </details></div>
           </div>
+
+<div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Route panel</span>
+              <span class="ds-spec__token">.c-route-panel</span>
+            </div>
+            <p class="ds-spec__desc">Itinerary chrome for a computed route: legs with a mode chip, instruction, distance and duration, expandable steps, and a summary footer. The engine computes the route — Libreship's omt-router adapter is the reference consumer — and this panel renders it, emitting <code>contour:route-select</code> when a leg is chosen. Legs arrive as JSON: <code>{mode, label, distance, duration, steps?}</code>.</p>
+            <div data-snippet><contour-route-panel class="c-route-panel" label="Route to Museum Quarter" summary="4.5 km · 25 min · 1 transfer" legs='[{"mode":"walk","label":"Walk to Central Station","distance":"850 m","duration":"11 min"},{"mode":"transit","label":"Metro M2 · 4 stops","distance":"3.2 km","duration":"9 min","steps":[{"instruction":"Board at Central Station","distance":"0 m"},{"instruction":"Ride 4 stops toward Northgate","distance":"3.2 km"},{"instruction":"Exit at Museum Quarter","distance":"0 m"}]},{"mode":"walk","label":"Walk to destination","distance":"400 m","duration":"5 min"}]'></contour-route-panel></div>
+          </div>
+
+<div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Isoline field</span>
+              <span class="ds-spec__token">.c-isoline-field</span>
+            </div>
+            <p class="ds-spec__desc">The signature contour texture, generated: a seeded field traced with marching squares, so lines of one field never cross. Deterministic per <code>seed</code> (screenshot-stable), decorative (<code>aria-hidden</code>), and sized by its host — <code>position:absolute; inset:0</code> inside a plate is the common case. <code>levels</code> sets the line count.</p>
+            <div data-snippet><div style="block-size: 10rem"><contour-isoline-field class="c-isoline-field" seed="7" levels="7"></contour-isoline-field></div></div>
+          </div>
+
+<div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">Choropleth legend</span>
+              <span class="ds-spec__token">.c-choropleth-legend</span>
+            </div>
+            <p class="ds-spec__desc">The discrete-class counterpart to the map legend's continuous ramp: class swatches with counts, a histogram, one handle per interior break, and the classification method switch. Handles emit <code>contour:break-change</code> and never write their own <code>breaks</code> — the consumer recomputes classes and writes the new edges back (controlled).</p>
+            <div data-snippet><contour-choropleth-legend class="c-choropleth-legend" label="Population density" method="quantile" min="0" max="100" breaks='[0,25,50,100]' classes='[{"label":"Low","color":"var(--chart-seq-2)","count":140},{"label":"Moderate","color":"var(--chart-seq-4)","count":96},{"label":"High","color":"var(--chart-seq-6)","count":41}]' histogram='[{"from":0,"to":25,"count":140},{"from":25,"to":50,"count":96},{"from":50,"to":100,"count":41}]'></contour-choropleth-legend></div>
+          </div>
               <span class="c-eyebrow">Marks · 14c</span>
               <h3 class="c-section-head__title">Marks &amp; overlays</h3>
               <p class="c-section-head__desc">The spatial marks moved here from Data display: flow, travel-time and service-area geometry, plus the four tokenised mark glyphs.</p>
@@ -937,7 +964,7 @@
               <div class="c-layer-switch">
                 <div class="c-layer-switch__item">
                   <span class="c-layer-switch__swatch" style="background: var(--color-primary)"></span>
-                  <span class="c-layer-switch__name">Routing graph</span>
+                  <span class="c-layer-switch__name" title="Routing graph">Routing graph</span>
                   <span class="c-layer-switch__count">1.2 M</span>
                   <button class="c-layer-switch__toggle" type="button" aria-pressed="true" aria-label="Toggle routing graph">
                     <svg aria-hidden="true"><use href="#i-check" /></svg>
@@ -945,7 +972,7 @@
                 </div>
                 <div class="c-layer-switch__item">
                   <span class="c-layer-switch__swatch" style="background: var(--color-accent)"></span>
-                  <span class="c-layer-switch__name">Contour lines</span>
+                  <span class="c-layer-switch__name" title="Contour lines">Contour lines</span>
                   <span class="c-layer-switch__count">14 k</span>
                   <button class="c-layer-switch__toggle" type="button" aria-pressed="false" aria-label="Toggle contour lines">
                     <svg aria-hidden="true"><use href="#i-minus" /></svg>
@@ -1002,7 +1029,7 @@
                      <span></span><span></span><span></span><span></span><span></span><span></span>
                    </button>
                    <input class="c-layer-panel__toggle" type="checkbox" checked aria-label="Toggle layer" />
-                    <span class="c-layer-panel__name">Roads</span>
+                    <span class="c-layer-panel__name" title="Roads">Roads</span>
                     <input class="c-layer-panel__opacity" type="range" min="0" max="100" value="80" aria-label="Layer opacity" />
                    <button class="c-layer-panel__rename" type="button" aria-label="Rename Roads">Rename</button>
                    <button class="c-layer-panel__duplicate" type="button" aria-label="Duplicate Roads">Duplicate</button>
@@ -1020,7 +1047,7 @@
                      <span></span><span></span><span></span><span></span><span></span><span></span>
                    </button>
                    <input class="c-layer-panel__toggle" type="checkbox" checked aria-label="Toggle layer" />
-                   <span class="c-layer-panel__name">Buildings</span>
+                   <span class="c-layer-panel__name" title="Buildings">Buildings</span>
                    <input class="c-layer-panel__opacity" type="range" min="0" max="100" value="60" aria-label="Layer opacity" />
                    <button class="c-layer-panel__rename" type="button" aria-label="Rename Buildings">Rename</button>
                    <button class="c-layer-panel__duplicate" type="button" aria-label="Duplicate Buildings">Duplicate</button>
@@ -1038,7 +1065,7 @@
                      <span></span><span></span><span></span><span></span><span></span><span></span>
                    </button>
                    <input class="c-layer-panel__toggle" type="checkbox" aria-label="Toggle layer" />
-                   <span class="c-layer-panel__name">Water</span>
+                   <span class="c-layer-panel__name" title="Water">Water</span>
                    <input class="c-layer-panel__opacity" type="range" min="0" max="100" value="40" aria-label="Layer opacity" />
                    <button class="c-layer-panel__rename" type="button" aria-label="Rename Water">Rename</button>
                    <button class="c-layer-panel__duplicate" type="button" aria-label="Duplicate Water">Duplicate</button>

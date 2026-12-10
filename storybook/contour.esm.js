@@ -162,8 +162,22 @@
     }
   };
 
+  // R37-022: same-document View Transition for theme/density swaps (the tabs
+  // behaviour in wc/behaviours.mjs uses the same guard shape). Reduced-motion
+  // and unsupported engines swap discretely; a failed transition falls back.
+  const withViewTransition = (swap) => {
+    const can = typeof document.startViewTransition === "function"
+      && !(typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if (!can) { swap(); return; }
+    try {
+      const vt = document.startViewTransition(swap);
+      if (vt && vt.ready) vt.ready.catch(() => {});
+      if (vt && vt.finished) vt.finished.catch(() => {});
+    } catch { swap(); }
+  };
+
   const applyScheme = (value) => {
-    renderScheme(value);
+    withViewTransition(() => renderScheme(value));
     try {
       if (value === "light dark") localStorage.removeItem("contour-scheme");
       else localStorage.setItem("contour-scheme", value);
@@ -280,6 +294,17 @@
       renderScheme(value);
       syncSchemeControls(value);
       announceTheme(value);
+    }
+    // R37-123: density cross-tab sync (keys owned by section 16 below).
+    if (event.key === null || (event.key && event.key.startsWith("contour-density"))) {
+      const scopeSel = !event.key ? "html" : event.key.slice("contour-density".length).replace(/^:/, "") || "html";
+      const g = densityGroups.find((d) => d.scopeSel === scopeSel);
+      if (g) {
+        const stored = storedDensity(scopeSel);
+        if (stored) applyDensity(g.scope, scopeSel, stored, false);
+        else g.scope.removeAttribute("data-density");
+        g.options.forEach((o) => o.setAttribute("aria-pressed", String(o.dataset.value === (stored || "comfortable"))));
+      }
     }
   });
 
@@ -1373,17 +1398,176 @@
   });
 
   /* ---------------------------------------------------------------------
-   16. Density toggle
-     --------------------------------------------------------------------- */
+    16. Undo/Redo chrome (R37-075)
+      Libreship's @libreship/core owns the undo/redo ENGINE (history stack).
+      Contour scope is chrome only: buttons + keyboard shortcuts + disabled
+      states bound to a host-provided history object.
+
+      Interface (ContourHistory):
+        - undo(): void — perform an undo step
+        - redo(): void — perform a redo step
+        - canUndo(): boolean — whether undo is available
+        - canRedo(): boolean — whether redo is available
+        - subscribe?(fn): () => void — optional; called with (canUndo, canRedo)
+          when state changes. If absent, chrome polls on click/focus.
+
+      Buttons: [data-undo], [data-redo] (any element, typically .c-btn).
+      Keyboard: Ctrl/Cmd+Z undo, Ctrl+Shift+Z / Ctrl+Y redo.
+      Guard: shortcuts only fire when target is NOT an editable field
+      (input/textarea/select/contentEditable) — native field undo must win.
+      Exposed helper: window.ContourUndoChrome = { bind(history) } — rebinds
+      to a new history object without globals.
+      --------------------------------------------------------------------- */
+  (() => {
+    let currentHistory = window.ContourHistory || null;
+    let unsubscribe = null;
+
+    const undoBtnSel = "[data-undo]";
+    const redoBtnSel = "[data-redo]";
+
+    const syncButtons = (history) => {
+      const canU = history && typeof history.canUndo === "function" ? history.canUndo() : false;
+      const canR = history && typeof history.canRedo === "function" ? history.canRedo() : false;
+      $$(undoBtnSel).forEach((btn) => {
+        btn.disabled = !canU;
+        btn.setAttribute("aria-disabled", String(!canU));
+      });
+      $$(redoBtnSel).forEach((btn) => {
+        btn.disabled = !canR;
+        btn.setAttribute("aria-disabled", String(!canR));
+      });
+    };
+
+    const wireButtons = () => {
+      // Handlers read currentHistory at click time, not the bind-time capture:
+      // ContourUndoChrome.bind(newHistory) must retarget already-wired buttons
+      // (the __undoWired guard prevents duplicate listeners, so a captured
+      // history would go stale on rebind).
+      $$(undoBtnSel).forEach((btn) => {
+        if (btn.__undoWired) return;
+        btn.__undoWired = true;
+        btn.addEventListener("click", () => {
+          if (currentHistory && typeof currentHistory.undo === "function" && currentHistory.canUndo()) currentHistory.undo();
+        });
+      });
+      $$(redoBtnSel).forEach((btn) => {
+        if (btn.__redoWired) return;
+        btn.__redoWired = true;
+        btn.addEventListener("click", () => {
+          if (currentHistory && typeof currentHistory.redo === "function" && currentHistory.canRedo()) currentHistory.redo();
+        });
+      });
+    };
+
+    const pollIfNeeded = (history) => {
+      if (history && typeof history.subscribe !== "function") {
+        $$(undoBtnSel + ", " + redoBtnSel).forEach((btn) => {
+          if (btn.__undoPollWired) return;
+          btn.__undoPollWired = true;
+          btn.addEventListener("focus", () => syncButtons(currentHistory), { passive: true });
+          btn.addEventListener("click", () => syncButtons(currentHistory), { passive: true });
+        });
+      }
+    };
+
+    const bindHistory = (history) => {
+      if (unsubscribe) {
+        unsubscribe();
+        unsubscribe = null;
+      }
+      currentHistory = history;
+      if (history && typeof history.subscribe === "function") {
+        unsubscribe = history.subscribe(() => syncButtons(history));
+      }
+      syncButtons(history);
+      wireButtons();
+      pollIfNeeded(history);
+    };
+
+    // Initial bind from global (if present at load time)
+    if (currentHistory) bindHistory(currentHistory);
+
+    // Keyboard shortcuts (global, guarded by isTyping)
+    document.addEventListener("keydown", (event) => {
+      if (!currentHistory) return;
+      if (isTyping(event.target)) return;
+      const mod = event.metaKey || event.ctrlKey;
+      if (!mod) return;
+      if (event.key.toLowerCase() === "z" && !event.shiftKey) {
+        event.preventDefault();
+        if (currentHistory.canUndo()) currentHistory.undo();
+      } else if ((event.key.toLowerCase() === "z" && event.shiftKey) || (event.key.toLowerCase() === "y" && !event.shiftKey)) {
+        event.preventDefault();
+        if (currentHistory.canRedo()) currentHistory.redo();
+      }
+    });
+
+    // Public rebind helper
+    window.ContourUndoChrome = Object.freeze({
+      bind: (history) => {
+        bindHistory(history);
+      },
+    });
+  })();
+
+  /* ---------------------------------------------------------------------
+    17. Density toggle
+      R37-123: density persists like scheme. Global (html-scoped) toggles use
+      `contour-density`; subtree scopes use `contour-density:<selector>`. The
+      comfortable default removes the key (no attribute = comfortable),
+      mirroring scheme's "light dark" removal. Restore runs on init and
+      cross-tab changes re-apply via the storage listener in section 1.
+      Pre-paint: pages with an html-scoped toggle should set data-density in
+      an inline head script from localStorage (the scheme inline script in
+      templates/ is the pattern); subtree scopes restore post-paint here.
+      --------------------------------------------------------------------- */
+  const densityKey = (scopeSel) => (scopeSel === "html" ? "contour-density" : `contour-density:${scopeSel}`);
+  const storedDensity = (scopeSel) => {
+    try { return localStorage.getItem(densityKey(scopeSel)); } catch { return null; }
+  };
+  const applyDensity = (scope, scopeSel, value, persist = true) => {
+    // R37-022: user-driven density swaps crossfade via View Transition;
+    // restores (persist=false) apply discretely before paint settles.
+    if (persist) withViewTransition(() => scope.setAttribute("data-density", value));
+    else scope.setAttribute("data-density", value);
+    if (!persist) return;
+    try {
+      if (value === "comfortable") localStorage.removeItem(densityKey(scopeSel));
+      else localStorage.setItem(densityKey(scopeSel), value);
+    } catch { /* storage unavailable — the page still renders correctly */ }
+  };
+  const densityGroups = [];
   $$("[data-density-toggle]").forEach((group) => {
-    const scope = document.querySelector(group.dataset.densityToggle) || document;
+    const scopeSel = group.dataset.densityToggle;
+    const scope = document.querySelector(scopeSel) || document;
     const options = $$("button", group);
+    densityGroups.push({ group, scope, scopeSel, options });
+    const stored = storedDensity(scopeSel);
+    if (stored) {
+      applyDensity(scope, scopeSel, stored, false);
+      options.forEach((o) => o.setAttribute("aria-pressed", String(o.dataset.value === stored)));
+    }
     options.forEach((option) => {
       option.addEventListener("click", () => {
         options.forEach((o) => o.setAttribute("aria-pressed", String(o === option)));
-        scope.setAttribute("data-density", option.dataset.value);
+        applyDensity(scope, scopeSel, option.dataset.value);
       });
     });
+  });
+  // R37-123: the preference contract, exposed for consumers and agents.
+  window.ContourPrefs = Object.freeze({
+    scheme: storedScheme,
+    setScheme: applyScheme,
+    density: () => storedDensity("html"),
+    setDensity: (value) => {
+      const g = densityGroups.find((d) => d.scopeSel === "html");
+      if (g) {
+        g.options.forEach((o) => o.setAttribute("aria-pressed", String(o.dataset.value === value)));
+        applyDensity(g.scope, "html", value);
+      } else {
+        applyDensity(document.documentElement, "html", value);
+      }
+    },
   });
 
   /* ---------------------------------------------------------------------

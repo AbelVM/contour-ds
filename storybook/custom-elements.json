@@ -5690,6 +5690,122 @@
         {
           "kind": "class",
           "name": "ContourElement",
+          "tagName": "contour-choropleth-legend",
+          "customElement": true,
+          "description": "Contour component c-choropleth-legend (complete-widget).",
+          "attributes": [
+            {
+              "name": "breaks",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-choropleth-legend."
+            },
+            {
+              "name": "classes",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-choropleth-legend."
+            },
+            {
+              "name": "histogram",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-choropleth-legend."
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-choropleth-legend."
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-choropleth-legend."
+            },
+            {
+              "name": "method",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-choropleth-legend."
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-choropleth-legend."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "breaks",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "breaks"
+            },
+            {
+              "kind": "field",
+              "name": "classes",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "classes"
+            },
+            {
+              "kind": "field",
+              "name": "histogram",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "histogram"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "method",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "method"
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "min"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "ContourElement",
           "tagName": "contour-cluster",
           "customElement": true,
           "description": "Contour component c-cluster (primitive).",
@@ -11269,6 +11385,13 @@
               "description": "Attribute for c-elevation."
             },
             {
+              "name": "path",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-elevation."
+            },
+            {
               "name": "points",
               "type": {
                 "text": "string"
@@ -11332,6 +11455,14 @@
             },
             {
               "kind": "field",
+              "name": "path",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "path"
+            },
+            {
+              "kind": "field",
               "name": "points",
               "type": {
                 "text": "string | null"
@@ -11378,7 +11509,7 @@
             {
               "name": "contour:elevation-select",
               "type": {
-                "text": "CustomEvent<{ index, distance, elevation, series, unit }>"
+                "text": "CustomEvent<{ index, distance, elevation, series, unit, lat, lng }>"
               },
               "description": "Dispatched by contour-elevation."
             }
@@ -15944,6 +16075,47 @@
         },
         {
           "kind": "class",
+          "name": "ContourElement",
+          "tagName": "contour-isoline-field",
+          "customElement": true,
+          "description": "Contour component c-isoline-field (complete-widget).",
+          "attributes": [
+            {
+              "name": "levels",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-isoline-field."
+            },
+            {
+              "name": "seed",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-isoline-field."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "levels",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "levels"
+            },
+            {
+              "kind": "field",
+              "name": "seed",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "seed"
+            }
+          ]
+        },
+        {
+          "kind": "class",
           "name": "ContourKbdElement",
           "tagName": "contour-kbd",
           "customElement": true,
@@ -17057,6 +17229,13 @@
               "description": "Dispatched by contour-layer-panel."
             },
             {
+              "name": "contour:layer-time",
+              "type": {
+                "text": "CustomEvent<{ key, inRange }>"
+              },
+              "description": "Dispatched by contour-layer-panel."
+            },
+            {
               "name": "contour:layer-visibility",
               "type": {
                 "text": "CustomEvent<{ layerId, name, visible }>"
@@ -17878,7 +18057,7 @@
             {
               "name": "contour:break-change",
               "type": {
-                "text": "CustomEvent<{ layer, value }>"
+                "text": "CustomEvent<{ layer, value, breaks, index, method }>"
               },
               "description": "Dispatched by contour-legend."
             },
@@ -18257,6 +18436,13 @@
           ],
           "events": [
             {
+              "name": "contour:elevation-marker",
+              "type": {
+                "text": "CustomEvent<{ lat, lng }>"
+              },
+              "description": "Dispatched by contour-map-area."
+            },
+            {
               "name": "contour:error",
               "type": {
                 "text": "CustomEvent<{ src, message, name, status }>"
@@ -18273,14 +18459,14 @@
             {
               "name": "contour:map-attach",
               "type": {
-                "text": "CustomEvent<Record<string, unknown>>"
+                "text": "CustomEvent<{ capabilities }>"
               },
               "description": "Dispatched by contour-map-area."
             },
             {
               "name": "contour:map-control",
               "type": {
-                "text": "CustomEvent<{ control }>"
+                "text": "CustomEvent<{ control, value }>"
               },
               "description": "Dispatched by contour-map-area."
             },
@@ -18497,6 +18683,20 @@
             }
           ],
           "events": [
+            {
+              "name": "contour:break-change",
+              "type": {
+                "text": "CustomEvent<{ layer, value, breaks, index, method }>"
+              },
+              "description": "Dispatched by contour-map-legend."
+            },
+            {
+              "name": "contour:route-select",
+              "type": {
+                "text": "CustomEvent<{ index, mode, label }>"
+              },
+              "description": "Dispatched by contour-map-legend."
+            },
             {
               "name": "contour:select",
               "type": {
@@ -23631,6 +23831,62 @@
                 "text": "string | null"
               },
               "attribute": "breakpoint"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "ContourElement",
+          "tagName": "contour-route-panel",
+          "customElement": true,
+          "description": "Contour component c-route-panel (complete-widget).",
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-route-panel."
+            },
+            {
+              "name": "legs",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-route-panel."
+            },
+            {
+              "name": "summary",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-route-panel."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "legs",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "legs"
+            },
+            {
+              "kind": "field",
+              "name": "summary",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "summary"
             }
           ]
         },
@@ -29285,6 +29541,13 @@
               "description": "Attribute for c-style-panel."
             },
             {
+              "name": "pitch",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-style-panel."
+            },
+            {
               "name": "property",
               "type": {
                 "text": "string"
@@ -29297,6 +29560,13 @@
                 "text": "string"
               },
               "description": "Attribute for c-style-panel."
+            },
+            {
+              "name": "terrain",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-style-panel."
             },
             {
               "name": "title",
@@ -29373,6 +29643,14 @@
             },
             {
               "kind": "field",
+              "name": "pitch",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "pitch"
+            },
+            {
+              "kind": "field",
               "name": "property",
               "type": {
                 "text": "string | null"
@@ -29389,6 +29667,14 @@
             },
             {
               "kind": "field",
+              "name": "terrain",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "terrain"
+            },
+            {
+              "kind": "field",
               "name": "title",
               "type": {
                 "text": "string | null"
@@ -29400,7 +29686,7 @@
             {
               "name": "contour:break-change",
               "type": {
-                "text": "CustomEvent<{ layer, value }>"
+                "text": "CustomEvent<{ layer, value, breaks, index, method }>"
               },
               "description": "Dispatched by contour-style-panel."
             },
@@ -29408,6 +29694,13 @@
               "name": "contour:layer-opacity",
               "type": {
                 "text": "CustomEvent<{ layerId, name, opacity }>"
+              },
+              "description": "Dispatched by contour-style-panel."
+            },
+            {
+              "name": "contour:map-control",
+              "type": {
+                "text": "CustomEvent<{ control, value }>"
               },
               "description": "Dispatched by contour-style-panel."
             },
@@ -30348,6 +30641,13 @@
               "description": "Boolean attribute for c-tabs."
             },
             {
+              "name": "data-url-state",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-tabs."
+            },
+            {
               "name": "empty",
               "type": {
                 "text": "string"
@@ -30485,6 +30785,14 @@
                 "text": "boolean"
               },
               "attribute": "closable"
+            },
+            {
+              "kind": "field",
+              "name": "dataUrlState",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "data-url-state"
             },
             {
               "kind": "field",
@@ -34505,6 +34813,14 @@
         },
         {
           "kind": "custom-element-definition",
+          "name": "contour-choropleth-legend",
+          "declaration": {
+            "name": "ContourElement",
+            "module": "dist/contour-wc.esm.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
           "name": "contour-cluster",
           "declaration": {
             "name": "ContourElement",
@@ -35137,6 +35453,14 @@
         },
         {
           "kind": "custom-element-definition",
+          "name": "contour-isoline-field",
+          "declaration": {
+            "name": "ContourElement",
+            "module": "dist/contour-wc.esm.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
           "name": "contour-kbd",
           "declaration": {
             "name": "ContourKbdElement",
@@ -35596,6 +35920,14 @@
           "name": "contour-responsive-content",
           "declaration": {
             "name": "ContourResponsiveContentElement",
+            "module": "dist/contour-wc.esm.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "contour-route-panel",
+          "declaration": {
+            "name": "ContourElement",
             "module": "dist/contour-wc.esm.js"
           }
         },
@@ -37571,7 +37903,10 @@
       "name": "contour:break-change",
       "keys": [
         "layer",
-        "value"
+        "value",
+        "breaks",
+        "index",
+        "method"
       ]
     },
     {
@@ -37831,7 +38166,16 @@
         "distance",
         "elevation",
         "series",
-        "unit"
+        "unit",
+        "lat",
+        "lng"
+      ]
+    },
+    {
+      "name": "contour:elevation-marker",
+      "keys": [
+        "lat",
+        "lng"
       ]
     },
     {
@@ -37971,6 +38315,13 @@
       ]
     },
     {
+      "name": "contour:layer-time",
+      "keys": [
+        "key",
+        "inRange"
+      ]
+    },
+    {
       "name": "contour:layer-toggle",
       "keys": [
         "layerId",
@@ -38009,7 +38360,8 @@
     {
       "name": "contour:map-control",
       "keys": [
-        "control"
+        "control",
+        "value"
       ]
     },
     {
@@ -38021,7 +38373,9 @@
     },
     {
       "name": "contour:map-attach",
-      "keys": []
+      "keys": [
+        "capabilities"
+      ]
     },
     {
       "name": "contour:map-ready",
@@ -38148,6 +38502,14 @@
         "height",
         "value",
         "width"
+      ]
+    },
+    {
+      "name": "contour:route-select",
+      "keys": [
+        "index",
+        "mode",
+        "label"
       ]
     },
     {

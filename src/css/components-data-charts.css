@@ -604,6 +604,31 @@
     background-image: repeating-linear-gradient(90deg, var(--c, var(--chart-12)) 0 2px, transparent 2px 4px);
   }
 
+  /* Band series: filled area between upper/lower bounds with low-alpha fill and dashed edge. */
+  .c-chart__band {
+    fill: color-mix(in oklab, var(--c, var(--chart-1)) 18%, transparent);
+    stroke: var(--c, var(--chart-1));
+    stroke-width: 1.25;
+    stroke-dasharray: 4 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .c-chart__band-centre {
+    fill: var(--c, var(--chart-1));
+    stroke: var(--color-surface-1);
+    stroke-width: 1.5;
+  }
+
+  /* Legend swatch for band series: shows the fill + dashed edge pattern. */
+  .c-chart__legend-swatch[data-style="band"] {
+    inline-size: var(--space-md);
+    block-size: var(--space-sm);
+    border-radius: 2px;
+    background: color-mix(in oklab, var(--c, var(--chart-1)) 18%, transparent);
+    border-block-start: 2px dashed var(--c, var(--chart-1));
+  }
+
   .c-chart__point {
     fill: var(--c, var(--chart-1));
   }

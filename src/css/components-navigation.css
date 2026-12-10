@@ -205,6 +205,9 @@
   .c-segmented {
     display: inline-flex;
     flex: 0 0 auto;
+    /* R37-003: never stretch in a flex-column parent (blockified flex items
+       stretch by default — the map panel rendered a 350px pill). */
+    align-self: flex-start;
     /* R36-091: shared control height so segmented rows align with
        buttons/inputs beside them; options stretch to fill. */
     min-block-size: var(--control-height);

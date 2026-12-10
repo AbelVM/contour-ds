@@ -33,7 +33,7 @@ export default {
       owner: "Contour maintainers",
       rootCause: "catalogue renders all registered elements without per-element a11y review",
       mitigation: "promote mature elements to focused stories with dedicated a11y tests",
-      review: "2026-12-01",
+      review: "2027-01-09",
     },
   },
 };

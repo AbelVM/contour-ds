@@ -833,6 +833,37 @@
   [data-theme="light"] { color-scheme: light; }
   [data-theme="dark"] { color-scheme: dark; }
 
+  /* R37-046: high-contrast branch. Same light-dark() resolution (works under
+     either scheme); text pushed to ≥7:1 territory and edges/focus to ≥3:1
+     with margin, asserted by contrast-and-aria's HC clause. Opt-in via
+     data-theme="contrast-more" on any subtree root. */
+  [data-theme="contrast-more"] {
+    --color-text: light-dark(oklch(13% 0.02 230), oklch(96% 0.008 230));
+    --color-text-strong: light-dark(oklch(7% 0.02 230), oklch(99% 0.004 230));
+    --color-text-subtle: light-dark(oklch(27% 0.018 230), oklch(86% 0.014 230));
+    --color-text-muted: light-dark(oklch(32% 0.018 230), oklch(82% 0.014 230));
+    --color-border: light-dark(oklch(52% 0.014 230), oklch(68% 0.018 230));
+    --color-border-strong: light-dark(oklch(38% 0.018 230), oklch(78% 0.02 230));
+    --color-control-edge: light-dark(oklch(32% 0.018 230), oklch(80% 0.02 230));
+  }
+
+  /* R37-046: colourblind-safe categorical chart branch (Okabe–Ito palette,
+     light-dark() pairs). Opt-in via data-chart-theme="cvd" on any subtree
+     root. Dash patterns remain the primary series channel; this branch
+     removes hue-only ambiguity under deuteranopia/protanopia. The sequential
+     ramp is already lightness-monotonic and needs no branch. */
+  [data-chart-theme="cvd"] {
+    /* Lightness steps are spread so every pair separates by luminance alone
+       (gate floor 1.1 pairwise); hues follow Okabe–Ito. */
+    --chart-1: light-dark(oklch(44% 0.11 240), oklch(64% 0.12 240));
+    --chart-2: light-dark(oklch(66% 0.15 75), oklch(86% 0.15 75));
+    --chart-3: light-dark(oklch(50% 0.12 165), oklch(66% 0.13 165));
+    --chart-4: light-dark(oklch(58% 0.17 45), oklch(76% 0.17 45));
+    --chart-5: light-dark(oklch(62% 0.11 340), oklch(60% 0.11 340));
+    --chart-6: light-dark(oklch(70% 0.11 225), oklch(80% 0.11 225));
+    --chart-7: light-dark(oklch(48% 0.16 105), oklch(90% 0.16 105));
+  }
+
 }
 
 /* CONTOUR — Base: reset, theme, typography, layout primitives */
@@ -1487,10 +1518,12 @@
     gap: var(--space-xs);
     text-decoration: none;
     color: var(--color-text-strong);
+    /* R37-001: the wordmark never shrinks — header pressure yields via the
+       nav (which wraps/hides), never by breaking the brand mid-word. */
+    flex: none;
   }
   .c-brand > * {
     min-inline-size: 0;
-    overflow-wrap: anywhere;
   }
 
   .c-brand__name {
@@ -1499,6 +1532,11 @@
     font-size: calc(1.05rem * var(--density, 1));
     letter-spacing: 0.01em;
     text-transform: uppercase;
+    /* R37-001: `overflow-wrap: anywhere` on the blanket parent rule let
+       flex shrink the name below content width and break it mid-word
+       ("CONTOU/R" at 390px). The name is one word: nowrap, always. */
+    white-space: nowrap;
+    overflow-wrap: normal;
   }
 
   .c-brand__tag {
@@ -1514,6 +1552,19 @@
 /* On narrow screens, version tag hides first — wordmark carries identity. */
   @media (width < 30rem) {
     .c-brand__tag {
+      display: none;
+    }
+  }
+
+  /* R37-001: header text CTAs yield when the HEADER ITSELF is narrow
+     (container query, not viewport — a header in a 320px shell on a wide
+     viewport must yield too, and the header stories assert exactly that).
+     Icon actions stay; the wordmark never shrinks or wraps. */
+  .c-header {
+    container-type: inline-size;
+  }
+  @container (inline-size < 30rem) {
+    .c-header__actions .c-btn:not(.c-btn--icon) {
       display: none;
     }
   }
@@ -1547,12 +1598,31 @@
   }
   .c-header__inner > * {
     min-inline-size: 0;
-    overflow-wrap: anywhere;
+    /* R37-001: no blanket `overflow-wrap: anywhere` — it inherits into the
+       brand wordmark and buttons, breaking short labels mid-word under
+       header pressure. Children own their wrapping (name: nowrap,
+       nav links: nowrap+ellipsis, buttons: break-word). */
   }
 
   @container (inline-size < 32rem) {
-    .c-header__inner { gap: var(--space-sm); }
-    .c-header__nav a { padding: var(--space-xs) var(--space-2xs); font-size: var(--type-xs); }
+    .c-header__inner { gap: var(--space-2xs); }
+    .c-header__nav a { padding: var(--space-xs) var(--space-3xs); font-size: var(--type-xs); }
+    /* R37-001 follow-up: .container's viewport-relative gutter (up to 2.5rem
+       a side) starves a narrow header shell — brand (flex:none) + nav +
+       icon actions overflowed by ~25px at 320px (header stories). Tighten
+       the gutter inside the header only; page containers keep theirs. */
+    .c-header__inner { inline-size: min(100% - (var(--space-sm) * 2), var(--container-xl)); }
+    /* Long localized wordmarks ellipsize instead of overflowing (normal
+       names fit and never reach this); the full name stays in the
+       accessibility tree and the link's href context. */
+    .c-brand { flex: 0 1 auto; }
+    .c-brand__name { overflow: hidden; text-overflow: ellipsis; }
+    /* Icon actions never shrink below their target size — pressure goes to
+       the ellipsizable brand/nav instead (a shrunk 31px icon button was the
+       last 9px of overflow at 320px). The container is pinned too, or it
+       shrinks around the pinned button and the button overflows it. */
+    .c-header__actions { flex: none; }
+    .c-header__actions > * { flex: none; }
   }
 
   .c-header__nav {
@@ -1564,7 +1634,6 @@
   }
   .c-header__nav > * {
     min-inline-size: 0;
-    overflow-wrap: anywhere;
   }
 
   .c-header__nav a {
@@ -1607,7 +1676,6 @@
   }
   .c-header__actions > * {
     min-inline-size: 0;
-    overflow-wrap: anywhere;
   }
 
   .c-header__nav + .c-header__actions {
@@ -1713,9 +1781,11 @@
     text-decoration: none;
     /* R33-37: wrap long labels instead of overflowing the page (short labels
        render identically to nowrap). The max size gives normal white-space a
-       width to wrap at. */
+       width to wrap at. R37-016: `break-word`, not `anywhere` — a shrunk
+       button must never break a short label mid-word ("Exp/ort"); break-word
+       only breaks a word that alone exceeds the box. */
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     max-inline-size: 100%;
     cursor: pointer;
     touch-action: manipulation;
@@ -2005,7 +2075,7 @@
        plus `text-overflow` on an inline-flex did nothing for the text and cut a
        long label mid-word. Wrapping keeps the content and the reading order. */
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   .c-badge--primary {
@@ -2208,7 +2278,7 @@
   }
   .c-shortcut-row > * {
     min-inline-size: 0;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   .c-shortcut-row__label {
@@ -2222,7 +2292,7 @@
   }
   .c-shortcut-row__keys > * {
     min-inline-size: 0;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 }
 
@@ -2862,6 +2932,9 @@
   .c-segmented {
     display: inline-flex;
     flex: 0 0 auto;
+    /* R37-003: never stretch in a flex-column parent (blockified flex items
+       stretch by default — the map panel rendered a 350px pill). */
+    align-self: flex-start;
     /* R36-091: shared control height so segmented rows align with
        buttons/inputs beside them; options stretch to fill. */
     min-block-size: var(--control-height);
@@ -8668,6 +8741,14 @@
     min-inline-size: 0;
  /* .c-kpi is a size container (intrinsic 0); give cluster children flex: 1 1 0 so they take their share instead of collapsing to padding. */
   }
+  /* R36-055 (padding half, resolved R37): a container query cannot restyle
+     the container itself, and cqi units on .c-kpi resolve against the nearest
+     ANCESTOR container (or viewport fallback) — never the KPI's own width.
+     A self-padding step is therefore not expressible in pure CSS; the dead
+     @container self-rule was deleted rather than left documenting behaviour
+     that does not occur. Consumers needing the step wrap the KPI in a
+     container (e.g. .c-panel) and step padding there, or set padding locally.
+     The value step below works because it targets a descendant. */
   .c-cluster > .c-kpi {
     flex: 1 1 0;
   }
@@ -9724,6 +9805,31 @@
   }
   .c-legend__swatch--line[data-series="12"] {
     background-image: repeating-linear-gradient(90deg, var(--c, var(--chart-12)) 0 2px, transparent 2px 4px);
+  }
+
+  /* Band series: filled area between upper/lower bounds with low-alpha fill and dashed edge. */
+  .c-chart__band {
+    fill: color-mix(in oklab, var(--c, var(--chart-1)) 18%, transparent);
+    stroke: var(--c, var(--chart-1));
+    stroke-width: 1.25;
+    stroke-dasharray: 4 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .c-chart__band-centre {
+    fill: var(--c, var(--chart-1));
+    stroke: var(--color-surface-1);
+    stroke-width: 1.5;
+  }
+
+  /* Legend swatch for band series: shows the fill + dashed edge pattern. */
+  .c-chart__legend-swatch[data-style="band"] {
+    inline-size: var(--space-md);
+    block-size: var(--space-sm);
+    border-radius: 2px;
+    background: color-mix(in oklab, var(--c, var(--chart-1)) 18%, transparent);
+    border-block-start: 2px dashed var(--c, var(--chart-1));
   }
 
   .c-chart__point {
@@ -12055,6 +12161,303 @@
     opacity: 0.55;
   }
 
+  /* R37-027: choropleth breaks legend — the breaks editor a choropleth layer
+     needs on top of the plain map legend: a histogram of the underlying
+     values, one slider handle per interior break, the class rows (swatch,
+     label, count) those breaks define, and the classification-method switch.
+     The engine owns the data and recomputes classes; this block only edits
+     breaks/method and reports them (contour:break-change). */
+  .c-choropleth-legend {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-1);
+    inline-size: 100%;
+  }
+  .c-choropleth-legend__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+  .c-choropleth-legend__title {
+    font-size: var(--type-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-strong);
+  }
+  .c-choropleth-legend__methods {
+    align-self: flex-start;
+  }
+  .c-choropleth-legend__histogram {
+    display: block;
+    inline-size: 100%;
+    block-size: 3rem;
+  }
+  .c-choropleth-legend__histogram rect {
+    fill: var(--chart-seq-5);
+  }
+  .c-choropleth-legend__histogram-break {
+    stroke: var(--color-text-strong);
+    stroke-width: 1;
+  }
+  .c-choropleth-legend__breaks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+  .c-choropleth-legend__break {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .c-choropleth-legend__break-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    font-size: var(--type-xs);
+    color: var(--color-text-subtle);
+  }
+  .c-choropleth-legend__break-value {
+    color: var(--color-text-strong);
+    font-variant-numeric: tabular-nums;
+  }
+  .c-choropleth-legend__break-input {
+    inline-size: 100%;
+    min-block-size: 1.5rem;
+    margin: 0;
+    accent-color: var(--color-primary);
+  }
+  .c-choropleth-legend__classes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .c-choropleth-legend__class {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    inline-size: 100%;
+    min-block-size: 1.5rem;
+    padding: var(--space-2xs) var(--space-xs);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--type-sm);
+    text-align: start;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-standard);
+  }
+  .c-choropleth-legend__class:hover {
+    background: var(--color-surface-2);
+  }
+  .c-choropleth-legend__class:active {
+    transform: translateY(1px);
+  }
+  .c-choropleth-legend__class[aria-pressed="false"] {
+    opacity: 0.55;
+  }
+  .c-choropleth-legend__swatch {
+    flex: none;
+    inline-size: 0.7rem;
+    block-size: 0.7rem;
+    border-radius: 2px;
+    background: var(--c, var(--color-border));
+  }
+  .c-choropleth-legend__class-label {
+    flex: 1;
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+  }
+  .c-choropleth-legend__class-count {
+    font-family: var(--font-mono);
+    font-size: var(--type-micro);
+    color: var(--color-text-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+  .c-choropleth-legend__method:focus-visible,
+  .c-choropleth-legend__class:focus-visible,
+  .c-choropleth-legend__break-input:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+  @media (forced-colors: active) {
+    .c-choropleth-legend__histogram rect {
+      fill: CanvasText;
+    }
+    .c-choropleth-legend__histogram-break {
+      stroke: Highlight;
+    }
+    .c-choropleth-legend__swatch {
+      border: 1px solid CanvasText;
+    }
+  }
+
+  /* R37-026: route panel — itinerary chrome for a computed route. The engine
+     computes legs (Libreship's omt-router adapter); this block renders them:
+     mode chip, instruction, distance/duration meta, expandable steps, and a
+     summary footer. Selecting a leg emits contour:route-select. */
+  .c-route-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-1);
+    inline-size: 100%;
+  }
+  .c-route-panel__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+  .c-route-panel__title {
+    font-size: var(--type-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-strong);
+  }
+  .c-route-panel__legs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .c-route-panel__leg {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-xs);
+    inline-size: 100%;
+    padding: var(--space-xs);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard);
+  }
+  .c-route-panel__leg:hover {
+    background: var(--color-surface-2);
+  }
+  .c-route-panel__leg:active {
+    transform: translateY(1px);
+  }
+  .c-route-panel__leg:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+  .c-route-panel__leg.is-active {
+    background: var(--color-surface-2);
+    border-color: var(--color-border);
+  }
+  .c-route-panel__mode {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-2xs);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-2);
+    color: var(--color-text-strong);
+    font-size: var(--type-micro);
+    font-weight: var(--weight-semibold);
+  }
+  .c-route-panel__mode svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+  .c-route-panel__leg-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-inline-size: 0;
+  }
+  .c-route-panel__leg-label {
+    font-size: var(--type-sm);
+    font-weight: var(--weight-medium);
+    overflow-wrap: break-word;
+  }
+  .c-route-panel__leg-meta {
+    font-size: var(--type-xs);
+    color: var(--color-text-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+  .c-route-panel__steps {
+    margin: 0;
+    padding-inline-start: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+    font-size: var(--type-xs);
+    color: var(--color-text-subtle);
+  }
+  /* Author display:flex would override the hidden attribute — steps must
+     stay collapsed until their leg is selected. */
+  .c-route-panel__steps[hidden] {
+    display: none;
+  }
+  .c-route-panel__step {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+  .c-route-panel__step-distance {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .c-route-panel__summary {
+    border-block-start: 1px solid var(--color-border);
+    padding-block-start: var(--space-xs);
+    font-size: var(--type-xs);
+    color: var(--color-text-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* R37-025: isoline field — generated contour texture (marching squares over
+     a seeded field; lines of one field never cross). Decorative: the host is
+     sized by the consumer (commonly absolute inset:0 inside a plate) and the
+     SVG slices to fill. Colour follows currentColor at reduced opacity so it
+     sits quietly under content in both themes. */
+  .c-isoline-field {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    color: var(--color-border-strong);
+    overflow: hidden;
+  }
+  .c-isoline-field__svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .c-isoline-field__svg path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+    opacity: 0.55;
+  }
+  @media (forced-colors: active) {
+    .c-isoline-field__svg path {
+      stroke: CanvasText;
+      opacity: 0.4;
+    }
+  }
+  @media (prefers-reduced-data: reduce) {
+    .c-isoline-field__svg path {
+      opacity: 0.3;
+    }
+  }
+
   /* R31-154: a map layer is a shape first, a colour second. A point/line/
      polygon/raster/heatmap layer is not three coloured squares in a 12-layer
      panel — the type is the primary channel, colour the secondary. The shape
@@ -12332,6 +12735,45 @@
       border-inline-start: none;
     }
   }
+
+  /* R37-030: pitch slider + terrain toggle in contour-style-panel. Gated by
+     the host map-area's capabilities (R37-089); absent from the DOM when
+     unsupported, so these rules only matter when rendered. */
+  .c-style-panel__pitch {
+    flex: 1;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    min-block-size: var(--target-option);
+    accent-color: var(--color-primary);
+  }
+  .c-style-panel__terrain {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: max(24px, calc(1.5rem * var(--density, 1)));
+    min-block-size: max(24px, calc(1.5rem * var(--density, 1)));
+    padding: 0 var(--space-2xs);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-2);
+    color: var(--color-text);
+    cursor: pointer;
+    font-size: var(--type-xs);
+  }
+  .c-style-panel__terrain:focus-visible {
+    outline: var(--focus-width) solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+  .c-style-panel__terrain[aria-pressed="true"] {
+    border-color: var(--color-primary);
+    color: var(--color-primary-text);
+    background: var(--color-primary-soft);
+  }
+  .c-style-panel__terrain:hover { background: var(--color-surface-3); }
+
+  /* R37-029: time-aware layer rows outside the slider's current time dim
+     (the toggle also carries aria-disabled; the row stays in the DOM). */
+  .c-layer-panel__item.is-out-of-range { opacity: .4; }
 }
 
 /* CONTOUR — Data & dashboard components */
@@ -14015,6 +14457,13 @@
   .c-cta__actions > * {
     min-inline-size: 0;
   }
+  /* R37-002: CTA buttons stack full-width on narrow screens instead of
+     shrink-wrapping their labels onto one row. */
+  @media (width < 30rem) {
+    .c-cta__actions > * {
+      flex: 1 1 100%;
+    }
+  }
 
 /* 4. PRICING */
   .c-pricing {
@@ -14417,7 +14866,9 @@
       margin-block-start: var(--space-md);
     }
     .c-landing-hero__actions > * {
-      flex: 1 1 14rem;
+      /* R37-002: stack full-width below 30rem. `1 1 14rem` shrank both
+         buttons onto one row and wrapped their labels to two lines. */
+      flex: 1 1 100%;
     }
     .c-landing-hero__preview {
       border-radius: var(--radius-xl);
@@ -14779,6 +15230,21 @@
     }
     .c-dash-toolbar__actions > * {
       flex: 0 0 auto;
+    }
+    /* R37-005: scroll-driven edge fade (tabs pattern, R35-023) so the hidden
+       scrollbar does not hide that the strip scrolls. No-op when the strip
+       does not overflow. */
+    .c-dash-toolbar__actions {
+      mask-image: linear-gradient(to right, currentColor 0, currentColor 100%);
+    }
+    @supports (animation-timeline: scroll()) {
+      .c-dash-toolbar__actions {
+        animation: c-dash-toolbar-fade linear both;
+        animation-timeline: scroll(self inline);
+      }
+    }
+    @keyframes c-dash-toolbar-fade {
+      to { mask-image: linear-gradient(to right, transparent 0, currentColor 1.5rem, currentColor calc(100% - 1.5rem), transparent 100%); }
     }
   }
 

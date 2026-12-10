@@ -210,6 +210,11 @@
           "name": "Chip",
           "warning": "No static snippet: `meta.component` is not set."
         },
+        "contour-elements--choropleth-legend": {
+          "id": "contour-elements--choropleth-legend",
+          "name": "Choropleth Legend",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
         "contour-elements--cluster": {
           "id": "contour-elements--cluster",
           "name": "Cluster",
@@ -605,6 +610,11 @@
           "name": "Isochrone",
           "warning": "No static snippet: `meta.component` is not set."
         },
+        "contour-elements--isoline-field": {
+          "id": "contour-elements--isoline-field",
+          "name": "Isoline Field",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
         "contour-elements--kbd": {
           "id": "contour-elements--kbd",
           "name": "Kbd",
@@ -893,6 +903,11 @@
         "contour-elements--responsive-content": {
           "id": "contour-elements--responsive-content",
           "name": "Responsive Content",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--route-panel": {
+          "id": "contour-elements--route-panel",
+          "name": "Route Panel",
           "warning": "No static snippet: `meta.component` is not set."
         },
         "contour-elements--row": {

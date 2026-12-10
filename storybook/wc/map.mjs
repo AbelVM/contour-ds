@@ -260,7 +260,7 @@ class ContourLayerPanel extends ContourBase {
            const tg = el.querySelector(".c-layer-panel__toggle");
            const visible = tg ? (tg.hasAttribute("aria-pressed") ? tg.getAttribute("aria-pressed") === "true" : !!tg.checked) : true;
            const cap = el.querySelector(".c-layer-panel__caption");
-           return { name: nm ? nm.textContent : "", visible, caption: cap ? cap.textContent : (el.dataset.caption || undefined) };
+           return { name: nm ? nm.textContent : "", visible, caption: cap ? cap.textContent : (el.dataset.caption || undefined), timeFrom: el.dataset.timeFrom, timeTo: el.dataset.timeTo };
          });
         authoredLayerItems.forEach((el) => el.remove());
       } else if (items) {
@@ -299,6 +299,11 @@ class ContourLayerPanel extends ContourBase {
            const item = document.createElement("div");
            item.className = "c-layer-panel__item" + (it.dragging ? " c-layer-panel__item--dragging" : "");
            item.dataset.layerId = layerId;
+           if (typeof it === "object" && it && it.timeFrom != null) item.dataset.timeFrom = String(it.timeFrom);
+           if (typeof it === "object" && it && it.timeTo != null) item.dataset.timeTo = String(it.timeTo);
+           // support JSON keys time-from/time-to too
+           if (typeof it === "object" && it && it["time-from"] != null) item.dataset.timeFrom = String(it["time-from"]);
+           if (typeof it === "object" && it && it["time-to"] != null) item.dataset.timeTo = String(it["time-to"]);
              // Drag handle: focusable grip for keyboard reorder (CDS-049).
              // R31-89: gated by allow-reorder (default on), like the other
              // per-layer controls, so a consumer can drop it.
@@ -517,8 +522,36 @@ class ContourLayerPanel extends ContourBase {
              this.dispatchEvent(new CustomEvent("contour:layer-reorder", { bubbles: true, composed: true, detail: { layerIds } }));
            }
          });
+      // R37-029: time-aware layer panel
+      const hasSlider = () => !!document.querySelector("contour-time-slider");
+      const parseTime = (v) => { if (v == null) return NaN; const n = Number(v); if (!Number.isNaN(n) && String(v).trim() !== "") return n; const d = Date.parse(v); return Number.isNaN(d) ? NaN : d; };
+      const applyTime = (raw) => {
+        if (!hasSlider()) return;
+        const cur = parseTime(raw);
+        this.querySelectorAll(".c-layer-panel__item").forEach((item) => {
+          const from = item.dataset.timeFrom;
+          const to = item.dataset.timeTo;
+          if (from == null && to == null) return;
+          const f = from != null ? parseTime(from) : -Infinity;
+          const t = to != null ? parseTime(to) : Infinity;
+          const inRange = Number.isNaN(cur) ? true : (cur >= f && cur <= t);
+          if (item._timeInRange === inRange) return;
+          item._timeInRange = inRange;
+          item.classList.toggle("is-out-of-range", !inRange);
+          const tg = item.querySelector(".c-layer-panel__toggle");
+          if (tg) tg.setAttribute("aria-disabled", String(!inRange));
+          const layerId = item.dataset.layerId || "";
+          const name = item.querySelector(".c-layer-panel__name")?.textContent || "";
+          this.dispatchEvent(new CustomEvent("contour:layer-time", { bubbles: true, composed: true, detail: { key: layerId || name, inRange } }));
+        });
+      };
+      this._timeHandler = (e) => { if (!hasSlider()) return; applyTime(e?.detail?.value); };
+      // R37-019 pattern: AbortController-backed — disconnect aborts, so the
+      // document listener never outlives the panel (leak-gate clean).
+      this.listen(document, "contour:time-change", this._timeHandler);
      }
   }
+
 define("contour-layer-panel", ContourLayerPanel);
 class ContourTimeSlider extends ContourBase {
     static get observed() { return ["label", "value", "min", "max", "loop", "speed", "speeds", "show-loop", "loop-label", "current-time", "time-format", "is-playing", "play-label", "pause-label", "time-label", "speed-label"]; }
@@ -1497,6 +1530,20 @@ class ContourMapArea extends ContourBase {
         this._detachEngine();
         this._map = map || null;
         this._mapReadySent = false;
+        // R37-089: capability negotiation. The engine declares booleans over
+        // the contract keys (pitch/terrain/keyboardNav/featureState/threeD/
+        // bearing) on the instance; undeclared means unsupported. Merged over
+        // all-false defaults, exposed via getCapabilities() and the
+        // data-capabilities attribute (space-separated true keys) for CSS.
+        {
+          const declared = (map && (map.__contourCapabilities || map.contourCapabilities)) || {};
+          const caps = { pitch: false, terrain: false, keyboardNav: false, featureState: false, threeD: false, bearing: false };
+          for (const k of Object.keys(caps)) if (typeof declared[k] === "boolean") caps[k] = declared[k];
+          this._capabilities = caps;
+          const on = Object.keys(caps).filter((k) => caps[k]);
+          if (on.length) this.setAttribute("data-capabilities", on.join(" "));
+          else this.removeAttribute("data-capabilities");
+        }
         // R31-84: the `data-map` hook is the engine container the seam fills
         // (`.c-map-slot > [data-map]`). If it has zero size at attach time the
         // engine cannot render — usually a hidden tab or a display:none
@@ -1539,7 +1586,7 @@ class ContourMapArea extends ContourBase {
             this._mapRO.observe(this);
           } catch (e) { this._mapRO = null; }
         }
-        this.dispatchEvent(new CustomEvent("contour:map-attach", { bubbles: true, composed: true }));
+        this.dispatchEvent(new CustomEvent("contour:map-attach", { bubbles: true, composed: true, detail: { capabilities: { ...(this._capabilities || {}) } } }));
         this._emitViewport();
         // R34-160: WebGL context-loss recovery. A lost context is recoverable —
         // the engine restores itself and keeps its viewport/data — so the seam
@@ -1576,6 +1623,8 @@ class ContourMapArea extends ContourBase {
       this.detachMap = () => {
         this._detachEngine();
         this._map = null;
+        this._capabilities = null;
+        this.removeAttribute("data-capabilities");
         this.dispatchEvent(new CustomEvent("contour:map-detach", { bubbles: true, composed: true }));
       };
       if (!this.hasOwnProperty("map")) {
@@ -1595,6 +1644,8 @@ class ContourMapArea extends ContourBase {
         if (!m || typeof m.flyTo !== "function") return;
         try { m.flyTo(options); } catch (e) { /* engine API mismatch */ }
       };
+      // R37-089: negotiated capabilities (all-false before attach / after detach).
+      this.getCapabilities = () => ({ pitch: false, terrain: false, keyboardNav: false, featureState: false, threeD: false, bearing: false, ...(this._capabilities || {}) });
       // Chrome wiring (the documented recipe): attachMap(map) then
       // attachChrome(map) and the authored zoom buttons, readout and compass
       // drive the live engine. Engine-agnostic — it only uses the map-like
@@ -1687,13 +1738,28 @@ class ContourMapArea extends ContourBase {
           draw();
         }
       };
-      this.addEventListener("click", (e) => {
-        const btn = e.target && e.target.closest ? e.target.closest(".c-map-slot__control") : null;
-        if (!btn || !this.contains(btn)) return;
-        this.dispatchEvent(new CustomEvent("contour:map-control", { bubbles: true, composed: true, detail: { control: btn.textContent } }));
-      });
+        this.addEventListener("click", (e) => {
+          const btn = e.target && e.target.closest ? e.target.closest(".c-map-slot__control") : null;
+          if (!btn || !this.contains(btn)) return;
+          this.dispatchEvent(new CustomEvent("contour:map-control", { bubbles: true, composed: true, detail: { control: btn.textContent } }));
+        });
+        // R37-028: elevation-to-map crosshair. A contour-elevation sharing the
+        // page dispatches contour:elevation-select {distance, elevation, lat,
+        // lng} while its profile is scrubbed. The seam has no marker API pattern
+        // (grep: none in map.mjs), so it reports the interpolated coordinate as
+        // contour:elevation-marker for the consumer/engine to render; an engine
+        // that does expose setMarker/marker can handle the event instead.
+        // Listen on the document, not the host: the profile is typically a
+        // sibling (docked beside the map), so the event never passes through
+        // this element. AbortController-backed via listen() — disconnect
+        // removes it. The lat/lng guard below ignores unrelated selects.
+        this.listen(this.ownerDocument || document, "contour:elevation-select", (e) => {
+          const d = e && e.detail ? e.detail : {};
+          if (d.lat == null || d.lng == null) return;
+          this.dispatchEvent(new CustomEvent("contour:elevation-marker", { bubbles: true, composed: true, detail: { lat: d.lat, lng: d.lng } }));
+        });
+      }
     }
-  }
   define("contour-map-area", ContourMapArea);
 class ContourMapPanel extends ContourBase {
     static get observed() { return ["title"]; }
@@ -1967,7 +2033,7 @@ class ContourMapLegend extends ContourBase {
           detail: { index: rows().indexOf(row), key, label: key, value: !next },
         }));
       };
-      this.addEventListener("click", (e) => {
+      this.listen(this, "click", (e) => {
         const h = e.target && e.target.closest ? e.target.closest(".c-map-legend__head") : null;
         if (h && this.contains(h)) { this.toggleAttribute("collapsed"); return; }
         if (!this.hasAttribute("selectable")) return;
@@ -1975,7 +2041,7 @@ class ContourMapLegend extends ContourBase {
         if (!row || !this.contains(row)) return;
         toggle(row);
       });
-      this.addEventListener("keydown", (e) => {
+      this.listen(this, "keydown", (e) => {
         if (!this.hasAttribute("selectable")) return;
         const row = e.target && e.target.closest ? e.target.closest(".c-map-legend__item") : null;
         if (!row || !this.contains(row)) return;
@@ -1995,3 +2061,482 @@ class ContourMapLegend extends ContourBase {
     }
   }
   define("contour-map-legend", ContourMapLegend);
+
+  // R37-027: choropleth breaks legend — the breaks editor ContourMapLegend's
+  // ramp lacks. Renders class rows (swatch + label + count) from `classes`, a
+  // histogram from `histogram` ([{from, to, count}], skipped when absent), one
+  // range handle per interior break (`breaks` is the full edge list, endpoints
+  // included, so the handles are breaks.slice(1, -1)), and the classification
+  // method switch (`method`: quantile | equal | natural). A handle change
+  // emits contour:break-change {breaks, value, index} with the updated full
+  // edge list; a method switch emits contour:break-change {method, breaks}
+  // and updates pressed state in place (method is controlled, like breaks);
+  // toggling a class row emits
+  // contour:select {index, key, label, value}. `breaks` is controlled — the
+  // consumer owns the array (and recomputes classes on a method switch) and
+  // writes it back; this element never writes its own `breaks`.
+  const CHOROPLETH_METHODS = [
+    { value: "quantile", label: "Quantile" },
+    { value: "equal", label: "Equal interval" },
+    { value: "natural", label: "Natural breaks" },
+  ];
+  const choroplethMethod = (host) => {
+    const raw = String(host.getAttribute("method") || "quantile").toLowerCase();
+    return CHOROPLETH_METHODS.some((m) => m.value === raw) ? raw : "quantile";
+  };
+  const parseChoroplethBreaks = (host) => {
+    const raw = host.getAttribute("breaks");
+    if (!raw) return [];
+    let nums = [];
+    try {
+      const p = JSON.parse(raw);
+      if (Array.isArray(p)) nums = p.map(Number).filter(Number.isFinite);
+      else warnBadJson(host, "breaks", new Error("expected an array"));
+    } catch (e) {
+      nums = raw.split(",").map((s) => Number(s.trim())).filter(Number.isFinite);
+      if (!nums.length) warnBadJson(host, "breaks", e);
+    }
+    return [...new Set(nums)].sort((a, b) => a - b);
+  };
+  const parseChoroplethArray = (host, name) => {
+    const raw = host.getAttribute(name);
+    if (!raw) return [];
+    try {
+      const p = JSON.parse(raw);
+      if (Array.isArray(p)) return p;
+      warnBadJson(host, name, new Error("expected an array"));
+      return [];
+    } catch (e) {
+      warnBadJson(host, name, e);
+      return [];
+    }
+  };
+  class ContourChoroplethLegend extends ContourBase {
+    static get observed() { return ["breaks", "classes", "method", "label", "histogram", "min", "max"]; }
+    static get properties() { return { breaks: { attribute: "breaks" }, classes: { attribute: "classes" }, method: { attribute: "method" }, label: { attribute: "label" }, histogram: { attribute: "histogram" }, min: { attribute: "min", type: Number }, max: { attribute: "max", type: Number } }; }
+    render() {
+      this.classList.add("c-choropleth-legend");
+      const label = this.getAttribute("label") || labelText(this, "choropleth-legend", "Choropleth breaks");
+      const head = this.ensure(".c-choropleth-legend__head", () => { const h = document.createElement("div"); h.className = "c-choropleth-legend__head"; return h; });
+      const title = this.ensure(".c-choropleth-legend__title", () => { const s = document.createElement("span"); s.className = "c-choropleth-legend__title"; return s; });
+      title.textContent = label;
+      if (!head.contains(title)) head.appendChild(title);
+      const breaks = parseChoroplethBreaks(this);
+      const classes = parseChoroplethArray(this, "classes").filter((c) => c && typeof c === "object");
+      const method = choroplethMethod(this);
+      const methods = this.ensure(".c-choropleth-legend__methods", () => { const g = document.createElement("div"); g.className = "c-segmented c-choropleth-legend__methods"; return g; });
+      methods.setAttribute("role", "group");
+      methods.setAttribute("aria-label", labelText(this, "classification-method", "Classification method"));
+      setHTML(methods, "");
+      CHOROPLETH_METHODS.forEach((m) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "c-segmented__option c-choropleth-legend__method";
+        btn.dataset.method = m.value;
+        btn.setAttribute("aria-pressed", m.value === method ? "true" : "false");
+        btn.textContent = m.label;
+        methods.appendChild(btn);
+      });
+      const numAttr = (name) => {
+        const raw = this.getAttribute(name);
+        return raw === null || raw === "" ? NaN : Number(raw);
+      };
+      const minAttr = numAttr("min");
+      const maxAttr = numAttr("max");
+      const histogram = parseChoroplethArray(this, "histogram")
+        .map((b) => (b && typeof b === "object" ? { from: Number(b.from), to: Number(b.to), count: Number(b.count) } : null))
+        .filter((b) => b && Number.isFinite(b.from) && Number.isFinite(b.to) && b.to > b.from && Number.isFinite(b.count) && b.count >= 0);
+      let histEl = this.querySelector(".c-choropleth-legend__histogram");
+      if (histogram.length) {
+        if (!histEl) {
+          histEl = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          histEl.classList.add("c-choropleth-legend__histogram");
+          this.appendChild(histEl);
+        }
+        const dataMin = Number.isFinite(minAttr) ? minAttr : Math.min(...histogram.map((b) => b.from), ...(breaks.length ? [breaks[0]] : []));
+        const dataMax = Number.isFinite(maxAttr) ? maxAttr : Math.max(...histogram.map((b) => b.to), ...(breaks.length ? [breaks[breaks.length - 1]] : []));
+        if (Number.isFinite(dataMin) && Number.isFinite(dataMax) && dataMax > dataMin) {
+          histEl.setAttribute("viewBox", "0 0 100 40");
+          histEl.setAttribute("preserveAspectRatio", "none");
+          histEl.setAttribute("aria-hidden", "true");
+          histEl.setAttribute("focusable", "false");
+          setHTML(histEl, "");
+          const maxCount = Math.max(...histogram.map((b) => b.count), 1);
+          const px = (v) => String(Math.round((((v - dataMin) / (dataMax - dataMin)) * 100) * 100) / 100);
+          histogram.forEach((b) => {
+            const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+            const h = (b.count / maxCount) * 40;
+            rect.setAttribute("x", px(b.from));
+            rect.setAttribute("y", String(Math.round((40 - h) * 100) / 100));
+            rect.setAttribute("width", px(b.to) - px(b.from) > 0 ? String(Math.round((px(b.to) - px(b.from)) * 100) / 100) : "0");
+            rect.setAttribute("height", String(Math.round(h * 100) / 100));
+            histEl.appendChild(rect);
+          });
+          breaks.slice(1, -1).forEach((v) => {
+            if (v <= dataMin || v >= dataMax) return;
+            const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            line.classList.add("c-choropleth-legend__histogram-break");
+            line.setAttribute("x1", px(v));
+            line.setAttribute("x2", px(v));
+            line.setAttribute("y1", "0");
+            line.setAttribute("y2", "40");
+            histEl.appendChild(line);
+          });
+        } else if (histEl) {
+          histEl.remove();
+          histEl = null;
+        }
+      } else if (histEl) {
+        histEl.remove();
+      }
+      const classLabel = (i) => {
+        const c = classes[i];
+        return c ? String(c.label || c.name || `Class ${i + 1}`) : `Class ${i + 1}`;
+      };
+      const interior = breaks.slice(1, -1);
+      let breaksBox = this.querySelector(".c-choropleth-legend__breaks");
+      if (interior.length) {
+        if (!breaksBox) { breaksBox = document.createElement("div"); breaksBox.className = "c-choropleth-legend__breaks"; this.appendChild(breaksBox); }
+        setHTML(breaksBox, "");
+        const rangeMin = Number.isFinite(minAttr) ? minAttr : breaks[0];
+        const rangeMax = Number.isFinite(maxAttr) ? maxAttr : breaks[breaks.length - 1];
+        if (!this._choroplethId) this._choroplethId = contourId("contour-choropleth-legend");
+        interior.forEach((v, i) => {
+          const breakIndex = i + 1;
+          const id = `${this._choroplethId}-break-${breakIndex}`;
+          const row = document.createElement("div");
+          row.className = "c-choropleth-legend__break";
+          const breakHead = document.createElement("div");
+          breakHead.className = "c-choropleth-legend__break-head";
+          const lab = document.createElement("label");
+          lab.className = "c-choropleth-legend__break-label";
+          lab.htmlFor = id;
+          lab.textContent = `Break ${breakIndex}`;
+          const out = document.createElement("span");
+          out.className = "c-choropleth-legend__break-value";
+          out.textContent = String(v);
+          breakHead.append(lab, out);
+          const input = document.createElement("input");
+          input.type = "range";
+          input.className = "c-choropleth-legend__break-input";
+          input.id = id;
+          input.dataset.index = String(breakIndex);
+          input.min = String(rangeMin);
+          input.max = String(rangeMax);
+          input.step = "any";
+          input.value = String(v);
+          input.setAttribute("aria-label", `Break between ${classLabel(breakIndex - 1)} and ${classLabel(breakIndex)}`);
+          row.append(breakHead, input);
+          breaksBox.appendChild(row);
+        });
+      } else if (breaksBox) {
+        breaksBox.remove();
+      }
+      let list = this.querySelector(".c-choropleth-legend__classes");
+      if (classes.length) {
+        if (!list) { list = document.createElement("ul"); list.className = "c-choropleth-legend__classes"; this.appendChild(list); }
+        // No role="group" on the <ul>: it would strip list semantics and
+        // orphan the <li> children (axe listitem). The title above names the
+        // list in reading order.
+        setHTML(list, "");
+        const hidden = this._choroplethHidden;
+        classes.forEach((c, i) => {
+          const name = String(c.label || c.name || `Class ${i + 1}`);
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "c-choropleth-legend__class";
+          btn.dataset.index = String(i);
+          btn.dataset.key = name;
+          btn.setAttribute("aria-pressed", hidden && hidden.has(name) ? "false" : "true");
+          const sw = document.createElement("span");
+          sw.className = "c-choropleth-legend__swatch";
+          sw.setAttribute("aria-hidden", "true");
+          sw.style.setProperty("--c", safeColor(c.color) || `var(--chart-seq-${(i % 7) + 1})`);
+          const labEl = document.createElement("span");
+          labEl.className = "c-choropleth-legend__class-label";
+          labEl.textContent = name;
+          btn.appendChild(sw);
+          btn.appendChild(labEl);
+          if (c.count !== undefined && c.count !== null && String(c.count) !== "") {
+            const cnt = document.createElement("span");
+            cnt.className = "c-choropleth-legend__class-count";
+            cnt.textContent = String(c.count);
+            btn.appendChild(cnt);
+          }
+          li.appendChild(btn);
+          list.appendChild(li);
+        });
+      } else if (list) {
+        list.remove();
+      }
+    }
+    enhance() {
+      if (this._wiredChoroplethLegend) return;
+      this._wiredChoroplethLegend = true;
+      // Delegated on the host (AGENTS rule 12): re-renders rebuild the
+      // buttons/inputs, so every listener lives here and looks nodes up
+      // per event.
+      this.listen(this, "click", (e) => {
+        const methodBtn = e.target && e.target.closest ? e.target.closest(".c-choropleth-legend__method") : null;
+        if (methodBtn && this.contains(methodBtn)) {
+          const method = String(methodBtn.dataset.method || "");
+          if (CHOROPLETH_METHODS.some((m) => m.value === method) && method !== choroplethMethod(this)) {
+            this.dispatchEvent(new CustomEvent("contour:break-change", {
+              bubbles: true,
+              composed: true,
+              detail: { method, breaks: parseChoroplethBreaks(this) },
+            }));
+            // Controlled (like breaks): never write our own observed `method`
+            // attribute — that re-enters render via attributeChangedCallback
+            // (wc-contract re-entrancy arm). Pressed state updates in place;
+            // the consumer owns the attribute and writes it back.
+            this.querySelectorAll(".c-choropleth-legend__method").forEach((b) => {
+              b.setAttribute("aria-pressed", String(b.dataset.method === method));
+            });
+          }
+          return;
+        }
+        const row = e.target && e.target.closest ? e.target.closest(".c-choropleth-legend__class") : null;
+        if (!row || !this.contains(row)) return;
+        const key = row.dataset.key || row.textContent.trim();
+        const hidden = this._choroplethHidden || (this._choroplethHidden = new Set());
+        const pressed = row.getAttribute("aria-pressed") !== "true";
+        if (pressed) hidden.delete(key);
+        else hidden.add(key);
+        row.setAttribute("aria-pressed", String(pressed));
+        this.dispatchEvent(new CustomEvent("contour:select", {
+          bubbles: true,
+          composed: true,
+          detail: { index: Number(row.dataset.index || 0), key, label: key, value: pressed },
+        }));
+      });
+      this.listen(this, "change", (e) => {
+        const input = e.target;
+        if (!input || !input.classList || !input.classList.contains("c-choropleth-legend__break-input") || !this.contains(input)) return;
+        const index = Number(input.dataset.index);
+        if (!Number.isFinite(index)) return;
+        const breaks = parseChoroplethBreaks(this);
+        if (index < 1 || index > breaks.length - 2) return;
+        let value = Number(input.value);
+        if (!Number.isFinite(value)) return;
+        const prev = breaks[index - 1];
+        const next = breaks[index + 1];
+        if (Number.isFinite(prev)) value = Math.max(value, prev);
+        if (Number.isFinite(next)) value = Math.min(value, next);
+        if (String(value) !== input.value) input.value = String(value);
+        breaks[index] = value;
+        const row = input.closest(".c-choropleth-legend__break");
+        const out = row ? row.querySelector(".c-choropleth-legend__break-value") : null;
+        if (out) out.textContent = String(value);
+        this.dispatchEvent(new CustomEvent("contour:break-change", {
+          bubbles: true,
+          composed: true,
+          detail: { breaks, value, index },
+        }));
+      });
+    }
+  }
+  define("contour-choropleth-legend", ContourChoroplethLegend);
+
+  // R37-026: route panel — itinerary chrome for a computed route. The engine
+  // computes legs (Libreship's omt-router adapter); this element renders them
+  // from a `legs` JSON array ({mode, label/instruction, distance, duration,
+  // steps?: [{instruction, distance}]}) and emits contour:route-select
+  // {index, mode, label} when a leg is chosen. Steps expand in place.
+  const ROUTE_MODE_ICONS = { walk: "i-footprints", bike: "i-bike", drive: "i-car", transit: "i-bus" };
+  class ContourRoutePanel extends ContourBase {
+    static get observed() { return ["legs", "label", "summary"]; }
+    static get properties() { return { legs: { attribute: "legs" }, label: { attribute: "label" }, summary: { attribute: "summary" } }; }
+    render() {
+      this.classList.add("c-route-panel");
+      const label = this.getAttribute("label") || labelText(this, "route", "Route");
+      const head = this.ensure(".c-route-panel__head", () => { const h = document.createElement("div"); h.className = "c-route-panel__head"; return h; });
+      const title = this.ensure(".c-route-panel__title", () => { const s = document.createElement("span"); s.className = "c-route-panel__title"; return s; });
+      title.textContent = label;
+      if (!head.contains(title)) head.appendChild(title);
+      let legs = [];
+      try { const p = JSON.parse(this.getAttribute("legs") || "[]"); if (Array.isArray(p)) legs = p; } catch (e) { warnBadJson(this, "legs"); }
+      const list = this.ensure(".c-route-panel__legs", () => { const l = document.createElement("ul"); l.className = "c-route-panel__legs"; return l; });
+      setHTML(list, "");
+      const active = typeof this._routeActive === "number" ? this._routeActive : -1;
+      legs.forEach((leg, i) => {
+        if (!leg || typeof leg !== "object") return;
+        const mode = String(leg.mode || "");
+        const legLabel = String(leg.label || leg.instruction || mode || `Leg ${i + 1}`);
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "c-route-panel__leg" + (i === active ? " is-active" : "");
+        btn.dataset.index = String(i);
+        btn.setAttribute("aria-pressed", i === active ? "true" : "false");
+        const steps = Array.isArray(leg.steps) ? leg.steps : null;
+        if (steps && steps.length) {
+          btn.setAttribute("aria-expanded", i === active ? "true" : "false");
+          if (!this._routeId) this._routeId = contourId("contour-route-panel");
+          btn.setAttribute("aria-controls", `${this._routeId}-steps-${i}`);
+        }
+        const modeEl = document.createElement("span");
+        modeEl.className = "c-route-panel__mode";
+        const icon = ROUTE_MODE_ICONS[mode.toLowerCase()];
+        if (icon) {
+          setHTML(modeEl, `<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#${icon}" /></svg>`);
+        } else {
+          modeEl.textContent = mode || "route";
+        }
+        const main = document.createElement("span");
+        main.className = "c-route-panel__leg-main";
+        const lab = document.createElement("span");
+        lab.className = "c-route-panel__leg-label";
+        lab.textContent = legLabel;
+        main.appendChild(lab);
+        const metaParts = [leg.distance, leg.duration].filter((v) => v !== undefined && v !== null && String(v) !== "");
+        if (metaParts.length) {
+          const meta = document.createElement("span");
+          meta.className = "c-route-panel__leg-meta";
+          meta.textContent = metaParts.map(String).join(" · ");
+          main.appendChild(meta);
+        }
+        btn.append(modeEl, main);
+        li.appendChild(btn);
+        if (steps && steps.length) {
+          const ol = document.createElement("ol");
+          ol.className = "c-route-panel__steps";
+          ol.id = `${this._routeId}-steps-${i}`;
+          if (i !== active) ol.hidden = true;
+          steps.forEach((st) => {
+            if (!st || typeof st !== "object") return;
+            const sli = document.createElement("li");
+            sli.className = "c-route-panel__step";
+            const ins = document.createElement("span");
+            ins.textContent = String(st.instruction || st.label || "");
+            sli.appendChild(ins);
+            if (st.distance !== undefined && st.distance !== null && String(st.distance) !== "") {
+              const d = document.createElement("span");
+              d.className = "c-route-panel__step-distance";
+              d.textContent = String(st.distance);
+              sli.appendChild(d);
+            }
+            ol.appendChild(sli);
+          });
+          li.appendChild(ol);
+        }
+        list.appendChild(li);
+      });
+      const summaryText = this.getAttribute("summary");
+      let summaryEl = this.querySelector(".c-route-panel__summary");
+      if (summaryText) {
+        if (!summaryEl) { summaryEl = document.createElement("div"); summaryEl.className = "c-route-panel__summary"; this.appendChild(summaryEl); }
+        summaryEl.textContent = summaryText;
+      } else if (summaryEl) {
+        summaryEl.remove();
+      }
+    }
+    enhance() {
+      if (this._wiredRoutePanel) return;
+      this._wiredRoutePanel = true;
+      // Delegated on the host (AGENTS rule 12): re-renders rebuild the leg
+      // buttons, so the listener lives here and looks nodes up per click.
+      // Selection updates in place — no re-render — so focus stays put.
+      this.listen(this, "click", (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest(".c-route-panel__leg") : null;
+        if (!btn || !this.contains(btn)) return;
+        const index = Number(btn.dataset.index || 0);
+        this._routeActive = index;
+        this.querySelectorAll(".c-route-panel__leg").forEach((b) => {
+          const on = Number(b.dataset.index || 0) === index;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          if (b.hasAttribute("aria-expanded")) b.setAttribute("aria-expanded", on ? "true" : "false");
+        });
+        this.querySelectorAll(".c-route-panel__steps").forEach((ol) => {
+          ol.hidden = !ol.id.endsWith(`-steps-${index}`);
+        });
+        let legs = [];
+        try { const p = JSON.parse(this.getAttribute("legs") || "[]"); if (Array.isArray(p)) legs = p; } catch (e) { /* empty */ }
+        const leg = legs[index] || {};
+        this.dispatchEvent(new CustomEvent("contour:route-select", {
+          bubbles: true,
+          composed: true,
+          detail: { index, mode: String(leg.mode || ""), label: String(leg.label || leg.instruction || "") },
+        }));
+      });
+    }
+  }
+  define("contour-route-panel", ContourRoutePanel);
+
+  // R37-025: isoline field — the signature contour texture as a shipped
+  // component. A seeded periodic field is sampled on a grid and its level
+  // sets are traced with marching squares (the same construction as
+  // tools/contour-gen.py, so lines of one field never cross). Decorative:
+  // aria-hidden SVG, deterministic per seed (screenshot-stable), capped
+  // resolution. Consumers size the host (e.g. position:absolute; inset:0
+  // inside a plate); the SVG slices to fill.
+  const isolineField = (seed, levels, w = 400, h = 300, nx = 48, ny = 36) => {
+    let s = (seed >>> 0) || 1;
+    const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+    const p1 = rnd() * 6.283, p2 = rnd() * 6.283, p3 = rnd() * 6.283, p4 = rnd() * 6.283;
+    const a = 1.6 + rnd() * 0.8, b = 1.4 + rnd() * 0.8, c = 0.9 + rnd() * 0.6, d = 1.1 + rnd() * 0.7;
+    const field = (x, y) => Math.sin(x * a + p1) * Math.cos(y * b + p2) + 0.6 * Math.sin((x + y) * c + p3) + 0.4 * Math.cos(x * d - y * c + p4);
+    const dx = (Math.PI * 4) / nx, dy = (Math.PI * 3) / ny;
+    const grid = [];
+    let mn = Infinity, mx = -Infinity;
+    for (let j = 0; j <= ny; j++) {
+      const row = [];
+      for (let i = 0; i <= nx; i++) {
+        const v = field(i * dx, j * dy);
+        row.push(v);
+        if (v < mn) mn = v;
+        if (v > mx) mx = v;
+      }
+      grid.push(row);
+    }
+    const sx = w / nx, sy = h / ny;
+    const paths = [];
+    for (let L = 1; L <= levels; L++) {
+      const t = mn + ((mx - mn) * L) / (levels + 1);
+      let d = "";
+      for (let j = 0; j < ny; j++) {
+        for (let i = 0; i < nx; i++) {
+          const tl = grid[j][i], tr = grid[j][i + 1], br = grid[j + 1][i + 1], bl = grid[j + 1][i];
+          let idx = 0;
+          if (tl > t) idx |= 8;
+          if (tr > t) idx |= 4;
+          if (br > t) idx |= 2;
+          if (bl > t) idx |= 1;
+          if (idx === 0 || idx === 15) continue;
+          const x0 = i * sx, y0 = j * sy;
+          const top = () => { const f = (t - tl) / (tr - tl || 1e-9); return [x0 + sx * f, y0]; };
+          const right = () => { const f = (t - tr) / (br - tr || 1e-9); return [x0 + sx, y0 + sy * f]; };
+          const bottom = () => { const f = (t - bl) / (br - bl || 1e-9); return [x0 + sx * f, y0 + sy]; };
+          const left = () => { const f = (t - tl) / (bl - tl || 1e-9); return [x0, y0 + sy * f]; };
+          const seg = (p, q) => { d += `M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}`; };
+          switch (idx) {
+            case 1: case 14: seg(left(), bottom()); break;
+            case 2: case 13: seg(bottom(), right()); break;
+            case 3: case 12: seg(left(), right()); break;
+            case 4: case 11: seg(top(), right()); break;
+            case 5: seg(left(), top()); seg(bottom(), right()); break;
+            case 6: case 9: seg(top(), bottom()); break;
+            case 7: case 8: seg(left(), top()); break;
+            case 10: seg(top(), right()); seg(left(), bottom()); break;
+          }
+        }
+      }
+      if (d) paths.push(d);
+    }
+    return paths;
+  };
+  class ContourIsolineField extends ContourBase {
+    static get observed() { return ["seed", "levels"]; }
+    static get properties() { return { seed: { attribute: "seed", type: Number }, levels: { attribute: "levels", type: Number } }; }
+    render() {
+      this.classList.add("c-isoline-field");
+      const seed = Number.parseInt(this.getAttribute("seed") || "7", 10) || 7;
+      const levels = Math.min(12, Math.max(1, Number.parseInt(this.getAttribute("levels") || "7", 10) || 7));
+      const paths = isolineField(seed, levels);
+      const body = paths.map((d) => `<path d="${d}"/>`).join("");
+      setHTML(this, `<svg class="c-isoline-field__svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${body}</svg>`);
+    }
+  }
+  define("contour-isoline-field", ContourIsolineField);

@@ -62,7 +62,7 @@ function readMapHooks(events) {
   // published as a phantom. `attachChrome`/`fitBounds`/`flyTo` were missing here
   // through 1.11.0 (U13) even though `contour-map-area` has always implemented
   // them, so a strict consumer subset check rejected three working methods.
-  const methods = ["attachMap", "detachMap", "getViewport", "attachChrome", "fitBounds", "flyTo"].filter((name) =>
+  const methods = ["attachMap", "detachMap", "getViewport", "getCapabilities", "attachChrome", "fitBounds", "flyTo"].filter((name) =>
     new RegExp("\\b" + name + "\\b\\s*[=(]").test(src),
   );
   const mapEvents = Object.keys(events).filter((n) => n.startsWith("contour:map-")).sort();
@@ -77,6 +77,13 @@ export function build() {
     generatedFrom: "contour-ds",
     version: PKG.version,
     compatibility: COMPAT_RANGE,
+    // R37-088: the tested-range matrix, machine-readable. One row per seam
+    // schemaVersion; the gate asserts the row's Contour range is the single
+    // COMPAT_RANGE source above and its schemaVersion matches, so the matrix
+    // cannot drift from the claim LIBRESHIP.md documents.
+    compatibilityMatrix: [
+      { contour: COMPAT_RANGE, libreship: ">=0.1.0-alpha <1.0.0", schemaVersion: SCHEMA_VERSION },
+    ],
     components: readTags(),
     cssBlocks: [...inv.components.names].sort(),
     events,

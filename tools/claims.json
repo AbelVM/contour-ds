@@ -158,7 +158,7 @@
     {
       "id": "R24-a",
       "doc": "README.md",
-      "sentence": "**Web components** \u2014 416 custom elements (`<contour-*>`",
+      "sentence": "**Web components** \u2014 419 custom elements (`<contour-*>`",
       "owner": "node tools/stamp.mjs",
       "threshold": "the element count is inv.components.elements, counted from define()/shadow() registration calls including the SHADOW_SLOTS loop; stamp rewrites this substring on every run"
     },

@@ -1197,6 +1197,29 @@
     background: var(--color-surface-1);
   }
 
+  /* R37-039: token export strip under the playground grid. */
+  .ds-playground__export {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: var(--space-sm);
+    padding: var(--space-lg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-1);
+  }
+  .ds-playground__export-out {
+    margin: 0;
+    padding: var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-2);
+    font-family: var(--font-mono);
+    font-size: var(--type-xs);
+    line-height: 1.6;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
   /* -- Theme comparison -------------------------------------------------- */
   .ds-theme-pair {
     display: grid;
@@ -1808,6 +1831,10 @@
      hidden banner's controls leave the tab order. */
   display: grid;
   grid-template-rows: 0fr;
+  /* R37-006: pin the single column to minmax(0, 1fr) — an auto track sizes
+     to the inner row's max-content and blows the banner past narrow
+     viewports (350px at 320px, caught by check-reflow). */
+  grid-template-columns: minmax(0, 1fr);
   visibility: hidden;
   position: relative;
   margin-block: 0;
@@ -1949,6 +1976,48 @@
   }
   .ds-onboard__dismiss {
     margin-inline-start: 0;
+  }
+}
+
+/* R37-006: at phone widths the stacked banner (text + wrapping steps +
+   dismiss row) consumed ~40% of a 320x568 viewport. Compact it: tighter
+   padding/gaps and the steps become one scrollable row instead of wrapping
+   2+1 onto their own line. */
+@media (width < 30rem) {
+  .ds-onboard__inner {
+    /* Row-wrap (not the <48rem column): text full-width, then steps and
+       Dismiss share a row — saves a whole row of height. min-inline-size: 0
+       lets the grid item shrink so the steps row can scroll internally
+       instead of blowing the banner past the viewport (reflow gate). */
+    flex-direction: row;
+    flex-wrap: wrap;
+    min-inline-size: 0;
+    /* margin-inline:auto (base) makes the grid item shrink-to-fit its
+       max-content (350px) instead of stretching to the track — full-bleed
+       at phone widths. */
+    margin-inline: 0;
+    max-inline-size: none;
+    padding: var(--space-xs) var(--space-md);
+    gap: var(--space-xs) var(--space-sm);
+  }
+  .ds-onboard__text {
+    flex: 1 1 100%;
+    font-size: var(--type-xs);
+  }
+  .ds-onboard__steps {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    /* Wrap (not a nowrap scroller): a scrolled row's off-viewport pill has
+       its layout rect past the inner reveal box's clip edge, so its focus
+       ring measures as clipped (check-reflow focus-in-clip arm). Wrapping
+       keeps every step — and its ring — inside the banner. */
+    flex-wrap: wrap;
+  }
+  .ds-onboard__step {
+    flex: none;
+  }
+  .ds-onboard__dismiss {
+    margin-inline-start: auto;
   }
 }
 

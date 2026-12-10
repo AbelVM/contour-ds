@@ -341,12 +341,23 @@ import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERV
       .flatMap((m) => m[1].split(/\s+/))
       .filter(Boolean);
   };
+  // R37-023: every wrapper's root carries the uniform `base` part token
+  // (alongside its block-named part, e.g. part="card base"), so consumers can
+  // style any wrapper's root via ::part(base) without learning 166 names.
+  // Injected centrally at registration — templates stay as authored.
+  const withBasePart = (markup) => markup.replace(/<([a-z][\w-]*)((?:\s[^>]*)?)>/i, (m, tag, attrs) => {
+    if (/\bpart\s*=/.test(attrs)) {
+      return `<${tag}${attrs.replace(/part="([^"]*)"/, (mm, v) => (/\bbase\b/.test(v) ? mm : `part="${v} base"`))}>`;
+    }
+    return `<${tag}${attrs} part="base">`;
+  });
   const shadow = (name, markup) => {
-    SHADOW_MARKUP[name] = markup;
-    recordParts(name, markup);
+    const marked = withBasePart(markup);
+    SHADOW_MARKUP[name] = marked;
+    recordParts(name, marked);
     if (typeof document === "undefined") return;
     const tpl = document.createElement("template");
-    setHTML(tpl, markup);
+    setHTML(tpl, marked);
     const cls = class extends ContourShadow {};
     cls.contourTemplate = tpl;
     define(name, cls);
@@ -471,7 +482,7 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
 
   // The dialog is the one wrapper with behaviour, because a close button that
   // does not close is a control the reader cannot use.
-  const DIALOG_MARKUP = "<dialog class=\"c-dialog\" part=\"dialog\"> <div class=\"c-dialog__head\" part=\"head\"> <slot name=\"title\"></slot> <button class=\"c-btn c-btn--icon c-btn--ghost\" part=\"close\" type=\"button\" aria-label=\"Close\"> <svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m18 6-12 12M6 6l12 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"/></svg> </button> </div> <div class=\"c-dialog__body\" part=\"body\"><slot></slot></div> <div class=\"c-dialog__foot\" part=\"foot\"><slot name=\"foot\"></slot></div> </dialog>";
+  const DIALOG_MARKUP = withBasePart("<dialog class=\"c-dialog\" part=\"dialog\"> <div class=\"c-dialog__head\" part=\"head\"> <slot name=\"title\"></slot> <button class=\"c-btn c-btn--icon c-btn--ghost\" part=\"close\" type=\"button\" aria-label=\"Close\"> <svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m18 6-12 12M6 6l12 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"/></svg> </button> </div> <div class=\"c-dialog__body\" part=\"body\"><slot></slot></div> <div class=\"c-dialog__foot\" part=\"foot\"><slot name=\"foot\"></slot></div> </dialog>");
   SHADOW_MARKUP["contour-shadow-dialog"] = DIALOG_MARKUP;
   recordParts("contour-shadow-dialog", DIALOG_MARKUP);
   class ContourShadowDialog extends ContourShadow {
@@ -962,8 +973,8 @@ class ContourLoading extends ContourBase {
  * read the profile without owning the rendering.
  */
 class ContourElevation extends ContourBase {
-    static get observed() { return ["points", "series", "unit", "distance-unit", "label", "title", "color", "empty"]; }
-    static get properties() { return { points: { attribute: "points" }, series: { attribute: "series" }, unit: { attribute: "unit" }, "distance-unit": { attribute: "distance-unit" }, label: { attribute: "label" }, title: { attribute: "title" }, color: { attribute: "color" } }; }
+    static get observed() { return ["points", "series", "unit", "distance-unit", "label", "title", "color", "empty", "path"]; }
+    static get properties() { return { points: { attribute: "points" }, series: { attribute: "series" }, unit: { attribute: "unit" }, "distance-unit": { attribute: "distance-unit" }, label: { attribute: "label" }, title: { attribute: "title" }, color: { attribute: "color" }, path: { attribute: "path" } }; }
     static normalizePoints(raw) {
       const out = [];
       (Array.isArray(raw) ? raw : []).forEach((p, i) => {
@@ -974,6 +985,37 @@ class ContourElevation extends ContourBase {
         if (Number.isFinite(d) && Number.isFinite(e)) out.push({ d, e });
       });
       return out;
+    }
+    // R37-028: the optional `path` attribute carries the geographic samples the
+    // elevation profile was sampled from, one shape only:
+    //   [{ distance, lat, lng }, ...]   (distance in the same units as `points`)
+    // It lets a host geometry adapter lift a profile selection to a map
+    // coordinate. `d`/`lat`/`lng` aliases are not accepted — one documented
+    // shape keeps the consumer contract explicit.
+    static parsePath(raw) {
+      if (!raw) return null;
+      let arr = null;
+      try { arr = JSON.parse(raw); } catch (e) { warnBadJson(this, "path", e); return null; }
+      if (!Array.isArray(arr)) return null;
+      const out = arr.map((p) => ({ distance: Number(p.distance), lat: Number(p.lat), lng: Number(p.lng) })).filter((p) => Number.isFinite(p.distance) && Number.isFinite(p.lat) && Number.isFinite(p.lng));
+      return out.length ? out : null;
+    }
+    // Linear-interpolate lat/lng along the path at a given distance; clamps to
+    // the nearest endpoint outside the path's distance range.
+    static interpPath(path, d) {
+      if (!path || !path.length) return null;
+      if (d <= path[0].distance) return { lat: path[0].lat, lng: path[0].lng };
+      const last = path[path.length - 1];
+      if (d >= last.distance) return { lat: last.lat, lng: last.lng };
+      for (let i = 0; i < path.length - 1; i++) {
+        const a = path[i], b = path[i + 1];
+        if (d >= a.distance && d <= b.distance) {
+          const span = b.distance - a.distance;
+          const t = span > 0 ? (d - a.distance) / span : 0;
+          return { lat: a.lat + t * (b.lat - a.lat), lng: a.lng + t * (b.lng - a.lng) };
+        }
+      }
+      return null;
     }
     render() {
       // .c-elevation carries --shadow-md (one ramp step); this raises the surface.
@@ -1061,6 +1103,7 @@ class ContourElevation extends ContourBase {
       // Store the primary profile for the selection handler.
       this._elevationPrimary = profiles[0];
       this._elevationDomain = { dMin, dMax };
+      this._elevationPath = ContourElevation.parsePath(this.getAttribute("path"));
     }
     enhance() {
       if (this._wiredElevation) return;
@@ -1079,7 +1122,11 @@ class ContourElevation extends ContourBase {
         const p = prof.points[best];
         const marker = this.querySelector(".c-elevation__marker");
         if (marker) { marker.hidden = false; marker.style.left = (frac * 100).toFixed(3) + "%"; }
-        this.dispatchEvent(new CustomEvent("contour:elevation-select", { bubbles: true, composed: true, detail: { index: best, distance: p.d, elevation: p.e, series: prof.label, unit: prof.unit } }));
+        // R37-028: lift the profile selection to a map coordinate when a `path`
+        // is authored. `lat`/`lng` are additive detail keys — consumers that
+        // only read index/distance/elevation are unaffected.
+        const latLng = this._elevationPath ? ContourElevation.interpPath(this._elevationPath, p.d) : null;
+        this.dispatchEvent(new CustomEvent("contour:elevation-select", { bubbles: true, composed: true, detail: { index: best, distance: p.d, elevation: p.e, series: prof.label, unit: prof.unit, ...(latLng ? { lat: latLng.lat, lng: latLng.lng } : {}) } }));
       };
       this.addEventListener("pointermove", (e) => select(e.clientX));
       this.addEventListener("click", (e) => select(e.clientX));
@@ -2808,8 +2855,8 @@ class ContourStyleSwitcher extends ContourBase {
  * Attributes: `title`, `layers`, `layer`, `single`, `classification`, `palette`, `breaks`, `opacity`, `n`, `colors`, `property`.
  */
 class ContourStylePanel extends ContourBase {
-    static get observed() { return ["title", "layers", "layer", "single", "classification", "palette", "breaks", "opacity", "n", "colors", "property"]; }
-    static get properties() { return { title: { attribute: "title" }, layers: { attribute: "layers" }, classification: { attribute: "classification" }, palette: { attribute: "palette" }, breaks: { attribute: "breaks" }, opacity: { attribute: "opacity" } }; }
+    static get observed() { return ["title", "layers", "layer", "single", "classification", "palette", "breaks", "opacity", "n", "colors", "property", "pitch", "terrain"]; }
+    static get properties() { return { title: { attribute: "title" }, layers: { attribute: "layers" }, classification: { attribute: "classification" }, palette: { attribute: "palette" }, breaks: { attribute: "breaks" }, opacity: { attribute: "opacity" }, pitch: { attribute: "pitch" }, terrain: { attribute: "terrain", type: Boolean } }; }
     render() {
       this.classList.add("c-style-panel");
       // Authored defaults captured once; Revert restores these, not last rendered state.
@@ -2857,10 +2904,28 @@ class ContourStylePanel extends ContourBase {
          const nv = this.getAttribute("n"); if (nv) nIn.value = nv; else nIn.value = "5";
          body.appendChild(nIn);
          // opacity slider
-         const op = document.createElement("input"); op.type = "range"; op.className = "c-style-panel__opacity"; op.setAttribute("aria-label", labelText(this, "opacity", "Opacity")); op.min = "0"; op.max = "100";
-         const ov = this.getAttribute("opacity"); op.value = ov != null ? ov : "100";
-         body.appendChild(op);
-         // breaks as .break elements per class
+          const op = document.createElement("input"); op.type = "range"; op.className = "c-style-panel__opacity"; op.setAttribute("aria-label", labelText(this, "opacity", "Opacity")); op.min = "0"; op.max = "100";
+          const ov = this.getAttribute("opacity"); op.value = ov != null ? ov : "100";
+          body.appendChild(op);
+          // R37-030: pitch + terrain camera controls. Gated by the nearest
+          // contour-map-area's negotiated capabilities (R37-089): hidden when
+          // there is no host map-area, no engine attached, or the capability is
+          // false. Values drive the engine (setPitch/setTerrain) and report
+          // contour:map-control {control, value}.
+          const hostMap = this.closest("contour-map-area");
+          const caps = hostMap ? hostMap.getCapabilities() : {};
+          const mapEngine = hostMap ? hostMap.map : null;
+          const hasPitch = Boolean(mapEngine && caps.pitch);
+          const hasTerrain = Boolean(mapEngine && caps.terrain);
+          if (hasPitch) {
+            const pl = document.createElement("label"); pl.textContent = labelText(this, "pitch", "Pitch"); body.appendChild(pl);
+            const pi = document.createElement("input"); pi.type = "range"; pi.className = "c-style-panel__pitch"; pi.min = "0"; pi.max = "60"; pi.value = this.getAttribute("pitch") || "0"; pi.setAttribute("aria-label", labelText(this, "pitch", "Pitch")); body.appendChild(pi);
+          }
+          if (hasTerrain) {
+            const tl = document.createElement("label"); tl.textContent = labelText(this, "terrain", "Terrain"); body.appendChild(tl);
+            const tb = document.createElement("button"); tb.type = "button"; tb.className = "c-style-panel__terrain"; tb.setAttribute("aria-pressed", this.hasAttribute("terrain") ? "true" : "false"); tb.setAttribute("aria-label", labelText(this, "terrain", "Terrain")); tb.textContent = "Terrain"; body.appendChild(tb);
+          }
+          // breaks as .break elements per class
          const breaksAttr = this.getAttribute("breaks");
          let breaksArr = null;
          if (breaksAttr) { try { breaksArr = JSON.parse(breaksAttr); } catch (e) { breaksArr = breaksAttr.split(",").map((s) => s.trim()); } }
@@ -3034,6 +3099,27 @@ class ContourStylePanel extends ContourBase {
           }
           this.dispatchEvent(new CustomEvent("contour:style-resolved", { detail: { applied: false }, bubbles: true, composed: true }));
         }
+      });
+      // R37-030: pitch slider drives the engine live and reports the control;
+      // terrain toggle flips aria-pressed, drives setTerrain, and reports it.
+      // Controls only exist in the DOM when the host map-area has the
+      // capability (render()), so these handlers fire only when supported.
+      this.listen(this, "input", (e) => {
+        const t = e.target;
+        if (!t || !t.classList || !t.classList.contains("c-style-panel__pitch")) return;
+        const value = Number(t.value);
+        const map = this.closest("contour-map-area")?.map;
+        if (map && typeof map.setPitch === "function") map.setPitch(value);
+        this.dispatchEvent(new CustomEvent("contour:map-control", { bubbles: true, composed: true, detail: { control: "pitch", value } }));
+      });
+      this.listen(this, "click", (e) => {
+        const t = e.target && e.target.closest ? e.target.closest(".c-style-panel__terrain") : null;
+        if (!t || !this.contains(t)) return;
+        const pressed = t.getAttribute("aria-pressed") !== "true";
+        t.setAttribute("aria-pressed", String(pressed));
+        const map = this.closest("contour-map-area")?.map;
+        if (map && typeof map.setTerrain === "function") map.setTerrain(pressed);
+        this.dispatchEvent(new CustomEvent("contour:map-control", { bubbles: true, composed: true, detail: { control: "terrain", value: pressed } }));
       });
     }
   }
@@ -4518,12 +4604,20 @@ class ContourDatePicker extends ContourBase {
       const input = this.querySelector(".c-date-picker__input");
       // R31-72: a date-only string parsed by `new Date()` is UTC midnight, which
       // renders the previous day west of Greenwich. Build the local calendar day.
+      // R37-021: prefer Temporal.PlainDate when available (timezone-free).
+      const hasTemporal = typeof Temporal !== "undefined" && !!Temporal.PlainDate;
       const localDate = (s) => {
         const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || "");
-        return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date();
+        if (m) {
+          if (hasTemporal) return Temporal.PlainDate.from(`${m[1]}-${m[2]}-${m[3]}`);
+          return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+        }
+        return hasTemporal ? Temporal.Now.plainDateISO() : new Date();
       };
-      const base = (input && input.value) ? localDate(input.value) : new Date();
-      const month = this._calMonth || new Date(base.getFullYear(), base.getMonth(), 1);
+      const base = (input && input.value) ? localDate(input.value) : (hasTemporal ? Temporal.Now.plainDateISO() : new Date());
+      const baseYear = (typeof base.getFullYear === "function") ? base.getFullYear() : base.year;
+      const baseMonth = (typeof base.getMonth === "function") ? base.getMonth() : (base.month - 1);
+      const month = this._calMonth || new Date(baseYear, baseMonth, 1);
       this._calMonth = month;
       const y = month.getFullYear();
       const m = month.getMonth();
@@ -4531,7 +4625,7 @@ class ContourDatePicker extends ContourBase {
       const firstDow = this._datePickerFirstDayOfWeek(locale);
       const first = new Date(y, m, 1);
       const startDay = (first.getDay() - firstDow + 7) % 7;
-      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const daysInMonth = hasTemporal ? Temporal.PlainDate.from({ year: y, month: m + 1, day: 1 }).daysInMonth : new Date(y, m + 1, 0).getDate();
       setHTML(cal, "");
       const header = document.createElement("div");
       header.className = "c-date-picker__calendar-header";
@@ -5695,9 +5789,25 @@ class ContourCalendar extends ContourBase {
         const [y, m, d] = cell.dataset.value.split("-").map(Number);
         const cur = new Date(y, m - 1, d);
         const { year, month } = this._ym();
-        const daysInMonth = new Date(year, month + 1, 0).getDate();
-        const isoOf = (dt) => dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+        const hasTemporal = typeof Temporal !== "undefined" && !!Temporal.PlainDate;
+        const daysInMonth = hasTemporal ? Temporal.PlainDate.from({ year, month: month + 1, day: 1 }).daysInMonth : new Date(year, month + 1, 0).getDate();
+        const isoOf = (dt) => {
+          if (hasTemporal && dt && !(dt instanceof Date)) return dt.toString();
+          return dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+        };
         let target = null;
+        if (hasTemporal) {
+          const pd = Temporal.PlainDate.from(cell.dataset.value);
+          if (e.key === "ArrowRight") target = pd.add({ days: 1 });
+          else if (e.key === "ArrowLeft") target = pd.add({ days: -1 });
+          else if (e.key === "ArrowDown") target = pd.add({ days: 7 });
+          else if (e.key === "ArrowUp") target = pd.add({ days: -7 });
+          else if (e.key === "PageUp") target = e.shiftKey ? pd.add({ years: -1 }) : pd.add({ months: -1 });
+          else if (e.key === "PageDown") target = e.shiftKey ? pd.add({ years: 1 }) : pd.add({ months: 1 });
+          else if (e.key === "Home") target = Temporal.PlainDate.from({ year, month: month + 1, day: 1 });
+          else if (e.key === "End") target = Temporal.PlainDate.from({ year, month: month + 1, day: daysInMonth });
+          else return;
+        } else {
         if (e.key === "ArrowRight") target = new Date(y, m - 1, d + 1);
         else if (e.key === "ArrowLeft") target = new Date(y, m - 1, d - 1);
         else if (e.key === "ArrowDown") target = new Date(y, m - 1, d + 7);
@@ -5706,14 +5816,17 @@ class ContourCalendar extends ContourBase {
         else if (e.key === "PageDown") target = e.shiftKey ? new Date(y + 1, m - 1, Math.min(d, new Date(y + 1, m, 0).getDate())) : new Date(y, m, Math.min(d, new Date(y, m + 1, 0).getDate()));
         else if (e.key === "Home") target = new Date(year, month, 1);
         else if (e.key === "End") target = new Date(year, month, daysInMonth);
-        else return; // Enter/Space are the native button's own click
+        else return;
+        }
         e.preventDefault();
         const iso = isoOf(target);
-        if (target.getFullYear() === year && target.getMonth() === month) {
+        const tYear = (target instanceof Date) ? target.getFullYear() : target.year;
+        const tMonth = (target instanceof Date) ? target.getMonth() : (target.month - 1);
+        if (tYear === year && tMonth === month) {
           focusIso(iso);
         } else {
           // Cross the month boundary, then land on the target day.
-          navigate(target.getMonth(), target.getFullYear());
+          navigate(tMonth, tYear);
           focusIso(iso);
         }
       });

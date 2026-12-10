@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "source": "index.html",
-  "sourceSha256": "46f4f57692a771df",
+  "sourceSha256": "e70e0fe4bb50e44b",
   "lastUpdated": "2026-12-09T21:00:13+01:00",
   "generatedBy": "tools/build.mjs, from index.html",
   "statement": "Machine-readable copy of the style guide's prose, generated and never hand-edited. Sections are listed in guide order; titles, prose and counts are quoted or counted, not authored. Prose is verbatim: a paragraph here is the guide's own sentence, never a sentence this generator wrote. Contains no URL: the project is private until v1.0.",
@@ -9,7 +9,7 @@
     "sections": 27,
     "inRail": 27,
     "titled": 26,
-    "blocksReferenced": 247,
+    "blocksReferenced": 250,
     "guideOnlyClasses": 0
   },
   "sections": [
@@ -130,7 +130,7 @@
       "title": "Field",
       "marker": "14",
       "file": "docs/field.md",
-      "blocks": 38,
+      "blocks": 41,
       "inRail": true
     },
     {
@@ -178,7 +178,7 @@
       "title": "Playground",
       "marker": "20",
       "file": "docs/playground.md",
-      "blocks": 13,
+      "blocks": 15,
       "inRail": true
     },
     {
@@ -231,8 +231,8 @@
     }
   ],
   "coverage": {
-    "contractBlocks": 268,
-    "namedBySections": 247,
+    "contractBlocks": 271,
+    "namedBySections": 250,
     "notNamedByAnySection": [
       "c-code-tabs-panel",
       "c-combobox-list",

@@ -31,7 +31,7 @@
    ========================================================================= */
 
 // `contourId` is the shared counter: a generated node that needs an id (a
-import { contourId, supportsUntilFound, onDispose, navKey, isRtl, labelText } from './core.mjs';
+import { contourId, supportsUntilFound, onDispose, navKey, isRtl, labelText, readUrlState, writeUrlState } from './core.mjs';
 
 // A host is wired once per behaviour. Re-entering is normal — the base class
 const WIRED_HOSTS = new WeakMap();
@@ -209,6 +209,9 @@ export function wireTabs(host) {
     // Respect an author-marked selected tab; fall back to the first. With
     const tabs = tabsOf();
     const persist = host.getAttribute("persist");
+    const urlStateAttr = host.getAttribute("data-url-state");
+    const urlStateEnabled = urlStateAttr !== null;
+    const urlStateParam = urlStateEnabled ? (String(urlStateAttr).trim() === "" ? "tab" : String(urlStateAttr).trim()) : null;
     let restored = null;
     if (persist === "storage" && host.id) {
       try { restored = localStorage.getItem("contour-tabs:" + host.id); } catch (e) { restored = null; }
@@ -224,6 +227,16 @@ export function wireTabs(host) {
     }
     const marked = tabs.find((t) => t.getAttribute("aria-selected") === "true");
     let first = marked || tabs[0];
+    if (urlStateEnabled) {
+      try {
+        const st = readUrlState();
+        const v = st && st[urlStateParam];
+        if (v !== undefined && v !== null) {
+          const idx = parseInt(v, 10);
+          if (Number.isFinite(idx) && tabs[idx]) restored = String(idx);
+        }
+      } catch (e) { /* no location */ }
+    }
     if (restored !== null) {
       const idx = parseInt(restored, 10);
       if (Number.isFinite(idx) && tabs[idx]) first = tabs[idx];
@@ -242,6 +255,11 @@ export function wireTabs(host) {
           url.searchParams.set(urlKey, String(e.detail && e.detail.index));
           window.history.replaceState(null, "", url.toString());
         } catch (err) { /* no history API */ }
+      });
+    }
+    if (urlStateEnabled) {
+      wcTrack(host, host, "contour:tab-change", (e) => {
+        try { writeUrlState({ [urlStateParam]: e.detail && e.detail.index }); } catch (err) { /* no history API */ }
       });
     }
   }

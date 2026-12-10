@@ -38,7 +38,7 @@ export const Default = {
 
     // Shadow layer: the same title arrives through the named slot.
     await expect(shadow.shadowRoot).toBeTruthy();
-    await expect(shadow.shadowRoot.querySelector('dialog[part="dialog"]')).toBeTruthy();
+    await expect(shadow.shadowRoot.querySelector('dialog[part~="dialog"]')).toBeTruthy();
     const slot = shadow.shadowRoot.querySelector('slot[name="title"]');
     await expect(slot).toBeTruthy();
     await expect(slot.assignedElements()[0]).toHaveTextContent("shadow dom");

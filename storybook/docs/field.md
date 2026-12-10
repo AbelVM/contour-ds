@@ -30,7 +30,7 @@ The same blocks as elements. Attributes are the canonical wire format; the full 
 
 ## Blocks documented here
 
-38 block(s). Their facts live in `../contour.components.json`;
+41 block(s). Their facts live in `../contour.components.json`;
 only the names are here, because the same figure in two files is how a document
 starts disagreeing with itself.
 
@@ -38,6 +38,7 @@ starts disagreeing with itself.
 - `.c-bivariate`
 - `.c-btn`
 - `.c-catchment`
+- `.c-choropleth-legend`
 - `.c-comparison`
 - `.c-compass`
 - `.c-coordinate`
@@ -49,6 +50,7 @@ starts disagreeing with itself.
 - `.c-icon-badge`
 - `.c-instrument`
 - `.c-isochrone`
+- `.c-isoline-field`
 - `.c-kbd`
 - `.c-layer-panel`
 - `.c-layer-switch`
@@ -62,6 +64,7 @@ starts disagreeing with itself.
 - `.c-minimap`
 - `.c-panel`
 - `.c-readout`
+- `.c-route-panel`
 - `.c-scale-bar`
 - `.c-section-head`
 - `.c-segmented`
@@ -75,4 +78,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `46f4f57692a771df` · last committed 2026-12-09T21:00:13+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `e70e0fe4bb50e44b` · last committed 2026-12-09T21:00:13+01:00 · no URL: the project is private until v1.0.

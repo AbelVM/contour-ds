@@ -799,3 +799,8 @@ for (const family of Object.keys(WC_FAMILIES)) {
 // Regenerate llms-full.txt and .well-known/llms.txt from dist/docs/ (C-49).
 // Wired into the build so the copies cannot drift from the docs package.
 execSync("node tools/gen-llms.mjs", { cwd: root, stdio: "inherit" });
+// R37-095: the Libreship --ls-* alias layer, generated from the DTCG export
+// written above so a renamed Contour token fails the build here, not downstream.
+execSync("node tools/gen-aliases.mjs", { cwd: root, stdio: "inherit" });
+// R37-038: the i18n message catalog (dist/contour.messages.json) from core.mjs.
+execSync("node tools/gen-messages.mjs", { cwd: root, stdio: "inherit" });

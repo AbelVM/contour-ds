@@ -405,12 +405,20 @@ class ContourDatePicker extends ContourBase {
       const input = this.querySelector(".c-date-picker__input");
       // R31-72: a date-only string parsed by `new Date()` is UTC midnight, which
       // renders the previous day west of Greenwich. Build the local calendar day.
+      // R37-021: prefer Temporal.PlainDate when available (timezone-free).
+      const hasTemporal = typeof Temporal !== "undefined" && !!Temporal.PlainDate;
       const localDate = (s) => {
         const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || "");
-        return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date();
+        if (m) {
+          if (hasTemporal) return Temporal.PlainDate.from(`${m[1]}-${m[2]}-${m[3]}`);
+          return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+        }
+        return hasTemporal ? Temporal.Now.plainDateISO() : new Date();
       };
-      const base = (input && input.value) ? localDate(input.value) : new Date();
-      const month = this._calMonth || new Date(base.getFullYear(), base.getMonth(), 1);
+      const base = (input && input.value) ? localDate(input.value) : (hasTemporal ? Temporal.Now.plainDateISO() : new Date());
+      const baseYear = (typeof base.getFullYear === "function") ? base.getFullYear() : base.year;
+      const baseMonth = (typeof base.getMonth === "function") ? base.getMonth() : (base.month - 1);
+      const month = this._calMonth || new Date(baseYear, baseMonth, 1);
       this._calMonth = month;
       const y = month.getFullYear();
       const m = month.getMonth();
@@ -418,7 +426,7 @@ class ContourDatePicker extends ContourBase {
       const firstDow = this._datePickerFirstDayOfWeek(locale);
       const first = new Date(y, m, 1);
       const startDay = (first.getDay() - firstDow + 7) % 7;
-      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const daysInMonth = hasTemporal ? Temporal.PlainDate.from({ year: y, month: m + 1, day: 1 }).daysInMonth : new Date(y, m + 1, 0).getDate();
       setHTML(cal, "");
       const header = document.createElement("div");
       header.className = "c-date-picker__calendar-header";
@@ -1582,9 +1590,25 @@ class ContourCalendar extends ContourBase {
         const [y, m, d] = cell.dataset.value.split("-").map(Number);
         const cur = new Date(y, m - 1, d);
         const { year, month } = this._ym();
-        const daysInMonth = new Date(year, month + 1, 0).getDate();
-        const isoOf = (dt) => dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+        const hasTemporal = typeof Temporal !== "undefined" && !!Temporal.PlainDate;
+        const daysInMonth = hasTemporal ? Temporal.PlainDate.from({ year, month: month + 1, day: 1 }).daysInMonth : new Date(year, month + 1, 0).getDate();
+        const isoOf = (dt) => {
+          if (hasTemporal && dt && !(dt instanceof Date)) return dt.toString();
+          return dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+        };
         let target = null;
+        if (hasTemporal) {
+          const pd = Temporal.PlainDate.from(cell.dataset.value);
+          if (e.key === "ArrowRight") target = pd.add({ days: 1 });
+          else if (e.key === "ArrowLeft") target = pd.add({ days: -1 });
+          else if (e.key === "ArrowDown") target = pd.add({ days: 7 });
+          else if (e.key === "ArrowUp") target = pd.add({ days: -7 });
+          else if (e.key === "PageUp") target = e.shiftKey ? pd.add({ years: -1 }) : pd.add({ months: -1 });
+          else if (e.key === "PageDown") target = e.shiftKey ? pd.add({ years: 1 }) : pd.add({ months: 1 });
+          else if (e.key === "Home") target = Temporal.PlainDate.from({ year, month: month + 1, day: 1 });
+          else if (e.key === "End") target = Temporal.PlainDate.from({ year, month: month + 1, day: daysInMonth });
+          else return;
+        } else {
         if (e.key === "ArrowRight") target = new Date(y, m - 1, d + 1);
         else if (e.key === "ArrowLeft") target = new Date(y, m - 1, d - 1);
         else if (e.key === "ArrowDown") target = new Date(y, m - 1, d + 7);
@@ -1593,14 +1617,17 @@ class ContourCalendar extends ContourBase {
         else if (e.key === "PageDown") target = e.shiftKey ? new Date(y + 1, m - 1, Math.min(d, new Date(y + 1, m, 0).getDate())) : new Date(y, m, Math.min(d, new Date(y, m + 1, 0).getDate()));
         else if (e.key === "Home") target = new Date(year, month, 1);
         else if (e.key === "End") target = new Date(year, month, daysInMonth);
-        else return; // Enter/Space are the native button's own click
+        else return;
+        }
         e.preventDefault();
         const iso = isoOf(target);
-        if (target.getFullYear() === year && target.getMonth() === month) {
+        const tYear = (target instanceof Date) ? target.getFullYear() : target.year;
+        const tMonth = (target instanceof Date) ? target.getMonth() : (target.month - 1);
+        if (tYear === year && tMonth === month) {
           focusIso(iso);
         } else {
           // Cross the month boundary, then land on the target day.
-          navigate(target.getMonth(), target.getFullYear());
+          navigate(tMonth, tYear);
           focusIso(iso);
         }
       });

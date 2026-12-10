@@ -1408,7 +1408,7 @@
         },
         {
           "name": "contour-chart",
-          "description": "Contour component `c-chart` (complete-widget). Variants: c-chart--donut, c-chart--histogram, c-chart--value-axis. Elements: c-chart__annotation, c-chart__axis, c-chart__axis--centered, c-chart__axis--y, c-chart__axis-x, c-chart__axis-x-title, c-chart__band, c-chart__band--div-mid, c-chart__band--div-neg, c-chart__band--div-pos, c-chart__band--seq-1, c-chart__band--seq-2, c-chart__band--seq-3, c-chart__band--seq-4, c-chart__band--seq-5, c-chart__band--seq-6, c-chart__band--seq-7, c-chart__bar, c-chart__bin-label, c-chart__control, c-chart__data-table, c-chart__empty, c-chart__error, c-chart__legend, c-chart__legend-item, c-chart__legend-swatch, c-chart__line, c-chart__loading, c-chart__marker, c-chart__marker-label, c-chart__missing, c-chart__note, c-chart__plot, c-chart__plot--zoomable, c-chart__point, c-chart__tick, c-chart__tooltip, c-chart__x-ticks, c-chart__zero. Parts: chart, plot. Slots: (default).",
+          "description": "Contour component `c-chart` (complete-widget). Variants: c-chart--donut, c-chart--histogram, c-chart--value-axis. Elements: c-chart__annotation, c-chart__axis, c-chart__axis--centered, c-chart__axis--y, c-chart__axis-x, c-chart__axis-x-title, c-chart__band, c-chart__band--div-mid, c-chart__band--div-neg, c-chart__band--div-pos, c-chart__band--seq-1, c-chart__band--seq-2, c-chart__band--seq-3, c-chart__band--seq-4, c-chart__band--seq-5, c-chart__band--seq-6, c-chart__band--seq-7, c-chart__band-centre, c-chart__bar, c-chart__bin-label, c-chart__control, c-chart__data-table, c-chart__empty, c-chart__error, c-chart__legend, c-chart__legend-item, c-chart__legend-swatch, c-chart__line, c-chart__loading, c-chart__marker, c-chart__marker-label, c-chart__missing, c-chart__note, c-chart__plot, c-chart__plot--zoomable, c-chart__point, c-chart__tick, c-chart__tooltip, c-chart__x-ticks, c-chart__zero. Parts: chart, plot. Slots: (default).",
           "attributes": [
             {
               "name": "annotations",
@@ -1721,6 +1721,47 @@
             {
               "name": "variant",
               "description": "Attribute for c-chip."
+            }
+          ],
+          "js": {
+            "properties": [],
+            "events": []
+          },
+          "source": {
+            "module": "contour-ds"
+          }
+        },
+        {
+          "name": "contour-choropleth-legend",
+          "description": "Contour component `c-choropleth-legend` (complete-widget). Elements: c-choropleth-legend__break, c-choropleth-legend__break-head, c-choropleth-legend__break-input, c-choropleth-legend__break-value, c-choropleth-legend__breaks, c-choropleth-legend__class, c-choropleth-legend__class-count, c-choropleth-legend__class-label, c-choropleth-legend__classes, c-choropleth-legend__head, c-choropleth-legend__histogram, c-choropleth-legend__histogram-break, c-choropleth-legend__method, c-choropleth-legend__methods, c-choropleth-legend__swatch, c-choropleth-legend__title.",
+          "attributes": [
+            {
+              "name": "breaks",
+              "description": "Attribute for c-choropleth-legend."
+            },
+            {
+              "name": "classes",
+              "description": "Attribute for c-choropleth-legend."
+            },
+            {
+              "name": "histogram",
+              "description": "Attribute for c-choropleth-legend."
+            },
+            {
+              "name": "label",
+              "description": "Attribute for c-choropleth-legend."
+            },
+            {
+              "name": "max",
+              "description": "Attribute for c-choropleth-legend."
+            },
+            {
+              "name": "method",
+              "description": "Attribute for c-choropleth-legend."
+            },
+            {
+              "name": "min",
+              "description": "Attribute for c-choropleth-legend."
             }
           ],
           "js": {
@@ -3502,6 +3543,10 @@
               "description": "Attribute for c-elevation."
             },
             {
+              "name": "path",
+              "description": "Attribute for c-elevation."
+            },
+            {
               "name": "points",
               "description": "Attribute for c-elevation."
             },
@@ -4903,6 +4948,27 @@
             {
               "name": "timeout",
               "description": "Attribute for c-isochrone."
+            }
+          ],
+          "js": {
+            "properties": [],
+            "events": []
+          },
+          "source": {
+            "module": "contour-ds"
+          }
+        },
+        {
+          "name": "contour-isoline-field",
+          "description": "Contour component `c-isoline-field` (complete-widget). Elements: c-isoline-field__svg.",
+          "attributes": [
+            {
+              "name": "levels",
+              "description": "Attribute for c-isoline-field."
+            },
+            {
+              "name": "seed",
+              "description": "Attribute for c-isoline-field."
             }
           ],
           "js": {
@@ -7291,6 +7357,31 @@
             {
               "name": "breakpoint",
               "description": "Attribute for c-responsive-content."
+            }
+          ],
+          "js": {
+            "properties": [],
+            "events": []
+          },
+          "source": {
+            "module": "contour-ds"
+          }
+        },
+        {
+          "name": "contour-route-panel",
+          "description": "Contour component `c-route-panel` (complete-widget). Elements: c-route-panel__head, c-route-panel__leg, c-route-panel__leg-label, c-route-panel__leg-main, c-route-panel__leg-meta, c-route-panel__legs, c-route-panel__mode, c-route-panel__step, c-route-panel__step-distance, c-route-panel__steps, c-route-panel__summary, c-route-panel__title.",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Attribute for c-route-panel."
+            },
+            {
+              "name": "legs",
+              "description": "Attribute for c-route-panel."
+            },
+            {
+              "name": "summary",
+              "description": "Attribute for c-route-panel."
             }
           ],
           "js": {
@@ -10731,7 +10822,7 @@
         },
         {
           "name": "contour-style-panel",
-          "description": "Contour component `c-style-panel` (complete-widget). Elements: c-style-panel__actions, c-style-panel__body, c-style-panel__breaks, c-style-panel__classification, c-style-panel__color, c-style-panel__colors, c-style-panel__name, c-style-panel__opacity, c-style-panel__palette, c-style-panel__property, c-style-panel__row, c-style-panel__title.",
+          "description": "Contour component `c-style-panel` (complete-widget). Elements: c-style-panel__actions, c-style-panel__body, c-style-panel__breaks, c-style-panel__classification, c-style-panel__color, c-style-panel__colors, c-style-panel__name, c-style-panel__opacity, c-style-panel__palette, c-style-panel__pitch, c-style-panel__property, c-style-panel__row, c-style-panel__terrain, c-style-panel__title.",
           "attributes": [
             {
               "name": "breaks",
@@ -10766,12 +10857,20 @@
               "description": "Attribute for c-style-panel."
             },
             {
+              "name": "pitch",
+              "description": "Attribute for c-style-panel."
+            },
+            {
               "name": "property",
               "description": "Attribute for c-style-panel."
             },
             {
               "name": "single",
               "description": "Attribute for c-style-panel."
+            },
+            {
+              "name": "terrain",
+              "description": "Boolean attribute for c-style-panel."
             },
             {
               "name": "title",
@@ -11070,6 +11169,10 @@
             {
               "name": "closable",
               "description": "Boolean attribute for c-tabs."
+            },
+            {
+              "name": "data-url-state",
+              "description": "Attribute for c-tabs."
             },
             {
               "name": "empty",

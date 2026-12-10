@@ -30,9 +30,11 @@
     text-decoration: none;
     /* R33-37: wrap long labels instead of overflowing the page (short labels
        render identically to nowrap). The max size gives normal white-space a
-       width to wrap at. */
+       width to wrap at. R37-016: `break-word`, not `anywhere` — a shrunk
+       button must never break a short label mid-word ("Exp/ort"); break-word
+       only breaks a word that alone exceeds the box. */
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     max-inline-size: 100%;
     cursor: pointer;
     touch-action: manipulation;
@@ -322,7 +324,7 @@
        plus `text-overflow` on an inline-flex did nothing for the text and cut a
        long label mid-word. Wrapping keeps the content and the reading order. */
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   .c-badge--primary {
@@ -525,7 +527,7 @@
   }
   .c-shortcut-row > * {
     min-inline-size: 0;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   .c-shortcut-row__label {
@@ -539,6 +541,6 @@
   }
   .c-shortcut-row__keys > * {
     min-inline-size: 0;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 }

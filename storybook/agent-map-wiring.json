@@ -8,9 +8,18 @@
     "host": "contour-map-area",
     "hostClass": "c-map-area",
     "method": "attachMap(mapInstance)",
+    "capabilities": [
+      "pitch",
+      "terrain",
+      "keyboardNav",
+      "featureState",
+      "threeD",
+      "bearing"
+    ],
     "notes": [
       "Contour chrome is engine-agnostic: attachMap() is duck-typed, so the same chrome works across MapLibre, Mapbox and Leaflet.",
-      "Put chrome in the host's slots (top-right, bottom-left, bottom); the engine container is the light-DOM child."
+      "Put chrome in the host's slots (top-right, bottom-left, bottom); the engine container is the light-DOM child.",
+      "R37-089: declare engine capabilities on the instance (`__contourCapabilities` or `contourCapabilities`, booleans over the contract keys); attachMap() merges them over all-false defaults, exposes getCapabilities(), sets data-capabilities (space-separated true keys) for CSS gating, and reports them in the contour:map-attach detail. Undeclared means unsupported — chrome must not assume."
     ]
   },
   "vendors": [
@@ -55,6 +64,14 @@
         "--color-border",
         "--z-tooltip"
       ],
+      "capabilities": {
+        "pitch": true,
+        "terrain": true,
+        "keyboardNav": true,
+        "featureState": true,
+        "threeD": true,
+        "bearing": true
+      },
       "notes": [
         "Contour chrome is engine-agnostic: attachMap() takes the MapLibre instance and chrome queries getViewport() / forwards zoom/bearing without a hard dependency."
       ]
@@ -100,6 +117,14 @@
         "--color-border",
         "--z-tooltip"
       ],
+      "capabilities": {
+        "pitch": true,
+        "terrain": true,
+        "keyboardNav": true,
+        "featureState": true,
+        "threeD": true,
+        "bearing": true
+      },
       "notes": [
         "Mapbox GL JS shares MapLibre's event names (moveend/rotateend/zoomend/click), so the same chrome wiring applies; only the constructor and accessToken differ."
       ]
@@ -145,6 +170,14 @@
         "--color-border",
         "--z-tooltip"
       ],
+      "capabilities": {
+        "pitch": false,
+        "terrain": false,
+        "keyboardNav": true,
+        "featureState": false,
+        "threeD": false,
+        "bearing": false
+      },
       "notes": [
         "Leaflet is raster/vector (no WebGL); bearing needs a rotate plugin. The chrome contract is identical — attachMap() is duck-typed."
       ]

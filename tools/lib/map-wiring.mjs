@@ -19,6 +19,18 @@
 import { buildComponentsDocument } from "./components.mjs";
 import { CONTOUR_EVENTS } from "../../src/js/wc/core.mjs";
 
+/**
+ * R37-089: the capability contract. Chrome controls that need engine support
+ * (pitch/terrain/keyboard navigation/feature-state/3D/bearing) declare the
+ * capability they require; each vendor declares what its engine provides;
+ * `attachMap()` reads the instance's declaration
+ * (`__contourCapabilities`/`contourCapabilities`) and exposes it via
+ * `getCapabilities()` + `data-capabilities` so chrome adapts instead of
+ * assuming. Every vendor must declare every key (boolean) — an undeclared
+ * capability is a contract error, not a silent false.
+ */
+export const MAP_CAPABILITIES = ["pitch", "terrain", "keyboardNav", "featureState", "threeD", "bearing"];
+
 /** The contour:* events a vendor mapping may reference (validated below). */
 const WIRING = [
   {
@@ -35,6 +47,7 @@ const WIRING = [
     ],
     chrome: ["c-scale-bar", "c-coordinate", "c-map-footer", "c-map-popup"],
     tokens: ["--color-surface-1", "--color-border", "--z-tooltip"],
+    capabilities: { pitch: true, terrain: true, keyboardNav: true, featureState: true, threeD: true, bearing: true },
     notes: ["Contour chrome is engine-agnostic: attachMap() takes the MapLibre instance and chrome queries getViewport() / forwards zoom/bearing without a hard dependency."],
   },
   {
@@ -51,6 +64,7 @@ const WIRING = [
     ],
     chrome: ["c-scale-bar", "c-coordinate", "c-map-footer", "c-map-popup"],
     tokens: ["--color-surface-1", "--color-border", "--z-tooltip"],
+    capabilities: { pitch: true, terrain: true, keyboardNav: true, featureState: true, threeD: true, bearing: true },
     notes: ["Mapbox GL JS shares MapLibre's event names (moveend/rotateend/zoomend/click), so the same chrome wiring applies; only the constructor and accessToken differ."],
   },
   {
@@ -67,6 +81,7 @@ const WIRING = [
     ],
     chrome: ["c-scale-bar", "c-coordinate", "c-map-footer", "c-map-popup"],
     tokens: ["--color-surface-1", "--color-border", "--z-tooltip"],
+    capabilities: { pitch: false, terrain: false, keyboardNav: true, featureState: false, threeD: false, bearing: false },
     notes: ["Leaflet is raster/vector (no WebGL); bearing needs a rotate plugin. The chrome contract is identical — attachMap() is duck-typed."],
   },
 ];
@@ -95,7 +110,15 @@ export function buildMapWiring(inv) {
     for (const t of v.tokens) {
       if (!declaredTokens.has(t)) problems.push(`vendor "${v.id}" themes with ${t}, which no src/css sheet declares`);
     }
-    vendors.push({ id: v.id, label: v.label, mount: v.mount, events: v.events, chrome: v.chrome, tokens: v.tokens, ...(v.notes ? { notes: v.notes } : {}) });
+    // R37-089: every vendor declares every capability key, boolean-valued.
+    const caps = v.capabilities || {};
+    for (const key of MAP_CAPABILITIES) {
+      if (typeof caps[key] !== "boolean") problems.push(`vendor "${v.id}" must declare capability "${key}" as a boolean (R37-089 contract)`);
+    }
+    for (const key of Object.keys(caps)) {
+      if (!MAP_CAPABILITIES.includes(key)) problems.push(`vendor "${v.id}" declares unknown capability "${key}" (not in the R37-089 contract)`);
+    }
+    vendors.push({ id: v.id, label: v.label, mount: v.mount, events: v.events, chrome: v.chrome, tokens: v.tokens, capabilities: caps, ...(v.notes ? { notes: v.notes } : {}) });
   }
 
   if (problems.length) {
@@ -117,9 +140,11 @@ export function buildMapWiring(inv) {
       host: "contour-map-area",
       hostClass: "c-map-area",
       method: "attachMap(mapInstance)",
+      capabilities: MAP_CAPABILITIES,
       notes: [
         "Contour chrome is engine-agnostic: attachMap() is duck-typed, so the same chrome works across MapLibre, Mapbox and Leaflet.",
         "Put chrome in the host's slots (top-right, bottom-left, bottom); the engine container is the light-DOM child.",
+        "R37-089: declare engine capabilities on the instance (`__contourCapabilities` or `contourCapabilities`, booleans over the contract keys); attachMap() merges them over all-false defaults, exposes getCapabilities(), sets data-capabilities (space-separated true keys) for CSS gating, and reports them in the contour:map-attach detail. Undeclared means unsupported — chrome must not assume.",
       ],
     },
     vendors,

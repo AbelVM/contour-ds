@@ -64,7 +64,9 @@ const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 
 const manifest = {
   version: pkg.version,
-  builtAt: new Date().toISOString(),
+  // R37-011: no wall-clock `builtAt` — it churned the committed manifest on
+  // every rebuild, breaking byte fixed-point. Provenance is sourceRevision
+  // plus the per-source sha256 hashes below, which is what gates compare.
   sourceRevision,
   sources: Object.fromEntries(
     manifestSources.map((p) => {

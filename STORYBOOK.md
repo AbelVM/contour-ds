@@ -82,15 +82,15 @@ and a generation step for marginal benefit. Decision: keep disabled; revisit
 when the analyzer is added to the dev dependencies or when Storybook's manifest
 API stabilizes. `agent-rules.json` and `llms*.txt` remain authoritative.
 
-## Measured evidence (SB-29) — snapshot 2026-11-30
+## Measured evidence (SB-29) — snapshot 2026-12-10
 
 Figures below are that day's `node tools/check-storybook-coverage.mjs` run; re-run the
 gate for current values rather than trusting this block.
 
-- Story files: 100; stories: 595; stories with play functions: 595.
-- A11y status (files): error 92, todo 4, off 0, unset 0.
-- Maturity counts: complete-widget 469, composition 71, primitive 20, unspecified 2, scaffold 9.
-- Defined custom elements: 297; inventory blocks: 258.
+- Story files: 109; stories: 617; stories with play functions: 616.
+- A11y status (focused files): error 104, todo 1, off 0, unset 1; catalogue stubs 277 stories across 3 files ledgered todo (R36-019 option c).
+- Maturity counts: complete-widget 505, composition 81, primitive 20, unspecified 3, scaffold 8.
+- Defined custom elements: 254; inventory blocks: 271.
 - Composition titles covered: `Contour/Compositions/ChartLegend`, `Contour/Compositions/ChartTable`, `Contour/Compositions/ComboboxField`, `Contour/Compositions/RealWorldDemos`, `Contour/Compositions/DialogForm`, `Contour/Compositions/DocsBehaviors`, `Contour/Compositions/LayerPanelMap`, `Contour/Compositions/SplitPaneOverlays`, `Contour/Compositions/TableFilters`, `Contour/Compositions/WorkspaceShell`.
 - Additional interaction/composition coverage added in existing families: toast-host async action (`Contour/Feedback/Toast`), sidebar + responsive shell (`Contour/Layout/Primitives`), dialog+form validation flow, and table+pagination state interaction.
 - New composition stories in this pass: `stories/composition-workspace-shell.stories.js` (header + sidebar nav + central stage + resize handle + docked collapsible inspector) and `stories/composition-docs-behaviors.stories.js` (docs-nav selection event, TOC current-heading marker, code copy control presence, docs-nav route matching via `current`, and `contour-code` `numbered` gutter) with `play` assertions.

@@ -16,7 +16,7 @@ tokens:
 
 surfaces: [landing, documentation, dashboard]
 
-components: 268
+components: 271
 
 accessibility:
   conformance: "WCAG 2.2 AA"

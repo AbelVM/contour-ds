@@ -119,7 +119,7 @@ if (uncovered.length) {
 
 if (problems.length) {
   console.error("check-storybook-stale: the committed Storybook site is behind src/.");
-  console.error(`  manifest built at ${manifest.builtAt} from revision ${String(manifest.sourceRevision).slice(0, 8)}`);
+  console.error(`  manifest from revision ${String(manifest.sourceRevision).slice(0, 8)}`);
   for (const p of problems) console.error(p);
   console.error("  Run `npm run build:storybook` and commit storybook/ — Pages serves what is committed.");
   process.exit(1);
@@ -127,5 +127,5 @@ if (problems.length) {
 
 console.log(
   `check-storybook-stale: ${names.length} source hashes + ${storyNames.length} story/overview hashes compared ` +
-  `against the committed site (built ${manifest.builtAt}); no source is newer, none is missing, none is uncovered. OK`
+  `against the committed site (revision ${String(manifest.sourceRevision).slice(0, 8)}); no source is newer, none is missing, none is uncovered. OK`
 );

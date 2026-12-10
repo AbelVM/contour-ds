@@ -1400,6 +1400,303 @@
     opacity: 0.55;
   }
 
+  /* R37-027: choropleth breaks legend — the breaks editor a choropleth layer
+     needs on top of the plain map legend: a histogram of the underlying
+     values, one slider handle per interior break, the class rows (swatch,
+     label, count) those breaks define, and the classification-method switch.
+     The engine owns the data and recomputes classes; this block only edits
+     breaks/method and reports them (contour:break-change). */
+  .c-choropleth-legend {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-1);
+    inline-size: 100%;
+  }
+  .c-choropleth-legend__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+  .c-choropleth-legend__title {
+    font-size: var(--type-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-strong);
+  }
+  .c-choropleth-legend__methods {
+    align-self: flex-start;
+  }
+  .c-choropleth-legend__histogram {
+    display: block;
+    inline-size: 100%;
+    block-size: 3rem;
+  }
+  .c-choropleth-legend__histogram rect {
+    fill: var(--chart-seq-5);
+  }
+  .c-choropleth-legend__histogram-break {
+    stroke: var(--color-text-strong);
+    stroke-width: 1;
+  }
+  .c-choropleth-legend__breaks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+  .c-choropleth-legend__break {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .c-choropleth-legend__break-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    font-size: var(--type-xs);
+    color: var(--color-text-subtle);
+  }
+  .c-choropleth-legend__break-value {
+    color: var(--color-text-strong);
+    font-variant-numeric: tabular-nums;
+  }
+  .c-choropleth-legend__break-input {
+    inline-size: 100%;
+    min-block-size: 1.5rem;
+    margin: 0;
+    accent-color: var(--color-primary);
+  }
+  .c-choropleth-legend__classes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .c-choropleth-legend__class {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    inline-size: 100%;
+    min-block-size: 1.5rem;
+    padding: var(--space-2xs) var(--space-xs);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--type-sm);
+    text-align: start;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-standard);
+  }
+  .c-choropleth-legend__class:hover {
+    background: var(--color-surface-2);
+  }
+  .c-choropleth-legend__class:active {
+    transform: translateY(1px);
+  }
+  .c-choropleth-legend__class[aria-pressed="false"] {
+    opacity: 0.55;
+  }
+  .c-choropleth-legend__swatch {
+    flex: none;
+    inline-size: 0.7rem;
+    block-size: 0.7rem;
+    border-radius: 2px;
+    background: var(--c, var(--color-border));
+  }
+  .c-choropleth-legend__class-label {
+    flex: 1;
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+  }
+  .c-choropleth-legend__class-count {
+    font-family: var(--font-mono);
+    font-size: var(--type-micro);
+    color: var(--color-text-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+  .c-choropleth-legend__method:focus-visible,
+  .c-choropleth-legend__class:focus-visible,
+  .c-choropleth-legend__break-input:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+  @media (forced-colors: active) {
+    .c-choropleth-legend__histogram rect {
+      fill: CanvasText;
+    }
+    .c-choropleth-legend__histogram-break {
+      stroke: Highlight;
+    }
+    .c-choropleth-legend__swatch {
+      border: 1px solid CanvasText;
+    }
+  }
+
+  /* R37-026: route panel — itinerary chrome for a computed route. The engine
+     computes legs (Libreship's omt-router adapter); this block renders them:
+     mode chip, instruction, distance/duration meta, expandable steps, and a
+     summary footer. Selecting a leg emits contour:route-select. */
+  .c-route-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-1);
+    inline-size: 100%;
+  }
+  .c-route-panel__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+  .c-route-panel__title {
+    font-size: var(--type-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-strong);
+  }
+  .c-route-panel__legs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .c-route-panel__leg {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-xs);
+    inline-size: 100%;
+    padding: var(--space-xs);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard);
+  }
+  .c-route-panel__leg:hover {
+    background: var(--color-surface-2);
+  }
+  .c-route-panel__leg:active {
+    transform: translateY(1px);
+  }
+  .c-route-panel__leg:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+  .c-route-panel__leg.is-active {
+    background: var(--color-surface-2);
+    border-color: var(--color-border);
+  }
+  .c-route-panel__mode {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-2xs);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-2);
+    color: var(--color-text-strong);
+    font-size: var(--type-micro);
+    font-weight: var(--weight-semibold);
+  }
+  .c-route-panel__mode svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+  .c-route-panel__leg-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-inline-size: 0;
+  }
+  .c-route-panel__leg-label {
+    font-size: var(--type-sm);
+    font-weight: var(--weight-medium);
+    overflow-wrap: break-word;
+  }
+  .c-route-panel__leg-meta {
+    font-size: var(--type-xs);
+    color: var(--color-text-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+  .c-route-panel__steps {
+    margin: 0;
+    padding-inline-start: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+    font-size: var(--type-xs);
+    color: var(--color-text-subtle);
+  }
+  /* Author display:flex would override the hidden attribute — steps must
+     stay collapsed until their leg is selected. */
+  .c-route-panel__steps[hidden] {
+    display: none;
+  }
+  .c-route-panel__step {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+  .c-route-panel__step-distance {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .c-route-panel__summary {
+    border-block-start: 1px solid var(--color-border);
+    padding-block-start: var(--space-xs);
+    font-size: var(--type-xs);
+    color: var(--color-text-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* R37-025: isoline field — generated contour texture (marching squares over
+     a seeded field; lines of one field never cross). Decorative: the host is
+     sized by the consumer (commonly absolute inset:0 inside a plate) and the
+     SVG slices to fill. Colour follows currentColor at reduced opacity so it
+     sits quietly under content in both themes. */
+  .c-isoline-field {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    color: var(--color-border-strong);
+    overflow: hidden;
+  }
+  .c-isoline-field__svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .c-isoline-field__svg path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+    opacity: 0.55;
+  }
+  @media (forced-colors: active) {
+    .c-isoline-field__svg path {
+      stroke: CanvasText;
+      opacity: 0.4;
+    }
+  }
+  @media (prefers-reduced-data: reduce) {
+    .c-isoline-field__svg path {
+      opacity: 0.3;
+    }
+  }
+
   /* R31-154: a map layer is a shape first, a colour second. A point/line/
      polygon/raster/heatmap layer is not three coloured squares in a 12-layer
      panel — the type is the primary channel, colour the secondary. The shape
@@ -1677,4 +1974,43 @@
       border-inline-start: none;
     }
   }
+
+  /* R37-030: pitch slider + terrain toggle in contour-style-panel. Gated by
+     the host map-area's capabilities (R37-089); absent from the DOM when
+     unsupported, so these rules only matter when rendered. */
+  .c-style-panel__pitch {
+    flex: 1;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    min-block-size: var(--target-option);
+    accent-color: var(--color-primary);
+  }
+  .c-style-panel__terrain {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: max(24px, calc(var(--space-md) * 1.2));
+    min-block-size: max(24px, calc(var(--space-md) * 1.2));
+    padding: 0 var(--space-2xs);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-2);
+    color: var(--color-text);
+    cursor: pointer;
+    font-size: var(--type-xs);
+  }
+  .c-style-panel__terrain:focus-visible {
+    outline: var(--focus-width) solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+  .c-style-panel__terrain[aria-pressed="true"] {
+    border-color: var(--color-primary);
+    color: var(--color-primary-text);
+    background: var(--color-primary-soft);
+  }
+  .c-style-panel__terrain:hover { background: var(--color-surface-3); }
+
+  /* R37-029: time-aware layer rows outside the slider's current time dim
+     (the toggle also carries aria-disabled; the row stays in the DOM). */
+  .c-layer-panel__item.is-out-of-range { opacity: .4; }
 }

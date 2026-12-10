@@ -133,6 +133,39 @@ const SERIES_8 = JSON.stringify(
   })),
 );
 
+// R37-060: uncertainty band — a forecast fan (lower/upper edges) with centre
+// points. The band fill is never colour-alone: dashed edges + centre marks +
+// bounds in the data table.
+export const UncertaintyBand = {
+  render: () => {
+    const chart = document.createElement("contour-chart");
+    chart.setAttribute("type", "line");
+    chart.setAttribute("axis", "Pedestrian forecast with uncertainty");
+    chart.setAttribute(
+      "series",
+      JSON.stringify([
+        { label: "Observed", type: "line", values: [12, 15, 14, 18] },
+        { label: "Forecast", type: "band", lower: [16, 17, 18, 20], upper: [22, 26, 30, 36] },
+      ]),
+    );
+    chart.setAttribute("legend", "");
+    return chart;
+  },
+  play: async ({ canvasElement }) => {
+    const chart = canvasElement.querySelector("contour-chart");
+    await expect(chart).toHaveClass(/c-chart/);
+    const band = chart.querySelector(".c-chart__band");
+    await expect(band).toBeTruthy();
+    await expect(band.getAttribute("d")).toContain("Z");
+    const centres = chart.querySelectorAll(".c-chart__band-centre");
+    await expect(centres.length).toBe(4);
+    await expect(centres[0].getAttribute("aria-label")).toContain("16");
+    const table = chart.querySelector(".c-chart__data-table");
+    await expect(table.textContent).toContain("Lower");
+    await expect(table.textContent).toContain("36");
+  },
+};
+
 export const SeriesMatrix = {
   render: () => {
     const chart = document.createElement("contour-chart");

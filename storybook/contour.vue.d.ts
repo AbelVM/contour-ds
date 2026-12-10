@@ -43,6 +43,7 @@ declare module 'vue' {
     "contour-check": ContourCheckElement;
     "contour-checkbox-group": ContourCheckboxGroupElement;
     "contour-chip": ContourChipFullElement;
+    "contour-choropleth-legend": ContourElement;
     "contour-cluster": ContourElement;
     "contour-code": ContourCodeElement;
     "contour-code-tabs": ContourCodeTabsElement;
@@ -122,6 +123,7 @@ declare module 'vue' {
     "contour-install": ContourInstallFullElement;
     "contour-instrument": ContourInstrumentElement;
     "contour-isochrone": ContourIsochroneElement;
+    "contour-isoline-field": ContourElement;
     "contour-kbd": ContourKbdElement;
     "contour-kpi": ContourKpiElement;
     "contour-landing-features": ContourLandingFeaturesFullElement;
@@ -180,6 +182,7 @@ declare module 'vue' {
     "contour-resize-handle": ContourElement;
     "contour-resize-observer": ContourResizeObserverElement;
     "contour-responsive-content": ContourResponsiveContentElement;
+    "contour-route-panel": ContourElement;
     "contour-row": ContourElement;
     "contour-row-action": ContourRowActionFullElement;
     "contour-saved-view": ContourSavedViewElement;

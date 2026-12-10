@@ -92,7 +92,9 @@
       margin-block-start: var(--space-md);
     }
     .c-landing-hero__actions > * {
-      flex: 1 1 14rem;
+      /* R37-002: stack full-width below 30rem. `1 1 14rem` shrank both
+         buttons onto one row and wrapped their labels to two lines. */
+      flex: 1 1 100%;
     }
     .c-landing-hero__preview {
       border-radius: var(--radius-xl);
@@ -454,6 +456,21 @@
     }
     .c-dash-toolbar__actions > * {
       flex: 0 0 auto;
+    }
+    /* R37-005: scroll-driven edge fade (tabs pattern, R35-023) so the hidden
+       scrollbar does not hide that the strip scrolls. No-op when the strip
+       does not overflow. */
+    .c-dash-toolbar__actions {
+      mask-image: linear-gradient(to right, currentColor 0, currentColor 100%);
+    }
+    @supports (animation-timeline: scroll()) {
+      .c-dash-toolbar__actions {
+        animation: c-dash-toolbar-fade linear both;
+        animation-timeline: scroll(self inline);
+      }
+    }
+    @keyframes c-dash-toolbar-fade {
+      to { mask-image: linear-gradient(to right, transparent 0, currentColor 1.5rem, currentColor calc(100% - 1.5rem), transparent 100%); }
     }
   }
 

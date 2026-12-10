@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-map-timelayers": {
+      "id": "contour-map-timelayers",
+      "name": "TimeLayers",
+      "path": "./stories/time-layers.stories.js",
+      "stories": {
+        "contour-map-timelayers--default": {
+          "id": "contour-map-timelayers--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
