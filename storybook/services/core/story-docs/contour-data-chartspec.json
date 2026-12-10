@@ -1,0 +1,47 @@
+{
+  "components": {
+    "contour-data-chartspec": {
+      "id": "contour-data-chartspec",
+      "name": "ChartSpec",
+      "path": "./stories/chart-spec.stories.js",
+      "stories": {
+        "contour-data-chartspec--spec-bar": {
+          "id": "contour-data-chartspec--spec-bar",
+          "name": "Spec Bar",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-chartspec--spec-stacked-area": {
+          "id": "contour-data-chartspec--spec-stacked-area",
+          "name": "Spec Stacked Area",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-chartspec--spec-line": {
+          "id": "contour-data-chartspec--spec-line",
+          "name": "Spec Line",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-chartspec--spec-scatter": {
+          "id": "contour-data-chartspec--spec-scatter",
+          "name": "Spec Scatter",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-chartspec--spec-donut": {
+          "id": "contour-data-chartspec--spec-donut",
+          "name": "Spec Donut",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-chartspec--spec-malformed": {
+          "id": "contour-data-chartspec--spec-malformed",
+          "name": "Spec Malformed",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-chartspec--spec-precedence": {
+          "id": "contour-data-chartspec--spec-precedence",
+          "name": "Spec Precedence",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

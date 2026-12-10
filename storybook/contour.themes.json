@@ -267,6 +267,7 @@
                 "$value": "{clay.300}"
               },
               "danger-text": {
+                "$type": "color",
                 "$value": "{clay.300}"
               },
               "danger-border": {

@@ -4,11 +4,11 @@
   "generatedBy": "tools/build.mjs, from tools/lib/inventory.mjs",
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
-    "blocks": 271,
-    "elements": 1073,
+    "blocks": 273,
+    "elements": 1082,
     "variants": 168,
-    "states": 512,
-    "tokens": 3246,
+    "states": 520,
+    "tokens": 3257,
     "vars": 16,
     "inputs": 41,
     "tokensIndexed": 230
@@ -2195,7 +2195,8 @@
         "templates": [
           "dashboard",
           "documentation",
-          "landing"
+          "landing",
+          "offline"
         ]
       }
     },
@@ -2279,13 +2280,16 @@
       "sheets": [
         "components-data-widgets.css"
       ],
-      "rules": 3,
+      "rules": 10,
       "elements": [
         "c-brownout__decorative",
         "c-brownout__label"
       ],
       "variants": [],
       "states": [
+        "::after",
+        "::before",
+        "[data-level=\"2\"]",
         "[data-level=\"3\"]"
       ],
       "attributes": [
@@ -2628,7 +2632,8 @@
           "dashboard",
           "documentation",
           "landing",
-          "map"
+          "map",
+          "offline"
         ]
       }
     },
@@ -3544,7 +3549,7 @@
         "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 102,
+      "rules": 105,
       "elements": [
         "c-chart__annotation",
         "c-chart__axis",
@@ -3566,6 +3571,7 @@
         "c-chart__band-centre",
         "c-chart__bar",
         "c-chart__bin-label",
+        "c-chart__canvas",
         "c-chart__control",
         "c-chart__data-table",
         "c-chart__empty",
@@ -3582,6 +3588,7 @@
         "c-chart__plot",
         "c-chart__plot--zoomable",
         "c-chart__point",
+        "c-chart__point--cursor",
         "c-chart__tick",
         "c-chart__tooltip",
         "c-chart__x-ticks",
@@ -3598,6 +3605,7 @@
         ":active",
         ":hover",
         ":is",
+        "[aria-current=\"true\"]",
         "[data-axis-title=\"y\"]",
         "[data-context]",
         "[data-cvd=\"achromatopsia\"]",
@@ -3621,11 +3629,13 @@
       ],
       "attributes": [
         "series",
+        "spec",
         "axis",
         "color",
         "colors",
         "label",
         "legend",
+        "renderer",
         "brownout",
         "brownout-level",
         "empty",
@@ -3650,7 +3660,8 @@
         "title",
         "cache-key",
         "dir",
-        "src"
+        "src",
+        "data-animate"
       ],
       "booleanAttributes": [
         "brush",
@@ -3669,11 +3680,21 @@
         "label",
         "legend",
         "note",
+        "renderer",
         "series",
+        "spec",
         "zoomable"
       ],
       "propertyMetadata": {
         "series": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "spec": {
           "type": "string",
           "reflect": true,
           "controlled": false,
@@ -3714,6 +3735,14 @@
           "json": false
         },
         "legend": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "renderer": {
           "type": "string",
           "reflect": true,
           "controlled": false,
@@ -4529,7 +4558,8 @@
       "renderedIn": {
         "guide": true,
         "templates": [
-          "dashboard"
+          "dashboard",
+          "offline"
         ]
       }
     },
@@ -11992,7 +12022,8 @@
         "templates": [
           "dashboard",
           "documentation",
-          "landing"
+          "landing",
+          "offline"
         ]
       }
     },
@@ -13076,14 +13107,20 @@
       "name": "c-isoline-field",
       "maturity": "complete-widget",
       "sheets": [
-        "components-data-maps.css"
+        "components-data-maps.css",
+        "components-data-widgets.css"
       ],
-      "rules": 5,
+      "rules": 8,
       "elements": [
         "c-isoline-field__svg"
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        ":is",
+        "[brownout-level=\"2\"]",
+        "[data-level=\"2\"]",
+        "[data-level=\"3\"]"
+      ],
       "attributes": [
         "seed",
         "levels"
@@ -15286,7 +15323,8 @@
         "templates": [
           "dashboard",
           "documentation",
-          "landing"
+          "landing",
+          "offline"
         ]
       }
     },
@@ -16217,7 +16255,8 @@
       "renderedIn": {
         "guide": true,
         "templates": [
-          "dashboard"
+          "dashboard",
+          "offline"
         ]
       }
     },
@@ -19679,7 +19718,8 @@
           "dashboard",
           "documentation",
           "landing",
-          "map"
+          "map",
+          "offline"
         ]
       }
     },
@@ -23530,6 +23570,54 @@
       }
     },
     {
+      "name": "c-sync-maps",
+      "maturity": "complete-widget",
+      "sheets": [
+        "components-data-maps.css"
+      ],
+      "rules": 3,
+      "elements": [
+        "c-sync-maps__readout"
+      ],
+      "variants": [],
+      "states": [],
+      "attributes": [
+        "label"
+      ],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [
+        "label"
+      ],
+      "propertyMetadata": {
+        "label": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        }
+      },
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [
+        "--color-text-subtle",
+        "--space-sm",
+        "--type-xs"
+      ],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": []
+      }
+    },
+    {
       "name": "c-table",
       "maturity": "complete-widget",
       "sheets": [
@@ -24200,6 +24288,137 @@
       "inputs": [],
       "renderedIn": {
         "guide": true,
+        "templates": []
+      }
+    },
+    {
+      "name": "c-temporal-deck",
+      "maturity": "complete-widget",
+      "sheets": [
+        "components-data-maps.css"
+      ],
+      "rules": 7,
+      "elements": [
+        "c-temporal-deck__bar",
+        "c-temporal-deck__next",
+        "c-temporal-deck__play",
+        "c-temporal-deck__prev",
+        "c-temporal-deck__readout",
+        "c-temporal-deck__status"
+      ],
+      "variants": [],
+      "states": [],
+      "attributes": [
+        "label",
+        "value",
+        "min",
+        "max",
+        "step",
+        "loop",
+        "speed",
+        "time-format"
+      ],
+      "booleanAttributes": [
+        "loop"
+      ],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [
+        "label",
+        "loop",
+        "max",
+        "min",
+        "speed",
+        "step",
+        "timeFormat",
+        "value"
+      ],
+      "propertyMetadata": {
+        "label": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "value": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "min": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "max": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "step": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "loop": {
+          "type": "boolean",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "speed": {
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "timeFormat": {
+          "attribute": "time-format",
+          "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        }
+      },
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [
+        "--color-border",
+        "--color-surface-1",
+        "--color-text-subtle",
+        "--font-mono",
+        "--radius-md",
+        "--space-2xs",
+        "--space-xs",
+        "--type-xs"
+      ],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
         "templates": []
       }
     },
@@ -27252,6 +27471,7 @@
       "c-tabs",
       "c-tag",
       "c-tags-input",
+      "c-temporal-deck",
       "c-testimonial",
       "c-time-slider",
       "c-timeline",
@@ -27863,6 +28083,7 @@
       "c-table",
       "c-table-wrap",
       "c-tabs",
+      "c-temporal-deck",
       "c-testimonial",
       "c-textarea",
       "c-time-series",
@@ -28326,9 +28547,11 @@
       "c-status-light",
       "c-survey",
       "c-switch",
+      "c-sync-maps",
       "c-table",
       "c-tabs",
       "c-tags-input",
+      "c-temporal-deck",
       "c-testimonial",
       "c-textarea",
       "c-time-picker",
@@ -28902,6 +29125,7 @@
       "c-survey",
       "c-table",
       "c-tag",
+      "c-temporal-deck",
       "c-testimonial",
       "c-time-range",
       "c-time-series",
@@ -29111,6 +29335,7 @@
       "c-streaming-chart",
       "c-style-panel",
       "c-tags-input",
+      "c-temporal-deck",
       "c-textarea",
       "c-time-slider",
       "c-toast",
@@ -29488,6 +29713,7 @@
       "c-tabs",
       "c-tag",
       "c-tags-input",
+      "c-temporal-deck",
       "c-time-picker",
       "c-time-range",
       "c-time-series",
@@ -29786,6 +30012,7 @@
       "c-stepper",
       "c-style-panel",
       "c-switch",
+      "c-sync-maps",
       "c-table",
       "c-tabs",
       "c-tabs-panel",
@@ -29908,6 +30135,7 @@
       "c-switch",
       "c-table",
       "c-tabs",
+      "c-temporal-deck",
       "c-testimonial",
       "c-textarea",
       "c-time-series",
@@ -30330,9 +30558,11 @@
       "c-steps",
       "c-style-panel",
       "c-switch",
+      "c-sync-maps",
       "c-table",
       "c-tabs",
       "c-tags-input",
+      "c-temporal-deck",
       "c-textarea",
       "c-time-picker",
       "c-time-range",

@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-data-chartworker": {
+      "id": "contour-data-chartworker",
+      "name": "ChartWorker",
+      "path": "./stories/chart-worker.stories.js",
+      "stories": {
+        "contour-data-chartworker--large-dataset": {
+          "id": "contour-data-chartworker--large-dataset",
+          "name": "Large Dataset",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-chartworker--large-dataset-with-spike": {
+          "id": "contour-data-chartworker--large-dataset-with-spike",
+          "name": "Large Dataset With Spike",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-chartworker--below-threshold": {
+          "id": "contour-data-chartworker--below-threshold",
+          "name": "Below Threshold",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

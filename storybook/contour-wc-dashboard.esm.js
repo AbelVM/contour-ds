@@ -1688,6 +1688,200 @@ const capBuffer = (arr, max = STREAM_BUFFER_MAX) => {
   return out;
 };
 
+// R37-031: canvas renderer for large chart series. SVG DOM marks cap out
+// around 10–50k nodes, so line/scatter/area marks switch to a single
+// <canvas> overlay when the total rendered points across those series
+// exceeds this threshold under renderer="auto" (the default). Bar, band
+// and donut series stay SVG: they are few-mark encodings. Axes, grid,
+// legend, tooltip and the data table are untouched.
+export const CANVAS_RENDERER_THRESHOLD = 5000;
+
+/** True for series whose marks the canvas overlay can draw. */
+export function isCanvasMarkSeries(s) {
+  if (!s || typeof s !== "object" || !Array.isArray(s.values)) return false;
+  if (s.type === "donut" || s.type === "bar" || s.type === "histogram" || s.type === "band" || s.type === "stacked") return false;
+  if (s.type === "scatter" || s.type === "line" || s.type === "area" || s.style === "area") return true;
+  return !s.type; // untyped structured series take the line branch
+}
+
+/** Total rendered points across the canvas-eligible series in `parsed`. */
+export function canvasMarkPointTotal(parsed) {
+  if (!Array.isArray(parsed)) return 0;
+  return parsed.reduce((sum, s) => sum + (isCanvasMarkSeries(s) ? s.values.length : 0), 0);
+}
+
+/**
+ * Resolve the `renderer` attribute to the paint route actually used.
+ * "canvas"/"svg" are honoured verbatim; "auto" (and any malformed or
+ * empty value) falls back to the threshold rule.
+ */
+export function resolveChartRenderer(rawRenderer, totalPoints) {
+  const v = rawRenderer == null ? "" : String(rawRenderer).trim().toLowerCase();
+  if (v === "canvas") return "canvas";
+  if (v === "svg") return "svg";
+  return (Number(totalPoints) || 0) > CANVAS_RENDERER_THRESHOLD ? "canvas" : "svg";
+}
+
+// Precompute one canvas-eligible series in the SVG viewBox space
+// (300×120) so a resize or cursor move can repaint without re-deriving
+// domains. `seq` keeps the per-datum slot (null = gap) for line/area;
+// `cursorPoints` is the valid-point ordinal list the keyboard cursor
+// walks — the data-index model, with no DOM marks to query.
+function buildCanvasSeriesModel(s, seriesIndex, colorCss) {
+  if (s.type === "scatter") {
+    const pts = [];
+    (Array.isArray(s.values) ? s.values : []).forEach((v, dataIndex) => {
+      if (isMissing(v)) return;
+      const p = Array.isArray(v) ? { x: Number(v[0]) || 0, y: Number(v[1]) || 0 } : { x: Number(v && v.x) || 0, y: Number(v && v.y) || 0 };
+      pts.push({ ...p, dataIndex });
+    });
+    // Loop, not Math.min.apply: the canvas route exists for series too
+    // large for argument-spread domain maths.
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const p of pts) {
+      if (p.x < minX) minX = p.x;
+      if (p.x > maxX) maxX = p.x;
+      if (p.y < minY) minY = p.y;
+      if (p.y > maxY) maxY = p.y;
+    }
+    if (!pts.length) { minX = 0; maxX = 1; minY = 0; maxY = 1; }
+    const xRange = (maxX - minX) || 1;
+    const yRange = (maxY - minY) || 1;
+    const cursorPoints = pts.map((p) => ({
+      x: ((p.x - minX) / xRange) * 300,
+      y: 120 - ((p.y - minY) / yRange) * 120,
+      dataIndex: p.dataIndex,
+      title: p.x + ", " + p.y,
+    }));
+    return { kind: "scatter", seriesIndex, colorCss, seq: cursorPoints, cursorPoints };
+  }
+  const isArea = s.type === "area" || s.style === "area";
+  const vals = Array.isArray(s.values) ? s.values : [];
+  const finiteVals = vals.filter((v) => !isMissing(v)).map(Number).filter((v) => Number.isFinite(v));
+  const mx = finiteVals.reduce((a, b) => (b > a ? b : a), finiteVals.length ? finiteVals[0] : 1);
+  const mn = finiteVals.reduce((a, b) => (b < a ? b : a), finiteVals.length ? finiteVals[0] : 0);
+  const rng = (mx - mn) || 1;
+  const vlen = vals.length || 1;
+  const seq = vals.map((v, pi) => {
+    if (isMissing(v)) return null;
+    const num = Number(v);
+    if (!Number.isFinite(num)) return null;
+    return { x: (pi / Math.max(1, vlen - 1)) * 300, y: 120 - ((num - mn) / rng) * 120, dataIndex: pi, title: String(v) };
+  });
+  return { kind: isArea ? "area" : "line", seriesIndex, colorCss, seq, cursorPoints: seq.filter(Boolean) };
+}
+
+// R37-074: worker-based chart data aggregation
+// Threshold: total points across series > 20000 triggers worker aggregation
+const WORKER_AGGREGATION_THRESHOLD = 20000;
+// Target bucket count for worker aggregation (peak-preserving min/max per bucket)
+const WORKER_BUCKET_COUNT = 1000;
+
+/**
+ * Peak-preserving binning for a numeric series.
+ * Partitions the series into `bucketCount` buckets and preserves the min and max
+ * value from each bucket (by index order), plus the endpoints.
+ * Returns the decimated values array.
+ *
+ * @param {number[]} values - Finite numbers in plot order
+ * @param {number} bucketCount - Target number of buckets (>= 2)
+ * @returns {number[]} Decimated values preserving peaks/troughs
+ */
+export function binPeakPreserving(values, bucketCount) {
+  if (!Array.isArray(values)) return [];
+  const n = values.length;
+  if (n <= bucketCount) return values.slice();
+  if (bucketCount < 2) {
+    const step = Math.ceil(n / Math.max(1, bucketCount));
+    const out = [];
+    for (let i = 0; i < n; i += step) out.push(values[i]);
+    if (out[out.length - 1] !== values[n - 1]) out.push(values[n - 1]);
+    return out;
+  }
+  // Reserve two endpoints; remaining budget split across buckets (2 points each: min + max)
+  const buckets = Math.max(1, Math.floor((bucketCount - 2) / 2));
+  const picked = new Set([0, n - 1]);
+  for (let b = 0; b < buckets; b++) {
+    const start = Math.floor((b * (n - 2)) / buckets) + 1;
+    const end = Math.floor(((b + 1) * (n - 2)) / buckets) + 1; // exclusive
+    if (end <= start) continue;
+    let lo = start, hi = start;
+    for (let i = start + 1; i < end; i++) {
+      if (values[i] < values[lo]) lo = i;
+      if (values[i] > values[hi]) hi = i;
+    }
+    picked.add(lo);
+    picked.add(hi);
+  }
+  return [...picked].sort((a, b) => a - b).map((i) => values[i]);
+}
+
+/**
+ * Compute a fingerprint for a dataset to detect material changes.
+ * Hashes series attribute hashes and lengths.
+ *
+ * @param {Array} parsedSeries - Parsed series array
+ * @returns {string} Fingerprint string
+ */
+function datasetFingerprint(parsedSeries) {
+  if (!Array.isArray(parsedSeries)) return "";
+  return parsedSeries.map(s => {
+    const vals = Array.isArray(s.values) ? s.values : [];
+    const len = vals.length;
+    // Simple hash of first, middle, last values + length
+    let h = len;
+    if (len > 0) {
+      h += vals[0] * 31;
+      h += vals[Math.floor(len / 2)] * 31 * 31;
+      h += vals[len - 1] * 31 * 31 * 31;
+    }
+    return String(h);
+  }).join("|");
+}
+
+// Inline worker source as template string (created lazily via Blob URL)
+const WORKER_SOURCE = `
+self.onmessage = function(e) {
+  const { series, bucketCount } = e.data;
+  if (!Array.isArray(series)) return;
+  const result = series.map(s => {
+    const vals = Array.isArray(s.values) ? s.values : [];
+    const finite = vals.filter(v => typeof v === 'number' && isFinite(v));
+    if (finite.length <= bucketCount) return { values: finite, decimated: false };
+    const decimated = binPeakPreserving(finite, bucketCount);
+    return { values: decimated, decimated: true, originalLength: finite.length };
+  });
+  self.postMessage({ series: result });
+};
+
+function binPeakPreserving(values, bucketCount) {
+  const n = values.length;
+  if (n <= bucketCount) return values.slice();
+  if (bucketCount < 2) {
+    const step = Math.ceil(n / Math.max(1, bucketCount));
+    const out = [];
+    for (let i = 0; i < n; i += step) out.push(values[i]);
+    if (out[out.length - 1] !== values[n - 1]) out.push(values[n - 1]);
+    return out;
+  }
+  const buckets = Math.max(1, Math.floor((bucketCount - 2) / 2));
+  const picked = new Set([0, n - 1]);
+  for (let b = 0; b < buckets; b++) {
+    const start = Math.floor((b * (n - 2)) / buckets) + 1;
+    const end = Math.floor(((b + 1) * (n - 2)) / buckets) + 1;
+    if (end <= start) continue;
+    let lo = start, hi = start;
+    for (let i = start + 1; i < end; i++) {
+      if (values[i] < values[lo]) lo = i;
+      if (values[i] > values[hi]) hi = i;
+    }
+    picked.add(lo);
+    picked.add(hi);
+  }
+  return [...picked].sort((a, b) => a - b).map(i => values[i]);
+}
+`;
+
 /* R24-88: keyed mark diffing. Reuses DOM nodes by position+tag instead of wiping with innerHTML, preserving focus and avoiding subtree re-allocation on minor edits. */
 const patchChildren = (parent, src) => {
   const newNodes = Array.from(src.childNodes);
@@ -1740,7 +1934,11 @@ const normalizeChartBin = (bin) => {
 
 /**
  * Chart: web component wrapper.
- * Attributes: `series`, `axis`, `color`, `label`, `legend`, `brownout`, `brownout-level`, `empty`, `loading`, `error`, `retry`, `skeleton`, `zoomable`, `data-table`, `brush`, `brush-min`, `brush-max`, `brush-start`, `brush-end`.
+ * Attributes: `series`, `spec`, `axis`, `color`, `label`, `legend`, `renderer`, `brownout`, `brownout-level`, `empty`, `loading`, `error`, `retry`, `skeleton`, `zoomable`, `data-table`, `brush`, `brush-min`, `brush-max`, `brush-start`, `brush-end`.
+ * Renderer (R37-031): `renderer="auto"` (default) paints line/scatter/area
+ * marks on a canvas overlay once their total points exceed
+ * CANVAS_RENDERER_THRESHOLD (5000); `"canvas"` forces it, `"svg"` forces
+ * SVG marks; a malformed value falls back to auto. Bar/band/donut stay SVG.
  *
  * Colour precedence (R25-02): `series[].color` (safeColor-validated) >
  * chart-wide `color` attribute > the `--chart-N` categorical ramp.
@@ -1755,8 +1953,8 @@ const normalizeChartBin = (bin) => {
  */
 class ContourChart extends ContourBase {
     static get updateMode() { return "keyed"; }
-  static get observed() { return ["series", "axis", "color", "colors", "label", "legend", "brownout", "brownout-level", "empty", "loading", "error", "retry", "skeleton", "zoomable", "data-table", "brush", "brush-min", "brush-max", "brush-start", "brush-end", "note", "annotations", "mean-marker", "median-marker", "bin-labels", "bucket-count", "limit-values", "title", "cache-key", "dir", "src"]; }
-  static get properties() { return { series: { attribute: "series" }, axis: { attribute: "axis" }, color: { attribute: "color" }, colors: { attribute: "colors" }, label: { attribute: "label" }, legend: { attribute: "legend" }, zoomable: { attribute: "zoomable", type: Boolean }, brush: { attribute: "brush", type: Boolean }, note: { attribute: "note" }, annotations: { attribute: "annotations" }, "mean-marker": { attribute: "mean-marker", type: Boolean }, "median-marker": { attribute: "median-marker", type: Boolean }, "bucket-count": { attribute: "bucket-count" }, "limit-values": { attribute: "limit-values" } }; }
+  static get observed() { return ["series", "spec", "axis", "color", "colors", "label", "legend", "renderer", "brownout", "brownout-level", "empty", "loading", "error", "retry", "skeleton", "zoomable", "data-table", "brush", "brush-min", "brush-max", "brush-start", "brush-end", "note", "annotations", "mean-marker", "median-marker", "bin-labels", "bucket-count", "limit-values", "title", "cache-key", "dir", "src", "data-animate"]; }
+  static get properties() { return { series: { attribute: "series" }, spec: { attribute: "spec" }, axis: { attribute: "axis" }, color: { attribute: "color" }, colors: { attribute: "colors" }, label: { attribute: "label" }, legend: { attribute: "legend" }, renderer: { attribute: "renderer" }, zoomable: { attribute: "zoomable", type: Boolean }, brush: { attribute: "brush", type: Boolean }, note: { attribute: "note" }, annotations: { attribute: "annotations" }, "mean-marker": { attribute: "mean-marker", type: Boolean }, "median-marker": { attribute: "median-marker", type: Boolean }, "bucket-count": { attribute: "bucket-count" }, "limit-values": { attribute: "limit-values" } }; }
   // U-4: JS formatters. The `axis` attribute is JSON, so a consumer cannot pass a
   // function through it. These properties accept a function directly: `format`
   // formats a value-axis tick, `tooltipFormat` builds a mark's tooltip text.
@@ -1856,6 +2054,114 @@ class ContourChart extends ContourBase {
       const v = (this.getAttribute("legend") || "").trim().toLowerCase();
       return v === "off" || v === "false" || v === "none" || v === "0";
     }
+    // R37-059: compile a declarative chart spec into the internal series array.
+    // Spec grammar (minimal): {mark, encoding: {x?, y, color?}, data, transform?}.
+    // mark: "line"|"bar"|"area"|"donut"|"scatter"|"band"
+    // encoding.color="series" splits rows by distinct "series" field value into separate series.
+    // transform: [{type:"stack"}] cumulative-sums y per x-category for bar/area.
+    // Returns compiled series array or null on error (warning already emitted).
+    _compileSpec(spec) {
+      if (!spec || typeof spec !== "object") {
+        warnBadJson(this, "spec", new Error("spec must be an object"));
+        renderJsonError(this, "chart", "spec");
+        return null;
+      }
+      const { mark, encoding, data, transform } = spec;
+      const validMarks = ["line", "bar", "area", "donut", "scatter", "band"];
+      if (!validMarks.includes(mark)) {
+        warnBadJson(this, "spec", new Error(`unknown mark: ${mark}`));
+        renderJsonError(this, "chart", "spec");
+        return null;
+      }
+      if (!Array.isArray(data) || data.length === 0) {
+        warnBadJson(this, "spec", new Error("data must be a non-empty array"));
+        renderJsonError(this, "chart", "spec");
+        return null;
+      }
+      if (!encoding || typeof encoding !== "object") {
+        warnBadJson(this, "spec", new Error("encoding is required"));
+        renderJsonError(this, "chart", "spec");
+        return null;
+      }
+      const yField = encoding.y;
+      if (!yField) {
+        warnBadJson(this, "spec", new Error("encoding.y is required"));
+        renderJsonError(this, "chart", "spec");
+        return null;
+      }
+      const xField = encoding.x || "x";
+      const colorField = encoding.color;
+      let rows = data;
+      // Transform: stack (cumulative sum y per x-category) for bar/area only
+      if (Array.isArray(transform)) {
+        const hasStack = transform.some((t) => t && t.type === "stack");
+        if (hasStack) {
+          if (mark === "bar" || mark === "area") {
+            const groups = new Map();
+            for (const row of rows) {
+              const cat = row[xField];
+              if (!groups.has(cat)) groups.set(cat, []);
+              groups.get(cat).push(row);
+            }
+            const stacked = [];
+            for (const [cat, groupRows] of groups) {
+              let cum = 0;
+              for (const row of groupRows) {
+                const yVal = Number(row[yField]) || 0;
+                cum += yVal;
+                stacked.push({ ...row, [yField]: cum });
+              }
+            }
+            rows = stacked;
+          } else {
+            console.warn(`[contour] contour-chart: transform "stack" ignored for mark "${mark}" (only bar/area supported)`);
+          }
+        }
+      }
+      // If color encoding is "series", split rows by distinct "series" field value
+      if (colorField === "series") {
+        const seriesMap = new Map();
+        for (const row of rows) {
+          const seriesKey = row.series;
+          if (seriesKey == null) continue;
+          if (!seriesMap.has(seriesKey)) seriesMap.set(seriesKey, { label: String(seriesKey), values: [], type: mark });
+          const s = seriesMap.get(seriesKey);
+          const yVal = row[yField];
+          if (!isMissing(yVal)) s.values.push(Number(yVal));
+        }
+        const series = Array.from(seriesMap.values());
+        if (series.length === 0) {
+          warnBadJson(this, "spec", new Error("no series generated from data (rows missing 'series' field)"));
+          renderJsonError(this, "chart", "spec");
+          return null;
+        }
+        // For donut: single series with all values (slices), legend comes from data order
+        if (mark === "donut") {
+          const allValues = rows.map(row => row[yField]).filter(v => !isMissing(v)).map(Number);
+          return [{ label: encoding.y || "Series", values: allValues, type: "donut" }];
+        }
+        const typeMap = { line: "line", bar: "bar", area: "line", scatter: "scatter", band: "band" };
+        series.forEach(s => { s.type = typeMap[mark]; });
+        if (mark === "area") series.forEach(s => { s.style = "area"; });
+        return series;
+      }
+      // No color encoding: single series
+      const values = rows.map(row => row[yField]).filter(v => !isMissing(v)).map(Number);
+      if (values.length === 0) {
+        warnBadJson(this, "spec", new Error("no valid y values in data"));
+        renderJsonError(this, "chart", "spec");
+        return null;
+      }
+      const typeMap = { line: "line", bar: "bar", area: "line", donut: "donut", scatter: "scatter", band: "band" };
+      const series = [{ label: encoding.y || "Series", values, type: typeMap[mark] }];
+      if (mark === "area") series[0].style = "area";
+      if (mark === "band") {
+        warnBadJson(this, "spec", new Error("band mark requires lower/upper in data rows (not yet supported in spec)"));
+        renderJsonError(this, "chart", "spec");
+        return null;
+      }
+      return series;
+    }
 // Chart brownout shed: chrome (gridlines) at level ≥2; marks-only at ≥3 (axis, note, brush). Legend/tooltip shed at build sites.
     _applyBrownout() {
       const chrome = this.shed("chrome", 2);
@@ -1877,8 +2183,11 @@ class ContourChart extends ContourBase {
         return (parsed && typeof parsed === "object") ? parsed : null;
       } catch (e) { return null; }
     }
+    // R37-059: compiled spec series lives on the instance, never written
+    // back to the observed `series` attribute (that re-enters render).
+    _seriesJson() { return this._compiledSeriesAttr || this.getAttribute("series"); }
     _valueDomain() {
-      const series = this.getAttribute("series");
+      const series = this._seriesJson();
       if (!series) return null;
       try {
         const parsed = JSON.parse(series);
@@ -1958,7 +2267,7 @@ class ContourChart extends ContourBase {
         const n = Math.max(2, Math.min(20, Math.floor(x.ticks)));
         let min = 0, max = n - 1;
         try {
-          const parsed = JSON.parse(this.getAttribute("series") || "[]");
+          const parsed = JSON.parse(this._seriesJson() || "[]");
           const hist = Array.isArray(parsed) ? parsed.find((s) => s && s.type === "histogram" && Array.isArray(s.bins) && s.bins.length) : null;
           if (hist) { min = Number(hist.bins[0].x0); max = Number(hist.bins[hist.bins.length - 1].x1); }
           else if (Array.isArray(parsed) && parsed[0] && Array.isArray(parsed[0].values)) max = Math.max(1, parsed[0].values.length - 1);
@@ -2040,7 +2349,7 @@ class ContourChart extends ContourBase {
       this.style.setProperty("--chart-ticks", String(ticks.length));
     }
     _renderLegend() {
-      const series = this.getAttribute("series");
+      const series = this._seriesJson();
       let legend = this.querySelector(".c-chart__legend");
       // R25-14 opt-out and R25-03 shed both remove the legend outright, so a level change or attribute write re-renders it back in.
       if (!series || this._legendOff() || this.shed("legend", 2)) { if (legend) legend.remove(); return; }
@@ -2111,7 +2420,7 @@ class ContourChart extends ContourBase {
         err.style.display = "grid";
         err.style.placeItems = "center";
         err.style.height = "100%";
-        err.style.color = "var(--color-danger, var(--color-text))";
+        err.style.color = "var(--color-danger-text, var(--color-text))";
         if (this.hasAttribute("retry")) {
           const btn = document.createElement("button");
           btn.className = "c-btn c-btn--ghost c-btn--sm";
@@ -2158,11 +2467,29 @@ class ContourChart extends ContourBase {
         if (ax) ax.remove();
       }
       // Value axis: when `axis` is {y:{domain,ticks,format}} (or the series carries values), print the ticks and publish --chart-ticks.
+      // R37-059: declarative spec attribute takes precedence over series when both present.
+      // Compile spec -> series array early so _renderValueAxis and _renderLegend see it.
+      this._compiledSeriesAttr = null;
+      let seriesAttr = this.getAttribute("series");
+      if (this.hasAttribute("spec")) {
+        try {
+          const specRaw = this.getAttribute("spec");
+          const spec = JSON.parse(specRaw);
+          const compiled = this._compileSpec(spec);
+          if (compiled === null) return; // error already rendered by _compileSpec
+          seriesAttr = JSON.stringify(compiled);
+          this._compiledSeriesAttr = seriesAttr;
+        } catch (e) {
+          warnBadJson(this, "spec", e);
+          renderJsonError(this, "chart", "spec");
+          return;
+        }
+      }
       this._renderValueAxis();
       // Legend from series[].label, so a chart with named series is readable without the consumer hand-building a legend.
       this._renderLegend();
       // A bindable histogram may be driven by `bins` alone: a binder pushes the engine's distribution rather than serialising a `series` attribute, so with no series declared the pushed bins become the series this render reads.
-      let series = this.getAttribute("series");
+      let series = seriesAttr;
       if (!series && this._pushedBins && this._pushedBins.length) {
         series = JSON.stringify([{ type: "histogram", bins: this._pushedBins }]);
       }
@@ -2173,9 +2500,15 @@ class ContourChart extends ContourBase {
             let parsed;
             try { parsed = JSON.parse(series); } catch (e) { warnBadJson(this, "series", e); renderJsonError(this, "chart", "series"); parsed = []; }
             if (!Array.isArray(parsed)) parsed = [];
+            // R37-061: snapshot the previous series before it is replaced, so
+            // mark morphing can compare old vs new geometry (same series count +
+            // same mark type required). First mount has no previous series.
+            const previousSeries = this._chartSeries;
             if (parsed.length === 0) { if (!this.querySelector("[data-json-error]")) renderEmpty(this, "chart"); return; }
             // U-4: keep the drawn series so a JS tooltipFormat can read a mark's datum.
             this._chartSeries = parsed;
+            // R37-074: trigger worker aggregation for large datasets (async, non-blocking)
+            this._maybeTriggerWorkerAggregation(parsed);
            const plot = this.ensure(".c-chart__plot", () => { const el = document.createElement("div"); el.className = "c-chart__plot"; return el; });
            // R24-88: keep the plot alive across renders so patchChildren can reuse its marks instead of the base dropping and rebuilding them.
            this.keepNode(plot);
@@ -2187,6 +2520,24 @@ class ContourChart extends ContourBase {
             // U-19: direct per-bin labels for a histogram, rendered as positioned
             // overlays after the plot is patched (like the reference markers).
             const pendingBinLabels = [];
+            // R37-031: renderer route for the mark series. One canvas
+            // overlay replaces the per-point SVG marks of every
+            // canvas-eligible series; bar/band/donut/histogram series
+            // and all chrome (axis, legend, tooltip, data table) keep
+            // their existing DOM paths below.
+            const canvasTotal = canvasMarkPointTotal(parsed);
+            // Probe for a real 2d context: where the platform cannot
+            // provide one (e.g. jsdom without a canvas implementation),
+            // canvas marks would paint nothing, so keep the SVG marks.
+            const useCanvas = resolveChartRenderer(this.getAttribute("renderer"), canvasTotal) === "canvas"
+              && parsed.some((s) => isCanvasMarkSeries(s) && s.values.length > 0)
+              && this._canvasContextAvailable();
+            this._canvasActive = useCanvas;
+            this._canvasModel = useCanvas ? [] : null;
+            // R37-061: opt-in mark morphing (bars + scatter points) when the
+            // re-render keeps series count and mark type under data-animate.
+            this._morphPending = this._shouldMorph(parsed, previousSeries, useCanvas);
+            let chartCanvas = null;
             // Structured series: an item may carry `values` plus a `type` ("donut" | "histogram" | "line") instead of a pre-computed `d` path, or carry pre-binned `bins` instead of raw `values`. The helpers in svg.mjs turn those into geometry so a consumer does not have to hand-compute arc or bar math.
             const hasStructured = parsed.some((s) => s && (Array.isArray(s.values) || Array.isArray(s.bins)));
             if (hasStructured) {
@@ -2196,6 +2547,23 @@ class ContourChart extends ContourBase {
               parsed.forEach((s, i) => {
                 // R25-02: series[].color > chart `color` > --chart-N ramp.
                 const color = this._seriesColor(s, i);
+                if (useCanvas && isCanvasMarkSeries(s)) {
+                  // Collect into the shared overlay instead of minting
+                  // per-point SVG nodes. The canvas element is created
+                  // once, at the first canvas series' slot in the frag.
+                  this._canvasModel.push(buildCanvasSeriesModel(s, i, color));
+                  if (!chartCanvas) {
+                    chartCanvas = document.createElement("canvas");
+                    chartCanvas.className = "c-chart__canvas";
+                    chartCanvas.setAttribute("aria-hidden", "true");
+                    chartCanvas.setAttribute("data-renderer", "canvas");
+                    chartCanvas.width = 300;
+                    chartCanvas.height = 120;
+                    chartCanvas.style.cssText = "position: absolute; inset: 0; width: 100%; height: 100%";
+                    frag.appendChild(chartCanvas);
+                  }
+                  return;
+                }
                if (s.type === "donut") {
                  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
                  svg.setAttribute("viewBox", "0 0 200 200");
@@ -2583,7 +2951,25 @@ svg.setAttribute("role", "group");
              });
               frag.appendChild(svg);
             }
-          patchChildren(plot, frag);
+            if (this._morphPending) {
+              // Capture old mark geometry before patchChildren rewrites attributes in place.
+              this._morphOld = this._captureMarkGeometry(plot);
+            }
+            patchChildren(plot, frag);
+            if (this._morphPending) {
+              this._playMorph(plot);
+            }
+          // R37-031: paint the canvas overlay now that it is in the plot
+          // (patchChildren may have just inserted it), and keep it
+          // repainted on resize. The data table below is built from
+          // `parsed`, not from marks, so it renders unchanged.
+          if (useCanvas) {
+            this._ensureChartCanvasObserver();
+            this._paintChartCanvas();
+            if (typeof requestAnimationFrame === "function") {
+              try { requestAnimationFrame(() => { if (this.isConnected) this._paintChartCanvas(); }); } catch (e) { /* next resize repaints */ }
+            }
+          }
           // U-2/U-3: paint mean/median markers and annotations over the plot.
           this._renderChartMarkers(pendingMarkers);
           // U-19: paint the histogram's direct per-bin labels over the bars.
@@ -2771,6 +3157,8 @@ svg.setAttribute("role", "group");
             }
 } else {
           // No series: nothing is drawn, so nothing is published either. A consumer reading `bins` must see the empty state, not the last one.
+          this._canvasModel = null;
+          this._canvasActive = false;
           this._renderedBins = [];
          this._renderedBackground = [];
          const plot = this.ensure(".c-chart__plot", () => { const el = document.createElement("div"); el.className = "c-chart__plot"; return el; });
@@ -2945,6 +3333,15 @@ svg.setAttribute("role", "group");
           else if (e.key === "ArrowDown") { e.preventDefault(); panY -= 20; apply(); }
         });
       }
+      // Point cursor live region for keyboard navigation announcements (always available).
+      this._pointStatus = this.ensure("[data-chart-point-status]", () => {
+        const el = document.createElement("span");
+        el.className = "visually-hidden";
+        el.setAttribute("data-chart-point-status", "");
+        el.setAttribute("role", "status");
+        el.setAttribute("aria-live", "polite");
+        return el;
+      });
 // Tooltip: show on hover of a mark. Cache the plot rect across mousemove events: it only changes on resize/scroll, so re-measuring on every pixel is wasted layout work (B3-22). A ResizeObserver invalidates the cache; scroll invalidates via the same observer-less fallback (recompute).
       let plotRectCache = null;
       let plotRectObserver = null;
@@ -3128,13 +3525,51 @@ svg.setAttribute("role", "group");
       this.addEventListener("keydown", (e) => {
         // Only the host itself drives series switching; marks handle their own
         // keys (B3-03). Without this gate one Enter fires contour:select twice.
-        if (e.target !== this) return;
+        // R37-032 exception: the focused cursor point also drives (the cursor
+        // focuses its point on move, so host-only gating would swallow every
+        // key after the first).
+        const fromCursorPoint = e.target && e.target.closest && e.target.closest(".c-chart__point--cursor");
+        if (e.target !== this && !fromCursorPoint) return;
         let seriesCount = 0;
-        try { seriesCount = JSON.parse(this.getAttribute("series") || "[]").length; } catch (e) { seriesCount = 0; }
+        try { seriesCount = JSON.parse(this._seriesJson() || "[]").length; } catch (e) { seriesCount = 0; }
         if (seriesCount === 0) return;
         if (this._activeSeries === undefined) this._activeSeries = 0;
-        let next = this._activeSeries;
         const rtl = (this.getAttribute("dir") || document.documentElement.getAttribute("dir") || "").toLowerCase() === "rtl";
+        // Point-level cursor: when a series is active, ArrowUp/Down/Home/End move
+        // within the series; ArrowLeft/Right switch series.
+        const activeSeries = this._activeSeries;
+        const plot = this.querySelector(".c-chart__plot");
+        const points = plot ? Array.from(plot.querySelectorAll(`.c-chart__point[data-series="${activeSeries + 1}"]`)) : [];
+        // R37-031: canvas marks have no DOM nodes, so when the active
+        // series has none the cursor walks the data-index model instead.
+        const canvasPoints = points.length === 0 ? this._canvasCursorPoints(activeSeries) : null;
+        const pointCount = points.length || (canvasPoints ? canvasPoints.length : 0);
+        const hasPointCursor = pointCount > 0;
+        if (hasPointCursor && (e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === "Home" || e.key === "End")) {
+          e.preventDefault();
+          if (this._activePoint === undefined) {
+            // First arrow key press: ArrowDown/Home -> first point, ArrowUp/End -> last point
+            if (e.key === "ArrowDown" || e.key === "Home") {
+              this._activePoint = 0;
+            } else {
+              this._activePoint = pointCount - 1;
+            }
+          } else {
+            let nextPoint = this._activePoint;
+            if (e.key === "ArrowDown") nextPoint = Math.min(this._activePoint + 1, pointCount - 1);
+            else if (e.key === "ArrowUp") nextPoint = Math.max(this._activePoint - 1, 0);
+            else if (e.key === "Home") nextPoint = 0;
+            else if (e.key === "End") nextPoint = pointCount - 1;
+            this._activePoint = nextPoint;
+          }
+          this._updatePointCursor(activeSeries, this._activePoint, pointCount);
+          const targetPoint = points[this._activePoint];
+          const canvasPoint = !targetPoint && canvasPoints ? canvasPoints[this._activePoint] : null;
+          const dataIndex = targetPoint ? parseInt(targetPoint.getAttribute("data-index") || "0", 10) : canvasPoint ? canvasPoint.dataIndex : this._activePoint;
+          this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series: activeSeries + 1, index: dataIndex } }));
+          return;
+        }
+        let next = this._activeSeries;
         if (e.key === "ArrowRight") next = rtl ? Math.max(this._activeSeries - 1, 0) : Math.min(this._activeSeries + 1, seriesCount - 1);
         else if (e.key === "ArrowLeft") next = rtl ? Math.min(this._activeSeries + 1, seriesCount - 1) : Math.max(this._activeSeries - 1, 0);
         else if (e.key === "ArrowDown") next = Math.min(this._activeSeries + 1, seriesCount - 1);
@@ -3149,6 +3584,8 @@ svg.setAttribute("role", "group");
         if (next !== this._activeSeries) {
           e.preventDefault();
           this._activeSeries = next;
+          this._activePoint = undefined;
+          this._clearPointCursor();
           this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series: next } }));
         }
       });
@@ -3160,6 +3597,392 @@ svg.setAttribute("role", "group");
           this.requestRender();
         }
       });
+    }
+    // R37-031: whether this platform can hand out a 2d context at all
+    // (cached per instance). No context → the SVG mark path stays, so
+    // an environment without canvas (jsdom without @napi-rs/canvas)
+    // still renders marks instead of a blank overlay.
+    _canvasContextAvailable() {
+      if (typeof this._canvas2dAvailable === "boolean") return this._canvas2dAvailable;
+      let ok = false;
+      try {
+        const probe = document.createElement("canvas");
+        ok = !!(probe.getContext && probe.getContext("2d"));
+      } catch (e) { ok = false; }
+      this._canvas2dAvailable = ok;
+      return ok;
+    }
+    // R37-031: valid-point ordinal list for a canvas series, or null
+    // when the series is not on the canvas (SVG series keep DOM marks).
+    _canvasCursorPoints(seriesIndex) {
+      const model = this._canvasModel;
+      if (!model || !model.length) return null;
+      const entry = model.find((e) => e.seriesIndex === seriesIndex);
+      return entry ? entry.cursorPoints : null;
+    }
+    // Canvas fillStyle/strokeStyle cannot resolve var(), so resolve the
+    // series colour (the same `--c` value _seriesColor decided) through
+    // a probe element's computed colour — the readout sparkline's seam.
+    // A concrete colour (series[].color / chart color) passes through.
+    _resolveCanvasColor(cssColor) {
+      const raw = cssColor == null ? "" : String(cssColor).trim();
+      if (!raw) return "var(--chart-1)";
+      if (!/^(var|light-dark)\(/.test(raw)) return raw;
+      try {
+        const token = raw.match(/var\(\s*(--[\w-]+)/);
+        if (token) {
+          const v = getComputedStyle(this).getPropertyValue(token[1]).trim();
+          if (v && !/^(var|light-dark)\(/.test(v)) return v;
+        }
+      } catch (e) { /* probe below is the fallback */ }
+      try {
+        const probe = document.createElement("span");
+        probe.setAttribute("aria-hidden", "true");
+        probe.style.display = "none";
+        probe.style.color = raw;
+        this.appendChild(probe);
+        const resolved = getComputedStyle(probe).color;
+        probe.remove();
+        if (resolved) return resolved;
+      } catch (e) { /* unresolved value is the last resort */ }
+      return raw;
+    }
+    // Per-series dash (the SVG redundancy cue) from --chart-dash-N.
+    _canvasDash(seriesIndex) {
+      try {
+        const v = getComputedStyle(this).getPropertyValue("--chart-dash-" + ((seriesIndex % 12) + 1)).trim();
+        const nums = v.split(/[\s,]+/).filter(Boolean).map(Number).filter((n) => Number.isFinite(n));
+        return nums.length ? nums : [];
+      } catch (e) { return []; }
+    }
+    _ensureChartCanvasObserver() {
+      if (this._canvasRO || typeof ResizeObserver === "undefined") return;
+      const plot = this.querySelector(".c-chart__plot");
+      if (!plot) return;
+      try {
+        this._canvasRO = new ResizeObserver(() => { this._paintChartCanvas(); });
+        this._canvasRO.observe(plot);
+        onDispose(this, () => { try { this._canvasRO.disconnect(); } catch (e) {} this._canvasRO = null; });
+      } catch (e) { this._canvasRO = null; }
+    }
+    // Paint the canvas overlay in device pixels from the precomputed
+    // 300×120 model: backing store sized to the plot × devicePixelRatio,
+    // coordinates scaled from the viewBox space. Also draws the keyboard
+    // cursor ring when a point is active on a canvas series.
+    _paintChartCanvas() {
+      const canvas = this.querySelector(".c-chart__canvas");
+      const model = this._canvasModel;
+      if (!canvas || !model || !model.length) return;
+      let ctx = null;
+      try { ctx = canvas.getContext && canvas.getContext("2d"); } catch (e) { return; }
+      if (!ctx) return;
+      const plot = canvas.parentElement || this.querySelector(".c-chart__plot");
+      const cssW = canvas.clientWidth || (plot && plot.clientWidth) || 300;
+      const cssH = canvas.clientHeight || (plot && plot.clientHeight) || 120;
+      const dpr = (typeof window !== "undefined" && window.devicePixelRatio) || 1;
+      const targetW = Math.max(1, Math.round(cssW * dpr));
+      const targetH = Math.max(1, Math.round(cssH * dpr));
+      if (canvas.width !== targetW) canvas.width = targetW;
+      if (canvas.height !== targetH) canvas.height = targetH;
+      const scaleX = targetW / 300;
+      const scaleY = targetH / 120;
+      const px = (x) => x * scaleX;
+      const py = (y) => y * scaleY;
+      const circle = (x, y, r) => {
+        if (typeof ctx.ellipse === "function") ctx.ellipse(px(x), py(y), r * scaleX, r * scaleY, 0, 0, Math.PI * 2);
+        else ctx.arc(px(x), py(y), r * ((scaleX + scaleY) / 2), 0, Math.PI * 2);
+      };
+      if (typeof ctx.setTransform === "function") ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, targetW, targetH);
+      for (const entry of model) {
+        const resolved = this._resolveCanvasColor(entry.colorCss);
+        ctx.strokeStyle = resolved;
+        ctx.fillStyle = resolved;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.lineWidth = 1.75 * dpr;
+        if (typeof ctx.setLineDash === "function") ctx.setLineDash(this._canvasDash(entry.seriesIndex));
+        if (entry.kind === "scatter") {
+          ctx.beginPath();
+          for (const p of entry.cursorPoints) circle(p.x, p.y, 3);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          let started = false;
+          for (const p of entry.seq) {
+            if (!p) { started = false; continue; }
+            if (!started) { ctx.moveTo(px(p.x), py(p.y)); started = true; }
+            else ctx.lineTo(px(p.x), py(p.y));
+          }
+          if (entry.kind === "area") {
+            // Stroke the open line first, then fill a separately closed
+            // path to the baseline, so no stroke rides the bottom edge.
+            ctx.stroke();
+            const valid = entry.seq.filter(Boolean);
+            if (valid.length) {
+              ctx.beginPath();
+              valid.forEach((p, pi) => { if (pi === 0) ctx.moveTo(px(p.x), py(p.y)); else ctx.lineTo(px(p.x), py(p.y)); });
+              ctx.lineTo(px(valid[valid.length - 1].x), py(120));
+              ctx.lineTo(px(valid[0].x), py(120));
+              ctx.closePath();
+              const prevAlpha = ctx.globalAlpha;
+              ctx.globalAlpha = 0.18;
+              ctx.fill();
+              ctx.globalAlpha = prevAlpha == null ? 1 : prevAlpha;
+            }
+          } else {
+            ctx.stroke();
+          }
+        }
+        if (typeof ctx.setLineDash === "function") ctx.setLineDash([]);
+      }
+      // Keyboard point cursor (R37-032) on canvas: ring the active
+      // point. The live-region announcement is _updatePointCursor's.
+      if (typeof this._activePoint === "number") {
+        const activeSeries = typeof this._activeSeries === "number" ? this._activeSeries : 0;
+        const entry = model.find((e) => e.seriesIndex === activeSeries);
+        const pt = entry ? entry.cursorPoints[this._activePoint] : null;
+        if (pt) {
+          ctx.strokeStyle = this._resolveCanvasColor(entry.colorCss);
+          ctx.lineWidth = 2 * dpr;
+          if (typeof ctx.setLineDash === "function") ctx.setLineDash([]);
+          ctx.beginPath();
+          circle(pt.x, pt.y, 6);
+          ctx.stroke();
+        }
+      }
+    }
+    // R37-061: decide whether this render morphs SVG marks instead of swapping
+    // them discretely. Requires data-animate, same series count, same mark type
+    // per series, SVG (not canvas) output, and no reduced-motion preference.
+    _shouldMorph(parsed, previous, useCanvas) {
+      if (!flagOn(this, "data-animate")) return false;
+      if (useCanvas) return false;
+      if (this._reducedMotion()) return false;
+      if (!previous || !Array.isArray(previous) || parsed.length !== previous.length) return false;
+      for (let i = 0; i < parsed.length; i++) {
+        const a = parsed[i] && parsed[i].type;
+        const b = previous[i] && previous[i].type;
+        if (a !== b) return false;
+      }
+      return true;
+    }
+    // R37-061: prefers-reduced-motion gate.
+    _reducedMotion() {
+      if (typeof matchMedia === "function") {
+        try { return matchMedia("(prefers-reduced-motion: reduce)").matches === true; }
+        catch (e) { return false; }
+      }
+      return false;
+    }
+    // R37-061: capture old bar/point geometry before patchChildren rewrites attributes in place.
+    _captureMarkGeometry(plot) {
+      const bars = Array.from(plot.querySelectorAll(".c-chart__bar[data-series]")).map((rect) => ({
+        series: rect.getAttribute("data-series"),
+        index: rect.dataset.index,
+        x: Number(rect.getAttribute("x")) || 0,
+        y: Number(rect.getAttribute("y")) || 0,
+        width: Number(rect.getAttribute("width")) || 0,
+        height: Number(rect.getAttribute("height")) || 0,
+      }));
+      const points = Array.from(plot.querySelectorAll(".c-chart__point[data-series]")).map((circ) => ({
+        series: circ.getAttribute("data-series"),
+        index: circ.dataset.index,
+        cx: Number(circ.getAttribute("cx")) || 0,
+        cy: Number(circ.getAttribute("cy")) || 0,
+        r: Number(circ.getAttribute("r")) || 3,
+      }));
+      return { bars, points };
+    }
+    // R37-061: play FLIP-lite morphs on the new marks from captured old geometry.
+    // Bars: rect height/y via scaleY around the bottom edge (the zero baseline
+    // sits at the bottom edge for both positive and negative bars). Points:
+    // centre translated from old position to new position. Lines/areas/bands/
+    // donuts are not animated — they swap discretely (WAAPI cannot animate `d`).
+    _playMorph(plot) {
+      const prev = this._morphOld;
+      this._morphPending = false;
+      this._morphOld = null;
+      if (!prev) return;
+      const dur = this._morphDuration();
+      const easing = this._morphEasing();
+      const nowBars = Array.from(plot.querySelectorAll(".c-chart__bar[data-series]"));
+      const nowPoints = Array.from(plot.querySelectorAll(".c-chart__point[data-series]"));
+      if (nowBars.length === prev.bars.length) {
+        nowBars.forEach((rect, i) => {
+          const o = prev.bars[i];
+          if (!o || o.series !== rect.getAttribute("data-series") || o.index !== rect.dataset.index) return;
+          const nY = Number(rect.getAttribute("y")) || 0;
+          const nH = Number(rect.getAttribute("height")) || 0;
+          if (nH <= 0 || (nH === o.height && nY === o.y)) return;
+          rect.style.transformOrigin = "bottom";
+          const k = o.height / nH;
+          const d = (o.y + o.height) - (nY + nH);
+          rect.animate([{ transform: `translateY(${d}px) scaleY(${k})` }, { transform: "none" }], { duration: dur, easing, fill: "auto" });
+        });
+      }
+      if (nowPoints.length === prev.points.length) {
+        nowPoints.forEach((circ, i) => {
+          const o = prev.points[i];
+          if (!o || o.series !== circ.getAttribute("data-series") || o.index !== circ.dataset.index) return;
+          const nCx = Number(circ.getAttribute("cx")) || 0;
+          const nCy = Number(circ.getAttribute("cy")) || 0;
+          const dx = o.cx - nCx;
+          const dy = o.cy - nCy;
+          if (dx === 0 && dy === 0) return;
+          circ.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: "none" }], { duration: dur, easing, fill: "auto" });
+        });
+      }
+    }
+    // R37-061: duration mirrors --dur-base (260ms in src/css/tokens.css), read
+    // from computed style with a hardcoded fallback.
+    _morphDuration() {
+      if (typeof getComputedStyle === "function") {
+        const v = getComputedStyle(this).getPropertyValue("--dur-base");
+        const n = v ? parseFloat(v) : NaN;
+        if (Number.isFinite(n)) return n;
+      }
+      return 260;
+    }
+    // R37-061: easing mirrors --ease-standard.
+    _morphEasing() {
+      if (typeof getComputedStyle === "function") {
+        const v = getComputedStyle(this).getPropertyValue("--ease-standard");
+        if (v) return v;
+      }
+      return "cubic-bezier(0.22, 1, 0.36, 1)";
+    }
+    _updatePointCursor(seriesIndex, pointIndex, pointCount) {
+      const plot = this.querySelector(".c-chart__plot");
+      if (!plot) return;
+      const points = Array.from(plot.querySelectorAll(`.c-chart__point[data-series="${seriesIndex + 1}"]`));
+      if (points.length === 0) {
+        // R37-031: canvas series — cursor state lives in the data
+        // model; announce from it and ring the point on the canvas.
+        const canvasPoints = this._canvasCursorPoints(seriesIndex);
+        if (!canvasPoints || !canvasPoints.length) return;
+        const pt = canvasPoints[pointIndex];
+        if (!pt) return;
+        const seriesData = this._chartSeries?.[seriesIndex];
+        const label = seriesData?.label || `Series ${seriesIndex + 1}`;
+        if (this._pointStatus) this._pointStatus.textContent = `${label}, point ${pointIndex + 1} of ${pointCount}: ${pt.title}`;
+        this._paintChartCanvas();
+        return;
+      }
+      const targetPoint = points[pointIndex];
+      if (!targetPoint) return;
+      points.forEach((p) => {
+        const isCursor = p === targetPoint;
+        p.classList.toggle("c-chart__point--cursor", isCursor);
+        p.setAttribute("aria-current", isCursor ? "true" : "false");
+        if (isCursor) p.focus();
+      });
+      const seriesData = this._chartSeries?.[seriesIndex];
+      const label = seriesData?.label || `Series ${seriesIndex + 1}`;
+      const value = targetPoint.getAttribute("data-title") || targetPoint.getAttribute("title") || "unknown";
+      this._pointStatus.textContent = `${label}, point ${pointIndex + 1} of ${pointCount}: ${value}`;
+    }
+    _clearPointCursor() {
+      const plot = this.querySelector(".c-chart__plot");
+      if (!plot) return;
+      plot.querySelectorAll(".c-chart__point--cursor").forEach((p) => {
+        p.classList.remove("c-chart__point--cursor");
+        p.removeAttribute("aria-current");
+      });
+      if (this._pointStatus) this._pointStatus.textContent = "";
+      // R37-031: callers clear _activePoint before this runs, so a
+      // repaint erases the canvas cursor ring.
+      this._paintChartCanvas();
+    }
+    // R37-074: Worker-based aggregation for large datasets
+    // Lazily creates an inline Blob-URL worker; terminates on disconnect.
+    _initChartWorker() {
+      if (this._chartWorker) return this._chartWorker;
+      try {
+        const blob = new Blob([WORKER_SOURCE], { type: "application/javascript" });
+        const url = URL.createObjectURL(blob);
+        const worker = new Worker(url);
+        worker.onmessage = (e) => this._onChartWorkerMessage(e);
+        worker.onerror = () => this._teardownChartWorker();
+        this._chartWorker = worker;
+        this._chartWorkerUrl = url;
+        onDispose(this, () => this._teardownChartWorker());
+        return worker;
+      } catch (err) {
+        // Worker unavailable / CSP blocks / Blob URL fails → sync path silently
+        return null;
+      }
+    }
+    _teardownChartWorker() {
+      if (this._chartWorker) {
+        try { this._chartWorker.terminate(); } catch (e) {}
+        this._chartWorker = null;
+      }
+      if (this._chartWorkerUrl) {
+        try { URL.revokeObjectURL(this._chartWorkerUrl); } catch (e) {}
+        this._chartWorkerUrl = null;
+      }
+    }
+    // Trigger worker aggregation if dataset exceeds threshold
+    _maybeTriggerWorkerAggregation(parsed) {
+      // Only for structured series with numeric values (line, scatter, area)
+      const numericSeries = parsed.filter(s =>
+        s && Array.isArray(s.values) &&
+        (s.type === "line" || s.type === "scatter" || s.type === "area" || s.style === "area")
+      );
+      if (!numericSeries.length) return;
+      const totalPoints = numericSeries.reduce((sum, s) => sum + s.values.length, 0);
+      if (totalPoints <= WORKER_AGGREGATION_THRESHOLD) return;
+      // Guard against render loops: only aggregate once per dataset fingerprint
+      const fingerprint = datasetFingerprint(numericSeries);
+      if (this._workerAggregatedFor === fingerprint) return;
+      // Lazily init worker
+      const worker = this._initChartWorker();
+      if (!worker) return; // fallback to sync path
+      // Store fingerprint so re-renders with same data don't re-trigger
+      this._workerAggregatedFor = fingerprint;
+      // Send data to worker
+      worker.postMessage({
+        series: numericSeries.map(s => ({ values: s.values })),
+        bucketCount: WORKER_BUCKET_COUNT
+      });
+    }
+    // Handle worker response: re-render with aggregated data if materially different
+    _onChartWorkerMessage(e) {
+      const { series: aggregatedSeries } = e.data || {};
+      if (!Array.isArray(aggregatedSeries)) return;
+      // Check if worker result is materially different (fewer points than sync decimation)
+      let materiallyDifferent = false;
+      const numericSeries = this._chartSeries?.filter(s =>
+        s && Array.isArray(s.values) &&
+        (s.type === "line" || s.type === "scatter" || s.type === "area" || s.style === "area")
+      ) || [];
+      for (let i = 0; i < aggregatedSeries.length && i < numericSeries.length; i++) {
+        const workerResult = aggregatedSeries[i];
+        const original = numericSeries[i];
+        if (!workerResult || !original || !Array.isArray(original.values)) continue;
+        const syncDecimated = decimateMinMax(original.values.filter(v => typeof v === "number" && Number.isFinite(v)), WORKER_BUCKET_COUNT);
+        if (workerResult.decimated && workerResult.values.length < syncDecimated.length) {
+          materiallyDifferent = true;
+          break;
+        }
+      }
+      if (!materiallyDifferent) return;
+      // Apply worker results to chart series
+      let idx = 0;
+      const updatedSeries = this._chartSeries?.map(s => {
+        if (s && Array.isArray(s.values) &&
+            (s.type === "line" || s.type === "scatter" || s.type === "area" || s.style === "area")) {
+          const workerResult = aggregatedSeries[idx++];
+          if (workerResult && workerResult.decimated && Array.isArray(workerResult.values)) {
+            return { ...s, values: workerResult.values, _workerAggregated: true };
+          }
+        }
+        return s;
+      }) || [];
+      this._chartSeries = updatedSeries;
+      // Re-render with aggregated data (fingerprint already stored in _maybeTriggerWorkerAggregation)
+      this.requestRender();
     }
   }
   define("contour-chart", ContourChart);

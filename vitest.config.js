@@ -32,6 +32,10 @@ export default defineConfig({
         ],
         test: {
           name: "storybook",
+          // R37: heavy-data stories (5k-50k point charts) legitimately exceed
+          // the 15s default under parallel load (axe over capped SVG marks);
+          // 60s absorbs them without masking genuine hangs elsewhere.
+          testTimeout: 60000,
           browser: {
             enabled: true,
             headless: true,

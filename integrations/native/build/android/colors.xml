@@ -74,6 +74,7 @@
     <color name="color_control_edge">#7A858BFF</color>
     <color name="color_control_edge_hover">#59656CFF</color>
     <color name="color_danger_soft">#FFE2DCFF</color>
+    <color name="color_danger_text">#8D1A1CFF</color>
     <color name="color_data_soft">#D6EFFFFF</color>
     <color name="color_focus_halo">#C7F7EEFF</color>
     <color name="color_info_soft">#D6EFFFFF</color>
@@ -212,6 +213,7 @@
     <color name="color_control_edge_dark">#6E7D85FF</color>
     <color name="color_control_edge_hover_dark">#8A9BA4FF</color>
     <color name="color_danger_soft_dark">#3F1916FF</color>
+    <color name="color_danger_text_dark">#FFBEB2FF</color>
     <color name="color_data_soft_dark">#032A3DFF</color>
     <color name="color_focus_halo_dark">#47D0BEFF</color>
     <color name="color_info_soft_dark">#032A3DFF</color>

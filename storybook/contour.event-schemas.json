@@ -1,0 +1,1169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Contour event payload schemas (R37-091)",
+  "description": "One JSON Schema per contour:* event, generated from CONTOUR_EVENTS in src/js/wc/core.mjs by tools/gen-payload-schemas.mjs. Keys are the manifest payload; all optional (dispatch sites omit keys legitimately).",
+  "events": {
+    "contour:activate": {
+      "title": "contour:activate",
+      "type": "object",
+      "properties": {
+        "files": {},
+        "label": {},
+        "row": {},
+        "value": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:add": {
+      "title": "contour:add",
+      "type": "object",
+      "properties": {
+        "value": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:annotation-action": {
+      "title": "contour:annotation-action",
+      "type": "object",
+      "properties": {
+        "action": {},
+        "kind": {},
+        "label": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:activity-clear": {
+      "title": "contour:activity-clear",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "contour:activity-filter": {
+      "title": "contour:activity-filter",
+      "type": "object",
+      "properties": {
+        "unread": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:activity-select": {
+      "title": "contour:activity-select",
+      "type": "object",
+      "properties": {
+        "index": {},
+        "text": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:rendered": {
+      "title": "contour:rendered",
+      "type": "object",
+      "properties": {
+        "renderCount": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:cap": {
+      "title": "contour:cap",
+      "type": "object",
+      "properties": {
+        "series": {},
+        "total": {},
+        "shown": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:action": {
+      "title": "contour:action",
+      "type": "object",
+      "properties": {
+        "label": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:break-change": {
+      "title": "contour:break-change",
+      "type": "object",
+      "properties": {
+        "layer": {},
+        "value": {},
+        "breaks": {},
+        "index": {},
+        "method": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:style-resolved": {
+      "title": "contour:style-resolved",
+      "type": "object",
+      "properties": {
+        "applied": {},
+        "classification": {},
+        "colors": {},
+        "items": {},
+        "layer": {},
+        "n": {},
+        "palette": {},
+        "property": {},
+        "value": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:advanced-toggle": {
+      "title": "contour:advanced-toggle",
+      "type": "object",
+      "properties": {
+        "title": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:affordance-activate": {
+      "title": "contour:affordance-activate",
+      "type": "object",
+      "properties": {
+        "name": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:aggregate": {
+      "title": "contour:aggregate",
+      "type": "object",
+      "properties": {
+        "aggregate": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:bearing": {
+      "title": "contour:bearing",
+      "type": "object",
+      "properties": {
+        "direction": {},
+        "degrees": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:bin-hover": {
+      "title": "contour:bin-hover",
+      "type": "object",
+      "properties": {
+        "index": {},
+        "series": {},
+        "value": {},
+        "bin": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:btn-group-change": {
+      "title": "contour:btn-group-change",
+      "type": "object",
+      "properties": {
+        "index": {},
+        "label": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:brush-start": {
+      "title": "contour:brush-start",
+      "type": "object",
+      "properties": {
+        "end": {},
+        "range": {},
+        "start": {},
+        "value": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:brush-end": {
+      "title": "contour:brush-end",
+      "type": "object",
+      "properties": {
+        "end": {},
+        "range": {},
+        "start": {},
+        "value": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:brush": {
+      "title": "contour:brush",
+      "type": "object",
+      "properties": {
+        "end": {},
+        "range": {},
+        "start": {},
+        "value": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:change": {
+      "title": "contour:change",
+      "type": "object",
+      "properties": {
+        "checked": {},
+        "color": {},
+        "direction": {},
+        "draft": {},
+        "end": {},
+        "files": {},
+        "high": {},
+        "index": {},
+        "low": {},
+        "month": {},
+        "name": {},
+        "paused": {},
+        "query": {},
+        "speed": {},
+        "start": {},
+        "unit": {},
+        "value": {},
+        "values": {},
+        "year": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:state-change": {
+      "title": "contour:state-change",
+      "type": "object",
+      "properties": {
+        "state": {},
+        "src": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:collapse": {
+      "title": "contour:collapse",
+      "type": "object",
+      "properties": {
+        "collapsed": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:cluster-toggle": {
+      "title": "contour:cluster-toggle",
+      "type": "object",
+      "properties": {
+        "count": {},
+        "expanded": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:cluster-select": {
+      "title": "contour:cluster-select",
+      "type": "object",
+      "properties": {
+        "id": {},
+        "index": {},
+        "label": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:clear": {
+      "title": "contour:clear",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "contour:clear-all": {
+      "title": "contour:clear-all",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "contour:close": {
+      "title": "contour:close",
+      "type": "object",
+      "properties": {
+        "count": {},
+        "index": {},
+        "label": {},
+        "message": {},
+        "open": {},
+        "value": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:copy": {
+      "title": "contour:copy",
+      "type": "object",
+      "properties": {
+        "text": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:default": {
+      "title": "contour:default",
+      "type": "object",
+      "properties": {
+        "default": {},
+        "name": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:duplicate": {
+      "title": "contour:duplicate",
+      "type": "object",
+      "properties": {
+        "name": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:apply": {
+      "title": "contour:apply",
+      "type": "object",
+      "properties": {
+        "name": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:dash-action": {
+      "title": "contour:dash-action",
+      "type": "object",
+      "properties": {
+        "label": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:diff-activate": {
+      "title": "contour:diff-activate",
+      "type": "object",
+      "properties": {
+        "kind": {},
+        "text": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:dismiss": {
+      "title": "contour:dismiss",
+      "type": "object",
+      "properties": {
+        "label": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:toast-action": {
+      "title": "contour:toast-action",
+      "type": "object",
+      "properties": {
+        "action": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:draw-start": {
+      "title": "contour:draw-start",
+      "type": "object",
+      "properties": {
+        "mode": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:drag": {
+      "title": "contour:drag",
+      "type": "object",
+      "properties": {
+        "delta": {},
+        "key": {},
+        "value": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:do-dont-activate": {
+      "title": "contour:do-dont-activate",
+      "type": "object",
+      "properties": {
+        "kind": {},
+        "text": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:docs-nav-select": {
+      "title": "contour:docs-nav-select",
+      "type": "object",
+      "properties": {
+        "label": {},
+        "href": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:dragend": {
+      "title": "contour:dragend",
+      "type": "object",
+      "properties": {
+        "value": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:dragstart": {
+      "title": "contour:dragstart",
+      "type": "object",
+      "properties": {
+        "value": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:drop": {
+      "title": "contour:drop",
+      "type": "object",
+      "properties": {
+        "value": {},
+        "label": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:elevation-select": {
+      "title": "contour:elevation-select",
+      "type": "object",
+      "properties": {
+        "index": {},
+        "distance": {},
+        "elevation": {},
+        "series": {},
+        "unit": {},
+        "lat": {},
+        "lng": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:elevation-marker": {
+      "title": "contour:elevation-marker",
+      "type": "object",
+      "properties": {
+        "lat": {},
+        "lng": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:empty-action": {
+      "title": "contour:empty-action",
+      "type": "object",
+      "properties": {
+        "state": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:filter": {
+      "title": "contour:filter",
+      "type": "object",
+      "properties": {
+        "query": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:filter-change": {
+      "title": "contour:filter-change",
+      "type": "object",
+      "properties": {
+        "source": {},
+        "filter": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:error": {
+      "title": "contour:error",
+      "type": "object",
+      "properties": {
+        "src": {},
+        "message": {},
+        "name": {},
+        "status": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:export": {
+      "title": "contour:export",
+      "type": "object",
+      "properties": {
+        "format": {},
+        "scope": {},
+        "count": {},
+        "total": {},
+        "filename": {},
+        "crs": {},
+        "provenance": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:refresh": {
+      "title": "contour:refresh",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "contour:hide": {
+      "title": "contour:hide",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "contour:hover": {
+      "title": "contour:hover",
+      "type": "object",
+      "properties": {
+        "row": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:input": {
+      "title": "contour:input",
+      "type": "object",
+      "properties": {
+        "name": {},
+        "value": {},
+        "checked": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:invalid": {
+      "title": "contour:invalid",
+      "type": "object",
+      "properties": {
+        "field": {},
+        "input": {},
+        "message": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:inspect-action": {
+      "title": "contour:inspect-action",
+      "type": "object",
+      "properties": {
+        "label": {},
+        "value": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:layer-opacity": {
+      "title": "contour:layer-opacity",
+      "type": "object",
+      "properties": {
+        "layerId": {},
+        "name": {},
+        "opacity": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:layer-rename": {
+      "title": "contour:layer-rename",
+      "type": "object",
+      "properties": {
+        "layerId": {},
+        "name": {},
+        "newName": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:layer-duplicate": {
+      "title": "contour:layer-duplicate",
+      "type": "object",
+      "properties": {
+        "layerId": {},
+        "name": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:layer-zoom": {
+      "title": "contour:layer-zoom",
+      "type": "object",
+      "properties": {
+        "layerId": {},
+        "name": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:zoom": {
+      "title": "contour:zoom",
+      "type": "object",
+      "properties": {
+        "data": {},
+        "index": {},
+        "row": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:layer-projection": {
+      "title": "contour:layer-projection",
+      "type": "object",
+      "properties": {
+        "layerId": {},
+        "name": {},
+        "projection": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:layer-remove": {
+      "title": "contour:layer-remove",
+      "type": "object",
+      "properties": {
+        "layerId": {},
+        "name": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:layer-reorder": {
+      "title": "contour:layer-reorder",
+      "type": "object",
+      "properties": {
+        "layerIds": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:layer-time": {
+      "title": "contour:layer-time",
+      "type": "object",
+      "properties": {
+        "key": {},
+        "inRange": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:layer-toggle": {
+      "title": "contour:layer-toggle",
+      "type": "object",
+      "properties": {
+        "layerId": {},
+        "name": {},
+        "visible": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:layer-visibility": {
+      "title": "contour:layer-visibility",
+      "type": "object",
+      "properties": {
+        "layerId": {},
+        "name": {},
+        "visible": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:legend-toggle": {
+      "title": "contour:legend-toggle",
+      "type": "object",
+      "properties": {
+        "index": {},
+        "key": {},
+        "label": {},
+        "pressed": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:leave": {
+      "title": "contour:leave",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "contour:load": {
+      "title": "contour:load",
+      "type": "object",
+      "properties": {
+        "src": {},
+        "count": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:map-control": {
+      "title": "contour:map-control",
+      "type": "object",
+      "properties": {
+        "control": {},
+        "value": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:map-style": {
+      "title": "contour:map-style",
+      "type": "object",
+      "properties": {
+        "style": {},
+        "name": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:map-attach": {
+      "title": "contour:map-attach",
+      "type": "object",
+      "properties": {
+        "capabilities": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:map-ready": {
+      "title": "contour:map-ready",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "contour:map-detach": {
+      "title": "contour:map-detach",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "contour:map-popup-reposition": {
+      "title": "contour:map-popup-reposition",
+      "type": "object",
+      "properties": {
+        "anchor": {},
+        "flippedX": {},
+        "flippedY": {},
+        "left": {},
+        "top": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:map-viewport": {
+      "title": "contour:map-viewport",
+      "type": "object",
+      "properties": {
+        "crossesAntimeridian": {},
+        "west": {},
+        "south": {},
+        "east": {},
+        "north": {},
+        "zoom": {},
+        "center": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:mode-change": {
+      "title": "contour:mode-change",
+      "type": "object",
+      "properties": {
+        "mode": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:scope-change": {
+      "title": "contour:scope-change",
+      "type": "object",
+      "properties": {
+        "scope": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:move": {
+      "title": "contour:move",
+      "type": "object",
+      "properties": {
+        "direction": {},
+        "from": {},
+        "to": {},
+        "dx": {},
+        "dy": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:open": {
+      "title": "contour:open",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "contour:page": {
+      "title": "contour:page",
+      "type": "object",
+      "properties": {
+        "page": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:ready": {
+      "title": "contour:ready",
+      "type": "object",
+      "properties": {
+        "version": {},
+        "count": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:read": {
+      "title": "contour:read",
+      "type": "object",
+      "properties": {
+        "label": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:remove": {
+      "title": "contour:remove",
+      "type": "object",
+      "properties": {
+        "key": {},
+        "label": {},
+        "name": {},
+        "value": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:rename": {
+      "title": "contour:rename",
+      "type": "object",
+      "properties": {
+        "name": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:share": {
+      "title": "contour:share",
+      "type": "object",
+      "properties": {
+        "name": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:reorder": {
+      "title": "contour:reorder",
+      "type": "object",
+      "properties": {
+        "from": {},
+        "to": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:row-action": {
+      "title": "contour:row-action",
+      "type": "object",
+      "properties": {
+        "index": {},
+        "item": {},
+        "label": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:range-change": {
+      "title": "contour:range-change",
+      "type": "object",
+      "properties": {
+        "value": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:resize": {
+      "title": "contour:resize",
+      "type": "object",
+      "properties": {
+        "column": {},
+        "delta": {},
+        "height": {},
+        "value": {},
+        "width": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:route-select": {
+      "title": "contour:route-select",
+      "type": "object",
+      "properties": {
+        "index": {},
+        "mode": {},
+        "label": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:retry": {
+      "title": "contour:retry",
+      "type": "object",
+      "properties": {
+        "src": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:chart-zoom": {
+      "title": "contour:chart-zoom",
+      "type": "object",
+      "properties": {
+        "zoom": {},
+        "panX": {},
+        "panY": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:brownout": {
+      "title": "contour:brownout",
+      "type": "object",
+      "properties": {
+        "level": {},
+        "reason": {},
+        "shed": {},
+        "recovery": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:offline": {
+      "title": "contour:offline",
+      "type": "object",
+      "properties": {
+        "reason": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:online": {
+      "title": "contour:online",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "contour:parse-error": {
+      "title": "contour:parse-error",
+      "type": "object",
+      "properties": {
+        "src": {},
+        "reason": {},
+        "partial": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:loop-change": {
+      "title": "contour:loop-change",
+      "type": "object",
+      "properties": {
+        "loop": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:pause": {
+      "title": "contour:pause",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "contour:play": {
+      "title": "contour:play",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "contour:seek": {
+      "title": "contour:seek",
+      "type": "object",
+      "properties": {
+        "progress": {},
+        "value": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:select": {
+      "title": "contour:select",
+      "type": "object",
+      "properties": {
+        "area": {},
+        "col": {},
+        "expanded": {},
+        "href": {},
+        "index": {},
+        "key": {},
+        "label": {},
+        "labels": {},
+        "level": {},
+        "path": {},
+        "range": {},
+        "result": {},
+        "row": {},
+        "rows": {},
+        "series": {},
+        "value": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:selection": {
+      "title": "contour:selection",
+      "type": "object",
+      "properties": {
+        "mode": {},
+        "value": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:search": {
+      "title": "contour:search",
+      "type": "object",
+      "properties": {
+        "query": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:spatial-filter": {
+      "title": "contour:spatial-filter",
+      "type": "object",
+      "properties": {
+        "action": {},
+        "count": {},
+        "crs": {},
+        "mode": {},
+        "operator": {},
+        "validation": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:split-change": {
+      "title": "contour:split-change",
+      "type": "object",
+      "properties": {
+        "value": {},
+        "width": {},
+        "height": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:speed-change": {
+      "title": "contour:speed-change",
+      "type": "object",
+      "properties": {
+        "speed": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:showcase-activate": {
+      "title": "contour:showcase-activate",
+      "type": "object",
+      "properties": {
+        "title": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:step-activate": {
+      "title": "contour:step-activate",
+      "type": "object",
+      "properties": {
+        "index": {},
+        "title": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:step-select": {
+      "title": "contour:step-select",
+      "type": "object",
+      "properties": {
+        "index": {},
+        "label": {},
+        "href": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:step-change": {
+      "title": "contour:step-change",
+      "type": "object",
+      "properties": {
+        "direction": {},
+        "index": {},
+        "title": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:show": {
+      "title": "contour:show",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "contour:sort": {
+      "title": "contour:sort",
+      "type": "object",
+      "properties": {
+        "column": {},
+        "direction": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:column-toggle": {
+      "title": "contour:column-toggle",
+      "type": "object",
+      "properties": {
+        "column": {},
+        "visible": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:submit": {
+      "title": "contour:submit",
+      "type": "object",
+      "properties": {
+        "submitting": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:stream-state": {
+      "title": "contour:stream-state",
+      "type": "object",
+      "properties": {
+        "running": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:tab-change": {
+      "title": "contour:tab-change",
+      "type": "object",
+      "properties": {
+        "index": {},
+        "label": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:theme-change": {
+      "title": "contour:theme-change",
+      "type": "object",
+      "properties": {
+        "source": {},
+        "theme": {},
+        "value": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:tick": {
+      "title": "contour:tick",
+      "type": "object",
+      "properties": {
+        "frame": {},
+        "interval": {},
+        "timestamp": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:time-change": {
+      "title": "contour:time-change",
+      "type": "object",
+      "properties": {
+        "progress": {},
+        "value": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:time-range-change": {
+      "title": "contour:time-range-change",
+      "type": "object",
+      "properties": {
+        "end": {},
+        "preset": {},
+        "start": {},
+        "timezone": {},
+        "value": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:toggle": {
+      "title": "contour:toggle",
+      "type": "object",
+      "properties": {
+        "collapsed": {},
+        "expanded": {},
+        "label": {},
+        "open": {},
+        "path": {},
+        "playing": {}
+      },
+      "additionalProperties": true
+    },
+    "contour:view-enter": {
+      "title": "contour:view-enter",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "contour:view-leave": {
+      "title": "contour:view-leave",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": true
+    }
+  }
+}

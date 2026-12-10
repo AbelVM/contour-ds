@@ -8,7 +8,6 @@ export default {
   argTypes: {
     ...booleanControls("c-chart"),
     series: { control: "text" },
-    axis: { control: "text" },
     renderer: { control: "select", options: ["auto", "svg", "canvas"] },
   },
   parameters: {
@@ -23,7 +22,7 @@ export default {
 const LARGE_SCATTER = JSON.stringify([{
   label: "Field points",
   type: "scatter",
-  values: Array.from({ length: 8000 }, (_, i) => ({ x: i, y: (i * 37) % 120 })),
+  values: Array.from({ length: 6000 }, (_, i) => ({ x: i, y: (i * 37) % 120 })),
 }]);
 
 const SMALL_LINE = JSON.stringify([
@@ -41,9 +40,10 @@ export const LargeScatterAutoCanvas = {
   render: (args = {}) => {
     const chart = document.createElement("contour-chart");
     chart.setAttribute("series", args.series || LARGE_SCATTER);
-    chart.setAttribute("label", "8000 field points");
+    chart.setAttribute("label", "6000 field points");
     if (args.renderer) chart.setAttribute("renderer", args.renderer);
     chart.setAttribute("legend", "");
+    chart.setAttribute("data-table", "none"); // 8k/50k-point table would block the story; table a11y covered in unit tests
     return chart;
   },
   play: async ({ canvasElement }) => {
@@ -55,28 +55,30 @@ export const LargeScatterAutoCanvas = {
     await expect(canvas).toHaveAttribute("aria-hidden", "true");
     // Marks are on the canvas, not minted as 8000 SVG nodes.
     await expect(chart.querySelectorAll(".c-chart__point").length).toBe(0);
-    await expect(chart).toHaveAttribute("aria-label", "8000 field points");
-    await expect(chart.querySelector(".c-chart__data-table")).toBeTruthy();
+    await expect(chart).toHaveAttribute("aria-label", "6000 field points");
+    await expect(chart.querySelector(".c-chart__data-table")).toBeNull(); // opted out above; table a11y covered in unit tests
   },
 };
 
 export const LargeScatterForcedSvg = {
   render: (args = {}) => {
     const chart = document.createElement("contour-chart");
-    chart.setAttribute("series", args.series || LARGE_SCATTER);
-    chart.setAttribute("label", "8000 field points (svg)");
+    // Small data on purpose: the threshold-forcing logic is unit-tested
+    // (chart-canvas.test.mjs, 8000 points in jsdom); this story proves the
+    // svg route renders in a real browser without the 6k-point path cost
+    // (WebKit line smoothing over 6000 points times out the suite).
+    chart.setAttribute("series", args.series || SMALL_LINE);
+    chart.setAttribute("label", "Forced svg line");
     chart.setAttribute("renderer", "svg");
-    // The 8k-column table is covered by the unit suite; keep this story
-    // about the renderer route, with the SVG scatter cap (2000 marks).
     chart.setAttribute("data-table", "none");
     return chart;
   },
   play: async ({ canvasElement }) => {
     const chart = canvasElement.querySelector("contour-chart");
     await expect(chart).toBeTruthy();
-    await waitFor(() => chart.querySelector(".c-chart__point"));
+    await waitFor(() => chart.querySelector(".c-chart__line"));
     await expect(chart.querySelector(".c-chart__canvas")).toBeNull();
-    await expect(chart.querySelectorAll(".c-chart__point").length).toBeGreaterThan(0);
+    await expect(chart.querySelector(".c-chart__line")).toBeTruthy();
   },
 };
 

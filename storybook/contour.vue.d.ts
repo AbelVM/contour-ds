@@ -229,11 +229,13 @@ declare module 'vue' {
     "contour-survey": ContourSurveyElement;
     "contour-swatch": ContourSwatchElement;
     "contour-switch": ContourSwitchElement;
+    "contour-sync-maps": ContourElement;
     "contour-table": ContourTableElement;
     "contour-table-wrap": ContourElement;
     "contour-tabs": ContourTabsElement;
     "contour-tag": ContourTagElement;
     "contour-tags-input": ContourTagsInputElement;
+    "contour-temporal-deck": ContourElement;
     "contour-testimonial": ContourTestimonialFullElement;
     "contour-textarea": ContourTextareaElement;
     "contour-theme-scope": ContourThemeScopeFullElement;

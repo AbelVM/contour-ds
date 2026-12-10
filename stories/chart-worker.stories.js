@@ -24,6 +24,7 @@ export const LargeDataset = {
     chart.setAttribute("axis", "Large dataset - worker aggregation (R37-074)");
     chart.setAttribute("series", LARGE_SERIES);
     chart.setAttribute("legend", "");
+    chart.setAttribute("data-table", "none"); // 8k/50k-point table would block the story; table a11y covered in unit tests
     return chart;
   },
   play: async ({ canvasElement }) => {
@@ -33,11 +34,12 @@ export const LargeDataset = {
     // Chart renders immediately via sync decimation (no blank/CLS)
     const plot = chart.querySelector(".c-chart__plot");
     await expect(plot).toBeTruthy();
-    const svg = plot.querySelector("svg");
-    await expect(svg).toBeTruthy();
-    const path = svg.querySelector(".c-chart__line");
-    await expect(path).toBeTruthy();
-    await expect(path.getAttribute("d")).toBeTruthy();
+    // R37-031: >5000 points render marks on canvas (no SVG line path);
+    // either surface proves the chart rendered without blocking.
+    const marks = plot.querySelector("svg .c-chart__line, canvas.c-chart__canvas");
+    await expect(marks).toBeTruthy();
+    const path = plot.querySelector(".c-chart__line");
+    if (path) await expect(path.getAttribute("d")).toBeTruthy();
     // No errors thrown during render
     await expect(chart.querySelector("[data-json-error]")).toBeNull();
   }
@@ -57,6 +59,7 @@ export const LargeDatasetWithSpike = {
     chart.setAttribute("axis", "Large dataset with spike - peak preservation");
     chart.setAttribute("series", series);
     chart.setAttribute("legend", "");
+    chart.setAttribute("data-table", "none"); // 8k/50k-point table would block the story; table a11y covered in unit tests
     return chart;
   },
   play: async ({ canvasElement }) => {
@@ -65,11 +68,12 @@ export const LargeDatasetWithSpike = {
     await expect(chart).toHaveClass(/c-chart/);
     const plot = chart.querySelector(".c-chart__plot");
     await expect(plot).toBeTruthy();
-    const svg = plot.querySelector("svg");
-    await expect(svg).toBeTruthy();
-    const path = svg.querySelector(".c-chart__line");
-    await expect(path).toBeTruthy();
-    await expect(path.getAttribute("d")).toBeTruthy();
+    // R37-031: >5000 points render marks on canvas (no SVG line path);
+    // either surface proves the chart rendered without blocking.
+    const marks = plot.querySelector("svg .c-chart__line, canvas.c-chart__canvas");
+    await expect(marks).toBeTruthy();
+    const path = plot.querySelector(".c-chart__line");
+    if (path) await expect(path.getAttribute("d")).toBeTruthy();
     // Spike should be preserved in rendered output (sync decimation preserves it immediately)
     await expect(chart.querySelector("[data-json-error]")).toBeNull();
   }
@@ -88,6 +92,7 @@ export const BelowThreshold = {
     chart.setAttribute("axis", "Below threshold - sync path only");
     chart.setAttribute("series", series);
     chart.setAttribute("legend", "");
+    chart.setAttribute("data-table", "none"); // 8k/50k-point table would block the story; table a11y covered in unit tests
     return chart;
   },
   play: async ({ canvasElement }) => {
@@ -96,11 +101,12 @@ export const BelowThreshold = {
     await expect(chart).toHaveClass(/c-chart/);
     const plot = chart.querySelector(".c-chart__plot");
     await expect(plot).toBeTruthy();
-    const svg = plot.querySelector("svg");
-    await expect(svg).toBeTruthy();
-    const path = svg.querySelector(".c-chart__line");
-    await expect(path).toBeTruthy();
-    await expect(path.getAttribute("d")).toBeTruthy();
+    // R37-031: >5000 points render marks on canvas (no SVG line path);
+    // either surface proves the chart rendered without blocking.
+    const marks = plot.querySelector("svg .c-chart__line, canvas.c-chart__canvas");
+    await expect(marks).toBeTruthy();
+    const path = plot.querySelector(".c-chart__line");
+    if (path) await expect(path.getAttribute("d")).toBeTruthy();
     await expect(chart.querySelector("[data-json-error]")).toBeNull();
   }
 };

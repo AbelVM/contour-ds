@@ -1145,6 +1145,11 @@
           "name": "Switch",
           "warning": "No static snippet: `meta.component` is not set."
         },
+        "contour-elements--sync-maps": {
+          "id": "contour-elements--sync-maps",
+          "name": "Sync Maps",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
         "contour-elements--table": {
           "id": "contour-elements--table",
           "name": "Table",
@@ -1168,6 +1173,11 @@
         "contour-elements--tags-input": {
           "id": "contour-elements--tags-input",
           "name": "Tags Input",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements--temporal-deck": {
+          "id": "contour-elements--temporal-deck",
+          "name": "Temporal Deck",
           "warning": "No static snippet: `meta.component` is not set."
         },
         "contour-elements--testimonial": {

@@ -752,6 +752,97 @@ class ContourTimeSlider extends ContourBase {
     }
   }
   define("contour-time-slider", ContourTimeSlider);
+
+  // R37-100: temporal deck — playback chrome composed around a time slider:
+  // transport (prev/play-pause/next), a tabular readout, and a status slot
+  // (e.g. layer-time state from contour:layer-time). The deck owns an inner
+  // contour-time-slider and drives it by attributes (value/is-playing), so
+  // contour:time-change flows exactly as the slider emits it. Distinct from
+  // contour-time-range (selection): this is playback.
+  class ContourTemporalDeck extends ContourBase {
+    static get observed() { return ["label", "value", "min", "max", "step", "loop", "speed", "time-format"]; }
+    static get properties() { return { label: { attribute: "label" }, value: { attribute: "value" }, min: { attribute: "min" }, max: { attribute: "max" }, step: { attribute: "step" }, loop: { attribute: "loop", type: Boolean }, speed: { attribute: "speed" }, timeFormat: { attribute: "time-format" } }; }
+    _slider() {
+      // The slider is consumer-authored (composition pattern): the base
+      // snapshot/restore cycle recreates deck-generated hosts per render
+      // (ensure() refuses nested-host nodes), which would orphan references.
+      // An authored slider is restored by identity like all light DOM.
+      const s = this.querySelector("contour-time-slider");
+      if (!s) return null;
+      for (const a of ["label", "value", "min", "max", "loop", "speed", "time-format"]) {
+        if (this.hasAttribute(a)) s.setAttribute(a, this.getAttribute(a));
+      }
+      return s;
+    }
+    _stepValue() {
+      const own = Number(this.getAttribute("step"));
+      if (Number.isFinite(own) && own > 0) return own;
+      const min = Number(this.getAttribute("min") || 0);
+      const max = Number(this.getAttribute("max") || 100);
+      return (max - min) / 50 || 1;
+    }
+    _seek(delta) {
+      const s = this._slider();
+      if (!s) return;
+      const min = Number(this.getAttribute("min") || 0);
+      const max = Number(this.getAttribute("max") || 100);
+      let next = Number(s.getAttribute("value") || this.getAttribute("value") || min) + delta;
+      if (next > max) next = this.hasAttribute("loop") ? min : max;
+      if (next < min) next = this.hasAttribute("loop") ? max : min;
+      s.setAttribute("value", String(next));
+      this.setAttribute("value", String(next));
+    }
+    render() {
+      this.classList.add("c-temporal-deck");
+      this._slider();
+      const bar = this.ensure(".c-temporal-deck__bar", () => { const b = document.createElement("div"); b.className = "c-temporal-deck__bar"; return b; });
+      const mkBtn = (cls, label, icon) => {
+        let b = bar.querySelector(`.${cls}`);
+        if (!b) {
+          b = document.createElement("button");
+          b.type = "button";
+          b.className = `c-btn c-btn--icon c-btn--ghost ${cls}`;
+          setHTML(b, `<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#${icon}" /></svg>`);
+          bar.appendChild(b);
+        }
+        b.setAttribute("aria-label", label);
+        return b;
+      };
+      mkBtn("c-temporal-deck__prev", labelText(this, "previous-step", "Previous step"), "i-chevron-left");
+      const play = mkBtn("c-temporal-deck__play", labelText(this, "play-pause", "Play or pause"), "i-play");
+      const playing = this.querySelector("contour-time-slider")?.hasAttribute("is-playing");
+      const use = play.querySelector("use");
+      if (use) use.setAttribute("href", playing ? "#i-pause" : "#i-play");
+      mkBtn("c-temporal-deck__next", labelText(this, "next-step", "Next step"), "i-chevron-right");
+      const readout = this.ensure(".c-temporal-deck__readout", () => { const r = document.createElement("span"); r.className = "c-temporal-deck__readout"; r.setAttribute("aria-hidden", "true"); return r; });
+      if (readout.parentElement !== bar) bar.appendChild(readout);
+      const slot = this.ensure(".c-temporal-deck__status", () => { const s = document.createElement("slot"); s.className = "c-temporal-deck__status"; s.setAttribute("name", "status"); return s; });
+      if (slot.parentElement !== bar) bar.appendChild(slot);
+      readout.textContent = String(this.getAttribute("value") || this.querySelector("contour-time-slider")?.getAttribute("value") || "");
+    }
+    enhance() {
+      if (this._wiredTemporalDeck) return;
+      this._wiredTemporalDeck = true;
+      this.listen(this, "click", (e) => {
+        const t = e.target && e.target.closest ? e.target.closest("button") : null;
+        if (!t || !this.contains(t)) return;
+        if (t.classList.contains("c-temporal-deck__prev")) this._seek(-this._stepValue());
+        else if (t.classList.contains("c-temporal-deck__next")) this._seek(this._stepValue());
+        else if (t.classList.contains("c-temporal-deck__play")) {
+          const s = this._slider();
+          if (!s) return;
+          s.toggleAttribute("is-playing", !s.hasAttribute("is-playing"));
+          const use = t.querySelector("use");
+          if (use) use.setAttribute("href", s.hasAttribute("is-playing") ? "#i-pause" : "#i-play");
+        }
+      });
+      this.listen(this, "contour:time-change", (e) => {
+        const readout = this.querySelector(".c-temporal-deck__readout");
+        if (readout && e.detail && e.detail.value !== undefined) readout.textContent = String(e.detail.value);
+      });
+    }
+  }
+  define("contour-temporal-deck", ContourTemporalDeck);
 /**
  * Hexbin: a grid of hexagonal value bins for density. Each cell is a square
  * clipped to a hexagon by `.c-hexbin__cell`; this is a compact density table,
@@ -1392,6 +1483,16 @@ class ContourMapArea extends ContourBase {
       }
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "map-area", "Map area"));
+      // R37-042: the keyboard contract needs a focusable host (sibling pattern
+      // at lines 95/1192). Consumers may override with their own tabindex.
+      if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
+      const desc = this.ensure(".c-map-area__description", () => {
+        const el = document.createElement("div");
+        el.className = "c-map-area__description visually-hidden";
+        el.id = contourId("map-area-desc");
+        return el;
+      });
+      this.setAttribute("aria-describedby", desc.id);
       const attribution = this.getAttribute("attribution");
       // `attribution="engine"` means the engine draws its own credit (an
       // AttributionControl): the seam renders nothing, so the two never double.
@@ -1543,6 +1644,9 @@ class ContourMapArea extends ContourBase {
           const on = Object.keys(caps).filter((k) => caps[k]);
           if (on.length) this.setAttribute("data-capabilities", on.join(" "));
           else this.removeAttribute("data-capabilities");
+          // R37-042: advertise keyboard map-navigation contract when capability is declared.
+          if (caps.keyboardNav) this.setAttribute("aria-keyshortcuts", "ArrowUp ArrowDown ArrowLeft ArrowRight + - 0");
+          else this.removeAttribute("aria-keyshortcuts");
         }
         // R31-84: the `data-map` hook is the engine container the seam fills
         // (`.c-map-slot > [data-map]`). If it has zero size at attach time the
@@ -1625,6 +1729,8 @@ class ContourMapArea extends ContourBase {
         this._map = null;
         this._capabilities = null;
         this.removeAttribute("data-capabilities");
+        this.removeAttribute("aria-keyshortcuts");
+        if (this._descTimer) { clearTimeout(this._descTimer); this._descTimer = null; }
         this.dispatchEvent(new CustomEvent("contour:map-detach", { bubbles: true, composed: true }));
       };
       if (!this.hasOwnProperty("map")) {
@@ -1644,8 +1750,62 @@ class ContourMapArea extends ContourBase {
         if (!m || typeof m.flyTo !== "function") return;
         try { m.flyTo(options); } catch (e) { /* engine API mismatch */ }
       };
+      // R37-098: instant viewport set for synchronized decks (flyTo animates;
+      // sync propagation must not lag or fight the leader's gesture).
+      this.jumpTo = (options) => {
+        const m = this._map;
+        if (!m) return;
+        try {
+          if (typeof m.jumpTo === "function") m.jumpTo(options);
+          else if (typeof m.flyTo === "function") m.flyTo({ ...options, duration: 0 });
+        } catch (e) { /* engine API mismatch */ }
+      };
       // R37-089: negotiated capabilities (all-false before attach / after detach).
       this.getCapabilities = () => ({ pitch: false, terrain: false, keyboardNav: false, featureState: false, threeD: false, bearing: false, ...(this._capabilities || {}) });
+       // R37-042: keyboard map-navigation contract. Delegated on the host so it
+       // works regardless of whether attachChrome is called. When the map container
+       // (or host) is focused and capabilities.keyboardNav is not explicitly false,
+       // Arrow keys pan, +/- zoom, 0 resets bearing/pitch. Ignore when typing in
+       // inputs. Pan/zoom/reset emit contour:map-control for the consumer/engine
+       // to apply (engine panBy/panTo/resetNorth not in the seam's surface;
+       // zoomIn/zoomOut are used directly by chrome controls).
+       this.addEventListener("keydown", (e) => {
+         const caps = this.getCapabilities ? this.getCapabilities() : {};
+         if (!caps.keyboardNav) return;
+         // Ignore when the focused element is an input, textarea, select, or contentEditable.
+         const active = document.activeElement;
+         const isEditing = active && (active.closest("input, textarea, select") || active.isContentEditable || active.getAttribute("contenteditable") === "true");
+         if (isEditing) return;
+         // Only handle when the host or its map container is focused.
+         if (!(this === document.activeElement || this.contains(document.activeElement))) return;
+         const mm = this._map;
+         let handled = false;
+         if (e.key === "ArrowUp") {
+           handled = true;
+           this.dispatchEvent(new CustomEvent("contour:map-control", { bubbles: true, composed: true, detail: { control: "pan", value: { dx: 0, dy: -1 } } }));
+         } else if (e.key === "ArrowDown") {
+           handled = true;
+           this.dispatchEvent(new CustomEvent("contour:map-control", { bubbles: true, composed: true, detail: { control: "pan", value: { dx: 0, dy: 1 } } }));
+         } else if (e.key === "ArrowLeft") {
+           handled = true;
+           this.dispatchEvent(new CustomEvent("contour:map-control", { bubbles: true, composed: true, detail: { control: "pan", value: { dx: -1, dy: 0 } } }));
+         } else if (e.key === "ArrowRight") {
+           handled = true;
+           this.dispatchEvent(new CustomEvent("contour:map-control", { bubbles: true, composed: true, detail: { control: "pan", value: { dx: 1, dy: 0 } } }));
+         } else if (e.key === "+" || e.key === "=") {
+           handled = true;
+           if (mm && typeof mm.zoomIn === "function") { try { mm.zoomIn(); } catch (err) { /* engine without zoom */ } }
+           this.dispatchEvent(new CustomEvent("contour:map-control", { bubbles: true, composed: true, detail: { control: "zoom", value: 1 } }));
+         } else if (e.key === "-" || e.key === "_") {
+           handled = true;
+           if (mm && typeof mm.zoomOut === "function") { try { mm.zoomOut(); } catch (err) { /* engine without zoom */ } }
+           this.dispatchEvent(new CustomEvent("contour:map-control", { bubbles: true, composed: true, detail: { control: "zoom", value: -1 } }));
+         } else if (e.key === "0") {
+           handled = true;
+           this.dispatchEvent(new CustomEvent("contour:map-control", { bubbles: true, composed: true, detail: { control: "reset" } }));
+         }
+         if (handled) e.preventDefault();
+       });
       // Chrome wiring (the documented recipe): attachMap(map) then
       // attachChrome(map) and the authored zoom buttons, readout and compass
       // drive the live engine. Engine-agnostic — it only uses the map-like
@@ -1661,28 +1821,28 @@ class ContourMapArea extends ContourBase {
         // the buttons (the `controls` attribute) cannot leave them unwired.
         if (!this._chromeDelegated) {
           this._chromeDelegated = true;
-        // R31-88: the grip is a real control. A `cursor: grab` that cannot grab
-        // is a lie; ArrowUp/ArrowDown on the focused grip reorders the layer and
-        // emits contour:layer-reorder with the new position.
-        this.addEventListener("keydown", (e) => {
-          const handle = e.target && e.target.closest ? e.target.closest(".c-drag-handle--dots, .c-layer-panel__grip") : null;
-          if (!handle || !this.contains(handle)) return;
-          if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
-          const item = handle.closest(".c-layer-panel__item");
-          if (!item) return;
-          const parent = item.parentNode;
-          const sib = e.key === "ArrowUp" ? item.previousElementSibling : item.nextElementSibling;
-          if (!sib || !sib.classList || !sib.classList.contains("c-layer-panel__item")) return;
-          e.preventDefault();
-          if (e.key === "ArrowUp") parent.insertBefore(item, sib);
-          else parent.insertBefore(sib, item);
-          try { handle.focus(); } catch (err) { /* ignore */ }
-          // R31-88: one detail shape for both pointer and keyboard reorder — the
-          // full ordered id list, same as the drag path.
-          const layerIds = Array.from(parent.querySelectorAll(":scope > .c-layer-panel__item")).map((el, i) => el.dataset.layerId || el.getAttribute("data-layer-id") || String(i));
-          this.dispatchEvent(new CustomEvent("contour:layer-reorder", { bubbles: true, composed: true, detail: { layerIds } }));
-        });
-         this.addEventListener("click", (e) => {
+          // R31-88: the grip is a real control. A `cursor: grab` that cannot grab
+          // is a lie; ArrowUp/ArrowDown on the focused grip reorders the layer and
+          // emits contour:layer-reorder with the new position.
+          this.addEventListener("keydown", (e) => {
+            const handle = e.target && e.target.closest ? e.target.closest(".c-drag-handle--dots, .c-layer-panel__grip") : null;
+            if (!handle || !this.contains(handle)) return;
+            if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+            const item = handle.closest(".c-layer-panel__item");
+            if (!item) return;
+            const parent = item.parentNode;
+            const sib = e.key === "ArrowUp" ? item.previousElementSibling : item.nextElementSibling;
+            if (!sib || !sib.classList || !sib.classList.contains("c-layer-panel__item")) return;
+            e.preventDefault();
+            if (e.key === "ArrowUp") parent.insertBefore(item, sib);
+            else parent.insertBefore(sib, item);
+            try { handle.focus(); } catch (err) { /* ignore */ }
+            // R31-88: one detail shape for both pointer and keyboard reorder — the
+            // full ordered id list, same as the drag path.
+            const layerIds = Array.from(parent.querySelectorAll(":scope > .c-layer-panel__item")).map((el, i) => el.dataset.layerId || el.getAttribute("data-layer-id") || String(i));
+            this.dispatchEvent(new CustomEvent("contour:layer-reorder", { bubbles: true, composed: true, detail: { layerIds } }));
+          });
+           this.addEventListener("click", (e) => {
             const btn = e.target && e.target.closest ? e.target.closest(".c-map-slot__control") : null;
             if (!btn || !this.contains(btn)) return;
             // R31-79: read the live engine, not the one captured at attach time,
@@ -1758,6 +1918,50 @@ class ContourMapArea extends ContourBase {
           if (d.lat == null || d.lng == null) return;
           this.dispatchEvent(new CustomEvent("contour:elevation-marker", { bubbles: true, composed: true, detail: { lat: d.lat, lng: d.lng } }));
         });
+        // R37-041: auto screen-reader map description. A throttled (300 ms)
+        // live-region description of the viewport, plus visible layers authored
+        // in this host, is announced through the description node referenced by
+        // aria-describedby on the map container.
+        this._descTimer = null;
+        this._scheduleDescription = () => {
+          if (this._descTimer) { clearTimeout(this._descTimer); }
+          this._descTimer = setTimeout(() => {
+            this._descTimer = null;
+            this._updateDescription();
+          }, 300);
+        };
+        this.listen(this, "contour:map-viewport", this._scheduleDescription);
+        this._updateDescription = () => {
+          const desc = this.querySelector(".c-map-area__description");
+          if (!desc) return;
+          const vp = this.getViewport();
+          let text = "";
+          if (vp) {
+            const c = vp.center;
+            const lat = c != null ? (c.lat != null ? c.lat : c.latitude) : null;
+            const lng = c != null ? (c.lng != null ? c.lng : c.longitude) : null;
+            const zoom = vp.zoom != null ? vp.zoom : (vp.z != null ? vp.z : null);
+            if (lat != null && lng != null && zoom != null) {
+              text = labelText(this, "map-description", "Map centred {lat}, {lng} at zoom {zoom}.")
+                .replace("{lat}", String(lat)).replace("{lng}", String(lng)).replace("{zoom}", String(zoom));
+            }
+          }
+          const names = [];
+          this.querySelectorAll(".c-layer-panel__item").forEach((item) => {
+            const tg = item.querySelector(".c-layer-panel__toggle");
+            if (tg && tg.getAttribute("aria-disabled") === "true") return;
+            if (item.classList.contains("is-out-of-range")) return;
+            const nm = item.querySelector(".c-layer-panel__name");
+            if (nm) { const n = (nm.textContent || "").trim(); if (n) names.push(n); }
+          });
+          if (names.length) {
+            text = text ? text + " " : "";
+            text += labelText(this, "map-layers", "Visible layers: {names}.").replace("{names}", names.join(", "));
+          }
+          desc.textContent = text;
+        };
+        this._updateDescription();
+        onDispose(this, () => { if (this._descTimer) { clearTimeout(this._descTimer); this._descTimer = null; } });
       }
     }
   define("contour-map-area", ContourMapArea);
@@ -2464,6 +2668,57 @@ class ContourMapLegend extends ContourBase {
     }
   }
   define("contour-route-panel", ContourRoutePanel);
+
+  // R37-098: synchronized multi-map deck. Hosts 2-4 contour-map-area children;
+  // a viewport change on any one propagates to the others (jumpTo, loop-guarded
+  // by source+timestamp so followers' own moveend events do not ping-pong).
+  // Engines stay consumer-owned (Libreship bridge); this element is layout +
+  // wiring chrome. The readout mirrors the leader's centre/zoom visually;
+  // screen-reader users get each map's own R37-041 description.
+  class ContourSyncMaps extends ContourBase {
+    static get observed() { return ["label"]; }
+    static get properties() { return { label: { attribute: "label" } }; }
+    render() {
+      this.classList.add("c-sync-maps");
+      const readout = this.ensure(".c-sync-maps__readout", () => {
+        const r = document.createElement("div");
+        r.className = "c-sync-maps__readout";
+        r.setAttribute("aria-hidden", "true");
+        return r;
+      });
+      if (readout.parentElement !== this) this.appendChild(readout);
+    }
+    enhance() {
+      if (this._wiredSyncMaps) return;
+      this._wiredSyncMaps = true;
+      this.listen(this, "contour:map-viewport", (e) => {
+        const source = e.target && e.target.closest ? e.target.closest("contour-map-area") : null;
+        if (!source || !this.contains(source)) return;
+        // Loop guard: ignore events from maps we are currently propagating to.
+        if (this._syncSources && this._syncSources.has(source) && Date.now() < (this._syncUntil || 0)) return;
+        const d = e.detail || {};
+        let center = d.center || null;
+        let zoom = typeof d.zoom === "number" ? d.zoom : null;
+        if (!center && typeof d.west === "number" && typeof d.east === "number") {
+          center = { lng: (d.west + d.east) / 2, lat: (d.south + d.north) / 2 };
+        }
+        if (!center) return;
+        const lng = Array.isArray(center) ? center[0] : center.lng;
+        const lat = Array.isArray(center) ? center[1] : center.lat;
+        if (!Number.isFinite(lng) || !Number.isFinite(lat)) return;
+        const targets = [...this.querySelectorAll("contour-map-area")].filter((m) => m !== source);
+        if (!targets.length) return;
+        this._syncSources = new Set(targets);
+        this._syncUntil = Date.now() + 400;
+        for (const t of targets) {
+          if (typeof t.jumpTo === "function") t.jumpTo({ center: { lng, lat }, ...(zoom !== null ? { zoom } : {}) });
+        }
+        const readout = this.querySelector(".c-sync-maps__readout");
+        if (readout) readout.textContent = `${lat.toFixed(3)}, ${lng.toFixed(3)}${zoom !== null ? ` · z${Math.round(zoom * 10) / 10}` : ""}`;
+      });
+    }
+  }
+  define("contour-sync-maps", ContourSyncMaps);
 
   // R37-025: isoline field — the signature contour texture as a shipped
   // component. A seeded periodic field is sampled on a grid and its level

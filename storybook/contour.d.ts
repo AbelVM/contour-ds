@@ -43,7 +43,7 @@ export interface ContourCarouselElement extends ContourElement{items?:S;index?:S
 export interface ContourCatchmentElement extends ContourDataElement{label?:S;area?:S;center?:S;src?:S;}
 export interface ContourCategoryElement extends ContourDataElement{items?:S;selected?:S;label?:S;"list-label"?:S;src?:S;note?:S;limit?:S;sort?:S;format?:S;locale?:S;unit?:S;}
 export interface ContourChangelogElement extends ContourElement{src?:S;max?:number;}
-export interface ContourChartElement extends ContourDataElement{series?:S;axis?:S;color?:S;colors?:S;label?:S;legend?:S;zoomable?:boolean;brush?:boolean;note?:S;annotations?:S;"mean-marker"?:boolean;"median-marker"?:boolean;"bucket-count"?:S;"limit-values"?:S;}
+export interface ContourChartElement extends ContourDataElement{series?:S;spec?:S;axis?:S;color?:S;colors?:S;label?:S;legend?:S;renderer?:S;zoomable?:boolean;brush?:boolean;note?:S;annotations?:S;"mean-marker"?:boolean;"median-marker"?:boolean;"bucket-count"?:S;"limit-values"?:S;}
 export interface ContourChartGridElement extends ContourElement{series?:S;src?:S;}
 export interface ContourCheckElement extends ContourFormElementBase{label?:S;name?:S;value?:S;required?:boolean;type?:S;checked?:boolean;indeterminate?:boolean;disabled?:boolean;error?:S;help?:S;}
 export interface ContourCheckboxGroupElement extends ContourElement{legend?:S;name?:S;options?:S;items?:S;value?:S;required?:boolean;disabled?:boolean;}
@@ -468,11 +468,13 @@ declare global { interface HTMLElementTagNameMap {
   "contour-survey":ContourSurveyElement;
   "contour-swatch":ContourSwatchElement;
   "contour-switch":ContourSwitchElement;
+  "contour-sync-maps":ContourElement;
   "contour-table":ContourTableElement;
   "contour-table-wrap":ContourElement;
   "contour-tabs":ContourTabsElement;
   "contour-tag":ContourTagElement;
   "contour-tags-input":ContourTagsInputElement;
+  "contour-temporal-deck":ContourElement;
   "contour-testimonial":ContourTestimonialFullElement;
   "contour-textarea":ContourTextareaElement;
   "contour-theme-scope":ContourThemeScopeFullElement;

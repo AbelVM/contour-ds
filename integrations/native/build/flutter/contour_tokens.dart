@@ -75,6 +75,7 @@ class ContourTokens {
   static const colorControlEdge = Color(0xFF7A858B);
   static const colorControlEdgeHover = Color(0xFF59656C);
   static const colorDangerSoft = Color(0xFFFFE2DC);
+  static const colorDangerText = Color(0xFF8D1A1C);
   static const colorDataSoft = Color(0xFFD6EFFF);
   static const colorFocusHalo = Color(0xFFC7F7EE);
   static const colorInfoSoft = Color(0xFFD6EFFF);
@@ -214,6 +215,7 @@ class ContourTokens {
   static const colorControlEdgeDark = Color(0xFF6E7D85);
   static const colorControlEdgeHoverDark = Color(0xFF8A9BA4);
   static const colorDangerSoftDark = Color(0xFF3F1916);
+  static const colorDangerTextDark = Color(0xFFFFBEB2);
   static const colorDataSoftDark = Color(0xFF032A3D);
   static const colorFocusHaloDark = Color(0xFF47D0BE);
   static const colorInfoSoftDark = Color(0xFF032A3D);

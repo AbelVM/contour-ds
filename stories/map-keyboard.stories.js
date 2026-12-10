@@ -108,6 +108,7 @@ export const TypingGuard = {
 
     // Focus an input inside the host, then press ArrowRight — should not pan.
     const input = document.createElement("input");
+    input.setAttribute("aria-label", "Search places");
     map.appendChild(input);
     input.focus();
 

@@ -4322,6 +4322,17 @@
     "description": "Contour c-switch (complete-widget)",
     "scope": "html,vue,jsx,tsx"
   },
+  "Contour: contour-sync-maps": {
+    "prefix": [
+      "contour-sync-maps",
+      "c-sync-maps"
+    ],
+    "body": [
+      "<contour-sync-maps label=\"${1:label}\">$0</contour-sync-maps>"
+    ],
+    "description": "Contour c-sync-maps (complete-widget)",
+    "scope": "html,vue,jsx,tsx"
+  },
   "Contour: contour-table": {
     "prefix": [
       "contour-table",
@@ -4375,6 +4386,17 @@
       "<contour-tags-input value=\"${1:value}\" placeholder=\"${2:placeholder}\">$0</contour-tags-input>"
     ],
     "description": "Contour c-tags-input (complete-widget)",
+    "scope": "html,vue,jsx,tsx"
+  },
+  "Contour: contour-temporal-deck": {
+    "prefix": [
+      "contour-temporal-deck",
+      "c-temporal-deck"
+    ],
+    "body": [
+      "<contour-temporal-deck label=\"${1:label}\" value=\"${2:value}\">$0</contour-temporal-deck>"
+    ],
+    "description": "Contour c-temporal-deck (complete-widget)",
     "scope": "html,vue,jsx,tsx"
   },
   "Contour: contour-testimonial": {

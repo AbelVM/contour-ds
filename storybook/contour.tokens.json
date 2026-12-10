@@ -1000,8 +1000,16 @@
       "$description": "The danger surface on hover."
     },
     "danger-text": {
-      "$value": "{clay.700}",
-      "$description": "Danger-colored text/icon (red)."
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.42,
+          0.15,
+          26
+        ]
+      },
+      "$description": "R37: 42% not clay-700 (47%) — axe's oklch→sRGB conversion reads the 47% step at 4.46:1 on surface-1 (storybook a11y gate), under the 4.5 floor; 42% clears it under both conversions."
     },
     "danger-border": {
       "$value": "{clay.600}",

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-compositions-savedviewmanager": {
+      "id": "contour-compositions-savedviewmanager",
+      "name": "SavedViewManager",
+      "path": "./stories/composition-saved-view-manager.stories.js",
+      "stories": {
+        "contour-compositions-savedviewmanager--manager": {
+          "id": "contour-compositions-savedviewmanager--manager",
+          "name": "Manager",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

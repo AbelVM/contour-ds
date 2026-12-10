@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-data-chartcanvas": {
+      "id": "contour-data-chartcanvas",
+      "name": "ChartCanvas",
+      "path": "./stories/chart-canvas.stories.js",
+      "stories": {
+        "contour-data-chartcanvas--large-scatter-auto-canvas": {
+          "id": "contour-data-chartcanvas--large-scatter-auto-canvas",
+          "name": "Large Scatter Auto Canvas",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-chartcanvas--large-scatter-forced-svg": {
+          "id": "contour-data-chartcanvas--large-scatter-forced-svg",
+          "name": "Large Scatter Forced Svg",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-chartcanvas--small-data-auto-svg": {
+          "id": "contour-data-chartcanvas--small-data-auto-svg",
+          "name": "Small Data Auto Svg",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

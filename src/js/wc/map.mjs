@@ -1483,6 +1483,9 @@ class ContourMapArea extends ContourBase {
       }
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "map-area", "Map area"));
+      // R37-042: the keyboard contract needs a focusable host (sibling pattern
+      // at lines 95/1192). Consumers may override with their own tabindex.
+      if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
       const desc = this.ensure(".c-map-area__description", () => {
         const el = document.createElement("div");
         el.className = "c-map-area__description visually-hidden";

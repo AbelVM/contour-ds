@@ -1,0 +1,37 @@
+{
+  "components": {
+    "contour-map-mapkeyboard": {
+      "id": "contour-map-mapkeyboard",
+      "name": "MapKeyboard",
+      "path": "./stories/map-keyboard.stories.js",
+      "stories": {
+        "contour-map-mapkeyboard--keyboard-nav-enabled": {
+          "id": "contour-map-mapkeyboard--keyboard-nav-enabled",
+          "name": "Keyboard Nav Enabled",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-map-mapkeyboard--keyboard-nav-disabled": {
+          "id": "contour-map-mapkeyboard--keyboard-nav-disabled",
+          "name": "Keyboard Nav Disabled",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-map-mapkeyboard--typing-guard": {
+          "id": "contour-map-mapkeyboard--typing-guard",
+          "name": "Typing Guard",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-map-mapkeyboard--all-arrow-keys": {
+          "id": "contour-map-mapkeyboard--all-arrow-keys",
+          "name": "All Arrow Keys",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-map-mapkeyboard--zoom-keys": {
+          "id": "contour-map-mapkeyboard--zoom-keys",
+          "name": "Zoom Keys",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

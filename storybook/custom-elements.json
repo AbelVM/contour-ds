@@ -4670,6 +4670,13 @@
               "description": "Attribute for c-chart."
             },
             {
+              "name": "data-animate",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-chart."
+            },
+            {
               "name": "data-table",
               "type": {
                 "text": "string"
@@ -4747,6 +4754,13 @@
               "description": "Attribute for c-chart."
             },
             {
+              "name": "renderer",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-chart."
+            },
+            {
               "name": "retry",
               "type": {
                 "text": "string"
@@ -4762,6 +4776,13 @@
             },
             {
               "name": "skeleton",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-chart."
+            },
+            {
+              "name": "spec",
               "type": {
                 "text": "string"
               },
@@ -4904,6 +4925,14 @@
             },
             {
               "kind": "field",
+              "name": "dataAnimate",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "data-animate"
+            },
+            {
+              "kind": "field",
               "name": "dataTable",
               "type": {
                 "text": "string | null"
@@ -4992,6 +5021,14 @@
             },
             {
               "kind": "field",
+              "name": "renderer",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "renderer"
+            },
+            {
+              "kind": "field",
               "name": "retry",
               "type": {
                 "text": "string | null"
@@ -5013,6 +5050,14 @@
                 "text": "string | null"
               },
               "attribute": "skeleton"
+            },
+            {
+              "kind": "field",
+              "name": "spec",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "spec"
             },
             {
               "kind": "field",
@@ -30159,6 +30204,32 @@
         },
         {
           "kind": "class",
+          "name": "ContourElement",
+          "tagName": "contour-sync-maps",
+          "customElement": true,
+          "description": "Contour component c-sync-maps (complete-widget).",
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-sync-maps."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "label"
+            }
+          ]
+        },
+        {
+          "kind": "class",
           "name": "ContourTableElement",
           "tagName": "contour-table",
           "customElement": true,
@@ -31163,6 +31234,146 @@
                 "text": "CustomEvent<{ key, label, name, value }>"
               },
               "description": "Dispatched by contour-tags-input."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "ContourElement",
+          "tagName": "contour-temporal-deck",
+          "customElement": true,
+          "description": "Contour component c-temporal-deck (complete-widget).",
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-temporal-deck."
+            },
+            {
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-temporal-deck."
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-temporal-deck."
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-temporal-deck."
+            },
+            {
+              "name": "speed",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-temporal-deck."
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-temporal-deck."
+            },
+            {
+              "name": "time-format",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-temporal-deck."
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-temporal-deck."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "loop"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "speed",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "speed"
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "step"
+            },
+            {
+              "kind": "field",
+              "name": "timeFormat",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "time-format",
+              "x-contour-property": {
+                "attribute": "time-format",
+                "type": "string",
+                "reflect": true,
+                "controlled": false,
+                "null": "clear",
+                "collection": "none",
+                "json": false
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "value"
             }
           ]
         },
@@ -37629,6 +37840,14 @@
         },
         {
           "kind": "custom-element-definition",
+          "name": "contour-sync-maps",
+          "declaration": {
+            "name": "ContourElement",
+            "module": "dist/contour-wc.esm.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
           "name": "contour-table",
           "declaration": {
             "name": "ContourTableElement",
@@ -37664,6 +37883,14 @@
           "name": "contour-tags-input",
           "declaration": {
             "name": "ContourTagsInputElement",
+            "module": "dist/contour-wc.esm.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "contour-temporal-deck",
+          "declaration": {
+            "name": "ContourElement",
             "module": "dist/contour-wc.esm.js"
           }
         },

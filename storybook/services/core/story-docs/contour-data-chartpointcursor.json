@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-data-chartpointcursor": {
+      "id": "contour-data-chartpointcursor",
+      "name": "ChartPointCursor",
+      "path": "./stories/chart-point-cursor.stories.js",
+      "stories": {
+        "contour-data-chartpointcursor--line-chart-five-points": {
+          "id": "contour-data-chartpointcursor--line-chart-five-points",
+          "name": "Line Chart Five Points",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-chartpointcursor--home-end-navigation": {
+          "id": "contour-data-chartpointcursor--home-end-navigation",
+          "name": "Home End Navigation",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-chartpointcursor--series-switching-clears-cursor": {
+          "id": "contour-data-chartpointcursor--series-switching-clears-cursor",
+          "name": "Series Switching Clears Cursor",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

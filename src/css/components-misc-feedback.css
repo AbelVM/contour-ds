@@ -113,9 +113,11 @@
     border-width: 3px;
   }
 
-/* Error state override: attribute selector wins specificity vs per-block rules (import order) */
+/* Error state override: attribute selector wins specificity vs per-block rules (import order).
+   R37: text colour is --color-danger-text, not --color-danger (clay-600 fill
+   token, 4.46:1 on light surfaces — under the 4.5 floor axe enforces). */
   div[data-contour-state="error"] {
-    color: var(--color-danger);
+    color: var(--color-danger-text);
   }
 
   .c-empty {

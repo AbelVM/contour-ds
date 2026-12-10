@@ -75,6 +75,7 @@ public enum ContourTokens {
     public static let colorControlEdge = "#7a858b";
     public static let colorControlEdgeHover = "#59656c";
     public static let colorDangerSoft = "#ffe2dc";
+    public static let colorDangerText = "#8d1a1c";
     public static let colorDataSoft = "#d6efff";
     public static let colorFocusHalo = "#c7f7ee";
     public static let colorInfoSoft = "#d6efff";
@@ -214,6 +215,7 @@ public enum ContourTokens {
     public static let colorControlEdgeDark = "#6e7d85";
     public static let colorControlEdgeHoverDark = "#8a9ba4";
     public static let colorDangerSoftDark = "#3f1916";
+    public static let colorDangerTextDark = "#ffbeb2";
     public static let colorDataSoftDark = "#032a3d";
     public static let colorFocusHaloDark = "#47d0be";
     public static let colorInfoSoftDark = "#032a3d";

@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-data-chartmorph": {
+      "id": "contour-data-chartmorph",
+      "name": "ChartMorph",
+      "path": "./stories/chart-morph.stories.js",
+      "stories": {
+        "contour-data-chartmorph--morphing": {
+          "id": "contour-data-chartmorph--morphing",
+          "name": "Morphing",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-data-chartmorph--discrete": {
+          "id": "contour-data-chartmorph--discrete",
+          "name": "Discrete",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

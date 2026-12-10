@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-map-mapdescription": {
+      "id": "contour-map-mapdescription",
+      "name": "MapDescription",
+      "path": "./stories/map-description.stories.js",
+      "stories": {
+        "contour-map-mapdescription--default": {
+          "id": "contour-map-mapdescription--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

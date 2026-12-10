@@ -230,11 +230,13 @@ declare global {
       "contour-survey": Partial<ContourSurveyElement> & Record<string, any>;
       "contour-swatch": Partial<ContourSwatchElement> & Record<string, any>;
       "contour-switch": Partial<ContourSwitchElement> & Record<string, any>;
+      "contour-sync-maps": Partial<ContourElement> & Record<string, any>;
       "contour-table": Partial<ContourTableElement> & Record<string, any>;
       "contour-table-wrap": Partial<ContourElement> & Record<string, any>;
       "contour-tabs": Partial<ContourTabsElement> & Record<string, any>;
       "contour-tag": Partial<ContourTagElement> & Record<string, any>;
       "contour-tags-input": Partial<ContourTagsInputElement> & Record<string, any>;
+      "contour-temporal-deck": Partial<ContourElement> & Record<string, any>;
       "contour-testimonial": Partial<ContourTestimonialFullElement> & Record<string, any>;
       "contour-textarea": Partial<ContourTextareaElement> & Record<string, any>;
       "contour-theme-scope": Partial<ContourThemeScopeFullElement> & Record<string, any>;

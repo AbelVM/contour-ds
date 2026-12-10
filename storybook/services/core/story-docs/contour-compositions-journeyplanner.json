@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-compositions-journeyplanner": {
+      "id": "contour-compositions-journeyplanner",
+      "name": "JourneyPlanner",
+      "path": "./stories/composition-journey-planner.stories.js",
+      "stories": {
+        "contour-compositions-journeyplanner--default": {
+          "id": "contour-compositions-journeyplanner--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

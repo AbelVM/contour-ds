@@ -1408,7 +1408,7 @@
         },
         {
           "name": "contour-chart",
-          "description": "Contour component `c-chart` (complete-widget). Variants: c-chart--donut, c-chart--histogram, c-chart--value-axis. Elements: c-chart__annotation, c-chart__axis, c-chart__axis--centered, c-chart__axis--y, c-chart__axis-x, c-chart__axis-x-title, c-chart__band, c-chart__band--div-mid, c-chart__band--div-neg, c-chart__band--div-pos, c-chart__band--seq-1, c-chart__band--seq-2, c-chart__band--seq-3, c-chart__band--seq-4, c-chart__band--seq-5, c-chart__band--seq-6, c-chart__band--seq-7, c-chart__band-centre, c-chart__bar, c-chart__bin-label, c-chart__control, c-chart__data-table, c-chart__empty, c-chart__error, c-chart__legend, c-chart__legend-item, c-chart__legend-swatch, c-chart__line, c-chart__loading, c-chart__marker, c-chart__marker-label, c-chart__missing, c-chart__note, c-chart__plot, c-chart__plot--zoomable, c-chart__point, c-chart__tick, c-chart__tooltip, c-chart__x-ticks, c-chart__zero. Parts: chart, plot. Slots: (default).",
+          "description": "Contour component `c-chart` (complete-widget). Variants: c-chart--donut, c-chart--histogram, c-chart--value-axis. Elements: c-chart__annotation, c-chart__axis, c-chart__axis--centered, c-chart__axis--y, c-chart__axis-x, c-chart__axis-x-title, c-chart__band, c-chart__band--div-mid, c-chart__band--div-neg, c-chart__band--div-pos, c-chart__band--seq-1, c-chart__band--seq-2, c-chart__band--seq-3, c-chart__band--seq-4, c-chart__band--seq-5, c-chart__band--seq-6, c-chart__band--seq-7, c-chart__band-centre, c-chart__bar, c-chart__bin-label, c-chart__canvas, c-chart__control, c-chart__data-table, c-chart__empty, c-chart__error, c-chart__legend, c-chart__legend-item, c-chart__legend-swatch, c-chart__line, c-chart__loading, c-chart__marker, c-chart__marker-label, c-chart__missing, c-chart__note, c-chart__plot, c-chart__plot--zoomable, c-chart__point, c-chart__point--cursor, c-chart__tick, c-chart__tooltip, c-chart__x-ticks, c-chart__zero. Parts: chart, plot. Slots: (default).",
           "attributes": [
             {
               "name": "annotations",
@@ -1467,6 +1467,10 @@
               "description": "Attribute for c-chart."
             },
             {
+              "name": "data-animate",
+              "description": "Attribute for c-chart."
+            },
+            {
               "name": "data-table",
               "description": "Attribute for c-chart."
             },
@@ -1511,6 +1515,10 @@
               "description": "Attribute for c-chart."
             },
             {
+              "name": "renderer",
+              "description": "Attribute for c-chart."
+            },
+            {
               "name": "retry",
               "description": "Attribute for c-chart."
             },
@@ -1520,6 +1528,10 @@
             },
             {
               "name": "skeleton",
+              "description": "Attribute for c-chart."
+            },
+            {
+              "name": "spec",
               "description": "Attribute for c-chart."
             },
             {
@@ -11034,6 +11046,23 @@
           }
         },
         {
+          "name": "contour-sync-maps",
+          "description": "Contour component `c-sync-maps` (complete-widget). Elements: c-sync-maps__readout.",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Attribute for c-sync-maps."
+            }
+          ],
+          "js": {
+            "properties": [],
+            "events": []
+          },
+          "source": {
+            "module": "contour-ds"
+          }
+        },
+        {
           "name": "contour-table",
           "description": "Contour component `c-table` (complete-widget). Variants: c-table--compact, c-table--dense, c-table--virtual. Elements: c-table__actions, c-table__empty, c-table__error, c-table__filter-input, c-table__loading, c-table__number, c-table__pagination, c-table__pinned, c-table__row-select, c-table__select, c-table__select-all, c-table__sort.",
           "attributes": [
@@ -11303,6 +11332,51 @@
             {
               "name": "value",
               "description": "Attribute for c-tags-input."
+            }
+          ],
+          "js": {
+            "properties": [],
+            "events": []
+          },
+          "source": {
+            "module": "contour-ds"
+          }
+        },
+        {
+          "name": "contour-temporal-deck",
+          "description": "Contour component `c-temporal-deck` (complete-widget). Elements: c-temporal-deck__bar, c-temporal-deck__next, c-temporal-deck__play, c-temporal-deck__prev, c-temporal-deck__readout, c-temporal-deck__status.",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Attribute for c-temporal-deck."
+            },
+            {
+              "name": "loop",
+              "description": "Boolean attribute for c-temporal-deck."
+            },
+            {
+              "name": "max",
+              "description": "Attribute for c-temporal-deck."
+            },
+            {
+              "name": "min",
+              "description": "Attribute for c-temporal-deck."
+            },
+            {
+              "name": "speed",
+              "description": "Attribute for c-temporal-deck."
+            },
+            {
+              "name": "step",
+              "description": "Attribute for c-temporal-deck."
+            },
+            {
+              "name": "time-format",
+              "description": "Attribute for c-temporal-deck."
+            },
+            {
+              "name": "value",
+              "description": "Attribute for c-temporal-deck."
             }
           ],
           "js": {

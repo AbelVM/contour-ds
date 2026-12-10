@@ -599,3 +599,21 @@ profile.addEventListener("contour:elevation-select", (e) => {
 
 - **Libreship note.** Contour renders chrome (geocoder inputs, route legs + steps, elevation profile, map stage, layer panel). Route computation, transit data, and real map engine attach are Libreship/omt-router work; Contour only emits `contour:route-select` / `contour:elevation-select` / `contour:elevation-marker` for the consumer to act on.
 - **a11y notes.** Focus flow runs geocoder → route panel → elevation profile → map. Leg buttons carry `aria-pressed` and `aria-expanded` (steps list expands/collapses); steps list uses `hidden` toggle. Elevation profile supports keyboard scrub (arrow keys) which emits `contour:elevation-select` with interpolated `lat`/`lng` when a `path` is supplied. All controls meet the 24px touch floor.
+
+## Recipe: Saved-view manager (R37-110)
+
+A library surface over `contour-saved-view`: search filters by name, Apply moves the active marker, Duplicate clones, Delete removes. View state (filters, viewport) is consumer-owned; this composition owns the library chrome.
+
+```html
+<input type="search" class="c-input" aria-label="Search saved views" placeholder="Search saved views">
+<div style="display:flex;flex-wrap:wrap;gap:var(--space-sm)">
+  <contour-saved-view name="Morning commute" updated="2 hours ago" source="GPS trace" active></contour-saved-view>
+  <contour-saved-view name="Evening peak" updated="yesterday" source="GPS trace"></contour-saved-view>
+</div>
+<div role="status">Applied “Evening peak”</div>
+```
+
+- **Elements:** `contour-saved-view` (attrs `name`, `updated`, `source`, `active`, `dirty`, `conflict`, `default`) from `wc/dashboard.mjs`; actions are plain `c-btn c-btn--sm` buttons in a row inside each view. Story: `stories/composition-saved-view-manager.stories.js` (`Contour/Compositions/SavedViewManager`).
+- **Wiring:** search `input` event toggles `hidden` by name match; Apply removes `active` from siblings and sets it on the chosen view (the WC re-renders its `--active` variant); Duplicate clones the node with a ` copy` name suffix; Delete removes the node. Announce every action in a `role="status"` readout — never colour alone (the active view also carries the `--active` variant + badge text).
+- **Share:** pair with shareable state URLs (R37-058) — the share action copies the current state URL; the manager itself stores only names/metadata.
+- **When to use.** Anywhere users save named states (dashboards, map workspaces, filter sets). Do not use for one-off presets — a segmented control is the right chrome there.

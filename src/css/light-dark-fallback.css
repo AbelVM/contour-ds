@@ -80,7 +80,7 @@
       --color-warning-soft: oklch(95% 0.045 85);
       --color-danger: var(--clay-600);
       --color-danger-hover: var(--clay-700);
-      --color-danger-text: var(--clay-700);
+      --color-danger-text: oklch(42% 0.15 26);
       --color-danger-border: var(--clay-600);
       --color-on-danger: oklch(99% 0.01 27);
       --color-danger-soft: oklch(94% 0.04 30);
@@ -595,7 +595,7 @@
       --color-warning-soft: oklch(95% 0.045 85);
       --color-danger: var(--clay-600);
       --color-danger-hover: var(--clay-700);
-      --color-danger-text: var(--clay-700);
+      --color-danger-text: oklch(42% 0.15 26);
       --color-danger-border: var(--clay-600);
       --color-on-danger: oklch(99% 0.01 27);
       --color-danger-soft: oklch(94% 0.04 30);

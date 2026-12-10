@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-map-temporaldeck": {
+      "id": "contour-map-temporaldeck",
+      "name": "TemporalDeck",
+      "path": "./stories/temporal-deck.stories.js",
+      "stories": {
+        "contour-map-temporaldeck--default": {
+          "id": "contour-map-temporaldeck--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

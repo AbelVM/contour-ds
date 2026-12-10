@@ -28,7 +28,8 @@ export const LineChartFivePoints = {
     chart.focus();
     // ArrowRight to ensure series 0 is active (it is by default)
     chart.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
-    // ArrowDown x2 to move point cursor to index 1 (second point)
+    // ArrowDown x3: first press lands on point 1, then advances to point 3
+    chart.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
     chart.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
     chart.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
     // Assert live region text
@@ -89,7 +90,8 @@ export const SeriesSwitchingClearsCursor = {
   play: async ({ canvasElement }) => {
     const chart = canvasElement.querySelector("contour-chart");
     chart.focus();
-    // Move point cursor in series 0
+    // Move point cursor in series 0 (first press lands on point 1)
+    chart.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
     chart.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
     chart.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
     let live = chart.querySelector("[data-chart-point-status]");

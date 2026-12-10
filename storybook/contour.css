@@ -431,7 +431,10 @@
 
     --color-danger: light-dark(var(--clay-600), var(--clay-400));
     --color-danger-hover: light-dark(var(--clay-700), var(--clay-300));
-    --color-danger-text: light-dark(var(--clay-700), var(--clay-300));
+    /* R37: 42% not clay-700 (47%) — axe's oklch→sRGB conversion reads the
+       47% step at 4.46:1 on surface-1 (storybook a11y gate), under the 4.5
+       floor; 42% clears it under both conversions. */
+    --color-danger-text: light-dark(oklch(42% 0.15 26), var(--clay-300));
     --color-danger-border: light-dark(var(--clay-600), var(--clay-400));
     --color-on-danger: light-dark(oklch(99% 0.01 27), var(--basalt-1000));
     --color-danger-soft: light-dark(oklch(94% 0.04 30), oklch(27% 0.06 27));
@@ -5191,9 +5194,11 @@
     border-width: 3px;
   }
 
-/* Error state override: attribute selector wins specificity vs per-block rules (import order) */
+/* Error state override: attribute selector wins specificity vs per-block rules (import order).
+   R37: text colour is --color-danger-text, not --color-danger (clay-600 fill
+   token, 4.46:1 on light surfaces — under the 4.5 floor axe enforces). */
   div[data-contour-state="error"] {
-    color: var(--color-danger);
+    color: var(--color-danger-text);
   }
 
   .c-empty {
@@ -9335,6 +9340,15 @@
   }
 
   /* 5. CHART FRAME */
+  /* R37-031: canvas mark overlay (large series). Decorative — the data
+     table + keyboard cursor carry the accessible paths. */
+  .c-chart__canvas {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+  }
   .c-chart__plot {
     position: relative;
     aspect-ratio: 16 / 7;
@@ -9695,6 +9709,14 @@
   .c-chart__bar:hover,
   .c-chart__point:hover,
   .c-chart__band:hover {
+    box-shadow: 0 0 0 2px var(--color-focus-ring), 0 0 0 3px var(--color-focus-halo);
+    filter: brightness(1.08);
+  }
+
+  /* R37-032: keyboard point cursor — same halo as hover (inset shadow, so
+     plot-edge marks keep the full ring), driven by aria-current. */
+  .c-chart__point--cursor,
+  .c-chart__point[aria-current="true"] {
     box-shadow: 0 0 0 2px var(--color-focus-ring), 0 0 0 3px var(--color-focus-halo);
     filter: brightness(1.08);
   }
@@ -11157,6 +11179,39 @@
     transform: translateY(1px);
   }
 
+  /* R37-100: temporal deck — transport bar composed around a time slider. */
+  .c-temporal-deck {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-xs);
+    background: var(--color-surface-1);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+  .c-temporal-deck__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+  }
+  .c-temporal-deck__readout {
+    font-family: var(--font-mono);
+    font-size: var(--type-xs);
+    color: var(--color-text-subtle);
+    font-variant-numeric: tabular-nums;
+    min-inline-size: 4rem;
+  }
+  .c-temporal-deck__status {
+    margin-inline-start: auto;
+    font-size: var(--type-xs);
+    color: var(--color-text-subtle);
+  }
+  .c-temporal-deck__prev,
+  .c-temporal-deck__play,
+  .c-temporal-deck__next {
+    flex: none;
+  }
+
   .c-time-slider__track {
     flex: 1 1 calc(8rem * var(--density, 1));
     min-inline-size: 0;
@@ -12457,6 +12512,28 @@
       opacity: 0.3;
     }
   }
+  /* R37-090: the texture itself sheds when its host is browned out at
+     level 2+ (wrapper-based shedding lives in components-data-widgets.css). */
+  .c-isoline-field:is([brownout-level="2"], [brownout-level="3"], [brownout-level="4"]) {
+    display: none;
+  }
+
+  /* R37-098: synchronized multi-map deck — a responsive grid of map areas
+     whose viewports stay locked together (wiring in contour-sync-maps). */
+  .c-sync-maps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-sm);
+  }
+  .c-sync-maps contour-map-area {
+    block-size: 16rem;
+  }
+  .c-sync-maps__readout {
+    grid-column: 1 / -1;
+    font-size: var(--type-xs);
+    color: var(--color-text-subtle);
+    font-variant-numeric: tabular-nums;
+  }
 
   /* R31-154: a map layer is a shape first, a colour second. A point/line/
      polygon/raster/heatmap layer is not three coloured squares in a 12-layer
@@ -12750,8 +12827,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-inline-size: max(24px, calc(1.5rem * var(--density, 1)));
-    min-block-size: max(24px, calc(1.5rem * var(--density, 1)));
+    min-inline-size: max(24px, calc(var(--space-md) * 1.2));
+    min-block-size: max(24px, calc(var(--space-md) * 1.2));
     padding: 0 var(--space-2xs);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
@@ -12967,6 +13044,25 @@
   /* BROWNOUT — degraded-mode wrapper */
   .c-brownout[data-level="3"] .c-brownout__decorative {
     display: none;
+  }
+  /* R37-090: shedding ladder inside a brownout wrapper. Level 2 drops the
+     expensive paint (backdrop blur everywhere below, isoline texture);
+     level 3 collapses animation (the reduced-motion pattern). Libreship's
+     BrownoutController drives levels; Contour guarantees the shedding. */
+  .c-brownout[data-level="2"] *,
+  .c-brownout[data-level="3"] * {
+    backdrop-filter: none;
+  }
+  .c-brownout[data-level="2"] .c-isoline-field,
+  .c-brownout[data-level="3"] .c-isoline-field {
+    display: none;
+  }
+  .c-brownout[data-level="3"] *,
+  .c-brownout[data-level="3"] *::before,
+  .c-brownout[data-level="3"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
   /* R24-36: decorative layer hidden at brownout level 3; base rule is intentional no-op */
   .c-brownout__decorative {
@@ -16384,7 +16480,7 @@
    is deferred to `var(--x)` substitution, which makes the real declaration
    invalid at computed-value time and drops it to its initial value.
 
-   141 two-theme token(s) and 5 composition(s) rewritten, from tokens.css, utilities.css.
+   155 two-theme token(s) and 5 composition(s) rewritten, from tokens.css, utilities.css.
 
    A composition is substituted, not split: `0 1px 2px light-dark(A, B)` is not
    a colour a tool can publish as two themes, but replacing the call with one
@@ -16448,7 +16544,7 @@
       --color-warning-soft: oklch(95% 0.045 85);
       --color-danger: var(--clay-600);
       --color-danger-hover: var(--clay-700);
-      --color-danger-text: var(--clay-700);
+      --color-danger-text: oklch(42% 0.15 26);
       --color-danger-border: var(--clay-600);
       --color-on-danger: oklch(99% 0.01 27);
       --color-danger-soft: oklch(94% 0.04 30);
@@ -16549,6 +16645,26 @@
       --color-border-strong: oklch(72% 0.014 230);
       --color-control-edge: oklch(61% 0.016 230);
       --color-control-edge-hover: oklch(50% 0.018 230);
+    }
+
+    [data-theme="contrast-more"] {
+      --color-text: oklch(13% 0.02 230);
+      --color-text-strong: oklch(7% 0.02 230);
+      --color-text-subtle: oklch(27% 0.018 230);
+      --color-text-muted: oklch(32% 0.018 230);
+      --color-border: oklch(52% 0.014 230);
+      --color-border-strong: oklch(38% 0.018 230);
+      --color-control-edge: oklch(32% 0.018 230);
+    }
+
+    [data-chart-theme="cvd"] {
+      --chart-1: oklch(44% 0.11 240);
+      --chart-2: oklch(66% 0.15 75);
+      --chart-3: oklch(50% 0.12 165);
+      --chart-4: oklch(58% 0.17 45);
+      --chart-5: oklch(62% 0.11 340);
+      --chart-6: oklch(70% 0.11 225);
+      --chart-7: oklch(48% 0.16 105);
     }
 
     /* OS preference — the same switch light-dark() consults. */
@@ -16700,6 +16816,26 @@
         --color-border-strong: oklch(46% 0.022 230);
         --color-control-edge: oklch(58% 0.022 230);
         --color-control-edge-hover: oklch(68% 0.024 230);
+      }
+
+      [data-theme="contrast-more"] {
+        --color-text: oklch(96% 0.008 230);
+        --color-text-strong: oklch(99% 0.004 230);
+        --color-text-subtle: oklch(86% 0.014 230);
+        --color-text-muted: oklch(82% 0.014 230);
+        --color-border: oklch(68% 0.018 230);
+        --color-border-strong: oklch(78% 0.02 230);
+        --color-control-edge: oklch(80% 0.02 230);
+      }
+
+      [data-chart-theme="cvd"] {
+        --chart-1: oklch(64% 0.12 240);
+        --chart-2: oklch(86% 0.15 75);
+        --chart-3: oklch(66% 0.13 165);
+        --chart-4: oklch(76% 0.17 45);
+        --chart-5: oklch(60% 0.11 340);
+        --chart-6: oklch(80% 0.11 225);
+        --chart-7: oklch(90% 0.16 105);
       }
     }
 
@@ -16857,6 +16993,26 @@
       --color-control-edge-hover: oklch(68% 0.024 230);
     }
 
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) [data-theme="contrast-more"] {
+      --color-text: oklch(96% 0.008 230);
+      --color-text-strong: oklch(99% 0.004 230);
+      --color-text-subtle: oklch(86% 0.014 230);
+      --color-text-muted: oklch(82% 0.014 230);
+      --color-border: oklch(68% 0.018 230);
+      --color-border-strong: oklch(78% 0.02 230);
+      --color-control-edge: oklch(80% 0.02 230);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) [data-chart-theme="cvd"] {
+      --chart-1: oklch(64% 0.12 240);
+      --chart-2: oklch(86% 0.15 75);
+      --chart-3: oklch(66% 0.13 165);
+      --chart-4: oklch(76% 0.17 45);
+      --chart-5: oklch(60% 0.11 340);
+      --chart-6: oklch(80% 0.11 225);
+      --chart-7: oklch(90% 0.16 105);
+    }
+
     :root:has(> head > meta[name="color-scheme"][content="light"]) {
       --shadow-xs: 0 1px 2px oklch(10% 0.02 230 / 0.24);
       --shadow-sm: 0 2px 6px oklch(10% 0.02 230 / 0.26);
@@ -16903,7 +17059,7 @@
       --color-warning-soft: oklch(95% 0.045 85);
       --color-danger: var(--clay-600);
       --color-danger-hover: var(--clay-700);
-      --color-danger-text: var(--clay-700);
+      --color-danger-text: oklch(42% 0.15 26);
       --color-danger-border: var(--clay-600);
       --color-on-danger: oklch(99% 0.01 27);
       --color-danger-soft: oklch(94% 0.04 30);
@@ -17004,6 +17160,26 @@
       --color-border-strong: oklch(72% 0.014 230);
       --color-control-edge: oklch(61% 0.016 230);
       --color-control-edge-hover: oklch(50% 0.018 230);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) [data-theme="contrast-more"] {
+      --color-text: oklch(13% 0.02 230);
+      --color-text-strong: oklch(7% 0.02 230);
+      --color-text-subtle: oklch(27% 0.018 230);
+      --color-text-muted: oklch(32% 0.018 230);
+      --color-border: oklch(52% 0.014 230);
+      --color-border-strong: oklch(38% 0.018 230);
+      --color-control-edge: oklch(32% 0.018 230);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) [data-chart-theme="cvd"] {
+      --chart-1: oklch(44% 0.11 240);
+      --chart-2: oklch(66% 0.15 75);
+      --chart-3: oklch(50% 0.12 165);
+      --chart-4: oklch(58% 0.17 45);
+      --chart-5: oklch(62% 0.11 340);
+      --chart-6: oklch(70% 0.11 225);
+      --chart-7: oklch(48% 0.16 105);
     }
   }
 }

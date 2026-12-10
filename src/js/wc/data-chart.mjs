@@ -283,7 +283,7 @@ const normalizeChartBin = (bin) => {
  */
 class ContourChart extends ContourBase {
     static get updateMode() { return "keyed"; }
-  static get observed() { return ["series", "spec", "axis", "color", "colors", "label", "legend", "renderer", "brownout", "brownout-level", "empty", "loading", "error", "retry", "skeleton", "zoomable", "data-table", "brush", "brush-min", "brush-max", "brush-start", "brush-end", "note", "annotations", "mean-marker", "median-marker", "bin-labels", "bucket-count", "limit-values", "title", "cache-key", "dir", "src"]; }
+  static get observed() { return ["series", "spec", "axis", "color", "colors", "label", "legend", "renderer", "brownout", "brownout-level", "empty", "loading", "error", "retry", "skeleton", "zoomable", "data-table", "brush", "brush-min", "brush-max", "brush-start", "brush-end", "note", "annotations", "mean-marker", "median-marker", "bin-labels", "bucket-count", "limit-values", "title", "cache-key", "dir", "src", "data-animate"]; }
   static get properties() { return { series: { attribute: "series" }, spec: { attribute: "spec" }, axis: { attribute: "axis" }, color: { attribute: "color" }, colors: { attribute: "colors" }, label: { attribute: "label" }, legend: { attribute: "legend" }, renderer: { attribute: "renderer" }, zoomable: { attribute: "zoomable", type: Boolean }, brush: { attribute: "brush", type: Boolean }, note: { attribute: "note" }, annotations: { attribute: "annotations" }, "mean-marker": { attribute: "mean-marker", type: Boolean }, "median-marker": { attribute: "median-marker", type: Boolean }, "bucket-count": { attribute: "bucket-count" }, "limit-values": { attribute: "limit-values" } }; }
   // U-4: JS formatters. The `axis` attribute is JSON, so a consumer cannot pass a
   // function through it. These properties accept a function directly: `format`
@@ -750,7 +750,7 @@ class ContourChart extends ContourBase {
         err.style.display = "grid";
         err.style.placeItems = "center";
         err.style.height = "100%";
-        err.style.color = "var(--color-danger, var(--color-text))";
+        err.style.color = "var(--color-danger-text, var(--color-text))";
         if (this.hasAttribute("retry")) {
           const btn = document.createElement("button");
           btn.className = "c-btn c-btn--ghost c-btn--sm";
@@ -830,6 +830,10 @@ class ContourChart extends ContourBase {
             let parsed;
             try { parsed = JSON.parse(series); } catch (e) { warnBadJson(this, "series", e); renderJsonError(this, "chart", "series"); parsed = []; }
             if (!Array.isArray(parsed)) parsed = [];
+            // R37-061: snapshot the previous series before it is replaced, so
+            // mark morphing can compare old vs new geometry (same series count +
+            // same mark type required). First mount has no previous series.
+            const previousSeries = this._chartSeries;
             if (parsed.length === 0) { if (!this.querySelector("[data-json-error]")) renderEmpty(this, "chart"); return; }
             // U-4: keep the drawn series so a JS tooltipFormat can read a mark's datum.
             this._chartSeries = parsed;
@@ -860,6 +864,9 @@ class ContourChart extends ContourBase {
               && this._canvasContextAvailable();
             this._canvasActive = useCanvas;
             this._canvasModel = useCanvas ? [] : null;
+            // R37-061: opt-in mark morphing (bars + scatter points) when the
+            // re-render keeps series count and mark type under data-animate.
+            this._morphPending = this._shouldMorph(parsed, previousSeries, useCanvas);
             let chartCanvas = null;
             // Structured series: an item may carry `values` plus a `type` ("donut" | "histogram" | "line") instead of a pre-computed `d` path, or carry pre-binned `bins` instead of raw `values`. The helpers in svg.mjs turn those into geometry so a consumer does not have to hand-compute arc or bar math.
             const hasStructured = parsed.some((s) => s && (Array.isArray(s.values) || Array.isArray(s.bins)));
@@ -1274,7 +1281,14 @@ svg.setAttribute("role", "group");
              });
               frag.appendChild(svg);
             }
-          patchChildren(plot, frag);
+            if (this._morphPending) {
+              // Capture old mark geometry before patchChildren rewrites attributes in place.
+              this._morphOld = this._captureMarkGeometry(plot);
+            }
+            patchChildren(plot, frag);
+            if (this._morphPending) {
+              this._playMorph(plot);
+            }
           // R37-031: paint the canvas overlay now that it is in the plot
           // (patchChildren may have just inserted it), and keep it
           // repainted on resize. The data table below is built from
@@ -1841,7 +1855,11 @@ svg.setAttribute("role", "group");
       this.addEventListener("keydown", (e) => {
         // Only the host itself drives series switching; marks handle their own
         // keys (B3-03). Without this gate one Enter fires contour:select twice.
-        if (e.target !== this) return;
+        // R37-032 exception: the focused cursor point also drives (the cursor
+        // focuses its point on move, so host-only gating would swallow every
+        // key after the first).
+        const fromCursorPoint = e.target && e.target.closest && e.target.closest(".c-chart__point--cursor");
+        if (e.target !== this && !fromCursorPoint) return;
         let seriesCount = 0;
         try { seriesCount = JSON.parse(this._seriesJson() || "[]").length; } catch (e) { seriesCount = 0; }
         if (seriesCount === 0) return;
@@ -2063,6 +2081,106 @@ svg.setAttribute("role", "group");
           ctx.stroke();
         }
       }
+    }
+    // R37-061: decide whether this render morphs SVG marks instead of swapping
+    // them discretely. Requires data-animate, same series count, same mark type
+    // per series, SVG (not canvas) output, and no reduced-motion preference.
+    _shouldMorph(parsed, previous, useCanvas) {
+      if (!flagOn(this, "data-animate")) return false;
+      if (useCanvas) return false;
+      if (this._reducedMotion()) return false;
+      if (!previous || !Array.isArray(previous) || parsed.length !== previous.length) return false;
+      for (let i = 0; i < parsed.length; i++) {
+        const a = parsed[i] && parsed[i].type;
+        const b = previous[i] && previous[i].type;
+        if (a !== b) return false;
+      }
+      return true;
+    }
+    // R37-061: prefers-reduced-motion gate.
+    _reducedMotion() {
+      if (typeof matchMedia === "function") {
+        try { return matchMedia("(prefers-reduced-motion: reduce)").matches === true; }
+        catch (e) { return false; }
+      }
+      return false;
+    }
+    // R37-061: capture old bar/point geometry before patchChildren rewrites attributes in place.
+    _captureMarkGeometry(plot) {
+      const bars = Array.from(plot.querySelectorAll(".c-chart__bar[data-series]")).map((rect) => ({
+        series: rect.getAttribute("data-series"),
+        index: rect.dataset.index,
+        x: Number(rect.getAttribute("x")) || 0,
+        y: Number(rect.getAttribute("y")) || 0,
+        width: Number(rect.getAttribute("width")) || 0,
+        height: Number(rect.getAttribute("height")) || 0,
+      }));
+      const points = Array.from(plot.querySelectorAll(".c-chart__point[data-series]")).map((circ) => ({
+        series: circ.getAttribute("data-series"),
+        index: circ.dataset.index,
+        cx: Number(circ.getAttribute("cx")) || 0,
+        cy: Number(circ.getAttribute("cy")) || 0,
+        r: Number(circ.getAttribute("r")) || 3,
+      }));
+      return { bars, points };
+    }
+    // R37-061: play FLIP-lite morphs on the new marks from captured old geometry.
+    // Bars: rect height/y via scaleY around the bottom edge (the zero baseline
+    // sits at the bottom edge for both positive and negative bars). Points:
+    // centre translated from old position to new position. Lines/areas/bands/
+    // donuts are not animated — they swap discretely (WAAPI cannot animate `d`).
+    _playMorph(plot) {
+      const prev = this._morphOld;
+      this._morphPending = false;
+      this._morphOld = null;
+      if (!prev) return;
+      const dur = this._morphDuration();
+      const easing = this._morphEasing();
+      const nowBars = Array.from(plot.querySelectorAll(".c-chart__bar[data-series]"));
+      const nowPoints = Array.from(plot.querySelectorAll(".c-chart__point[data-series]"));
+      if (nowBars.length === prev.bars.length) {
+        nowBars.forEach((rect, i) => {
+          const o = prev.bars[i];
+          if (!o || o.series !== rect.getAttribute("data-series") || o.index !== rect.dataset.index) return;
+          const nY = Number(rect.getAttribute("y")) || 0;
+          const nH = Number(rect.getAttribute("height")) || 0;
+          if (nH <= 0 || (nH === o.height && nY === o.y)) return;
+          rect.style.transformOrigin = "bottom";
+          const k = o.height / nH;
+          const d = (o.y + o.height) - (nY + nH);
+          rect.animate([{ transform: `translateY(${d}px) scaleY(${k})` }, { transform: "none" }], { duration: dur, easing, fill: "auto" });
+        });
+      }
+      if (nowPoints.length === prev.points.length) {
+        nowPoints.forEach((circ, i) => {
+          const o = prev.points[i];
+          if (!o || o.series !== circ.getAttribute("data-series") || o.index !== circ.dataset.index) return;
+          const nCx = Number(circ.getAttribute("cx")) || 0;
+          const nCy = Number(circ.getAttribute("cy")) || 0;
+          const dx = o.cx - nCx;
+          const dy = o.cy - nCy;
+          if (dx === 0 && dy === 0) return;
+          circ.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: "none" }], { duration: dur, easing, fill: "auto" });
+        });
+      }
+    }
+    // R37-061: duration mirrors --dur-base (260ms in src/css/tokens.css), read
+    // from computed style with a hardcoded fallback.
+    _morphDuration() {
+      if (typeof getComputedStyle === "function") {
+        const v = getComputedStyle(this).getPropertyValue("--dur-base");
+        const n = v ? parseFloat(v) : NaN;
+        if (Number.isFinite(n)) return n;
+      }
+      return 260;
+    }
+    // R37-061: easing mirrors --ease-standard.
+    _morphEasing() {
+      if (typeof getComputedStyle === "function") {
+        const v = getComputedStyle(this).getPropertyValue("--ease-standard");
+        if (v) return v;
+      }
+      return "cubic-bezier(0.22, 1, 0.36, 1)";
     }
     _updatePointCursor(seriesIndex, pointIndex, pointCount) {
       const plot = this.querySelector(".c-chart__plot");

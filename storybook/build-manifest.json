@@ -1,6 +1,6 @@
 {
   "version": "1.17.0",
-  "sourceRevision": "cbd9e70523bc6e940a096f0e20c49b2417f088a2",
+  "sourceRevision": "58e41341db76f595ed077ee8c198a4e27a0914a5",
   "sources": {
     "src/css/base.css": {
       "bytes": 15139,
@@ -83,9 +83,9 @@
       "sha256": "e6e289cd83c960bb"
     },
     "src/css/components-misc-feedback.css": {
-      "bytes": 6600,
-      "mtimeMs": 1796806548666.0881,
-      "sha256": "01419aaf85b74dc3"
+      "bytes": 6758,
+      "mtimeMs": 1796929377748.5125,
+      "sha256": "7ac4c3f9b0d588ee"
     },
     "src/css/components-misc-inputs.css": {
       "bytes": 9134,
@@ -143,9 +143,9 @@
       "sha256": "39bb2b2fcbd0977c"
     },
     "src/css/light-dark-fallback.css": {
-      "bytes": 33984,
-      "mtimeMs": 1796915022389.6812,
-      "sha256": "479603fd6c101836"
+      "bytes": 33990,
+      "mtimeMs": 1796926681851.631,
+      "sha256": "74fd20ea1a33916f"
     },
     "src/css/map-chrome.css": {
       "bytes": 54999,
@@ -158,9 +158,9 @@
       "sha256": "266f62de41db9525"
     },
     "src/css/tokens.css": {
-      "bytes": 40041,
-      "mtimeMs": 1796907607602.892,
-      "sha256": "b88214b00e77dbad"
+      "bytes": 40254,
+      "mtimeMs": 1796926640385.0764,
+      "sha256": "be01003b21a4a2ff"
     },
     "src/css/utilities.css": {
       "bytes": 21459,
@@ -228,9 +228,9 @@
       "sha256": "2fd098a93da3496b"
     },
     "src/js/wc/data-chart.mjs": {
-      "bytes": 151616,
-      "mtimeMs": 1796922964023.3848,
-      "sha256": "19536c59d10ff774"
+      "bytes": 157560,
+      "mtimeMs": 1796929377758.5127,
+      "sha256": "7fabc0aaa8ef8cf8"
     },
     "src/js/wc/data-export.mjs": {
       "bytes": 29760,
@@ -328,9 +328,9 @@
       "sha256": "e9741a90e1a44d9d"
     },
     "src/js/wc/map.mjs": {
-      "bytes": 162481,
-      "mtimeMs": 1796922945336.9802,
-      "sha256": "4fdf54a84b4e1b7c"
+      "bytes": 162715,
+      "mtimeMs": 1796925260112.8396,
+      "sha256": "a52b9064cdfb9a1f"
     },
     "src/js/wc/misc.mjs": {
       "bytes": 19109,
@@ -423,36 +423,36 @@
       "sha256": "e3c004dac0dd251e"
     },
     "index.html": {
-      "bytes": 1858875,
-      "mtimeMs": 1796923349322.7395,
-      "sha256": "21a55392c57dc87b"
+      "bytes": 1858902,
+      "mtimeMs": 1796931339557.9275,
+      "sha256": "50a9ee08f7fe487b"
     }
   },
   "outputs": {
-    "contour.css": 535829,
-    "contour.min.css": 349036,
+    "contour.css": 536206,
+    "contour.min.css": 349050,
     "contour.js": 97727,
     "contour.min.js": 40555,
-    "contour.tokens.json": 67634,
-    "contour.themes.json": 24279,
-    "contour.components.json": 693651,
+    "contour.tokens.json": 67919,
+    "contour.themes.json": 24313,
+    "contour.components.json": 693675,
     "docs/index.json": 7235,
     "registry/registry.json": 8952,
     "svg/contour-mark.svg": 1727,
-    "surfaces/contour-core.min.css": 234824,
-    "surfaces/contour-data.min.css": 322652,
-    "surfaces/contour-docs.min.css": 252544,
-    "surfaces/contour-landing.min.css": 243469,
+    "surfaces/contour-core.min.css": 234838,
+    "surfaces/contour-data.min.css": 322666,
+    "surfaces/contour-docs.min.css": 252558,
+    "surfaces/contour-landing.min.css": 243483,
     "contour-wc-content.esm.min.js": 66001,
     "contour-wc-core.esm.min.js": 98207,
-    "contour-wc-dashboard.esm.min.js": 272869,
-    "contour-wc-data.esm.min.js": 255067,
+    "contour-wc-dashboard.esm.min.js": 275546,
+    "contour-wc-data.esm.min.js": 257744,
     "contour-wc-docs.esm.min.js": 35585,
     "contour-wc-feedback.esm.min.js": 68509,
     "contour-wc-forms.esm.min.js": 89640,
     "contour-wc-interaction.esm.min.js": 54916,
     "contour-wc-layout.esm.min.js": 35184,
-    "contour-wc-map.esm.min.js": 117707,
+    "contour-wc-map.esm.min.js": 117772,
     "contour-wc-misc.esm.min.js": 37770,
     "contour-wc-navigation.esm.min.js": 98445,
     "contour-wc-ui.esm.min.js": 249677
@@ -514,14 +514,19 @@
       "sha256": "1c710876a6c96ac6"
     },
     "stories/chart-canvas.stories.js": {
-      "bytes": 4133,
-      "mtimeMs": 1796922542529.2388,
-      "sha256": "469d69e060d11439"
+      "bytes": 4395,
+      "mtimeMs": 1796931440817.0186,
+      "sha256": "5c2f174df60e7460"
+    },
+    "stories/chart-morph.stories.js": {
+      "bytes": 2094,
+      "mtimeMs": 1796928710892.5066,
+      "sha256": "a70082452db16aa2"
     },
     "stories/chart-point-cursor.stories.js": {
-      "bytes": 4817,
-      "mtimeMs": 1796918955694.6387,
-      "sha256": "113469443bd44eef"
+      "bytes": 5041,
+      "mtimeMs": 1796926501163.9844,
+      "sha256": "a5f201afecaee199"
     },
     "stories/chart-spec.stories.js": {
       "bytes": 7960,
@@ -529,9 +534,9 @@
       "sha256": "f31d1a81aaad6cc3"
     },
     "stories/chart-worker.stories.js": {
-      "bytes": 3979,
-      "mtimeMs": 1796921319025.513,
-      "sha256": "520945ef0cd85f6d"
+      "bytes": 4816,
+      "mtimeMs": 1796929772396.9138,
+      "sha256": "697afe2ef6a785b5"
     },
     "stories/chart.stories.js": {
       "bytes": 7207,
@@ -672,6 +677,11 @@
       "bytes": 8338,
       "mtimeMs": 1796026143982.669,
       "sha256": "bb7aa00fb477cad8"
+    },
+    "stories/composition-saved-view-manager.stories.js": {
+      "bytes": 4836,
+      "mtimeMs": 1796923752436.3054,
+      "sha256": "a85c3dbceb50ef79"
     },
     "stories/composition-sparkline-table.stories.js": {
       "bytes": 8986,
@@ -859,9 +869,9 @@
       "sha256": "56e79ac589f28a68"
     },
     "stories/map-keyboard.stories.js": {
-      "bytes": 6568,
-      "mtimeMs": 1796919115989.9033,
-      "sha256": "0dfd3370b46bd844"
+      "bytes": 6623,
+      "mtimeMs": 1796926284414.651,
+      "sha256": "9b00e60627e6f4c6"
     },
     "stories/map-overlays.stories.js": {
       "bytes": 3436,
@@ -939,9 +949,9 @@
       "sha256": "f32094d5ee6c0048"
     },
     "stories/registered-elements.stories.js": {
-      "bytes": 33089,
-      "mtimeMs": 1796914611301.192,
-      "sha256": "326337c29e3bcca7"
+      "bytes": 33339,
+      "mtimeMs": 1796931085368.037,
+      "sha256": "b3e8d02a4d565bce"
     },
     "stories/route-panel.stories.js": {
       "bytes": 2792,
