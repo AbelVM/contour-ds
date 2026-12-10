@@ -804,3 +804,5 @@ execSync("node tools/gen-llms.mjs", { cwd: root, stdio: "inherit" });
 execSync("node tools/gen-aliases.mjs", { cwd: root, stdio: "inherit" });
 // R37-038: the i18n message catalog (dist/contour.messages.json) from core.mjs.
 execSync("node tools/gen-messages.mjs", { cwd: root, stdio: "inherit" });
+// R37-091: per-event payload JSON Schemas for typed consumers (FilterBus binders).
+execSync("node tools/gen-payload-schemas.mjs", { cwd: root, stdio: "inherit" });

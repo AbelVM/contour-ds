@@ -519,3 +519,46 @@ clear.addEventListener("click", () => {
 - **Libreship note:** FilterBus is the production engine (filter state, intersection across views); it lives with the consumer. Contour ships no filter engine — this recipe documents the Contour-side wiring: brush events → filter state → other components update.
 - **A11y:** `contour-brush` handles are focusable sliders (`role="slider"`); arrow keys step a handle in track units, Home/End jump to bounds, Enter/Space commits one `brush-start → brush → brush-end` transaction with the same numeric detail as the pointer path — the keyboard alternative to dragging. Chart series stepping (arrow keys move the active series; Enter fires `contour:select { series }`) is a different intent (series selection, not a range) and does not substitute for a brush range. State is never colour alone: the filtered table and KPI carry the result in words and numbers.
 - **When to use.** Any multi-view surface where one chart's selection must narrow siblings — histogram/bar + table + KPI, map + table, regional dashboards. Do not use when a single view suffices.
+
+## Recipe: Offline field dashboard (R37-047)
+
+Field and tunnel work loses connectivity by necessity. Contour owns the connectivity chrome; the consumer owns the worker, the tile cache, and the edit queue.
+
+```html
+<span class="c-offline c-offline--offline" role="status">
+  <span class="c-offline__dot" aria-hidden="true"></span>
+  <span class="c-offline__text" title="Offline — queued 3 edits">Offline — queued 3 edits</span>
+</span>
+```
+
+- **Template:** `templates/offline.html` + `templates/offline-sw.js` (consumer-served at their origin/scope). The template binds `online`/`offline` events and the queue length to the banner; the queue itself (persisted edits, replay on reconnect) is consumer code — the template reads its length from `localStorage["contour-edit-queue"]` as the demo contract.
+- **Worker strategy (in `offline-sw.js`):** app shell cache-first; tile-like GETs (`/tiles/`, `.pbf/.png/.jpg/.webp`) stale-while-revalidate; everything else network-first uncached. Bump the cache version on shell changes.
+- **States:** `c-offline--online` (dot + "Online"), `c-offline--queued` (syncing), `c-offline--offline` (queued count in words — never colour alone; the dot is decorative, the text carries the state).
+- **Boundary:** Libreship's worker/bridge owns tile protocols and realtime sync in production; this recipe is the Contour-side shell for standalone consumers. Do not cache API/auth responses in the worker.
+- **When to use.** Field data collection, tunnel/underground dashboards, any surface that must degrade honestly instead of spinning.
+
+## Recipe: Embeddable widget (R37-048)
+
+A single Contour widget inside a third-party host page. Shadow wrappers isolate styles; the host owns size, theme tokens, and CSP.
+
+```html
+<main class="embed-host">
+  <contour-kpi label="Active routes" value="1,284" delta="+3.2%" direction="up" note="vs yesterday"></contour-kpi>
+  <contour-chart class="embed-chart" type="line" axis="Routes by hour"
+    series='[{"label":"Routes","type":"line","values":[42,68,91,120,104,88,76]}]'></contour-chart>
+</main>
+```
+
+- **Template:** `templates/embed.html` — fixed-size host contract (host sets `inline-size`/`block-size`; charts re-render on ResizeObserver), theme via tokens on the host element (`style="--brand-hue: 210"`), never by piercing shadow DOM. Shadow wrappers publish `::part(base)` on their root (R37-023) for the rare host override that is legitimate.
+- **CSP:** the template carries a commented example policy. Contour's sinks are Trusted Types-clean (the `csp-fixture` gate); hosts setting `require-trusted-types-for 'script'` adopt a default policy matching the `setHTML` helper contract.
+- **Boundary:** the host page chrome (headers, footers, navigation) is the consumer's. Contour ships the widget + tokens only; do not embed the guide shell.
+- **When to use.** Widgets inside customer portals, docs, reports, or partner pages where the full dashboard shell would be wrong.
+
+## Recipe: Spatial data sources — PMTiles, STAC, OGC API (R37-062)
+
+Modern geospatial data reaches the map three ways. Contour owns the chrome that consumes them (layer panel, legend, viewport events); the protocols and engines are consumer/Libreship territory.
+
+- **PMTiles (single-file vector tiles).** Serve one `.pmtiles` archive over HTTP range requests; the engine (MapLibre via `pmtiles` protocol plugin, wired by Libreship's tile-protocol adapter) reads tiles without a tile server. Pairs with the offline recipe: the archive is one cacheable file. Contour side: `contour-layer-panel` rows + `contour-map-legend` consume the resulting layers unchanged.
+- **STAC (SpatioTemporal Asset Catalog).** Browse a STAC catalog (search API → items → assets) into layer-panel rows: one row per collection/item, `data-time-from`/`data-time-to` from item datetime ranges (time-aware layers, R37-029), asset hrefs as layer sources. Contour side: the catalog UI is consumer code; rows, time dimming, and `contour:layer-time` are Contour's.
+- **OGC API – Features.** Query a collection with `bbox` from `contour:map-viewport` (debounced by the consumer), render returned GeoJSON as a layer; viewport changes re-query. Contour side: viewport events + layer chrome; fetching, pagination (`links.next`), and CRS handling are consumer/Libreship bridge work.
+- **When to use.** PMTiles for self-hosted basemaps and offline packs; STAC for imagery/time-series catalogs; OGC API for governed feature services. Do not build tile servers or catalog backends into Contour — the seam is chrome + events, per `LIBRESHIP.md` §1.

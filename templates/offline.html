@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contour — offline field dashboard template</title>
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="An offline-capable field dashboard built from the Contour design system: connectivity states, queued edits, and a service-worker shell. Contour owns the chrome states; the consumer serves the worker and the queue." />
+    <meta property="og:title" content="Contour — offline field dashboard template" />
+    <meta property="og:description" content="An offline-capable field dashboard built from the Contour design system: connectivity states, queued edits, and a service-worker shell." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Contour — offline field dashboard template" />
+    <script type="application/ld+json">
+      { "@context": "https://schema.org", "@type": "WebPage", "name": "Contour — offline field dashboard template" }
+    </script>
+    <link rel="preload" href="../dist/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
+    <link rel="icon" href="../dist/svg/contour-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../dist/contour.min.css" fetchpriority="high" />
+    <script>
+      try {
+        document
+          .querySelector('meta[name="color-scheme"]')
+          .content = localStorage.getItem("contour-scheme") ?? "light dark";
+      } catch (e) {
+        /* storage blocked */
+      }
+    </script>
+  </head>
+  <body>
+    <header class="c-header">
+      <div class="container c-header__inner">
+        <a class="c-brand" href="#top">
+          <span class="c-mark"><svg aria-hidden="true"><use href="#i-mark" /></svg></span>
+          <span class="c-brand__name">Contour</span>
+          <span class="c-brand__tag">Field</span>
+        </a>
+        <div class="c-header__actions">
+          <button class="c-btn c-btn--icon c-btn--secondary c-scheme-toggle" type="button" data-scheme-toggle aria-label="Switch to dark theme">
+            <span class="c-scheme-toggle__icons" aria-hidden="true">
+              <svg class="c-scheme-toggle__sun"><use href="#i-sun" /></svg>
+              <svg class="c-scheme-toggle__moon"><use href="#i-moon" /></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container" id="main">
+      <!-- R37-047: connectivity chrome. Contour owns these states; the
+           consumer owns the queue (persisted edits) and the worker. The
+           inline script at the end of <body> binds online/offline events
+           and the queue count to this banner. -->
+      <span class="c-offline c-offline--online" id="offline-banner" role="status">
+        <span class="c-offline__dot" aria-hidden="true"></span>
+        <span class="c-offline__text" id="offline-text">Online</span>
+      </span>
+
+      <div class="c-cluster" style="margin-block-start: var(--space-md)">
+        <contour-kpi label="Sites surveyed" value="128" delta="+4" direction="up" note="today"></contour-kpi>
+        <contour-kpi label="Queued edits" value="0" id="queued-kpi"></contour-kpi>
+      </div>
+
+      <contour-chart
+        type="line"
+        axis="Survey progress by hour"
+        series='[{"label":"Sites per hour","type":"line","values":[4,9,14,18,22,19,24,21]}]'
+        style="margin-block-start: var(--space-md)"
+      ></contour-chart>
+    </main>
+
+    <script type="module" src="../dist/contour-wc.esm.js"></script>
+    <script src="../src/js/ds.js" defer></script>
+    <script>
+      // R37-047: bind connectivity + queue count to the chrome. The queue
+      // itself is consumer-owned (persist edits to IndexedDB/localStorage,
+      // replay on reconnect); this template only reflects its length.
+      (() => {
+        const banner = document.getElementById("offline-banner");
+        const text = document.getElementById("offline-text");
+        const queuedKpi = document.getElementById("queued-kpi");
+        const queueLength = () => {
+          try { return (JSON.parse(localStorage.getItem("contour-edit-queue") || "[]")).length; } catch { return 0; }
+        };
+        const sync = () => {
+          const queued = queueLength();
+          const offline = !navigator.onLine;
+          banner.className = "c-offline " + (offline ? "c-offline--offline" : queued ? "c-offline--queued" : "c-offline--online");
+          text.textContent = offline
+            ? `Offline — queued ${queued} edit${queued === 1 ? "" : "s"}`
+            : queued
+              ? `Online — syncing ${queued} edit${queued === 1 ? "" : "s"}`
+              : "Online";
+          text.title = text.textContent;
+          if (queuedKpi) queuedKpi.setAttribute("value", String(queued));
+        };
+        window.addEventListener("online", sync);
+        window.addEventListener("offline", sync);
+        sync();
+      })();
+      // Service worker: consumer-served (see offline-sw.js). Registration is
+      // progressive — the page is fully usable without it.
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("offline-sw.js").catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>

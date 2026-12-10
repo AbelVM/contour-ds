@@ -496,6 +496,14 @@
     filter: brightness(1.08);
   }
 
+  /* R37-032: keyboard point cursor — same halo as hover (inset shadow, so
+     plot-edge marks keep the full ring), driven by aria-current. */
+  .c-chart__point--cursor,
+  .c-chart__point[aria-current="true"] {
+    box-shadow: 0 0 0 2px var(--color-focus-ring), 0 0 0 3px var(--color-focus-halo);
+    filter: brightness(1.08);
+  }
+
   /* The tooltip is positioned by its plot via --chart-tip-* anchors, not a
      script. */
   .c-chart__tooltip,

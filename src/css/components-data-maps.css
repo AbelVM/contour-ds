@@ -1696,6 +1696,11 @@
       opacity: 0.3;
     }
   }
+  /* R37-090: the texture itself sheds when its host is browned out at
+     level 2+ (wrapper-based shedding lives in components-data-widgets.css). */
+  .c-isoline-field:is([brownout-level="2"], [brownout-level="3"], [brownout-level="4"]) {
+    display: none;
+  }
 
   /* R31-154: a map layer is a shape first, a colour second. A point/line/
      polygon/raster/heatmap layer is not three coloured squares in a 12-layer

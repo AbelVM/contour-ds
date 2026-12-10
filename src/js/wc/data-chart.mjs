@@ -1404,6 +1404,15 @@ svg.setAttribute("role", "group");
           else if (e.key === "ArrowDown") { e.preventDefault(); panY -= 20; apply(); }
         });
       }
+      // Point cursor live region for keyboard navigation announcements (always available).
+      this._pointStatus = this.ensure("[data-chart-point-status]", () => {
+        const el = document.createElement("span");
+        el.className = "visually-hidden";
+        el.setAttribute("data-chart-point-status", "");
+        el.setAttribute("role", "status");
+        el.setAttribute("aria-live", "polite");
+        return el;
+      });
 // Tooltip: show on hover of a mark. Cache the plot rect across mousemove events: it only changes on resize/scroll, so re-measuring on every pixel is wasted layout work (B3-22). A ResizeObserver invalidates the cache; scroll invalidates via the same observer-less fallback (recompute).
       let plotRectCache = null;
       let plotRectObserver = null;
@@ -1592,8 +1601,38 @@ svg.setAttribute("role", "group");
         try { seriesCount = JSON.parse(this._seriesJson() || "[]").length; } catch (e) { seriesCount = 0; }
         if (seriesCount === 0) return;
         if (this._activeSeries === undefined) this._activeSeries = 0;
-        let next = this._activeSeries;
         const rtl = (this.getAttribute("dir") || document.documentElement.getAttribute("dir") || "").toLowerCase() === "rtl";
+        // Point-level cursor: when a series is active, ArrowUp/Down/Home/End move
+        // within the series; ArrowLeft/Right switch series.
+        const activeSeries = this._activeSeries;
+        const plot = this.querySelector(".c-chart__plot");
+        const points = plot ? Array.from(plot.querySelectorAll(`.c-chart__point[data-series="${activeSeries + 1}"]`)) : [];
+        const pointCount = points.length;
+        const hasPointCursor = pointCount > 0;
+        if (hasPointCursor && (e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === "Home" || e.key === "End")) {
+          e.preventDefault();
+          if (this._activePoint === undefined) {
+            // First arrow key press: ArrowDown/Home -> first point, ArrowUp/End -> last point
+            if (e.key === "ArrowDown" || e.key === "Home") {
+              this._activePoint = 0;
+            } else {
+              this._activePoint = pointCount - 1;
+            }
+          } else {
+            let nextPoint = this._activePoint;
+            if (e.key === "ArrowDown") nextPoint = Math.min(this._activePoint + 1, pointCount - 1);
+            else if (e.key === "ArrowUp") nextPoint = Math.max(this._activePoint - 1, 0);
+            else if (e.key === "Home") nextPoint = 0;
+            else if (e.key === "End") nextPoint = pointCount - 1;
+            this._activePoint = nextPoint;
+          }
+          this._updatePointCursor(activeSeries, this._activePoint, pointCount);
+          const targetPoint = points[this._activePoint];
+          const dataIndex = targetPoint ? parseInt(targetPoint.getAttribute("data-index") || "0", 10) : this._activePoint;
+          this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series: activeSeries + 1, index: dataIndex } }));
+          return;
+        }
+        let next = this._activeSeries;
         if (e.key === "ArrowRight") next = rtl ? Math.max(this._activeSeries - 1, 0) : Math.min(this._activeSeries + 1, seriesCount - 1);
         else if (e.key === "ArrowLeft") next = rtl ? Math.min(this._activeSeries + 1, seriesCount - 1) : Math.max(this._activeSeries - 1, 0);
         else if (e.key === "ArrowDown") next = Math.min(this._activeSeries + 1, seriesCount - 1);
@@ -1608,6 +1647,8 @@ svg.setAttribute("role", "group");
         if (next !== this._activeSeries) {
           e.preventDefault();
           this._activeSeries = next;
+          this._activePoint = undefined;
+          this._clearPointCursor();
           this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series: next } }));
         }
       });
@@ -1619,6 +1660,33 @@ svg.setAttribute("role", "group");
           this.requestRender();
         }
       });
+    }
+    _updatePointCursor(seriesIndex, pointIndex, pointCount) {
+      const plot = this.querySelector(".c-chart__plot");
+      if (!plot) return;
+      const points = Array.from(plot.querySelectorAll(`.c-chart__point[data-series="${seriesIndex + 1}"]`));
+      if (points.length === 0) return;
+      const targetPoint = points[pointIndex];
+      if (!targetPoint) return;
+      points.forEach((p) => {
+        const isCursor = p === targetPoint;
+        p.classList.toggle("c-chart__point--cursor", isCursor);
+        p.setAttribute("aria-current", isCursor ? "true" : "false");
+        if (isCursor) p.focus();
+      });
+      const seriesData = this._chartSeries?.[seriesIndex];
+      const label = seriesData?.label || `Series ${seriesIndex + 1}`;
+      const value = targetPoint.getAttribute("data-title") || targetPoint.getAttribute("title") || "unknown";
+      this._pointStatus.textContent = `${label}, point ${pointIndex + 1} of ${pointCount}: ${value}`;
+    }
+    _clearPointCursor() {
+      const plot = this.querySelector(".c-chart__plot");
+      if (!plot) return;
+      plot.querySelectorAll(".c-chart__point--cursor").forEach((p) => {
+        p.classList.remove("c-chart__point--cursor");
+        p.removeAttribute("aria-current");
+      });
+      this._pointStatus.textContent = "";
     }
   }
   define("contour-chart", ContourChart);

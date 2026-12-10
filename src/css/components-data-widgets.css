@@ -190,6 +190,25 @@
   .c-brownout[data-level="3"] .c-brownout__decorative {
     display: none;
   }
+  /* R37-090: shedding ladder inside a brownout wrapper. Level 2 drops the
+     expensive paint (backdrop blur everywhere below, isoline texture);
+     level 3 collapses animation (the reduced-motion pattern). Libreship's
+     BrownoutController drives levels; Contour guarantees the shedding. */
+  .c-brownout[data-level="2"] *,
+  .c-brownout[data-level="3"] * {
+    backdrop-filter: none;
+  }
+  .c-brownout[data-level="2"] .c-isoline-field,
+  .c-brownout[data-level="3"] .c-isoline-field {
+    display: none;
+  }
+  .c-brownout[data-level="3"] *,
+  .c-brownout[data-level="3"] *::before,
+  .c-brownout[data-level="3"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
   /* R24-36: decorative layer hidden at brownout level 3; base rule is intentional no-op */
   .c-brownout__decorative {
     /* no styles — removed by level 3 */

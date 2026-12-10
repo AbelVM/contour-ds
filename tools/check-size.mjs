@@ -124,6 +124,8 @@ const BUDGETS = {
   "contour-aliases.css": 4 * 1024,
   // R37-038: i18n message catalog (tools/gen-messages.mjs); measured 6.4 kB.
   "contour.messages.json": 7 * 1024,
+  // R37-091: per-event payload JSON Schemas (tools/gen-payload-schemas.mjs); measured 26.1 kB.
+  "contour.event-schemas.json": 27 * 1024,
   "agent-rules.json": 12 * 1024,
   // The agent cookbook: the intent layer over the component contract. No browser
   // loads it, so it cannot regress the payload a consumer ships; the budget

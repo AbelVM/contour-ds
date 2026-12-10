@@ -1550,6 +1550,9 @@ class ContourMapArea extends ContourBase {
           const on = Object.keys(caps).filter((k) => caps[k]);
           if (on.length) this.setAttribute("data-capabilities", on.join(" "));
           else this.removeAttribute("data-capabilities");
+          // R37-042: advertise keyboard map-navigation contract when capability is declared.
+          if (caps.keyboardNav) this.setAttribute("aria-keyshortcuts", "ArrowUp ArrowDown ArrowLeft ArrowRight + - 0");
+          else this.removeAttribute("aria-keyshortcuts");
         }
         // R31-84: the `data-map` hook is the engine container the seam fills
         // (`.c-map-slot > [data-map]`). If it has zero size at attach time the
@@ -1632,6 +1635,7 @@ class ContourMapArea extends ContourBase {
         this._map = null;
         this._capabilities = null;
         this.removeAttribute("data-capabilities");
+        this.removeAttribute("aria-keyshortcuts");
         if (this._descTimer) { clearTimeout(this._descTimer); this._descTimer = null; }
         this.dispatchEvent(new CustomEvent("contour:map-detach", { bubbles: true, composed: true }));
       };
@@ -1654,6 +1658,50 @@ class ContourMapArea extends ContourBase {
       };
       // R37-089: negotiated capabilities (all-false before attach / after detach).
       this.getCapabilities = () => ({ pitch: false, terrain: false, keyboardNav: false, featureState: false, threeD: false, bearing: false, ...(this._capabilities || {}) });
+       // R37-042: keyboard map-navigation contract. Delegated on the host so it
+       // works regardless of whether attachChrome is called. When the map container
+       // (or host) is focused and capabilities.keyboardNav is not explicitly false,
+       // Arrow keys pan, +/- zoom, 0 resets bearing/pitch. Ignore when typing in
+       // inputs. Pan/zoom/reset emit contour:map-control for the consumer/engine
+       // to apply (engine panBy/panTo/resetNorth not in the seam's surface;
+       // zoomIn/zoomOut are used directly by chrome controls).
+       this.addEventListener("keydown", (e) => {
+         const caps = this.getCapabilities ? this.getCapabilities() : {};
+         if (!caps.keyboardNav) return;
+         // Ignore when the focused element is an input, textarea, select, or contentEditable.
+         const active = document.activeElement;
+         const isEditing = active && (active.closest("input, textarea, select") || active.isContentEditable || active.getAttribute("contenteditable") === "true");
+         if (isEditing) return;
+         // Only handle when the host or its map container is focused.
+         if (!(this === document.activeElement || this.contains(document.activeElement))) return;
+         const mm = this._map;
+         let handled = false;
+         if (e.key === "ArrowUp") {
+           handled = true;
+           this.dispatchEvent(new CustomEvent("contour:map-control", { bubbles: true, composed: true, detail: { control: "pan", value: { dx: 0, dy: -1 } } }));
+         } else if (e.key === "ArrowDown") {
+           handled = true;
+           this.dispatchEvent(new CustomEvent("contour:map-control", { bubbles: true, composed: true, detail: { control: "pan", value: { dx: 0, dy: 1 } } }));
+         } else if (e.key === "ArrowLeft") {
+           handled = true;
+           this.dispatchEvent(new CustomEvent("contour:map-control", { bubbles: true, composed: true, detail: { control: "pan", value: { dx: -1, dy: 0 } } }));
+         } else if (e.key === "ArrowRight") {
+           handled = true;
+           this.dispatchEvent(new CustomEvent("contour:map-control", { bubbles: true, composed: true, detail: { control: "pan", value: { dx: 1, dy: 0 } } }));
+         } else if (e.key === "+" || e.key === "=") {
+           handled = true;
+           if (mm && typeof mm.zoomIn === "function") { try { mm.zoomIn(); } catch (err) { /* engine without zoom */ } }
+           this.dispatchEvent(new CustomEvent("contour:map-control", { bubbles: true, composed: true, detail: { control: "zoom", value: 1 } }));
+         } else if (e.key === "-" || e.key === "_") {
+           handled = true;
+           if (mm && typeof mm.zoomOut === "function") { try { mm.zoomOut(); } catch (err) { /* engine without zoom */ } }
+           this.dispatchEvent(new CustomEvent("contour:map-control", { bubbles: true, composed: true, detail: { control: "zoom", value: -1 } }));
+         } else if (e.key === "0") {
+           handled = true;
+           this.dispatchEvent(new CustomEvent("contour:map-control", { bubbles: true, composed: true, detail: { control: "reset" } }));
+         }
+         if (handled) e.preventDefault();
+       });
       // Chrome wiring (the documented recipe): attachMap(map) then
       // attachChrome(map) and the authored zoom buttons, readout and compass
       // drive the live engine. Engine-agnostic — it only uses the map-like
@@ -1669,28 +1717,28 @@ class ContourMapArea extends ContourBase {
         // the buttons (the `controls` attribute) cannot leave them unwired.
         if (!this._chromeDelegated) {
           this._chromeDelegated = true;
-        // R31-88: the grip is a real control. A `cursor: grab` that cannot grab
-        // is a lie; ArrowUp/ArrowDown on the focused grip reorders the layer and
-        // emits contour:layer-reorder with the new position.
-        this.addEventListener("keydown", (e) => {
-          const handle = e.target && e.target.closest ? e.target.closest(".c-drag-handle--dots, .c-layer-panel__grip") : null;
-          if (!handle || !this.contains(handle)) return;
-          if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
-          const item = handle.closest(".c-layer-panel__item");
-          if (!item) return;
-          const parent = item.parentNode;
-          const sib = e.key === "ArrowUp" ? item.previousElementSibling : item.nextElementSibling;
-          if (!sib || !sib.classList || !sib.classList.contains("c-layer-panel__item")) return;
-          e.preventDefault();
-          if (e.key === "ArrowUp") parent.insertBefore(item, sib);
-          else parent.insertBefore(sib, item);
-          try { handle.focus(); } catch (err) { /* ignore */ }
-          // R31-88: one detail shape for both pointer and keyboard reorder — the
-          // full ordered id list, same as the drag path.
-          const layerIds = Array.from(parent.querySelectorAll(":scope > .c-layer-panel__item")).map((el, i) => el.dataset.layerId || el.getAttribute("data-layer-id") || String(i));
-          this.dispatchEvent(new CustomEvent("contour:layer-reorder", { bubbles: true, composed: true, detail: { layerIds } }));
-        });
-         this.addEventListener("click", (e) => {
+          // R31-88: the grip is a real control. A `cursor: grab` that cannot grab
+          // is a lie; ArrowUp/ArrowDown on the focused grip reorders the layer and
+          // emits contour:layer-reorder with the new position.
+          this.addEventListener("keydown", (e) => {
+            const handle = e.target && e.target.closest ? e.target.closest(".c-drag-handle--dots, .c-layer-panel__grip") : null;
+            if (!handle || !this.contains(handle)) return;
+            if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+            const item = handle.closest(".c-layer-panel__item");
+            if (!item) return;
+            const parent = item.parentNode;
+            const sib = e.key === "ArrowUp" ? item.previousElementSibling : item.nextElementSibling;
+            if (!sib || !sib.classList || !sib.classList.contains("c-layer-panel__item")) return;
+            e.preventDefault();
+            if (e.key === "ArrowUp") parent.insertBefore(item, sib);
+            else parent.insertBefore(sib, item);
+            try { handle.focus(); } catch (err) { /* ignore */ }
+            // R31-88: one detail shape for both pointer and keyboard reorder — the
+            // full ordered id list, same as the drag path.
+            const layerIds = Array.from(parent.querySelectorAll(":scope > .c-layer-panel__item")).map((el, i) => el.dataset.layerId || el.getAttribute("data-layer-id") || String(i));
+            this.dispatchEvent(new CustomEvent("contour:layer-reorder", { bubbles: true, composed: true, detail: { layerIds } }));
+          });
+           this.addEventListener("click", (e) => {
             const btn = e.target && e.target.closest ? e.target.closest(".c-map-slot__control") : null;
             if (!btn || !this.contains(btn)) return;
             // R31-79: read the live engine, not the one captured at attach time,

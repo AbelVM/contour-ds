@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contour — embeddable widget template</title>
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="A single Contour widget embedded in a host page: shadow-isolated styles, token overrides on the host element, and a fixed-size contract. The host page chrome around it is the consumer's." />
+    <meta property="og:title" content="Contour — embeddable widget template" />
+    <meta property="og:description" content="A single Contour widget embedded in a host page: shadow-isolated styles, token overrides on the host element, and a fixed-size contract." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Contour — embeddable widget template" />
+    <link rel="icon" href="../dist/svg/contour-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../dist/contour.min.css" fetchpriority="high" />
+    <!--
+      R37-048 embed contract:
+      - The host sets the widget's inline-size/block-size (fixed-size contract);
+        charts re-render on ResizeObserver, KPIs are fluid.
+      - Theme via tokens on the host element (e.g. style="--brand-hue: 210"),
+        never by piercing shadow DOM. Shadow wrappers publish ::part(base).
+      - Host CSP example (adapt origins):
+        Content-Security-Policy: default-src 'self'; script-src 'self';
+        style-src 'self' 'unsafe-inline'; img-src 'self' data:;
+        font-src 'self'; connect-src 'self'
+        Contour's sinks are Trusted Types-clean (csp-fixture gate); hosts that
+        set require-trusted-types-for 'script' should adopt a default policy
+        that calls the same setHTML helper contract (see integrations/csp/).
+    -->
+    <style>
+      .embed-host {
+        inline-size: min(100% - 2rem, 36rem);
+        margin-inline: auto;
+        margin-block-start: 2rem;
+        display: grid;
+        gap: 1rem;
+      }
+      .embed-chart {
+        block-size: 12rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="embed-host">
+      <contour-kpi label="Active routes" value="1,284" delta="+3.2%" direction="up" note="vs yesterday"></contour-kpi>
+      <contour-chart
+        class="embed-chart"
+        type="line"
+        axis="Routes by hour"
+        series='[{"label":"Routes","type":"line","values":[42,68,91,120,104,88,76]}]'
+      ></contour-chart>
+    </main>
+    <script type="module" src="../dist/contour-wc.esm.js"></script>
+  </body>
+</html>
