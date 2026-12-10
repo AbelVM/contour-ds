@@ -562,3 +562,40 @@ Modern geospatial data reaches the map three ways. Contour owns the chrome that 
 - **STAC (SpatioTemporal Asset Catalog).** Browse a STAC catalog (search API → items → assets) into layer-panel rows: one row per collection/item, `data-time-from`/`data-time-to` from item datetime ranges (time-aware layers, R37-029), asset hrefs as layer sources. Contour side: the catalog UI is consumer code; rows, time dimming, and `contour:layer-time` are Contour's.
 - **OGC API – Features.** Query a collection with `bbox` from `contour:map-viewport` (debounced by the consumer), render returned GeoJSON as a layer; viewport changes re-query. Contour side: viewport events + layer chrome; fetching, pagination (`links.next`), and CRS handling are consumer/Libreship bridge work.
 - **When to use.** PMTiles for self-hosted basemaps and offline packs; STAC for imagery/time-series catalogs; OGC API for governed feature services. Do not build tile servers or catalog backends into Contour — the seam is chrome + events, per `LIBRESHIP.md` §1.
+
+## Recipe: Journey planner (geocoder → route panel → elevation → map) (R37-099)
+
+Markup (stub engine; Libreship's omt-router computes routes in production):
+
+```html
+<contour-geocoder placeholder="Origin"></contour-geocoder>
+<contour-geocoder placeholder="Destination"></contour-geocoder>
+<contour-route-panel legs='[{"mode":"walk","label":"Walk to station","distance":"0.4 km","duration":"5 min","steps":[{"instruction":"Head north","distance":"0.2 km"}]},{"mode":"transit","label":"Bus 42","distance":"6.2 km","duration":"18 min","steps":[{"instruction":"Board at stop A","distance":"6.2 km"}]}]'></contour-route-panel>
+<contour-elevation points="[0,100,200,300,400]" path='[{"distance":0,"lat":51.5,"lng":-0.1},{"distance":4,"lat":51.54,"lng":-0.06}]' unit="m" distance-unit="km"></contour-elevation>
+<contour-map-area style="block-size:14rem"></contour-map-area>
+<contour-layer-panel></contour-layer-panel>
+```
+
+Wiring code:
+
+```js
+const panel = document.querySelector("contour-route-panel");
+panel.addEventListener("contour:route-select", (e) => {
+  // e.detail: { index, mode, label }
+  // panel itself toggles aria-pressed/aria-expanded on the leg button and
+  // reveals the matching steps list; consumer only needs to record selection.
+});
+
+const profile = document.querySelector("contour-elevation");
+const map = document.querySelector("contour-map-area");
+map.addEventListener("contour:elevation-marker", (e) => {
+  // e.detail: { lat, lng } — stub engine records the marker; no map lib import.
+});
+profile.addEventListener("contour:elevation-select", (e) => {
+  // e.detail: { index, distance, elevation, series, unit, lat?, lng? }
+  // lat/lng present only when a path was provided (interpolated along it).
+});
+```
+
+- **Libreship note.** Contour renders chrome (geocoder inputs, route legs + steps, elevation profile, map stage, layer panel). Route computation, transit data, and real map engine attach are Libreship/omt-router work; Contour only emits `contour:route-select` / `contour:elevation-select` / `contour:elevation-marker` for the consumer to act on.
+- **a11y notes.** Focus flow runs geocoder → route panel → elevation profile → map. Leg buttons carry `aria-pressed` and `aria-expanded` (steps list expands/collapses); steps list uses `hidden` toggle. Elevation profile supports keyboard scrub (arrow keys) which emits `contour:elevation-select` with interpolated `lat`/`lng` when a `path` is supplied. All controls meet the 24px touch floor.

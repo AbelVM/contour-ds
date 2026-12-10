@@ -18,6 +18,89 @@ const capBuffer = (arr, max = STREAM_BUFFER_MAX) => {
   return out;
 };
 
+// R37-031: canvas renderer for large chart series. SVG DOM marks cap out
+// around 10–50k nodes, so line/scatter/area marks switch to a single
+// <canvas> overlay when the total rendered points across those series
+// exceeds this threshold under renderer="auto" (the default). Bar, band
+// and donut series stay SVG: they are few-mark encodings. Axes, grid,
+// legend, tooltip and the data table are untouched.
+export const CANVAS_RENDERER_THRESHOLD = 5000;
+
+/** True for series whose marks the canvas overlay can draw. */
+export function isCanvasMarkSeries(s) {
+  if (!s || typeof s !== "object" || !Array.isArray(s.values)) return false;
+  if (s.type === "donut" || s.type === "bar" || s.type === "histogram" || s.type === "band" || s.type === "stacked") return false;
+  if (s.type === "scatter" || s.type === "line" || s.type === "area" || s.style === "area") return true;
+  return !s.type; // untyped structured series take the line branch
+}
+
+/** Total rendered points across the canvas-eligible series in `parsed`. */
+export function canvasMarkPointTotal(parsed) {
+  if (!Array.isArray(parsed)) return 0;
+  return parsed.reduce((sum, s) => sum + (isCanvasMarkSeries(s) ? s.values.length : 0), 0);
+}
+
+/**
+ * Resolve the `renderer` attribute to the paint route actually used.
+ * "canvas"/"svg" are honoured verbatim; "auto" (and any malformed or
+ * empty value) falls back to the threshold rule.
+ */
+export function resolveChartRenderer(rawRenderer, totalPoints) {
+  const v = rawRenderer == null ? "" : String(rawRenderer).trim().toLowerCase();
+  if (v === "canvas") return "canvas";
+  if (v === "svg") return "svg";
+  return (Number(totalPoints) || 0) > CANVAS_RENDERER_THRESHOLD ? "canvas" : "svg";
+}
+
+// Precompute one canvas-eligible series in the SVG viewBox space
+// (300×120) so a resize or cursor move can repaint without re-deriving
+// domains. `seq` keeps the per-datum slot (null = gap) for line/area;
+// `cursorPoints` is the valid-point ordinal list the keyboard cursor
+// walks — the data-index model, with no DOM marks to query.
+function buildCanvasSeriesModel(s, seriesIndex, colorCss) {
+  if (s.type === "scatter") {
+    const pts = [];
+    (Array.isArray(s.values) ? s.values : []).forEach((v, dataIndex) => {
+      if (isMissing(v)) return;
+      const p = Array.isArray(v) ? { x: Number(v[0]) || 0, y: Number(v[1]) || 0 } : { x: Number(v && v.x) || 0, y: Number(v && v.y) || 0 };
+      pts.push({ ...p, dataIndex });
+    });
+    // Loop, not Math.min.apply: the canvas route exists for series too
+    // large for argument-spread domain maths.
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const p of pts) {
+      if (p.x < minX) minX = p.x;
+      if (p.x > maxX) maxX = p.x;
+      if (p.y < minY) minY = p.y;
+      if (p.y > maxY) maxY = p.y;
+    }
+    if (!pts.length) { minX = 0; maxX = 1; minY = 0; maxY = 1; }
+    const xRange = (maxX - minX) || 1;
+    const yRange = (maxY - minY) || 1;
+    const cursorPoints = pts.map((p) => ({
+      x: ((p.x - minX) / xRange) * 300,
+      y: 120 - ((p.y - minY) / yRange) * 120,
+      dataIndex: p.dataIndex,
+      title: p.x + ", " + p.y,
+    }));
+    return { kind: "scatter", seriesIndex, colorCss, seq: cursorPoints, cursorPoints };
+  }
+  const isArea = s.type === "area" || s.style === "area";
+  const vals = Array.isArray(s.values) ? s.values : [];
+  const finiteVals = vals.filter((v) => !isMissing(v)).map(Number).filter((v) => Number.isFinite(v));
+  const mx = finiteVals.reduce((a, b) => (b > a ? b : a), finiteVals.length ? finiteVals[0] : 1);
+  const mn = finiteVals.reduce((a, b) => (b < a ? b : a), finiteVals.length ? finiteVals[0] : 0);
+  const rng = (mx - mn) || 1;
+  const vlen = vals.length || 1;
+  const seq = vals.map((v, pi) => {
+    if (isMissing(v)) return null;
+    const num = Number(v);
+    if (!Number.isFinite(num)) return null;
+    return { x: (pi / Math.max(1, vlen - 1)) * 300, y: 120 - ((num - mn) / rng) * 120, dataIndex: pi, title: String(v) };
+  });
+  return { kind: isArea ? "area" : "line", seriesIndex, colorCss, seq, cursorPoints: seq.filter(Boolean) };
+}
+
 // R37-074: worker-based chart data aggregation
 // Threshold: total points across series > 20000 triggers worker aggregation
 const WORKER_AGGREGATION_THRESHOLD = 20000;
@@ -181,7 +264,11 @@ const normalizeChartBin = (bin) => {
 
 /**
  * Chart: web component wrapper.
- * Attributes: `series`, `axis`, `color`, `label`, `legend`, `brownout`, `brownout-level`, `empty`, `loading`, `error`, `retry`, `skeleton`, `zoomable`, `data-table`, `brush`, `brush-min`, `brush-max`, `brush-start`, `brush-end`.
+ * Attributes: `series`, `spec`, `axis`, `color`, `label`, `legend`, `renderer`, `brownout`, `brownout-level`, `empty`, `loading`, `error`, `retry`, `skeleton`, `zoomable`, `data-table`, `brush`, `brush-min`, `brush-max`, `brush-start`, `brush-end`.
+ * Renderer (R37-031): `renderer="auto"` (default) paints line/scatter/area
+ * marks on a canvas overlay once their total points exceed
+ * CANVAS_RENDERER_THRESHOLD (5000); `"canvas"` forces it, `"svg"` forces
+ * SVG marks; a malformed value falls back to auto. Bar/band/donut stay SVG.
  *
  * Colour precedence (R25-02): `series[].color` (safeColor-validated) >
  * chart-wide `color` attribute > the `--chart-N` categorical ramp.
@@ -196,8 +283,8 @@ const normalizeChartBin = (bin) => {
  */
 class ContourChart extends ContourBase {
     static get updateMode() { return "keyed"; }
-  static get observed() { return ["series", "spec", "axis", "color", "colors", "label", "legend", "brownout", "brownout-level", "empty", "loading", "error", "retry", "skeleton", "zoomable", "data-table", "brush", "brush-min", "brush-max", "brush-start", "brush-end", "note", "annotations", "mean-marker", "median-marker", "bin-labels", "bucket-count", "limit-values", "title", "cache-key", "dir", "src"]; }
-  static get properties() { return { series: { attribute: "series" }, spec: { attribute: "spec" }, axis: { attribute: "axis" }, color: { attribute: "color" }, colors: { attribute: "colors" }, label: { attribute: "label" }, legend: { attribute: "legend" }, zoomable: { attribute: "zoomable", type: Boolean }, brush: { attribute: "brush", type: Boolean }, note: { attribute: "note" }, annotations: { attribute: "annotations" }, "mean-marker": { attribute: "mean-marker", type: Boolean }, "median-marker": { attribute: "median-marker", type: Boolean }, "bucket-count": { attribute: "bucket-count" }, "limit-values": { attribute: "limit-values" } }; }
+  static get observed() { return ["series", "spec", "axis", "color", "colors", "label", "legend", "renderer", "brownout", "brownout-level", "empty", "loading", "error", "retry", "skeleton", "zoomable", "data-table", "brush", "brush-min", "brush-max", "brush-start", "brush-end", "note", "annotations", "mean-marker", "median-marker", "bin-labels", "bucket-count", "limit-values", "title", "cache-key", "dir", "src"]; }
+  static get properties() { return { series: { attribute: "series" }, spec: { attribute: "spec" }, axis: { attribute: "axis" }, color: { attribute: "color" }, colors: { attribute: "colors" }, label: { attribute: "label" }, legend: { attribute: "legend" }, renderer: { attribute: "renderer" }, zoomable: { attribute: "zoomable", type: Boolean }, brush: { attribute: "brush", type: Boolean }, note: { attribute: "note" }, annotations: { attribute: "annotations" }, "mean-marker": { attribute: "mean-marker", type: Boolean }, "median-marker": { attribute: "median-marker", type: Boolean }, "bucket-count": { attribute: "bucket-count" }, "limit-values": { attribute: "limit-values" } }; }
   // U-4: JS formatters. The `axis` attribute is JSON, so a consumer cannot pass a
   // function through it. These properties accept a function directly: `format`
   // formats a value-axis tick, `tooltipFormat` builds a mark's tooltip text.
@@ -759,6 +846,21 @@ class ContourChart extends ContourBase {
             // U-19: direct per-bin labels for a histogram, rendered as positioned
             // overlays after the plot is patched (like the reference markers).
             const pendingBinLabels = [];
+            // R37-031: renderer route for the mark series. One canvas
+            // overlay replaces the per-point SVG marks of every
+            // canvas-eligible series; bar/band/donut/histogram series
+            // and all chrome (axis, legend, tooltip, data table) keep
+            // their existing DOM paths below.
+            const canvasTotal = canvasMarkPointTotal(parsed);
+            // Probe for a real 2d context: where the platform cannot
+            // provide one (e.g. jsdom without a canvas implementation),
+            // canvas marks would paint nothing, so keep the SVG marks.
+            const useCanvas = resolveChartRenderer(this.getAttribute("renderer"), canvasTotal) === "canvas"
+              && parsed.some((s) => isCanvasMarkSeries(s) && s.values.length > 0)
+              && this._canvasContextAvailable();
+            this._canvasActive = useCanvas;
+            this._canvasModel = useCanvas ? [] : null;
+            let chartCanvas = null;
             // Structured series: an item may carry `values` plus a `type` ("donut" | "histogram" | "line") instead of a pre-computed `d` path, or carry pre-binned `bins` instead of raw `values`. The helpers in svg.mjs turn those into geometry so a consumer does not have to hand-compute arc or bar math.
             const hasStructured = parsed.some((s) => s && (Array.isArray(s.values) || Array.isArray(s.bins)));
             if (hasStructured) {
@@ -768,6 +870,23 @@ class ContourChart extends ContourBase {
               parsed.forEach((s, i) => {
                 // R25-02: series[].color > chart `color` > --chart-N ramp.
                 const color = this._seriesColor(s, i);
+                if (useCanvas && isCanvasMarkSeries(s)) {
+                  // Collect into the shared overlay instead of minting
+                  // per-point SVG nodes. The canvas element is created
+                  // once, at the first canvas series' slot in the frag.
+                  this._canvasModel.push(buildCanvasSeriesModel(s, i, color));
+                  if (!chartCanvas) {
+                    chartCanvas = document.createElement("canvas");
+                    chartCanvas.className = "c-chart__canvas";
+                    chartCanvas.setAttribute("aria-hidden", "true");
+                    chartCanvas.setAttribute("data-renderer", "canvas");
+                    chartCanvas.width = 300;
+                    chartCanvas.height = 120;
+                    chartCanvas.style.cssText = "position: absolute; inset: 0; width: 100%; height: 100%";
+                    frag.appendChild(chartCanvas);
+                  }
+                  return;
+                }
                if (s.type === "donut") {
                  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
                  svg.setAttribute("viewBox", "0 0 200 200");
@@ -1156,6 +1275,17 @@ svg.setAttribute("role", "group");
               frag.appendChild(svg);
             }
           patchChildren(plot, frag);
+          // R37-031: paint the canvas overlay now that it is in the plot
+          // (patchChildren may have just inserted it), and keep it
+          // repainted on resize. The data table below is built from
+          // `parsed`, not from marks, so it renders unchanged.
+          if (useCanvas) {
+            this._ensureChartCanvasObserver();
+            this._paintChartCanvas();
+            if (typeof requestAnimationFrame === "function") {
+              try { requestAnimationFrame(() => { if (this.isConnected) this._paintChartCanvas(); }); } catch (e) { /* next resize repaints */ }
+            }
+          }
           // U-2/U-3: paint mean/median markers and annotations over the plot.
           this._renderChartMarkers(pendingMarkers);
           // U-19: paint the histogram's direct per-bin labels over the bars.
@@ -1343,6 +1473,8 @@ svg.setAttribute("role", "group");
             }
 } else {
           // No series: nothing is drawn, so nothing is published either. A consumer reading `bins` must see the empty state, not the last one.
+          this._canvasModel = null;
+          this._canvasActive = false;
           this._renderedBins = [];
          this._renderedBackground = [];
          const plot = this.ensure(".c-chart__plot", () => { const el = document.createElement("div"); el.className = "c-chart__plot"; return el; });
@@ -1720,7 +1852,10 @@ svg.setAttribute("role", "group");
         const activeSeries = this._activeSeries;
         const plot = this.querySelector(".c-chart__plot");
         const points = plot ? Array.from(plot.querySelectorAll(`.c-chart__point[data-series="${activeSeries + 1}"]`)) : [];
-        const pointCount = points.length;
+        // R37-031: canvas marks have no DOM nodes, so when the active
+        // series has none the cursor walks the data-index model instead.
+        const canvasPoints = points.length === 0 ? this._canvasCursorPoints(activeSeries) : null;
+        const pointCount = points.length || (canvasPoints ? canvasPoints.length : 0);
         const hasPointCursor = pointCount > 0;
         if (hasPointCursor && (e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === "Home" || e.key === "End")) {
           e.preventDefault();
@@ -1741,7 +1876,8 @@ svg.setAttribute("role", "group");
           }
           this._updatePointCursor(activeSeries, this._activePoint, pointCount);
           const targetPoint = points[this._activePoint];
-          const dataIndex = targetPoint ? parseInt(targetPoint.getAttribute("data-index") || "0", 10) : this._activePoint;
+          const canvasPoint = !targetPoint && canvasPoints ? canvasPoints[this._activePoint] : null;
+          const dataIndex = targetPoint ? parseInt(targetPoint.getAttribute("data-index") || "0", 10) : canvasPoint ? canvasPoint.dataIndex : this._activePoint;
           this.dispatchEvent(new CustomEvent("contour:select", { bubbles: true, composed: true, detail: { series: activeSeries + 1, index: dataIndex } }));
           return;
         }
@@ -1774,11 +1910,177 @@ svg.setAttribute("role", "group");
         }
       });
     }
+    // R37-031: whether this platform can hand out a 2d context at all
+    // (cached per instance). No context → the SVG mark path stays, so
+    // an environment without canvas (jsdom without @napi-rs/canvas)
+    // still renders marks instead of a blank overlay.
+    _canvasContextAvailable() {
+      if (typeof this._canvas2dAvailable === "boolean") return this._canvas2dAvailable;
+      let ok = false;
+      try {
+        const probe = document.createElement("canvas");
+        ok = !!(probe.getContext && probe.getContext("2d"));
+      } catch (e) { ok = false; }
+      this._canvas2dAvailable = ok;
+      return ok;
+    }
+    // R37-031: valid-point ordinal list for a canvas series, or null
+    // when the series is not on the canvas (SVG series keep DOM marks).
+    _canvasCursorPoints(seriesIndex) {
+      const model = this._canvasModel;
+      if (!model || !model.length) return null;
+      const entry = model.find((e) => e.seriesIndex === seriesIndex);
+      return entry ? entry.cursorPoints : null;
+    }
+    // Canvas fillStyle/strokeStyle cannot resolve var(), so resolve the
+    // series colour (the same `--c` value _seriesColor decided) through
+    // a probe element's computed colour — the readout sparkline's seam.
+    // A concrete colour (series[].color / chart color) passes through.
+    _resolveCanvasColor(cssColor) {
+      const raw = cssColor == null ? "" : String(cssColor).trim();
+      if (!raw) return "var(--chart-1)";
+      if (!/^(var|light-dark)\(/.test(raw)) return raw;
+      try {
+        const token = raw.match(/var\(\s*(--[\w-]+)/);
+        if (token) {
+          const v = getComputedStyle(this).getPropertyValue(token[1]).trim();
+          if (v && !/^(var|light-dark)\(/.test(v)) return v;
+        }
+      } catch (e) { /* probe below is the fallback */ }
+      try {
+        const probe = document.createElement("span");
+        probe.setAttribute("aria-hidden", "true");
+        probe.style.display = "none";
+        probe.style.color = raw;
+        this.appendChild(probe);
+        const resolved = getComputedStyle(probe).color;
+        probe.remove();
+        if (resolved) return resolved;
+      } catch (e) { /* unresolved value is the last resort */ }
+      return raw;
+    }
+    // Per-series dash (the SVG redundancy cue) from --chart-dash-N.
+    _canvasDash(seriesIndex) {
+      try {
+        const v = getComputedStyle(this).getPropertyValue("--chart-dash-" + ((seriesIndex % 12) + 1)).trim();
+        const nums = v.split(/[\s,]+/).filter(Boolean).map(Number).filter((n) => Number.isFinite(n));
+        return nums.length ? nums : [];
+      } catch (e) { return []; }
+    }
+    _ensureChartCanvasObserver() {
+      if (this._canvasRO || typeof ResizeObserver === "undefined") return;
+      const plot = this.querySelector(".c-chart__plot");
+      if (!plot) return;
+      try {
+        this._canvasRO = new ResizeObserver(() => { this._paintChartCanvas(); });
+        this._canvasRO.observe(plot);
+        onDispose(this, () => { try { this._canvasRO.disconnect(); } catch (e) {} this._canvasRO = null; });
+      } catch (e) { this._canvasRO = null; }
+    }
+    // Paint the canvas overlay in device pixels from the precomputed
+    // 300×120 model: backing store sized to the plot × devicePixelRatio,
+    // coordinates scaled from the viewBox space. Also draws the keyboard
+    // cursor ring when a point is active on a canvas series.
+    _paintChartCanvas() {
+      const canvas = this.querySelector(".c-chart__canvas");
+      const model = this._canvasModel;
+      if (!canvas || !model || !model.length) return;
+      let ctx = null;
+      try { ctx = canvas.getContext && canvas.getContext("2d"); } catch (e) { return; }
+      if (!ctx) return;
+      const plot = canvas.parentElement || this.querySelector(".c-chart__plot");
+      const cssW = canvas.clientWidth || (plot && plot.clientWidth) || 300;
+      const cssH = canvas.clientHeight || (plot && plot.clientHeight) || 120;
+      const dpr = (typeof window !== "undefined" && window.devicePixelRatio) || 1;
+      const targetW = Math.max(1, Math.round(cssW * dpr));
+      const targetH = Math.max(1, Math.round(cssH * dpr));
+      if (canvas.width !== targetW) canvas.width = targetW;
+      if (canvas.height !== targetH) canvas.height = targetH;
+      const scaleX = targetW / 300;
+      const scaleY = targetH / 120;
+      const px = (x) => x * scaleX;
+      const py = (y) => y * scaleY;
+      const circle = (x, y, r) => {
+        if (typeof ctx.ellipse === "function") ctx.ellipse(px(x), py(y), r * scaleX, r * scaleY, 0, 0, Math.PI * 2);
+        else ctx.arc(px(x), py(y), r * ((scaleX + scaleY) / 2), 0, Math.PI * 2);
+      };
+      if (typeof ctx.setTransform === "function") ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, targetW, targetH);
+      for (const entry of model) {
+        const resolved = this._resolveCanvasColor(entry.colorCss);
+        ctx.strokeStyle = resolved;
+        ctx.fillStyle = resolved;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.lineWidth = 1.75 * dpr;
+        if (typeof ctx.setLineDash === "function") ctx.setLineDash(this._canvasDash(entry.seriesIndex));
+        if (entry.kind === "scatter") {
+          ctx.beginPath();
+          for (const p of entry.cursorPoints) circle(p.x, p.y, 3);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          let started = false;
+          for (const p of entry.seq) {
+            if (!p) { started = false; continue; }
+            if (!started) { ctx.moveTo(px(p.x), py(p.y)); started = true; }
+            else ctx.lineTo(px(p.x), py(p.y));
+          }
+          if (entry.kind === "area") {
+            // Stroke the open line first, then fill a separately closed
+            // path to the baseline, so no stroke rides the bottom edge.
+            ctx.stroke();
+            const valid = entry.seq.filter(Boolean);
+            if (valid.length) {
+              ctx.beginPath();
+              valid.forEach((p, pi) => { if (pi === 0) ctx.moveTo(px(p.x), py(p.y)); else ctx.lineTo(px(p.x), py(p.y)); });
+              ctx.lineTo(px(valid[valid.length - 1].x), py(120));
+              ctx.lineTo(px(valid[0].x), py(120));
+              ctx.closePath();
+              const prevAlpha = ctx.globalAlpha;
+              ctx.globalAlpha = 0.18;
+              ctx.fill();
+              ctx.globalAlpha = prevAlpha == null ? 1 : prevAlpha;
+            }
+          } else {
+            ctx.stroke();
+          }
+        }
+        if (typeof ctx.setLineDash === "function") ctx.setLineDash([]);
+      }
+      // Keyboard point cursor (R37-032) on canvas: ring the active
+      // point. The live-region announcement is _updatePointCursor's.
+      if (typeof this._activePoint === "number") {
+        const activeSeries = typeof this._activeSeries === "number" ? this._activeSeries : 0;
+        const entry = model.find((e) => e.seriesIndex === activeSeries);
+        const pt = entry ? entry.cursorPoints[this._activePoint] : null;
+        if (pt) {
+          ctx.strokeStyle = this._resolveCanvasColor(entry.colorCss);
+          ctx.lineWidth = 2 * dpr;
+          if (typeof ctx.setLineDash === "function") ctx.setLineDash([]);
+          ctx.beginPath();
+          circle(pt.x, pt.y, 6);
+          ctx.stroke();
+        }
+      }
+    }
     _updatePointCursor(seriesIndex, pointIndex, pointCount) {
       const plot = this.querySelector(".c-chart__plot");
       if (!plot) return;
       const points = Array.from(plot.querySelectorAll(`.c-chart__point[data-series="${seriesIndex + 1}"]`));
-      if (points.length === 0) return;
+      if (points.length === 0) {
+        // R37-031: canvas series — cursor state lives in the data
+        // model; announce from it and ring the point on the canvas.
+        const canvasPoints = this._canvasCursorPoints(seriesIndex);
+        if (!canvasPoints || !canvasPoints.length) return;
+        const pt = canvasPoints[pointIndex];
+        if (!pt) return;
+        const seriesData = this._chartSeries?.[seriesIndex];
+        const label = seriesData?.label || `Series ${seriesIndex + 1}`;
+        if (this._pointStatus) this._pointStatus.textContent = `${label}, point ${pointIndex + 1} of ${pointCount}: ${pt.title}`;
+        this._paintChartCanvas();
+        return;
+      }
       const targetPoint = points[pointIndex];
       if (!targetPoint) return;
       points.forEach((p) => {
@@ -1799,7 +2101,10 @@ svg.setAttribute("role", "group");
         p.classList.remove("c-chart__point--cursor");
         p.removeAttribute("aria-current");
       });
-      this._pointStatus.textContent = "";
+      if (this._pointStatus) this._pointStatus.textContent = "";
+      // R37-031: callers clear _activePoint before this runs, so a
+      // repaint erases the canvas cursor ring.
+      this._paintChartCanvas();
     }
     // R37-074: Worker-based aggregation for large datasets
     // Lazily creates an inline Blob-URL worker; terminates on disconnect.

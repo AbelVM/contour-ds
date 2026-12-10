@@ -752,6 +752,97 @@ class ContourTimeSlider extends ContourBase {
     }
   }
   define("contour-time-slider", ContourTimeSlider);
+
+  // R37-100: temporal deck — playback chrome composed around a time slider:
+  // transport (prev/play-pause/next), a tabular readout, and a status slot
+  // (e.g. layer-time state from contour:layer-time). The deck owns an inner
+  // contour-time-slider and drives it by attributes (value/is-playing), so
+  // contour:time-change flows exactly as the slider emits it. Distinct from
+  // contour-time-range (selection): this is playback.
+  class ContourTemporalDeck extends ContourBase {
+    static get observed() { return ["label", "value", "min", "max", "step", "loop", "speed", "time-format"]; }
+    static get properties() { return { label: { attribute: "label" }, value: { attribute: "value" }, min: { attribute: "min" }, max: { attribute: "max" }, step: { attribute: "step" }, loop: { attribute: "loop", type: Boolean }, speed: { attribute: "speed" }, timeFormat: { attribute: "time-format" } }; }
+    _slider() {
+      // The slider is consumer-authored (composition pattern): the base
+      // snapshot/restore cycle recreates deck-generated hosts per render
+      // (ensure() refuses nested-host nodes), which would orphan references.
+      // An authored slider is restored by identity like all light DOM.
+      const s = this.querySelector("contour-time-slider");
+      if (!s) return null;
+      for (const a of ["label", "value", "min", "max", "loop", "speed", "time-format"]) {
+        if (this.hasAttribute(a)) s.setAttribute(a, this.getAttribute(a));
+      }
+      return s;
+    }
+    _stepValue() {
+      const own = Number(this.getAttribute("step"));
+      if (Number.isFinite(own) && own > 0) return own;
+      const min = Number(this.getAttribute("min") || 0);
+      const max = Number(this.getAttribute("max") || 100);
+      return (max - min) / 50 || 1;
+    }
+    _seek(delta) {
+      const s = this._slider();
+      if (!s) return;
+      const min = Number(this.getAttribute("min") || 0);
+      const max = Number(this.getAttribute("max") || 100);
+      let next = Number(s.getAttribute("value") || this.getAttribute("value") || min) + delta;
+      if (next > max) next = this.hasAttribute("loop") ? min : max;
+      if (next < min) next = this.hasAttribute("loop") ? max : min;
+      s.setAttribute("value", String(next));
+      this.setAttribute("value", String(next));
+    }
+    render() {
+      this.classList.add("c-temporal-deck");
+      this._slider();
+      const bar = this.ensure(".c-temporal-deck__bar", () => { const b = document.createElement("div"); b.className = "c-temporal-deck__bar"; return b; });
+      const mkBtn = (cls, label, icon) => {
+        let b = bar.querySelector(`.${cls}`);
+        if (!b) {
+          b = document.createElement("button");
+          b.type = "button";
+          b.className = `c-btn c-btn--icon c-btn--ghost ${cls}`;
+          setHTML(b, `<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#${icon}" /></svg>`);
+          bar.appendChild(b);
+        }
+        b.setAttribute("aria-label", label);
+        return b;
+      };
+      mkBtn("c-temporal-deck__prev", labelText(this, "previous-step", "Previous step"), "i-chevron-left");
+      const play = mkBtn("c-temporal-deck__play", labelText(this, "play-pause", "Play or pause"), "i-play");
+      const playing = this.querySelector("contour-time-slider")?.hasAttribute("is-playing");
+      const use = play.querySelector("use");
+      if (use) use.setAttribute("href", playing ? "#i-pause" : "#i-play");
+      mkBtn("c-temporal-deck__next", labelText(this, "next-step", "Next step"), "i-chevron-right");
+      const readout = this.ensure(".c-temporal-deck__readout", () => { const r = document.createElement("span"); r.className = "c-temporal-deck__readout"; r.setAttribute("aria-hidden", "true"); return r; });
+      if (readout.parentElement !== bar) bar.appendChild(readout);
+      const slot = this.ensure(".c-temporal-deck__status", () => { const s = document.createElement("slot"); s.className = "c-temporal-deck__status"; s.setAttribute("name", "status"); return s; });
+      if (slot.parentElement !== bar) bar.appendChild(slot);
+      readout.textContent = String(this.getAttribute("value") || this.querySelector("contour-time-slider")?.getAttribute("value") || "");
+    }
+    enhance() {
+      if (this._wiredTemporalDeck) return;
+      this._wiredTemporalDeck = true;
+      this.listen(this, "click", (e) => {
+        const t = e.target && e.target.closest ? e.target.closest("button") : null;
+        if (!t || !this.contains(t)) return;
+        if (t.classList.contains("c-temporal-deck__prev")) this._seek(-this._stepValue());
+        else if (t.classList.contains("c-temporal-deck__next")) this._seek(this._stepValue());
+        else if (t.classList.contains("c-temporal-deck__play")) {
+          const s = this._slider();
+          if (!s) return;
+          s.toggleAttribute("is-playing", !s.hasAttribute("is-playing"));
+          const use = t.querySelector("use");
+          if (use) use.setAttribute("href", s.hasAttribute("is-playing") ? "#i-pause" : "#i-play");
+        }
+      });
+      this.listen(this, "contour:time-change", (e) => {
+        const readout = this.querySelector(".c-temporal-deck__readout");
+        if (readout && e.detail && e.detail.value !== undefined) readout.textContent = String(e.detail.value);
+      });
+    }
+  }
+  define("contour-temporal-deck", ContourTemporalDeck);
 /**
  * Hexbin: a grid of hexagonal value bins for density. Each cell is a square
  * clipped to a hexagon by `.c-hexbin__cell`; this is a compact density table,

@@ -132,6 +132,15 @@
   }
 
   /* 5. CHART FRAME */
+  /* R37-031: canvas mark overlay (large series). Decorative — the data
+     table + keyboard cursor carry the accessible paths. */
+  .c-chart__canvas {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+  }
   .c-chart__plot {
     position: relative;
     aspect-ratio: 16 / 7;

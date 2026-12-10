@@ -396,6 +396,39 @@
     transform: translateY(1px);
   }
 
+  /* R37-100: temporal deck — transport bar composed around a time slider. */
+  .c-temporal-deck {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-xs);
+    background: var(--color-surface-1);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+  .c-temporal-deck__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+  }
+  .c-temporal-deck__readout {
+    font-family: var(--font-mono);
+    font-size: var(--type-xs);
+    color: var(--color-text-subtle);
+    font-variant-numeric: tabular-nums;
+    min-inline-size: 4rem;
+  }
+  .c-temporal-deck__status {
+    margin-inline-start: auto;
+    font-size: var(--type-xs);
+    color: var(--color-text-subtle);
+  }
+  .c-temporal-deck__prev,
+  .c-temporal-deck__play,
+  .c-temporal-deck__next {
+    flex: none;
+  }
+
   .c-time-slider__track {
     flex: 1 1 calc(8rem * var(--density, 1));
     min-inline-size: 0;
