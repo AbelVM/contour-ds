@@ -1702,6 +1702,23 @@
     display: none;
   }
 
+  /* R37-098: synchronized multi-map deck — a responsive grid of map areas
+     whose viewports stay locked together (wiring in contour-sync-maps). */
+  .c-sync-maps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-sm);
+  }
+  .c-sync-maps contour-map-area {
+    block-size: 16rem;
+  }
+  .c-sync-maps__readout {
+    grid-column: 1 / -1;
+    font-size: var(--type-xs);
+    color: var(--color-text-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
   /* R31-154: a map layer is a shape first, a colour second. A point/line/
      polygon/raster/heatmap layer is not three coloured squares in a 12-layer
      panel — the type is the primary channel, colour the secondary. The shape

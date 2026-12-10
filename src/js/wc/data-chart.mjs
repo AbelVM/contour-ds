@@ -18,6 +18,117 @@ const capBuffer = (arr, max = STREAM_BUFFER_MAX) => {
   return out;
 };
 
+// R37-074: worker-based chart data aggregation
+// Threshold: total points across series > 20000 triggers worker aggregation
+const WORKER_AGGREGATION_THRESHOLD = 20000;
+// Target bucket count for worker aggregation (peak-preserving min/max per bucket)
+const WORKER_BUCKET_COUNT = 1000;
+
+/**
+ * Peak-preserving binning for a numeric series.
+ * Partitions the series into `bucketCount` buckets and preserves the min and max
+ * value from each bucket (by index order), plus the endpoints.
+ * Returns the decimated values array.
+ *
+ * @param {number[]} values - Finite numbers in plot order
+ * @param {number} bucketCount - Target number of buckets (>= 2)
+ * @returns {number[]} Decimated values preserving peaks/troughs
+ */
+export function binPeakPreserving(values, bucketCount) {
+  if (!Array.isArray(values)) return [];
+  const n = values.length;
+  if (n <= bucketCount) return values.slice();
+  if (bucketCount < 2) {
+    const step = Math.ceil(n / Math.max(1, bucketCount));
+    const out = [];
+    for (let i = 0; i < n; i += step) out.push(values[i]);
+    if (out[out.length - 1] !== values[n - 1]) out.push(values[n - 1]);
+    return out;
+  }
+  // Reserve two endpoints; remaining budget split across buckets (2 points each: min + max)
+  const buckets = Math.max(1, Math.floor((bucketCount - 2) / 2));
+  const picked = new Set([0, n - 1]);
+  for (let b = 0; b < buckets; b++) {
+    const start = Math.floor((b * (n - 2)) / buckets) + 1;
+    const end = Math.floor(((b + 1) * (n - 2)) / buckets) + 1; // exclusive
+    if (end <= start) continue;
+    let lo = start, hi = start;
+    for (let i = start + 1; i < end; i++) {
+      if (values[i] < values[lo]) lo = i;
+      if (values[i] > values[hi]) hi = i;
+    }
+    picked.add(lo);
+    picked.add(hi);
+  }
+  return [...picked].sort((a, b) => a - b).map((i) => values[i]);
+}
+
+/**
+ * Compute a fingerprint for a dataset to detect material changes.
+ * Hashes series attribute hashes and lengths.
+ *
+ * @param {Array} parsedSeries - Parsed series array
+ * @returns {string} Fingerprint string
+ */
+function datasetFingerprint(parsedSeries) {
+  if (!Array.isArray(parsedSeries)) return "";
+  return parsedSeries.map(s => {
+    const vals = Array.isArray(s.values) ? s.values : [];
+    const len = vals.length;
+    // Simple hash of first, middle, last values + length
+    let h = len;
+    if (len > 0) {
+      h += vals[0] * 31;
+      h += vals[Math.floor(len / 2)] * 31 * 31;
+      h += vals[len - 1] * 31 * 31 * 31;
+    }
+    return String(h);
+  }).join("|");
+}
+
+// Inline worker source as template string (created lazily via Blob URL)
+const WORKER_SOURCE = `
+self.onmessage = function(e) {
+  const { series, bucketCount } = e.data;
+  if (!Array.isArray(series)) return;
+  const result = series.map(s => {
+    const vals = Array.isArray(s.values) ? s.values : [];
+    const finite = vals.filter(v => typeof v === 'number' && isFinite(v));
+    if (finite.length <= bucketCount) return { values: finite, decimated: false };
+    const decimated = binPeakPreserving(finite, bucketCount);
+    return { values: decimated, decimated: true, originalLength: finite.length };
+  });
+  self.postMessage({ series: result });
+};
+
+function binPeakPreserving(values, bucketCount) {
+  const n = values.length;
+  if (n <= bucketCount) return values.slice();
+  if (bucketCount < 2) {
+    const step = Math.ceil(n / Math.max(1, bucketCount));
+    const out = [];
+    for (let i = 0; i < n; i += step) out.push(values[i]);
+    if (out[out.length - 1] !== values[n - 1]) out.push(values[n - 1]);
+    return out;
+  }
+  const buckets = Math.max(1, Math.floor((bucketCount - 2) / 2));
+  const picked = new Set([0, n - 1]);
+  for (let b = 0; b < buckets; b++) {
+    const start = Math.floor((b * (n - 2)) / buckets) + 1;
+    const end = Math.floor(((b + 1) * (n - 2)) / buckets) + 1;
+    if (end <= start) continue;
+    let lo = start, hi = start;
+    for (let i = start + 1; i < end; i++) {
+      if (values[i] < values[lo]) lo = i;
+      if (values[i] > values[hi]) hi = i;
+    }
+    picked.add(lo);
+    picked.add(hi);
+  }
+  return [...picked].sort((a, b) => a - b).map(i => values[i]);
+}
+`;
+
 /* R24-88: keyed mark diffing. Reuses DOM nodes by position+tag instead of wiping with innerHTML, preserving focus and avoiding subtree re-allocation on minor edits. */
 const patchChildren = (parent, src) => {
   const newNodes = Array.from(src.childNodes);
@@ -635,6 +746,8 @@ class ContourChart extends ContourBase {
             if (parsed.length === 0) { if (!this.querySelector("[data-json-error]")) renderEmpty(this, "chart"); return; }
             // U-4: keep the drawn series so a JS tooltipFormat can read a mark's datum.
             this._chartSeries = parsed;
+            // R37-074: trigger worker aggregation for large datasets (async, non-blocking)
+            this._maybeTriggerWorkerAggregation(parsed);
            const plot = this.ensure(".c-chart__plot", () => { const el = document.createElement("div"); el.className = "c-chart__plot"; return el; });
            // R24-88: keep the plot alive across renders so patchChildren can reuse its marks instead of the base dropping and rebuilding them.
            this.keepNode(plot);
@@ -1687,6 +1800,96 @@ svg.setAttribute("role", "group");
         p.removeAttribute("aria-current");
       });
       this._pointStatus.textContent = "";
+    }
+    // R37-074: Worker-based aggregation for large datasets
+    // Lazily creates an inline Blob-URL worker; terminates on disconnect.
+    _initChartWorker() {
+      if (this._chartWorker) return this._chartWorker;
+      try {
+        const blob = new Blob([WORKER_SOURCE], { type: "application/javascript" });
+        const url = URL.createObjectURL(blob);
+        const worker = new Worker(url);
+        worker.onmessage = (e) => this._onChartWorkerMessage(e);
+        worker.onerror = () => this._teardownChartWorker();
+        this._chartWorker = worker;
+        this._chartWorkerUrl = url;
+        onDispose(this, () => this._teardownChartWorker());
+        return worker;
+      } catch (err) {
+        // Worker unavailable / CSP blocks / Blob URL fails → sync path silently
+        return null;
+      }
+    }
+    _teardownChartWorker() {
+      if (this._chartWorker) {
+        try { this._chartWorker.terminate(); } catch (e) {}
+        this._chartWorker = null;
+      }
+      if (this._chartWorkerUrl) {
+        try { URL.revokeObjectURL(this._chartWorkerUrl); } catch (e) {}
+        this._chartWorkerUrl = null;
+      }
+    }
+    // Trigger worker aggregation if dataset exceeds threshold
+    _maybeTriggerWorkerAggregation(parsed) {
+      // Only for structured series with numeric values (line, scatter, area)
+      const numericSeries = parsed.filter(s =>
+        s && Array.isArray(s.values) &&
+        (s.type === "line" || s.type === "scatter" || s.type === "area" || s.style === "area")
+      );
+      if (!numericSeries.length) return;
+      const totalPoints = numericSeries.reduce((sum, s) => sum + s.values.length, 0);
+      if (totalPoints <= WORKER_AGGREGATION_THRESHOLD) return;
+      // Guard against render loops: only aggregate once per dataset fingerprint
+      const fingerprint = datasetFingerprint(numericSeries);
+      if (this._workerAggregatedFor === fingerprint) return;
+      // Lazily init worker
+      const worker = this._initChartWorker();
+      if (!worker) return; // fallback to sync path
+      // Store fingerprint so re-renders with same data don't re-trigger
+      this._workerAggregatedFor = fingerprint;
+      // Send data to worker
+      worker.postMessage({
+        series: numericSeries.map(s => ({ values: s.values })),
+        bucketCount: WORKER_BUCKET_COUNT
+      });
+    }
+    // Handle worker response: re-render with aggregated data if materially different
+    _onChartWorkerMessage(e) {
+      const { series: aggregatedSeries } = e.data || {};
+      if (!Array.isArray(aggregatedSeries)) return;
+      // Check if worker result is materially different (fewer points than sync decimation)
+      let materiallyDifferent = false;
+      const numericSeries = this._chartSeries?.filter(s =>
+        s && Array.isArray(s.values) &&
+        (s.type === "line" || s.type === "scatter" || s.type === "area" || s.style === "area")
+      ) || [];
+      for (let i = 0; i < aggregatedSeries.length && i < numericSeries.length; i++) {
+        const workerResult = aggregatedSeries[i];
+        const original = numericSeries[i];
+        if (!workerResult || !original || !Array.isArray(original.values)) continue;
+        const syncDecimated = decimateMinMax(original.values.filter(v => typeof v === "number" && Number.isFinite(v)), WORKER_BUCKET_COUNT);
+        if (workerResult.decimated && workerResult.values.length < syncDecimated.length) {
+          materiallyDifferent = true;
+          break;
+        }
+      }
+      if (!materiallyDifferent) return;
+      // Apply worker results to chart series
+      let idx = 0;
+      const updatedSeries = this._chartSeries?.map(s => {
+        if (s && Array.isArray(s.values) &&
+            (s.type === "line" || s.type === "scatter" || s.type === "area" || s.style === "area")) {
+          const workerResult = aggregatedSeries[idx++];
+          if (workerResult && workerResult.decimated && Array.isArray(workerResult.values)) {
+            return { ...s, values: workerResult.values, _workerAggregated: true };
+          }
+        }
+        return s;
+      }) || [];
+      this._chartSeries = updatedSeries;
+      // Re-render with aggregated data (fingerprint already stored in _maybeTriggerWorkerAggregation)
+      this.requestRender();
     }
   }
   define("contour-chart", ContourChart);

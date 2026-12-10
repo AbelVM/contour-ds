@@ -1656,6 +1656,16 @@ class ContourMapArea extends ContourBase {
         if (!m || typeof m.flyTo !== "function") return;
         try { m.flyTo(options); } catch (e) { /* engine API mismatch */ }
       };
+      // R37-098: instant viewport set for synchronized decks (flyTo animates;
+      // sync propagation must not lag or fight the leader's gesture).
+      this.jumpTo = (options) => {
+        const m = this._map;
+        if (!m) return;
+        try {
+          if (typeof m.jumpTo === "function") m.jumpTo(options);
+          else if (typeof m.flyTo === "function") m.flyTo({ ...options, duration: 0 });
+        } catch (e) { /* engine API mismatch */ }
+      };
       // R37-089: negotiated capabilities (all-false before attach / after detach).
       this.getCapabilities = () => ({ pitch: false, terrain: false, keyboardNav: false, featureState: false, threeD: false, bearing: false, ...(this._capabilities || {}) });
        // R37-042: keyboard map-navigation contract. Delegated on the host so it
@@ -2564,6 +2574,57 @@ class ContourMapLegend extends ContourBase {
     }
   }
   define("contour-route-panel", ContourRoutePanel);
+
+  // R37-098: synchronized multi-map deck. Hosts 2-4 contour-map-area children;
+  // a viewport change on any one propagates to the others (jumpTo, loop-guarded
+  // by source+timestamp so followers' own moveend events do not ping-pong).
+  // Engines stay consumer-owned (Libreship bridge); this element is layout +
+  // wiring chrome. The readout mirrors the leader's centre/zoom visually;
+  // screen-reader users get each map's own R37-041 description.
+  class ContourSyncMaps extends ContourBase {
+    static get observed() { return ["label"]; }
+    static get properties() { return { label: { attribute: "label" } }; }
+    render() {
+      this.classList.add("c-sync-maps");
+      const readout = this.ensure(".c-sync-maps__readout", () => {
+        const r = document.createElement("div");
+        r.className = "c-sync-maps__readout";
+        r.setAttribute("aria-hidden", "true");
+        return r;
+      });
+      if (readout.parentElement !== this) this.appendChild(readout);
+    }
+    enhance() {
+      if (this._wiredSyncMaps) return;
+      this._wiredSyncMaps = true;
+      this.listen(this, "contour:map-viewport", (e) => {
+        const source = e.target && e.target.closest ? e.target.closest("contour-map-area") : null;
+        if (!source || !this.contains(source)) return;
+        // Loop guard: ignore events from maps we are currently propagating to.
+        if (this._syncSources && this._syncSources.has(source) && Date.now() < (this._syncUntil || 0)) return;
+        const d = e.detail || {};
+        let center = d.center || null;
+        let zoom = typeof d.zoom === "number" ? d.zoom : null;
+        if (!center && typeof d.west === "number" && typeof d.east === "number") {
+          center = { lng: (d.west + d.east) / 2, lat: (d.south + d.north) / 2 };
+        }
+        if (!center) return;
+        const lng = Array.isArray(center) ? center[0] : center.lng;
+        const lat = Array.isArray(center) ? center[1] : center.lat;
+        if (!Number.isFinite(lng) || !Number.isFinite(lat)) return;
+        const targets = [...this.querySelectorAll("contour-map-area")].filter((m) => m !== source);
+        if (!targets.length) return;
+        this._syncSources = new Set(targets);
+        this._syncUntil = Date.now() + 400;
+        for (const t of targets) {
+          if (typeof t.jumpTo === "function") t.jumpTo({ center: { lng, lat }, ...(zoom !== null ? { zoom } : {}) });
+        }
+        const readout = this.querySelector(".c-sync-maps__readout");
+        if (readout) readout.textContent = `${lat.toFixed(3)}, ${lng.toFixed(3)}${zoom !== null ? ` · z${Math.round(zoom * 10) / 10}` : ""}`;
+      });
+    }
+  }
+  define("contour-sync-maps", ContourSyncMaps);
 
   // R37-025: isoline field — the signature contour texture as a shipped
   // component. A seeded periodic field is sampled on a grid and its level

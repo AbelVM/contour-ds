@@ -243,7 +243,7 @@ describe("R37-042 keyboard map-navigation contract (contour-map-area)", () => {
     map.addEventListener("contour:map-control", (e) => controls.push(e.detail));
 
     const editable = document.createElement("div");
-    editable.contentEditable = "true";
+    editable.setAttribute("contenteditable", "true");
     map.appendChild(editable);
     focusEl(editable);
 

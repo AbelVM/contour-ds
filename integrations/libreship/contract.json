@@ -239,6 +239,7 @@
     "contour-survey",
     "contour-swatch",
     "contour-switch",
+    "contour-sync-maps",
     "contour-table",
     "contour-table-wrap",
     "contour-tabs",
@@ -510,6 +511,7 @@
     "c-survey",
     "c-swatch",
     "c-switch",
+    "c-sync-maps",
     "c-table",
     "c-table-wrap",
     "c-tabs",
@@ -1088,7 +1090,8 @@
       "getCapabilities",
       "attachChrome",
       "fitBounds",
-      "flyTo"
+      "flyTo",
+      "jumpTo"
     ],
     "events": [
       "contour:map-attach",

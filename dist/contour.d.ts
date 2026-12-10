@@ -468,6 +468,7 @@ declare global { interface HTMLElementTagNameMap {
   "contour-survey":ContourSurveyElement;
   "contour-swatch":ContourSwatchElement;
   "contour-switch":ContourSwitchElement;
+  "contour-sync-maps":ContourElement;
   "contour-table":ContourTableElement;
   "contour-table-wrap":ContourElement;
   "contour-tabs":ContourTabsElement;

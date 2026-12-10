@@ -1,6 +1,6 @@
 {
   "version": "1.17.0",
-  "sourceRevision": "9fc0d13fd1dffe8dea33508d3b7ace0ddf3ea330",
+  "sourceRevision": "1b4797bd4439a963e28f3f0f05ce16cdad018111",
   "sources": {
     "src/css/base.css": {
       "bytes": 15139,
@@ -23,9 +23,9 @@
       "sha256": "50b41252925c4af1"
     },
     "src/css/components-data-charts.css": {
-      "bytes": 34928,
-      "mtimeMs": 1796907837508.6199,
-      "sha256": "fb5bd798fe63555f"
+      "bytes": 35263,
+      "mtimeMs": 1796919998795.5283,
+      "sha256": "73d08e55d5a0cf5e"
     },
     "src/css/components-data-dashboard.css": {
       "bytes": 14125,
@@ -33,9 +33,9 @@
       "sha256": "3423fde8cf988f86"
     },
     "src/css/components-data-maps.css": {
-      "bytes": 57983,
-      "mtimeMs": 1796918334459.5415,
-      "sha256": "e36e29ff4a3f98cd"
+      "bytes": 58503,
+      "mtimeMs": 1796920488652.8025,
+      "sha256": "2248f03a367a6a38"
     },
     "src/css/components-data-tables.css": {
       "bytes": 11428,
@@ -228,9 +228,9 @@
       "sha256": "2fd098a93da3496b"
     },
     "src/js/wc/data-chart.mjs": {
-      "bytes": 127186,
-      "mtimeMs": 1796918846792.3162,
-      "sha256": "5b458c9202988c0e"
+      "bytes": 135949,
+      "mtimeMs": 1796921112177.4153,
+      "sha256": "d22c6c9188c4218b"
     },
     "src/js/wc/data-export.mjs": {
       "bytes": 29760,
@@ -328,9 +328,9 @@
       "sha256": "e9741a90e1a44d9d"
     },
     "src/js/wc/map.mjs": {
-      "bytes": 153837,
-      "mtimeMs": 1796918693215.5234,
-      "sha256": "d3cd76763f57e0b9"
+      "bytes": 157132,
+      "mtimeMs": 1796920488673.8027,
+      "sha256": "de8fd04b55add426"
     },
     "src/js/wc/misc.mjs": {
       "bytes": 19109,
@@ -423,36 +423,36 @@
       "sha256": "e3c004dac0dd251e"
     },
     "index.html": {
-      "bytes": 1858392,
-      "mtimeMs": 1796918151517.0444,
-      "sha256": "9ae3b713903d7fcf"
+      "bytes": 1858543,
+      "mtimeMs": 1796921899537.4583,
+      "sha256": "9267524be8587611"
     }
   },
   "outputs": {
-    "contour.css": 533841,
-    "contour.min.css": 347861,
+    "contour.css": 534696,
+    "contour.min.css": 348316,
     "contour.js": 97727,
     "contour.min.js": 40555,
     "contour.tokens.json": 67634,
     "contour.themes.json": 24279,
-    "contour.components.json": 688883,
-    "docs/index.json": 7189,
+    "contour.components.json": 690178,
+    "docs/index.json": 7210,
     "registry/registry.json": 8952,
     "svg/contour-mark.svg": 1727,
     "surfaces/contour-core.min.css": 234824,
-    "surfaces/contour-data.min.css": 321477,
+    "surfaces/contour-data.min.css": 321932,
     "surfaces/contour-docs.min.css": 252544,
     "surfaces/contour-landing.min.css": 243469,
     "contour-wc-content.esm.min.js": 66001,
     "contour-wc-core.esm.min.js": 98207,
-    "contour-wc-dashboard.esm.min.js": 262030,
-    "contour-wc-data.esm.min.js": 244228,
+    "contour-wc-dashboard.esm.min.js": 266441,
+    "contour-wc-data.esm.min.js": 248639,
     "contour-wc-docs.esm.min.js": 35585,
     "contour-wc-feedback.esm.min.js": 68509,
     "contour-wc-forms.esm.min.js": 89640,
     "contour-wc-interaction.esm.min.js": 54916,
     "contour-wc-layout.esm.min.js": 35184,
-    "contour-wc-map.esm.min.js": 112565,
+    "contour-wc-map.esm.min.js": 114271,
     "contour-wc-misc.esm.min.js": 37770,
     "contour-wc-navigation.esm.min.js": 98445,
     "contour-wc-ui.esm.min.js": 249677
@@ -513,10 +513,20 @@
       "mtimeMs": 1796895687830.7368,
       "sha256": "1c710876a6c96ac6"
     },
+    "stories/chart-point-cursor.stories.js": {
+      "bytes": 4817,
+      "mtimeMs": 1796918955694.6387,
+      "sha256": "113469443bd44eef"
+    },
     "stories/chart-spec.stories.js": {
       "bytes": 7960,
       "mtimeMs": 1796917495724,
       "sha256": "f31d1a81aaad6cc3"
+    },
+    "stories/chart-worker.stories.js": {
+      "bytes": 3979,
+      "mtimeMs": 1796921319025.513,
+      "sha256": "520945ef0cd85f6d"
     },
     "stories/chart.stories.js": {
       "bytes": 7207,
@@ -760,8 +770,8 @@
     },
     "stories/foundations.mdx": {
       "bytes": 375,
-      "mtimeMs": 1796906600813.001,
-      "sha256": "0e3ddf911c55a414"
+      "mtimeMs": 1796921900123.4673,
+      "sha256": "8991f3285087cf70"
     },
     "stories/gauge.stories.js": {
       "bytes": 4223,
@@ -837,6 +847,11 @@
       "bytes": 2124,
       "mtimeMs": 1796916070704.5876,
       "sha256": "56e79ac589f28a68"
+    },
+    "stories/map-keyboard.stories.js": {
+      "bytes": 6568,
+      "mtimeMs": 1796919115989.9033,
+      "sha256": "0dfd3370b46bd844"
     },
     "stories/map-overlays.stories.js": {
       "bytes": 3436,
@@ -962,6 +977,11 @@
       "bytes": 4641,
       "mtimeMs": 1796302155637.2598,
       "sha256": "0d52878b117ede89"
+    },
+    "stories/sync-maps.stories.js": {
+      "bytes": 1764,
+      "mtimeMs": 1796920499451.9363,
+      "sha256": "6f2624574357370c"
     },
     "stories/table.stories.js": {
       "bytes": 4304,

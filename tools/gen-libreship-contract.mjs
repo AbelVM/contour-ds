@@ -62,7 +62,7 @@ function readMapHooks(events) {
   // published as a phantom. `attachChrome`/`fitBounds`/`flyTo` were missing here
   // through 1.11.0 (U13) even though `contour-map-area` has always implemented
   // them, so a strict consumer subset check rejected three working methods.
-  const methods = ["attachMap", "detachMap", "getViewport", "getCapabilities", "attachChrome", "fitBounds", "flyTo"].filter((name) =>
+  const methods = ["attachMap", "detachMap", "getViewport", "getCapabilities", "attachChrome", "fitBounds", "flyTo", "jumpTo"].filter((name) =>
     new RegExp("\\b" + name + "\\b\\s*[=(]").test(src),
   );
   const mapEvents = Object.keys(events).filter((n) => n.startsWith("contour:map-")).sort();
