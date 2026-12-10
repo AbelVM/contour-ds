@@ -598,6 +598,7 @@ const ORPHAN_LEDGER = {
   "c-annotation__delete": "hook beside c-btn on the annotation delete button; c-btn carries the rule",
   "c-color-picker__empty": "visually-hidden empty marker; visually-hidden carries the rule",
   "c-table__selection-status": "visually-hidden selection live region; visually-hidden carries the rule",
+  "c-map-area__description": "visually-hidden SR map description node (R37-041); visually-hidden carries the rule",
 
   // Combobox internals: defined in components-forms.css (§11), so the host
   // rule is a real one and this name is no longer scaffolding.

@@ -1392,6 +1392,13 @@ class ContourMapArea extends ContourBase {
       }
       if (!this.hasAttribute("role")) this.setAttribute("role", "region");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "map-area", "Map area"));
+      const desc = this.ensure(".c-map-area__description", () => {
+        const el = document.createElement("div");
+        el.className = "c-map-area__description visually-hidden";
+        el.id = contourId("map-area-desc");
+        return el;
+      });
+      this.setAttribute("aria-describedby", desc.id);
       const attribution = this.getAttribute("attribution");
       // `attribution="engine"` means the engine draws its own credit (an
       // AttributionControl): the seam renders nothing, so the two never double.
@@ -1625,6 +1632,7 @@ class ContourMapArea extends ContourBase {
         this._map = null;
         this._capabilities = null;
         this.removeAttribute("data-capabilities");
+        if (this._descTimer) { clearTimeout(this._descTimer); this._descTimer = null; }
         this.dispatchEvent(new CustomEvent("contour:map-detach", { bubbles: true, composed: true }));
       };
       if (!this.hasOwnProperty("map")) {
@@ -1758,6 +1766,50 @@ class ContourMapArea extends ContourBase {
           if (d.lat == null || d.lng == null) return;
           this.dispatchEvent(new CustomEvent("contour:elevation-marker", { bubbles: true, composed: true, detail: { lat: d.lat, lng: d.lng } }));
         });
+        // R37-041: auto screen-reader map description. A throttled (300 ms)
+        // live-region description of the viewport, plus visible layers authored
+        // in this host, is announced through the description node referenced by
+        // aria-describedby on the map container.
+        this._descTimer = null;
+        this._scheduleDescription = () => {
+          if (this._descTimer) { clearTimeout(this._descTimer); }
+          this._descTimer = setTimeout(() => {
+            this._descTimer = null;
+            this._updateDescription();
+          }, 300);
+        };
+        this.listen(this, "contour:map-viewport", this._scheduleDescription);
+        this._updateDescription = () => {
+          const desc = this.querySelector(".c-map-area__description");
+          if (!desc) return;
+          const vp = this.getViewport();
+          let text = "";
+          if (vp) {
+            const c = vp.center;
+            const lat = c != null ? (c.lat != null ? c.lat : c.latitude) : null;
+            const lng = c != null ? (c.lng != null ? c.lng : c.longitude) : null;
+            const zoom = vp.zoom != null ? vp.zoom : (vp.z != null ? vp.z : null);
+            if (lat != null && lng != null && zoom != null) {
+              text = labelText(this, "map-description", "Map centred {lat}, {lng} at zoom {zoom}.")
+                .replace("{lat}", String(lat)).replace("{lng}", String(lng)).replace("{zoom}", String(zoom));
+            }
+          }
+          const names = [];
+          this.querySelectorAll(".c-layer-panel__item").forEach((item) => {
+            const tg = item.querySelector(".c-layer-panel__toggle");
+            if (tg && tg.getAttribute("aria-disabled") === "true") return;
+            if (item.classList.contains("is-out-of-range")) return;
+            const nm = item.querySelector(".c-layer-panel__name");
+            if (nm) { const n = (nm.textContent || "").trim(); if (n) names.push(n); }
+          });
+          if (names.length) {
+            text = text ? text + " " : "";
+            text += labelText(this, "map-layers", "Visible layers: {names}.").replace("{names}", names.join(", "));
+          }
+          desc.textContent = text;
+        };
+        this._updateDescription();
+        onDispose(this, () => { if (this._descTimer) { clearTimeout(this._descTimer); this._descTimer = null; } });
       }
     }
   define("contour-map-area", ContourMapArea);

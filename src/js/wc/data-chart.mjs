@@ -85,8 +85,8 @@ const normalizeChartBin = (bin) => {
  */
 class ContourChart extends ContourBase {
     static get updateMode() { return "keyed"; }
-  static get observed() { return ["series", "axis", "color", "colors", "label", "legend", "brownout", "brownout-level", "empty", "loading", "error", "retry", "skeleton", "zoomable", "data-table", "brush", "brush-min", "brush-max", "brush-start", "brush-end", "note", "annotations", "mean-marker", "median-marker", "bin-labels", "bucket-count", "limit-values", "title", "cache-key", "dir", "src"]; }
-  static get properties() { return { series: { attribute: "series" }, axis: { attribute: "axis" }, color: { attribute: "color" }, colors: { attribute: "colors" }, label: { attribute: "label" }, legend: { attribute: "legend" }, zoomable: { attribute: "zoomable", type: Boolean }, brush: { attribute: "brush", type: Boolean }, note: { attribute: "note" }, annotations: { attribute: "annotations" }, "mean-marker": { attribute: "mean-marker", type: Boolean }, "median-marker": { attribute: "median-marker", type: Boolean }, "bucket-count": { attribute: "bucket-count" }, "limit-values": { attribute: "limit-values" } }; }
+  static get observed() { return ["series", "spec", "axis", "color", "colors", "label", "legend", "brownout", "brownout-level", "empty", "loading", "error", "retry", "skeleton", "zoomable", "data-table", "brush", "brush-min", "brush-max", "brush-start", "brush-end", "note", "annotations", "mean-marker", "median-marker", "bin-labels", "bucket-count", "limit-values", "title", "cache-key", "dir", "src"]; }
+  static get properties() { return { series: { attribute: "series" }, spec: { attribute: "spec" }, axis: { attribute: "axis" }, color: { attribute: "color" }, colors: { attribute: "colors" }, label: { attribute: "label" }, legend: { attribute: "legend" }, zoomable: { attribute: "zoomable", type: Boolean }, brush: { attribute: "brush", type: Boolean }, note: { attribute: "note" }, annotations: { attribute: "annotations" }, "mean-marker": { attribute: "mean-marker", type: Boolean }, "median-marker": { attribute: "median-marker", type: Boolean }, "bucket-count": { attribute: "bucket-count" }, "limit-values": { attribute: "limit-values" } }; }
   // U-4: JS formatters. The `axis` attribute is JSON, so a consumer cannot pass a
   // function through it. These properties accept a function directly: `format`
   // formats a value-axis tick, `tooltipFormat` builds a mark's tooltip text.
@@ -186,6 +186,114 @@ class ContourChart extends ContourBase {
       const v = (this.getAttribute("legend") || "").trim().toLowerCase();
       return v === "off" || v === "false" || v === "none" || v === "0";
     }
+    // R37-059: compile a declarative chart spec into the internal series array.
+    // Spec grammar (minimal): {mark, encoding: {x?, y, color?}, data, transform?}.
+    // mark: "line"|"bar"|"area"|"donut"|"scatter"|"band"
+    // encoding.color="series" splits rows by distinct "series" field value into separate series.
+    // transform: [{type:"stack"}] cumulative-sums y per x-category for bar/area.
+    // Returns compiled series array or null on error (warning already emitted).
+    _compileSpec(spec) {
+      if (!spec || typeof spec !== "object") {
+        warnBadJson(this, "spec", new Error("spec must be an object"));
+        renderJsonError(this, "chart", "spec");
+        return null;
+      }
+      const { mark, encoding, data, transform } = spec;
+      const validMarks = ["line", "bar", "area", "donut", "scatter", "band"];
+      if (!validMarks.includes(mark)) {
+        warnBadJson(this, "spec", new Error(`unknown mark: ${mark}`));
+        renderJsonError(this, "chart", "spec");
+        return null;
+      }
+      if (!Array.isArray(data) || data.length === 0) {
+        warnBadJson(this, "spec", new Error("data must be a non-empty array"));
+        renderJsonError(this, "chart", "spec");
+        return null;
+      }
+      if (!encoding || typeof encoding !== "object") {
+        warnBadJson(this, "spec", new Error("encoding is required"));
+        renderJsonError(this, "chart", "spec");
+        return null;
+      }
+      const yField = encoding.y;
+      if (!yField) {
+        warnBadJson(this, "spec", new Error("encoding.y is required"));
+        renderJsonError(this, "chart", "spec");
+        return null;
+      }
+      const xField = encoding.x || "x";
+      const colorField = encoding.color;
+      let rows = data;
+      // Transform: stack (cumulative sum y per x-category) for bar/area only
+      if (Array.isArray(transform)) {
+        const hasStack = transform.some((t) => t && t.type === "stack");
+        if (hasStack) {
+          if (mark === "bar" || mark === "area") {
+            const groups = new Map();
+            for (const row of rows) {
+              const cat = row[xField];
+              if (!groups.has(cat)) groups.set(cat, []);
+              groups.get(cat).push(row);
+            }
+            const stacked = [];
+            for (const [cat, groupRows] of groups) {
+              let cum = 0;
+              for (const row of groupRows) {
+                const yVal = Number(row[yField]) || 0;
+                cum += yVal;
+                stacked.push({ ...row, [yField]: cum });
+              }
+            }
+            rows = stacked;
+          } else {
+            console.warn(`[contour] contour-chart: transform "stack" ignored for mark "${mark}" (only bar/area supported)`);
+          }
+        }
+      }
+      // If color encoding is "series", split rows by distinct "series" field value
+      if (colorField === "series") {
+        const seriesMap = new Map();
+        for (const row of rows) {
+          const seriesKey = row.series;
+          if (seriesKey == null) continue;
+          if (!seriesMap.has(seriesKey)) seriesMap.set(seriesKey, { label: String(seriesKey), values: [], type: mark });
+          const s = seriesMap.get(seriesKey);
+          const yVal = row[yField];
+          if (!isMissing(yVal)) s.values.push(Number(yVal));
+        }
+        const series = Array.from(seriesMap.values());
+        if (series.length === 0) {
+          warnBadJson(this, "spec", new Error("no series generated from data (rows missing 'series' field)"));
+          renderJsonError(this, "chart", "spec");
+          return null;
+        }
+        // For donut: single series with all values (slices), legend comes from data order
+        if (mark === "donut") {
+          const allValues = rows.map(row => row[yField]).filter(v => !isMissing(v)).map(Number);
+          return [{ label: encoding.y || "Series", values: allValues, type: "donut" }];
+        }
+        const typeMap = { line: "line", bar: "bar", area: "line", scatter: "scatter", band: "band" };
+        series.forEach(s => { s.type = typeMap[mark]; });
+        if (mark === "area") series.forEach(s => { s.style = "area"; });
+        return series;
+      }
+      // No color encoding: single series
+      const values = rows.map(row => row[yField]).filter(v => !isMissing(v)).map(Number);
+      if (values.length === 0) {
+        warnBadJson(this, "spec", new Error("no valid y values in data"));
+        renderJsonError(this, "chart", "spec");
+        return null;
+      }
+      const typeMap = { line: "line", bar: "bar", area: "line", donut: "donut", scatter: "scatter", band: "band" };
+      const series = [{ label: encoding.y || "Series", values, type: typeMap[mark] }];
+      if (mark === "area") series[0].style = "area";
+      if (mark === "band") {
+        warnBadJson(this, "spec", new Error("band mark requires lower/upper in data rows (not yet supported in spec)"));
+        renderJsonError(this, "chart", "spec");
+        return null;
+      }
+      return series;
+    }
 // Chart brownout shed: chrome (gridlines) at level ≥2; marks-only at ≥3 (axis, note, brush). Legend/tooltip shed at build sites.
     _applyBrownout() {
       const chrome = this.shed("chrome", 2);
@@ -207,8 +315,11 @@ class ContourChart extends ContourBase {
         return (parsed && typeof parsed === "object") ? parsed : null;
       } catch (e) { return null; }
     }
+    // R37-059: compiled spec series lives on the instance, never written
+    // back to the observed `series` attribute (that re-enters render).
+    _seriesJson() { return this._compiledSeriesAttr || this.getAttribute("series"); }
     _valueDomain() {
-      const series = this.getAttribute("series");
+      const series = this._seriesJson();
       if (!series) return null;
       try {
         const parsed = JSON.parse(series);
@@ -288,7 +399,7 @@ class ContourChart extends ContourBase {
         const n = Math.max(2, Math.min(20, Math.floor(x.ticks)));
         let min = 0, max = n - 1;
         try {
-          const parsed = JSON.parse(this.getAttribute("series") || "[]");
+          const parsed = JSON.parse(this._seriesJson() || "[]");
           const hist = Array.isArray(parsed) ? parsed.find((s) => s && s.type === "histogram" && Array.isArray(s.bins) && s.bins.length) : null;
           if (hist) { min = Number(hist.bins[0].x0); max = Number(hist.bins[hist.bins.length - 1].x1); }
           else if (Array.isArray(parsed) && parsed[0] && Array.isArray(parsed[0].values)) max = Math.max(1, parsed[0].values.length - 1);
@@ -370,7 +481,7 @@ class ContourChart extends ContourBase {
       this.style.setProperty("--chart-ticks", String(ticks.length));
     }
     _renderLegend() {
-      const series = this.getAttribute("series");
+      const series = this._seriesJson();
       let legend = this.querySelector(".c-chart__legend");
       // R25-14 opt-out and R25-03 shed both remove the legend outright, so a level change or attribute write re-renders it back in.
       if (!series || this._legendOff() || this.shed("legend", 2)) { if (legend) legend.remove(); return; }
@@ -488,11 +599,29 @@ class ContourChart extends ContourBase {
         if (ax) ax.remove();
       }
       // Value axis: when `axis` is {y:{domain,ticks,format}} (or the series carries values), print the ticks and publish --chart-ticks.
+      // R37-059: declarative spec attribute takes precedence over series when both present.
+      // Compile spec -> series array early so _renderValueAxis and _renderLegend see it.
+      this._compiledSeriesAttr = null;
+      let seriesAttr = this.getAttribute("series");
+      if (this.hasAttribute("spec")) {
+        try {
+          const specRaw = this.getAttribute("spec");
+          const spec = JSON.parse(specRaw);
+          const compiled = this._compileSpec(spec);
+          if (compiled === null) return; // error already rendered by _compileSpec
+          seriesAttr = JSON.stringify(compiled);
+          this._compiledSeriesAttr = seriesAttr;
+        } catch (e) {
+          warnBadJson(this, "spec", e);
+          renderJsonError(this, "chart", "spec");
+          return;
+        }
+      }
       this._renderValueAxis();
       // Legend from series[].label, so a chart with named series is readable without the consumer hand-building a legend.
       this._renderLegend();
       // A bindable histogram may be driven by `bins` alone: a binder pushes the engine's distribution rather than serialising a `series` attribute, so with no series declared the pushed bins become the series this render reads.
-      let series = this.getAttribute("series");
+      let series = seriesAttr;
       if (!series && this._pushedBins && this._pushedBins.length) {
         series = JSON.stringify([{ type: "histogram", bins: this._pushedBins }]);
       }
@@ -1460,7 +1589,7 @@ svg.setAttribute("role", "group");
         // keys (B3-03). Without this gate one Enter fires contour:select twice.
         if (e.target !== this) return;
         let seriesCount = 0;
-        try { seriesCount = JSON.parse(this.getAttribute("series") || "[]").length; } catch (e) { seriesCount = 0; }
+        try { seriesCount = JSON.parse(this._seriesJson() || "[]").length; } catch (e) { seriesCount = 0; }
         if (seriesCount === 0) return;
         if (this._activeSeries === undefined) this._activeSeries = 0;
         let next = this._activeSeries;

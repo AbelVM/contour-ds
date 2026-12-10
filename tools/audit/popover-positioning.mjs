@@ -1,14 +1,17 @@
-// Popover positioning & dismiss gate (R34-08).
+// Popover positioning & dismiss gate (R34-08; R37-084 WebKit lane).
 //
 // A popover that opens off the right edge, or a nested popover that stacks past
 // the viewport, is a real defect a jsdom test cannot see — jsdom has no layout.
-// So this gate asks Chromium at the two widths the contract names (390 and
-// 1440), in both themes, and asserts the opened popover stays inside the
-// viewport, the page does not gain horizontal scroll, a nested popover stays in
-// view too, and Escape returns focus to the trigger and closes the card.
+// So this gate asks Chromium AND WebKit at the two widths the contract names
+// (390 and 1440), in both themes, and asserts the opened popover stays inside
+// the viewport, the page does not gain horizontal scroll, a nested popover
+// stays in view too, and Escape returns focus to the trigger and closes the
+// card. The WebKit lane exists because anchor positioning + position-try
+// support differs there (Safari shipped it later than Chromium): if the CSS
+// path is unsupported, the JS flip fallback must hold the same contract.
 //
 // Run: node tools/audit/popover-positioning.mjs   (exit 1 on failure)
-import { chromium } from "./lib/browser.mjs";
+import { chromium, webkit } from "./lib/browser.mjs";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { join, extname } from "node:path";
@@ -50,11 +53,16 @@ const fail = (m) => {
   console.error("FAIL:", m);
 };
 
-const browser = await chromium.launch({ args: ["--no-sandbox"] });
+const ENGINES = [
+  { name: "chromium", launch: () => chromium.launch({ args: ["--no-sandbox"] }) },
+  { name: "webkit", launch: () => webkit.launch() },
+];
 let measured = 0;
 
-for (const width of WIDTHS) {
-  for (const theme of THEMES) {
+for (const engine of ENGINES) {
+  const browser = await engine.launch();
+  for (const width of WIDTHS) {
+    for (const theme of THEMES) {
     const page = await browser.newPage({
       viewport: { width, height: 900 },
       reducedMotion: "reduce",
@@ -63,7 +71,7 @@ for (const width of WIDTHS) {
     await page.goto(`http://127.0.0.1:${PORT}/__r34_fixture`, { waitUntil: "load" });
     await page.waitForTimeout(800);
 
-    const label = `${width}px/${theme}`;
+    const label = `${engine.name} ${width}px/${theme}`;
     const res = await page.evaluate(async () => {
       const doc = document.documentElement;
       const anchor = document.createElement("button");
@@ -135,18 +143,20 @@ for (const width of WIDTHS) {
 
     console.log(`${label}: popover ${Math.round(res.pr.w)}x${Math.round(res.pr.h)} inside ${res.vw}x${res.vh}, overflow ${res.overflow}`);
     await page.close();
+    }
   }
+  await browser.close();
 }
 
-await browser.close();
 await new Promise((r) => server.close(r));
 
-if (measured !== WIDTHS.length * THEMES.length) {
-  fail(`measured ${measured} of ${WIDTHS.length * THEMES.length} width/theme pairs — the sweep did not cover its axes`);
+const expectedPairs = ENGINES.length * WIDTHS.length * THEMES.length;
+if (measured !== expectedPairs) {
+  fail(`measured ${measured} of ${expectedPairs} engine/width/theme pairs — the sweep did not cover its axes`);
 }
 if (failures.length) {
   console.error(`popover-positioning: ${failures.length} problem(s)`);
   process.exit(1);
 }
-console.log(`popover-positioning: ${measured} width/theme pairs — popovers stay in view, no horizontal scroll, Escape restores trigger focus. OK`);
+console.log(`popover-positioning: ${measured} engine/width/theme pairs — popovers stay in view, no horizontal scroll, Escape restores trigger focus. OK`);
 process.exit(0);
