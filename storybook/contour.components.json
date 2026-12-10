@@ -4,13 +4,13 @@
   "generatedBy": "tools/build.mjs, from tools/lib/inventory.mjs",
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
-    "blocks": 276,
-    "elements": 1091,
+    "blocks": 277,
+    "elements": 1096,
     "variants": 168,
-    "states": 531,
-    "tokens": 3309,
-    "vars": 16,
-    "inputs": 41,
+    "states": 535,
+    "tokens": 3322,
+    "vars": 17,
+    "inputs": 47,
     "tokensIndexed": 230
   },
   "blocks": [
@@ -3063,7 +3063,7 @@
         "components-misc-widgets.css",
         "utilities.css"
       ],
-      "rules": 21,
+      "rules": 24,
       "elements": [
         "c-carousel__dot",
         "c-carousel__dots",
@@ -3072,7 +3072,8 @@
         "c-carousel__slide",
         "c-carousel__slide--media",
         "c-carousel__status",
-        "c-carousel__track"
+        "c-carousel__track",
+        "c-carousel__track--slide"
       ],
       "variants": [],
       "states": [
@@ -3145,6 +3146,7 @@
         "--color-primary",
         "--color-text-muted",
         "--density",
+        "--dur-base",
         "--dur-fast",
         "--ease-out-expo",
         "--ease-standard",
@@ -3549,7 +3551,7 @@
         "components-misc-contract.css",
         "utilities.css"
       ],
-      "rules": 105,
+      "rules": 109,
       "elements": [
         "c-chart__annotation",
         "c-chart__axis",
@@ -3859,6 +3861,7 @@
       "vars": [],
       "inputs": [
         "--c",
+        "--chart-index",
         "--chart-x-pad-left",
         "--chart-x-pad-right",
         "--h",
@@ -8232,7 +8235,7 @@
         "components-navigation.css",
         "utilities.css"
       ],
-      "rules": 14,
+      "rules": 16,
       "elements": [
         "c-disclosure__body",
         "c-disclosure__icon",
@@ -8241,6 +8244,7 @@
       "variants": [],
       "states": [
         "::-webkit-details-marker",
+        "::details-content",
         "::marker",
         ":not([open])",
         "[open]"
@@ -8708,7 +8712,7 @@
         "components-data-dashboard.css",
         "utilities.css"
       ],
-      "rules": 19,
+      "rules": 20,
       "elements": [
         "c-donut__center",
         "c-donut__empty",
@@ -8859,7 +8863,8 @@
         "--donut-stroke-width"
       ],
       "inputs": [
-        "--c"
+        "--c",
+        "--chart-index"
       ],
       "renderedIn": {
         "guide": true,
@@ -9151,7 +9156,7 @@
         "components-data-widgets.css",
         "utilities.css"
       ],
-      "rules": 20,
+      "rules": 21,
       "elements": [
         "c-drawer__body",
         "c-drawer__close",
@@ -9167,6 +9172,7 @@
         ":focus-visible",
         ":hover",
         ":popover-open",
+        "[dir=\"rtl\"]",
         "[hidden]"
       ],
       "attributes": [
@@ -9246,6 +9252,7 @@
         "--color-text-subtle",
         "--density",
         "--dur-base",
+        "--dur-fast",
         "--ease-out-expo",
         "--ease-standard",
         "--font-display",
@@ -9263,7 +9270,9 @@
         "--weight-semibold",
         "--z-drawer"
       ],
-      "vars": [],
+      "vars": [
+        "--drawer-dir"
+      ],
       "inputs": [],
       "renderedIn": {
         "guide": true,
@@ -9609,7 +9618,7 @@
         "components-misc-feedback.css",
         "utilities.css"
       ],
-      "rules": 24,
+      "rules": 31,
       "elements": [
         "c-empty__icon",
         "c-empty__illustration",
@@ -13302,8 +13311,9 @@
         "components-data-maps.css",
         "utilities.css"
       ],
-      "rules": 25,
+      "rules": 27,
       "elements": [
+        "c-kpi__count",
         "c-kpi__empty",
         "c-kpi__error",
         "c-kpi__foot",
@@ -13345,9 +13355,12 @@
         "polarity",
         "delta-tone",
         "cache-key",
-        "no-cache"
+        "no-cache",
+        "count-up"
       ],
-      "booleanAttributes": [],
+      "booleanAttributes": [
+        "count-up"
+      ],
       "numberAttributes": [],
       "defaultValue": null,
       "controlledProperties": [
@@ -14487,17 +14500,23 @@
       "attributes": [
         "label",
         "state",
-        "live"
+        "live",
+        "wake-lock",
+        "unread"
       ],
       "booleanAttributes": [
-        "live"
+        "live",
+        "wake-lock"
       ],
-      "numberAttributes": [],
+      "numberAttributes": [
+        "unread"
+      ],
       "defaultValue": null,
       "controlledProperties": [
         "label",
         "live",
-        "state"
+        "state",
+        "unread"
       ],
       "propertyMetadata": {
         "label": {
@@ -14518,6 +14537,14 @@
         },
         "live": {
           "type": "boolean",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "unread": {
+          "type": "number",
           "reflect": true,
           "controlled": false,
           "null": "clear",
@@ -14798,26 +14825,39 @@
         "components-data-maps.css",
         "components-misc-contract.css"
       ],
-      "rules": 7,
+      "rules": 8,
       "elements": [
-        "c-map-footer__brand"
+        "c-map-footer__brand",
+        "c-map-footer__chip"
       ],
       "variants": [],
       "states": [
         ":focus-visible"
       ],
       "attributes": [
-        "brand"
+        "brand",
+        "dropped"
       ],
       "booleanAttributes": [],
-      "numberAttributes": [],
+      "numberAttributes": [
+        "dropped"
+      ],
       "defaultValue": null,
       "controlledProperties": [
-        "brand"
+        "brand",
+        "dropped"
       ],
       "propertyMetadata": {
         "brand": {
           "type": "string",
+          "reflect": true,
+          "controlled": false,
+          "null": "clear",
+          "collection": "none",
+          "json": false
+        },
+        "dropped": {
+          "type": "number",
           "reflect": true,
           "controlled": false,
           "null": "clear",
@@ -14836,15 +14876,20 @@
       "keyboard": [],
       "tokens": [
         "--color-border",
+        "--color-border-subtle",
         "--color-surface-1",
+        "--color-surface-2",
         "--color-text-muted",
         "--density",
+        "--radius-pill",
         "--space-2xs",
         "--space-sm",
         "--weight-medium"
       ],
       "vars": [],
-      "inputs": [],
+      "inputs": [
+        "--text-xs"
+      ],
       "renderedIn": {
         "guide": true,
         "templates": [
@@ -17177,6 +17222,48 @@
       }
     },
     {
+      "name": "c-presence",
+      "maturity": "complete-widget",
+      "sheets": [
+        "components-display.css"
+      ],
+      "rules": 2,
+      "elements": [
+        "c-presence__cursor"
+      ],
+      "variants": [],
+      "states": [],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [
+        "--color-on-primary",
+        "--color-primary",
+        "--radius-pill",
+        "--space-2xs",
+        "--space-3xs",
+        "--type-micro",
+        "--weight-semibold"
+      ],
+      "vars": [],
+      "inputs": [
+        "--x",
+        "--y"
+      ],
+      "renderedIn": {
+        "guide": false,
+        "templates": []
+      }
+    },
+    {
       "name": "c-pressable",
       "maturity": "complete-widget",
       "sheets": [
@@ -17488,7 +17575,8 @@
       ],
       "vars": [],
       "inputs": [
-        "--progress"
+        "--progress",
+        "--progress-pct"
       ],
       "renderedIn": {
         "guide": true,
@@ -20205,8 +20293,9 @@
         "components-navigation.css",
         "utilities.css"
       ],
-      "rules": 23,
+      "rules": 33,
       "elements": [
+        "c-segmented__indicator",
         "c-segmented__option"
       ],
       "variants": [],
@@ -20214,6 +20303,7 @@
         "::-webkit-scrollbar",
         ":active",
         ":disabled",
+        ":has(.c-segmented__indicator)",
         ":has(> input[type=\"radio\"])",
         ":has(> input[type=\"radio\"]:checked)",
         ":has(> input[type=\"radio\"]:focus-visible)",
@@ -20305,6 +20395,7 @@
         "--color-text-strong",
         "--control-height",
         "--dur-fast",
+        "--ease-out-expo",
         "--ease-standard",
         "--focus-width",
         "--icon-sm",
@@ -21408,7 +21499,7 @@
         "components-misc-feedback.css",
         "utilities.css"
       ],
-      "rules": 15,
+      "rules": 16,
       "elements": [],
       "variants": [
         "c-skeleton--circle",
@@ -21421,7 +21512,8 @@
       ],
       "states": [
         "::after",
-        ":last-child"
+        ":last-child",
+        "[dir=\"rtl\"]"
       ],
       "attributes": [
         "size",
@@ -27696,6 +27788,7 @@
       "c-header",
       "c-input",
       "c-landing-hero",
+      "c-map-footer",
       "c-menu",
       "c-panel",
       "c-readout",
@@ -27929,6 +28022,7 @@
       "c-command",
       "c-fab",
       "c-pagination",
+      "c-presence",
       "c-segmented",
       "c-skip-link",
       "c-stepper",
@@ -27990,6 +28084,7 @@
       "c-notification-center",
       "c-pagination",
       "c-plate",
+      "c-presence",
       "c-price",
       "c-progress",
       "c-prose",
@@ -28309,6 +28404,7 @@
       "c-layer-panel",
       "c-layer-switch",
       "c-legend",
+      "c-map-footer",
       "c-map-popup",
       "c-menu",
       "c-notification-center",
@@ -28946,6 +29042,7 @@
     "--dur-base": [
       "c-alert",
       "c-card",
+      "c-carousel",
       "c-chart",
       "c-command",
       "c-dialog",
@@ -28996,6 +29093,7 @@
       "c-docs-nav",
       "c-donut",
       "c-drag-handle",
+      "c-drawer",
       "c-dropdown",
       "c-fab",
       "c-faq",
@@ -29099,6 +29197,7 @@
       "c-popover",
       "c-progress",
       "c-scheme-toggle",
+      "c-segmented",
       "c-sheet",
       "c-shortcut-panel",
       "c-sortable-list",
@@ -29561,11 +29660,13 @@
       "c-kpi",
       "c-legend",
       "c-live-badge",
+      "c-map-footer",
       "c-map-legend",
       "c-map-panel",
       "c-offline",
       "c-panel",
       "c-pill",
+      "c-presence",
       "c-progress",
       "c-provenance",
       "c-range",
@@ -29886,6 +29987,7 @@
       "c-pill",
       "c-pivot",
       "c-popover",
+      "c-presence",
       "c-price",
       "c-provenance",
       "c-radio",
@@ -29986,6 +30088,7 @@
       "c-panel",
       "c-pill",
       "c-pivot",
+      "c-presence",
       "c-price",
       "c-provenance",
       "c-radio",
@@ -30587,6 +30690,7 @@
       "c-panel",
       "c-pill",
       "c-pivot",
+      "c-presence",
       "c-price",
       "c-pullquote",
       "c-range-scale",
@@ -30891,6 +30995,7 @@
       "c-pager",
       "c-panel",
       "c-popover",
+      "c-presence",
       "c-price",
       "c-prose",
       "c-provenance",

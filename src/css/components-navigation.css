@@ -203,6 +203,9 @@
      by a narrow parent the group scrolls horizontally instead of wrapping
      labels into 1-character columns, and never shrinks as a flex item. */
   .c-segmented {
+    /* R37-113: positioned so the sliding indicator pill anchors inside the
+       scroller's content box (it scrolls with the options). */
+    position: relative;
     display: inline-flex;
     flex: 0 0 auto;
     /* R37-003: never stretch in a flex-column parent (blockified flex items
@@ -222,6 +225,27 @@
   }
   .c-segmented::-webkit-scrollbar {
     display: none;
+  }
+
+  /* R37-113: sliding indicator pill. JS (wireSegmented) positions it over the
+     pressed option; without JS the option's own background carries the state
+     (fallback unchanged). Decorative only — aria-hidden, never focusable. */
+  .c-segmented__indicator {
+    position: absolute;
+    inset-block: calc(var(--space-3xs) * 0.75);
+    inset-inline-start: 0;
+    inline-size: 0;
+    border-radius: calc(var(--radius-pill) - var(--space-3xs) * 0.75);
+    background: var(--color-primary);
+    transform-origin: inline-start center;
+    transition: transform var(--dur-fast) var(--ease-out-expo), inline-size var(--dur-fast) var(--ease-out-expo);
+    pointer-events: none;
+  }
+  .c-segmented:has(.c-segmented__indicator) .c-segmented__option[aria-pressed="true"],
+  .c-segmented:has(.c-segmented__indicator) .c-segmented__option[aria-checked="true"],
+  .c-segmented:has(.c-segmented__indicator) .c-segmented__option:has(> input[type="radio"]:checked) {
+    background: transparent;
+    color: var(--color-on-primary);
   }
 
   .c-segmented > button,
@@ -415,6 +439,21 @@
     opacity: 0;
     overflow: hidden;
     padding-block-end: 0;
+  }
+
+  /* R37-082: ::details-content animated disclosure — JS-free height
+     animation for native <details> where the engine supports it. The
+     interpolate-size body above remains the fallback for other engines. */
+  .c-disclosure::details-content {
+    interpolate-size: allow-keywords;
+    transition:
+      block-size var(--dur-base) var(--ease-out-expo),
+      opacity var(--dur-base) var(--ease-standard),
+      content-visibility var(--dur-base) allow-discrete;
+  }
+  .c-disclosure:not([open])::details-content {
+    block-size: 0;
+    opacity: 0;
   }
 
   /* -- Scheme toggle ------------------------------------------------------- */

@@ -1,0 +1,292 @@
+{
+  "version": "2.0",
+  "statement": "Degradation ladder (R37-128): L0 full → L1 brownout shed → L2 offline stale/queued → L3 error boundary. Every data block declares its rungs; Libreship drives them.",
+  "blocks": [
+    {
+      "block": "c-kpi",
+      "ladder": [
+        "L0 full",
+        "L1 brownout",
+        "L2 offline",
+        "L3 error"
+      ],
+      "sheds": [
+        "sparkline",
+        "delta decoration"
+      ],
+      "offline": "last value with offline marker",
+      "error": "error state with retry"
+    },
+    {
+      "block": "c-chart",
+      "ladder": [
+        "L0 full",
+        "L1 brownout",
+        "L2 offline",
+        "L3 error"
+      ],
+      "sheds": [
+        "per-mark decoration",
+        "animation"
+      ],
+      "offline": "last render with offline marker",
+      "error": "error state with retry"
+    },
+    {
+      "block": "c-table",
+      "ladder": [
+        "L0 full",
+        "L1 brownout",
+        "L2 offline",
+        "L3 error"
+      ],
+      "sheds": [
+        "virtualization extras",
+        "row decoration"
+      ],
+      "offline": "last rows with offline marker",
+      "error": "error state with retry"
+    },
+    {
+      "block": "c-data-grid",
+      "ladder": [
+        "L0 full",
+        "L1 brownout",
+        "L2 offline",
+        "L3 error"
+      ],
+      "sheds": [
+        "virtualization window",
+        "column decoration"
+      ],
+      "offline": "last window with offline marker",
+      "error": "error state with retry"
+    },
+    {
+      "block": "c-tree",
+      "ladder": [
+        "L0 full",
+        "L1 brownout",
+        "L2 offline",
+        "L3 error"
+      ],
+      "sheds": [
+        "expansion animation"
+      ],
+      "offline": "last expansion state",
+      "error": "error state with retry"
+    },
+    {
+      "block": "c-tree-grid",
+      "ladder": [
+        "L0 full",
+        "L1 brownout",
+        "L2 offline",
+        "L3 error"
+      ],
+      "sheds": [
+        "virtualization window"
+      ],
+      "offline": "last window with offline marker",
+      "error": "error state with retry"
+    },
+    {
+      "block": "c-map-shell",
+      "ladder": [
+        "L0 full",
+        "L1 brownout",
+        "L2 offline",
+        "L3 error"
+      ],
+      "sheds": [
+        "overlay decoration",
+        "animation"
+      ],
+      "offline": "last viewport with offline marker",
+      "error": "error state with retry"
+    },
+    {
+      "block": "c-legend",
+      "ladder": [
+        "L0 full",
+        "L1 brownout",
+        "L2 offline",
+        "L3 error"
+      ],
+      "sheds": [
+        "ramp decoration"
+      ],
+      "offline": "last legend with offline marker",
+      "error": "error state with retry"
+    },
+    {
+      "block": "c-meter",
+      "ladder": [
+        "L0 full",
+        "L1 brownout",
+        "L2 offline",
+        "L3 error"
+      ],
+      "sheds": [
+        "fill animation"
+      ],
+      "offline": "last value with offline marker",
+      "error": "error state with retry"
+    },
+    {
+      "block": "c-progress",
+      "ladder": [
+        "L0 full",
+        "L1 brownout",
+        "L2 offline",
+        "L3 error"
+      ],
+      "sheds": [
+        "sweep animation"
+      ],
+      "offline": "last value with offline marker",
+      "error": "error state with retry"
+    },
+    {
+      "block": "c-sparkline",
+      "ladder": [
+        "L0 full",
+        "L1 brownout",
+        "L2 offline",
+        "L3 error"
+      ],
+      "sheds": [
+        "whole sparkline (value text remains)"
+      ],
+      "offline": "value text with offline marker",
+      "error": "value text with error marker"
+    },
+    {
+      "block": "c-dash-toolbar",
+      "ladder": [
+        "L0 full",
+        "L1 brownout",
+        "L2 offline",
+        "L3 error"
+      ],
+      "sheds": [
+        "secondary actions"
+      ],
+      "offline": "last state with offline marker",
+      "error": "error state with retry"
+    },
+    {
+      "block": "c-saved-view",
+      "ladder": [
+        "L0 full",
+        "L1 brownout",
+        "L2 offline",
+        "L3 error"
+      ],
+      "sheds": [
+        "thumbnail"
+      ],
+      "offline": "name/meta with offline marker",
+      "error": "error state with retry"
+    },
+    {
+      "block": "c-annotation",
+      "ladder": [
+        "L0 full",
+        "L1 brownout",
+        "L2 offline",
+        "L3 error"
+      ],
+      "sheds": [
+        "thread decoration"
+      ],
+      "offline": "last threads with offline marker",
+      "error": "error state with retry"
+    },
+    {
+      "block": "c-survey",
+      "ladder": [
+        "L0 full",
+        "L1 brownout",
+        "L2 offline",
+        "L3 error"
+      ],
+      "sheds": [
+        "decoration"
+      ],
+      "offline": "last facts with offline marker",
+      "error": "error state with retry"
+    },
+    {
+      "block": "c-instrument",
+      "ladder": [
+        "L0 full",
+        "L1 brownout",
+        "L2 offline",
+        "L3 error"
+      ],
+      "sheds": [
+        "decoration"
+      ],
+      "offline": "last reading with offline marker",
+      "error": "error state with retry"
+    },
+    {
+      "block": "c-delta",
+      "ladder": [
+        "L0 full",
+        "L1 brownout",
+        "L2 offline",
+        "L3 error"
+      ],
+      "sheds": [
+        "icon"
+      ],
+      "offline": "signed value with offline marker",
+      "error": "signed value with error marker"
+    },
+    {
+      "block": "c-price",
+      "ladder": [
+        "L0 full",
+        "L1 brownout",
+        "L2 offline",
+        "L3 error"
+      ],
+      "sheds": [
+        "decoration"
+      ],
+      "offline": "last price with offline marker",
+      "error": "error state with retry"
+    },
+    {
+      "block": "c-pivot",
+      "ladder": [
+        "L0 full",
+        "L1 brownout",
+        "L2 offline",
+        "L3 error"
+      ],
+      "sheds": [
+        "decoration"
+      ],
+      "offline": "last pivot with offline marker",
+      "error": "error state with retry"
+    },
+    {
+      "block": "c-carousel",
+      "ladder": [
+        "L0 full",
+        "L1 brownout",
+        "L2 offline",
+        "L3 error"
+      ],
+      "sheds": [
+        "autoplay",
+        "slide animation"
+      ],
+      "offline": "current slide with offline marker",
+      "error": "error state with retry"
+    }
+  ]
+}

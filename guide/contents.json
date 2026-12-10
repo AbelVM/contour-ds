@@ -130,14 +130,19 @@
         "num": "24"
       },
       {
+        "id": "gates",
+        "name": "Gate & budget dashboard",
+        "num": "25"
+      },
+      {
         "id": "apireference",
         "name": "API reference",
-        "num": "25"
+        "num": "26"
       },
       {
         "id": "componentindex",
         "name": "Component index",
-        "num": "26"
+        "num": "27"
       }
     ],
     "mobile": [
@@ -259,6 +264,11 @@
       {
         "id": "webcomponents",
         "name": "Web components",
+        "num": null
+      },
+      {
+        "id": "gates",
+        "name": "Gate & budget dashboard",
         "num": null
       },
       {
@@ -396,6 +406,10 @@
           {
             "id": "install",
             "name": "Install"
+          },
+          {
+            "id": "gates",
+            "name": "Gate & budget dashboard"
           },
           {
             "id": "apireference",
@@ -875,17 +889,35 @@
       }
     },
     {
-      "id": "apireference",
+      "id": "gates",
       "num": "25",
-      "marker": "API REFERENCE",
+      "marker": "GATES",
       "band": "plain",
+      "file": "sections/gates.html",
+      "chrome": {
+        "badge": "c-icon-badge--accent",
+        "icon": "i-gauge",
+        "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-gauge\" /></svg>",
+        "part": "Adoption",
+        "num": "25",
+        "title": "Gate & budget dashboard",
+        "descs": [
+          "Static snapshot generated from <code>tools/check-size.mjs</code> and the doctor gate inventory (R37-073). Regenerate with <code>node tools/gen-gate-dashboard.mjs</code>."
+        ]
+      }
+    },
+    {
+      "id": "apireference",
+      "num": "26",
+      "marker": "API REFERENCE",
+      "band": "sunken",
       "file": "sections/apireference.html",
       "chrome": {
         "badge": "c-icon-badge--accent",
         "icon": "i-terminal",
         "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-terminal\" /></svg>",
         "part": "Adoption",
-        "num": "25",
+        "num": "26",
         "title": "API reference",
         "descs": [
           "Per-element reference generated from <code>contour.components.json</code>: host-set\n                inputs, sheet-defaulted vars, variants, element count and token count.",
@@ -895,16 +927,16 @@
     },
     {
       "id": "componentindex",
-      "num": "26",
+      "num": "27",
       "marker": "COMPONENT INDEX",
-      "band": "sunken",
+      "band": "plain",
       "file": "sections/componentindex.html",
       "chrome": {
         "badge": "c-icon-badge--accent",
         "icon": "i-grid",
         "badgeSvg": "<svg aria-hidden=\"true\"><use href=\"#i-grid\" /></svg>",
         "part": "Adoption",
-        "num": "26",
+        "num": "27",
         "title": "Component index",
         "descs": [
           "Every shipped block, grouped by the family section that documents it in context,\n                with its selector and a jump to that section. A navigational index derived from\n                <code class=\"c-kbd\">contour.components.json</code> — the specimens themselves live\n                in their family sections and the <a href=\"#webcomponents\">web-component catalogue</a>."

@@ -1,6 +1,8 @@
 import "../dist/contour.css";
 import "../dist/contour-wc.esm.js";
 import iconSprite from "../src/svg/icons.svg?raw";
+// R37-064: Contour panel data (tokens/events/a11y per block) from dist/ artifacts.
+import { withContourPanel } from "./contour-addon.js";
 
 if (typeof document !== "undefined" && !document.querySelector("#contour-icon-sprite")) {
   const sprite = document.createElement("div");
@@ -68,6 +70,7 @@ const globalTypes = {
 };
 
 const decorators = [
+  withContourPanel,
   (story, context) => {
     const theme = context.globals.theme || "light";
     document.documentElement.setAttribute("data-theme", theme);

@@ -152,10 +152,12 @@
        clear of the notch, home indicator and side inset (0 on desktop). */
     padding-block: var(--safe-area-top) var(--safe-area-bottom);
     padding-inline-end: var(--safe-area-right);
-/* Open/close transition (BY-50). Enhancement-only: engines without `transition-behavior: allow-discrete` drop the declaration. Fade, not translate: sheet is light host in normal flow. */
+/* Open/close transition (BY-50). Enhancement-only: engines without `transition-behavior: allow-discrete` drop the declaration. R37-116: exit mirrors enter (translateY + fade) at --dur-fast. */
     opacity: 0;
-    transition: opacity var(--dur-base) var(--ease-standard),
-      display var(--dur-base) var(--ease-standard) allow-discrete;
+    transform: translateY(12px);
+    transition: opacity var(--dur-fast) var(--ease-standard),
+      transform var(--dur-fast) var(--ease-standard),
+      display var(--dur-fast) var(--ease-standard) allow-discrete;
   }
 
   .c-sheet.is-open {

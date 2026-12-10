@@ -1,21 +1,21 @@
 {
   "version": "1.17.1",
-  "sourceRevision": "97b503cc394e7ea49aed822a5f0c243c326e3b9d",
+  "sourceRevision": "658db1410f161f5b5d737f46794cd9535a7f7af8",
   "sources": {
     "src/css/base.css": {
-      "bytes": 15139,
-      "mtimeMs": 1796823998816.0166,
-      "sha256": "52fc5e05fbcdcdca"
+      "bytes": 15549,
+      "mtimeMs": 1796945980376.654,
+      "sha256": "076678ae819d0b99"
     },
     "src/css/components-brand.css": {
-      "bytes": 9204,
-      "mtimeMs": 1796912992964.8005,
-      "sha256": "9f538353fc2ba798"
+      "bytes": 9552,
+      "mtimeMs": 1796945980376.7761,
+      "sha256": "4df3b14070703a61"
     },
     "src/css/components-buttons.css": {
-      "bytes": 15235,
-      "mtimeMs": 1796853246993.4402,
-      "sha256": "ccb5d9559e322f4f"
+      "bytes": 15381,
+      "mtimeMs": 1796945980376.8992,
+      "sha256": "3cc454c15996e0a0"
     },
     "src/css/components-cards.css": {
       "bytes": 12284,
@@ -23,19 +23,19 @@
       "sha256": "50b41252925c4af1"
     },
     "src/css/components-data-charts.css": {
-      "bytes": 35531,
-      "mtimeMs": 1796923122062.005,
-      "sha256": "d95adf06e0378192"
+      "bytes": 36047,
+      "mtimeMs": 1796945980377.126,
+      "sha256": "74257b0817884272"
     },
     "src/css/components-data-dashboard.css": {
-      "bytes": 14125,
-      "mtimeMs": 1796853546560.3794,
-      "sha256": "3423fde8cf988f86"
+      "bytes": 14643,
+      "mtimeMs": 1796945980377.126,
+      "sha256": "244ad3bc7d2f4a1d"
     },
     "src/css/components-data-maps.css": {
-      "bytes": 61230,
-      "mtimeMs": 1796935026818.2383,
-      "sha256": "94ebfc4cfd61a40c"
+      "bytes": 61731,
+      "mtimeMs": 1796945980377.6628,
+      "sha256": "d72154a452cac81e"
     },
     "src/css/components-data-tables.css": {
       "bytes": 11428,
@@ -43,9 +43,9 @@
       "sha256": "e2fa9fa013eba4d0"
     },
     "src/css/components-data-widgets.css": {
-      "bytes": 16721,
-      "mtimeMs": 1796918334458.5415,
-      "sha256": "5411bea40ee56b8f"
+      "bytes": 17066,
+      "mtimeMs": 1796945980377.7915,
+      "sha256": "22f9ca04faffbbb4"
     },
     "src/css/components-data.css": {
       "bytes": 54,
@@ -53,9 +53,9 @@
       "sha256": "98121087e73e2c9e"
     },
     "src/css/components-display.css": {
-      "bytes": 30972,
-      "mtimeMs": 1796845107502.3328,
-      "sha256": "8f4f6b714a515ac8"
+      "bytes": 32215,
+      "mtimeMs": 1796945980378.0083,
+      "sha256": "c193bd4595b3c017"
     },
     "src/css/components-docs.css": {
       "bytes": 25413,
@@ -63,9 +63,9 @@
       "sha256": "7e5e63119d95eef4"
     },
     "src/css/components-forms.css": {
-      "bytes": 17475,
-      "mtimeMs": 1796825433696.3784,
-      "sha256": "779291b253b98ba5"
+      "bytes": 17939,
+      "mtimeMs": 1796945980378.148,
+      "sha256": "17920c1e719767dc"
     },
     "src/css/components-landing.css": {
       "bytes": 11919,
@@ -83,9 +83,9 @@
       "sha256": "e6e289cd83c960bb"
     },
     "src/css/components-misc-feedback.css": {
-      "bytes": 6758,
-      "mtimeMs": 1796929377748.5125,
-      "sha256": "7ac4c3f9b0d588ee"
+      "bytes": 7511,
+      "mtimeMs": 1796945980378.148,
+      "sha256": "d9e5099179aae9a9"
     },
     "src/css/components-misc-inputs.css": {
       "bytes": 12570,
@@ -98,24 +98,24 @@
       "sha256": "ae2f385ee64cb921"
     },
     "src/css/components-misc-shell.css": {
-      "bytes": 7625,
-      "mtimeMs": 1796825370676.4407,
-      "sha256": "e2f90969e47d7f64"
+      "bytes": 7718,
+      "mtimeMs": 1796945980378.148,
+      "sha256": "76dfbfcc820d6cb5"
     },
     "src/css/components-misc-widgets.css": {
-      "bytes": 28570,
-      "mtimeMs": 1796937233534.279,
-      "sha256": "8909108e4d269dfb"
+      "bytes": 29146,
+      "mtimeMs": 1796945980378.4963,
+      "sha256": "0e8209601d3e97c7"
     },
     "src/css/components-navigation.css": {
-      "bytes": 16042,
-      "mtimeMs": 1796853246991.4402,
-      "sha256": "d649cc79285047c7"
+      "bytes": 17793,
+      "mtimeMs": 1796945980378.619,
+      "sha256": "8bbf73954a34815e"
     },
     "src/css/components-overlay.css": {
-      "bytes": 6562,
-      "mtimeMs": 1796806548669.0881,
-      "sha256": "c4fc0e3b752cbd17"
+      "bytes": 6790,
+      "mtimeMs": 1796946313147.7112,
+      "sha256": "4ab2553ad619203f"
     },
     "src/css/components-shell.css": {
       "bytes": 17640,
@@ -158,9 +158,9 @@
       "sha256": "266f62de41db9525"
     },
     "src/css/tokens.css": {
-      "bytes": 40254,
-      "mtimeMs": 1796926640385.0764,
-      "sha256": "be01003b21a4a2ff"
+      "bytes": 40595,
+      "mtimeMs": 1796945980378.9648,
+      "sha256": "d35b20518019632a"
     },
     "src/css/utilities.css": {
       "bytes": 21459,
@@ -208,9 +208,9 @@
       "sha256": "a132b0c7b642eb3d"
     },
     "src/js/wc/behaviours.mjs": {
-      "bytes": 56643,
-      "mtimeMs": 1796903445834.7395,
-      "sha256": "f8b20eb99b3a78df"
+      "bytes": 56654,
+      "mtimeMs": 1796945980379.3425,
+      "sha256": "7bf148110c70f145"
     },
     "src/js/wc/content.mjs": {
       "bytes": 65905,
@@ -218,9 +218,9 @@
       "sha256": "16c1f84c06f3d840"
     },
     "src/js/wc/core.mjs": {
-      "bytes": 110590,
-      "mtimeMs": 1796931628092.4243,
-      "sha256": "8918938d60dff7ae"
+      "bytes": 112444,
+      "mtimeMs": 1796945980380.086,
+      "sha256": "903cbd047ab6c8ca"
     },
     "src/js/wc/dashboard.mjs": {
       "bytes": 35552,
@@ -258,9 +258,9 @@
       "sha256": "a0de42dbeeee5653"
     },
     "src/js/wc/data-readout.mjs": {
-      "bytes": 14008,
-      "mtimeMs": 1796503494559.9739,
-      "sha256": "0a50d2b39bc084a2"
+      "bytes": 15894,
+      "mtimeMs": 1796945980380.2158,
+      "sha256": "320811939fad3bbc"
     },
     "src/js/wc/data-series.mjs": {
       "bytes": 65828,
@@ -276,6 +276,11 @@
       "bytes": 642,
       "mtimeMs": 1796326633555.705,
       "sha256": "76543def9e379e41"
+    },
+    "src/js/wc/device.mjs": {
+      "bytes": 4971,
+      "mtimeMs": 1796943673321.8772,
+      "sha256": "2dc531ded22c674f"
     },
     "src/js/wc/docs.mjs": {
       "bytes": 17617,
@@ -328,9 +333,9 @@
       "sha256": "ec57b0a9fb0f2616"
     },
     "src/js/wc/map.mjs": {
-      "bytes": 164919,
-      "mtimeMs": 1796932006693.397,
-      "sha256": "568dbd5153f8892b"
+      "bytes": 166223,
+      "mtimeMs": 1796945980381.1672,
+      "sha256": "303a1c52496382d2"
     },
     "src/js/wc/misc.mjs": {
       "bytes": 19109,
@@ -338,9 +343,9 @@
       "sha256": "5d882410952148eb"
     },
     "src/js/wc/navigation-menu.mjs": {
-      "bytes": 43828,
-      "mtimeMs": 1796904864703.006,
-      "sha256": "9983e05d93c39682"
+      "bytes": 43759,
+      "mtimeMs": 1796945980381.4822,
+      "sha256": "0bb84ce2405b66c2"
     },
     "src/js/wc/navigation-shell.mjs": {
       "bytes": 28781,
@@ -378,19 +383,19 @@
       "sha256": "c61577f905f16c4d"
     },
     "src/js/wc/ui-atoms.mjs": {
-      "bytes": 39964,
-      "mtimeMs": 1796910336376.07,
-      "sha256": "b8cd4e8193a1ce71"
+      "bytes": 40658,
+      "mtimeMs": 1796945980381.74,
+      "sha256": "f99fda8009441b6d"
     },
     "src/js/wc/ui-data.mjs": {
-      "bytes": 101188,
-      "mtimeMs": 1796563054468.2334,
-      "sha256": "d7a4be36cb9054bb"
+      "bytes": 102578,
+      "mtimeMs": 1796945980382.3118,
+      "sha256": "cf659d79a204f5e6"
     },
     "src/js/wc/ui-feedback.mjs": {
-      "bytes": 24560,
-      "mtimeMs": 1796806478280.0015,
-      "sha256": "1aa3fa62f0738065"
+      "bytes": 24629,
+      "mtimeMs": 1796945980382.527,
+      "sha256": "d4abde142636ed08"
     },
     "src/js/wc/ui-inputs.mjs": {
       "bytes": 92030,
@@ -423,39 +428,39 @@
       "sha256": "e3c004dac0dd251e"
     },
     "index.html": {
-      "bytes": 1872480,
-      "mtimeMs": 1796938702579.3418,
-      "sha256": "6042b60250e03887"
+      "bytes": 1882660,
+      "mtimeMs": 1796946489609.755,
+      "sha256": "6c8e925779ba33cd"
     }
   },
   "outputs": {
-    "contour.css": 543732,
-    "contour.min.css": 353942,
+    "contour.css": 551965,
+    "contour.min.css": 357650,
     "contour.js": 97727,
     "contour.min.js": 40555,
-    "contour.tokens.json": 67919,
+    "contour.tokens.json": 68483,
     "contour.themes.json": 24313,
-    "contour.components.json": 698959,
-    "docs/index.json": 7302,
+    "contour.components.json": 701456,
+    "docs/index.json": 7490,
     "registry/registry.json": 8952,
     "svg/contour-mark.svg": 1727,
-    "surfaces/contour-core.min.css": 238485,
-    "surfaces/contour-data.min.css": 327558,
-    "surfaces/contour-docs.min.css": 256205,
-    "surfaces/contour-landing.min.css": 247130,
-    "contour-wc-content.esm.min.js": 66001,
-    "contour-wc-core.esm.min.js": 98269,
-    "contour-wc-dashboard.esm.min.js": 278680,
-    "contour-wc-data.esm.min.js": 257744,
-    "contour-wc-docs.esm.min.js": 35585,
-    "contour-wc-feedback.esm.min.js": 68509,
-    "contour-wc-forms.esm.min.js": 89640,
-    "contour-wc-interaction.esm.min.js": 54916,
-    "contour-wc-layout.esm.min.js": 35266,
-    "contour-wc-map.esm.min.js": 118747,
-    "contour-wc-misc.esm.min.js": 37770,
-    "contour-wc-navigation.esm.min.js": 98445,
-    "contour-wc-ui.esm.min.js": 249677
+    "surfaces/contour-core.min.css": 241274,
+    "surfaces/contour-data.min.css": 331266,
+    "surfaces/contour-docs.min.css": 258994,
+    "surfaces/contour-landing.min.css": 249919,
+    "contour-wc-content.esm.min.js": 66057,
+    "contour-wc-core.esm.min.js": 101299,
+    "contour-wc-dashboard.esm.min.js": 279640,
+    "contour-wc-data.esm.min.js": 258704,
+    "contour-wc-docs.esm.min.js": 35641,
+    "contour-wc-feedback.esm.min.js": 68565,
+    "contour-wc-forms.esm.min.js": 89696,
+    "contour-wc-interaction.esm.min.js": 54972,
+    "contour-wc-layout.esm.min.js": 35322,
+    "contour-wc-map.esm.min.js": 119429,
+    "contour-wc-misc.esm.min.js": 37826,
+    "contour-wc-navigation.esm.min.js": 98423,
+    "contour-wc-ui.esm.min.js": 250765
   },
   "storybookSources": {
     "stories/accordion.stories.js": {
@@ -820,8 +825,8 @@
     },
     "stories/foundations.mdx": {
       "bytes": 375,
-      "mtimeMs": 1796936109821.0107,
-      "sha256": "809228834a81884f"
+      "mtimeMs": 1796945980382.527,
+      "sha256": "622840997eff1917"
     },
     "stories/gauge.stories.js": {
       "bytes": 4223,
@@ -995,7 +1000,7 @@
     },
     "stories/registered-elements.stories.js": {
       "bytes": 33339,
-      "mtimeMs": 1796938704794.3584,
+      "mtimeMs": 1796944894747.638,
       "sha256": "b3e8d02a4d565bce"
     },
     "stories/route-panel.stories.js": {
@@ -1118,6 +1123,11 @@
       "mtimeMs": 1795778694624.5344,
       "sha256": "f71bbc3ef5c1bf07"
     },
+    ".storybook/contour-addon.js": {
+      "bytes": 2083,
+      "mtimeMs": 1796944251035.3223,
+      "sha256": "81f29d4f1a39b568"
+    },
     ".storybook/main.js": {
       "bytes": 1157,
       "mtimeMs": 1796317392327.364,
@@ -1134,9 +1144,9 @@
       "sha256": "80c2246911021ab6"
     },
     ".storybook/preview.js": {
-      "bytes": 4826,
-      "mtimeMs": 1793707336956.883,
-      "sha256": "07f3ae1392123974"
+      "bytes": 4985,
+      "mtimeMs": 1796945980364.9248,
+      "sha256": "cc61f9a6c5f8e67b"
     }
   }
 }

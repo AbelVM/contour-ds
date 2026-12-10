@@ -1,0 +1,22 @@
+{
+  "name": "contour-ds",
+  "displayName": "Contour Design System",
+  "description": "Tag, attribute and value completion plus hover for Contour components in HTML, powered by the shipped dist/contour.html-data.json and dist/contour.web-types.json.",
+  "version": "0.0.1",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:html"
+  ],
+  "contributes": {
+    "htmlDataPaths": [
+      "../../dist/contour.html-data.json"
+    ],
+    "webTypesPaths": [
+      "../../dist/contour.web-types.json"
+    ]
+  }
+}

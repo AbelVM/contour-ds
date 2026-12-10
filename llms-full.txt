@@ -9,7 +9,7 @@ Generated from dist/docs/. See llms.txt for the index.
 
 # overview
 
-Section `overview` — marker `00`, position 1 of 27 in the guide.
+Section `overview` — marker `00`, position 1 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -28,7 +28,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -37,7 +37,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Principles
 
-Section `principles` — marker `01`, position 2 of 27 in the guide.
+Section `principles` — marker `01`, position 2 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -81,7 +81,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -90,7 +90,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Colour
 
-Section `colour` — marker `02`, position 3 of 27 in the guide.
+Section `colour` — marker `02`, position 3 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -137,7 +137,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -146,7 +146,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Typography
 
-Section `type` — marker `03`, position 4 of 27 in the guide.
+Section `type` — marker `03`, position 4 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -181,7 +181,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -190,7 +190,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Space & shape
 
-Section `space` — marker `04`, position 5 of 27 in the guide.
+Section `space` — marker `04`, position 5 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -229,7 +229,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -238,7 +238,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Motion
 
-Section `motion` — marker `05`, position 6 of 27 in the guide.
+Section `motion` — marker `05`, position 6 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -291,7 +291,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -300,7 +300,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Actions
 
-Section `actions` — marker `06`, position 7 of 27 in the guide.
+Section `actions` — marker `06`, position 7 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -341,7 +341,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -350,7 +350,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Forms
 
-Section `forms` — marker `07`, position 8 of 27 in the guide.
+Section `forms` — marker `07`, position 8 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -435,7 +435,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -444,7 +444,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Status & labels
 
-Section `status` — marker `08`, position 9 of 27 in the guide.
+Section `status` — marker `08`, position 9 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -486,7 +486,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -495,7 +495,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Surfaces
 
-Section `surfaces` — marker `09`, position 10 of 27 in the guide.
+Section `surfaces` — marker `09`, position 10 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -559,7 +559,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -568,7 +568,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Navigation
 
-Section `navigation` — marker `10`, position 11 of 27 in the guide.
+Section `navigation` — marker `10`, position 11 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -649,7 +649,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -658,7 +658,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Feedback
 
-Section `feedback` — marker `11`, position 12 of 27 in the guide.
+Section `feedback` — marker `11`, position 12 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -748,7 +748,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -757,7 +757,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Overlays
 
-Section `overlays` — marker `12`, position 13 of 27 in the guide.
+Section `overlays` — marker `12`, position 13 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -844,7 +844,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -853,7 +853,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Data display
 
-Section `data` — marker `13`, position 14 of 27 in the guide.
+Section `data` — marker `13`, position 14 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -978,7 +978,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -987,7 +987,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Field
 
-Section `field` — marker `14`, position 15 of 27 in the guide.
+Section `field` — marker `14`, position 15 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -1065,7 +1065,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1074,7 +1074,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Documentation
 
-Section `docs` — marker `15`, position 16 of 27 in the guide.
+Section `docs` — marker `15`, position 16 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -1182,7 +1182,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1191,7 +1191,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Landing
 
-Section `landing` — marker `16`, position 17 of 27 in the guide.
+Section `landing` — marker `16`, position 17 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -1261,7 +1261,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1270,7 +1270,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Patterns
 
-Section `patterns` — marker `17`, position 18 of 27 in the guide.
+Section `patterns` — marker `17`, position 18 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -1347,7 +1347,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1356,7 +1356,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Affordances
 
-Section `affordances` — marker `18`, position 19 of 27 in the guide.
+Section `affordances` — marker `18`, position 19 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -1478,7 +1478,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1487,7 +1487,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Recipes
 
-Section `recipes` — marker `19`, position 20 of 27 in the guide.
+Section `recipes` — marker `19`, position 20 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -1704,7 +1704,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1713,7 +1713,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Playground
 
-Section `playground` — marker `20`, position 21 of 27 in the guide.
+Section `playground` — marker `20`, position 21 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -1760,7 +1760,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1769,7 +1769,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Theming
 
-Section `theming` — marker `21`, position 22 of 27 in the guide.
+Section `theming` — marker `21`, position 22 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -1826,7 +1826,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1835,7 +1835,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Web components
 
-Section `webcomponents` — marker `22`, position 23 of 27 in the guide.
+Section `webcomponents` — marker `22`, position 23 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -1974,7 +1974,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -1983,7 +1983,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Map engine
 
-Section `mapengine` — marker `23`, position 24 of 27 in the guide.
+Section `mapengine` — marker `23`, position 24 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -2038,7 +2038,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -2047,7 +2047,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Install
 
-Section `install` — marker `24`, position 25 of 27 in the guide.
+Section `install` — marker `24`, position 25 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -2081,7 +2081,47 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+
+
+---
+
+# Gate & budget dashboard
+
+# Gate & budget dashboard
+
+Section `gates` — marker `25`, position 26 of 28 in the guide.
+Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
+private until v1.0). See `index.json` for the whole set and the shared statement.
+
+## What the guide says
+
+Static snapshot generated from tools/check-size.mjs and the doctor gate inventory (R37-073). Regenerate with node tools/gen-gate-dashboard.mjs.
+
+Static snapshot generated from tools/check-size.mjs and the doctor gate inventory.
+
+63 gates registered in tools/doctor.mjs. Run node tools/doctor.mjs --node-only for live pass/fail state.
+
+## Subsections
+
+- Bundle budgets
+- Gate inventory
+
+## Blocks documented here
+
+5 block(s). Their facts live in `../contour.components.json`;
+only the names are here, because the same figure in two files is how a document
+starts disagreeing with itself.
+
+- `.c-eyebrow`
+- `.c-icon-badge`
+- `.c-section-head`
+- `.c-table`
+- `.c-table-wrap`
+
+---
+
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -2090,7 +2130,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # API reference
 
-Section `apireference` — marker `25`, position 26 of 27 in the guide.
+Section `apireference` — marker `26`, position 27 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -2121,7 +2161,7 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 
 
 ---
@@ -2130,7 +2170,7 @@ Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+0
 
 # Component index
 
-Section `componentindex` — marker `26`, position 27 of 27 in the guide.
+Section `componentindex` — marker `27`, position 28 of 28 in the guide.
 Generated from `index.html`; prose quoted, counts from the inventory, no URL (the project is
 private until v1.0). See `index.json` for the whole set and the shared statement.
 
@@ -2153,5 +2193,5 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `6042b60250e03887` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `6c8e925779ba33cd` · last committed 2026-12-10T22:39:51+01:00 · no URL: the project is private until v1.0.
 

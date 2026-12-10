@@ -105,7 +105,7 @@
     }
   }
 
-/* 2. SITE HEADER */
+  /* 2. SITE HEADER */
   .c-header {
     /* R36-059: the container lives on the header, not __inner — @container
        reaches descendants only, so a query on __inner could never restyle
@@ -119,6 +119,11 @@
     border-block-end: 1px solid var(--color-border-subtle);
     /* R34-83: a sticky header sits under the status bar / notch on mobile. */
     padding-block-start: var(--safe-area-top);
+    /* R37-117: scrolled shadow transition — box-shadow is cheap to animate
+       (no layout, paint-only on the sticky layer); the shadow only appears
+       when content scrolls under the header, so the transition runs on the
+       class toggle, not on every scroll frame. */
+    transition: box-shadow var(--dur-fast) var(--ease-standard);
   }
 
 /* Scrolled header gets shadow (BY-29): scroll listener toggles class; shadows reserved for things that float. */

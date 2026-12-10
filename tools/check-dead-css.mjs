@@ -35,9 +35,32 @@ const DYNAMIC_PATTERNS = [
   [/^c-activity-feed__dot--(error|info|success|warning)$/, "generated from an activity severity attribute"],
   [/^c-provenance__confidence--(high|low|medium)$/, "generated from a provenance confidence attribute"],
   [/^c-split-pane--(horizontal|vertical)$/, "generated from a split-pane orientation attribute"],
+  [/^c-presence(__cursor)?$/, "rendered by the consumer's presence transport (R37-050 spike); no static consumer by design"],
 ];
 
-const withoutComments = (text) => text.replace(/\/\*[\s\S]*?\*\//g, " ");
+// String-aware comment strip: a `/*` inside a quoted string (e.g. a
+// speculation-rules href_matches in index.html) must not open a comment.
+const withoutComments = (text) => {
+  let out = "";
+  let i = 0;
+  while (i < text.length) {
+    const c = text[i];
+    if (c === '"' || c === "'") {
+      let j = i + 1;
+      while (j < text.length && text[j] !== c) { if (text[j] === "\\") j++; j++; }
+      out += text.slice(i, j + 1);
+      i = j + 1;
+    } else if (c === "/" && text[i + 1] === "*") {
+      const e = text.indexOf("*/", i + 2);
+      i = e < 0 ? text.length : e + 2;
+      out += " ";
+    } else {
+      out += c;
+      i++;
+    }
+  }
+  return out;
+};
 
 function filesUnder(dir) {
   if (!existsSync(dir)) return [];
@@ -54,7 +77,12 @@ function consumerText() {
     return existsSync(path) && !path.endsWith(".html") && !path.endsWith(".js")
       ? filesUnder(path)
       : [path];
-  }).filter((path) => existsSync(path)).map((path) => withoutComments(readFileSync(path, "utf8"))).join("\n");
+  }).filter((path) => existsSync(path)).map((path) => {
+    // HTML consumers: strip only HTML comments. A CSS-comment strip over
+    // prose eats apostrophes as string delimiters and swallows consumers.
+    const text = readFileSync(path, "utf8");
+    return path.endsWith(".html") ? text.replace(/<!--[\s\S]*?-->/g, " ") : withoutComments(text);
+  }).join("\n");
 }
 
 function cssClasses() {

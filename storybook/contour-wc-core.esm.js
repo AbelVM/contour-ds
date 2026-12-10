@@ -53,6 +53,36 @@ export var CONTOUR_VERSION = "1.17.1";
     }
   };
 
+/**
+ * Unified copy-feedback helper (R37-119).
+ * @param {Element} trigger
+ * @param {boolean} ok
+ */
+export function copyFeedback(trigger, ok) {
+  if (!trigger) return;
+  const icon = trigger.querySelector ? trigger.querySelector("use") : null;
+  const originalHref = icon && icon.getAttribute("href");
+  if (!trigger._copyStatus) {
+    const span = document.createElement("span");
+    span.className = "visually-hidden";
+    span.setAttribute("aria-live", "polite");
+    trigger.appendChild(span);
+    trigger._copyStatus = span;
+  }
+  if (ok && icon) icon.setAttribute("href", "#i-check");
+  trigger.dataset.copied = String(ok);
+  const status = trigger._copyStatus;
+  status.textContent = ok ? "Copied" : "Copy failed";
+  const timer = setTimeout(() => {
+    if (!trigger.isConnected) return;
+    if (icon && originalHref) icon.setAttribute("href", originalHref);
+    delete trigger.dataset.copied;
+    if (status) status.textContent = "";
+    trigger._copyTimer = null;
+  }, 1600);
+  if (trigger._copyTimer) clearTimeout(trigger._copyTimer);
+  trigger._copyTimer = timer;
+}
   // Monotonic counter for unique IDs (avoids Math.random() collision risk).
   let _contourIdCounter = 0;
   /** Return a unique, document-safe id with the supplied prefix. */
@@ -985,6 +1015,20 @@ export const CONTOUR_MESSAGES = Object.freeze({
     // Subclasses override to declare reflected properties: static get properties() { return { value: { attribute: "value", ...
     static get properties() {
       return {};
+    }
+
+    // R37-070: runtime introspection — every registered element's observed
+    // attributes and declared properties, for DevTools panels and agents.
+    static describe() {
+      const elements = (window.ContourElements || []).map((tag) => {
+        const ctor = (typeof customElements !== "undefined") ? customElements.get(tag) : null;
+        let observed = [];
+        let properties = [];
+        try { observed = ctor && ctor.observed ? [...ctor.observed] : []; } catch (e) { observed = []; }
+        try { properties = ctor && ctor.properties ? Object.keys(ctor.properties) : []; } catch (e) { properties = []; }
+        return { tag, observed, properties };
+      });
+      return { elements, version: (window.Contour && window.Contour.version) || "1.0" };
     }
 
     // Update policy : "scaffold" components may rebuild their generated DOM on attribute change (the default lifecycle). Hi...
@@ -2905,8 +2949,27 @@ export function wireSegmented(host) {
       // author chose none. Arrow keys then move it along with focus.
       const chosenOpt = opts.find((b) => b.getAttribute("aria-pressed") === "true") || opts[0];
       opts.forEach((b) => { b.tabIndex = b === chosenOpt ? 0 : -1; });
+      positionIndicator(g, chosenOpt);
     }
     return seen;
+  };
+  // R37-113: sliding indicator pill. Positioned over the pressed option inside
+  // the scroller's content box, so it tracks scroll. No measurement → no pill
+  // (the option background fallback carries the state).
+  const positionIndicator = (g, opt) => {
+    if (!g || !opt) return;
+    let pill = g.querySelector(".c-segmented__indicator");
+    if (!pill) {
+      pill = document.createElement("span");
+      pill.className = "c-segmented__indicator";
+      pill.setAttribute("aria-hidden", "true");
+      g.insertBefore(pill, g.firstChild);
+    }
+    const x = opt.offsetLeft;
+    const w = opt.offsetWidth;
+    if (!w) { pill.style.inlineSize = "0px"; return; }
+    pill.style.inlineSize = w + "px";
+    pill.style.transform = `translateX(${x}px)`;
   };
   // A classic `<script src="dist/contour-wc.js">` in `<head>` upgrades the host
   if (!normalize()) {
@@ -2925,6 +2988,7 @@ export function wireSegmented(host) {
       o.setAttribute("aria-pressed", String(on));
       o.tabIndex = on ? 0 : -1;
     });
+    positionIndicator(seg, btn);
     wcEmit(host, "contour:change", { value: btn.dataset.value || btn.textContent.trim() });
   };
   wcListen(host, "click", (e) => {
@@ -3644,24 +3708,6 @@ export function wireCopy(host) {
         .map((n) => n.textContent).join("")).join("\n");
     };
     const text = readSource(src) || (src ? "" : owner.textContent) || "";
-    // The confirmation is the one the system script paints for the guide's own
-    const confirm = (ok) => {
-      const icon = btn.querySelector("use");
-      const originalHref = icon && icon.getAttribute("href");
-      const originalLabel = btn.getAttribute("aria-label") || btn.title || "";
-      if (ok && icon) icon.setAttribute("href", "#i-check");
-      btn.setAttribute("aria-label", ok ? "Copied" : "Copy failed");
-      btn.dataset.copied = String(ok);
-      const timer = setTimeout(() => {
-        if (!btn.isConnected) return;
-        if (icon && originalHref) icon.setAttribute("href", originalHref);
-        btn.setAttribute("aria-label", originalLabel);
-        delete btn.dataset.copied;
-        btn._copyTimer = null;
-      }, 1600);
-      if (btn._copyTimer) clearTimeout(btn._copyTimer);
-      btn._copyTimer = timer;
-    };
     const doCopy = async () => {
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3685,7 +3731,7 @@ export function wireCopy(host) {
         return false;
       }
     };
-    doCopy().then((ok) => confirm(ok));
+    doCopy().then((ok) => copyFeedback(btn, ok));
     wcEmit(host, "contour:copy", { text });
   });
 }
@@ -4738,6 +4784,136 @@ export function withResilience(Base) {
     }
     isOffline() { return !!this._offline; }
   };
+}
+
+/**
+ * ContourDevice — opt-in device APIs (R37-076…080).
+ *
+ * Every helper is feature-detected and degrades to a no-op (or the platform
+ * fallback) when the API is absent. Nothing here runs on import: a consumer
+ * opts in per call, and `prefers-reduced-motion` / `prefers-reduced-data`
+ * are honoured where the platform exposes them.
+ *
+ *   syncTabs(name, onMessage)   BroadcastChannel cross-tab sync (R37-076),
+ *                               storage-event fallback.
+ *   wakeLock(host)              Screen Wake Lock for live monitoring
+ *                               (R37-077); auto-releases on hide/disconnect.
+ *   setBadge(count)             App Badging for unread activity (R37-078);
+ *                               opt-out via `data-no-badge`.
+ *   haptic(kind)                Vibration confirmations (R37-079), opt-in
+ *                               only, reduced-motion respected.
+ *   saveFile(name, content)     File System Access export (R37-080) with
+ *                               download fallback.
+ */
+
+const has = (obj, key) => typeof obj !== "undefined" && obj !== null && key in obj;
+
+function reducedMotion() {
+  try { return typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; }
+}
+
+/** Cross-tab sync over BroadcastChannel, storage-event fallback (R37-076). */
+export function syncTabs(name, onMessage) {
+  const channelName = "contour:" + name;
+  let bc = null;
+  try {
+    if (has(window, "BroadcastChannel")) bc = new BroadcastChannel(channelName);
+  } catch (e) { bc = null; }
+  const handler = (e) => {
+    try { onMessage(e && e.data !== undefined ? e.data : e); } catch (err) { /* consumer handler */ }
+  };
+  if (bc) {
+    bc.onmessage = handler;
+    return {
+      post: (data) => { try { bc.postMessage(data); } catch (e) { /* closed */ } },
+      close: () => { try { bc.close(); } catch (e) { /* closed */ } },
+    };
+  }
+  const storageHandler = (e) => {
+    if (!e || e.key !== channelName || !e.newValue) return;
+    try { handler({ data: JSON.parse(e.newValue) }); } catch (err) { /* malformed */ }
+  };
+  window.addEventListener("storage", storageHandler);
+  return {
+    post: (data) => {
+      try { localStorage.setItem(channelName, JSON.stringify({ data, at: Date.now() })); } catch (e) { /* private mode */ }
+    },
+    close: () => window.removeEventListener("storage", storageHandler),
+  };
+}
+
+/** Screen Wake Lock for live monitoring (R37-077). Returns a release fn. */
+export function wakeLock(host) {
+  if (!has(navigator, "wakeLock")) return () => {};
+  let sentinel = null;
+  let released = false;
+  const acquire = async () => {
+    if (released || sentinel) return;
+    try { sentinel = await navigator.wakeLock.request("screen"); } catch (e) { sentinel = null; }
+  };
+  const onVis = () => {
+    if (document.hidden) {
+      if (sentinel) { sentinel.release().catch(() => {}); sentinel = null; }
+    } else {
+      acquire();
+    }
+  };
+  document.addEventListener("visibilitychange", onVis);
+  acquire();
+  return () => {
+    released = true;
+    document.removeEventListener("visibilitychange", onVis);
+    if (sentinel) { sentinel.release().catch(() => {}); sentinel = null; }
+  };
+}
+
+/** App Badging for unread activity (R37-078). No-op without the API or opt-out. */
+export function setBadge(count, host) {
+  if (host && host.hasAttribute && host.hasAttribute("data-no-badge")) return;
+  if (!has(navigator, "setAppBadge")) return;
+  try {
+    if (count > 0) navigator.setAppBadge(count).catch(() => {});
+    else navigator.clearAppBadge().catch(() => {});
+  } catch (e) { /* unsupported */ }
+}
+
+/** Haptic confirmations (R37-079): opt-in only, reduced-motion respected. */
+export function haptic(kind) {
+  if (reducedMotion()) return;
+  if (!has(navigator, "vibrate")) return;
+  const patterns = { confirm: 10, success: [10, 30, 10], error: [40, 20, 40], tick: 5 };
+  try { navigator.vibrate(patterns[kind] || patterns.confirm); } catch (e) { /* unsupported */ }
+}
+
+/** File System Access export (R37-080) with download fallback. */
+export async function saveFile(filename, content, type) {
+  const mime = type || "text/plain";
+  if (has(window, "showSaveFilePicker")) {
+    try {
+      const handle = await window.showSaveFilePicker({ suggestedName: filename });
+      const writable = await handle.createWritable();
+      await writable.write(content);
+      await writable.close();
+      return true;
+    } catch (e) {
+      if (e && e.name === "AbortError") return false;
+      /* fall through to download */
+    }
+  }
+  try {
+    const blob = content instanceof Blob ? content : new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return true;
+  } catch (e) {
+    return false;
+  }
 }
 
 

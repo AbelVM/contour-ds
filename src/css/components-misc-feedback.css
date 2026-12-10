@@ -30,11 +30,13 @@
     animation: c-sweep var(--dur-sweep) var(--ease-in-out) infinite;
   }
 
+  /* R37-122: logical sweep direction — RTL mirrors via the sign var. */
   @keyframes c-sweep {
     to {
-      transform: translateX(100%);
+      transform: translateX(calc(var(--sweep-dir, 1) * 100%));
     }
   }
+  [dir="rtl"] .c-skeleton { --sweep-dir: -1; }
 
   .c-skeleton--title {
     block-size: calc(1.35rem * var(--density, 1));
@@ -185,6 +187,19 @@
     place-items: center;
     margin-block-end: var(--space-sm);
   }
+
+  /* R37-044: spot illustrations generated from a real field
+     (tools/gen-spot-illustrations.py) — iso-lines, never hand-drawn.
+     Decorative: the title/text carry the meaning. */
+  .c-empty__illustration svg {
+    inline-size: var(--space-illustration, 8rem);
+    block-size: auto;
+    color: var(--color-text-subtle);
+    opacity: 0.7;
+  }
+  .c-empty--error .c-empty__illustration svg { color: var(--color-danger-text); }
+  .c-empty--offline .c-empty__illustration svg { color: var(--color-warning-text); }
+  .c-empty--complete .c-empty__illustration svg { color: var(--color-success-text); }
 
   /* R34-111: severity is not the brand tint. The base .c-empty is the neutral
      "nothing here yet" state (primary arrival); a modifier re-keys the accent

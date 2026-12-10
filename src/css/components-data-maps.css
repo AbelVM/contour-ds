@@ -1080,6 +1080,20 @@
     align-content: flex-start;
   }
 
+  /* R37-043: dropped-label transparency chip — names how many labels the
+     collision pass hid at this zoom, so hiding is accounted, not silent. */
+  .c-map-footer__chip {
+    align-self: center;
+    font-size: var(--type-xs);
+    color: var(--color-text-muted);
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-pill);
+    padding-inline: var(--space-sm);
+    padding-block: var(--space-2xs);
+    white-space: nowrap;
+  }
+
   /* BOX — padded container used inside panels (Airship-inspired) */
   .c-box {
     padding: var(--space-md);

@@ -207,7 +207,8 @@ class ContourProgress extends ContourBase {
         else if (num <= 1 && value.includes(".")) pct = num * 100;
         else pct = ((num - minV) / rangeV) * 100;
         pct = Math.max(0, Math.min(100, pct));
-        this.style.setProperty("--progress", pct + "%");
+        this.style.setProperty("--progress", String(pct / 100));
+        this.style.setProperty("--progress-pct", pct + "%");
         // A quiet acknowledgement at full: the bar gets a one-shot settle
         // pulse (CSS), a "needle reaching the mark" rather than confetti.
         this.classList.toggle("c-progress--complete", pct >= 100);

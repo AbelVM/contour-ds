@@ -218,6 +218,14 @@
        overshoot that settles), for snap-back motion that reads as physical. */
     --ease-spring: linear(0, 0.4 10%, 0.82 24%, 1.04 42%, 1.01 58%, 0.99 76%, 1 100%);
 
+    /* R37-045: motion choreography presets — timing contracts only (durations
+       and stagger steps), consumed via var() by components; check-motion
+       gates every animation that reads them. */
+    --dur-stagger-step: 40ms;
+    --dur-panel-enter: var(--dur-base);
+    --dur-panel-exit: var(--dur-fast);
+    --dur-count-up: 900ms;
+
 /* 12. LAYOUT & STACKING */
     --container-sm: 40rem;
     --container-md: 54rem;

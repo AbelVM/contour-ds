@@ -24,10 +24,15 @@
     padding-block: var(--safe-area-top) var(--safe-area-bottom);
     padding-inline-end: var(--safe-area-right);
     /* Open/close transition (BY-50). Enhancement-only like the command's: an */
+    /* R37-116: closed state carries the exit transform (logical slide via
+       --drawer-dir, flipped under RTL) so exit mirrors enter at --dur-fast. */
     opacity: 0;
-    transition: opacity var(--dur-base) var(--ease-standard),
-      display var(--dur-base) var(--ease-standard) allow-discrete;
+    transform: translateX(calc(var(--drawer-dir, 1) * 12px));
+    transition: opacity var(--dur-fast) var(--ease-standard),
+      transform var(--dur-fast) var(--ease-standard),
+      display var(--dur-fast) var(--ease-standard) allow-discrete;
   }
+  [dir="rtl"] .c-drawer { --drawer-dir: -1; }
 
   .c-drawer:popover-open,
   .c-drawer.is-open {
@@ -37,7 +42,7 @@
     transition: opacity var(--dur-base) var(--ease-out-expo), transform var(--dur-base) var(--ease-out-expo);
     @starting-style {
       opacity: 0;
-      transform: translateX(-12px);
+      transform: translateX(calc(var(--drawer-dir, 1) * 12px));
     }
   }
 

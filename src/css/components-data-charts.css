@@ -182,6 +182,7 @@
     color: var(--color-text-muted);
     background: var(--color-surface-1);
     white-space: nowrap;
+    unicode-bidi: isolate;
   }
   /* U-19: direct per-bin labels for a histogram — the count sits above its bar,
      centred on the bar top. Decorative; the data table carries the values. */
@@ -194,6 +195,7 @@
     color: var(--color-text-muted);
     white-space: nowrap;
     pointer-events: none;
+    unicode-bidi: isolate;
   }
 
   /* R34-52: a zoomable plot owns horizontal pan and pinch but never traps the
@@ -343,6 +345,7 @@
 
   .c-chart__tick {
     font-variant-numeric: tabular-nums slashed-zero;
+    unicode-bidi: isolate;
   }
 
   .c-chart__legend {
@@ -410,6 +413,12 @@
   }
   .c-chart__plot.is-revealing :is(.c-chart__bar, .c-chart__line, .c-chart__point, .c-donut__slice) {
     animation: c-chart-reveal var(--dur-base) var(--ease-out-expo) both;
+  }
+  /* R37-120: per-series stagger, capped at 5 steps. The component sets
+     --chart-index per series (or per mark inline); the delay collapses under
+     reduced motion via the global reset. Mount-only (.is-revealing). */
+  .c-chart__plot.is-revealing :is(.c-chart__bar, .c-chart__line, .c-chart__point, .c-donut__slice) {
+    animation-delay: calc(min(var(--chart-index, 0), 5) * var(--dur-stagger-step));
   }
   /* The per-mark stagger delay is set inline by the component (style.animationDelay),
      not in CSS: family-gate forbids raw ms in an animation-* declaration. */
@@ -846,7 +855,7 @@
   /* R35-022: axis labels ellipsize at 6rem, but the full value must survive in
      an accessible description / table / tooltip (enforced by chart-names). The
      ellipsis is a visual affordance only — never the sole carrier of meaning. */
-  .c-axis__label { white-space: nowrap; text-overflow: ellipsis; overflow: hidden;     max-inline-size: calc(6rem * var(--density, 1)); }
+  .c-axis__label { white-space: nowrap; text-overflow: ellipsis; overflow: hidden;     max-inline-size: calc(6rem * var(--density, 1)); unicode-bidi: isolate; }
   .c-axis__line {
     stroke: var(--chart-axis);
     stroke-width: 1;

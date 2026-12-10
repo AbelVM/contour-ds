@@ -823,7 +823,19 @@ class ContourCarousel extends ContourBase {
       Array.from(this.children).forEach((child) => {
         if (child.classList && child.classList.contains("c-carousel__slide") && child.parentElement === this) child.remove();
       });
-      const track = this.ensure(".c-carousel__track", () => { const el = document.createElement("div"); el.className = "c-carousel__track"; el.setAttribute("role", "group"); el.setAttribute("aria-roledescription", "slide container"); return el; });
+      const track = this.ensure(".c-carousel__track", () => { const el = document.createElement("div"); el.className = "c-carousel__track c-carousel__track--slide"; el.setAttribute("role", "group"); el.setAttribute("aria-roledescription", "slide container"); return el; });
+      track.classList.add("c-carousel__track--slide");
+      // R37-112: slide by transform. LTR: track moves -index*(100%+gap); RTL
+      // mirrors. Gap is var(--space-sm); percentage of track width + gap px
+      // cannot be expressed in pure CSS, so the component sets the px offset
+      // from the measured slide width (enhance re-measures on resize).
+      const rtl = (() => { try { return getComputedStyle(this).direction === "rtl"; } catch (e) { return false; } })();
+      const slideW = track.clientWidth || 0;
+      let gap = 0;
+      try { gap = parseFloat(getComputedStyle(track).columnGap) || 0; } catch (e) { gap = 0; }
+      track.style.transform = items.length > 1 && slideW > 0
+        ? `translateX(${rtl ? 1 : -1} * ${idx * (slideW + gap)}px)`
+        : "";
       const items = this._items();
       setHTML(track, "");
       const idx = this._index();
@@ -934,6 +946,19 @@ class ContourCarousel extends ContourBase {
       });
       this._onVisibility = () => this._syncCarouselTimer();
       if (typeof document !== "undefined") document.addEventListener("visibilitychange", this._onVisibility);
+      // R37-112: the slide offset is measured in px, so a resize re-renders
+      // (render() re-measures) without a transition jump.
+      if (typeof ResizeObserver === "function") {
+        let lastW = 0;
+        const ro = new ResizeObserver(() => {
+          const t = this.querySelector(".c-carousel__track");
+          const w = t ? t.clientWidth : 0;
+          if (w && w !== lastW) { lastW = w; this.render(); }
+        });
+        const t0 = this.querySelector(".c-carousel__track");
+        if (t0) ro.observe(t0);
+        onDispose(this, () => ro.disconnect());
+      }
       const go = (dir) => {
         const items = this._items();
         if (!items.length) return;

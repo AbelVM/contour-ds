@@ -1,4 +1,4 @@
-import { setHTML, ContourBase, define, onDispose, formatValue, navKey, isRtl , safeColor, warnBadJson, labelText, mercatorResolution, unwrapBounds, contourId } from './core.mjs';
+import { setHTML, ContourBase, define, onDispose, formatValue, navKey, isRtl , safeColor, warnBadJson, labelText, mercatorResolution, unwrapBounds, contourId, copyFeedback } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 import { compassNeedle, scaleBarTicks } from './svg.mjs';
 
@@ -188,28 +188,33 @@ class ContourCoordinate extends ContourBase {
       // copy button
       let btn = this.querySelector(".c-coordinate__copy");
       if (!btn) { btn = document.createElement("button"); btn.type = "button"; btn.className = "c-btn c-btn--sm c-btn--icon c-coordinate__copy"; setHTML(btn, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy" /></svg>'); btn.setAttribute("aria-label", labelText(this, "copy-coordinate", "Copy coordinate")); btn.setAttribute("data-contour-label", "true"); this.appendChild(btn); }
-      btn.onclick = () => {
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).catch(() => { fallbackCopy(text); });
-          } else {
-            fallbackCopy(text);
-          }
-        } catch (e) { fallbackCopy(text); }
-        this.dispatchEvent(new CustomEvent("contour:copy", { detail: { text }, bubbles: true, composed: true }));
-      };
-      function fallbackCopy(t) {
-        try {
-          const ta = document.createElement("textarea");
-          ta.value = t;
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-        } catch (e) {}
-      }
+       btn.onclick = () => {
+         const doCopy = async () => {
+           try {
+             if (navigator.clipboard && navigator.clipboard.writeText) {
+               await navigator.clipboard.writeText(text);
+               return true;
+             }
+           } catch (e) { /* fall through */ }
+           try {
+             const ta = document.createElement("textarea");
+             ta.value = text;
+             ta.setAttribute("readonly", "");
+             ta.style.position = "fixed";
+             ta.style.top = "-9999px";
+             ta.style.opacity = "0";
+             document.body.append(ta);
+             ta.select();
+             const ok = document.execCommand("copy");
+             ta.remove();
+             return ok;
+           } catch (e) {
+             return false;
+           }
+         };
+         doCopy().then((ok) => copyFeedback(btn, ok));
+         this.dispatchEvent(new CustomEvent("contour:copy", { detail: { text }, bubbles: true, composed: true }));
+       };
     }
   }
 define("contour-coordinate", ContourCoordinate);
@@ -2025,29 +2030,47 @@ class ContourMapPanel extends ContourBase {
   }
   define("contour-map-panel", ContourMapPanel);
 class ContourMapFooter extends ContourBase {
-    static get observed() { return ["brand"]; }
-    static get properties() { return { brand: { attribute: "brand" } }; }
+    static get observed() { return ["brand", "dropped"]; }
+    static get properties() { return { brand: { attribute: "brand" }, dropped: { attribute: "dropped", type: Number } }; }
      render() {
-      this.classList.add("c-map-footer");
-      if (!this.hasAttribute("role")) this.setAttribute("role", "contentinfo");
-      // R36-050: the footer is a horizontal scroller (overflow-x: auto) whose
-      // cells may contain no focusable descendants, so the scroller itself
-      // must be named and keyboard-focusable or its facts are unreachable
-      // by keyboard at narrow widths.
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "map-footer", "Map footer"));
-      if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
-      const brand = this.getAttribute("brand");
-      // The footer's own rule is `.c-map-footer > *`, which reaches any direct
-      // child, so the brand is a plain span: visible, and inventing no name.
-      if (brand) {
-        const b = this.ensure(".c-map-footer__brand", () => { const el = document.createElement("span"); el.className = "c-map-footer__brand"; return el; });
-        b.textContent = brand;
-      } else {
-        const b = this.querySelector(".c-map-footer__brand");
-        if (b) b.remove();
-      }
-    }
-  }
+       this.classList.add("c-map-footer");
+       if (!this.hasAttribute("role")) this.setAttribute("role", "contentinfo");
+       // R36-050: the footer is a horizontal scroller (overflow-x: auto) whose
+       // cells may contain no focusable descendants, so the scroller itself
+       // must be named and keyboard-focusable or its facts are unreachable
+       // by keyboard at narrow widths.
+       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "map-footer", "Map footer"));
+       if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
+       const brand = this.getAttribute("brand");
+       // The footer's own rule is `.c-map-footer > *`, which reaches any direct
+       // child, so the brand is a plain span: visible, and inventing no name.
+       if (brand) {
+         const b = this.ensure(".c-map-footer__brand", () => { const el = document.createElement("span"); el.className = "c-map-footer__brand"; return el; });
+         b.textContent = brand;
+       } else {
+         const b = this.querySelector(".c-map-footer__brand");
+         if (b) b.remove();
+       }
+       // R37-043: dropped-label transparency chip. Shows when labels are hidden
+       // due to collision at the current zoom. Suppressed under prefers-reduced-data.
+       const dropped = Number(this.getAttribute("dropped"));
+       const showChip = Number.isFinite(dropped) && dropped > 0;
+       const prefersReducedData = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-data: reduce)").matches;
+       const chipEl = this.querySelector(".c-map-footer__chip");
+       if (showChip && !prefersReducedData) {
+         if (!chipEl) {
+           const chip = document.createElement("span");
+           chip.className = "c-map-footer__chip";
+           chip.setAttribute("aria-live", "off");
+           this.appendChild(chip);
+         }
+         const chip = this.querySelector(".c-map-footer__chip");
+         chip.textContent = `${dropped} label${dropped === 1 ? "" : "s"} hidden at this zoom — zoom in or toggle density`;
+       } else if (chipEl) {
+         chipEl.remove();
+       }
+     }
+   }
   define("contour-map-footer", ContourMapFooter);
 class ContourScaleBar extends ContourBase {
     static get observed() { return ["label", "value", "distance", "resolution", "latitude", "zoom", "units", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }

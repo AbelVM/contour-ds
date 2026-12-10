@@ -27,6 +27,9 @@
     font-weight: var(--weight-semibold);
     letter-spacing: -0.005em;
     line-height: 1.1;
+    /* R37-081: precision trim — unsupported engines ignore it (unchanged). */
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
     text-decoration: none;
     /* R33-37: wrap long labels instead of overflowing the page (short labels
        render identically to nowrap). The max size gives normal white-space a

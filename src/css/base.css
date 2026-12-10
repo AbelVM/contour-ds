@@ -126,8 +126,9 @@
     font-variant-ligatures: none;
   }
 
+  /* R37-122: selection uses the --color-selection token (hljs parity). */
   ::selection {
-    background: color-mix(in oklab, var(--color-primary) 32%, transparent);
+    background: var(--color-selection);
     color: var(--color-text-strong);
   }
 
@@ -442,7 +443,12 @@
   }
 
   /* R33-104: smooth density reflow — the space tokens a density scope swaps
-     animate over the fast duration. Collapses under reduced motion below. */
+     animate over the fast duration. Collapses under reduced motion below.
+     R37-118 audit: this is the only layout-property transition in shipped CSS.
+     Density toggles are rare (user-initiated, not per-frame), the subtree is
+     the density scope only, and the fast duration keeps it under one frame
+     budget at dashboard scale — kept as a documented intentional exception;
+     check-motion's census asserts it stays the only one. */
   @media (prefers-reduced-motion: no-preference) {
     [data-density] {
       transition: padding var(--dur-fast) var(--ease-standard), gap var(--dur-fast) var(--ease-standard);

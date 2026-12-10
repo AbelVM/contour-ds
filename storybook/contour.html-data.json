@@ -1235,7 +1235,7 @@
       "name": "contour-carousel",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-carousel` (complete-widget). Elements: c-carousel__dot, c-carousel__dots, c-carousel__next, c-carousel__prev, c-carousel__slide, c-carousel__slide--media, c-carousel__status, c-carousel__track."
+        "value": "Contour component `c-carousel` (complete-widget). Elements: c-carousel__dot, c-carousel__dots, c-carousel__next, c-carousel__prev, c-carousel__slide, c-carousel__slide--media, c-carousel__status, c-carousel__track, c-carousel__track--slide."
       },
       "attributes": [
         {
@@ -5250,12 +5250,16 @@
       "name": "contour-kpi",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-kpi` (complete-widget). Elements: c-kpi__empty, c-kpi__error, c-kpi__foot, c-kpi__head, c-kpi__label, c-kpi__loading, c-kpi__note, c-kpi__sparkline-canvas, c-kpi__threshold-badge, c-kpi__unit, c-kpi__value. Parts: kpi, value, label, foot. Slots: value, label, delta, note."
+        "value": "Contour component `c-kpi` (complete-widget). Elements: c-kpi__count, c-kpi__empty, c-kpi__error, c-kpi__foot, c-kpi__head, c-kpi__label, c-kpi__loading, c-kpi__note, c-kpi__sparkline-canvas, c-kpi__threshold-badge, c-kpi__unit, c-kpi__value. Parts: kpi, value, label, foot. Slots: value, label, delta, note."
       },
       "attributes": [
         {
           "name": "cache-key",
           "description": "Attribute for c-kpi."
+        },
+        {
+          "name": "count-up",
+          "description": "Boolean attribute for c-kpi."
         },
         {
           "name": "delta",
@@ -5838,6 +5842,14 @@
         {
           "name": "state",
           "description": "Attribute for c-live-badge."
+        },
+        {
+          "name": "unread",
+          "description": "Attribute for c-live-badge."
+        },
+        {
+          "name": "wake-lock",
+          "description": "Boolean attribute for c-live-badge."
         }
       ],
       "references": [
@@ -5930,11 +5942,15 @@
       "name": "contour-map-footer",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-map-footer` (complete-widget). Elements: c-map-footer__brand. Parts: map-footer. Slots: (default)."
+        "value": "Contour component `c-map-footer` (complete-widget). Elements: c-map-footer__brand, c-map-footer__chip. Parts: map-footer. Slots: (default)."
       },
       "attributes": [
         {
           "name": "brand",
+          "description": "Attribute for c-map-footer."
+        },
+        {
+          "name": "dropped",
           "description": "Attribute for c-map-footer."
         }
       ],
@@ -8056,7 +8072,7 @@
       "name": "contour-segmented",
       "description": {
         "kind": "markdown",
-        "value": "Contour component `c-segmented` (complete-widget). Elements: c-segmented__option. Parts: segmented. Slots: (default)."
+        "value": "Contour component `c-segmented` (complete-widget). Elements: c-segmented__indicator, c-segmented__option. Parts: segmented. Slots: (default)."
       },
       "attributes": [
         {

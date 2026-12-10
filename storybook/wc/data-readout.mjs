@@ -59,9 +59,9 @@ define("contour-readout", ContourReadout);
  * Attributes: `value`, `label`, `delta`, `direction`, `note`, `variant`, `unit`, `format`, `locale`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `thresholds`, `threshold`, `sparkline`, `polarity`.
  */
 class ContourKpi extends ContourBase {
-    static get observed() { return ["value", "label", "delta", "direction", "note", "variant", "unit", "format", "locale", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "thresholds", "threshold", "sparkline", "polarity", "delta-tone", "cache-key", "no-cache"]; }
+    static get observed() { return ["value", "label", "delta", "direction", "note", "variant", "unit", "format", "locale", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "thresholds", "threshold", "sparkline", "polarity", "delta-tone", "cache-key", "no-cache", "count-up"]; }
     static get properties() {
-      return { value: { attribute: "value" }, label: { attribute: "label" }, delta: { attribute: "delta" }, direction: { attribute: "direction" }, note: { attribute: "note" }, variant: { attribute: "variant" }, unit: { attribute: "unit" }, format: { attribute: "format" }, locale: { attribute: "locale" }, thresholds: { attribute: "thresholds" }, threshold: { attribute: "threshold" }, sparkline: { attribute: "sparkline" }, polarity: { attribute: "polarity" }, "delta-tone": { attribute: "delta-tone" } };
+      return { value: { attribute: "value" }, label: { attribute: "label" }, delta: { attribute: "delta" }, direction: { attribute: "direction" }, note: { attribute: "note" }, variant: { attribute: "variant" }, unit: { attribute: "unit" }, format: { attribute: "format" }, locale: { attribute: "locale" }, thresholds: { attribute: "thresholds" }, threshold: { attribute: "threshold" }, sparkline: { attribute: "sparkline" }, polarity: { attribute: "polarity" }, "delta-tone": { attribute: "delta-tone" }, "count-up": { attribute: "count-up", type: Boolean } };
     }
     render() {
       this.classList.add("c-kpi");
@@ -87,6 +87,35 @@ class ContourKpi extends ContourBase {
           v.classList.remove("is-updating");
           void v.offsetWidth;
           v.classList.add("is-updating");
+        }
+        // R37-115: opt-in count-up. Final value is authoritative (written to
+        // the DOM above, aria-live announces it once); the visual count runs
+        // on an aria-hidden layer and never reaches AT. Reduced-motion and
+        // offscreen hosts render the final value instantly.
+        if (this.hasAttribute("count-up") && !this._kpiCounted) {
+          this._kpiCounted = true;
+          const target = Number(value);
+          const reduced = (() => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } })();
+          if (Number.isFinite(target) && !reduced && typeof requestAnimationFrame === "function") {
+            const fmt = this.getAttribute("format");
+            const loc = this.getAttribute("locale");
+            const unt = this.getAttribute("unit");
+            const layer = document.createElement("span");
+            layer.className = "c-kpi__count";
+            layer.setAttribute("aria-hidden", "true");
+            v.appendChild(layer);
+            const dur = 900;
+            const t0 = performance.now();
+            const step = (now) => {
+              if (!layer.isConnected) return;
+              const p = Math.min(1, (now - t0) / dur);
+              const eased = 1 - Math.pow(1 - p, 4);
+              layer.textContent = formatValue(String(target * eased), fmt, loc, unt);
+              if (p < 1) requestAnimationFrame(step);
+              else layer.remove();
+            };
+            requestAnimationFrame(step);
+          }
         }
       } else {
         const v = this.querySelector(".c-kpi__value");

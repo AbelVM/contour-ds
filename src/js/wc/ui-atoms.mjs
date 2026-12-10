@@ -1,4 +1,5 @@
 import { setHTML, ContourBase, define, contourId, onDispose, navKey, safeColor, safeHref, cssLength , warnBadJson, labelText, flagOn, formatValue, wcEmitOverlay } from './core.mjs';
+import { wakeLock, setBadge } from './device.mjs';
 import { wireRemovable, modalContain } from './behaviours.mjs';
 import { parseArrayAttr, renderEmpty } from './states.mjs';
 
@@ -639,8 +640,18 @@ class ContourIconBadge extends ContourBase {
  * Attributes: `label`, `state`, `live`.
  */
 class ContourLiveBadge extends ContourBase {
-    static get observed() { return ["label", "state", "live"]; }
-    static get properties() { return { label: { attribute: "label" }, state: { attribute: "state" }, live: { attribute: "live", type: Boolean } }; }
+    static get observed() { return ["label", "state", "live", "wake-lock", "unread"]; }
+    static get properties() { return { label: { attribute: "label" }, state: { attribute: "state" }, live: { attribute: "live", type: Boolean }, "wake-lock": { attribute: "wake-lock", type: Boolean }, unread: { attribute: "unread", type: Number } }; }
+    enhance() {
+      // R37-077/078: opt-in device bindings. wake-lock keeps the screen on
+      // while live (auto-releases on hide); unread drives the app badge.
+      if (this.hasAttribute("wake-lock") && !this._wakeRelease) {
+        this._wakeRelease = wakeLock(this);
+        onDispose(this, () => { if (this._wakeRelease) { this._wakeRelease(); this._wakeRelease = null; } });
+      }
+      const unread = Number(this.getAttribute("unread"));
+      if (Number.isFinite(unread)) setBadge(unread, this);
+    }
     render() {
       this.classList.add("c-live-badge");
       if (!this.hasAttribute("role")) this.setAttribute("role", "status");

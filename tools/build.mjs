@@ -194,7 +194,7 @@ function assertNoUnlayeredRules(css) {
 const wcFragNames = [
   "core.mjs", "svg.mjs", "glyph.mjs", "behaviours.mjs", "states.mjs", "content.mjs", "dashboard.mjs", "data.mjs", "data-readout.mjs", "data-table.mjs", "data-chart.mjs", "data-gauge.mjs", "data-series.mjs", "data-legend.mjs", "data-geo.mjs", "data-export.mjs", "data-glyphs.mjs", "docs.mjs",
   "feedback.mjs", "forms.mjs", "forms-field.mjs", "forms-controls.mjs", "forms-input.mjs", "forms-groups.mjs", "interaction.mjs", "layout.mjs", "map.mjs",
-  "misc.mjs", "navigation.mjs", "navigation-menu.mjs", "navigation-shell.mjs", "navigation-tree.mjs", "ui-atoms.mjs", "ui-feedback.mjs", "ui-menus.mjs", "ui-overlays.mjs", "ui-inputs.mjs", "ui-data.mjs", "registration.mjs", "shadow.mjs",
+  "misc.mjs", "navigation.mjs", "navigation-menu.mjs", "navigation-shell.mjs", "navigation-tree.mjs", "ui-atoms.mjs", "ui-feedback.mjs", "ui-menus.mjs", "ui-overlays.mjs", "ui-inputs.mjs", "ui-data.mjs", "registration.mjs", "shadow.mjs", "device.mjs",
 ];
 // Assert the fragment list matches the directory (BY2-I7): a new fragment
 // landing in src/js/wc/ must not miss every surface bundle silently.
@@ -436,7 +436,7 @@ console.log("  BUILD: WC ESM monolith minified");
 // and shadow.mjs are optional augmentations a family inlines (they register the
 // simple/shadow wrappers). The monolith stays self-contained (it inlines
 // everything and does not import the core).
-const WC_SHARED = ["core.mjs", "svg.mjs", "behaviours.mjs", "states.mjs"];
+const WC_SHARED = ["core.mjs", "svg.mjs", "behaviours.mjs", "states.mjs", "device.mjs"];
 const WC_AUGMENT = ["registration.mjs", "shadow.mjs"];
 const WC_CORE = [...WC_SHARED, ...WC_AUGMENT];
 
@@ -448,7 +448,8 @@ const SHARED_EXPORTS = [
   "applyLabel", "bearing", "clampLat", "contourId", "cssLength", "define", "flagOn", "flagOnValue",
   "formatValue", "haversine", "headingTag", "iconMarkup", "isRtl", "labelText", "levelFromAttributes",
   "mercatorResolution", "navKey", "normaliseLng", "onDispose", "safeColor", "safeHref", "sanitizeHtml",
-  "setHTML", "simple", "statusIcon", "supportsUntilFound", "unwrapBounds", "warnBadJson", "wcEmitOverlay",
+  "setHTML", "simple", "statusIcon", "supportsUntilFound", "unwrapBounds", "warnBadJson", "wcEmitOverlay", "copyFeedback",
+  "syncTabs", "wakeLock", "setBadge", "haptic", "saveFile",
   "withBrownout",
   "PROPERTY_FIELDS", "normalizeProperty", "propertyDescriptor", "propertyTypeOf",
   "contourDiagnosticsEnabled", "setContourDiagnostics",
@@ -650,6 +651,11 @@ execSync("node tools/gen-cookbook.mjs", { cwd: root, stdio: "inherit" });
 // validated against the component contract. Emitted here so it cannot drift from
 // the blocks it describes (check-a11y re-derives and compares).
 execSync("node tools/gen-a11y.mjs", { cwd: root, stdio: "inherit" });
+// The degradation ladder (R37-128): per-data-block L0–L3 rung declarations,
+// every block validated against the contract (check-degradation re-derives).
+execSync("node tools/gen-degradation.mjs", { cwd: root, stdio: "inherit" });
+// SRI manifest (R37-068) runs at the END of the build (below), after every
+// other artifact is written — hashing mid-build would pin stale bytes.
 // The map-wiring layer: how Contour chrome attaches to MapLibre/Mapbox/Leaflet,
 // every event/block/token validated. Emitted here so it cannot drift from the
 // contract it wires (check-map-wiring re-derives and compares).
@@ -806,3 +812,5 @@ execSync("node tools/gen-aliases.mjs", { cwd: root, stdio: "inherit" });
 execSync("node tools/gen-messages.mjs", { cwd: root, stdio: "inherit" });
 // R37-091: per-event payload JSON Schemas for typed consumers (FilterBus binders).
 execSync("node tools/gen-payload-schemas.mjs", { cwd: root, stdio: "inherit" });
+// R37-068: SRI manifest last — every artifact above must be final before hashing.
+execSync("node tools/gen-sri.mjs", { cwd: root, stdio: "inherit" });

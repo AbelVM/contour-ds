@@ -24,8 +24,19 @@
  * may not contain `.`, `{`, `}` or `"`.
  */
 
+import { readFileSync } from "node:fs";
 import { lightDarkPair, topLevelSplit } from "./lightdark.mjs";
 import { TOKEN_DESCRIPTIONS } from "./token-descriptions.mjs";
+
+// R37-052: the published token version tracks the package version, so a
+// consumer diffing token sets across releases reads the release they diffed.
+const PKG_VERSION = (() => {
+  try {
+    return JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8")).version;
+  } catch (e) {
+    return "0.0.0";
+  }
+})();
 
 export const FORMAT_SCHEMA = "https://www.designtokens.org/TR/2025.10/format/";
 export const RESOLVER_VERSION = "2025.10";
@@ -570,7 +581,7 @@ export function buildDocuments(declared, tokensCss) {
   tokensDoc.$extensions = {
     ...(tokensDoc.$extensions || {}),
     "com.contour.version": {
-      version: "1.6.0",
+      version: PKG_VERSION,
       deprecation: "A deprecated token keeps its name and gains a `$deprecated` boolean plus a `replacement` pointer in its `$extensions`; removals land in the next major release (see CHANGELOG.md).",
     },
   };

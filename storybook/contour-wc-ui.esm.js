@@ -1,4 +1,4 @@
-import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, withBrownout, PROPERTY_FIELDS, normalizeProperty, propertyDescriptor, propertyTypeOf, contourDiagnosticsEnabled, setContourDiagnostics, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, virtualRange, watchViewport, wireStates } from "./contour-wc-core.esm.js";
+import { CLASS_ONLY, CONTOUR_EVENTS, ContourBase, MERCATOR_MAX_LAT, MODS, OBSERVED, REGISTERED, applyLabel, bearing, clampLat, contourId, cssLength, define, flagOn, flagOnValue, formatValue, haversine, headingTag, iconMarkup, isRtl, labelText, levelFromAttributes, mercatorResolution, navKey, normaliseLng, onDispose, safeColor, safeHref, sanitizeHtml, setHTML, simple, statusIcon, supportsUntilFound, unwrapBounds, warnBadJson, wcEmitOverlay, copyFeedback, syncTabs, wakeLock, setBadge, haptic, saveFile, withBrownout, PROPERTY_FIELDS, normalizeProperty, propertyDescriptor, propertyTypeOf, contourDiagnosticsEnabled, setContourDiagnostics, MARKER_SHAPES, arcPath, assignMarkers, barRects, compassNeedle, contourPaths, donutSlices, isMissing, marchingSquares, markerStyles, niceTicks, polylinePoints, scaleBarTicks, smoothPath, modalContain, wcReset, wireCombobox, wireCopy, wireMenu, wirePagination, wireRemovable, wireSegmented, wireTabs, wireTree, STATE_FALLBACK, loadRemote, parseArrayAttr, remoteData, remoteInvalidate, remoteRefresh, remoteVisible, renderEmpty, renderStates, stateLabel, virtualRange, watchViewport, wireStates } from "./contour-wc-core.esm.js";
 
   // ---- Registration: class-only wrappers run last (define() skips claimed names) ----
   // Layout atoms. Each is the element form of a layout primitive and is inert
@@ -621,6 +621,7 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
   }
 
   export { SHADOW_MARKUP, renderShadowDSD };
+
 
 
 
@@ -1262,8 +1263,18 @@ class ContourIconBadge extends ContourBase {
  * Attributes: `label`, `state`, `live`.
  */
 class ContourLiveBadge extends ContourBase {
-    static get observed() { return ["label", "state", "live"]; }
-    static get properties() { return { label: { attribute: "label" }, state: { attribute: "state" }, live: { attribute: "live", type: Boolean } }; }
+    static get observed() { return ["label", "state", "live", "wake-lock", "unread"]; }
+    static get properties() { return { label: { attribute: "label" }, state: { attribute: "state" }, live: { attribute: "live", type: Boolean }, "wake-lock": { attribute: "wake-lock", type: Boolean }, unread: { attribute: "unread", type: Number } }; }
+    enhance() {
+      // R37-077/078: opt-in device bindings. wake-lock keeps the screen on
+      // while live (auto-releases on hide); unread drives the app badge.
+      if (this.hasAttribute("wake-lock") && !this._wakeRelease) {
+        this._wakeRelease = wakeLock(this);
+        onDispose(this, () => { if (this._wakeRelease) { this._wakeRelease(); this._wakeRelease = null; } });
+      }
+      const unread = Number(this.getAttribute("unread"));
+      if (Number.isFinite(unread)) setBadge(unread, this);
+    }
     render() {
       this.classList.add("c-live-badge");
       if (!this.hasAttribute("role")) this.setAttribute("role", "status");
@@ -1626,7 +1637,8 @@ class ContourProgress extends ContourBase {
         else if (num <= 1 && value.includes(".")) pct = num * 100;
         else pct = ((num - minV) / rangeV) * 100;
         pct = Math.max(0, Math.min(100, pct));
-        this.style.setProperty("--progress", pct + "%");
+        this.style.setProperty("--progress", String(pct / 100));
+        this.style.setProperty("--progress-pct", pct + "%");
         // A quiet acknowledgement at full: the bar gets a one-shot settle
         // pulse (CSS), a "needle reaching the mark" rather than confetti.
         this.classList.toggle("c-progress--complete", pct >= 100);
@@ -6658,7 +6670,19 @@ class ContourCarousel extends ContourBase {
       Array.from(this.children).forEach((child) => {
         if (child.classList && child.classList.contains("c-carousel__slide") && child.parentElement === this) child.remove();
       });
-      const track = this.ensure(".c-carousel__track", () => { const el = document.createElement("div"); el.className = "c-carousel__track"; el.setAttribute("role", "group"); el.setAttribute("aria-roledescription", "slide container"); return el; });
+      const track = this.ensure(".c-carousel__track", () => { const el = document.createElement("div"); el.className = "c-carousel__track c-carousel__track--slide"; el.setAttribute("role", "group"); el.setAttribute("aria-roledescription", "slide container"); return el; });
+      track.classList.add("c-carousel__track--slide");
+      // R37-112: slide by transform. LTR: track moves -index*(100%+gap); RTL
+      // mirrors. Gap is var(--space-sm); percentage of track width + gap px
+      // cannot be expressed in pure CSS, so the component sets the px offset
+      // from the measured slide width (enhance re-measures on resize).
+      const rtl = (() => { try { return getComputedStyle(this).direction === "rtl"; } catch (e) { return false; } })();
+      const slideW = track.clientWidth || 0;
+      let gap = 0;
+      try { gap = parseFloat(getComputedStyle(track).columnGap) || 0; } catch (e) { gap = 0; }
+      track.style.transform = items.length > 1 && slideW > 0
+        ? `translateX(${rtl ? 1 : -1} * ${idx * (slideW + gap)}px)`
+        : "";
       const items = this._items();
       setHTML(track, "");
       const idx = this._index();
@@ -6769,6 +6793,19 @@ class ContourCarousel extends ContourBase {
       });
       this._onVisibility = () => this._syncCarouselTimer();
       if (typeof document !== "undefined") document.addEventListener("visibilitychange", this._onVisibility);
+      // R37-112: the slide offset is measured in px, so a resize re-renders
+      // (render() re-measures) without a transition jump.
+      if (typeof ResizeObserver === "function") {
+        let lastW = 0;
+        const ro = new ResizeObserver(() => {
+          const t = this.querySelector(".c-carousel__track");
+          const w = t ? t.clientWidth : 0;
+          if (w && w !== lastW) { lastW = w; this.render(); }
+        });
+        const t0 = this.querySelector(".c-carousel__track");
+        if (t0) ro.observe(t0);
+        onDispose(this, () => ro.disconnect());
+      }
       const go = (dir) => {
         const items = this._items();
         if (!items.length) return;

@@ -53,6 +53,36 @@ export var CONTOUR_VERSION = "1.17.1";
     }
   };
 
+/**
+ * Unified copy-feedback helper (R37-119).
+ * @param {Element} trigger
+ * @param {boolean} ok
+ */
+export function copyFeedback(trigger, ok) {
+  if (!trigger) return;
+  const icon = trigger.querySelector ? trigger.querySelector("use") : null;
+  const originalHref = icon && icon.getAttribute("href");
+  if (!trigger._copyStatus) {
+    const span = document.createElement("span");
+    span.className = "visually-hidden";
+    span.setAttribute("aria-live", "polite");
+    trigger.appendChild(span);
+    trigger._copyStatus = span;
+  }
+  if (ok && icon) icon.setAttribute("href", "#i-check");
+  trigger.dataset.copied = String(ok);
+  const status = trigger._copyStatus;
+  status.textContent = ok ? "Copied" : "Copy failed";
+  const timer = setTimeout(() => {
+    if (!trigger.isConnected) return;
+    if (icon && originalHref) icon.setAttribute("href", originalHref);
+    delete trigger.dataset.copied;
+    if (status) status.textContent = "";
+    trigger._copyTimer = null;
+  }, 1600);
+  if (trigger._copyTimer) clearTimeout(trigger._copyTimer);
+  trigger._copyTimer = timer;
+}
   // Monotonic counter for unique IDs (avoids Math.random() collision risk).
   let _contourIdCounter = 0;
   /** Return a unique, document-safe id with the supplied prefix. */
@@ -985,6 +1015,20 @@ export const CONTOUR_MESSAGES = Object.freeze({
     // Subclasses override to declare reflected properties: static get properties() { return { value: { attribute: "value", ...
     static get properties() {
       return {};
+    }
+
+    // R37-070: runtime introspection — every registered element's observed
+    // attributes and declared properties, for DevTools panels and agents.
+    static describe() {
+      const elements = (window.ContourElements || []).map((tag) => {
+        const ctor = (typeof customElements !== "undefined") ? customElements.get(tag) : null;
+        let observed = [];
+        let properties = [];
+        try { observed = ctor && ctor.observed ? [...ctor.observed] : []; } catch (e) { observed = []; }
+        try { properties = ctor && ctor.properties ? Object.keys(ctor.properties) : []; } catch (e) { properties = []; }
+        return { tag, observed, properties };
+      });
+      return { elements, version: (window.Contour && window.Contour.version) || "1.0" };
     }
 
     // Update policy : "scaffold" components may rebuild their generated DOM on attribute change (the default lifecycle). Hi...
@@ -3147,8 +3191,27 @@ export function wireSegmented(host) {
       // author chose none. Arrow keys then move it along with focus.
       const chosenOpt = opts.find((b) => b.getAttribute("aria-pressed") === "true") || opts[0];
       opts.forEach((b) => { b.tabIndex = b === chosenOpt ? 0 : -1; });
+      positionIndicator(g, chosenOpt);
     }
     return seen;
+  };
+  // R37-113: sliding indicator pill. Positioned over the pressed option inside
+  // the scroller's content box, so it tracks scroll. No measurement → no pill
+  // (the option background fallback carries the state).
+  const positionIndicator = (g, opt) => {
+    if (!g || !opt) return;
+    let pill = g.querySelector(".c-segmented__indicator");
+    if (!pill) {
+      pill = document.createElement("span");
+      pill.className = "c-segmented__indicator";
+      pill.setAttribute("aria-hidden", "true");
+      g.insertBefore(pill, g.firstChild);
+    }
+    const x = opt.offsetLeft;
+    const w = opt.offsetWidth;
+    if (!w) { pill.style.inlineSize = "0px"; return; }
+    pill.style.inlineSize = w + "px";
+    pill.style.transform = `translateX(${x}px)`;
   };
   // A classic `<script src="dist/contour-wc.js">` in `<head>` upgrades the host
   if (!normalize()) {
@@ -3167,6 +3230,7 @@ export function wireSegmented(host) {
       o.setAttribute("aria-pressed", String(on));
       o.tabIndex = on ? 0 : -1;
     });
+    positionIndicator(seg, btn);
     wcEmit(host, "contour:change", { value: btn.dataset.value || btn.textContent.trim() });
   };
   wcListen(host, "click", (e) => {
@@ -3886,24 +3950,6 @@ export function wireCopy(host) {
         .map((n) => n.textContent).join("")).join("\n");
     };
     const text = readSource(src) || (src ? "" : owner.textContent) || "";
-    // The confirmation is the one the system script paints for the guide's own
-    const confirm = (ok) => {
-      const icon = btn.querySelector("use");
-      const originalHref = icon && icon.getAttribute("href");
-      const originalLabel = btn.getAttribute("aria-label") || btn.title || "";
-      if (ok && icon) icon.setAttribute("href", "#i-check");
-      btn.setAttribute("aria-label", ok ? "Copied" : "Copy failed");
-      btn.dataset.copied = String(ok);
-      const timer = setTimeout(() => {
-        if (!btn.isConnected) return;
-        if (icon && originalHref) icon.setAttribute("href", originalHref);
-        btn.setAttribute("aria-label", originalLabel);
-        delete btn.dataset.copied;
-        btn._copyTimer = null;
-      }, 1600);
-      if (btn._copyTimer) clearTimeout(btn._copyTimer);
-      btn._copyTimer = timer;
-    };
     const doCopy = async () => {
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3927,7 +3973,7 @@ export function wireCopy(host) {
         return false;
       }
     };
-    doCopy().then((ok) => confirm(ok));
+    doCopy().then((ok) => copyFeedback(btn, ok));
     wcEmit(host, "contour:copy", { text });
   });
 }
@@ -7071,9 +7117,9 @@ define("contour-readout", ContourReadout);
  * Attributes: `value`, `label`, `delta`, `direction`, `note`, `variant`, `unit`, `format`, `locale`, `empty`, `loading`, `error`, `retry`, `src`, `lazy`, `refresh`, `timeout`, `skeleton`, `thresholds`, `threshold`, `sparkline`, `polarity`.
  */
 class ContourKpi extends ContourBase {
-    static get observed() { return ["value", "label", "delta", "direction", "note", "variant", "unit", "format", "locale", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "thresholds", "threshold", "sparkline", "polarity", "delta-tone", "cache-key", "no-cache"]; }
+    static get observed() { return ["value", "label", "delta", "direction", "note", "variant", "unit", "format", "locale", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "thresholds", "threshold", "sparkline", "polarity", "delta-tone", "cache-key", "no-cache", "count-up"]; }
     static get properties() {
-      return { value: { attribute: "value" }, label: { attribute: "label" }, delta: { attribute: "delta" }, direction: { attribute: "direction" }, note: { attribute: "note" }, variant: { attribute: "variant" }, unit: { attribute: "unit" }, format: { attribute: "format" }, locale: { attribute: "locale" }, thresholds: { attribute: "thresholds" }, threshold: { attribute: "threshold" }, sparkline: { attribute: "sparkline" }, polarity: { attribute: "polarity" }, "delta-tone": { attribute: "delta-tone" } };
+      return { value: { attribute: "value" }, label: { attribute: "label" }, delta: { attribute: "delta" }, direction: { attribute: "direction" }, note: { attribute: "note" }, variant: { attribute: "variant" }, unit: { attribute: "unit" }, format: { attribute: "format" }, locale: { attribute: "locale" }, thresholds: { attribute: "thresholds" }, threshold: { attribute: "threshold" }, sparkline: { attribute: "sparkline" }, polarity: { attribute: "polarity" }, "delta-tone": { attribute: "delta-tone" }, "count-up": { attribute: "count-up", type: Boolean } };
     }
     render() {
       this.classList.add("c-kpi");
@@ -7099,6 +7145,35 @@ class ContourKpi extends ContourBase {
           v.classList.remove("is-updating");
           void v.offsetWidth;
           v.classList.add("is-updating");
+        }
+        // R37-115: opt-in count-up. Final value is authoritative (written to
+        // the DOM above, aria-live announces it once); the visual count runs
+        // on an aria-hidden layer and never reaches AT. Reduced-motion and
+        // offscreen hosts render the final value instantly.
+        if (this.hasAttribute("count-up") && !this._kpiCounted) {
+          this._kpiCounted = true;
+          const target = Number(value);
+          const reduced = (() => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } })();
+          if (Number.isFinite(target) && !reduced && typeof requestAnimationFrame === "function") {
+            const fmt = this.getAttribute("format");
+            const loc = this.getAttribute("locale");
+            const unt = this.getAttribute("unit");
+            const layer = document.createElement("span");
+            layer.className = "c-kpi__count";
+            layer.setAttribute("aria-hidden", "true");
+            v.appendChild(layer);
+            const dur = 900;
+            const t0 = performance.now();
+            const step = (now) => {
+              if (!layer.isConnected) return;
+              const p = Math.min(1, (now - t0) / dur);
+              const eased = 1 - Math.pow(1 - p, 4);
+              layer.textContent = formatValue(String(target * eased), fmt, loc, unt);
+              if (p < 1) requestAnimationFrame(step);
+              else layer.remove();
+            };
+            requestAnimationFrame(step);
+          }
         }
       } else {
         const v = this.querySelector(".c-kpi__value");
@@ -19927,28 +20002,33 @@ class ContourCoordinate extends ContourBase {
       // copy button
       let btn = this.querySelector(".c-coordinate__copy");
       if (!btn) { btn = document.createElement("button"); btn.type = "button"; btn.className = "c-btn c-btn--sm c-btn--icon c-coordinate__copy"; setHTML(btn, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy" /></svg>'); btn.setAttribute("aria-label", labelText(this, "copy-coordinate", "Copy coordinate")); btn.setAttribute("data-contour-label", "true"); this.appendChild(btn); }
-      btn.onclick = () => {
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).catch(() => { fallbackCopy(text); });
-          } else {
-            fallbackCopy(text);
-          }
-        } catch (e) { fallbackCopy(text); }
-        this.dispatchEvent(new CustomEvent("contour:copy", { detail: { text }, bubbles: true, composed: true }));
-      };
-      function fallbackCopy(t) {
-        try {
-          const ta = document.createElement("textarea");
-          ta.value = t;
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-        } catch (e) {}
-      }
+       btn.onclick = () => {
+         const doCopy = async () => {
+           try {
+             if (navigator.clipboard && navigator.clipboard.writeText) {
+               await navigator.clipboard.writeText(text);
+               return true;
+             }
+           } catch (e) { /* fall through */ }
+           try {
+             const ta = document.createElement("textarea");
+             ta.value = text;
+             ta.setAttribute("readonly", "");
+             ta.style.position = "fixed";
+             ta.style.top = "-9999px";
+             ta.style.opacity = "0";
+             document.body.append(ta);
+             ta.select();
+             const ok = document.execCommand("copy");
+             ta.remove();
+             return ok;
+           } catch (e) {
+             return false;
+           }
+         };
+         doCopy().then((ok) => copyFeedback(btn, ok));
+         this.dispatchEvent(new CustomEvent("contour:copy", { detail: { text }, bubbles: true, composed: true }));
+       };
     }
   }
 define("contour-coordinate", ContourCoordinate);
@@ -21764,29 +21844,47 @@ class ContourMapPanel extends ContourBase {
   }
   define("contour-map-panel", ContourMapPanel);
 class ContourMapFooter extends ContourBase {
-    static get observed() { return ["brand"]; }
-    static get properties() { return { brand: { attribute: "brand" } }; }
+    static get observed() { return ["brand", "dropped"]; }
+    static get properties() { return { brand: { attribute: "brand" }, dropped: { attribute: "dropped", type: Number } }; }
      render() {
-      this.classList.add("c-map-footer");
-      if (!this.hasAttribute("role")) this.setAttribute("role", "contentinfo");
-      // R36-050: the footer is a horizontal scroller (overflow-x: auto) whose
-      // cells may contain no focusable descendants, so the scroller itself
-      // must be named and keyboard-focusable or its facts are unreachable
-      // by keyboard at narrow widths.
-      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "map-footer", "Map footer"));
-      if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
-      const brand = this.getAttribute("brand");
-      // The footer's own rule is `.c-map-footer > *`, which reaches any direct
-      // child, so the brand is a plain span: visible, and inventing no name.
-      if (brand) {
-        const b = this.ensure(".c-map-footer__brand", () => { const el = document.createElement("span"); el.className = "c-map-footer__brand"; return el; });
-        b.textContent = brand;
-      } else {
-        const b = this.querySelector(".c-map-footer__brand");
-        if (b) b.remove();
-      }
-    }
-  }
+       this.classList.add("c-map-footer");
+       if (!this.hasAttribute("role")) this.setAttribute("role", "contentinfo");
+       // R36-050: the footer is a horizontal scroller (overflow-x: auto) whose
+       // cells may contain no focusable descendants, so the scroller itself
+       // must be named and keyboard-focusable or its facts are unreachable
+       // by keyboard at narrow widths.
+       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", labelText(this, "map-footer", "Map footer"));
+       if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
+       const brand = this.getAttribute("brand");
+       // The footer's own rule is `.c-map-footer > *`, which reaches any direct
+       // child, so the brand is a plain span: visible, and inventing no name.
+       if (brand) {
+         const b = this.ensure(".c-map-footer__brand", () => { const el = document.createElement("span"); el.className = "c-map-footer__brand"; return el; });
+         b.textContent = brand;
+       } else {
+         const b = this.querySelector(".c-map-footer__brand");
+         if (b) b.remove();
+       }
+       // R37-043: dropped-label transparency chip. Shows when labels are hidden
+       // due to collision at the current zoom. Suppressed under prefers-reduced-data.
+       const dropped = Number(this.getAttribute("dropped"));
+       const showChip = Number.isFinite(dropped) && dropped > 0;
+       const prefersReducedData = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-data: reduce)").matches;
+       const chipEl = this.querySelector(".c-map-footer__chip");
+       if (showChip && !prefersReducedData) {
+         if (!chipEl) {
+           const chip = document.createElement("span");
+           chip.className = "c-map-footer__chip";
+           chip.setAttribute("aria-live", "off");
+           this.appendChild(chip);
+         }
+         const chip = this.querySelector(".c-map-footer__chip");
+         chip.textContent = `${dropped} label${dropped === 1 ? "" : "s"} hidden at this zoom — zoom in or toggle density`;
+       } else if (chipEl) {
+         chipEl.remove();
+       }
+     }
+   }
   define("contour-map-footer", ContourMapFooter);
 class ContourScaleBar extends ContourBase {
     static get observed() { return ["label", "value", "distance", "resolution", "latitude", "zoom", "units", "empty", "loading", "error", "retry", "src", "lazy", "refresh", "timeout", "skeleton", "cache-key", "no-cache"]; }
@@ -23377,7 +23475,7 @@ class ContourCodeTabs extends ContourBase {
           if (!btn || !this.contains(btn)) return;
           const text = btn.dataset.copy || "";
           if (text) {
-            try { navigator.clipboard.writeText(text); btn.textContent = labelText(this, "copied", "Copied!"); setTimeout(() => { btn.textContent = labelText(this, "copy", "Copy"); }, 2000); } catch (err) {}
+             try { navigator.clipboard.writeText(text); copyFeedback(btn, true); } catch (err) { copyFeedback(btn, false); }
           }
         });
       }
@@ -25343,6 +25441,7 @@ class ContourSpatialFilter extends ContourBase {
 
 
 
+
 /**
  * Avatar: a circular avatar with initials (from `name`) or an image (`src`),
  * optional size/variant modifiers and a status dot. Attributes: `name`, `size`,
@@ -25980,8 +26079,18 @@ class ContourIconBadge extends ContourBase {
  * Attributes: `label`, `state`, `live`.
  */
 class ContourLiveBadge extends ContourBase {
-    static get observed() { return ["label", "state", "live"]; }
-    static get properties() { return { label: { attribute: "label" }, state: { attribute: "state" }, live: { attribute: "live", type: Boolean } }; }
+    static get observed() { return ["label", "state", "live", "wake-lock", "unread"]; }
+    static get properties() { return { label: { attribute: "label" }, state: { attribute: "state" }, live: { attribute: "live", type: Boolean }, "wake-lock": { attribute: "wake-lock", type: Boolean }, unread: { attribute: "unread", type: Number } }; }
+    enhance() {
+      // R37-077/078: opt-in device bindings. wake-lock keeps the screen on
+      // while live (auto-releases on hide); unread drives the app badge.
+      if (this.hasAttribute("wake-lock") && !this._wakeRelease) {
+        this._wakeRelease = wakeLock(this);
+        onDispose(this, () => { if (this._wakeRelease) { this._wakeRelease(); this._wakeRelease = null; } });
+      }
+      const unread = Number(this.getAttribute("unread"));
+      if (Number.isFinite(unread)) setBadge(unread, this);
+    }
     render() {
       this.classList.add("c-live-badge");
       if (!this.hasAttribute("role")) this.setAttribute("role", "status");
@@ -26344,7 +26453,8 @@ class ContourProgress extends ContourBase {
         else if (num <= 1 && value.includes(".")) pct = num * 100;
         else pct = ((num - minV) / rangeV) * 100;
         pct = Math.max(0, Math.min(100, pct));
-        this.style.setProperty("--progress", pct + "%");
+        this.style.setProperty("--progress", String(pct / 100));
+        this.style.setProperty("--progress-pct", pct + "%");
         // A quiet acknowledgement at full: the bar gets a one-shot settle
         // pulse (CSS), a "needle reaching the mark" rather than confetti.
         this.classList.toggle("c-progress--complete", pct >= 100);
@@ -31376,7 +31486,19 @@ class ContourCarousel extends ContourBase {
       Array.from(this.children).forEach((child) => {
         if (child.classList && child.classList.contains("c-carousel__slide") && child.parentElement === this) child.remove();
       });
-      const track = this.ensure(".c-carousel__track", () => { const el = document.createElement("div"); el.className = "c-carousel__track"; el.setAttribute("role", "group"); el.setAttribute("aria-roledescription", "slide container"); return el; });
+      const track = this.ensure(".c-carousel__track", () => { const el = document.createElement("div"); el.className = "c-carousel__track c-carousel__track--slide"; el.setAttribute("role", "group"); el.setAttribute("aria-roledescription", "slide container"); return el; });
+      track.classList.add("c-carousel__track--slide");
+      // R37-112: slide by transform. LTR: track moves -index*(100%+gap); RTL
+      // mirrors. Gap is var(--space-sm); percentage of track width + gap px
+      // cannot be expressed in pure CSS, so the component sets the px offset
+      // from the measured slide width (enhance re-measures on resize).
+      const rtl = (() => { try { return getComputedStyle(this).direction === "rtl"; } catch (e) { return false; } })();
+      const slideW = track.clientWidth || 0;
+      let gap = 0;
+      try { gap = parseFloat(getComputedStyle(track).columnGap) || 0; } catch (e) { gap = 0; }
+      track.style.transform = items.length > 1 && slideW > 0
+        ? `translateX(${rtl ? 1 : -1} * ${idx * (slideW + gap)}px)`
+        : "";
       const items = this._items();
       setHTML(track, "");
       const idx = this._index();
@@ -31487,6 +31609,19 @@ class ContourCarousel extends ContourBase {
       });
       this._onVisibility = () => this._syncCarouselTimer();
       if (typeof document !== "undefined") document.addEventListener("visibilitychange", this._onVisibility);
+      // R37-112: the slide offset is measured in px, so a resize re-renders
+      // (render() re-measures) without a transition jump.
+      if (typeof ResizeObserver === "function") {
+        let lastW = 0;
+        const ro = new ResizeObserver(() => {
+          const t = this.querySelector(".c-carousel__track");
+          const w = t ? t.clientWidth : 0;
+          if (w && w !== lastW) { lastW = w; this.render(); }
+        });
+        const t0 = this.querySelector(".c-carousel__track");
+        if (t0) ro.observe(t0);
+        onDispose(this, () => ro.disconnect());
+      }
       const go = (dir) => {
         const items = this._items();
         if (!items.length) return;
@@ -32965,6 +33100,136 @@ shadow("contour-shadow-filter-pill", `<span class="c-filter-pill" part="filter-p
   }
 
   export { SHADOW_MARKUP, renderShadowDSD };
+
+/**
+ * ContourDevice — opt-in device APIs (R37-076…080).
+ *
+ * Every helper is feature-detected and degrades to a no-op (or the platform
+ * fallback) when the API is absent. Nothing here runs on import: a consumer
+ * opts in per call, and `prefers-reduced-motion` / `prefers-reduced-data`
+ * are honoured where the platform exposes them.
+ *
+ *   syncTabs(name, onMessage)   BroadcastChannel cross-tab sync (R37-076),
+ *                               storage-event fallback.
+ *   wakeLock(host)              Screen Wake Lock for live monitoring
+ *                               (R37-077); auto-releases on hide/disconnect.
+ *   setBadge(count)             App Badging for unread activity (R37-078);
+ *                               opt-out via `data-no-badge`.
+ *   haptic(kind)                Vibration confirmations (R37-079), opt-in
+ *                               only, reduced-motion respected.
+ *   saveFile(name, content)     File System Access export (R37-080) with
+ *                               download fallback.
+ */
+
+const has = (obj, key) => typeof obj !== "undefined" && obj !== null && key in obj;
+
+function reducedMotion() {
+  try { return typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; }
+}
+
+/** Cross-tab sync over BroadcastChannel, storage-event fallback (R37-076). */
+export function syncTabs(name, onMessage) {
+  const channelName = "contour:" + name;
+  let bc = null;
+  try {
+    if (has(window, "BroadcastChannel")) bc = new BroadcastChannel(channelName);
+  } catch (e) { bc = null; }
+  const handler = (e) => {
+    try { onMessage(e && e.data !== undefined ? e.data : e); } catch (err) { /* consumer handler */ }
+  };
+  if (bc) {
+    bc.onmessage = handler;
+    return {
+      post: (data) => { try { bc.postMessage(data); } catch (e) { /* closed */ } },
+      close: () => { try { bc.close(); } catch (e) { /* closed */ } },
+    };
+  }
+  const storageHandler = (e) => {
+    if (!e || e.key !== channelName || !e.newValue) return;
+    try { handler({ data: JSON.parse(e.newValue) }); } catch (err) { /* malformed */ }
+  };
+  window.addEventListener("storage", storageHandler);
+  return {
+    post: (data) => {
+      try { localStorage.setItem(channelName, JSON.stringify({ data, at: Date.now() })); } catch (e) { /* private mode */ }
+    },
+    close: () => window.removeEventListener("storage", storageHandler),
+  };
+}
+
+/** Screen Wake Lock for live monitoring (R37-077). Returns a release fn. */
+export function wakeLock(host) {
+  if (!has(navigator, "wakeLock")) return () => {};
+  let sentinel = null;
+  let released = false;
+  const acquire = async () => {
+    if (released || sentinel) return;
+    try { sentinel = await navigator.wakeLock.request("screen"); } catch (e) { sentinel = null; }
+  };
+  const onVis = () => {
+    if (document.hidden) {
+      if (sentinel) { sentinel.release().catch(() => {}); sentinel = null; }
+    } else {
+      acquire();
+    }
+  };
+  document.addEventListener("visibilitychange", onVis);
+  acquire();
+  return () => {
+    released = true;
+    document.removeEventListener("visibilitychange", onVis);
+    if (sentinel) { sentinel.release().catch(() => {}); sentinel = null; }
+  };
+}
+
+/** App Badging for unread activity (R37-078). No-op without the API or opt-out. */
+export function setBadge(count, host) {
+  if (host && host.hasAttribute && host.hasAttribute("data-no-badge")) return;
+  if (!has(navigator, "setAppBadge")) return;
+  try {
+    if (count > 0) navigator.setAppBadge(count).catch(() => {});
+    else navigator.clearAppBadge().catch(() => {});
+  } catch (e) { /* unsupported */ }
+}
+
+/** Haptic confirmations (R37-079): opt-in only, reduced-motion respected. */
+export function haptic(kind) {
+  if (reducedMotion()) return;
+  if (!has(navigator, "vibrate")) return;
+  const patterns = { confirm: 10, success: [10, 30, 10], error: [40, 20, 40], tick: 5 };
+  try { navigator.vibrate(patterns[kind] || patterns.confirm); } catch (e) { /* unsupported */ }
+}
+
+/** File System Access export (R37-080) with download fallback. */
+export async function saveFile(filename, content, type) {
+  const mime = type || "text/plain";
+  if (has(window, "showSaveFilePicker")) {
+    try {
+      const handle = await window.showSaveFilePicker({ suggestedName: filename });
+      const writable = await handle.createWritable();
+      await writable.write(content);
+      await writable.close();
+      return true;
+    } catch (e) {
+      if (e && e.name === "AbortError") return false;
+      /* fall through to download */
+    }
+  }
+  try {
+    const blob = content instanceof Blob ? content : new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
 
 
 if (typeof window !== "undefined") {

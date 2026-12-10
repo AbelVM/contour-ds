@@ -1,4 +1,4 @@
-import { setHTML, ContourBase, define, onDispose, supportsUntilFound, contourId, headingTag, navKey, safeHref, cssLength , warnBadJson, labelText, applyLabel, wcEmitOverlay } from './core.mjs';
+import { setHTML, ContourBase, define, onDispose, supportsUntilFound, contourId, headingTag, navKey, safeHref, cssLength , warnBadJson, labelText, applyLabel, wcEmitOverlay, copyFeedback } from './core.mjs';
 import { loadRemote, remoteData, renderStates, renderEmpty, wireStates } from './states.mjs';
 import { wireMenu, wirePagination, wireTabs, wireTree, wireRemovable } from './behaviours.mjs';
 
@@ -451,7 +451,7 @@ class ContourCodeTabs extends ContourBase {
           if (!btn || !this.contains(btn)) return;
           const text = btn.dataset.copy || "";
           if (text) {
-            try { navigator.clipboard.writeText(text); btn.textContent = labelText(this, "copied", "Copied!"); setTimeout(() => { btn.textContent = labelText(this, "copy", "Copy"); }, 2000); } catch (err) {}
+             try { navigator.clipboard.writeText(text); copyFeedback(btn, true); } catch (err) { copyFeedback(btn, false); }
           }
         });
       }

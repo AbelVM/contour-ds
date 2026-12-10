@@ -31,7 +31,7 @@
    ========================================================================= */
 
 // `contourId` is the shared counter: a generated node that needs an id (a
-import { contourId, supportsUntilFound, onDispose, navKey, isRtl, labelText, readUrlState, writeUrlState } from './core.mjs';
+import { contourId, supportsUntilFound, onDispose, navKey, isRtl, labelText, readUrlState, writeUrlState, copyFeedback } from './core.mjs';
 
 // A host is wired once per behaviour. Re-entering is normal — the base class
 const WIRED_HOSTS = new WeakMap();
@@ -294,8 +294,27 @@ export function wireSegmented(host) {
       // author chose none. Arrow keys then move it along with focus.
       const chosenOpt = opts.find((b) => b.getAttribute("aria-pressed") === "true") || opts[0];
       opts.forEach((b) => { b.tabIndex = b === chosenOpt ? 0 : -1; });
+      positionIndicator(g, chosenOpt);
     }
     return seen;
+  };
+  // R37-113: sliding indicator pill. Positioned over the pressed option inside
+  // the scroller's content box, so it tracks scroll. No measurement → no pill
+  // (the option background fallback carries the state).
+  const positionIndicator = (g, opt) => {
+    if (!g || !opt) return;
+    let pill = g.querySelector(".c-segmented__indicator");
+    if (!pill) {
+      pill = document.createElement("span");
+      pill.className = "c-segmented__indicator";
+      pill.setAttribute("aria-hidden", "true");
+      g.insertBefore(pill, g.firstChild);
+    }
+    const x = opt.offsetLeft;
+    const w = opt.offsetWidth;
+    if (!w) { pill.style.inlineSize = "0px"; return; }
+    pill.style.inlineSize = w + "px";
+    pill.style.transform = `translateX(${x}px)`;
   };
   // A classic `<script src="dist/contour-wc.js">` in `<head>` upgrades the host
   if (!normalize()) {
@@ -314,6 +333,7 @@ export function wireSegmented(host) {
       o.setAttribute("aria-pressed", String(on));
       o.tabIndex = on ? 0 : -1;
     });
+    positionIndicator(seg, btn);
     wcEmit(host, "contour:change", { value: btn.dataset.value || btn.textContent.trim() });
   };
   wcListen(host, "click", (e) => {
@@ -1033,24 +1053,6 @@ export function wireCopy(host) {
         .map((n) => n.textContent).join("")).join("\n");
     };
     const text = readSource(src) || (src ? "" : owner.textContent) || "";
-    // The confirmation is the one the system script paints for the guide's own
-    const confirm = (ok) => {
-      const icon = btn.querySelector("use");
-      const originalHref = icon && icon.getAttribute("href");
-      const originalLabel = btn.getAttribute("aria-label") || btn.title || "";
-      if (ok && icon) icon.setAttribute("href", "#i-check");
-      btn.setAttribute("aria-label", ok ? "Copied" : "Copy failed");
-      btn.dataset.copied = String(ok);
-      const timer = setTimeout(() => {
-        if (!btn.isConnected) return;
-        if (icon && originalHref) icon.setAttribute("href", originalHref);
-        btn.setAttribute("aria-label", originalLabel);
-        delete btn.dataset.copied;
-        btn._copyTimer = null;
-      }, 1600);
-      if (btn._copyTimer) clearTimeout(btn._copyTimer);
-      btn._copyTimer = timer;
-    };
     const doCopy = async () => {
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1074,7 +1076,7 @@ export function wireCopy(host) {
         return false;
       }
     };
-    doCopy().then((ok) => confirm(ok));
+    doCopy().then((ok) => copyFeedback(btn, ok));
     wcEmit(host, "contour:copy", { text });
   });
 }

@@ -294,6 +294,14 @@
        overshoot that settles), for snap-back motion that reads as physical. */
     --ease-spring: linear(0, 0.4 10%, 0.82 24%, 1.04 42%, 1.01 58%, 0.99 76%, 1 100%);
 
+    /* R37-045: motion choreography presets — timing contracts only (durations
+       and stagger steps), consumed via var() by components; check-motion
+       gates every animation that reads them. */
+    --dur-stagger-step: 40ms;
+    --dur-panel-enter: var(--dur-base);
+    --dur-panel-exit: var(--dur-fast);
+    --dur-count-up: 900ms;
+
 /* 12. LAYOUT & STACKING */
     --container-sm: 40rem;
     --container-md: 54rem;
@@ -997,8 +1005,9 @@
     font-variant-ligatures: none;
   }
 
+  /* R37-122: selection uses the --color-selection token (hljs parity). */
   ::selection {
-    background: color-mix(in oklab, var(--color-primary) 32%, transparent);
+    background: var(--color-selection);
     color: var(--color-text-strong);
   }
 
@@ -1313,7 +1322,12 @@
   }
 
   /* R33-104: smooth density reflow — the space tokens a density scope swaps
-     animate over the fast duration. Collapses under reduced motion below. */
+     animate over the fast duration. Collapses under reduced motion below.
+     R37-118 audit: this is the only layout-property transition in shipped CSS.
+     Density toggles are rare (user-initiated, not per-frame), the subtree is
+     the density scope only, and the fast duration keeps it under one frame
+     budget at dashboard scale — kept as a documented intentional exception;
+     check-motion's census asserts it stays the only one. */
   @media (prefers-reduced-motion: no-preference) {
     [data-density] {
       transition: padding var(--dur-fast) var(--ease-standard), gap var(--dur-fast) var(--ease-standard);
@@ -1572,7 +1586,7 @@
     }
   }
 
-/* 2. SITE HEADER */
+  /* 2. SITE HEADER */
   .c-header {
     /* R36-059: the container lives on the header, not __inner — @container
        reaches descendants only, so a query on __inner could never restyle
@@ -1586,6 +1600,11 @@
     border-block-end: 1px solid var(--color-border-subtle);
     /* R34-83: a sticky header sits under the status bar / notch on mobile. */
     padding-block-start: var(--safe-area-top);
+    /* R37-117: scrolled shadow transition — box-shadow is cheap to animate
+       (no layout, paint-only on the sticky layer); the shadow only appears
+       when content scrolls under the header, so the transition runs on the
+       class toggle, not on every scroll frame. */
+    transition: box-shadow var(--dur-fast) var(--ease-standard);
   }
 
 /* Scrolled header gets shadow (BY-29): scroll listener toggles class; shadows reserved for things that float. */
@@ -1781,6 +1800,9 @@
     font-weight: var(--weight-semibold);
     letter-spacing: -0.005em;
     line-height: 1.1;
+    /* R37-081: precision trim — unsupported engines ignore it (unchanged). */
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
     text-decoration: none;
     /* R33-37: wrap long labels instead of overflowing the page (short labels
        render identically to nowrap). The max size gives normal white-space a
@@ -2933,6 +2955,9 @@
      by a narrow parent the group scrolls horizontally instead of wrapping
      labels into 1-character columns, and never shrinks as a flex item. */
   .c-segmented {
+    /* R37-113: positioned so the sliding indicator pill anchors inside the
+       scroller's content box (it scrolls with the options). */
+    position: relative;
     display: inline-flex;
     flex: 0 0 auto;
     /* R37-003: never stretch in a flex-column parent (blockified flex items
@@ -2952,6 +2977,27 @@
   }
   .c-segmented::-webkit-scrollbar {
     display: none;
+  }
+
+  /* R37-113: sliding indicator pill. JS (wireSegmented) positions it over the
+     pressed option; without JS the option's own background carries the state
+     (fallback unchanged). Decorative only — aria-hidden, never focusable. */
+  .c-segmented__indicator {
+    position: absolute;
+    inset-block: calc(var(--space-3xs) * 0.75);
+    inset-inline-start: 0;
+    inline-size: 0;
+    border-radius: calc(var(--radius-pill) - var(--space-3xs) * 0.75);
+    background: var(--color-primary);
+    transform-origin: inline-start center;
+    transition: transform var(--dur-fast) var(--ease-out-expo), inline-size var(--dur-fast) var(--ease-out-expo);
+    pointer-events: none;
+  }
+  .c-segmented:has(.c-segmented__indicator) .c-segmented__option[aria-pressed="true"],
+  .c-segmented:has(.c-segmented__indicator) .c-segmented__option[aria-checked="true"],
+  .c-segmented:has(.c-segmented__indicator) .c-segmented__option:has(> input[type="radio"]:checked) {
+    background: transparent;
+    color: var(--color-on-primary);
   }
 
   .c-segmented > button,
@@ -3145,6 +3191,21 @@
     opacity: 0;
     overflow: hidden;
     padding-block-end: 0;
+  }
+
+  /* R37-082: ::details-content animated disclosure — JS-free height
+     animation for native <details> where the engine supports it. The
+     interpolate-size body above remains the fallback for other engines. */
+  .c-disclosure::details-content {
+    interpolate-size: allow-keywords;
+    transition:
+      block-size var(--dur-base) var(--ease-out-expo),
+      opacity var(--dur-base) var(--ease-standard),
+      content-visibility var(--dur-base) allow-discrete;
+  }
+  .c-disclosure:not([open])::details-content {
+    block-size: 0;
+    opacity: 0;
   }
 
   /* -- Scheme toggle ------------------------------------------------------- */
@@ -3844,6 +3905,18 @@
   .c-search-field { display: inline-flex; align-items: center; }
   .c-search-field__input { inline-size: 100%; }
 
+  /* R37-056: Custom Highlight API for search/filter matches. Colour is never
+     alone — matches also gain weight and an underline, so the highlight
+     survives greyscale and colour-vision deficiency. */
+  ::highlight(contour-match) {
+    background: var(--color-selection);
+    color: var(--color-text-strong);
+    font-weight: var(--weight-semibold);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 2px;
+  }
+
   /* Density toggle (R18-34): a two-state control. */
   .c-density-toggle { display: inline-flex; }
   .c-density-toggle__btn { flex: 0 0 auto; }
@@ -4289,26 +4362,32 @@
        applied and the fill painted nothing (0×0). Block it so it fills. */
     display: block;
     block-size: 100%;
-    inline-size: var(--progress, 0%);
+    inline-size: 100%;
     border-radius: inherit;
     background: var(--color-primary);
-    transition: inline-size var(--dur-slow) var(--ease-out-expo);
+    /* R37-114: scaleX fill (compositor-only, RTL-free via inline-start origin).
+       --progress is a unitless 0–1 fraction; --progress-pct keeps the legacy
+       percentage form working for hand-authored markup. */
+    transform-origin: inline-start center;
+    transform: scaleX(var(--progress, calc(var(--progress-pct, 0%) / 100%)));
+    transition: transform var(--dur-slow) var(--ease-out-expo);
   }
 
   /* R24-56: indeterminate sweep. No value → no --progress, so the track shows
      a moving band instead of an empty bar. */
   .c-progress--indeterminate .c-progress__bar {
     inline-size: 40%;
+    transform-origin: inline-start center;
     animation: c-progress-sweep var(--dur-sweep) var(--ease-standard) infinite;
   }
 
   @keyframes c-progress-sweep {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(250%); }
+    0% { transform: scaleX(0) translateX(-100%); }
+    100% { transform: scaleX(1) translateX(150%); }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .c-progress--indeterminate .c-progress__bar { animation: none; inline-size: 100%; opacity: 0.5; }
+    .c-progress--indeterminate .c-progress__bar { animation: none; transform: scaleX(1); opacity: 0.5; }
   }
 
   .c-progress--accent .c-progress__bar {
@@ -4804,6 +4883,33 @@
     box-shadow: inset 0 0 0 2px var(--color-danger);
   }
 
+  /* R37-050: presence chrome (spike) — remote cursors rendered by the
+     consumer's transport; Contour owns only the chip. Ambient/decorative:
+     aria-hidden, never focusable, never the sole carrier of meaning. */
+  .c-presence {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .c-presence__cursor {
+    position: absolute;
+    inset-inline-start: var(--x, 50%);
+    inset-block-start: var(--y, 50%);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xs);
+    padding: var(--space-3xs) var(--space-2xs);
+    border-radius: var(--radius-pill);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-size: var(--type-micro);
+    font-weight: var(--weight-semibold);
+    line-height: 1;
+    white-space: nowrap;
+    transform: translate(2px, 2px);
+  }
+
   /* R33-46: data quality indicator — one labelled bar per dimension. */
   .c-data-quality {
     display: grid;
@@ -4887,11 +4993,15 @@
     box-shadow: var(--shadow-xl);
 /* Closed dialog renders as full-width strip without display:none. */
     display: none;
-/* Open/close transition: native <dialog> owns display; enhancement-only with allow-discrete fallback. */
+/* Open/close transition: native <dialog> owns display; enhancement-only with allow-discrete fallback.
+       R37-116: exit mirrors enter (scale .95 + fade) at --dur-fast — exits
+       faster than enters, the platform convention. */
     opacity: 0;
-    transition: opacity var(--dur-base) var(--ease-standard),
-      display var(--dur-base) var(--ease-standard) allow-discrete,
-      overlay var(--dur-base) var(--ease-standard) allow-discrete;
+    transform: scale(0.95) translateY(4px);
+    transition: opacity var(--dur-fast) var(--ease-standard),
+      transform var(--dur-fast) var(--ease-standard),
+      display var(--dur-fast) var(--ease-standard) allow-discrete,
+      overlay var(--dur-fast) var(--ease-standard) allow-discrete;
   }
 
   .c-dialog[open] {
@@ -5111,11 +5221,13 @@
     animation: c-sweep var(--dur-sweep) var(--ease-in-out) infinite;
   }
 
+  /* R37-122: logical sweep direction — RTL mirrors via the sign var. */
   @keyframes c-sweep {
     to {
-      transform: translateX(100%);
+      transform: translateX(calc(var(--sweep-dir, 1) * 100%));
     }
   }
+  [dir="rtl"] .c-skeleton { --sweep-dir: -1; }
 
   .c-skeleton--title {
     block-size: calc(1.35rem * var(--density, 1));
@@ -5266,6 +5378,19 @@
     place-items: center;
     margin-block-end: var(--space-sm);
   }
+
+  /* R37-044: spot illustrations generated from a real field
+     (tools/gen-spot-illustrations.py) — iso-lines, never hand-drawn.
+     Decorative: the title/text carry the meaning. */
+  .c-empty__illustration svg {
+    inline-size: calc(8rem * var(--density, 1));
+    block-size: auto;
+    color: var(--color-text-subtle);
+    opacity: 0.7;
+  }
+  .c-empty--error .c-empty__illustration svg { color: var(--color-danger-text); }
+  .c-empty--offline .c-empty__illustration svg { color: var(--color-warning-text); }
+  .c-empty--complete .c-empty__illustration svg { color: var(--color-success-text); }
 
   /* R34-111: severity is not the brand tint. The base .c-empty is the neutral
      "nothing here yet" state (primary arrival); a modifier re-keys the accent
@@ -5722,10 +5847,12 @@
        clear of the notch, home indicator and side inset (0 on desktop). */
     padding-block: var(--safe-area-top) var(--safe-area-bottom);
     padding-inline-end: var(--safe-area-right);
-/* Open/close transition (BY-50). Enhancement-only: engines without `transition-behavior: allow-discrete` drop the declaration. Fade, not translate: sheet is light host in normal flow. */
+/* Open/close transition (BY-50). Enhancement-only: engines without `transition-behavior: allow-discrete` drop the declaration. R37-116: exit mirrors enter (translateY + fade) at --dur-fast. */
     opacity: 0;
-    transition: opacity var(--dur-base) var(--ease-standard),
-      display var(--dur-base) var(--ease-standard) allow-discrete;
+    transform: translateY(12px);
+    transition: opacity var(--dur-fast) var(--ease-standard),
+      transform var(--dur-fast) var(--ease-standard),
+      display var(--dur-fast) var(--ease-standard) allow-discrete;
   }
 
   .c-sheet.is-open {
@@ -7233,8 +7360,14 @@
   contour-carousel { display: block; min-block-size: 4rem; }
   .c-carousel { display: block; position: relative; min-block-size: 4rem; }
   .c-carousel__track { display: flex; overflow: hidden; gap: var(--space-sm); min-block-size: 4rem; touch-action: pan-y; }
+  /* R37-112: the WC track slides by transform (logical sign via --carousel-dir,
+     set by the component from dir). Static CSS markup keeps the display swap. */
+  .c-carousel__track--slide {
+    transition: transform var(--dur-base) var(--ease-out-expo);
+  }
   .c-carousel__status { font-size: var(--type-micro); color: var(--color-text-muted); }
   .c-carousel__slide { flex: 0 0 100%; }
+  .c-carousel__track--slide .c-carousel__slide:not(.is-active) { display: block; }
   /* R31-75: a media slide's image/video fills the slide width without
      overflowing, so a portrait image cannot stretch the track. */
   .c-carousel__slide--media img,
@@ -7324,6 +7457,9 @@
     block-size: var(--icon-md);
     transition: transform var(--dur-fast) var(--ease-out-expo);
   }
+  /* R37-121: expand via interpolate-size (the JS-free height technique the
+     disclosure ships) rather than a grid-rows wrapper the tree markup does
+     not carry — same smoothness, no extra element, hidden attr unchanged. */
   .c-tree__children {
     padding-inline-start: var(--space-md);
     interpolate-size: allow-keywords;
@@ -8949,6 +9085,9 @@
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: var(--color-text-subtle);
+    /* R37-081: precision trim — unsupported engines ignore it (unchanged). */
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
   }
 
   /* U-32: value colour/typography contract. A host retunes the KPI's headline
@@ -8984,6 +9123,17 @@
     /* R36-085: headline numerals must not wrap mid-number (e.g. "184, / 320"). */
     white-space: nowrap;
   }
+  /* R37-115: count-up visual layer — overlays the authoritative final value
+     (which stays in the DOM for AT) and removes itself when the count lands. */
+  .c-kpi__count {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: baseline;
+    background: var(--color-surface-1);
+    pointer-events: none;
+  }
+  .c-kpi__value { position: relative; }
 
   .c-kpi__unit {
     font-size: 0.5em;
@@ -9556,6 +9706,7 @@
     color: var(--color-text-muted);
     background: var(--color-surface-1);
     white-space: nowrap;
+    unicode-bidi: isolate;
   }
   /* U-19: direct per-bin labels for a histogram — the count sits above its bar,
      centred on the bar top. Decorative; the data table carries the values. */
@@ -9568,6 +9719,7 @@
     color: var(--color-text-muted);
     white-space: nowrap;
     pointer-events: none;
+    unicode-bidi: isolate;
   }
 
   /* R34-52: a zoomable plot owns horizontal pan and pinch but never traps the
@@ -9717,6 +9869,7 @@
 
   .c-chart__tick {
     font-variant-numeric: tabular-nums slashed-zero;
+    unicode-bidi: isolate;
   }
 
   .c-chart__legend {
@@ -9784,6 +9937,12 @@
   }
   .c-chart__plot.is-revealing :is(.c-chart__bar, .c-chart__line, .c-chart__point, .c-donut__slice) {
     animation: c-chart-reveal var(--dur-base) var(--ease-out-expo) both;
+  }
+  /* R37-120: per-series stagger, capped at 5 steps. The component sets
+     --chart-index per series (or per mark inline); the delay collapses under
+     reduced motion via the global reset. Mount-only (.is-revealing). */
+  .c-chart__plot.is-revealing :is(.c-chart__bar, .c-chart__line, .c-chart__point, .c-donut__slice) {
+    animation-delay: calc(min(var(--chart-index, 0), 5) * 40ms);
   }
   /* The per-mark stagger delay is set inline by the component (style.animationDelay),
      not in CSS: family-gate forbids raw ms in an animation-* declaration. */
@@ -10220,7 +10379,7 @@
   /* R35-022: axis labels ellipsize at 6rem, but the full value must survive in
      an accessible description / table / tooltip (enforced by chart-names). The
      ellipsis is a visual affordance only — never the sole carrier of meaning. */
-  .c-axis__label { white-space: nowrap; text-overflow: ellipsis; overflow: hidden;     max-inline-size: calc(6rem * var(--density, 1)); }
+  .c-axis__label { white-space: nowrap; text-overflow: ellipsis; overflow: hidden;     max-inline-size: calc(6rem * var(--density, 1)); unicode-bidi: isolate; }
   .c-axis__line {
     stroke: var(--chart-axis);
     stroke-width: 1;
@@ -12029,6 +12188,20 @@
     align-content: flex-start;
   }
 
+  /* R37-043: dropped-label transparency chip — names how many labels the
+     collision pass hid at this zoom, so hiding is accounted, not silent. */
+  .c-map-footer__chip {
+    align-self: center;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-pill);
+    padding-inline: var(--space-sm);
+    padding-block: var(--space-2xs);
+    white-space: nowrap;
+  }
+
   /* BOX — padded container used inside panels (Airship-inspired) */
   .c-box {
     padding: var(--space-md);
@@ -13106,10 +13279,15 @@
     padding-block: var(--safe-area-top) var(--safe-area-bottom);
     padding-inline-end: var(--safe-area-right);
     /* Open/close transition (BY-50). Enhancement-only like the command's: an */
+    /* R37-116: closed state carries the exit transform (logical slide via
+       --drawer-dir, flipped under RTL) so exit mirrors enter at --dur-fast. */
     opacity: 0;
-    transition: opacity var(--dur-base) var(--ease-standard),
-      display var(--dur-base) var(--ease-standard) allow-discrete;
+    transform: translateX(calc(var(--drawer-dir, 1) * 12px));
+    transition: opacity var(--dur-fast) var(--ease-standard),
+      transform var(--dur-fast) var(--ease-standard),
+      display var(--dur-fast) var(--ease-standard) allow-discrete;
   }
+  [dir="rtl"] .c-drawer { --drawer-dir: -1; }
 
   .c-drawer:popover-open,
   .c-drawer.is-open {
@@ -13119,7 +13297,7 @@
     transition: opacity var(--dur-base) var(--ease-out-expo), transform var(--dur-base) var(--ease-out-expo);
     @starting-style {
       opacity: 0;
-      transform: translateX(-12px);
+      transform: translateX(calc(var(--drawer-dir, 1) * 12px));
     }
   }
 

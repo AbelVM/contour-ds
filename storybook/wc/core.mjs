@@ -52,6 +52,36 @@
     }
   };
 
+/**
+ * Unified copy-feedback helper (R37-119).
+ * @param {Element} trigger
+ * @param {boolean} ok
+ */
+export function copyFeedback(trigger, ok) {
+  if (!trigger) return;
+  const icon = trigger.querySelector ? trigger.querySelector("use") : null;
+  const originalHref = icon && icon.getAttribute("href");
+  if (!trigger._copyStatus) {
+    const span = document.createElement("span");
+    span.className = "visually-hidden";
+    span.setAttribute("aria-live", "polite");
+    trigger.appendChild(span);
+    trigger._copyStatus = span;
+  }
+  if (ok && icon) icon.setAttribute("href", "#i-check");
+  trigger.dataset.copied = String(ok);
+  const status = trigger._copyStatus;
+  status.textContent = ok ? "Copied" : "Copy failed";
+  const timer = setTimeout(() => {
+    if (!trigger.isConnected) return;
+    if (icon && originalHref) icon.setAttribute("href", originalHref);
+    delete trigger.dataset.copied;
+    if (status) status.textContent = "";
+    trigger._copyTimer = null;
+  }, 1600);
+  if (trigger._copyTimer) clearTimeout(trigger._copyTimer);
+  trigger._copyTimer = timer;
+}
   // Monotonic counter for unique IDs (avoids Math.random() collision risk).
   let _contourIdCounter = 0;
   /** Return a unique, document-safe id with the supplied prefix. */
@@ -984,6 +1014,20 @@ export const CONTOUR_MESSAGES = Object.freeze({
     // Subclasses override to declare reflected properties: static get properties() { return { value: { attribute: "value", ...
     static get properties() {
       return {};
+    }
+
+    // R37-070: runtime introspection — every registered element's observed
+    // attributes and declared properties, for DevTools panels and agents.
+    static describe() {
+      const elements = (window.ContourElements || []).map((tag) => {
+        const ctor = (typeof customElements !== "undefined") ? customElements.get(tag) : null;
+        let observed = [];
+        let properties = [];
+        try { observed = ctor && ctor.observed ? [...ctor.observed] : []; } catch (e) { observed = []; }
+        try { properties = ctor && ctor.properties ? Object.keys(ctor.properties) : []; } catch (e) { properties = []; }
+        return { tag, observed, properties };
+      });
+      return { elements, version: (window.Contour && window.Contour.version) || "1.0" };
     }
 
     // Update policy : "scaffold" components may rebuild their generated DOM on attribute change (the default lifecycle). Hi...

@@ -575,6 +575,18 @@
   .c-search-field { display: inline-flex; align-items: center; }
   .c-search-field__input { inline-size: 100%; }
 
+  /* R37-056: Custom Highlight API for search/filter matches. Colour is never
+     alone — matches also gain weight and an underline, so the highlight
+     survives greyscale and colour-vision deficiency. */
+  ::highlight(contour-match) {
+    background: var(--color-selection);
+    color: var(--color-text-strong);
+    font-weight: var(--weight-semibold);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 2px;
+  }
+
   /* Density toggle (R18-34): a two-state control. */
   .c-density-toggle { display: inline-flex; }
   .c-density-toggle__btn { flex: 0 0 auto; }

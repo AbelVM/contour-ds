@@ -16226,6 +16226,13 @@
               "description": "Attribute for c-kpi."
             },
             {
+              "name": "count-up",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-kpi."
+            },
+            {
               "name": "delta",
               "type": {
                 "text": "string"
@@ -16402,6 +16409,14 @@
                 "text": "string | null"
               },
               "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
+              "name": "countUp",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "count-up"
             },
             {
               "kind": "field",
@@ -18255,6 +18270,20 @@
                 "text": "string"
               },
               "description": "Attribute for c-live-badge."
+            },
+            {
+              "name": "unread",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-live-badge."
+            },
+            {
+              "name": "wake-lock",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-live-badge."
             }
           ],
           "members": [
@@ -18281,6 +18310,22 @@
                 "text": "string | null"
               },
               "attribute": "state"
+            },
+            {
+              "kind": "field",
+              "name": "unread",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "unread"
+            },
+            {
+              "kind": "field",
+              "name": "wakeLock",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "wake-lock"
             }
           ],
           "slots": [
@@ -18580,6 +18625,13 @@
                 "text": "string"
               },
               "description": "Attribute for c-map-footer."
+            },
+            {
+              "name": "dropped",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-map-footer."
             }
           ],
           "members": [
@@ -18590,6 +18642,14 @@
                 "text": "string | null"
               },
               "attribute": "brand"
+            },
+            {
+              "kind": "field",
+              "name": "dropped",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "dropped"
             }
           ],
           "slots": [

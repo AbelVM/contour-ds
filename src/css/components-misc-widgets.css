@@ -309,8 +309,14 @@
   contour-carousel { display: block; min-block-size: 4rem; }
   .c-carousel { display: block; position: relative; min-block-size: 4rem; }
   .c-carousel__track { display: flex; overflow: hidden; gap: var(--space-sm); min-block-size: 4rem; touch-action: pan-y; }
+  /* R37-112: the WC track slides by transform (logical sign via --carousel-dir,
+     set by the component from dir). Static CSS markup keeps the display swap. */
+  .c-carousel__track--slide {
+    transition: transform var(--dur-base) var(--ease-out-expo);
+  }
   .c-carousel__status { font-size: var(--type-micro); color: var(--color-text-muted); }
   .c-carousel__slide { flex: 0 0 100%; }
+  .c-carousel__track--slide .c-carousel__slide:not(.is-active) { display: block; }
   /* R31-75: a media slide's image/video fills the slide width without
      overflowing, so a portrait image cannot stretch the track. */
   .c-carousel__slide--media img,
@@ -400,6 +406,9 @@
     block-size: var(--icon-md);
     transition: transform var(--dur-fast) var(--ease-out-expo);
   }
+  /* R37-121: expand via interpolate-size (the JS-free height technique the
+     disclosure ships) rather than a grid-rows wrapper the tree markup does
+     not carry — same smoothness, no extra element, hidden attr unchanged. */
   .c-tree__children {
     padding-inline-start: var(--space-md);
     interpolate-size: allow-keywords;

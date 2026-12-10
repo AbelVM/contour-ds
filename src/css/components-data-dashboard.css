@@ -88,6 +88,9 @@
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: var(--color-text-subtle);
+    /* R37-081: precision trim — unsupported engines ignore it (unchanged). */
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
   }
 
   /* U-32: value colour/typography contract. A host retunes the KPI's headline
@@ -123,6 +126,17 @@
     /* R36-085: headline numerals must not wrap mid-number (e.g. "184, / 320"). */
     white-space: nowrap;
   }
+  /* R37-115: count-up visual layer — overlays the authoritative final value
+     (which stays in the DOM for AT) and removes itself when the count lands. */
+  .c-kpi__count {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: baseline;
+    background: var(--color-surface-1);
+    pointer-events: none;
+  }
+  .c-kpi__value { position: relative; }
 
   .c-kpi__unit {
     font-size: 0.5em;

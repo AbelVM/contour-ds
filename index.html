@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Contour — a design system for spatial interfaces</title>
-    <meta name="description" content="Contour is a token-driven design system for spatial interfaces. Dark and light themes, 276 components, 333 design tokens, zero runtime dependencies." />
+    <meta name="description" content="Contour is a token-driven design system for spatial interfaces. Dark and light themes, 277 components, 337 design tokens, zero runtime dependencies." />
     <!-- One sentence, two readers: stamp.mjs generates BOTH descriptions from
          the same computed string, so the crawler copy can never fall a whole
          component count behind the search copy. `twitter:description` is
@@ -15,7 +15,7 @@
          that resolves — a card pointing at a dead image is a claim, not a
          fallback. -->
     <meta property="og:title" content="Contour — a design system for spatial interfaces" />
-    <meta property="og:description" content="Contour is a token-driven design system for spatial interfaces. Dark and light themes, 276 components, 333 design tokens, zero runtime dependencies." />
+    <meta property="og:description" content="Contour is a token-driven design system for spatial interfaces. Dark and light themes, 277 components, 337 design tokens, zero runtime dependencies." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Contour — a design system for spatial interfaces" />
@@ -27,7 +27,7 @@
         "name": "Contour",
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Web",
-        "description": "A token-driven design system for spatial interfaces — routing engines, pedestrian simulators, map tooling and geospatial dashboards. Dark and light themes, 276 components, 333 design tokens, zero runtime dependencies, no build step.",
+        "description": "A token-driven design system for spatial interfaces — routing engines, pedestrian simulators, map tooling and geospatial dashboards. Dark and light themes, 277 components, 337 design tokens, zero runtime dependencies, no build step.",
         "author": { "@type": "Person", "name": "Abel Vázquez Montoro" },
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       }
@@ -67,6 +67,22 @@
     <link rel="stylesheet" href="src/css/map-chrome.css" />
     <link rel="stylesheet" href="assets/css/docs.css" />
     <link rel="stylesheet" href="src/css/hljs.css" />
+    <!-- R37-055: Speculation Rules — same-origin document prefetch on
+         hover/focus intent for in-page anchors' targets is meaningless here
+         (single-page guide), so prefetch is scoped to same-origin documents
+         only; prerender is NOT enabled (the guide is stateful: open
+         disclosures, scroll position). check-markup asserts same-origin-only. -->
+    <script type="speculationrules">
+      {
+        "prefetch": [
+          {
+            "source": "document",
+            "where": { "href_matches": "/*" },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
   </head>
 
   <body>
@@ -652,6 +668,7 @@
       <a href="#theming">Theming</a>
       <a href="#install">Install</a>
       <a href="#webcomponents">Web components</a>
+      <a href="#gates">Gate &amp; budget dashboard</a>
       <a href="#apireference">API reference</a>
       <a href="#mapengine">Map engine</a>
       <a href="#componentindex">Component index</a>
@@ -688,8 +705,9 @@
           <a href="#webcomponents"><span class="ds-rail__num">22</span> Web components</a>
           <a href="#mapengine"><span class="ds-rail__num">23</span> Map engine</a>
           <a href="#install"><span class="ds-rail__num">24</span> Install</a>
-          <a href="#apireference"><span class="ds-rail__num">25</span> API reference</a>
-          <a href="#componentindex"><span class="ds-rail__num">26</span> Component index</a>
+          <a href="#gates"><span class="ds-rail__num">25</span> Gate &amp; budget dashboard</a>
+          <a href="#apireference"><span class="ds-rail__num">26</span> API reference</a>
+          <a href="#componentindex"><span class="ds-rail__num">27</span> Component index</a>
         </nav>
       </aside>
 
@@ -721,7 +739,7 @@
               </div>
 
               <div class="ds-hero__readout" role="group" aria-label="System parameters">
-                <span><!-- ds:tokens -->333<!-- /ds:tokens --> tokens</span>
+                <span><!-- ds:tokens -->337<!-- /ds:tokens --> tokens</span>
                 <span>3 surfaces</span>
                 <span>0 runtime deps</span>
                 <span>2 + system themes</span>
@@ -755,7 +773,7 @@
         </svg>
 
               <div class="ds-instrument__core">
-                <span class="ds-instrument__value"><!-- ds:components -->276<!-- /ds:components --></span>
+                <span class="ds-instrument__value"><!-- ds:components -->277<!-- /ds:components --></span>
                 <span class="ds-instrument__label">Components, one system</span>
               </div>
 
@@ -23783,8 +23801,8 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-kpi</code></td>
-      <td><code>value</code>, <code>label</code>, <code>delta</code>, <code>direction</code>, <code>note</code>, <code>variant</code>, <code>unit</code>, <code>format</code>, <code>locale</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>thresholds</code>, <code>threshold</code>, <code>sparkline</code>, <code>polarity</code>, <code>delta-tone</code>, <code>cache-key</code>, <code>no-cache</code></td>
-      <td>—</td>
+      <td><code>value</code>, <code>label</code>, <code>delta</code>, <code>direction</code>, <code>note</code>, <code>variant</code>, <code>unit</code>, <code>format</code>, <code>locale</code>, <code>empty</code>, <code>loading</code>, <code>error</code>, <code>retry</code>, <code>src</code>, <code>lazy</code>, <code>refresh</code>, <code>timeout</code>, <code>skeleton</code>, <code>thresholds</code>, <code>threshold</code>, <code>sparkline</code>, <code>polarity</code>, <code>delta-tone</code>, <code>cache-key</code>, <code>no-cache</code>, <code>count-up</code></td>
+      <td><code>count-up</code></td>
       <td><code>value</code>, <code>label</code>, <code>delta</code>, <code>note</code></td>
       <td><code>kpi</code>, <code>value</code>, <code>label</code>, <code>foot</code></td>
     </tr>
@@ -23839,8 +23857,8 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-live-badge</code></td>
-      <td><code>label</code>, <code>state</code>, <code>live</code></td>
-      <td><code>live</code></td>
+      <td><code>label</code>, <code>state</code>, <code>live</code>, <code>wake-lock</code>, <code>unread</code></td>
+      <td><code>live</code>, <code>wake-lock</code></td>
       <td><code>(default)</code></td>
       <td><code>live-badge</code></td>
     </tr>
@@ -23863,7 +23881,7 @@ el.batch(() =&gt; {
 
     <tr>
       <td><code>c-map-footer</code></td>
-      <td><code>brand</code></td>
+      <td><code>brand</code>, <code>dropped</code></td>
       <td>—</td>
       <td><code>(default)</code></td>
       <td><code>map-footer</code></td>
@@ -24738,6 +24756,7 @@ el.batch(() =&gt; {
               </div>
             </div>
           </div>
+
         </section>
 
         <!-- ===================== 23 · MAP ENGINE ===================== -->
@@ -25588,14 +25607,146 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                     </details></div>
         </section>
 
-        <!-- ===================== 25 · API REFERENCE ===================== -->
-        <section class="section" id="apireference">
+        <!-- ===================== 25 · GATES ===================== -->
+        <section class="section" id="gates">
+          <div class="c-section-head">
+            <div class="c-icon-badge c-icon-badge--accent">
+              <svg aria-hidden="true"><use href="#i-gauge" /></svg>
+            </div>
+            <div>
+              <span class="c-eyebrow">Adoption · 25</span>
+              <h2 class="c-section-head__title">Gate &amp; budget dashboard</h2>
+              <p class="c-section-head__desc">Static snapshot generated from <code>tools/check-size.mjs</code> and the doctor gate inventory (R37-073). Regenerate with <code>node tools/gen-gate-dashboard.mjs</code>.</p>
+            </div>
+          </div><p>Static snapshot generated from <code>tools/check-size.mjs</code> and the doctor gate inventory.</p>
+  <h3>Bundle budgets</h3>
+  <div class="c-table-wrap"><table class="c-table">
+    <thead><tr><th>Artifact</th><th>Size (kB)</th><th>Budget (kB)</th><th>State</th></tr></thead>
+    <tbody>
+      <tr><td>contour.min.css</td><td>349.2</td><td>356.0</td><td>OK</td></tr>
+      <tr><td>contour.min.js</td><td>39.6</td><td>44.0</td><td>OK</td></tr>
+      <tr><td>contour.d.ts</td><td>57.0</td><td>58.0</td><td>OK</td></tr>
+      <tr><td>contour.tokens.json</td><td>66.9</td><td>68.0</td><td>OK</td></tr>
+      <tr><td>contour.themes.json</td><td>23.7</td><td>25.0</td><td>OK</td></tr>
+      <tr><td>contour.components.json</td><td>684.8</td><td>691.0</td><td>OK</td></tr>
+      <tr><td>docs/index.json</td><td>7.1</td><td>8.0</td><td>OK</td></tr>
+      <tr><td>hljs.css</td><td>3.4</td><td>4.0</td><td>OK</td></tr>
+      <tr><td>contour-aliases.css</td><td>3.8</td><td>4.0</td><td>OK</td></tr>
+      <tr><td>contour.messages.json</td><td>6.4</td><td>7.0</td><td>OK</td></tr>
+      <tr><td>contour.event-schemas.json</td><td>26.3</td><td>27.0</td><td>OK</td></tr>
+      <tr><td>agent-rules.json</td><td>9.3</td><td>12.0</td><td>OK</td></tr>
+      <tr><td>agent-cookbook.json</td><td>24.6</td><td>32.0</td><td>OK</td></tr>
+      <tr><td>contour.a11y.json</td><td>10.0</td><td>24.0</td><td>OK</td></tr>
+      <tr><td>contour.degradation.json</td><td>6.1</td><td>16.0</td><td>OK</td></tr>
+      <tr><td>contour.sri.json</td><td>7.9</td><td>32.0</td><td>OK</td></tr>
+      <tr><td>agent-map-wiring.json</td><td>6.2</td><td>16.0</td><td>OK</td></tr>
+      <tr><td>agent-examples.json</td><td>4.5</td><td>16.0</td><td>OK</td></tr>
+      <tr><td>contour.html-data.json</td><td>321.5</td><td>322.0</td><td>OK</td></tr>
+      <tr><td>contour.web-types.json</td><td>375.6</td><td>377.0</td><td>OK</td></tr>
+      <tr><td>contour.react.d.ts</td><td>39.0</td><td>40.0</td><td>OK</td></tr>
+      <tr><td>contour.vue.d.ts</td><td>25.4</td><td>26.0</td><td>OK</td></tr>
+      <tr><td>custom-elements.json</td><td>1039.6</td><td>1042.0</td><td>OK</td></tr>
+      <tr><td>contour.code-snippets</td><td>124.3</td><td>126.0</td><td>OK</td></tr>
+      <tr><td>surfaces/contour-core.min.css</td><td>235.6</td><td>238.0</td><td>OK</td></tr>
+      <tr><td>surfaces/contour-docs.min.css</td><td>252.9</td><td>256.0</td><td>OK</td></tr>
+      <tr><td>surfaces/contour-data.min.css</td><td>323.5</td><td>330.0</td><td>OK</td></tr>
+      <tr><td>surfaces/contour-landing.min.css</td><td>244.1</td><td>247.0</td><td>OK</td></tr>
+      <tr><td>contour.esm.min.js</td><td>39.6</td><td>44.0</td><td>OK</td></tr>
+      <tr><td>contour-wc-core.esm.min.js</td><td>98.9</td><td>185.0</td><td>OK</td></tr>
+      <tr><td>contour-wc.esm.min.js</td><td>961.4</td><td>968.0</td><td>OK</td></tr>
+      <tr><td>register.js</td><td>0.6</td><td>4.0</td><td>OK</td></tr>
+      <tr><td>contour-wc-navigation.esm.min.js</td><td>96.1</td><td>183.0</td><td>OK</td></tr>
+      <tr><td>contour-wc-data.esm.min.js</td><td>252.5</td><td>310.0</td><td>OK</td></tr>
+      <tr><td>contour-wc-map.esm.min.js</td><td>116.6</td><td>167.0</td><td>OK</td></tr>
+      <tr><td>contour-wc-forms.esm.min.js</td><td>87.6</td><td>171.0</td><td>OK</td></tr>
+      <tr><td>contour-wc-ui.esm.min.js</td><td>244.9</td><td>320.0</td><td>OK</td></tr>
+      <tr><td>contour-wc-content.esm.min.js</td><td>64.5</td><td>153.0</td><td>OK</td></tr>
+      <tr><td>contour-wc-dashboard.esm.min.js</td><td>272.9</td><td>334.0</td><td>OK</td></tr>
+      <tr><td>contour-wc-docs.esm.min.js</td><td>34.8</td><td>121.0</td><td>OK</td></tr>
+      <tr><td>contour-wc-feedback.esm.min.js</td><td>67.0</td><td>145.0</td><td>OK</td></tr>
+      <tr><td>contour-wc-interaction.esm.min.js</td><td>53.7</td><td>138.0</td><td>OK</td></tr>
+      <tr><td>contour-wc-layout.esm.min.js</td><td>34.5</td><td>118.0</td><td>OK</td></tr>
+      <tr><td>contour-wc-misc.esm.min.js</td><td>36.9</td><td>123.0</td><td>OK</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Gate inventory</h3>
+  <p>63 gates registered in <code>tools/doctor.mjs</code>. Run <code>node tools/doctor.mjs --node-only</code> for live pass/fail state.</p>
+  <ul>
+    <li><code>tools/build.mjs</code></li>
+    <li><code>tools/check-absent-components.mjs</code></li>
+    <li><code>tools/check-agent-rules.mjs</code></li>
+    <li><code>tools/check-ai-prompts.mjs</code></li>
+    <li><code>tools/check-api-compat.mjs</code></li>
+    <li><code>tools/check-api-contracts.mjs</code></li>
+    <li><code>tools/check-attr-descriptions.mjs</code></li>
+    <li><code>tools/check-attr-tables.mjs</code></li>
+    <li><code>tools/check-breakpoints.mjs</code></li>
+    <li><code>tools/check-claims.mjs</code></li>
+    <li><code>tools/check-components.mjs</code></li>
+    <li><code>tools/check-consumer-install.mjs</code></li>
+    <li><code>tools/check-cookbook.mjs</code></li>
+    <li><code>tools/check-css.mjs</code></li>
+    <li><code>tools/check-cvd.mjs</code></li>
+    <li><code>tools/check-dead-css.mjs</code></li>
+    <li><code>tools/check-defs.mjs</code></li>
+    <li><code>tools/check-degradation.mjs</code></li>
+    <li><code>tools/check-density.mjs</code></li>
+    <li><code>tools/check-diagnostics.mjs</code></li>
+    <li><code>tools/check-dist.mjs</code></li>
+    <li><code>tools/check-docs.mjs</code></li>
+    <li><code>tools/check-dsd.mjs</code></li>
+    <li><code>tools/check-event-types.mjs</code></li>
+    <li><code>tools/check-examples.mjs</code></li>
+    <li><code>tools/check-export.mjs</code></li>
+    <li><code>tools/check-framework-markup.mjs</code></li>
+    <li><code>tools/check-guide-fresh.mjs</code></li>
+    <li><code>tools/check-icons.mjs</code></li>
+    <li><code>tools/check-labels.mjs</code></li>
+    <li><code>tools/check-large-data.mjs</code></li>
+    <li><code>tools/check-layout.mjs</code></li>
+    <li><code>tools/check-libreship-contract.mjs</code></li>
+    <li><code>tools/check-libreship.mjs</code></li>
+    <li><code>tools/check-llms.mjs</code></li>
+    <li><code>tools/check-map-chrome.mjs</code></li>
+    <li><code>tools/check-map-wiring.mjs</code></li>
+    <li><code>tools/check-markup.mjs</code></li>
+    <li><code>tools/check-motion.mjs</code></li>
+    <li><code>tools/check-ownership.mjs</code></li>
+    <li><code>tools/check-physical.mjs</code></li>
+    <li><code>tools/check-recipes.mjs</code></li>
+    <li><code>tools/check-registry.mjs</code></li>
+    <li><code>tools/check-scrollbars.mjs</code></li>
+    <li><code>tools/check-size.mjs</code></li>
+    <li><code>tools/check-sri.mjs</code></li>
+    <li><code>tools/check-ssr.mjs</code></li>
+    <li><code>tools/check-starters.mjs</code></li>
+    <li><code>tools/check-storybook-stale.mjs</code></li>
+    <li><code>tools/check-tailwind.mjs</code></li>
+    <li><code>tools/check-token-descriptions.mjs</code></li>
+    <li><code>tools/check-tokens.mjs</code></li>
+    <li><code>tools/check-touch-action.mjs</code></li>
+    <li><code>tools/check-visual.mjs</code></li>
+    <li><code>tools/check-wc.mjs</code></li>
+    <li><code>tools/doctor.mjs</code></li>
+    <li><code>tools/gen-aliases.mjs</code></li>
+    <li><code>tools/gen-icons.mjs</code></li>
+    <li><code>tools/gen-light-dark.mjs</code></li>
+    <li><code>tools/gen-messages.mjs</code></li>
+    <li><code>tools/gen-native-tokens.mjs</code></li>
+    <li><code>tools/gen-payload-schemas.mjs</code></li>
+    <li><code>tools/stamp.mjs</code></li>
+  </ul>
+
+        </section>
+
+        <!-- ===================== 26 · API REFERENCE ===================== -->
+        <section class="section section--sunken" id="apireference">
           <div class="c-section-head">
             <div class="c-icon-badge c-icon-badge--accent">
               <svg aria-hidden="true"><use href="#i-terminal" /></svg>
             </div>
             <div>
-              <span class="c-eyebrow">Adoption · 25</span>
+              <span class="c-eyebrow">Adoption · 26</span>
               <h2 class="c-section-head__title">API reference</h2>
               <p class="c-section-head__desc">Per-element reference generated from <code>contour.components.json</code>: host-set
                 inputs, sheet-defaulted vars, variants, element count and token count.</p>
@@ -26068,8 +26219,8 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
                 <dt>Events</dt><dd><code>contour:change</code></dd>
-                <dt>Elements</dt><dd>8</dd>
-                <dt>Tokens</dt><dd>13</dd>
+                <dt>Elements</dt><dd>9</dd>
+                <dt>Tokens</dt><dd>14</dd>
               </dl>
             </div>
           </details>
@@ -26120,12 +26271,12 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
             <div class="c-disclosure__body">
               <dl class="c-stack">
                 <dt>Attributes</dt><dd><code>series</code>: string — The data series., <code>spec</code>: string, <code>axis</code>: string — The axis., <code>color</code>: string — The color., <code>colors</code>: string — The colors., <code>label</code>: string — The visible label/title text., <code>legend</code>: string — The legend text (e.g. for a fieldset)., <code>renderer</code>: string, <code>brownout</code>: string — Enables the brownout (reduced-capacity) state., <code>brownout-level</code>: string — The brownout severity level., <code>empty</code>: string — The empty-state message., <code>loading</code>: string — Puts the component in its loading state (skeleton/spinner)., <code>error</code>: string — An error message; when set, the component renders its error state., <code>retry</code>: string — A retry action shown with an error/empty state., <code>skeleton</code>: string — Renders skeleton placeholders instead of content while loading., <code>zoomable</code>: string — Allow zooming (boolean)., <code>data-table</code>: string — The data-table source., <code>brush</code>: string — Enable brushing (boolean)., <code>brush-min</code>: string — The brush min., <code>brush-max</code>: string — The brush max., <code>brush-start</code>: string — The brush start., <code>brush-end</code>: string — The brush end., <code>note</code>: string — A note/caption below the main content., <code>annotations</code>: string, <code>mean-marker</code>: string, <code>median-marker</code>: string, <code>bin-labels</code>: string, <code>bucket-count</code>: string — The bucket count., <code>limit-values</code>: string — Limit the values., <code>title</code>: string — The title/heading text., <code>cache-key</code>: string — The cache key., <code>dir</code>: string, <code>src</code>: string — A remote data source URL the component loads from., <code>data-animate</code>: string, <code>brush</code>: boolean — Enable brushing (boolean)., <code>mean-marker</code>: boolean, <code>median-marker</code>: boolean, <code>zoomable</code>: boolean — Allow zooming (boolean).</dd>
-                <dt>Inputs</dt><dd><code>--c</code>, <code>--chart-x-pad-left</code>, <code>--chart-x-pad-right</code>, <code>--h</code>, <code>--w</code>, <code>--x</code></dd>
+                <dt>Inputs</dt><dd><code>--c</code>, <code>--chart-index</code>, <code>--chart-x-pad-left</code>, <code>--chart-x-pad-right</code>, <code>--h</code>, <code>--w</code>, <code>--x</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-chart--donut</code>, <code>c-chart--histogram</code>, <code>c-chart--value-axis</code></dd>
                 <dt>Events</dt><dd><code>contour:bin-hover</code>, <code>contour:cap</code>, <code>contour:chart-zoom</code>, <code>contour:filter-change</code>, <code>contour:select</code></dd>
                 <dt>Elements</dt><dd>42</dd>
-                <dt>Tokens</dt><dd>55</dd>
+                <dt>Tokens</dt><dd>56</dd>
               </dl>
             </div>
           </details>
@@ -26890,12 +27041,12 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
             <div class="c-disclosure__body">
               <dl class="c-stack">
                 <dt>Attributes</dt><dd><code>value</code>: string — The current value., <code>values</code>: string — The values., <code>items</code>: string — The item list., <code>label</code>: string — The visible label/title text., <code>color</code>: string — The color., <code>empty</code>: string — The empty-state message., <code>loading</code>: string — Puts the component in its loading state (skeleton/spinner)., <code>error</code>: string — An error message; when set, the component renders its error state., <code>retry</code>: string — A retry action shown with an error/empty state., <code>src</code>: string — A remote data source URL the component loads from., <code>lazy</code>: string — Defer rendering/loading until the component is near the viewport., <code>refresh</code>: string — A refresh interval (ms) or token that triggers a refetch., <code>timeout</code>: string — A request timeout (ms) for the remote-data layer., <code>skeleton</code>: string — Renders skeleton placeholders instead of content while loading., <code>brownout</code>: string — Enables the brownout (reduced-capacity) state., <code>brownout-level</code>: string — The brownout severity level., <code>note</code>: string — A note/caption below the main content., <code>cache-key</code>: string — The cache key., <code>no-cache</code>: string — Bypass the cache (boolean).</dd>
-                <dt>Inputs</dt><dd><code>--c</code></dd>
+                <dt>Inputs</dt><dd><code>--c</code>, <code>--chart-index</code></dd>
                 <dt>Vars</dt><dd><code>--donut-stroke-width</code></dd>
                 <dt>Variants</dt><dd>—</dd>
                 <dt>Events</dt><dd><code>contour:select</code></dd>
                 <dt>Elements</dt><dd>11</dd>
-                <dt>Tokens</dt><dd>20</dd>
+                <dt>Tokens</dt><dd>21</dd>
               </dl>
             </div>
           </details>
@@ -26961,11 +27112,11 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
               <dl class="c-stack">
                 <dt>Attributes</dt><dd><code>title</code>: string — The title/heading text., <code>body</code>: string — The body content., <code>size</code>: string — The size variant (sm/md/lg)., <code>open</code>: string — The open/expanded state (boolean)., <code>mode</code>: string — The mode.</dd>
                 <dt>Inputs</dt><dd>—</dd>
-                <dt>Vars</dt><dd>—</dd>
+                <dt>Vars</dt><dd><code>--drawer-dir</code></dd>
                 <dt>Variants</dt><dd><code>c-drawer--inline</code></dd>
                 <dt>Events</dt><dd><code>contour:close</code>, <code>contour:open</code></dd>
                 <dt>Elements</dt><dd>5</dd>
-                <dt>Tokens</dt><dd>26</dd>
+                <dt>Tokens</dt><dd>27</dd>
               </dl>
             </div>
           </details>
@@ -27030,7 +27181,7 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
             <div class="c-disclosure__body">
               <dl class="c-stack">
                 <dt>Attributes</dt><dd><code>state</code>: string — The current state value (e.g. for a state machine)., <code>title</code>: string — The title/heading text., <code>body</code>: string — The body content., <code>action</code>: string — The primary action label or value., <code>icon</code>: string — The icon id., <code>illustration</code>: string, <code>heading</code>: string — The heading text.</dd>
-                <dt>Inputs</dt><dd>—</dd>
+                <dt>Inputs</dt><dd><code>--space-illustration</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-empty--complete</code>, <code>c-empty--error</code>, <code>c-empty--no-results</code>, <code>c-empty--offline</code>, <code>c-empty--permission</code></dd>
                 <dt>Events</dt><dd>—</dd>
@@ -27519,12 +27670,12 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
             <summary class="c-disclosure__summary"><code>contour-kpi</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>value</code>: string — The current value., <code>label</code>: string — The visible label/title text., <code>delta</code>: string — A delta value., <code>direction</code>: string — The direction (ltr/rtl or a sort direction)., <code>note</code>: string — A note/caption below the main content., <code>variant</code>: string — The visual variant (e.g. primary/secondary/ghost)., <code>unit</code>: string — The unit label., <code>format</code>: string — The number/date format., <code>locale</code>: string — The locale (e.g. en-US)., <code>empty</code>: string — The empty-state message., <code>loading</code>: string — Puts the component in its loading state (skeleton/spinner)., <code>error</code>: string — An error message; when set, the component renders its error state., <code>retry</code>: string — A retry action shown with an error/empty state., <code>src</code>: string — A remote data source URL the component loads from., <code>lazy</code>: string — Defer rendering/loading until the component is near the viewport., <code>refresh</code>: string — A refresh interval (ms) or token that triggers a refetch., <code>timeout</code>: string — A request timeout (ms) for the remote-data layer., <code>skeleton</code>: string — Renders skeleton placeholders instead of content while loading., <code>thresholds</code>: string — The threshold list., <code>threshold</code>: string — The threshold., <code>sparkline</code>: string — The sparkline., <code>polarity</code>: string — The polarity., <code>delta-tone</code>: string, <code>cache-key</code>: string — The cache key., <code>no-cache</code>: string — Bypass the cache (boolean).</dd>
+                <dt>Attributes</dt><dd><code>value</code>: string — The current value., <code>label</code>: string — The visible label/title text., <code>delta</code>: string — A delta value., <code>direction</code>: string — The direction (ltr/rtl or a sort direction)., <code>note</code>: string — A note/caption below the main content., <code>variant</code>: string — The visual variant (e.g. primary/secondary/ghost)., <code>unit</code>: string — The unit label., <code>format</code>: string — The number/date format., <code>locale</code>: string — The locale (e.g. en-US)., <code>empty</code>: string — The empty-state message., <code>loading</code>: string — Puts the component in its loading state (skeleton/spinner)., <code>error</code>: string — An error message; when set, the component renders its error state., <code>retry</code>: string — A retry action shown with an error/empty state., <code>src</code>: string — A remote data source URL the component loads from., <code>lazy</code>: string — Defer rendering/loading until the component is near the viewport., <code>refresh</code>: string — A refresh interval (ms) or token that triggers a refetch., <code>timeout</code>: string — A request timeout (ms) for the remote-data layer., <code>skeleton</code>: string — Renders skeleton placeholders instead of content while loading., <code>thresholds</code>: string — The threshold list., <code>threshold</code>: string — The threshold., <code>sparkline</code>: string — The sparkline., <code>polarity</code>: string — The polarity., <code>delta-tone</code>: string, <code>cache-key</code>: string — The cache key., <code>no-cache</code>: string — Bypass the cache (boolean)., <code>count-up</code>: string, <code>count-up</code>: boolean</dd>
                 <dt>Inputs</dt><dd><code>--kpi-value-color</code>, <code>--kpi-value-line-height</code>, <code>--kpi-value-size</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
                 <dt>Events</dt><dd>—</dd>
-                <dt>Elements</dt><dd>11</dd>
+                <dt>Elements</dt><dd>12</dd>
                 <dt>Tokens</dt><dd>24</dd>
               </dl>
             </div>
@@ -27659,7 +27810,7 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
             <summary class="c-disclosure__summary"><code>contour-live-badge</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>label</code>: string — The visible label/title text., <code>state</code>: string — The current state value (e.g. for a state machine)., <code>live</code>: string — Marks the region as a live region (aria-live) for announcements., <code>live</code>: boolean — Marks the region as a live region (aria-live) for announcements.</dd>
+                <dt>Attributes</dt><dd><code>label</code>: string — The visible label/title text., <code>state</code>: string — The current state value (e.g. for a state machine)., <code>live</code>: string — Marks the region as a live region (aria-live) for announcements., <code>wake-lock</code>: string, <code>unread</code>: string — Marks the item as unread (boolean)., <code>live</code>: boolean — Marks the region as a live region (aria-live) for announcements., <code>wake-lock</code>: boolean</dd>
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-live-badge--connected</code>, <code>c-live-badge--disconnected</code>, <code>c-live-badge--stale</code></dd>
@@ -27729,13 +27880,13 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
             <summary class="c-disclosure__summary"><code>contour-map-footer</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>brand</code>: string</dd>
+                <dt>Attributes</dt><dd><code>brand</code>: string, <code>dropped</code>: string</dd>
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
                 <dt>Events</dt><dd>—</dd>
-                <dt>Elements</dt><dd>1</dd>
-                <dt>Tokens</dt><dd>7</dd>
+                <dt>Elements</dt><dd>2</dd>
+                <dt>Tokens</dt><dd>11</dd>
               </dl>
             </div>
           </details>
@@ -28047,6 +28198,20 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
               </dl>
             </div>
           </details>
+          <details class="c-disclosure" id="api-c-c-presence" data-api-card="c-presence">
+            <summary class="c-disclosure__summary"><code>contour-presence</code></summary>
+            <div class="c-disclosure__body">
+              <dl class="c-stack">
+                <dt>Attributes</dt><dd>—</dd>
+                <dt>Inputs</dt><dd><code>--x</code>, <code>--y</code></dd>
+                <dt>Vars</dt><dd>—</dd>
+                <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
+                <dt>Elements</dt><dd>1</dd>
+                <dt>Tokens</dt><dd>7</dd>
+              </dl>
+            </div>
+          </details>
           <details class="c-disclosure" id="api-c-c-pressable" data-api-card="c-pressable">
             <summary class="c-disclosure__summary"><code>contour-pressable</code></summary>
             <div class="c-disclosure__body">
@@ -28094,7 +28259,7 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
             <div class="c-disclosure__body">
               <dl class="c-stack">
                 <dt>Attributes</dt><dd><code>value</code>: string — The current value., <code>label</code>: string — The visible label/title text., <code>min</code>: string — The minimum value., <code>max</code>: string — The maximum value., <code>paused</code>: string — The paused state (boolean)., <code>pausable</code>: string — Allow pausing (boolean)., <code>pausable</code>: boolean — Allow pausing (boolean)., <code>paused</code>: boolean — The paused state (boolean).</dd>
-                <dt>Inputs</dt><dd><code>--progress</code></dd>
+                <dt>Inputs</dt><dd><code>--progress</code>, <code>--progress-pct</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-progress--accent</code>, <code>c-progress--complete</code>, <code>c-progress--indeterminate</code>, <code>c-progress--paused</code></dd>
                 <dt>Events</dt><dd><code>contour:change</code></dd>
@@ -28532,8 +28697,8 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
                 <dt>Events</dt><dd>—</dd>
-                <dt>Elements</dt><dd>1</dd>
-                <dt>Tokens</dt><dd>23</dd>
+                <dt>Elements</dt><dd>2</dd>
+                <dt>Tokens</dt><dd>24</dd>
               </dl>
             </div>
           </details>
@@ -29481,14 +29646,14 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
 <!-- /API-CARDS:GENERATED -->
         </section>
 
-        <!-- ===================== 26 · COMPONENT INDEX ===================== -->
-        <section class="section section--sunken" id="componentindex">
+        <!-- ===================== 27 · COMPONENT INDEX ===================== -->
+        <section class="section" id="componentindex">
           <div class="c-section-head">
             <div class="c-icon-badge c-icon-badge--accent">
               <svg aria-hidden="true"><use href="#i-grid" /></svg>
             </div>
             <div>
-              <span class="c-eyebrow">Adoption · 26</span>
+              <span class="c-eyebrow">Adoption · 27</span>
               <h2 class="c-section-head__title">Component index</h2>
               <p class="c-section-head__desc">Every shipped block, grouped by the family section that documents it in context,
                 with its selector and a jump to that section. A navigational index derived from
@@ -29883,6 +30048,7 @@ area.fitBounds([-3.72, 40.41, -3.69, 40.425]); // camera passthrough (or area.fl
           <div class="c-footer__col">
             <p class="c-footer__col-title">Adoption</p>
             <a href="#install">Install</a>
+            <a href="#gates">Gate &amp; budget dashboard</a>
             <a href="#apireference">API reference</a>
             <a href="#componentindex">Component index</a>
           </div>

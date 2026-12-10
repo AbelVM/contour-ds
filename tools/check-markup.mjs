@@ -230,6 +230,27 @@ for (const doc of BUDGET_DOCS) {
   }
 }
 
+// R37-055: Speculation Rules, when present, must be same-origin prefetch
+// only — no prerender (stateful pages), no cross-origin href_matches.
+let speculationPages = 0;
+for (const page of PAGES) {
+  const html = read(page);
+  if (!html) continue;
+  const m = html.match(/<script type="speculationrules">([\s\S]*?)<\/script>/);
+  if (!m) continue;
+  speculationPages++;
+  let rules;
+  try { rules = JSON.parse(m[1]); } catch (e) {
+    errors.push(`${page}: speculationrules block is not valid JSON (${e.message})`);
+    continue;
+  }
+  if (rules.prerender) errors.push(`${page}: speculationrules enables prerender — stateful pages must not prerender (R37-055)`);
+  for (const rule of rules.prefetch || []) {
+    const href = rule.where && rule.where.href_matches;
+    if (href && /^(https?:)?\/\//.test(href)) errors.push(`${page}: speculationrules prefetch is cross-origin (${href}) — same-origin only (R37-055)`);
+  }
+}
+
 // A run that looked at nothing is not a pass — including a budget sweep that
 // compared no document, which is what a renamed sentence or a moved file gives.
 if (!linkedFonts || !preloadedFonts || !metadataPages || !scriptLoads || !allowlisted.size || !budgetDocsCompared) {
@@ -247,5 +268,6 @@ console.log(
     `${scriptLoads} script(s) fetched (${offOriginLoads} of them off-origin, every one named in OFF_ORIGIN_ALLOWLIST), ` +
     `${budgetDocsCompared}/${BUDGET_DOCS.length} document(s) publishing the script budget agreed with the pages, ` +
     `${mentioned.size} off-origin pointer(s) named without being loaded, ` +
+    `${speculationPages} page(s) with same-origin-only speculation prefetch, ` +
     `and the guide's two description attributes agree.`,
 );

@@ -1845,6 +1845,27 @@
       },
       "$description": "The focus-ring transition duration."
     },
+    "stagger-step": {
+      "$type": "duration",
+      "$value": {
+        "value": 40,
+        "unit": "ms"
+      },
+      "$description": "R37-045: motion choreography presets — timing contracts only (durations and stagger steps), consumed via var() by components; check-motion gates every animation that reads them."
+    },
+    "panel-enter": {
+      "$value": "{dur.base}"
+    },
+    "panel-exit": {
+      "$value": "{dur.fast}"
+    },
+    "count-up": {
+      "$type": "duration",
+      "$value": {
+        "value": 900,
+        "unit": "ms"
+      }
+    },
     "$description": "MOTION"
   },
   "ease": {
@@ -2767,7 +2788,7 @@
   },
   "$extensions": {
     "com.contour.version": {
-      "version": "1.6.0",
+      "version": "1.17.1",
       "deprecation": "A deprecated token keeps its name and gains a `$deprecated` boolean plus a `replacement` pointer in its `$extensions`; removals land in the next major release (see CHANGELOG.md)."
     },
     "com.contour.dtcg": {

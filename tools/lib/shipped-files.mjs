@@ -18,6 +18,8 @@ export const SHIPPED_JSON = [
   "agent-rules.json",
   "agent-cookbook.json",
   "contour.a11y.json",
+  "contour.degradation.json",
+  "contour.sri.json",
   "agent-map-wiring.json",
   "agent-examples.json",
   "contour.d.ts",

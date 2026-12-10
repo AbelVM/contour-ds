@@ -57,6 +57,9 @@ const LEDGER = {
   "--data-grid-row-height": { action: "wire", task: "R18-33", verified: true, note: "read by JS via getComputedStyle for the virtualized data grid" },
   "--combobox-row-height": { action: "wire", task: "R18-33", verified: true, note: "read by JS via getComputedStyle for the virtualized combobox" },
   "--virtual-list-item-height": { action: "wire", task: "R18-33", verified: true, note: "read by JS via getComputedStyle for the virtual list and tree" },
+  "--dur-count-up": { action: "wire", task: "R37-115", verified: true, note: "read by JS via getComputedStyle for the KPI count-up duration" },
+  "--dur-panel-enter": { action: "wire", task: "R37-045", verified: true, note: "public choreography preset (timing contract for consumers); aliases --dur-base" },
+  "--dur-panel-exit": { action: "wire", task: "R37-045", verified: true, note: "public choreography preset (timing contract for consumers); aliases --dur-fast" },
 };
 
 // Referenced-but-undefined tokens that are deliberate author hooks (component-scoped
@@ -99,12 +102,39 @@ const HOOK_LEDGER = new Set([
   // U-38: chart x-axis padding is set inline by _renderValueAxis and read by
   // .c-chart__x-ticks as a percentage inset (host/JS-set hook).
   "--chart-x-pad-left", "--chart-x-pad-right",
+  // Batch G (R37-112…122): host/JS-set hooks with fallbacks.
+  "--chart-index", "--drawer-dir", "--sweep-dir", "--progress-pct", "--space-illustration", "--y",
 ]);
 
 const escapeRe = (s) => s.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&");
 
-/** Comments are prose: a token named in one is not read by one. */
-const withoutComments = (text) => text.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/(^|[^:"'\\])\/\/[^\n]*/g, "$1");
+/** Comments are prose: a token named in one is not read by one. String-aware:
+ *  a `/*` inside a quoted string (e.g. a speculation-rules href_matches) must
+ *  not open a comment that eats the rest of the file. */
+const withoutComments = (text) => {
+  let out = "";
+  let i = 0;
+  while (i < text.length) {
+    const c = text[i];
+    if (c === '"' || c === "'") {
+      let j = i + 1;
+      while (j < text.length && text[j] !== c) { if (text[j] === "\\") j++; j++; }
+      out += text.slice(i, j + 1);
+      i = j + 1;
+    } else if (c === "/" && text[i + 1] === "*") {
+      const e = text.indexOf("*/", i + 2);
+      i = e < 0 ? text.length : e + 2;
+      out += " ";
+    } else if (c === "/" && text[i + 1] === "/") {
+      const e = text.indexOf("\n", i);
+      i = e < 0 ? text.length : e;
+    } else {
+      out += c;
+      i++;
+    }
+  }
+  return out;
+};
 
 function readIf(path) {
   return existsSync(path) ? withoutComments(readFileSync(path, "utf8")) : "";

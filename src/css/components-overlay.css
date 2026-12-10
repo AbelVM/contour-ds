@@ -15,11 +15,15 @@
     box-shadow: var(--shadow-xl);
 /* Closed dialog renders as full-width strip without display:none. */
     display: none;
-/* Open/close transition: native <dialog> owns display; enhancement-only with allow-discrete fallback. */
+/* Open/close transition: native <dialog> owns display; enhancement-only with allow-discrete fallback.
+       R37-116: exit mirrors enter (scale .95 + fade) at --dur-fast — exits
+       faster than enters, the platform convention. */
     opacity: 0;
-    transition: opacity var(--dur-base) var(--ease-standard),
-      display var(--dur-base) var(--ease-standard) allow-discrete,
-      overlay var(--dur-base) var(--ease-standard) allow-discrete;
+    transform: scale(0.95) translateY(4px);
+    transition: opacity var(--dur-fast) var(--ease-standard),
+      transform var(--dur-fast) var(--ease-standard),
+      display var(--dur-fast) var(--ease-standard) allow-discrete,
+      overlay var(--dur-fast) var(--ease-standard) allow-discrete;
   }
 
   .c-dialog[open] {

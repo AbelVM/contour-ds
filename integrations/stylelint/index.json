@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/stylelintrc.json",
+  "rules": {
+    "at-rule-no-unknown": true,
+    "property-no-unknown": true,
+    "unit-no-unknown": true,
+    "function-no-unknown": true,
+    "media-feature-name-no-unknown": true,
+    "declaration-property-value-no-unknown": true,
+    "color-no-hex": true,
+    "declaration-property-value-disallowed-list": {
+      "/^(color|background|background-color|border|border-color|outline|fill|stroke)$/": ["/^#[0-9a-fA-F]{3,8}$/"]
+    }
+  }
+}

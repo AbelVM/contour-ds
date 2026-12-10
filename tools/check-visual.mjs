@@ -189,6 +189,11 @@ const AXES = [
   { id: "", stories: [...STORIES, ...STATE_STORIES], themes: THEMES },
   { id: "forced-colors", stories: STATE_STORIES, themes: ["light"], context: { forcedColors: "active" } },
   { id: "compact", stories: STATE_STORIES, themes: THEMES, density: "compact" },
+  // R37-096: joint Contour × Libreship regression axis. Captures the seam
+  // stories (map chrome over a stub engine) into the joint baseline dir
+  // when VISUAL_JOINT_BASE is set; without it the axis is reported skipped,
+  // never silently passed.
+  { id: "libreship", stories: STATE_STORIES.filter((s) => /map|legend|layer/.test(s)), themes: THEMES, joint: true },
 ];
 
 function shotName(story, theme, width, axis = "") {
@@ -237,7 +242,14 @@ async function capture(outDir) {
   }
   const failures = [];
   let captured = 0;
+  // R37-096: joint axis needs VISUAL_JOINT_BASE (the Libreship repo's baseline
+  // dir, one matrix two repos). Absent → reported skipped, not passed.
+  const jointBase = process.env.VISUAL_JOINT_BASE || null;
   for (const axis of AXES) {
+    if (axis.joint && !jointBase) {
+      console.log(`SKIP check-visual: joint axis (libreship) — VISUAL_JOINT_BASE unset; set it to the Libreship baseline dir to run the joint matrix`);
+      continue;
+    }
     for (const theme of axis.themes || THEMES) {
       for (const width of WIDTHS) {
         const context = await browser.newContext({
