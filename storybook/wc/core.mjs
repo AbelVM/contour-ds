@@ -246,6 +246,7 @@
     "contour:leave": { payload: [], composed: true },
     "contour:load": { payload: ["src", "count"], composed: true },
     "contour:map-control": { payload: ["control", "value"], composed: true },
+    "contour:map-fullscreen": { payload: ["fullscreen"], composed: true },
     "contour:map-style": { payload: ["style", "name"], composed: true },
     "contour:map-attach": { payload: ["capabilities"], composed: true },
     "contour:map-ready": { payload: [], composed: true },

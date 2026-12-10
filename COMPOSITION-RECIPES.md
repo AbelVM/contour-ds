@@ -617,3 +617,13 @@ A library surface over `contour-saved-view`: search filters by name, Apply moves
 - **Wiring:** search `input` event toggles `hidden` by name match; Apply removes `active` from siblings and sets it on the chosen view (the WC re-renders its `--active` variant); Duplicate clones the node with a ` copy` name suffix; Delete removes the node. Announce every action in a `role="status"` readout — never colour alone (the active view also carries the `--active` variant + badge text).
 - **Share:** pair with shareable state URLs (R37-058) — the share action copies the current state URL; the manager itself stores only names/metadata.
 - **When to use.** Anywhere users save named states (dashboards, map workspaces, filter sets). Do not use for one-off presets — a segmented control is the right chrome there.
+
+## Map control deck (R37-101)
+
+Markup: `.c-map-deck` shell containing `contour-tabs` (Layers/Legend/Style) plus `.c-map-deck__body` with `.c-map-deck__section` per tab. Each section hosts contour-layer-panel, contour-map-legend, contour-style-panel (with contour-basemap-switcher) respectively.
+
+Tab wiring: listen to `change` on contour-tabs; toggle `hidden` on each `.c-map-deck__section` by `data-tab`.
+
+Mobile note: deck becomes a bottom sheet per R37-106 pattern (forward reference).
+
+Boundary: Libreship supplies layer/style state; the deck is pure composition.

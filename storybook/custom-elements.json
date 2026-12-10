@@ -8446,6 +8446,13 @@
               "description": "Attribute for c-dashboard-grid."
             },
             {
+              "name": "data-spatial-nav",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Boolean attribute for c-dashboard-grid."
+            },
+            {
               "name": "gap",
               "type": {
                 "text": "string"
@@ -8461,6 +8468,14 @@
                 "text": "string | null"
               },
               "attribute": "cols"
+            },
+            {
+              "kind": "field",
+              "name": "dataSpatialNav",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "data-spatial-nav"
             },
             {
               "kind": "field",
@@ -18519,6 +18534,13 @@
               "name": "contour:map-detach",
               "type": {
                 "text": "CustomEvent<Record<string, unknown>>"
+              },
+              "description": "Dispatched by contour-map-area."
+            },
+            {
+              "name": "contour:map-fullscreen",
+              "type": {
+                "text": "CustomEvent<{ fullscreen }>"
               },
               "description": "Dispatched by contour-map-area."
             },
@@ -38589,6 +38611,12 @@
       "keys": [
         "control",
         "value"
+      ]
+    },
+    {
+      "name": "contour:map-fullscreen",
+      "keys": [
+        "fullscreen"
       ]
     },
     {

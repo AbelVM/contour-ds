@@ -11766,6 +11766,15 @@
     min-block-size: 0;
   }
 
+  /* R37-105: fullscreen map mode — the host fills the viewport; the engine
+     resize is driven by the fullscreenchange handler in map.mjs. */
+  contour-map-area:fullscreen,
+  .c-map-area:fullscreen {
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: 0;
+  }
+
   /* MAP PANEL — positioned over the map (Airship-inspired) */
   .c-map-panel {
     position: absolute;
@@ -12851,6 +12860,25 @@
   /* R37-029: time-aware layer rows outside the slider's current time dim
      (the toggle also carries aria-disabled; the row stays in the DOM). */
   .c-layer-panel__item.is-out-of-range { opacity: .4; }
+
+  /* R37-101: map control deck composition shell. */
+  .c-map-deck {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface-1);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .c-map-deck__body {
+    overflow: auto;
+    max-block-size: var(--space-3xl);
+  }
+  .c-map-deck__section {
+    padding: var(--space-sm);
+    border-block-end: var(--border-width) solid var(--color-border);
+  }
+  .c-map-deck__section:last-child { border-block-end: 0; }
 }
 
 /* CONTOUR — Data & dashboard components */

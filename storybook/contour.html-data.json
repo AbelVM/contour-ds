@@ -2713,6 +2713,10 @@
           "description": "Attribute for c-dashboard-grid."
         },
         {
+          "name": "data-spatial-nav",
+          "description": "Boolean attribute for c-dashboard-grid."
+        },
+        {
           "name": "gap",
           "description": "Attribute for c-dashboard-grid."
         }

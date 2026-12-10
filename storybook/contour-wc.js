@@ -249,6 +249,7 @@ const CONTOUR_EVENTS = Object.freeze({
     "contour:leave": { payload: [], composed: true },
     "contour:load": { payload: ["src", "count"], composed: true },
     "contour:map-control": { payload: ["control", "value"], composed: true },
+    "contour:map-fullscreen": { payload: ["fullscreen"], composed: true },
     "contour:map-style": { payload: ["style", "name"], composed: true },
     "contour:map-attach": { payload: ["capabilities"], composed: true },
     "contour:map-ready": { payload: [], composed: true },
@@ -6858,6 +6859,142 @@ class ContourFeatureInspector extends ContourBase {
     }
   }
   define("contour-feature-inspector", ContourFeatureInspector);
+function getWidgets(host) {
+  return Array.from(host.children).filter((el) => el.nodeType === 1 && !el.classList.contains("c-dash-toolbar"));
+}
+function renderSpatialNav(host) {
+  if (!host.hasAttribute("data-spatial-nav")) return;
+  // R37-104: roving-tabindex group, NOT an ARIA grid — gridcell requires a
+  // row parent (axe aria-required-parent), and dashboard widgets are direct
+  // CSS-grid children, so wrapping them in rows would break the layout.
+  // The group + roving tabindex carries the pattern; each widget keeps its
+  // own heading/content as its accessible name.
+  host.setAttribute("role", "group");
+  host.setAttribute("tabindex", "0");
+  const widgets = getWidgets(host);
+  widgets.forEach((w, i) => {
+    w.setAttribute("tabindex", i === 0 ? "0" : "-1");
+  });
+}
+function enhanceSpatialNav(host) {
+  if (host._wiredSpatialNav) return;
+  host._wiredSpatialNav = true;
+  host.addEventListener("keydown", (e) => onKeyDown(host, e));
+  host.addEventListener("focusin", (e) => onFocusIn(host, e));
+}
+function onFocusIn(host, e) {
+  if (!host.hasAttribute("data-spatial-nav")) return;
+  const target = e.target;
+  const widgets = getWidgets(host);
+  const widget = widgets.find((w) => w === target);
+  if (widget) widgets.forEach((w) => w.setAttribute("tabindex", w === widget ? "0" : "-1"));
+}
+function onKeyDown(host, e) {
+  if (!host.hasAttribute("data-spatial-nav")) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+  const target = e.target;
+  const tag = target.tagName.toLowerCase();
+  const isInput = tag === "input" || tag === "textarea" || tag === "select" || target.isContentEditable;
+  if (isInput) return;
+  const widgets = getWidgets(host);
+  if (!widgets.length) return;
+  const focusedWidget = widgets.find((w) => w === target || w.contains(target));
+  if (!focusedWidget) return;
+  const widgetRects = widgets.map((w) => ({ el: w, rect: w.getBoundingClientRect() }));
+  const currentRect = focusedWidget.getBoundingClientRect();
+  let nextWidget = null;
+  switch (e.key) {
+    case "ArrowRight":
+    case "ArrowLeft":
+    case "ArrowUp":
+    case "ArrowDown":
+      e.preventDefault();
+      nextWidget = findNearestWidget(widgetRects, focusedWidget, currentRect, e.key, isRtl(host));
+      if (nextWidget) {
+        widgets.forEach((w) => w.setAttribute("tabindex", w === nextWidget ? "0" : "-1"));
+        nextWidget.focus();
+      }
+      break;
+    case "Enter":
+    case " ":
+      if (target === focusedWidget) {
+        e.preventDefault();
+        diveIntoWidget(focusedWidget);
+      }
+      break;
+    case "Escape":
+      if (target !== focusedWidget) {
+        e.preventDefault();
+        focusedWidget.focus();
+      }
+      break;
+  }
+}
+function findNearestWidget(widgetRects, focusedWidget, currentRect, direction, rtl) {
+  const cx = currentRect.left + currentRect.width / 2;
+  const cy = currentRect.top + currentRect.height / 2;
+  let best = null;
+  let bestScore = Infinity;
+  for (const { el, rect } of widgetRects) {
+    if (el === focusedWidget) continue;
+    const tx = rect.left + rect.width / 2;
+    const ty = rect.top + rect.height / 2;
+    const dx = tx - cx;
+    const dy = ty - cy;
+    let aligned = false;
+    switch (direction) {
+      case "ArrowRight": aligned = rtl ? dx < -1 : dx > 1; break;
+      case "ArrowLeft": aligned = rtl ? dx > 1 : dx < -1; break;
+      case "ArrowDown": aligned = dy > 1; break;
+      case "ArrowUp": aligned = dy < -1; break;
+    }
+    if (!aligned) continue;
+    const ortho = direction === "ArrowRight" || direction === "ArrowLeft" ? Math.abs(dy) : Math.abs(dx);
+    const forward = direction === "ArrowRight" ? (rtl ? -dx : dx) : direction === "ArrowLeft" ? (rtl ? dx : -dx) : direction === "ArrowDown" ? dy : -dy;
+    if (forward <= 0) continue;
+    const score = forward * 10 + ortho;
+    if (score < bestScore) { bestScore = score; best = el; }
+  }
+  return best;
+}
+function diveIntoWidget(widget) {
+  const focusable = widget.querySelector("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
+  if (focusable) { widget.setAttribute("tabindex", "-1"); focusable.focus(); }
+}
+function applySpatialNav(host) {
+  if (!host || host._spatialNavApplied) return;
+  host._spatialNavApplied = true;
+  renderSpatialNav(host);
+  enhanceSpatialNav(host);
+  const obs = new MutationObserver(() => renderSpatialNav(host));
+  obs.observe(host, { attributes: true, attributeFilter: ["data-spatial-nav"] });
+  host._spatialNavObs = obs;
+}
+if (typeof document !== "undefined") {
+  const observer = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      if (m.type === "attributes" && m.attributeName === "data-spatial-nav") {
+        const el = m.target;
+        if (el.hasAttribute("data-spatial-nav")) applySpatialNav(el);
+      }
+    }
+    for (const m of mutations) {
+      if (m.type === "childList") {
+        for (const node of m.removedNodes) {
+          if (node.nodeType === 1 && node._spatialNavObs) { node._spatialNavObs.disconnect(); node._spatialNavObs = null; node._spatialNavApplied = false; }
+        }
+        for (const node of m.addedNodes) {
+          if (node.nodeType === 1) {
+            if (node.hasAttribute("data-spatial-nav")) applySpatialNav(node);
+            node.querySelectorAll?.("[data-spatial-nav]").forEach(applySpatialNav);
+          }
+        }
+      }
+    }
+  });
+  observer.observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["data-spatial-nav"], childList: true });
+}
+{ applySpatialNav };
 
 /**
  * Data family barrel — the data-surface web components, split into semantic
@@ -19568,8 +19705,12 @@ define("contour-icon", ContourIcon);
 
 // Dashboard grid: layout primitive for responsive grid of widget cells.
 class ContourDashboardGrid extends ContourBase {
-  static get observed() { return ["cols", "gap"]; }
-  static get properties() { return { cols: { attribute: "cols" }, gap: { attribute: "gap" } }; }
+  // R37-104: `data-spatial-nav` opts the grid into spatial keyboard
+  // navigation (applySpatialNav in dashboard.mjs, driven by a
+  // MutationObserver) — observed here so toggling it after upgrade
+  // re-renders the host through the shared contract.
+  static get observed() { return ["cols", "gap", "data-spatial-nav"]; }
+  static get properties() { return { cols: { attribute: "cols" }, gap: { attribute: "gap" }, "data-spatial-nav": { attribute: "data-spatial-nav", type: Boolean } }; }
   render() {
     this.classList.add("c-dashboard-grid");
     const cols = this.getAttribute("cols");
@@ -21136,7 +21277,7 @@ class ContourMapArea extends ContourBase {
             const label = isObj ? (c.label || c.action || "") : String(c);
             // R31-146: a known action carries a glyph (icon+text); an unknown
             // action stays text-only so the control is never blank.
-            const GLYPH = { zoomIn: "i-plus", zoomOut: "i-minus", zoomReset: "i-crosshair", zoom: "i-zoom", reset: "i-refresh", locate: "i-crosshair", recenter: "i-crosshair" };
+            const GLYPH = { zoomIn: "i-plus", zoomOut: "i-minus", zoomReset: "i-crosshair", zoom: "i-zoom", reset: "i-refresh", locate: "i-crosshair", recenter: "i-crosshair", fullscreen: "i-maximize" };
             const glyph = isObj && c.action ? GLYPH[String(c.action)] : null;
             if (glyph) setHTML(btn, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + glyph + '" /></svg>');
             btn.appendChild(document.createTextNode((glyph ? " " : "") + label));
@@ -21361,6 +21502,40 @@ class ContourMapArea extends ContourBase {
       };
       // R37-089: negotiated capabilities (all-false before attach / after detach).
       this.getCapabilities = () => ({ pitch: false, terrain: false, keyboardNav: false, featureState: false, threeD: false, bearing: false, ...(this._capabilities || {}) });
+      // R37-105: fullscreen toggle (DOM API, not engine — no capability key).
+      // Enter focuses the map; exit restores focus to the trigger control.
+      this.toggleFullscreen = () => {
+        try {
+          if (document.fullscreenElement === this) {
+            const p = document.exitFullscreen?.();
+            if (p && p.catch) p.catch(() => {});
+          } else if (typeof this.requestFullscreen === "function") {
+            const p = this.requestFullscreen();
+            if (p && p.catch) p.catch(() => {});
+          }
+        } catch (e) { /* fullscreen unsupported/blocked — chrome stays put */ }
+      };
+      if (this._fsWired) return;
+      this._fsWired = true;
+      this.listen(document, "fullscreenchange", () => {
+        const active = document.fullscreenElement === this;
+        // Another element entering/exiting fullscreen is not this map's event.
+        if (!active && !this._fsActive) return;
+        this._fsActive = active;
+        try { this._map?.resize?.(); } catch (e) { /* engine without resize */ }
+        this.dispatchEvent(new CustomEvent("contour:map-fullscreen", { bubbles: true, composed: true, detail: { fullscreen: active } }));
+        if (active) { try { this.focus(); } catch (e) { /* ignore */ } }
+        else if (this._fsTrigger && this.contains(this._fsTrigger)) { try { this._fsTrigger.focus(); } catch (e) { /* ignore */ } }
+      });
+      // R37-105: the fullscreen control is host chrome (DOM API), so it is
+      // delegated here in enhance() — it works before/without an engine and
+      // never falls through to the attachChrome zoom handler below.
+      this.listen(this, "click", (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest(".c-map-slot__control") : null;
+        if (!btn || !this.contains(btn) || btn.dataset.mapAction !== "fullscreen") return;
+        this._fsTrigger = btn;
+        this.toggleFullscreen();
+      });
        // R37-042: keyboard map-navigation contract. Delegated on the host so it
        // works regardless of whether attachChrome is called. When the map container
        // (or host) is focused and capabilities.keyboardNav is not explicitly false,
@@ -21444,6 +21619,10 @@ class ContourMapArea extends ContourBase {
            this.addEventListener("click", (e) => {
             const btn = e.target && e.target.closest ? e.target.closest(".c-map-slot__control") : null;
             if (!btn || !this.contains(btn)) return;
+            // R37-105: fullscreen is handled by the enhance()-level host
+            // delegation (DOM API, no engine needed) — never fall through
+            // to zoom here.
+            if (btn.dataset.mapAction === "fullscreen") return;
             // R31-79: read the live engine, not the one captured at attach time,
             // so a swapped engine (attachMap) is driven by the chrome.
             const mm = this._map;

@@ -49,13 +49,13 @@
                       </summary>
                       <div class="ds-code__body">
                         <pre class="ds-code__pre"><code id="ds-code-104">&lt;div class="c-cluster"&gt;
-  &lt;button class="c-btn c-btn--primary" type="button" data-dialog-open="dialog-spec-demo"&gt;Open dialog&lt;/button&gt;
+  &lt;button class="c-btn c-btn--primary" type="button" data-dialog-open="dialog-spec-demo" commandfor="dialog-spec-demo" command="show-modal"&gt;Open dialog&lt;/button&gt;
   &lt;dialog class="c-dialog" id="dialog-spec-demo" aria-labelledby="dialog-spec-demo-title"&gt;
     &lt;div class="c-dialog__head"&gt;
       &lt;div&gt;
         &lt;h2 class="c-dialog__title" id="dialog-spec-demo-title"&gt;Export GeoJSON&lt;/h2&gt;
       &lt;/div&gt;
-      &lt;button class="c-dialog__close" type="button" data-dialog-close aria-label="Close"&gt;
+      &lt;button class="c-dialog__close" type="button" data-dialog-close commandfor="dialog-spec-demo" command="close" aria-label="Close"&gt;
         &lt;svg aria-hidden="true"&gt;
           &lt;use href="#i-x" /&gt;
         &lt;/svg&gt;
@@ -610,10 +610,10 @@
     &lt;/div&gt;
     &lt;div class="c-command__list" role="listbox" aria-label="Results"&gt;
       &lt;button class="c-command__item" type="button" role="option" aria-selected="true" tabindex="-1"&gt;
-        &lt;span class="c-command__item-title"&gt;Go to route&lt;/span&gt;
+        &lt;span class="c-command__item-title" title="Go to route"&gt;Go to route&lt;/span&gt;
       &lt;/button&gt;
       &lt;button class="c-command__item" type="button" role="option" aria-selected="false" tabindex="-1"&gt;
-        &lt;span class="c-command__item-title"&gt;Export GeoJSON&lt;/span&gt;
+        &lt;span class="c-command__item-title" title="Export GeoJSON"&gt;Export GeoJSON&lt;/span&gt;
       &lt;/button&gt;
     &lt;/div&gt;
     &lt;div class="c-command__foot"&gt;

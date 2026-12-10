@@ -9187,3 +9187,139 @@ class ContourFeatureInspector extends ContourBase {
     }
   }
   define("contour-feature-inspector", ContourFeatureInspector);
+function getWidgets(host) {
+  return Array.from(host.children).filter((el) => el.nodeType === 1 && !el.classList.contains("c-dash-toolbar"));
+}
+function renderSpatialNav(host) {
+  if (!host.hasAttribute("data-spatial-nav")) return;
+  // R37-104: roving-tabindex group, NOT an ARIA grid — gridcell requires a
+  // row parent (axe aria-required-parent), and dashboard widgets are direct
+  // CSS-grid children, so wrapping them in rows would break the layout.
+  // The group + roving tabindex carries the pattern; each widget keeps its
+  // own heading/content as its accessible name.
+  host.setAttribute("role", "group");
+  host.setAttribute("tabindex", "0");
+  const widgets = getWidgets(host);
+  widgets.forEach((w, i) => {
+    w.setAttribute("tabindex", i === 0 ? "0" : "-1");
+  });
+}
+function enhanceSpatialNav(host) {
+  if (host._wiredSpatialNav) return;
+  host._wiredSpatialNav = true;
+  host.addEventListener("keydown", (e) => onKeyDown(host, e));
+  host.addEventListener("focusin", (e) => onFocusIn(host, e));
+}
+function onFocusIn(host, e) {
+  if (!host.hasAttribute("data-spatial-nav")) return;
+  const target = e.target;
+  const widgets = getWidgets(host);
+  const widget = widgets.find((w) => w === target);
+  if (widget) widgets.forEach((w) => w.setAttribute("tabindex", w === widget ? "0" : "-1"));
+}
+function onKeyDown(host, e) {
+  if (!host.hasAttribute("data-spatial-nav")) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+  const target = e.target;
+  const tag = target.tagName.toLowerCase();
+  const isInput = tag === "input" || tag === "textarea" || tag === "select" || target.isContentEditable;
+  if (isInput) return;
+  const widgets = getWidgets(host);
+  if (!widgets.length) return;
+  const focusedWidget = widgets.find((w) => w === target || w.contains(target));
+  if (!focusedWidget) return;
+  const widgetRects = widgets.map((w) => ({ el: w, rect: w.getBoundingClientRect() }));
+  const currentRect = focusedWidget.getBoundingClientRect();
+  let nextWidget = null;
+  switch (e.key) {
+    case "ArrowRight":
+    case "ArrowLeft":
+    case "ArrowUp":
+    case "ArrowDown":
+      e.preventDefault();
+      nextWidget = findNearestWidget(widgetRects, focusedWidget, currentRect, e.key, isRtl(host));
+      if (nextWidget) {
+        widgets.forEach((w) => w.setAttribute("tabindex", w === nextWidget ? "0" : "-1"));
+        nextWidget.focus();
+      }
+      break;
+    case "Enter":
+    case " ":
+      if (target === focusedWidget) {
+        e.preventDefault();
+        diveIntoWidget(focusedWidget);
+      }
+      break;
+    case "Escape":
+      if (target !== focusedWidget) {
+        e.preventDefault();
+        focusedWidget.focus();
+      }
+      break;
+  }
+}
+function findNearestWidget(widgetRects, focusedWidget, currentRect, direction, rtl) {
+  const cx = currentRect.left + currentRect.width / 2;
+  const cy = currentRect.top + currentRect.height / 2;
+  let best = null;
+  let bestScore = Infinity;
+  for (const { el, rect } of widgetRects) {
+    if (el === focusedWidget) continue;
+    const tx = rect.left + rect.width / 2;
+    const ty = rect.top + rect.height / 2;
+    const dx = tx - cx;
+    const dy = ty - cy;
+    let aligned = false;
+    switch (direction) {
+      case "ArrowRight": aligned = rtl ? dx < -1 : dx > 1; break;
+      case "ArrowLeft": aligned = rtl ? dx > 1 : dx < -1; break;
+      case "ArrowDown": aligned = dy > 1; break;
+      case "ArrowUp": aligned = dy < -1; break;
+    }
+    if (!aligned) continue;
+    const ortho = direction === "ArrowRight" || direction === "ArrowLeft" ? Math.abs(dy) : Math.abs(dx);
+    const forward = direction === "ArrowRight" ? (rtl ? -dx : dx) : direction === "ArrowLeft" ? (rtl ? dx : -dx) : direction === "ArrowDown" ? dy : -dy;
+    if (forward <= 0) continue;
+    const score = forward * 10 + ortho;
+    if (score < bestScore) { bestScore = score; best = el; }
+  }
+  return best;
+}
+function diveIntoWidget(widget) {
+  const focusable = widget.querySelector("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
+  if (focusable) { widget.setAttribute("tabindex", "-1"); focusable.focus(); }
+}
+function applySpatialNav(host) {
+  if (!host || host._spatialNavApplied) return;
+  host._spatialNavApplied = true;
+  renderSpatialNav(host);
+  enhanceSpatialNav(host);
+  const obs = new MutationObserver(() => renderSpatialNav(host));
+  obs.observe(host, { attributes: true, attributeFilter: ["data-spatial-nav"] });
+  host._spatialNavObs = obs;
+}
+if (typeof document !== "undefined") {
+  const observer = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      if (m.type === "attributes" && m.attributeName === "data-spatial-nav") {
+        const el = m.target;
+        if (el.hasAttribute("data-spatial-nav")) applySpatialNav(el);
+      }
+    }
+    for (const m of mutations) {
+      if (m.type === "childList") {
+        for (const node of m.removedNodes) {
+          if (node.nodeType === 1 && node._spatialNavObs) { node._spatialNavObs.disconnect(); node._spatialNavObs = null; node._spatialNavApplied = false; }
+        }
+        for (const node of m.addedNodes) {
+          if (node.nodeType === 1) {
+            if (node.hasAttribute("data-spatial-nav")) applySpatialNav(node);
+            node.querySelectorAll?.("[data-spatial-nav]").forEach(applySpatialNav);
+          }
+        }
+      }
+    }
+  });
+  observer.observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["data-spatial-nav"], childList: true });
+}
+export { applySpatialNav };

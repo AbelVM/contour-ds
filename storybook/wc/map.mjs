@@ -1537,7 +1537,7 @@ class ContourMapArea extends ContourBase {
             const label = isObj ? (c.label || c.action || "") : String(c);
             // R31-146: a known action carries a glyph (icon+text); an unknown
             // action stays text-only so the control is never blank.
-            const GLYPH = { zoomIn: "i-plus", zoomOut: "i-minus", zoomReset: "i-crosshair", zoom: "i-zoom", reset: "i-refresh", locate: "i-crosshair", recenter: "i-crosshair" };
+            const GLYPH = { zoomIn: "i-plus", zoomOut: "i-minus", zoomReset: "i-crosshair", zoom: "i-zoom", reset: "i-refresh", locate: "i-crosshair", recenter: "i-crosshair", fullscreen: "i-maximize" };
             const glyph = isObj && c.action ? GLYPH[String(c.action)] : null;
             if (glyph) setHTML(btn, '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#' + glyph + '" /></svg>');
             btn.appendChild(document.createTextNode((glyph ? " " : "") + label));
@@ -1762,6 +1762,40 @@ class ContourMapArea extends ContourBase {
       };
       // R37-089: negotiated capabilities (all-false before attach / after detach).
       this.getCapabilities = () => ({ pitch: false, terrain: false, keyboardNav: false, featureState: false, threeD: false, bearing: false, ...(this._capabilities || {}) });
+      // R37-105: fullscreen toggle (DOM API, not engine — no capability key).
+      // Enter focuses the map; exit restores focus to the trigger control.
+      this.toggleFullscreen = () => {
+        try {
+          if (document.fullscreenElement === this) {
+            const p = document.exitFullscreen?.();
+            if (p && p.catch) p.catch(() => {});
+          } else if (typeof this.requestFullscreen === "function") {
+            const p = this.requestFullscreen();
+            if (p && p.catch) p.catch(() => {});
+          }
+        } catch (e) { /* fullscreen unsupported/blocked — chrome stays put */ }
+      };
+      if (this._fsWired) return;
+      this._fsWired = true;
+      this.listen(document, "fullscreenchange", () => {
+        const active = document.fullscreenElement === this;
+        // Another element entering/exiting fullscreen is not this map's event.
+        if (!active && !this._fsActive) return;
+        this._fsActive = active;
+        try { this._map?.resize?.(); } catch (e) { /* engine without resize */ }
+        this.dispatchEvent(new CustomEvent("contour:map-fullscreen", { bubbles: true, composed: true, detail: { fullscreen: active } }));
+        if (active) { try { this.focus(); } catch (e) { /* ignore */ } }
+        else if (this._fsTrigger && this.contains(this._fsTrigger)) { try { this._fsTrigger.focus(); } catch (e) { /* ignore */ } }
+      });
+      // R37-105: the fullscreen control is host chrome (DOM API), so it is
+      // delegated here in enhance() — it works before/without an engine and
+      // never falls through to the attachChrome zoom handler below.
+      this.listen(this, "click", (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest(".c-map-slot__control") : null;
+        if (!btn || !this.contains(btn) || btn.dataset.mapAction !== "fullscreen") return;
+        this._fsTrigger = btn;
+        this.toggleFullscreen();
+      });
        // R37-042: keyboard map-navigation contract. Delegated on the host so it
        // works regardless of whether attachChrome is called. When the map container
        // (or host) is focused and capabilities.keyboardNav is not explicitly false,
@@ -1845,6 +1879,10 @@ class ContourMapArea extends ContourBase {
            this.addEventListener("click", (e) => {
             const btn = e.target && e.target.closest ? e.target.closest(".c-map-slot__control") : null;
             if (!btn || !this.contains(btn)) return;
+            // R37-105: fullscreen is handled by the enhance()-level host
+            // delegation (DOM API, no engine needed) — never fall through
+            // to zoom here.
+            if (btn.dataset.mapAction === "fullscreen") return;
             // R31-79: read the live engine, not the one captured at attach time,
             // so a swapped engine (attachMap) is driven by the chrome.
             const mm = this._map;

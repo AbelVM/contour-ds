@@ -234,5 +234,9 @@
   {
     "id": "i-bus",
     "lucide": "bus"
+  },
+  {
+    "id": "i-maximize",
+    "lucide": "maximize"
   }
 ]

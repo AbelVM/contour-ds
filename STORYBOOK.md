@@ -87,10 +87,10 @@ API stabilizes. `agent-rules.json` and `llms*.txt` remain authoritative.
 Figures below are that day's `node tools/check-storybook-coverage.mjs` run; re-run the
 gate for current values rather than trusting this block.
 
-- Story files: 120; stories: 647; stories with play functions: 646.
-- A11y status (focused files): error 115, todo 1, off 0, unset 1; catalogue stubs 279 stories across 3 files ledgered todo (R36-019 option c).
-- Maturity counts: complete-widget 533, composition 83, primitive 20, unspecified 3, scaffold 8.
-- Defined custom elements: 302; inventory blocks: 273.
+- Story files: 123; stories: 654; stories with play functions: 653.
+- A11y status (focused files): error 118, todo 1, off 0, unset 1; catalogue stubs 279 stories across 3 files ledgered todo (R36-019 option c).
+- Maturity counts: complete-widget 534, composition 89, primitive 20, unspecified 3, scaffold 8.
+- Defined custom elements: 302; inventory blocks: 274.
 - Composition titles covered: `Contour/Compositions/ChartLegend`, `Contour/Compositions/ChartTable`, `Contour/Compositions/ComboboxField`, `Contour/Compositions/RealWorldDemos`, `Contour/Compositions/DialogForm`, `Contour/Compositions/DocsBehaviors`, `Contour/Compositions/LayerPanelMap`, `Contour/Compositions/SplitPaneOverlays`, `Contour/Compositions/TableFilters`, `Contour/Compositions/WorkspaceShell`.
 - Additional interaction/composition coverage added in existing families: toast-host async action (`Contour/Feedback/Toast`), sidebar + responsive shell (`Contour/Layout/Primitives`), dialog+form validation flow, and table+pagination state interaction.
 - New composition stories in this pass: `stories/composition-workspace-shell.stories.js` (header + sidebar nav + central stage + resize handle + docked collapsible inspector) and `stories/composition-docs-behaviors.stories.js` (docs-nav selection event, TOC current-heading marker, code copy control presence, docs-nav route matching via `current`, and `contour-code` `numbered` gutter) with `play` assertions.

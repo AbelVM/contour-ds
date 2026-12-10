@@ -670,6 +670,14 @@
       },
       "additionalProperties": true
     },
+    "contour:map-fullscreen": {
+      "title": "contour:map-fullscreen",
+      "type": "object",
+      "properties": {
+        "fullscreen": {}
+      },
+      "additionalProperties": true
+    },
     "contour:map-style": {
       "title": "contour:map-style",
       "type": "object",

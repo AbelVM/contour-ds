@@ -418,6 +418,7 @@
     "c-loading",
     "c-logos",
     "c-map-area",
+    "c-map-deck",
     "c-map-footer",
     "c-map-legend",
     "c-map-panel",
@@ -856,6 +857,9 @@
       "control",
       "value"
     ],
+    "contour:map-fullscreen": [
+      "fullscreen"
+    ],
     "contour:map-style": [
       "style",
       "name"
@@ -1099,6 +1103,7 @@
       "contour:map-attach",
       "contour:map-control",
       "contour:map-detach",
+      "contour:map-fullscreen",
       "contour:map-popup-reposition",
       "contour:map-ready",
       "contour:map-style",

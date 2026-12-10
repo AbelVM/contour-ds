@@ -269,8 +269,12 @@ define("contour-icon", ContourIcon);
 
 // Dashboard grid: layout primitive for responsive grid of widget cells.
 class ContourDashboardGrid extends ContourBase {
-  static get observed() { return ["cols", "gap"]; }
-  static get properties() { return { cols: { attribute: "cols" }, gap: { attribute: "gap" } }; }
+  // R37-104: `data-spatial-nav` opts the grid into spatial keyboard
+  // navigation (applySpatialNav in dashboard.mjs, driven by a
+  // MutationObserver) — observed here so toggling it after upgrade
+  // re-renders the host through the shared contract.
+  static get observed() { return ["cols", "gap", "data-spatial-nav"]; }
+  static get properties() { return { cols: { attribute: "cols" }, gap: { attribute: "gap" }, "data-spatial-nav": { attribute: "data-spatial-nav", type: Boolean } }; }
   render() {
     this.classList.add("c-dashboard-grid");
     const cols = this.getAttribute("cols");

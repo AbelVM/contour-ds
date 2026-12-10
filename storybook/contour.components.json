@@ -4,11 +4,11 @@
   "generatedBy": "tools/build.mjs, from tools/lib/inventory.mjs",
   "statement": "Generated, never hand-edited. Every block, element, variant, state and token below is read from src/css by the same inventory that publishes every count in this repository, and tools/check-components.mjs fails if the shipped bytes are not that derivation. `tokens` lists the custom properties a block's rules read; a rule naming two blocks (`.c-alert, .c-callout`) is credited to both, because that is what a retune does.",
   "counts": {
-    "blocks": 273,
-    "elements": 1082,
+    "blocks": 274,
+    "elements": 1084,
     "variants": 168,
-    "states": 520,
-    "tokens": 3257,
+    "states": 522,
+    "tokens": 3263,
     "vars": 16,
     "inputs": 41,
     "tokensIndexed": 230
@@ -6882,9 +6882,12 @@
       "states": [],
       "attributes": [
         "cols",
-        "gap"
+        "gap",
+        "data-spatial-nav"
       ],
-      "booleanAttributes": [],
+      "booleanAttributes": [
+        "data-spatial-nav"
+      ],
       "numberAttributes": [],
       "defaultValue": null,
       "controlledProperties": [
@@ -14591,10 +14594,11 @@
         "components-data-maps.css",
         "patterns.css"
       ],
-      "rules": 4,
+      "rules": 5,
       "elements": [],
       "variants": [],
       "states": [
+        ":fullscreen",
         "[data-map]"
       ],
       "attributes": [
@@ -14663,6 +14667,7 @@
         "contour:map-attach",
         "contour:map-control",
         "contour:map-detach",
+        "contour:map-fullscreen",
         "contour:map-ready",
         "contour:map-style",
         "contour:map-viewport"
@@ -14679,6 +14684,47 @@
         "templates": [
           "dashboard"
         ]
+      }
+    },
+    {
+      "name": "c-map-deck",
+      "maturity": "complete-widget",
+      "sheets": [
+        "components-data-maps.css"
+      ],
+      "rules": 4,
+      "elements": [
+        "c-map-deck__body",
+        "c-map-deck__section"
+      ],
+      "variants": [],
+      "states": [
+        ":last-child"
+      ],
+      "attributes": [],
+      "booleanAttributes": [],
+      "numberAttributes": [],
+      "defaultValue": null,
+      "controlledProperties": [],
+      "propertyMetadata": {},
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "formAssociated": false,
+      "keyboard": [],
+      "tokens": [
+        "--border-width",
+        "--color-border",
+        "--color-surface-1",
+        "--radius-md",
+        "--space-3xl",
+        "--space-sm"
+      ],
+      "vars": [],
+      "inputs": [],
+      "renderedIn": {
+        "guide": false,
+        "templates": []
       }
     },
     {
@@ -27043,7 +27089,8 @@
       "c-theme-scope"
     ],
     "--border-width": [
-      "c-landing-field"
+      "c-landing-field",
+      "c-map-deck"
     ],
     "--border-width-thick": [
       "c-accordion",
@@ -27425,6 +27472,7 @@
       "c-layer-panel",
       "c-layer-switch",
       "c-legend",
+      "c-map-deck",
       "c-map-footer",
       "c-map-legend",
       "c-map-panel",
@@ -28042,6 +28090,7 @@
       "c-layer-switch",
       "c-legend",
       "c-live-badge",
+      "c-map-deck",
       "c-map-footer",
       "c-map-legend",
       "c-map-panel",
@@ -29317,6 +29366,7 @@
       "c-landing-field",
       "c-layer-panel",
       "c-legend",
+      "c-map-deck",
       "c-map-panel",
       "c-map-popup",
       "c-mark",
@@ -29730,7 +29780,8 @@
     ],
     "--space-3xl": [
       "c-cta",
-      "c-landing-hero"
+      "c-landing-hero",
+      "c-map-deck"
     ],
     "--space-3xs": [
       "c-alert",
@@ -29980,6 +30031,7 @@
       "c-layer-switch",
       "c-legend",
       "c-link",
+      "c-map-deck",
       "c-map-footer",
       "c-map-panel",
       "c-map-popup",
@@ -31339,6 +31391,13 @@
       "payload": [
         "control",
         "value"
+      ],
+      "composed": true
+    },
+    {
+      "name": "contour:map-fullscreen",
+      "payload": [
+        "fullscreen"
       ],
       "composed": true
     },

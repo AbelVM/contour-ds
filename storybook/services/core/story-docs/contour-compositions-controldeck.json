@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-compositions-controldeck": {
+      "id": "contour-compositions-controldeck",
+      "name": "ControlDeck",
+      "path": "./stories/composition-control-deck.stories.js",
+      "stories": {
+        "contour-compositions-controldeck--layer-legend-style": {
+          "id": "contour-compositions-controldeck--layer-legend-style",
+          "name": "Layer Legend Style",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -514,12 +514,12 @@
             <summary class="c-disclosure__summary"><code>contour-chart</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>series</code>: string — The data series., <code>axis</code>: string — The axis., <code>color</code>: string — The color., <code>colors</code>: string — The colors., <code>label</code>: string — The visible label/title text., <code>legend</code>: string — The legend text (e.g. for a fieldset)., <code>brownout</code>: string — Enables the brownout (reduced-capacity) state., <code>brownout-level</code>: string — The brownout severity level., <code>empty</code>: string — The empty-state message., <code>loading</code>: string — Puts the component in its loading state (skeleton/spinner)., <code>error</code>: string — An error message; when set, the component renders its error state., <code>retry</code>: string — A retry action shown with an error/empty state., <code>skeleton</code>: string — Renders skeleton placeholders instead of content while loading., <code>zoomable</code>: string — Allow zooming (boolean)., <code>data-table</code>: string — The data-table source., <code>brush</code>: string — Enable brushing (boolean)., <code>brush-min</code>: string — The brush min., <code>brush-max</code>: string — The brush max., <code>brush-start</code>: string — The brush start., <code>brush-end</code>: string — The brush end., <code>note</code>: string — A note/caption below the main content., <code>annotations</code>: string, <code>mean-marker</code>: string, <code>median-marker</code>: string, <code>bin-labels</code>: string, <code>bucket-count</code>: string — The bucket count., <code>limit-values</code>: string — Limit the values., <code>title</code>: string — The title/heading text., <code>cache-key</code>: string — The cache key., <code>dir</code>: string, <code>src</code>: string — A remote data source URL the component loads from., <code>brush</code>: boolean — Enable brushing (boolean)., <code>mean-marker</code>: boolean, <code>median-marker</code>: boolean, <code>zoomable</code>: boolean — Allow zooming (boolean).</dd>
+                <dt>Attributes</dt><dd><code>series</code>: string — The data series., <code>spec</code>: string, <code>axis</code>: string — The axis., <code>color</code>: string — The color., <code>colors</code>: string — The colors., <code>label</code>: string — The visible label/title text., <code>legend</code>: string — The legend text (e.g. for a fieldset)., <code>renderer</code>: string, <code>brownout</code>: string — Enables the brownout (reduced-capacity) state., <code>brownout-level</code>: string — The brownout severity level., <code>empty</code>: string — The empty-state message., <code>loading</code>: string — Puts the component in its loading state (skeleton/spinner)., <code>error</code>: string — An error message; when set, the component renders its error state., <code>retry</code>: string — A retry action shown with an error/empty state., <code>skeleton</code>: string — Renders skeleton placeholders instead of content while loading., <code>zoomable</code>: string — Allow zooming (boolean)., <code>data-table</code>: string — The data-table source., <code>brush</code>: string — Enable brushing (boolean)., <code>brush-min</code>: string — The brush min., <code>brush-max</code>: string — The brush max., <code>brush-start</code>: string — The brush start., <code>brush-end</code>: string — The brush end., <code>note</code>: string — A note/caption below the main content., <code>annotations</code>: string, <code>mean-marker</code>: string, <code>median-marker</code>: string, <code>bin-labels</code>: string, <code>bucket-count</code>: string — The bucket count., <code>limit-values</code>: string — Limit the values., <code>title</code>: string — The title/heading text., <code>cache-key</code>: string — The cache key., <code>dir</code>: string, <code>src</code>: string — A remote data source URL the component loads from., <code>data-animate</code>: string, <code>brush</code>: boolean — Enable brushing (boolean)., <code>mean-marker</code>: boolean, <code>median-marker</code>: boolean, <code>zoomable</code>: boolean — Allow zooming (boolean).</dd>
                 <dt>Inputs</dt><dd><code>--c</code>, <code>--chart-x-pad-left</code>, <code>--chart-x-pad-right</code>, <code>--h</code>, <code>--w</code>, <code>--x</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-chart--donut</code>, <code>c-chart--histogram</code>, <code>c-chart--value-axis</code></dd>
                 <dt>Events</dt><dd><code>contour:bin-hover</code>, <code>contour:cap</code>, <code>contour:chart-zoom</code>, <code>contour:filter-change</code>, <code>contour:select</code></dd>
-                <dt>Elements</dt><dd>39</dd>
+                <dt>Elements</dt><dd>42</dd>
                 <dt>Tokens</dt><dd>55</dd>
               </dl>
             </div>
@@ -576,6 +576,20 @@
                 <dt>Variants</dt><dd><code>c-chip--accent</code>, <code>c-chip--primary</code></dd>
                 <dt>Events</dt><dd>—</dd>
                 <dt>Elements</dt><dd>2</dd>
+                <dt>Tokens</dt><dd>20</dd>
+              </dl>
+            </div>
+          </details>
+          <details class="c-disclosure" id="api-c-c-choropleth-legend" data-api-card="c-choropleth-legend">
+            <summary class="c-disclosure__summary"><code>contour-choropleth-legend</code></summary>
+            <div class="c-disclosure__body">
+              <dl class="c-stack">
+                <dt>Attributes</dt><dd><code>breaks</code>: string — The breaks., <code>classes</code>: string, <code>method</code>: string, <code>label</code>: string — The visible label/title text., <code>histogram</code>: string, <code>min</code>: string — The minimum value., <code>max</code>: string — The maximum value.</dd>
+                <dt>Inputs</dt><dd><code>--c</code></dd>
+                <dt>Vars</dt><dd>—</dd>
+                <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:break-change</code>, <code>contour:select</code></dd>
+                <dt>Elements</dt><dd>16</dd>
                 <dt>Tokens</dt><dd>20</dd>
               </dl>
             </div>
@@ -1018,7 +1032,7 @@
             <summary class="c-disclosure__summary"><code>contour-dashboard-grid</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>cols</code>: string — The number of columns., <code>gap</code>: string — The gap between items.</dd>
+                <dt>Attributes</dt><dd><code>cols</code>: string — The number of columns., <code>gap</code>: string — The gap between items., <code>data-spatial-nav</code>: string, <code>data-spatial-nav</code>: boolean</dd>
                 <dt>Inputs</dt><dd><code>--dashboard-grid-cols</code>, <code>--dashboard-grid-gap</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
@@ -1396,7 +1410,7 @@
             <summary class="c-disclosure__summary"><code>contour-elevation</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>points</code>: string — The points., <code>series</code>: string — The data series., <code>unit</code>: string — The unit label., <code>distance-unit</code>: string, <code>label</code>: string — The visible label/title text., <code>title</code>: string — The title/heading text., <code>color</code>: string — The color., <code>empty</code>: string — The empty-state message.</dd>
+                <dt>Attributes</dt><dd><code>points</code>: string — The points., <code>series</code>: string — The data series., <code>unit</code>: string — The unit label., <code>distance-unit</code>: string, <code>label</code>: string — The visible label/title text., <code>title</code>: string — The title/heading text., <code>color</code>: string — The color., <code>empty</code>: string — The empty-state message., <code>path</code>: string</dd>
                 <dt>Inputs</dt><dd><code>--c</code></dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
@@ -1710,7 +1724,7 @@
                 <dt>Variants</dt><dd><code>c-header--scrolled</code></dd>
                 <dt>Events</dt><dd><code>contour:toggle</code></dd>
                 <dt>Elements</dt><dd>4</dd>
-                <dt>Tokens</dt><dd>27</dd>
+                <dt>Tokens</dt><dd>28</dd>
               </dl>
             </div>
           </details>
@@ -1854,6 +1868,20 @@
               </dl>
             </div>
           </details>
+          <details class="c-disclosure" id="api-c-c-isoline-field" data-api-card="c-isoline-field">
+            <summary class="c-disclosure__summary"><code>contour-isoline-field</code></summary>
+            <div class="c-disclosure__body">
+              <dl class="c-stack">
+                <dt>Attributes</dt><dd><code>seed</code>: string, <code>levels</code>: string — The levels.</dd>
+                <dt>Inputs</dt><dd>—</dd>
+                <dt>Vars</dt><dd>—</dd>
+                <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
+                <dt>Elements</dt><dd>1</dd>
+                <dt>Tokens</dt><dd>1</dd>
+              </dl>
+            </div>
+          </details>
           <details class="c-disclosure" id="api-c-c-kbd" data-api-card="c-kbd">
             <summary class="c-disclosure__summary"><code>contour-kbd</code></summary>
             <div class="c-disclosure__body">
@@ -1946,7 +1974,7 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
-                <dt>Events</dt><dd><code>contour:layer-duplicate</code>, <code>contour:layer-opacity</code>, <code>contour:layer-projection</code>, <code>contour:layer-remove</code>, <code>contour:layer-rename</code>, <code>contour:layer-reorder</code>, <code>contour:layer-visibility</code>, <code>contour:layer-zoom</code></dd>
+                <dt>Events</dt><dd><code>contour:layer-duplicate</code>, <code>contour:layer-opacity</code>, <code>contour:layer-projection</code>, <code>contour:layer-remove</code>, <code>contour:layer-rename</code>, <code>contour:layer-reorder</code>, <code>contour:layer-time</code>, <code>contour:layer-visibility</code>, <code>contour:layer-zoom</code></dd>
                 <dt>Elements</dt><dd>16</dd>
                 <dt>Tokens</dt><dd>19</dd>
               </dl>
@@ -2058,9 +2086,23 @@
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
-                <dt>Events</dt><dd><code>contour:error</code>, <code>contour:layer-reorder</code>, <code>contour:map-attach</code>, <code>contour:map-control</code>, <code>contour:map-detach</code>, <code>contour:map-ready</code>, <code>contour:map-style</code>, <code>contour:map-viewport</code></dd>
+                <dt>Events</dt><dd><code>contour:elevation-marker</code>, <code>contour:error</code>, <code>contour:layer-reorder</code>, <code>contour:map-attach</code>, <code>contour:map-control</code>, <code>contour:map-detach</code>, <code>contour:map-fullscreen</code>, <code>contour:map-ready</code>, <code>contour:map-style</code>, <code>contour:map-viewport</code></dd>
                 <dt>Elements</dt><dd>0</dd>
                 <dt>Tokens</dt><dd>1</dd>
+              </dl>
+            </div>
+          </details>
+          <details class="c-disclosure" id="api-c-c-map-deck" data-api-card="c-map-deck">
+            <summary class="c-disclosure__summary"><code>contour-map-deck</code></summary>
+            <div class="c-disclosure__body">
+              <dl class="c-stack">
+                <dt>Attributes</dt><dd>—</dd>
+                <dt>Inputs</dt><dd>—</dd>
+                <dt>Vars</dt><dd>—</dd>
+                <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
+                <dt>Elements</dt><dd>2</dd>
+                <dt>Tokens</dt><dd>6</dd>
               </dl>
             </div>
           </details>
@@ -2708,6 +2750,20 @@
               </dl>
             </div>
           </details>
+          <details class="c-disclosure" id="api-c-c-route-panel" data-api-card="c-route-panel">
+            <summary class="c-disclosure__summary"><code>contour-route-panel</code></summary>
+            <div class="c-disclosure__body">
+              <dl class="c-stack">
+                <dt>Attributes</dt><dd><code>legs</code>: string, <code>label</code>: string — The visible label/title text., <code>summary</code>: string — A summary line.</dd>
+                <dt>Inputs</dt><dd>—</dd>
+                <dt>Vars</dt><dd>—</dd>
+                <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd><code>contour:route-select</code></dd>
+                <dt>Elements</dt><dd>12</dd>
+                <dt>Tokens</dt><dd>21</dd>
+              </dl>
+            </div>
+          </details>
           <details class="c-disclosure" id="api-c-c-row" data-api-card="c-row">
             <summary class="c-disclosure__summary"><code>contour-row</code></summary>
             <div class="c-disclosure__body">
@@ -3300,13 +3356,13 @@
             <summary class="c-disclosure__summary"><code>contour-style-panel</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>title</code>: string — The title/heading text., <code>layers</code>: string — The map layers., <code>layer</code>: string — The active layer., <code>single</code>: string, <code>classification</code>: string — The classification., <code>palette</code>: string — The color palette., <code>breaks</code>: string — The breaks., <code>opacity</code>: string — The opacity., <code>n</code>: string, <code>colors</code>: string — The colors., <code>property</code>: string — The property.</dd>
+                <dt>Attributes</dt><dd><code>title</code>: string — The title/heading text., <code>layers</code>: string — The map layers., <code>layer</code>: string — The active layer., <code>single</code>: string, <code>classification</code>: string — The classification., <code>palette</code>: string — The color palette., <code>breaks</code>: string — The breaks., <code>opacity</code>: string — The opacity., <code>n</code>: string, <code>colors</code>: string — The colors., <code>property</code>: string — The property., <code>pitch</code>: string, <code>terrain</code>: string, <code>terrain</code>: boolean</dd>
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd>—</dd>
-                <dt>Events</dt><dd><code>contour:break-change</code>, <code>contour:layer-opacity</code>, <code>contour:style-resolved</code></dd>
-                <dt>Elements</dt><dd>12</dd>
-                <dt>Tokens</dt><dd>13</dd>
+                <dt>Events</dt><dd><code>contour:break-change</code>, <code>contour:layer-opacity</code>, <code>contour:map-control</code>, <code>contour:style-resolved</code></dd>
+                <dt>Elements</dt><dd>14</dd>
+                <dt>Tokens</dt><dd>22</dd>
               </dl>
             </div>
           </details>
@@ -3366,6 +3422,20 @@
               </dl>
             </div>
           </details>
+          <details class="c-disclosure" id="api-c-c-sync-maps" data-api-card="c-sync-maps">
+            <summary class="c-disclosure__summary"><code>contour-sync-maps</code></summary>
+            <div class="c-disclosure__body">
+              <dl class="c-stack">
+                <dt>Attributes</dt><dd><code>label</code>: string — The visible label/title text.</dd>
+                <dt>Inputs</dt><dd>—</dd>
+                <dt>Vars</dt><dd>—</dd>
+                <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
+                <dt>Elements</dt><dd>1</dd>
+                <dt>Tokens</dt><dd>3</dd>
+              </dl>
+            </div>
+          </details>
           <details class="c-disclosure" id="api-c-c-table" data-api-card="c-table">
             <summary class="c-disclosure__summary"><code>contour-table</code></summary>
             <div class="c-disclosure__body">
@@ -3398,7 +3468,7 @@
             <summary class="c-disclosure__summary"><code>contour-tabs</code></summary>
             <div class="c-disclosure__body">
               <dl class="c-stack">
-                <dt>Attributes</dt><dd><code>tabs</code>: string — The tabs., <code>items</code>: string — The item list., <code>active</code>: string — The active state (boolean)., <code>autoplay</code>: string — Auto-advance/rotate (boolean)., <code>pause</code>: string — Pause playback (boolean)., <code>empty</code>: string — The empty-state message., <code>loading</code>: string — Puts the component in its loading state (skeleton/spinner)., <code>error</code>: string — An error message; when set, the component renders its error state., <code>retry</code>: string — A retry action shown with an error/empty state., <code>src</code>: string — A remote data source URL the component loads from., <code>lazy</code>: string — Defer rendering/loading until the component is near the viewport., <code>refresh</code>: string — A refresh interval (ms) or token that triggers a refetch., <code>timeout</code>: string — A request timeout (ms) for the remote-data layer., <code>skeleton</code>: string — Renders skeleton placeholders instead of content while loading., <code>persist</code>: string — Persist state to storage (boolean)., <code>orientation</code>: string — The orientation (horizontal/vertical)., <code>closable</code>: string — Show a close button (boolean)., <code>cache-key</code>: string — The cache key., <code>no-cache</code>: string — Bypass the cache (boolean)., <code>closable</code>: boolean — Show a close button (boolean)., <code>pause</code>: boolean — Pause playback (boolean).</dd>
+                <dt>Attributes</dt><dd><code>tabs</code>: string — The tabs., <code>items</code>: string — The item list., <code>active</code>: string — The active state (boolean)., <code>autoplay</code>: string — Auto-advance/rotate (boolean)., <code>pause</code>: string — Pause playback (boolean)., <code>empty</code>: string — The empty-state message., <code>loading</code>: string — Puts the component in its loading state (skeleton/spinner)., <code>error</code>: string — An error message; when set, the component renders its error state., <code>retry</code>: string — A retry action shown with an error/empty state., <code>src</code>: string — A remote data source URL the component loads from., <code>lazy</code>: string — Defer rendering/loading until the component is near the viewport., <code>refresh</code>: string — A refresh interval (ms) or token that triggers a refetch., <code>timeout</code>: string — A request timeout (ms) for the remote-data layer., <code>skeleton</code>: string — Renders skeleton placeholders instead of content while loading., <code>persist</code>: string — Persist state to storage (boolean)., <code>orientation</code>: string — The orientation (horizontal/vertical)., <code>closable</code>: string — Show a close button (boolean)., <code>cache-key</code>: string — The cache key., <code>no-cache</code>: string — Bypass the cache (boolean)., <code>data-url-state</code>: string, <code>closable</code>: boolean — Show a close button (boolean)., <code>pause</code>: boolean — Pause playback (boolean).</dd>
                 <dt>Inputs</dt><dd>—</dd>
                 <dt>Vars</dt><dd>—</dd>
                 <dt>Variants</dt><dd><code>c-tabs--vertical</code></dd>
@@ -3447,6 +3517,20 @@
                 <dt>Events</dt><dd><code>contour:add</code>, <code>contour:change</code>, <code>contour:remove</code></dd>
                 <dt>Elements</dt><dd>6</dd>
                 <dt>Tokens</dt><dd>13</dd>
+              </dl>
+            </div>
+          </details>
+          <details class="c-disclosure" id="api-c-c-temporal-deck" data-api-card="c-temporal-deck">
+            <summary class="c-disclosure__summary"><code>contour-temporal-deck</code></summary>
+            <div class="c-disclosure__body">
+              <dl class="c-stack">
+                <dt>Attributes</dt><dd><code>label</code>: string — The visible label/title text., <code>value</code>: string — The current value., <code>min</code>: string — The minimum value., <code>max</code>: string — The maximum value., <code>step</code>: string — The step/increment., <code>loop</code>: string — Loop playback (boolean)., <code>speed</code>: string — The speed., <code>time-format</code>: string — The time format., <code>loop</code>: boolean — Loop playback (boolean).</dd>
+                <dt>Inputs</dt><dd>—</dd>
+                <dt>Vars</dt><dd>—</dd>
+                <dt>Variants</dt><dd>—</dd>
+                <dt>Events</dt><dd>—</dd>
+                <dt>Elements</dt><dd>6</dd>
+                <dt>Tokens</dt><dd>8</dd>
               </dl>
             </div>
           </details>
