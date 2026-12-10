@@ -2096,4 +2096,37 @@
     border-block-end: var(--border-width) solid var(--color-border);
   }
   .c-map-deck__section:last-child { border-block-end: 0; }
+
+  /* R37-106: panel -> bottom sheet on narrow viewports. */
+  @media (max-width: 40rem) {
+    .c-map-panel {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      max-block-size: 55%;
+      border-start-start-radius: var(--radius-md);
+      border-start-end-radius: var(--radius-md);
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+      transition: max-block-size var(--dur-base) var(--ease-standard);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .c-map-panel { transition: none; }
+    }
+    .c-map-panel[data-snap="peek"] { max-block-size: 18%; }
+    .c-map-panel[data-snap="full"] { max-block-size: 85%; }
+    .c-map-panel__handle {
+      display: block;
+      inline-size: 2.5rem;
+      block-size: 0.25rem;
+      margin-inline: auto;
+      margin-block-end: var(--space-2xs);
+      border-radius: var(--radius-pill);
+      background: var(--color-border-strong);
+      cursor: grab;
+    }
+  }
+  @media (min-width: 40rem) {
+    .c-map-panel__handle { display: none; }
+  }
 }

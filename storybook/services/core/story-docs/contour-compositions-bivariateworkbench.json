@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-compositions-bivariateworkbench": {
+      "id": "contour-compositions-bivariateworkbench",
+      "name": "BivariateWorkbench",
+      "path": "./stories/composition-bivariate-workbench.stories.js",
+      "stories": {
+        "contour-compositions-bivariateworkbench--bivariate-workbench": {
+          "id": "contour-compositions-bivariateworkbench--bivariate-workbench",
+          "name": "Bivariate Workbench",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

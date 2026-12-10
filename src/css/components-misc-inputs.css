@@ -266,4 +266,110 @@
     flex: none;
   }
   .c-fab svg { inline-size: var(--icon-xl); block-size: var(--icon-xl); }
+
+  /* -- Speed dial ---------------------------------------------------------- */
+  /* R37-108: FAB speed-dial composite. A labelled action cluster that
+     reveals from a FAB toggle. The container reserves ≥4px clearance
+     around the FAB footprint per R36-009 so hover/active/shadow are not
+     clipped inside overflow:hidden ancestors. */
+  .c-speed-dial {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    /* Reserve ≥4px clearance on all sides for FAB hover (+1px lift),
+       active (+1px press), and shadow spread (var(--shadow-lg) ≈ 20px blur).
+       The FAB itself is max(24px, 3.5rem*density); we add clearance via
+       padding so the action cluster has room to animate without clipping. */
+    padding: var(--space-md);
+  }
+
+  .c-speed-dial__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-2xs);
+    /* Hidden until opened via [data-open="true"] or .is-open on the container. */
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(var(--space-xs));
+    transition:
+      opacity var(--dur-fast) var(--ease-standard),
+      transform var(--dur-fast) var(--ease-out-expo),
+      pointer-events 0s var(--dur-fast) step-end;
+  }
+
+  .c-speed-dial[data-open="true"] .c-speed-dial__actions,
+  .c-speed-dial.is-open .c-speed-dial__actions {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition:
+      opacity var(--dur-fast) var(--ease-standard),
+      transform var(--dur-fast) var(--ease-out-expo),
+      pointer-events 0s step-start;
+  }
+
+  /* Staggered reveal for each action via custom property --_delay.
+     Respects prefers-reduced-motion: instant reveal. */
+  .c-speed-dial__action {
+    --_delay: 0ms;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    padding: var(--space-2xs) var(--space-sm);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-1);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    font-size: var(--type-sm);
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(var(--space-xs)) scale(0.95);
+    transition:
+      opacity var(--dur-fast) var(--ease-standard),
+      transform var(--dur-fast) var(--ease-out-expo);
+    transition-delay: var(--_delay);
+    /* ≥24px touch target floor (WCAG 2.5.8) */
+    min-block-size: var(--target-control);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .c-speed-dial__action {
+      transition: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .c-speed-dial[data-open="true"] .c-speed-dial__action,
+  .c-speed-dial.is-open .c-speed-dial__action {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .c-speed-dial__action:focus-visible {
+    outline: var(--focus-width) solid var(--color-focus-ring);
+    outline-offset: 2px;
+    z-index: 1;
+  }
+
+  .c-speed-dial__action svg {
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
+    flex: none;
+  }
+
+  /* The FAB toggle inside the speed dial uses .c-fab--flow so it
+     participates in the container's flow and clearance. */
+  .c-speed-dial .c-fab {
+    /* Reset fixed positioning from base .c-fab; the container positions it. */
+    position: static;
+    inset: auto;
+    z-index: auto;
+    flex: none;
+  }
 }

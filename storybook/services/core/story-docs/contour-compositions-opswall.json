@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-compositions-opswall": {
+      "id": "contour-compositions-opswall",
+      "name": "OpsWall",
+      "path": "./stories/composition-ops-wall.stories.js",
+      "stories": {
+        "contour-compositions-opswall--ops-wall": {
+          "id": "contour-compositions-opswall--ops-wall",
+          "name": "Ops Wall",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

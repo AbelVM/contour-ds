@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-compositions-speeddial": {
+      "id": "contour-compositions-speeddial",
+      "name": "SpeedDial",
+      "path": "./stories/composition-speed-dial.stories.js",
+      "stories": {
+        "contour-compositions-speeddial--default": {
+          "id": "contour-compositions-speeddial--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

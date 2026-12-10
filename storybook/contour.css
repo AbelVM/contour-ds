@@ -6074,6 +6074,112 @@
     flex: none;
   }
   .c-fab svg { inline-size: var(--icon-xl); block-size: var(--icon-xl); }
+
+  /* -- Speed dial ---------------------------------------------------------- */
+  /* R37-108: FAB speed-dial composite. A labelled action cluster that
+     reveals from a FAB toggle. The container reserves ≥4px clearance
+     around the FAB footprint per R36-009 so hover/active/shadow are not
+     clipped inside overflow:hidden ancestors. */
+  .c-speed-dial {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    /* Reserve ≥4px clearance on all sides for FAB hover (+1px lift),
+       active (+1px press), and shadow spread (var(--shadow-lg) ≈ 20px blur).
+       The FAB itself is max(24px, 3.5rem*density); we add clearance via
+       padding so the action cluster has room to animate without clipping. */
+    padding: var(--space-md);
+  }
+
+  .c-speed-dial__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-2xs);
+    /* Hidden until opened via [data-open="true"] or .is-open on the container. */
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(var(--space-xs));
+    transition:
+      opacity var(--dur-fast) var(--ease-standard),
+      transform var(--dur-fast) var(--ease-out-expo),
+      pointer-events 0s var(--dur-fast) step-end;
+  }
+
+  .c-speed-dial[data-open="true"] .c-speed-dial__actions,
+  .c-speed-dial.is-open .c-speed-dial__actions {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition:
+      opacity var(--dur-fast) var(--ease-standard),
+      transform var(--dur-fast) var(--ease-out-expo),
+      pointer-events 0s step-start;
+  }
+
+  /* Staggered reveal for each action via custom property --_delay.
+     Respects prefers-reduced-motion: instant reveal. */
+  .c-speed-dial__action {
+    --_delay: 0ms;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    padding: var(--space-2xs) var(--space-sm);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-1);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    font-size: var(--type-sm);
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(var(--space-xs)) scale(0.95);
+    transition:
+      opacity var(--dur-fast) var(--ease-standard),
+      transform var(--dur-fast) var(--ease-out-expo);
+    transition-delay: var(--_delay);
+    /* ≥24px touch target floor (WCAG 2.5.8) */
+    min-block-size: var(--target-control);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .c-speed-dial__action {
+      transition: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .c-speed-dial[data-open="true"] .c-speed-dial__action,
+  .c-speed-dial.is-open .c-speed-dial__action {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .c-speed-dial__action:focus-visible {
+    outline: var(--focus-width) solid var(--color-focus-ring);
+    outline-offset: 2px;
+    z-index: 1;
+  }
+
+  .c-speed-dial__action svg {
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
+    flex: none;
+  }
+
+  /* The FAB toggle inside the speed dial uses .c-fab--flow so it
+     participates in the container's flow and clearance. */
+  .c-speed-dial .c-fab {
+    /* Reset fixed positioning from base .c-fab; the container positions it. */
+    position: static;
+    inset: auto;
+    z-index: auto;
+    flex: none;
+  }
 }
 
 /* CONTOUR — Components: Context Menu, Hover Card, Pickers, Popover, Sidebar & Layout */
@@ -6972,6 +7078,66 @@
     color: var(--color-text-muted);
     margin-block-end: var(--space-2xs);
   }
+
+  /* -- Gesture hints ------------------------------------------------------ */
+  .c-gesture-hints {
+    position: absolute;
+    inset-inline-start: var(--space-md);
+    inset-block-start: var(--space-md);
+    z-index: var(--z-tooltip);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-sm);
+    box-shadow: var(--shadow-md);
+    max-inline-size: 16rem;
+    animation: gesture-hints-in var(--dur-base) var(--ease-out-expo);
+  }
+  .c-gesture-hints[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .c-gesture-hints { animation: none; }
+  }
+  @keyframes gesture-hints-in {
+    from { opacity: 0; translate: 0 calc(var(--space-xs) * -1); }
+    to { opacity: 1; translate: 0 0; }
+  }
+  .c-gesture-hints__list { display: flex; flex-direction: column; gap: var(--space-2xs); }
+  .c-gesture-hints__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    font-size: var(--type-sm);
+    color: var(--color-text);
+  }
+  .c-gesture-hints__icon {
+    display: inline-flex;
+    flex: none;
+    inline-size: var(--icon-md);
+    block-size: var(--icon-md);
+    color: var(--color-text-muted);
+    aria-hidden: true;
+  }
+  .c-gesture-hints__dismiss {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-block-start: var(--space-2xs);
+    padding: var(--space-3xs) var(--space-xs);
+    font-size: var(--type-xs);
+    color: var(--color-text-muted);
+    background: none;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
+  }
+  .c-gesture-hints__dismiss:hover { color: var(--color-text); border-color: var(--color-border-strong); background: var(--color-surface-3); }
+  .c-gesture-hints__dismiss:active { transform: translateY(1px); }
+  .c-gesture-hints__dismiss:focus-visible { outline: var(--focus-width) solid var(--color-focus-ring); outline-offset: 2px; }
+
   /* -- Tags input -------------------------------------------------------- */
   .c-tags-input { display: flex; flex-wrap: wrap; gap: var(--space-2xs); align-items: center; border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-2xs); transition: border-color var(--dur-fast) var(--ease-standard); }
   .c-tags-input__input { border: none; outline: none; flex: 1;     min-inline-size: calc(6rem * var(--density, 1)); font-size: var(--type-sm); background: transparent; color: var(--color-text); }
@@ -12879,6 +13045,39 @@
     border-block-end: var(--border-width) solid var(--color-border);
   }
   .c-map-deck__section:last-child { border-block-end: 0; }
+
+  /* R37-106: panel -> bottom sheet on narrow viewports. */
+  @media (max-width: 40rem) {
+    .c-map-panel {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      max-block-size: 55%;
+      border-start-start-radius: var(--radius-md);
+      border-start-end-radius: var(--radius-md);
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+      transition: max-block-size var(--dur-base) var(--ease-standard);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .c-map-panel { transition: none; }
+    }
+    .c-map-panel[data-snap="peek"] { max-block-size: 18%; }
+    .c-map-panel[data-snap="full"] { max-block-size: 85%; }
+    .c-map-panel__handle {
+      display: block;
+      inline-size: 2.5rem;
+      block-size: 0.25rem;
+      margin-inline: auto;
+      margin-block-end: var(--space-2xs);
+      border-radius: var(--radius-pill);
+      background: var(--color-border-strong);
+      cursor: grab;
+    }
+  }
+  @media (min-width: 40rem) {
+    .c-map-panel__handle { display: none; }
+  }
 }
 
 /* CONTOUR — Data & dashboard components */

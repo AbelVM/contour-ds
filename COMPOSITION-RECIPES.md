@@ -627,3 +627,139 @@ Tab wiring: listen to `change` on contour-tabs; toggle `hidden` on each `.c-map-
 Mobile note: deck becomes a bottom sheet per R37-106 pattern (forward reference).
 
 Boundary: Libreship supplies layer/style state; the deck is pure composition.
+
+## Bivariate workbench (R37-102)
+
+- **Markup:** `contour-bivariate` map + `contour-bivariate-legend` (axis editors) + `contour-chart` (scatter series) with `contour-brush`; status readout with `role="status"`.
+- **Wiring:** brush `contour:brush-end` updates the readout text; legend `contour:select` reports the selected cell; axis-editor input updates `axis-x`/`axis-y` on both the legend and the map; selection is never colour alone (cell aria-label names axes; readout announces).
+- **When to use:** bivariate choropleth/legend exploration with a scatter of points and a brushed range; pair with R37-063 crossfilter contract for fan-out to tables/KPIs.
+
+## Ops wall (R37-103)
+
+- Composition: `contour-dash-shell` layout hosting a streaming chart (`contour-streaming-chart`), `contour-activity-feed`, `contour-dash-freshness`, a brownout level indicator (`.c-brownout` with `data-level` 0-3), `contour-error-boundary` wrapping one widget, and a wake-lock toggle button.
+- Bundles imported: dashboard, data, misc, data-export (only bundles present in dist/wc/).
+- Brownout: range control 0-3 updates `data-level` and the `.c-brownout__label` readout.
+- Wake lock: `navigator.wakeLock.request("screen")` guarded in try/catch with a feature check; label and `aria-pressed` flip even when the API is absent (stubbed in play).
+- Error boundary: setting `error` attribute reveals the fallback slot.
+- Tokens only; all controls carry accessible names.<|end|><|start|>Assistant to=bash<|channel|>analysis <|constrain|>xml<|message|><rfl:parameter name="command">
+node --check /data/projects/DS/stories/composition-ops-wall.stories.js && echo OK
+
+## Panel to bottom sheet (R37-106)
+
+- At <40rem, `.c-map-panel` becomes a bottom sheet pinned to the map's bottom edge, covering ~55% max height; map stays interactive above.
+- Snaps via `data-snap`: `peek` (~18%), half (default ~55%), `full` (~85%); consumer drives transitions.
+- Drag handle is a real `<button class="c-map-panel__handle">` with `aria-label`, visible only in sheet mode.
+- Top/bottom/left/right variants unchanged at >=40rem.
+- Tokens only; no transition under prefers-reduced-motion.
+PY
+
+## Gesture hints (R37-107)
+
+- **Component**: `.c-gesture-hints` — absolute-positioned overlay card for first-visit map gesture coaching
+- **Placement**: Corner of a `contour-map-area` (or any relative container), default top-left via `inset-inline-start` / `inset-block-start` tokens
+- **Structure**:
+  - `.c-gesture-hints__list` — vertical stack of `.c-gesture-hints__item` rows
+  - `.c-gesture-hints__item` — icon + text; icon is decorative (`aria-hidden="true"`, `c-gesture-hints__icon` at `--icon-md`)
+  - `.c-gesture-hints__dismiss` — button, press language (`translateY(1px)` on `:active`), focus ring, hover state
+- **Icons used** (all exist in `src/svg/icons.svg`):
+  - `i-drag` — drag to pan
+  - `i-zoom` — pinch to zoom
+  - `i-refresh` — two-finger rotate
+- **Tokens only** — spacing (`--space-*`), colour (`--color-surface-2`, `--color-border`, `--color-text*`), radius (`--radius-md`, `--radius-sm`), shadow (`--shadow-md`), z-index (`--z-tooltip`), duration/easing (`--dur-base`, `--ease-out-expo`), icon size (`--icon-md`), type scale (`--type-sm`, `--type-xs`)
+- **Animation**: fade + slide-in via `@keyframes gesture-hints-in`; **disabled under `prefers-reduced-motion: reduce`** (static, no animation)
+- **Visibility**: `[hidden]` attribute handling (`.c-gesture-hints[hidden] { display: none }`)
+- **Persistence**: Consumer JS in story dismisses overlay and writes `localStorage.setItem("gesture-hints-dismissed", "1")` (try/catch guarded); on load, reads flag and hides if set
+- **A11y**: `role="region"` + `aria-label` on overlay; icons `aria-hidden="true"` with visible text labels; dismiss button has accessible name ("Got it"), focus ring, 24px touch target floor via padding
+- **Story**: `stories/gesture-hints.stories.js` — two stories (`Default`, `DismissedOnLoad`); `contour-map-area` host; play asserts:
+  - overlay visible initially, ≥3 hint items with text alternatives
+  - dismiss hides overlay and sets localStorage flag
+  - pre-dismissed story loads hidden
+- **Maturity**: `composition` (consumer-assembled, not a standalone WC)
+- **No src/js edits** — purely CSS + consumer composition pattern
+
+## FAB speed dial (R37-108)
+
+A labelled action cluster that reveals from a FAB toggle, with staggered
+entrance animation, full keyboard support, and proper clearance for
+clipped containers.
+
+### CSS (src/css/components-misc-inputs.css)
+
+- `.c-speed-dial` — container, `position: relative`, `inline-flex column`,
+  reserves ≥4px clearance on all sides (padding) per R36-009 so the FAB's
+  hover lift, active press, and shadow spread are not clipped inside
+  `overflow: hidden|clip` ancestors.
+- `.c-speed-dial__actions` — action cluster, hidden via `opacity: 0`,
+  `pointer-events: none`, `transform: translateY(...)`. Revealed when
+  container has `[data-open="true"]` or `.is-open`.
+- `.c-speed-dial__action` — icon+text pill buttons, `min-block-size:
+  var(--target-control)` (≥24px touch target floor), `focus-visible` ring
+  using `--focus-width` / `--color-focus-ring`.
+- Staggered reveal via `--_delay` custom property on each action
+  (multiples of 60ms). `prefers-reduced-motion: reduce` collapses all
+  transitions to instant.
+- `.c-speed-dial .c-fab` — uses `.c-fab--flow` (static positioning) so it
+  participates in the container's flow and clearance.
+
+### Tokens used
+
+- Spacing: `--space-md`, `--space-sm`, `--space-2xs`, `--space-xs`
+- Sizing: `--target-control` (24px floor), `--icon-sm`, `--icon-xl`
+- Color: `--color-surface-1`, `--color-text`, `--color-border`,
+  `--color-focus-ring`, `--color-on-primary`, `--color-primary`
+- Shadow: `--shadow-md`, `--shadow-lg`
+- Radius: `--radius-md`
+- Typography: `--type-sm`, `--weight-medium`
+- Timing: `--dur-fast`, `--ease-standard`, `--ease-out-expo`
+- Z-index: implicit via stacking context
+
+### Story (stories/composition-speed-dial.stories.js)
+
+- Composition: `.c-speed-dial` with `.c-fab--flow` toggle (`aria-expanded`,
+  `aria-label`, `aria-controls`) + 3 actions (Locate, Layers, Fullscreen)
+  using Lucide icons `i-crosshair`, `i-layers`, `i-maximize`.
+- Consumer JS in story handles:
+  - Toggle click opens/closes (swaps menu/close icon, updates `aria-expanded`)
+  - Escape closes and returns focus to toggle
+  - Click outside closes
+  - ArrowUp/ArrowDown cycles focus among actions (with Home/End)
+  - Action clicks are stubbed (log + close)
+- Play assertions: open/close, Escape focus return, arrow cycling,
+  click-outside close.
+- Imports `../dist/wc/ui-overlays.mjs` (provides `contour-fab` WC, though
+  the story uses pure CSS `.c-fab` on a `<button>`).
+- Maturity: `composition`, a11y: `error`.
+
+### Accessibility
+
+- Toggle: `aria-expanded`, `aria-controls` pointing to actions container,
+  `aria-label` describes purpose.
+- Actions container: `role="menu"`, `aria-orientation="vertical"`.
+- Each action: `role="menuitem"`, accessible name from visible text.
+- Focus management: open → first action; close → toggle; arrow keys
+  cycle within actions; Escape returns to toggle.
+- Touch targets meet 24px minimum (`--target-control`).
+- Focus visible ring meets 3:1 contrast on all surfaces.
+- `prefers-reduced-motion` respected (instant transitions).
+
+### Integration notes
+
+- Consumer wires action handlers (the story stubs `console.log`).
+- Place `.c-speed-dial` where a FAB fits (viewport corner via fixed
+  positioning on a wrapper, or in-flow inside a toolbar with the
+  container's built-in clearance).
+- The container's `padding: var(--space-md)` provides the R36-009
+  ≥4px clearance; increase if a larger shadow or denser layout demands.
+- No JS dependency in the CSS; the `[data-open="true"]` / `.is-open`
+  toggle is consumer-controlled.
+
+## Analysis bar (R37-111)
+
+- Composite: `contour-filter-bar` (removable filter pills) + `contour-query-builder` (toggle-revealed, hidden by default) + `contour-spatial-filter` + `contour-saved-view` (apply) + share button.
+- Extends the DataExplorer composition shape; the bar chrome is owned here, the view state (filters, viewport, query) stays consumer-owned.
+- Query builder toggle shows/hides `contour-query-builder` via the `hidden` attribute; button label flips between "Show query builder" / "Hide query builder".
+- Saved-view apply listens to `contour:apply` and marks the view `active`, updating the `role="status"` readout.
+- Share writes the current URL with `history.replaceState` (guarded) then copies it with `navigator.clipboard.writeText` inside a guarded try/catch, announcing via the status region.
+- Bundles: `navigation-tree.mjs` (filter-bar, spatial-filter), `data-export.mjs` (query-builder), `dashboard.mjs` (saved-view).
+- a11y: `test: "error"`; maturity: `composition`; accessible names on all controls; tokens only (spacing/color/type via `var(--*)`).
+- Play asserts: builder toggle shows/hides query builder; saved-view apply marks active; share updates status readout text.

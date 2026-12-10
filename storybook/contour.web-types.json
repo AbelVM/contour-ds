@@ -5738,7 +5738,7 @@
         },
         {
           "name": "contour-map-panel",
-          "description": "Contour component `c-map-panel` (complete-widget). Variants: c-map-panel--bottom, c-map-panel--left, c-map-panel--right, c-map-panel--top. Parts: map-panel. Slots: (default).",
+          "description": "Contour component `c-map-panel` (complete-widget). Variants: c-map-panel--bottom, c-map-panel--left, c-map-panel--right, c-map-panel--top. Elements: c-map-panel__handle. Parts: map-panel. Slots: (default).",
           "attributes": [
             {
               "name": "title",

@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-map-gesturehints": {
+      "id": "contour-map-gesturehints",
+      "name": "GestureHints",
+      "path": "./stories/gesture-hints.stories.js",
+      "stories": {
+        "contour-map-gesturehints--default": {
+          "id": "contour-map-gesturehints--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-map-gesturehints--dismissed-on-load": {
+          "id": "contour-map-gesturehints--dismissed-on-load",
+          "name": "Dismissed On Load",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

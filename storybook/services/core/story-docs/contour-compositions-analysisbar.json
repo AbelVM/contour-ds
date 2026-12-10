@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-compositions-analysisbar": {
+      "id": "contour-compositions-analysisbar",
+      "name": "AnalysisBar",
+      "path": "./stories/composition-analysis-bar.stories.js",
+      "stories": {
+        "contour-compositions-analysisbar--bar": {
+          "id": "contour-compositions-analysisbar--bar",
+          "name": "Bar",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
