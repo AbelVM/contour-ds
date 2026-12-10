@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "generatedFrom": "contour-ds",
-  "version": "1.17.0",
+  "version": "1.17.1",
   "compatibility": ">=1.17.0 <2.0.0",
   "compatibilityMatrix": [
     {

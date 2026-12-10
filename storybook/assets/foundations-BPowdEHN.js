@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{a as t,o as n}from"./blocks--hUsAS5d.js";import{i as r,r as i}from"./react-8OPoRgPO.js";import{s as a}from"./chunk-242VQQM5-DOg8DW0-.js";function o(e){let n={code:`code`,h1:`h1`,h2:`h2`,p:`p`,...r(),...e.components};return(0,c.jsxs)(c.Fragment,{children:[(0,c.jsx)(t,{title:`Contour/Foundations/Overview`}),`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{a as t,o as n}from"./blocks-DEdB3Hpm.js";import{i as r,r as i}from"./react-8OPoRgPO.js";import{s as a}from"./chunk-242VQQM5-DOg8DW0-.js";function o(e){let n={code:`code`,h1:`h1`,h2:`h2`,p:`p`,...r(),...e.components};return(0,c.jsxs)(c.Fragment,{children:[(0,c.jsx)(t,{title:`Contour/Foundations/Overview`}),`
 `,(0,c.jsx)(n.h1,{id:`contour-design-system`,children:`Contour design system`}),`
 `,(0,c.jsx)(n.p,{children:`Contour is a token-driven design system for spatial interfaces.`}),`
 `,(0,c.jsx)(n.h2,{id:`themes`,children:`Themes`}),`

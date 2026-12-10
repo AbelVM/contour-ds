@@ -3,6 +3,29 @@
 Notable changes to Contour, in [Keep a Changelog](https://keepachangelog.com/)
 form. The project follows [Semantic Versioning](https://semver.org/).
 
+## [1.17.1] - 2026-12-10
+
+Closes review_37 Batch F3 (spatial UX & composites): map control deck,
+spatial keyboard navigation, fullscreen map mode, bivariate workbench,
+ops wall, panel→bottom-sheet, gesture hints, FAB speed dial, and the
+analysis bar. Census: 276 components, 333 tokens.
+
+### Added
+
+- **Map control deck (R37-101):** `.c-map-deck` shell — tabbed layers/legend/style/basemap sections in one dock with a shared scroll body.
+- **Spatial keyboard navigation (R37-104):** opt-in `data-spatial-nav` on `contour-dashboard-grid` — roving-tabindex group with arrow-key widget hopping, Enter dive, Escape return, typing/modifier guards, RTL-aware.
+- **Fullscreen map mode (R37-105):** `fullscreen` control on `contour-map-area` (new `i-maximize` glyph), `toggleFullscreen()`, `contour:map-fullscreen` event, focus enter/exit contract, `:fullscreen` host CSS.
+- **Bivariate workbench (R37-102):** composition recipe — bivariate map + legend axis editors + scatter + brush under the crossfilter selection contract.
+- **Ops wall (R37-103):** composition recipe — streaming chart, activity feed, freshness, brownout levels, error boundary, guarded wake-lock toggle.
+- **Panel→bottom-sheet (R37-106):** `.c-map-panel` transforms below 40rem with peek/half/full snaps and a handle button; the map stays interactive at peek.
+- **Gesture hints (R37-107):** `.c-gesture-hints` first-visit coaching overlay; dismiss persists (consumer localStorage), static under reduced motion.
+- **FAB speed dial (R37-108):** `.c-speed-dial` labelled action cluster with staggered reveal, Escape/click-outside close, arrow cycling, R36-009 clearance.
+- **Analysis bar (R37-111):** composition recipe — filter pills, query-builder toggle, spatial filter, saved-view apply, share readout.
+
+### Changed
+
+- **Compatibility range:** unchanged — `>=1.17.0 <2.0.0` covers 1.17.1.
+
 ## [1.17.0] - 2026-12-09
 
 Closes review_36 (118 findings) across five batches: guide stability and

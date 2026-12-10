@@ -1,6 +1,6 @@
 {
-  "version": "1.17.0",
-  "sourceRevision": "7a3f6fc03f96669fc198392bf7a2851766d3bf2d",
+  "version": "1.17.1",
+  "sourceRevision": "af8a9673eaca8143aeaef958625611ee92382302",
   "sources": {
     "src/css/base.css": {
       "bytes": 15139,
@@ -409,8 +409,8 @@
     },
     "src/js/wc/index.mjs": {
       "bytes": 2932,
-      "mtimeMs": 1796843844562.2332,
-      "sha256": "e835cafebe846851"
+      "mtimeMs": 1796938471107.625,
+      "sha256": "688ce065715fa3e3"
     },
     "src/js/wc/hydrate.mjs": {
       "bytes": 8182,
@@ -423,9 +423,9 @@
       "sha256": "e3c004dac0dd251e"
     },
     "index.html": {
-      "bytes": 1872481,
-      "mtimeMs": 1796937303923.604,
-      "sha256": "27aa24798e1363d9"
+      "bytes": 1872480,
+      "mtimeMs": 1796938702579.3418,
+      "sha256": "6042b60250e03887"
     }
   },
   "outputs": {
@@ -995,7 +995,7 @@
     },
     "stories/registered-elements.stories.js": {
       "bytes": 33339,
-      "mtimeMs": 1796938116592.2134,
+      "mtimeMs": 1796938704794.3584,
       "sha256": "b3e8d02a4d565bce"
     },
     "stories/route-panel.stories.js": {
