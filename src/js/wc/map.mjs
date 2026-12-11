@@ -1735,7 +1735,15 @@ class ContourMapArea extends ContourBase {
                   if (parts.length >= 3) opts.zoom = parts[2];
                   if (typeof this.jumpTo === "function") this.jumpTo(opts);
                   const style = st[key + "-style"];
-                  if (style && style !== this.getAttribute("style")) this.setAttribute("style", style);
+                  if (style && style !== this.getAttribute("style")) {
+                    // Drive the style swap through the same path render() uses
+                    // (record + emit) without writing the observed attribute —
+                    // writing `style` would re-enter render via the callback.
+                    this._lastMapStyle = style;
+                    const name = this.getAttribute("style-name") || style;
+                    this.dispatchEvent(new CustomEvent("contour:map-style", { bubbles: true, composed: true, detail: { style, name } }));
+                    if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => this.dispatchEvent(new CustomEvent("contour:map-ready", { bubbles: true, composed: true })));
+                  }
                 }
               }
             } catch (e) { /* no location */ }

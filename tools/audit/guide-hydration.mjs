@@ -138,7 +138,10 @@ const newPage = async (js = true, opts = {}) => {
     };
   });
   seen.jsOff = r;
-  if (r.sections !== 27) fails.push(`JS-off: ${r.sections} sections, expected 27`);
+  // Expected count derives from the manifest (guide/contents.json sections),
+  // not a literal — a hardcoded 27 rotted when the gates section landed.
+  const manifestSections = JSON.parse(readFileSync(join(ROOT, "guide/contents.json"), "utf8")).sections.length;
+  if (r.sections !== manifestSections) fails.push(`JS-off: ${r.sections} sections, expected ${manifestSections} (manifest)`);
   if (r.empty.length) fails.push(`JS-off: sections with no content: ${r.empty.join(", ")}`);
   if (r.headings !== r.sections) fails.push(`JS-off: ${r.headings} of ${r.sections} sections have a heading`);
   await ctx.close();
@@ -345,7 +348,7 @@ server.close();
 const brief = { jsOff: seen.jsOff, onLoad: { ...seen.onLoad, pending: seen.onLoad.pending?.length }, units: seen.units, deepLink: seen.deepLink, fragmentOverflow: seen.fragmentOverflow?.length ?? null, loadPerf: seen.loadPerf, throttledHydration: seen.throttledHydration ?? null, unitClsMax: Math.max(0, ...unitResults.map((r) => r.cls || 0)) };
 console.log("guide-hydration:", JSON.stringify(brief));
 if (fails.length) { console.error(`FAIL (${fails.length}):\n  ` + fails.join("\n  ")); process.exit(1); }
-console.log(`PASS — JS-off renders all 27 sections; deferral is real; a full scroll hydrates every instance across ${units.length} unit(s) from ${fragments.length} fragments; a deep link arrives hydrated`);
+console.log(`PASS — JS-off renders all ${seen.jsOff.sections} sections; deferral is real; a full scroll hydrates every instance across ${units.length} unit(s) from ${fragments.length} fragments; a deep link arrives hydrated`);
 // R36-037 (method stated, R37): CLS budgets are method-specific and must not
 // be compared across methods. Load: full page @390, budget 0.1. Scroll: per
 // unit at this gate's fast step (70ms/1500px), budget 0.5/unit. The same

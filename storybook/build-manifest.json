@@ -1,6 +1,6 @@
 {
   "version": "1.17.1",
-  "sourceRevision": "0c5869799d9b408ba1bfde38cca44227c5a3ad41",
+  "sourceRevision": "56bf9b2f6e683203bb06b5c04d8ae34ef524a442",
   "sources": {
     "src/css/base.css": {
       "bytes": 15549,
@@ -104,7 +104,7 @@
     },
     "src/css/components-misc-widgets.css": {
       "bytes": 29146,
-      "mtimeMs": 1796945980378.4963,
+      "mtimeMs": 1796982482168.3013,
       "sha256": "0e8209601d3e97c7"
     },
     "src/css/components-navigation.css": {
@@ -333,9 +333,9 @@
       "sha256": "ec57b0a9fb0f2616"
     },
     "src/js/wc/map.mjs": {
-      "bytes": 168743,
-      "mtimeMs": 1796979027608.5571,
-      "sha256": "ffcbc0423b1d481d"
+      "bytes": 169423,
+      "mtimeMs": 1796982096704.2346,
+      "sha256": "97834331dfe258bc"
     },
     "src/js/wc/misc.mjs": {
       "bytes": 19109,
@@ -383,14 +383,14 @@
       "sha256": "c61577f905f16c4d"
     },
     "src/js/wc/ui-atoms.mjs": {
-      "bytes": 40658,
-      "mtimeMs": 1796945980381.74,
-      "sha256": "f99fda8009441b6d"
+      "bytes": 40675,
+      "mtimeMs": 1796982096704.5408,
+      "sha256": "f08a1b381f35d348"
     },
     "src/js/wc/ui-data.mjs": {
       "bytes": 102291,
-      "mtimeMs": 1796979027609.2812,
-      "sha256": "1a55202c40551a56"
+      "mtimeMs": 1796982096705.1267,
+      "sha256": "3f3c830980738c7d"
     },
     "src/js/wc/ui-feedback.mjs": {
       "bytes": 24629,
@@ -440,7 +440,7 @@
     "contour.min.js": 40555,
     "contour.tokens.json": 68483,
     "contour.themes.json": 24313,
-    "contour.components.json": 701502,
+    "contour.components.json": 701527,
     "docs/index.json": 7490,
     "registry/registry.json": 8952,
     "svg/contour-mark.svg": 1727,
@@ -457,10 +457,10 @@
     "contour-wc-forms.esm.min.js": 89696,
     "contour-wc-interaction.esm.min.js": 54895,
     "contour-wc-layout.esm.min.js": 35322,
-    "contour-wc-map.esm.min.js": 120408,
+    "contour-wc-map.esm.min.js": 120704,
     "contour-wc-misc.esm.min.js": 37826,
     "contour-wc-navigation.esm.min.js": 98148,
-    "contour-wc-ui.esm.min.js": 250358
+    "contour-wc-ui.esm.min.js": 250368
   },
   "storybookSources": {
     "stories/accordion.stories.js": {

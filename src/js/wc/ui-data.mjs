@@ -823,6 +823,9 @@ class ContourCarousel extends ContourBase {
       });
       const track = this.ensure(".c-carousel__track", () => { const el = document.createElement("div"); el.className = "c-carousel__track c-carousel__track--slide"; el.setAttribute("role", "group"); el.setAttribute("aria-roledescription", "slide container"); return el; });
       track.classList.add("c-carousel__track--slide");
+      const items = this._items();
+      setHTML(track, "");
+      const idx = this._index();
       // R37-112: slide by transform. LTR: track moves -index*(100%+gap); RTL
       // mirrors. Gap is var(--space-sm); percentage of track width + gap px
       // cannot be expressed in pure CSS, so the component sets the px offset
@@ -834,9 +837,6 @@ class ContourCarousel extends ContourBase {
       track.style.transform = items.length > 1 && slideW > 0
         ? `translateX(${rtl ? 1 : -1} * ${idx * (slideW + gap)}px)`
         : "";
-      const items = this._items();
-      setHTML(track, "");
-      const idx = this._index();
       items.forEach((it, i) => {
         const slide = document.createElement("div");
         slide.className = "c-carousel__slide" + (i === idx ? " is-active" : "");

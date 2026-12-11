@@ -2494,6 +2494,10 @@ try {
       await wait(120);
       results.copied = btn ? btn.dataset.copied : null;
       results.copyLabel = btn ? btn.getAttribute("aria-label") : null;
+      // R37-119: the accessible name stays stable; confirmation is announced
+      // through the visually-hidden live span copyFeedback() maintains.
+      const live = btn ? btn.querySelector('[aria-live="polite"]') : null;
+      results.copyLive = live ? live.textContent : null;
       results.copyEvent = heard;
       return results;
     });
@@ -2514,7 +2518,8 @@ try {
     if (!(out.fValue !== null && out.fValue !== out.eValue)) bad.push(`cache: remoteInvalidate did not drop the entry (${out.eValue} vs ${out.fValue})`);
     if (out.scaleInline !== "120px") bad.push(`scale-bar inline-size=${String(out.scaleInline)} (want "120px" from a unit-less 120)`);
     if (out.copied !== "true" && out.copied !== "false") bad.push(`copy data-copied=${String(out.copied)} (want "true"/"false" after the write settles)`);
-    if (out.copyLabel !== "Copied" && out.copyLabel !== "Copy failed") bad.push(`copy label=${String(out.copyLabel)}`);
+    if (out.copyLabel === "Copied" || out.copyLabel === "Copy failed") bad.push(`copy accessible name changed on activation (${String(out.copyLabel)}) — R37-119 requires a stable name`);
+    if (out.copyLive !== "Copied" && out.copyLive !== "Copy failed") bad.push(`copy live-region text=${String(out.copyLive)} (want Copied/Copy failed)`);
     if (out.copyEvent.join() !== "npm i contour-ds") bad.push(`contour:copy detail=${JSON.stringify(out.copyEvent)} (want the copied command)`);
     if (errs.length) bad.push(`page errors: ${errs.slice(0, 2).join(" | ")}`);
     compared += 15;

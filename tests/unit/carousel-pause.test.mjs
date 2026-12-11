@@ -131,11 +131,13 @@ describe("R34-55 carousel autoplay pause/resume", () => {
   });
 
   it("removes the visibilitychange listener on teardown", () => {
-    const remove = vi.spyOn(document, "removeEventListener");
+    // R37-019: removal is via the host AbortController (listen()), not an
+    // explicit removeEventListener — assert the controller aborted instead.
     const el = mount({ autoplay: 1000 });
+    const ac = el._ac;
+    expect(ac).toBeTruthy();
     el.remove();
-    expect(remove).toHaveBeenCalledWith("visibilitychange", expect.any(Function));
-    remove.mockRestore();
+    expect(ac.signal.aborted).toBe(true);
   });
 });
 
