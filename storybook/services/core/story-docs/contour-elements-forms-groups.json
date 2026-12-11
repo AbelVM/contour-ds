@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-elements-forms-groups": {
+      "id": "contour-elements-forms-groups",
+      "name": "Forms Groups",
+      "path": "./stories/elements-forms-groups.stories.js",
+      "stories": {
+        "contour-elements-forms-groups--density-toggle": {
+          "id": "contour-elements-forms-groups--density-toggle",
+          "name": "Density Toggle",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-forms-groups--fieldset": {
+          "id": "contour-elements-forms-groups--fieldset",
+          "name": "Fieldset",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

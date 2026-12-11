@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-elements-data-readout": {
+      "id": "contour-elements-data-readout",
+      "name": "Data Readout",
+      "path": "./stories/elements-data-readout.stories.js",
+      "stories": {
+        "contour-elements-data-readout--readout": {
+          "id": "contour-elements-data-readout--readout",
+          "name": "Readout",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

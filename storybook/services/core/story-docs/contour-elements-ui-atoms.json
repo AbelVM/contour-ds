@@ -1,0 +1,57 @@
+{
+  "components": {
+    "contour-elements-ui-atoms": {
+      "id": "contour-elements-ui-atoms",
+      "name": "Ui Atoms",
+      "path": "./stories/elements-ui-atoms.stories.js",
+      "stories": {
+        "contour-elements-ui-atoms--avatar-group": {
+          "id": "contour-elements-ui-atoms--avatar-group",
+          "name": "Avatar Group",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-ui-atoms--badge-overflow": {
+          "id": "contour-elements-ui-atoms--badge-overflow",
+          "name": "Badge Overflow",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-ui-atoms--datamark": {
+          "id": "contour-elements-ui-atoms--datamark",
+          "name": "Datamark",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-ui-atoms--destructive-hint": {
+          "id": "contour-elements-ui-atoms--destructive-hint",
+          "name": "Destructive Hint",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-ui-atoms--divider": {
+          "id": "contour-elements-ui-atoms--divider",
+          "name": "Divider",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-ui-atoms--icon-badge": {
+          "id": "contour-elements-ui-atoms--icon-badge",
+          "name": "Icon Badge",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-ui-atoms--mark": {
+          "id": "contour-elements-ui-atoms--mark",
+          "name": "Mark",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-ui-atoms--pill": {
+          "id": "contour-elements-ui-atoms--pill",
+          "name": "Pill",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-ui-atoms--skeleton-group": {
+          "id": "contour-elements-ui-atoms--skeleton-group",
+          "name": "Skeleton Group",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

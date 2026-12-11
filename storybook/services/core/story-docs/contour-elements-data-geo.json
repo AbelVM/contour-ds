@@ -1,0 +1,37 @@
+{
+  "components": {
+    "contour-elements-data-geo": {
+      "id": "contour-elements-data-geo",
+      "name": "Data Geo",
+      "path": "./stories/elements-data-geo.stories.js",
+      "stories": {
+        "contour-elements-data-geo--chart-grid": {
+          "id": "contour-elements-data-geo--chart-grid",
+          "name": "Chart Grid",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-data-geo--compare": {
+          "id": "contour-elements-data-geo--compare",
+          "name": "Compare",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-data-geo--plot": {
+          "id": "contour-elements-data-geo--plot",
+          "name": "Plot",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-data-geo--heatmap": {
+          "id": "contour-elements-data-geo--heatmap",
+          "name": "Heatmap",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-data-geo--measure": {
+          "id": "contour-elements-data-geo--measure",
+          "name": "Measure",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

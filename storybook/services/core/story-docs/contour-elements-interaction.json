@@ -1,0 +1,82 @@
+{
+  "components": {
+    "contour-elements-interaction": {
+      "id": "contour-elements-interaction",
+      "name": "Interaction",
+      "path": "./stories/elements-interaction.stories.js",
+      "stories": {
+        "contour-elements-interaction--drag-handle": {
+          "id": "contour-elements-interaction--drag-handle",
+          "name": "Drag Handle",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-interaction--draggable": {
+          "id": "contour-elements-interaction--draggable",
+          "name": "Draggable",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-interaction--drop-indicator": {
+          "id": "contour-elements-interaction--drop-indicator",
+          "name": "Drop Indicator",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-interaction--drop-zone": {
+          "id": "contour-elements-interaction--drop-zone",
+          "name": "Drop Zone",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-interaction--pressable": {
+          "id": "contour-elements-interaction--pressable",
+          "name": "Pressable",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-interaction--resizable": {
+          "id": "contour-elements-interaction--resizable",
+          "name": "Resizable",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-interaction--row-action": {
+          "id": "contour-elements-interaction--row-action",
+          "name": "Row Action",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-interaction--scroll-area": {
+          "id": "contour-elements-interaction--scroll-area",
+          "name": "Scroll Area",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-interaction--search-trigger": {
+          "id": "contour-elements-interaction--search-trigger",
+          "name": "Search Trigger",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-interaction--shortcut-list": {
+          "id": "contour-elements-interaction--shortcut-list",
+          "name": "Shortcut List",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-interaction--shortcut-overlay": {
+          "id": "contour-elements-interaction--shortcut-overlay",
+          "name": "Shortcut Overlay",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-interaction--shortcut-panel": {
+          "id": "contour-elements-interaction--shortcut-panel",
+          "name": "Shortcut Panel",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-interaction--shortcut-row": {
+          "id": "contour-elements-interaction--shortcut-row",
+          "name": "Shortcut Row",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-interaction--table-wrap": {
+          "id": "contour-elements-interaction--table-wrap",
+          "name": "Table Wrap",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

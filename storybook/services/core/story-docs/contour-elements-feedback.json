@@ -1,0 +1,37 @@
+{
+  "components": {
+    "contour-elements-feedback": {
+      "id": "contour-elements-feedback",
+      "name": "Feedback",
+      "path": "./stories/elements-feedback.stories.js",
+      "stories": {
+        "contour-elements-feedback--disclosure": {
+          "id": "contour-elements-feedback--disclosure",
+          "name": "Disclosure",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-feedback--expandable": {
+          "id": "contour-elements-feedback--expandable",
+          "name": "Expandable",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-feedback--faq": {
+          "id": "contour-elements-feedback--faq",
+          "name": "Faq",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-feedback--offline": {
+          "id": "contour-elements-feedback--offline",
+          "name": "Offline",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-feedback--sheet": {
+          "id": "contour-elements-feedback--sheet",
+          "name": "Sheet",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-elements-ui-overlays": {
+      "id": "contour-elements-ui-overlays",
+      "name": "Ui Overlays",
+      "path": "./stories/elements-ui-overlays.stories.js",
+      "stories": {
+        "contour-elements-ui-overlays--annotation": {
+          "id": "contour-elements-ui-overlays--annotation",
+          "name": "Annotation",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-ui-overlays--tour": {
+          "id": "contour-elements-ui-overlays--tour",
+          "name": "Tour",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

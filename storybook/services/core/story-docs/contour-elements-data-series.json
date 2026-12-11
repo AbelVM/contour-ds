@@ -1,0 +1,42 @@
+{
+  "components": {
+    "contour-elements-data-series": {
+      "id": "contour-elements-data-series",
+      "name": "Data Series",
+      "path": "./stories/elements-data-series.stories.js",
+      "stories": {
+        "contour-elements-data-series--donut": {
+          "id": "contour-elements-data-series--donut",
+          "name": "Donut",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-data-series--instrument": {
+          "id": "contour-elements-data-series--instrument",
+          "name": "Instrument",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-data-series--survey": {
+          "id": "contour-elements-data-series--survey",
+          "name": "Survey",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-data-series--threshold": {
+          "id": "contour-elements-data-series--threshold",
+          "name": "Threshold",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-data-series--time-series": {
+          "id": "contour-elements-data-series--time-series",
+          "name": "Time Series",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-data-series--widget-state": {
+          "id": "contour-elements-data-series--widget-state",
+          "name": "Widget State",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-elements-data-glyphs": {
+      "id": "contour-elements-data-glyphs",
+      "name": "Data Glyphs",
+      "path": "./stories/elements-data-glyphs.stories.js",
+      "stories": {
+        "contour-elements-data-glyphs--donut-glyph": {
+          "id": "contour-elements-data-glyphs--donut-glyph",
+          "name": "Donut Glyph",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-data-glyphs--purity-ring": {
+          "id": "contour-elements-data-glyphs--purity-ring",
+          "name": "Purity Ring",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-data-glyphs--sparkline-glyph": {
+          "id": "contour-elements-data-glyphs--sparkline-glyph",
+          "name": "Sparkline Glyph",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,42 @@
+{
+  "components": {
+    "contour-elements-layout": {
+      "id": "contour-elements-layout",
+      "name": "Layout",
+      "path": "./stories/elements-layout.stories.js",
+      "stories": {
+        "contour-elements-layout--analysis-stack": {
+          "id": "contour-elements-layout--analysis-stack",
+          "name": "Analysis Stack",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-layout--app": {
+          "id": "contour-elements-layout--app",
+          "name": "App",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-layout--app-body": {
+          "id": "contour-elements-layout--app-body",
+          "name": "App Body",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-layout--btn-group": {
+          "id": "contour-elements-layout--btn-group",
+          "name": "Btn Group",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-layout--range-scale": {
+          "id": "contour-elements-layout--range-scale",
+          "name": "Range Scale",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-layout--skip-link": {
+          "id": "contour-elements-layout--skip-link",
+          "name": "Skip Link",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,42 @@
+{
+  "components": {
+    "contour-elements-misc": {
+      "id": "contour-elements-misc",
+      "name": "Misc",
+      "path": "./stories/elements-misc.stories.js",
+      "stories": {
+        "contour-elements-misc--advanced": {
+          "id": "contour-elements-misc--advanced",
+          "name": "Advanced",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-misc--affordance": {
+          "id": "contour-elements-misc--affordance",
+          "name": "Affordance",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-misc--affordances": {
+          "id": "contour-elements-misc--affordances",
+          "name": "Affordances",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-misc--reserved": {
+          "id": "contour-elements-misc--reserved",
+          "name": "Reserved",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-misc--resize-observer": {
+          "id": "contour-elements-misc--resize-observer",
+          "name": "Resize Observer",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-misc--theme-scope": {
+          "id": "contour-elements-misc--theme-scope",
+          "name": "Theme Scope",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

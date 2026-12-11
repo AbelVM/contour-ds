@@ -1,0 +1,32 @@
+{
+  "components": {
+    "contour-elements-ui-inputs": {
+      "id": "contour-elements-ui-inputs",
+      "name": "Ui Inputs",
+      "path": "./stories/elements-ui-inputs.stories.js",
+      "stories": {
+        "contour-elements-ui-inputs--date-range": {
+          "id": "contour-elements-ui-inputs--date-range",
+          "name": "Date Range",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-ui-inputs--palette-editor": {
+          "id": "contour-elements-ui-inputs--palette-editor",
+          "name": "Palette Editor",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-ui-inputs--responsive-content": {
+          "id": "contour-elements-ui-inputs--responsive-content",
+          "name": "Responsive Content",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-ui-inputs--shortcut": {
+          "id": "contour-elements-ui-inputs--shortcut",
+          "name": "Shortcut",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

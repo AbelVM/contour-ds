@@ -1,0 +1,17 @@
+{
+  "components": {
+    "contour-elements-shadow": {
+      "id": "contour-elements-shadow",
+      "name": "Shadow",
+      "path": "./stories/elements-shadow.stories.js",
+      "stories": {
+        "contour-elements-shadow--shadow-dialog": {
+          "id": "contour-elements-shadow--shadow-dialog",
+          "name": "Shadow Dialog",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

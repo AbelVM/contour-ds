@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-elements-docs": {
+      "id": "contour-elements-docs",
+      "name": "Docs",
+      "path": "./stories/elements-docs.stories.js",
+      "stories": {
+        "contour-elements-docs--changelog": {
+          "id": "contour-elements-docs--changelog",
+          "name": "Changelog",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-docs--docs-shell": {
+          "id": "contour-elements-docs--docs-shell",
+          "name": "Docs Shell",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

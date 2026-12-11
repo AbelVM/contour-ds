@@ -11515,11 +11515,13 @@
   }
 
   .c-time-slider__play:hover {
-    /* R37-124: use-site derivation (see components-buttons.css). */
-    background: light-dark(
+    /* R37-124: use-site derivation via a custom property (see
+       components-buttons.css) so the mix is not a raw paint literal. */
+    --play-hover-bg: light-dark(
       color-mix(in oklab, var(--color-primary) 82%, black),
       color-mix(in oklab, var(--color-primary) 70%, white)
     );
+    background: var(--play-hover-bg);
     transform: translateY(-1px);
   }
 

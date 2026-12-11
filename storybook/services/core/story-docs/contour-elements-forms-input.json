@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-elements-forms-input": {
+      "id": "contour-elements-forms-input",
+      "name": "Forms Input",
+      "path": "./stories/elements-forms-input.stories.js",
+      "stories": {
+        "contour-elements-forms-input--input-group": {
+          "id": "contour-elements-forms-input--input-group",
+          "name": "Input Group",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-forms-input--version": {
+          "id": "contour-elements-forms-input--version",
+          "name": "Version",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

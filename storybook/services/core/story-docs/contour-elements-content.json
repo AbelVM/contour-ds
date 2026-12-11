@@ -1,0 +1,112 @@
+{
+  "components": {
+    "contour-elements-content": {
+      "id": "contour-elements-content",
+      "name": "Content",
+      "path": "./stories/elements-content.stories.js",
+      "stories": {
+        "contour-elements-content--anchor": {
+          "id": "contour-elements-content--anchor",
+          "name": "Anchor",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-content--brand": {
+          "id": "contour-elements-content--brand",
+          "name": "Brand",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-content--cta": {
+          "id": "contour-elements-content--cta",
+          "name": "Cta",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-content--diff": {
+          "id": "contour-elements-content--diff",
+          "name": "Diff",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-content--do-dont": {
+          "id": "contour-elements-content--do-dont",
+          "name": "Do Dont",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-content--feature": {
+          "id": "contour-elements-content--feature",
+          "name": "Feature",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-content--flag": {
+          "id": "contour-elements-content--flag",
+          "name": "Flag",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-content--install": {
+          "id": "contour-elements-content--install",
+          "name": "Install",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-content--landing-features": {
+          "id": "contour-elements-content--landing-features",
+          "name": "Landing Features",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-content--link": {
+          "id": "contour-elements-content--link",
+          "name": "Link",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-content--linkish": {
+          "id": "contour-elements-content--linkish",
+          "name": "Linkish",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-content--logos": {
+          "id": "contour-elements-content--logos",
+          "name": "Logos",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-content--plate": {
+          "id": "contour-elements-content--plate",
+          "name": "Plate",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-content--price": {
+          "id": "contour-elements-content--price",
+          "name": "Price",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-content--pricing": {
+          "id": "contour-elements-content--pricing",
+          "name": "Pricing",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-content--prose": {
+          "id": "contour-elements-content--prose",
+          "name": "Prose",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-content--pullquote": {
+          "id": "contour-elements-content--pullquote",
+          "name": "Pullquote",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-content--section-head": {
+          "id": "contour-elements-content--section-head",
+          "name": "Section Head",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-content--showcase": {
+          "id": "contour-elements-content--showcase",
+          "name": "Showcase",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-content--testimonial": {
+          "id": "contour-elements-content--testimonial",
+          "name": "Testimonial",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

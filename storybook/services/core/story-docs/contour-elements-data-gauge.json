@@ -1,0 +1,37 @@
+{
+  "components": {
+    "contour-elements-data-gauge": {
+      "id": "contour-elements-data-gauge",
+      "name": "Data Gauge",
+      "path": "./stories/elements-data-gauge.stories.js",
+      "stories": {
+        "contour-elements-data-gauge--axis": {
+          "id": "contour-elements-data-gauge--axis",
+          "name": "Axis",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-data-gauge--category": {
+          "id": "contour-elements-data-gauge--category",
+          "name": "Category",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-data-gauge--delta": {
+          "id": "contour-elements-data-gauge--delta",
+          "name": "Delta",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-data-gauge--stacked-bar": {
+          "id": "contour-elements-data-gauge--stacked-bar",
+          "name": "Stacked Bar",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-data-gauge--stat": {
+          "id": "contour-elements-data-gauge--stat",
+          "name": "Stat",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

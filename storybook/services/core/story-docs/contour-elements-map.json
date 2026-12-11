@@ -1,0 +1,67 @@
+{
+  "components": {
+    "contour-elements-map": {
+      "id": "contour-elements-map",
+      "name": "Map",
+      "path": "./stories/elements-map.stories.js",
+      "stories": {
+        "contour-elements-map--catchment": {
+          "id": "contour-elements-map--catchment",
+          "name": "Catchment",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-map--compass": {
+          "id": "contour-elements-map--compass",
+          "name": "Compass",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-map--coordinate": {
+          "id": "contour-elements-map--coordinate",
+          "name": "Coordinate",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-map--flow-map": {
+          "id": "contour-elements-map--flow-map",
+          "name": "Flow Map",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-map--hexbin": {
+          "id": "contour-elements-map--hexbin",
+          "name": "Hexbin",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-map--isochrone": {
+          "id": "contour-elements-map--isochrone",
+          "name": "Isochrone",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-map--map-footer": {
+          "id": "contour-elements-map--map-footer",
+          "name": "Map Footer",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-map--map-slot": {
+          "id": "contour-elements-map--map-slot",
+          "name": "Map Slot",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-map--minimap": {
+          "id": "contour-elements-map--minimap",
+          "name": "Minimap",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-map--scale-bar": {
+          "id": "contour-elements-map--scale-bar",
+          "name": "Scale Bar",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-map--split-map": {
+          "id": "contour-elements-map--split-map",
+          "name": "Split Map",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

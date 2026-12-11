@@ -1,0 +1,27 @@
+{
+  "components": {
+    "contour-elements-navigation-shell": {
+      "id": "contour-elements-navigation-shell",
+      "name": "Navigation Shell",
+      "path": "./stories/elements-navigation-shell.stories.js",
+      "stories": {
+        "contour-elements-navigation-shell--footer": {
+          "id": "contour-elements-navigation-shell--footer",
+          "name": "Footer",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-navigation-shell--scheme-toggle": {
+          "id": "contour-elements-navigation-shell--scheme-toggle",
+          "name": "Scheme Toggle",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-navigation-shell--toolbar": {
+          "id": "contour-elements-navigation-shell--toolbar",
+          "name": "Toolbar",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

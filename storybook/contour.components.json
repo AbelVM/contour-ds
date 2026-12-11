@@ -9,7 +9,7 @@
     "variants": 168,
     "states": 535,
     "tokens": 3322,
-    "vars": 17,
+    "vars": 18,
     "inputs": 47,
     "tokensIndexed": 229
   },
@@ -25819,7 +25819,9 @@
         "--space-xs",
         "--type-xs"
       ],
-      "vars": [],
+      "vars": [
+        "--play-hover-bg"
+      ],
       "inputs": [],
       "renderedIn": {
         "guide": true,

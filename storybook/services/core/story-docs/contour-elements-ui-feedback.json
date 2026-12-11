@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contour-elements-ui-feedback": {
+      "id": "contour-elements-ui-feedback",
+      "name": "Ui Feedback",
+      "path": "./stories/elements-ui-feedback.stories.js",
+      "stories": {
+        "contour-elements-ui-feedback--pull-to-refresh": {
+          "id": "contour-elements-ui-feedback--pull-to-refresh",
+          "name": "Pull To Refresh",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "contour-elements-ui-feedback--version-banner": {
+          "id": "contour-elements-ui-feedback--version-banner",
+          "name": "Version Banner",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
