@@ -170,6 +170,19 @@ function newComponent(args) {
     return 1;
   }
   const block = name.startsWith("contour-") ? name.slice("contour-".length) : name;
+  // R38-008: a path-like name (`contour new /tmp/x`) used to sail through and
+  // write garbage (`.c-/tmp/x` CSS, a test importing a nonsense path).
+  // Validate before touching any file.
+  if (!/^[a-z][a-z0-9-]*$/.test(block)) {
+    console.error(`new: component name must be kebab-case ([a-z][a-z0-9-]*), got "${name}"`);
+    return 1;
+  }
+  for (const flag of ["element", "variant"]) {
+    if (opts[flag] !== undefined && !/^[a-z][a-z0-9-]*$/.test(opts[flag])) {
+      console.error(`new: --${flag} must be kebab-case ([a-z][a-z0-9-]*), got "${opts[flag]}"`);
+      return 1;
+    }
+  }
   const tag = `contour-${block}`;
   const surface = opts["surface"] || "components-misc-widgets.css";
   const dryRun = !!opts["dry-run"];

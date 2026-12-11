@@ -18275,6 +18275,13 @@
           "description": "Contour component c-live-badge (complete-widget).",
           "attributes": [
             {
+              "name": "data-no-badge",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribute for c-live-badge."
+            },
+            {
               "name": "label",
               "type": {
                 "text": "string"
@@ -18311,6 +18318,14 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "dataNoBadge",
+              "type": {
+                "text": "string | null"
+              },
+              "attribute": "data-no-badge"
+            },
             {
               "kind": "field",
               "name": "label",

@@ -1263,7 +1263,7 @@ class ContourIconBadge extends ContourBase {
  * Attributes: `label`, `state`, `live`.
  */
 class ContourLiveBadge extends ContourBase {
-    static get observed() { return ["label", "state", "live", "wake-lock", "unread"]; }
+    static get observed() { return ["label", "state", "live", "wake-lock", "unread", "data-no-badge"]; }
     static get properties() { return { label: { attribute: "label" }, state: { attribute: "state" }, live: { attribute: "live", type: Boolean }, "wake-lock": { attribute: "wake-lock", type: Boolean }, unread: { attribute: "unread", type: Number } }; }
     enhance() {
       // R37-077/078: opt-in device bindings. wake-lock keeps the screen on
@@ -6668,6 +6668,9 @@ class ContourCarousel extends ContourBase {
       });
       const track = this.ensure(".c-carousel__track", () => { const el = document.createElement("div"); el.className = "c-carousel__track c-carousel__track--slide"; el.setAttribute("role", "group"); el.setAttribute("aria-roledescription", "slide container"); return el; });
       track.classList.add("c-carousel__track--slide");
+      const items = this._items();
+      setHTML(track, "");
+      const idx = this._index();
       // R37-112: slide by transform. LTR: track moves -index*(100%+gap); RTL
       // mirrors. Gap is var(--space-sm); percentage of track width + gap px
       // cannot be expressed in pure CSS, so the component sets the px offset
@@ -6676,12 +6679,12 @@ class ContourCarousel extends ContourBase {
       const slideW = track.clientWidth || 0;
       let gap = 0;
       try { gap = parseFloat(getComputedStyle(track).columnGap) || 0; } catch (e) { gap = 0; }
+      // R38-H: the offset is a plain signed px value. The R37-112 form
+      // `translateX(-1 * 1216px)` is invalid CSS (multiplication needs
+      // calc()) and the browser silently dropped it — the slide never ran.
       track.style.transform = items.length > 1 && slideW > 0
-        ? `translateX(${rtl ? 1 : -1} * ${idx * (slideW + gap)}px)`
+        ? `translateX(${rtl ? idx * (slideW + gap) : -idx * (slideW + gap)}px)`
         : "";
-      const items = this._items();
-      setHTML(track, "");
-      const idx = this._index();
       items.forEach((it, i) => {
         const slide = document.createElement("div");
         slide.className = "c-carousel__slide" + (i === idx ? " is-active" : "");
@@ -7042,6 +7045,11 @@ class ContourDataGrid extends ContourBase {
         // Wrap in a scroll container for virtualization of large datasets.
       let wrap = this.querySelector(".c-data-grid__wrap");
       if (!wrap) { wrap = document.createElement("div"); wrap.className = "c-table-wrap c-data-grid__wrap"; }
+      // R38-H: the wrap is a horizontal scroller — name it and make it
+      // keyboard-focusable (same treatment as the data-table wrap, R24-04).
+      if (!wrap.hasAttribute("tabindex")) wrap.setAttribute("tabindex", "0");
+      if (!wrap.hasAttribute("role")) wrap.setAttribute("role", "region");
+      if (!wrap.hasAttribute("aria-label")) wrap.setAttribute("aria-label", labelText(this, "data-grid", "Data grid"));
       if (table.parentNode !== wrap) wrap.appendChild(table);
       if (wrap.parentNode !== this) this.appendChild(wrap);
         return;
@@ -7134,6 +7142,10 @@ class ContourDataGrid extends ContourBase {
       // Wrap in a scroll container for virtualization of large datasets.
       let wrap = this.querySelector(".c-data-grid__wrap");
       if (!wrap) { wrap = document.createElement("div"); wrap.className = "c-table-wrap c-data-grid__wrap"; }
+      // R38-H: scroller operability (see the empty-state branch above).
+      if (!wrap.hasAttribute("tabindex")) wrap.setAttribute("tabindex", "0");
+      if (!wrap.hasAttribute("role")) wrap.setAttribute("role", "region");
+      if (!wrap.hasAttribute("aria-label")) wrap.setAttribute("aria-label", labelText(this, "data-grid", "Data grid"));
       if (table.parentNode !== wrap) wrap.appendChild(table);
       if (wrap.parentNode !== this) this.appendChild(wrap);
       // R34-04: paint the virtual window only after the wrap exists, so the

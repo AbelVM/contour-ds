@@ -3207,7 +3207,10 @@
 
   /* R37-082: ::details-content animated disclosure — JS-free height
      animation for native <details> where the engine supports it. The
-     interpolate-size body above remains the fallback for other engines. */
+     interpolate-size body above remains the fallback for other engines.
+     R38-012: ::details-content is Baseline 2025 (widely available since
+     Sep 2025), so this is contract-grade styling with a fallback, not an
+     experiment — the fallback stays for older engines. */
   .c-disclosure::details-content {
     interpolate-size: allow-keywords;
     transition:
@@ -3578,6 +3581,48 @@
       6px 6px;
     background-repeat: no-repeat;
     cursor: pointer;
+  }
+
+  /* R38-011: customizable-select ladder. Where the engine supports
+     appearance: base-select, the option list becomes a themed popover
+     (::picker) and ::picker-icon replaces the gradient chevron. Engines
+     without it keep the rule above untouched — the native list with a
+     styled closed control (AGENTS rule 11). The list is still the
+     platform's listbox: keyboard, type-ahead and AT behaviour unchanged. */
+  @supports (appearance: base-select) {
+    .c-select {
+      appearance: base-select;
+      background-image: none;
+    }
+
+    .c-select::picker(select) {
+      appearance: base-select;
+      background: var(--color-surface-1);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: var(--space-2xs);
+    }
+
+    .c-select option {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--radius-sm);
+      color: var(--color-text);
+    }
+
+    .c-select option:hover,
+    .c-select option:focus {
+      background: var(--color-surface-2);
+    }
+
+    .c-select option:checked {
+      background: var(--color-primary-soft);
+      color: var(--color-text-strong);
+    }
+
+    .c-select::picker-icon {
+      color: var(--color-text-subtle);
+    }
   }
 
   .c-input-group {
@@ -13248,13 +13293,14 @@
   @media (max-width: 40rem) {
     .c-map-panel {
       position: absolute;
-      inset-inline: 0;
-      inset-block-end: 0;
+      /* R38-H: the sheet keeps --space-2xs clearance on the inline and
+         block-end edges so the 4px focus ring (2px outline + 2px offset)
+         is never clipped by .c-map-area's overflow:hidden. A flush sheet
+         clipped its own ring at every narrow width. */
+      inset-inline: var(--space-2xs);
+      inset-block-end: var(--space-2xs);
       max-block-size: 55%;
-      border-start-start-radius: var(--radius-md);
-      border-start-end-radius: var(--radius-md);
-      border-end-start-radius: 0;
-      border-end-end-radius: 0;
+      border-radius: var(--radius-md);
       transition: max-block-size var(--dur-base) var(--ease-standard);
     }
     @media (prefers-reduced-motion: reduce) {

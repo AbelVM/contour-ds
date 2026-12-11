@@ -415,6 +415,17 @@
     content: none;
   }
 
+  /* R38-014: at 390px the flex row stranded the fourth stat alone on its
+     own line. Below 30rem the readout is a 2-column grid so the four
+     stats pair evenly. */
+  @media (width < 30rem) {
+    .ds-hero__readout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem 1.25rem;
+    }
+  }
+
   /* -- Instrument: the hero visualisation ------------------------------- */
   .ds-instrument {
     position: relative;
@@ -1195,6 +1206,26 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     background: var(--color-surface-1);
+  }
+
+  /* R38-H: grid items default to min-width:auto (min-content), so a wide
+     row or the export <pre> forced the column past the viewport at 390px
+     (right=399). The stage/export children scroll or wrap instead. */
+  .ds-playground__stage > *,
+  .ds-playground__export > * {
+    min-inline-size: 0;
+  }
+
+  /* R38-H: the stage/export button rows cannot fit a 320px stage side by
+     side (right=391 at both 390 and 320). Rows wrap instead of
+     overflowing, and the segmented control (a scroller) may shrink below
+     its min-content so it scrolls rather than stretching the row. */
+  .ds-playground__stage .c-row,
+  .ds-playground__export .c-row {
+    flex-wrap: wrap;
+  }
+  .ds-playground__export .c-segmented {
+    min-inline-size: 0;
   }
 
   /* R37-039: token export strip under the playground grid. */

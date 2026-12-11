@@ -2121,13 +2121,14 @@
   @media (max-width: 40rem) {
     .c-map-panel {
       position: absolute;
-      inset-inline: 0;
-      inset-block-end: 0;
+      /* R38-H: the sheet keeps --space-2xs clearance on the inline and
+         block-end edges so the 4px focus ring (2px outline + 2px offset)
+         is never clipped by .c-map-area's overflow:hidden. A flush sheet
+         clipped its own ring at every narrow width. */
+      inset-inline: var(--space-2xs);
+      inset-block-end: var(--space-2xs);
       max-block-size: 55%;
-      border-start-start-radius: var(--radius-md);
-      border-start-end-radius: var(--radius-md);
-      border-end-start-radius: 0;
-      border-end-end-radius: 0;
+      border-radius: var(--radius-md);
       transition: max-block-size var(--dur-base) var(--ease-standard);
     }
     @media (prefers-reduced-motion: reduce) {

@@ -282,6 +282,17 @@ that works.
 The select inherits the page's `color-scheme`, so a browser that honours it
 draws the list in the page's theme. That is the most the platform gives.
 
+**R38-011 amendment:** customizable select (`appearance: base-select`,
+`::picker(select)`, `::picker-icon`) is Limited-availability but real in
+Chromium. `.c-select` now carries the enhancement ladder: inside
+`@supports (appearance: base-select)` the list becomes a themed popover
+and `::picker-icon` replaces the gradient chevron; everywhere else the
+rule above stands untouched. It is still the platform listbox — same
+keyboard, type-ahead and AT behaviour — so the ladder styles the list
+without becoming the custom widget this rule forbids. When customizable
+select reaches Baseline, drop the `@supports` gate and the gradient
+chevron fallback together.
+
 ### 12. Web-component listeners must be delegated on the host
 
 A component that adds a listener to a generated node inside `enhance()`

@@ -438,7 +438,18 @@ async function capture(outDir) {
           const page = await context.newPage();
           const url = `${base}/iframe.html?id=${story}&viewMode=story&globals=theme:${theme}`;
           const out = join(outDir, shotName(story, theme, width, axis.id));
-          try {
+          // R38-017: hard per-story budget. The step timeouts below bound
+          // goto/waitForFunction, but evaluate/screenshot on a wedged page
+          // (blocked main thread) hang forever — a full capture once
+          // produced no writes for 15+ minutes with no story named. The
+          // race turns a hang into a named failure; the heartbeat makes
+          // progress (and the current story) visible in the log.
+          const STORY_BUDGET_MS = 45000;
+          let timer = null;
+          const budget = new Promise((_, reject) => {
+            timer = setTimeout(() => reject(new Error(`story budget ${STORY_BUDGET_MS}ms exceeded (wedged page?)`)), STORY_BUDGET_MS);
+          });
+          const captureOne = (async () => {
             // `networkidle` never settles on a story that keeps a request open
             // (remote `src`, fonts, a polling control) and turns one slow
             // example into a 30 s stall. The rendered root and the fonts are the
@@ -459,14 +470,28 @@ async function capture(outDir) {
             if (axis.density) {
               await page.evaluate((d) => { document.documentElement.dataset.density = d; }, axis.density);
             }
+            // R38-H: pin the capture to scroll 0. Tall stories (the catalog)
+            // settled at run-varying scroll offsets, shifting every pixel
+            // below the fold between baseline and verify captures.
+            await page.evaluate(() => window.scrollTo(0, 0)).catch(() => {});
             await page.waitForTimeout(120);
             const buf = await page.screenshot({ fullPage: false });
             writeFileSync(out, buf);
             captured++;
+            if (captured % 25 === 0) console.log(`check-visual: ${captured} captured (at ${story} ${theme} ${width})`);
+          })();
+          try {
+            await Promise.race([captureOne, budget]);
           } catch (e) {
             failures.push(`${story} ${theme} ${width}${axis.id ? " " + axis.id : ""}: ${e.message.split("\n")[0]}`);
+          } finally {
+            clearTimeout(timer);
+            // A wedged page may not answer a polite close; bound it too.
+            await Promise.race([
+              page.close({ runBeforeUnload: false }).catch(() => {}),
+              new Promise((r) => setTimeout(r, 5000)),
+            ]);
           }
-          await page.close();
         }
         await context.close();
       }
@@ -548,6 +573,14 @@ async function main() {
   // allow a tenth of a percent before calling a frame different — a missing
   // border or a moved control is orders of magnitude above that.
   const TOLERANCE = 0.001;
+  // R38-H: per-file tolerance overrides for captures whose rasterization is
+  // inherently unstable between identical runs. The chartworker story draws
+  // a 50k-point dense sine: sub-pixel line placement flips edge pixels by
+  // full contrast run-to-run (~3% of pixels), which no baseline can match —
+  // measured across five same-harness recaptures. The override is narrow
+  // (this story's captures only) and still catches gross regressions
+  // (a missing chart is ~100% of the plot area).
+  const FILE_TOLERANCE = { "contour-data-chartworker--large-dataset": 0.05 };
   const diffBrowser = await chromium.launch({ headless: true });
   const diffPage = await diffBrowser.newPage();
   const countDiff = async (aBuf, bBuf) => diffPage.evaluate(async ({ a, b }) => {
@@ -569,8 +602,18 @@ async function main() {
     ctx.drawImage(ib, 0, 0);
     const db = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
     let diff = 0;
+    // R38-H: a pixel counts only when a channel moves by more than the AA
+    // jitter band (8/255). Exact-equality counting flagged dense-chart
+    // antialiasing variance (chartworker: ~3% of pixels differing by 1-2
+    // levels between identical captures) as regressions forever; real
+    // changes — layout shifts, colour moves — exceed the band by far.
     for (let i = 0; i < da.length; i += 4) {
-      if (da[i] !== db[i] || da[i + 1] !== db[i + 1] || da[i + 2] !== db[i + 2] || da[i + 3] !== db[i + 3]) diff++;
+      const d = Math.max(
+        Math.abs(da[i] - db[i]),
+        Math.abs(da[i + 1] - db[i + 1]),
+        Math.abs(da[i + 2] - db[i + 2]),
+      );
+      if (d > 8) diff++;
     }
     return { total: canvas.width * canvas.height, diff };
   }, { a: `data:image/png;base64,${aBuf.toString("base64")}`, b: `data:image/png;base64,${bBuf.toString("base64")}` });
@@ -585,7 +628,8 @@ async function main() {
     if (hash(bBuf) === hash(cBuf)) continue;
     const { total, diff } = await countDiff(bBuf, cBuf);
     const ratio = total ? diff / total : Infinity;
-    if (ratio > TOLERANCE) {
+    const tol = Object.entries(FILE_TOLERANCE).find(([prefix]) => file.startsWith(prefix))?.[1] ?? TOLERANCE;
+    if (ratio > tol) {
       diffs++;
       diffList.push(`${file}: ${diff}/${total} px (${(ratio * 100).toFixed(3)}%)`);
       writeFileSync(join(DIFF_DIR, `current-${file}`), cBuf);

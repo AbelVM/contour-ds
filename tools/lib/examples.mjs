@@ -34,7 +34,7 @@ const EXAMPLES = {
   </div>
 </section>`,
 
-  "c-table": `<div class="c-table-wrap">
+  "c-table": `<div class="c-table-wrap" role="region" aria-label="Road segments" tabindex="0">
   <table class="c-table">
     <caption class="visually-hidden">Road segments</caption>
     <thead><tr><th scope="col">Segment</th><th scope="col">Length</th></tr></thead>

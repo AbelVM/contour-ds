@@ -18,9 +18,9 @@ for (const line of sizeOut.split('\n')) {
 
 const gates = [...new Set((readFileSync(join(root, 'tools/doctor.mjs'), 'utf8').match(/tools\/[a-z-]+\.mjs/g) || []))].sort();
 
-const html = `<p class="ds-section__lede">Static snapshot generated from <code>tools/check-size.mjs</code> and the doctor gate inventory.</p>
+const html = `<p>Static snapshot generated from <code>tools/check-size.mjs</code> and the doctor gate inventory.</p>
   <h3>Bundle budgets</h3>
-  <div class="c-table-wrap"><table class="c-table">
+  <div class="c-table-wrap" role="region" aria-label="Gate results" tabindex="0"><table class="c-table">
     <thead><tr><th>Artifact</th><th>Size (kB)</th><th>Budget (kB)</th><th>State</th></tr></thead>
     <tbody>
 ${rows.map(r => `      <tr><td>${r.file}</td><td>${r.size}</td><td>${r.budget}</td><td>${r.state}</td></tr>`).join('\n')}

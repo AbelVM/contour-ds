@@ -2249,6 +2249,35 @@
                       </div>
                     </details></div>
           </div>
+
+          <div class="ds-spec">
+            <div class="ds-spec__head">
+              <span class="ds-spec__name">KPI — count-up</span>
+              <span class="ds-spec__token">contour-kpi</span>
+            </div>
+            <p class="ds-spec__desc">Opt-in <code>count-up</code>: the value counts up visually on an <code>aria-hidden</code> layer while the final value is already in the DOM, so assistive technology announces it once. Under <code>prefers-reduced-motion</code> the final value renders instantly — there is no count to pause.</p>
+            <div class="ds-example" data-generated="wrap"><div class="c-cluster" data-snippet>
+                <contour-kpi label="Active routes" value="184320" count-up></contour-kpi>
+                <contour-kpi label="On-time arrivals" value="96.4" unit="%" count-up></contour-kpi>
+              </div><details class="ds-code" data-generated="code">
+                      <summary class="ds-code__summary">
+                        <span class="ds-code__chevron">
+                          <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                        </span>
+                        <span>HTML</span>
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-159" aria-label="Copy code">
+                          <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                          Copy
+                        </button>
+                      </summary>
+                      <div class="ds-code__body">
+                        <pre class="ds-code__pre"><code id="ds-code-159">&lt;div class="c-cluster"&gt;
+  &lt;contour-kpi label="Active routes" value="184320" count-up&gt;&lt;/contour-kpi&gt;
+  &lt;contour-kpi label="On-time arrivals" value="96.4" unit="%" count-up&gt;&lt;/contour-kpi&gt;
+&lt;/div&gt;</code></pre>
+                      </div>
+                    </details></div>
+          </div>
 <div class="c-section-head c-section-head--sub">
             <div class="c-icon-badge">
               <svg aria-hidden="true"><use href="#i-layers" /></svg>
@@ -2272,13 +2301,13 @@
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-159" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-160" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-159">&lt;contour-table columns="[&amp;quot;Name&amp;quot;,&amp;quot;Value&amp;quot;]" rows="[{&amp;quot;Name&amp;quot;:&amp;quot;A&amp;quot;,&amp;quot;Value&amp;quot;:1}]"&gt;&lt;/contour-table&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-160">&lt;contour-table columns="[&amp;quot;Name&amp;quot;,&amp;quot;Value&amp;quot;]" rows="[{&amp;quot;Name&amp;quot;:&amp;quot;A&amp;quot;,&amp;quot;Value&amp;quot;:1}]"&gt;&lt;/contour-table&gt;</code></pre>
                       </div>
                     </details></div>
 
@@ -2297,13 +2326,13 @@
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-160" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-161" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-160">&lt;contour-virtual-list items="[&amp;quot;Row 1&amp;quot;,&amp;quot;Row 2&amp;quot;,&amp;quot;Row 3&amp;quot;]" item-height="28"&gt;&lt;/contour-virtual-list&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-161">&lt;contour-virtual-list items="[&amp;quot;Row 1&amp;quot;,&amp;quot;Row 2&amp;quot;,&amp;quot;Row 3&amp;quot;]" item-height="28"&gt;&lt;/contour-virtual-list&gt;</code></pre>
                       </div>
                     </details></div>
 
@@ -2324,13 +2353,13 @@
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-161" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-162" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-161">&lt;div class="c-table-wrap" role="region" aria-label="Table" tabindex="0"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-162">&lt;div class="c-table-wrap" role="region" aria-label="Table" tabindex="0"&gt;
   &lt;contour-data-table columns="[&amp;quot;Route&amp;quot;,&amp;quot;Trips&amp;quot;]" rows="[[&amp;quot;North&amp;quot;,42]]"&gt;&lt;/contour-data-table&gt;
 &lt;/div&gt;</code></pre>
                       </div>
@@ -2357,13 +2386,13 @@
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-162" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-163" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-162">&lt;div class="c-cluster"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-163">&lt;div class="c-cluster"&gt;
   &lt;contour-data-table loading="Fetching…" columns="[&amp;quot;Route&amp;quot;,&amp;quot;Trips&amp;quot;]"&gt;&lt;/contour-data-table&gt;
   &lt;contour-data-table error="Could not load" retry="Retry" columns="[&amp;quot;Route&amp;quot;,&amp;quot;Trips&amp;quot;]"&gt;&lt;/contour-data-table&gt;
   &lt;contour-data-table empty="No routes" columns="[&amp;quot;Route&amp;quot;,&amp;quot;Trips&amp;quot;]"&gt;&lt;/contour-data-table&gt;
@@ -2387,13 +2416,13 @@
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-163" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-164" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-163">&lt;contour-data-grid columns="[&amp;quot;Route&amp;quot;,&amp;quot;Trips&amp;quot;]" rows="[[&amp;quot;North&amp;quot;,42]]"&gt;&lt;/contour-data-grid&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-164">&lt;contour-data-grid columns="[&amp;quot;Route&amp;quot;,&amp;quot;Trips&amp;quot;]" rows="[[&amp;quot;North&amp;quot;,42]]"&gt;&lt;/contour-data-grid&gt;</code></pre>
                       </div>
                     </details></div>
 
@@ -2412,13 +2441,13 @@
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-164" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-165" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-164">&lt;contour-tree-grid columns="[&amp;quot;Name&amp;quot;]" rows="[{&amp;quot;name&amp;quot;:&amp;quot;Root&amp;quot;,&amp;quot;children&amp;quot;:[{&amp;quot;name&amp;quot;:&amp;quot;Child&amp;quot;}]}]"&gt;&lt;/contour-tree-grid&gt;</code></pre>
+                        <pre class="ds-code__pre"><code id="ds-code-165">&lt;contour-tree-grid columns="[&amp;quot;Name&amp;quot;]" rows="[{&amp;quot;name&amp;quot;:&amp;quot;Root&amp;quot;,&amp;quot;children&amp;quot;:[{&amp;quot;name&amp;quot;:&amp;quot;Child&amp;quot;}]}]"&gt;&lt;/contour-tree-grid&gt;</code></pre>
                       </div>
                     </details></div>
 
@@ -2439,13 +2468,13 @@
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-165" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-166" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-165">&lt;div class="c-data-quality"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-166">&lt;div class="c-data-quality"&gt;
   &lt;div class="c-data-quality__row"&gt;
     &lt;span class="c-data-quality__label"&gt;Coverage&lt;/span&gt;
     &lt;span class="c-data-quality__bar" style="--dq: 92%"&gt;&lt;/span&gt;
@@ -2481,13 +2510,13 @@
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-166" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-167" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-166">&lt;div class="c-data-quality c-data-quality--checklist" role="group" aria-label="Data checks"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-167">&lt;div class="c-data-quality c-data-quality--checklist" role="group" aria-label="Data checks"&gt;
   &lt;ul class="c-data-quality__list"&gt;
     &lt;li class="c-data-quality__check" data-status="pass"&gt;
       &lt;span class="c-data-quality__status c-data-quality__status--pass"&gt;Pass&lt;/span&gt;
@@ -2526,13 +2555,13 @@
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-167" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-168" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-167">&lt;span class="c-offline c-offline--offline"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-168">&lt;span class="c-offline c-offline--offline"&gt;
   &lt;span class="c-offline__dot" aria-hidden="true"&gt;&lt;/span&gt;
   &lt;span class="c-offline__text" title="Offline — queued 3 edits"&gt;Offline — queued 3 edits&lt;/span&gt;
 &lt;/span&gt;</code></pre>
@@ -2557,13 +2586,13 @@
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-168" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-169" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-168">&lt;div class="c-selection-group" role="group" aria-label="Selection"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-169">&lt;div class="c-selection-group" role="group" aria-label="Selection"&gt;
   &lt;button class="c-btn c-btn--sm" type="button" aria-pressed="true"&gt;A&lt;/button&gt;
   &lt;button class="c-btn c-btn--sm" type="button" aria-pressed="false"&gt;B&lt;/button&gt;
 &lt;/div&gt;</code></pre>
@@ -2588,13 +2617,13 @@
                           <svg aria-hidden="true"><use href="#i-chevron-right" /></svg>
                         </span>
                         <span>HTML</span>
-                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-169" aria-label="Copy code">
+                        <button class="c-btn c-btn--ghost c-btn--sm ds-code__copy" type="button" data-copy="#ds-code-170" aria-label="Copy code">
                           <svg aria-hidden="true"><use href="#i-copy" /></svg>
                           Copy
                         </button>
                       </summary>
                       <div class="ds-code__body">
-                        <pre class="ds-code__pre"><code id="ds-code-169">&lt;div class="c-small-multiples" style="--sm-cols: 2"&gt;
+                        <pre class="ds-code__pre"><code id="ds-code-170">&lt;div class="c-small-multiples" style="--sm-cols: 2"&gt;
   &lt;div class="c-panel"&gt;
     &lt;div class="c-panel__body"&gt;Chart A&lt;/div&gt;
   &lt;/div&gt;

@@ -834,8 +834,11 @@ class ContourCarousel extends ContourBase {
       const slideW = track.clientWidth || 0;
       let gap = 0;
       try { gap = parseFloat(getComputedStyle(track).columnGap) || 0; } catch (e) { gap = 0; }
+      // R38-H: the offset is a plain signed px value. The R37-112 form
+      // `translateX(-1 * 1216px)` is invalid CSS (multiplication needs
+      // calc()) and the browser silently dropped it — the slide never ran.
       track.style.transform = items.length > 1 && slideW > 0
-        ? `translateX(${rtl ? 1 : -1} * ${idx * (slideW + gap)}px)`
+        ? `translateX(${rtl ? idx * (slideW + gap) : -idx * (slideW + gap)}px)`
         : "";
       items.forEach((it, i) => {
         const slide = document.createElement("div");
@@ -1197,6 +1200,11 @@ class ContourDataGrid extends ContourBase {
         // Wrap in a scroll container for virtualization of large datasets.
       let wrap = this.querySelector(".c-data-grid__wrap");
       if (!wrap) { wrap = document.createElement("div"); wrap.className = "c-table-wrap c-data-grid__wrap"; }
+      // R38-H: the wrap is a horizontal scroller — name it and make it
+      // keyboard-focusable (same treatment as the data-table wrap, R24-04).
+      if (!wrap.hasAttribute("tabindex")) wrap.setAttribute("tabindex", "0");
+      if (!wrap.hasAttribute("role")) wrap.setAttribute("role", "region");
+      if (!wrap.hasAttribute("aria-label")) wrap.setAttribute("aria-label", labelText(this, "data-grid", "Data grid"));
       if (table.parentNode !== wrap) wrap.appendChild(table);
       if (wrap.parentNode !== this) this.appendChild(wrap);
         return;
@@ -1289,6 +1297,10 @@ class ContourDataGrid extends ContourBase {
       // Wrap in a scroll container for virtualization of large datasets.
       let wrap = this.querySelector(".c-data-grid__wrap");
       if (!wrap) { wrap = document.createElement("div"); wrap.className = "c-table-wrap c-data-grid__wrap"; }
+      // R38-H: scroller operability (see the empty-state branch above).
+      if (!wrap.hasAttribute("tabindex")) wrap.setAttribute("tabindex", "0");
+      if (!wrap.hasAttribute("role")) wrap.setAttribute("role", "region");
+      if (!wrap.hasAttribute("aria-label")) wrap.setAttribute("aria-label", labelText(this, "data-grid", "Data grid"));
       if (table.parentNode !== wrap) wrap.appendChild(table);
       if (wrap.parentNode !== this) this.appendChild(wrap);
       // R34-04: paint the virtual window only after the wrap exists, so the

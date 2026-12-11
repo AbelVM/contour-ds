@@ -5584,6 +5584,10 @@
           "description": "Contour component `c-live-badge` (complete-widget). Variants: c-live-badge--connected, c-live-badge--disconnected, c-live-badge--stale. Parts: live-badge. Slots: (default).",
           "attributes": [
             {
+              "name": "data-no-badge",
+              "description": "Attribute for c-live-badge."
+            },
+            {
               "name": "label",
               "description": "Attribute for c-live-badge."
             },

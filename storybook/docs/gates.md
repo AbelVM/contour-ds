@@ -8,9 +8,7 @@ private until v1.0). See `index.json` for the whole set and the shared statement
 
 Static snapshot generated from tools/check-size.mjs and the doctor gate inventory (R37-073). Regenerate with node tools/gen-gate-dashboard.mjs.
 
-Static snapshot generated from tools/check-size.mjs and the doctor gate inventory.
-
-63 gates registered in tools/doctor.mjs. Run node tools/doctor.mjs --node-only for live pass/fail state.
+64 gates registered in tools/doctor.mjs. Run node tools/doctor.mjs --node-only for live pass/fail state.
 
 ## Subsections
 
@@ -31,4 +29,4 @@ starts disagreeing with itself.
 
 ---
 
-Source `index.html` @ `f1f91081481eb66e` · last committed 2026-12-11T10:03:28+01:00 · no URL: the project is private until v1.0.
+Source `index.html` @ `282fd9cd9c59e228` · last committed 2026-12-11T10:03:28+01:00 · no URL: the project is private until v1.0.

@@ -44,6 +44,15 @@ for (const theme of ["light", "dark"]) {
               () => (document.getElementById("storybook-root")?.childElementCount || 0) > 0,
               null, { timeout: 10000 },
             );
+            // R38-H: freeze animations/transitions exactly as check-visual
+            // does, or tranche baselines capture mid-animation states the
+            // verify pass (frozen) can never reproduce — animated stories
+            // (catalog, chartworker) then differ on every run.
+            await page.addStyleTag({
+              content: "*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }",
+            });
+            try { await page.evaluate(() => document.fonts?.ready); } catch {}
+            await page.evaluate(() => window.scrollTo(0, 0)).catch(() => {});
             await page.waitForTimeout(600);
             await page.screenshot({ path: out });
           })(),

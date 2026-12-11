@@ -59,7 +59,7 @@
               <span class="ds-spec__name">Field states</span>
               <span class="ds-spec__token">.c-field</span>
             </div>
-            <p class="ds-spec__desc">One field block in its four working states: a labelled search with an input group and a hint, a native select, an invalid value with an error that explains, and a textarea.</p>
+            <p class="ds-spec__desc">One field block in its four working states: a labelled search with an input group and a hint, a native select, an invalid value with an error that explains, and a textarea. The select is the platform listbox everywhere: engines with customizable select (<code>appearance: base-select</code>) get the themed <code>::picker</code> list from the same markup; engines without it keep the native list and the styled closed control. Either way the keyboard and assistive-technology behaviour is the platform's, not a widget's.</p>
 
         <div class="ds-example" data-generated="wrap"><div class="ds-panel ds-stack">
           <div class="c-field">

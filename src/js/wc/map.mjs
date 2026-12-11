@@ -1010,7 +1010,7 @@ class ContourFlowMap extends ContourBase {
       }
       const oldSummary = this.querySelector(".c-flow-map__summary");
       if (flows) {
-        const wrap = this.ensure(".c-flow-map__summary", () => { const el = document.createElement("div"); el.className = "c-flow-map__summary c-table-wrap"; return el; });
+        const wrap = this.ensure(".c-flow-map__summary", () => { const el = document.createElement("div"); el.className = "c-flow-map__summary c-table-wrap"; el.setAttribute("tabindex", "0"); el.setAttribute("role", "region"); el.setAttribute("aria-label", labelText(this, "flow-summary", "Flow summary")); return el; });
         let table = wrap.querySelector("table");
         if (!table) { table = document.createElement("table"); table.className = "c-table c-flow-map__table"; wrap.appendChild(table); }
         setHTML(table, "");

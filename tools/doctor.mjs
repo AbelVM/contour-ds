@@ -382,6 +382,16 @@ if (!json && absent.length) {
     console.log(`     ${deferred.length} of those need a browser driver and are run by the \`contract\` job.`);
   }
 }
+if (!json) {
+  // R38-018: the verdict line names what was NOT measured. A --node-only run
+  // that prints only OKs reads as a full pass; the browser lane going red
+  // unnoticed for weeks (R38-005) is what that reading costs.
+  const failed = results.filter((r) => !r.ok).length;
+  const lane = deferred.length
+    ? `node lane ${failed ? "FAILED" : "clean"} (${results.length} gates); browser lane UNMEASURED (${deferred.length} gates deferred to the \`contract\` job) — not a full pass`
+    : `all lanes measured (${results.length} gates)${failed ? ` — ${failed} FAILED` : " — all clean"}`;
+  console.log(`doctor: ${lane}.`);
+}
 if (json) {
   console.log(JSON.stringify({ ok: allOk, gates: results, notShipped: absent }, null, 2));
 }

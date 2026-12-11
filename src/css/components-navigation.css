@@ -443,7 +443,10 @@
 
   /* R37-082: ::details-content animated disclosure — JS-free height
      animation for native <details> where the engine supports it. The
-     interpolate-size body above remains the fallback for other engines. */
+     interpolate-size body above remains the fallback for other engines.
+     R38-012: ::details-content is Baseline 2025 (widely available since
+     Sep 2025), so this is contract-grade styling with a fallback, not an
+     experiment — the fallback stays for older engines. */
   .c-disclosure::details-content {
     interpolate-size: allow-keywords;
     transition:

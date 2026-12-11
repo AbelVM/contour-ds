@@ -19,7 +19,7 @@
     },
     {
       "block": "c-table",
-      "html": "<div class=\"c-table-wrap\">\n  <table class=\"c-table\">\n    <caption class=\"visually-hidden\">Road segments</caption>\n    <thead><tr><th scope=\"col\">Segment</th><th scope=\"col\">Length</th></tr></thead>\n    <tbody><tr><td>A1</td><td>12.4 km</td></tr></tbody>\n  </table>\n</div>"
+      "html": "<div class=\"c-table-wrap\" role=\"region\" aria-label=\"Road segments\" tabindex=\"0\">\n  <table class=\"c-table\">\n    <caption class=\"visually-hidden\">Road segments</caption>\n    <thead><tr><th scope=\"col\">Segment</th><th scope=\"col\">Length</th></tr></thead>\n    <tbody><tr><td>A1</td><td>12.4 km</td></tr></tbody>\n  </table>\n</div>"
     },
     {
       "block": "c-dialog",

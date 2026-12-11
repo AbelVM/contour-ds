@@ -73,7 +73,7 @@ export function renderAttrTables(blocks) {
               </div>
             </div>
             <div class="c-panel__body">
-              <div class="c-table-wrap">
+              <div class="c-table-wrap" role="region" aria-label="Component attribute reference" tabindex="0">
                 <table class="c-table">
                   <caption>Component attribute reference (${meaningful.length} blocks)</caption>
                   <thead>

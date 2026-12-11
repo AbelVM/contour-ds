@@ -1633,7 +1633,7 @@ class ContourFlowMap extends ContourBase {
       }
       const oldSummary = this.querySelector(".c-flow-map__summary");
       if (flows) {
-        const wrap = this.ensure(".c-flow-map__summary", () => { const el = document.createElement("div"); el.className = "c-flow-map__summary c-table-wrap"; return el; });
+        const wrap = this.ensure(".c-flow-map__summary", () => { const el = document.createElement("div"); el.className = "c-flow-map__summary c-table-wrap"; el.setAttribute("tabindex", "0"); el.setAttribute("role", "region"); el.setAttribute("aria-label", labelText(this, "flow-summary", "Flow summary")); return el; });
         let table = wrap.querySelector("table");
         if (!table) { table = document.createElement("table"); table.className = "c-table c-flow-map__table"; wrap.appendChild(table); }
         setHTML(table, "");
@@ -2358,7 +2358,15 @@ class ContourMapArea extends ContourBase {
                   if (parts.length >= 3) opts.zoom = parts[2];
                   if (typeof this.jumpTo === "function") this.jumpTo(opts);
                   const style = st[key + "-style"];
-                  if (style && style !== this.getAttribute("style")) this.setAttribute("style", style);
+                  if (style && style !== this.getAttribute("style")) {
+                    // Drive the style swap through the same path render() uses
+                    // (record + emit) without writing the observed attribute —
+                    // writing `style` would re-enter render via the callback.
+                    this._lastMapStyle = style;
+                    const name = this.getAttribute("style-name") || style;
+                    this.dispatchEvent(new CustomEvent("contour:map-style", { bubbles: true, composed: true, detail: { style, name } }));
+                    if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => this.dispatchEvent(new CustomEvent("contour:map-ready", { bubbles: true, composed: true })));
+                  }
                 }
               }
             } catch (e) { /* no location */ }

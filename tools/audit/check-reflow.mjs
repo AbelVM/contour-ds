@@ -52,9 +52,12 @@ const PAGES = ["index.html", "templates/landing.html", "templates/documentation.
 const THEMES = ["light", "dark"];
 // `contract: true` is what AGENTS.md/README promise, so a breach is a failure.
 // 320px is the WCAG 1.4.10 reflow floor that DESIGN.md:22 ("2.2 AA") also binds
-// the project to, and it is currently BREACHED by 22px on index.html — measured,
-// not yet fixed. It is reported, never silently asserted-against or dropped: a
-// red lane nobody diagnosed teaches people to turn the gate off.
+// the project to. It was breached on index.html for a long stretch (playground
+// grid min-content, inoperable table-wrap scrollers, a flush map sheet clipping
+// its focus ring) while the node lane stayed green — R38-003…006 fixed all four
+// and this lane went green with them. The lesson stands: a red lane nobody
+// diagnosed teaches people to turn the gate off, so breaches are reported here,
+// never silently dropped.
 const VIEWS = [
   { label: "1280px", width: 1280, contract: true },
   { label: "640px@200%", width: 640, contract: true },
@@ -168,7 +171,12 @@ const MEASURE = (focusArm = true) => {
       while ((m = re.exec(val)) !== null) {
         range.setStart(node, m.index);
         range.setEnd(node, m.index + m[0].length);
-        if (range.getClientRects().length > 1) {
+        // R38-H: >1 rect on the SAME line is the text-overflow:ellipsis
+        // fragment pair (full-text rect + clipped rect), not a break. A
+        // crushed word wraps to a second line — distinct tops.
+        const rects = [...range.getClientRects()];
+        const lines = new Set(rects.map((r) => Math.round(r.top)));
+        if (lines.size > 1) {
           crushedWord = m[0];
           break;
         }
@@ -202,7 +210,12 @@ const MEASURE = (focusArm = true) => {
       while ((m = re.exec(val)) !== null) {
         range.setStart(node, m.index);
         range.setEnd(node, m.index + m[0].length);
-        if (range.getClientRects().length > 1) { splitWord = m[0]; break; }
+        // R38-H: same-line rect pairs are the ellipsis fragment, not a
+        // mid-word break (see the squish arm). A break puts the word's
+        // fragments on different lines.
+        const rects = [...range.getClientRects()];
+        const lines = new Set(rects.map((r) => Math.round(r.top)));
+        if (lines.size > 1) { splitWord = m[0]; break; }
       }
       if (splitWord) break;
     }

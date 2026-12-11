@@ -238,6 +238,48 @@
     cursor: pointer;
   }
 
+  /* R38-011: customizable-select ladder. Where the engine supports
+     appearance: base-select, the option list becomes a themed popover
+     (::picker) and ::picker-icon replaces the gradient chevron. Engines
+     without it keep the rule above untouched — the native list with a
+     styled closed control (AGENTS rule 11). The list is still the
+     platform's listbox: keyboard, type-ahead and AT behaviour unchanged. */
+  @supports (appearance: base-select) {
+    .c-select {
+      appearance: base-select;
+      background-image: none;
+    }
+
+    .c-select::picker(select) {
+      appearance: base-select;
+      background: var(--color-surface-1);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: var(--space-2xs);
+    }
+
+    .c-select option {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--radius-sm);
+      color: var(--color-text);
+    }
+
+    .c-select option:hover,
+    .c-select option:focus {
+      background: var(--color-surface-2);
+    }
+
+    .c-select option:checked {
+      background: var(--color-primary-soft);
+      color: var(--color-text-strong);
+    }
+
+    .c-select::picker-icon {
+      color: var(--color-text-subtle);
+    }
+  }
+
   .c-input-group {
     position: relative;
     display: flex;

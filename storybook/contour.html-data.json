@@ -5836,6 +5836,10 @@
       },
       "attributes": [
         {
+          "name": "data-no-badge",
+          "description": "Attribute for c-live-badge."
+        },
+        {
           "name": "label",
           "description": "Attribute for c-live-badge."
         },

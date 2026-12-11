@@ -640,7 +640,7 @@ class ContourIconBadge extends ContourBase {
  * Attributes: `label`, `state`, `live`.
  */
 class ContourLiveBadge extends ContourBase {
-    static get observed() { return ["label", "state", "live", "wake-lock", "unread"]; }
+    static get observed() { return ["label", "state", "live", "wake-lock", "unread", "data-no-badge"]; }
     static get properties() { return { label: { attribute: "label" }, state: { attribute: "state" }, live: { attribute: "live", type: Boolean }, "wake-lock": { attribute: "wake-lock", type: Boolean }, unread: { attribute: "unread", type: Number } }; }
     enhance() {
       // R37-077/078: opt-in device bindings. wake-lock keeps the screen on

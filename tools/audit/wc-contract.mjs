@@ -3843,6 +3843,12 @@ try {
       // resumes, Home/End stay in the lifecycle.
       {
         const el = await mk("contour-carousel", { items: '["one","two","three"]', autoplay: "500" });
+        // R38-002: a bare custom element is inline with no width, so the
+        // track measures slideW=0 and never writes a transform. Give the
+        // fixture a block width and re-render so the slide mechanism runs.
+        el.style.cssText = "display:block;width:600px";
+        el.setAttribute("index", "0");
+        await wait(20);
         const r = { pauseBtn: !!el.querySelector(".c-carousel__pause") };
         // Headless keeps the virtual mouse at (0,0); if the freshly-mounted
         // carousel lands under it, pointerenter hover-pauses autoplay (correct
@@ -3869,9 +3875,22 @@ try {
         el.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true, cancelable: true }));
         await wait(20);
         r.end = { index: el.getAttribute("index"), active: el.querySelector(".c-carousel__slide.is-active")?.dataset.index };
+        // R38-002: the R37-112 slide mechanism itself — track element, slide
+        // class and the px transform. The TDZ shipped in this block threw
+        // mid-render; index/active assertions alone passed on the snapshot
+        // restore path, so the track is asserted directly now.
+        const trackEnd = el.querySelector(".c-carousel__track");
+        r.track = {
+          exists: !!trackEnd,
+          slideClass: !!trackEnd?.classList.contains("c-carousel__track--slide"),
+          role: trackEnd?.getAttribute("aria-roledescription") || null,
+          transformAtEnd: trackEnd?.style.transform || "",
+          slides: el.querySelectorAll(".c-carousel__slide").length,
+        };
         el.dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true, cancelable: true }));
         await wait(20);
         r.home = { index: el.getAttribute("index"), active: el.querySelector(".c-carousel__slide.is-active")?.dataset.index };
+        r.track.transformAtHome = el.querySelector(".c-carousel__track")?.style.transform || "";
         results.carousel = r;
         el.remove();
       }
@@ -3969,6 +3988,14 @@ try {
     eq("carousel resume", out.carousel?.resume, { attr: false, events: 1, advanced: true });
     eq("carousel End", out.carousel?.end, { index: "2", active: "2" });
     eq("carousel Home", out.carousel?.home, { index: "0", active: "0" });
+    // R38-002: track + slide transform (the R37-112 mechanism). At End the
+    // transform must be a negative px offset; at Home, zero.
+    if (out.carousel?.track?.exists !== true) bad.push("carousel rendered no track element");
+    if (out.carousel?.track?.slideClass !== true) bad.push("carousel track lacks the --slide class");
+    if (out.carousel?.track?.role !== "slide container") bad.push("carousel track lacks aria-roledescription=slide container");
+    if (out.carousel?.track?.slides !== 3) bad.push(`carousel rendered ${out.carousel?.track?.slides} slides, expected 3`);
+    if (!/^translateX\(-\d+(\.\d+)?px\)$/.test(out.carousel?.track?.transformAtEnd || "")) bad.push(`carousel track transform at End is "${out.carousel?.track?.transformAtEnd}", expected a negative px offset`);
+    if (!/^translateX\(0(\.0+)?px\)$/.test(out.carousel?.track?.transformAtHome || "")) bad.push(`carousel track transform at Home is "${out.carousel?.track?.transformAtHome}", expected translateX(0px)`);
     eq("reduced motion static", reduced, { pressed: "true", index: null });
     // animation-controls
     eq("markers datalist", out.animControls?.markers, { options: 1, listed: true });
